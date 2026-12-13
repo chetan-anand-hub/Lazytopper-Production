@@ -19,6 +19,7 @@ import {
   C12_SEO_HEADS,
   C12_SEO_BASE_INR,
   C12_SEO_ORIGIN,
+  C12_SEO_OG_IMAGE,
   C12_SEO_PRICE,
   C12_SEO_VALID_TILL,
   C12_SEO_PATHS,
@@ -183,6 +184,10 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
         expect(a).toContain(`<link rel="canonical" href="${url}" />`);
         expect(a).toContain(`<meta property="og:url" content="${url}" />`);
         expect(a).toContain(`<title>${C12_SEO_HEADS[path].title.replace(/&/g, "&amp;")}</title>`);
+        // FU-C12-OG-IMAGE: the Class 12 card, exactly once each, never the Class 10 one.
+        expect(a.match(/<meta property="og:image" content="[^"]*" \/>/g)).toEqual([`<meta property="og:image" content="${C12_SEO_OG_IMAGE}" />`]);
+        expect(a.match(/<meta name="twitter:image" content="[^"]*" \/>/g)).toEqual([`<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`]);
+        expect(a).not.toContain("/og-image.png");
         const robots = a.match(/<meta\b[^>]*name="robots"[^>]*>/gi) ?? [];
         expect(robots).toHaveLength(1);
         expect(robots[0]).not.toMatch(/noindex/);
@@ -192,5 +197,14 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("FU-C12-OG-IMAGE: the share card is a 1200x630 PNG under 120 KB at the URL the heads name", () => {
+    expect(C12_SEO_OG_IMAGE).toBe("https://www.lazytopper.com/og-image-class-12.png");
+    const png = readFileSync(join(ROOT, "public", "og-image-class-12.png"));
+    expect(png.subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+    expect(png.length).toBeLessThan(120 * 1024);
   });
 });

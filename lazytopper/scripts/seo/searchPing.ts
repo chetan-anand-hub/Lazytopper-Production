@@ -51,6 +51,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // classifies with vercel_ignore_build.mjs's own verdictForFiles; the file list uses its git args.
 import { listChangedPaths } from "../ops/vercel_ignore_build.mjs";
 import { SKIP_LINE, decideInertSkip } from "../ops/searchping_inert_skip.mjs";
+import { C12_SEO_ORIGIN, C12_SEO_PATHS, c12SeoOn, c12SeoUrl, withC12Sitemap } from "../../src/classes/class12/class12Seo";
 
 const LAZYTOPPER_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -100,6 +101,72 @@ export function changedUrls(beforeXml: string | null, afterXml: string): string[
     if (before.get(loc) !== lastmod) changed.push(loc);
   }
   return changed;
+}
+
+// ── FU-C12-INDEXING-SUBMIT: the Class 12 URLs live only in the BUILT sitemap ─────────
+//
+// writeStaticHeads adds the Class 12 pages to the built sitemap.xml when VITE_TS_C12_ENABLED=1 and leaves the committed
+// public/sitemap.xml Class 10 only (so every Class 10 guard is unchanged). This script diffs the COMMITTED sitemap, so it never saw
+// them. Both sides of the diff therefore get the Class 12 entries added the way the build adds them, read from the class12Seo.ts
+// of the commit in question; the usual honest-date rule then decides what is announced (new URL, or a moved <lastmod>).
+
+/** Present in this file only from the release that announces Class 12; an older "before" never pinged Class 12 (see c12PingBefore). */
+export const C12_PING_MARKER = "FU-C12-INDEXING-SUBMIT";
+
+/** `path -> lastmod` for the Class 12 pages in a class12Seo.ts SOURCE (an older commit's file cannot be imported). */
+export function c12LastmodsFromSource(src: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const series = /function seriesHead[\s\S]*?lastmod:\s*"(\d{4}-\d{2}-\d{2})"/.exec(src)?.[1];
+  for (const path of C12_SEO_PATHS) {
+    const key = src.indexOf(`"${path}":`);
+    if (key === -1) continue;
+    const rest = src.slice(key + path.length + 3);
+    if (/^\s*seriesHead\(/.test(rest)) {
+      if (series) out.set(path, series);
+      continue;
+    }
+    // This entry's own object only: its lastmod comes before the next entry key.
+    const next = rest.search(/\n  "\/class-12[^"]*":/);
+    const own = next === -1 ? rest : rest.slice(0, next);
+    const lastmod = /lastmod:\s*"(\d{4}-\d{2}-\d{2})"/.exec(own)?.[1];
+    if (lastmod) out.set(path, lastmod);
+  }
+  return out;
+}
+
+/** Append Class 12 `<url>` entries (just before `</urlset>`), skipping a URL the sitemap already lists. */
+export function sitemapWithC12(xml: string, lastmods: ReadonlyMap<string, string>): string {
+  const entries = [...lastmods]
+    .filter(([path]) => !xml.includes(`<loc>${c12SeoUrl(path)}</loc>`))
+    .map(([path, lastmod]) => `  <url>\n    <loc>${c12SeoUrl(path)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`);
+  if (entries.length === 0) return xml;
+  if ((xml.match(/<\/urlset>/g)?.length ?? 0) !== 1) throw new Error("searchPing: sitemap has no single </urlset>");
+  return xml.replace("</urlset>", `${entries.join("\n")}\n</urlset>`);
+}
+
+/**
+ * The "after" sitemap: the committed one, plus the Class 12 pages exactly as the build adds them when Class 12 sales are on.
+ * Flag off: unchanged (the Class 12 pages are not in the built sitemap either).
+ */
+export function c12PingAfter(committedXml: string, flag: unknown): string {
+  if (!c12SeoOn(flag) || committedXml.includes(`${C12_SEO_ORIGIN}/class-12`)) return committedXml;
+  return withC12Sitemap(committedXml);
+}
+
+/**
+ * The "before" sitemap with the Class 12 pages the PREVIOUS ping already knew about: the dates in that commit's class12Seo.ts.
+ * No class12Seo.ts at that commit, or a searchPing.ts without C12_PING_MARKER (a release that never announced Class 12), means
+ * Class 12 was never announced, so every Class 12 URL counts as new. Flag off: unchanged.
+ */
+export function c12PingBefore(
+  beforeXml: string | null,
+  flag: unknown,
+  beforeSeoSrc: string | null,
+  beforePingSrc: string | null,
+): string | null {
+  if (beforeXml === null || !c12SeoOn(flag)) return beforeXml;
+  if (beforeSeoSrc === null || beforePingSrc === null || !beforePingSrc.includes(C12_PING_MARKER)) return beforeXml;
+  return sitemapWithC12(beforeXml, c12LastmodsFromSource(beforeSeoSrc));
 }
 
 export interface IndexNowBody {
@@ -437,15 +504,22 @@ async function main(): Promise<void> {
     throw new Error(`searchPing: the IndexNow key file public/${INDEXNOW_KEY}.txt is missing or wrong`);
   }
 
-  const after = gitShow(sha, SITEMAP_REPO_PATH);
-  if (after === null) throw new Error(`searchPing: ${SITEMAP_REPO_PATH} does not exist at ${sha}`);
+  const c12Flag = process.env.VITE_TS_C12_ENABLED;
+  const committedAfter = gitShow(sha, SITEMAP_REPO_PATH);
+  if (committedAfter === null) throw new Error(`searchPing: ${SITEMAP_REPO_PATH} does not exist at ${sha}`);
+  const after = c12PingAfter(committedAfter, c12Flag);
   // ── S3: "before" = the last release that was pinged ─────────────────────────────
   const beforeRef = resolveBefore(sha, {
     successfulRuns: successfulPingRuns,
     pinged: runPinged,
     isAncestorOrSelf: (candidate) => sameCommit(candidate, sha) || isAncestor(candidate, sha),
   });
-  const before = gitShow(beforeRef.ref, SITEMAP_REPO_PATH);
+  const before = c12PingBefore(
+    gitShow(beforeRef.ref, SITEMAP_REPO_PATH),
+    c12Flag,
+    gitShow(beforeRef.ref, "lazytopper/src/classes/class12/class12Seo.ts"),
+    gitShow(beforeRef.ref, "lazytopper/scripts/seo/searchPing.ts"),
+  );
   const urls = changedUrls(before, after);
 
   // eslint-disable-next-line no-console
