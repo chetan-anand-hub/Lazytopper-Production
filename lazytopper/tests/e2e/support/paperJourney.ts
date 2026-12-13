@@ -28,6 +28,9 @@ export const KNOWN_UNRECORDED_API = new Set([
   "POST /api/usage/paper",
   // FREE-TS-WEEKLY: a signed-in free / trial account's Test Series paper open is counted by this POST (fails open, nothing to record).
   "POST /api/usage/limits/open",
+  // C12-LAUNCH-FLAGS-1: with Production's VITE_CHECKS_POLICY_CUTOFF_MS in buildEnv(.signedIn).json, the scorecard reads the student's own
+  // marking reports (CHECKS-POLICY-1, components/paperChecks/markingReportsClient.ts): a failed read is "no reports" ([]), nothing to record.
+  "GET /api/marking-reports/mine",
 ]);
 
 const fmt = (n: number) => String(Math.round(n * 2) / 2);
