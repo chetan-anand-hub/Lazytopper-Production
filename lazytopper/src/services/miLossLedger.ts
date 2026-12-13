@@ -171,8 +171,8 @@ export interface WonBackPoint {
   knowledge: number;
   /** The concept's evidence key (progressBankShape.conceptEvidenceKey), or null when unknowable. */
   conceptKey: string | null;
-  /** Board chapter key ("" when unresolvable). */
-  topicKey: string;
+  /** Board chapter key, ALREADY canonical (progressStore's `canonicalKey`); "" when unresolvable. */
+  chapterKey: string;
   /** The attempt it was answered in (`qp:{id}` for one answer, `{ws|ct|fm}:{paperId}` for a paper). */
   attemptRef: string;
 }
@@ -194,7 +194,7 @@ export function wonBackByPoint(points: readonly WonBackPoint[]): Map<string, num
     .map((p, i) => ({ p, i }))
     .sort((a, b) => a.p.ts - b.p.ts || a.i - b.i)
     .map((x) => x.p);
-  const open: Array<{ pid: string; ts: number; remaining: number; conceptKey: string | null; topicKey: string; attemptRef: string }> = [];
+  const open: Array<{ pid: string; ts: number; remaining: number; conceptKey: string | null; chapterKey: string; attemptRef: string }> = [];
   const won = new Map<string, number>();
   const drain = (cap: number, p: WonBackPoint, match: (o: (typeof open)[number]) => boolean): number => {
     for (const o of open) {
@@ -212,7 +212,7 @@ export function wonBackByPoint(points: readonly WonBackPoint[]): Map<string, num
     if (available > 0 && (Number(p.scored) || 0) >= available) {
       let cap = available;
       if (p.conceptKey) cap = drain(cap, p, (o) => o.conceptKey === p.conceptKey);
-      if (cap > 0 && p.topicKey) drain(cap, p, (o) => o.conceptKey === null && o.topicKey === p.topicKey);
+      if (cap > 0 && p.chapterKey) drain(cap, p, (o) => o.conceptKey === null && o.chapterKey === p.chapterKey);
       continue;
     }
     if ((Number(p.knowledge) || 0) > 0) {
@@ -221,7 +221,7 @@ export function wonBackByPoint(points: readonly WonBackPoint[]): Map<string, num
         ts: p.ts,
         remaining: Number(p.knowledge),
         conceptKey: p.conceptKey,
-        topicKey: p.topicKey,
+        chapterKey: p.chapterKey,
         attemptRef: p.attemptRef,
       });
     }

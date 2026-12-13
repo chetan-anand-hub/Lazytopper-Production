@@ -1172,7 +1172,7 @@ function buildUnifiedGradedPoints(
         scored: p.scored,
         knowledge: p.loss?.knowledge ?? 0,
         conceptKey: p.conceptKey ?? null,
-        topicKey: p.topicKey,
+        chapterKey: p.topicKey,
         attemptRef: p.attemptRef ?? "",
       })),
     );

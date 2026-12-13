@@ -37,7 +37,7 @@ describe("classifyPointLoss — one answer's ATTEMPTED loss by owner group", () 
 
 describe("wonBackByPoint — R5, mark for mark", () => {
   const p = (pid: string, ts: number, o: Partial<WonBackPoint>): WonBackPoint => ({
-    pid, ts, available: 4, scored: 1, knowledge: 3, conceptKey: "C1", topicKey: "rn", attemptRef: `qp:${pid}`, ...o,
+    pid, ts, available: 4, scored: 1, knowledge: 3, conceptKey: "C1", chapterKey: "rn", attemptRef: `qp:${pid}`, ...o,
   });
   const full = (pid: string, ts: number, o: Partial<WonBackPoint> = {}) => p(pid, ts, { scored: 4, knowledge: 0, ...o });
 
@@ -50,7 +50,7 @@ describe("wonBackByPoint — R5, mark for mark", () => {
     ["same attempt (a re-grade / one paper) → nothing", [p("a", 1, { attemptRef: "ws:W" }), full("b", 2, { attemptRef: "ws:W" })], {}],
     ["partial answer → nothing", [p("a", 1, {}), p("b", 2, { scored: 3, knowledge: 0 })], {}],
     ["unknowable-concept gap → any later correct answer in the SAME chapter", [p("a", 1, { conceptKey: null }), full("b", 2, { conceptKey: "C9" })], { a: 3 }],
-    ["unknowable-concept gap → never from another chapter", [p("a", 1, { conceptKey: null }), full("b", 2, { conceptKey: "C9", topicKey: "po" })], {}],
+    ["unknowable-concept gap → never from another chapter", [p("a", 1, { conceptKey: null }), full("b", 2, { conceptKey: "C9", chapterKey: "po" })], {}],
   ] as const)("%s", (_n, pts, out) => {
     expect(Object.fromEntries(wonBackByPoint(pts as unknown as WonBackPoint[]))).toEqual(out);
   });
