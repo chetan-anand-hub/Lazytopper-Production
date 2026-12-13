@@ -32,6 +32,7 @@
 // `readWorksheetMi` wrapper only supplies the localStorage read + the clock.
 
 import type { WorksheetTopic } from "./worksheetModel";
+import { isSupersededByRegrade, type MistakeResolution } from "../../services/mistakeLogService";
 
 export type MistakeSection = "A" | "B" | "C" | "D" | "E";
 
@@ -46,6 +47,10 @@ export interface RawMistakeEntry {
   timestamp?: string;
   marksLost?: number;
   totalMarks?: number;
+  /** Set when a re-grade of the same submission cleared this entry (mistakeLogService
+   *  `MistakeResolution`). Such an entry is history, not a live mistake. */
+  resolvedBy?: MistakeResolution;
+  resolvedAt?: string;
   mistakeCounts?: {
     conceptual?: number;
     calculation?: number;
@@ -134,6 +139,9 @@ export function aggregateMistakeLog(
   }
   const acc = new Map<string, TopicMi>();
   for (const e of entries) {
+    // MI-FIX-2: the raw device log still holds entries a re-grade cleared; every other
+    // reader leaves them out (`isSupersededByRegrade`), so the worksheet must too.
+    if (isSupersededByRegrade(e)) continue;
     const ts = e.timestamp ? new Date(e.timestamp).getTime() : NaN;
     if (Number.isFinite(ts) && ts < cutoff) continue;
     const topic = byNorm.get(normalizeMiLabel(String(e.topic || "")));
