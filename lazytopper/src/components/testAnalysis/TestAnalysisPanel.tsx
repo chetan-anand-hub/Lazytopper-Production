@@ -5,7 +5,8 @@
 // mistake notebook. DISPLAY + ROUTING only (see testAnalysisModel.ts). Mounted at the END of the
 // results body, so nothing above it moves when the history arrives (CLS 0).
 
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import type { C12PaperClass } from "../testSeries/paperClassContext";
 import { withPaperSubjects } from "../../lib/paperSubject";
 import { Link, useLocation } from "react-router-dom";
 import { tagWhenSeriesPaper } from "../../lib/testSeries/seriesNav";
@@ -49,7 +50,12 @@ export interface TestAnalysisPanelProps {
   current: TestAnalysisCurrent;
   secondsPerMark: number;
   returnTo: string;
+  /** C12-ANALYSIS-1: a Class 12 Test Series paper (its PaperClassContext). Present -> the Class 12 panel (lazy), fed only from
+   *  Class 12 records; absent (every Class 10 page) -> this panel, unchanged. */
+  c12?: C12PaperClass | null;
 }
+
+const C12TestAnalysisPanel = lazy(() => import("./C12TestAnalysisPanel"));
 
 const RETRY_ANCHOR = "lt-tsa-retry";
 
@@ -72,6 +78,12 @@ const shownTimeRowsMin = (overCount: number): number => (overCount > 0 ? overCou
 
 export default function TestAnalysisPanel(props: TestAnalysisPanelProps) {
   if (!props.current.response || !Array.isArray(props.current.response.results)) return null;
+  if (props.c12)
+    return (
+      <Suspense fallback={null}>
+        <C12TestAnalysisPanel {...props} c12={props.c12} />
+      </Suspense>
+    );
   return <TestAnalysisPanelBody {...props} />;
 }
 

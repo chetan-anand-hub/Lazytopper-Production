@@ -4,7 +4,7 @@
 // and full mocks, filterable by subject / chapter, each with "Practise again" (an exact one-question
 // Quick Practice set). Rendered by the results panel and by the /test-series notebook section.
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { tagWhenSeriesPaper } from "../../lib/testSeries/seriesNav";
 import {
@@ -27,10 +27,18 @@ export default function MistakeNotebook({
   rows,
   returnTo,
   startOpen = false,
+  subjectFilter = true,
+  emptyLine = "No lost-marks questions in your chapter tests and full mocks yet.",
+  renderEntryAction,
 }: {
   rows: readonly AnalysedQuestion[];
   returnTo: string;
   startOpen?: boolean;
+  /** C12-ANALYSIS-1: false hides the Maths / Science filter (a Class 12 product has one subject). Default: shown (Class 10). */
+  subjectFilter?: boolean;
+  emptyLine?: string;
+  /** C12-ANALYSIS-1: replaces the Class 10 "Practise again" link (Class 12 has no Quick Practice). Default: the Class 10 link. */
+  renderEntryAction?: (r: AnalysedQuestion) => ReactNode;
 }) {
   const loc = useLocation(); // TS-NAV-1: on a series paper the retry link also carries `from=test-series`
   const [open, setOpen] = useState(startOpen);
@@ -45,7 +53,7 @@ export default function MistakeNotebook({
     <>
       <h2 className="lt-tsa__h">Mistake notebook</h2>
       {total === 0 ? (
-        <p className="lt-tsa__p">No lost-marks questions in your chapter tests and full mocks yet.</p>
+        <p className="lt-tsa__p">{emptyLine}</p>
       ) : !open ? (
         <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm lt-tsa__plainbtn" onClick={() => setOpen(true)}>
           Open my mistake notebook ({total})
@@ -53,6 +61,7 @@ export default function MistakeNotebook({
       ) : (
         <>
           <div className="lt-tsa__filters">
+            {subjectFilter && (
             <label className="lt-tsa__lbl">
               Subject
               <select
@@ -69,6 +78,7 @@ export default function MistakeNotebook({
                 <option value="Science">Science</option>
               </select>
             </label>
+            )}
             <label className="lt-tsa__lbl">
               Chapter
               <select
@@ -105,7 +115,7 @@ export default function MistakeNotebook({
                       {r.miss ? missLabel(r.miss) : ""}
                     </span>
                   </span>
-                  {r.id && r.chapter ? (
+                  {renderEntryAction ? renderEntryAction(r) : r.id && r.chapter ? (
                     <Link
                       className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm"
                       to={tagWhenSeriesPaper(retryPracticePath({ subject: r.subject, chapter: r.chapter, ids: [r.id], returnTo }), loc.pathname, loc.search)}

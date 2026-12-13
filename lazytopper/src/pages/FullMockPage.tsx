@@ -3455,10 +3455,12 @@ export default function FullMockPage() {
             </div>
           )}
 
-          {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. Class 10 only (it reads Class 10 history). */}
-          {!pc && (
+          {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. C12-ANALYSIS-1: on a Class 12 paper the
+              same panel reads ONLY Class 12 records of its product (`c12`); Class 10 unchanged. */}
+          {(
           <Suspense fallback={null}>
             <TestAnalysisPanel
+              c12={pc}
               surface="full-mock"
               subject={subject === "Science" ? "Science" : "Maths"}
               uid={user?.uid ?? null}
