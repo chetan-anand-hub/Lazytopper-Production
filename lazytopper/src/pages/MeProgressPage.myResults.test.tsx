@@ -117,15 +117,13 @@ beforeEach(() => {
 
 describe("Me / Progress - My results", () => {
   for (const desktop of [false, true]) {
-    it(`${desktop ? "desktop" : "phone"}: the key is the first thing on the page, with the count`, async () => {
+    it(`${desktop ? "desktop" : "phone"}: the key is near the top of the page, with the count`, async () => {
       mockIsDesktop = desktop;
       renderPage();
       const btn = await screen.findByTestId("me-results-button");
-      // the FIRST thing on the page (parent feedback 13 Dec): before the header, the paper switch and the analysis
+      // ME-PROGRESS-2: with no progress yet the key sits right under the header (with work it follows the summary card)
       const page = btn.closest(".lt-me")!;
-      const first = Array.from(page.children).find((el) => el.tagName !== "STYLE")!;
-      expect(first.contains(btn)).toBe(true);
-      expect(btn.compareDocumentPosition(page.querySelector("header")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(page.querySelector("header")!.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       await waitFor(() => expect(btn.textContent).toContain("My results · 1"));
     });
   }

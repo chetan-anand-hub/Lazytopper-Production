@@ -14,7 +14,7 @@ import { conceptForSubtopic } from "../data/concepts/conceptLabelMap";
 import type { RungTrend } from "./progressStore";
 
 const FTA = "Fundamental Theorem of Arithmetic";
-const ME_BACK = "Back to Me / Progress";
+const ME_BACK = "Back to Progress";
 
 const parse = (href: string) => {
   const u = new URL(href, "https://x.test");

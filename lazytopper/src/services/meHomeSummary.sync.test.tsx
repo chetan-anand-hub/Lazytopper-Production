@@ -158,9 +158,9 @@ async function renderMe(emptyTitle?: string): Promise<MeRendered> {
   );
   await waitFor(() => expect(screen.queryByTestId("me-booting")).toBeNull());
   if (emptyTitle !== undefined) {
-    await waitFor(() => expect(container.querySelector(".lt-me__title")?.textContent).toBe(emptyTitle));
+    await waitFor(() => expect(container.querySelector('[data-testid="me-hero-head"], [data-testid="me-first-run"] h2')?.textContent).toBe(emptyTitle));
   }
-  const title = container.querySelector(".lt-me__title")?.textContent ?? "";
+  const title = container.querySelector('[data-testid="me-hero-head"], [data-testid="me-first-run"] h2')?.textContent ?? "";
   // Me settles on its paper (a second scoped read) — wait for the start-here list, when it has one.
   const drill = emptyTitle !== undefined ? null : await screen.findByTestId("me-drill-topics", {}, { timeout: 1000 }).catch(() => null);
   let firstChapter: MeRendered["firstChapter"] = null;

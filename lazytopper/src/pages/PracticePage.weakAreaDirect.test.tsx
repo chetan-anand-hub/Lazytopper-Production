@@ -2,7 +2,7 @@
 //
 //   1. The concept URL (resolved at click time by conceptSetPath's `resolveConceptSetPath`, the
 //      Topic Hub's focusBankIds + strictFocus path) makes the REAL page serve only rows Me counts
-//      under that concept; Back reads "Back to Me / Progress" from the `?backLabel=` query.
+//      under that concept; Back reads "Back to Progress" from the `?backLabel=` query.
 //   2. The "My weak areas" card is ON the Quick Practice page, so its click is a SAME-ROUTE arrival:
 //      the page must open the new set, not keep the chooser it was on (the page initialises from
 //      the URL once per mount, so a new arrival remounts it - `practiceArrivalKey`).
@@ -40,7 +40,7 @@ import { conceptSetClick, conceptSetPath, resolveConceptSetPath } from "../lib/d
 
 const CHAPTER = "real-numbers";
 const CONCEPT = "Fundamental Theorem of Arithmetic";
-const ME_BACK = "Back to Me / Progress";
+const ME_BACK = "Back to Progress";
 const FIXED_NOW = new Date("2026-10-16T00:00:00Z");
 const COPY_TITLE = "Copy a shareable link to this exact question set";
 

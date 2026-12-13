@@ -684,6 +684,7 @@
     "src/components/limits/limits.test.tsx",
     "src/components/limits/packLine.test.ts",
     "src/components/lock/RequirePremiumLock.test.tsx",
+    "src/components/meProgress/progressModel.test.tsx",
     "src/components/meResults/MeResultsPanel.test.tsx",
     "src/components/mi/MiCard.consistency.test.tsx",
     "src/components/packOwner/packOwnerGates.test.tsx",

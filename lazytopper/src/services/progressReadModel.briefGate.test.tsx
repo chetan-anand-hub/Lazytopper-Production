@@ -212,7 +212,7 @@ describe("[FU-ME2-BRIEF-CONCEPTS-BELOW-GATE] Me and the Tutor brief share ONE ga
     expect(brief.mistakes.topType).toBe("knowledge gap");
 
     await renderMe();
-    await waitFor(() => expect(screen.getByRole("heading", { level: 1 }).textContent ?? "").toMatch(/on the table/));
+    await waitFor(() => expect(screen.getByTestId("me-hero-head").textContent ?? "").toMatch(/on the table/));
     expect(screen.queryByText(WITHHOLD)).toBeNull();
     cleanup();
 

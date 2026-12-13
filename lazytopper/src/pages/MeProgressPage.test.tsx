@@ -211,7 +211,7 @@ describe("1 · every CTA carries BOTH back-nav mechanisms", () => {
 
     const probe = await screen.findByTestId("probe");
     expect(probe.textContent).toContain('"back":"/me"');
-    expect(probe.textContent).toContain('"backLabel":"Back to Me / Progress"');
+    expect(probe.textContent).toContain('"backLabel":"Back to Progress"');
   });
 });
 
@@ -234,7 +234,7 @@ describe("2 · honest-or-silent on an empty read", () => {
     // ...and the honest first-run copy is present in its place, explicitly labelled as
     // somebody else's sheet rather than a fabricated one of the student's own.
     expect(
-      screen.getByText(/the sheet below belongs to an example student/i),
+      screen.getByText(/this is where your marks will show up/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Example — not your marks/i)).toBeInTheDocument();
   });

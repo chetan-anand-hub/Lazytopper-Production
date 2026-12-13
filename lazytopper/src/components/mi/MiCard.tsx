@@ -34,11 +34,11 @@ export const MI_CARD_COPY = {
   thinTitle: "Not enough checked answers yet",
   thinBody: "We will not name a weakness from one or two questions.",
   loading: "Looking for your mistake patterns…",
-  error: "Couldn't load mistake patterns. Try Me / Progress.",
+  error: "Couldn't load mistake patterns. Try Progress.",
   gapsLead: "still to clear",
   // MI-FIX-1 (F5) — the count is now the chapters Weak Area Practice lists (same month read, same rule).
   gapsNote: "Last 30 days · shrinks as you win those marks back",
-  breakdown: "Full breakdown in Me / Progress →",
+  breakdown: "Full breakdown in Progress →",
   tapNudge: "Add working to one and we'll tell you why",
 } as const;
 
@@ -195,7 +195,7 @@ function Chance({ summary, checkHref }: { summary: MiCardSummary; checkHref: str
       </p>
       {c.action.kind === "practise" ? (
         <Link className="lt-micard__cta" to={c.action.href} data-testid="mi-card-action">
-          {c.action.chapter ? `Practise ${c.action.chapter}` : "See it in Me / Progress"}
+          {c.action.chapter ? `Practise ${c.action.chapter}` : "See it in Progress"}
         </Link>
       ) : null}
       {c.action.kind === "slips" ? (

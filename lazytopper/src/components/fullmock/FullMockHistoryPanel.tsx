@@ -316,7 +316,7 @@ export default function FullMockHistoryPanel({
             <span>·</span>
             <span>
               Scrolls to as many mocks as you sit. Filter by subject above. Cross-subject trends
-              live on Me / Progress.
+              live on Progress & results.
             </span>
           </div>
         </div>

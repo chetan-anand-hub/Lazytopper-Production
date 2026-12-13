@@ -335,7 +335,7 @@ describe("G3 — the rendered surfaces print the model's numbers", () => {
     const heroLost = async (): Promise<number> => {
       let v = NaN;
       await waitFor(() => {
-        const t = screen.getByRole("heading", { level: 1 }).textContent || "";
+        const t = screen.getByTestId("me-hero-head").textContent || "";
         const hit = t.match(/(\d+(?:\.\d+)?) marks? on the table/);
         expect(hit).toBeTruthy();
         v = Number(hit![1]);

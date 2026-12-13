@@ -324,7 +324,7 @@ describe("B · every deeper view adds up to the hero total", () => {
     // CI-GREEN-2: wait for the LOADED hero. The h1 exists while loading ("Your journey"), so a bare
     // findByRole resolved early and the text check raced the data load (run 41035286543, shard 3).
     expect(
-      await screen.findByRole("heading", { level: 1, name: /30 marks on the table/i }),
+      await screen.findByRole("heading", { level: 2, name: /30 marks on the table/i }),
     ).toHaveTextContent(/30 marks on the table/i);
 
     expect(viewTotal(screen.getByTestId("me-view-concepts"))).toBe(HERO_LOST);
@@ -643,7 +643,7 @@ describe("F · a chapter's tag and its sentence describe the SAME mistake type",
       ".lt-me__chapter",
     ) as HTMLElement;
     expect(within(card).getByText("Concept gap")).toBeInTheDocument();
-    expect(card.textContent).toContain("The marks went on the idea itself, not the arithmetic.");
+    // ME-PROGRESS-2: the card carries the tag only - the gap sentence was dropped (text wall at 360 px).
     expect(within(card).queryByText("Calculation slip")).toBeNull();
   });
 
@@ -755,6 +755,8 @@ describe("H · marks, never percentages", () => {
     // measures what the STUDENT reads, not CSS.
     const clone = container.cloneNode(true) as HTMLElement;
     clone.querySelectorAll("style").forEach((s) => s.remove());
+    // ME-PROGRESS-2 (owner-approved mock-up): the score trend and chapter coverage chart a test's % of marks; every OTHER block stays marks-only.
+    clone.querySelectorAll('[data-testid="me-trend"], [data-testid="me-coverage"]').forEach((s) => s.remove());
     expect(clone.textContent || "").not.toContain("%");
 
     // ★ CONTROL: the probe CAN see a percent sign — the un-stripped tree has plenty,
@@ -788,14 +790,15 @@ describe("I · the first-run example", () => {
     expect(within(first).getByText(/Example — not your marks/i)).toBeInTheDocument();
   });
 
-  it("★ the example's tag and its sentence agree — a conceptual gap, described as one", async () => {
-    // A prototype iteration tagged a dropped-state-symbols slip (which is PRESENTATION)
-    // as a conceptual gap, in the first sentence a new student ever reads.
+  it("★ a new student sees the example preview of the new layout, tagged, marks-only, with the fill-in line", async () => {
     renderPage();
     const first = await screen.findByTestId("me-first-run");
-    expect(within(first).getByText("Conceptual")).toBeInTheDocument();
-    expect(first.textContent).toContain("cannot yet say which side is oxidised");
-    expect(first.textContent).not.toMatch(/state symbols/i);
+    const preview = within(first).getByTestId("me-example-preview");
+    expect(within(first).getByText(/Example — not your marks/i)).toBeInTheDocument();
+    for (const id of ["me-summary", "me-trend", "me-coverage", "me-effort"]) expect(within(preview).getByTestId(id)).toBeInTheDocument();
+    expect(preview.textContent).not.toContain("%");
+    expect(first.textContent).toContain("This fills in with your own results after your first graded test");
+    expect(within(first).getByTestId("me-cta-first-check")).toBeInTheDocument();
   });
 
   it("★ CONTROL: with graded work there is no example at all", async () => {
@@ -803,6 +806,9 @@ describe("I · the first-run example", () => {
     renderPage();
     await screen.findByTestId("me-hero-bar");
     expect(screen.queryByTestId("me-first-run")).toBeNull();
+    // a student with graded work sees no example anywhere - not even the tag
+    expect(screen.queryByTestId("me-example-preview")).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Example — not your marks|Aarav/);
   });
 });
 
