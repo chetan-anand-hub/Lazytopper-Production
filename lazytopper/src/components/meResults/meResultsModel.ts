@@ -17,7 +17,7 @@
 //   that page re-opens the stored scorecard, with its "Download graded sheet"); Quick Practice -> `buildQuickPracticeReviewHref`
 //   (the Practice hub's past-session link); Important Questions -> that page's own "My results" (`?history=1`, the Practice
 //   hub picker's link), where the saved check opens with its graded sheet.
-import { isGradedPaperRecord, recordsNamespaceOf, type SessionRecord, type SessionSubject, type SessionSurface } from "../../services/sessionRecords";
+import { isGradedPaperRecord, recordsNamespaceOf, sessionRecordSubjects, type SessionRecord, type SessionSubject, type SessionSurface } from "../../services/sessionRecords";
 import { awayResultHref } from "../../services/gradedWhileAway";
 import { buildQuickPracticeReviewHref } from "../../pages/tutor/scorecardReviewHref";
 import type { IqCheckRecord } from "../../services/importantQuestionsResults";
@@ -63,14 +63,6 @@ export function isMeGradedResult(r: SessionRecord): boolean {
   return r.status === "graded" || r.status === "partial";
 }
 
-/** The record's subjects for the filter: an Answer Checker paper's own per-question subjects when it stored them. */
-function subjectsOf(r: SessionRecord): SessionSubject[] {
-  const set = new Set<SessionSubject>();
-  for (const t of r.questionTopics ?? []) if (t && (t.subject === "maths" || t.subject === "science")) set.add(t.subject);
-  if (set.size === 0) set.add(r.subject === "science" ? "science" : "maths");
-  return Array.from(set);
-}
-
 function subjectSegment(s: SessionSubject): "Maths" | "Science" {
   return s === "science" ? "Science" : "Maths";
 }
@@ -101,7 +93,7 @@ export function buildMeResults(
     if (!isMeGradedResult(r)) continue;
     const prev = byId.get(r.id);
     if (prev && prev.record.gradedAt >= r.gradedAt) continue;
-    byId.set(r.id, { record: r, kind: r.surface, subjects: subjectsOf(r), href: meResultHref(r) });
+    byId.set(r.id, { record: r, kind: r.surface, subjects: sessionRecordSubjects(r), href: meResultHref(r) });
   }
   for (const c of iqChecks) {
     if (!c || typeof c.id !== "string" || byId.has(c.id)) continue;
