@@ -1024,6 +1024,7 @@
     "src/pages/HighlyProbableQuestions.unlock.test.tsx",
     "src/pages/HomeLinks1.test.tsx",
     "src/pages/InAppPayChoice.pages.test.tsx",
+    "src/pages/Login.class12.test.tsx",
     "src/pages/Login.codeWhere.test.tsx",
     "src/pages/Login.forgotPassword.test.tsx",
     "src/pages/Login.freeCheckRedirect.test.tsx",
