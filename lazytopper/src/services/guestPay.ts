@@ -24,6 +24,7 @@ import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { gstBuyerOrderFields, gstStateFieldOn, isGstBuyerCancelled } from "./gstBuyerOrder";
 import { beginPendingCheckout, razorpayHangOption, successFromReceipt } from "./payReturn";
 import { dedupeInFlight } from "./orderInFlight";
+import { c12PayName, isC12PaySku } from "../lib/testSeriesC12/c12PayNames";
 
 export const GUEST_ORDER_ENDPOINT = "/api/pay/guest/order";
 export const GUEST_VERIFY_ENDPOINT = "/api/pay/guest/verify";
@@ -65,7 +66,8 @@ export function claimedItemName(kind: "pack" | "pass", sku: string, target: stri
     case "test_series":
       return "Test Series Pack";
     default:
-      return "PDF pack";
+      // C12-PAYFIRST-1: a Class 12 Maths Test Series names itself ("Class 12 Maths Test Series · Standard (041)"); never "PDF pack".
+      return c12PayName(sku) ?? "PDF pack";
   }
 }
 
@@ -412,13 +414,17 @@ export function claimOncePerSession(uid: string, opts: { force?: boolean; claim?
           /* no window (tests / SSR) */
         }
         // PACK-READY-1 - tell the buyer on any page except /packs (its own banner) and the sign-in page. Lazy: not in the entry chunk.
-        void import("../components/packs/PackReadyToast")
-          .then((m) => {
-            // The import resolves later: in tests the DOM may already be torn down ("window is not defined").
-            if (typeof window === "undefined" || typeof document === "undefined") return;
-            m.showPackReadyToast(items, uid);
-          })
-          .catch(() => undefined);
+        // C12-PAYFIRST-1: a Class 12 Test Series is left out of the toast (its "Open My packs" / Class 10 Test Series link would be wrong);
+        // its own page hears GUEST_CLAIMED_EVENT above and says "You own the ... Test Series". Class 10 items: unchanged.
+        const toastItems = items.filter((i) => !isC12PaySku(i.sku));
+        if (toastItems.length > 0)
+          void import("../components/packs/PackReadyToast")
+            .then((m) => {
+              // The import resolves later: in tests the DOM may already be torn down ("window is not defined").
+              if (typeof window === "undefined" || typeof document === "undefined") return;
+              m.showPackReadyToast(toastItems, uid);
+            })
+            .catch(() => undefined);
       }
       // PUT-ON-THIS-ACCOUNT-1: this tab holds the receipt proof of a signed-out purchase and the claim found none of it for this
       // login (a different sign-in than the paid-with contact): offer to put it here. Only when a proof exists; never throws.

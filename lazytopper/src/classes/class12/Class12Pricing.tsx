@@ -7,7 +7,7 @@ import { useC12Ownership } from "../../lib/testSeriesC12/c12Ownership";
 import { C12_PRODUCT_INFO, C12_SERIES_VALID_TILL, c12SeriesPath, c12TestSeriesEnabled } from "../../lib/testSeriesC12/c12Products";
 import { c12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
 import Class12Page, { useClass12Title } from "./Class12Page";
-import { OfferCard, useC12Buy } from "./Class12TestSeries";
+import { C12PayFirstHosts, OfferCard, useC12Buy } from "./Class12TestSeries";
 import "../../components/salesPages/salesPages.css";
 import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
@@ -25,11 +25,15 @@ export const C12_PRICING_PATH = "/class-12/pricing";
 export const C12_PRICING_HELPER = "Which one do I need? The one your school offers: 041 Standard or 241 Applied.";
 const PRODUCTS: readonly C12Product[] = ["standard", "applied"];
 
-function PlanCard({ product, uid }: { product: C12Product; uid: string | null }) {
+/** C12-PAYFIRST-1: the analytics surface of a Buy on this page. */
+export const C12_PRICING_SURFACE = "c12_pricing";
+
+function PlanCard({ product, uid, authLoading }: { product: C12Product; uid: string | null; authLoading: boolean }) {
   const info = C12_PRODUCT_INFO[product];
   const items = useMemo(() => c12SeriesItems(product), [product]);
   const { state, refresh } = useC12Ownership(uid, product);
-  const { buying, onBuy } = useC12Buy(product, uid, refresh);
+  // C12-PAYFIRST-1: signed out, the same pay-first sheet as the Test Series page; sign-in-first and `?buy=` come back to THIS page.
+  const { buying, onBuy, sheet } = useC12Buy(product, uid, refresh, { returnPath: C12_PRICING_PATH, surface: C12_PRICING_SURFACE, authLoading, state });
   const cardRef = useRef<HTMLDivElement | null>(null);
   const owns = state.phase === "ready" && state.owns;
   return (
@@ -40,7 +44,8 @@ function PlanCard({ product, uid }: { product: C12Product; uid: string | null })
         </Link>
       </h2>
       <p className="lt-c12p-card__valid">Valid till {C12_SERIES_VALID_TILL}</p>
-      <OfferCard product={product} items={items} state={state} refresh={refresh} buying={buying} onBuy={onBuy} cardRef={cardRef} />
+      <OfferCard product={product} items={items} state={state} refresh={refresh} buying={buying} onBuy={onBuy} cardRef={cardRef} signedOut={!authLoading && !uid} />
+      {sheet}
       <Link className="lt-c12p-card__more" to={c12SeriesPath(product)} data-testid={`c12-pricing-details-${product}`}>
         {owns ? "Open your tests" : "See details"} &rarr;
       </Link>
@@ -49,7 +54,7 @@ function PlanCard({ product, uid }: { product: C12Product; uid: string | null })
 }
 
 function PricingBody() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const uid = user?.uid && !user.isLocalSession ? user.uid : null;
   return (
     <main className="lt-sp lt-ts lt-c12-ts lt-c12p" aria-label="LazyTopper Class 12 Maths Test Series plans" data-testid="c12-pricing">
@@ -60,9 +65,10 @@ function PricingBody() {
       </header>
       <div className="lt-c12p-grid">
         {PRODUCTS.map((p) => (
-          <PlanCard key={p} product={p} uid={uid} />
+          <PlanCard key={p} product={p} uid={uid} authLoading={authLoading} />
         ))}
       </div>
+      <C12PayFirstHosts />
     </main>
   );
 }

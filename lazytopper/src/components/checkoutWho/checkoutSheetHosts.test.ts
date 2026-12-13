@@ -59,6 +59,13 @@ describe("one sheet behind every Pay / Buy", () => {
       .map((f) => f.slice(SRC.length + 1).split("\\").join("/"))
       .sort();
     // PARENTS-PAY-1: /for-parents mounts the SAME sheet for the Board Pass (audience="parent"); still one sheet component, three hosts (PacksShop, PassCheckout, the page itself; the old ParentBoardPassSheet wrapper was deleted by [FU-PARENTS-V1-RETIRE]).
-    expect(hosts).toEqual(["components/packs/PacksShop.tsx", "components/pricing/PassCheckout.tsx", "pages/ForParentsPage.tsx"]);
+    // C12-PAYFIRST-1: the Class 12 Test Series' signed-out Buy mounts the SAME sheet with a Class 12 item (classes/class12/C12PayFirst).
+    expect(hosts).toEqual(["classes/class12/C12PayFirst.tsx", "components/packs/PacksShop.tsx", "components/pricing/PassCheckout.tsx", "pages/ForParentsPage.tsx"]);
+  });
+
+  it("C12-PAYFIRST-1: the Class 12 host lazy-loads the SAME CheckoutSheet module and a real tap auto-pays (Class 10's one-tap)", () => {
+    const src = read("classes/class12/C12PayFirst.tsx");
+    expect(src).toMatch(/lazy\(\(\) => import\("\.\.\/\.\.\/components\/checkoutWho\/CheckoutSheet"\)\)/);
+    expect(src).toMatch(/\.\.\.\(tap \? \{ autoPaySelf: true \} : \{\}\)/);
   });
 });

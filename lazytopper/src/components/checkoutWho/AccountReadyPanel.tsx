@@ -37,6 +37,7 @@ import {
 } from "../../services/checkoutWho";
 import type { GuestItem } from "../../services/guestPay";
 import CodeSentTo from "../auth/CodeSentTo";
+import { c12PayPath } from "../../lib/testSeriesC12/c12PayNames";
 
 const RECAPTCHA_ID = "lt-who-recaptcha";
 /** EMAIL-CODE-1: the email case's button while the email-code switch is on. */
@@ -79,7 +80,9 @@ export default function AccountReadyPanel({ item, recipient, payerSignedIn, onCl
   const viaPhone = !!recipient.phone && (recipient.first === "phone" || !recipient.email);
   const navigate = go || ((path: string) => window.location.assign(path));
   const desktop = useIsDesktop();
-  const landing = attachMe ? welcomeLandingPath(item.kind, desktop, item.kind === "pack" ? `${item.sku}:${item.sku === "pack_bundle" || item.sku === "test_series" ? "all" : item.target ?? ""}` : undefined) : landingPath(item.kind);
+  // C12-PAYFIRST-1: a Class 12 Test Series lands on ITS page ("You own the ... Test Series"), never Class 10's My packs. Class 10: unchanged.
+  const c12Landing = item.kind === "pack" ? c12PayPath(item.sku) : null;
+  const landing = c12Landing ? c12Landing : attachMe ? welcomeLandingPath(item.kind, desktop, item.kind === "pack" ? `${item.sku}:${item.sku === "pack_bundle" || item.sku === "test_series" ? "all" : item.target ?? ""}` : undefined) : landingPath(item.kind);
   const autoStarted = useRef(false);
   useEffect(() => {
     if (!attachMe || autoStarted.current) return;
