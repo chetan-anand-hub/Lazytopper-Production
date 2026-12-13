@@ -455,22 +455,65 @@ export function recordAttempt(
   if (becameCorrect) {
     try {
       const canonicalKey = resolveCanonicalSlug(ctx.topicKey ?? ctx.topic) || "";
-      if (canonicalKey) {
-        const gaps = getWrongConceptsForTopic(canonicalKey);
-        if (gaps.length > 0) {
-          // Drain the dominant gap first (highest count; tie-break most recent).
-          const target = gaps.reduce((a, b) =>
-            b.count > a.count || (b.count === a.count && b.timestamp > a.timestamp) ? b : a,
-          );
-          clearWrongAnswer(target.topicKey, target.conceptKey);
-        }
-      }
+      if (canonicalKey) drainPractisedGap(canonicalKey, String(ctx.questionId ?? "").trim());
     } catch {
       /* loop-closer is best-effort — never blocks recording the attempt */
     }
   }
 
   return stored.outcome;
+}
+
+/** A topic-level gap: the bridge's entry for a free-typed check (no question id — its concept is
+ *  unknowable, so it is keyed on the topic itself). */
+function isTopicLevelGap(g: { topicKey: string; conceptKey: string; questionId: string }): boolean {
+  return g.conceptKey === g.topicKey || g.questionId.startsWith("graded:");
+}
+
+/**
+ * MI-FIX-1 (F4, owner ruling R5) — a fully-correct answer drains the gap it PRACTISED, never the
+ * chapter's biggest gap on some other concept (the old loop-closer did that):
+ *   1. the gap recorded on THIS question (same question id);
+ *   2. else a gap on the SAME CONCEPT (the app's one resolver over bank ids, loaded on demand);
+ *   3. else a topic-level gap (a free-typed check, concept unknowable) in the same chapter.
+ * A gap on a different known concept is left as it is. One wrong is drained per correct answer
+ * (`clearWrongAnswer`, as before). Best effort: a failed resolver load drains nothing.
+ */
+function drainPractisedGap(topicKey: string, questionId: string): void {
+  const gaps = getWrongConceptsForTopic(topicKey);
+  if (gaps.length === 0) return;
+  const byCount = (list: typeof gaps) =>
+    list.reduce((a, b) => (b.count > a.count || (b.count === a.count && b.timestamp > a.timestamp) ? b : a));
+  if (questionId) {
+    const same = gaps.filter((g) => g.questionId === questionId || g.conceptKey === questionId);
+    if (same.length) {
+      const t = byCount(same);
+      clearWrongAnswer(t.topicKey, t.conceptKey);
+      return;
+    }
+  }
+  const topicLevel = gaps.filter(isTopicLevelGap);
+  const bankGaps = gaps.filter((g) => !isTopicLevelGap(g) && g.questionId && !g.questionId.includes(":"));
+  if (!questionId || questionId.includes(":") || bankGaps.length === 0) {
+    if (topicLevel.length) {
+      const t = byCount(topicLevel);
+      clearWrongAnswer(t.topicKey, t.conceptKey);
+    }
+    return;
+  }
+  void import("./mistakeConcept")
+    .then(({ loadExamConceptResolvers }) => loadExamConceptResolvers())
+    .then(({ conceptRowForBankQuestionId }) => {
+      const row = conceptRowForBankQuestionId(questionId)?.key;
+      const sameConcept = row ? bankGaps.filter((g) => conceptRowForBankQuestionId(g.questionId)?.key === row) : [];
+      const pool = sameConcept.length ? sameConcept : topicLevel;
+      if (!pool.length) return;
+      const t = byCount(pool);
+      clearWrongAnswer(t.topicKey, t.conceptKey);
+    })
+    .catch(() => {
+      /* best effort — an unresolvable concept drains nothing rather than the wrong gap */
+    });
 }
 
 /**
