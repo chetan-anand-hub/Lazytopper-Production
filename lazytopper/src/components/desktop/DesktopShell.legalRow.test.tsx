@@ -100,11 +100,11 @@ describe("DesktopShell account dropdown — legal row (Lane C)", () => {
 });
 
 describe("DesktopShell account dropdown — SETTINGS-1 · one Settings entry" , () => {
-  it("lists exactly Me / Progress, Settings, Log out, in that order", () => {
+  it("lists exactly Progress & results, Settings, Log out, in that order", () => {
     signInAndOpenMenu();
     const menu = screen.getByRole("menu", { name: "Account menu" });
     const names = Array.from(menu.querySelectorAll("[role='menuitem']")).map((n) => n.textContent);
-    expect(names).toEqual(["Me / Progress", "Settings", "Log out"]);
+    expect(names).toEqual(["Progress & results", "Settings", "Log out"]);
     expect(menu.textContent).not.toMatch(/subscription/i);
   });
 
@@ -139,9 +139,9 @@ describe("DesktopShell account dropdown — SETTINGS-1 · one Settings entry" , 
 });
 
 describe("account menu items - TAPS-1 tap target", () => {
-  it("Me / Progress, Settings and Log out are each at least 44 px tall", () => {
+  it("Progress & results, Settings and Log out are each at least 44 px tall", () => {
     signInAndOpenMenu();
-    for (const name of ["Me / Progress", "Settings", "Log out"]) {
+    for (const name of ["Progress & results", "Settings", "Log out"]) {
       const item = screen.getByRole("menuitem", { name });
       expect(item.style.minHeight).toBe("44px");
       expect(item.style.boxSizing).toBe("border-box");
