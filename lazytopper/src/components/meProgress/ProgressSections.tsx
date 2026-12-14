@@ -486,7 +486,7 @@ export function FixFirst({ concepts, fixHref, onFix, tutorHref, state, windowPhr
   const shown = all ? concepts : concepts.slice(0, FIX_VISIBLE);
   return (
     <Card tone="purple" icon="target" title="Fix these first" sub={`${concepts.length} weak area${concepts.length === 1 ? "" : "s"} ${windowPhrase} · open marks, biggest first`} label="Fix these first" testId="me-fix" example={example}>
-      <ul className="lt-pr__concepts" data-testid="me-fix-list">
+      <ul className={`lt-pr__concepts${all ? " lt-pr__concepts--all" : ""}`} data-testid="me-fix-list">
         {shown.map((c) => {
           const tutor = tutorHref(c);
           return (
@@ -891,7 +891,7 @@ export const PROGRESS_CSS = `
 .lt-pr__concept { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid #eee9fb; padding: 12px 0; }
 .lt-pr__conceptmain { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .lt-pr__conceptline { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.lt-pr__conceptname { font-size: 15.5px; font-weight: 600; color: #16213c; }
+.lt-pr__conceptname { font-size: 15.5px; font-weight: 600; color: #16213c; min-width: 0; overflow-wrap: anywhere; }
 .lt-pr__conceptmarks { font-size: 15px; font-weight: 700; color: #533b9b; white-space: nowrap; }
 .lt-pr__gap { background: #e8e2f8; color: #533b9b; border-radius: 6px; padding: 1px 7px; font-weight: 600; }
 .lt-pr__btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -941,8 +941,12 @@ export const PROGRESS_CSS = `
   .lt-pr__stack { flex: 0 0 auto; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; align-items: stretch; }
   .lt-pr__stack::-webkit-scrollbar { display: none; }
   .lt-pr__stack > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .lt-pr__concepts { grid-template-columns: minmax(0, 1fr); }
-  .lt-pr__concept { flex-direction: column; align-items: stretch; gap: 10px; }
+  .lt-pr__concepts { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; gap: 10px; scrollbar-width: none; }
+  .lt-pr__concepts::-webkit-scrollbar { display: none; }
+  .lt-pr__concepts--all { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+  .lt-pr__concepts > .lt-pr__concept { flex: 0 0 85%; scroll-snap-align: start; min-width: 0; min-height: 0; flex-direction: column; align-items: stretch; gap: 10px; border: 1px solid #eee9fb; border-radius: 12px; padding: 12px; }
+  .lt-pr__concepts--all > .lt-pr__concept { flex: 1 1 100%; }
+  .lt-pr__concept > .lt-pr__conceptmain { flex: 0 0 auto; }
   .lt-pr__trio { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; align-items: flex-start; }
   .lt-pr__trio::-webkit-scrollbar { display: none; }
   .lt-pr__trio > * { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }

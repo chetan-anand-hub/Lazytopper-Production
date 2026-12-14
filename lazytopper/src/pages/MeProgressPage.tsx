@@ -568,7 +568,7 @@ export default function MeProgressPage() {
   const presentationMarks = Math.round(miRow("presentation") * 10) / 10;
   const wrongTapMarks = Math.round(miRow("wrongTap") * 10) / 10;
   const techniqueShown = gate && presentationMarks + wrongTapMarks > 0;
-  const summaryLine = miSummaryLine(miCard, WINDOW_WORD[windowSel]);
+  const summaryLine = miSummaryLine(miCard, WINDOW_WORD[windowSel], fixConcepts);
 
   // EASY MARKS - careless (calculation + silly) marks, with the exact questions to re-do.
   // Careless = calculation + silly MARKS: the ONE per-type rule Home's tiles read (services/meHomeSummary mistakeLossByType); the

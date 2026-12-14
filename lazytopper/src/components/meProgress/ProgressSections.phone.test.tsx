@@ -17,7 +17,9 @@ const mobileCss = (() => {
 describe("phone layout CSS", () => {
   it("swipe rows, stacks and concept carousels use flex-start (no stretching to the tallest sibling)", () => {
     expect(mobileCss).toMatch(/\.lt-pr__rows, \.lt-pr__stack, \.lt-pr__concepts, \.lt-pr__trio \{ align-items: flex-start; \}/);
-    expect(mobileCss).toMatch(/\.lt-pr__concepts \{ grid-template-columns: minmax\(0, 1fr\); \}/); // one column on phone
+    expect(mobileCss).toMatch(/\.lt-pr__concepts \{ display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory;/); // swipe row on phone
+    expect(mobileCss).toMatch(/\.lt-pr__concepts > \.lt-pr__concept \{ flex: 0 0 85%;/);
+    expect(mobileCss).toMatch(/\.lt-pr__concept > \.lt-pr__conceptmain \{ flex: 0 0 auto; \}/); // no 220px column basis gap
     expect(PROGRESS_CSS).toMatch(/\.lt-pr__concepts \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/); // two on desktop
     // the filler rules live only in the >=641px block
     expect(mobileCss).not.toMatch(/> \* \{ flex: 1; \}/);
@@ -31,6 +33,13 @@ describe("phone layout CSS", () => {
   });
   it("the day-bar track has a fixed height", () => {
     expect(PROGRESS_CSS).toMatch(/\.lt-pr__daytrack \{ height: 80px/);
+  });
+});
+
+describe("Science chapter names on the phone swipe row", () => {
+  it("long names wrap inside the card, and the card has no filler basis", () => {
+    expect(PROGRESS_CSS).toMatch(/\.lt-pr__conceptname \{[^}]*overflow-wrap: anywhere/);
+    expect(mobileCss).toMatch(/\.lt-pr__concept > \.lt-pr__conceptmain \{ flex: 0 0 auto; \}/);
   });
 });
 

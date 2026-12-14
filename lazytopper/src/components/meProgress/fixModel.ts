@@ -236,8 +236,36 @@ export function fixAreasFrom(
 
 const marksWord = (n: number): string => `${n} mark${n === 1 ? "" : "s"}`;
 
+export interface ConceptSplit {
+  /** The line's concept-gap figure (the MI card's conceptual row). */
+  total: number;
+  /** Open marks across the listed weak areas. */
+  open: number;
+  /** Marks already won back across the listed weak areas. */
+  wonBack: number;
+  /** Concept-gap marks in chapters the weak rule does not name (not gated / fully won back): total - open - wonBack, never negative. */
+  unnamed: number;
+}
+
+/** Splits the line's concept-gap figure into the parts the Fix rows show: open + won back + not yet named == total (to 0.1). */
+export function conceptSplit(card: MiCardSummary, areas: readonly FixConcept[]): ConceptSplit {
+  const total = round1(card.rows.find((r) => r.key === "conceptual")?.marks ?? 0);
+  const open = round1(areas.reduce((n, a) => n + a.marks, 0));
+  const wonBack = round1(areas.reduce((n, a) => n + (a.wonBack ?? 0), 0));
+  return { total, open, wonBack, unnamed: Math.max(0, round1(total - open - wonBack)) };
+}
+
+const conceptPart = (card: MiCardSummary, areas: readonly FixConcept[] | undefined, n: number): string => {
+  if (!areas || areas.length === 0 || n <= 0) return `${n} concept gap`;
+  const sp = conceptSplit(card, areas);
+  const bits = [`${sp.open} still open`];
+  if (sp.wonBack > 0) bits.push(`${sp.wonBack} won back`);
+  if (sp.unnamed > 0) bits.push(`${sp.unnamed} in chapters not yet named`);
+  return `${n} concept gap (${bits.join(" \u00b7 ")})`;
+};
+
 /** The reconciling line at the top of the action area, from the MI card's OWN rows: every figure below it is one of these parts. */
-export function miSummaryLine(card: MiCardSummary | null, windowWord: string): string | null {
+export function miSummaryLine(card: MiCardSummary | null, windowWord: string, areas?: readonly FixConcept[]): string | null {
   if (!card || card.state !== "ready" || card.splitWithheld || card.lost <= 0) return null;
   const by = (k: string) => card.rows.find((r) => r.key === k)?.marks ?? 0;
   const easy = round1(by("calculation") + by("silly"));
@@ -248,7 +276,7 @@ export function miSummaryLine(card: MiCardSummary | null, windowWord: string): s
     [technique, "exam technique"],
     [round1(by("unrecorded")), "no reason"],
   ] as const;
-  const text = parts.filter(([n]) => n > 0).map(([n, l]) => `${n} ${l}`).join(" · ");
+  const text = parts.filter(([n]) => n > 0).map(([n, l]) => (l === "concept gap" ? conceptPart(card, areas, n) : `${n} ${l}`)).join(" · ");
   const blank = card.blank > 0 ? ` \u2014 plus ${card.blank} left blank` : "";
   return `${marksWord(card.lost)} lost ${windowWord}: ${text}${blank}`;
 }
