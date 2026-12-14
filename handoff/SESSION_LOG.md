@@ -1,3 +1,13 @@
+## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`)
+
+**PROVENANCE.** Merge SHAs and titles [git: squash commits on trunk]; the 13 Dec list is from the 13 Dec cofounder handoff [coordinator]; rulings [owner], relayed by the coordinator. Merge times are not restated here: the 13 Dec handoff gave none. No independent review was done on `#2126` or `#2128` (owner's call); a light post-merge review is worth doing.
+
+- Merged 13 Dec: `#2120`, `#2119`, `#2121`, `#2123`, `#2118`, `#2125`, `#2127`, `#2128`, `#2124`, `#2126` (trunk `7b88072e` at the end of 13 Dec).
+- Merged 14 Dec: `#2129`, `#2132`, `#2130`, `#2133`, `#2134`, `#2135`, `#2136`, `#2138` (trunk `8d127d95`). `#2131` was closed after a squash conflict and replaced by `#2133`.
+- Themes: Progress redesign (five PRs); MI doctrine change (one weak rule, groups below); tutor knows the mistake and draws accurately; parent link; Re-do exactness; Class 12 checkout, sign-in and analysis.
+- **MI groups (owner 13 Dec).** Calculation and silly slips are **careless**; **exam technique** (presentation) is its own group; only **conceptual** is a weakness. Not-attempted is never a mistake. Class 12 MI comes later with the full Class 12 product.
+- Method notes (13 Dec): wait for the `capture` check before merging (`#2119` merged before it, leaving stale prerendered desktop shells, fixed by `#2121`). New date-dependent tests must be registered with `node lazytopper/scripts/testClock/dateSensitive.mjs --write`. The 7 GB work machine OOMs with more than 3 builders. The auto-mode safety check blocks a merge that lacks an independent review. 14 Dec: the owner gave a standing merge approval for that session only (11:50).
+
 ## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) (trunk `353fd6d2`)
 
 **PROVENANCE.** Merge SHAs, times, titles and file counts [git: REST `pulls/<N>`]; ancestry of every dev/class12 merge in `353fd6d2` [git]. Production settings, the Firestore rules hash check, live checks and the owner's 12-13 Dec rulings [owner; coordinator]. Reviews [coordinator].

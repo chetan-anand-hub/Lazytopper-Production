@@ -1,3 +1,20 @@
+## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings (owner's messages of 13-14 Dec, relayed by the coordinator); the rest **[coordinator]**. Where a reason is the coordinator's summary it says so.
+
+- [owner] 13 Dec: **MI groups.** Calculation and silly are careless; exam technique is its own group; only conceptual is a weakness; not-attempted is never a mistake; Class 12 MI later with the full Class 12 product (`#2124`). Reason: a slip is not a gap in understanding; showing it as a weak topic sends the student to study the wrong thing. CLAUDE.md and the cofounder skill are aligned in this PR.
+- [owner] 13 Dec: Class 12 purchase is the Class 10 pay-first flow, one tap; one account for both classes; a Class 10 purchase never unlocks Class 12; the owner's phone and Google accounts are not merged (`#2118`).
+- [owner] 13 Dec: PERF-3 entry budget raised 171,177 to 172,200 gz (`#2127`). Reason: sign-in framing needed about 1 KB; shrink-first remains the intent (`[FU-PERF3-TRIM-400]`).
+- [owner] 13 Dec: "My results" on Progress (`#2123`); Progress tab name kept short on phone. Reason: a parent asked to see graded sheets.
+- [owner] 13 Dec: tutor must know the mistake: send working, step marks, mistakeType; a correct tutor check or daily Fix 3 counts as won back; permanent "NCERT Ch N" button; diagrams = NCERT page if available, else accurate drawings only, no AI pictures, biology from NCERT pages only (`#2130`, `#2133`). Reason (owner): the product claims the tutor knows your mistakes.
+- [owner] 13 Dec: no ads on Mondays and Fridays.
+- [owner] 14 Dec: **Progress order**: where you stand + trend merged, then waiting strip, Fix these first, Easy marks / Exam technique / Left blank, coverage + this week, Board Pass offer only for non-holders, then how we count. "My packs" only in the avatar menu. Windows 1 week / 2 weeks / month. Product card system = Practice Hub `lt-mode-card` + green My-results button. Phone = swipe rows (`#2129`-`#2135`).
+- [owner] 14 Dec: **parents get the full report plus a private no-sign-in link (option A)** (`#2136`). The risk that a student alters the snapshot is accepted. `App.tsx` `/r` route owner-approved. Reason (coordinator summary): a parent should see the report without an account; the link is a revocable secret, 30-day expiry.
+- [owner] 14 Dec: the full tutor lane including V6 ships in one go (`#2130`, `#2133`); C10 prompt freeze updated (owner 10:29); eval on gemini-2.5-flash with the prod-eval key approved (about Rs 12; 8 of 12 improved).
+- [owner] 14 Dec: **numbers on Progress must equal the sidebar MI card**, and **every fix must hold for Science** (`#2134`, `#2135`). `App.tsx` mobile title "Progress" approved.
+- [owner] 14 Dec 11:50: standing merge approval for that session only.
+- [coordinator] `#2131` closed and replaced by `#2133` after a squash conflict. Reason: rebasing a squashed stack risked dropping the V6 drawings.
+
 ## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings (owner's messages of 12-13 Dec, as quoted in PR bodies and relayed by the coordinator); the rest **[coordinator]**. Where a reason is the coordinator's summary rather than the owner's words, it says so.

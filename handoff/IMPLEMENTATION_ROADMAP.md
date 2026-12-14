@@ -1,3 +1,14 @@
+## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`) - MERGED
+
+- DONE, Progress (`/me`): `#2123` My results, `#2126` ME-PROGRESS-2, `#2129` -3, `#2132` -4, `#2134` -5, `#2135` -6.
+- DONE, MI: `#2124` MI-FIX-1 (one weak rule), `#2125` MI-FIX-2.
+- DONE, tutor: `#2130` TUTOR-MI-VISUAL-1, `#2133` TUTOR-VISUAL-1 V6 (accurate drawings).
+- DONE, parents: `#2136` PARENT-REPORT-LINK-1.
+- DONE, practice: `#2138` REDO-EXACT-1 (with `#2132` cross-chapter re-do, timed drill).
+- DONE, Class 12: `#2118` pay-first checkout, `#2127` sign-in, `#2128` after-test analysis, `#2121` launch follow-ups, `#2120` llms.txt.
+- DONE, shell: `#2119` Class 10 / 12 sidebar switch and "Progress & results" rename.
+- OPEN: `[FU-PERF3-TRIM-400]`; Lighthouse mobile re-run; tutor and parent-report follow-ups (see OPEN_QUESTIONS 2026-12-14); Class 12 MI with the full Class 12 product.
+
 ## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) - MERGED
 
 - DONE, **Class 12 Maths Test Series LAUNCHED**: `#2112` (merge `353fd6d2`). Server `#2078`; UI `#2079` (+ `#2077` papers), `#2094`; runner and records `#2088`; manifests `#2086`, `#2090`; price `#2106`; fair use `#2107`; Q34 `#2108`; photo quality `#2096` (+ `#2098`); checks `#2111`; entry diet `#2113`; announce and `/class-12/pricing` `#2114`; SEO `#2115`; launch flags and prerender `#2116`; syncs `#2087`, `#2092`, `#2105`, `#2110`.
