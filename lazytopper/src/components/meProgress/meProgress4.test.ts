@@ -2,7 +2,8 @@
 // ONE back rule ("← Progress" to the section the student left).
 import { describe, expect, it } from "vitest";
 import { timerParamOn } from "../../pages/PracticePage";
-import { MAX_SESSION_SEC, readActiveSeconds, recordedStudySeconds, tickClock, withRecordedDuration, noteActive } from "../../services/activeTime";
+import { MAX_SESSION_SEC, readActiveSeconds, withRecordedDuration } from "../../services/activeTime";
+import { recordedStudySeconds, tickClock, noteActive } from "../../services/activeTimeTrack";
 import { redoPlanFrom, type RedoGroup } from "./fixModel";
 import { meBackFromSearch, meReturnTo, meSectionFromHash } from "../../lib/nav/meBack";
 import { meResultHref } from "../meResults/meResultsModel";
