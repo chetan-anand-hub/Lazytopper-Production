@@ -10,6 +10,7 @@
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
+  boardEstimateLockedLine,
   barPercent,
   DAY_TONE_COLOUR,
   noStudyLine,
@@ -64,6 +65,7 @@ function A({
 export const EXAMPLE_TAG = "Example \u2014 not your marks";
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const marksText = (n: number) => `${n} mark${n === 1 ? "" : "s"}`;
+const numText = (n: number) => String(n);
 
 /* ---------------------------------------------------------------- icons */
 
@@ -157,6 +159,21 @@ const TY_TOP = 14;
 const TY_BASE = 120;
 const MAX_POINTS = 8;
 
+/**
+ * Where the "N% now" label sits: on the side of the last point AWAY from the line that arrives at it, so it never
+ * overlaps the point or the segment. Rising or single point -> above; falling (the line comes from above) -> below.
+ * Flips if the preferred side would leave the chart.
+ */
+export function nowLabelY(xy: ReadonlyArray<{ y: number }>): number {
+  const last = xy[xy.length - 1];
+  const prev = xy.length > 1 ? xy[xy.length - 2] : null;
+  const above = last.y - 13;
+  const below = last.y + 21;
+  const wantBelow = prev !== null && prev.y < last.y;
+  if (wantBelow) return below <= TH - 2 ? below : above;
+  return above >= 10 ? above : below;
+}
+
 function TrendChart({ paper, points }: { paper: string; points: TestPoint[] }) {
   const shown = points.slice(-MAX_POINTS);
   if (shown.length === 0) {
@@ -199,7 +216,7 @@ function TrendChart({ paper, points }: { paper: string; points: TestPoint[] }) {
           />
         ),
       )}
-      <text x={Math.min(last.x, TX1 - 30)} y={last.y - 11} textAnchor="middle" className="lt-pr__nowtxt">
+      <text x={Math.max(24, Math.min(last.x, TW - 24))} y={nowLabelY(xy)} textAnchor="middle" className="lt-pr__nowtxt" data-testid="me-trend-now">
         {last.p.pct}% now
       </text>
     </svg>
@@ -302,7 +319,7 @@ export function WhereYouStand(props: WhereYouStandProps) {
         ) : (
           <div className="lt-pr__est" data-testid="me-estimate-locked">
             <div className="lt-pr__navytext">Predicted board score</div>
-            <div className="lt-pr__lockedline">{prediction.state === "off" ? "Your board estimate is not shown right now" : "1 more full mock unlocks your board estimate"}</div>
+            <div className="lt-pr__lockedline">{prediction.state === "off" ? "Your board estimate is not shown right now" : boardEstimateLockedLine(prediction.n)}</div>
             {prediction.state === "locked" ? (
               <A to={mockPath} state={state} className="lt-pr__btn" example={example} testId="me-estimate-cta">
                 Take a full mock →
@@ -317,7 +334,7 @@ export function WhereYouStand(props: WhereYouStandProps) {
           <div className="lt-pr__eyebrow">Score trend · every graded test</div>
           {ch && ch.direction !== "same" ? (
             <span className={`lt-pr__chg lt-pr__chg--${ch.direction}`} data-testid="me-summary-change">
-              {ch.direction === "up" ? "▲" : "▼"} {ch.amount} {ch.unit === "marks" ? "marks" : "pts"} since last
+              {ch.direction === "up" ? "▲" : "▼"} {ch.amount} {ch.unit === "marks" ? "marks" : "percentage points"} since last test
             </span>
           ) : ch ? (
             <span className="lt-pr__chg" data-testid="me-summary-change">Same as last</span>
@@ -486,11 +503,9 @@ export function EasyMarks({
   const others = plan.fallbacks.filter((g) => g.path).slice(0, 3);
   return (
     <Card tone="amber" icon="bolt" title="Easy marks" sub="Marks you already knew" label="Easy marks" testId="me-easy-marks" example={example}>
-      <div className="lt-pr__bignum2">
-        {marksText(marks)}{" "}
-        <span className="lt-pr__bignote">
-          {marksText(calculation)} calculation · {marksText(silly)} silly
-        </span>
+      <div className="lt-pr__bignum2">{marksText(marks)}</div>
+      <div className="lt-pr__bignote" data-testid="me-easy-split">
+        {numText(calculation)} calculation · {numText(silly)} silly
       </div>
       <div className="lt-pr__body">Re-do the exact questions you slipped on. Where we can&rsquo;t find one, you get one just like it.</div>
       {plan.path ? (
@@ -550,7 +565,7 @@ export function ChapterCoverage({
       <span className="lt-pr__srcount" data-testid="me-coverage-count">
         {practised} of {rows.length} practised
       </span>
-      <ul className="lt-pr__tiles">
+      <ul className="lt-pr__tiles" data-testid="me-coverage-tiles">
         {rows.map((r) => (
           <li key={r.key}>
             <A to={hrefFor(r)} state={state} className="lt-pr__covtile" example={example} testId={`me-coverage-${r.key}`}>
@@ -584,6 +599,13 @@ function Delta({ now, before, unit }: { now: number; before: number; unit?: "h" 
   );
 }
 
+/** A day bar's height as a % of the fixed chart height: proportional to its questions, a visible stub for 0 (still red). */
+export const DAY_BAR_STUB_PCT = 8;
+export function dayBarHeightPct(questions: number, maxQuestions: number): number {
+  if (!(questions > 0) || !(maxQuestions > 0)) return DAY_BAR_STUB_PCT;
+  return Math.max(DAY_BAR_STUB_PCT, Math.round((questions / maxQuestions) * 100));
+}
+
 export function WeekEffort({ thisWeek, lastWeek, bars, example }: { thisWeek: Effort; lastWeek: Effort; bars: DayBar[]; example?: boolean }) {
   // "study time" ONLY when a recorded duration exists in the window; otherwise the honest "days practised". Never an estimate.
   const timed = thisWeek.recordedDays >= 1;
@@ -600,6 +622,7 @@ export function WeekEffort({ thisWeek, lastWeek, bars, example }: { thisWeek: Ef
       : { key: "days", label: "days practised", value: String(thisWeek.days), delta: <Delta now={thisWeek.days} before={lastWeek.days} /> },
   ];
   const none = noStudyLine(bars);
+  const maxQ = Math.max(1, ...bars.map((b) => b.questions));
   return (
     <Card tone="green" icon="calendar" title="This week" sub="Effort vs last week" label="This week" testId="me-effort" example={example}>
       <ul className="lt-pr__stats">
@@ -614,17 +637,19 @@ export function WeekEffort({ thisWeek, lastWeek, bars, example }: { thisWeek: Ef
       <ul className="lt-pr__days" data-testid="me-week-bars">
         {bars.map((b) => (
           <li key={b.day} className="lt-pr__day">
-            <span
-              className={`lt-pr__daybar lt-pr__daybar--${b.tone}`}
-              data-testid={`me-day-${b.day}`}
-              data-tone={b.tone}
-              data-color={DAY_TONE_COLOUR[b.tone]}
-              style={{ background: DAY_TONE_COLOUR[b.tone] }}
-              aria-label={`${b.label}: ${plural(b.questions, "question", "questions")}`}
-            >
-              {b.questions}
+            <span className="lt-pr__daytrack">
+              <span className="lt-pr__daycount">{b.questions}</span>
+              <span
+                className={`lt-pr__daybar lt-pr__daybar--${b.tone}`}
+                data-testid={`me-day-${b.day}`}
+                data-tone={b.tone}
+                data-color={DAY_TONE_COLOUR[b.tone]}
+                data-height={dayBarHeightPct(b.questions, maxQ)}
+                style={{ background: DAY_TONE_COLOUR[b.tone], height: `${dayBarHeightPct(b.questions, maxQ)}%` }}
+                aria-label={`${b.label}: ${plural(b.questions, "question", "questions")}`}
+              />
             </span>
-            {b.label}
+            <span className="lt-pr__daylabel">{b.label}</span>
           </li>
         ))}
       </ul>
@@ -758,8 +783,9 @@ export const PROGRESS_CSS = `
 .lt-pr__body { font-size: 13px; color: #5b667b; line-height: 1.5; }
 .lt-pr__bignum2 { font-size: 26px; font-weight: 700; color: #16213c; }
 .lt-pr__bignote { font-size: 14px; font-weight: 500; color: #5b667b; }
+.lt-pr__bignum2 + .lt-pr__bignote { margin-top: -6px; }
 .lt-pr__also { font-size: 12.5px; color: #5b667b; line-height: 1.6; }
-.lt-pr__inlink { color: #9a5b00; font-weight: 600; display: inline-flex; align-items: center; min-height: 32px; }
+.lt-pr__inlink { color: #9a5b00; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
 
 .lt-pr__rows { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
 .lt-pr__rows > .lt-pr__big { flex: 3 1 440px; min-width: 0; }
@@ -791,10 +817,12 @@ export const PROGRESS_CSS = `
 .lt-pr__d { display: block; font-size: 12px; color: #5b667b; }
 .lt-pr__d--up { color: #186d49; }
 .lt-pr__d--down { color: #b91c1c; }
-.lt-pr__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; flex: 1; min-height: 64px; }
+.lt-pr__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; align-items: end; }
 .lt-pr__day { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #5b667b; text-align: center; }
-.lt-pr__daybar { flex: 1; min-height: 40px; border-radius: 7px; color: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; font-weight: 700; font-size: 12px; }
-.lt-pr__daybar--light { color: #3b2300; }
+.lt-pr__daytrack { height: 80px; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 2px; }
+.lt-pr__daycount { font-size: 12px; font-weight: 700; color: #16213c; line-height: 1.1; }
+.lt-pr__daybar { display: block; flex: none; border-radius: 6px 6px 3px 3px; min-height: 6px; }
+.lt-pr__daylabel { font-size: 12px; font-weight: 600; color: #5b667b; }
 .lt-pr__daykeys { color: #5b667b; font-size: 12px; }
 .lt-pr__nostudy { font-size: 12.5px; color: #b91c1c; font-weight: 600; }
 
@@ -822,6 +850,12 @@ export const PROGRESS_CSS = `
   .lt-pr__concepts::-webkit-scrollbar { display: none; }
   .lt-pr__concept { flex: 0 0 85%; scroll-snap-align: start; flex-direction: column; align-items: stretch; gap: 10px; border: 1px solid #c9bee9; border-radius: 12px; padding: 12px; box-sizing: border-box; }
   .lt-pr__swipehint { display: inline; }
+  /* Swipe rows: cards keep their OWN height (never stretched to the tallest sibling); buttons sit right under content. */
+  .lt-pr__rows, .lt-pr__stack, .lt-pr__concepts { align-items: flex-start; }
+  .lt-pr__rows--top { align-items: stretch; }
+  .lt-pr__concept { align-self: flex-start; }
+  .lt-pr__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  .lt-pr__covin { padding: 6px 8px; font-size: 12px; line-height: 1.25; }
 }
 @media (min-width: 641px) {
   .lt-pr__rows > .lt-pr__big, .lt-pr__rows > .lt-pr__small { display: flex; flex-direction: column; }

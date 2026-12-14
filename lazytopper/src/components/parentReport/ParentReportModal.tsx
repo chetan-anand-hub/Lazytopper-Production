@@ -279,7 +279,7 @@ export default function ParentReportModal({
           </button>
         </div>
         <p className="lt-prm__sub">
-          This week&rsquo;s totals only — no questions, no answers.
+          {full ? "Your Progress report: scores, concepts and effort. No questions or answers." : "This week\u2019s totals only \u2014 no questions, no answers."}
           {firstName ? " Your name is shown only if you tick the box." : ""}
         </p>
         {link.kind === "ready" && (
@@ -295,7 +295,7 @@ export default function ParentReportModal({
           </p>
         ) : !png ? (
           <div className="lt-prm__loading" role="status" data-testid="prm-loading">
-            Preparing your weekly report…
+            {full ? "Preparing your Progress report…" : "Preparing your weekly report…"}
           </div>
         ) : (
           <img

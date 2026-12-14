@@ -336,10 +336,11 @@ describe("This week", () => {
     const bars = await screen.findByTestId("me-week-bars");
     const cells = Array.from(bars.querySelectorAll<HTMLElement>("[data-tone]"));
     expect(cells).toHaveLength(7);
-    expect(cells[6].textContent).toBe("12");
+    const count = (i: number) => cells[i].parentElement?.querySelector(".lt-pr__daycount")?.textContent;
+    expect(count(6)).toBe("12");
     expect(cells[6].getAttribute("data-color")).toBe("#34b277");
     expect(cells[4].getAttribute("data-color")).toBe("#f59e0b");
-    expect(cells[4].textContent).toBe("4");
+    expect(count(4)).toBe("4");
     expect(cells[0].getAttribute("data-color")).toBe("#dc2626");
     expect(screen.getByTestId("me-no-study").textContent).toBe("5 days with no study this week");
   });

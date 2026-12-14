@@ -79,6 +79,7 @@ import {
   type NavState,
 } from "../components/meProgress/ProgressSections";
 import {
+  boardEstimateLockedLine,
   awaitingCounts,
   boardPredictionFor,
   coverageFor,
@@ -581,6 +582,8 @@ export default function MeProgressPage() {
     const needsWork = coverage.filter((r) => r.tone === "mid" || r.tone === "low").length;
     return {
       title: `${paper} · ${WINDOW_WORD[windowSel]}`,
+      windowLabel: WINDOW_WORD[windowSel],
+      estimateLockedLine: boardEstimateLockedLine(prediction.n),
       estimate: prediction.state === "ready" ? { low: prediction.low, high: prediction.high } : null,
       lastMock: prediction.lastMock,
       tests: windowTests.slice(0, FULL_MAX_TESTS).map((p) => ({ name: testName(p), score: `${p.awarded}/${p.total}` })),
@@ -947,7 +950,7 @@ const ME_CSS = `
   background: var(--me-bg);
   color: var(--me-fg);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  padding: 20px 16px 56px;
+  padding: 20px 16px 120px; /* clears the floating WhatsApp button at bottom-right on phones */
   /* The surface owns its background to the fold - without this the page tint stops at
      the content and leaves a white band above the mobile BottomNav. */
   min-height: 100vh;
@@ -975,7 +978,7 @@ const ME_CSS = `
   padding: 7px 13px; border-radius: 999px;
   border: 1px solid var(--me-border); background: var(--me-card);
   color: var(--me-muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
-  font-family: inherit; min-height: 36px;
+  font-family: inherit; min-height: 44px;
 }
 .lt-me__chip--on { background: var(--me-navy); border-color: var(--me-navy); color: #fff; }
 

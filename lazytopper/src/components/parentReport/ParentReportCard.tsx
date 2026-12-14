@@ -4,6 +4,7 @@ import {
   MIN_ANSWERS_FOR_REPORT,
   PARENT_REPORT_LINK_LABEL,
   weekTitle,
+  fullReportTitle,
   type ParentFullReport,
   type ParentReport,
 } from "./parentReportModel";
@@ -74,7 +75,7 @@ function FullBody({ full }: { full: ParentFullReport }) {
             {full.estimate.low}–{full.estimate.high} <span className="lt-prc__big-of">/ 80 predicted board score</span>
           </div>
         ) : (
-          <div className="lt-prc__sub">Board estimate unlocks after 2 full mocks</div>
+          <div className="lt-prc__sub">{full.estimateLockedLine ?? "Board estimate unlocks after 2 full mocks"}</div>
         )}
         {full.lastMock !== null && <div className="lt-prc__sub">Last full mock: {full.lastMock} / 80</div>}
         {full.tests.length > 0 && (
@@ -157,7 +158,7 @@ function FullBody({ full }: { full: ParentFullReport }) {
 
 export default function ParentReportCard({ report, paid = false }: { report: ParentReport; paid?: boolean }) {
   const thin = report.state === "empty";
-  const title = weekTitle(report.firstName, thin);
+  const title = report.full ? fullReportTitle(report.firstName, report.full.windowLabel ?? "") : weekTitle(report.firstName, thin);
   const fixFirst = report.chapters[0] ?? null;
   const alsoChapters = report.chapters.slice(1);
   // Crisp: two next steps, one when the legend already runs long (the 1080 x 1350 card never overflows).
@@ -170,11 +171,11 @@ export default function ParentReportCard({ report, paid = false }: { report: Par
           <span className="lt-prc__dot" aria-hidden="true" />
           LazyTopper
           <span className="lt-prc__tag">
-            Weekly report <span className="lt-prc__hi">· साप्ताहिक रिपोर्ट</span>
+            {report.full ? "Progress report" : "Weekly report"} <span className="lt-prc__hi">{report.full ? "· प्रगति रिपोर्ट" : "· साप्ताहिक रिपोर्ट"}</span>
           </span>
         </div>
         <div className="lt-prc__week" data-testid="prc-week">
-          {report.weekLabel} · Class 10 CBSE
+          {report.full ? report.full.title : report.weekLabel} · Class 10 CBSE
         </div>
         <div className="lt-prc__title">{title.en}</div>
         <div className="lt-prc__title-hi">{title.hi}</div>
