@@ -47,6 +47,7 @@ describe("active study time is recorded, idle-safe, capped - and never estimated
 
 const group = (chapterKey: string, slug: string, ids: string[], marks: number): RedoGroup => ({
   chapterKey, chapterLabel: chapterKey, slug, marks, exactIds: ids, path: `/p/${slug}`, kind: ids.length ? "exact" : "similar",
+  exactMarks: ids.length ? marks : 0, leftoverMarks: ids.length ? 0 : marks, similarPath: ids.length ? null : `/p/${slug}`,
 });
 
 describe("Re-do slips: ONE practice set across chapters", () => {
@@ -63,7 +64,7 @@ describe("Re-do slips: ONE practice set across chapters", () => {
     expect(plan.marks).toBe(3);
   });
   it("a chapter with no resolvable id keeps its own concept + exact numeric band link, outside the set", () => {
-    const fallback: RedoGroup = { ...group("trigonometry", "trigonometry", [], 1), kind: "similar", path: "/p/trig?marksMin=2&marksMax=2" };
+    const fallback: RedoGroup = { ...group("trigonometry", "trigonometry", [], 1), kind: "similar", path: "/p/trig?marksMin=2&marksMax=2", similarPath: "/p/trig?marksMin=2&marksMax=2" };
     const plan = redoPlanFrom([group("real-numbers", "real-numbers", ["a1"], 1), fallback], "Maths", ctx);
     expect(plan.path).toBe("/p/real-numbers");
     expect(plan.fallbacks.map((g) => g.chapterKey)).toEqual(["trigonometry"]);

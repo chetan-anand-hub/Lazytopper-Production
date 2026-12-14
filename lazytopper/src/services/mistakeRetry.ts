@@ -148,6 +148,60 @@ export function isSyntheticAttemptId(id: string | null | undefined): boolean {
   return SYNTHETIC_ATTEMPT_ID_PREFIXES.some((prefix) => key.startsWith(prefix));
 }
 
+/** One paper-scoped question id, taken apart: `{ws|ct|fm|ci}:{worksheetId}:q{n}` (+ `#k` for the k-th repeat of a printed number). */
+export interface ParsedPaperQuestionId {
+  surface: "ws" | "ct" | "fm" | "ci";
+  worksheetId: string;
+  qNumber: number;
+  /** 1 for the first occurrence of that printed number; `#k` -> k (Answer Checker only). */
+  occurrence: number;
+}
+
+const PAPER_QUESTION_ID = /^(ws|ct|fm|ci):(.+):q(\d+)(?:#(\d+))?$/;
+
+export function parsePaperQuestionId(id: string | null | undefined): ParsedPaperQuestionId | null {
+  const m = PAPER_QUESTION_ID.exec(text(id));
+  if (!m) return null;
+  return { surface: m[1] as ParsedPaperQuestionId["surface"], worksheetId: m[2], qNumber: Number(m[3]), occurrence: m[4] ? Number(m[4]) : 1 };
+}
+
+/**
+ * A saved paper's own question list: `(worksheetId, qNumber)` -> the BANK id the paper put at that number, or undefined.
+ * Built from the student's saved session records, whose `questionIds` are the paper's bank ids in paper order (qNumber = index + 1,
+ * the same map the scorecard's lenses use). Worksheet, Chapter Test, Full Mock and Test Series papers all save this list.
+ */
+export type PaperQuestionLookup = (worksheetId: string, qNumber: number) => string | undefined;
+
+export function paperLookupFromRecords(
+  records: ReadonlyArray<{ worksheetId?: string | null; questionIds?: readonly string[] | null }>,
+): PaperQuestionLookup {
+  const byPaper = new Map<string, readonly string[]>();
+  for (const r of records) {
+    const w = text(r?.worksheetId);
+    if (w && Array.isArray(r.questionIds) && r.questionIds.length > 0 && !byPaper.has(w)) byPaper.set(w, r.questionIds);
+  }
+  return (worksheetId, qNumber) => {
+    const ids = byPaper.get(worksheetId);
+    return ids && Number.isInteger(qNumber) && qNumber >= 1 ? text(ids[qNumber - 1]) || undefined : undefined;
+  };
+}
+
+/**
+ * The bank id a paper-scoped entry id maps to through its paper's saved list, or null. Only when that id is a real bank row AND does
+ * not contradict the concept the entry itself persisted at write time (a shifted list can never re-serve the wrong question).
+ * `ci:` (Answer Checker) papers are the student's own uploads: never mapped.
+ */
+export function bankIdForPaperEntry(entry: MistakeRetryInput | null | undefined, lookup: PaperQuestionLookup | undefined): string | null {
+  const parsed = parsePaperQuestionId(entry?.questionId);
+  if (!parsed || !lookup || parsed.surface === "ci" || parsed.occurrence !== 1) return null;
+  const id = lookup(parsed.worksheetId, parsed.qNumber);
+  const row = id ? conceptForQuestionId(id) : null;
+  if (!id || !row) return null;
+  const persisted = text(entry?.concept).toLowerCase();
+  if (persisted && row.subtopic && persisted !== row.subtopic.trim().toLowerCase()) return null;
+  return id;
+}
+
 /**
  * Classify a mistake-log entry into the retry it can honestly offer.
  *
@@ -157,7 +211,7 @@ export function isSyntheticAttemptId(id: string | null | undefined): boolean {
  * ★ ORDER IS LOAD-BEARING. The synthetic check runs BEFORE any bank lookup, so a
  *   synthetic attempt id can never reach the index — see the "never looks up" test.
  */
-export function planMistakeRetry(entry: MistakeRetryInput | null | undefined): MistakeRetryPlan {
+export function planMistakeRetry(entry: MistakeRetryInput | null | undefined, lookup?: PaperQuestionLookup): MistakeRetryPlan {
   const topic = text(entry?.topic);
   const marks = marksOf(entry?.totalMarks);
   // The concept persisted at write time, VERBATIM. Never re-derived, never slugified.
@@ -171,6 +225,17 @@ export function planMistakeRetry(entry: MistakeRetryInput | null | undefined): M
 
   // ── Synthetic attempt id → similar ONLY, and WITHOUT touching the bank index. ─
   if (isSyntheticAttemptId(questionId)) {
+    // A paper question whose saved paper names its bank row: that row IS the question the student saw -> exact.
+    const mapped = bankIdForPaperEntry(entry, lookup);
+    if (mapped) {
+      return {
+        kind: "exact",
+        bankQuestionId: mapped,
+        concept: persistedConcept ?? conceptForBankQuestionId(mapped) ?? null,
+        topic,
+        marks,
+      };
+    }
     return {
       kind: "similar",
       reason: "synthetic-attempt-id",

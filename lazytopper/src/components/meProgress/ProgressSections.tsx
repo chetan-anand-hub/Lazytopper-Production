@@ -556,7 +556,7 @@ export function EasyMarks({
       <div className="lt-pr__body">Re-do the exact questions you slipped on. Where we can&rsquo;t find one, you get one just like it.</div>
       {plan.path ? (
         <A to={plan.path} state={state} className="lt-pr__btn lt-pr__btn--push" example={example} testId="me-easy-cta">
-          Re-do these {plan.included.length <= 1 && others.length === 0 ? marks : plan.marks} →
+          {plan.count > 0 ? `Re-do these ${plan.count}` : "Try one just like it"} →
         </A>
       ) : null}
       {others.length > 0 ? (

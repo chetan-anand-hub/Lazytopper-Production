@@ -16,7 +16,7 @@ import { weakMarksOf } from "../../services/weakMarks";
 import type { MiCardSummary } from "../../lib/mi/miCardSummary";
 import { boardChapterKey, mistakeLossByGroup } from "../../services/progressReadModel";
 import { meWeakConceptRowsFrom } from "../../services/meHomeSummary";
-import { planMistakeRetry } from "../../services/mistakeRetry";
+import { planMistakeRetry, type PaperQuestionLookup } from "../../services/mistakeRetry";
 import { summarizeCareless } from "../../services/mistakeInsightsService";
 import type { MistakeLogEntry } from "../../services/mistakeLogService";
 import type { ConceptRung } from "../../services/progressStore";
@@ -92,11 +92,13 @@ export function fixConceptsFrom(
   return out;
 }
 
-/** The tutor entry for a concept: its chapter, the concept by name, and the Me back-nav query. A concept the tutor cannot use
- *  yet is still passed (`concept=`), so it can pick it up when it learns to. */
-export function tutorPathForConcept(paper: DesktopSubject, c: Pick<FixConcept, "slug" | "label">, ctx: DesktopRouteContext): string | null {
+/** The tutor entry for a Progress row. Rows are CHAPTER-level: `concept` is passed ONLY when the row names a real weakest concept
+ *  (the first of `concepts`); otherwise `scope=chapter` and no concept, so the tutor opens on the chapter - never on the chapter
+ *  name posing as a concept. */
+export function tutorPathForConcept(paper: DesktopSubject, c: Pick<FixConcept, "slug" | "label" | "concepts">, ctx: DesktopRouteContext): string | null {
   if (!c.slug) return null;
-  return buildTutorPath({ subject: paper, topicKey: c.slug, concept: c.label, source: ctx.source, returnTo: ctx.returnTo });
+  const concept = c.concepts?.find((n) => typeof n === "string" && n.trim())?.trim();
+  return buildTutorPath({ subject: paper, topicKey: c.slug, ...(concept ? { concept } : { scope: "chapter" as const }), source: ctx.source, returnTo: ctx.returnTo });
 }
 
 /* ------------------------------------------------------------ easy marks */
@@ -112,6 +114,11 @@ export interface RedoGroup {
   /** Where "Re-do" goes: the exact ids when there are any, else the concept at the exact numeric marks, else null. */
   path: string | null;
   kind: "exact" | "similar" | "none";
+  /** Careless marks of the slips that DO resolve to a bank row (exact) / that do not (leftover). marks = exactMarks + leftoverMarks. */
+  exactMarks: number;
+  leftoverMarks: number;
+  /** "One just like it" for the slips that cannot be re-served exactly (concept + exact numeric marks band); null when none / no concept. */
+  similarPath: string | null;
 }
 
 /** Careless entries (calculation / silly), grouped by chapter, biggest first, each with the practice href that re-serves them. */
@@ -119,19 +126,21 @@ export function redoGroupsFrom(
   entries: readonly MistakeLogEntry[],
   paper: DesktopSubject,
   ctx: DesktopRouteContext & { backLabel?: string },
+  lookup?: PaperQuestionLookup,
 ): RedoGroup[] {
-  interface Acc { marks: number; ids: string[]; fallback: { concept: string; marks: number | null } | null }
+  interface Acc { marks: number; exactMarks: number; ids: string[]; fallback: { concept: string; marks: number | null } | null }
   const byChapter = new Map<string, Acc>();
   for (const e of entries) {
     const slip = summarizeCareless([e]);
     if (slip.marksLost <= 0 && slip.count <= 0) continue;
     const key = boardChapterKey(e.topic);
     if (!key) continue;
-    const acc = byChapter.get(key) ?? { marks: 0, ids: [], fallback: null };
+    const acc = byChapter.get(key) ?? { marks: 0, exactMarks: 0, ids: [], fallback: null };
     acc.marks = round1(acc.marks + slip.marksLost);
-    const plan = planMistakeRetry(e);
+    const plan = planMistakeRetry(e, lookup);
     if (plan.kind === "exact") {
       if (!acc.ids.includes(plan.bankQuestionId)) acc.ids.push(plan.bankQuestionId);
+      acc.exactMarks = round1(acc.exactMarks + slip.marksLost);
     } else if (plan.kind === "similar" && plan.concept && !acc.fallback) {
       acc.fallback = { concept: plan.concept, marks: plan.marks };
     }
@@ -144,20 +153,27 @@ export function redoGroupsFrom(
     const slug = meta?.slug ?? null;
     let path: string | null = null;
     let kind: RedoGroup["kind"] = "none";
+    const similarPath =
+      slug && acc.fallback
+        ? buildDesktopConceptPracticePath({
+            subject: paper,
+            topic: slug,
+            focus: acc.fallback.concept,
+            markBand: acc.fallback.marks !== null ? String(acc.fallback.marks) : undefined,
+            ...ctx,
+          })
+        : null;
     if (slug && acc.ids.length > 0) {
       kind = "exact";
       path = buildDesktopConceptPracticePath({ subject: paper, topic: slug, focusBankIds: acc.ids, count: acc.ids.length, ...ctx });
-    } else if (slug && acc.fallback) {
+    } else if (similarPath) {
       kind = "similar";
-      path = buildDesktopConceptPracticePath({
-        subject: paper,
-        topic: slug,
-        focus: acc.fallback.concept,
-        markBand: acc.fallback.marks !== null ? String(acc.fallback.marks) : undefined,
-        ...ctx,
-      });
+      path = similarPath;
     }
-    groups.push({ chapterKey, chapterLabel: meta?.name ?? chapterKey, slug, marks: acc.marks, exactIds: acc.ids, path, kind });
+    groups.push({
+      chapterKey, chapterLabel: meta?.name ?? chapterKey, slug, marks: acc.marks, exactIds: acc.ids, path, kind,
+      exactMarks: acc.exactMarks, leftoverMarks: round1(acc.marks - acc.exactMarks), similarPath,
+    });
   }
   return groups.sort((a, b) => b.marks - a.marks || a.chapterKey.localeCompare(b.chapterKey));
 }
@@ -173,6 +189,8 @@ export interface RedoPlan {
   fallbacks: RedoGroup[];
   /** Careless marks across the included chapters. */
   marks: number;
+  /** How many EXACT questions "Re-do these" serves (the button's N): bank ids only, never a fallback. */
+  count: number;
 }
 
 /**
@@ -182,16 +200,20 @@ export interface RedoPlan {
  */
 export function redoPlanFrom(groups: readonly RedoGroup[], paper: DesktopSubject, ctx: DesktopRouteContext & { backLabel?: string }): RedoPlan {
   const exact = groups.filter((g) => g.kind === "exact" && g.slug);
-  const fallbacks = groups.filter((g) => g.kind === "similar" && g.path);
+  // "One just like it" lists ONLY what cannot be re-served exactly: a chapter with no exact id, or the leftover slips of a chapter
+  // that has some. Each is its own link (concept + exact numeric marks band), with the leftover marks.
+  const leftovers = groups
+    .filter((g) => g.similarPath && (g.kind === "similar" || (g.kind === "exact" && g.leftoverMarks > 0)))
+    .map((g): RedoGroup => ({ ...g, kind: "similar", path: g.similarPath, marks: g.kind === "exact" ? g.leftoverMarks : g.marks, exactIds: [] }));
   if (exact.length === 0) {
-    const [first, ...rest] = fallbacks;
-    return first ? { path: first.path, included: [first], fallbacks: rest, marks: first.marks } : { path: null, included: [], fallbacks: [], marks: 0 };
+    const [first, ...rest] = leftovers;
+    return first ? { path: first.path, included: [first], fallbacks: rest, marks: first.marks, count: 0 } : { path: null, included: [], fallbacks: [], marks: 0, count: 0 };
   }
-  const marks = round1(exact.reduce((n, g) => n + g.marks, 0));
-  if (exact.length === 1) return { path: exact[0].path, included: exact, fallbacks, marks };
+  const marks = round1(exact.reduce((n, g) => n + g.exactMarks, 0));
   const ids: string[] = [];
   for (const g of exact) for (const id of g.exactIds) if (!ids.includes(id)) ids.push(id);
-  const slugs = exact.map((g) => g.slug as string);
+  if (exact.length === 1) return { path: exact[0].path, included: exact, fallbacks: leftovers, marks, count: ids.length };
+  const slugs = Array.from(new Set(exact.map((g) => g.slug as string)));
   const params = new URLSearchParams();
   params.set("topic", slugs[0]);
   params.set("topics", slugs.join(","));
@@ -201,7 +223,7 @@ export function redoPlanFrom(groups: readonly RedoGroup[], paper: DesktopSubject
   if (ctx.backLabel) params.set("backLabel", ctx.backLabel);
   if (ctx.source) params.set("source", ctx.source);
   if (ctx.returnTo) params.set("returnTo", ctx.returnTo);
-  return { path: withQuery(`/practice/10/${paper}`, params), included: exact, fallbacks, marks };
+  return { path: withQuery(`/practice/10/${paper}`, params), included: exact, fallbacks: leftovers, marks, count: ids.length };
 }
 
 /**
