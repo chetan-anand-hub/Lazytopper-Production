@@ -1,3 +1,4 @@
+// ME-PROGRESS-3: a row now opens its graded sheet inside /me (no navigation).
 // ME-RESULTS-1 (owner ruling 13 Dec 2026) - Me / Progress carries "My results · N": every graded sheet and scorecard in one
 // place, at the very top of the page (above the title) on phone and desktop. A row opens that surface's own saved
 // result with Me's back-nav (`?source=me&returnTo=/me` + state). Signed out / a local session: no key. The list and its read
@@ -79,6 +80,17 @@ vi.mock("../components/meResults/meResultsData", () => ({
   readMeResults: async () => ({ rows: read.rows, accountRead: true }),
 }));
 
+vi.mock("../components/meResults/MeResultSheet", () => ({
+  default: ({ row, onClose }: { row: { record: { id: string } }; onClose: () => void }) => (
+    <div data-testid="me-result-sheet-stub">
+      {row.record.id}
+      <button type="button" onClick={onClose}>
+        Close sheet
+      </button>
+    </div>
+  ),
+}));
+
 import MeProgressPage from "./MeProgressPage";
 import { buildMeResults } from "../components/meResults/meResultsModel";
 
@@ -128,21 +140,21 @@ describe("Me / Progress - My results", () => {
     });
   }
 
-  it("a row opens that surface's own saved result, with Me's back-nav", async () => {
+  it("a row opens that result's graded sheet IN the page (no navigation), and Close returns to Progress", async () => {
     renderPage();
     const btn = await screen.findByTestId("me-results-button");
     await waitFor(() => expect(btn.textContent).toContain("· 1"));
     fireEvent.click(btn);
     const panel = await screen.findByTestId("me-results-panel");
     fireEvent.click(panel.querySelector(".lt-sh__row")!);
-    const landed = (await screen.findByTestId("landed")).textContent ?? "";
-    const [url, back] = landed.split("|");
-    expect(url.startsWith("/full-mock/10/Maths?")).toBe(true);
-    const q = new URLSearchParams(url.split("?")[1]);
-    expect(q.get("review")).toBe("FM-M-02");
-    expect(q.get("source")).toBe("me");
-    expect(q.get("returnTo")).toBe("/me");
-    expect(back).toBe("/me");
+    // the sheet for THAT record is on screen, the panel is closed and the router never left /me
+    const sheet = await screen.findByTestId("me-result-sheet-stub");
+    expect(sheet.textContent).toContain("FM-M-02");
+    expect(screen.queryByTestId("landed")).toBeNull();
+    expect(screen.queryByTestId("me-results-panel")).toBeNull();
+    fireEvent.click(screen.getByText("Close sheet"));
+    await waitFor(() => expect(screen.queryByTestId("me-result-sheet-stub")).toBeNull());
+    expect(screen.getByTestId("me-results-button")).toBeInTheDocument();
   });
 
   it("signed out / a local session: no key", async () => {

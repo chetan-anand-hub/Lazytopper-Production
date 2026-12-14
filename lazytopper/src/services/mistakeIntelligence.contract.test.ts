@@ -815,9 +815,8 @@ describe("T6 · intake predicate — type admits, deduction does not gate", () =
         "pages/desktop/DesktopCheckImprovePage.tsx",
         // (pages/desktop/DesktopPracticePage.tsx left this set in MI-CARELESS-2: its MI line reads
         // Me's per-type marks, `mistakeLossByType`, and no longer touches `stepDetails`.)
-        // consumer — the chapter gap type, guarded `marks <= 0 continue` (its paper split
-        // moved to services/progressReadModel.ts in ME-ENGINE-1 PR-1)
-        "pages/MeProgressPage.tsx",
+        // (pages/MeProgressPage.tsx left this set in ME-PROGRESS-3: the rebuilt page reads the chapter gap type
+        // and the paper split through the read model's rows and no longer touches `stepDetails`.)
         // consumer — ME-ENGINE-1 PR-1 `mistakeLossByGroup` (the ONE group split Me's hero and the
         // MI widget read): Me's paper-split loop MOVED here verbatim, guarded `marks <= 0 continue`
         "services/progressReadModel.ts",

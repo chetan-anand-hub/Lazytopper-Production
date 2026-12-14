@@ -26,6 +26,9 @@ export interface MeResultsPanelProps {
   onClose: () => void;
   /** A row's link (the host navigates with Me's back-nav state). */
   onNavigate: (href: string) => void;
+  /** ME-PROGRESS-3: when given, a row opens its graded sheet IN the host page (the host shows it); `onNavigate` then only serves
+   *  "Go to Practice". Absent -> a row navigates to its surface's own saved-result entry, as before. */
+  onOpenResult?: (row: MeResultRow) => void;
 }
 
 /** The empty line: where graded results come from (the student-facing surface names). */
@@ -35,7 +38,7 @@ export const ME_RESULTS_UNREAD_LINE = "We couldn’t reach your saved results ju
 export const ME_RESULTS_DEVICE_ONLY_LINE =
   "Showing the results saved on this device — we couldn’t reach your account just now, so results from another device may be missing.";
 
-export default function MeResultsPanel({ uid, state, onRetry, onClose, onNavigate }: MeResultsPanelProps) {
+export default function MeResultsPanel({ uid, state, onRetry, onClose, onNavigate, onOpenResult }: MeResultsPanelProps) {
   const [tab, setTab] = useState<MeResultsTab>("all");
 
   useEffect(() => {
@@ -153,7 +156,9 @@ export default function MeResultsPanel({ uid, state, onRetry, onClose, onNavigat
                   }}
                   onOpen={(r: SessionRecord) => {
                     const row = byId.get(r.id);
-                    if (row) onNavigate(row.href);
+                    if (!row) return;
+                    if (onOpenResult) onOpenResult(row);
+                    else onNavigate(row.href);
                   }}
                 />
               )}

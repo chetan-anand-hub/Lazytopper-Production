@@ -136,6 +136,7 @@ import { zeroMarksLost } from "../lib/mistakeDisplay";
 import { loadExamConceptResolvers, type ExamConceptResolvers } from "./mistakeConcept";
 import { __resetProgressBankIndexForTest } from "./progressBankIndex";
 import { typedLoss } from "../test/miLossFixture";
+import { meWeakConceptRowsFrom } from "./meHomeSummary";
 
 const UID = "u-g3";
 
@@ -325,40 +326,43 @@ describe("G3 — the rendered surfaces print the model's numbers", () => {
     }
   });
 
-  it("★ Me/Progress — the hero for the chosen paper, Month then Week, Maths then Science", async () => {
+  it("★ Me/Progress — Fix these first prints the model's weak concepts for the chosen paper, Month then Week, Maths then Science", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/me"]}>
         <MeProgressPage />
       </MemoryRouter>,
     );
-    const heroLost = async (): Promise<number> => {
-      let v = NaN;
-      await waitFor(() => {
-        const t = screen.getByTestId("me-hero-head").textContent || "";
-        const hit = t.match(/(\d+(?:\.\d+)?) marks? on the table/);
-        expect(hit).toBeTruthy();
-        v = Number(hit![1]);
-      }, { timeout: 8000 });
-      return v;
-    };
-    // The expected figure is read ONCE per step (not inside every waitFor poll) and the wait is
-    // given room: under a loaded runner (the IST-midnight pin runs this file in child processes)
-    // the old per-poll model read made the default 1 s wait time out — a flake, not a mismatch.
     const WAIT = { timeout: 8000 };
+    // The page's rows must be the model's ONE weak rule (meWeakConceptRowsFrom), read once per step.
+    const expectFix = async (window: "month" | "week", subject: "maths" | "science") => {
+      const m = await readStudyModel(UID, { window, subject });
+      const want = meWeakConceptRowsFrom(m.progress.concepts)
+        .filter((r) => (m.progress.concepts.find((c) => c.key === r.key)?.examConcept ?? true) !== false)
+        .map((r) => r.key)
+        .sort();
+      await waitFor(() => {
+        const got = Array.from(document.querySelectorAll('[data-testid^="me-fix-"]'))
+          .map((n) => n.getAttribute("data-testid") ?? "")
+          .filter((id) => !/^me-fix-(go|tutor|list)-?/.test(id) && id !== "me-fix")
+          .map((id) => id.slice("me-fix-".length))
+          .sort();
+        // Only the top three show until "Show more"; each shown row is one of the model's weak rows.
+        expect(got.length).toBeLessThanOrEqual(Math.max(3, want.length));
+        for (const k of got) expect(want).toContain(k);
+        if (want.length > 0) expect(got.length).toBeGreaterThan(0);
+      }, WAIT);
+    };
     await user.click(await screen.findByTestId("me-paper-maths"));
-    const monthMaths = (await readStudyModel(UID, { window: "month", subject: "maths" })).progress.totals!.marksLost;
-    expect(await heroLost()).toBe(monthMaths);
-    await user.click(screen.getByRole("button", { name: "Week" }));
-    const weekMaths = (await readStudyModel(UID, { window: "week", subject: "maths" })).progress.totals!.marksLost;
-    await waitFor(async () => expect(await heroLost()).toBe(weekMaths), WAIT);
+    await expectFix("month", "maths");
+    await user.click(screen.getByRole("button", { name: "1 week" }));
+    await expectFix("week", "maths");
     await user.click(screen.getByTestId("me-paper-science"));
-    const weekScience = (await readStudyModel(UID, { window: "week", subject: "science" })).progress.totals!.marksLost;
-    await waitFor(async () => expect(await heroLost()).toBe(weekScience), WAIT);
+    await expectFix("week", "science");
     cleanup();
   });
 
-  it("★ ME-CONCEPT-1 — Me's Concepts tab prints the model's Exam Trends rows and each row's per-concept note", async () => {
+  it("★ ME-CONCEPT-1 — Me's Fix these first prints the model's Exam Trends concept (full name) and the brief names the same concept", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/me"]}>
@@ -371,12 +375,11 @@ describe("G3 — the rendered surfaces print the model's numbers", () => {
     const row = m.progress.concepts.find((r) => r.key === "real-numbers|Fundamental Theorem of Arithmetic");
     expect(row, "precondition: the fixture has the FTA concept row").toBeDefined();
     expect(row!.mistakes).toEqual(m.mistakes.byConcept[row!.key]);
-    const note = conceptMistakesNote(row!.mistakes);
-    expect(note).toBe("Concept gap 1");
-    const view = await screen.findByTestId("me-view-concepts", {}, { timeout: 8000 });
-    await waitFor(() => expect(within(view).getByTestId(`me-concept-note-${row!.key}`).textContent).toBe(note), { timeout: 8000 });
-    expect(within(view).getByText("Fundamental Theorem of Arithmetic")).toBeTruthy();
-    expect(within(view).queryByText("HCF and LCM")).toBeNull(); // the bank label is not shown
+    expect(conceptMistakesNote(row!.mistakes)).toBe("Concept gap 1");
+    const fix = await screen.findByTestId(`me-fix-${row!.key}`, {}, { timeout: 8000 });
+    expect(within(fix).getByText("Fundamental Theorem of Arithmetic")).toBeTruthy();
+    expect(fix.textContent).toContain("Concept gap");
+    expect(within(fix).queryByText("HCF and LCM")).toBeNull(); // the bank label is not shown
     // == the brief: the chapter's weakest Exam Trends concept is the row Me prints.
     expect(briefFromModel(m, "real-numbers").topic.weakConcepts).toEqual(["Fundamental Theorem of Arithmetic"]);
     cleanup();

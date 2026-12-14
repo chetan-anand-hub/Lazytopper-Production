@@ -4,6 +4,7 @@ import {
   MIN_ANSWERS_FOR_REPORT,
   PARENT_REPORT_LINK_LABEL,
   weekTitle,
+  type ParentFullReport,
   type ParentReport,
 } from "./parentReportModel";
 
@@ -59,6 +60,101 @@ function MarksBar({ rows, total }: { rows: ParentReport["typeRows"]; total: numb
   );
 }
 
+const DAY_FILL: Record<"none" | "light" | "active", string> = { none: "#dc2626", light: "#f59e0b", active: "#34b277" };
+
+/** ME-PROGRESS-3 - the whole Progress page on the card: every section the page shows, one panel each. Classes only. */
+function FullBody({ full }: { full: ParentFullReport }) {
+  const maxQ = Math.max(1, ...full.week.bars.map((b) => b.questions));
+  return (
+    <div className="lt-prc__main lt-prc__main--full" data-testid="prc-full">
+      <div className="lt-prc__panel" data-testid="prc-full-stand">
+        <div className="lt-prc__hd">Where {full.title.split(" · ")[0]} stands</div>
+        {full.estimate ? (
+          <div className="lt-prc__big">
+            {full.estimate.low}–{full.estimate.high} <span className="lt-prc__big-of">/ 80 predicted board score</span>
+          </div>
+        ) : (
+          <div className="lt-prc__sub">Board estimate unlocks after 2 full mocks</div>
+        )}
+        {full.lastMock !== null && <div className="lt-prc__sub">Last full mock: {full.lastMock} / 80</div>}
+        {full.tests.length > 0 && (
+          <ol className="lt-prc__tests" data-testid="prc-full-tests">
+            {full.tests.map((t, i) => (
+              <li key={`${t.name}-${i}`}>
+                <span>{t.name}</span>
+                <b>{t.score}</b>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+      {full.fix.length > 0 && (
+        <div className="lt-prc__panel lt-prc__panel--fix" data-testid="prc-full-fix">
+          <div className="lt-prc__hd">Fix these first</div>
+          <ul className="lt-prc__list">
+            {full.fix.map((f) => (
+              <li key={f.concept}>
+                <span>
+                  {f.concept}
+                  <i>{f.chapter}</i>
+                </span>
+                <b>{marksWithUnit(f.marks)}</b>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className="lt-prc__pair">
+        {full.easyMarks && (
+          <div className="lt-prc__panel lt-prc__panel--easy" data-testid="prc-full-easy">
+            <div className="lt-prc__hd">Easy marks</div>
+            <div className="lt-prc__big">{marksWithUnit(full.easyMarks.marks)}</div>
+            <div className="lt-prc__sub">
+              {plural(full.easyMarks.calculation, "mark", "marks")} calculation · {plural(full.easyMarks.silly, "mark", "marks")} silly
+            </div>
+          </div>
+        )}
+        {full.leftBlank !== null && full.leftBlank > 0 && (
+          <div className="lt-prc__panel lt-prc__panel--blank" data-testid="prc-full-blank">
+            <div className="lt-prc__hd">Left blank</div>
+            <div className="lt-prc__big">{marksWithUnit(full.leftBlank)}</div>
+            <div className="lt-prc__sub">Not attempted - time and strategy, not a concept problem</div>
+          </div>
+        )}
+      </div>
+      {full.coverage && (
+        <div className="lt-prc__panel lt-prc__panel--cov" data-testid="prc-full-coverage">
+          <div className="lt-prc__hd">Chapter coverage</div>
+          <div className="lt-prc__sub">
+            {full.coverage.practised} of {full.coverage.total} chapters practised · {full.coverage.strong} strong · {full.coverage.needsWork} need work
+          </div>
+        </div>
+      )}
+      <div className="lt-prc__panel lt-prc__panel--week" data-testid="prc-full-week">
+        <div className="lt-prc__hd">This week</div>
+        <div className="lt-prc__sub">
+          {plural(full.week.questions, "question", "questions")} · {plural(full.week.tests, "test graded", "tests graded")} · {plural(full.week.days, "day practised", "days practised")}
+        </div>
+        <div className="lt-prc__days" data-testid="prc-full-days">
+          {full.week.bars.map((b, i) => (
+            <div key={i} className="lt-prc__day">
+              <svg className="lt-prc__daybar" viewBox="0 0 40 90" preserveAspectRatio="none" aria-hidden="true">
+                <rect x={0} y={0} width={40} height={90} fill="#EEF1F6" />
+                <rect x={0} y={90 - Math.max(6, (b.questions / maxQ) * 90)} width={40} height={Math.max(6, (b.questions / maxQ) * 90)} fill={DAY_FILL[b.tone]} />
+              </svg>
+              <b>{b.questions}</b>
+              <span>{b.label}</span>
+            </div>
+          ))}
+        </div>
+        {full.week.noStudyDays > 0 && (
+          <div className="lt-prc__nostudy">{plural(full.week.noStudyDays, "day", "days")} with no study this week</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ParentReportCard({ report, paid = false }: { report: ParentReport; paid?: boolean }) {
   const thin = report.state === "empty";
   const title = weekTitle(report.firstName, thin);
@@ -67,7 +163,7 @@ export default function ParentReportCard({ report, paid = false }: { report: Par
   // Crisp: two next steps, one when the legend already runs long (the 1080 x 1350 card never overflows).
   const steps = report.nextSteps.slice(0, report.typeRows.length > 4 ? 1 : 2);
   return (
-    <div className="lt-prc" data-testid="parent-report-card" data-state={report.state}>
+    <div className={`lt-prc${report.full ? " lt-prc--full" : ""}`} data-testid="parent-report-card" data-state={report.state}>
       <style>{PRC_CSS}</style>
       <div className="lt-prc__band">
         <div className="lt-prc__brand">
@@ -84,7 +180,9 @@ export default function ParentReportCard({ report, paid = false }: { report: Par
         <div className="lt-prc__title-hi">{title.hi}</div>
       </div>
 
-      {thin ? (
+      {report.full ? (
+        <FullBody full={report.full} />
+      ) : thin ? (
         <div className="lt-prc__main lt-prc__main--thin">
           {report.answersMarked > 0 && (
             <div className="lt-prc__panel lt-prc__thin-count" data-testid="prc-thin-count">
@@ -209,6 +307,25 @@ const PRC_CSS = `
   background: #F4F6FB; color: #0B1430;
   font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Nirmala UI", "Noto Sans Devanagari", sans-serif;
 }
+.lt-prc--full { height: auto; min-height: 1350px; }
+.lt-prc__main--full { flex: none; padding-bottom: 36px; }
+.lt-prc__big { font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 64px; line-height: 1.05; color: #0B1430; }
+.lt-prc__big-of { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; font-size: 26px; font-weight: 600; color: #47526B; }
+.lt-prc__sub { font-size: 26px; color: #33405A; line-height: 1.35; }
+.lt-prc__tests, .lt-prc__list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lt-prc__tests li, .lt-prc__list li { display: flex; justify-content: space-between; gap: 16px; font-size: 26px; color: #1F2A44; }
+.lt-prc__list li span { display: flex; flex-direction: column; font-weight: 700; }
+.lt-prc__list li i { font-style: normal; font-weight: 500; font-size: 21px; color: #47526B; }
+.lt-prc__panel--fix { background: #F1ECFB; }
+.lt-prc__panel--easy { background: #FFF1DC; }
+.lt-prc__panel--blank { background: #E3F0FA; }
+.lt-prc__panel--cov, .lt-prc__panel--week { background: #E6F8EF; }
+.lt-prc__pair { display: flex; gap: 18px; }
+.lt-prc__pair > .lt-prc__panel { flex: 1; min-width: 0; }
+.lt-prc__days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 14px; }
+.lt-prc__day { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 22px; color: #47526B; }
+.lt-prc__daybar { width: 100%; height: 90px; border-radius: 10px; display: block; }
+.lt-prc__nostudy { margin-top: 12px; font-size: 24px; font-weight: 700; color: #B91C1C; }
 .lt-prc__hi { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", "Inter", sans-serif; }
 .lt-prc__band { background: #0B1430; color: #F4F6FB; padding: 44px 64px 100px; flex-shrink: 0; }
 .lt-prc__brand {

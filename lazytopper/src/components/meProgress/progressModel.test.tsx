@@ -1,8 +1,9 @@
 // ME-PROGRESS-2 - the summary / trend / coverage / effort derivations use real records only and never invent a point.
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { coverageFor, lastTestOf, testPointsFor, weeklyEffort } from "./progressModel";
-import { ChapterCoverage, ScoreTrend, SummaryCard, WeekEffort } from "./ProgressSections";
+import { awaitingCounts, awaitingParts, boardPredictionFor, coverageFor, dayTone, lastTestOf, noStudyLine, testPointsFor, weeklyEffort } from "./progressModel";
+import { ChapterCoverage, WeekEffort } from "./ProgressSections";
+import { MemoryRouter } from "react-router-dom";
 import type { MeResultRow } from "../meResults/meResultsModel";
 import type { RungTrend } from "../../services/progressStore";
 
@@ -44,9 +45,9 @@ describe("progressModel", () => {
 
   it("effort counts days, tests and answers from the last 7 days against the 7 before", () => {
     const e = weeklyEffort(rows, NOW);
-    expect(e.thisWeek).toEqual({ days: 2, tests: 1, answers: 2 });
-    expect(e.lastWeek).toEqual({ days: 1, tests: 1, answers: 0 });
-    expect(weeklyEffort([], NOW).thisWeek).toEqual({ days: 0, tests: 0, answers: 0 });
+    expect(e.thisWeek).toEqual({ days: 2, tests: 1, answers: 2, questions: 6 });
+    expect(e.lastWeek).toEqual({ days: 1, tests: 1, answers: 0, questions: 2 });
+    expect(weeklyEffort([], NOW).thisWeek).toEqual({ days: 0, tests: 0, answers: 0, questions: 0 });
   });
 
   it("coverage lists every chapter of the paper; not-attempted marks are not held against a chapter", () => {
@@ -60,24 +61,45 @@ describe("progressModel", () => {
   });
 });
 
+describe("board prediction (the Full Mock scorecard's own rules)", () => {
+  const g = { status: "graded", worksheetId: "ws-x" };
+  const fm = [row("fm1", "full-mock", 46, 80, 20, g), row("fm2", "full-mock", 52, 80, 2, g)];
+  it("locks with fewer than 2 eligible full mocks and keeps the last mock", () => {
+    expect(boardPredictionFor([], "maths", false)).toMatchObject({ state: "locked", lastMock: null });
+    expect(boardPredictionFor(fm.slice(1), "maths", false)).toMatchObject({ state: "locked", lastMock: 52 });
+  });
+  it("is ready from 2, off when the kill switch is on, and ignores the other paper", () => {
+    expect(boardPredictionFor(fm, "maths", false)).toMatchObject({ state: "ready", n: 2, lastMock: 52 });
+    expect(boardPredictionFor(fm, "maths", true).state).toBe("off");
+    expect(boardPredictionFor(fm, "science", false).state).toBe("locked");
+  });
+});
+
+describe("week bars and the awaiting strip", () => {
+  it("colours: 0 red, 1-9 amber, 10+ green", () => {
+    expect([0, 1, 9, 10, 25].map(dayTone)).toEqual(["none", "light", "light", "active", "active"]);
+  });
+  it("names the days with no study", () => {
+    const bar = (tone: "none" | "light" | "active") => ({ day: "d", label: "M", questions: 0, tone }) as never;
+    expect(noStudyLine([bar("active")])).toBeNull();
+    expect(noStudyLine([bar("none"), bar("active")])).toBe("1 day with no study this week");
+    expect(noStudyLine([bar("none"), bar("none"), bar("light")])).toBe("2 days with no study this week");
+  });
+  it("counts waiting papers per surface", () => {
+    const c = awaitingCounts([{ surface: "worksheet" }, { surface: "worksheet" }, { surface: "full-mock" }, { surface: "chapter-test" }]);
+    expect(c).toMatchObject({ total: 4, worksheets: 2, mocks: 1, chapterTests: 1 });
+    expect(awaitingParts(c).join("|")).toContain("2 worksheets");
+  });
+});
+
 describe("ProgressSections", () => {
   it("shows honest empty states", () => {
     render(
-      <>
-        <SummaryCard paper="Maths" last={null} fixNext={[]} next={null} share={null} />
-        <ScoreTrend paper="Maths" points={[]} />
-        <WeekEffort thisWeek={{ days: 0, tests: 0, answers: 0 }} lastWeek={{ days: 0, tests: 0, answers: 0 }} />
-        <ChapterCoverage paper="Maths" rows={coverageFor([], "Maths")} windowPhrase="the last month" />
-      </>,
+      <MemoryRouter>
+        <WeekEffort thisWeek={{ days: 0, tests: 0, answers: 0, questions: 0 }} lastWeek={{ days: 0, tests: 0, answers: 0, questions: 0 }} bars={[]} />
+        <ChapterCoverage rows={coverageFor([], "Maths")} hrefFor={() => "/x"} state={{ back: "/me", backLabel: "Back to Progress" }} />
+      </MemoryRouter>,
     );
-    expect(screen.getByTestId("me-summary-empty").textContent).toContain("No graded Maths test yet");
-    expect(screen.getByTestId("me-trend-empty")).toBeTruthy();
     expect(screen.getByTestId("me-coverage-count").textContent).toBe("0 of 13 practised");
-  });
-
-  it("draws the trend with a list fallback and names the last test's movement", () => {
-    const pts = testPointsFor([row("fm1", "full-mock", 46, 80, 20), row("fm2", "full-mock", 52, 80, 2)], "maths");
-    render(<ScoreTrend paper="Maths" points={pts} />);
-    expect(screen.getByRole("img").getAttribute("aria-label")).toContain("57%, 65%");
   });
 });

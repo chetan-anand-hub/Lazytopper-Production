@@ -1,0 +1,155 @@
+// src/components/meProgress/fixModel.ts
+//
+// ME-PROGRESS-3 - the PURE derivations behind "Fix these first" (concepts), "Easy marks" (the exact questions to re-do) and
+// "Left blank". Nothing here grades, counts a new rule or invents a line:
+//   - a concept is named ONLY by the ONE weak-area rule (services/weakMarks via meWeakConceptRowsFrom): open conceptual marks.
+//     Careless, exam-technique and not-attempted marks never make a concept weak.
+//   - the "last mistake" line comes from the newest live mistake-log entry of that CHAPTER that lost conceptual marks, and only
+//     when the record carries what the line needs; absent otherwise.
+//   - "Re-do these" serves the EXACT bank questions the student slipped on (the entries' questionIds that resolve in the bank,
+//     via planMistakeRetry); a chapter with none resolvable falls back to the concept at the exact numeric marks, never a coarse bucket.
+import { buildDesktopConceptPracticePath, type DesktopRouteContext, type DesktopSubject } from "../../lib/desktop/navigation";
+import { desktopTopicForWeakAreaKey } from "../../lib/desktop/topics";
+import { boardChapterKey, mistakeLossByGroup } from "../../services/progressReadModel";
+import { meWeakConceptRowsFrom } from "../../services/meHomeSummary";
+import { planMistakeRetry } from "../../services/mistakeRetry";
+import { summarizeCareless } from "../../services/mistakeInsightsService";
+import type { MistakeLogEntry } from "../../services/mistakeLogService";
+import type { ConceptRung } from "../../services/progressStore";
+import { buildTutorPath } from "../../pages/tutor/tutorPath";
+
+const round1 = (n: number): number => Math.round(n * 10) / 10;
+
+export interface FixConcept {
+  key: string;
+  /** The concept's full name, as Exam Trends names it. */
+  label: string;
+  chapterKey: string | null;
+  chapterLabel: string;
+  slug: string | null;
+  /** Open conceptual marks (the ONE weak rule). */
+  marks: number;
+  /** "Last mistake in this chapter: Full Mock Q29 · 10 Dec", or null when the record does not carry it. */
+  last: string | null;
+}
+
+const SURFACE_OF_PREFIX: Record<string, string> = {
+  ws: "Worksheet",
+  ct: "Chapter Test",
+  fm: "Full Mock",
+  ci: "Answer Checker",
+};
+
+const shortDate = (iso: string): string | null => {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return null;
+  return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+};
+
+/** "Full Mock Q29 · 10 Dec" from an entry's own question id and timestamp; null when it names neither. */
+export function lastMistakeLine(entry: MistakeLogEntry | undefined): string | null {
+  if (!entry) return null;
+  const qid = String(entry.questionId ?? "").trim();
+  const m = /^(ws|ct|fm|ci):.+:q(\d+)(?:#\d+)?$/.exec(qid);
+  const where = m ? `${SURFACE_OF_PREFIX[m[1]]} Q${m[2]}` : qid ? "Quick Practice" : null;
+  const when = shortDate(entry.timestamp);
+  if (!where && !when) return null;
+  return `Last mistake in this chapter: ${[where, when].filter(Boolean).join(" · ")}`;
+}
+
+/** The weak concept rows (conceptual marks only), biggest first, each with its chapter and last-mistake line. */
+export function fixConceptsFrom(
+  concepts: readonly ConceptRung[],
+  paper: DesktopSubject,
+  byChapter: Record<string, MistakeLogEntry[]>,
+): FixConcept[] {
+  const examOnly = concepts.filter((c) => c.examConcept !== false);
+  const out: FixConcept[] = [];
+  for (const row of meWeakConceptRowsFrom(examOnly)) {
+    const chapterKey = row.chapter ? boardChapterKey(row.chapter) || null : null;
+    const meta = chapterKey ? desktopTopicForWeakAreaKey(chapterKey) : undefined;
+    if (meta?.subject && meta.subject !== paper) continue;
+    const entries = chapterKey ? byChapter[chapterKey] ?? [] : [];
+    const newest = entries.find((e) => mistakeLossByGroup([e]).knowledge > 0);
+    out.push({
+      key: row.key,
+      label: row.label,
+      chapterKey,
+      chapterLabel: meta?.name ?? "",
+      slug: meta?.slug ?? null,
+      marks: row.lost,
+      last: lastMistakeLine(newest),
+    });
+  }
+  return out;
+}
+
+/** The tutor entry for a concept: its chapter, the concept by name, and the Me back-nav query. A concept the tutor cannot use
+ *  yet is still passed (`concept=`), so it can pick it up when it learns to. */
+export function tutorPathForConcept(paper: DesktopSubject, c: Pick<FixConcept, "slug" | "label">, ctx: DesktopRouteContext): string | null {
+  if (!c.slug) return null;
+  return buildTutorPath({ subject: paper, topicKey: c.slug, concept: c.label, source: ctx.source, returnTo: ctx.returnTo });
+}
+
+/* ------------------------------------------------------------ easy marks */
+
+export interface RedoGroup {
+  chapterKey: string;
+  chapterLabel: string;
+  slug: string | null;
+  /** Careless marks (calculation + silly) in this chapter. */
+  marks: number;
+  /** Bank ids of the careless entries' questions that resolve in the bank - the EXACT questions to re-do. */
+  exactIds: string[];
+  /** Where "Re-do" goes: the exact ids when there are any, else the concept at the exact numeric marks, else null. */
+  path: string | null;
+  kind: "exact" | "similar" | "none";
+}
+
+/** Careless entries (calculation / silly), grouped by chapter, biggest first, each with the practice href that re-serves them. */
+export function redoGroupsFrom(
+  entries: readonly MistakeLogEntry[],
+  paper: DesktopSubject,
+  ctx: DesktopRouteContext & { backLabel?: string },
+): RedoGroup[] {
+  interface Acc { marks: number; ids: string[]; fallback: { concept: string; marks: number | null } | null }
+  const byChapter = new Map<string, Acc>();
+  for (const e of entries) {
+    const slip = summarizeCareless([e]);
+    if (slip.marksLost <= 0 && slip.count <= 0) continue;
+    const key = boardChapterKey(e.topic);
+    if (!key) continue;
+    const acc = byChapter.get(key) ?? { marks: 0, ids: [], fallback: null };
+    acc.marks = round1(acc.marks + slip.marksLost);
+    const plan = planMistakeRetry(e);
+    if (plan.kind === "exact") {
+      if (!acc.ids.includes(plan.bankQuestionId)) acc.ids.push(plan.bankQuestionId);
+    } else if (plan.kind === "similar" && plan.concept && !acc.fallback) {
+      acc.fallback = { concept: plan.concept, marks: plan.marks };
+    }
+    byChapter.set(key, acc);
+  }
+  const groups: RedoGroup[] = [];
+  for (const [chapterKey, acc] of byChapter) {
+    const meta = desktopTopicForWeakAreaKey(chapterKey);
+    if (meta?.subject && meta.subject !== paper) continue;
+    const slug = meta?.slug ?? null;
+    let path: string | null = null;
+    let kind: RedoGroup["kind"] = "none";
+    if (slug && acc.ids.length > 0) {
+      kind = "exact";
+      path = buildDesktopConceptPracticePath({ subject: paper, topic: slug, focusBankIds: acc.ids, count: acc.ids.length, ...ctx });
+    } else if (slug && acc.fallback) {
+      kind = "similar";
+      path = buildDesktopConceptPracticePath({
+        subject: paper,
+        topic: slug,
+        focus: acc.fallback.concept,
+        markBand: acc.fallback.marks !== null ? String(acc.fallback.marks) : undefined,
+        ...ctx,
+      });
+    }
+    groups.push({ chapterKey, chapterLabel: meta?.name ?? chapterKey, slug, marks: acc.marks, exactIds: acc.ids, path, kind });
+  }
+  return groups.sort((a, b) => b.marks - a.marks || a.chapterKey.localeCompare(b.chapterKey));
+}
