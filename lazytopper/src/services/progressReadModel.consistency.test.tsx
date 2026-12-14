@@ -120,6 +120,7 @@ vi.mock("../context/AuthContext", () => ({
   useAuth: () => ({ user: { uid: "u-g3", displayName: "Asha Rao" }, loading: false, mistakeLogsHydrated: 0 }),
 }));
 
+import { weakAreasFromModel } from "./weakAreas";
 import {
   READ_WINDOWS,
   readStudyModel,
@@ -336,10 +337,10 @@ describe("G3 — the rendered surfaces print the model's numbers", () => {
     const WAIT = { timeout: 8000 };
     // The page's rows must be the model's ONE weak rule (meWeakConceptRowsFrom), read once per step.
     const expectFix = async (window: "month" | "week", subject: "maths" | "science") => {
-      const m = await readStudyModel(UID, { window, subject });
-      const want = meWeakConceptRowsFrom(m.progress.concepts)
-        .filter((r) => (m.progress.concepts.find((c) => c.key === r.key)?.examConcept ?? true) !== false)
-        .map((r) => r.key)
+      // ME-PROGRESS-5: the rows are the weak AREAS (chapters) the sidebar card counts - the ONE weak rule over the unscoped read.
+      const m = await readStudyModel(UID, { window });
+      const want = weakAreasFromModel(m, subject === "maths" ? "Maths" : "Science")
+        .map((r) => r.topicKey)
         .sort();
       await waitFor(() => {
         const got = Array.from(document.querySelectorAll('[data-testid^="me-fix-"]'))
@@ -376,8 +377,9 @@ describe("G3 — the rendered surfaces print the model's numbers", () => {
     expect(row, "precondition: the fixture has the FTA concept row").toBeDefined();
     expect(row!.mistakes).toEqual(m.mistakes.byConcept[row!.key]);
     expect(conceptMistakesNote(row!.mistakes)).toBe("Concept gap 1");
-    const fix = await screen.findByTestId(`me-fix-${row!.key}`, {}, { timeout: 8000 });
-    expect(within(fix).getByText("Fundamental Theorem of Arithmetic")).toBeTruthy();
+    // ME-PROGRESS-5: the row is the weak AREA (chapter) the sidebar counts; it names the weakest Exam Trends concept inside it.
+    const fix = await screen.findByTestId("me-fix-real-numbers", {}, { timeout: 8000 });
+    expect(fix.textContent).toContain("Fundamental Theorem of Arithmetic");
     expect(fix.textContent).toContain("Concept gap");
     expect(within(fix).queryByText("HCF and LCM")).toBeNull(); // the bank label is not shown
     // == the brief: the chapter's weakest Exam Trends concept is the row Me prints.
