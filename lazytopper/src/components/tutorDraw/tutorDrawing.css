@@ -1,0 +1,33 @@
+/* TUTOR-VISUAL-1 V6 — the tutor's accurate drawing card. */
+.lt-tdraw { margin: 10px 0 0; padding: 10px; border: 1px solid var(--lt-green-line, #cfe3d6); border-radius: 12px; background: #fff; max-width: 420px; }
+.lt-tdraw__svg { width: 100%; height: auto; display: block; }
+.lt-tdraw__svg .ax { stroke: #8a94a6; stroke-width: 1; }
+.lt-tdraw__svg .curve { fill: none; stroke: #127a4a; stroke-width: 2; }
+.lt-tdraw__svg .edge { fill: none; stroke: #13233f; stroke-width: 1.6; }
+.lt-tdraw__svg .edge--thick { stroke-width: 3.2; }
+.lt-tdraw__svg .edge--sight { stroke-dasharray: 5 3; }
+.lt-tdraw__svg .aux { fill: none; stroke: #8a94a6; stroke-width: 1; stroke-dasharray: 3 3; }
+.lt-tdraw__svg .pt { fill: #13233f; }
+.lt-tdraw__svg .pt--key { fill: #127a4a; }
+.lt-tdraw__svg .bar { fill: #d8efe2; stroke: #127a4a; stroke-width: 1; }
+.lt-tdraw__svg .res { fill: #fff; stroke: #13233f; stroke-width: 1.6; }
+.lt-tdraw__svg .meter { fill: #fff; stroke: #13233f; stroke-width: 1.4; }
+.lt-tdraw__svg .optic { fill: none; stroke: #2b5fa8; stroke-width: 2.4; }
+.lt-tdraw__svg .obj, .lt-tdraw__svg .img { stroke: #13233f; stroke-width: 2.2; }
+.lt-tdraw__svg .img--virtual { stroke-dasharray: 4 3; }
+.lt-tdraw__svg .ray { fill: none; stroke: #c0392b; stroke-width: 1.3; }
+.lt-tdraw__svg .ray--virtual { stroke-dasharray: 4 3; opacity: 0.7; }
+.lt-tdraw__svg .ray--white { stroke: #8a94a6; stroke-width: 2; }
+.lt-tdraw__svg .glass { fill: #eef5fb; stroke: #2b5fa8; stroke-width: 1.4; }
+.lt-tdraw__svg .b-red { stroke: #d62828; } .lt-tdraw__svg .b-ora { stroke: #f77f00; } .lt-tdraw__svg .b-yel { stroke: #e9c46a; }
+.lt-tdraw__svg .b-grn { stroke: #2a9d8f; } .lt-tdraw__svg .b-blu { stroke: #277da1; } .lt-tdraw__svg .b-ind { stroke: #4b3f9e; }
+.lt-tdraw__svg .b-vio { stroke: #8e44ad; }
+.lt-tdraw__svg .lab { font: 10px "Inter", system-ui, sans-serif; fill: #13233f; }
+.lt-tdraw__svg .lab--v { font-weight: 700; font-size: 11px; }
+.lt-tdraw__svg .lab--sub { fill: #5a6478; font-size: 9px; }
+.lt-tdraw__svg .lab--side { fill: #127a4a; font-weight: 600; }
+.lt-tdraw__svg .lab--prime { fill: #127a4a; font-weight: 700; font-size: 11px; }
+.lt-tdraw__cap { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; font-size: 12.5px; color: #13233f; }
+.lt-tdraw__fact { color: #2c3a52; }
+.lt-tdraw__note { color: #5a6478; font-size: 11.5px; }
+.lt-tdraw__fail { margin: 8px 0 0; font-size: 12.5px; color: #5a6478; }

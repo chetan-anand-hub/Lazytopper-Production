@@ -14,6 +14,7 @@
 'use strict';
 
 const { buildTutorSystemPrompt } = require('../prompts/tutorSystemPrompt.cjs');
+const { drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE } = require('../services/tutorDrawSpec.cjs');
 const { extractKeyFlagTag, detectKeyMismatch } = require('../services/keyTrust.cjs');
 const { recordKeyDispute } = require('../services/keyDisputes.cjs');
 // UPLOAD-READ-1 PR-B (D138): the tutor takes a student's image/PDF (validateMentorImagePayload), so it reads its body with the file-route cap.
@@ -1136,7 +1137,10 @@ function createTutorRoute(deps) {
     // TUTOR-KEY-TRUST-1: the prompt may say "I've flagged it" ONLY when the server will really log (verified uid + a keyed anchor + Firestore).
     const flagUid = await resolveFlagUid(req, anchorQuestion);
     const canFlag = !!flagUid;
-    const systemPrompt = buildTutorSystemPrompt({ topicLabel: chapterGiven, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, canFlag,
+    // TUTOR-VISUAL-1 V6: what this chapter may draw (biology / chemistry: nothing).
+    const topicKeyIn = String(payload.topicKey || '').trim().toLowerCase();
+    const drawKinds = drawKindsFor(subject, topicKeyIn);
+    const systemPrompt = buildTutorSystemPrompt({ topicLabel: chapterGiven, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, canFlag, drawKinds,
       // TUTOR-POLISH-1: true only when logKeyDisputes WILL file the 'challenge' report this turn (same predicate as there).
       keyDisputed: canFlag && studentDisputesKey(studentLast) });
 
@@ -1243,7 +1247,9 @@ function createTutorRoute(deps) {
       // a missing/garbled tag yields offer:null (no CTA, never a crash). Runs on the model
       // OUTPUT only — orthogonal to the language-steering append (which edits the INPUT).
       // TUTOR-KEY-TRUST-1: the hidden key-dispute flag is stripped FIRST, so it can never reach the client or the store.
-      const flagOut = extractKeyFlagTag(raw);
+      // TUTOR-VISUAL-1 V6: the structured drawing spec is pulled out FIRST (its JSON never reaches the student).
+      const drawOut = extractDrawBlock(raw);
+      const flagOut = extractKeyFlagTag(drawOut.text);
       const offerOut = extractOfferTag(flagOut.text);
       // Stage 3: strip the figure sentinel too (same OUTPUT pass, order-independent — the
       // two tags are on their own lines). Validate against the curated set for this topic.
@@ -1285,8 +1291,23 @@ function createTutorRoute(deps) {
       // TUTOR-FIX-2 T4: count (never rewrite) a reply that talks about an on-screen diagram
       // without a valid figure tag — the student would be pointed at a panel that is not there.
       if (!figure && mentionsDiagram(text)) telemetry.increment('tutor.diagram_claim_without_tag');
+      // TUTOR-VISUAL-1 V6: validate the drawing against the chapter and the student's own numbers; an invalid
+      // one is never shown, and the reply says so honestly.
+      let drawing = null;
+      if (drawOut.block !== null && offerSource !== 'attribution-override') {
+        const studentWords = convo.filter((m) => m.role === 'user').slice(-4).map((m) => (m.parts || []).map((p) => (p && typeof p.text === 'string' ? p.text : '')).join(' ')).join('\n');
+        const sourceText = [studentWords, anchorQuestion ? anchorQuestion.questionText : '', returnedWork && returnedWork.question ? returnedWork.question : ''].join('\n');
+        const d = normalizeDrawSpec(drawOut.block, { subject, topicKey: topicKeyIn, sourceText });
+        if (d.ok) {
+          drawing = d.spec;
+          telemetry.increment(`tutor.drawing.${d.spec.kind}`);
+        } else {
+          text = `${stripDrawPointers(text)}\n\n${DRAW_FAILED_LINE}`.trim();
+          telemetry.increment('tutor.drawing_rejected');
+        }
+      }
       // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
-      const honest = honestPanelText(text, !!figure);
+      const honest = honestPanelText(text, !!figure || !!drawing);
       if (honest.changed) {
         text = honest.text;
         telemetry.increment('tutor.panel_claim_rewritten');
@@ -1300,7 +1321,7 @@ function createTutorRoute(deps) {
       // TUTOR-FIX-1: honest cut-off signal — true only when the model stopped at its token limit.
       const truncated = Boolean(reply && reply.finishReason === 'MAX_TOKENS');
       // offerSource is additive ('model' | 'safety-net' | null); older clients ignore it.
-      return sendJson(res, 200, { ...bonusField(req), reply: text, offer, offerSource, figure, truncated, model: MODEL, provider: ACTIVE_PROVIDER || 'gemini' });
+      return sendJson(res, 200, { ...bonusField(req), reply: text, offer, offerSource, figure, ...(drawing ? { drawing } : {}), truncated, model: MODEL, provider: ACTIVE_PROVIDER || 'gemini' });
     } catch (err) {
       console.error('[tutor] generation failed:', err && err.message);
       const status = err && err.status === 504 ? 504 : 500;
