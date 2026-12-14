@@ -603,6 +603,29 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "erasure, so a parent's link stops working when the student deletes their account.",
   },
 
+  // ── Firestore: parent FULL-report links (server-only, PARENT-REPORT-LINK-1) ──────
+  {
+    id: "parentFullReports",
+    kind: "firestore-collection",
+    path: "parentFullReports/{linkId}",
+    holds:
+      "Private read-only links to the student's Progress report that they chose to share with a " +
+      "parent, keyed by the SHA-256 of the link's token (the token itself is never stored), with " +
+      "the student's `uid` as a FIELD: a copy of what the shared report shows - the subject and " +
+      "window, the predicted board score, graded test names and scores, the concepts to fix with " +
+      "marks, easy and blank marks, chapter coverage counts and the week's study counts, plus the " +
+      "student's first name only if they ticked the box - with created, expiry (30 days) and " +
+      "revoked fields. No questions, no answers, no email, no phone.",
+    mechanism: "admin-sdk-required",
+    exportable: true,
+    notes:
+      "Written only by server/routes/parentFullReport.cjs through the Admin SDK for the " +
+      "signed-in student's own report; NOT declared in firestore.rules, so browsers fall to the " +
+      "deny-all catch-all. Field-keyed like `parentReports`: export and erasure QUERY " +
+      "`where('uid','==',uid)`. Deleted on erasure, so a parent's link stops working when the " +
+      "student deletes their account.",
+  },
+
   // ── Firestore: AI usage ledger (server-only, METER-1) ────────────────────────────
   {
     id: "usageLedger",

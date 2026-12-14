@@ -230,6 +230,7 @@
           p = String(p || "/").split("?")[0].split("#")[0];
           if (p.charAt(0) !== "/") p = "/" + p;
           if (/^\/u\/[^/]+.*$/.test(p)) p = "/u/:token";
+          if (/^\/r\/[^/]+.*$/.test(p)) p = "/r/:token"; // PARENT-REPORT-LINK-1: the parent link's token is a capability
           p = p
             .split("/")
             .map(function (s) {
@@ -286,7 +287,7 @@
       (function () {
         var loc = window.location;
         var full = loc.pathname || "/";
-        if (/^(?:\/app)?\/u(?:\/|$)/.test(full)) return;
+        if (/^(?:\/app)?\/[ur](?:\/|$)/.test(full)) return; // /u hand-off + /r parent report link: no pixel
         var host = loc.hostname;
         if (
           host === "127.0.0.1" ||
@@ -302,6 +303,7 @@
           p = String(p || "/").split("?")[0].split("#")[0];
           if (p.charAt(0) !== "/") p = "/" + p;
           if (/^\/u\/[^/]+.*$/.test(p)) p = "/u/:token";
+          if (/^\/r\/[^/]+.*$/.test(p)) p = "/r/:token"; // PARENT-REPORT-LINK-1: the parent link's token is a capability
           p = p
             .split("/")
             .map(function (s) {
@@ -432,7 +434,7 @@
     <script>
       (function () {
         var loc = window.location;
-        if (/^(?:\/app)?\/u(?:\/|$)/.test(loc.pathname || "/")) return;
+        if (/^(?:\/app)?\/[ur](?:\/|$)/.test(loc.pathname || "/")) return; // /u + /r (parent report link)
         var host = loc.hostname;
         if (
           host === "127.0.0.1" ||

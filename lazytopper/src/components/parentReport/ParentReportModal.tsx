@@ -12,6 +12,15 @@ import {
   type MintedResultLink,
   type ParentResultKind,
 } from "./parentResultLink";
+import {
+  createParentFullReportLink,
+  listParentFullReportLinks,
+  parentFullReportShareText,
+  parentFullReportUrl,
+  revokeParentFullReportLink,
+  type CreatedParentFullReportLink,
+  type ParentFullReportListItem,
+} from "./parentFullReportLink";
 import { useSubscription } from "../../hooks/useSubscription";
 import { isPaidPremium } from "../../services/subscriptionService";
 import { readStudyModel, type StudyReadModel } from "../../services/progressReadModel";
@@ -68,6 +77,10 @@ export interface ParentReportModalProps {
   full?: ParentFullReport | null;
   /** Test seam: mint the result link (default: POST /api/parent-report/link). */
   mintLink?: (resultId: string) => Promise<MintedResultLink>;
+  /** PARENT-REPORT-LINK-1 test seams (defaults: the server routes). Used only with `full`. */
+  createFullLink?: (full: ParentFullReport, firstName: string | null) => Promise<CreatedParentFullReportLink>;
+  listFullLinks?: () => Promise<ParentFullReportListItem[]>;
+  revokeFullLink?: (id: string) => Promise<void>;
 }
 
 /** The result link's state: being made, made, or not available (the message goes without it). */
@@ -104,6 +117,9 @@ export default function ParentReportModal({
   resultRef = null,
   full = null,
   mintLink = mintParentResultLink,
+  createFullLink = createParentFullReportLink,
+  listFullLinks = listParentFullReportLinks,
+  revokeFullLink = revokeParentFullReportLink,
 }: ParentReportModalProps) {
   // PARENT-PAID-1: display only — picks the PNG's footer text; the server decides nothing from it.
   const paid = isPaidPremium(useSubscription().status);
@@ -138,15 +154,48 @@ export default function ParentReportModal({
     };
   }, [resultRef, mintLink]);
   const [phase, setPhase] = useState<Phase>("loading");
-  const [model, setModel] = useState<StudyReadModel | null>(null);
   const [showName, setShowName] = useState(false);
+  const firstName = firstNameOf(displayName);
+
+  // PARENT-REPORT-LINK-1 (owner ruling 14 Dec 2026) - "Share full report with parents" ALSO creates a private
+  // read-only link (/r/<token>) to the report as it is drawn here. Made when the sheet opens (the student's tap),
+  // so the Share tap itself never waits on the network; re-made if the first-name box changes (the link carries
+  // exactly what the card shows). A link that was never shared is stopped again when it is replaced or the sheet
+  // closes. A failure only means the message goes without the link, exactly as before.
+  const [fullLink, setFullLink] = useState<{ id: string; url: string } | null>(null);
+  const [linksVersion, setLinksVersion] = useState(0);
+  const sharedLinkId = useRef<string | null>(null);
+  const fullKey = useMemo(() => (full ? JSON.stringify(full) : ""), [full]);
+  useEffect(() => {
+    if (!full) return;
+    let alive = true;
+    let createdId: string | null = null;
+    setFullLink(null);
+    createFullLink(full, showName ? firstName : null)
+      .then((made) => {
+        createdId = made.id;
+        if (!alive) {
+          revokeFullLink(made.id).catch(() => {});
+          return;
+        }
+        setFullLink({ id: made.id, url: parentFullReportUrl(made.token, siteOrigin(), siteBase()) });
+        setLinksVersion((v) => v + 1);
+      })
+      .catch(() => {
+        /* the message goes without the link */
+      });
+    return () => {
+      alive = false;
+      if (createdId && sharedLinkId.current !== createdId) revokeFullLink(createdId).catch(() => {});
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `fullKey` is `full` by value
+  }, [fullKey, showName, firstName, createFullLink, revokeFullLink]);
+  const [model, setModel] = useState<StudyReadModel | null>(null);
   // The PNG drawn for a given card; a stale one (the name box changed) is never shown or sent.
   const [drawn, setDrawn] = useState<{ report: ParentReport; blob: Blob; url: string | null } | null>(null);
   const [share, setShare] = useState<SharePhase>("idle");
   const shownSent = useRef(false);
   const closeRef = useRef<HTMLButtonElement | null>(null);
-
-  const firstName = firstNameOf(displayName);
 
   useEffect(() => {
     let alive = true;
@@ -217,7 +266,11 @@ export default function ParentReportModal({
       setLink({ kind: "none" });
     }
     const ready = link.kind === "ready" ? link : null;
-    const text = withResultLink(parentReportShareText(report), ready ? ready.url : null);
+    const fullShared = full && fullLink ? fullLink : null;
+    if (fullShared) sharedLinkId.current = fullShared.id;
+    const text = fullShared
+      ? parentFullReportShareText(report.firstName, full ? full.title : "", fullShared.url)
+      : withResultLink(parentReportShareText(report), ready ? ready.url : null);
     const sharedWith = (method: "native" | "whatsapp_link") => {
       trackParentReportShare(placement, method);
       if (ready) trackParentReportShared(ready.resultKind, method);
@@ -282,6 +335,12 @@ export default function ParentReportModal({
           {full ? "Your Progress report: scores, concepts and effort. No questions or answers." : "This week\u2019s totals only \u2014 no questions, no answers."}
           {firstName ? " Your name is shown only if you tick the box." : ""}
         </p>
+        {full && fullLink && (
+          <p className="lt-prm__sub" data-testid="prm-full-link-note">
+            The message also carries a private link to this report. Parents open it without signing in; it works for 30
+            days and you can stop sharing below.
+          </p>
+        )}
         {link.kind === "ready" && (
           <p className="lt-prm__sub" data-testid="prm-link-note">
             The message also carries a private link to this result: your first name, the score and where marks
@@ -328,6 +387,13 @@ export default function ParentReportModal({
         >
           {share === "busy" ? "Opening…" : "Share on WhatsApp"}
         </button>
+        {full && (
+          <ActiveLinks
+            version={linksVersion}
+            list={listFullLinks}
+            revoke={revokeFullLink}
+          />
+        )}
         {share === "shared" && (
           <p className="lt-prm__ok" role="status" data-testid="prm-done">
             Shared. You can share it again any time.
@@ -346,6 +412,66 @@ export default function ParentReportModal({
       </div>
     </div>
   );
+}
+
+/** "Links you have shared": the student's own active links, each with "Stop sharing". */
+function ActiveLinks({
+  version,
+  list,
+  revoke,
+}: {
+  version: number;
+  list: () => Promise<ParentFullReportListItem[]>;
+  revoke: (id: string) => Promise<void>;
+}) {
+  const [items, setItems] = useState<ParentFullReportListItem[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    list()
+      .then((l) => alive && setItems(l))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [version, list]);
+  if (items.length === 0 && !failed) return null;
+  const stop = async (id: string) => {
+    setBusy(id);
+    setFailed(false);
+    try {
+      await revoke(id);
+      setItems((prev) => prev.filter((i) => i.id !== id));
+    } catch {
+      setFailed(true);
+    }
+    setBusy(null);
+  };
+  return (
+    <div className="lt-prm__links" data-testid="prm-links">
+      <h3 className="lt-prm__links-h">Links you are sharing</h3>
+      <ul className="lt-prm__links-list">
+        {items.map((i) => (
+          <li key={i.id} className="lt-prm__link-row">
+            <span>
+              {i.title || "Progress report"}
+              <span className="lt-prm__link-till"> · till {linkDate(i.expiresAt)}</span>
+            </span>
+            <button type="button" className="lt-prm__stop" disabled={busy === i.id} onClick={() => stop(i.id)} data-testid="prm-stop">
+              Stop sharing
+            </button>
+          </li>
+        ))}
+      </ul>
+      {failed && <p className="lt-prm__err">Couldn&rsquo;t stop that link. Please try again.</p>}
+    </div>
+  );
+}
+
+function linkDate(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
 }
 
 const PRM_CSS = `
@@ -381,4 +507,11 @@ const PRM_CSS = `
 .lt-prm__share:disabled { opacity: 0.6; cursor: progress; }
 .lt-prm__ok { font-size: 12.5px; color: hsl(152, 55%, 30%); margin: 8px 0 0; }
 .lt-prm__err { font-size: 13px; color: #a14a12; margin: 10px 0 0; }
+.lt-prm__links { margin-top: 16px; border-top: 1px solid #e3e8f3; padding-top: 12px; }
+.lt-prm__links-h { font-size: 13px; font-weight: 700; margin: 0 0 8px; }
+.lt-prm__links-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lt-prm__link-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; }
+.lt-prm__link-till { color: #5b6b82; }
+.lt-prm__stop { border: 1.5px solid #c9d2e6; background: #fff; color: #15233a; border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.lt-prm__stop:disabled { opacity: 0.6; cursor: progress; }
 `;

@@ -127,6 +127,8 @@ export function analyticsEnabled(): boolean {
  */
 const REDACTIONS: ReadonlyArray<readonly [RegExp, string]> = [
   [/^\/u\/[^/]+.*$/, "/u/:token"],
+  // PARENT-REPORT-LINK-1: /r/<token> is a parent's read-only report link; the token is a capability.
+  [/^\/r\/[^/]+.*$/, "/r/:token"],
 ];
 
 /**

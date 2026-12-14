@@ -5,7 +5,7 @@
  * route -> parent map (routeParents.ts) loads lazily with the row. routeParents.test.ts proves the two agree on every
  * route in App.tsx.
  */
-const HIDDEN = /^\/(welcome|browse|exam-simulation|intent|class-12)?$|^\/(chapter-test|full-mock|topic-mock|tutor|u)\/|^\/(login|sign-up)(\/|$)/;
+const HIDDEN = /^\/(welcome|browse|exam-simulation|intent|class-12)?$|^\/(chapter-test|full-mock|topic-mock|tutor|u|r)\/|^\/(login|sign-up)(\/|$)/;
 
 export function isRouteNavHidden(pathname: string): boolean {
   return HIDDEN.test(pathname);

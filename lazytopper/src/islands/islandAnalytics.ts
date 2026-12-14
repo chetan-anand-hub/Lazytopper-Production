@@ -54,6 +54,7 @@ export function normalisePath(rawPath: string): string {
   let path = String(rawPath || "/").split("?")[0].split("#")[0];
   if (!path.startsWith("/")) path = `/${path}`;
   if (/^\/u\/[^/]+.*$/.test(path)) path = "/u/:token";
+  if (/^\/r\/[^/]+.*$/.test(path)) path = "/r/:token";
   path = path.split("/").map(redactSegment).join("/");
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
   if (path.length > 200) path = path.slice(0, 200);
