@@ -142,7 +142,7 @@
     "test:server:guest-pay": "node --test server/routes/guestPay.test.cjs server/routes/gstOrderDetails.test.cjs",
     "test:server:gst-invoice": "node --test server/services/gstInvoice.test.cjs",
     "test:server:email-code": "node --test server/routes/emailCode.test.cjs",
-    "test:server:parent-report": "node --test server/routes/parentReport.test.cjs",
+    "test:server:parent-report": "node --test server/routes/parentReport.test.cjs server/routes/parentFullReport.test.cjs",
     "test:server:mistake-split": "node --test server/routes/adminMistakeSplit.test.cjs",
     "test:server:admin-extend": "node --test server/services/premiumExtension.test.cjs server/routes/adminExtendPremium.test.cjs",
     "test:server:topup-spend": "node --test server/services/topup.spend.test.cjs",
