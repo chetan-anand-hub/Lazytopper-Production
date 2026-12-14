@@ -61,6 +61,8 @@ import { practiceOwnerTag } from "../../lib/practice/practiceReturnSnapshot";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
 import { composeProgressConceptOpener } from "./progressArrival";
+import { dailyFixReturnedWork } from "../../lib/tutorSticky/dailyFix";
+import { getMistakeLogs } from "../../services/mistakeLogService";
 import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn } from "./tutorReturnMeta";
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
@@ -100,7 +102,12 @@ export interface UseTutorSessionArgs {
   /** TUTOR-MI-FIX-1 A4 - opened from Progress on a validated `concept`: open with that concept and the
    *  student's last graded work on it. */
   progressArrival?: boolean;
+  /** TUTOR-MI-FIX-1 S3 - the daily-fix mistake entry id (URL `fix`). */
+  fixKey?: string;
 }
+
+/** How far back the daily-fix hop looks for its mistake entry (the card shows live mistakes). */
+const DAILY_FIX_LOOKBACK_DAYS = 120;
 
 export interface UseTutorSession {
   opener: TutorOpener;
@@ -219,6 +226,7 @@ export function useTutorSession({
   fromRecordId,
   fromQuestionId,
   progressArrival,
+  fixKey,
 }: UseTutorSessionArgs): UseTutorSession {
   const uid = user?.uid ?? null;
 
@@ -674,6 +682,29 @@ export function useTutorSession({
       live = false;
     };
   }, [uid, topicKey, subject]);
+
+  // TUTOR-MI-FIX-1 S3 - arrived from the daily "Fix 3 lost marks" card (`fix` = the student's OWN mistake
+  // entry id): the tutor is handed THAT mistake - its question, the marks lost and the mistake group - as
+  // the one-shot context (the card's path already carries the concept and, for a bank question, `q`). A
+  // missing / resolved / another account's entry hands nothing (uid-scoped read). Once per fix id.
+  const fixLoadedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!uid || !fixKey || fixLoadedRef.current === fixKey) return;
+    fixLoadedRef.current = fixKey;
+    let live = true;
+    void (async () => {
+      try {
+        const entries = await getMistakeLogs(uid, DAILY_FIX_LOOKBACK_DAYS);
+        const rw = dailyFixReturnedWork(entries.find((e) => e.id === fixKey));
+        if (live && rw && !returnedWorkRef.current) returnedWorkRef.current = rw;
+      } catch {
+        /* honest-or-silent: the tutor opens on the concept only */
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [uid, fixKey]);
 
   // TUTOR-MI-FIX-1 A4 - arrived from Progress on a validated concept: ONE opener names the concept and the
   // student's last graded work on it, from the brief above (the same read Progress shows). Once per

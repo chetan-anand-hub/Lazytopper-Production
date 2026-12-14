@@ -327,6 +327,7 @@ function TutorSession() {
     fromRecordId: searchParams.get("from") || undefined,
     fromQuestionId: questionId,
     progressArrival: fromProgress && !!concept,
+    fixKey: searchParams.get("fix") || undefined,
   });
 
   // TUTOR-UX-1 (B) — arriving on a RESTORED thread with a `concept` param. Today the concept-aware

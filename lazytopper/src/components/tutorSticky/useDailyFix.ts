@@ -8,6 +8,7 @@ import {
   selectDailyFixes,
   type DailyFixItem,
 } from "../../lib/tutorSticky/dailyFix";
+import { syncClearedFixesFromCloud } from "../../lib/tutorSticky/dailyFixCloud";
 
 /**
  * TUTOR-STICKY-1 — the daily-fix card's data: the student's own unresolved mistakes (the shared
@@ -35,6 +36,10 @@ export function useDailyFix(gen = 0): DailyFixState | null {
     window.addEventListener(DAILY_FIX_CHANGED_EVENT, bump);
     return () => window.removeEventListener(DAILY_FIX_CHANGED_EVENT, bump);
   }, []);
+  // TUTOR-MI-FIX-1 S4 - the done-state is per account: merge the account's cleared fixes into this device.
+  useEffect(() => {
+    if (uid) void syncClearedFixesFromCloud(uid);
+  }, [uid]);
 
   const complete = status === "ok" && read?.all.mistakes.complete === true;
   const entries = complete ? read!.all.mistakes.entries : null;
