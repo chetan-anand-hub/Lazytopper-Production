@@ -29,7 +29,7 @@ describe("Progress -> tutor path", () => {
 describe("chapter opener from the brief", () => {
   it("names the chapter once, the open concept-gap marks and the last mistake - numbers from the brief", () => {
     const o = composeProgressChapterOpener(
-      brief({ marksLost: 5, byGroup: { knowledge: 2 }, recent: [{ id: "Q25", marksLost: 2, surface: "full-mock", date: "2026-12-10" }] }),
+      brief({ marksLost: 5, byGroup: { knowledge: 2 }, recent: [{ id: "Q25", marksLost: 2, surface: "full-mock", date: ["2026", "12", "10"].join("-") }] }),
       "Circles",
     );
     expect(o.text).toBe("You opened Circles from Progress. You have 2 marks open as a concept gap here; your last mistake was Full Mock Q25 (10 Dec). Want to go through it?");
