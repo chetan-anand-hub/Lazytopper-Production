@@ -158,10 +158,33 @@ const WRAPPED_TEXT_TAG_RE = new RegExp(
   'gi',
 );
 const BARE_KEY_LINE_RE = new RegExp(`^[ \\t]*(${FIG_KEY})[ \\t]*$`, 'gim');
+// A whole maths block (\[ ... \] or \( ... \)) whose text STARTS with a listed key / "figure:<key>" (often followed by
+// the key's label: "\[\text{excretion-nephron: Excretion (nephron + ...)}\]") is the tag, and goes. A block that is
+// only a fake caption ("\[\text{Figure: Human Heart ...}\]") or an empty "\[\text{}\]" goes too: the app never
+// prints a caption the model wrote.
+const MATH_BLOCK_RE = /\\\[([\s\S]{0,400}?)\\\]|\\\(([\s\S]{0,400}?)\\\)/g;
+function mathBlockTag(inner, allow) {
+  const plain = String(inner).replace(/\\text\s*\{/g, '').replace(/[{}]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (plain === '') return { drop: String(inner).includes('\\text'), key: null };
+  const m = new RegExp(`^(figure\\s*:\\s*)?(${FIG_KEY})(?![a-z0-9])`, 'i').exec(plain);
+  if (m) {
+    const k = normTagKey(m[2]);
+    if (allow.has(k)) return { drop: true, key: k };
+    if (m[1] && k.includes('-')) return { drop: true, key: null };
+  }
+  if (/^figure\s*:/i.test(plain) && /^\s*\\text\s*\{/.test(inner)) return { drop: true, key: null };
+  return { drop: false, key: null };
+}
 function extractFigureTag(raw, validKeys) {
   let figure = null;
   const allow = validKeys instanceof Set ? validKeys : new Set();
   const pre = String(raw)
+    .replace(MATH_BLOCK_RE, (m, a, b) => {
+      const t = mathBlockTag(a !== undefined ? a : b, allow);
+      if (!t.drop) return m;
+      if (t.key) figure = t.key;
+      return '';
+    })
     .replace(WRAPPED_TEXT_TAG_RE, (m, prefix, value) => {
       const v = normTagKey(value);
       if (!prefix && !allow.has(v)) return m; // ordinary maths such as \(x\) stays

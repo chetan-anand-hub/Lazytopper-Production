@@ -1138,7 +1138,7 @@ function figurePanelBlock(figures) {
     `taught (stomata are not "nutrition in humans"; a nephron is not the heart). If none is, emit no tag.\n` +
     `THE SIGNAL (machine-readable, on its OWN line): when — and ONLY when — one of these diagrams ` +
     `genuinely helps the point you are making THIS turn, put \`[[figure:<key>]]\` on its own line, EXACTLY in that ` +
-    `form (never inside $ $, \\[ \\], backticks or bold), ` +
+    `form (never inside $ $, \\[ \\], \\text{}, backticks or bold; never write a key, a caption or "Figure:" anywhere in your prose), ` +
     `using EXACTLY one key from the list above. You may then refer to it naturally ("look at the ` +
     `diagram beside us"). Emit at most ONE figure tag per turn; if none of the listed diagrams fits ` +
     `what you are explaining, emit NO figure tag and do NOT mention a diagram. NEVER signal a key ` +
