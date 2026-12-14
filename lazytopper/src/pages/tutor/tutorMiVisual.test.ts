@@ -170,10 +170,23 @@ describe("A4 — Progress -> tutor on a concept", () => {
     const slip = composeProgressConceptOpener("HCF and LCM", brief, "Real Numbers");
     expect(slip.text).toContain("None of it is a concept gap: the marks went to slips, not to the concept.");
   });
-  it("no row: says no graded question is recorded, invents nothing", () => {
-    const o = composeProgressConceptOpener("Decimal expansions", brief, "Real Numbers");
+  it("the brief lists the concept as untouched: says no graded question is recorded, invents nothing", () => {
+    const b = { ...brief, chapter: { ...brief.chapter, untouched: ["Decimal expansions"] } } as TutorBrief;
+    const o = composeProgressConceptOpener("Decimal expansions", b, "Real Numbers");
     expect(o.text).toContain("No graded question on it is recorded in the last 30 days yet");
     expect(o.text).not.toMatch(/lost/);
+  });
+  it("review #1: no brief, a size-trimmed brief, or a concept beyond the list -> 'can't see', never 'none'", () => {
+    const cant = "I can't see your record for this concept right now";
+    // (a) the brief failed to load
+    expect(composeProgressConceptOpener("HCF and LCM", null, "Real Numbers").text).toContain(cant);
+    // (b) trimmed to 6 concepts by fitBriefSize (the row and the untouched list are gone)
+    const trimmed = { ...brief, chapter: { concepts: brief.chapter!.concepts!.slice(0, 1) } } as TutorBrief;
+    const t = composeProgressConceptOpener("HCF and LCM", trimmed, "Real Numbers").text;
+    expect(t).toContain(cant);
+    expect(t).not.toMatch(/No graded question/);
+    // (c) beyond MAX_CHAPTER_CONCEPTS: neither a row nor untouched
+    expect(composeProgressConceptOpener("Decimal expansions", brief, "Real Numbers").text).toContain(cant);
   });
 });
 
@@ -199,5 +212,15 @@ describe("V1 / V4 — the permanent NCERT button", () => {
     expect(Number.isInteger(page) && page >= 1 && page < 90).toBe(true);
     const [m] = tutorNcertLinks("life-processes", "/tutor/x", { subject: "physics", chapter: 11, page: 200 });
     expect(new URL(m.to, "https://x.test").searchParams.get("page")).toBeNull();
+  });
+});
+
+describe("review #8 — the NCERT Hub's returnTo uses the tutor's safe redirect", () => {
+  it("rejects external, protocol-relative and backslash forms", async () => {
+    const { safeInternalReturnTo } = await import("./tutorPath");
+    expect(safeInternalReturnTo("/tutor/10/maths/trigonometry?source=me")).toBe("/tutor/10/maths/trigonometry?source=me");
+    expect(safeInternalReturnTo("//evil.com")).toBeNull();
+    expect(safeInternalReturnTo("/\\evil.com")).toBeNull();
+    expect(safeInternalReturnTo("https://evil.com")).toBeNull();
   });
 });

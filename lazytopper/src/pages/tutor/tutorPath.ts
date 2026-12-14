@@ -62,6 +62,8 @@ export function buildTutorPath(input: TutorPathInput): string {
 export function safeInternalReturnTo(value: string | null): string | null {
   if (!value) return null;
   if (!value.startsWith("/") || value.startsWith("//")) return null;
+  // A backslash is read as "/" by browsers ("/\\evil.com" is protocol-relative): never an in-app path.
+  if (value.includes("\\")) return null;
   if (/[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return null;
   return value;
 }

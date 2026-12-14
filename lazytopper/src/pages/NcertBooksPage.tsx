@@ -21,6 +21,7 @@ import {
 import { booksOf, solutionsChapterForNcert, solutionsPath, type SolutionsChapter } from "../config/solutionsPublishSafe";
 import { chapterUnit, UNIT_MARKS } from "../config/syllabusUnits2026-27";
 import { hasUsedFreeCheck, isFreeCheckClientEnabled } from "../services/freeCheckClient";
+import { safeInternalReturnTo } from "./tutor/tutorPath";
 import "./ncertBooks.css";
 
 /** The row's "Solutions" link: its solutions page (NCERT book first, else Exemplar), or nothing. */
@@ -226,13 +227,6 @@ export function readerStartPage(value: string | null): number | undefined {
   return Number.isInteger(n) && n >= 1 && n <= 400 ? n : undefined;
 }
 
-/** TUTOR-VISUAL-1 V1 - an in-app `returnTo` (a path, never a URL with a scheme or `//`), else null. */
-export function hubReturnTo(value: string | null): string | null {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return null;
-  if (/[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return null;
-  return value;
-}
-
 function ChapterCard({
   row,
   readOpen,
@@ -369,7 +363,7 @@ export default function NcertBooksPage() {
   // TUTOR-VISUAL-1 V1 - opened from the tutor's "NCERT Ch N" (`returnTo` = that tutor thread): closing the
   // reader goes straight back to the same thread.
   const navigate = useNavigate();
-  const returnTo = hubReturnTo(params.get("returnTo"));
+  const returnTo = safeInternalReturnTo(params.get("returnTo"));
   const startPage = readerStartPage(params.get("page"));
   const onReaderClosed = useCallback(() => {
     if (returnTo) {

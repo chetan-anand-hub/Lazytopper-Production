@@ -1458,6 +1458,13 @@ const TUTOR_CSS = `
 }
 .lt-tutor__tool:hover { background: var(--lt-green-tint); border-color: var(--lt-green); }
 .lt-tutor__tool--ncert { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+/* TUTOR-VISUAL-1 V1 (review): the row WRAPS. Under 480px the two round trips share the first line in full and the
+   NCERT link(s) take their own line, so no label is cut (Trigonometry has two NCERT chapters). */
+.lt-tutor__tools { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .lt-tutor__tool { flex: 1 1 calc(50% - 4px); }
+  .lt-tutor__tool--ncert { flex: 1 1 calc(50% - 4px); }
+}
 /* The tutor's latest turn offered this round trip: the permanent control carries the offer. */
 .lt-tutor__tool--offered { background: var(--lt-green-deep); color: #fff; border-color: var(--lt-green-deep); }
 .lt-tutor__tool--offered:hover { background: var(--lt-green-deep); border-color: var(--lt-green-deep); }

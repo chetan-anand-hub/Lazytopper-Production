@@ -46,9 +46,18 @@ export function composeProgressConceptOpener(
   const row = rows.find((r) => norm(r.name) === norm(concept)) ?? null;
   const window = brief?.windowLabel ? ` in the ${brief.windowLabel.replace(/^the\s+/i, "")}` : "";
   const explain = { label: `Explain ${concept} simply`, send: `Explain ${concept} simply.` };
-  if (!row || !(row.attempts && row.attempts > 0)) {
+  // "No graded question" ONLY when the brief itself lists the concept as having none (its `untouched` list).
+  // No brief, a brief trimmed for size, or a concept beyond the brief's list is NOT "none": we can't see it.
+  const untouched = (brief?.chapter?.untouched ?? []).some((n) => norm(n) === norm(concept));
+  if (!row && untouched) {
     return {
       text: `You opened ${concept} (${topicLabel}) from Progress. No graded question on it is recorded${window} yet, so let's start with the idea itself. What feels shaky?`,
+      follow: explain,
+    };
+  }
+  if (!row || !(row.attempts && row.attempts > 0)) {
+    return {
+      text: `You opened ${concept} (${topicLabel}) from Progress. I can't see your record for this concept right now, so let's start with the idea itself. What feels shaky?`,
       follow: explain,
     };
   }
