@@ -43,6 +43,7 @@
 // PERF-3 (owner ruling 18 Oct 2026): Firestore is obtained through the on-demand facade — the
 // SAME single instance (D32), loaded on the first call. Only HOW this module reaches the SDK
 // changed; every path, id, record shape and write is byte-identical.
+import { withRecordedDuration } from "./activeTime";
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
 import { recordsNamespaceOf, recordsRootFor, recordsRootOf, type RecordsNamespace } from "../lib/testSeriesC12/c12RecordsNs";
 export { recordsNamespaceOf, recordsRootOf, type RecordsNamespace };
@@ -237,6 +238,10 @@ export interface SessionRecord {
   /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. The record plan's one-time key (durableRecordPlan `key`): the page that sent THIS
    *  grade recognises the server's record for it by this key when it claims the MI intake. */
   miIntakeKey?: string;
+  /** ME-PROGRESS-4 - ADDITIVE OPTIONAL. ACTIVE seconds the student spent on THIS session on LazyTopper (interaction-based, idle-safe,
+   *  capped - services/activeTime). Absent on every record written before it and on a grade the server recorded while the student was
+   *  away: never backfilled and never estimated. Progress shows "study time" only from records that carry it. Changes no count. */
+  durationSec?: number;
 }
 
 /** RESULT-LIST-HONEST-1 - a Chapter Test / Full Mock record that reads as a GRADED paper: `graded`, or
@@ -971,7 +976,7 @@ function writeSessionRecordCore(
   user: AuthUser | null | undefined,
   recordIn: SessionRecord,
 ): { outcome: WriteSessionOutcome; record: SessionRecord } {
-  let record = recordIn;
+  let record = withRecordedDuration(recordIn, recordIn.worksheetId);
   if (!user || !user.uid) return { outcome: "skipped-no-user", record };
   if (user.isLocalSession) return { outcome: "skipped-local", record };
   if (!record.id) return { outcome: "skipped-invalid", record };

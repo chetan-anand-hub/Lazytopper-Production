@@ -121,7 +121,8 @@ describe("the concept URL serves EXACTLY the concept on the real page", () => {
     const served = await displayedIds(url);
     expect(served.length).toBeGreaterThan(0);
     expect(served.filter((id) => !isConcept(id)), `served ids outside ${CONCEPT}`).toEqual([]);
-    expect(screen.getAllByText(ME_BACK, { exact: false }).length).toBeGreaterThan(0);
+    // ME-PROGRESS-4: from Progress the page-level row owns the ONE back ("← Progress", RouteNav.meBack.test); the page adds no second one.
+    expect(screen.queryByText(ME_BACK, { exact: false })).toBeNull();
   }, 180000);
 });
 

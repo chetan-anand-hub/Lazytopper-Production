@@ -19,6 +19,8 @@
 // page renders inside `.lt-ct.lt-fm`; FM_CSS carries only the deltas).
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
+import { meBackFromSearch } from "../lib/nav/meBack";
+import { useActiveTime } from "../components/meProgress/useActiveTime";
 import { notAttemptedNoteFor } from "../lib/notAttemptedLine";
 import { deltaArrow, notAttemptedDeltaNote } from "../components/results/scoreDelta";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
@@ -53,6 +55,7 @@ import {
   onRecordRelocated,
   RecordCodeCheckError,
   RECORD_CODE_CHECK_FAILED_LINE,
+  isGradedPaperRecord,
   buildFullMockSessionRecord,
   type SessionRecord,
   type SessionSubject,
@@ -466,8 +469,10 @@ export default function FullMockPage() {
   const seriesNavOn = onSeriesPaper && !tsNavDisabled();
   // TS-UX-SCORE-1: a paper opened from the Practice-hub chooser carries a safe `returnTo` and Back leads there; else /test-series.
   const seriesBack = pc ? { to: pc.seriesPath, word: "Test Series" } : seriesPaperBackTarget(location.search);
-  const backTo = pc ? pc.seriesPath : seriesNavOn ? seriesBack.to : "/practice-hub";
-  const backWord = pc ? "Test Series" : seriesNavOn ? seriesBack.word : "Practice";
+  // ME-PROGRESS-4: opened from Progress (`source=me&returnTo=/me#section`) -> ONE back, "← Progress", to that section.
+  const meBack = pc ? null : meBackFromSearch(location.search);
+  const backTo = meBack ? meBack.to : pc ? pc.seriesPath : seriesNavOn ? seriesBack.to : "/practice-hub";
+  const backWord = meBack ? meBack.label : pc ? "Test Series" : seriesNavOn ? seriesBack.word : "Practice";
   // This paper's own URL (`?paper=<n>` kept, one-shot review/upload dropped): where a link that leaves the paper returns to.
   const seriesPaperUrl = pc ? pc.paperPath : seriesNavOn ? seriesPaperPath(location.pathname, location.search) : null;
 
@@ -700,6 +705,7 @@ export default function FullMockPage() {
   const [phase, setPhase] = useState<Phase>("setup");
   useScrollTopOnChange(phase); // SCROLL-TOP-1 — each phase/view opens at the top
   const [activeMock, setActiveMock] = useState<ActiveMock | null>(null);
+  useActiveTime(activeMock?.paper.worksheetId ?? null);
   // REVEAL-SUBJECT-1 (live bug 10 Dec 2026): "My results" lists BOTH subjects' mocks, so the mock on screen can be a Maths paper
   // on the Science route. Everything about THAT paper (its record, its scorecard comparisons, its practise link) uses the
   // paper's own subject; the route's subject stays for what the route itself draws and mints.
@@ -1678,7 +1684,9 @@ export default function FullMockPage() {
       }
       // REVEAL-ANSWER-1: an "Awaiting sheet" mock on which some written questions were revealed has a saved partial result; the rest
       // still wait for the sheet, so it opens on the upload step with those reveals in place.
-      if (record.status !== "graded" && response && response.results.some((r) => isAwaitingUploadRow(r))) {
+      // ME-PROGRESS-4: a GRADED paper (`partial` with its written sheet graded, RESULT-LIST-HONEST-1) opens its result even with rows still
+      // awaiting - it used to be sent to the upload step, which on a device without the saved paper ended on the start page.
+      if (!isGradedPaperRecord(record) && response && response.results.some((r) => isAwaitingUploadRow(r))) {
         await openPendingUpload(record);
         return;
       }

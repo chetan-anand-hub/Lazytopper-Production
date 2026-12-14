@@ -13,6 +13,7 @@ import {
   barPercent,
   DAY_TONE_COLOUR,
   noStudyLine,
+  studyHoursText,
   awaitingParts,
   type AwaitingCounts,
   type BoardPrediction,
@@ -22,7 +23,7 @@ import {
   type LastTest,
   type TestPoint,
 } from "./progressModel";
-import type { FixConcept, RedoGroup } from "./fixModel";
+import type { FixConcept, RedoPlan } from "./fixModel";
 import { ME_RESULT_LABEL } from "../meResults/meResultsModel";
 
 const dayLabel = (ms: number) =>
@@ -129,7 +130,7 @@ function Card({
   children: ReactNode;
 }) {
   return (
-    <section className="lt-pr__card" data-tone={tone} aria-label={label} data-testid={testId}>
+    <section className="lt-pr__card" id={testId} data-tone={tone} aria-label={label} data-testid={testId}>
       <span className="lt-pr__stripe" aria-hidden="true" />
       <div className="lt-pr__head">
         <span className="lt-pr__tile" aria-hidden="true">
@@ -471,22 +472,18 @@ export function EasyMarks({
   marks,
   calculation,
   silly,
-  groups,
+  plan,
   state,
   example,
 }: {
   marks: number;
   calculation: number;
   silly: number;
-  groups: RedoGroup[];
+  plan: RedoPlan;
   state: NavState;
   example?: boolean;
 }) {
-  const withPath = groups.filter((g) => g.path);
-  const primary = withPath[0] ?? null;
-  const others = withPath.slice(1, 4);
-  const oneChapter = groups.length <= 1;
-  const n = primary ? (oneChapter ? marks : primary.marks) : 0;
+  const others = plan.fallbacks.filter((g) => g.path).slice(0, 3);
   return (
     <Card tone="amber" icon="bolt" title="Easy marks" sub="Marks you already knew" label="Easy marks" testId="me-easy-marks" example={example}>
       <div className="lt-pr__bignum2">
@@ -496,14 +493,14 @@ export function EasyMarks({
         </span>
       </div>
       <div className="lt-pr__body">Re-do the exact questions you slipped on. Where we can&rsquo;t find one, you get one just like it.</div>
-      {primary?.path ? (
-        <A to={primary.path} state={state} className="lt-pr__btn lt-pr__btn--push" example={example} testId="me-easy-cta">
-          Re-do these {n} →
+      {plan.path ? (
+        <A to={plan.path} state={state} className="lt-pr__btn lt-pr__btn--push" example={example} testId="me-easy-cta">
+          Re-do these {plan.included.length <= 1 && others.length === 0 ? marks : plan.marks} →
         </A>
       ) : null}
       {others.length > 0 ? (
         <div className="lt-pr__also">
-          {primary ? `${primary.chapterLabel} first. ` : ""}Also:{" "}
+          Also, one just like it:{" "}
           {others.map((g, i) => (
             <span key={g.chapterKey}>
               {i > 0 ? " · " : ""}
@@ -576,22 +573,31 @@ export function ChapterCoverage({
 
 /* ----------------------------------------------------------- this week */
 
-function Delta({ now, before }: { now: number; before: number }) {
+function Delta({ now, before, unit }: { now: number; before: number; unit?: "h" }) {
   if (now === 0 && before === 0) return <span className="lt-pr__d">&nbsp;</span>;
   if (now === before) return <span className="lt-pr__d">same</span>;
   const up = now > before;
   return (
     <span className={`lt-pr__d lt-pr__d--${up ? "up" : "down"}`}>
-      {up ? "▲" : "▼"} {Math.abs(now - before)}
+      {up ? "▲" : "▼"} {unit === "h" ? studyHoursText(Math.abs(now - before) * 360) : Math.abs(now - before)}
     </span>
   );
 }
 
 export function WeekEffort({ thisWeek, lastWeek, bars, example }: { thisWeek: Effort; lastWeek: Effort; bars: DayBar[]; example?: boolean }) {
-  const cells: Array<{ key: keyof Effort; label: string }> = [
-    { key: "questions", label: "questions" },
-    { key: "tests", label: "tests graded" },
-    { key: "days", label: "days practised" },
+  // "study time" ONLY when a recorded duration exists in the window; otherwise the honest "days practised". Never an estimate.
+  const timed = thisWeek.recordedDays >= 1;
+  const cells: Array<{ key: string; label: string; value: string; delta: ReactNode }> = [
+    { key: "questions", label: "questions", value: String(thisWeek.questions), delta: <Delta now={thisWeek.questions} before={lastWeek.questions} /> },
+    { key: "tests", label: "tests graded", value: String(thisWeek.tests), delta: <Delta now={thisWeek.tests} before={lastWeek.tests} /> },
+    timed
+      ? {
+          key: "time",
+          label: "study time",
+          value: studyHoursText(thisWeek.studySeconds),
+          delta: lastWeek.recordedDays >= 1 ? <Delta now={Math.round(thisWeek.studySeconds / 360)} before={Math.round(lastWeek.studySeconds / 360)} unit="h" /> : <span className="lt-pr__d">&nbsp;</span>,
+        }
+      : { key: "days", label: "days practised", value: String(thisWeek.days), delta: <Delta now={thisWeek.days} before={lastWeek.days} /> },
   ];
   const none = noStudyLine(bars);
   return (
@@ -599,9 +605,9 @@ export function WeekEffort({ thisWeek, lastWeek, bars, example }: { thisWeek: Ef
       <ul className="lt-pr__stats">
         {cells.map((c) => (
           <li key={c.key} data-testid={`me-effort-${c.key}`}>
-            <div className="lt-pr__stat">{thisWeek[c.key]}</div>
+            <div className="lt-pr__stat">{c.value}</div>
             <div className="lt-pr__muted">{c.label}</div>
-            <Delta now={thisWeek[c.key]} before={lastWeek[c.key]} />
+            {c.delta}
           </li>
         ))}
       </ul>

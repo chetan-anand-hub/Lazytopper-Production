@@ -45,9 +45,9 @@ describe("progressModel", () => {
 
   it("effort counts days, tests and answers from the last 7 days against the 7 before", () => {
     const e = weeklyEffort(rows, NOW);
-    expect(e.thisWeek).toEqual({ days: 2, tests: 1, answers: 2, questions: 6 });
-    expect(e.lastWeek).toEqual({ days: 1, tests: 1, answers: 0, questions: 2 });
-    expect(weeklyEffort([], NOW).thisWeek).toEqual({ days: 0, tests: 0, answers: 0, questions: 0 });
+    expect(e.thisWeek).toEqual({ days: 2, tests: 1, answers: 2, questions: 6, studySeconds: 0, recordedDays: 0 });
+    expect(e.lastWeek).toEqual({ days: 1, tests: 1, answers: 0, questions: 2, studySeconds: 0, recordedDays: 0 });
+    expect(weeklyEffort([], NOW).thisWeek).toEqual({ days: 0, tests: 0, answers: 0, questions: 0, studySeconds: 0, recordedDays: 0 });
   });
 
   it("coverage lists every chapter of the paper; not-attempted marks are not held against a chapter", () => {
@@ -96,7 +96,7 @@ describe("ProgressSections", () => {
   it("shows honest empty states", () => {
     render(
       <MemoryRouter>
-        <WeekEffort thisWeek={{ days: 0, tests: 0, answers: 0, questions: 0 }} lastWeek={{ days: 0, tests: 0, answers: 0, questions: 0 }} bars={[]} />
+        <WeekEffort thisWeek={{ days: 0, tests: 0, answers: 0, questions: 0, studySeconds: 0, recordedDays: 0 }} lastWeek={{ days: 0, tests: 0, answers: 0, questions: 0, studySeconds: 0, recordedDays: 0 }} bars={[]} />
         <ChapterCoverage rows={coverageFor([], "Maths")} hrefFor={() => "/x"} state={{ back: "/me", backLabel: "Back to Progress" }} />
       </MemoryRouter>,
     );

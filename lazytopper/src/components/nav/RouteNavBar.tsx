@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { readHistoryIdx, resolveBackTarget, targetLabel, type BackTarget } from "../../lib/nav/routeParents";
 import { seriesBackFromSearch } from "../../lib/testSeries/seriesNav";
+import { meBackFromSearch } from "../../lib/nav/meBack";
 import { withParentFlag } from "../../lib/parentReturn";
 
 /**
@@ -27,7 +28,11 @@ export default function RouteNavBar({ placement = "page" }: { placement?: "page"
   // TS-NAV-1 - a page reached FROM a Test Series paper (`from=test-series&returnTo=<paper>`) goes back UP that chain: the paper (its
   // scorecard reopens), else /test-series. A real link, plus Home. Inert without the pair or with VITE_TS_NAV_DISABLED.
   const seriesBack = seriesBackFromSearch(location.search);
-  const target: BackTarget = seriesBack
+  // ME-PROGRESS-4 - a page opened from Progress (`source=me&returnTo=/me#section`) has ONE back: "← Progress", to that section.
+  const meBack = seriesBack ? null : meBackFromSearch(location.search);
+  const target: BackTarget = meBack
+    ? { kind: "parent", to: meBack.to, label: meBack.label, showHome: false }
+    : seriesBack
     ? { kind: "parent", to: seriesBack.to, label: seriesBack.label, showHome: true }
     : baseTarget;
 

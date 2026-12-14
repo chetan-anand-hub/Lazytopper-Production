@@ -8,7 +8,7 @@
 //     when the record carries what the line needs; absent otherwise.
 //   - "Re-do these" serves the EXACT bank questions the student slipped on (the entries' questionIds that resolve in the bank,
 //     via planMistakeRetry); a chapter with none resolvable falls back to the concept at the exact numeric marks, never a coarse bucket.
-import { buildDesktopConceptPracticePath, type DesktopRouteContext, type DesktopSubject } from "../../lib/desktop/navigation";
+import { buildDesktopConceptPracticePath, withQuery, type DesktopRouteContext, type DesktopSubject } from "../../lib/desktop/navigation";
 import { desktopTopicForWeakAreaKey } from "../../lib/desktop/topics";
 import { boardChapterKey, mistakeLossByGroup } from "../../services/progressReadModel";
 import { meWeakConceptRowsFrom } from "../../services/meHomeSummary";
@@ -152,4 +152,46 @@ export function redoGroupsFrom(
     groups.push({ chapterKey, chapterLabel: meta?.name ?? chapterKey, slug, marks: acc.marks, exactIds: acc.ids, path, kind });
   }
   return groups.sort((a, b) => b.marks - a.marks || a.chapterKey.localeCompare(b.chapterKey));
+}
+
+/* ---------------------------------------------------- one set across chapters */
+
+export interface RedoPlan {
+  /** The ONE practice href that serves every chapter's exact slipped questions together; null when no chapter has one. */
+  path: string | null;
+  /** Chapters folded into that set. */
+  included: RedoGroup[];
+  /** Chapters with no resolvable exact question: each keeps its own "one just like it" link (concept + exact numeric marks band). */
+  fallbacks: RedoGroup[];
+  /** Careless marks across the included chapters. */
+  marks: number;
+}
+
+/**
+ * "Re-do these": ONE practice set across chapters (multi-chapter `focusBankIds`), not a button per chapter. Exact ids keep their exact
+ * question ids; a chapter that has none resolvable keeps the concept + exact numeric marks-band fallback as its own link. One chapter
+ * with exact ids is the same single-chapter href as before; with none at all, the biggest fallback becomes the primary.
+ */
+export function redoPlanFrom(groups: readonly RedoGroup[], paper: DesktopSubject, ctx: DesktopRouteContext & { backLabel?: string }): RedoPlan {
+  const exact = groups.filter((g) => g.kind === "exact" && g.slug);
+  const fallbacks = groups.filter((g) => g.kind === "similar" && g.path);
+  if (exact.length === 0) {
+    const [first, ...rest] = fallbacks;
+    return first ? { path: first.path, included: [first], fallbacks: rest, marks: first.marks } : { path: null, included: [], fallbacks: [], marks: 0 };
+  }
+  const marks = round1(exact.reduce((n, g) => n + g.marks, 0));
+  if (exact.length === 1) return { path: exact[0].path, included: exact, fallbacks, marks };
+  const ids: string[] = [];
+  for (const g of exact) for (const id of g.exactIds) if (!ids.includes(id)) ids.push(id);
+  const slugs = exact.map((g) => g.slug as string);
+  const params = new URLSearchParams();
+  params.set("topic", slugs[0]);
+  params.set("topics", slugs.join(","));
+  params.set("focusBankIds", ids.join(","));
+  params.set("strictFocus", "true");
+  params.set("count", String(ids.length));
+  if (ctx.backLabel) params.set("backLabel", ctx.backLabel);
+  if (ctx.source) params.set("source", ctx.source);
+  if (ctx.returnTo) params.set("returnTo", ctx.returnTo);
+  return { path: withQuery(`/practice/10/${paper}`, params), included: exact, fallbacks, marks };
 }
