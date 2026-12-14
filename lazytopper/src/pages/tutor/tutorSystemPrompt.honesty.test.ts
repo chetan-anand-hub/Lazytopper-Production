@@ -143,9 +143,11 @@ describe("TUTOR-MIND-4 - NCERT page honesty", () => {
 
   it("when nothing fits: never claims the app cannot show NCERT; plain 'no NCERT figure for this exact idea'; words only (no panel, button, page number)", () => {
     for (const p of [build({ figures: LIGHT }), build({ figures: [] }), build()]) {
-      expect(p).toMatch(/IF NOTHING LISTED FITS[^]*never claim the app cannot show NCERT pages at all/);
-      expect(p).toMatch(/no NCERT figure for this exact idea here/);
-      expect(p).toMatch(/Do not mention a panel or button, and do not name a page number, chapter number or link/);
+      // TUTOR-VISUAL-1 V1: the permanent "NCERT Ch" button exists now - the rule points at it.
+      expect(p).toMatch(/IF NOTHING LISTED FITS[^]*never claim the app cannot show NCERT pages/);
+      expect(p).toMatch(/never say you "cannot open the textbook"/);
+      expect(p).toMatch(/"NCERT Ch" button below the chat/);
+      expect(p).toMatch(/Do not claim anything is "in the panel" or "beside us"[^]*do not name a page number/);
     }
   });
 

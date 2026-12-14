@@ -772,6 +772,7 @@ function TutorSession() {
                 excludeIds={offeredCheckIdsRef.current}
                 fixKey={fixKey || null}
                 uid={user && !user.isLocalSession ? user.uid : null}
+                user={user}
                 onOffered={(id) => {
                   offeredCheckIdsRef.current = [...offeredCheckIdsRef.current, id];
                 }}

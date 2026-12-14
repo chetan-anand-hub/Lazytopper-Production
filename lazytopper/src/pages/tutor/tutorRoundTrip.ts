@@ -567,7 +567,7 @@ export function buildReturnedWork({
   if (steps.length) out.steps = trimStepWork(steps);
   // One question handed over (a scorecard hop): its board marks, unless objective (0-or-full on the answer).
   const only = includeDigest && (response?.results || []).length === 1 ? response!.results[0] : null;
-  if (only && isGradedQuestion(only) && only.objective !== true) {
+  if (only && steps.length && isGradedQuestion(only) && only.objective !== true) {
     const total = Number(only.totalMarks);
     const awarded = Number(only.marksAwarded);
     if (Number.isFinite(total) && total > 0 && Number.isFinite(awarded) && awarded >= 0 && awarded <= total) out.marks = { awarded, total };

@@ -26,6 +26,6 @@ describe("ruling 6 — no mastery line in the tutor prompt", () => {
     });
     expect(prompt).toContain("- Sub-topics that have cost marks: Euclid's division lemma.");
     // TUTOR-FIX-2 T1: topType is subject-wide, and the line now says so.
-    expect(prompt).toContain("- Most common mistake type across the whole subject: careless (silly slip).");
+    expect(prompt).toContain("- The mistake type that cost the most marks across the whole subject: careless (silly slip) (by marks lost, not by how often it happened).");
   });
 });

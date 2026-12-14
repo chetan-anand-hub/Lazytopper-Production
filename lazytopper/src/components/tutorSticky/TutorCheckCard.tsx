@@ -8,7 +8,7 @@ import { gradeCheckPick, letterOf, selectCheckQuestion, type CheckQuestion } fro
 import { istDay, nextFix } from "../../lib/tutorSticky/dailyFix";
 import { markFixClearedEverywhere } from "../../lib/tutorSticky/dailyFixCloud";
 import { recordAttempt } from "../../services/practiceInsights";
-import { useAuth } from "../../context/AuthContext";
+import type { AuthUser } from "../../context/AuthContext";
 
 /** TUTOR-MI-FIX-1 S4 - the attempt surface of a correct one-tap tutor check. */
 export const TUTOR_CHECK_SURFACE = "tutor-check";
@@ -32,6 +32,8 @@ export interface TutorCheckCardProps {
   /** The daily-fix item this thread is about (URL `fix`), if any: a right answer clears it. */
   fixKey?: string | null;
   uid?: string | null;
+  /** TUTOR-MI-FIX-1 S4 - the signed-in student: a RIGHT answer is recorded to their account (absent: nothing recorded). */
+  user?: AuthUser | null;
   /** The checked question was offered (its id), so the thread never repeats it. */
   onOffered: (id: string) => void;
   /** The student asks the tutor to explain the answer. */
@@ -47,8 +49,7 @@ export interface TutorCheckCardProps {
  * graded attempt (TUTOR-MI-FIX-1 S4); a wrong one records nothing.
  */
 export default function TutorCheckCard(props: TutorCheckCardProps) {
-  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, onOffered, onAsk, onResolved, topicLabel } = props;
-  const { user } = useAuth();
+  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, user = null, onOffered, onAsk, onResolved, topicLabel } = props;
   const [question, setQuestion] = useState<CheckQuestion | null | undefined>(undefined);
   const [picked, setPicked] = useState<number | null>(null);
   // Held in refs so a parent re-render never re-runs the (once per mounted card) selection.
