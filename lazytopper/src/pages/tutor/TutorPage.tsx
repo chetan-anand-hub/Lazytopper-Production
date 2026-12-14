@@ -13,7 +13,7 @@
 // light, green hsl(152,55%,45%), Fraunces + Inter. Two-panel scaffold; the
 // explanation panel stays a CLOSED Stage-3 placeholder.
 
-import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
+import { Fragment, Suspense, lazy, useEffect, useMemo, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 // TUTOR-FIX-2 (S-C) — chapter-first cold entry, the deterministic offer rule, typed errors.
 import { ChapterPickerModal } from "../../lib/desktop/homeDestinations";
@@ -59,6 +59,8 @@ import {
   conceptKeyForLabel,
   type NcertPageRefData,
 } from "./conceptVisualCatalogue";
+// TUTOR-VISUAL-1 V6 - loaded only when a reply carries a drawing.
+const TutorDrawing = lazy(() => import("../../components/tutorDraw/TutorDrawing"));
 
 // Language layer (Teach-Contract §5): explanation language is the student's choice;
 // exam content stays English (enforced in the system prompt). Real selector.
@@ -643,6 +645,12 @@ function TutorSession() {
                 </button>
               )}
             </p>
+          )}
+          {/* TUTOR-VISUAL-1 V6 - the accurate drawing the server validated for this turn. */}
+          {m.drawing && (
+            <Suspense fallback={null}>
+              <TutorDrawing spec={m.drawing} />
+            </Suspense>
           )}
           {m.figure && (
             <button

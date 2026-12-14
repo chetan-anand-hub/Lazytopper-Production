@@ -823,6 +823,7 @@ export function useTutorSession({
               content: res.reply,
               ...(res.offer ? { offer: res.offer } : {}),
               ...(res.figure ? { figure: res.figure } : {}),
+              ...(res.drawing ? { drawing: res.drawing } : {}),
               // TUTOR-FIX-1: the server's honest cut-off signal rides on the turn.
               ...(res.truncated === true ? { truncated: true as const } : {}),
             },

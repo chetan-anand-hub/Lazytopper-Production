@@ -1,0 +1,333 @@
+/**
+ * TUTOR-VISUAL-1 V6 — "draw on demand", ACCURATE DRAWINGS ONLY (owner ruling 13 Dec 2026: no AI pictures).
+ *
+ * The model never draws. It emits ONE structured spec between `[[draw]]` and `[[/draw]]` (JSON); this module
+ * extracts it, validates it (kind allowed for THIS chapter, every field typed and bounded, the mathematics
+ * possible, the given values taken from the student's own numbers), and the app renders the SVG
+ * deterministically from it (src/components/tutorDraw). Anything invalid -> no drawing and an honest line.
+ *
+ * Kinds (Maths): graph (linear / quadratic), coords (points, segments, section point), triangle (SSS / SAS /
+ * ASA), circle (+ tangents from an external point), heights (heights-and-distances right triangle),
+ * factorTree, apLine, histogram, ogive. (Science, physics chapters only): circuit (series / parallel,
+ * ammeter / voltmeter), ray (mirrors / lenses with the real formulas), prism (dispersion).
+ * Biology and other labelled anatomy: NEVER drawn (the NCERT page is the only figure).
+ */
+'use strict';
+
+const MATHS_KINDS = ['graph', 'coords', 'triangle', 'circle', 'heights', 'factorTree', 'apLine', 'histogram', 'ogive'];
+const PHYSICS_KINDS = ['circuit', 'ray', 'prism'];
+const PHYSICS_CHAPTERS = new Set([
+  'light-reflection-and-refraction',
+  'human-eye-and-colourful-world',
+  'electricity',
+]);
+const KINDS_BY_CHAPTER = Object.freeze({
+  'light-reflection-and-refraction': ['ray'],
+  'human-eye-and-colourful-world': ['prism', 'ray'],
+  electricity: ['circuit'],
+});
+
+/** The kinds the tutor may draw in this chapter: Maths -> the maths kinds; three physics chapters -> theirs;
+ *  every other chapter (chemistry, biology, magnetism) -> none. */
+function drawKindsFor(subject, topicKey) {
+  const key = String(topicKey || '').trim().toLowerCase();
+  if (subject === 'maths') return MATHS_KINDS.slice();
+  if (subject === 'science' && PHYSICS_CHAPTERS.has(key)) return KINDS_BY_CHAPTER[key].slice();
+  return [];
+}
+
+const DRAW_RE = /(?:`{1,3}[a-z]*\s*)?\[\[\s*draw\s*\]\]([\s\S]*?)\[\[\s*\/\s*draw\s*\]\](?:\s*`{1,3})?/gi;
+
+/** Strip every draw block from the prose; return the LAST block's raw JSON text (or null). */
+function extractDrawBlock(raw) {
+  let block = null;
+  const text = String(raw).replace(DRAW_RE, (_m, body) => {
+    block = String(body).replace(/^\s*```[a-z]*\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+    return '';
+  });
+  return { text: text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), block };
+}
+
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const inRange = (v, lo, hi) => isNum(v) && v >= lo && v <= hi;
+const label = (v, fallback) => (typeof v === 'string' && /^[A-Za-z][A-Za-z0-9']{0,3}$/.test(v.trim()) ? v.trim() : fallback);
+const r4 = (n) => Math.round(n * 10000) / 10000;
+
+function fail(reason) {
+  return { ok: false, reason };
+}
+
+function validateGraph(s) {
+  const fns = Array.isArray(s.fns) ? s.fns.slice(0, 3) : [];
+  if (!fns.length) return fail('no function');
+  const out = [];
+  for (const f of fns) {
+    if (f && f.type === 'linear' && inRange(f.m, -1000, 1000) && inRange(f.c, -1000, 1000)) out.push({ type: 'linear', m: f.m, c: f.c });
+    else if (f && f.type === 'quadratic' && inRange(f.a, -1000, 1000) && f.a !== 0 && inRange(f.b, -1000, 1000) && inRange(f.c, -1000, 1000)) {
+      out.push({ type: 'quadratic', a: f.a, b: f.b, c: f.c });
+    } else return fail('bad function');
+  }
+  const spec = { kind: 'graph', fns: out };
+  if (Array.isArray(s.xRange) && s.xRange.length === 2 && inRange(s.xRange[0], -1000, 1000) && inRange(s.xRange[1], -1000, 1000) && s.xRange[0] < s.xRange[1]) {
+    spec.xRange = [s.xRange[0], s.xRange[1]];
+  }
+  return { ok: true, spec, given: out.flatMap((f) => (f.type === 'linear' ? [f.m, f.c] : [f.a, f.b, f.c])) };
+}
+
+function pointList(list, max) {
+  if (!Array.isArray(list) || list.length === 0 || list.length > max) return null;
+  const out = [];
+  const seen = new Set();
+  for (const [i, p] of list.entries()) {
+    if (!p || !inRange(p.x, -1000, 1000) || !inRange(p.y, -1000, 1000)) return null;
+    const l = label(p.label, String.fromCharCode(65 + i));
+    if (seen.has(l)) return null;
+    seen.add(l);
+    out.push({ label: l, x: p.x, y: p.y });
+  }
+  return out;
+}
+
+function validateCoords(s) {
+  const points = pointList(s.points, 8);
+  if (!points) return fail('bad points');
+  const names = new Set(points.map((p) => p.label));
+  const segments = [];
+  for (const seg of Array.isArray(s.segments) ? s.segments.slice(0, 8) : []) {
+    if (!Array.isArray(seg) || seg.length !== 2 || !names.has(seg[0]) || !names.has(seg[1]) || seg[0] === seg[1]) return fail('bad segment');
+    segments.push([seg[0], seg[1]]);
+  }
+  const spec = { kind: 'coords', points, segments };
+  const given = points.flatMap((p) => [p.x, p.y]);
+  if (s.section && typeof s.section === 'object') {
+    const { from, to, m, n } = s.section;
+    if (!names.has(from) || !names.has(to) || from === to || !inRange(m, 0.0001, 1000) || !inRange(n, 0.0001, 1000)) return fail('bad section');
+    const A = points.find((p) => p.label === from);
+    const B = points.find((p) => p.label === to);
+    // Section formula (internal division m:n): ((m x2 + n x1)/(m+n), (m y2 + n y1)/(m+n)).
+    spec.section = {
+      from, to, m, n, label: label(s.section.label, 'P'),
+      x: r4((m * B.x + n * A.x) / (m + n)),
+      y: r4((m * B.y + n * A.y) / (m + n)),
+    };
+    given.push(m, n);
+  }
+  return { ok: true, spec, given };
+}
+
+const DEG = Math.PI / 180;
+function validateTriangle(s) {
+  const L = Array.isArray(s.labels) && s.labels.length === 3 ? s.labels.map((x, i) => label(x, 'ABC'[i])) : ['A', 'B', 'C'];
+  const [A, B, C] = L;
+  const sd = s.sides && typeof s.sides === 'object' ? s.sides : {};
+  const an = s.angles && typeof s.angles === 'object' ? s.angles : {};
+  const side = (p, q) => (isNum(sd[`${p}${q}`]) ? sd[`${p}${q}`] : isNum(sd[`${q}${p}`]) ? sd[`${q}${p}`] : null);
+  const ab = side(A, B);
+  const bc = side(B, C);
+  const ca = side(C, A);
+  const angA = isNum(an[A]) ? an[A] : null;
+  const angB = isNum(an[B]) ? an[B] : null;
+  const angC = isNum(an[C]) ? an[C] : null;
+  for (const v of [ab, bc, ca]) if (v !== null && !inRange(v, 0.01, 1000)) return fail('bad side');
+  for (const v of [angA, angB, angC]) if (v !== null && !inRange(v, 0.5, 179.5)) return fail('bad angle');
+  let a; let b; let c; // a = BC, b = CA, c = AB
+  const given = [];
+  if (ab !== null && bc !== null && ca !== null) {
+    [a, b, c] = [bc, ca, ab];
+    if (a + b <= c || b + c <= a || a + c <= b) return fail('triangle inequality');
+    given.push(ab, bc, ca);
+  } else if (ab !== null && bc !== null && angB !== null) {
+    c = ab; a = bc; b = Math.sqrt(a * a + c * c - 2 * a * c * Math.cos(angB * DEG));
+    given.push(ab, bc, angB);
+  } else if (bc !== null && ca !== null && angC !== null) {
+    a = bc; b = ca; c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(angC * DEG));
+    given.push(bc, ca, angC);
+  } else if (ca !== null && ab !== null && angA !== null) {
+    b = ca; c = ab; a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(angA * DEG));
+    given.push(ca, ab, angA);
+  } else if (bc !== null && angB !== null && angC !== null) {
+    if (angB + angC >= 180) return fail('angle sum');
+    const aA = 180 - angB - angC;
+    a = bc; b = (a * Math.sin(angB * DEG)) / Math.sin(aA * DEG); c = (a * Math.sin(angC * DEG)) / Math.sin(aA * DEG);
+    given.push(bc, angB, angC);
+  } else if (ab !== null && angA !== null && angB !== null) {
+    if (angA + angB >= 180) return fail('angle sum');
+    const aC = 180 - angA - angB;
+    c = ab; a = (c * Math.sin(angA * DEG)) / Math.sin(aC * DEG); b = (c * Math.sin(angB * DEG)) / Math.sin(aC * DEG);
+    given.push(ab, angA, angB);
+  } else if (ca !== null && angC !== null && angA !== null) {
+    if (angC + angA >= 180) return fail('angle sum');
+    const aB = 180 - angC - angA;
+    b = ca; a = (b * Math.sin(angA * DEG)) / Math.sin(aB * DEG); c = (b * Math.sin(angC * DEG)) / Math.sin(aB * DEG);
+    given.push(ca, angC, angA);
+  } else return fail('not enough to fix the triangle (SSS, SAS or ASA)');
+  if (![a, b, c].every((v) => isNum(v) && v > 0)) return fail('impossible triangle');
+  return { ok: true, spec: { kind: 'triangle', labels: L, a: r4(a), b: r4(b), c: r4(c), shown: { sides: { [`${A}${B}`]: ab, [`${B}${C}`]: bc, [`${C}${A}`]: ca }, angles: { [A]: angA, [B]: angB, [C]: angC } } }, given };
+}
+
+function validateCircle(s) {
+  if (!inRange(s.r, 0.01, 1000)) return fail('bad radius');
+  const spec = { kind: 'circle', r: s.r, center: label(s.center, 'O') };
+  const given = [s.r];
+  if (s.tangentFrom && typeof s.tangentFrom === 'object') {
+    const d = s.tangentFrom.d;
+    if (!inRange(d, 0.01, 1000) || d <= s.r) return fail('external point must be outside the circle');
+    spec.tangentFrom = { d, label: label(s.tangentFrom.label, 'P'), length: r4(Math.sqrt(d * d - s.r * s.r)) };
+    given.push(d);
+  }
+  return { ok: true, spec, given };
+}
+
+function validateHeights(s) {
+  const h = isNum(s.height) ? s.height : null;
+  const d = isNum(s.distance) ? s.distance : null;
+  const ang = isNum(s.angle) ? s.angle : null;
+  if (ang !== null && !inRange(ang, 1, 89)) return fail('bad angle');
+  if (h !== null && !inRange(h, 0.01, 100000)) return fail('bad height');
+  if (d !== null && !inRange(d, 0.01, 100000)) return fail('bad distance');
+  const type = s.view === 'depression' ? 'depression' : 'elevation';
+  let H; let D; let A; const given = [];
+  if (ang !== null && h !== null) { A = ang; H = h; D = h / Math.tan(ang * DEG); given.push(ang, h); }
+  else if (ang !== null && d !== null) { A = ang; D = d; H = d * Math.tan(ang * DEG); given.push(ang, d); }
+  else if (h !== null && d !== null) { H = h; D = d; A = Math.atan(h / d) / DEG; given.push(h, d); }
+  else return fail('need two of height, distance, angle');
+  return { ok: true, spec: { kind: 'heights', view: type, height: r4(H), distance: r4(D), angle: r4(A), unit: typeof s.unit === 'string' && /^[a-z]{1,3}$/.test(s.unit) ? s.unit : 'm', given: { height: h, distance: d, angle: ang } }, given };
+}
+
+function validateFactorTree(s) {
+  if (!Number.isInteger(s.n) || s.n < 4 || s.n > 1000000) return fail('n must be a whole number 4..1000000');
+  let n = s.n;
+  const steps = [];
+  for (let p = 2; p * p <= n; p += 1) {
+    while (n % p === 0) { steps.push({ prime: p, rest: n / p }); n /= p; }
+  }
+  if (steps.length === 0) return fail('n is prime');
+  if (n > 1) steps[steps.length - 1].rest = n;
+  return { ok: true, spec: { kind: 'factorTree', n: s.n, steps }, given: [s.n] };
+}
+
+function validateApLine(s) {
+  if (!inRange(s.a, -10000, 10000) || !inRange(s.d, -10000, 10000) || s.d === 0) return fail('bad a or d');
+  const n = Number.isInteger(s.n) && s.n >= 2 && s.n <= 12 ? s.n : 6;
+  const terms = Array.from({ length: n }, (_, i) => r4(s.a + i * s.d));
+  return { ok: true, spec: { kind: 'apLine', a: s.a, d: s.d, n, terms }, given: [s.a, s.d] };
+}
+
+function validateFrequency(s, kind) {
+  const classes = Array.isArray(s.classes) ? s.classes : [];
+  const freq = Array.isArray(s.freq) ? s.freq : [];
+  if (classes.length < 2 || classes.length > 12 || freq.length !== classes.length) return fail('classes and frequencies must match');
+  const cls = [];
+  for (const [i, c] of classes.entries()) {
+    if (!Array.isArray(c) || c.length !== 2 || !inRange(c[0], -100000, 100000) || !inRange(c[1], -100000, 100000) || c[0] >= c[1]) return fail('bad class');
+    if (i > 0 && c[0] !== cls[i - 1][1]) return fail('classes must be continuous (make them continuous first)');
+    cls.push([c[0], c[1]]);
+  }
+  if (!freq.every((f) => Number.isInteger(f) && f >= 0 && f <= 100000)) return fail('bad frequency');
+  const spec = { kind, classes: cls, freq: freq.slice() };
+  if (kind === 'ogive') {
+    spec.type = s.type === 'more' ? 'more' : 'less';
+    let run = 0;
+    if (spec.type === 'less') spec.cumulative = freq.map((f) => (run += f));
+    else { const total = freq.reduce((x, y) => x + y, 0); run = total; spec.cumulative = freq.map((f) => { const v = run; run -= f; return v; }); }
+  }
+  return { ok: true, spec, given: [...cls.flat(), ...freq] };
+}
+
+function validateCircuit(s) {
+  const arrangement = s.arrangement === 'parallel' ? 'parallel' : s.arrangement === 'series' ? 'series' : null;
+  if (!arrangement) return fail('series or parallel');
+  const R = Array.isArray(s.resistors) ? s.resistors : [];
+  if (R.length < 1 || R.length > 4 || !R.every((r) => inRange(r, 0.001, 1000000))) return fail('1..4 resistors in ohm');
+  const V = isNum(s.voltage) ? s.voltage : null;
+  if (V !== null && !inRange(V, 0.001, 100000)) return fail('bad voltage');
+  const Req = arrangement === 'series' ? R.reduce((x, y) => x + y, 0) : 1 / R.reduce((x, y) => x + 1 / y, 0);
+  const spec = { kind: 'circuit', arrangement, resistors: R.slice(), req: r4(Req), ammeter: s.ammeter !== false, voltmeter: s.voltmeter === true };
+  const given = R.slice();
+  if (V !== null) {
+    spec.voltage = V;
+    spec.current = r4(V / Req);
+    given.push(V);
+  }
+  return { ok: true, spec, given };
+}
+
+const OPTICS = new Set(['concave-mirror', 'convex-mirror', 'convex-lens', 'concave-lens']);
+function validateRay(s) {
+  if (!OPTICS.has(s.element)) return fail('element');
+  if (!inRange(s.f, 0.1, 1000) || !inRange(s.u, 0.1, 10000)) return fail('f and u are distances in cm (positive)');
+  const h = inRange(s.h, 0.01, 1000) ? s.h : null;
+  // New Cartesian sign convention: object on the left, u < 0. Mirror: 1/v + 1/u = 1/f, m = -v/u.
+  // Lens: 1/v - 1/u = 1/f, m = v/u. Concave mirror and concave lens: f < 0; convex mirror and convex lens: f > 0.
+  const mirror = s.element.endsWith('mirror');
+  const f = s.element === 'concave-mirror' || s.element === 'concave-lens' ? -s.f : s.f;
+  const u = -s.u;
+  let v = null; let m = null; let atInfinity = false;
+  const inv = mirror ? 1 / f - 1 / u : 1 / f + 1 / u;
+  if (Math.abs(inv) < 1e-9) atInfinity = true;
+  else { v = 1 / inv; m = mirror ? -v / u : v / u; }
+  const spec = { kind: 'ray', element: s.element, f: s.f, u: s.u, h: h ?? 2, hGiven: h !== null, atInfinity };
+  if (!atInfinity) {
+    spec.v = r4(v);
+    spec.m = r4(m);
+    spec.real = mirror ? v < 0 : v > 0;
+    spec.erect = m > 0;
+  }
+  return { ok: true, spec, given: [s.f, s.u, ...(h !== null ? [h] : [])] };
+}
+
+// Prism dispersion with real indices of crown glass (red 1.513, violet 1.532), apex 60°, incidence 48°.
+// Both faces by Snell's law; deviation = i + e - A. Violet deviates most. Values are physics constants,
+// not the student's numbers, and the diagram says so.
+function validatePrism() {
+  const A = 60; const i = 48;
+  const bands = [['red', 1.513], ['orange', 1.517], ['yellow', 1.519], ['green', 1.524], ['blue', 1.528], ['indigo', 1.530], ['violet', 1.532]];
+  const out = bands.map(([name, n]) => {
+    const r1 = Math.asin(Math.sin(i * DEG) / n) / DEG;
+    const r2 = A - r1;
+    const e = Math.asin(Math.min(1, n * Math.sin(r2 * DEG))) / DEG;
+    return { name, n, r1: r4(r1), e: r4(e), deviation: r4(i + e - A) };
+  });
+  return { ok: true, spec: { kind: 'prism', apex: A, incidence: i, bands: out }, given: [] };
+}
+
+const VALIDATORS = {
+  graph: validateGraph, coords: validateCoords, triangle: validateTriangle, circle: validateCircle, heights: validateHeights,
+  factorTree: validateFactorTree, apLine: validateApLine, histogram: (s) => validateFrequency(s, 'histogram'),
+  ogive: (s) => validateFrequency(s, 'ogive'), circuit: validateCircuit, ray: validateRay, prism: validatePrism,
+};
+
+/** Numbers that may appear in a spec without being in the student's text. */
+const FREE = new Set([0, 1, -1]);
+function numbersIn(text) {
+  const out = new Set();
+  for (const m of String(text || '').replace(/[−–]/g, '-').matchAll(/\d+(?:\.\d+)?/g)) out.add(Number(m[0]));
+  return out;
+}
+
+/**
+ * Validate a raw draw block for a chapter. `sourceText` = the student's recent words + the anchor / marked
+ * question: every GIVEN value of the drawing must be one of its numbers (sign ignored) — values in a drawing
+ * come from the student's numbers, never invented. Returns { ok, spec } or { ok: false, reason }.
+ */
+function normalizeDrawSpec(blockText, { subject, topicKey, sourceText } = {}) {
+  let s;
+  try {
+    s = JSON.parse(String(blockText || ''));
+  } catch {
+    return fail('not JSON');
+  }
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return fail('not an object');
+  const allowed = drawKindsFor(subject, topicKey);
+  if (!allowed.includes(s.kind)) return fail(`kind ${String(s.kind)} not drawable in this chapter`);
+  const res = VALIDATORS[s.kind](s);
+  if (!res.ok) return res;
+  const have = numbersIn(sourceText);
+  const missing = res.given.filter((g) => !FREE.has(g) && !have.has(Math.abs(g)));
+  if (missing.length) return fail(`values not from the student's numbers: ${missing.join(', ')}`);
+  return { ok: true, spec: res.spec };
+}
+
+const DRAW_FAILED_LINE = "I couldn't draw that accurately from these numbers, so I've kept it to words. Check the values, or tell me the exact question.";
+
+module.exports = { drawKindsFor, extractDrawBlock, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };

@@ -481,7 +481,7 @@ function syllabusBlock() {
  *   (routes/tutor.cjs normalizeAnchorQuestion). Absent -> no block. The key is FINAL.
  * @returns {string}
  */
-function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, canFlag, keyDisputed, nowMs } = {}) {
+function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
   const subj = subject === 'science' ? 'Science' : subject === 'maths' ? 'Maths' : 'Maths/Science';
   // TUTOR-FIX-2 T5: no chapter (a cold /tutor/10/:subject entry) -> the SUBJECT names the session,
   // never "this topic".
@@ -596,6 +596,7 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
   );
 
   lines.push(figurePanelBlock(figures));
+  lines.push(drawBlock(drawKinds));
 
   lines.push(syllabusBlock());
 
@@ -1154,6 +1155,51 @@ function figurePanelBlock(figures) {
     `★ NEVER say "I cannot show you the NCERT page" (or "I can only give you the wording") when a listed concept ` +
     `fits and is marked [real NCERT page available] — that is false, the app shows it.\n` +
     NCERT_NO_FIT_RULE
+  );
+}
+
+/**
+ * TUTOR-VISUAL-1 V6 — draw on demand, ACCURATE DRAWINGS ONLY (owner ruling 13 Dec). The model never draws: it
+ * writes ONE structured spec; the app validates it against the student's own numbers and renders it exactly.
+ * Only the kinds allowed for this chapter are listed; with none (chemistry, biology, magnetism), the block
+ * says drawing is not available and the NCERT book's figure is the one to use.
+ */
+const DRAW_SCHEMAS = Object.freeze({
+  graph: '{"kind":"graph","fns":[{"type":"quadratic","a":1,"b":-5,"c":6}]} or {"type":"linear","m":2,"c":-3}; optional "xRange":[-2,6]',
+  coords: '{"kind":"coords","points":[{"label":"A","x":1,"y":2},{"label":"B","x":7,"y":5}],"segments":[["A","B"]],"section":{"from":"A","to":"B","m":1,"n":2,"label":"P"}}',
+  triangle: '{"kind":"triangle","labels":["A","B","C"],"sides":{"AB":5,"BC":6,"CA":7}} (SSS) or sides AB, BC + "angles":{"B":60} (SAS) or one side + two angles (ASA)',
+  circle: '{"kind":"circle","r":5,"center":"O","tangentFrom":{"d":13,"label":"P"}}',
+  heights: '{"kind":"heights","view":"elevation","angle":30,"height":50,"unit":"m"} (any two of height, distance, angle)',
+  factorTree: '{"kind":"factorTree","n":3825}',
+  apLine: '{"kind":"apLine","a":3,"d":4,"n":6}',
+  histogram: '{"kind":"histogram","classes":[[0,10],[10,20],[20,30]],"freq":[5,8,3]}',
+  ogive: '{"kind":"ogive","type":"less","classes":[[0,10],[10,20],[20,30]],"freq":[5,8,3]}',
+  circuit: '{"kind":"circuit","arrangement":"series","resistors":[2,4],"voltage":6,"ammeter":true,"voltmeter":true}',
+  ray: '{"kind":"ray","element":"concave-mirror","f":15,"u":25,"h":2} (element: concave-mirror | convex-mirror | convex-lens | concave-lens; f and u are DISTANCES in cm, positive)',
+  prism: '{"kind":"prism"} (white light through a glass prism; the app uses the real refractive indices)',
+});
+function drawBlock(drawKinds) {
+  const kinds = Array.isArray(drawKinds) ? drawKinds.filter((k) => DRAW_SCHEMAS[k]) : [];
+  if (kinds.length === 0) {
+    return (
+      `\nDRAWINGS\n` +
+      `You cannot draw in this chapter. If the student asks you to draw or sketch something, say plainly that you ` +
+      `can't draw it here, explain it in words, and point to the "NCERT Ch" button below the chat for the NCERT ` +
+      `book's own figure. Never describe a drawing as if it were on screen, and never output ASCII art.`
+    );
+  }
+  return (
+    `\nDRAWINGS (the app draws EXACTLY, from a spec you write — you never draw)\n` +
+    `When the student asks you to draw, sketch, plot or show a graph / figure of something below, write ONE spec ` +
+    `on its own lines, exactly like this:\n[[draw]]\n{ ...JSON... }\n[[/draw]]\n` +
+    `Allowed specs in this chapter:\n` +
+    kinds.map((k) => `    - ${DRAW_SCHEMAS[k]}`).join('\n') + `\n` +
+    `★ Every value comes from the student's OWN question or numbers (or the question this chat is about). Never ` +
+    `invent a value; if a value you need is missing, ask for it instead of drawing. The app checks this and shows ` +
+    `nothing if a value is not theirs. ★ Write the spec, then one short line about what the drawing shows ` +
+    `("here's the graph — it cuts the x-axis at 2 and 3"); compute those facts yourself correctly, never ` +
+    `guess. ★ No ASCII art, no image links, no other shapes. Biology and other labelled anatomy are NEVER ` +
+    `drawn — point to the "NCERT Ch" button for the book's figure. ★ At most one spec per reply.`
   );
 }
 
