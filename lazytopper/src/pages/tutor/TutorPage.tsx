@@ -329,7 +329,7 @@ function TutorSession() {
     // START-HERE-1 — a scorecard hop opens on the question that lost marks.
     fromRecordId: searchParams.get("from") || undefined,
     fromQuestionId: questionId,
-    progressArrival: fromProgress && !!concept,
+    progressArrival: fromProgress && (!!concept || (!searchParams.get("from") && !searchParams.get("fix"))),
     fixKey: searchParams.get("fix") || undefined,
   });
 

@@ -60,7 +60,7 @@ import {
 import { practiceOwnerTag } from "../../lib/practice/practiceReturnSnapshot";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
-import { composeProgressConceptOpener } from "./progressArrival";
+import { composeProgressChapterOpener, composeProgressConceptOpener } from "./progressArrival";
 import { dailyFixReturnedWork } from "../../lib/tutorSticky/dailyFix";
 import { getMistakeLogs } from "../../services/mistakeLogService";
 import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn } from "./tutorReturnMeta";
@@ -711,9 +711,10 @@ export function useTutorSession({
   // concept per mount; a thread whose newest opener already says it is not given it again.
   const progressOpenedRef = useRef<string | null>(null);
   useEffect(() => {
-    if (!uid || !progressArrival || !concept || fromQuestionId) return;
-    if (progressOpenedRef.current === concept) return;
-    progressOpenedRef.current = concept;
+    if (!uid || !progressArrival || fromQuestionId) return;
+    const openKey = concept ?? "\u0000chapter";
+    if (progressOpenedRef.current === openKey) return;
+    progressOpenedRef.current = openKey;
     let live = true;
     void (async () => {
       try {
@@ -722,7 +723,7 @@ export function useTutorSession({
         /* the opener then says no graded question is recorded */
       }
       if (!live) return;
-      const opener = composeProgressConceptOpener(concept, briefRef.current, topicLabel);
+      const opener = concept ? composeProgressConceptOpener(concept, briefRef.current, topicLabel) : composeProgressChapterOpener(briefRef.current, topicLabel);
       setMessages((prev) => {
         if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
         const next: TutorTurn[] = [...prev, returnResultTurn(opener.text)];

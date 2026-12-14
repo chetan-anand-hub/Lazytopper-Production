@@ -78,3 +78,50 @@ export function composeProgressConceptOpener(
     follow: { label: "Where did I lose them?", send: `On ${concept}: where did I lose those marks?` },
   };
 }
+
+const SURFACE_LABEL: Record<string, string> = {
+  worksheet: "Worksheet",
+  "chapter-test": "Chapter Test",
+  "full-mock": "Full Mock",
+  "check-improve": "Answer Checker",
+  "quick-practice": "Quick Practice",
+};
+
+const shortDay = (iso: string | undefined): string | null => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ""));
+  if (!m) return null;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+};
+
+/** The arrival opener for a CHAPTER opened from Progress with no concept: the chapter row of the brief, honest fallback otherwise. */
+export function composeProgressChapterOpener(
+  brief: TutorBrief | null,
+  topicLabel: string,
+): { text: string; follow: { label: string; send: string } } {
+  const ch = brief?.chapter;
+  const follow = { label: `Explain ${topicLabel} simply`, send: `Explain ${topicLabel} simply.` };
+  if (!ch || typeof ch.marksLost !== "number") {
+    return {
+      text: `You opened ${topicLabel} from Progress. I can't see your record for this chapter right now, so let's start with the idea itself. What feels shaky?`,
+      follow,
+    };
+  }
+  const gap = ch.byGroup?.knowledge;
+  const gapPart =
+    typeof gap === "number"
+      ? gap > 0
+        ? ` You have ${marks(gap)} open as a concept gap here`
+        : ` None of the marks lost here are a concept gap`
+      : ` You lost ${marks(ch.marksLost)} here`;
+  const r = ch.recent?.[0];
+  let last = "";
+  if (r) {
+    const label = SURFACE_LABEL[String(r.surface)] ?? null;
+    const where = /^Q\d+$/.test(String(r.id)) && label ? `${label} ${r.id}` : label;
+    const day = shortDay(r.date);
+    const bits = [where, day ? `(${day})` : null].filter(Boolean).join(" ");
+    if (bits) last = `; your last mistake was ${bits}`;
+  }
+  return { text: `You opened ${topicLabel} from Progress.${gapPart}${last}. Want to go through it?`, follow: { label: "Where did I lose them?", send: `In ${topicLabel}: where did I lose my marks?` } };
+}

@@ -94,6 +94,7 @@ import {
   type TestPoint,
 } from "../components/meProgress/progressModel";
 import { selectMiCard } from "../lib/mi/miCardSummary";
+import { paperLookupFromRecords } from "../services/mistakeRetry";
 import { fixAreasFrom, miSummaryLine, redoGroupsFrom, redoPlanFrom, tutorPathForConcept, type FixConcept } from "../components/meProgress/fixModel";
 
 // The graded sheet / scorecard of a result opens IN this page (a lazy chunk; nothing here reaches Me's first load).
@@ -581,9 +582,11 @@ export default function MeProgressPage() {
       : { marks: careless.marksLost, calculation: careless.calculationCount, silly: careless.sillyCount };
   }, [typeMarks, paperLogs, careless]);
   const easyShown = gate && easy.marks > 0;
+  // A paper question's mistake id is paper-scoped (`fm:<paper>:q30`); the saved record of that paper lists its bank ids in order.
+  const paperLookup = useMemo(() => paperLookupFromRecords(resultRows.map((r) => r.record)), [resultRows]);
   const redoGroups = useMemo(
-    () => (easyShown ? redoGroupsFrom([...paperLogs, ...paperHabits], paper, { ...EASY_CTX, backLabel: BACK_LABEL }) : []),
-    [easyShown, paperLogs, paperHabits, paper],
+    () => (easyShown ? redoGroupsFrom([...paperLogs, ...paperHabits], paper, { ...EASY_CTX, backLabel: BACK_LABEL }, paperLookup) : []),
+    [easyShown, paperLogs, paperHabits, paper, paperLookup],
   );
   const redoPlan = useMemo(() => redoPlanFrom(redoGroups, paper, { ...EASY_CTX, backLabel: BACK_LABEL }), [redoGroups, paper]);
   // LEFT BLANK - not-attempted marks, never counted as weak.
@@ -927,7 +930,7 @@ function FirstRun({
               <FixFirst concepts={EXAMPLE_FIX} fixHref={() => "#"} onFix={() => undefined} tutorHref={() => "#"} state={BACK_STATE} windowPhrase="in the last month" example />
             </div>
             <div className="lt-pr__small lt-pr__stack">
-              <EasyMarks marks={4} calculation={3} silly={1} plan={{ path: null, included: [], fallbacks: [], marks: 0 }} state={BACK_STATE} example />
+              <EasyMarks marks={4} calculation={3} silly={1} plan={{ path: null, included: [], fallbacks: [], marks: 0, count: 0 }} state={BACK_STATE} example />
               <LeftBlank marks={12} to="#" label="Take a timed full mock →" state={BACK_STATE} example />
             </div>
           </div>

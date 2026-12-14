@@ -14,6 +14,8 @@ export interface TutorPathInput {
   grade?: string;
   /** Sub-topic the student is stuck on (per-row "Stuck?") — pre-loads the tutor. */
   concept?: string;
+  /** "chapter" = the whole chapter, no concept (a Progress row with no named weakest concept): written as `scope=chapter`. */
+  scope?: "chapter";
   /**
    * The specific bank `questionId` the student came from (e.g. a Practice question they
    * got stuck on). OPTIONAL and additive (Stage 3): when present, the tutor's explanation
@@ -44,6 +46,7 @@ export function buildTutorPath(input: TutorPathInput): string {
   const grade = input.grade || "10";
   const params = new URLSearchParams();
   if (input.concept) params.set("concept", input.concept);
+  else if (input.scope === "chapter") params.set("scope", "chapter");
   if (input.questionId) params.set("q", input.questionId);
   if (input.source) params.set("source", input.source);
   if (input.returnTo) params.set("returnTo", input.returnTo);
