@@ -122,6 +122,8 @@ interface ReaderProps {
   children?: ReactNode;
   /** NCERT-HUB-1 — told when the trigger is pressed (the hub's tile analytics). */
   onTrigger?: () => void;
+  /** TUTOR-VISUAL-1 V4 — open at this page of the chapter file (1-based), e.g. the tutor's diagram page. */
+  startPage?: number;
 }
 
 export default function NcertChapterReader({
@@ -131,6 +133,7 @@ export default function NcertChapterReader({
   triggerClassName = "lt-nb__read",
   children,
   onTrigger,
+  startPage,
 }: ReaderProps) {
   const [open, setOpen] = useState(false);
   // A request can arrive on first render or later (the picker used while already on this page).
@@ -172,12 +175,12 @@ export default function NcertChapterReader({
       >
         {label}
       </button>
-      {open && <ReaderOverlay row={row} onClose={close} />}
+      {open && <ReaderOverlay row={row} onClose={close} startPage={startPage} />}
     </>
   );
 }
 
-function ReaderOverlay({ row, onClose }: { row: NcertBookChapter; onClose: () => void }) {
+function ReaderOverlay({ row, onClose, startPage }: { row: NcertBookChapter; onClose: () => void; startPage?: number }) {
   const [status, setStatus] = useState<Status>("loading");
   const [doc, setDoc] = useState<PdfDoc | null>(null);
   const [ratio, setRatio] = useState(1.414);
@@ -243,6 +246,18 @@ function ReaderOverlay({ row, onClose }: { row: NcertBookChapter; onClose: () =>
   }, [root]);
 
   const zi = READER_ZOOMS.indexOf(zoom);
+
+  // TUTOR-VISUAL-1 V4 — scroll once to the requested page when the pages are laid out (each page holds its
+  // aspect ratio before it draws, so the position is right before the canvas paints).
+  const jumpedRef = useRef(false);
+  useEffect(() => {
+    if (jumpedRef.current || !startPage || !root || !doc || width <= 0) return;
+    const n = Math.min(startPage, doc.numPages);
+    const el = root.querySelectorAll(".lt-nb__page")[n - 1] as HTMLElement | undefined;
+    if (!el) return;
+    jumpedRef.current = true;
+    el.scrollIntoView?.({ block: "start" });
+  }, [startPage, root, doc, width]);
 
   return (
     <div className="lt-nb__dim" role="dialog" aria-modal="true" aria-label={`${heading}: ${row.title}`} onClick={onClose}>

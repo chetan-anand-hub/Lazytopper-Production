@@ -1049,13 +1049,16 @@ function honestyBlock() {
   );
 }
 
-// TUTOR-MIND-4 (C): the honest answer when the student wants to SEE an NCERT page/figure and nothing listed fits.
-// There is no tag or button that opens the NCERT chapter reader from the chat, so this is words only.
+// TUTOR-MIND-4 (C) + TUTOR-VISUAL-1 V1: the honest answer when the student wants to SEE an NCERT page/figure and
+// nothing listed fits. The chat now has a PERMANENT "NCERT Ch <n>" button (every chapter) that opens the
+// chapter's NCERT book, so the tutor points at it - it never says the textbook cannot be opened.
 const NCERT_NO_FIT_RULE =
   `IF NOTHING LISTED FITS what they want to see (or there is no list): never claim the app cannot show NCERT ` +
-  `pages at all. Say plainly that there is no NCERT figure for this exact idea here, then give the NCERT ` +
-  `wording in words and tell them to look at the same section in their NCERT textbook. Do not mention a panel ` +
-  `or button, and do not name a page number, chapter number or link.`;
+  `pages, and never say you "cannot open the textbook". Say plainly that you have no diagram of this exact idea ` +
+  `to show here, explain it in words (the NCERT wording where it helps), and point them to the "NCERT Ch" button ` +
+  `below the chat, which opens this chapter's NCERT book. Do not claim anything is "in the panel" or "beside ` +
+  `us", do not use words like "visual panel list", and do not name a page number. If they ask you to DRAW a ` +
+  `labelled biology or anatomy diagram, do not draw it: the NCERT book's own figure is the one to use.`;
 
 /**
  * Stage 3 — the visual-panel directive. Lists the concepts in this topic that have something real
@@ -1131,8 +1134,11 @@ function figurePanelBlock(figures) {
     `NCERT-aligned diagram, the actual page from the NCERT textbook, or both. Each is listed as ` +
     `"<key>: <what it shows>":\n` +
     items + `\n` +
+    `★ RIGHT CONCEPT ONLY: signal a key only if its description above is about the VERY thing being asked or ` +
+    `taught (stomata are not "nutrition in humans"; a nephron is not the heart). If none is, emit no tag.\n` +
     `THE SIGNAL (machine-readable, on its OWN line): when — and ONLY when — one of these diagrams ` +
-    `genuinely helps the point you are making THIS turn, put \`[[figure:<key>]]\` on its own line, ` +
+    `genuinely helps the point you are making THIS turn, put \`[[figure:<key>]]\` on its own line, EXACTLY in that ` +
+    `form (never inside $ $, \\[ \\], backticks or bold), ` +
     `using EXACTLY one key from the list above. You may then refer to it naturally ("look at the ` +
     `diagram beside us"). Emit at most ONE figure tag per turn; if none of the listed diagrams fits ` +
     `what you are explaining, emit NO figure tag and do NOT mention a diagram. NEVER signal a key ` +

@@ -106,18 +106,37 @@ function readTurnImage(rawLast) {
  * unknown value, or a malformed bracket → offer:null and the prose is returned untouched
  * (minus any well-formed tag). The tag never reaches the student.
  */
+// TUTOR-VISUAL-1 V2 - a sentinel tag in ANY of the shapes the model emits: `[[offer:x]]` / `[[figure:key]]`, the
+// same wrapped in maths delimiters (\[ \], \( \), $ $, $$ $$), backticks or bold, single or missing brackets,
+// or "figure:key" alone on a line. The key may carry typographic dashes (a KaTeX minus) - they become "-". The
+// WHOLE match (wrappers included) is removed so no key ever reaches the student.
+const TAG_DASH = '[-\u2010-\u2015\u2212]';
+function sentinelRe(name) {
+  const open = '(?:\\$\\$|\\$|\\\\\\[|\\\\\\(|`+|\\*\\*)?[ \\t]*';
+  const close = '[ \\t]*(?:\\$\\$|\\$|\\\\\\]|\\\\\\)|`+|\\*\\*)?';
+  const key = `([a-z0-9]+(?:${TAG_DASH}[a-z0-9]+)*)`;
+  return new RegExp(`${open}(\\[{0,2})[ \\t]*${name}[ \\t]*:[ \\t]*${key}[ \\t]*(\\]{0,2})${close}`, 'gi');
+}
+const normTagKey = (v) => String(v).toLowerCase().replace(new RegExp(TAG_DASH, 'g'), '-').trim();
+// A bare "figure:key" (no brackets) is a tag only when it is kebab-shaped or a listed key, so prose such as
+// "see figure: 3" is left alone.
+function isTagShaped(openBr, closeBr, key, allow) {
+  if (openBr || closeBr) return true;
+  return key.includes('-') || (allow ? allow.has(key) : false);
+}
+function tidyAfterTags(text) {
+  return String(text).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function extractOfferTag(raw) {
   let offer = null;
-  const tagRe = /\[\[\s*offer\s*:\s*([a-z-]+)\s*\]\]/gi;
-  const text = String(raw)
-    .replace(tagRe, (_m, value) => {
-      const v = String(value).toLowerCase().trim();
-      if (v === 'practice' || v === 'check-improve') offer = v;
-      return '';
-    })
-    .replace(/[ \t]+\n/g, '\n')
-    .trim();
-  return { text, offer };
+  const text = String(raw).replace(sentinelRe('offer'), (m, ob, value, cb) => {
+    const v = normTagKey(value);
+    if (!isTagShaped(ob, cb, v, new Set(['practice', 'check-improve']))) return m;
+    if (v === 'practice' || v === 'check-improve') offer = v;
+    return '';
+  });
+  return { text: tidyAfterTags(text), offer };
 }
 
 /**
@@ -132,16 +151,66 @@ function extractOfferTag(raw) {
 function extractFigureTag(raw, validKeys) {
   let figure = null;
   const allow = validKeys instanceof Set ? validKeys : new Set();
-  const tagRe = /\[\[\s*figure\s*:\s*([a-z0-9-]+)\s*\]\]/gi;
-  const text = String(raw)
-    .replace(tagRe, (_m, value) => {
-      const v = String(value).toLowerCase().trim();
-      if (allow.has(v)) figure = v;
-      return '';
-    })
-    .replace(/[ \t]+\n/g, '\n')
-    .trim();
-  return { text, figure };
+  const text = String(raw).replace(sentinelRe('figure'), (m, ob, value, cb) => {
+    const v = normTagKey(value);
+    if (!isTagShaped(ob, cb, v, allow)) return m;
+    if (allow.has(v)) figure = v;
+    return '';
+  });
+  return { text: tidyAfterTags(text), figure };
+}
+
+/* TUTOR-VISUAL-1 V5 - the wrong-concept guard. When the student ASKED to see a diagram / figure / page, the
+ * figure the model chose must be about what they asked: at least one content word of the student's ask is in
+ * the figure's label or key (simple stemming). "stomata open and closed" -> "nutrition-in-humans" fails, so
+ * no figure is shown (and V3 below keeps the reply honest). A figure offered while TEACHING (no visual ask
+ * this turn) is left to the model. */
+const VISUAL_ASK_RE = /\b(diagram|figure|picture|draw|sketch|graph|show\s+me|ncert\s+page|dikhao|dikha|banao)\b/i;
+const ASK_STOP = new Set(['show', 'diagram', 'figure', 'picture', 'draw', 'sketch', 'please', 'with', 'from', 'that', 'this',
+  'what', 'about', 'ncert', 'page', 'open', 'closed', 'close', 'labelled', 'labeled', 'neat', 'make', 'give', 'explain',
+  'dikhao', 'dikha', 'banao', 'mujhe', 'karo', 'graph', 'human', 'humans', 'there', 'their', 'have', 'into', 'also']);
+function contentWords(text) {
+  return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ')
+    .filter((w) => w.length >= 4 && !ASK_STOP.has(w))
+    .map((w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, ''));
+}
+function figureFitsAsk(studentText, figureKey, figureLabel) {
+  if (!VISUAL_ASK_RE.test(String(studentText || ''))) return true;
+  const ask = contentWords(studentText);
+  if (ask.length === 0) return true; // "show me the diagram" with nothing named: the model's pick stands
+  const fig = new Set(contentWords(`${figureKey.replace(/-/g, ' ')} ${figureLabel || ''}`));
+  return ask.some((w) => fig.has(w) || [...fig].some((f) => f.length >= 5 && (f.startsWith(w) || w.startsWith(f))));
+}
+
+/* TUTOR-VISUAL-1 V3 - the honesty net. When no valid figure resolved, a sentence that says the diagram / page is
+ * "in the panel" / "beside us" / "on the right" is false: it is rewritten to point at the permanent NCERT
+ * button. Internal words ("visual panel list", "our panel list") never reach the student. */
+const PANEL_CLAIM_SENTENCE_RE = /\bbeside\s+us\b|\bin\s+the\s+(side\s+)?panel\b|\b(diagram|figure|picture|page)\b[^.\n]{0,40}\b(beside|next\s+to|alongside|on\s+(the\s+)?(right|side)|right\s+there)\b|\b(look\s+at|see|check|open)\s+the\s+(diagram|figure|panel|picture)\b/i;
+const INTERNAL_JARGON_RE = /\bvisual\s+panel(\s+list)?\b|\bpanel\s+list\b|\bour\s+(figure|visual)\s+list\b|\bcurated\s+(set|list|diagram)s?\b/i;
+const NCERT_BUTTON_LINE = 'You can open this chapter in your NCERT book with the "NCERT Ch" button below the chat.';
+function honestPanelText(text, hasFigure) {
+  const parts = String(text).split(/(?<=[.!?])\s+|\n/);
+  let changed = false;
+  let pointed = false;
+  const out = [];
+  for (const sentence of parts) {
+    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(sentence);
+    if (claim || INTERNAL_JARGON_RE.test(sentence)) {
+      changed = true;
+      if (!pointed) out.push(NCERT_BUTTON_LINE);
+      pointed = true;
+      // "Look at the diagram beside us: the ray bends ..." keeps its teaching half (after the colon).
+      const at = sentence.indexOf(':');
+      const rest = at >= 0 ? sentence.slice(at + 1).trim() : '';
+      if (rest && !PANEL_CLAIM_SENTENCE_RE.test(rest) && !INTERNAL_JARGON_RE.test(rest)) {
+        out.push(rest.charAt(0).toUpperCase() + rest.slice(1));
+      }
+      continue;
+    }
+    out.push(sentence);
+  }
+  if (!changed) return { text, changed: false };
+  return { text: out.filter((x) => x !== undefined).join(' ').replace(/[ \t]{2,}/g, ' ').trim(), changed: true };
 }
 
 /**
@@ -1122,6 +1191,14 @@ function createTutorRoute(deps) {
       // Stage 3: strip the figure sentinel too (same OUTPUT pass, order-independent — the
       // two tags are on their own lines). Validate against the curated set for this topic.
       const figureOut = extractFigureTag(offerOut.text, figureKeys);
+      // TUTOR-VISUAL-1 V5: a figure that is not about what the student asked to see is not shown.
+      if (figureOut.figure) {
+        const chosen = figures.find((f) => f.key === figureOut.figure);
+        if (!figureFitsAsk(studentLast, figureOut.figure, chosen ? chosen.label : '')) {
+          figureOut.figure = null;
+          telemetry.increment('tutor.figure_wrong_concept');
+        }
+      }
       let text = renameLegacyToolName(figureOut.text);
       let offer = offerOut.offer;
       let offerSource = offer ? 'model' : null;
@@ -1151,6 +1228,12 @@ function createTutorRoute(deps) {
       // TUTOR-FIX-2 T4: count (never rewrite) a reply that talks about an on-screen diagram
       // without a valid figure tag — the student would be pointed at a panel that is not there.
       if (!figure && mentionsDiagram(text)) telemetry.increment('tutor.diagram_claim_without_tag');
+      // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
+      const honest = honestPanelText(text, !!figure);
+      if (honest.changed) {
+        text = honest.text;
+        telemetry.increment('tutor.panel_claim_rewritten');
+      }
       if (!text) {
         return sendJson(res, 502, { error: 'The tutor returned an empty reply. Please try again.' });
       }
@@ -1183,6 +1266,8 @@ module.exports = {
   IMAGE_HISTORY_PLACEHOLDER,
   extractOfferTag,
   extractFigureTag,
+  figureFitsAsk,
+  honestPanelText,
   normalizeDemoQuestion,
   normalizeFigures,
   normalizeReturnedWork,

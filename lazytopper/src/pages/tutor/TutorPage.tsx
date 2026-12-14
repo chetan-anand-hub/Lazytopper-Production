@@ -48,6 +48,7 @@ import TutorQuickPracticeOverlay from "./TutorQuickPracticeOverlay";
 import { safeInternalReturnTo } from "./tutorPath";
 import ExplanationPanel from "./ExplanationPanel";
 import { arrivalDividerIndex, arrivalDividerText, starterChips } from "./conceptArrival";
+import { tutorNcertLinks } from "./tutorNcert";
 import { PROGRESS_BACK_LABEL, matchChapterConcept, returnsToProgress } from "./progressArrival";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
@@ -535,6 +536,13 @@ function TutorSession() {
 
   const showPanel = panelOpen && !!resolvedVisual;
 
+  // TUTOR-VISUAL-1 V1/V4 - the NCERT Hub rows of this chapter (codes jemh1NN / jesc1NN come from the Hub's
+  // own source); a resolved figure with a real NCERT page opens the reader AT that page.
+  const ncertLinks = useMemo(
+    () => tutorNcertLinks(canonicalTopicKey, selfHref, resolvedVisual?.ncertPage ?? null),
+    [canonicalTopicKey, selfHref, resolvedVisual],
+  );
+
   const openFigure = (key: string) => {
     setShownKey(key);
     setPanelOpen(true);
@@ -871,6 +879,13 @@ function TutorSession() {
               >
                 Practise this chapter
               </button>
+              {/* TUTOR-VISUAL-1 V1 - the chapter's NCERT book, PERMANENT, every chapter: opens the NCERT Hub reader
+                  (at the diagram's page when the panel shows one) and closing the reader returns to THIS thread. */}
+              {ncertLinks.map((l) => (
+                <Link key={l.code} to={l.to} className="lt-tutor__tool lt-tutor__tool--ncert" data-testid={`tutor-tool-ncert-${l.code}`}>
+                  {l.label}
+                </Link>
+              ))}
             </div>
             {imageEnabled && <PageTray tray={photoTray} disabled={status === "sending"} cropCopy={TUTOR_CROP_COPY} />}
             {imageEnabled && photo && photoTray.pages.length === 0 && (
@@ -1433,6 +1448,7 @@ const TUTOR_CSS = `
   text-overflow: ellipsis;
 }
 .lt-tutor__tool:hover { background: var(--lt-green-tint); border-color: var(--lt-green); }
+.lt-tutor__tool--ncert { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 /* The tutor's latest turn offered this round trip: the permanent control carries the offer. */
 .lt-tutor__tool--offered { background: var(--lt-green-deep); color: #fff; border-color: var(--lt-green-deep); }
 .lt-tutor__tool--offered:hover { background: var(--lt-green-deep); border-color: var(--lt-green-deep); }
