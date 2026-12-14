@@ -28,6 +28,9 @@ export type TutorOffer = "practice" | "check-improve";
 
 export interface TutorTurnMeta {
   q: string;
+  /** TUTOR-MI-FIX-1 S2 - the student's OWN saved record the question was asked from (a scorecard hop), so a
+   *  reopened thread re-reads that graded result (working + step marks) instead of the bank text only. */
+  from?: string;
   pick?: string;
   correct?: boolean;
 }
@@ -236,10 +239,33 @@ export interface TutorDemoQuestion {
  *   only when `RETURNED_WORK_DIGEST_ENABLED` (tutorRoundTrip.ts) is on. The server rebuilds this at
  *   the trust boundary (normalizeReturnedWork) and renders nothing when absent.
  */
+/** TUTOR-MI-FIX-1 - the owner's mistake groups (MI rules 13 Dec): conceptual = knowledge (the only
+ *  weakness), calculation + silly = careless, presentation = exam technique. */
+export type TutorMistakeGroup = "knowledge" | "careless" | "examTechnique";
+
+/** One graded step handed to the tutor. `work` = the student's working as the grader transcribed it
+ *  (bounded), `awarded`/`max` = the step's marks (never on an objective question), `note` = the
+ *  grader's annotation, `type` = the owner group of the step's own mistake type. */
+export interface TutorReturnedStep {
+  q: number;
+  n: number;
+  description: string;
+  status: string;
+  work?: string;
+  awarded?: number;
+  max?: number;
+  note?: string;
+  type?: TutorMistakeGroup;
+}
+
 export interface TutorReturnedWork {
   question?: string;
   hasImageQuestion?: boolean;
-  steps?: { q: number; n: number; description: string; status: string }[];
+  steps?: TutorReturnedStep[];
+  /** TUTOR-MI-FIX-1 S2 - the board's marks for the question (omitted on an objective question). */
+  marks?: { awarded: number; total: number };
+  /** TUTOR-MI-FIX-1 S3 - a daily-fix hop: the lost marks this chat is about and their owner group. */
+  lost?: { marks: number; total?: number; group?: TutorMistakeGroup };
   /** TUTOR-MIND-1 — rebuilt from a RESTORED thread (an earlier marked question), not work the student
    *  has just had marked. `pick`/`pickCorrect` are the stored tap (our option text + verdict). */
   restored?: true;

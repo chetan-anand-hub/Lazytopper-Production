@@ -738,6 +738,29 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
       `"I can't see your data right now — ask me again in a moment", and meanwhile help with the concept itself.`
     );
   }
+  // TUTOR-MI-FIX-1 S1 - hasData is false but the brief says SOME graded work exists (below Me's naming
+  // gate): tell the model exactly what exists, never "no graded work".
+  const gradedIn = b.graded && typeof b.graded === 'object' ? b.graded : null;
+  const gAnswers = gradedIn ? num(gradedIn.answers) : null;
+  if (!hasData && gradedIn && gAnswers !== null && gAnswers > 0) {
+    const where = chapterName ? ` (the whole ${subjectName} paper, not only ${chapterName})` : '';
+    const tests = num(gradedIn.tests);
+    const bits = [`${gAnswers} graded ${gAnswers === 1 ? 'answer' : 'answers'}`];
+    if (tests !== null && tests > 0) bits.push(`${tests} graded ${tests === 1 ? 'test' : 'tests'}`);
+    const last = typeof gradedIn.lastGradedOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(gradedIn.lastGradedOn)
+      ? ` The newest was graded on ${gradedIn.lastGradedOn}.`
+      : '';
+    return (
+      `\nWHAT YOU KNOW ABOUT THIS STUDENT\n` +
+      `LazyTopper has A LITTLE graded work from this student ${inWindow}${where}: ${bits.join(', ')}.${last} ` +
+      `That is too little to name a weak area or a pattern yet, so do not name one and do not invent one.\n` +
+      `If they ask about their mistakes, marks or weak areas, say exactly that: "you have a little graded work so far ` +
+      `(${bits.join(', ')}) — not enough yet for me to call anything a weak area", then offer a quick practice set ` +
+      `(emit [[offer:practice]]) or getting another answer board-marked in Answer Checker. NEVER say they have no ` +
+      `graded work (false), and never say you "don't have access" to their data.\n` +
+      `Otherwise find where they are stuck by asking one light question.`
+    );
+  }
   if (!hasData) {
     const where = chapterName ? ` on ${chapterName}` : '';
     return (
@@ -809,9 +832,18 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
   } else if (concepts.length) {
     // TUTOR-MEM-1 - today's IST date is needed (and stated) only when some concept row carries a lastSeen.
     const today = istToday(nowMs);
+    const hasGroups = concepts.some((c) => num(c.knowledgeGapMarks) !== null);
     const row = (c) => {
       const att = num(c.attempts);
-      const bits = [marksText(num(c.marksLost)) + ' lost'];
+      const bits = [marksText(num(c.marksLost)) + ' lost IN TOTAL'];
+      // TUTOR-MI-FIX-1 (A5) - the owner groups of that total, each labelled, so a total is never read as a gap.
+      if (num(c.knowledgeGapMarks) !== null) {
+        const split = [`open concept gap ${num(c.knowledgeGapMarks)}`];
+        if ((num(c.carelessMarks) || 0) > 0) split.push(`careless ${num(c.carelessMarks)}`);
+        if ((num(c.examTechniqueMarks) || 0) > 0) split.push(`exam technique ${num(c.examTechniqueMarks)}`);
+        if ((num(c.wonBackMarks) || 0) > 0) split.push(`concept marks won back ${num(c.wonBackMarks)}`);
+        bits.push(`of which ${split.join(', ')}`);
+      }
       if (att !== null) bits.push(`${att} graded ${att === 1 ? 'question' : 'questions'}`);
       if (c.trend === 'improving' || c.trend === 'worsening' || c.trend === 'stable') bits.push(friendlyTrend(c.trend));
       const seen = lastPractisedText(c.lastSeen, today);
@@ -823,6 +855,16 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
       `A concept name says WHERE marks were lost (or that it was practised), not WHY — it is not a mistake type and ` +
       `does not mean a concept/knowledge gap. "0 marks lost" means practised without losing marks there.`,
     );
+    if (hasGroups) {
+      const weak = concepts.filter((c) => (num(c.knowledgeGapMarks) || 0) > 0).map((c) => `${str(c.name)} (${marksText(num(c.knowledgeGapMarks))} open concept gap)`);
+      facts.push(
+        `- WEAK concepts (the ONLY rule: open concept-gap marks above 0): ${weak.length ? weak.join('; ') : 'none right now'}. ` +
+        `A concept whose marks went only to careless slips or exam technique is NOT weak - say "the marks went to slips, not to the concept". ` +
+        `★ Two different figures, never mixed: "X marks lost IN TOTAL" on a concept and "Y marks to concept gaps". When you say a number, ` +
+        `say which one it is ("you lost 12.5 marks in total on FTA, 2 of them to a concept gap"); never call a total a concept-gap figure, ` +
+        `and never give two different figures for the same thing in one reply.`,
+      );
+    }
     if (concepts.some((c) => lastPractisedText(c.lastSeen, today))) {
       facts.push(
         `- Today's date (IST) is ${today}. "last practised" is the date of the newest graded question on that concept in LazyTopper; ` +
@@ -883,8 +925,15 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
   if (subjectTotal !== null) {
     facts.push(`- Whole ${subjectName} subject (ALL chapters together, not just this one): ${marksText(subjectTotal)} lost ${inWindow}.`);
   }
-  if (mistakes.topType && !allUnrecorded) {
-    facts.push(`- Most common mistake type across the whole subject: ${str(mistakes.topType)}.`);
+  // TUTOR-MI-FIX-1 S5 - topType is decided by MARKS lost, so the line says so (not "most common").
+  if (mistakes.topType && !allUnrecorded && mistakes.incomplete !== true) {
+    facts.push(`- The mistake type that cost the most marks across the whole subject: ${str(mistakes.topType)} (by marks lost, not by how often it happened).`);
+  }
+  if (mistakes.incomplete === true) {
+    facts.push(
+      `- The mistake types are NOT fully recorded right now (the mistake history could not be read in full). ` +
+      `Do not name a mistake type or a weak area from this data; say the types are not fully recorded if asked.`,
+    );
   }
   const subjChapters = b.subject && Array.isArray(b.subject.chapters)
     ? b.subject.chapters.filter((c) => c && str(c.name) && num(c.marksLost) !== null).slice(0, 3)
@@ -929,8 +978,8 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
     `\nWHAT YOU KNOW ABOUT THIS STUDENT (their graded work in LazyTopper)\n` +
     facts.join('\n') + `\n` +
     `NOT IN THIS DATA: question text, the student's answers or working, results outside this window, and any ` +
-    `chapter, concept, question or mark not listed above (the one exception: a question text or pick printed ` +
-    `against a listed question above).\n` +
+    `chapter, concept, question or mark not listed above (the exceptions: a question text or pick printed ` +
+    `against a listed question above, and the student's working in a MARKED WORK block below when there is one).\n` +
     `HOW TO USE IT: when the student asks about their own mistakes, marks, weak areas or progress, answer ` +
     `DIRECTLY with these exact figures, say the window (e.g. "in the last 30 days"), and say what the data does ` +
     `not cover. Keep chapter figures and the whole-subject figure clearly apart. Otherwise use it quietly to ` +
@@ -1151,6 +1200,11 @@ function friendlyTrend(t) {
   return String(t || '');
 }
 
+const RW_GROUP_LABEL = Object.freeze({
+  knowledge: 'a concept gap',
+  careless: 'a careless slip',
+  examTechnique: 'exam technique (how it was written)',
+});
 function returnedWorkBlock(returnedWork) {
   const rw = returnedWork && typeof returnedWork === 'object' ? returnedWork : null;
   if (!rw) return '';
@@ -1159,7 +1213,8 @@ function returnedWorkBlock(returnedWork) {
   const steps = Array.isArray(rw.steps)
     ? rw.steps.filter((s) => s && typeof s.description === 'string' && typeof s.status === 'string')
     : [];
-  if (!question && !hasImage && steps.length === 0) return '';
+  const hasLost = !!(rw.lost && typeof rw.lost === 'object' && Number.isFinite(rw.lost.marks));
+  if (!question && !hasImage && steps.length === 0 && !hasLost) return '';
 
   const subject = question
     ? `the exact question they worked${steps.length ? `, and which steps the board found correct or not` : ''}`
@@ -1195,17 +1250,40 @@ function returnedWorkBlock(returnedWork) {
     );
   }
 
+  const qm = rw.marks && typeof rw.marks === 'object' ? rw.marks : null;
+  if (qm && Number.isFinite(qm.awarded) && Number.isFinite(qm.total)) {
+    parts.push(`- The board's marks for this question: ${qm.awarded} out of ${qm.total}.`);
+  }
+  const lost = rw.lost && typeof rw.lost === 'object' && Number.isFinite(rw.lost.marks) ? rw.lost : null;
+  if (lost) {
+    const of = Number.isFinite(lost.total) ? ` of ${lost.total}` : '';
+    const grp = RW_GROUP_LABEL[lost.group] ? `, recorded as ${RW_GROUP_LABEL[lost.group]}` : ', with no mistake type recorded';
+    parts.push(`- The lost marks this chat is about: ${lost.marks}${of} ${lost.marks === 1 ? 'mark' : 'marks'}${grp}.`);
+  }
+
   if (steps.length) {
+    const anyWork = steps.some((s) => typeof s.work === 'string' && s.work);
     const list = steps
       .map((s) => {
         const q = Number.isFinite(s.q) ? `Q${s.q} ` : '';
         const n = Number.isFinite(s.n) ? `step ${s.n}` : 'step';
-        return `    - ${q}${n}: "${String(s.description).slice(0, 200)}" — ${s.status}`;
+        let line = `    - ${q}${n}: "${String(s.description).slice(0, 200)}" — ${s.status}`;
+        if (Number.isFinite(s.awarded) && Number.isFinite(s.max)) line += ` (${s.awarded}/${s.max} marks)`;
+        if (RW_GROUP_LABEL[s.type]) line += ` — mistake type: ${RW_GROUP_LABEL[s.type]}`;
+        if (typeof s.work === 'string' && s.work) line += `\n        the student wrote: "${s.work}"`;
+        if (typeof s.note === 'string' && s.note) line += `\n        the board's note: "${s.note}"`;
+        return line;
       })
       .join('\n');
     parts.push(
-      `- What the board found, step by step (status ONLY — no marks; use it to say honestly what held up ` +
-        `and where it slipped, e.g. "your setup and substitution were fine; the unit was the leak"):\n${list}`,
+      `- What the board found, step by step${anyWork ? ', with the student\'s OWN working as the board read it' : ''} ` +
+        `(use it to say honestly what held up and where it slipped, e.g. "your setup was fine; step 2 is where it went wrong"):\n${list}\n` +
+        (anyWork
+          ? `  You HAVE the student's working above: NEVER say you cannot see their answer or working. Name the exact step and ` +
+            `quote what they wrote there. `
+          : '') +
+        `A step marked careless is a slip, NOT a weakness; a concept gap is the one to teach; exam technique is about how it was written. ` +
+        `Use the mistake type given; never invent one for a step that has none.`,
     );
   }
 

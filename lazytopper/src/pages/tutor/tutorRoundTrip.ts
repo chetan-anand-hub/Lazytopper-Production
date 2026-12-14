@@ -11,7 +11,7 @@ import type { SessionRecord, SessionPerQuestionPayload } from "../../services/se
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import type { PracticeAttempt } from "../../services/practiceInsights";
 import type { TutorPendingMarker } from "../../services/tutorSessionStore";
-import type { TutorReturnedWork } from "../../ai/tutorClient";
+import type { TutorMistakeGroup, TutorReturnedStep, TutorReturnedWork } from "../../ai/tutorClient";
 // SCORECARD-MI-1 PR-2 (H6/H8) — the openers name the owner's groups through the ONE display
 // module (a pure module: this file stays free of runtime dependencies beyond it).
 import {
@@ -529,18 +529,33 @@ export function buildReturnedWork({
   const text = (question?.text || "").trim();
   const hasImageQuestion = !text && !!question?.imageBase64;
 
-  const steps: TutorReturnedWork["steps"] = [];
+  const steps: TutorReturnedStep[] = [];
   if (includeDigest) {
     const results = [...(response?.results || [])].sort((a, b) => a.qNumber - b.qNumber);
     for (const r of results) {
       // H8 — a question that was not graded says nothing about the work, and a crossed-out
       // (withdrawn) step is not part of the answer: neither reaches the model.
       if (!isGradedQuestion(r) || !r.annotatedSteps?.length) continue;
+      const objective = r.objective === true;
       for (const s of [...r.annotatedSteps].sort((a, b) => a.stepNumber - b.stepNumber)) {
         if (isWithdrawnStatus(s.status)) continue;
         const description = String(s.description || "").trim();
         if (!description) continue;
-        steps.push({ q: r.qNumber, n: s.stepNumber, description, status: s.status });
+        const step: TutorReturnedStep = { q: r.qNumber, n: s.stepNumber, description, status: s.status };
+        // TUTOR-MI-FIX-1 S2 - the student's working, the step's marks + the grader's note, and the owner group.
+        const work = boundedText(s.studentWork, MAX_STEP_WORK);
+        if (work) step.work = work;
+        const awarded = Number(s.marksAwarded);
+        const max = typeof s.marksAvailable === "number" ? s.marksAvailable : awarded + Number(s.marksDeducted);
+        if (!objective && Number.isFinite(awarded) && Number.isFinite(max) && max > 0 && awarded >= 0 && awarded <= max) {
+          step.awarded = awarded;
+          step.max = max;
+        }
+        const note = boundedText(s.teacherAnnotation, 200);
+        if (note) step.note = note;
+        const group = mistakeGroupOf(s.mistakeType);
+        if (group) step.type = group;
+        steps.push(step);
       }
     }
   }
@@ -549,8 +564,54 @@ export function buildReturnedWork({
   const out: TutorReturnedWork = {};
   if (text) out.question = text;
   if (hasImageQuestion) out.hasImageQuestion = true;
-  if (steps.length) out.steps = steps;
+  if (steps.length) out.steps = trimStepWork(steps);
+  // One question handed over (a scorecard hop): its board marks, unless objective (0-or-full on the answer).
+  const only = includeDigest && (response?.results || []).length === 1 ? response!.results[0] : null;
+  if (only && isGradedQuestion(only) && only.objective !== true) {
+    const total = Number(only.totalMarks);
+    const awarded = Number(only.marksAwarded);
+    if (Number.isFinite(total) && total > 0 && Number.isFinite(awarded) && awarded >= 0 && awarded <= total) out.marks = { awarded, total };
+  }
   return out;
+}
+
+/** TUTOR-MI-FIX-1 S2 - bounds: one step's working, and all working together (the server re-caps both). */
+export const MAX_STEP_WORK = 300;
+export const MAX_TOTAL_WORK = 1500;
+
+/** The owner group of a grader mistake type (MI rules 13 Dec); null for none / unknown. */
+export function mistakeGroupOf(t: unknown): TutorMistakeGroup | null {
+  if (t === "conceptual") return "knowledge";
+  if (t === "calculation" || t === "silly") return "careless";
+  if (t === "presentation") return "examTechnique";
+  return null;
+}
+
+function boundedText(v: unknown, max: number): string {
+  const t = typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "";
+  return t.length > max ? `${t.slice(0, max - 1).trimEnd()}\u2026` : t;
+}
+
+/** Keeps the working of the steps that LOST marks first when the total budget runs out (those are the
+ *  ones the tutor explains); a correct step's working is dropped before a faulty one's. */
+function trimStepWork(steps: TutorReturnedStep[]): TutorReturnedStep[] {
+  let budget = MAX_TOTAL_WORK;
+  const order = steps.map((s, i) => i).sort((a, b) => Number(steps[a].status === "correct") - Number(steps[b].status === "correct") || a - b);
+  const keep = new Set<number>();
+  for (const i of order) {
+    const w = steps[i].work;
+    if (!w) continue;
+    if (w.length <= budget) {
+      keep.add(i);
+      budget -= w.length;
+    }
+  }
+  return steps.map((s, i) => {
+    if (!s.work || keep.has(i)) return s;
+    const { work: _w, ...rest } = s;
+    void _w;
+    return rest;
+  });
 }
 
 /**

@@ -203,6 +203,16 @@ function normalizeDemoQuestion(input) {
  *
  * Anything malformed is dropped; nothing usable → null (the prompt renders no block).
  */
+const RW_WORK_BUDGET = 1500;
+const RW_GROUPS = new Set(['knowledge', 'careless', 'examTechnique']);
+function rwFree(v, max) {
+  if (typeof v !== 'string' || max <= 0) return '';
+  const t = v.replace(/\[\[|\]\]/g, '').replace(/["\u201c\u201d]/g, "'").replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}\u2026` : t;
+}
+function rwMarks(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 ? Math.round(v * 100) / 100 : undefined;
+}
 function normalizeReturnedWork(input) {
   const rw = input && typeof input === 'object' ? input : null;
   if (!rw) return null;
@@ -210,6 +220,10 @@ function normalizeReturnedWork(input) {
   const hasImageQuestion = rw.hasImageQuestion === true;
   const STATUS = new Set(['correct', 'partial', 'incorrect', 'missing']);
   const steps = [];
+  // TUTOR-MI-FIX-1 S2 - the student's working (as the grader transcribed it), the step's marks and the
+  // grader's note, and the owner group of the step's mistake type. Bounded: one step's working <= 300
+  // chars, all working together <= RW_WORK_BUDGET, so a long answer is cut, never the request.
+  let workBudget = RW_WORK_BUDGET;
   if (Array.isArray(rw.steps)) {
     for (const s of rw.steps) {
       if (!s || typeof s !== 'object') continue;
@@ -218,12 +232,41 @@ function normalizeReturnedWork(input) {
       if (!description || !status) continue;
       const q = Number.isFinite(s.q) ? s.q : null;
       const n = Number.isFinite(s.n) ? s.n : null;
-      steps.push({ q, n, description, status });
+      const step = { q, n, description, status };
+      const work = rwFree(s.work, Math.min(300, workBudget));
+      if (work) {
+        step.work = work;
+        workBudget -= work.length;
+      }
+      const awarded = rwMarks(s.awarded);
+      const max = rwMarks(s.max);
+      if (awarded !== undefined && max !== undefined && awarded <= max) {
+        step.awarded = awarded;
+        step.max = max;
+      }
+      const note = rwFree(s.note, 200);
+      if (note) step.note = note;
+      if (RW_GROUPS.has(s.type)) step.type = s.type;
+      steps.push(step);
       if (steps.length >= 60) break; // a paper has a handful of steps; cap defensively
     }
   }
-  if (!question && !hasImageQuestion && steps.length === 0) return null;
+  // The question's own marks (awarded / total) and, for a daily-fix hop, the mistake's lost marks + group.
+  const marks = rw.marks && typeof rw.marks === 'object' ? rw.marks : null;
+  const qAwarded = marks ? rwMarks(marks.awarded) : undefined;
+  const qTotal = marks ? rwMarks(marks.total) : undefined;
+  const lostIn = rw.lost && typeof rw.lost === 'object' ? rw.lost : null;
+  const lostMarks = lostIn ? rwMarks(lostIn.marks) : undefined;
+  if (!question && !hasImageQuestion && steps.length === 0 && lostMarks === undefined) return null;
   const out = {};
+  if (qAwarded !== undefined && qTotal !== undefined && qTotal > 0 && qAwarded <= qTotal) out.marks = { awarded: qAwarded, total: qTotal };
+  if (lostMarks !== undefined && lostMarks > 0) {
+    const lost = { marks: lostMarks };
+    if (RW_GROUPS.has(lostIn.group)) lost.group = lostIn.group;
+    const lt = rwMarks(lostIn.total);
+    if (lt !== undefined && lt >= lostMarks) lost.total = lt;
+    out.lost = lost;
+  }
   // TUTOR-MIND-1: a restored thread's earlier marked question + the stored tap (needs its verdict).
   if (rw.restored === true) out.restored = true;
   const pick = typeof rw.pick === 'string' ? rw.pick.replace(/\[\[|\]\]/g, '').replace(/["\u201c\u201d]/g, "'").replace(/\s+/g, ' ').trim().slice(0, 200) : '';
@@ -577,6 +620,8 @@ function normalizeBrief(input) {
     if (topType) mistakes.topType = topType;
     const mlr = briefNum(mistakesIn.marksLostRecent);
     if (mlr !== undefined) mistakes.marksLostRecent = mlr;
+    // MI-FIX-1 (T3) - the mistake-history read failed or was cut short: the types are not fully recorded.
+    if (mistakesIn.incomplete === true) mistakes.incomplete = true;
     if (Object.keys(mistakes).length) out.mistakes = mistakes;
   }
 
@@ -611,6 +656,11 @@ function normalizeBrief(input) {
           if (BRIEF_CONCEPT_TRENDS.includes(c.trend)) row.trend = c.trend;
           const ls = briefStr(c.lastSeen);
           if (/^\d{4}-\d{2}-\d{2}$/.test(ls)) row.lastSeen = ls;
+          // MI-FIX-1 (T2) - the concept's marks by owner group; only knowledgeGapMarks > 0 is a weakness.
+          for (const k of ['knowledgeGapMarks', 'carelessMarks', 'examTechniqueMarks', 'wonBackMarks']) {
+            const v = briefNum(c[k]);
+            if (v !== undefined) row[k] = v;
+          }
           concepts.push(row);
         }
         if (concepts.length >= BRIEF_MAX_CONCEPTS) break;
@@ -698,6 +748,18 @@ function normalizeBrief(input) {
       if (n !== undefined) activity[k] = n;
     }
     if (Object.keys(activity).length) out.activity = activity;
+  }
+  // MI-FIX-1 (T1) - what graded work exists, ungated (sent even when hasData is false).
+  const gIn = b.graded && typeof b.graded === 'object' ? b.graded : null;
+  if (gIn) {
+    const answers = briefCount(gIn.answers);
+    const tests = briefCount(gIn.tests);
+    if (answers !== undefined && tests !== undefined && typeof gIn.belowGate === 'boolean') {
+      const graded = { answers, tests, belowGate: gIn.belowGate };
+      const lg = briefStr(gIn.lastGradedOn);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(lg)) graded.lastGradedOn = lg;
+      out.graded = graded;
+    }
   }
   return out;
 }

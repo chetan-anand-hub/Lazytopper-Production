@@ -19,12 +19,15 @@ export function returnMetaOf(
   q: string | null | undefined,
   pick?: string | null,
   correct?: boolean | null,
+  from?: string | null,
 ): TutorTurnMeta | undefined {
   const id = String(q ?? "").trim().slice(0, MAX_META_Q);
   if (!id) return undefined;
   const p = String(pick ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_META_PICK);
+  // TUTOR-MI-FIX-1 S2 - the student's own record id (a scorecard hop), so a reopened thread re-reads its steps.
+  const rec = String(from ?? "").trim().slice(0, MAX_META_Q);
   // A pick is stored only WITH its verdict; a pick whose verdict is unknown is stored as neither.
-  return { q: id, ...(p && typeof correct === "boolean" ? { pick: p, correct } : {}) };
+  return { q: id, ...(p && typeof correct === "boolean" ? { pick: p, correct } : {}), ...(rec ? { from: rec } : {}) };
 }
 
 /** The meta of the NEWEST return-result turn, or null if that turn carries none (a newer opener

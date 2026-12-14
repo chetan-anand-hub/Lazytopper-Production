@@ -56,7 +56,7 @@ describe("L4 · the Premium card", () => {
     expect(PREMIUM_PLUS.map((i) => i.label)).toEqual([
       "Answer Checker — photograph your handwritten answer, marked step by step like a board examiner",
       "Chapter tests, full mocks and worksheets graded, not just downloaded",
-      "Your personal tutor that knows your chapters, your mistakes, your pace",
+      "Your personal tutor that knows your chapters and your mistakes",
       "Mistake Intelligence — why you lose marks, not just where",
       "Unlimited chapter tests and mocks to open or download",
       "Progress that tells you what to fix next",
