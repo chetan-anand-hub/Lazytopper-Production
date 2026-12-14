@@ -258,7 +258,7 @@ describe("TUTOR-FIX-2 integration — the client brief survives the server sanit
 
     const pRn = buildTutorSystemPrompt({ topicLabel: "Real Numbers", subject: "maths", brief: normalizeBrief(JSON.parse(JSON.stringify(rn))) });
     expect(pRn).toContain("- This chapter (Real Numbers): 6 marks lost in the last 30 days.");
-    expect(pRn).toMatch(/- Concepts in this chapter the student has worked on in the last 30 days: Fundamental Theorem of Arithmetic \(6 marks lost, \d+ graded questions?[^)]*\)\./);
+    expect(pRn).toMatch(/- Concepts in this chapter the student has worked on in the last 30 days: Fundamental Theorem of Arithmetic \(6 marks lost IN TOTAL, [^)]*\d+ graded questions?[^)]*\)\./);
     expect(pRn).not.toMatch(/student's own words/);
   });
 });

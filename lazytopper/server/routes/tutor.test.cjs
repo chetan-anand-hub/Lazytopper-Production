@@ -214,13 +214,13 @@ test('T11 the safety net reads what the student typed, not the language directiv
 });
 
 // T4 — counter only; the reply is never rewritten.
-test('T4 a diagram claim without a valid figure tag is counted, the text untouched', async () => {
+test('T4 + TUTOR-VISUAL-1 V3 a diagram claim without a valid figure tag is counted and rewritten to the NCERT button', async () => {
   const events = [];
   const text = 'Look at the diagram beside us: the ray bends towards the normal.';
   const res = await routeWith({ text, finishReason: 'STOP' }, events)
     .send({ messages: [{ role: 'student', content: 'explain refraction' }] });
-  assert.equal(res.body.reply, text);
-  assert.deepEqual(events, ['tutor.diagram_claim_without_tag']);
+  assert.equal(res.body.reply, 'You can open this chapter in your NCERT book with the "NCERT Ch" button below the chat. The ray bends towards the normal.');
+  assert.deepEqual(events, ['tutor.diagram_claim_without_tag', 'tutor.panel_claim_rewritten']);
 });
 
 test('T4 a diagram claim WITH a valid figure tag is not counted', async () => {
@@ -537,7 +537,7 @@ test('TM1 the prompt renders the new fields with labels and the window; honesty 
   const h = routeWith({ text: 'ok', finishReason: 'STOP' }, []);
   await h.send({ brief: MIND_BRIEF, messages: [{ role: 'student', content: 'how am I doing?' }] });
   const p = h.prompts[0];
-  assert.match(p, /Concepts in this chapter the student has worked on in the last 30 days: Euclid's division lemma \(4 marks lost, 4 graded questions, slipping a bit lately, as the later questions scored lower\); HCF and LCM \(0 marks lost, 2 graded questions\)/);
+  assert.match(p, /Concepts in this chapter the student has worked on in the last 30 days: Euclid's division lemma \(4 marks lost IN TOTAL, 4 graded questions, slipping a bit lately, as the later questions scored lower\); HCF and LCM \(0 marks lost IN TOTAL, 2 graded questions\)/);
   assert.match(p, /Concepts of this chapter with no graded question recorded in the last 30 days: Decimal expansions; Fundamental Theorem of Arithmetic\. Say exactly that[^\n]*never say the student has "not practised"/);
   assert.doesNotMatch(p, /not practised yet/);
   assert.match(p, /Marks SCORED in this chapter \(a percentage of the marks available, so HIGHER IS BETTER\) over the last 120 days: the student scored 41\.5% of the available marks in the earlier half and 66% in the later half \(14 graded answers\)\. These are marks SCORED, not marks lost/);

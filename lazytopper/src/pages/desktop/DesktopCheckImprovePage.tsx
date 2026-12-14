@@ -156,6 +156,7 @@ import {
   storedCheckImproveScorecardVariant,
   withRevealAnswer,
   withMissingPage,
+  TUTOR_ABOUT_THIS_LABEL,
 } from "../../components/results/scorecardVariants";
 // FREE-CHECK-1b — one free marked upload for a signed-out visitor. Every import below is
 // reached only when VITE_FREE_CHECK_ENABLED is on and nobody is signed in (or a signed-in
@@ -1660,6 +1661,9 @@ const DesktopCheckImprovePageInner: React.FC<{
   // the first-run default above (open when no papers yet).
   const howItWorksDefaultOpen = isDesktop && ciRecords.length === 0;
   const [reopen, setReopen] = useState<SessionRecord | null>(null);
+  // TUTOR-MI-FIX-1 A3 - a My results row opens the graded result: the scorecard, and from it the graded
+  // answer sheet ON the page (the card closes; the sheet stays until the student closes it).
+  const [reopenReading, setReopenReading] = useState(false);
   // ABSORBED FROM THE RETIRED TWIN — and the reason matters. The two twins had
   // DRIFTED here, and the mobile one was AHEAD: it lazily loaded a re-opened paper's
   // per-question payload so the by-topic lens could render on re-open (C&I PR-2
@@ -3621,10 +3625,13 @@ const DesktopCheckImprovePageInner: React.FC<{
   // the by-topic lens can render on re-open (C&I PR-2 item A/B) — honest-null until it
   // arrives, and honestly ABSENT if the fetch fails. Absorbed verbatim in behaviour
   // from the retired mobile twin, which was ahead of this file here.
-  async function openReopen(r: SessionRecord) {
+  async function openReopen(r: SessionRecord, opts?: { sheet?: boolean }) {
     setCiReviewMissed(false);
     setPanelOpen(false);
     setReopen(r);
+    // A3: a row opens the graded answer sheet itself once the saved payload is read (and the detail lock is
+    // open); until then - or when no sheet can be built (a locked card, an unreadable payload) - the scorecard.
+    setReopenReading(opts?.sheet === true);
     setReopenResponse(null);
     setReopenTexts(null);
     try {
@@ -3687,6 +3694,8 @@ const DesktopCheckImprovePageInner: React.FC<{
   }
 
   /* ────────────────── INPUT VIEW ────────────────── */
+
+  const reopenSheetShown = Boolean(reopen && reopenReading && reopenSheetOpen && reopenResponse && buildReopenPrintProps());
 
   if (status !== "ready" || (!wsResult && (!result || !resultCtx))) {
     return withChrome(
@@ -3780,7 +3789,7 @@ const DesktopCheckImprovePageInner: React.FC<{
               records={ciRecords}
               loading={ciRecordsLoading}
               defaultSubject={ciRecords[0]?.subject ?? "maths"}
-              onOpen={(r) => void openReopen(r)}
+              onOpen={(r) => void openReopen(r, { sheet: true })}
               onClose={() => setPanelOpen(false)}
             />
           </Suspense>
@@ -3800,7 +3809,39 @@ const DesktopCheckImprovePageInner: React.FC<{
             </button>
           </div>
         )}
-        {reopen && (
+        {reopenSheetShown && reopen && (
+          <div data-testid="ci-reopen-sheet" style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 16 }}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button type="button" style={buttonOutline} onClick={() => setReopenReading(false)}>
+                Back to the scorecard
+              </button>
+              <button
+                type="button"
+                style={buttonOutline}
+                disabled={reopenDownloading}
+                onClick={() => void downloadReopenSheet()}
+              >
+                {reopenDownloading ? (reopenPdf.progress ?? "Preparing PDF…") : "↓ Download graded solution (PDF)"}
+              </button>
+              <button
+                type="button"
+                style={buttonOutline}
+                onClick={() => {
+                  setReopen(null);
+                  setReopenReading(false);
+                  setReopenResponse(null);
+                }}
+              >
+                Close {reopen.title}
+              </button>
+            </div>
+            {reopenPdf.error && <div role="status" style={{ fontSize: 12.5, color: DANGER_FG }}>{reopenPdf.error}</div>}
+            <div style={{ ...cardStyle, padding: 0, overflowX: "auto" }}>
+              <CheckImproveGradedPrintDoc {...buildReopenPrintProps()!} />
+            </div>
+          </div>
+        )}
+        {reopen && !reopenSheetShown && (
           <ResultsScorecard
             limitKey={{ kind: "check-improve", resultKey: reopen.id }} // LIMITS-1 PR-2 — stored re-open
             reopened
@@ -3819,7 +3860,14 @@ const DesktopCheckImprovePageInner: React.FC<{
               response: reopenResponse,
               tutorAskFor: ciTutorAskForRecord(reopen, reopenResponse),
               ...(reopenSheetOpen && buildReopenPrintProps()
-                ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
+                ? {
+                    onDownloadGraded: () => void downloadReopenSheet(),
+                    downloading: reopenDownloading,
+                    onReadSheet: () => {
+                      setReopenReading(true);
+                      if (typeof window !== "undefined") window.scrollTo({ top: 0 });
+                    },
+                  }
                 : {}),
             }), reopenResponse, {
               onReveal: !isFreeMode && user?.uid && !user.isLocalSession && reopenResponse && reopenResponse.results.length > 1 ? (i: number) => void revealReopenAnswer(i) : null,
@@ -5190,6 +5238,7 @@ const DesktopCheckImprovePageInner: React.FC<{
   // PR-2 (B8) — a crossed-out attempt is never "where you lost marks" (it was not marked).
   const markedSteps = splitWithdrawnSteps(result.annotatedSteps).marked;
   const lostSteps = markedSteps.filter((s) => s.status !== "correct");
+  const singleTutorAsk = ciTutorAsk(resultCtx.subject, resultCtx.topicSlug, 1);
 
   return withChrome(
     <div
@@ -5579,6 +5628,23 @@ const DesktopCheckImprovePageInner: React.FC<{
           <div style={{ ...cardStyle, padding: 20 }}>
             <div style={sectionEyebrow}>Next actions</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 12 }}>
+              {/* TUTOR-MI-FIX-1 A2 - the tutor opens on THIS answer: its working, step marks and mistake types. */}
+              {singleTutorAsk && (
+                <button
+                  type="button"
+                  data-testid="ci-ask-tutor-about-this"
+                  onClick={singleTutorAsk.onAsk}
+                  style={{
+                    ...buttonAccent,
+                    width: "100%",
+                    justifyContent: "space-between",
+                    height: 44,
+                  }}
+                >
+                  <span>{TUTOR_ABOUT_THIS_LABEL}</span>
+                  <ChevronRightGlyph />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={gotoPracticeForResult}

@@ -180,7 +180,7 @@ export const PREMIUM_PLUS: readonly PlanItem[] = [
     label: "Answer Checker — photograph your handwritten answer, marked step by step like a board examiner",
   },
   { id: "graded", label: "Chapter tests, full mocks and worksheets graded, not just downloaded" },
-  { id: "tutor", label: "Your personal tutor that knows your chapters, your mistakes, your pace" },
+  { id: "tutor", label: "Your personal tutor that knows your chapters and your mistakes" },
   { id: "mi", label: "Mistake Intelligence — why you lose marks, not just where" },
   // Opens are uncapped for Premium (MockViewGate: "Premium is unlimited and never reaches
   // this."). Fair use limits GRADING, not opening, so this one claim is true as worded.

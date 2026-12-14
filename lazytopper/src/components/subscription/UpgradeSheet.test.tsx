@@ -113,7 +113,7 @@ describe("UpgradeSheet — every feature it sells is premium AND shipped", () =>
   /** CONTROL for the five negatives above — the query finds a label that IS sold. */
   it("CONTROL — the same query DOES find a live benefit", () => {
     renderSheet();
-    expect(screen.getByText("Your personal tutor that knows your chapters, your mistakes, your pace")).toBeInTheDocument();
+    expect(screen.getByText("Your personal tutor that knows your chapters and your mistakes")).toBeInTheDocument();
   });
 
   /** The list is not empty; a sheet selling nothing would pass every negative. */

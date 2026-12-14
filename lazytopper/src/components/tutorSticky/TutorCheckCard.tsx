@@ -5,7 +5,13 @@ import { trackTutorSticky } from "../../analytics/analytics";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
 import { gradeCheckPick, letterOf, selectCheckQuestion, type CheckQuestion } from "../../lib/tutorSticky/checkQuestion";
-import { istDay, markFixCleared, nextFix } from "../../lib/tutorSticky/dailyFix";
+import { istDay, nextFix } from "../../lib/tutorSticky/dailyFix";
+import { markFixClearedEverywhere } from "../../lib/tutorSticky/dailyFixCloud";
+import { recordAttempt } from "../../services/practiceInsights";
+import type { AuthUser } from "../../context/AuthContext";
+
+/** TUTOR-MI-FIX-1 S4 - the attempt surface of a correct one-tap tutor check. */
+export const TUTOR_CHECK_SURFACE = "tutor-check";
 import { useDailyFix } from "./useDailyFix";
 import "./tutorSticky.css";
 
@@ -26,6 +32,8 @@ export interface TutorCheckCardProps {
   /** The daily-fix item this thread is about (URL `fix`), if any: a right answer clears it. */
   fixKey?: string | null;
   uid?: string | null;
+  /** TUTOR-MI-FIX-1 S4 - the signed-in student: a RIGHT answer is recorded to their account (absent: nothing recorded). */
+  user?: AuthUser | null;
   /** The checked question was offered (its id), so the thread never repeats it. */
   onOffered: (id: string) => void;
   /** The student asks the tutor to explain the answer. */
@@ -37,10 +45,11 @@ export interface TutorCheckCardProps {
 /**
  * TUTOR-STICKY-1 — "Every explanation ends in a one-tap check". Offered under the tutor's reply: ONE
  * similar bank question (objective, same concept when the bank has one), graded instantly on the device.
- * The bank's own key decides right and wrong; nothing is sent to a model, nothing is recorded as a grade.
+ * The bank's own key decides right and wrong; nothing is sent to a model. A RIGHT answer is recorded as a
+ * graded attempt (TUTOR-MI-FIX-1 S4); a wrong one records nothing.
  */
 export default function TutorCheckCard(props: TutorCheckCardProps) {
-  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, onOffered, onAsk, onResolved, topicLabel } = props;
+  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, user = null, onOffered, onAsk, onResolved, topicLabel } = props;
   const [question, setQuestion] = useState<CheckQuestion | null | undefined>(undefined);
   const [picked, setPicked] = useState<number | null>(null);
   // Held in refs so a parent re-render never re-runs the (once per mounted card) selection.
@@ -98,8 +107,24 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
     const ok = gradeCheckPick(question, i);
     if (ok) {
       trackTutorSticky("tutor_check_correct", { surface: "tutor" });
+      // TUTOR-MI-FIX-1 S4 (owner ruling 13 Dec) - a CORRECT check is a real graded answer: it is recorded to the
+      // account through the same attempt front door graded practice uses (1/1, the bank id), so Mistake
+      // Intelligence's won-back rule shrinks that concept's open gap. It never touches a past paper's marks.
+      // A wrong pick records nothing (the check stays a check, not a grade).
+      recordAttempt(user, {
+        subject: subject === "science" ? "science" : "maths",
+        topic: topicLabel,
+        topicKey,
+        question: question.questionText,
+        questionId: question.id,
+        marksScored: 1,
+        marksAvailable: 1,
+        mode: "mcq",
+        surface: TUTOR_CHECK_SURFACE,
+        submissionId: question.id,
+      });
       // Only a question on the SAME concept counts as working through the lost mark; a chapter fallback does not.
-      if (uid && fixKey && question.sameConcept) markFixCleared(uid, fixKey, istDay(Date.now()));
+      if (uid && fixKey && question.sameConcept) markFixClearedEverywhere(uid, fixKey, istDay(Date.now()));
     }
     onResolvedRef.current(ok);
   };

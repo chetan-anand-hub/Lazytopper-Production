@@ -74,11 +74,11 @@ describe("TF3 — all lost marks unrecorded (the live brief)", () => {
 
   it("renders no top-loss-group or top-mistake-type line", () => {
     expect(f).not.toMatch(/Biggest loss group/);
-    expect(f).not.toMatch(/Most common mistake type/);
+    expect(f).not.toMatch(/cost the most marks across the whole subject/);
     // even if a (buggy) client also sent them
     const g = facts(build({ ...LIVE, mistakes: { ...LIVE.mistakes, topType: "knowledge gap" }, chapter: { ...LIVE.chapter, topGroup: "knowledge" } }));
     expect(g).not.toMatch(/Biggest loss group/);
-    expect(g).not.toMatch(/Most common mistake type/);
+    expect(g).not.toMatch(/cost the most marks across the whole subject/);
   });
 
   it("says a weak concept name is WHERE marks were lost, not a mistake type", () => {
@@ -129,7 +129,7 @@ describe("TF3 — briefs without unrecorded marks / old clients render as before
         "- Sub-topics that have cost marks: Euclid.",
         "- Recent direction on this topic: holding steady.",
         "- Whole Maths subject (ALL chapters together, not just this one): 100.5 marks lost recently.",
-        "- Most common mistake type across the whole subject: careless.",
+        "- The mistake type that cost the most marks across the whole subject: careless (by marks lost, not by how often it happened).",
       ].join("\n"),
     );
     expect(f).not.toMatch(/no mistake type recorded|NOT recorded for any/);

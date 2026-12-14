@@ -60,6 +60,9 @@ import {
 import { practiceOwnerTag } from "../../lib/practice/practiceReturnSnapshot";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
+import { composeProgressConceptOpener } from "./progressArrival";
+import { dailyFixReturnedWork } from "../../lib/tutorSticky/dailyFix";
+import { getMistakeLogs } from "../../services/mistakeLogService";
 import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn } from "./tutorReturnMeta";
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
@@ -96,7 +99,15 @@ export interface UseTutorSessionArgs {
    *  (`q`) that lost marks. Both must be present; either missing opens the normal tutor. */
   fromRecordId?: string;
   fromQuestionId?: string;
+  /** TUTOR-MI-FIX-1 A4 - opened from Progress on a validated `concept`: open with that concept and the
+   *  student's last graded work on it. */
+  progressArrival?: boolean;
+  /** TUTOR-MI-FIX-1 S3 - the daily-fix mistake entry id (URL `fix`). */
+  fixKey?: string;
 }
+
+/** How far back the daily-fix hop looks for its mistake entry (the card shows live mistakes). */
+const DAILY_FIX_LOOKBACK_DAYS = 120;
 
 export interface UseTutorSession {
   opener: TutorOpener;
@@ -214,6 +225,8 @@ export function useTutorSession({
   selfHref,
   fromRecordId,
   fromQuestionId,
+  progressArrival,
+  fixKey,
 }: UseTutorSessionArgs): UseTutorSession {
   const uid = user?.uid ?? null;
 
@@ -431,6 +444,42 @@ export function useTutorSession({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid, topicKey]);
 
+  // TUTOR-MI-FIX-1 S2 - read ONE question of the student's OWN saved record (uid-scoped stores; another
+  // account's record, a missing record or a question it does not hold -> null) with its question text:
+  // an Answer Checker question (`qn:<n>`) is the student's own upload, its words saved with the paper; a
+  // bank question's words come from OUR bank. Shared by the live hop and a reopened thread.
+  const loadScorecardHop = useCallback(
+    async (liveUid: string, recordId: string, questionId: string) => {
+      const records = await getSessionRecordsFromCloud(liveUid);
+      const record = records.find((r) => r.id === recordId && recordBelongsToUid(r, liveUid));
+      if (!record) return null;
+      const payload = await getSessionPerQuestion(liveUid, record.perQuestionRef);
+      const hit = findScorecardQuestion(record, payload, questionId);
+      if (!hit) return null;
+      let questionText = "";
+      // CI-TUTOR-RETURN-1 - an older paper without saved text stays empty - never invented.
+      const ownUpload = isPositionalQuestionId(questionId);
+      if (ownUpload) {
+        const at = hit.result ? (payload?.response?.results || []).indexOf(hit.result) : -1;
+        const saved = at >= 0 && Array.isArray(payload?.questionTexts) ? payload.questionTexts[at] : "";
+        questionText = typeof saved === "string" ? saved.trim() : "";
+      } else {
+        try {
+          await ensureBankChapters([topicKey]);
+          const row = selectBankQuestions({
+            subject: subject === "maths" ? "Maths" : subject === "science" ? "Science" : undefined,
+            topicKeys: [topicKey],
+          }).find((q) => String((q as { id?: unknown }).id ?? "") === questionId);
+          questionText = row ? String(row.questionText || "") : "";
+        } catch {
+          /* no bank text: the opener and the digest still stand on the record */
+        }
+      }
+      return { record, hit, questionText, ownUpload };
+    },
+    [topicKey, subject],
+  );
+
   // START-HERE-1 (spec 2.5) — arrived from a scorecard's "Ask the tutor why I lost this mark":
   // `from` = the student's OWN SessionRecord id, `q` = the question. Read the record through the
   // uid-scoped stores the round trip already reads, build the SAME one-shot returnedWork and the
@@ -442,41 +491,16 @@ export function useTutorSession({
     let live = true;
     void (async () => {
       try {
-        const records = await getSessionRecordsFromCloud(uid);
-        const record = records.find((r) => r.id === fromRecordId && recordBelongsToUid(r, uid));
-        if (!live || !record) return;
-        const payload = await getSessionPerQuestion(uid, record.perQuestionRef);
-        const hit = findScorecardQuestion(record, payload, fromQuestionId);
-        if (!live || !hit) return;
-        let questionText = "";
-        // CI-TUTOR-RETURN-1 - an Answer Checker question (`qn:<n>`) is the student's OWN upload: no bank row.
-        // Its words are the text saved with the paper (one per result row, in order), so the tutor opens
-        // anchored on THAT question. An older paper without saved text stays empty - never invented.
-        const ownUpload = isPositionalQuestionId(fromQuestionId);
-        if (ownUpload) {
-          const at = hit.result ? (payload?.response?.results || []).indexOf(hit.result) : -1;
-          const saved = at >= 0 && Array.isArray(payload?.questionTexts) ? payload.questionTexts[at] : "";
-          questionText = typeof saved === "string" ? saved.trim() : "";
-        } else {
-          try {
-            await ensureBankChapters([topicKey]);
-            const row = selectBankQuestions({
-              subject: subject === "maths" ? "Maths" : subject === "science" ? "Science" : undefined,
-              topicKeys: [topicKey],
-            }).find((q) => String((q as { id?: unknown }).id ?? "") === fromQuestionId);
-            questionText = row ? String(row.questionText || "") : "";
-          } catch {
-            /* no bank text: the opener and the digest still stand on the record */
-          }
-        }
-        if (!live) return;
+        const loaded = await loadScorecardHop(uid, fromRecordId, fromQuestionId);
+        if (!live || !loaded) return;
+        const { record, hit, questionText, ownUpload } = loaded;
         returnedWorkRef.current = buildScorecardReturnedWork(questionText, hit.result);
         const opener = composeScorecardQuestionOpener(hit.qNumber, hit.result, recordLabel(record), { ownUpload });
         const pickMeta = scorecardPickOf(hit.result);
         updatePending(null);
         setMessages((prev) => {
           if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-          const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null))];
+          const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId))];
           persist(next, null);
           return next;
         });
@@ -607,6 +631,19 @@ export function useTutorSession({
     if (!meta || restoredForRef.current === meta.q) return;
     restoredForRef.current = meta.q;
     const run = (async () => {
+      // TUTOR-MI-FIX-1 S2 - an opener from the student's OWN saved record re-reads that graded result, so the
+      // reopened thread keeps the working, step marks and mistake types (was: the bank text only, steps lost).
+      if (meta.from) {
+        try {
+          const loaded = await loadScorecardHop(uid, meta.from, meta.q);
+          if (loaded && !returnedWorkRef.current) {
+            returnedWorkRef.current = restoredReturnedWork(buildScorecardReturnedWork(loaded.questionText, loaded.hit.result), meta);
+            return;
+          }
+        } catch {
+          /* fall through to the bank text */
+        }
+      }
       let questionText = "";
       try {
         await ensureBankChapters([topicKey]);
@@ -645,6 +682,60 @@ export function useTutorSession({
       live = false;
     };
   }, [uid, topicKey, subject]);
+
+  // TUTOR-MI-FIX-1 S3 - arrived from the daily "Fix 3 lost marks" card (`fix` = the student's OWN mistake
+  // entry id): the tutor is handed THAT mistake - its question, the marks lost and the mistake group - as
+  // the one-shot context (the card's path already carries the concept and, for a bank question, `q`). A
+  // missing / resolved / another account's entry hands nothing (uid-scoped read). Once per fix id.
+  const fixLoadedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!uid || !fixKey || fixLoadedRef.current === fixKey) return;
+    fixLoadedRef.current = fixKey;
+    let live = true;
+    void (async () => {
+      try {
+        const entries = await getMistakeLogs(uid, DAILY_FIX_LOOKBACK_DAYS);
+        const rw = dailyFixReturnedWork(entries.find((e) => e.id === fixKey));
+        if (live && rw && !returnedWorkRef.current) returnedWorkRef.current = rw;
+      } catch {
+        /* honest-or-silent: the tutor opens on the concept only */
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [uid, fixKey]);
+
+  // TUTOR-MI-FIX-1 A4 - arrived from Progress on a validated concept: ONE opener names the concept and the
+  // student's last graded work on it, from the brief above (the same read Progress shows). Once per
+  // concept per mount; a thread whose newest opener already says it is not given it again.
+  const progressOpenedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!uid || !progressArrival || !concept || fromQuestionId) return;
+    if (progressOpenedRef.current === concept) return;
+    progressOpenedRef.current = concept;
+    let live = true;
+    void (async () => {
+      try {
+        await briefPromiseRef.current;
+      } catch {
+        /* the opener then says no graded question is recorded */
+      }
+      if (!live) return;
+      const opener = composeProgressConceptOpener(concept, briefRef.current, topicLabel);
+      setMessages((prev) => {
+        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
+        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text)];
+        persist(next, null);
+        return next;
+      });
+      setReturnFollow(opener.follow);
+    })();
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uid, progressArrival, concept, topicKey, fromQuestionId]);
 
   const runModel = useCallback(
     async (convo: TutorTurn[]) => {

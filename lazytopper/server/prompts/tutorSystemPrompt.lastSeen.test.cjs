@@ -25,8 +25,8 @@ test('no lastSeen anywhere: no "last practised" text and no date line', () => {
 
 test('lastSeen present: the row says when, with days ago, and today (IST) is stated once', () => {
   const p = build([{ ...base[0], lastSeen: '2026-10-27' }, base[1]]);
-  assert.match(p, /Euclid's division lemma \(4 marks lost, 7 graded questions, [^)]*last practised 2026-10-27, 5 days ago\)/);
-  assert.match(p, /HCF and LCM \(0 marks lost, 2 graded questions\)/); // the concept without it says nothing
+  assert.match(p, /Euclid's division lemma \(4 marks lost IN TOTAL, 7 graded questions, [^)]*last practised 2026-10-27, 5 days ago\)/);
+  assert.match(p, /HCF and LCM \(0 marks lost IN TOTAL, 2 graded questions\)/); // the concept without it says nothing
   assert.equal(p.split("Today's date (IST) is 2026-11-01").length, 2);
 });
 

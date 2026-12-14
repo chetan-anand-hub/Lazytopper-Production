@@ -23,6 +23,14 @@ import { desktopTopicBySlug } from "../desktop/topics";
 import { MISTAKE_TYPE_LABEL, readMarksLostByType, type StoredMistakeType } from "../mistakeDisplay";
 import { marksText } from "../mi/miScope";
 import { buildTutorPath } from "../../pages/tutor/tutorPath";
+import type { TutorMistakeGroup, TutorReturnedWork } from "../../ai/tutorClient";
+import { mistakeGroupOf } from "../mistakeDisplay";
+
+/** The tutor wire's group name for a stored type, from the ONE grouping in lib/mistakeDisplay (guard G4). */
+function groupOf(t: StoredMistakeType): TutorMistakeGroup | null {
+  const g = mistakeGroupOf(t);
+  return !g ? null : g.key === "technique" ? "examTechnique" : g.key;
+}
 
 /** How many lost marks one day's card holds. */
 export const DAILY_FIX_MAX = 3;
@@ -188,4 +196,27 @@ export function markFixCleared(uid: string, key: string, dayKey: string): void {
   } catch {
     /* no window: nothing is listening */
   }
+}
+
+/* ───────────────── TUTOR-MI-FIX-1 S3 — the tutor knows WHICH lost mark it was opened on ───────────────── */
+
+/**
+ * The one-shot model context for a daily-fix hop (URL `fix` = the mistake-log entry id), like the Quick
+ * Practice ask: the question the student lost marks on (the stored text, bounded), the marks lost of the
+ * total and the owner group of the type that cost the most. Flagged `restored` (an EARLIER marked
+ * question, never one "just" marked). Null when the entry is not the student's live, typed mistake.
+ */
+export function dailyFixReturnedWork(entry: MistakeLogEntry | null | undefined): TutorReturnedWork | null {
+  if (!entry || entry.habitOnly || isWonBack(entry) || isSupersededByRegrade(entry)) return null;
+  const marks = Number(entry.marksLost) || 0;
+  if (marks <= 0) return null;
+  const type = dominantTypeOf(entry);
+  if (!type) return null;
+  const total = Number(entry.totalMarks) || 0;
+  const text = typeof entry.questionText === "string" ? entry.questionText.replace(/\s+/g, " ").trim().slice(0, 1200) : "";
+  return {
+    restored: true,
+    ...(text ? { question: text } : {}),
+    lost: { marks, ...(total >= marks ? { total } : {}), ...(groupOf(type) ? { group: groupOf(type)! } : {}) },
+  };
 }

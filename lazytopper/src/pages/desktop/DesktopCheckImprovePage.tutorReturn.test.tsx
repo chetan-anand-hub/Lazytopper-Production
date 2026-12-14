@@ -509,11 +509,18 @@ describe("CI-TUTOR-RETURN-1 · come back from the tutor to the same graded paper
     // the HEADER button (the notice's own button clears the line itself)
     fireEvent.click(screen.getByRole("button", { name: /^My results/ }));
     fireEvent.click(await screen.findByText("Real Numbers · Paper #7"));
-    await screen.findByText(/CI-M-REAL-07 · graded/);
+    // TUTOR-MI-FIX-1 A3: a My results row opens the paper's graded answer sheet itself.
+    await screen.findByTestId("ci-reopen-sheet");
     expect(screen.queryByTestId("ci-review-missed")).toBeNull();
+    // the sheet view keeps the PDF download (e2e pdf-light downloads from here)
+    expect(screen.getByRole("button", { name: /Download graded solution/ })).toBeTruthy();
+    // ... with a way to the scorecard (and its tutor buttons) and a close.
+    fireEvent.click(screen.getByRole("button", { name: "Back to the scorecard" }));
+    await screen.findByText(/CI-M-REAL-07 · graded/);
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     await act(async () => {});
     expect(screen.queryByTestId("ci-review-missed")).toBeNull();
+    expect(screen.queryByTestId("ci-reopen-sheet")).toBeNull();
   });
 
 });

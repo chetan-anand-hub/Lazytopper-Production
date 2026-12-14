@@ -14,6 +14,9 @@ vi.mock("../../analytics/analytics", async (importOriginal) => {
 });
 const fix = vi.hoisted(() => ({ state: null as unknown }));
 vi.mock("./useDailyFix", () => ({ useDailyFix: () => fix.state }));
+// TUTOR-MI-FIX-1 S4 - the attempt front door is observed, never run.
+const recordAttemptMock = vi.hoisted(() => vi.fn((..._args: unknown[]) => "recorded"));
+vi.mock("../../services/practiceInsights", () => ({ recordAttempt: recordAttemptMock }));
 
 import TutorCheckCard, { CHECK_RIGHT_COPY, CHECK_RIGHT_NEUTRAL_COPY, TutorNextFix } from "./TutorCheckCard";
 import * as analytics from "../../analytics/analytics";
@@ -80,6 +83,23 @@ describe("TutorCheckCard", () => {
     expect(readClearedFixes("u1")).toEqual({ m1: istDay(Date.now()) });
     // locked once answered
     expect((screen.getByTestId("tutor-check-opt-0") as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("TUTOR-MI-FIX-1 S4: a right tap is recorded as a graded 1/1 attempt on the bank id; a wrong tap records nothing", async () => {
+    recordAttemptMock.mockClear();
+    const user = { uid: "u1", isLocalSession: false } as unknown as NonNullable<React.ComponentProps<typeof TutorCheckCard>["user"]>;
+    mount({ user });
+    await screen.findByTestId("tutor-check");
+    fireEvent.click(screen.getByTestId("tutor-check-opt-1"));
+    expect(recordAttemptMock).toHaveBeenCalledTimes(1);
+    expect(recordAttemptMock.mock.calls[0][0]).toBe(user);
+    expect(recordAttemptMock.mock.calls[0][1]).toMatchObject({ marksScored: 1, marksAvailable: 1, mode: "mcq", surface: "tutor-check" });
+    cleanup();
+    recordAttemptMock.mockClear();
+    mount({ user });
+    await screen.findByTestId("tutor-check");
+    fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
+    expect(recordAttemptMock).not.toHaveBeenCalled();
   });
 
   it("a right tap on a chapter-fallback question: neutral line, the daily-fix item is NOT ticked", async () => {

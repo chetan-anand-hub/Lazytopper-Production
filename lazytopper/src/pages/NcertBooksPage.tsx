@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import { sendAnalyticsHit } from "../analytics/analytics";
 import NcertChapterReader from "../components/ncert/NcertChapterReader";
@@ -21,6 +21,7 @@ import {
 import { booksOf, solutionsChapterForNcert, solutionsPath, type SolutionsChapter } from "../config/solutionsPublishSafe";
 import { chapterUnit, UNIT_MARKS } from "../config/syllabusUnits2026-27";
 import { hasUsedFreeCheck, isFreeCheckClientEnabled } from "../services/freeCheckClient";
+import { safeInternalReturnTo } from "./tutor/tutorPath";
 import "./ncertBooks.css";
 
 /** The row's "Solutions" link: its solutions page (NCERT book first, else Exemplar), or nothing. */
@@ -220,14 +221,22 @@ function freeCheckOpenNow(): boolean {
   }
 }
 
+/** TUTOR-VISUAL-1 V4 - `?page=<n>`: the reader opens at page n of the chapter file (1-based); anything else -> none. */
+export function readerStartPage(value: string | null): number | undefined {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= 1 && n <= 400 ? n : undefined;
+}
+
 function ChapterCard({
   row,
   readOpen,
   onReaderClosed,
+  startPage,
 }: {
   row: NcertBookChapter;
   readOpen: boolean;
   onReaderClosed: () => void;
+  startPage?: number;
 }) {
   const code = ncertCode(row);
   const subject = keyOf(row.book);
@@ -267,6 +276,7 @@ function ChapterCard({
                 <NcertChapterReader
                   row={row}
                   openRequested={readOpen}
+                  startPage={readOpen ? startPage : undefined}
                   onClosed={onReaderClosed}
                   triggerClassName={cls}
                   onTrigger={() => tap("read")}
@@ -350,7 +360,16 @@ export default function NcertBooksPage() {
     [setParams],
   );
 
+  // TUTOR-VISUAL-1 V1 - opened from the tutor's "NCERT Ch N" (`returnTo` = that tutor thread): closing the
+  // reader goes straight back to the same thread.
+  const navigate = useNavigate();
+  const returnTo = safeInternalReturnTo(params.get("returnTo"));
+  const startPage = readerStartPage(params.get("page"));
   const onReaderClosed = useCallback(() => {
+    if (returnTo) {
+      navigate(returnTo);
+      return;
+    }
     setParams(
       (prev) => {
         const next = new URLSearchParams(prev);
@@ -359,7 +378,7 @@ export default function NcertBooksPage() {
       },
       { replace: true, preventScrollReset: true },
     );
-  }, [setParams]);
+  }, [setParams, returnTo, navigate]);
 
   return (
     <main className="lt-nb" data-testid="ncert-books-page">
@@ -457,6 +476,7 @@ export default function NcertBooksPage() {
                 row={row}
                 readOpen={readCode === ncertCode(row)}
                 onReaderClosed={onReaderClosed}
+                startPage={startPage}
               />
             ) : (
               <p className="lt-nb__empty" data-testid="nb-empty">

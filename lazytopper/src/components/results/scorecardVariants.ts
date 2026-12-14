@@ -2045,6 +2045,9 @@ export interface CheckImproveVariantInput {
   tutorAskFor?: (qNumber: number) => ScorecardTutorAsk | null;
 }
 
+/** TUTOR-MI-FIX-1 A2 - the Answer Checker's one-question tutor hop label. */
+export const TUTOR_ABOUT_THIS_LABEL = "Ask the tutor about this";
+
 /** START-HERE-1 · one "Where marks slipped" row per GRADED question that lost marks and has a
  *  hop. A Check & Improve paper has no bank identity, so the row is the question number and the
  *  button only: nothing about the answer is invented. Empty → null (the shell omits the block). */
@@ -2172,6 +2175,12 @@ export function checkImproveScorecardVariant(input: CheckImproveVariantInput): S
       onClick: input.onReadSheet,
     },
   ];
+  // TUTOR-MI-FIX-1 A2 - a ONE-question check: "Ask the tutor about this" in the what-next menu, the same
+  // hop as the per-question row (the tutor reads that question's working, step marks and mistake types).
+  const singleAsk = input.tutorAskFor && response.results.length === 1 ? input.tutorAskFor(response.results[0].qNumber) : null;
+  if (singleAsk) {
+    menu.push({ label: TUTOR_ABOUT_THIS_LABEL, tag: "Tutor", tone: "secondary", onClick: singleAsk.onAsk });
+  }
   if (!mixed && topicName && input.onPractiseTopic) {
     menu.push({
       label: `Practise ${topicName}`,
@@ -2253,6 +2262,9 @@ export interface StoredCheckImproveVariantInput {
    *  SAVED record, as the live card's is). With a resolved `response` it yields the same "Where marks
    *  slipped" rows the live card shows. Omitted -> no rows, byte-identical to before. */
   tutorAskFor?: (qNumber: number) => ScorecardTutorAsk | null;
+  /** TUTOR-MI-FIX-1 A3 - open the saved paper's graded answer sheet on screen (a My results row opens
+   *  the graded result itself). Present ONLY when the host can build the sheet; `detail` like the PDF. */
+  onReadSheet?: () => void;
 }
 
 /**
@@ -2307,6 +2319,14 @@ export function storedCheckImproveScorecardVariant(
     // CI-TUTOR-RETURN-1 - the live card's per-question tutor rows, rebuilt from the saved record.
     wrongAnswers: input.response ? ciTutorRows(input.response, input.tutorAskFor) : null,
     actions: [
+      ...(input.onReadSheet
+        ? [{ label: "Read my graded answer sheet", detail: true, tag: "Sheet", tone: "primary" as const, onClick: input.onReadSheet }]
+        : []),
+      ...(() => {
+        // TUTOR-MI-FIX-1 A2 - a ONE-question saved check keeps "Ask the tutor about this" on re-open too.
+        const one = input.response && input.response.results.length === 1 && input.tutorAskFor ? input.tutorAskFor(input.response.results[0].qNumber) : null;
+        return one ? [{ label: TUTOR_ABOUT_THIS_LABEL, tag: "Tutor", tone: "secondary" as const, onClick: one.onAsk }] : [];
+      })(),
       ...(input.onDownloadGraded
         ? [{
             label: "Download graded solution (PDF)",

@@ -106,18 +106,37 @@ function readTurnImage(rawLast) {
  * unknown value, or a malformed bracket → offer:null and the prose is returned untouched
  * (minus any well-formed tag). The tag never reaches the student.
  */
+// TUTOR-VISUAL-1 V2 - a sentinel tag in ANY of the shapes the model emits: `[[offer:x]]` / `[[figure:key]]`, the
+// same wrapped in maths delimiters (\[ \], \( \), $ $, $$ $$), backticks or bold, single or missing brackets,
+// or "figure:key" alone on a line. The key may carry typographic dashes (a KaTeX minus) - they become "-". The
+// WHOLE match (wrappers included) is removed so no key ever reaches the student.
+const TAG_DASH = '[-\u2010-\u2015\u2212]';
+function sentinelRe(name) {
+  const open = '(?:\\$\\$|\\$|\\\\\\[|\\\\\\(|`+|\\*\\*)?[ \\t]*';
+  const close = '[ \\t]*(?:\\$\\$|\\$|\\\\\\]|\\\\\\)|`+|\\*\\*)?';
+  const key = `([a-z0-9]+(?:${TAG_DASH}[a-z0-9]+)*)`;
+  return new RegExp(`${open}(\\[{0,2})[ \\t]*${name}[ \\t]*:[ \\t]*${key}[ \\t]*(\\]{0,2})${close}`, 'gi');
+}
+const normTagKey = (v) => String(v).toLowerCase().replace(new RegExp(TAG_DASH, 'g'), '-').trim();
+// A bare "figure:key" (no brackets) is a tag only when it is kebab-shaped or a listed key, so prose such as
+// "see figure: 3" is left alone.
+function isTagShaped(openBr, closeBr, key, allow) {
+  if (openBr || closeBr) return true;
+  return key.includes('-') || (allow ? allow.has(key) : false);
+}
+function tidyAfterTags(text) {
+  return String(text).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function extractOfferTag(raw) {
   let offer = null;
-  const tagRe = /\[\[\s*offer\s*:\s*([a-z-]+)\s*\]\]/gi;
-  const text = String(raw)
-    .replace(tagRe, (_m, value) => {
-      const v = String(value).toLowerCase().trim();
-      if (v === 'practice' || v === 'check-improve') offer = v;
-      return '';
-    })
-    .replace(/[ \t]+\n/g, '\n')
-    .trim();
-  return { text, offer };
+  const text = String(raw).replace(sentinelRe('offer'), (m, ob, value, cb) => {
+    const v = normTagKey(value);
+    if (!isTagShaped(ob, cb, v, new Set(['practice', 'check-improve']))) return m;
+    if (v === 'practice' || v === 'check-improve') offer = v;
+    return '';
+  });
+  return { text: tidyAfterTags(text), offer };
 }
 
 /**
@@ -129,19 +148,117 @@ function extractOfferTag(raw) {
  * conceptKey token is a clean kebab slug (regex-safe even when the label carries "[]"/symbols).
  * validKeys is a Set of the allowed conceptKeys; empty/absent → figure always null.
  */
+// Eval on gemini-2.5-flash (14 Dec): the model also wraps the tag in a LaTeX text box -
+// `\[\text{figure:respiration}\]` - or emits the BARE key in maths (`\[\text{excretion-nephron}\]`), the live
+// "excretion-nephron printed as maths" leak. A maths / code wrapper holding only `\text{...}` with `figure:<key>`
+// or a LISTED key is a tag too; a listed key alone on its own line as well.
+const FIG_KEY = `[a-z0-9]+(?:${TAG_DASH}[a-z0-9]+)*`;
+const WRAPPED_TEXT_TAG_RE = new RegExp(
+  `(?:\\$\\$|\\$|\\\\\\[|\\\\\\(|\`+)[ \\t]*(?:\\\\text\\{)?[ \\t]*(figure[ \\t]*:[ \\t]*)?(${FIG_KEY})[ \\t]*\\}?[ \\t]*(?:\\$\\$|\\$|\\\\\\]|\\\\\\)|\`+)`,
+  'gi',
+);
+const BARE_KEY_LINE_RE = new RegExp(`^[ \\t]*(${FIG_KEY})[ \\t]*$`, 'gim');
+// A whole maths block (\[ ... \] or \( ... \)) whose text STARTS with a listed key / "figure:<key>" (often followed by
+// the key's label: "\[\text{excretion-nephron: Excretion (nephron + ...)}\]") is the tag, and goes. A block that is
+// only a fake caption ("\[\text{Figure: Human Heart ...}\]") or an empty "\[\text{}\]" goes too: the app never
+// prints a caption the model wrote.
+const MATH_BLOCK_RE = /\\\[([\s\S]{0,400}?)\\\]|\\\(([\s\S]{0,400}?)\\\)/g;
+function mathBlockTag(inner, allow) {
+  const plain = String(inner).replace(/\\text\s*\{/g, '').replace(/[{}]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (plain === '') return { drop: String(inner).includes('\\text'), key: null };
+  const m = new RegExp(`^(figure\\s*:\\s*)?(${FIG_KEY})(?![a-z0-9])`, 'i').exec(plain);
+  if (m) {
+    const k = normTagKey(m[2]);
+    if (allow.has(k)) return { drop: true, key: k };
+    if (m[1] && k.includes('-')) return { drop: true, key: null };
+  }
+  if (/^figure\s*:/i.test(plain) && /^\s*\\text\s*\{/.test(inner)) return { drop: true, key: null };
+  return { drop: false, key: null };
+}
 function extractFigureTag(raw, validKeys) {
   let figure = null;
   const allow = validKeys instanceof Set ? validKeys : new Set();
-  const tagRe = /\[\[\s*figure\s*:\s*([a-z0-9-]+)\s*\]\]/gi;
-  const text = String(raw)
-    .replace(tagRe, (_m, value) => {
-      const v = String(value).toLowerCase().trim();
+  const pre = String(raw)
+    .replace(MATH_BLOCK_RE, (m, a, b) => {
+      const t = mathBlockTag(a !== undefined ? a : b, allow);
+      if (!t.drop) return m;
+      if (t.key) figure = t.key;
+      return '';
+    })
+    .replace(WRAPPED_TEXT_TAG_RE, (m, prefix, value) => {
+      const v = normTagKey(value);
+      if (!prefix && !allow.has(v)) return m; // ordinary maths such as \(x\) stays
       if (allow.has(v)) figure = v;
       return '';
     })
-    .replace(/[ \t]+\n/g, '\n')
-    .trim();
-  return { text, figure };
+    .replace(BARE_KEY_LINE_RE, (m, value) => {
+      const v = normTagKey(value);
+      if (!allow.has(v)) return m;
+      figure = v;
+      return '';
+    });
+  const text = pre.replace(sentinelRe('figure'), (m, ob, value, cb) => {
+    const v = normTagKey(value);
+    if (!isTagShaped(ob, cb, v, allow)) return m;
+    if (allow.has(v)) figure = v;
+    return '';
+  });
+  // A box left empty by a stripped tag ("\\[\\text{[[figure:key]]}\\]" -> "\\[\\text{}\\]") goes too.
+  const cleaned = text.replace(MATH_BLOCK_RE, (m, a, b) => (mathBlockTag(a !== undefined ? a : b, allow).drop ? '' : m));
+  return { text: tidyAfterTags(cleaned), figure };
+}
+
+/* TUTOR-VISUAL-1 V5 - the wrong-concept guard. When the student ASKED to see a diagram / figure / page, the
+ * figure the model chose must be about what they asked: at least one content word of the student's ask is in
+ * the figure's label or key (simple stemming). "stomata open and closed" -> "nutrition-in-humans" fails, so
+ * no figure is shown (and V3 below keeps the reply honest). A figure offered while TEACHING (no visual ask
+ * this turn) is left to the model. */
+const VISUAL_ASK_RE = /\b(diagram|figure|picture|draw|sketch|graph|show\s+me|ncert\s+page|dikhao|dikha|banao)\b/i;
+const ASK_STOP = new Set(['show', 'diagram', 'figure', 'picture', 'draw', 'sketch', 'please', 'with', 'from', 'that', 'this',
+  'what', 'about', 'ncert', 'page', 'open', 'closed', 'close', 'labelled', 'labeled', 'neat', 'make', 'give', 'explain',
+  'dikhao', 'dikha', 'banao', 'mujhe', 'karo', 'graph', 'human', 'humans', 'there', 'their', 'have', 'into', 'also']);
+function contentWords(text) {
+  return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ')
+    .filter((w) => w.length >= 4 && !ASK_STOP.has(w))
+    .map((w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, ''));
+}
+function figureFitsAsk(studentText, figureKey, figureLabel) {
+  if (!VISUAL_ASK_RE.test(String(studentText || ''))) return true;
+  const ask = contentWords(studentText);
+  if (ask.length === 0) return true; // "show me the diagram" with nothing named: the model's pick stands
+  const fig = new Set(contentWords(`${figureKey.replace(/-/g, ' ')} ${figureLabel || ''}`));
+  return ask.some((w) => fig.has(w) || [...fig].some((f) => f.length >= 5 && (f.startsWith(w) || w.startsWith(f))));
+}
+
+/* TUTOR-VISUAL-1 V3 - the honesty net. When no valid figure resolved, a sentence that says the diagram / page is
+ * "in the panel" / "beside us" / "on the right" is false: it is rewritten to point at the permanent NCERT
+ * button. Internal words ("visual panel list", "our panel list") never reach the student. */
+const PANEL_CLAIM_SENTENCE_RE = /\bbeside\s+us\b|\bin\s+the\s+(side\s+)?panel\b|\b(diagram|figure|picture|page)\b[^.\n]{0,40}\b(beside|next\s+to|alongside|on\s+(the\s+)?(right|side)|right\s+there)\b|\b(look\s+at|see|check|open)\s+the\s+(diagram|figure|panel|picture)\b/i;
+const INTERNAL_JARGON_RE = /\bvisual\s+panel(\s+list)?\b|\bpanel\s+list\b|\bour\s+(figure|visual)\s+list\b|\bcurated\s+(set|list|diagram)s?\b/i;
+const NCERT_BUTTON_LINE = 'You can open this chapter in your NCERT book with the "NCERT Ch" button below the chat.';
+function honestPanelText(text, hasFigure) {
+  const parts = String(text).split(/(?<=[.!?])\s+|\n/);
+  let changed = false;
+  let pointed = false;
+  const out = [];
+  for (const sentence of parts) {
+    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(sentence);
+    if (claim || INTERNAL_JARGON_RE.test(sentence)) {
+      changed = true;
+      if (!pointed) out.push(NCERT_BUTTON_LINE);
+      pointed = true;
+      // "Look at the diagram beside us: the ray bends ..." keeps its teaching half (after the colon).
+      const at = sentence.indexOf(':');
+      const rest = at >= 0 ? sentence.slice(at + 1).trim() : '';
+      if (rest && !PANEL_CLAIM_SENTENCE_RE.test(rest) && !INTERNAL_JARGON_RE.test(rest)) {
+        out.push(rest.charAt(0).toUpperCase() + rest.slice(1));
+      }
+      continue;
+    }
+    out.push(sentence);
+  }
+  if (!changed) return { text, changed: false };
+  return { text: out.filter((x) => x !== undefined).join(' ').replace(/[ \t]{2,}/g, ' ').trim(), changed: true };
 }
 
 /**
@@ -203,6 +320,18 @@ function normalizeDemoQuestion(input) {
  *
  * Anything malformed is dropped; nothing usable → null (the prompt renders no block).
  */
+const RW_WORK_BUDGET = 1500;
+const RW_NOTE_BUDGET = 1200;
+const RW_MAX_STEPS = 20;
+const RW_GROUPS = new Set(['knowledge', 'careless', 'examTechnique']);
+function rwFree(v, max) {
+  if (typeof v !== 'string' || max <= 0) return '';
+  const t = v.replace(/\[\[|\]\]/g, '').replace(/["\u201c\u201d]/g, "'").replace(/\s+/g, ' ').trim();
+  return t.length > max ? `${t.slice(0, Math.max(0, max - 1)).trimEnd()}\u2026` : t;
+}
+function rwMarks(v) {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 ? Math.round(v * 100) / 100 : undefined;
+}
 function normalizeReturnedWork(input) {
   const rw = input && typeof input === 'object' ? input : null;
   if (!rw) return null;
@@ -210,6 +339,13 @@ function normalizeReturnedWork(input) {
   const hasImageQuestion = rw.hasImageQuestion === true;
   const STATUS = new Set(['correct', 'partial', 'incorrect', 'missing']);
   const steps = [];
+  // TUTOR-MI-FIX-1 S2 - the student's working (as the grader transcribed it), the step's marks and the
+  // grader's note, and the owner group of the step's mistake type. Bounded: one step's working <= 300
+  // chars, all working together <= RW_WORK_BUDGET, so a long answer is cut, never the request.
+  let workBudget = RW_WORK_BUDGET;
+  // review #7: the grader notes share one budget too, and at most RW_MAX_STEPS steps are handed over, so the
+  // whole block stays a few KB whatever the client sends.
+  let noteBudget = RW_NOTE_BUDGET;
   if (Array.isArray(rw.steps)) {
     for (const s of rw.steps) {
       if (!s || typeof s !== 'object') continue;
@@ -218,12 +354,44 @@ function normalizeReturnedWork(input) {
       if (!description || !status) continue;
       const q = Number.isFinite(s.q) ? s.q : null;
       const n = Number.isFinite(s.n) ? s.n : null;
-      steps.push({ q, n, description, status });
-      if (steps.length >= 60) break; // a paper has a handful of steps; cap defensively
+      const step = { q, n, description, status };
+      const work = rwFree(s.work, Math.min(300, workBudget));
+      if (work) {
+        step.work = work;
+        workBudget -= work.length;
+      }
+      const awarded = rwMarks(s.awarded);
+      const max = rwMarks(s.max);
+      if (awarded !== undefined && max !== undefined && awarded <= max) {
+        step.awarded = awarded;
+        step.max = max;
+      }
+      const note = rwFree(s.note, Math.min(200, noteBudget));
+      if (note) {
+        step.note = note;
+        noteBudget -= note.length;
+      }
+      if (RW_GROUPS.has(s.type)) step.type = s.type;
+      steps.push(step);
+      if (steps.length >= RW_MAX_STEPS) break; // a question has a handful of steps; cap defensively
     }
   }
-  if (!question && !hasImageQuestion && steps.length === 0) return null;
+  // The question's own marks (awarded / total) and, for a daily-fix hop, the mistake's lost marks + group.
+  const marks = rw.marks && typeof rw.marks === 'object' ? rw.marks : null;
+  const qAwarded = marks ? rwMarks(marks.awarded) : undefined;
+  const qTotal = marks ? rwMarks(marks.total) : undefined;
+  const lostIn = rw.lost && typeof rw.lost === 'object' ? rw.lost : null;
+  const lostMarks = lostIn ? rwMarks(lostIn.marks) : undefined;
+  if (!question && !hasImageQuestion && steps.length === 0 && lostMarks === undefined) return null;
   const out = {};
+  if (qAwarded !== undefined && qTotal !== undefined && qTotal > 0 && qAwarded <= qTotal) out.marks = { awarded: qAwarded, total: qTotal };
+  if (lostMarks !== undefined && lostMarks > 0) {
+    const lost = { marks: lostMarks };
+    if (RW_GROUPS.has(lostIn.group)) lost.group = lostIn.group;
+    const lt = rwMarks(lostIn.total);
+    if (lt !== undefined && lt >= lostMarks) lost.total = lt;
+    out.lost = lost;
+  }
   // TUTOR-MIND-1: a restored thread's earlier marked question + the stored tap (needs its verdict).
   if (rw.restored === true) out.restored = true;
   const pick = typeof rw.pick === 'string' ? rw.pick.replace(/\[\[|\]\]/g, '').replace(/["\u201c\u201d]/g, "'").replace(/\s+/g, ' ').trim().slice(0, 200) : '';
@@ -577,6 +745,8 @@ function normalizeBrief(input) {
     if (topType) mistakes.topType = topType;
     const mlr = briefNum(mistakesIn.marksLostRecent);
     if (mlr !== undefined) mistakes.marksLostRecent = mlr;
+    // MI-FIX-1 (T3) - the mistake-history read failed or was cut short: the types are not fully recorded.
+    if (mistakesIn.incomplete === true) mistakes.incomplete = true;
     if (Object.keys(mistakes).length) out.mistakes = mistakes;
   }
 
@@ -611,6 +781,11 @@ function normalizeBrief(input) {
           if (BRIEF_CONCEPT_TRENDS.includes(c.trend)) row.trend = c.trend;
           const ls = briefStr(c.lastSeen);
           if (/^\d{4}-\d{2}-\d{2}$/.test(ls)) row.lastSeen = ls;
+          // MI-FIX-1 (T2) - the concept's marks by owner group; only knowledgeGapMarks > 0 is a weakness.
+          for (const k of ['knowledgeGapMarks', 'carelessMarks', 'examTechniqueMarks', 'wonBackMarks']) {
+            const v = briefNum(c[k]);
+            if (v !== undefined) row[k] = v;
+          }
           concepts.push(row);
         }
         if (concepts.length >= BRIEF_MAX_CONCEPTS) break;
@@ -698,6 +873,18 @@ function normalizeBrief(input) {
       if (n !== undefined) activity[k] = n;
     }
     if (Object.keys(activity).length) out.activity = activity;
+  }
+  // MI-FIX-1 (T1) - what graded work exists, ungated (sent even when hasData is false).
+  const gIn = b.graded && typeof b.graded === 'object' ? b.graded : null;
+  if (gIn) {
+    const answers = briefCount(gIn.answers);
+    const tests = briefCount(gIn.tests);
+    if (answers !== undefined && tests !== undefined && typeof gIn.belowGate === 'boolean') {
+      const graded = { answers, tests, belowGate: gIn.belowGate };
+      const lg = briefStr(gIn.lastGradedOn);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(lg)) graded.lastGradedOn = lg;
+      out.graded = graded;
+    }
   }
   return out;
 }
@@ -875,7 +1062,8 @@ function createTutorRoute(deps) {
     const subjectName = subject === 'science' ? 'Science' : subject === 'maths' ? 'Maths' : 'Class 10 Maths and Science';
     const chapterGiven = String(payload.topicLabel || payload.topicKey || '').trim();
     const topicLabel = chapterGiven || subjectName;
-    const concept = typeof payload.concept === 'string' ? payload.concept.trim() : '';
+    // TUTOR-MI-FIX-1 (review #6): the concept is client text that reaches the prompt - same hygiene as the brief.
+    const concept = briefStr(payload.concept).replace(/["\u201c\u201d]/g, "'");
     const language =
       typeof payload.language === 'string' && payload.language.trim()
         ? payload.language.trim()
@@ -1060,6 +1248,14 @@ function createTutorRoute(deps) {
       // Stage 3: strip the figure sentinel too (same OUTPUT pass, order-independent — the
       // two tags are on their own lines). Validate against the curated set for this topic.
       const figureOut = extractFigureTag(offerOut.text, figureKeys);
+      // TUTOR-VISUAL-1 V5: a figure that is not about what the student asked to see is not shown.
+      if (figureOut.figure) {
+        const chosen = figures.find((f) => f.key === figureOut.figure);
+        if (!figureFitsAsk(studentLast, figureOut.figure, chosen ? chosen.label : '')) {
+          figureOut.figure = null;
+          telemetry.increment('tutor.figure_wrong_concept');
+        }
+      }
       let text = renameLegacyToolName(figureOut.text);
       let offer = offerOut.offer;
       let offerSource = offer ? 'model' : null;
@@ -1089,6 +1285,12 @@ function createTutorRoute(deps) {
       // TUTOR-FIX-2 T4: count (never rewrite) a reply that talks about an on-screen diagram
       // without a valid figure tag — the student would be pointed at a panel that is not there.
       if (!figure && mentionsDiagram(text)) telemetry.increment('tutor.diagram_claim_without_tag');
+      // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
+      const honest = honestPanelText(text, !!figure);
+      if (honest.changed) {
+        text = honest.text;
+        telemetry.increment('tutor.panel_claim_rewritten');
+      }
       if (!text) {
         return sendJson(res, 502, { error: 'The tutor returned an empty reply. Please try again.' });
       }
@@ -1121,6 +1323,8 @@ module.exports = {
   IMAGE_HISTORY_PLACEHOLDER,
   extractOfferTag,
   extractFigureTag,
+  figureFitsAsk,
+  honestPanelText,
   normalizeDemoQuestion,
   normalizeFigures,
   normalizeReturnedWork,
