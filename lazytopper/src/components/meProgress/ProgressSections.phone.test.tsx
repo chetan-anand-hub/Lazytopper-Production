@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
-import { PROGRESS_CSS, EasyMarks, WeekEffort, dayBarHeightPct, nowLabelY, DAY_BAR_STUB_PCT } from "./ProgressSections";
+import { PROGRESS_CSS, EasyMarks, WeekEffort, dayBarHeightPct, placeNowLabel, ExamTechnique, DAY_BAR_STUB_PCT } from "./ProgressSections";
 import ParentReportCard from "../parentReport/ParentReportCard";
 import { boardEstimateLockedLine } from "./progressModel";
 import { fullReportTitle, parentReportShareText, type ParentFullReport, type ParentReport } from "../parentReport/parentReportModel";
@@ -16,8 +16,9 @@ const mobileCss = (() => {
 
 describe("phone layout CSS", () => {
   it("swipe rows, stacks and concept carousels use flex-start (no stretching to the tallest sibling)", () => {
-    expect(mobileCss).toMatch(/\.lt-pr__rows, \.lt-pr__stack, \.lt-pr__concepts \{ align-items: flex-start; \}/);
-    expect(mobileCss).toMatch(/\.lt-pr__concept \{ align-self: flex-start; \}/);
+    expect(mobileCss).toMatch(/\.lt-pr__rows, \.lt-pr__stack, \.lt-pr__concepts, \.lt-pr__trio \{ align-items: flex-start; \}/);
+    expect(mobileCss).toMatch(/\.lt-pr__concepts \{ grid-template-columns: minmax\(0, 1fr\); \}/); // one column on phone
+    expect(PROGRESS_CSS).toMatch(/\.lt-pr__concepts \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/); // two on desktop
     // the filler rules live only in the >=641px block
     expect(mobileCss).not.toMatch(/> \* \{ flex: 1; \}/);
   });
@@ -71,11 +72,37 @@ describe("easy marks headline", () => {
 });
 
 describe("trend 'now' label", () => {
-  it("sits above a rising/single point, below a falling one, and flips at the chart edge", () => {
-    expect(nowLabelY([{ y: 80 }])).toBeLessThan(80);
-    expect(nowLabelY([{ y: 100 }, { y: 60 }])).toBeLessThan(60);
-    expect(nowLabelY([{ y: 40 }, { y: 100 }])).toBeGreaterThan(100);
-    expect(nowLabelY([{ y: 20 }])).toBeGreaterThan(20);
+  const near = (a: { x: number; y: number }, l: { x: number; y: number }) => Math.hypot(a.x - l.x, a.y - l.y);
+  it("never sits on the line or a marker, and falls back to a line under the chart when nothing is clear", () => {
+    const pts = [{ x: 36, y: 60 }, { x: 120, y: 90 }, { x: 200, y: 50 }, { x: 290, y: 70 }];
+    const l = placeNowLabel(pts);
+    expect(l).not.toBeNull();
+    // the text box centre is clear of every marker by more than a radius
+    for (const p of pts) expect(near(p, { x: l!.x, y: l!.y - 4 })).toBeGreaterThan(8);
+    // a point boxed in by its own neighbours on every side has no clear spot
+    const boxed: Array<{ x: number; y: number }> = [];
+    for (let x = 100; x <= 200; x += 10) for (let y = 40; y <= 100; y += 10) boxed.push({ x, y });
+    boxed.push({ x: 150, y: 70 });
+    expect(placeNowLabel(boxed)).toBeNull();
+  });
+  it("a single point gets a label above it", () => {
+    const l = placeNowLabel([{ x: 170, y: 80 }]);
+    expect(l!.y).toBeLessThan(80);
+  });
+});
+
+describe("exam technique card", () => {
+  it("shows presentation + wrong taps with real actions", () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ExamTechnique presentation={5} wrongTaps={13} checkerPath="/check-improve" mcqPath="/practice/10/Maths" state={{} as never} />
+      </MemoryRouter>,
+    );
+    expect(html).toContain("18 marks");
+    expect(html).toContain("5 presentation · 13 wrong MCQ taps");
+    expect(html).toContain('href="/check-improve"');
+    expect(html).toContain('href="/practice/10/Maths"');
+    expect(html).toContain("add working to one");
   });
 });
 

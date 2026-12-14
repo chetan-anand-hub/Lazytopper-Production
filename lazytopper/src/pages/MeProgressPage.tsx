@@ -47,7 +47,7 @@ import { MISTAKE_TYPE_LABEL, UNTYPED_MARKS_NOTE } from "../lib/mistakeDisplay";
 import { buildActionableDesktopTopicHubContent } from "../lib/desktop/topicHubContent";
 import { meReturnTo, meSectionFromHash } from "../lib/nav/meBack";
 import { withQuery, type DesktopRouteContext, type DesktopSubject } from "../lib/desktop/navigation";
-import { conceptSetClick, resolveConceptSetPath, type ConceptSetContext } from "../lib/desktop/conceptSetPath";
+import { type ConceptSetContext } from "../lib/desktop/conceptSetPath";
 import { UpgradeSheet } from "../components/subscription/UpgradeSheet";
 // SETTINGS-USAGE-1: the fair-use card moved to Settings; an old /me#usage link opens it there.
 import { requestOpenSettings } from "../components/account/settingsDoor";
@@ -69,6 +69,7 @@ import {
   BoardPassOffer,
   ChapterCoverage,
   EasyMarks,
+  ExamTechnique,
   FixFirst,
   FixHeld,
   HowWeCount,
@@ -92,7 +93,8 @@ import {
   type DayBar,
   type TestPoint,
 } from "../components/meProgress/progressModel";
-import { fixConceptsFrom, redoGroupsFrom, redoPlanFrom, tutorPathForConcept, type FixConcept } from "../components/meProgress/fixModel";
+import { selectMiCard } from "../lib/mi/miCardSummary";
+import { fixAreasFrom, miSummaryLine, redoGroupsFrom, redoPlanFrom, tutorPathForConcept, type FixConcept } from "../components/meProgress/fixModel";
 
 // The graded sheet / scorecard of a result opens IN this page (a lazy chunk; nothing here reaches Me's first load).
 const MeResultSheet = lazySheet<MeResultSheetProps>(() => import("../components/meResults/MeResultSheet"));
@@ -370,6 +372,8 @@ export default function MeProgressPage() {
   const [paperMistakes, setPaperMistakes] = useState<MistakeView | null>(null);
   // The chosen paper's whole read model, so "weak" is asked of the ONE shared rule (services/weakAreas).
   const [paperModel, setPaperModel] = useState<StudyReadModel | null>(null);
+  // The UNSCOPED window read as a whole: the MI card (the sidebar's own model) is selected from it, so the page reconciles to it.
+  const [allModel, setAllModel] = useState<StudyReadModel | null>(null);
   const [premiumBlock, setPremiumBlock] = useState<string | null>(null);
 
   /* -- the UNSCOPED read: both papers' totals for the switch + the has-data decision -- */
@@ -381,12 +385,14 @@ export default function MeProgressPage() {
         const next = await readStudyModel(realUid, { window: windowSel });
         if (!cancelled) {
           setAll(next.progress);
+          setAllModel(next);
           setMistakeLogs(next.mistakes.entries);
         }
       } catch {
         // Honest degradation: no data beats a guessed number.
         if (!cancelled) {
           setAll(null);
+          setAllModel(null);
           setMistakeLogs([]);
         }
       } finally {
@@ -507,38 +513,35 @@ export default function MeProgressPage() {
   // Me's ONE gate for this paper: below it nothing names a weakness (an easy-marks figure, a concept).
   const gate = rungNamesWeakness(paperRung);
 
-  // FIX THESE FIRST - concepts the ONE weak rule names (open conceptual marks), biggest first.
+  // FIX THESE FIRST - the weak areas the ONE weak rule names (open conceptual marks), biggest first: the SAME list, from the SAME
+  // unscoped window read, the sidebar MI card counts as "N weak areas" (ME-PROGRESS-5).
   const fixConcepts = useMemo<FixConcept[]>(
-    () => (gate ? fixConceptsFrom(data?.concepts ?? [], paper, paperByChapter) : []),
-    [gate, data, paper, paperByChapter],
+    () => (gate && all ? fixAreasFrom(all, paper, paperByChapter) : []),
+    [gate, all, paper, paperByChapter],
   );
-  const conceptRef = useCallback((c: FixConcept) => ({ label: c.label, ...(c.chapterKey ? { chapter: c.chapterKey } : {}) }), []);
-  // The href must BE the real target (open-in-new-tab / long-press): the concept's exact set is resolved ahead of the click
-  // (lazy bank index), and the render href is the honest fallback only until it lands.
-  const [fixResolved, setFixResolved] = useState<Record<string, string>>({});
-  useEffect(() => {
-    let live = true;
-    fixConcepts.slice(0, 12).forEach((c) => {
-      const k = `${paper}|${c.key}`;
-      resolveConceptSetPath(paper, conceptRef(c), FIX_CTX).then(
-        (to) => { if (live) setFixResolved((m) => (m[k] === to ? m : { ...m, [k]: to })); },
-        () => undefined,
-      );
-    });
-    return () => { live = false; };
-  }, [fixConcepts, paper, conceptRef]);
   const fixHref = useCallback(
-    (c: FixConcept) => fixResolved[`${paper}|${c.key}`] ?? meConceptPractisePath(paper, conceptRef(c), FIX_CTX),
-    [paper, conceptRef, fixResolved],
+    (c: FixConcept) =>
+      c.slug
+        ? meChapterPractisePath({ slug: c.slug, subject: paper, label: c.label }, FIX_CTX)
+        : meConceptPractisePath(paper, { label: c.label, ...(c.chapterKey ? { chapter: c.chapterKey } : {}) }, FIX_CTX),
+    [paper],
   );
-  const onFix = useCallback(
-    (c: FixConcept) => conceptSetClick(navigate, paper, conceptRef(c), FIX_CTX, BACK_STATE),
-    [navigate, paper, conceptRef],
-  );
+  const onFix = useCallback((_c: FixConcept) => undefined, []);
   const topConcept = fixConcepts[0] ?? null;
   const doNext = topConcept
     ? { label: topConcept.label, marks: topConcept.marks, to: fixHref(topConcept), onClick: onFix(topConcept) }
     : null;
+
+  // The sidebar MI card's own selection for this paper (same model, same selector): every figure on this page reconciles to it.
+  const miCard = useMemo(
+    () => (allModel && gate ? selectMiCard(allModel, paper === "Maths" ? "maths" : "science", FIX_CTX) : null),
+    [allModel, paper, gate],
+  );
+  const miRow = (k: string) => miCard?.rows.find((r) => r.key === k)?.marks ?? 0;
+  const presentationMarks = Math.round(miRow("presentation") * 10) / 10;
+  const wrongTapMarks = Math.round(miRow("wrongTap") * 10) / 10;
+  const techniqueShown = gate && presentationMarks + wrongTapMarks > 0;
+  const summaryLine = miSummaryLine(miCard, WINDOW_WORD[windowSel]);
 
   // EASY MARKS - careless (calculation + silly) marks, with the exact questions to re-do.
   // Careless = calculation + silly MARKS: the ONE per-type rule Home's tiles read (services/meHomeSummary mistakeLossByType); the
@@ -737,42 +740,38 @@ export default function MeProgressPage() {
           {/* 3) answer sheets waiting to be graded (hidden at 0). */}
           <AwaitingStrip counts={awaiting} to={awaitingHref} state={NAV_STATE} />
 
-          {/* 4 + 5 + 6) Fix these first | Easy marks over Left blank. */}
-          {fixConcepts.length > 0 || !gate || easyShown || blankMarks > 0 ? (
-            <div className="lt-pr__rows lt-pr__rows--top">
-              {fixConcepts.length === 0 && !gate ? (
-                <div className="lt-pr__big">
-                  <FixHeld />
-                </div>
+          {/* 4 + 5 + 6) The reconciling line, Fix these first (full width), then Easy marks | Exam technique | Left blank. */}
+          {summaryLine ? (
+            <p className="lt-pr__summary" data-testid="me-mi-summary">
+              {summaryLine}
+            </p>
+          ) : null}
+          {fixConcepts.length === 0 && !gate ? <FixHeld /> : null}
+          {fixConcepts.length > 0 ? (
+            <FixFirst
+              concepts={fixConcepts}
+              fixHref={fixHref}
+              onFix={onFix}
+              tutorHref={(c) => tutorPathForConcept(paper, c, FIX_CTX)}
+              state={NAV_STATE}
+              windowPhrase={WINDOW_PHRASE[windowSel].replace("the last", "in the last")}
+            />
+          ) : null}
+          {easyShown || techniqueShown || blankMarks > 0 ? (
+            <div className="lt-pr__trio" data-testid="me-trio">
+              {easyShown ? (
+                <EasyMarks marks={easy.marks} calculation={easy.calculation} silly={easy.silly} plan={redoPlan} state={NAV_STATE} />
               ) : null}
-              {fixConcepts.length > 0 ? (
-                <div className="lt-pr__big">
-                  <FixFirst
-                    concepts={fixConcepts}
-                    fixHref={fixHref}
-                    onFix={onFix}
-                    tutorHref={(c) => tutorPathForConcept(paper, c, FIX_CTX)}
-                    state={NAV_STATE}
-                    windowPhrase={WINDOW_PHRASE[windowSel].replace("the last", "in the last")}
-                  />
-                </div>
+              {techniqueShown ? (
+                <ExamTechnique
+                  presentation={presentationMarks}
+                  wrongTaps={wrongTapMarks}
+                  checkerPath={withMeQuery("/check-improve")}
+                  mcqPath={quickPracticePath}
+                  state={NAV_STATE}
+                />
               ) : null}
-              {easyShown || blankMarks > 0 ? (
-                <div className="lt-pr__small lt-pr__stack">
-                  {easyShown ? (
-                    <EasyMarks
-                      marks={easy.marks}
-                      calculation={easy.calculation}
-                      silly={easy.silly}
-                      plan={redoPlan}
-                      state={NAV_STATE}
-                    />
-                  ) : null}
-                  {blankMarks > 0 ? (
-                    <LeftBlank marks={blankMarks} to={blankDrillPath} label="Start a timed drill →" state={NAV_STATE} />
-                  ) : null}
-                </div>
-              ) : null}
+              {blankMarks > 0 ? <LeftBlank marks={blankMarks} to={blankDrillPath} label="Start a timed drill →" state={NAV_STATE} /> : null}
             </div>
           ) : null}
 

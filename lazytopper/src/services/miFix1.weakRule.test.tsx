@@ -68,6 +68,7 @@ import { buildChapters, loadMeConceptRows, resetMeHomeMemo } from "./meHomeSumma
 import { weakMarksOf } from "./meSplit";
 import { briefFromModel } from "../pages/tutor/tutorContextBrief";
 import { selectMiCard } from "../lib/mi/miCardSummary";
+import { fixAreasFrom, miSummaryLine } from "../components/meProgress/fixModel";
 import { lostAs } from "../test/miLossFixture";
 import { loadWorksheetWeakMarks } from "../components/worksheet/worksheetWeakAreas";
 
@@ -154,6 +155,8 @@ async function surfaces() {
     qpConcepts: qp.map((r) => r.label),
     tutorWeak: Object.values(tutor).flat(),
     miWeakCount: card.conceptGaps,
+    card,
+    fixAreas: fixAreasFrom(unscoped.progress, "Maths", model.mistakes.byChapter),
   };
 }
 
@@ -195,6 +198,21 @@ describe("MI-FIX-1 · R1-R4 — what makes a chapter weak, asked of EVERY surfac
     expect(s.weakAreas.map((a) => [a.topicKey, a.marksLost])).toEqual([[RN, 8]]);
     expect(s.qpConcepts).toEqual([FTA]); // Irrationality Proofs lost more marks, all careless — not named
     expect(s.tutorWeak).toEqual([FTA]);
+  });
+});
+
+describe("ME-PROGRESS-5 · the Progress page reconciles to the sidebar card on the same data", () => {
+  it("★ Fix these first lists every weak area the card counts, with the same open marks; the summary line adds up to the card", async () => {
+    H.attempts = [...eight("fta-1", "conceptual", 3), ...eight("po-1", "conceptual", 2), ...eight("tr-1", "calculation", 1), ...eight("ci-1", "full")];
+    const s = await surfaces();
+    expect(s.miWeakCount).toBe(2);
+    expect(s.fixAreas.map((a) => a.key)).toEqual(s.weakAreas.map((a) => a.topicKey));
+    expect(s.fixAreas).toHaveLength(s.miWeakCount);
+    expect(s.fixAreas.map((a) => a.marks)).toEqual(s.weakAreas.map((a) => a.marksLost));
+    const line = miSummaryLine(s.card, "this month");
+    expect(line).toBe(`${s.card.lost} marks lost this month: 40 concept gap · 8 easy`);
+    const by = (k: string) => s.card.rows.find((r) => r.key === k)?.marks ?? 0;
+    expect(by("conceptual") + by("calculation") + by("silly") + by("presentation") + by("wrongTap") + by("unrecorded")).toBe(s.card.lost);
   });
 });
 

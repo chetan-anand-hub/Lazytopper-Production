@@ -160,18 +160,54 @@ const TY_BASE = 120;
 const MAX_POINTS = 8;
 
 /**
- * Where the "N% now" label sits: on the side of the last point AWAY from the line that arrives at it, so it never
- * overlaps the point or the segment. Rising or single point -> above; falling (the line comes from above) -> below.
- * Flips if the preferred side would leave the chart.
+ * Where the "N% now" label sits. Candidates around the last point are tried in order; the first whose text box touches NO marker
+ * and NO line segment (and stays inside the chart) wins. When none is clear the label is not drawn on the chart at all: the
+ * caller prints it as a line under the chart instead, so it can never overlap the line or a point.
  */
-export function nowLabelY(xy: ReadonlyArray<{ y: number }>): number {
+export interface NowLabel {
+  x: number;
+  y: number;
+  anchor: "start" | "middle" | "end";
+}
+const LABEL_W = 46;
+const LABEL_H = 13;
+
+export function placeNowLabel(xy: ReadonlyArray<{ x: number; y: number }>): NowLabel | null {
   const last = xy[xy.length - 1];
-  const prev = xy.length > 1 ? xy[xy.length - 2] : null;
-  const above = last.y - 13;
-  const below = last.y + 21;
-  const wantBelow = prev !== null && prev.y < last.y;
-  if (wantBelow) return below <= TH - 2 ? below : above;
-  return above >= 10 ? above : below;
+  const gap = 9;
+  const cands: NowLabel[] = [
+    { x: last.x, y: last.y - gap - 3, anchor: "middle" },
+    { x: last.x, y: last.y + gap + LABEL_H, anchor: "middle" },
+    { x: last.x - gap, y: last.y - gap - 3, anchor: "end" },
+    { x: last.x - gap, y: last.y + gap + LABEL_H, anchor: "end" },
+    { x: last.x + gap, y: last.y - gap - 3, anchor: "start" },
+    { x: last.x + gap, y: last.y + gap + LABEL_H, anchor: "start" },
+  ];
+  const box = (c: NowLabel) => {
+    const x0 = c.anchor === "middle" ? c.x - LABEL_W / 2 : c.anchor === "end" ? c.x - LABEL_W : c.x;
+    return { x0, x1: x0 + LABEL_W, y0: c.y - LABEL_H + 2, y1: c.y + 3 };
+  };
+  const hits = (b: { x0: number; x1: number; y0: number; y1: number }): boolean => {
+    for (let k = 0; k < xy.length; k += 1) {
+      const p = xy[k];
+      if (p.x > b.x0 - 6 && p.x < b.x1 + 6 && p.y > b.y0 - 6 && p.y < b.y1 + 6) return true;
+      if (k > 0) {
+        const q = xy[k - 1];
+        for (let t = 0; t <= 24; t += 1) {
+          const x = q.x + ((p.x - q.x) * t) / 24;
+          const y = q.y + ((p.y - q.y) * t) / 24;
+          if (x >= b.x0 - 2 && x <= b.x1 + 2 && y >= b.y0 - 2 && y <= b.y1 + 2) return true;
+        }
+      }
+    }
+    return false;
+  };
+  for (const c of cands) {
+    const b = box(c);
+    if (b.x0 < 0 || b.x1 > TW || b.y0 < 0 || b.y1 > TH) continue;
+    if (!hits(b)) return c;
+  }
+  return null;
 }
 
 function TrendChart({ paper, points }: { paper: string; points: TestPoint[] }) {
@@ -189,7 +225,9 @@ function TrendChart({ paper, points }: { paper: string; points: TestPoint[] }) {
     y: TY_BASE - (p.pct / 100) * (TY_BASE - TY_TOP),
   }));
   const last = xy[xy.length - 1];
+  const label = placeNowLabel(xy);
   return (
+    <>
     <svg
       className="lt-pr__svg"
       viewBox={`0 0 ${TW} ${TH}`}
@@ -216,10 +254,18 @@ function TrendChart({ paper, points }: { paper: string; points: TestPoint[] }) {
           />
         ),
       )}
-      <text x={Math.max(24, Math.min(last.x, TW - 24))} y={nowLabelY(xy)} textAnchor="middle" className="lt-pr__nowtxt" data-testid="me-trend-now">
-        {last.p.pct}% now
-      </text>
+      {label ? (
+        <text x={label.x} y={label.y} textAnchor={label.anchor} className="lt-pr__nowtxt" data-testid="me-trend-now">
+          {last.p.pct}% now
+        </text>
+      ) : null}
     </svg>
+    {label ? null : (
+      <p className="lt-pr__nowline" data-testid="me-trend-now-line">
+        {last.p.pct}% now
+      </p>
+    )}
+    </>
   );
 }
 
@@ -438,9 +484,8 @@ export function FixHeld() {
 export function FixFirst({ concepts, fixHref, onFix, tutorHref, state, windowPhrase, example }: FixFirstProps) {
   const [all, setAll] = useState(false);
   const shown = all ? concepts : concepts.slice(0, FIX_VISIBLE);
-  const hidden = concepts.length - shown.length;
   return (
-    <Card tone="purple" icon="target" title="Fix these first" sub={`Real concept gaps ${windowPhrase} · biggest first`} label="Fix these first" testId="me-fix" example={example}>
+    <Card tone="purple" icon="target" title="Fix these first" sub={`${concepts.length} weak area${concepts.length === 1 ? "" : "s"} ${windowPhrase} · open marks, biggest first`} label="Fix these first" testId="me-fix" example={example}>
       <ul className="lt-pr__concepts" data-testid="me-fix-list">
         {shown.map((c) => {
           const tutor = tutorHref(c);
@@ -454,7 +499,9 @@ export function FixFirst({ concepts, fixHref, onFix, tutorHref, state, windowPhr
                 <div className="lt-pr__muted">
                   {c.chapterLabel ? `${c.chapterLabel} · ` : ""}
                   <span className="lt-pr__gap">Concept gap</span>
+                  {c.wonBack && c.wonBack > 0 ? <span className="lt-pr__won"> · {marksText(c.wonBack)} won back</span> : null}
                 </div>
+                {c.concepts && c.concepts.length > 0 ? <div className="lt-pr__muted">Weakest: {c.concepts.join(", ")}</div> : null}
                 {c.last ? <div className="lt-pr__muted">{c.last}</div> : null}
               </div>
               <div className="lt-pr__btns">
@@ -474,9 +521,8 @@ export function FixFirst({ concepts, fixHref, onFix, tutorHref, state, windowPhr
       {concepts.length > FIX_VISIBLE ? (
         <div className="lt-pr__morerow">
           <button type="button" className="lt-pr__linkbtn lt-pr__linkbtn--purple" data-testid="me-show-more" aria-expanded={all} onClick={() => setAll((v) => !v)}>
-            {all ? "Show fewer concepts" : `Show ${hidden} more concept${hidden === 1 ? "" : "s"}`}
+            {all ? "Show fewer" : `Show all ${concepts.length}`}
           </button>
-          <span className="lt-pr__swipehint">Swipe for more →</span>
         </div>
       ) : null}
     </Card>
@@ -525,6 +571,51 @@ export function EasyMarks({
             </span>
           ))}
         </div>
+      ) : null}
+    </Card>
+  );
+}
+
+/* ------------------------------------------------------- exam technique */
+
+/** Exam technique = presentation + wrong MCQ taps (its own group, never a concept gap). Real actions only: the Answer Checker's
+ *  step marking for presentation, Quick Practice MCQs (with the "add working" nudge) for wrong taps. */
+export function ExamTechnique({
+  presentation,
+  wrongTaps,
+  checkerPath,
+  mcqPath,
+  state,
+  example,
+}: {
+  presentation: number;
+  wrongTaps: number;
+  checkerPath: string;
+  mcqPath: string;
+  state: NavState;
+  example?: boolean;
+}) {
+  return (
+    <Card tone="blue" icon="target" title="Exam technique" sub="Format and careless taps · not concept gaps" label="Exam technique" testId="me-technique" example={example}>
+      <div className="lt-pr__bignum2">{marksText(Math.round((presentation + wrongTaps) * 10) / 10)}</div>
+      <div className="lt-pr__bignote" data-testid="me-technique-split">
+        {numText(presentation)} presentation · {numText(wrongTaps)} wrong MCQ taps
+      </div>
+      {presentation > 0 ? (
+        <>
+          <div className="lt-pr__body">Formula, units and conclusion: write them every time. Step marking shows where the format marks went.</div>
+          <A to={checkerPath} state={state} className="lt-pr__btn lt-pr__btn--push" example={example} testId="me-technique-checker">
+            Check an answer step by step →
+          </A>
+        </>
+      ) : null}
+      {wrongTaps > 0 ? (
+        <>
+          <div className="lt-pr__body">Wrong MCQ taps: add working to one and we&rsquo;ll tell you why.</div>
+          <A to={mcqPath} state={state} className="lt-pr__btn2 lt-pr__btn--push" example={example} testId="me-technique-mcq">
+            Practise MCQs →
+          </A>
+        </>
       ) : null}
     </Card>
   );
@@ -753,6 +844,7 @@ export const PROGRESS_CSS = `
 .lt-pr__pt--last { fill: #34b277; stroke: #34b277; }
 .lt-pr__blankmark { fill: #16213c; stroke: #fbbf24; stroke-width: 2; }
 .lt-pr__nowtxt { font-size: 12px; font-weight: 700; fill: #6ee7b7; }
+.lt-pr__nowline { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: #6ee7b7; }
 .lt-pr__navygrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-top: 1px solid #2c3b63; padding-top: 12px; }
 .lt-pr__lasttest { font-size: 18px; font-weight: 700; }
 .lt-pr__lasttest--none { font-size: 14px; font-weight: 500; color: #e0e7ff; }
@@ -792,7 +884,10 @@ export const PROGRESS_CSS = `
 .lt-pr__rows > .lt-pr__small { flex: 2 1 320px; min-width: 0; }
 .lt-pr__stack { display: flex; flex-direction: column; gap: 16px; }
 .lt-pr__stack > * { flex: 1 1 auto; min-width: 0; }
-.lt-pr__concepts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lt-pr__summary { margin: 0; font-size: 14.5px; font-weight: 600; color: #16213c; line-height: 1.5; }
+.lt-pr__won { color: #186d49; font-weight: 600; }
+.lt-pr__trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.lt-pr__concepts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
 .lt-pr__concept { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid #eee9fb; padding: 12px 0; }
 .lt-pr__conceptmain { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .lt-pr__conceptline { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
@@ -846,14 +941,15 @@ export const PROGRESS_CSS = `
   .lt-pr__stack { flex: 0 0 auto; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; align-items: stretch; }
   .lt-pr__stack::-webkit-scrollbar { display: none; }
   .lt-pr__stack > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .lt-pr__concepts { flex-direction: row; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .lt-pr__concepts::-webkit-scrollbar { display: none; }
-  .lt-pr__concept { flex: 0 0 85%; scroll-snap-align: start; flex-direction: column; align-items: stretch; gap: 10px; border: 1px solid #c9bee9; border-radius: 12px; padding: 12px; box-sizing: border-box; }
+  .lt-pr__concepts { grid-template-columns: minmax(0, 1fr); }
+  .lt-pr__concept { flex-direction: column; align-items: stretch; gap: 10px; }
+  .lt-pr__trio { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; align-items: flex-start; }
+  .lt-pr__trio::-webkit-scrollbar { display: none; }
+  .lt-pr__trio > * { flex: 0 0 82%; scroll-snap-align: start; min-width: 0; }
   .lt-pr__swipehint { display: inline; }
   /* Swipe rows: cards keep their OWN height (never stretched to the tallest sibling); buttons sit right under content. */
-  .lt-pr__rows, .lt-pr__stack, .lt-pr__concepts { align-items: flex-start; }
+  .lt-pr__rows, .lt-pr__stack, .lt-pr__concepts, .lt-pr__trio { align-items: flex-start; }
   .lt-pr__rows--top { align-items: stretch; }
-  .lt-pr__concept { align-self: flex-start; }
   .lt-pr__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .lt-pr__covin { padding: 6px 8px; font-size: 12px; line-height: 1.25; }
 }
