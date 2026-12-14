@@ -375,6 +375,9 @@ Mistake-type ruler — the type describes the ERROR, not its consequence:
   that changes whether the chemistry or mathematics is RIGHT is not presentation.
 - Tell-tale: if the student's later steps prove they know the method, it is NOT conceptual.
 
+MI groups (owner ruling 13 Dec 2026, MI-FIX-1): `calculation` + `silly` = CARELESS; `presentation` = EXAM TECHNIQUE (its own group);
+only `conceptual` is a WEAKNESS and feeds weak areas. Not-attempted is never a mistake. Class 12 MI comes later.
+
 Objective invariant — an MCQ or 1-mark objective question scores 0 or FULL on the ANSWER
 ALONE. No step marking, as in a real CBSE exam. Uploaded working is analysed ONLY to
 classify the mistake type for Mistake Intelligence; it must NEVER change the mark, in

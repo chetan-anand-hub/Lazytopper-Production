@@ -1,3 +1,17 @@
+> **2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** The parent report is a NEW surface. **Grading surfaces (CLAUDE.md section 4a):** `#2124` changes which mistakes count as weak (read model, all surfaces that read MI); `#2130` sends working, step marks and mistakeType to the tutor from every scorecard entry point and counts a correct tutor check as won back; no mark or grader prompt rule changed.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Progress / Me (`/me`, "Progress & results") | final mock-up: merged navy card, waiting strip, Fix these first, Easy marks, Exam technique, Left blank, coverage, This week, My results in-page, Share full report, new-student sample (`#2126`, `#2129`, `#2134`, `#2135`); numbers equal the sidebar MI card; phone swipe rows; "Progress" phone title | **merged, live** | owner phone + desktop check; `[FU-POST-MERGE-REVIEW-2126-2128]` |
+| Tutor | working / step marks / notes / mistakeType, NCERT Ch button, honest panel, figure-leak fixes (`#2130`); accurate drawings V6 (`#2133`) | **merged, live** | `[FU-TUTOR-STOMATA-THIN]`; `[FU-TUTOR-HINGLISH-UNTESTED]`; `[FU-TUTOR-OLD-CHATS-LEAK]` |
+| Practice (focus banner, timed drill, cross-chapter re-do) | `#2132`, `#2138` | **merged, live** | live check: re-do after a Worksheet and a Full Mock |
+| Worksheets, Topic Hub, Full Mock, Chapter Test | "back to Progress" rule with `#section` (`#2132`); paper-scoped ids resolve to the bank (`#2138`) | **merged, live** | - |
+| Answer Checker | "Ask the tutor about this" hop (`#2130`); My results rows | **merged, live** | `[FU-AC-TYPED-SLIPS-NOT-RESERVABLE]` |
+| Parent report (`/r#t=<token>`, NEW) | private read-only link, no sign-in, 30-day expiry, revoke deletes (`#2136`) | **merged, live**; Scope: **Settling** | `[FU-PARENT-REPORT-TTL]`; owner live check signed out |
+| Class 12 checkout, sign-in, after-test analysis | `#2118`, `#2127`, `#2128` | **merged, live** | owner Class 12 purchase tests |
+| Shell (sidebar class switch) | `#2119` | **merged, live** | - |
+
+
 > **2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) (CLAUDE.md section 10).** Merge SHAs and times [git]. **Scope discovered: none new.** The Applied (241) scope of the 2026-12-12 block (section 2a) is now built into the Test Series; Class 12 price moved from Rs 1,999 to Rs 1,499 + GST per paper (DECISION_LOG). **Grading surfaces (CLAUDE.md section 4a):** `#2089` option B changes mark rules on every grading surface for new gradings, per its body; `#2099` adds a rescue call on the job path; `#2104` caches the prompt prefix with marks unchanged; `#2101` / `#2102` act on Class 12 questions only (`examClass === 12`, stamped by the server). `#2100` and `#2096` are display and intake only.
 
 | surface | what moved (PR) | state | owed |

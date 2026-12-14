@@ -1,3 +1,44 @@
+## [CURRENT - 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`)]
+
+*(Daily docs PR for 13 Dec and 14 Dec under CLAUDE.md section 10. It records every PR merged after the 13 Dec early-IST block (`#2112`, trunk `353fd6d2`), which had no docs PR of its own for 13 Dec. Trunk at writing: **`8d127d95`** (`#2138`) [git: `origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs and titles [git: squash commits on trunk]; the 13 Dec list is from the 13 Dec cofounder handoff [coordinator]; rulings [owner], relayed by the coordinator. Merge times are not restated here: the 13 Dec handoff gave none. No independent review was done on `#2126` or `#2128` (owner's call); a light post-merge review is worth doing.
+
+**Stage.** Progress (`/me`) is rebuilt to the final mock-up (`#2126`, `#2129`, `#2132`, `#2134`, `#2135`); the tutor now knows the graded mistake and draws accurate figures (`#2130`, `#2133`); parents get a private no-sign-in report link (`#2136`); Re-do serves the exact slipped questions (`#2138`). Class 12 gained one-tap pay-first checkout (`#2118`), sign-in framing (`#2127`) and an after-test analysis (`#2128`). **PR state:** none open known to this block [coordinator].
+
+**MI groups (owner 13 Dec).** Calculation and silly slips are **careless**; **exam technique** (presentation) is its own group; only **conceptual** is a weakness. Not-attempted is never a mistake. Class 12 MI comes later with the full Class 12 product.
+
+**Budgets and flags.** PERF-3 entry budget **172,200 gz** (raised from 171,177, owner ~18:45 13 Dec, `#2127`). Entry chunk about 171.85 KB, headroom about 350 B [coordinator]: `[FU-PERF3-TRIM-400]` is urgent. Tutor eval on 14 Dec ran on gemini-2.5-flash with the prod-eval key (owner-approved, about Rs 12). Parent reports: collection `parentFullReports/{sha256(token)}`, 30-day expiry, revoke deletes; Firestore TTL on `expiresAt` is NOT set (server sweeps per uid) [coordinator].
+
+**Trunk merges, 13 Dec.**
+
+| PR | merge SHA | what it changed (13 Dec) |
+|---|---|---|
+| `#2120` | `28d7bc14` | llms.txt Class 12 lines [git] |
+| `#2119` | `46de005a` | Class 10 / 12 sidebar switch; "Me / Progress" renamed "Progress & results" [git] |
+| `#2121` | `3abe11eb` | Class 12 launch follow-ups (og:image, /pricing "Series" link, prerender refresh) [git] |
+| `#2123` | `49c3fb57` | My results on Progress (all graded Class 10 results, re-read every mount) [git] |
+| `#2118` | `7bc4223f` | Class 12 one-tap pay-first checkout; 2nd failure closes Razorpay; rescue card on signed-in failure (own C12_SELLING_SURFACES list, no Class 10 nudge) [git] |
+| `#2125` | `b9648249` | MI-FIX-2: worksheet selector skips re-grade-cleared mistakes; `mistakeAware` documented as a no-op [git] |
+| `#2127` | `d081b083` | C12-SIGNIN-1: Class 12 sign-in framing, existing-account copy, "Use email instead" after 30 s or a reCAPTCHA failure; PERF-3 budget raised 171,177 to 172,200 gz (owner ~18:45) [git] |
+| `#2128` | `ab456849` | C12-ANALYSIS-1: Class 12 after-test analysis + mistake notebook (Class 12 records only; Standard and Applied separate; no re-attempt card). Merged on owner approval with cofounder review only [git] |
+| `#2124` | `fc0c08ae` | MI-FIX-1: ONE weak rule (`weakMarksOf`, `services/weakMarks.ts` / `weakAreas.ts`): knowledge-gap marks on attempted work minus won-back; careless, exam technique, unrecorded and not-attempted are never weak; same-paper answers cannot win each other back; Worksheet hotspot uses the same list; tutor brief gains graded / belowGate / per-group marks / incomplete (server drops them until the tutor lane) [git] |
+| `#2126` | `7b88072e` | ME-PROGRESS-2: Progress redesign to the approved mock-up + new-student "Example - not your marks" preview (example student Aarav, no %); "Fix next" uses `weakAreasFromModel`. Merged on owner approval with cofounder review only [git] |
+
+**Trunk merges, 14 Dec.**
+
+| PR | merge SHA | what it changed (14 Dec) |
+|---|---|---|
+| `#2129` | `7aaf6036` | ME-PROGRESS-3: Progress rebuilt to the final mock-up (merged navy card with board estimate + trend, waiting-sheets strip, Fix these first, Easy marks, Left blank, coverage, This week bars, My results dropdown opening sheets in-page, Share full report, new-student sample) [git] |
+| `#2132` | `4c2c3dec` | ME-PROGRESS-4 follow-ups: timed drill (`timed=1`), `durationSec` study time, PDF inside the sheet, cross-chapter re-do, Full Mock row fix, "back to Progress" rule with `#section` [git] |
+| `#2130` | `51dffd3d` | TUTOR-MI-VISUAL-1: tutor receives working, step marks, notes and mistakeType; brief fields; permanent NCERT Ch button; figure-tag leak fixes; honest panel; Answer Checker "Ask the tutor about this"; Progress concept arrival; a one-tap check counts as won back. C10 prompt freeze update owner-approved 14 Dec 10:29; eval on gemini-2.5-flash with the prod-eval key owner-approved (about Rs 12; 8 of 12 improved) [git] |
+| `#2133` | `968be2c4` | TUTOR-VISUAL-1 V6: accurate drawings (replaces closed #2131 after a squash conflict) [git] |
+| `#2134` | `afe8533b` | ME-PROGRESS-5: numbers reconciled with the sidebar MI card, Exam technique card, full-width Fix these first by weak chapter, phone layout; App.tsx mobile title "Progress" (owner-approved) [git] |
+| `#2135` | `90312e1f` | ME-PROGRESS-6: phone swipe rows, concept-gap split open / won back / unnamed, Maths + Science [git] |
+| `#2136` | `298f944b` | PARENT-REPORT-LINK-1: private read-only parent link `/r#t=<token>`, POST view, `parentFullReports/{sha256}`, 30-day expiry, revoke deletes, no sign-in; `App.tsx` `/r` route owner-approved; independent-review fixes [git] |
+| `#2138` | `8d127d95` | REDO-EXACT-1: paper-scoped ids (ws / ct / fm) resolve to the bank via the saved record; one cross-chapter exact set; tutor chapter arrival `scope=chapter` [git] |
+
+
 ## [CURRENT - 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112): Class 12 Maths Test Series LAUNCHED (#2112), checks policy live from 13 Dec 03:00 IST, grader option B, lighter watermark on every PDF, staging backend] `#2072` to `#2116`
 
 *(Daily docs PR for 12 Dec morning to 13 Dec early IST under CLAUDE.md section 10. It records every PR merged after the `#2073` docs PR (12 Dec 04:47 IST). Trunk at writing: **`353fd6d2`** (`#2112`, 13 Dec 05:55 IST) [git: `git ls-remote origin base/approved-thru-437`]. Merge SHAs, times and file counts [git: REST `pulls/<N>`]; every dev/class12 merge SHA below is an ancestor of `353fd6d2` [git: `merge-base --is-ancestor`]. Production settings, the Firestore rules hash check and the owner's 12-13 Dec rulings [owner; coordinator]. Reviews: the coordinator's independent reviews of `#2089`, `#2109`, `#2110`, `#2111`, `#2113`-`#2116` and the final pre-launch review of `#2112` [coordinator]. Earlier `[CURRENT ...]` blocks are left as written.)*

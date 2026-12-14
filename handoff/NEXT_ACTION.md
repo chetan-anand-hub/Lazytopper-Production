@@ -1,3 +1,17 @@
+## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`8d127d95`** (`#2138`).
+
+1. **Confirm live = trunk** (`/version.json`), then the owner looks at Progress on phone and desktop, including a brand-new account (example preview, "Example - not your marks"), My results opening a sheet in-page, Share full report and the parent link `/r#t=...` opened signed out.
+2. **`[FU-PERF3-TRIM-400]` (urgent):** entry chunk about 171.85 KB against 172,200; win back bytes before the next product PR that touches the entry.
+3. **Lighthouse mobile re-run in a quiet window** (13 Dec baseline was CPU-contended: /check-improve 47, C12 standard test-series 54, /class-12/pricing 61, / 64).
+4. **Tutor follow-ups** from `#2130` / `#2133`: stomata reply thin after the honest-panel rewrite; Hinglish untested in the tutor eval; old saved chats still show past figure-tag leaks.
+5. **Light post-merge review** of `#2126` and `#2128` (merged without an independent review).
+6. Carry over from 13 Dec: My results re-reads the whole sessionRecords collection per Progress visit (add to CAPACITY_10K); `#2118` Applied-page rescue card untested; `#2124` worksheet shows only weak topics also on this device's log; Chapter Test record with no topicKey falls back to /practice-hub; stale comment `MeProgressPage.tsx:1621`; "Me / Progress" in code comments; paused Ads campaigns still list Mon/Fri; earlier leftovers (`#2109`, `#2111`, `#2114`, `#2115` notes, staging cleanup, Applied Exam Trends page, C12 surfaces S2b-S6).
+7. **Doctrine:** every Progress number must equal the sidebar MI card; every fix must hold for Science.
+
+**Owner to-dos (remind):** two Class 12 test purchases (signed out on Applied then sign in with a different login; signed in on Standard; ideally one failed payment first); Google Ads top-up by Tue 15 Dec (Rs 16,676 at 13 Dec morning; ads are off on Mondays and Fridays); Meta test events with Pallabi; Resend plan; AI Studio backup payment; reCAPTCHA Enterprise check in Firebase.
+
 ## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`353fd6d2`** (`#2112`, Class 12 launch).

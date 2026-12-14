@@ -24,6 +24,38 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`) FOLLOW-UPS
+
+*(Every ID below has its own heading, per standing rule 1. Earlier 13 Dec follow-ups carry over unchanged: My results re-reads the whole sessionRecords collection per Progress visit (CAPACITY_10K); `#2118` Applied-page rescue card untested; `#2124` worksheet weak topics limited to this device's log; Chapter Test record with no topicKey falls back to /practice-hub; stale comment `MeProgressPage.tsx:1621`; "Me / Progress" in code comments; paused Ads campaigns still list Mon/Fri.)*
+
+### [FU-PARENT-REPORT-TTL]
+Firestore TTL policy on `parentFullReports.expiresAt` is not set. Today the server sweeps expired reports per uid only, so a report of an inactive uid is never swept. Owner action: add the TTL policy in Firestore. Source: `#2136`.
+
+### [FU-TUTOR-STOMATA-THIN]
+The tutor's stomata reply is thin after the honest-panel rewrite (no NCERT page figure, no drawing). Revisit with the NCERT-page rule. Source: `#2130` eval.
+
+### [FU-TUTOR-HINGLISH-UNTESTED]
+Hinglish was not part of the 14 Dec tutor eval (12 prompts, 8 improved). Run a small Hinglish set on the eval key before claiming parity. Source: `#2130`.
+
+### [FU-TUTOR-OLD-CHATS-LEAK]
+Old saved tutor chats still show past figure-tag leaks (`excretion-nephron`-style keys as KaTeX); the fix applies to new replies only. Source: `#2130`.
+
+### [FU-STUDY-TIME-ACTIVE-ONLY]
+Study time (`durationSec`) counts on-screen active time only; time away from the tab is not counted. State this wherever the figure is shown. Source: `#2132`.
+
+### [FU-AC-TYPED-SLIPS-NOT-RESERVABLE]
+Answer Checker typed or uploaded slips cannot be re-served exactly by Re-do (no bank id). Re-do serves them by concept instead. Source: `#2138`.
+
+### [FU-PERF3-TRIM-400]
+URGENT. PERF-3 entry chunk is about 171.85 KB against the 172,200 gz budget: headroom about 350 B. Win back about 400 B before any further entry growth. Source: `#2127` raised the budget; `#2134`-`#2138` consumed the headroom.
+
+### [FU-LIGHTHOUSE-MOBILE-RERUN]
+Lighthouse mobile re-run is still pending. The 13 Dec baseline was CPU-contended (/check-improve 47, C12 standard test-series 54, /class-12/pricing 61, / 64). Re-run in a quiet window.
+
+### [FU-POST-MERGE-REVIEW-2126-2128]
+`#2126` and `#2128` merged on owner approval with cofounder review only; a light independent post-merge review is owed, including a test that Fix next excludes non-weak chapters.
+
+
 ## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) FOLLOW-UPS
 
 *(Sources: the owner's follow-up list for this launch, the coordinator's reviews of `#2109`, `#2111`, `#2114`, `#2115`, `#2116` and the final review of `#2112` [owner; coordinator]. No student names, emails or phone numbers are recorded on this board.)*
