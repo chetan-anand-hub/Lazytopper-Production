@@ -207,3 +207,15 @@ test('V2 (2.5-flash eval, 14 Dec) the \\text{} box and the bare listed key are t
   assert.equal(d.figure, null);
   assert.equal(d.text, 'Here \\(x\\) and \\[\\text{HCF} = 4\\] and $y$ stay.');
 });
+
+test('V2 (2.5-flash eval re-run) key + label in a maths box, a fake "Figure:" caption and an empty box all go', () => {
+  const keys = new Set(['excretion-nephron', 'transportation-heart-and-double-circulation']);
+  const a = extractFigureTag('\\[\\text{excretion-nephron: Excretion (nephron + filtration } \\rightarrow \\text{ reabsorption } \\rightarrow \\text{ urine)}\\]\n\nA nephron filters.', keys);
+  assert.equal(a.figure, 'excretion-nephron');
+  assert.equal(a.text, 'A nephron filters.');
+  const b = extractFigureTag('\\[\\text{Figure: Human Heart and Double Circulation}\\]\n\nFour chambers.\n\\[\\text{}\\]', keys);
+  assert.equal(b.text, 'Four chambers.');
+  // real maths and prose in a text box stay
+  const c = extractFigureTag('\\[\\text{HCF} = 2^2 = 4\\] and \\(\\text{figure} = 3\\)', keys);
+  assert.equal(c.text, '\\[\\text{HCF} = 2^2 = 4\\] and \\(\\text{figure} = 3\\)');
+});
