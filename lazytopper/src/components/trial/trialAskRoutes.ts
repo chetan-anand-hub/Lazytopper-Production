@@ -22,7 +22,7 @@ const OFFER_AND_PUBLIC_PREFIXES = [
 ] as const;
 
 /** Mirror of App.tsx BARE_FULLSCREEN_PREFIXES (chapter test, full mock, tutor, /u). */
-export const BARE_FULLSCREEN_MIRROR = ["/chapter-test", "/full-mock", "/tutor", "/u"] as const;
+export const BARE_FULLSCREEN_MIRROR = ["/chapter-test", "/full-mock", "/tutor", "/u", "/r"] as const;
 
 const ALL_EXCLUDED: readonly string[] = [...OFFER_AND_PUBLIC_PREFIXES, ...BARE_FULLSCREEN_MIRROR];
 

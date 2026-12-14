@@ -728,6 +728,7 @@
     "src/components/paperChecks/recheckBuy.test.ts",
     "src/components/papers/PaperReminderActions.test.tsx",
     "src/components/papers/paperReminderLinks.test.ts",
+    "src/components/parentReport/ParentFullReportLink.test.tsx",
     "src/components/parentReport/ParentReportModal.resultLink.test.tsx",
     "src/components/parentReport/ParentReportModal.test.tsx",
     "src/components/parentReport/ParentResultPage.test.tsx",

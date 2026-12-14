@@ -215,6 +215,8 @@ function realSeed(uid = UID) {
     'parentReports/sha-report-a': { uid, firstName: 'Aarav', subject: 'maths', awarded: 6, total: 10 },
     'parentReports/sha-report-b': { uid, firstName: 'Aarav', subject: 'science', awarded: 3, total: 5 },
     'parentReports/sha-report-z': { uid: OTHER, firstName: 'Zoya', subject: 'maths', awarded: 9, total: 10 },
+    'parentFullReports/sha-full-a': { uid, report: { title: 'Maths · this month' }, revoked: false },
+    'parentFullReports/sha-full-z': { uid: OTHER, report: { title: 'Science · this month' }, revoked: false },
     // METER-1: production writes ONLY the day documents; the parent stays missing.
     // LIMITS-1: the download-limits state document (Admin SDK only).
     [`usageLedger/${uid}/limits/state`]: { dl: [{ at: 1, id: 'abc', free: true }], firstFree: { download: true } },

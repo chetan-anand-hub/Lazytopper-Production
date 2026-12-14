@@ -223,6 +223,7 @@ const { createEmailCodeRoutes, EMAIL_CODE_SEND_PATH, EMAIL_CODE_VERIFY_PATH } = 
 // PARENT-REPORT-1: a parent's read-only page for ONE result the student chose to share. The
 // student mints (verified uid, own record only); the parent reads a stored snapshot by token.
 const { createParentReportRoutes, PARENT_REPORT_LINK_PATH, PARENT_REPORT_VIEW_PATH } = require('./routes/parentReport.cjs');
+const { createParentFullReportRoutes } = require('./routes/parentFullReport.cjs'); // PARENT-REPORT-LINK-1
 // FAIR-USE-1: trial allowances + premium cost caps on the two grading endpoints, the
 // premium exemption from the 80% vision shed (U4), and GET /api/usage/me. Refusals are
 // DARK unless FAIR_USE_ENFORCE=1 (U8). cachedReadJson lets a grade-worksheet body that
@@ -689,6 +690,8 @@ const parentReportRoutes = createParentReportRoutes({
     return (record && record.displayName) || '';
   },
 });
+// PARENT-REPORT-LINK-1: the FULL-report link (create / list / public view / revoke). Self-gating.
+const parentFullReportRoutes = createParentFullReportRoutes({ sendJson, verifiedCaller, adminFirestore, telemetry });
 // J1: the job poll — self-gating (verified uid, owner-scoped path, its own per-uid cap).
 const gradingJobsRoutes = createGradingJobsRoutes({ sendJson, verifiedCaller, gradingJobs, telemetry, corsOrigin: config.CORS_ORIGIN });
 // TRIAL-END-1: the one trial-ending email. OFF unless TRIAL_EMAIL_ENABLED; a DRY RUN until
@@ -1115,6 +1118,13 @@ async function handleRequest(req, res) {
   // none); the view route reads only the stored snapshot its token names.
   if (req.method === 'POST' && reqPath === PARENT_REPORT_LINK_PATH) return parentReportRoutes.handleMintLink(req, res);
   if (req.method === 'POST' && reqPath === PARENT_REPORT_VIEW_PATH) return parentReportRoutes.handleView(req, res);
+
+  // PARENT-REPORT-LINK-1 - POST|GET /api/parent-report, GET /api/parent-report/:token (public), POST .../:token/revoke.
+  // The dispatcher never claims the existing POST /link and /view paths above.
+  {
+    const handled = parentFullReportRoutes.route(req, res, reqPath);
+    if (handled) return handled;
+  }
 
   // ── QR answer handoff ────────────────────────────────────────────────────────
   // ORDER IS LOAD-BEARING: '/api/qr-upload/new' must be matched BEFORE the

@@ -286,7 +286,7 @@
       (function () {
         var loc = window.location;
         var full = loc.pathname || "/";
-        if (/^(?:\/app)?\/u(?:\/|$)/.test(full)) return;
+        if (/^(?:\/app)?\/[ur](?:\/|$)/.test(full)) return; // /u hand-off + /r parent report link: no pixel
         var host = loc.hostname;
         if (
           host === "127.0.0.1" ||
@@ -432,7 +432,7 @@
     <script>
       (function () {
         var loc = window.location;
-        if (/^(?:\/app)?\/u(?:\/|$)/.test(loc.pathname || "/")) return;
+        if (/^(?:\/app)?\/[ur](?:\/|$)/.test(loc.pathname || "/")) return; // /u + /r (parent report link)
         var host = loc.hostname;
         if (
           host === "127.0.0.1" ||

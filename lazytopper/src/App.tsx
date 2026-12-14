@@ -433,7 +433,7 @@ function MobileSelfChrome({
  * A prefix list so Full Mock (`/full-mock`) can join later with one entry. Exported as a
  * pure predicate for unit testing.
  */
-const BARE_FULLSCREEN_PREFIXES = ["/chapter-test", "/full-mock", "/tutor", "/u"] as const;
+const BARE_FULLSCREEN_PREFIXES = ["/chapter-test", "/full-mock", "/tutor", "/u", "/r"] as const;
 export function isBareFullScreenRoute(pathname: string): boolean {
   return BARE_FULLSCREEN_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
@@ -1520,6 +1520,8 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
               the friction this removes. The one-time token authorises it: 256-bit,
               5-minute, single-use, write-only, scoped to one slot. */}
           <Route path="/u/:token" element={withRouteSuspense(<QrAnswerUploadPage />)} />
+          {/* PARENT-REPORT-LINK-1: /r shares the /u/:token lazy shell; QrAnswerUploadPage hands /r/* to the parent report page. */}
+          <Route path="/r" element={withRouteSuspense(<QrAnswerUploadPage />)} />
           <Route path="/class-12/*" element={withRouteSuspense(<Class12App />)} />
 
           {/* Catch-all: redirect unknown routes to a sensible default */}

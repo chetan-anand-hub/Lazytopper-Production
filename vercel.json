@@ -379,6 +379,10 @@
       "destination": "/__shell.html"
     },
     {
+      "source": "/:path(r/?)",
+      "destination": "/__shell.html"
+    },
+    {
       "source": "/:path(class-12(?:/.*)?)",
       "destination": "/__shell.html"
     }
