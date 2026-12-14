@@ -1200,6 +1200,7 @@
     "src/pages/tutor/tutorContextBrief.memory.test.ts",
     "src/pages/tutor/tutorContextBrief.mind.test.ts",
     "src/pages/tutor/tutorErrorState.test.ts",
+    "src/pages/tutor/tutorMiVisual.test.ts",
     "src/pages/tutor/tutorSystemPrompt.honesty.test.ts",
     "src/pages/tutor/useTutorSession.anchor.test.tsx",
     "src/pages/tutor/useTutorSession.briefWait.test.tsx",

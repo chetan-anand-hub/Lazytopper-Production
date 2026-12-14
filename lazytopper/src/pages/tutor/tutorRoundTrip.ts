@@ -12,6 +12,7 @@ import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuest
 import type { PracticeAttempt } from "../../services/practiceInsights";
 import type { TutorPendingMarker } from "../../services/tutorSessionStore";
 import type { TutorMistakeGroup, TutorReturnedStep, TutorReturnedWork } from "../../ai/tutorClient";
+import { mistakeGroupOf as displayGroupOf } from "../../lib/mistakeDisplay";
 // SCORECARD-MI-1 PR-2 (H6/H8) — the openers name the owner's groups through the ONE display
 // module (a pure module: this file stays free of runtime dependencies beyond it).
 import {
@@ -581,10 +582,10 @@ export const MAX_TOTAL_WORK = 1500;
 
 /** The owner group of a grader mistake type (MI rules 13 Dec); null for none / unknown. */
 export function mistakeGroupOf(t: unknown): TutorMistakeGroup | null {
-  if (t === "conceptual") return "knowledge";
-  if (t === "calculation" || t === "silly") return "careless";
-  if (t === "presentation") return "examTechnique";
-  return null;
+  // The ONE grouping lives in lib/mistakeDisplay (guard G4); the tutor wire names "technique" examTechnique.
+  const g = displayGroupOf(t);
+  if (!g) return null;
+  return g.key === "technique" ? "examTechnique" : g.key;
 }
 
 function boundedText(v: unknown, max: number): string {

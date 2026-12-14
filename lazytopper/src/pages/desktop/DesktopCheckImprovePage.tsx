@@ -3818,6 +3818,14 @@ const DesktopCheckImprovePageInner: React.FC<{
               <button
                 type="button"
                 style={buttonOutline}
+                disabled={reopenDownloading}
+                onClick={() => void downloadReopenSheet()}
+              >
+                {reopenDownloading ? (reopenPdf.progress ?? "Preparing PDF…") : "↓ Download graded solution (PDF)"}
+              </button>
+              <button
+                type="button"
+                style={buttonOutline}
                 onClick={() => {
                   setReopen(null);
                   setReopenReading(false);
@@ -3827,6 +3835,7 @@ const DesktopCheckImprovePageInner: React.FC<{
                 Close {reopen.title}
               </button>
             </div>
+            {reopenPdf.error && <div role="status" style={{ fontSize: 12.5, color: DANGER_FG }}>{reopenPdf.error}</div>}
             <div style={{ ...cardStyle, padding: 0, overflowX: "auto" }}>
               <CheckImproveGradedPrintDoc {...buildReopenPrintProps()!} />
             </div>
