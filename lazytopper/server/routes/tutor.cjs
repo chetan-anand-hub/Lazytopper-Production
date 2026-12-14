@@ -148,10 +148,33 @@ function extractOfferTag(raw) {
  * conceptKey token is a clean kebab slug (regex-safe even when the label carries "[]"/symbols).
  * validKeys is a Set of the allowed conceptKeys; empty/absent → figure always null.
  */
+// Eval on gemini-2.5-flash (14 Dec): the model also wraps the tag in a LaTeX text box -
+// `\[\text{figure:respiration}\]` - or emits the BARE key in maths (`\[\text{excretion-nephron}\]`), the live
+// "excretion-nephron printed as maths" leak. A maths / code wrapper holding only `\text{...}` with `figure:<key>`
+// or a LISTED key is a tag too; a listed key alone on its own line as well.
+const FIG_KEY = `[a-z0-9]+(?:${TAG_DASH}[a-z0-9]+)*`;
+const WRAPPED_TEXT_TAG_RE = new RegExp(
+  `(?:\\$\\$|\\$|\\\\\\[|\\\\\\(|\`+)[ \\t]*(?:\\\\text\\{)?[ \\t]*(figure[ \\t]*:[ \\t]*)?(${FIG_KEY})[ \\t]*\\}?[ \\t]*(?:\\$\\$|\\$|\\\\\\]|\\\\\\)|\`+)`,
+  'gi',
+);
+const BARE_KEY_LINE_RE = new RegExp(`^[ \\t]*(${FIG_KEY})[ \\t]*$`, 'gim');
 function extractFigureTag(raw, validKeys) {
   let figure = null;
   const allow = validKeys instanceof Set ? validKeys : new Set();
-  const text = String(raw).replace(sentinelRe('figure'), (m, ob, value, cb) => {
+  const pre = String(raw)
+    .replace(WRAPPED_TEXT_TAG_RE, (m, prefix, value) => {
+      const v = normTagKey(value);
+      if (!prefix && !allow.has(v)) return m; // ordinary maths such as \(x\) stays
+      if (allow.has(v)) figure = v;
+      return '';
+    })
+    .replace(BARE_KEY_LINE_RE, (m, value) => {
+      const v = normTagKey(value);
+      if (!allow.has(v)) return m;
+      figure = v;
+      return '';
+    });
+  const text = pre.replace(sentinelRe('figure'), (m, ob, value, cb) => {
     const v = normTagKey(value);
     if (!isTagShaped(ob, cb, v, allow)) return m;
     if (allow.has(v)) figure = v;
