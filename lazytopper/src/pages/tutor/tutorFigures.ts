@@ -12,13 +12,29 @@ import {
   resolveConceptVisual,
   type CatalogueFigureOption,
 } from "./conceptVisualCatalogue";
+import { figureHasInlineImage, figureTitlesFor } from "./tutorFigureAssets";
+
+/** A figure option on the wire: `hasImage` = the reply will render the figure INLINE (TUTOR-INLINE-FIG-1),
+ *  so the server words that reply "Here's the NCERT diagram" rather than pointing at a panel. */
+export type TutorFigureWireOption = CatalogueFigureOption & { hasImage: boolean };
 
 export function renderableFiguresForTopic(args: {
   subject: "maths" | "science" | "";
   topicKey: string;
-}): CatalogueFigureOption[] {
-  return catalogueFiguresForTopic(args).filter((f) => {
-    const visual = resolveConceptVisual({ subject: args.subject, topicKey: args.topicKey, conceptKey: f.key });
-    return !!visual && visual.body.kind !== "gap";
-  });
+}): TutorFigureWireOption[] {
+  return catalogueFiguresForTopic(args)
+    .filter((f) => {
+      const visual = resolveConceptVisual({ subject: args.subject, topicKey: args.topicKey, conceptKey: f.key });
+      return !!visual && visual.body.kind !== "gap";
+    })
+    .map((f) => {
+      // The figure titles ride in the label so the model (and the server's ask-fit check) can tell that
+      // "stomata" / "nephron" / "rainbow" is a diagram this concept really has.
+      const titles = figureTitlesFor(f.key);
+      return {
+        ...f,
+        label: titles.length ? `${f.label} \u2014 diagrams: ${titles.join("; ")}` : f.label,
+        hasImage: figureHasInlineImage({ subject: args.subject, topicKey: args.topicKey, conceptKey: f.key }),
+      };
+    });
 }

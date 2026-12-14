@@ -237,6 +237,29 @@ function figureFitsAsk(studentText, figureKey, figureLabel) {
 const PANEL_CLAIM_SENTENCE_RE = /\bbeside\s+us\b|\bin\s+the\s+(side\s+)?panel\b|\b(diagram|figure|picture|page)\b[^.\n]{0,40}\b(beside|next\s+to|alongside|on\s+(the\s+)?(right|side)|right\s+there)\b|\b(look\s+at|see|check|open)\s+the\s+(diagram|figure|panel|picture)\b/i;
 const INTERNAL_JARGON_RE = /\bvisual\s+panel(\s+list)?\b|\bpanel\s+list\b|\bour\s+(figure|visual)\s+list\b|\bcurated\s+(set|list|diagram)s?\b/i;
 const NCERT_BUTTON_LINE = 'You can open this chapter in your NCERT book with the "NCERT Ch" button below the chat.';
+/* TUTOR-INLINE-FIG-1: when the reply's figure is rendered INLINE in the bubble, a sentence that points at a panel
+ * ("the diagram beside us ... right there in the panel") is rewritten to "Here's the NCERT diagram:" - the image is
+ * right under the text, wherever the panel is. Teaching half after a colon is kept; a pure pointer sentence is dropped. */
+const INLINE_LEAD = "Here's the NCERT diagram:";
+function inlineFigureText(text) {
+  const parts = String(text).split(/(?<=[.!?])\s+|\n/);
+  let changed = false;
+  let led = false;
+  const out = [];
+  for (const sentence of parts) {
+    if (PANEL_CLAIM_SENTENCE_RE.test(sentence)) {
+      changed = true;
+      if (!led) { out.push(INLINE_LEAD); led = true; }
+      const at = sentence.indexOf(':');
+      const rest = at >= 0 ? sentence.slice(at + 1).trim() : '';
+      if (rest && !PANEL_CLAIM_SENTENCE_RE.test(rest)) out.push(rest.charAt(0).toUpperCase() + rest.slice(1));
+      continue;
+    }
+    out.push(sentence);
+  }
+  if (!changed) return { text, changed: false };
+  return { text: out.join(' ').replace(/[ \t]{2,}/g, ' ').trim(), changed: true };
+}
 function honestPanelText(text, hasFigure) {
   const parts = String(text).split(/(?<=[.!?])\s+|\n/);
   let changed = false;
@@ -284,7 +307,7 @@ function normalizeFigures(input) {
     const key = f && typeof f.key === 'string' ? f.key.trim() : '';
     const label = f && typeof f.label === 'string' ? f.label.trim() : '';
     if (/^[a-z0-9-]+$/.test(key) && label) {
-      out.push({ key, label, hasNcertPage: f.hasNcertPage === true });
+      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true });
     }
   }
   return out.slice(0, 40); // a topic has a handful; cap defensively
@@ -1307,6 +1330,14 @@ function createTutorRoute(deps) {
         }
       }
       // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
+      const figOption = figure ? figures.find((f) => f.key === figure) : null;
+      if (figOption && figOption.hasImage) {
+        const inline = inlineFigureText(text);
+        if (inline.changed) {
+          text = inline.text;
+          telemetry.increment('tutor.inline_figure_wording');
+        }
+      }
       const honest = honestPanelText(text, !!figure || !!drawing);
       if (honest.changed) {
         text = honest.text;
@@ -1346,6 +1377,7 @@ module.exports = {
   extractFigureTag,
   figureFitsAsk,
   honestPanelText,
+  inlineFigureText,
   normalizeDemoQuestion,
   normalizeFigures,
   normalizeReturnedWork,

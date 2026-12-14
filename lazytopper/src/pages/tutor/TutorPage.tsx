@@ -49,6 +49,7 @@ import { safeInternalReturnTo } from "./tutorPath";
 import ExplanationPanel from "./ExplanationPanel";
 import { arrivalDividerIndex, arrivalDividerText, starterChips } from "./conceptArrival";
 import { tutorNcertLinks } from "./tutorNcert";
+import { inlineFigureFor } from "./tutorFigureAssets";
 import { PROGRESS_BACK_LABEL, matchChapterConcept, returnsToProgress } from "./progressArrival";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
@@ -516,8 +517,10 @@ function TutorSession() {
     if (!latestTutor?.figure) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reacts once per new tutor turn (index-guarded above)
     setShownKey(latestTutor.figure);
-    if (live) setPanelOpen(true);
-  }, [latestTutor]);
+    // TUTOR-INLINE-FIG-1: a reply that shows its figure inline does not also pop the panel open.
+    const inlineShown = !!inlineFigureFor({ subject, topicKey: canonicalTopicKey, conceptKey: latestTutor.figure });
+    if (live && !inlineShown) setPanelOpen(true);
+  }, [latestTutor, subject, canonicalTopicKey]);
 
   // The questionId figure override is only ever correct for the concept the student arrived
   // on — apply it solely when the shown concept IS that arrival concept.
@@ -623,6 +626,21 @@ function TutorSession() {
           </div>
         );
       }
+      // TUTOR-INLINE-FIG-1: the figure image itself, right in the bubble (no panel needed; works on a phone).
+      let inlineFig: ReturnType<typeof inlineFigureFor> = null;
+      let figNcertLink: ReturnType<typeof tutorNcertLinks>[number] | undefined;
+      if (m.figure) {
+        let ask = "";
+        for (let j = i - 1; j >= 0; j--) {
+          if (messages[j].role === "user") { ask = messages[j].content; break; }
+        }
+        inlineFig = inlineFigureFor({ subject, topicKey: canonicalTopicKey, conceptKey: m.figure, ask });
+        if (inlineFig) {
+          const page = resolveConceptVisual({ subject, topicKey: canonicalTopicKey, conceptKey: m.figure })?.ncertPage ?? null;
+          const links = tutorNcertLinks(canonicalTopicKey, selfHref, page);
+          figNcertLink = links.find((l) => l.page) ?? links[0];
+        }
+      }
       return (
         <div
           key={i}
@@ -652,7 +670,20 @@ function TutorSession() {
               <TutorDrawing spec={m.drawing} />
             </Suspense>
           )}
-          {m.figure && (
+          {m.figure && inlineFig && (
+            <figure className="lt-tutor__figure" data-testid="tutor-inline-figure">
+              <img className="lt-tutor__figimg" src={inlineFig.src} alt={inlineFig.alt} loading="lazy" decoding="async" />
+              <figcaption className="lt-tutor__figcap">
+                <span>{inlineFig.caption}</span>
+                {figNcertLink && (
+                  <Link className="lt-tutor__figlink" to={figNcertLink.to} data-testid="tutor-inline-figure-ncert">
+                    Open the NCERT page
+                  </Link>
+                )}
+              </figcaption>
+            </figure>
+          )}
+          {m.figure && !inlineFig && (
             <button
               type="button"
               className="lt-tutor__refchip"
@@ -1394,6 +1425,28 @@ const TUTOR_CSS = `
   cursor: pointer;
 }
 .lt-tutor__reopen:hover { background: #fff; border-color: var(--lt-green); }
+
+/* TUTOR-INLINE-FIG-1: the NCERT figure rendered inside the reply bubble. */
+.lt-tutor__figure { margin: 8px 0 2px; max-width: 520px; }
+.lt-tutor__figimg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--lt-green-line);
+  border-radius: 10px;
+}
+.lt-tutor__figcap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--lt-soft);
+}
+.lt-tutor__figlink { font-weight: 600; color: var(--lt-green-deep); text-decoration: underline; }
 
 /* Inline "See the diagram" chip under a tutor turn that signalled a figure. */
 .lt-tutor__refchip {
