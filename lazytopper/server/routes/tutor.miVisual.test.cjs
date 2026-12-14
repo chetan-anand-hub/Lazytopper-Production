@@ -191,3 +191,19 @@ test('review #6 the concept param is sanitised before it reaches the prompt', as
   assert.doesNotMatch(prompt, /HCF\\"\]\]/);
   assert.doesNotMatch(prompt, /x{81}/);
 });
+
+test('V2 (2.5-flash eval, 14 Dec) the \\text{} box and the bare listed key are tags too; ordinary maths is untouched', () => {
+  const keys = new Set(['excretion-nephron', 'transportation-heart-and-double-circulation', 'respiration']);
+  const a = extractFigureTag('\\[\\text{excretion-nephron}\\] A nephron filters blood.', keys);
+  assert.equal(a.figure, 'excretion-nephron');
+  assert.equal(a.text, 'A nephron filters blood.');
+  const b = extractFigureTag('\\[\\text{figure:respiration}\\]\nStomata are pores.', keys);
+  assert.equal(b.figure, 'respiration');
+  assert.equal(b.text, 'Stomata are pores.');
+  const c = extractFigureTag('The heart.\ntransportation-heart-and-double-circulation\nIt has four chambers.', keys);
+  assert.equal(c.figure, 'transportation-heart-and-double-circulation');
+  assert.doesNotMatch(c.text, /transportation/);
+  const d = extractFigureTag('Here \\(x\\) and \\[\\text{HCF} = 4\\] and $y$ stay.', keys);
+  assert.equal(d.figure, null);
+  assert.equal(d.text, 'Here \\(x\\) and \\[\\text{HCF} = 4\\] and $y$ stay.');
+});
