@@ -230,6 +230,11 @@ export interface BoardPrediction {
   leftOut: number;
 }
 
+/** The ONE locked-estimate line (the page and the shared report both print it). Wording is the page's existing line, unchanged. */
+export function boardEstimateLockedLine(_n?: number): string {
+  return "1 more full mock unlocks your board estimate";
+}
+
 /** The Full Mock scorecard's OWN rules (lib/fullmock/boardEstimate): fully graded 80-mark full-syllabus papers of this paper,
  *  papers mostly left blank skipped, the last five, recent weighted more, at least two. */
 export function boardPredictionFor(rows: readonly MeResultRow[], subject: SessionSubject, disabled: boolean): BoardPrediction {

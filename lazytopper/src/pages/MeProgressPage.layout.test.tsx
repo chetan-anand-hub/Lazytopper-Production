@@ -220,39 +220,62 @@ describe("awaiting strip", () => {
 });
 
 describe("Fix these first", () => {
-  it("(a) names ONLY weak (conceptual) concepts, biggest marks first, top 3 + Show more; Ask tutor carries the concept", async () => {
+  const chapterRung = (key: string, label: string, knowledge: number) =>
+    rung(key, label, { marksAvailable: 10, marksScored: 5, marksKnowledge: knowledge, marksKnowledgeWonBack: key === "polynomials" ? 1 : 0 } as never);
+
+  it("(a) lists every weak AREA (chapter) the sidebar counts, biggest open marks first, top 3 + Show all N; Ask tutor carries the chapter", async () => {
     mockGetWindowedProgress.mockResolvedValue(
       windowed({
-        concepts: [
-          concept("c1", "Fundamental Theorem of Arithmetic", "real-numbers", 6),
-          concept("c2", "Zeroes of a Polynomial", "polynomials", 4),
-          concept("c3", "Nature of Solutions", "pair-of-linear-equations", 3),
-          concept("c4", "Arithmetic Progressions Sum", "arithmetic-progressions", 2),
-          concept("c5", "Slips Only Concept", "triangles", 0),
+        topics: [
+          chapterRung("real-numbers", "Real Numbers", 6),
+          chapterRung("polynomials", "Polynomials", 5),
+          chapterRung("pair-of-linear-equations", "Pair of Linear Equations", 3),
+          chapterRung("arithmetic-progressions", "Arithmetic Progressions", 2),
+          chapterRung("triangles", "Triangles", 0),
         ],
+        concepts: [concept("c1", "Fundamental Theorem of Arithmetic", "real-numbers", 6)],
       }),
     );
     renderPage();
     const list = await screen.findByTestId("me-fix-list");
     const names = within(list).getAllByText(/./, { selector: ".lt-pr__conceptname" }).map((n) => n.textContent);
-    expect(names).toEqual(["Fundamental Theorem of Arithmetic", "Zeroes of a Polynomial", "Nature of Solutions"]);
-    expect(screen.queryByText("Slips Only Concept")).toBeNull(); // careless-only marks never make a concept weak
-    fireEvent.click(screen.getByTestId("me-show-more"));
-    expect(screen.getByText("Arithmetic Progressions Sum")).toBeInTheDocument();
-    expect(screen.queryByText("Slips Only Concept")).toBeNull();
-    // full concept name and marks, the chapter, "Concept gap"
-    const row = screen.getByTestId("me-fix-c1");
+    expect(names).toHaveLength(3);
+    expect(names[0]).toMatch(/Real Numbers/);
+    expect(within(list).queryByText(/^Triangles/)).toBeNull(); // careless-only marks never make an area weak
+    const more = screen.getByTestId("me-show-more");
+    expect(more.textContent).toBe("Show all 4");
+    fireEvent.click(more);
+    expect(within(screen.getByTestId("me-fix-list")).getAllByText(/./, { selector: ".lt-pr__conceptname" })).toHaveLength(4);
+    const row = screen.getByTestId("me-fix-real-numbers");
     expect(row.textContent).toContain("6 marks");
     expect(row.textContent).toContain("Concept gap");
-    // Ask tutor: the chapter's tutor route with concept + Me back-nav (the tutor lane picks the concept up)
-    const tutor = screen.getByTestId("me-fix-tutor-c1").getAttribute("href") ?? "";
+    expect(row.textContent).toContain("Weakest: Fundamental Theorem of Arithmetic");
+    expect(screen.getByTestId("me-fix-polynomials").textContent).toContain("1 mark won back");
+    const tutor = screen.getByTestId("me-fix-tutor-real-numbers").getAttribute("href") ?? "";
     expect(tutor.startsWith("/tutor/10/Maths/real-numbers?")).toBe(true);
     const q = new URLSearchParams(tutor.split("?")[1]);
-    expect(q.get("concept")).toBe("Fundamental Theorem of Arithmetic");
     expect(q.get("source")).toBe("me");
     expect(q.get("returnTo")).toBe("/me#me-fix");
-    // Fix this carries Me's back-nav too (its exact focusBankIds set is resolved on click)
-    expect(screen.getByTestId("me-fix-go-c1").getAttribute("href")).toContain("returnTo=%2Fme");
+    expect(screen.getByTestId("me-fix-go-real-numbers").getAttribute("href")).toContain("returnTo=%2Fme");
+  });
+
+  it("(a2) Fix this on a chapter row opens the FOCUSED set of its weakest concept: href == click target, served ids are in the bank", async () => {
+    mockGetWindowedProgress.mockResolvedValue(
+      windowed({
+        topics: [chapterRung("real-numbers", "Real Numbers", 6)],
+        concepts: [concept("c1", "Fundamental Theorem of Arithmetic", "real-numbers", 6)],
+      }),
+    );
+    renderPage();
+    const go = await screen.findByTestId("me-fix-go-real-numbers");
+    await waitFor(() => expect(go.getAttribute("href")).toContain("focusBankIds="));
+    const q = new URLSearchParams((go.getAttribute("href") ?? "").split("?")[1]);
+    expect(q.get("strictFocus")).toBe("true");
+    const ids = (q.get("focusBankIds") ?? "").split(",").filter(Boolean);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(Number(q.get("count"))).toBeGreaterThan(0);
+    const inBank = new Set(Array.from(bankIndexEntries()).map(([id]) => String(id)));
+    for (const id of ids) expect(inBank.has(id), id).toBe(true);
   });
 
   it("(b) the exact-set URL a concept's Fix this opens carries focusBankIds + strictFocus + count", () => {
@@ -265,7 +288,7 @@ describe("Fix these first", () => {
   });
 
   it("every link on the page carries ?source=me&returnTo=/me", async () => {
-    mockGetWindowedProgress.mockResolvedValue(windowed({ concepts: [concept("c1", "Fundamental Theorem of Arithmetic", "real-numbers", 6)], topics: [rung("real-numbers", "Real Numbers", { marksAvailable: 10, marksScored: 5 })] }));
+    mockGetWindowedProgress.mockResolvedValue(windowed({ concepts: [concept("c1", "Fundamental Theorem of Arithmetic", "real-numbers", 6)], topics: [rung("real-numbers", "Real Numbers", { marksAvailable: 10, marksScored: 5, marksKnowledge: 6, marksKnowledgeWonBack: 0 } as never)] }));
     pending.papers = [{ surface: "worksheet", href: "/practice/worksheets?upload=W1&source=home&returnTo=%2F" }];
     renderPage();
     await screen.findByTestId("me-fix-list");
@@ -336,10 +359,11 @@ describe("This week", () => {
     const bars = await screen.findByTestId("me-week-bars");
     const cells = Array.from(bars.querySelectorAll<HTMLElement>("[data-tone]"));
     expect(cells).toHaveLength(7);
-    expect(cells[6].textContent).toBe("12");
+    const count = (i: number) => cells[i].parentElement?.querySelector(".lt-pr__daycount")?.textContent;
+    expect(count(6)).toBe("12");
     expect(cells[6].getAttribute("data-color")).toBe("#34b277");
     expect(cells[4].getAttribute("data-color")).toBe("#f59e0b");
-    expect(cells[4].textContent).toBe("4");
+    expect(count(4)).toBe("4");
     expect(cells[0].getAttribute("data-color")).toBe("#dc2626");
     expect(screen.getByTestId("me-no-study").textContent).toBe("5 days with no study this week");
   });

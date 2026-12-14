@@ -10,6 +10,10 @@
 //     via planMistakeRetry); a chapter with none resolvable falls back to the concept at the exact numeric marks, never a coarse bucket.
 import { buildDesktopConceptPracticePath, withQuery, type DesktopRouteContext, type DesktopSubject } from "../../lib/desktop/navigation";
 import { desktopTopicForWeakAreaKey } from "../../lib/desktop/topics";
+import type { StudyReadModel } from "../../services/progressReadModel";
+import { weakAreasFromModel } from "../../services/weakAreas";
+import { weakMarksOf } from "../../services/weakMarks";
+import type { MiCardSummary } from "../../lib/mi/miCardSummary";
 import { boardChapterKey, mistakeLossByGroup } from "../../services/progressReadModel";
 import { meWeakConceptRowsFrom } from "../../services/meHomeSummary";
 import { planMistakeRetry } from "../../services/mistakeRetry";
@@ -31,6 +35,10 @@ export interface FixConcept {
   marks: number;
   /** "Last mistake in this chapter: Full Mock Q29 · 10 Dec", or null when the record does not carry it. */
   last: string | null;
+  /** Marks of this gap a later fully-correct answer already won back (0 / absent = none). */
+  wonBack?: number;
+  /** The weakest concepts named inside this weak area (the ONE weak rule), for the row's detail line. */
+  concepts?: string[];
 }
 
 const SURFACE_OF_PREFIX: Record<string, string> = {
@@ -194,4 +202,53 @@ export function redoPlanFrom(groups: readonly RedoGroup[], paper: DesktopSubject
   if (ctx.source) params.set("source", ctx.source);
   if (ctx.returnTo) params.set("returnTo", ctx.returnTo);
   return { path: withQuery(`/practice/10/${paper}`, params), included: exact, fallbacks, marks };
+}
+
+/**
+ * ME-PROGRESS-5 - "Fix these first" lists the SAME weak areas the sidebar MI card counts: the chapters the ONE weak rule names
+ * (`weakAreasFromModel`, over the same unscoped window read the card uses), biggest open marks first - each row with its open marks,
+ * the marks already won back, and the weakest concepts inside it. The row count therefore equals the card's "N weak areas".
+ */
+export function fixAreasFrom(
+  progress: StudyReadModel["progress"],
+  paper: DesktopSubject,
+  byChapter: Record<string, MistakeLogEntry[]>,
+): FixConcept[] {
+  const areas = weakAreasFromModel({ progress, subject: null } as never, paper);
+  return areas.map((a) => {
+    const meta = desktopTopicForWeakAreaKey(a.topicKey);
+    const rung = (progress.topics ?? []).find((t) => boardChapterKey(t.key) === a.topicKey);
+    const won = Number(rung?.marksKnowledgeWonBack) || 0;
+    const newest = (byChapter[a.topicKey] ?? []).find((e) => mistakeLossByGroup([e]).knowledge > 0);
+    return {
+      key: a.topicKey,
+      label: a.topicName,
+      chapterKey: a.topicKey,
+      chapterLabel: "",
+      slug: meta?.slug ?? null,
+      marks: round1(a.marksLost),
+      last: lastMistakeLine(newest),
+      wonBack: won > 0 && rung && weakMarksOf(rung) !== null ? round1(won) : 0,
+      concepts: a.weakConcepts.map((c) => c.label),
+    };
+  });
+}
+
+const marksWord = (n: number): string => `${n} mark${n === 1 ? "" : "s"}`;
+
+/** The reconciling line at the top of the action area, from the MI card's OWN rows: every figure below it is one of these parts. */
+export function miSummaryLine(card: MiCardSummary | null, windowWord: string): string | null {
+  if (!card || card.state !== "ready" || card.splitWithheld || card.lost <= 0) return null;
+  const by = (k: string) => card.rows.find((r) => r.key === k)?.marks ?? 0;
+  const easy = round1(by("calculation") + by("silly"));
+  const technique = round1(by("presentation") + by("wrongTap"));
+  const parts = [
+    [round1(by("conceptual")), "concept gap"],
+    [easy, "easy"],
+    [technique, "exam technique"],
+    [round1(by("unrecorded")), "no reason"],
+  ] as const;
+  const text = parts.filter(([n]) => n > 0).map(([n, l]) => `${n} ${l}`).join(" · ");
+  const blank = card.blank > 0 ? ` \u2014 plus ${card.blank} left blank` : "";
+  return `${marksWord(card.lost)} lost ${windowWord}: ${text}${blank}`;
 }

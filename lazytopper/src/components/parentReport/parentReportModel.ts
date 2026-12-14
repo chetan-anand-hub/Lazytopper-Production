@@ -122,6 +122,10 @@ export interface ParentReport {
 export interface ParentFullReport {
   /** "Maths · this month". */
   title: string;
+  /** The window the report covers, as a phrase ("this week" / "last 2 weeks" / "this month"): the share card's heading names it. */
+  windowLabel?: string;
+  /** The locked board-estimate line, from the page's own helper (boardEstimateLockedLine), so image and page agree. */
+  estimateLockedLine?: string;
   /** The predicted board score, or null (not enough full mocks yet). */
   estimate: { low: number; high: number } | null;
   lastMock: number | null;
@@ -363,11 +367,18 @@ export function weekTitle(firstName: string | null, thin: boolean): { en: string
     : { en: "My week in 20 seconds", hi: "मेरा हफ़्ता, 20 सेकंड में" };
 }
 
+/** The heading of the FULL Progress report: it names the window the page was showing, never "week" for a month. */
+export function fullReportTitle(firstName: string | null, windowLabel: string): { en: string; hi: string } {
+  return firstName
+    ? { en: `${firstName}\u2019s progress ${windowLabel}`, hi: `${firstName} की प्रगति` }
+    : { en: `My progress ${windowLabel}`, hi: "मेरी प्रगति" };
+}
+
 /** The message that rides with the image (and is the whole wa.me message on desktop). No figure,
  *  no answer, no id: the first name only when chosen. */
 export function parentReportShareText(report: Pick<ParentReport, "firstName" | "weekLabel" | "state"> & { full?: ParentFullReport }): string {
   const who = report.firstName ? `${report.firstName}'s` : "My";
-  if (report.full) return `${who} LazyTopper progress report — ${report.full.title}. ${PARENT_REPORT_LINK}`;
+  if (report.full) return `${who} LazyTopper progress report — ${report.full.title}. LazyTopper: ${PARENT_REPORT_LINK}`;
   // State-specific: the text never claims what the card does not show.
   const what =
     report.state === "pattern"
