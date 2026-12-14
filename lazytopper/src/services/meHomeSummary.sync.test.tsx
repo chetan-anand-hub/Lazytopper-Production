@@ -142,14 +142,15 @@ function typedMistake(id: string, agoMs: number, m: Partial<ReturnType<typeof ze
 /* ───────────────────────────── Me's rendered numbers ───────────────────────────── */
 
 interface MeRendered {
+  /** The first-run heading when Me shows its sample, else "". */
   title: string;
-  firstChapter: { label: string; marks: string; practise: string } | null;
-  firstConcept: { label: string; marks: string; practise: string } | null;
-  legend: number[];
+  /** The weak concepts Me's "Fix these first" lists (all of them, after "Show more"). */
+  fix: Array<{ label: string; marks: string; practise: string }>;
+  /** Marks Me's "Easy marks" card prints (careless = calculation + silly), null when the card is absent. */
+  careless: number | null;
 }
 
-/** `emptyTitle` — the student has no graded work: wait for Me's settled empty hero instead of a
- *  start-here list that will never render (waiting on it only ran the async timeout out). */
+/** `emptyTitle` - the student has no graded work: wait for Me's settled first-run sample. */
 async function renderMe(emptyTitle?: string): Promise<MeRendered> {
   const { container, unmount } = render(
     <MemoryRouter>
@@ -158,35 +159,28 @@ async function renderMe(emptyTitle?: string): Promise<MeRendered> {
   );
   await waitFor(() => expect(screen.queryByTestId("me-booting")).toBeNull());
   if (emptyTitle !== undefined) {
-    await waitFor(() => expect(container.querySelector('[data-testid="me-hero-head"], [data-testid="me-first-run"] h2')?.textContent).toBe(emptyTitle));
+    await waitFor(() => expect(container.querySelector('[data-testid="me-first-run"] h2')?.textContent).toBe(emptyTitle));
+  } else {
+    // Me settles on its paper (a second scoped read): wait for the page's cards.
+    await screen.findByTestId("me-summary", {}, { timeout: 8000 });
+    await screen.findByTestId("me-fix-list", {}, { timeout: 1000 }).catch(() => null);
+    await screen.findByTestId("me-easy-marks", {}, { timeout: 3000 }).catch(() => null);
   }
-  const title = container.querySelector('[data-testid="me-hero-head"], [data-testid="me-first-run"] h2')?.textContent ?? "";
-  // Me settles on its paper (a second scoped read) — wait for the start-here list, when it has one.
-  const drill = emptyTitle !== undefined ? null : await screen.findByTestId("me-drill-topics", {}, { timeout: 1000 }).catch(() => null);
-  let firstChapter: MeRendered["firstChapter"] = null;
-  if (drill) {
-    const card = drill.querySelector("li")!;
-    firstChapter = {
-      label: card.querySelector(".lt-me__chapter-name")!.textContent ?? "",
-      marks: card.querySelector(".lt-me__worth")!.textContent ?? "",
-      practise: card.querySelector('a[data-testid^="me-cta-practise-"]')!.getAttribute("href") ?? "",
-    };
-  }
-  await screen.findAllByTestId(/^me-practise-concept-/, {}, { timeout: drill ? 8000 : 50 }).catch(() => null);
-  const conceptLink = container.querySelector('a[data-testid^="me-practise-concept-"]');
-  const conceptRow = conceptLink ? conceptLink.closest("li") : null;
-  const firstConcept = conceptRow
-    ? {
-        label: (conceptRow.querySelector(".lt-me__row-name")!.firstChild?.textContent ?? "").trim(),
-        marks: conceptRow.querySelector(".lt-me__row-marks")!.textContent ?? "",
-        practise: conceptRow.querySelector('a[data-testid^="me-practise-concept-"]')!.getAttribute("href") ?? "",
-      }
-    : null;
-  const legend = Array.from(container.querySelectorAll(".lt-me__legend b")).map((b) =>
-    Number((b.textContent ?? "").match(/[\d.]+/)?.[0] ?? NaN),
-  );
+  const more = container.querySelector<HTMLButtonElement>('[data-testid="me-show-more"]');
+  more?.click();
+  const title = container.querySelector('[data-testid="me-first-run"] h2')?.textContent ?? "";
+  const fix = Array.from(container.querySelectorAll('li[data-testid^="me-fix-"]'))
+    .filter((li) => !li.closest('[data-testid="me-first-run"]'))
+    .map((li) => ({
+    label: li.querySelector(".lt-pr__conceptname")?.textContent ?? "",
+    marks: li.querySelector(".lt-pr__conceptmarks")?.textContent ?? "",
+    practise: li.querySelector('a[data-testid^="me-fix-go-"]')?.getAttribute("href") ?? "",
+  }));
+  const easyEl = Array.from(container.querySelectorAll('[data-testid="me-easy-marks"] .lt-pr__bignum2')).find((n) => !n.closest('[data-testid="me-first-run"]'));
+  const easy = easyEl?.textContent ?? "";
+  const careless = easy ? Number(easy.match(/[\d.]+/)?.[0] ?? NaN) : null;
   unmount();
-  return { title, firstChapter, firstConcept, legend };
+  return { title, fix, careless };
 }
 
 async function summary(): Promise<MeHomeSummary> {
@@ -231,8 +225,9 @@ describe("MI-HOME-SYNC — MCQ-only (owner's live case): Home == sidebar == Me",
     const s = await summary();
     expect(s.lost).toBeGreaterThan(0);
     expect(s.hasTyped).toBe(false);
-    // Me's hero sentence is "<name>, there are <N> marks on the table."
-    expect(me.title).toContain(`${s.lost} marks on the table`);
+    // ME-PROGRESS-3: Me no longer prints a "marks on the table" headline. Its "Fix these first" lists no concept (a wrong tap
+    // has no type), so Me and Home agree there is no knowledge gap to name; Home's figure is the wrong-tap loss.
+    expect(me.fix).toEqual([]);
     render(
       <MemoryRouter>
         <MiCardHost uid={H.uid} gen={0} returnTo="/" />
@@ -258,7 +253,7 @@ describe("MI-HOME-SYNC — MCQ-only (owner's live case): Home == sidebar == Me",
     // has no mistake type (never auto-conceptual), so the MCQ-only student has marks on the table in
     // Me's breakdown but no weak area anywhere — the card stays locked, honestly.
     const me = await renderMe();
-    expect(me.firstConcept).toBeTruthy(); // Me's "where the marks went" breakdown still lists the concept
+    expect(me.fix).toEqual([]); // Me's "Fix these first" names no concept either: one weak rule everywhere
     const rows = await loadMeConceptRows(H.uid, "Maths");
     expect(rows).toEqual([]);
     expect(weakAreasCardFrom(true, rows).kind).not.toBe("live");
@@ -282,14 +277,10 @@ describe("MI-HOME-SYNC — typed mistakes: Home's tiles carry Me's split", () =>
     const s = await summary();
     expect(s.hasTyped).toBe(true);
     expect(s.split).not.toBeNull();
-    // Me's legend order: secured, knowledge, technique, careless, [not attempted], remainder.
-    const [secured, knowledge, technique, careless] = me.legend;
-    expect(secured).toBe(s.split!.secured);
-    expect(knowledge).toBe(s.split!.knowledge);
-    expect(technique).toBe(s.split!.technique);
-    expect(careless).toBe(s.split!.careless);
-    expect(me.title).toContain(`${s.lost} marks on the table`);
-
+    const { knowledge, technique, careless } = s.split!;
+    // Me's Easy marks card prints the same careless marks (calculation + silly) as Home's tiles.
+    expect(me.careless).toBe(careless);
+    void technique;
     render(
       <MemoryRouter>
         <MiCardHost uid={H.uid} gen={0} returnTo="/" />
@@ -323,8 +314,8 @@ describe("MI-HOME-SYNC — no graded work: every surface keeps today's empty sta
   it("★ Home empty state unchanged, sidebar 'No mistake patterns yet', Quick Practice card locked", async () => {
     const me = await renderMe("This is where your marks will show up.");
     expect(me.title).toBe("This is where your marks will show up.");
-    expect(me.firstChapter).toBeNull();
-    expect(me.firstConcept).toBeNull();
+    expect(me.fix).toEqual([]);
+    expect(me.careless).toBeNull();
     const s = await summary();
     expect(s.lost).toBe(0);
     render(

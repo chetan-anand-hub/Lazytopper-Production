@@ -126,16 +126,16 @@ describe("EARLY-PAYWALL-1 · real useSubscription, cached trial, hydration pendi
     });
   });
 
-  it("shows the real Learn button and no lock, placeholder or upgrade sheet", async () => {
+  it("no Board Pass offer (and no upgrade sheet) flashes while the entitlement is still being read", async () => {
     render(
       <MemoryRouter initialEntries={["/me"]}>
         <MeProgressPage />
       </MemoryRouter>,
     );
-    expect(await screen.findByTestId("me-cta-learn-real-numbers")).toBeInTheDocument();
-    expect(screen.queryByTestId("me-cta-learn-locked-real-numbers")).toBeNull();
-    expect(screen.queryByTestId("me-cta-learn-pending-real-numbers")).toBeNull();
+    // the page has rendered its real cards (the coverage card is always there once there is work) ...
+    expect(await screen.findByTestId("me-coverage")).toBeInTheDocument();
+    // ... and a cached trial whose cloud read is pending is UNKNOWN, never "no Board Pass": the offer waits.
+    expect(screen.queryByTestId("me-board-pass-offer")).toBeNull();
     expect(screen.queryByTestId("upgrade-sheet")).toBeNull();
-    expect(screen.queryByText("Board Pass")).toBeNull();
   });
 });

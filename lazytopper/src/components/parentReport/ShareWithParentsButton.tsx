@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "../../context/AuthContext";
 import type { ParentReportPlacement } from "../../analytics/analytics";
+import type { ParentFullReport } from "./parentReportModel";
 
 /**
  * PARENT-REPORT-1 — "Share with parents". Mounted on Me/Progress, on Home (desktop and mobile)
@@ -28,12 +29,18 @@ export default function ShareWithParentsButton({
   placement,
   label = SHARE_WITH_PARENTS_LABEL,
   resultRef = null,
+  full = null,
+  className,
 }: {
   placement: ParentReportPlacement;
   label?: string;
   /** PARENT-REPORT-1 — the session record id of the ONE result on screen (a saved scorecard).
    *  Present → the message also carries a private link to that result's parent page. */
   resultRef?: string | null;
+  /** ME-PROGRESS-3 - the whole Progress page as a report (Me's navy card). Absent elsewhere: the weekly card, unchanged. */
+  full?: ParentFullReport | null;
+  /** ME-PROGRESS-3 - lets the host restyle the button (Me's primary green); absent -> the pill as before. */
+  className?: string;
 }) {
   const user = useOptionalUser();
   const [open, setOpen] = useState(false);
@@ -46,7 +53,7 @@ export default function ShareWithParentsButton({
       <style>{SWP_CSS}</style>
       <button
         type="button"
-        className="lt-swp__btn"
+        className={className ?? "lt-swp__btn"}
         onClick={() => setOpen(true)}
         data-testid={`share-with-parents-${placement}`}
       >
@@ -66,6 +73,7 @@ export default function ShareWithParentsButton({
               placement={placement}
               onClose={close}
               resultRef={resultRef}
+              full={full}
             />
           </Suspense>,
           document.body,

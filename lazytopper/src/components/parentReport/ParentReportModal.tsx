@@ -22,7 +22,7 @@ import {
   shareNative,
   type ShareNavigator,
 } from "../results/share/shareScore";
-import { buildParentReport, firstNameOf, parentReportShareText, type ParentReport } from "./parentReportModel";
+import { buildParentReport, firstNameOf, parentReportShareText, type ParentFullReport, type ParentReport } from "./parentReportModel";
 import { PARENT_REPORT_FILENAME, renderParentReportPng } from "./parentReportPng";
 
 /**
@@ -64,6 +64,8 @@ export interface ParentReportModalProps {
   /** PARENT-REPORT-1 — the id of the ONE result this sheet was opened from (a scorecard). Absent
    *  (Me, Home) → no result link; the sheet is exactly as before. */
   resultRef?: string | null;
+  /** ME-PROGRESS-3 - the whole Progress page as a report ("Share full report with parents"): the card carries every section. */
+  full?: ParentFullReport | null;
   /** Test seam: mint the result link (default: POST /api/parent-report/link). */
   mintLink?: (resultId: string) => Promise<MintedResultLink>;
 }
@@ -100,6 +102,7 @@ export default function ParentReportModal({
   read = defaultRead,
   render = renderParentReportPng,
   resultRef = null,
+  full = null,
   mintLink = mintParentResultLink,
 }: ParentReportModalProps) {
   // PARENT-PAID-1: display only — picks the PNG's footer text; the server decides nothing from it.
@@ -162,8 +165,8 @@ export default function ParentReportModal({
   }, [uid, read]);
 
   const report = useMemo(
-    () => (model ? buildParentReport(model, { firstName: showName ? firstName : null }) : null),
-    [model, showName, firstName],
+    () => (model ? { ...buildParentReport(model, { firstName: showName ? firstName : null }), ...(full ? { full } : {}) } : null),
+    [model, showName, firstName, full],
   );
   const png = drawn && drawn.report === report ? drawn : null;
 

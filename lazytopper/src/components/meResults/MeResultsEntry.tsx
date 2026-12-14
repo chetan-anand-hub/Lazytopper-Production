@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 import { lazySheet } from "../../lib/lazySheet";
 import type { MeResultsRead } from "./meResultsData";
 import type { MeResultsPanelProps } from "./MeResultsPanel";
+import type { MeResultRow } from "./meResultsModel";
 
 // SESSIONS-PICKER-1 - a VERBATIM copy of SESSIONS_BTN_CSS (components/results/sessionsButtonStyle.ts), pinned byte-for-byte by
 // sessionsButtonStyle.test.tsx. Copied, not imported: a module shared by several route chunks becomes its own chunk, whose name
@@ -104,7 +105,16 @@ export function meResultsCountLabel(state: MeResultsState): string | null {
   return String(state.rows.length);
 }
 
-export default function MeResultsEntry({ uid, onNavigate }: { uid: string | null; onNavigate: (href: string) => void }) {
+export default function MeResultsEntry({
+  uid,
+  onNavigate,
+  onOpenResult,
+}: {
+  uid: string | null;
+  onNavigate: (href: string) => void;
+  /** ME-PROGRESS-3: a row opens its graded sheet in the host page instead of navigating away. */
+  onOpenResult?: (row: MeResultRow) => void;
+}) {
   const { state, reload } = useMeResults(uid);
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -137,6 +147,10 @@ export default function MeResultsEntry({ uid, onNavigate }: { uid: string | null
             setOpen(false);
             onNavigate(href);
           }}
+          onOpenResult={onOpenResult ? (row) => {
+            setOpen(false);
+            onOpenResult(row);
+          } : undefined}
           onFailed={close}
         />
       )}

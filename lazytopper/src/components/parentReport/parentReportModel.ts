@@ -108,7 +108,34 @@ export interface ParentReport {
   nextSteps: string[];
   /** "activity" only: why the pattern is withheld (null on the other states). */
   activityReason: ActivityReason | null;
+  /** ME-PROGRESS-3: the whole-page report (Me's "Share full report with parents"); absent elsewhere. */
+  full?: ParentFullReport;
 }
+
+/**
+ * ME-PROGRESS-3 - the WHOLE Progress page as a parent report ("Share full report with parents" on /me). ADDITIVE: absent on every
+ * other placement, so the weekly card is exactly as before. The page builds it from the SAME figures it shows (predicted board
+ * score, graded tests, Fix these first, easy marks, left blank, coverage, this week) - nothing is re-derived or invented here.
+ * Same privacy line as the rest of this file: aggregate marks, chapter / concept names and the student's own test scores only;
+ * no email, uid, question, answer or paper code.
+ */
+export interface ParentFullReport {
+  /** "Maths · this month". */
+  title: string;
+  /** The predicted board score, or null (not enough full mocks yet). */
+  estimate: { low: number; high: number } | null;
+  lastMock: number | null;
+  /** The newest graded tests of the window (name, score text), newest first, at most FULL_MAX_TESTS. */
+  tests: Array<{ name: string; score: string }>;
+  /** Fix these first: concept, chapter, marks - at most FULL_MAX_FIX. */
+  fix: Array<{ concept: string; chapter: string; marks: number }>;
+  easyMarks: { marks: number; calculation: number; silly: number } | null;
+  leftBlank: number | null;
+  coverage: { practised: number; total: number; strong: number; needsWork: number } | null;
+  week: { questions: number; tests: number; days: number; bars: Array<{ label: string; questions: number; tone: "none" | "light" | "active" }>; noStudyDays: number };
+}
+export const FULL_MAX_TESTS = 6;
+export const FULL_MAX_FIX = 3;
 
 /** few-answers = below Me's gate; not-ready = history incomplete or Me's split unknown. */
 export type ActivityReason = "few-answers" | "not-ready";
@@ -338,8 +365,9 @@ export function weekTitle(firstName: string | null, thin: boolean): { en: string
 
 /** The message that rides with the image (and is the whole wa.me message on desktop). No figure,
  *  no answer, no id: the first name only when chosen. */
-export function parentReportShareText(report: Pick<ParentReport, "firstName" | "weekLabel" | "state">): string {
+export function parentReportShareText(report: Pick<ParentReport, "firstName" | "weekLabel" | "state"> & { full?: ParentFullReport }): string {
   const who = report.firstName ? `${report.firstName}'s` : "My";
+  if (report.full) return `${who} LazyTopper progress report — ${report.full.title}. ${PARENT_REPORT_LINK}`;
   // State-specific: the text never claims what the card does not show.
   const what =
     report.state === "pattern"

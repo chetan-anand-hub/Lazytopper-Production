@@ -162,6 +162,7 @@ describe("[FU-ME2-BRIEF-CONCEPTS-BELOW-GATE] Me and the Tutor brief share ONE ga
     // The RENDERED Me says so.
     await renderMe();
     await waitFor(() => expect(screen.getByText(WITHHOLD)).toBeTruthy());
+    expect(screen.queryByTestId("me-fix-list")).toBeNull();
     cleanup();
 
     // PR-2b (C-W1) — the sidebar MI widget names nothing either: no group, no marks figure.
@@ -212,7 +213,9 @@ describe("[FU-ME2-BRIEF-CONCEPTS-BELOW-GATE] Me and the Tutor brief share ONE ga
     expect(brief.mistakes.topType).toBe("knowledge gap");
 
     await renderMe();
-    await waitFor(() => expect(screen.getByTestId("me-hero-head").textContent ?? "").toMatch(/on the table/));
+    // ME-PROGRESS-3: above the gate Me does not withhold (no "will not name" card); its concept rows are the model's weak rule.
+    await screen.findByTestId("me-summary", {}, { timeout: 8000 });
+    expect(screen.queryByTestId("me-fix-held")).toBeNull();
     expect(screen.queryByText(WITHHOLD)).toBeNull();
     cleanup();
 

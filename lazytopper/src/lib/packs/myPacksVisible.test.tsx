@@ -201,9 +201,9 @@ describe("Me / Progress - My packs card", () => {
     }
   });
 
-  it("Me / Progress mounts the card for a real account only, from the lazy entry", () => {
+  it("ME-PROGRESS-3: the rebuilt Me / Progress page no longer mounts the My packs card (owner-approved mock-up); it never imported it directly", () => {
     const src = readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../pages/MeProgressPage.tsx"), "utf8");
-    expect(src).toMatch(/realUid && <PacksEntry kind="me-card" uid=\{realUid\} \/>/);
+    expect(src).not.toMatch(/<PacksEntry\b/);
     expect(src).not.toMatch(/import .*MyPacksMeCard/);
   });
 });

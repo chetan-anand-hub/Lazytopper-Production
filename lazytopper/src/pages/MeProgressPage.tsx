@@ -1,16 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { markMeSeen } from "../lib/nav/meSeen";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useIsDesktop } from "../hooks/useIsDesktop";
 import { useSubscription } from "../hooks/useSubscription";
 import {
-  isShortSpan,
   type ConceptMistakes,
   type ProgressWindow,
   type WindowedProgress,
-  type RungTrend,
   type WindowedProgressScope,
 } from "../services/progressStore";
 import type { MistakeLogEntry } from "../services/mistakeLogService";
@@ -19,7 +16,7 @@ import type { MistakeLogEntry } from "../services/mistakeLogService";
 // and its one mistake group split.
 import {
   ME_DEFAULT_WINDOW,
-  boardChapterKey,
+  mistakeLossByGroup,
   readStudyModel,
   rungNamesWeakness,
   type MistakeView,
@@ -40,55 +37,64 @@ import {
   buildChapters,
   meChapterPractisePath,
   meConceptPractisePath,
-  meConceptRowsFrom,
   mePaperOf,
+  mistakeLossByType,
 } from "../services/meHomeSummary";
 // eslint-disable-next-line react-refresh/only-export-components
 export { buildChapters };
-import { weakAreasFromModel } from "../services/weakAreas";
 import { summarizeCareless } from "../services/mistakeInsightsService";
-import {
-  MISTAKES_BY_KIND_HEADING,
-  MISTAKE_GROUPS,
-  MISTAKE_TYPE_LABEL,
-  NOT_ATTEMPTED,
-  countWithUnit,
-  mistakeGroupByKey,
-  mistakeGroupOf,
-  UNTYPED_MARKS_ACTION,
-  UNTYPED_MARKS_HOW_LEAD,
-  UNTYPED_MARKS_NOTE,
-  UNTYPED_MARKS_WHY,
-} from "../lib/mistakeDisplay";
-import { planMistakeRetry, retryCopyFor } from "../services/mistakeRetry";
+import { MISTAKE_TYPE_LABEL, UNTYPED_MARKS_NOTE } from "../lib/mistakeDisplay";
 import { buildActionableDesktopTopicHubContent } from "../lib/desktop/topicHubContent";
-import {
-  buildDesktopTopicHubPath,
-  buildDesktopConceptPracticePath,
-  buildDesktopPracticePath,
-  buildDesktopWorksheetPath,
-  withQuery,
-  type DesktopRouteContext,
-  type DesktopSubject,
-} from "../lib/desktop/navigation";
+import { withQuery, type DesktopRouteContext, type DesktopSubject } from "../lib/desktop/navigation";
 import { conceptSetClick, type ConceptSetContext } from "../lib/desktop/conceptSetPath";
 import { UpgradeSheet } from "../components/subscription/UpgradeSheet";
 // SETTINGS-USAGE-1: the fair-use card moved to Settings; an old /me#usage link opens it there.
-import { PacksEntry } from "../lib/packs/packEntryLazy";
-import PassOwnerOfferLazy from "../components/passOwnerOffers/PassOwnerOfferLazy";
 import { requestOpenSettings } from "../components/account/settingsDoor";
 import ShareWithParentsButton from "../components/parentReport/ShareWithParentsButton";
+import { FULL_MAX_FIX, FULL_MAX_TESTS, type ParentFullReport } from "../components/parentReport/parentReportModel";
 // ME-RESULTS-1 - "My results · N": every graded result in one place (the key only; its read and panel load lazily).
 import MeResultsEntry, { useMeResults } from "../components/meResults/MeResultsEntry";
-// ME-PROGRESS-2 - the summary card, score trend, chapter coverage and weekly effort (approved mock-up, 13 Dec 2026).
+import { ME_RESULT_LABEL, withMeSource, type MeResultRow } from "../components/meResults/meResultsModel";
+import { lazySheet } from "../lib/lazySheet";
+import type { MeResultSheetProps } from "../components/meResults/MeResultSheet";
+import { usePendingPapers } from "../components/home/usePendingPapers";
+import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
+import { boardPassPriceLine } from "../config/pricing";
+import { isPaidPremium } from "../services/subscriptionService";
+import { paperNameWithoutCode } from "../lib/paperName";
+// ME-PROGRESS-3 - the rebuilt Progress layout (approved mock-up, 14 Dec 2026).
 import {
+  AwaitingStrip,
+  BoardPassOffer,
   ChapterCoverage,
+  EasyMarks,
+  FixFirst,
+  FixHeld,
+  HowWeCount,
+  LeftBlank,
   PROGRESS_CSS,
-  ScoreTrend,
-  SummaryCard,
   WeekEffort,
+  WhereYouStand,
+  type NavState,
 } from "../components/meProgress/ProgressSections";
-import { coverageFor, lastTestOf, testPointsFor, weeklyEffort, type CoverageRow, type TestPoint } from "../components/meProgress/progressModel";
+import {
+  awaitingCounts,
+  boardPredictionFor,
+  coverageFor,
+  dailyQuestions,
+  lastTestOf,
+  testPointsFor,
+  weeklyEffort,
+  type BoardPrediction,
+  type CoverageRow,
+  type DayBar,
+  type TestPoint,
+} from "../components/meProgress/progressModel";
+import { fixConceptsFrom, redoGroupsFrom, tutorPathForConcept, type FixConcept } from "../components/meProgress/fixModel";
+
+// The graded sheet / scorecard of a result opens IN this page (a lazy chunk; nothing here reaches Me's first load).
+const MeResultSheet = lazySheet<MeResultSheetProps>(() => import("../components/meResults/MeResultSheet"));
+
 
 /**
  * MeProgressPage - ONE responsive Me / Progress surface for every width.
@@ -149,11 +155,11 @@ const BACK_STATE = { back: "/me", backLabel: BACK_LABEL } as const;
 // rows do), so Back reads right even where nav-state is lost (a reload, a shared link).
 const CONCEPT_CTX: ConceptSetContext = ME_CONCEPT_CTX;
 
+
 const WINDOWS: Array<{ value: ProgressWindow; label: string }> = [
-  { value: "week", label: "Week" },
+  { value: "week", label: "1 week" },
   { value: "2wk", label: "2 weeks" },
   { value: "month", label: "Month" },
-  { value: "4mo", label: "4 months" },
 ];
 
 const WINDOW_PHRASE: Record<ProgressWindow, string> = {
@@ -163,6 +169,14 @@ const WINDOW_PHRASE: Record<ProgressWindow, string> = {
   "4mo": "the last four months",
 };
 
+/** The navy card's title word: "Maths · this month". */
+const WINDOW_WORD: Record<ProgressWindow, string> = {
+  week: "this week",
+  "2wk": "last 2 weeks",
+  month: "this month",
+  "4mo": "last 4 months",
+};
+
 /** The two papers. Two separate 80-mark exams - nothing below the switch mixes them. */
 const PAPERS: DesktopSubject[] = ["Maths", "Science"];
 
@@ -170,93 +184,6 @@ const PAPERS: DesktopSubject[] = ["Maths", "Science"];
 type PaperScopeKey = NonNullable<WindowedProgressScope["subject"]>;
 const paperScopeKey = (paper: DesktopSubject): PaperScopeKey =>
   paper === "Science" ? "science" : "maths";
-
-/* SCORECARD-MI-1 — the page-local CARELESS_TYPES / KNOWLEDGE_TYPES sets are gone (P7: they
- * grouped presentation as careless and calculation as a knowledge gap, the reverse of the
- * owner's ruling). Every grouping below asks lib/mistakeDisplay. */
-
-/**
- * The four-type palette. Page-local and NOT exported: the scorecard colours its
- * swatches with CSS classes and the MI panel owns a separate `TYPE_TONE` with
- * different values, so this map has exactly one consumer - this file.
- *
- * TONED FOR CONTRAST, NOT FOR TASTE. Every value here must carry a
- * var(--me-navy) numeral at 4.5:1 - the NORMAL-text threshold - because the bar
- * prints its marks inside the segment. Navy is the darker colour of the pair, so
- * the tone has to be LIGHT enough, not dark enough: a segment needs relative
- * luminance >= 0.3238 to clear 4.5 against navy's 0.0331. Saturation is raised
- * alongside lightness so the hue stays definite instead of washing out.
- *
- * Measured, alpha-composited, navy-on-tone:
- *   conceptual 4.84 - calculation 6.24 - silly 4.84 - presentation 4.91
- *
- * If you change a value here, re-measure it and update the matching legend
- * swatch in ME_CSS, which repeats these colours literally.
- */
-const MISTAKE_TONE: Record<string, string> = {
-  conceptual: "hsl(215, 85%, 68%)",
-  calculation: "hsl(38, 80%, 58%)",
-  silly: "hsl(0, 80%, 72%)",
-  presentation: "hsl(280, 65%, 72%)",
-};
-
-/**
- * The three group headings, VERBATIM from lib/mistakeDisplay — the same words the
- * scorecard, both PDFs and the C&I chips print (owner rulings). No invented synonyms.
- */
-const GROUP_HEADING = {
-  knowledge: mistakeGroupByKey("knowledge").heading,
-  technique: mistakeGroupByKey("technique").heading,
-  careless: mistakeGroupByKey("careless").heading,
-} as const;
-
-/**
- * The two non-mistake segments. Both already clear 4.5:1 against var(--me-navy)
- * unchanged - secured 4.68, unclassified 6.16, both measured with the same
- * alpha-compositing probe - so neither is retoned. Do not darken them: navy is
- * the text, so darkening a segment REDUCES the numeral's contrast.
- */
-const SECURED_TONE = "hsl(152, 55%, 45%)";
-const UNCLASSIFIED_TONE = "hsl(215, 15%, 72%)";
-/** SCORECARD-MI-1 PR-2 — "Not attempted" (never a mistake). A light warm neutral, apart from
- *  every mistake tone and from the remainder grey; navy-on-tone ≈ 8.3:1 (relative luminance
- *  ≈ 0.64 against navy's 0.0331), so it clears 4.5:1 with room. Repeated in ME_CSS. */
-const NOT_ATTEMPTED_TONE = "hsl(40, 25%, 80%)";
-
-/** The remainder row's label — lost marks with no mistake type on record (OR-LIVE L5). */
-const REMAINDER_LABEL = "no reason recorded";
-/** The remainder row's label when the two streams disagree and the split is withheld. */
-const REMAINDER_WITHHELD_LABEL = "reason not shown";
-
-/**
- * The share a segment needs PER CHARACTER of its numeral before that numeral is
- * printed inside the bar. Below it the segment stays silent and the legend - which
- * prints every number in full - carries it.
- *
- * DERIVED, NOT CHOSEN. Measured in a real browser at 360px, the narrowest width the
- * product supports and therefore the one that governs:
- *   - the bar's content box is 248px;
- *   - .lt-me__seg renders at 16px/700 there, where one digit advances 9.2035px;
- *   - a numeral reads as belonging to its segment only while colour remains on both
- *     sides of it, so it may fill at most about 70% of the segment.
- *   9.2035 / 0.70 / 248 = 0.0530 per character.
- *
- * PER CHARACTER, because one flat share cannot serve both ends: a one-character
- * numeral needs 5.3% and a three-character one needs 15.9%. A flat threshold either
- * hides numerals that would have fitted, or lets a three-digit numeral overflow a
- * segment whose overflow is hidden - which would clip 100 into a DIFFERENT, WRONG
- * number on screen. String length, not digit count, so a value like 7.5 is measured
- * as the three characters it actually renders.
- *
- * This REPLACES a flat 0.12 sized for an 18.66px bold numeral, i.e. for the
- * large-text contrast workaround. That workaround is gone - the segment tones now
- * clear 4.5:1 at normal text size. (Its 18.66px premise never held below 1024px in
- * any case: .lt-me--mobile .lt-me__seg has always rendered 16px.)
- */
-const SEGMENT_NUMERAL_MIN_SHARE_PER_CHAR = 0.053;
-
-/** How many chapter cards "Start here" shows before Show more. */
-const START_HERE_VISIBLE = 3;
 
 /* ------------------ query helpers - BOTH nav mechanisms ------------------ */
 
@@ -268,7 +195,7 @@ function withMeQuery(path: string): string {
   return withQuery(path, params);
 }
 
-/* ------------------ pure derivation (real data only) ------------------ */
+
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
 
@@ -365,135 +292,24 @@ export function resolveArrivalConcept(
 // MI-HOME-SYNC — `Chapter` and `buildChapters` moved VERBATIM to services/meHomeSummary
 // (imported and re-exported above), so Home reads the same chapter list as this page.
 
-// The tag under a chapter renders only when `stepDetails` actually carried that type (the gap type is derived in services/meHomeSummary).
-const GAP_LABEL: Record<"conceptual" | "calculation", string> = {
-  conceptual: MISTAKE_TYPE_LABEL.conceptual,
-  calculation: MISTAKE_TYPE_LABEL.calculation,
-};
 
 /* ------------------ inline glyphs ------------------ */
 
-const glyph = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-};
-
-const ChevronGlyph = () => (
-  <svg {...glyph} width={16} height={16}>
-    <polyline points="9 18 15 12 9 6" />
-  </svg>
-);
-
 const LockGlyph = ({ size = 14 }: { size?: number }) => (
-  <svg {...glyph} width={size} height={size}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" width={size} height={size}>
     <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
     <path d="M7 11V7a5 5 0 0110 0v4" />
   </svg>
 );
 
 const ArrowRightGlyph = ({ size = 15 }: { size?: number }) => (
-  <svg {...glyph} width={size} height={size}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" width={size} height={size}>
     <line x1="5" y1="12" x2="19" y2="12" />
     <polyline points="12 5 19 12 12 19" />
   </svg>
 );
 
-const TrendUpGlyph = () => (
-  <svg {...glyph} width={18} height={18}>
-    <path d="M4 17 10 11l4 4 6-6" />
-    <polyline points="15 5 20 5 20 10" />
-  </svg>
-);
-
-const TrendDownGlyph = () => (
-  <svg {...glyph} width={18} height={18}>
-    <path d="M4 7 10 13l4-4 6 6" />
-    <polyline points="15 19 20 19 20 14" />
-  </svg>
-);
-
-/* ------------------ atoms ------------------ */
-
-/**
- * LockedCta - the GATE-3 (#602) locked treatment, matched not re-derived: a visibly
- * disabled control that stays FOCUSABLE and is announced as unavailable
- * (`aria-disabled`, never the `disabled` attribute), with the Board Pass badge adjacent,
- * and TAPPING IT OPENS THE UPGRADE SHEET rather than doing nothing.
- */
-const LockedCta = ({
-  label,
-  onOpenPremium,
-  testId,
-}: {
-  label: string;
-  onOpenPremium: () => void;
-  testId?: string;
-}) => (
-  <button
-    type="button"
-    className="lt-me__cta lt-me__cta--locked"
-    aria-disabled="true"
-    data-testid={testId}
-    onClick={onOpenPremium}
-  >
-    <span className="lt-me__lock-icon" aria-hidden="true">
-      <LockGlyph />
-    </span>
-    <span>{label}</span>
-    <span className="lt-me__badge">Board Pass</span>
-  </button>
-);
-
-/** An outbound CTA carrying BOTH back-nav mechanisms. Never a bare <a href>. */
-const NavCta = ({
-  to,
-  label,
-  variant = "outline",
-  testId,
-}: {
-  to: string;
-  label: string;
-  variant?: "outline" | "accent";
-  testId?: string;
-}) => (
-  <Link
-    to={to}
-    state={BACK_STATE}
-    data-testid={testId}
-    className={`lt-me__cta lt-me__cta--${variant}`}
-  >
-    <span>{label}</span>
-    <ArrowRightGlyph />
-  </Link>
-);
-
-/** A quiet in-row action - the ONE action a deeper-analysis row is allowed. */
-const RowCta = ({
-  to,
-  label,
-  testId,
-  onClick,
-}: {
-  to: string;
-  label: string;
-  testId?: string;
-  onClick?: (e: ReactMouseEvent<HTMLAnchorElement>) => void;
-}) => (
-  <Link to={to} state={BACK_STATE} data-testid={testId} className="lt-me__rowcta" onClick={onClick}>
-    {label}
-  </Link>
-);
-
-const MarksWord = ({ value }: { value: number }) => (
-  <>
-    {value} mark{value === 1 ? "" : "s"}
-  </>
-);
+const NAV_STATE: NavState = BACK_STATE;
 
 /* ------------------ page ------------------ */
 
@@ -523,8 +339,9 @@ export default function MeProgressPage() {
     markMeSeen(meUid);
   }, [meUid]);
   // EARLY-PAYWALL-1 — `hydrated` = this uid's cloud entitlement has been read. Until then a free-looking
-  // status is UNKNOWN (a brand-new trial student's cache can still read free), never "Basic".
-  const { isPremium, hydrated } = useSubscription();
+  // status is UNKNOWN (never "no Board Pass"), so the Board Pass offer waits for it.
+  const { status, hydrated } = useSubscription();
+  const holdsBoardPass = isPaidPremium(status);
 
   // The cross-device reads need a REAL account. A local/browse session has no
   // server-side progress, and we say so rather than inventing one.
@@ -533,13 +350,7 @@ export default function MeProgressPage() {
   const [windowSel, setWindowSel] = useState<ProgressWindow>(ME_DEFAULT_WINDOW);
   const [paper, setPaper] = useState<DesktopSubject>("Maths");
   const [paperTouched, setPaperTouched] = useState(false);
-  const [slicer, setSlicer] = useState<"concepts" | "chapters" | "sections">("concepts");
-  const [openChapter, setOpenChapter] = useState<string | null>(null);
-  const [showAllChapters, setShowAllChapters] = useState(false);
-  const [pickerOpen, setPickerOpen] = useState(false);
-  // ME-PROGRESS-2 - progressive disclosure: the explanations sit one tap behind the numbers they explain.
-  const [legendOpen, setLegendOpen] = useState(false);
-  const [deeperOpen, setDeeperOpen] = useState(false);
+  const [openRow, setOpenRow] = useState<MeResultRow | null>(null);
 
   const [all, setAll] = useState<WindowedProgress | null>(null);
   // Tracks the UNSCOPED read specifically. Without it, the window between the two
@@ -547,18 +358,13 @@ export default function MeProgressPage() {
   const [allLoading, setAllLoading] = useState(true);
   const [data, setData] = useState<WindowedProgress | null>(null);
   const [dataLoading, setDataLoading] = useState(true);
-  const [openConcepts, setOpenConcepts] = useState<RungTrend[]>([]);
   // ME-ENGINE-1 PR-1 — the live mistakes of the window from the SAME shared read: both papers
   // (the has-data decision) and the chosen paper (the split, chapters, retry candidates).
   const [mistakeLogs, setMistakeLogs] = useState<MistakeLogEntry[]>([]);
   const [paperMistakes, setPaperMistakes] = useState<MistakeView | null>(null);
-  // ME-PROGRESS-2 (MI-FIX-1) - the chosen paper's whole read model, so "weak" is asked of the ONE shared rule (services/weakAreas).
+  // The chosen paper's whole read model, so "weak" is asked of the ONE shared rule (services/weakAreas).
   const [paperModel, setPaperModel] = useState<StudyReadModel | null>(null);
   const [premiumBlock, setPremiumBlock] = useState<string | null>(null);
-
-  const openPremium = useCallback((feature: string) => {
-    setPremiumBlock(feature);
-  }, []);
 
   /* -- the UNSCOPED read: both papers' totals for the switch + the has-data decision -- */
   useEffect(() => {
@@ -613,49 +419,9 @@ export default function MeProgressPage() {
     };
   }, [realUid, windowSel, paper]);
 
-  /* -- the open chapter's concepts. ME-CONCEPT-1: an Exam Trends concept row now carries its
-        chapter, but an UNMAPPED label keeps its subtopic row (keyed by the label alone, and
-        with no chapter when two chapters share it), so this view still puts the scope INTO
-        the read rather than filtering afterwards. Kept deliberately. -- */
-  useEffect(() => {
-    if (!openChapter) {
-      setOpenConcepts([]);
-      return;
-    }
-    let cancelled = false;
-    void (async () => {
-      try {
-        const scoped = await readStudyModel(realUid, {
-          window: windowSel,
-          topicKey: openChapter,
-          mistakes: false,
-        });
-        const concepts = scoped.progress.concepts;
-        if (!cancelled) setOpenConcepts(Array.isArray(concepts) ? concepts : []);
-      } catch {
-        if (!cancelled) setOpenConcepts([]);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [openChapter, windowSel, realUid]);
-
-  /* -- mistake logs: read INSIDE the two reads above (GA-19: the SAME window the hero shows),
-        from the synced history only — the careless/knowledge split and the retry candidates -- */
-
   /* -- derived -- */
 
   const subjectRungs = useMemo(() => all?.subjects ?? [], [all]);
-
-  const lostByPaper = useMemo(() => {
-    const out: Record<string, number | null> = {};
-    for (const p of PAPERS) {
-      const rung = subjectRungs.find((r) => r.key.toLowerCase() === paperScopeKey(p));
-      out[p] = rung ? lostMarksOf(rung) : null;
-    }
-    return out;
-  }, [subjectRungs]);
 
   // The paper the student most likely came for: the one with more marks on the table.
   // Once they touch the switch it is theirs and we never move it under them.
@@ -666,81 +432,43 @@ export default function MeProgressPage() {
     if (best) setPaper(best);
   }, [subjectRungs, paperTouched]);
 
-  // The chosen paper's live mistakes, scoped by the read model's ONE subject split (a
-  // "Mathematics" entry is a Maths mistake; the old exact `=== "maths"` dropped it).
+  // The chosen paper's live mistakes, scoped by the read model's ONE subject split.
   const paperLogs = useMemo(() => paperMistakes?.entries ?? [], [paperMistakes]);
   const paperByChapter = useMemo(() => paperMistakes?.byChapter ?? {}, [paperMistakes]);
+  const paperHabits = useMemo(() => paperMistakes?.habits ?? [], [paperMistakes]);
 
   const paperRung = useMemo(
     () => subjectRungs.find((r) => r.key.toLowerCase() === paperScopeKey(paper)) ?? null,
     [subjectRungs, paper],
   );
-
   const split = useMemo(() => splitPaperMarks(paperRung, paperLogs), [paperRung, paperLogs]);
 
-  // MCQ-TYPE-2 — the careless-HABIT counts include the 0-mark habits (a right MCQ with flawed
-  // working); their marks are 0, so the careless marks (and the card's gate on them) are unchanged.
-  const paperHabits = useMemo(() => paperMistakes?.habits ?? [], [paperMistakes]);
+  // MCQ-TYPE-2 — the careless-HABIT counts include the 0-mark habits; their marks are 0.
   const careless = useMemo(() => summarizeCareless([...paperLogs, ...paperHabits]), [paperLogs, paperHabits]);
 
-  const chapters = useMemo(
-    () => buildChapters(data?.topics ?? [], paper, paperByChapter),
-    [data, paper, paperByChapter],
-  );
-
-  // MI-FIX-1 - the chapters the ONE weak-area rule names (open knowledge-gap marks, most first): what "Fix next" and "Start here" list.
-  // Careless, exam-technique and not-attempted marks never make a chapter weak. Not re-derived here: `weakAreasFromModel` decides.
-  const weakChapters = useMemo(() => {
-    const order = new Map(weakAreasFromModel(paperModel, paper).map((w, i) => [w.topicKey, i]));
-    return chapters
-      .filter((c) => order.has(boardChapterKey(c.key)))
-      .sort((a, b) => order.get(boardChapterKey(a.key))! - order.get(boardChapterKey(b.key))!);
-  }, [paperModel, paper, chapters]);
-
-  const mistakeRungs = useMemo(() => data?.mistakeTypes ?? [], [data]);
-  // SCORECARD-MI-1 — the mix, grouped by lib/mistakeDisplay in the owner's order.
-  const mixGroups = useMemo(
-    () =>
-      MISTAKE_GROUPS.map((group) => ({
-        group,
-        rungs: mistakeRungs.filter((m) => mistakeGroupOf(m.key.toLowerCase())?.key === group.key),
-      })),
-    [mistakeRungs],
-  );
-
-  // WEAK-AREA-DIRECT — the same rows, each with its chapter, so its Practise opens the concept's set.
-  const conceptRows = useMemo(() => meConceptRowsFrom(data?.concepts ?? []), [data]);
-  // ME-CONCEPT-1 — the per-concept mistakes the read model put on the SAME rows (above Me's
-  // weakness gate only; below it no row carries any, and no note is printed).
-  const conceptNotes = useMemo(() => {
-    const out = new Map<string, string>();
-    for (const r of data?.concepts ?? []) {
-      const note = conceptMistakesNote(r.mistakes);
-      if (note) out.set(r.key, note);
-    }
-    return out;
-  }, [data]);
-  const sectionRows = useMemo(() => viewRowsFrom(data?.sections ?? []), [data]);
-  const chapterRows = useMemo<ViewRow[]>(
-    () => chapters.map((c) => ({ key: c.key, label: c.label, lost: c.lost })).filter((r) => r.lost > 0),
-    [chapters],
-  );
-
-  const heroLost = split?.lost ?? 0;
-
-  /* ME-PROGRESS-2 - the saved results behind the summary card, the trend and the weekly effort (the SAME read "My results"
-     lists; real records only). `resultsState` is "loading" until it lands, so nothing is drawn from a guess. */
+  /* The saved results behind the trend, the estimate, the test list and the weekly effort (the SAME read "My results" lists;
+     real records only). `resultsState` is "loading" until it lands, so nothing is drawn from a guess. */
   const { state: resultsState } = useMeResults(realUid);
+  const resultsReady = resultsState.status === "ready";
   const resultRows = useMemo(() => (resultsState.status === "ready" ? resultsState.rows : []), [resultsState]);
+  const rowById = useMemo(() => new Map(resultRows.map((r) => [r.record.id, r])), [resultRows]);
   const testPoints = useMemo(() => testPointsFor(resultRows, paperScopeKey(paper)), [resultRows, paper]);
   const lastTest = useMemo(() => lastTestOf(testPoints), [testPoints]);
-  const effort = useMemo(() => weeklyEffort(resultRows, Date.now()), [resultRows]);
+  const windowStart = paperModel?.range?.start ?? 0;
+  const windowTests = useMemo(() => testPoints.filter((p) => p.at >= windowStart).slice().reverse(), [testPoints, windowStart]);
+  const nowMs = Date.now();
+  const effort = useMemo(() => weeklyEffort(resultRows, nowMs), [resultRows, nowMs]);
+  const dayBars = useMemo(() => dailyQuestions(resultRows, nowMs), [resultRows, nowMs]);
   const coverage = useMemo(() => coverageFor(data?.topics ?? [], paper), [data, paper]);
+  const prediction = useMemo<BoardPrediction>(() => {
+    const p = boardPredictionFor(resultRows, paperScopeKey(paper), boardEstimateDisabled());
+    return resultsReady ? p : { ...p, state: "loading" };
+  }, [resultRows, paper, resultsReady]);
 
-  const shortSpan = useMemo(
-    () => (data ? isShortSpan(windowSel, data.activitySpanDays) : false),
-    [data, windowSel],
-  );
+  /* "N answer sheets waiting to be graded" - the Home strip's own read (papers still waiting for an answer sheet). */
+  const { papers: waitingPapers } = usePendingPapers(user);
+  const awaiting = useMemo(() => awaitingCounts(waitingPapers), [waitingPapers]);
+  const awaitingHref = waitingPapers[0] ? withMeSource(waitingPapers[0].href) : withMeQuery("/practice-hub");
 
   const booting = dataLoading || allLoading;
 
@@ -750,30 +478,89 @@ export default function MeProgressPage() {
     (all?.concepts.length ?? 0) > 0 ||
     (all?.sections.length ?? 0) > 0 ||
     (all?.mistakeTypes.length ?? 0) > 0 ||
-    mistakeLogs.length > 0;
+    mistakeLogs.length > 0 ||
+    resultRows.length > 0;
 
-  const worksheetPath = buildDesktopWorksheetPath({
-    scope: "full-subject",
-    subject: paper,
-    mistakeAware: true,
-    ...ROUTE_CTX,
-  });
   const quickPracticePath = withMeQuery(`/practice/10/${paper}`);
+  const mockPath = withMeQuery(`/full-mock/10/${paper}`);
 
-  /* ME-PROGRESS-2 - the summary card's inputs. "Fix next" is Mistake Intelligence's own chapter ranking (marks lost to a real
-     knowledge gap, never a slip); the next step is the easy-marks picker when slips are on record, else the top chapter's Practise. */
   const showWork = hasAnyWork && !booting;
-  const easyMarksShown = rungNamesWeakness(paperRung) && careless.hasData && careless.marksLost > 0;
-  const topChapters = weakChapters.slice(0, 3);
-  const fixNext = topChapters.map((c) => c.label);
-  const nextStep = easyMarksShown
-    ? { label: "Take these marks back", onClick: () => setPickerOpen(true) }
-    : topChapters[0]
-      ? {
-          label: `Practise ${topChapters[0].label}`,
-          onClick: () => navigate(meChapterPractisePath(topChapters[0], ROUTE_CTX), { state: BACK_STATE }),
-        }
-      : null;
+  // Me's ONE gate for this paper: below it nothing names a weakness (an easy-marks figure, a concept).
+  const gate = rungNamesWeakness(paperRung);
+
+  // FIX THESE FIRST - concepts the ONE weak rule names (open conceptual marks), biggest first.
+  const fixConcepts = useMemo<FixConcept[]>(
+    () => (gate ? fixConceptsFrom(data?.concepts ?? [], paper, paperByChapter) : []),
+    [gate, data, paper, paperByChapter],
+  );
+  const conceptRef = useCallback((c: FixConcept) => ({ label: c.label, ...(c.chapterKey ? { chapter: c.chapterKey } : {}) }), []);
+  const fixHref = useCallback((c: FixConcept) => meConceptPractisePath(paper, conceptRef(c), CONCEPT_CTX), [paper, conceptRef]);
+  const onFix = useCallback(
+    (c: FixConcept) => conceptSetClick(navigate, paper, conceptRef(c), CONCEPT_CTX, BACK_STATE),
+    [navigate, paper, conceptRef],
+  );
+  const topConcept = fixConcepts[0] ?? null;
+  const doNext = topConcept
+    ? { label: topConcept.label, marks: topConcept.marks, to: fixHref(topConcept), onClick: onFix(topConcept) }
+    : null;
+
+  // EASY MARKS - careless (calculation + silly) marks, with the exact questions to re-do.
+  // Careless = calculation + silly MARKS: the ONE per-type rule Home's tiles read (services/meHomeSummary mistakeLossByType); the
+  // per-slip summary is the fallback for an entry that carries no per-type marks.
+  const typeMarks = useMemo(() => mistakeLossByType(paperLogs), [paperLogs]);
+  const easy = useMemo(() => {
+    const byGroup = Math.round(mistakeLossByGroup(paperLogs).careless * 10) / 10;
+    return byGroup > 0
+      ? { marks: byGroup, calculation: typeMarks.calculation, silly: typeMarks.silly }
+      : { marks: careless.marksLost, calculation: careless.calculationCount, silly: careless.sillyCount };
+  }, [typeMarks, paperLogs, careless]);
+  const easyShown = gate && easy.marks > 0;
+  const redoGroups = useMemo(
+    () => (easyShown ? redoGroupsFrom([...paperLogs, ...paperHabits], paper, { ...ROUTE_CTX, backLabel: BACK_LABEL }) : []),
+    [easyShown, paperLogs, paperHabits, paper],
+  );
+  // LEFT BLANK - not-attempted marks, never counted as weak.
+  const blankMarks = split?.notAttempted ?? 0;
+
+  const testName = useCallback(
+    (p: TestPoint): string => {
+      const row = rowById.get(p.id);
+      if (!row) return p.kind === "full-mock" ? "Full Mock" : "Chapter Test";
+      return paperNameWithoutCode(row.record.title, row.record.id) || ME_RESULT_LABEL[row.kind];
+    },
+    [rowById],
+  );
+  const openTest = useCallback(
+    (id: string) => {
+      const row = rowById.get(id);
+      if (row) setOpenRow(row);
+    },
+    [rowById],
+  );
+
+  /* "Share full report with parents" - the WHOLE page as one parent report, from the same figures the page shows. */
+  const fullReport = useMemo<ParentFullReport | null>(() => {
+    if (!showWork) return null;
+    const strong = coverage.filter((r) => r.tone === "good").length;
+    const needsWork = coverage.filter((r) => r.tone === "mid" || r.tone === "low").length;
+    return {
+      title: `${paper} · ${WINDOW_WORD[windowSel]}`,
+      estimate: prediction.state === "ready" ? { low: prediction.low, high: prediction.high } : null,
+      lastMock: prediction.lastMock,
+      tests: windowTests.slice(0, FULL_MAX_TESTS).map((p) => ({ name: testName(p), score: `${p.awarded}/${p.total}` })),
+      fix: fixConcepts.slice(0, FULL_MAX_FIX).map((c) => ({ concept: c.label, chapter: c.chapterLabel, marks: c.marks })),
+      easyMarks: easyShown ? { marks: easy.marks, calculation: easy.calculation, silly: easy.silly } : null,
+      leftBlank: blankMarks > 0 ? blankMarks : null,
+      coverage: { practised: coverage.filter((r) => r.practised).length, total: coverage.length, strong, needsWork },
+      week: {
+        questions: effort.thisWeek.questions,
+        tests: effort.thisWeek.tests,
+        days: effort.thisWeek.days,
+        bars: dayBars.map((b) => ({ label: b.label, questions: b.questions, tone: b.tone })),
+        noStudyDays: dayBars.filter((b) => b.tone === "none").length,
+      },
+    };
+  }, [showWork, paper, windowSel, prediction, windowTests, testName, fixConcepts, easyShown, careless, blankMarks, coverage, effort, dayBars]);
 
   /* -- the signed-out locked hero --
      NOTE, verified on trunk: `/me` is wrapped in <RequireAuth>, which redirects a
@@ -827,685 +614,156 @@ export default function MeProgressPage() {
   /* ---------- the paper switch ---------- */
   const paperSwitch = (
     <div className="lt-me__papers" role="group" aria-label="Which paper">
-      {PAPERS.map((p) => {
-        const lost = lostByPaper[p];
-        return (
-          <button
-            key={p}
-            type="button"
-            className={`lt-me__paper${paper === p ? " lt-me__paper--on" : ""}`}
-            aria-pressed={paper === p}
-            data-testid={`me-paper-${p.toLowerCase()}`}
-            onClick={() => {
-              setPaper(p);
-              setPaperTouched(true);
-              setOpenChapter(null);
-              setShowAllChapters(false);
-            }}
-          >
-            {p}
-            <small>
-              {lost === null
-                ? "no graded marks yet"
-                : `${lost} mark${lost === 1 ? "" : "s"} on the table`}
-            </small>
-          </button>
-        );
-      })}
+      {PAPERS.map((p) => (
+        <button
+          key={p}
+          type="button"
+          className={`lt-me__paper${paper === p ? " lt-me__paper--on" : ""}`}
+          aria-pressed={paper === p}
+          data-testid={`me-paper-${p.toLowerCase()}`}
+          onClick={() => {
+            setPaper(p);
+            setPaperTouched(true);
+          }}
+        >
+          {p}
+        </button>
+      ))}
     </div>
   );
 
-  /* ---------- the hero bar ---------- */
-  const segments = split
-    ? [
-        { key: "secured", value: split.secured, tone: SECURED_TONE },
-        { key: "knowledge", value: split.knowledge, tone: MISTAKE_TONE.conceptual },
-        { key: "technique", value: split.technique, tone: MISTAKE_TONE.presentation },
-        { key: "careless", value: split.careless, tone: MISTAKE_TONE.silly },
-        // PR-2 — its own segment, never folded into a mistake group (only v2 entries feed it).
-        { key: NOT_ATTEMPTED.key, value: split.notAttempted, tone: NOT_ATTEMPTED_TONE },
-        { key: "unclassified", value: split.unclassified, tone: UNCLASSIFIED_TONE },
-      ].filter((s) => s.value > 0)
-    : [];
-
-  // OR-LIVE L5 — the label claims no cause it does not know: the remainder is "no reason
-  // recorded", and not-attempted marks are named as such, never as a mistake.
-  const barLabel = split
-    ? `Of ${split.available} marks in your ${paper} paper: ${split.secured} secured, ` +
-      `${split.knowledge} marks lost to knowledge gaps, ${split.technique} marks lost to exam technique, ` +
-      `${split.careless} marks lost to careless slips, ` +
-      (split.notAttempted > 0
-        ? `${split.notAttempted} marks not attempted (not counted as a mistake), `
-        : "") +
-      `${split.unclassified} marks lost with ${split.splitKnown ? REMAINDER_LABEL : REMAINDER_WITHHELD_LABEL}.`
-    : "";
-
-  /* ---------- deeper analysis ---------- */
-  const activeRows =
-    slicer === "concepts" ? conceptRows : slicer === "sections" ? sectionRows : chapterRows;
-  const remainder = remainderOf(heroLost, activeRows);
-  const remainderNoun =
-    slicer === "concepts" ? "a concept" : slicer === "sections" ? "a section" : "a chapter";
-  const remainderNoteText = remainderNote(
-    remainder,
-    activeRows,
-    data?.lostMatched?.[slicer === "concepts" ? "concepts" : slicer === "sections" ? "sections" : "chapters"],
-    remainderNoun,
-  );
-
-  const visibleChapters = showAllChapters ? chapters : chapters.slice(0, START_HERE_VISIBLE);
+  const showBoardPassOffer = !!realUid && hydrated && !holdsBoardPass && !booting;
 
   return (
     <div className={`lt-me${isDesktop ? " lt-me--desktop" : " lt-me--mobile"}`}>
       <style>{ME_CSS}{PROGRESS_CSS}</style>
 
-      <header className="lt-me__header">
+      {/* 1) HEADER: title, Maths / Science, window chips, and the existing "My results" dropdown (green key). */}
+      <header className="lt-me__header lt-pr__header">
         {/* Rename (13 Dec 2026): "Me" is "Progress" on a phone and "Progress & results" on a desktop. */}
         <h1 className="lt-me__title">{isDesktop ? "Progress & results" : "Progress"}</h1>
-        {/* PARENT-REPORT-1 - before there is any work the share button sits here; with work it rides on the summary card. */}
-        {booting || hasAnyWork ? null : (
-          <div className="lt-me__parents">
-            <ShareWithParentsButton placement="me" />
+        <div className="lt-me__controls">
+          {hasAnyWork ? paperSwitch : null}
+          <div className="lt-me__windows" role="group" aria-label="Progress window">
+            {WINDOWS.map((w) => (
+              <button
+                key={w.value}
+                type="button"
+                className={`lt-me__chip${windowSel === w.value ? " lt-me__chip--on" : ""}`}
+                aria-pressed={windowSel === w.value}
+                onClick={() => setWindowSel(w.value)}
+              >
+                {w.label}
+              </button>
+            ))}
           </div>
-        )}
-      </header>
-
-      {/* MY-PACKS-VISIBLE-1 — owners only; renders nothing otherwise. Lives in the lazy pack-entry chunk. */}
-      {realUid && <PacksEntry kind="me-card" uid={realUid} />}
-
-      <div className="lt-me__controls">
-        {hasAnyWork ? paperSwitch : null}
-        <div className="lt-me__windows" role="group" aria-label="Progress window">
-          {WINDOWS.map((w) => (
-            <button
-              key={w.value}
-              type="button"
-              className={`lt-me__chip${windowSel === w.value ? " lt-me__chip--on" : ""}`}
-              aria-pressed={windowSel === w.value}
-              onClick={() => setWindowSel(w.value)}
-            >
-              {w.label}
-            </button>
-          ))}
+          {/* ME-RESULTS-1 - "My results · N": every graded sheet and scorecard from every surface, one compact key whose panel lists
+              them. ME-PROGRESS-3: a row opens its graded sheet IN this page (no navigation). */}
+          <div className="lt-me__results">
+            <MeResultsEntry
+              uid={realUid}
+              onNavigate={(href) => navigate(href, { state: BACK_STATE })}
+              onOpenResult={(row) => setOpenRow(row)}
+            />
+          </div>
         </div>
-      </div>
-
-      {/* ME-PROGRESS-2 - ONE summary card at the very top (parent feedback 13 Dec 2026): the last test, how it moved, the three
-          chapters to fix first (Mistake Intelligence's own ranking) and the one next step. "My results" follows it. */}
-      {showWork ? (
-        <SummaryCard
-          paper={paper}
-          last={lastTest}
-          fixNext={fixNext}
-          next={nextStep}
-          share={<ShareWithParentsButton placement="me" />}
-        />
-      ) : null}
-
-      {/* ME-RESULTS-1 (owner ruling 13 Dec 2026) - "My results · N": every graded sheet and scorecard from every surface, one
-          compact key whose panel lists them. Signed-in only (renders nothing otherwise); a row opens that surface's own result. */}
-      <div className="lt-me__results">
-        <MeResultsEntry uid={realUid} onNavigate={(href) => navigate(href, { state: BACK_STATE })} />
-      </div>
+      </header>
 
       {booting ? (
         <p className="lt-me__empty-body" data-testid="me-booting">
           Reading your saved work&hellip;
         </p>
       ) : !hasAnyWork ? (
-        <FirstRun
-          practiceAttempts={all?.activity.practiceAttempts ?? 0}
-          quickPracticePath={quickPracticePath}
-        />
+        <FirstRun practiceAttempts={all?.activity.practiceAttempts ?? 0} quickPracticePath={quickPracticePath} paper={paper} />
       ) : (
         <>
-          {/* ---- score trend: each graded test's % over time ---- */}
-          <ScoreTrend paper={paper} points={testPoints} />
+          {/* 2) ONE navy "Where you stand" card: predicted board score + score trend + every graded test. */}
+          <WhereYouStand
+            paper={paper}
+            windowWord={WINDOW_WORD[windowSel]}
+            prediction={prediction}
+            points={testPoints}
+            windowTests={windowTests}
+            testName={testName}
+            onOpenTest={openTest}
+            last={lastTest}
+            doNext={doNext}
+            mockPath={mockPath}
+            state={NAV_STATE}
+            share={
+              <ShareWithParentsButton placement="me" label="Share full report with parents" full={fullReport} className="lt-pr__btn" />
+            }
+          />
 
-          {/* ---- start here: one card per chapter ---- */}
-          <section className="lt-me__section" aria-label="Start here">
-            <div className="lt-me__eyebrow">
-              {chapters.length > 0
-                ? `Start here — your ${chapters.length} biggest win${chapters.length === 1 ? "" : "s"}`
-                : "Start here"}
-            </div>
-            {chapters.length === 0 ? (
-              <div className="lt-me__card">
-                <p className="lt-me__empty-body">
-                  Your topics appear here after you practise. We only name a chapter once
-                  there is real graded work behind it.
-                </p>
-                <NavCta
-                  to={withMeQuery("/practice-hub")}
-                  label="Start practice"
-                  variant="accent"
-                  testId="me-cta-empty-practice"
-                />
-              </div>
-            ) : (
-              <>
-                <ul className="lt-me__chapters" data-testid="me-drill-topics">
-                  {visibleChapters.map((c, index) => {
-                    const learnPath = c.slug
-                      ? buildDesktopTopicHubPath(c.slug, ROUTE_CTX)
-                      : withMeQuery("/exam-trends");
-                    // MI-HOME-SYNC — the one builder Home's Practise also calls.
-                    const practisePath = meChapterPractisePath(c, ROUTE_CTX);
-                    const plan = c.retryEntry ? planMistakeRetry(c.retryEntry) : null;
-                    // The module decides the words AND whether there is a control at all.
-                    // `null` means the entry carries no question identity, so nothing can
-                    // honestly be re-served: we render NO affordance, not a fallback.
-                    const retryCopy = plan ? retryCopyFor(plan) : null;
-                    const retryPath =
-                      plan && retryCopy && c.slug && c.subject
-                        ? buildDesktopConceptPracticePath({
-                            subject: c.subject,
-                            topic: c.slug,
-                            focus: plan.kind === "none" ? undefined : (plan.concept ?? undefined),
-                            markBand:
-                              plan.kind !== "none" && plan.marks !== null
-                                ? String(plan.marks)
-                                : undefined,
-                            backLabel: `Back to ${c.label}`,
-                            ...ROUTE_CTX,
-                          })
-                        : null;
-                    return (
-                      <li key={c.key} className="lt-me__card lt-me__chapter">
-                        <div className="lt-me__rank" aria-hidden="true">
-                          {index + 1}
-                        </div>
-                        <div className="lt-me__chapter-main">
-                          <p className="lt-me__chapter-name">{c.label}</p>
-                          <p className="lt-me__chapter-meta">
-                            {c.gapType ? (
-                              <span className="lt-me__tag" data-tone={c.gapType}>
-                                {GAP_LABEL[c.gapType]}
-                              </span>
-                            ) : null}
-                            <span className="lt-me__worth">
-                              <MarksWord value={c.lost} /> on the table
-                            </span>
-                          </p>
-                        </div>
-                        <div className="lt-me__chapter-ctas">
-                          {isPremium ? (
-                            <NavCta
-                              to={learnPath}
-                              label="Learn"
-                              testId={`me-cta-learn-${c.key}`}
-                            />
-                          ) : hydrated ? (
-                            <LockedCta
-                              label="Learn"
-                              onOpenPremium={() => openPremium("Topic Hub")}
-                              testId={`me-cta-learn-locked-${c.key}`}
-                            />
-                          ) : (
-                            // EARLY-PAYWALL-1 — entitlement still loading: hold the Learn button's space (no lock,
-                            // no link) so Practise does not jump when hydration lands.
-                            <span
-                              className="lt-me__cta lt-me__cta--ghost"
-                              aria-hidden="true"
-                              data-testid={`me-cta-learn-pending-${c.key}`}
-                            />
-                          )}
-                          <NavCta
-                            to={practisePath}
-                            label="Practise"
-                            variant="accent"
-                            testId={`me-cta-practise-${c.key}`}
-                          />
-                          {retryCopy && retryPath ? (
-                            <NavCta
-                              to={retryPath}
-                              label={retryCopy}
-                              testId={`me-cta-retry-${c.key}`}
-                            />
-                          ) : null}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-                {chapters.length > START_HERE_VISIBLE ? (
-                  showAllChapters ? (
-                    <button
-                      type="button"
-                      className="lt-me__more"
-                      data-testid="me-show-less"
-                      onClick={() => setShowAllChapters(false)}
-                    >
-                      Show less
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="lt-me__more"
-                      data-testid="me-show-more"
-                      onClick={() => setShowAllChapters(true)}
-                    >
-                      Show {chapters.length - START_HERE_VISIBLE} more
-                    </button>
-                  )
-                ) : null}
-              </>
-            )}
-          </section>
+          {/* 3) answer sheets waiting to be graded (hidden at 0). */}
+          <AwaitingStrip counts={awaiting} to={awaitingHref} state={NAV_STATE} />
 
-          {/* ---- easy marks ----
-              ME-ENGINE-1 PR-2d [ME-EASYMARKS-BELOW-GATE]: a per-group figure (the Careless marks and
-              slip counts) is printed only above Me's ONE gate for this paper (`rungNamesWeakness`,
-              imported, never copied) — the same gate the hero split asks. Below it the hero
-              already says why nothing is named; this card stays silent. */}
-          {rungNamesWeakness(paperRung) && careless.hasData && careless.marksLost > 0 ? (
-            <section className="lt-me__section" aria-label="Easy marks">
-              <div className="lt-me__easy" data-testid="me-easy-marks">
-                <div className="lt-me__easy-n">{careless.marksLost}</div>
-                <div className="lt-me__easy-body">
-                  <p className="lt-me__easy-head">
-                    <MarksWord value={careless.marksLost} /> you already knew
-                  </p>
-                  <p className="lt-me__easy-sub">
-                    {countWithUnit(careless.calculationCount, "calculation slip")} &middot;{" "}
-                    {countWithUnit(careless.sillyCount, "silly slip")}
-                  </p>
-                  <button
-                    type="button"
-                    className="lt-me__cta lt-me__cta--accent"
-                    data-testid="me-easy-cta"
-                    onClick={() => setPickerOpen(true)}
-                  >
-                    <span>Take these marks back</span>
-                    <ArrowRightGlyph />
-                  </button>
+          {/* 4 + 5 + 6) Fix these first | Easy marks over Left blank. */}
+          {fixConcepts.length > 0 || !gate || easyShown || blankMarks > 0 ? (
+            <div className="lt-pr__rows lt-pr__rows--top">
+              {fixConcepts.length === 0 && !gate ? (
+                <div className="lt-pr__big">
+                  <FixHeld />
                 </div>
-              </div>
-            </section>
+              ) : null}
+              {fixConcepts.length > 0 ? (
+                <div className="lt-pr__big">
+                  <FixFirst
+                    concepts={fixConcepts}
+                    fixHref={fixHref}
+                    onFix={onFix}
+                    tutorHref={(c) => tutorPathForConcept(paper, c, ROUTE_CTX)}
+                    state={NAV_STATE}
+                    windowPhrase={WINDOW_PHRASE[windowSel].replace("the last", "in the last")}
+                  />
+                </div>
+              ) : null}
+              {easyShown || blankMarks > 0 ? (
+                <div className="lt-pr__small lt-pr__stack">
+                  {easyShown ? (
+                    <EasyMarks
+                      marks={easy.marks}
+                      calculation={easy.calculation}
+                      silly={easy.silly}
+                      groups={redoGroups}
+                      state={NAV_STATE}
+                    />
+                  ) : null}
+                  {blankMarks > 0 ? (
+                    <LeftBlank marks={blankMarks} to={mockPath} label="Take a timed full mock →" state={NAV_STATE} />
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
           ) : null}
 
-
-          {/* ---- chapter coverage + this week ---- */}
-          <div className="lt-mp__pair">
-            <ChapterCoverage paper={paper} rows={coverage} windowPhrase={WINDOW_PHRASE[windowSel]} />
-            <WeekEffort thisWeek={effort.thisWeek} lastWeek={effort.lastWeek} />
+          {/* 7) Chapter coverage + This week. */}
+          <div className="lt-pr__rows">
+            <div className="lt-pr__big">
+              <ChapterCoverage
+                rows={coverage}
+                hrefFor={(r: CoverageRow) => meChapterPractisePath({ slug: r.slug, subject: paper, label: r.label }, ROUTE_CTX)}
+                state={NAV_STATE}
+              />
+            </div>
+            <div className="lt-pr__small">
+              <WeekEffort thisWeek={effort.thisWeek} lastWeek={effort.lastWeek} bars={dayBars} />
+            </div>
           </div>
 
-          {/* ---- paper switch + hero ---- */}
-          <section className="lt-me__hero" aria-label="Marks on the table">
-            {!split ? (
-              <p className="lt-me__lede">
-                Your {paper} sheet fills in as answers are graded. We will not name a weakness from one or two
-                questions.
-              </p>
-            ) : null}
+          {/* 8) Board Pass offer - ONLY for a student without a Board Pass. */}
+          {showBoardPassOffer ? <BoardPassOffer priceLine={`${boardPassPriceLine()}`} to={withMeQuery("/pricing")} state={NAV_STATE} /> : null}
 
-            {split ? (
-              <div className="lt-me__card lt-mp__fold" data-open={legendOpen ? "" : undefined}>
-                <h2 className="lt-me__cardhead" data-testid="me-hero-head">
-                  {split.lost === 1 ? "There is " : "There are "}
-                  <MarksWord value={split.lost} /> on the table.
-                </h2>
-                <div className="lt-me__barcap">
-                  <span>
-                    Your last <MarksWord value={split.available} />
-                  </span>
-                  <span>{split.secured} secured</span>
-                </div>
-                <div className="lt-me__bar" role="img" aria-label={barLabel} data-testid="me-hero-bar">
-                  {segments.map((seg) => {
-                    const share = seg.value / split.available;
-                    const numeral = String(seg.value);
-                    const fits = share >= numeral.length * SEGMENT_NUMERAL_MIN_SHARE_PER_CHAR;
-                    return (
-                      <div
-                        key={seg.key}
-                        className="lt-me__seg"
-                        data-segment={seg.key}
-                        style={{ width: `${(share * 100).toFixed(1)}%`, background: seg.tone }}
-                      >
-                        {fits ? seg.value : ""}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <p className="lt-me__lede lt-mp__hide">
-                  In your {paper} paper, out of <MarksWord value={split.available} /> we have graded in{" "}
-                  {WINDOW_PHRASE[windowSel]}. {paper === "Maths" ? "Science" : "Maths"} is counted separately &mdash; it is a
-                  different exam.
-                </p>
-                <ul className="lt-me__legend">
-                  <li className="lt-me__lg">
-                    <span className="lt-me__sw" data-tone="secured" aria-hidden="true" />
-                    <span>
-                      <b>{split.secured} secured</b>
-                      <span className="lt-mp__hide">You got these right.</span>
-                    </span>
-                  </li>
-                  {/* SCORECARD-MI-1 (GA-19) — these figures are MARKS (step deductions), so
-                      they are printed as marks, never under a count noun. */}
-                  <li className="lt-me__lg">
-                    <span className="lt-me__sw" data-tone="knowledge" aria-hidden="true" />
-                    <span>
-                      <b>
-                        <MarksWord value={split.knowledge} /> &middot; {mistakeGroupByKey("knowledge").label}
-                      </b>
-                      <span className="lt-mp__hide">{GROUP_HEADING.knowledge}. These need the idea first.</span>
-                    </span>
-                  </li>
-                  <li className="lt-me__lg">
-                    <span className="lt-me__sw" data-tone="technique" aria-hidden="true" />
-                    <span>
-                      <b>
-                        <MarksWord value={split.technique} /> &middot; {mistakeGroupByKey("technique").label}
-                      </b>
-                      <span className="lt-mp__hide">
-                        {GROUP_HEADING.technique}. Formula, units and conclusion &mdash; write them every time.
-                      </span>
-                    </span>
-                  </li>
-                  <li className="lt-me__lg">
-                    <span className="lt-me__sw" data-tone="careless" aria-hidden="true" />
-                    <span>
-                      <b>
-                        <MarksWord value={split.careless} /> &middot; {mistakeGroupByKey("careless").label}
-                      </b>
-                      <span className="lt-mp__hide">{GROUP_HEADING.careless}. A slip in copying or in working.</span>
-                    </span>
-                  </li>
-                  {/* PR-2 — "Not attempted" is its own state (lib/mistakeDisplay), never a
-                      mistake. Shown only when v2 entries actually recorded such marks. */}
-                  {split.notAttempted > 0 ? (
-                    <li className="lt-me__lg" data-testid="me-not-attempted">
-                      <span className="lt-me__sw" data-tone={NOT_ATTEMPTED.key} aria-hidden="true" />
-                      <span>
-                        <b>
-                          <MarksWord value={split.notAttempted} /> &middot; {NOT_ATTEMPTED.label}
-                        </b>
-                        <span className="lt-mp__hide">Work you did not attempt &mdash; not counted as a mistake.</span>
-                      </span>
-                    </li>
-                  ) : null}
-                  <li className="lt-me__lg" data-testid="me-remainder-reason">
-                    <span className="lt-me__sw" data-tone="unclassified" aria-hidden="true" />
-                    <span>
-                      <b>
-                        <MarksWord value={split.unclassified} /> &middot;{" "}
-                        {split.splitKnown ? REMAINDER_LABEL : REMAINDER_WITHHELD_LABEL}
-                      </b>
-                      {/* P8 + OR-LIVE L5 — only what is true: no mistake type is on record for
-                          these marks (some may not have been attempted), or the two streams
-                          disagree. Never "the grader took these marks". MI-COPY: the known
-                          split's text is remainderSentence's, with the action words a link. */}
-                      <span className="lt-mp__hide">
-                        {split.splitKnown ? (
-                          <>
-                            {REMAINDER_KNOWN_LEAD} {UNTYPED_MARKS_WHY} {UNTYPED_MARKS_HOW_LEAD}{" "}
-                            <Link to={withMeQuery("/check-improve")} data-testid="me-remainder-check">
-                              {UNTYPED_MARKS_ACTION}
-                            </Link>
-                            .
-                          </>
-                        ) : (
-                          remainderSentence(split)
-                        )}
-                      </span>
-                    </span>
-                  </li>
-                </ul>
-                <button
-                  type="button"
-                  className="lt-mp__link lt-mp__link--left"
-                  aria-expanded={legendOpen}
-                  data-testid="me-legend-toggle"
-                  onClick={() => setLegendOpen((v) => !v)}
-                >
-                  {legendOpen ? "Hide details" : "What do these mean?"}
-                </button>
-              </div>
-            ) : null}
-
-            {mistakeRungs.length > 0 ? (
-              <div className="lt-me__card">
-                <div className="lt-me__eyebrow">{MISTAKES_BY_KIND_HEADING}</div>
-                <div className="lt-me__mix" data-testid="me-mistake-mix">
-                  {mixGroups.map(({ group, rungs }) => (
-                    <div key={group.key} className="lt-me__mixgroup" data-group={group.key}>
-                      <div className="lt-me__mixhead">{group.heading}</div>
-                      {rungs.length > 0 ? (
-                        <ul className="lt-me__mixlist">
-                          {rungs.map((m) => (
-                            <li key={m.key}>
-                              <span
-                                className="lt-me__dot"
-                                style={{ background: MISTAKE_TONE[m.key.toLowerCase()] }}
-                                aria-hidden="true"
-                              />
-                              {MISTAKE_TYPE_LABEL[m.key.toLowerCase() as keyof typeof MISTAKE_TYPE_LABEL] ?? m.label}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="lt-me__empty-body">Nothing logged here yet.</p>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            {shortSpan ? (
-              <p className="lt-me__note" data-testid="me-short-span">
-                Based on a short stretch of practice.
-              </p>
-            ) : null}
-          </section>
-
-          {/* ---- journey ---- */}
-          <JourneyLine rung={paperRung} />
-
-          {/* ---- deeper analysis ---- */}
-          <section className="lt-me__section lt-mp__fold" aria-label="Deeper analysis" data-open={deeperOpen ? "" : undefined}>
-            <button
-              type="button"
-              className="lt-mp__acc"
-              aria-expanded={deeperOpen}
-              data-testid="me-deeper-toggle"
-              onClick={() => setDeeperOpen((v) => !v)}
-            >
-              <span>Deeper analysis</span>
-              <span aria-hidden="true">{deeperOpen ? "▾" : "▸"}</span>
-            </button>
-            <div className="lt-me__card lt-mp__hide">
-              <div className="lt-me__tabs" role="group" aria-label="Slice by">
-                <button
-                  type="button"
-                  className={`lt-me__tab${slicer === "concepts" ? " lt-me__tab--on" : ""}`}
-                  aria-pressed={slicer === "concepts"}
-                  data-testid="me-slicer-concepts"
-                  onClick={() => {
-                    setSlicer("concepts");
-                    setOpenChapter(null);
-                  }}
-                >
-                  By concept
-                </button>
-                <button
-                  type="button"
-                  className={`lt-me__tab${slicer === "chapters" ? " lt-me__tab--on" : ""}`}
-                  aria-pressed={slicer === "chapters"}
-                  data-testid="me-slicer-chapters"
-                  onClick={() => setSlicer("chapters")}
-                >
-                  By chapter
-                </button>
-                <button
-                  type="button"
-                  className={`lt-me__tab${slicer === "sections" ? " lt-me__tab--on" : ""}`}
-                  aria-pressed={slicer === "sections"}
-                  data-testid="me-slicer-sections"
-                  onClick={() => {
-                    setSlicer("sections");
-                    setOpenChapter(null);
-                  }}
-                >
-                  By CBSE section
-                </button>
-              </div>
-
-              {slicer === "concepts" ? (
-                <ul className="lt-me__rows" data-testid="me-view-concepts">
-                  {conceptRows.map((row) => (
-                    <li key={row.key} className="lt-me__row">
-                      <span className="lt-me__row-name">
-                        {row.label}
-                        {conceptNotes.get(row.key) ? (
-                          <>
-                            {" "}
-                            <span className="lt-me__row-note" data-testid={`me-concept-note-${row.key}`}>
-                              {conceptNotes.get(row.key)}
-                            </span>
-                          </>
-                        ) : null}
-                      </span>
-                      <span className="lt-me__row-marks">
-                        <MarksWord value={row.lost} />
-                      </span>
-                      <RowCta
-                        to={meConceptPractisePath(paper, row, CONCEPT_CTX)}
-                        onClick={conceptSetClick(navigate, paper, row, CONCEPT_CTX, BACK_STATE)}
-                        label="Practise"
-                        testId={`me-practise-concept-${row.key}`}
-                      />
-                    </li>
-                  ))}
-                  <RemainderRow marks={remainder} noun={remainderNoun} note={remainderNoteText} />
-                </ul>
-              ) : slicer === "sections" ? (
-                <ul className="lt-me__rows" data-testid="me-view-sections">
-                  {sectionRows.map((row) => (
-                    <li key={row.key} className="lt-me__row">
-                      <span className="lt-me__row-name">{row.label}</span>
-                      <span className="lt-me__row-marks">
-                        <MarksWord value={row.lost} />
-                      </span>
-                      <RowCta
-                        to={buildDesktopPracticePath({
-                          scope: "full-subject",
-                          subject: paper,
-                          section: row.key,
-                          ...ROUTE_CTX,
-                        })}
-                        label="Practise"
-                        testId={`me-practise-section-${row.key}`}
-                      />
-                    </li>
-                  ))}
-                  <RemainderRow marks={remainder} noun={remainderNoun} note={remainderNoteText} />
-                </ul>
-              ) : (
-                <ul className="lt-me__rows" data-testid="me-view-chapters">
-                  {chapters
-                    .filter((c) => c.lost > 0)
-                    .map((c) => {
-                      const isOpen = openChapter === c.key;
-                      const arrivalConcept = isOpen
-                        ? resolveArrivalConcept(
-                            c.slug,
-                            viewRowsFrom(openConcepts).map((r) => r.label),
-                          )
-                        : null;
-                      return (
-                        <li key={c.key} className="lt-me__accrow">
-                          <button
-                            type="button"
-                            className="lt-me__acchead"
-                            aria-expanded={isOpen}
-                            data-testid={`me-chapter-${c.key}`}
-                            onClick={() => setOpenChapter(isOpen ? null : c.key)}
-                          >
-                            <span className="lt-me__row-name">{c.label}</span>
-                            <span className="lt-me__row-marks">
-                              <MarksWord value={c.lost} />
-                            </span>
-                            <span
-                              className={`lt-me__chev${isOpen ? " lt-me__chev--open" : ""}`}
-                              aria-hidden="true"
-                            >
-                              <ChevronGlyph />
-                            </span>
-                          </button>
-                          {isOpen ? (
-                            <div className="lt-me__accbody" data-testid={`me-chapter-body-${c.key}`}>
-                              {viewRowsFrom(openConcepts).length > 0 ? (
-                                <ul className="lt-me__rows">
-                                  {viewRowsFrom(openConcepts).map((row) => (
-                                    <li key={row.key} className="lt-me__row">
-                                      <span className="lt-me__row-name">{row.label}</span>
-                                      <span className="lt-me__row-marks">
-                                        <MarksWord value={row.lost} />
-                                      </span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              ) : (
-                                <p className="lt-me__empty-body">
-                                  No per-concept marks for this chapter in this window yet.
-                                </p>
-                              )}
-                              {c.slug ? (
-                                <NavCta
-                                  to={buildDesktopTopicHubPath(
-                                    c.slug,
-                                    ROUTE_CTX,
-                                    arrivalConcept ? { concept: arrivalConcept } : {},
-                                  )}
-                                  label={`Learn ${c.label}`}
-                                  testId={`me-cta-learn-chapter-${c.key}`}
-                                />
-                              ) : null}
-                            </div>
-                          ) : null}
-                        </li>
-                      );
-                    })}
-                  <RemainderRow marks={remainder} noun={remainderNoun} note={remainderNoteText} />
-                </ul>
-              )}
-            </div>
-          </section>
+          {/* 9) folded explanation. */}
+          <HowWeCount />
         </>
       )}
 
-      {/* SETTINGS-1 (owner ruling 24 Oct 2026): this page shows only progress. The
-          mascots switch and the DPDP controls (download my data / delete my account)
-          moved to Settings in the avatar menu (components/account/SettingsModal.tsx), and
-          so did the fair-use "Your limits" card (SETTINGS-USAGE-1). */}
+      {/* SETTINGS-1 (owner ruling 24 Oct 2026): this page shows only progress. The mascots switch and the DPDP controls
+          moved to Settings in the avatar menu, and so did the fair-use "Your limits" card (SETTINGS-USAGE-1). */}
 
-      {/* PASS-OWNER-PACKS-1 — ONE small pack card for a Board Pass owner, at the END of the page (never above the progress).
-          Renders nothing for anyone else, for an owned pack, while the owned list loads, or for a day after "Not now". */}
-      {realUid && !booting && <PassOwnerOfferLazy placement="pass_me" />}
-
-      <details className="lt-mp__about" data-testid="me-footer">
-        <summary>Where do these numbers come from?</summary>
-        <p className="lt-me__footer">
-          Every number here comes from your saved attempts and graded answers. An empty card
-          means there is no data yet &mdash; never a sample number.
-        </p>
-      </details>
-
-      {pickerOpen
-        ? createPortal(
-            <PickerSheet
-              paper={paper}
-              worksheetPath={worksheetPath}
-              quickPracticePath={quickPracticePath}
-              onClose={() => setPickerOpen(false)}
-            />,
-            document.body,
-          )
-        : null}
+      {/* ME-PROGRESS-3: a result's graded sheet / scorecard opens HERE, over Progress (Close, Download graded sheet). */}
+      {openRow && realUid ? <MeResultSheet uid={realUid} row={openRow} onClose={() => setOpenRow(null)} onFailed={() => setOpenRow(null)} /> : null}
 
       {premiumBlock ? (
         <UpgradeSheet
@@ -1518,92 +776,14 @@ export default function MeProgressPage() {
   );
 }
 
-/* ------------------ sub-views ------------------ */
+/* ------------------ first run ------------------ */
 
 /**
- * The "not yet traced" row. Renders only when there really is an unattributed
- * remainder - a zero remainder row would be noise, and a negative one is impossible
- * because every view is a partition of the same graded stream.
+ * The first-run page: a brand-new student (no graded work) sees the WHOLE new layout as a SAMPLE - every card filled with the
+ * example student "Aarav"'s numbers and tagged "Example - not your marks", behind a dashed frame, with one CTA at the top.
+ * Nothing here is the student's own; the moment a real record exists the page renders real cards only (a card with no data of
+ * its own is hidden, never filled with a sample). Marks only, never a percentage claimed as real.
  */
-function RemainderRow({ marks, noun, note }: { marks: number; noun: string; note: string }) {
-  const [open, setOpen] = useState(false);
-  if (marks <= 0) return null;
-  return (
-    <li className="lt-me__row lt-me__row--rest lt-mp__fold" data-testid="me-remainder" data-open={open ? "" : undefined}>
-      <span className="lt-me__row-name">
-        <MarksWord value={marks} /> not yet traced to {noun}{" "}
-        <button type="button" className="lt-mp__link lt-mp__link--left" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          {open ? "Hide" : "Why?"}
-        </button>
-      </span>
-      <span className="lt-me__row-note lt-mp__hide">
-        {note}
-      </span>
-    </li>
-  );
-}
-
-/**
- * The journey line. Marks, never percentages - `RungTrend.delta` is a marks-PERCENTAGE
- * and turning it into "N marks a paper" would multiply a rate by an 80-mark paper the
- * student has not sat. That is a performance projection, so we state the real movement
- * instead: what they secured earlier in the window against what they secure now.
- */
-function JourneyLine({ rung }: { rung: RungTrend | null }) {
-  const beforeScored = rung?.marksScoredBefore;
-  const beforeAvailable = rung?.marksAvailableBefore;
-  const nowScored = rung?.marksScoredNow;
-  const nowAvailable = rung?.marksAvailableNow;
-  if (
-    typeof beforeScored !== "number" ||
-    typeof beforeAvailable !== "number" ||
-    typeof nowScored !== "number" ||
-    typeof nowAvailable !== "number" ||
-    beforeAvailable <= 0 ||
-    nowAvailable <= 0
-  ) {
-    return null;
-  }
-  // COPY-FIXES-2 — a "keeping more/less of what you attempt" claim needs work from at least two
-  // different days; two attempts minutes apart are one sitting, not a trend (no premature insight).
-  if (typeof rung?.activeDays === "number" && rung.activeDays < 2) return null;
-  const rising = nowScored / nowAvailable > beforeScored / beforeAvailable;
-  const level = nowScored / nowAvailable === beforeScored / beforeAvailable;
-  return (
-    <section className="lt-me__section" aria-label="Your journey">
-      <div className="lt-me__card lt-me__journey" data-testid="me-journey">
-        <span className={`lt-me__jico${rising ? " lt-me__jico--up" : ""}`} aria-hidden="true">
-          {rising ? <TrendUpGlyph /> : <TrendDownGlyph />}
-        </span>
-        <p className="lt-me__empty-body">
-          <b>
-            {nowScored} of {nowAvailable} marks
-          </b>{" "}
-          secured in your recent work, against {beforeScored} of {beforeAvailable} earlier
-          in this window.{" "}
-          {level
-            ? "Holding steady."
-            : rising
-              ? "You are keeping more of what you attempt."
-              : "You are keeping less of what you attempt than you were."}
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/**
- * The first-run sheet. A NAMED EXAMPLE student behind a dashed frame, tagged
- * "Example - not your marks", so a new student can see the shape of the page without
- * ever being shown an invented number as their own.
- *
- * The example's tag and its sentence describe the SAME mistake type. An earlier
- * prototype iteration tagged a dropped-state-symbols slip as a conceptual gap - a
- * contradiction in the first sentence a new student ever reads. Dropped state symbols
- * are Presentation; this example is a genuine conceptual gap and says so.
- */
-/* ME-PROGRESS-2 - ONE fixed, named example student for the first-run preview. Marks only (no %), never the student's own name or
-   numbers; it is drawn inside the dashed "Example - not your marks" frame and never reaches a real block. */
 const EXAMPLE_DAY = 86_400_000;
 const EXAMPLE_T0 = Date.UTC(2026, 10, 18);
 const EXAMPLE_POINTS: TestPoint[] = [
@@ -1612,144 +792,96 @@ const EXAMPLE_POINTS: TestPoint[] = [
   { id: "ex3", kind: "full-mock", at: EXAMPLE_T0 + 14 * EXAMPLE_DAY, awarded: 46, total: 80, pct: 58 },
   { id: "ex4", kind: "full-mock", at: EXAMPLE_T0 + 23 * EXAMPLE_DAY, awarded: 52, total: 80, pct: 65 },
 ];
-const EXAMPLE_LAST = lastTestOf(EXAMPLE_POINTS);
-const EXAMPLE_FIX = ["Chemical Reactions", "Life Processes", "Electricity"];
-const EXAMPLE_COVERAGE: CoverageRow[] = [
-  { key: "e1", label: "Light", practised: true, pct: 82, tone: "good" },
-  { key: "e2", label: "Metals", practised: true, pct: 60, tone: "mid" },
-  { key: "e3", label: "Electricity", practised: true, pct: 34, tone: "low" },
-  { key: "e4", label: "Our Environment", practised: false, pct: null, tone: "none" },
+const EXAMPLE_PREDICTION: BoardPrediction = { state: "ready", low: 56, high: 64, n: 3, lastMock: 52, leftOut: 0 };
+const EXAMPLE_FIX: FixConcept[] = [
+  { key: "ex-a", label: "Chemical equations and balancing", chapterKey: null, chapterLabel: "Chemical Reactions and Equations", slug: null, marks: 6, last: null },
+  { key: "ex-b", label: "Digestion in humans", chapterKey: null, chapterLabel: "Life Processes", slug: null, marks: 4.5, last: null },
+  { key: "ex-c", label: "Series and parallel circuits", chapterKey: null, chapterLabel: "Electricity", slug: null, marks: 3, last: null },
 ];
-const EXAMPLE_WEEK = { days: 4, tests: 3, answers: 18 };
-const EXAMPLE_LAST_WEEK = { days: 2, tests: 2, answers: 11 };
+const EXAMPLE_COVERAGE: CoverageRow[] = [
+  { key: "e1", label: "Light", slug: "light", practised: true, pct: 82, tone: "good" },
+  { key: "e2", label: "Metals and Non-metals", slug: "metals", practised: true, pct: 60, tone: "mid" },
+  { key: "e3", label: "Electricity", slug: "electricity", practised: true, pct: 34, tone: "low" },
+  { key: "e4", label: "Our Environment", slug: "environment", practised: false, pct: null, tone: "none" },
+];
+const EXAMPLE_BARS: DayBar[] = [6, 14, 0, 18, 4, 4, 0].map((q, i) => ({
+  day: `ex-d${i}`,
+  label: ["M", "T", "W", "T", "F", "S", "S"][i],
+  questions: q,
+  tone: q === 0 ? "none" : q < 10 ? "light" : "active",
+}));
+const EXAMPLE_COUNTS = { total: 3, worksheets: 2, chapterTests: 0, mocks: 1, practiceSets: 0 };
 
 function FirstRun({
   practiceAttempts,
   quickPracticePath,
+  paper,
 }: {
   practiceAttempts: number;
   quickPracticePath: string;
+  paper: DesktopSubject;
 }) {
   const done = Math.max(0, Math.min(5, practiceAttempts));
+  const noop = () => undefined;
   return (
     <section className="lt-me__section" aria-label="What this page will show" data-testid="me-first-run">
-      <h2 className="lt-me__cardhead">This is where your marks will show up.</h2>
+      <div className="lt-me__card lt-me__unlock lt-pr__firstcta">
+        <h2 className="lt-me__cardhead">This is where your marks will show up.</h2>
+        <p className="lt-me__empty-body" data-testid="me-first-run-line">
+          Everything below is a sample, so you can see the shape of the page. It fills in with your own results after your first graded test.
+          {done > 0 ? ` ${done} of 5 answers graded so far.` : ""}
+        </p>
+        <Link className="lt-pr__btn" to={quickPracticePath} state={BACK_STATE} data-testid="me-first-test-cta">
+          Take your first test to see your own
+        </Link>
+      </div>
 
-      <div className="lt-me__example">
-        <span className="lt-me__extag">Example &mdash; not your marks</span>
+      <div className="lt-me__example" data-testid="me-example-preview">
         <p className="lt-me__exnote">
           A made-up student, <b>Aarav</b>. None of these are your marks.
         </p>
-        <div className="lt-me__exin" aria-hidden="true" data-testid="me-example-preview">
-          <SummaryCard paper="Science" last={EXAMPLE_LAST} fixNext={EXAMPLE_FIX} next={null} share={null} />
-          <ScoreTrend paper="Science" points={EXAMPLE_POINTS} example />
-          <ChapterCoverage paper="Science" rows={EXAMPLE_COVERAGE} windowPhrase="" example />
-          <WeekEffort thisWeek={EXAMPLE_WEEK} lastWeek={EXAMPLE_LAST_WEEK} />
-        </div>
-      </div>
-
-      <p className="lt-me__empty-body" data-testid="me-first-run-line">
-        This fills in with your own results after your first graded test.
-      </p>
-
-      <div className="lt-me__card lt-me__unlock">
-        <div className="lt-me__stepc">{done} of 5 answers graded</div>
-        <div className="lt-me__pips" aria-hidden="true">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className={`lt-me__pip${i < done ? " lt-me__pip--on" : ""}`} />
-          ))}
-        </div>
-        <p className="lt-me__unlock-head">Get five answers graded and this page becomes yours.</p>
-        <p className="lt-me__empty-body">Five graded answers is enough to name the first thing to fix.</p>
-        <div className="lt-me__chapter-ctas">
-          <NavCta
-            to={withMeQuery("/check-improve")}
-            label="Check my first answer"
-            variant="accent"
-            testId="me-cta-first-check"
+        <div className="lt-pr__exstack" aria-hidden="true">
+          <WhereYouStand
+            paper={paper}
+            windowWord="this month"
+            prediction={EXAMPLE_PREDICTION}
+            points={EXAMPLE_POINTS}
+            windowTests={[]}
+            testName={() => ""}
+            onOpenTest={noop}
+            last={lastTestOf(EXAMPLE_POINTS)}
+            doNext={{ label: EXAMPLE_FIX[0].label, marks: EXAMPLE_FIX[0].marks, to: "#" }}
+            mockPath="#"
+            state={BACK_STATE}
+            share={null}
+            example
           />
-          <NavCta
-            to={quickPracticePath}
-            label="Try a quick practice set"
-            testId="me-cta-empty-practice"
-          />
+          <AwaitingStrip counts={EXAMPLE_COUNTS} to="#" state={BACK_STATE} example />
+          <div className="lt-pr__rows lt-pr__rows--top">
+            <div className="lt-pr__big">
+              <FixFirst concepts={EXAMPLE_FIX} fixHref={() => "#"} onFix={() => undefined} tutorHref={() => "#"} state={BACK_STATE} windowPhrase="in the last month" example />
+            </div>
+            <div className="lt-pr__small lt-pr__stack">
+              <EasyMarks marks={4} calculation={3} silly={1} groups={[]} state={BACK_STATE} example />
+              <LeftBlank marks={12} to="#" label="Take a timed full mock →" state={BACK_STATE} example />
+            </div>
+          </div>
+          <div className="lt-pr__rows">
+            <div className="lt-pr__big">
+              <ChapterCoverage rows={EXAMPLE_COVERAGE} hrefFor={() => "#"} state={BACK_STATE} example />
+            </div>
+            <div className="lt-pr__small">
+              <WeekEffort
+                thisWeek={{ days: 5, tests: 3, answers: 18, questions: 46 }}
+                lastWeek={{ days: 4, tests: 3, answers: 11, questions: 34 }}
+                bars={EXAMPLE_BARS}
+                example
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/**
- * The picker sheet behind the easy-marks CTA. Two honest destinations for the same
- * slips, because slips span several chapters and a single-chapter set would drop most
- * of them: a mistake-aware worksheet across the whole paper (`mistakeAware=1`, read by
- * `studyContext.ts` and mapped by `savedWorksheets.ts`), or an on-screen practice set.
- *
- * Mirrors `TutorPickerModal` (role="dialog" + aria-modal + click-out + Escape). It is
- * PORTALLED by its caller - see the file header.
- */
-function PickerSheet({
-  paper,
-  worksheetPath,
-  quickPracticePath,
-  onClose,
-}: {
-  paper: DesktopSubject;
-  worksheetPath: string;
-  quickPracticePath: string;
-  onClose: () => void;
-}) {
-  return (
-    <div
-      className="lt-me-mask"
-      data-testid="me-picker"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <style>{ME_CSS}</style>
-      <div
-        className="lt-me-sheet"
-        role="dialog"
-        aria-modal="true"
-        aria-label="How would you like to take these marks back"
-        onKeyDown={(e) => {
-          if (e.key === "Escape") onClose();
-        }}
-      >
-        <h2 className="lt-me-sheet__h">How would you like to take them back?</h2>
-        <p className="lt-me__empty-body">
-          Your slips are spread across your whole {paper} paper, so both of these cover
-          all of them.
-        </p>
-        <Link
-          to={worksheetPath}
-          state={BACK_STATE}
-          className="lt-me-sheet__opt"
-          data-testid="me-picker-worksheet"
-          onClick={onClose}
-        >
-          <b>A slip-fixing worksheet</b>
-          <span>
-            A printable set across your whole {paper} paper. Write full working, then
-            upload it to be marked.
-          </span>
-        </Link>
-        <Link
-          to={quickPracticePath}
-          state={BACK_STATE}
-          className="lt-me-sheet__opt"
-          data-testid="me-picker-practice"
-          onClick={onClose}
-        >
-          <b>A quick practice session</b>
-          <span>Answer on screen, marked as you go.</span>
-        </Link>
-        <button type="button" className="lt-me-sheet__x" onClick={onClose}>
-          Not now
-        </button>
-      </div>
-    </div>
   );
 }
 
