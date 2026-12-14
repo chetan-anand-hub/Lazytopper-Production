@@ -42,6 +42,8 @@ export interface MeResultRow {
   subjects: SessionSubject[];
   /** Where a tap goes (the surface's own saved-result entry), with Me's back-nav query. */
   href: string;
+  /** An Important Questions row's own saved check: its stored grade and question text, so the sheet can open and print from it. */
+  iq?: IqCheckRecord;
 }
 
 /** Me's back-nav query (MeProgressPage BACK-NAV CONTRACT: `?source=me&returnTo=/me`), kept with the link's own query. */
@@ -126,7 +128,7 @@ export function buildMeResults(
   for (const c of iqChecks) {
     if (!c || typeof c.id !== "string" || byId.has(c.id)) continue;
     const subject: SessionSubject = c.subject === "science" ? "science" : "maths";
-    byId.set(c.id, { record: iqAsRecord(c), kind: "important-questions", subjects: [subject], href: meIqHref(subject) });
+    byId.set(c.id, { record: iqAsRecord(c), kind: "important-questions", subjects: [subject], href: meIqHref(subject), iq: c });
   }
   return Array.from(byId.values()).sort((a, b) => (Number(b.record.gradedAt) || 0) - (Number(a.record.gradedAt) || 0));
 }

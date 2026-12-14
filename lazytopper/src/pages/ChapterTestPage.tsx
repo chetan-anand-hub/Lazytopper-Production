@@ -14,6 +14,8 @@
 // the by-section A–D lens). Records: sessionRecords surface "chapter-test" + durable
 // CT-{S}-{TOPIC}-{NN}. ONE responsive component (pure-CSS reflow, no useIsDesktop twin).
 
+import { meBackFromSearch } from "../lib/nav/meBack";
+import { useActiveTime } from "../components/meProgress/useActiveTime";
 import { withPaperSubjects } from "../lib/paperSubject";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
@@ -363,8 +365,10 @@ export default function ChapterTestPage() {
   const onSeries = !!seriesTest || !!pc;
   // TS-UX-SCORE-1: a paper opened from the Practice-hub chooser carries a safe `returnTo` and Back leads there; else /test-series.
   const seriesBack = seriesPaperBackTarget(location.search);
-  const backTo = pc ? pc.seriesPath : seriesNavOn ? seriesBack.to : topicBackTo;
-  const backLabel = pc ? "Back to Test Series" : seriesNavOn ? `Back to ${seriesBack.word}` : navState?.backLabel || `Back to ${topicName} · Topic Hub`;
+  // ME-PROGRESS-4: opened from Progress (`source=me&returnTo=/me#section`) -> ONE back, "← Progress", to that section.
+  const meBack = pc ? null : meBackFromSearch(location.search);
+  const backTo = meBack ? meBack.to : pc ? pc.seriesPath : seriesNavOn ? seriesBack.to : topicBackTo;
+  const backLabel = meBack ? meBack.label : pc ? "Back to Test Series" : seriesNavOn ? `Back to ${seriesBack.word}` : navState?.backLabel || `Back to ${topicName} · Topic Hub`;
   // TS-NAV-1 — this paper's own URL (series param kept, one-shot review/upload dropped): what a link that leaves the paper returns to.
   const seriesPaperUrl = pc ? pc.paperPath : seriesNavOn ? seriesPaperPath(location.pathname, location.search) : null;
 
@@ -771,6 +775,7 @@ export default function ChapterTestPage() {
   // CT-RELOAD-1 — the paper of an in-progress attempt, restored after a reload (see below).
   const [restoredPaper, setRestoredPaper] = useState<PersistedWorksheet | null>(null);
   const paper = resumedCt?.paper ?? restoredPaper ?? draw?.paper ?? null;
+  useActiveTime(paper?.worksheetId ?? null);
   // TS-FREE-CHECK-1 (owner ruling 23 Nov 2026): a free / trial account's ONE free test includes written-answer checking on a Test
   // Series paper - this paper's key (the sitting's, else the series paper opened) against the server's free-test pin + the
   // one-test rule's records. The SERVER pins the free paper and refuses every other one; this only decides what the page SHOWS.

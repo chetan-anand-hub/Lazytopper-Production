@@ -250,7 +250,7 @@ describe("Fix these first", () => {
     const q = new URLSearchParams(tutor.split("?")[1]);
     expect(q.get("concept")).toBe("Fundamental Theorem of Arithmetic");
     expect(q.get("source")).toBe("me");
-    expect(q.get("returnTo")).toBe("/me");
+    expect(q.get("returnTo")).toBe("/me#me-fix");
     // Fix this carries Me's back-nav too (its exact focusBankIds set is resolved on click)
     expect(screen.getByTestId("me-fix-go-c1").getAttribute("href")).toContain("returnTo=%2Fme");
   });
@@ -390,5 +390,38 @@ describe("what is gone", () => {
     expect(screen.queryByText("4 months")).toBeNull();
     expect(screen.getByText("1 week")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByTestId("me-results-button")).toBeInTheDocument());
+  });
+});
+
+describe("ME-PROGRESS-4 follow-ups on the page", () => {
+  it("Left blank opens a TIMED Quick Practice drill for the paper (timed=1), back to its own card", async () => {
+    mockGetWindowedProgress.mockResolvedValue(windowed({ subjects: [{ ...mathsRung, marksNotAttempted: 6 } as RungTrend] }));
+    mockMistakes.entries = [{ id: "b1", timestamp: new Date().toISOString(), questionText: "q", topic: "real-numbers", subject: "maths", totalMarks: 3, marksLost: 3, mistakeCounts: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 }, stepDetails: [{ stepNumber: 1, mistakeType: "not-attempted", marksDeducted: 3 }] }] as never;
+    renderPage();
+    const card = await screen.findByTestId("me-left-blank");
+    const href = within(card).getByTestId("me-blank-cta").getAttribute("href") ?? "";
+    expect(href.startsWith("/practice/10/Maths?")).toBe(true);
+    const q = new URLSearchParams(href.split("?")[1]);
+    expect(q.get("timed")).toBe("1");
+    expect(q.get("source")).toBe("me");
+    expect(q.get("returnTo")).toBe("/me#me-left-blank");
+    expect(href).not.toContain("/full-mock/");
+    mockMistakes.entries = [];
+  });
+
+  it("This week: 'study time' only when a recorded duration exists in the window, else 'days practised' (never an estimate)", async () => {
+    const now = Date.now();
+    setRows([rec("WS-1", "worksheet", 5, 10, now, 12)]);
+    const first = renderPage();
+    const effort = await screen.findByTestId("me-effort");
+    expect(effort.textContent).toContain("days practised");
+    expect(effort.textContent).not.toContain("study time");
+    first.unmount();
+    setRows([{ ...rec("WS-2", "worksheet", 5, 10, now, 12), durationSec: 5400 } as SessionRecord]);
+    renderPage();
+    const timed = await screen.findByTestId("me-effort");
+    expect(timed.textContent).toContain("study time");
+    expect(timed.textContent).toContain("1.5 h");
+    expect(timed.textContent).not.toContain("days practised");
   });
 });

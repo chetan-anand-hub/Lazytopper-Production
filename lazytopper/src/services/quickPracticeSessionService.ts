@@ -27,6 +27,7 @@
 //     (the shipped "no visible reasoning → no MI intel" invariant, D-PROG-2);
 //   • a session where NOTHING was attempted writes NO record — no fabricated history.
 
+import { quickPracticeActiveKey, withRecordedDuration } from "./activeTime";
 import { QP_NOT_ATTEMPTED_NOTE, isNotFoundNotAttempted, notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
 import { asRevealedRow } from "../lib/revealAnswer";
 import type { RevealedModel } from "../lib/revealAnswerCopy";
@@ -377,16 +378,20 @@ export function persistQuickPracticeSession(args: {
     const questionIds = entries.map((e) => e.questionId);
     const identity: QuickPracticeIdentity = { topicSlug, filterSignature, questionIds, startedAt };
     const code = quickPracticeCode(subject, identity);
-    const record = buildQuickPracticeSessionRecord({
-      code,
-      title,
-      subject,
-      topicSlug,
-      questionIds,
-      response,
-      startedAt,
-      uid,
-    });
+    // ME-PROGRESS-4: the visit's recorded ACTIVE time (idle-safe, capped); none recorded -> the record carries none.
+    const record = withRecordedDuration(
+      buildQuickPracticeSessionRecord({
+        code,
+        title,
+        subject,
+        topicSlug,
+        questionIds,
+        response,
+        startedAt,
+        uid,
+      }),
+      quickPracticeActiveKey(startedAt),
+    );
     // Multi-topic: carry EVERY chosen topic on the record. Done HERE (not in the record
     // builder) so `sessionRecords.ts` stays byte-unchanged — it is on the Tutor⇄C&I overlay
     // lane's forbidden-zero-diff guard (check_improve_overlay_additive_acceptance.mjs), and

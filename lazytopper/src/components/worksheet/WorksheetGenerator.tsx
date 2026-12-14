@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { meBackFromSearch } from "../../lib/nav/meBack";
+import { useActiveTime } from "../meProgress/useActiveTime";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { RequirePremium } from "../auth/RequireAuth";
@@ -406,6 +408,8 @@ function WorksheetGeneratorInner() {
   // FRESH-SET-TESTS — bumped when a sheet is generated, so the next draw sees it as served.
   const [servedNonce, setServedNonce] = useState(0);
   const [generated, setGenerated] = useState<PersistedWorksheet | null>(null);
+  useActiveTime(generated?.worksheetId ?? null);
+  const meBack = meBackFromSearch(location.search);
   /** WORKSHEET-FIX-2 (b): how many questions the student asked for when this sheet was generated (null when it was
    *  re-opened from history: unknown), so the ready card can repeat the preview's "only N available" line. */
   const [askedCount, setAskedCount] = useState<number | null>(null);
@@ -1290,7 +1294,7 @@ function WorksheetGeneratorInner() {
       <UsageWarning scope="worksheet" snapshot={fairUse.snapshot} />
 
       {/* View-aware Back: generated/preview return within the component; build follows returnTo. */}
-      {view === "generated" ? (
+      {meBack ? null /* ME-PROGRESS-4: opened from Progress - the page's ONE back is "← Progress" (RouteNavBar). */ : view === "generated" ? (
         <button type="button" className="lt-ws__back" onClick={() => setView("build")}>
           <span aria-hidden="true">←</span>
           <span>Back to generator</span>

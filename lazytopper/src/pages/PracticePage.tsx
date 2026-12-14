@@ -257,6 +257,9 @@ export const selectInRangeFromPool = (
  * filter: the set is exactly those ids, in their order. Every other case (no strictFocus, a shorter
  * list, any marks value or range) keeps its existing path byte-for-byte.
  */
+/** `?timed=1|true|on` (or `timer=`) -> the Quick Practice timer starts on. Anything else (or absent) is off, as before. */
+export const timerParamOn = (raw: string | null): boolean => raw === "1" || raw === "true" || raw === "on";
+
 export const isExactFocusSet = (
   strictFocus: boolean,
   focusBankIds: readonly string[] | undefined,
@@ -733,6 +736,9 @@ import {
   resolveFullSubjectChapterKeys,
 } from "../components/practice/fullSubjectPractice";
 import { buildTutorPath } from "./tutor/tutorPath";
+import { meBackFromSearch } from "../lib/nav/meBack";
+import { useActiveTime } from "../components/meProgress/useActiveTime";
+import { quickPracticeActiveKey } from "../services/activeTime";
 import { signedOutTutorPath, stashSignedOutAsk } from "./tutor/signedOutScorecardAsk";
 import { stashPracticeTutorAsk } from "./tutor/practiceTutorAsk";
 import {
@@ -1037,12 +1043,15 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
     if (/^[a-z][a-z0-9+.-]*:/i.test(decoded)) return null;
     return decoded;
   }, [qp]);
+  // ME-PROGRESS-4: opened from Progress -> ONE back, "← Progress", to the card the student left.
+  const meBack = useMemo(() => meBackFromSearch(location.search), [location.search]);
   const practiceBackTo = useMemo(() => {
+    if (meBack) return meBack.to;
     if (safeReturnTo) return safeReturnTo;
     if (back && typeof back === "string") return back;
     if (qpSource === "trends") return "/exam-trends";
     return "/practice-hub";
-  }, [safeReturnTo, back, qpSource]);
+  }, [meBack, safeReturnTo, back, qpSource]);
   // `backLabel` may arrive via nav-state OR (Topic Hub concept-row uses a plain
   // <Link to={url}> that cannot carry nav-state) the `?backLabel=` query param —
   // e.g. "Back to Trigonometry", so concept-row Back returns to the SPECIFIC
@@ -1052,6 +1061,7 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
     return raw && raw.trim() ? raw.trim() : null;
   }, [qp]);
   const backLabel: string =
+    (meBack ? `← ${meBack.label}` : "") ||
     navState.backLabel ||
     queryBackLabel ||
     (practiceBackTo.includes("/practice-hub")
@@ -1248,7 +1258,11 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
   const cbqAutoBuiltRef = useRef(false);
   // Optional, student-toggled countdown for the runner (off by default). Reuses the
   // ChapterTest timer pattern (formatClock + 1.2 min/mark); QP never auto-submits.
-  const [timerEnabled, setTimerEnabled] = useState<boolean>(false);
+  // ME-PROGRESS-4: `?timed=1` (the Practice hub's own "Add a timer" param; `timer=1` too) - Progress "Left blank" -> a timed drill - starts it ON; the student can still switch it off.
+  const [timerEnabled, setTimerEnabled] = useState<boolean>(() => {
+    const q = new URLSearchParams(location.search);
+    return timerParamOn(q.get("timed") ?? q.get("timer"));
+  });
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
 
   // ── QP SESSION IDENTITY + THE SEEN-SET (unique sets, 2026-07-15) ───────────
@@ -1264,6 +1278,7 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
   // for identity: the freshness cutoff and the rotation above keep this mount's own `sessionStartedAt`, so
   // everything served before this mount (the saved visit's sets included) stays excluded from the next draw.
   const [sessionIdentityAt] = useState<number>(() => restoreSnap?.startedAt ?? sessionStartedAt);
+  useActiveTime(quickPracticeActiveKey(sessionIdentityAt));
   // `start_here_graded` fires at most once per set, even across a tutor round trip (restored from the snapshot).
   const startHereGradedRef = useRef<boolean>(restoreSnap?.startHereGraded === true);
   // The COMMITTED filters that decide WHICH questions this set contains. Change any of
@@ -1470,7 +1485,7 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
   // browser-back pop / the stale-marker strip above. From the chooser — or a tutor/targeted
   // auto-build entry, which has NO chooser step — navigate to the hub/parent as before.
   const handleBreadcrumbBack = useCallback(() => {
-    if (isBuilt && !arrivedTargeted) {
+    if (!meBack && isBuilt && !arrivedTargeted) {
       setIsBuilt(false);
       if (builtParam) {
         const next = new URLSearchParams(location.search);
@@ -1480,7 +1495,7 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
       return;
     }
     navigate(practiceBackTo);
-  }, [isBuilt, arrivedTargeted, builtParam, location.search, setSearchParams, navigate, practiceBackTo]);
+  }, [meBack, isBuilt, arrivedTargeted, builtParam, location.search, setSearchParams, navigate, practiceBackTo]);
 
   // ── OVERLAY RETURN (tutor⇄QP overlay) — present only when hosted in the tutor panel ──────
   // The single close path for the overlay (the pinned ✕ calls it). Payload-free: the tutor
@@ -1545,7 +1560,7 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
   // an explicit nav-state / query override (Topic Hub concept-row "Back to Trigonometry",
   // which is arrivedTargeted and still goes to the parent) is preserved.
   const breadcrumbBackLabel =
-    isBuilt && !arrivedTargeted && !navState.backLabel && !queryBackLabel
+    !meBack && isBuilt && !arrivedTargeted && !navState.backLabel && !queryBackLabel
       ? "Back to quick practice"
       : backLabel;
 
@@ -2526,7 +2541,34 @@ const packTopicKey = useMemo(() => {
           // is untouched — this reuses `buildPracticeQuestionsWithAiTopup` verbatim.
           const mtExclude =
             previousQuestionKeys.current.size > 0 ? previousQuestionKeys.current : undefined;
-          if (committedMarks === "all") {
+          if (isExactFocusSet(strictFocus, focusBankIds, questionCount, committedMarks, committedMarksRange)) {
+            // ME-PROGRESS-4 - ONE set across chapters ("Re-do these" on Progress): exactly these bank ids, each fetched from the
+            // chapter that owns it, served in the order asked. Anything the engine adds (a top-up, a sibling) is dropped.
+            const wanted = new Set((focusBankIds ?? []).map(String));
+            const pools = await Promise.race([
+              Promise.all(
+                multiTopics.map(async (t) =>
+                  (
+                    await buildPracticeQuestionsWithAiTopup({
+                      grade,
+                      subjectKey,
+                      topicLabel: t.label,
+                      packTopicKey: t.packKey,
+                      count: wanted.size,
+                      difficulty,
+                      subtopicHint,
+                      focusBankIds,
+                      strictFocus,
+                    })
+                  ).filter((q) => wanted.has(String(q.id))),
+                ),
+              ),
+              timeout,
+            ]);
+            const byId = new Map<string, PracticeQuestion>();
+            for (const q of pools.flat()) if (!byId.has(String(q.id))) byId.set(String(q.id), q);
+            next = (focusBankIds ?? []).map((id) => byId.get(String(id))).filter((q): q is PracticeQuestion => !!q);
+          } else if (committedMarks === "all") {
             // BOARD preset — each topic runs the section blueprint internally (board-shaped,
             // deep), then composeBoardMultiTopicSet enforces the ~50% competency floor
             // (HARD, wins) + the per-topic split (SOFT, bends) + pool-and-shuffle.
@@ -4358,6 +4400,8 @@ const packTopicKey = useMemo(() => {
             color: "hsl(220, 15%, 42%)",
           }}
         >
+          {/* ME-PROGRESS-4: from Progress the page-level "← Progress" (RouteNavBar) is the ONE back; no second Back here. */}
+          {!meBack && (
           <button
             type="button"
             onClick={handleBreadcrumbBack}
@@ -4375,7 +4419,8 @@ const packTopicKey = useMemo(() => {
           >
             {breadcrumbBackLabel}
           </button>
-          <span aria-hidden="true">/</span>
+          )}
+          {!meBack && <span aria-hidden="true">/</span>}
           <span style={{ fontWeight: 700, color: "hsl(220, 25%, 12%)" }}>Practice</span>
           <span aria-hidden="true">/</span>
           <span>Class {grade} - {subjectTitle}</span>
@@ -4426,6 +4471,43 @@ const packTopicKey = useMemo(() => {
             <span style={{ fontWeight: 600, color: "hsl(220, 15%, 42%)" }}>
               edit filters to change
             </span>
+          </div>
+        )}
+
+        {/* ME-PROGRESS-4 - an EXACT-ids arrival (Progress "Fix this" / "Re-do these", a Topic Hub concept): name what is being
+            practised and where it came from. The retry band above covers the marks-range arrival; this covers focus / focusBankIds. */}
+        {!(conceptMarksRange && committedMarksRange) && strictFocus && focusBankIds && focusBankIds.length > 0 && (
+          <div
+            data-testid="qp-focus-banner"
+            style={{
+              margin: "0 0 14px 0",
+              padding: "9px 13px",
+              borderRadius: 10,
+              background: "hsl(152, 45%, 96%)",
+              border: "1px solid hsl(152, 45%, 84%)",
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: 8,
+              fontSize: "0.78rem",
+              color: "hsl(152, 45%, 26%)",
+            }}
+          >
+            <span style={{ fontWeight: 800 }}>
+              {conceptFocusLabel ? `Practising ${conceptFocusLabel}` : "Practising the questions you slipped on"}
+            </span>
+            <span aria-hidden="true">{"·"}</span>
+            <span style={{ fontWeight: 700 }}>
+              {focusBankIds.length} {focusBankIds.length === 1 ? "question" : "questions"}
+            </span>
+            {meBack ? (
+              <>
+                <span aria-hidden="true">{"·"}</span>
+                <span style={{ fontWeight: 600, color: "hsl(220, 15%, 42%)" }}>from Progress</span>
+              </>
+            ) : null}
+            <span aria-hidden="true">{"·"}</span>
+            <span style={{ fontWeight: 600, color: "hsl(220, 15%, 42%)" }}>edit filters to change</span>
           </div>
         )}
 

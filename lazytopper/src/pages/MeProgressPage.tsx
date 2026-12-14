@@ -45,8 +45,9 @@ export { buildChapters };
 import { summarizeCareless } from "../services/mistakeInsightsService";
 import { MISTAKE_TYPE_LABEL, UNTYPED_MARKS_NOTE } from "../lib/mistakeDisplay";
 import { buildActionableDesktopTopicHubContent } from "../lib/desktop/topicHubContent";
+import { meReturnTo, meSectionFromHash } from "../lib/nav/meBack";
 import { withQuery, type DesktopRouteContext, type DesktopSubject } from "../lib/desktop/navigation";
-import { conceptSetClick, type ConceptSetContext } from "../lib/desktop/conceptSetPath";
+import { conceptSetClick, resolveConceptSetPath, type ConceptSetContext } from "../lib/desktop/conceptSetPath";
 import { UpgradeSheet } from "../components/subscription/UpgradeSheet";
 // SETTINGS-USAGE-1: the fair-use card moved to Settings; an old /me#usage link opens it there.
 import { requestOpenSettings } from "../components/account/settingsDoor";
@@ -90,7 +91,7 @@ import {
   type DayBar,
   type TestPoint,
 } from "../components/meProgress/progressModel";
-import { fixConceptsFrom, redoGroupsFrom, tutorPathForConcept, type FixConcept } from "../components/meProgress/fixModel";
+import { fixConceptsFrom, redoGroupsFrom, redoPlanFrom, tutorPathForConcept, type FixConcept } from "../components/meProgress/fixModel";
 
 // The graded sheet / scorecard of a result opens IN this page (a lazy chunk; nothing here reaches Me's first load).
 const MeResultSheet = lazySheet<MeResultSheetProps>(() => import("../components/meResults/MeResultSheet"));
@@ -153,7 +154,11 @@ const BACK_LABEL = "Back to Progress";
 const BACK_STATE = { back: "/me", backLabel: BACK_LABEL } as const;
 // WEAK-AREA-DIRECT: a concept row's Practise also carries `?backLabel=` (as the Topic Hub's concept
 // rows do), so Back reads right even where nav-state is lost (a reload, a shared link).
-const CONCEPT_CTX: ConceptSetContext = ME_CONCEPT_CTX;
+/** ME-PROGRESS-4 - every card puts ITS OWN `#section` on the returnTo, so Back ("← Progress") lands on the card the student left. */
+const sectionCtx = (id: string): DesktopRouteContext => ({ ...ROUTE_CTX, returnTo: meReturnTo(id) });
+const FIX_CTX: ConceptSetContext = { ...ME_CONCEPT_CTX, returnTo: meReturnTo("me-fix") };
+const EASY_CTX = sectionCtx("me-easy-marks");
+const COVERAGE_CTX = sectionCtx("me-coverage");
 
 
 const WINDOWS: Array<{ value: ProgressWindow; label: string }> = [
@@ -483,8 +488,21 @@ export default function MeProgressPage() {
 
   const quickPracticePath = withMeQuery(`/practice/10/${paper}`);
   const mockPath = withMeQuery(`/full-mock/10/${paper}`);
+  // LEFT BLANK is time and exam strategy: a TIMED drill (Quick Practice, timer on) for this paper, back to this card.
+  const blankDrillPath = withQuery(`/practice/10/${paper}`, new URLSearchParams({ scope: "full-subject", timed: "1", source: "me", returnTo: meReturnTo("me-left-blank") }));
 
   const showWork = hasAnyWork && !booting;
+  // ME-PROGRESS-4 - back from a card's page ("← Progress" -> /me#me-easy-marks) restores the student's place: once the page has
+  // content, scroll to that card. Once per section, so it never fights the student's own scrolling.
+  const returnSection = meSectionFromHash(location.hash);
+  const scrolledSection = useRef<string | null>(null);
+  useEffect(() => {
+    if (!returnSection || !showWork || !resultsReady || scrolledSection.current === returnSection) return;
+    const el = document.getElementById(returnSection);
+    if (!el) return;
+    scrolledSection.current = returnSection;
+    el.scrollIntoView?.({ block: "start" });
+  }, [returnSection, showWork, resultsReady]);
   // Me's ONE gate for this paper: below it nothing names a weakness (an easy-marks figure, a concept).
   const gate = rungNamesWeakness(paperRung);
 
@@ -494,9 +512,26 @@ export default function MeProgressPage() {
     [gate, data, paper, paperByChapter],
   );
   const conceptRef = useCallback((c: FixConcept) => ({ label: c.label, ...(c.chapterKey ? { chapter: c.chapterKey } : {}) }), []);
-  const fixHref = useCallback((c: FixConcept) => meConceptPractisePath(paper, conceptRef(c), CONCEPT_CTX), [paper, conceptRef]);
+  // The href must BE the real target (open-in-new-tab / long-press): the concept's exact set is resolved ahead of the click
+  // (lazy bank index), and the render href is the honest fallback only until it lands.
+  const [fixResolved, setFixResolved] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let live = true;
+    fixConcepts.slice(0, 12).forEach((c) => {
+      const k = `${paper}|${c.key}`;
+      resolveConceptSetPath(paper, conceptRef(c), FIX_CTX).then(
+        (to) => { if (live) setFixResolved((m) => (m[k] === to ? m : { ...m, [k]: to })); },
+        () => undefined,
+      );
+    });
+    return () => { live = false; };
+  }, [fixConcepts, paper, conceptRef]);
+  const fixHref = useCallback(
+    (c: FixConcept) => fixResolved[`${paper}|${c.key}`] ?? meConceptPractisePath(paper, conceptRef(c), FIX_CTX),
+    [paper, conceptRef, fixResolved],
+  );
   const onFix = useCallback(
-    (c: FixConcept) => conceptSetClick(navigate, paper, conceptRef(c), CONCEPT_CTX, BACK_STATE),
+    (c: FixConcept) => conceptSetClick(navigate, paper, conceptRef(c), FIX_CTX, BACK_STATE),
     [navigate, paper, conceptRef],
   );
   const topConcept = fixConcepts[0] ?? null;
@@ -516,9 +551,10 @@ export default function MeProgressPage() {
   }, [typeMarks, paperLogs, careless]);
   const easyShown = gate && easy.marks > 0;
   const redoGroups = useMemo(
-    () => (easyShown ? redoGroupsFrom([...paperLogs, ...paperHabits], paper, { ...ROUTE_CTX, backLabel: BACK_LABEL }) : []),
+    () => (easyShown ? redoGroupsFrom([...paperLogs, ...paperHabits], paper, { ...EASY_CTX, backLabel: BACK_LABEL }) : []),
     [easyShown, paperLogs, paperHabits, paper],
   );
+  const redoPlan = useMemo(() => redoPlanFrom(redoGroups, paper, { ...EASY_CTX, backLabel: BACK_LABEL }), [redoGroups, paper]);
   // LEFT BLANK - not-attempted marks, never counted as weak.
   const blankMarks = split?.notAttempted ?? 0;
 
@@ -712,7 +748,7 @@ export default function MeProgressPage() {
                     concepts={fixConcepts}
                     fixHref={fixHref}
                     onFix={onFix}
-                    tutorHref={(c) => tutorPathForConcept(paper, c, ROUTE_CTX)}
+                    tutorHref={(c) => tutorPathForConcept(paper, c, FIX_CTX)}
                     state={NAV_STATE}
                     windowPhrase={WINDOW_PHRASE[windowSel].replace("the last", "in the last")}
                   />
@@ -725,12 +761,12 @@ export default function MeProgressPage() {
                       marks={easy.marks}
                       calculation={easy.calculation}
                       silly={easy.silly}
-                      groups={redoGroups}
+                      plan={redoPlan}
                       state={NAV_STATE}
                     />
                   ) : null}
                   {blankMarks > 0 ? (
-                    <LeftBlank marks={blankMarks} to={mockPath} label="Take a timed full mock →" state={NAV_STATE} />
+                    <LeftBlank marks={blankMarks} to={blankDrillPath} label="Start a timed drill →" state={NAV_STATE} />
                   ) : null}
                 </div>
               ) : null}
@@ -742,7 +778,7 @@ export default function MeProgressPage() {
             <div className="lt-pr__big">
               <ChapterCoverage
                 rows={coverage}
-                hrefFor={(r: CoverageRow) => meChapterPractisePath({ slug: r.slug, subject: paper, label: r.label }, ROUTE_CTX)}
+                hrefFor={(r: CoverageRow) => meChapterPractisePath({ slug: r.slug, subject: paper, label: r.label }, COVERAGE_CTX)}
                 state={NAV_STATE}
               />
             </div>
@@ -862,7 +898,7 @@ function FirstRun({
               <FixFirst concepts={EXAMPLE_FIX} fixHref={() => "#"} onFix={() => undefined} tutorHref={() => "#"} state={BACK_STATE} windowPhrase="in the last month" example />
             </div>
             <div className="lt-pr__small lt-pr__stack">
-              <EasyMarks marks={4} calculation={3} silly={1} groups={[]} state={BACK_STATE} example />
+              <EasyMarks marks={4} calculation={3} silly={1} plan={{ path: null, included: [], fallbacks: [], marks: 0 }} state={BACK_STATE} example />
               <LeftBlank marks={12} to="#" label="Take a timed full mock →" state={BACK_STATE} example />
             </div>
           </div>
@@ -872,8 +908,8 @@ function FirstRun({
             </div>
             <div className="lt-pr__small">
               <WeekEffort
-                thisWeek={{ days: 5, tests: 3, answers: 18, questions: 46 }}
-                lastWeek={{ days: 4, tests: 3, answers: 11, questions: 34 }}
+                thisWeek={{ days: 5, tests: 3, answers: 18, questions: 46, studySeconds: 0, recordedDays: 0 }}
+                lastWeek={{ days: 4, tests: 3, answers: 11, questions: 34, studySeconds: 0, recordedDays: 0 }}
                 bars={EXAMPLE_BARS}
                 example
               />

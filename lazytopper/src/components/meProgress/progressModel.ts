@@ -86,6 +86,10 @@ export interface Effort {
   answers: number;
   /** Every question in a graded result of the span (any surface) - the "questions" stat. */
   questions: number;
+  /** ME-PROGRESS-4 - ACTIVE seconds the span's records carry (`durationSec`). Only what was recorded: a record without one adds nothing. */
+  studySeconds: number;
+  /** Days of the span with at least one record that carries a recorded duration. 0 = no study time was recorded in the span. */
+  recordedDays: number;
 }
 
 const DAY_MS = 86_400_000;
@@ -93,6 +97,8 @@ const istDay = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(0
 
 function effortBetween(rows: readonly MeResultRow[], from: number, to: number): Effort {
   const days = new Set<string>();
+  const recorded = new Set<string>();
+  let studySeconds = 0;
   let tests = 0;
   let answers = 0;
   let questions = 0;
@@ -100,13 +106,18 @@ function effortBetween(rows: readonly MeResultRow[], from: number, to: number): 
     const at = Number(row.record.gradedAt);
     if (!Number.isFinite(at) || at < from || at >= to) continue;
     days.add(istDay(at));
+    const dur = Number((row.record as { durationSec?: unknown }).durationSec);
+    if (Number.isFinite(dur) && dur > 0) {
+      studySeconds += dur;
+      recorded.add(istDay(at));
+    }
     questions += Array.isArray(row.record.questionIds) ? row.record.questionIds.length : 0;
     if (row.kind === "full-mock" || row.kind === "chapter-test") tests += 1;
     if (row.kind === "check-improve" || row.kind === "important-questions") {
       answers += Array.isArray(row.record.questionIds) ? row.record.questionIds.length : 0;
     }
   }
-  return { days: days.size, tests, answers, questions };
+  return { days: days.size, tests, answers, questions, studySeconds, recordedDays: recorded.size };
 }
 
 /** The last 7 days against the 7 before them, from graded records only. */
@@ -268,4 +279,10 @@ export function awaitingParts(c: AwaitingCounts): string[] {
   if (c.mocks > 0) out.push(plural(c.mocks, "mock", "mocks"));
   if (c.practiceSets > 0) out.push(plural(c.practiceSets, "practice set", "practice sets"));
   return out;
+}
+
+/** "1.5 h" from recorded seconds; "<0.1 h" below six minutes. */
+export function studyHoursText(seconds: number): string {
+  const h = Math.round((seconds / 3600) * 10) / 10;
+  return h < 0.1 ? "<0.1 h" : `${h} h`;
 }
