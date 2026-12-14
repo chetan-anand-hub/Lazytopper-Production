@@ -128,7 +128,6 @@ const DesktopCheckImprovePage = lazy(() => import("./pages/desktop/DesktopCheckI
 // one photo of their written answer, and it lands in the desktop session. No login
 // on the phone by design — the one-time token is the capability.
 const QrAnswerUploadPage = lazy(() => import("./pages/QrAnswerUploadPage"));
-const ParentFullReportPage = lazy(() => import("./pages/ParentFullReportPage"));
 const Class12App = lazy(() => import("./classes/class12/Class12App")); import { isClass12Route } from "./lib/nav/class12Route"; import { class12BottomTabs } from "./lib/nav/class12Nav"; // C12-SURFACE S1: every /class-12 page
 // PR-E2a — ONE responsive worksheet generator (replaces the desktop + mobile
 // twins DesktopWorksheetsPage + app/Worksheets). Renders at every width; App
@@ -1521,8 +1520,8 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
               the friction this removes. The one-time token authorises it: 256-bit,
               5-minute, single-use, write-only, scoped to one slot. */}
           <Route path="/u/:token" element={withRouteSuspense(<QrAnswerUploadPage />)} />
-          {/* PARENT-REPORT-LINK-1: a parent's read-only report page (public, bare, noindex; lazy). */}
-          <Route path="/r/:token" element={withRouteSuspense(<ParentFullReportPage />)} />
+          {/* PARENT-REPORT-LINK-1: /r/:token shares the /u/:token lazy shell; QrAnswerUploadPage hands /r/* to the parent report page. */}
+          <Route path="/r/:token" element={withRouteSuspense(<QrAnswerUploadPage />)} />
           <Route path="/class-12/*" element={withRouteSuspense(<Class12App />)} />
 
           {/* Catch-all: redirect unknown routes to a sensible default */}
