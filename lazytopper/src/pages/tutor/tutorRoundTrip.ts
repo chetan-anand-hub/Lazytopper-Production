@@ -596,7 +596,7 @@ function boundedText(v: unknown, max: number): string {
  *  ones the tutor explains); a correct step's working is dropped before a faulty one's. */
 function trimStepWork(steps: TutorReturnedStep[]): TutorReturnedStep[] {
   let budget = MAX_TOTAL_WORK;
-  const order = steps.map((s, i) => i).sort((a, b) => Number(steps[a].status === "correct") - Number(steps[b].status === "correct") || a - b);
+  const order = steps.map((_s, i) => i).sort((a, b) => Number(steps[a].status === "correct") - Number(steps[b].status === "correct") || a - b);
   const keep = new Set<number>();
   for (const i of order) {
     const w = steps[i].work;

@@ -48,6 +48,9 @@ import TutorQuickPracticeOverlay from "./TutorQuickPracticeOverlay";
 import { safeInternalReturnTo } from "./tutorPath";
 import ExplanationPanel from "./ExplanationPanel";
 import { arrivalDividerIndex, arrivalDividerText, starterChips } from "./conceptArrival";
+import { PROGRESS_BACK_LABEL, matchChapterConcept, returnsToProgress } from "./progressArrival";
+import { selectBankQuestions } from "../../data/bankQuery";
+import { ensureBankChapters } from "../../data/bankChapters/loader";
 import type { TutorTurn } from "../../ai/tutorClient";
 import UsageWarning from "../../components/usage/UsageWarning";
 import {
@@ -97,6 +100,41 @@ function fixKeyOf(search: string): string {
   } catch {
     return "";
   }
+}
+
+/** TUTOR-MI-FIX-1 A4 - the chapter's own spelling of `raw` when it is one of the chapter's concepts, else
+ *  null; null while the lists load and whenever `topicKey` is null. */
+function useChapterConcept(topicKey: string | null, raw: string | undefined): string | null {
+  const [hit, setHit] = useState<{ key: string; value: string | null } | null>(null);
+  const want = topicKey && raw ? `${topicKey}|${raw}` : "";
+  useEffect(() => {
+    if (!want || !topicKey) return;
+    let live = true;
+    void (async () => {
+      const names: string[] = [];
+      try {
+        const m = await import("../../data/concepts/conceptLabelMap");
+        const list = (m.EXAM_TRENDS_CONCEPTS as Readonly<Record<string, readonly string[]>>)[topicKey];
+        if (list) names.push(...list);
+      } catch {
+        /* no Exam Trends list */
+      }
+      try {
+        await ensureBankChapters([topicKey]);
+        for (const r of selectBankQuestions({ topicKeys: [topicKey] })) {
+          const sub = (r as { subtopic?: unknown }).subtopic;
+          if (typeof sub === "string" && sub.trim()) names.push(sub);
+        }
+      } catch {
+        /* no bank rows */
+      }
+      if (live) setHit({ key: want, value: matchChapterConcept(raw, names) });
+    })();
+    return () => {
+      live = false;
+    };
+  }, [want, topicKey, raw]);
+  return hit && hit.key === want ? hit.value : null;
 }
 
 export default function TutorPage() {
@@ -234,7 +272,13 @@ function TutorSession() {
     [topicKeyRaw, subjectParam],
   );
 
-  const concept = searchParams.get("concept") || undefined;
+  // TUTOR-MI-FIX-1 A4 - from Progress (`source=me`) the concept is accepted ONLY when it is one of this
+  // chapter's concepts (Exam Trends names or the chapter's bank subtopics), in the chapter's spelling;
+  // an unknown one is dropped (the chapter tutor opens). Every other source keeps its concept as before.
+  const rawConcept = searchParams.get("concept") || undefined;
+  const fromProgress = searchParams.get("source") === "me";
+  const progressConcept = useChapterConcept(fromProgress ? canonicalTopicKey : null, rawConcept);
+  const concept = fromProgress ? progressConcept ?? undefined : rawConcept;
   // Stage 3 seam: the specific bank question the student came from (e.g. a Practice question).
   // Used ONLY to prefer that question's own exam figure over the concept's generic one, and
   // ONLY for the concept the student arrived on (never a mismatched question figure).
@@ -282,6 +326,7 @@ function TutorSession() {
     // START-HERE-1 — a scorecard hop opens on the question that lost marks.
     fromRecordId: searchParams.get("from") || undefined,
     fromQuestionId: questionId,
+    progressArrival: fromProgress && !!concept,
   });
 
   // TUTOR-UX-1 (B) — arriving on a RESTORED thread with a `concept` param. Today the concept-aware
@@ -609,9 +654,16 @@ function TutorSession() {
 
       {/* Nameless, warm header — back + concept + Class 10 + language */}
       <header className="lt-tutor__top">
-        <Link to={backHref} className="lt-tutor__back" aria-label="Back">
-          <span aria-hidden="true">&larr;</span>
-        </Link>
+        {/* TUTOR-MI-FIX-1 A4 - back to Progress names it ("← Progress"); every other return keeps the arrow. */}
+        {returnsToProgress(searchParams.get("returnTo")) ? (
+          <Link to={backHref} className="lt-tutor__back lt-tutor__back--named" aria-label={`Back to ${PROGRESS_BACK_LABEL}`} data-testid="tutor-back-progress">
+            <span aria-hidden="true">&larr;</span> {PROGRESS_BACK_LABEL}
+          </Link>
+        ) : (
+          <Link to={backHref} className="lt-tutor__back" aria-label="Back">
+            <span aria-hidden="true">&larr;</span>
+          </Link>
+        )}
         <div className="lt-tutor__ttl">
           <div className="lt-tutor__c">{concept ? `${topicLabel} · ${concept}` : topicLabel}</div>
           <div className="lt-tutor__s2">Class 10 · ask anything on this chapter</div>
@@ -1002,6 +1054,7 @@ const TUTOR_CSS = `
   border-radius: 8px;
 }
 .lt-tutor__back:hover { color: var(--lt-ink); background: var(--lt-bg); }
+.lt-tutor__back--named { width: auto; padding: 0 10px; gap: 4px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .lt-tutor__ttl { flex: 1; min-width: 0; }
 .lt-tutor__c {
   font-family: var(--font-display, "Fraunces", Georgia, serif);

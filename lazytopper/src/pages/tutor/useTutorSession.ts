@@ -60,6 +60,7 @@ import {
 import { practiceOwnerTag } from "../../lib/practice/practiceReturnSnapshot";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
+import { composeProgressConceptOpener } from "./progressArrival";
 import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn } from "./tutorReturnMeta";
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
@@ -96,6 +97,9 @@ export interface UseTutorSessionArgs {
    *  (`q`) that lost marks. Both must be present; either missing opens the normal tutor. */
   fromRecordId?: string;
   fromQuestionId?: string;
+  /** TUTOR-MI-FIX-1 A4 - opened from Progress on a validated `concept`: open with that concept and the
+   *  student's last graded work on it. */
+  progressArrival?: boolean;
 }
 
 export interface UseTutorSession {
@@ -214,6 +218,7 @@ export function useTutorSession({
   selfHref,
   fromRecordId,
   fromQuestionId,
+  progressArrival,
 }: UseTutorSessionArgs): UseTutorSession {
   const uid = user?.uid ?? null;
 
@@ -669,6 +674,37 @@ export function useTutorSession({
       live = false;
     };
   }, [uid, topicKey, subject]);
+
+  // TUTOR-MI-FIX-1 A4 - arrived from Progress on a validated concept: ONE opener names the concept and the
+  // student's last graded work on it, from the brief above (the same read Progress shows). Once per
+  // concept per mount; a thread whose newest opener already says it is not given it again.
+  const progressOpenedRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!uid || !progressArrival || !concept || fromQuestionId) return;
+    if (progressOpenedRef.current === concept) return;
+    progressOpenedRef.current = concept;
+    let live = true;
+    void (async () => {
+      try {
+        await briefPromiseRef.current;
+      } catch {
+        /* the opener then says no graded question is recorded */
+      }
+      if (!live) return;
+      const opener = composeProgressConceptOpener(concept, briefRef.current, topicLabel);
+      setMessages((prev) => {
+        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
+        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text)];
+        persist(next, null);
+        return next;
+      });
+      setReturnFollow(opener.follow);
+    })();
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [uid, progressArrival, concept, topicKey, fromQuestionId]);
 
   const runModel = useCallback(
     async (convo: TutorTurn[]) => {
