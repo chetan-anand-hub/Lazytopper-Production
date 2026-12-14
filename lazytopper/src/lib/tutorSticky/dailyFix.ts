@@ -24,6 +24,13 @@ import { MISTAKE_TYPE_LABEL, readMarksLostByType, type StoredMistakeType } from 
 import { marksText } from "../mi/miScope";
 import { buildTutorPath } from "../../pages/tutor/tutorPath";
 import type { TutorMistakeGroup, TutorReturnedWork } from "../../ai/tutorClient";
+import { mistakeGroupOf } from "../mistakeDisplay";
+
+/** The tutor wire's group name for a stored type, from the ONE grouping in lib/mistakeDisplay (guard G4). */
+function groupOf(t: StoredMistakeType): TutorMistakeGroup | null {
+  const g = mistakeGroupOf(t);
+  return !g ? null : g.key === "technique" ? "examTechnique" : g.key;
+}
 
 /** How many lost marks one day's card holds. */
 export const DAILY_FIX_MAX = 3;
@@ -193,13 +200,6 @@ export function markFixCleared(uid: string, key: string, dayKey: string): void {
 
 /* ───────────────── TUTOR-MI-FIX-1 S3 — the tutor knows WHICH lost mark it was opened on ───────────────── */
 
-const GROUP_OF: Readonly<Record<StoredMistakeType, TutorMistakeGroup>> = {
-  conceptual: "knowledge",
-  calculation: "careless",
-  silly: "careless",
-  presentation: "examTechnique",
-};
-
 /**
  * The one-shot model context for a daily-fix hop (URL `fix` = the mistake-log entry id), like the Quick
  * Practice ask: the question the student lost marks on (the stored text, bounded), the marks lost of the
@@ -217,6 +217,6 @@ export function dailyFixReturnedWork(entry: MistakeLogEntry | null | undefined):
   return {
     restored: true,
     ...(text ? { question: text } : {}),
-    lost: { marks, ...(total >= marks ? { total } : {}), group: GROUP_OF[type] },
+    lost: { marks, ...(total >= marks ? { total } : {}), ...(groupOf(type) ? { group: groupOf(type)! } : {}) },
   };
 }
