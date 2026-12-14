@@ -51,6 +51,8 @@ export interface TutorTurn {
   figure?: string;
   /** TUTOR-FIX-1 — present (true) on a tutor turn the model stopped at its token limit. */
   truncated?: true;
+  /** TUTOR-VISUAL-1 V6 — the server-validated drawing spec for THIS turn (rendered exactly by the app). */
+  drawing?: TutorDrawingSpec;
   /** TUTOR-IMAGE-1 - on a STUDENT turn: the photo they attached. In memory only (never stored); it goes to
    *  the server on the latest turn and is dropped from every earlier turn (see ai/tutorImage.ts). */
   image?: { imageBase64: string; imageMimeType: "image/jpeg" | "image/png" };
@@ -273,8 +275,13 @@ export interface TutorReturnedWork {
   pickCorrect?: boolean;
 }
 
+/** TUTOR-VISUAL-1 V6 — a validated drawing spec (`kind` + its fields); see server/services/tutorDrawSpec.cjs. */
+export type TutorDrawingSpec = Record<string, unknown> & { kind: string };
+
 export interface TutorReply {
   reply: string;
+  /** TUTOR-VISUAL-1 V6 — the accurate drawing the server validated, or absent. */
+  drawing?: TutorDrawingSpec | null;
   /** The round-trip offer the model signalled this turn (Fix 3), or null/absent. */
   offer?: TutorOffer | null;
   /** Stage 3 — the curated conceptKey the model signalled for the explanation panel, or
@@ -460,5 +467,8 @@ export async function callTutor(req: TutorRequest): Promise<TutorReply> {
   // Stage 3: only a non-empty string figure key survives (garbled → no panel).
   const figure = typeof parsed.figure === "string" && parsed.figure.trim() ? parsed.figure.trim() : null;
   noteCbqTutorBonusFromServer(req.uid, parsed.cbqTutorBonus, true);
-  return { ...parsed, offer, figure };
+  // TUTOR-VISUAL-1 V6: only an object with a string kind survives (the renderer re-checks everything).
+  const d = parsed.drawing as unknown;
+  const drawing = d && typeof d === "object" && !Array.isArray(d) && typeof (d as { kind?: unknown }).kind === "string" ? (d as TutorDrawingSpec) : null;
+  return { ...parsed, offer, figure, drawing };
 }
