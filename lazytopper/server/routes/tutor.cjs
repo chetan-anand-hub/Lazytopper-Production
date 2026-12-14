@@ -204,7 +204,9 @@ function extractFigureTag(raw, validKeys) {
     if (allow.has(v)) figure = v;
     return '';
   });
-  return { text: tidyAfterTags(text), figure };
+  // A box left empty by a stripped tag ("\\[\\text{[[figure:key]]}\\]" -> "\\[\\text{}\\]") goes too.
+  const cleaned = text.replace(MATH_BLOCK_RE, (m, a, b) => (mathBlockTag(a !== undefined ? a : b, allow).drop ? '' : m));
+  return { text: tidyAfterTags(cleaned), figure };
 }
 
 /* TUTOR-VISUAL-1 V5 - the wrong-concept guard. When the student ASKED to see a diagram / figure / page, the

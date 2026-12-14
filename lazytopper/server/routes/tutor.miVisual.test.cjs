@@ -219,3 +219,10 @@ test('V2 (2.5-flash eval re-run) key + label in a maths box, a fake "Figure:" ca
   const c = extractFigureTag('\\[\\text{HCF} = 2^2 = 4\\] and \\(\\text{figure} = 3\\)', keys);
   assert.equal(c.text, '\\[\\text{HCF} = 2^2 = 4\\] and \\(\\text{figure} = 3\\)');
 });
+
+test('V2 a tag inside a text box leaves no empty box behind', () => {
+  const keys = new Set(['transportation-heart-and-double-circulation']);
+  const out = extractFigureTag('\\[\\text{[[figure:transportation-heart-and-double-circulation]]}\\]\nFour chambers.', keys);
+  assert.equal(out.figure, 'transportation-heart-and-double-circulation');
+  assert.equal(out.text, 'Four chambers.');
+});
