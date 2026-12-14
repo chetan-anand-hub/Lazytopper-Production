@@ -14,7 +14,7 @@
 'use strict';
 
 const { buildTutorSystemPrompt } = require('../prompts/tutorSystemPrompt.cjs');
-const { drawKindsFor, extractDrawBlock, normalizeDrawSpec, DRAW_FAILED_LINE } = require('../services/tutorDrawSpec.cjs');
+const { drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE } = require('../services/tutorDrawSpec.cjs');
 const { extractKeyFlagTag, detectKeyMismatch } = require('../services/keyTrust.cjs');
 const { recordKeyDispute } = require('../services/keyDisputes.cjs');
 // UPLOAD-READ-1 PR-B (D138): the tutor takes a student's image/PDF (validateMentorImagePayload), so it reads its body with the file-route cap.
@@ -1254,12 +1254,12 @@ function createTutorRoute(deps) {
           drawing = d.spec;
           telemetry.increment(`tutor.drawing.${d.spec.kind}`);
         } else {
-          text = `${text}\n\n${DRAW_FAILED_LINE}`.trim();
+          text = `${stripDrawPointers(text)}\n\n${DRAW_FAILED_LINE}`.trim();
           telemetry.increment('tutor.drawing_rejected');
         }
       }
       // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
-      const honest = honestPanelText(text, !!figure);
+      const honest = honestPanelText(text, !!figure || !!drawing);
       if (honest.changed) {
         text = honest.text;
         telemetry.increment('tutor.panel_claim_rewritten');

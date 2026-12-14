@@ -95,3 +95,31 @@ test('route: a valid spec rides the reply as `drawing`; an invalid one is not sh
   assert.equal(bad.body.drawing, undefined);
   assert.match(bad.body.reply, /couldn't draw that accurately/);
 });
+
+test('review #4 an unclosed block (truncated reply) and a stray closer never leak raw JSON', () => {
+  const cut = extractDrawBlock('Here is the line.\n[[draw]]\n{"kind":"graph","fns":[{"type":"linear","m":2,');
+  assert.equal(cut.text, 'Here is the line.');
+  assert.equal(cut.block, '{"kind":"graph","fns":[{"type":"linear","m":2,');
+  const stray = extractDrawBlock('Done.\n[[/draw]]\nNext step.');
+  assert.equal(stray.text, 'Done.\n\nNext step.');
+  assert.equal(stray.block, null);
+});
+
+test('review #3/#4 route: a rejected or truncated spec removes the sentence pointing at it; the honest line stays', async () => {
+  const body = { subject: 'maths', topicKey: 'quadratic-equations', topicLabel: 'Quadratic Equations', messages: [{ role: 'student', content: 'draw y = x^2 - 5x + 6' }] };
+  const bad = await route("Here's the graph — it cuts the x-axis at 2 and 3.\n[[draw]]\n{\"kind\":\"graph\",\"fns\":[{\"type\":\"quadratic\",\"a\":1,\"b\":-9,\"c\":6}]}\n[[/draw]]\nThe roots are where y = 0.")(body);
+  assert.equal(bad.body.drawing, undefined);
+  assert.doesNotMatch(bad.body.reply, /Here's the graph/);
+  assert.match(bad.body.reply, /The roots are where y = 0\./);
+  assert.match(bad.body.reply, /couldn't draw that accurately/);
+  const cut = await route('Look at the graph below.\n[[draw]]\n{"kind":"graph","fns":[{"type":')(body);
+  assert.equal(cut.body.drawing, undefined);
+  assert.doesNotMatch(cut.body.reply, /kind|fns|\[\[|graph below/);
+  assert.match(cut.body.reply, /couldn't draw that accurately/);
+});
+
+test('review #5 a valid drawing keeps its "beside us" sentence (the drawing IS on screen)', async () => {
+  const ok = await route('Look at the graph beside us: it cuts the x-axis at 2 and 3.\n[[draw]]\n{"kind":"graph","fns":[{"type":"quadratic","a":1,"b":-5,"c":6}]}\n[[/draw]]')({ subject: 'maths', topicKey: 'quadratic-equations', topicLabel: 'Quadratic Equations', messages: [{ role: 'student', content: 'draw y = x^2 - 5x + 6' }] });
+  assert.equal(ok.body.drawing.kind, 'graph');
+  assert.match(ok.body.reply, /Look at the graph beside us/);
+});

@@ -38,14 +38,43 @@ function drawKindsFor(subject, topicKey) {
 
 const DRAW_RE = /(?:`{1,3}[a-z]*\s*)?\[\[\s*draw\s*\]\]([\s\S]*?)\[\[\s*\/\s*draw\s*\]\](?:\s*`{1,3})?/gi;
 
-/** Strip every draw block from the prose; return the LAST block's raw JSON text (or null). */
+// review #4: an UNCLOSED block (a truncated reply) runs to the end of the text; a stray closer is dropped.
+const DRAW_OPEN_TO_END_RE = /(?:`{1,3}[a-z]*\s*)?\[\[\s*draw\s*\]\]([\s\S]*)$/i;
+const DRAW_STRAY_CLOSE_RE = /(?:`{1,3}\s*)?\[\[\s*\/\s*draw\s*\]\](?:\s*`{1,3})?/gi;
+const cleanBody = (body) => String(body).replace(/^\s*```[a-z]*\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+
+/** Strip every draw block from the prose (closed, unclosed-to-the-end, and stray closers); return the LAST
+ *  block's raw JSON text (or null). No raw JSON ever stays in the prose. */
 function extractDrawBlock(raw) {
   let block = null;
-  const text = String(raw).replace(DRAW_RE, (_m, body) => {
-    block = String(body).replace(/^\s*```[a-z]*\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+  let text = String(raw).replace(DRAW_RE, (_m, body) => {
+    block = cleanBody(body);
     return '';
   });
+  text = text.replace(DRAW_OPEN_TO_END_RE, (_m, body) => {
+    block = cleanBody(body);
+    return '';
+  });
+  text = text.replace(DRAW_STRAY_CLOSE_RE, '');
   return { text: text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(), block };
+}
+
+// review #3: when the spec is rejected, a sentence that points at the drawing ("here's the graph — it cuts the
+// x-axis at 2 and 3") is false - nothing is drawn. Those sentences are removed before the honest line is added.
+const DRAW_WORD = '(?:graph|drawing|diagram|figure|sketch|plot|picture|ray diagram|circuit diagram|factor tree|number line|histogram|ogive)';
+const DRAW_POINTER_RE = new RegExp(
+  `\\b(?:here'?s|here\\s+is|i'?ve\\s+drawn|i\\s+have\\s+drawn|see|look\\s+at|check)\\b[^.!?\\n]*\\b${DRAW_WORD}\\b` +
+    `|\\b${DRAW_WORD}\\b[^.!?\\n]*\\b(?:below|above|shown|here|beside|on\\s+screen)\\b` +
+    `|\\b(?:the|this|my)\\s+${DRAW_WORD}\\s+(?:shows|cuts|meets|has|is)\\b`,
+  'i',
+);
+function stripDrawPointers(text) {
+  return String(text)
+    .split(/(?<=[.!?])\s+|\n/)
+    .filter((sentence) => !DRAW_POINTER_RE.test(sentence))
+    .join(' ')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
 }
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -330,4 +359,4 @@ function normalizeDrawSpec(blockText, { subject, topicKey, sourceText } = {}) {
 
 const DRAW_FAILED_LINE = "I couldn't draw that accurately from these numbers, so I've kept it to words. Check the values, or tell me the exact question.";
 
-module.exports = { drawKindsFor, extractDrawBlock, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };
+module.exports = { drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };
