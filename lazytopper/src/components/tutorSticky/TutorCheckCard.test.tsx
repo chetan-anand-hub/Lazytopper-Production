@@ -15,7 +15,7 @@ vi.mock("../../analytics/analytics", async (importOriginal) => {
 const fix = vi.hoisted(() => ({ state: null as unknown }));
 vi.mock("./useDailyFix", () => ({ useDailyFix: () => fix.state }));
 // TUTOR-MI-FIX-1 S4 - the attempt front door is observed, never run.
-const recordAttemptMock = vi.hoisted(() => vi.fn(() => "recorded"));
+const recordAttemptMock = vi.hoisted(() => vi.fn((..._args: unknown[]) => "recorded"));
 vi.mock("../../services/practiceInsights", () => ({ recordAttempt: recordAttemptMock }));
 
 import TutorCheckCard, { CHECK_RIGHT_COPY, CHECK_RIGHT_NEUTRAL_COPY, TutorNextFix } from "./TutorCheckCard";
