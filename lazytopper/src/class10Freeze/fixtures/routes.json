@@ -60,7 +60,7 @@
     "/pricing",
     "/profile",
     "/question-bank-class-10",
-    "/r/:token",
+    "/r",
     "/sample-paper-class-10",
     "/sign-up",
     "/sign-up/*",

@@ -158,38 +158,11 @@ export default function ParentReportModal({
   const firstName = firstNameOf(displayName);
 
   // PARENT-REPORT-LINK-1 (owner ruling 14 Dec 2026) - "Share full report with parents" ALSO creates a private
-  // read-only link (/r/<token>) to the report as it is drawn here. Made when the sheet opens (the student's tap),
-  // so the Share tap itself never waits on the network; re-made if the first-name box changes (the link carries
-  // exactly what the card shows). A link that was never shared is stopped again when it is replaced or the sheet
-  // closes. A failure only means the message goes without the link, exactly as before.
-  const [fullLink, setFullLink] = useState<{ id: string; url: string } | null>(null);
+  // read-only link (/r#t=<token>) to the report as it is drawn here. Made on the Share tap (ONE link per share, so
+  // opening the sheet or ticking the name box never spends the daily cap). If it cannot be made the student is told
+  // and nothing is sent; they tap Share again.
   const [linksVersion, setLinksVersion] = useState(0);
-  const sharedLinkId = useRef<string | null>(null);
-  const fullKey = useMemo(() => (full ? JSON.stringify(full) : ""), [full]);
-  useEffect(() => {
-    if (!full) return;
-    let alive = true;
-    let createdId: string | null = null;
-    setFullLink(null);
-    createFullLink(full, showName ? firstName : null)
-      .then((made) => {
-        createdId = made.id;
-        if (!alive) {
-          revokeFullLink(made.id).catch(() => {});
-          return;
-        }
-        setFullLink({ id: made.id, url: parentFullReportUrl(made.token, siteOrigin(), siteBase()) });
-        setLinksVersion((v) => v + 1);
-      })
-      .catch(() => {
-        /* the message goes without the link */
-      });
-    return () => {
-      alive = false;
-      if (createdId && sharedLinkId.current !== createdId) revokeFullLink(createdId).catch(() => {});
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `fullKey` is `full` by value
-  }, [fullKey, showName, firstName, createFullLink, revokeFullLink]);
+  const [linkError, setLinkError] = useState(false);
   const [model, setModel] = useState<StudyReadModel | null>(null);
   // The PNG drawn for a given card; a stale one (the name box changed) is never shown or sent.
   const [drawn, setDrawn] = useState<{ report: ParentReport; blob: Blob; url: string | null } | null>(null);
@@ -266,10 +239,22 @@ export default function ParentReportModal({
       setLink({ kind: "none" });
     }
     const ready = link.kind === "ready" ? link : null;
-    const fullShared = full && fullLink ? fullLink : null;
-    if (fullShared) sharedLinkId.current = fullShared.id;
-    const text = fullShared
-      ? parentFullReportShareText(report.firstName, full ? full.title : "", fullShared.url)
+    let fullUrl: string | null = null;
+    if (full) {
+      setShare("busy");
+      setLinkError(false);
+      try {
+        const made = await createFullLink(full, showName ? firstName : null);
+        fullUrl = parentFullReportUrl(made.token, siteOrigin(), siteBase());
+        setLinksVersion((v) => v + 1);
+      } catch {
+        setLinkError(true);
+        setShare("idle");
+        return;
+      }
+    }
+    const text = fullUrl
+      ? parentFullReportShareText(report.firstName, full ? full.title : "", fullUrl)
       : withResultLink(parentReportShareText(report), ready ? ready.url : null);
     const sharedWith = (method: "native" | "whatsapp_link") => {
       trackParentReportShare(placement, method);
@@ -335,10 +320,15 @@ export default function ParentReportModal({
           {full ? "Your Progress report: scores, concepts and effort. No questions or answers." : "This week\u2019s totals only \u2014 no questions, no answers."}
           {firstName ? " Your name is shown only if you tick the box." : ""}
         </p>
-        {full && fullLink && (
+        {full && (
           <p className="lt-prm__sub" data-testid="prm-full-link-note">
-            The message also carries a private link to this report. Parents open it without signing in; it works for 30
-            days and you can stop sharing below.
+            Sharing also makes a private link to this report. Parents open it without signing in; it works for 30
+            days and you can stop sharing it below.
+          </p>
+        )}
+        {linkError && (
+          <p className="lt-prm__err" role="status" data-testid="prm-link-error">
+            Couldn&rsquo;t make the private link, so nothing was sent. Check your internet and tap Share again.
           </p>
         )}
         {link.kind === "ready" && (

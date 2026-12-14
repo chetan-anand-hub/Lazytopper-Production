@@ -6,8 +6,11 @@
  *
  *   POST /api/parent-report                    AUTH  { report }  -> { ok, token, id, expiresAt }
  *   GET  /api/parent-report                    AUTH              -> { ok, links: [...own, active] }
- *   GET  /api/parent-report/:token             PUBLIC            -> { ok, report, sharedBy, expiresAt }
- *   POST /api/parent-report/:token/revoke      AUTH, owner only  -> { ok }   (:token may be the list's `id`)
+ *   POST /api/parent-report/full/view {token}  PUBLIC            -> { ok, report, sharedBy, expiresAt }
+ *   POST /api/parent-report/:id/revoke         AUTH, owner only  -> { ok }   (:id is the list's `id`; the doc is DELETED)
+ *
+ * The token travels in the URL FRAGMENT of the parent's link (`/r#t=<token>`) and in a POST body, never in a
+ * request path or query: it reaches no server log, Referer or analytics vendor.
  *
  * It sits beside routes/parentReport.cjs (ONE-result links, fragment tokens) and shares nothing
  * with it but the pattern: a 256-bit token, stored ONLY as its SHA-256 (`parentFullReports/{sha}`),
@@ -33,7 +36,8 @@ const { createRateLimiter, ANONYMOUS_CLASS } = require('../services/rateLimiter.
 const CREATE_PATH = '/api/parent-report';
 const LIST_PATH = '/api/parent-report';
 /** Limiter keys (the limiter keys on a path string; these are never routed). */
-const VIEW_LIMITER_PATH = '/api/parent-report/:token';
+const VIEW_PATH = '/api/parent-report/full/view';
+const VIEW_LIMITER_PATH = VIEW_PATH;
 const REVOKE_LIMITER_PATH = '/api/parent-report/:token/revoke';
 
 const COLLECTION = 'parentFullReports';
@@ -271,6 +275,12 @@ function createParentFullReportRoutes(deps = {}) {
     if (Buffer.byteLength(JSON.stringify(snapshot), 'utf8') > MAX_SNAPSHOT_BYTES) {
       return send(res, 400, { ok: false, error: 'report_too_large' });
     }
+    try {
+      const snap = await adminFirestore.collection(COLLECTION).where('uid', '==', uid).get();
+      await sweep(uid, snap && Array.isArray(snap.docs) ? snap.docs : []);
+    } catch {
+      /* best-effort */
+    }
     const token = tokenFactory();
     if (!TOKEN_PATTERN.test(token)) return send(res, 500, { ok: false, error: 'Could not create a link.' });
     const createdMs = now();
@@ -309,6 +319,7 @@ function createParentFullReportRoutes(deps = {}) {
       console.error('[parent-report] list failed:', e && e.message);
       return send(res, 500, { ok: false, error: 'Could not load your links.' });
     }
+    await sweep(uid, docs);
     const t = now();
     const links = docs
       .map((d) => ({ id: d.id, data: d.data() || {} }))
@@ -324,26 +335,37 @@ function createParentFullReportRoutes(deps = {}) {
     return send(res, 200, { ok: true, links });
   }
 
-  /** The doc id a path segment names: a token (hashed) or the list's own `id`. '' if neither. */
-  function docIdOf(segment) {
-    if (TOKEN_PATTERN.test(segment)) return linkIdOf(segment);
-    if (LINK_ID_PATTERN.test(segment)) return segment;
-    return '';
+  /** Best-effort: delete this uid's expired or revoked docs (so snapshots do not outlive their link). */
+  async function sweep(uid, docs) {
+    const t = now();
+    for (const d of docs) {
+      const data = d.data() || {};
+      const exp = toMillis(data.expiresAt);
+      if (data.revoked === true || exp === null || exp <= t) {
+        try {
+          await adminFirestore.collection(COLLECTION).doc(d.id).delete();
+        } catch {
+          /* the TTL policy covers the rest */
+        }
+      }
+    }
   }
 
-  /* GET /api/parent-report/:token  (public) */
-  async function handleView(req, res, segment) {
+  /* POST /api/parent-report/full/view {token}  (public) */
+  async function handleView(req, res) {
     const verdict = rateLimiter.check(req, VIEW_LIMITER_PATH, '', { signedOut: true });
     if (!verdict.allowed) {
       emit('parent_full_report.view.rate_limited');
       return send(res, 429, { ok: false, error: 'Too many attempts. Please try again tomorrow.' });
     }
-    // Only a TOKEN opens the page: the list's hash id must not.
-    if (!TOKEN_PATTERN.test(String(segment))) return notFound(res);
     if (!adminFirestore) return send(res, 503, { ok: false, error: 'Unavailable right now.' });
+    const body = await readJsonBody(req, res);
+    if (!body) return undefined;
+    const token = body.token;
+    if (typeof token !== 'string' || !TOKEN_PATTERN.test(token)) return notFound(res);
     let doc = null;
     try {
-      const snap = await adminFirestore.collection(COLLECTION).doc(linkIdOf(segment)).get();
+      const snap = await adminFirestore.collection(COLLECTION).doc(linkIdOf(token)).get();
       doc = snap && snap.exists ? snap.data() || null : null;
     } catch (e) {
       emit('parent_full_report.view.failed');
@@ -353,7 +375,7 @@ function createParentFullReportRoutes(deps = {}) {
     const exp = doc ? toMillis(doc.expiresAt) : null;
     if (!doc || typeof doc.uid !== 'string' || !doc.uid || doc.revoked === true || exp === null || exp <= now() || !obj(doc.report)) {
       emit('parent_full_report.view.unavailable');
-      return notFound(res); // identical for missing / revoked / expired
+      return notFound(res); // identical for missing / revoked / expired / malformed
     }
     emit('parent_full_report.view.ok');
     const report = doc.report;
@@ -361,22 +383,21 @@ function createParentFullReportRoutes(deps = {}) {
     return send(res, 200, { ok: true, report: { ...report, firstName: undefined }, sharedBy, expiresAt: new Date(exp).toISOString() });
   }
 
-  /* POST /api/parent-report/:token/revoke  (owner only) */
+  /* POST /api/parent-report/:id/revoke  (owner only, by the list's id) - the snapshot is deleted */
   async function handleRevoke(req, res, segment) {
     const uid = await authed(req, res);
     if (!uid) return undefined;
     const verdict = rateLimiter.check(req, REVOKE_LIMITER_PATH, uid);
     if (!verdict.allowed) return send(res, 429, { ok: false, error: 'Too many requests.' });
     if (!adminFirestore) return send(res, 503, { ok: false, error: 'Unavailable right now.' });
-    const id = docIdOf(String(segment));
-    if (!id) return notFound(res);
+    if (!LINK_ID_PATTERN.test(String(segment))) return notFound(res); // a raw token is NOT accepted
     try {
-      const ref = adminFirestore.collection(COLLECTION).doc(id);
+      const ref = adminFirestore.collection(COLLECTION).doc(segment);
       const snap = await ref.get();
       const doc = snap && snap.exists ? snap.data() || null : null;
       // Not found and not-yours answer the same: a stranger learns nothing.
       if (!doc || doc.uid !== uid) return notFound(res);
-      if (doc.revoked !== true) await ref.set({ ...doc, revoked: true, revokedAt: new Date(now()) });
+      await ref.delete();
     } catch (e) {
       emit('parent_full_report.revoke.failed');
       console.error('[parent-report] revoke failed:', e && e.message);
@@ -397,12 +418,10 @@ function createParentFullReportRoutes(deps = {}) {
       if (method === 'GET') return handleList(req, res);
       return false;
     }
-    const m = /^\/api\/parent-report\/([A-Za-z0-9_-]{1,80})(\/revoke)?$/.exec(reqPath);
-    if (!m) return false;
-    // `link` and `view` belong to routes/parentReport.cjs (POST); never shadow them.
-    if (m[1] === 'link' || m[1] === 'view') return false;
-    if (m[2]) return method === 'POST' ? handleRevoke(req, res, m[1]) : false;
-    return method === 'GET' ? handleView(req, res, m[1]) : false;
+    if (reqPath === VIEW_PATH) return method === 'POST' ? handleView(req, res) : false;
+    const m = /^\/api\/parent-report\/([a-f0-9]{64})\/revoke$/.exec(reqPath);
+    if (m) return method === 'POST' ? handleRevoke(req, res, m[1]) : false;
+    return false;
   }
 
   return { route, handleCreate, handleList, handleView, handleRevoke };

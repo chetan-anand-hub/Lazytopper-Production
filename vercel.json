@@ -379,7 +379,7 @@
       "destination": "/__shell.html"
     },
     {
-      "source": "/:path(r/[^/]+/?)",
+      "source": "/:path(r/?)",
       "destination": "/__shell.html"
     },
     {

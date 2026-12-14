@@ -26,6 +26,7 @@ import {
   PARENT_FULL_REPORT_TOKEN_PATTERN,
   parentFullReportShareText,
   parentFullReportUrl,
+  readParentFullReportToken,
   readParentFullReportView,
   viewParentFullReport,
 } from "./parentFullReportLink";
@@ -91,97 +92,91 @@ function renderModal(over: Partial<Parameters<typeof ParentReportModal>[0]> = {}
 }
 
 describe("link helpers", () => {
-  it("the URL is <origin>/r/<token> and carries nothing else", () => {
+  it("the URL is <origin>/r#t=<token>: the token is in the FRAGMENT, never the path or query", () => {
     const url = parentFullReportUrl(TOKEN, "https://www.lazytopper.com", "/");
-    expect(url).toBe(`https://www.lazytopper.com/r/${TOKEN}`);
-    expect(new URL(url).search).toBe("");
+    expect(url).toBe(`https://www.lazytopper.com/r#t=${TOKEN}`);
+    const u = new URL(url);
+    expect(u.pathname).toBe("/r");
+    expect(u.search).toBe("");
+    expect(readParentFullReportToken(u.hash)).toBe(TOKEN);
     expect(PARENT_FULL_REPORT_TOKEN_PATTERN.test(TOKEN)).toBe(true);
   });
+  it("reads only a well-formed #t=<43 chars> hash", () => {
+    expect(readParentFullReportToken("#t=short")).toBeNull();
+    expect(readParentFullReportToken(`#x=1&t=${TOKEN}`)).toBeNull();
+    expect(readParentFullReportToken(`#r=${TOKEN}`)).toBeNull();
+    expect(readParentFullReportToken("")).toBeNull();
+  });
   it("the owner's text: '<Name|My> LazyTopper progress report — <Subject> · <window>: <link>'", () => {
-    expect(parentFullReportShareText(null, "Maths · this month", "https://x/r/T")).toBe("My LazyTopper progress report — Maths · this month: https://x/r/T");
-    expect(parentFullReportShareText("Aarav", "Maths · this month", "https://x/r/T")).toBe("Aarav's LazyTopper progress report — Maths · this month: https://x/r/T");
+    expect(parentFullReportShareText(null, "Maths · this month", "https://x/r#t=T")).toBe("My LazyTopper progress report — Maths · this month: https://x/r#t=T");
+    expect(parentFullReportShareText("Aarav", "Maths · this month", "https://x/r#t=T")).toBe("Aarav's LazyTopper progress report — Maths · this month: https://x/r#t=T");
   });
 });
 
-describe("ParentReportModal - the full-report link", () => {
-  it("creates a link for the full report, puts it in the text, keeps the image; no name unless ticked", async () => {
+const made = (id = "id1") => async () => ({ token: TOKEN, id, expiresAt: "2027-01-13T00:00:00.000Z" });
+const noList = () => vi.fn(async () => []);
+
+describe("ParentReportModal - the full-report link (created on the Share tap)", () => {
+  it("opening the sheet and ticking the name box create NOTHING; the Share tap creates ONE link and puts it in the text", async () => {
     const share = nativeShare();
-    const createFullLink = vi.fn(async () => ({ token: TOKEN, id: "id1", expiresAt: "2027-01-13T00:00:00.000Z" }));
-    const { renderPng } = renderModal({ createFullLink, listFullLinks: vi.fn(async () => []), revokeFullLink: vi.fn(async () => {}) });
+    const createFullLink = vi.fn(made());
+    const { renderPng } = renderModal({ createFullLink, listFullLinks: noList(), revokeFullLink: vi.fn(async () => {}) });
     await screen.findByTestId("prm-preview");
-    await waitFor(() => expect(screen.getByTestId("prm-full-link-note")).toBeTruthy());
-    expect(createFullLink).toHaveBeenCalledTimes(1);
-    expect(createFullLink).toHaveBeenCalledWith(FULL, null);
+    await act(async () => {
+      fireEvent.click(await screen.findByTestId("prm-show-name"));
+    });
+    await screen.findByTestId("prm-preview");
+    expect(createFullLink).not.toHaveBeenCalled();
     await act(async () => {
       fireEvent.click(screen.getByTestId("prm-share"));
     });
+    expect(createFullLink).toHaveBeenCalledTimes(1);
+    expect(createFullLink).toHaveBeenCalledWith(FULL, "Aarav");
     const payload = (share.mock.calls[0] as unknown as [{ files: File[]; text: string }])[0];
     expect(payload.files[0].type).toBe("image/png");
-    expect(renderPng).toHaveBeenCalledTimes(1);
-    expect(payload.text).toBe(`My LazyTopper progress report — Maths · this month: ${window.location.origin}/r/${TOKEN}`);
+    expect(renderPng).toHaveBeenCalled();
+    expect(payload.text).toBe(`Aarav's LazyTopper progress report \u2014 Maths · this month: ${window.location.origin}/r#t=${TOKEN}`);
   });
 
-  it("ticking the first-name box re-creates the link with the name, and stops the unshared first one", async () => {
-    nativeShare();
-    let n = 0;
-    const createFullLink = vi.fn(async () => ({ token: TOKEN, id: `id${++n}`, expiresAt: "2027-01-13T00:00:00.000Z" }));
-    const revokeFullLink = vi.fn(async () => {});
-    renderModal({ createFullLink, listFullLinks: vi.fn(async () => []), revokeFullLink });
-    await waitFor(() => expect(createFullLink).toHaveBeenCalledTimes(1));
-    await screen.findByTestId("prm-show-name");
-    await waitFor(() => expect(screen.getByTestId("prm-full-link-note")).toBeTruthy());
-    await act(async () => {
-      fireEvent.click(screen.getByTestId("prm-show-name"));
-    });
-    await waitFor(() => expect(createFullLink).toHaveBeenCalledTimes(2));
-    expect(createFullLink).toHaveBeenLastCalledWith(FULL, "Aarav");
-    await waitFor(() => expect(revokeFullLink).toHaveBeenCalledWith("id1"));
-  });
-
-  it("a link that was shared is NOT stopped on close; one that was never shared is", async () => {
-    nativeShare();
-    const revokeFullLink = vi.fn(async () => {});
-    const createFullLink = vi.fn(async () => ({ token: TOKEN, id: "id1", expiresAt: "2027-01-13T00:00:00.000Z" }));
-    renderModal({ createFullLink, listFullLinks: vi.fn(async () => []), revokeFullLink });
-    await waitFor(() => expect(screen.getByTestId("prm-full-link-note")).toBeTruthy());
+  it("without the name box ticked the text says 'My' and no name is sent", async () => {
+    const share = nativeShare();
+    const createFullLink = vi.fn(made());
+    renderModal({ createFullLink, listFullLinks: noList(), revokeFullLink: vi.fn(async () => {}) });
     await screen.findByTestId("prm-preview");
     await act(async () => {
       fireEvent.click(screen.getByTestId("prm-share"));
     });
-    cleanup();
-    expect(revokeFullLink).not.toHaveBeenCalled();
-
-    const revoke2 = vi.fn(async () => {});
-    renderModal({ createFullLink, listFullLinks: vi.fn(async () => []), revokeFullLink: revoke2 });
-    await waitFor(() => expect(screen.getByTestId("prm-full-link-note")).toBeTruthy());
-    cleanup();
-    expect(revoke2).toHaveBeenCalledWith("id1");
+    expect(createFullLink).toHaveBeenCalledWith(FULL, null);
+    expect((share.mock.calls[0] as unknown as [{ text: string }])[0].text).toMatch(/^My LazyTopper progress report/);
   });
 
-  it("a failed create: the message goes as before (no link in the text)", async () => {
+  it("a failed create TELLS the student and sends nothing (no silent link-less share)", async () => {
     const share = nativeShare();
-    const createFullLink = vi.fn(async () => {
+    const createFullLink = vi.fn(async (): Promise<{ token: string; id: string; expiresAt: string }> => {
       throw new ParentFullReportError("failed");
     });
-    renderModal({ createFullLink, listFullLinks: vi.fn(async () => []), revokeFullLink: vi.fn(async () => {}) });
+    renderModal({ createFullLink, listFullLinks: noList(), revokeFullLink: vi.fn(async () => {}) });
     await screen.findByTestId("prm-preview");
     await act(async () => {
       fireEvent.click(screen.getByTestId("prm-share"));
     });
-    const payload = (share.mock.calls[0] as unknown as [{ text: string }])[0];
-    expect(payload.text).not.toContain("/r/");
-    expect(screen.queryByTestId("prm-full-link-note")).toBeNull();
+    expect(screen.getByTestId("prm-link-error").textContent).toMatch(/nothing was sent/i);
+    expect(share).not.toHaveBeenCalled();
+    expect(trackParentReportShare).not.toHaveBeenCalled();
+    // a second tap tries again
+    createFullLink.mockImplementationOnce(made("id2"));
+    await act(async () => {
+      fireEvent.click(screen.getByTestId("prm-share"));
+    });
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("prm-link-error")).toBeNull();
   });
 
-  it("lists active links and 'Stop sharing' revokes one", async () => {
+  it("lists active links and 'Stop sharing' revokes one by its list id", async () => {
     nativeShare();
     const items = [{ id: "a".repeat(64), title: "Maths · this month", createdAt: "2026-12-14T00:00:00.000Z", expiresAt: "2027-01-13T00:00:00.000Z" }];
     const revokeFullLink = vi.fn(async () => {});
-    renderModal({
-      createFullLink: vi.fn(async () => ({ token: TOKEN, id: "id1", expiresAt: "2027-01-13T00:00:00.000Z" })),
-      listFullLinks: vi.fn(async () => items),
-      revokeFullLink,
-    });
+    renderModal({ createFullLink: vi.fn(made()), listFullLinks: vi.fn(async () => items), revokeFullLink });
     const stop = await screen.findByTestId("prm-stop");
     await act(async () => {
       fireEvent.click(stop);
@@ -190,10 +185,14 @@ describe("ParentReportModal - the full-report link", () => {
     await waitFor(() => expect(screen.queryByTestId("prm-links")).toBeNull());
   });
 
-  it("no `full` (weekly card): no link is created", async () => {
+  it("no `full` (weekly card): no link is ever created", async () => {
+    nativeShare();
     const createFullLink = vi.fn();
     renderModal({ full: null, createFullLink });
     await screen.findByTestId("prm-preview");
+    await act(async () => {
+      fireEvent.click(screen.getByTestId("prm-share"));
+    });
     expect(createFullLink).not.toHaveBeenCalled();
   });
 });
@@ -203,11 +202,11 @@ function okResponse(json: Record<string, unknown>) {
 }
 const notFound = () => ({ ok: false, status: 404, json: async () => ({ ok: false, error: "link_unavailable" }) }) as unknown as Response;
 
-function renderPage(path = `/r/${TOKEN}`) {
+function renderPage(path = `/r#t=${TOKEN}`) {
   render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/r/:token" element={<ParentFullReportPage />} />
+        <Route path="/r" element={<ParentFullReportPage />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -259,7 +258,7 @@ describe("/r/:token page", () => {
   it("a malformed token never calls the network and shows the inactive page", async () => {
     const f = vi.fn();
     vi.stubGlobal("fetch", f);
-    renderPage("/r/not-a-token");
+    renderPage("/r#t=not-a-token");
     await screen.findByTestId("pfr-inactive");
     expect(f).not.toHaveBeenCalled();
   });
@@ -317,6 +316,16 @@ describe("readParentFullReportView", () => {
     expect(v?.sharedBy).toBe("");
     expect(v?.report.tests).toEqual([{ name: "T", score: "1 / 2" }]);
     expect(Object.keys(v?.report ?? {})).not.toContain("extra");
+  });
+  it("viewParentFullReport POSTs the token in the body, never in the URL", async () => {
+    const f = vi.fn(async () => okResponse({ sharedBy: "", expiresAt: "2027-01-13T10:00:00.000Z", report: FULL }));
+    vi.stubGlobal("fetch", f);
+    await viewParentFullReport(TOKEN);
+    const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe("/api/parent-report/full/view");
+    expect(init.method).toBe("POST");
+    expect(String(init.body)).toContain(TOKEN);
+    expect(url).not.toContain(TOKEN);
   });
   it("viewParentFullReport rejects a bad token without a request", async () => {
     await expect(viewParentFullReport("nope")).rejects.toMatchObject({ reason: "invalid" });

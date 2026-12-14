@@ -92,12 +92,12 @@ const COPY: Record<QrHandoffMode, { head: string; lead: string; cta: string; hin
  * lazily loaded page here and every other token reaches the upload flow exactly as before.
  */
 const ParentResultPage = lazy(() => import("../components/parentReport/ParentResultPage"));
-/** PARENT-REPORT-LINK-1: `/r/:token` (a parent's read-only FULL report) is served from this same lazy route component. */
+/** PARENT-REPORT-LINK-1: `/r#t=<token>` (a parent's read-only FULL report) is served from this same lazy route component. */
 const ParentFullReportPage = lazy(() => import("./ParentFullReportPage"));
 
 export default function QrAnswerUploadPage() {
   const { token } = useParams<{ token: string }>();
-  if (useLocation().pathname.startsWith("/r/")) {
+  if (useLocation().pathname === "/r") {
     return (
       <Suspense fallback={null}>
         <ParentFullReportPage />

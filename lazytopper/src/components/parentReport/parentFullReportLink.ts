@@ -11,6 +11,7 @@
 import type { ParentFullReport } from "./parentReportModel";
 
 export const PARENT_FULL_REPORT_ENDPOINT = "/api/parent-report";
+export const PARENT_FULL_REPORT_VIEW_ENDPOINT = "/api/parent-report/full/view";
 /** Mirror of server/routes/parentFullReport.cjs TOKEN_PATTERN: 32 random bytes, base64url. */
 export const PARENT_FULL_REPORT_TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 export const PARENT_FULL_REPORT_SEGMENT = "r";
@@ -27,10 +28,22 @@ export class ParentFullReportError extends Error {
   }
 }
 
-/** `<origin><base>r/<token>` - the link a parent opens. */
+/** The fragment key the parent's link carries. */
+export const PARENT_FULL_REPORT_HASH_KEY = "t";
+
+/**
+ * `<origin><base>r#t=<token>` - the link a parent opens. The token rides in the URL FRAGMENT (like /u/report):
+ * a fragment never reaches a server log, a Referer or an analytics vendor.
+ */
 export function parentFullReportUrl(token: string, origin: string, base = "/"): string {
   const b = base.endsWith("/") ? base : `${base}/`;
-  return `${origin}${b}${PARENT_FULL_REPORT_SEGMENT}/${token}`;
+  return `${origin}${b}${PARENT_FULL_REPORT_SEGMENT}#${PARENT_FULL_REPORT_HASH_KEY}=${token}`;
+}
+
+/** The token in a location hash (`#t=<token>`, nothing else), or null. */
+export function readParentFullReportToken(hash: string | null | undefined): string | null {
+  const m = /^#t=([A-Za-z0-9_-]{43})$/.exec(String(hash || ""));
+  return m ? m[1] : null;
 }
 
 /** "<Name|My> LazyTopper progress report - <Subject> · <window>: <link>" (owner wording, 14 Dec 2026). */
@@ -141,9 +154,9 @@ export async function listParentFullReportLinks(): Promise<ParentFullReportListI
   return out;
 }
 
-/** "Stop sharing": the owner revokes one link (by the list's id or the token). */
-export async function revokeParentFullReportLink(idOrToken: string): Promise<void> {
-  await send("POST", `${PARENT_FULL_REPORT_ENDPOINT}/${encodeURIComponent(idOrToken)}/revoke`, {}, await authHeaders());
+/** "Stop sharing": the owner revokes one link, by the list's id only (the server deletes it). */
+export async function revokeParentFullReportLink(id: string): Promise<void> {
+  await send("POST", `${PARENT_FULL_REPORT_ENDPOINT}/${encodeURIComponent(id)}/revoke`, {}, await authHeaders());
 }
 
 /** What the parent's page may show: the stored snapshot, field by field. */
@@ -209,7 +222,7 @@ export function readParentFullReportView(json: Record<string, unknown>): ParentF
 /** The parent's page: the snapshot the token names, or a typed refusal (404 -> "invalid"). */
 export async function viewParentFullReport(token: string): Promise<ParentFullReportView> {
   if (!PARENT_FULL_REPORT_TOKEN_PATTERN.test(token)) throw new ParentFullReportError("invalid");
-  const json = await send("GET", `${PARENT_FULL_REPORT_ENDPOINT}/${token}`, undefined, {});
+  const json = await send("POST", PARENT_FULL_REPORT_VIEW_ENDPOINT, { token }, {});
   const view = readParentFullReportView(json);
   if (!view) throw new ParentFullReportError("failed");
   return view;

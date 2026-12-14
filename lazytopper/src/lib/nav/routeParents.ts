@@ -44,7 +44,7 @@ export const ROUTE_PARENTS: ReadonlyArray<readonly [string, RouteNavEntry]> = [
   ["/tutor/:grade/:subject/:topicKey", { noBack: true }],
   ["/tutor/:grade/:subject", { noBack: true }],
   ["/u/:token", { noBack: true }],
-  ["/r/:token", { noBack: true }],
+  ["/r", { noBack: true }],
   // C12 parity: the Class 12 tree gets the same ONE "← <parent>" pill as Class 10. One App.tsx route serves every
   // Class 12 page, so the parent is the path one segment up. /class-12 is the Class 12 home (no row), and no Class 12
   // pill ever points at Class 10's Home (resolveBackTarget drops the Home pill there).

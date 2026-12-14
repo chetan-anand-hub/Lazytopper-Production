@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { marksWithUnit } from "../lib/mistakeDisplay";
 import {
   ParentFullReportError,
+  readParentFullReportToken,
   viewParentFullReport,
   type ParentFullReportView,
 } from "../components/parentReport/parentFullReportLink";
 import "./parentFullReportPage.css";
 
 /**
- * PARENT-REPORT-LINK-1 - `/r/:token`: a parent's READ-ONLY copy of the student's Progress report.
+ * PARENT-REPORT-LINK-1 - `/r#t=<token>`: a parent's READ-ONLY copy of the student's Progress report.
  * Public (no sign-in), bare full-screen, noindex. It renders only the snapshot the server returns
  * (readParentFullReportView whitelists it again): scores, concepts, effort - no questions or answers.
  * Unknown, expired and revoked links all show the same friendly "no longer active" page.
@@ -68,7 +69,7 @@ function Inactive({ failed }: { failed: boolean }) {
 }
 
 export default function ParentFullReportPage() {
-  const { token = "" } = useParams<{ token: string }>();
+  const token = readParentFullReportToken(useLocation().hash) ?? "";
   useNoindex();
   const [state, setState] = useState<{ kind: "loading" } | { kind: "ok"; view: ParentFullReportView } | { kind: "inactive" } | { kind: "failed" }>({ kind: "loading" });
 

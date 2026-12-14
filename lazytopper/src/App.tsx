@@ -1520,8 +1520,8 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
               the friction this removes. The one-time token authorises it: 256-bit,
               5-minute, single-use, write-only, scoped to one slot. */}
           <Route path="/u/:token" element={withRouteSuspense(<QrAnswerUploadPage />)} />
-          {/* PARENT-REPORT-LINK-1: /r/:token shares the /u/:token lazy shell; QrAnswerUploadPage hands /r/* to the parent report page. */}
-          <Route path="/r/:token" element={withRouteSuspense(<QrAnswerUploadPage />)} />
+          {/* PARENT-REPORT-LINK-1: /r shares the /u/:token lazy shell; QrAnswerUploadPage hands /r/* to the parent report page. */}
+          <Route path="/r" element={withRouteSuspense(<QrAnswerUploadPage />)} />
           <Route path="/class-12/*" element={withRouteSuspense(<Class12App />)} />
 
           {/* Catch-all: redirect unknown routes to a sensible default */}

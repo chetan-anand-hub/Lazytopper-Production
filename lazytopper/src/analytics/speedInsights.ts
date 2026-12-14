@@ -21,7 +21,7 @@
  */
 import { ADMIN_PATH, analyticsEnabled, normalisePath, routerPathOf } from "./analytics";
 
-const HAND_OFF_PATH = /^\/u\/[^/]+/;
+const HAND_OFF_PATH = /^\/(?:u\/[^/]+|r$)/;
 
 let started = false;
 

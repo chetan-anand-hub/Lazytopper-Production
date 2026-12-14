@@ -102,7 +102,8 @@ function call(port, method, path, { body, headers = {} } = {}) {
 }
 const as = (uid) => ({ Authorization: `Bearer uid:${uid}` });
 const create = (s, uid = 'u1', body = { report: REPORT() }) => call(s.port, 'POST', '/api/parent-report', { body, headers: as(uid) });
-const view = (s, token) => call(s.port, 'GET', `/api/parent-report/${token}`);
+const view = (s, token) => call(s.port, 'POST', '/api/parent-report/full/view', { body: { token } });
+const revokeById = (s, id, uid) => call(s.port, 'POST', `/api/parent-report/${id}/revoke`, { body: {}, headers: uid ? as(uid) : {} });
 
 test('T1 token: 32 random bytes, base64url, 43 chars, unique, stored only as SHA-256', async () => {
   const seen = new Set();
@@ -135,24 +136,49 @@ test('A1 auth is required for create, list and revoke (401)', async () => {
     const made = await create(s);
     assert.equal((await call(s.port, 'POST', '/api/parent-report', { body: { report: REPORT() } })).status, 401);
     assert.equal((await call(s.port, 'GET', '/api/parent-report')).status, 401);
-    assert.equal((await call(s.port, 'POST', `/api/parent-report/${made.json.token}/revoke`, { body: {} })).status, 401);
+    assert.equal((await revokeById(s, made.json.id)).status, 401);
     assert.equal((await view(s, made.json.token)).status, 200, 'public view stays open');
   } finally { await s.close(); }
 });
 
-test('R1 revoke: owner can (by token or list id); a non-owner is rejected and the link survives', async () => {
+test('R1 revoke: by list id only; owner deletes the doc; a non-owner is rejected; a raw token is not accepted', async () => {
   const s = await start();
   try {
     const made = await create(s, 'u1');
-    const other = await call(s.port, 'POST', `/api/parent-report/${made.json.token}/revoke`, { body: {}, headers: as('u2') });
-    assert.equal(other.status, 404);
+    assert.equal((await revokeById(s, made.json.id, 'u2')).status, 404);
+    assert.equal((await view(s, made.json.token)).status, 200, 'non-owner must not stop it');
+    assert.equal((await revokeById(s, made.json.token, 'u1')).status, 404, 'a raw token must not revoke');
     assert.equal((await view(s, made.json.token)).status, 200);
     const listed = await call(s.port, 'GET', '/api/parent-report', { headers: as('u1') });
     assert.equal(listed.json.links.length, 1);
-    const byId = await call(s.port, 'POST', `/api/parent-report/${listed.json.links[0].id}/revoke`, { body: {}, headers: as('u1') });
-    assert.equal(byId.status, 200);
+    assert.equal((await revokeById(s, listed.json.links[0].id, 'u1')).status, 200);
+    assert.equal(s.db.docs.size, 0, 'the snapshot must be deleted, not just flagged');
     assert.equal((await view(s, made.json.token)).status, 404);
     assert.equal((await call(s.port, 'GET', '/api/parent-report', { headers: as('u1') })).json.links.length, 0);
+  } finally { await s.close(); }
+});
+
+test('X1 no GET path carries a token: GET /api/parent-report/<token> and /full/view are 404', async () => {
+  const s = await start();
+  try {
+    const made = await create(s);
+    assert.equal((await call(s.port, 'GET', `/api/parent-report/${made.json.token}`)).status, 404);
+    assert.equal((await call(s.port, 'GET', '/api/parent-report/full/view')).status, 404);
+    assert.equal((await call(s.port, 'POST', `/api/parent-report/${made.json.token}/revoke`, { body: {}, headers: as('u1') })).status, 404);
+  } finally { await s.close(); }
+});
+
+test('D1 sweep: this uid\'s expired docs are deleted on list and on create', async () => {
+  const s = await start();
+  try {
+    const old = await create(s, 'u1');
+    const other = await create(s, 'u2');
+    s.clock.t = NOW + LINK_TTL_MS + 1000;
+    await call(s.port, 'GET', '/api/parent-report', { headers: as('u1') });
+    assert.ok(!s.db.docs.has(`${COLLECTION}/${old.json.id}`), 'expired doc survived list');
+    assert.ok(s.db.docs.has(`${COLLECTION}/${other.json.id}`), "another uid's doc was swept");
+    await create(s, 'u2');
+    assert.ok(!s.db.docs.has(`${COLLECTION}/${other.json.id}`), 'expired doc survived create');
   } finally { await s.close(); }
 });
 
@@ -173,14 +199,16 @@ test('E1 expiry at 30 days; E2 missing / expired / revoked answer the IDENTICAL 
   try {
     const a = await create(s, 'u1');
     const b = await create(s, 'u1');
-    await call(s.port, 'POST', `/api/parent-report/${b.json.token}/revoke`, { body: {}, headers: as('u1') });
+    const bDoc = s.db.docs.get(`${COLLECTION}/${b.json.id}`);
+    s.db.docs.set(`${COLLECTION}/${b.json.id}`, { ...bDoc, revoked: true }); // a flagged-but-present doc
     assert.equal((await view(s, a.json.token)).status, 200);
     const missing = await view(s, mintToken());
     const malformed = await view(s, 'short');
+    const noBody = await call(s.port, 'POST', '/api/parent-report/full/view', { body: {} });
     const revoked = await view(s, b.json.token);
     s.clock.t = NOW + LINK_TTL_MS + 1;
     const expired = await view(s, a.json.token);
-    for (const r of [missing, malformed, revoked, expired]) {
+    for (const r of [missing, malformed, noBody, revoked, expired]) {
       assert.equal(r.status, 404);
       assert.equal(r.text, missing.text, 'the 404 body differs');
       assert.equal(r.headers['cache-control'], 'no-store');

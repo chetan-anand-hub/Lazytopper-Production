@@ -126,8 +126,7 @@ export function analyticsEnabled(): boolean {
  * leaving the page.
  */
 const REDACTIONS: ReadonlyArray<readonly [RegExp, string]> = [
-  // /u/<token> (QR hand-off) and /r/<token> (PARENT-REPORT-LINK-1 parent link): the token is a capability.
-  [/^\/([ur])\/[^/]+.*$/, "/$1/:token"],
+  [/^\/u\/[^/]+.*$/, "/u/:token"],
 ];
 
 /**

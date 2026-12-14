@@ -230,7 +230,6 @@
           p = String(p || "/").split("?")[0].split("#")[0];
           if (p.charAt(0) !== "/") p = "/" + p;
           if (/^\/u\/[^/]+.*$/.test(p)) p = "/u/:token";
-          if (/^\/r\/[^/]+.*$/.test(p)) p = "/r/:token"; // PARENT-REPORT-LINK-1: the parent link's token is a capability
           p = p
             .split("/")
             .map(function (s) {
@@ -303,7 +302,6 @@
           p = String(p || "/").split("?")[0].split("#")[0];
           if (p.charAt(0) !== "/") p = "/" + p;
           if (/^\/u\/[^/]+.*$/.test(p)) p = "/u/:token";
-          if (/^\/r\/[^/]+.*$/.test(p)) p = "/r/:token"; // PARENT-REPORT-LINK-1: the parent link's token is a capability
           p = p
             .split("/")
             .map(function (s) {
