@@ -47,7 +47,7 @@ import { MISTAKE_TYPE_LABEL, UNTYPED_MARKS_NOTE } from "../lib/mistakeDisplay";
 import { buildActionableDesktopTopicHubContent } from "../lib/desktop/topicHubContent";
 import { meReturnTo, meSectionFromHash } from "../lib/nav/meBack";
 import { withQuery, type DesktopRouteContext, type DesktopSubject } from "../lib/desktop/navigation";
-import { type ConceptSetContext } from "../lib/desktop/conceptSetPath";
+import { conceptSetClick, resolveConceptSetPath, type ConceptSetContext } from "../lib/desktop/conceptSetPath";
 import { UpgradeSheet } from "../components/subscription/UpgradeSheet";
 // SETTINGS-USAGE-1: the fair-use card moved to Settings; an old /me#usage link opens it there.
 import { requestOpenSettings } from "../components/account/settingsDoor";
@@ -519,14 +519,41 @@ export default function MeProgressPage() {
     () => (gate && all ? fixAreasFrom(all, paper, paperByChapter) : []),
     [gate, all, paper, paperByChapter],
   );
-  const fixHref = useCallback(
-    (c: FixConcept) =>
-      c.slug
-        ? meChapterPractisePath({ slug: c.slug, subject: paper, label: c.label }, FIX_CTX)
-        : meConceptPractisePath(paper, { label: c.label, ...(c.chapterKey ? { chapter: c.chapterKey } : {}) }, FIX_CTX),
-    [paper],
+  // "Fix this" opens the FOCUSED set (topic + focus + focusBankIds + strictFocus) of the area's weakest open concept, so practice stays
+  // auto-filtered to the weakness; only an area with no resolvable concept falls back to the chapter practice path.
+  const weakestRef = useCallback(
+    (c: FixConcept) => (c.concepts?.[0] ? { label: c.concepts[0], ...(c.chapterKey ? { chapter: c.chapterKey } : {}) } : null),
+    [],
   );
-  const onFix = useCallback((_c: FixConcept) => undefined, []);
+  const [fixResolved, setFixResolved] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let live = true;
+    fixConcepts.slice(0, 12).forEach((c) => {
+      const ref = weakestRef(c);
+      if (!ref) return;
+      const k = `${paper}|${c.key}`;
+      resolveConceptSetPath(paper, ref, FIX_CTX).then(
+        (to) => { if (live) setFixResolved((m) => (m[k] === to ? m : { ...m, [k]: to })); },
+        () => undefined,
+      );
+    });
+    return () => { live = false; };
+  }, [fixConcepts, paper, weakestRef]);
+  const fixHref = useCallback(
+    (c: FixConcept) => {
+      const ref = weakestRef(c);
+      if (ref) return fixResolved[`${paper}|${c.key}`] ?? meConceptPractisePath(paper, ref, FIX_CTX);
+      return c.slug ? meChapterPractisePath({ slug: c.slug, subject: paper, label: c.label }, FIX_CTX) : meConceptPractisePath(paper, { label: c.label, ...(c.chapterKey ? { chapter: c.chapterKey } : {}) }, FIX_CTX);
+    },
+    [paper, weakestRef, fixResolved],
+  );
+  const onFix = useCallback(
+    (c: FixConcept) => {
+      const ref = weakestRef(c);
+      return ref ? conceptSetClick(navigate, paper, ref, FIX_CTX, BACK_STATE) : undefined;
+    },
+    [navigate, paper, weakestRef],
+  );
   const topConcept = fixConcepts[0] ?? null;
   const doNext = topConcept
     ? { label: topConcept.label, marks: topConcept.marks, to: fixHref(topConcept), onClick: onFix(topConcept) }

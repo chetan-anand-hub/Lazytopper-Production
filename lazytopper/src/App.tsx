@@ -1508,7 +1508,7 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
             path="/me"
             element={
               <RequireAuth>
-                <MobileSelfChrome title="Me" subtitle="Your study mirror">
+                <MobileSelfChrome title="Progress" subtitle="Progress & results">
                   {withRouteSuspense(<MeProgressPage />)}
                 </MobileSelfChrome>
               </RequireAuth>

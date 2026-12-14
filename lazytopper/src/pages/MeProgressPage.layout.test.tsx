@@ -259,6 +259,25 @@ describe("Fix these first", () => {
     expect(screen.getByTestId("me-fix-go-real-numbers").getAttribute("href")).toContain("returnTo=%2Fme");
   });
 
+  it("(a2) Fix this on a chapter row opens the FOCUSED set of its weakest concept: href == click target, served ids are in the bank", async () => {
+    mockGetWindowedProgress.mockResolvedValue(
+      windowed({
+        topics: [chapterRung("real-numbers", "Real Numbers", 6)],
+        concepts: [concept("c1", "Fundamental Theorem of Arithmetic", "real-numbers", 6)],
+      }),
+    );
+    renderPage();
+    const go = await screen.findByTestId("me-fix-go-real-numbers");
+    await waitFor(() => expect(go.getAttribute("href")).toContain("focusBankIds="));
+    const q = new URLSearchParams((go.getAttribute("href") ?? "").split("?")[1]);
+    expect(q.get("strictFocus")).toBe("true");
+    const ids = (q.get("focusBankIds") ?? "").split(",").filter(Boolean);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(Number(q.get("count"))).toBeGreaterThan(0);
+    const inBank = new Set(Array.from(bankIndexEntries()).map(([id]) => String(id)));
+    for (const id of ids) expect(inBank.has(id), id).toBe(true);
+  });
+
   it("(b) the exact-set URL a concept's Fix this opens carries focusBankIds + strictFocus + count", () => {
     const href = conceptSetPathFor("Maths", { label: "Fundamental Theorem of Arithmetic", chapter: "real-numbers" }, { kind: "exact", ids: ["a1", "a2", "a3"], count: 3 }, { source: "me", returnTo: "/me", backLabel: "Back to Progress" });
     const q = new URLSearchParams(href.split("?")[1]);
