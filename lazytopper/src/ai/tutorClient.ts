@@ -65,6 +65,8 @@ export interface TutorTurn {
 export interface TutorFigureOption {
   key: string;
   label: string;
+  /** TUTOR-INLINE-FIG-1 - the reply will render this figure's image inline in the chat bubble. */
+  hasImage?: boolean;
   /** True when the concept also has a curated, exact NCERT page the panel can show.
    *
    *  The wire copy of `hasNcertPage` on CatalogueFigureOption (pages/tutor/conceptVisualCatalogue.ts)

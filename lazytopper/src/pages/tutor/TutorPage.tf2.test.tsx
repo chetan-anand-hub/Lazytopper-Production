@@ -110,13 +110,14 @@ describe("T3 · a cut-off reply carries a Continue button", () => {
 });
 
 /* ── T4 ─────────────────────────────────────────────────────────────────────── */
-// A real board chapter with a concept whose diagram resolves to an IMAGE (no Storage probe).
+// A real board chapter with a concept whose diagram opens the PANEL (an interactive offer, no Storage probe):
+// TUTOR-INLINE-FIG-1 - a concept with an image shows it inline in the bubble instead of opening the panel.
 const FIG = (() => {
   for (const row of conceptFigureCatalogue) {
     if (!isTutorTopicKeyAllowed(row.topicKey)) continue;
     const t2 = { subject: row.subject as "maths" | "science", topicKey: row.topicKey };
     const hit = renderableFiguresForTopic(t2).find(
-      (f) => resolveConceptVisual({ ...t2, conceptKey: f.key })?.body.kind === "image",
+      (f) => resolveConceptVisual({ ...t2, conceptKey: f.key })?.body.kind === "interactive" && !f.hasImage,
     );
     if (hit) return { ...t2, key: hit.key };
   }
