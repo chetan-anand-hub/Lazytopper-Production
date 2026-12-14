@@ -273,6 +273,8 @@ function normalizeDemoQuestion(input) {
  * Anything malformed is dropped; nothing usable → null (the prompt renders no block).
  */
 const RW_WORK_BUDGET = 1500;
+const RW_NOTE_BUDGET = 1200;
+const RW_MAX_STEPS = 20;
 const RW_GROUPS = new Set(['knowledge', 'careless', 'examTechnique']);
 function rwFree(v, max) {
   if (typeof v !== 'string' || max <= 0) return '';
@@ -293,6 +295,9 @@ function normalizeReturnedWork(input) {
   // grader's note, and the owner group of the step's mistake type. Bounded: one step's working <= 300
   // chars, all working together <= RW_WORK_BUDGET, so a long answer is cut, never the request.
   let workBudget = RW_WORK_BUDGET;
+  // review #7: the grader notes share one budget too, and at most RW_MAX_STEPS steps are handed over, so the
+  // whole block stays a few KB whatever the client sends.
+  let noteBudget = RW_NOTE_BUDGET;
   if (Array.isArray(rw.steps)) {
     for (const s of rw.steps) {
       if (!s || typeof s !== 'object') continue;
@@ -313,11 +318,14 @@ function normalizeReturnedWork(input) {
         step.awarded = awarded;
         step.max = max;
       }
-      const note = rwFree(s.note, 200);
-      if (note) step.note = note;
+      const note = rwFree(s.note, Math.min(200, noteBudget));
+      if (note) {
+        step.note = note;
+        noteBudget -= note.length;
+      }
       if (RW_GROUPS.has(s.type)) step.type = s.type;
       steps.push(step);
-      if (steps.length >= 60) break; // a paper has a handful of steps; cap defensively
+      if (steps.length >= RW_MAX_STEPS) break; // a question has a handful of steps; cap defensively
     }
   }
   // The question's own marks (awarded / total) and, for a daily-fix hop, the mistake's lost marks + group.
@@ -1006,7 +1014,8 @@ function createTutorRoute(deps) {
     const subjectName = subject === 'science' ? 'Science' : subject === 'maths' ? 'Maths' : 'Class 10 Maths and Science';
     const chapterGiven = String(payload.topicLabel || payload.topicKey || '').trim();
     const topicLabel = chapterGiven || subjectName;
-    const concept = typeof payload.concept === 'string' ? payload.concept.trim() : '';
+    // TUTOR-MI-FIX-1 (review #6): the concept is client text that reaches the prompt - same hygiene as the brief.
+    const concept = briefStr(payload.concept).replace(/["\u201c\u201d]/g, "'");
     const language =
       typeof payload.language === 'string' && payload.language.trim()
         ? payload.language.trim()
