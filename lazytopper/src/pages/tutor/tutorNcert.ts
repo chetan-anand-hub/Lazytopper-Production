@@ -48,3 +48,23 @@ export function tutorNcertLinks(topicKey: string, selfHref: string, figurePage: 
     };
   });
 }
+
+/**
+ * TUTOR-AUTO-FIG-1 - the one-tap "See Fig. on NCERT p.N" link of a reply whose concept has a curated NCERT page:
+ * the Hub reader of the PAGE's own chapter (a Human-Eye concept can cite a page of the Light chapter), opened AT that
+ * page (printed page -> page within the chapter file, notes/ncertPdfOffsets), returning to this tutor thread. Never
+ * the chapter's first page in place of a known page: no matching chapter row, or an unusable page -> null.
+ */
+export function ncertFigurePageLink(ref: NcertPageRefData | null | undefined, selfHref: string): TutorNcertLink | null {
+  if (!ref || !(ref.page > 0)) return null;
+  const row = NCERT_CLASS10_CHAPTERS.find((r) => r.storageSubject === ref.subject && r.chapter === ref.chapter);
+  if (!row || !row.stored) return null;
+  const page = ncertPdfPage(ref.subject, ref.chapter, ref.page);
+  if (!Number.isInteger(page) || page < 1) return null;
+  return {
+    code: ncertCode(row),
+    label: `See Fig. on NCERT p.${ref.page}`,
+    to: `${ncertReadPath(row, selfHref, "Back to tutor")}&page=${page}`,
+    page,
+  };
+}

@@ -231,58 +231,190 @@ function figureFitsAsk(studentText, figureKey, figureLabel) {
   return ask.some((w) => fig.has(w) || [...fig].some((f) => f.length >= 5 && (f.startsWith(w) || w.startsWith(f))));
 }
 
+/* TUTOR-AUTO-FIG-1 - the figure is attached by CODE, not left to the model's word choice (owner ruling 15 Dec 2026:
+ * "a student wont know what prompt to type to see the images/figures"). When the model emitted no valid figure tag,
+ * the concept being explained is resolved deterministically from the client's closed figure list:
+ *   1. the student's ask names it (content words vs the option's key + label + cues, rarer words weigh more);
+ *   2. else, on a visual ask with nothing named ("iska diagram dikhao", "चित्र दिखाओ"): the thread's current
+ *      concept (the last figure shown, else the arrival concept);
+ *   3. else the reply itself is clearly about ONE listed concept (>= 2 weighted cue hits, a clear winner);
+ *   4. else, before any figure was shown, the arrival concept.
+ * A tie is never guessed (no figure). It fires on the FIRST explanation of a concept in the thread (a key the
+ * client reports as already shown is not repeated unless the student asks to see it), and never when the student
+ * said they don't want a diagram. Script-agnostic: Devanagari words simply never match a cue. */
+const OPT_OUT_RE = new RegExp(
+  [
+    "\\b(no|without|don'?t|do\\s+not|skip|stop)\\b[^.\\n]{0,25}\\b(diagrams?|figures?|pictures?|images?|chitra)\\b",
+    '\\b(diagrams?|figures?|pictures?|images?|chitra)\\b[^.\\n]{0,15}\\b(nahi|nahin|mat|nai)\\b',
+    '\\bbina\\s+(diagram|figure|picture|chitra)',
+    '(चित्र|डायग्राम|आरेख)[^।\\n]{0,15}(नहीं|मत)',
+    'बिना\\s*(चित्र|डायग्राम|आरेख)',
+  ].join('|'),
+  'i',
+);
+const HI_VISUAL_ASK_RE = /चित्र|डायग्राम|आरेख|दिखाओ|दिखाइए|दिखा\s*दो|\bdikhao\b|\bdikhaiye\b|\bdikha\s*do\b/i;
+const AUTO_STOP = new Set(['diagram', 'figure', 'picture', 'image', 'formula', 'kaise', 'kya', 'hota', 'hoti', 'karta', 'karte',
+  'samjhao', 'samjha', 'batao', 'bata', 'kyun', 'kaun', 'kitna', 'iska', 'iski', 'uska', 'wala', 'wali', 'matlab', 'example',
+  'question', 'answer', 'class', 'chapter', 'board', 'exam', 'marks', 'mark', 'step', 'steps', 'their', 'which', 'where', 'when',
+  'these', 'those', 'because', 'other', 'first', 'second', 'value', 'given', 'using', 'like', 'more', 'than', 'then', 'only']);
+const autoWords = (text) => [...new Set(contentWords(text).filter((w) => !AUTO_STOP.has(w)))];
+function isVisualAsk(text) {
+  const t = String(text || '');
+  return VISUAL_ASK_RE.test(t) || HI_VISUAL_ASK_RE.test(t);
+}
+function saysNoFigure(texts) {
+  return (Array.isArray(texts) ? texts : [texts]).some((t) => OPT_OUT_RE.test(String(t || '')));
+}
+function optionWords(f) {
+  return new Set(contentWords(`${f.key.replace(/-/g, ' ')} ${f.label || ''} ${(f.cues || []).join(' ')}`).filter((w) => !AUTO_STOP.has(w)));
+}
+// Prefix match only from 6 letters, so "stomach" never hits "stoma" (a tie would then hide the right figure).
+const wordHits = (w, set) => set.has(w) || [...set].some((f) => f.length >= 6 && w.length >= 6 && (f.startsWith(w) || w.startsWith(f)));
+// The option key's first two words as a phrase ("lens formula", "two tangents", "double circulation"): naming the
+// concept outright outweighs single shared words ("lens" is in both the lens-formula and the ray-diagram rows).
+const PHRASE_SKIP = new Set(['of', 'a', 'an', 'the', 'and', 'in', 'on', 'at', 'to', 'vs']);
+function keyPhrase(key) {
+  const t = String(key).split('-');
+  return t.length >= 2 && !PHRASE_SKIP.has(t[0]) && !PHRASE_SKIP.has(t[1]) ? `${t[0]} ${t[1]}` : '';
+}
+const flat = (text) => ` ${String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\b([a-z]{3,})s\b/g, '$1')} `;
+/** Weighted hits of `text` on each option (rarer words weigh more, a key phrase +2), best first. */
+function scoreOptions(text, options) {
+  const words = autoWords(text);
+  const sets = options.map((f) => optionWords(f));
+  const df = (w) => sets.filter((s) => wordHits(w, s)).length || 1;
+  const t = flat(text);
+  return options.map((f, i) => {
+    const hit = words.filter((w) => wordHits(w, sets[i]));
+    const phrase = keyPhrase(f.key);
+    const bonus = phrase && t.includes(` ${phrase.replace(/\b([a-z]{3,})s\b/g, '$1')} `) ? 2 : 0;
+    return { key: f.key, score: hit.reduce((a, w) => a + 1 / df(w), 0) + bonus, hits: hit.length + (bonus ? 1 : 0) };
+  }).sort((a, b) => b.score - a.score);
+}
+/** The CLEAR winner of `text`, or { tie: [keys] } when the top is shared, or null. */
+function bestOption(text, options, minScore, minHits) {
+  const scored = scoreOptions(text, options);
+  const top = scored[0];
+  if (!top || top.score < minScore || top.hits < minHits) return null;
+  const tied = scored.filter((x) => x.score >= top.score - 1e-9);
+  if (tied.length > 1) return { tie: tied.map((x) => x.key) }; // a tie is never guessed
+  return top;
+}
+function resolveAutoFigure({ studentText, replyText, figures, shownKeys, conceptLabel, studentTexts }) {
+  const options = Array.isArray(figures) ? figures : [];
+  if (options.length === 0) return null;
+  if (saysNoFigure(studentTexts && studentTexts.length ? studentTexts : [studentText])) return null;
+  const shown = Array.isArray(shownKeys) ? shownKeys : [];
+  const visual = isVisualAsk(studentText);
+  const label = String(conceptLabel || '').trim();
+  const arrival = label ? options.find((f) => f.label === label || f.label.startsWith(`${label} \u2014`)) : null;
+  let key = null;
+  const ask = bestOption(studentText, options, 0.0001, 1);
+  if (ask && ask.key) key = ask.key;
+  else if (ask && ask.tie) {
+    // The ask names a few listed concepts equally: the reply decides among THOSE only (never a new one).
+    const among = bestOption(replyText, options.filter((f) => ask.tie.includes(f.key)), 0.0001, 1);
+    if (among && among.key) key = among.key;
+  } else if (visual && (shown.length || arrival)) key = shown.length ? shown[shown.length - 1] : arrival.key;
+  else {
+    const reply = bestOption(replyText, options, 1.5, 2);
+    if (reply && reply.key) key = reply.key;
+    else if (arrival && shown.length === 0) key = arrival.key;
+  }
+  if (!key) return null;
+  if (shown.includes(key) && !visual) return null; // first explanation only; a visual ask repeats it
+  return key;
+}
+function normalizeShownFigures(input, validKeys) {
+  if (!Array.isArray(input)) return [];
+  const out = [];
+  for (const k of input) {
+    const v = typeof k === 'string' ? k.trim() : '';
+    if (v && validKeys.has(v) && !out.includes(v)) out.push(v);
+  }
+  return out.slice(-40);
+}
+
+/* TUTOR-AUTO-FIG-1 (eval HS05): a reply that is the model's own chain-of-thought ("Thinking process: 1. **Analyze the
+ * User's Query** ...") is never sent to the student; the route answers with its honest empty-reply fallback instead.
+ * Narrow on purpose: only a reply that OPENS with such a preamble. */
+const REASONING_LEAK_RE = /^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*(?:thinking\s+process|thought\s+process|my\s+(?:thinking|reasoning)|internal\s+reasoning|chain\s+of\s+thought)\s*(?:\*\*)?\s*:|^\s*1\.\s*\*\*\s*analy[sz]e\s+the\s+(?:user|student)/i;
+function isReasoningLeak(text) {
+  return REASONING_LEAK_RE.test(String(text || ''));
+}
+
 /* TUTOR-VISUAL-1 V3 - the honesty net. When no valid figure resolved, a sentence that says the diagram / page is
  * "in the panel" / "beside us" / "on the right" is false: it is rewritten to point at the permanent NCERT
  * button. Internal words ("visual panel list", "our panel list") never reach the student. */
-const PANEL_CLAIM_SENTENCE_RE = /\bbeside\s+us\b|\bin\s+the\s+(side\s+)?panel\b|\b(diagram|figure|picture|page)\b[^.\n]{0,40}\b(beside|next\s+to|alongside|on\s+(the\s+)?(right|side)|right\s+there)\b|\b(look\s+at|see|check|open)\s+the\s+(diagram|figure|panel|picture)\b/i;
+const EN_PANEL_CLAIM_RE = /\bbeside\s+us\b|\bin\s+the\s+(side\s+)?panel\b|\b(diagram|figure|picture|page)\b[^.\n]{0,40}\b(beside|next\s+to|alongside|on\s+(the\s+)?(right|side)|right\s+there)\b|\b(look\s+at|see|check|open)\s+the\s+(diagram|figure|panel|picture)\b/i;
+// TUTOR-AUTO-FIG-1 (eval HM04 / ST02): the same claim in Hinglish / Devanagari - "side panel check kar sakte ho",
+// "बगल वाले panel में", "side mein". A bare "panel" is always the app's panel in a tutor reply ("solar panel" excepted).
+const HI_PANEL_CLAIM_RE = /(?<!solar\s)\bpanels?\b|पैनल|बगल|\bbagal\b|\bside\s+(?:me|mein|main|par|pe)\b|साइड\s*(?:में|पर)/i;
+const PANEL_CLAIM_SENTENCE_RE = { test: (s) => EN_PANEL_CLAIM_RE.test(s) || HI_PANEL_CLAIM_RE.test(s) };
 const INTERNAL_JARGON_RE = /\bvisual\s+panel(\s+list)?\b|\bpanel\s+list\b|\bour\s+(figure|visual)\s+list\b|\bcurated\s+(set|list|diagram)s?\b/i;
 const NCERT_BUTTON_LINE = 'You can open this chapter in your NCERT book with the "NCERT Ch" button below the chat.';
 /* TUTOR-INLINE-FIG-1: when the reply's figure is rendered INLINE in the bubble, a sentence that points at a panel
  * ("the diagram beside us ... right there in the panel") is rewritten to "Here's the NCERT diagram:" - the image is
  * right under the text, wherever the panel is. Teaching half after a colon is kept; a pure pointer sentence is dropped. */
 const INLINE_LEAD = "Here's the NCERT diagram:";
-function inlineFigureText(text) {
-  const parts = String(text).split(/(?<=[.!?])\s+|\n/);
-  let changed = false;
-  let led = false;
+/* TUTOR-AUTO-FIG-1 (eval: 5/6 stomata replies arrived as ONE paragraph): the rewriters split on sentence ends AND
+ * line breaks but now KEEP each separator, so a rewritten reply keeps its lines, lists and paragraphs. */
+function splitKeepingBreaks(text) {
+  const bits = String(text).split(/((?<=[.!?\u0964])[ \t]+|\n)/);
   const out = [];
-  for (const sentence of parts) {
-    if (PANEL_CLAIM_SENTENCE_RE.test(sentence)) {
+  for (let i = 0; i < bits.length; i += 2) out.push({ s: bits[i], sep: bits[i + 1] || '' });
+  return out;
+}
+function joinKeepingBreaks(items) {
+  return items.map((x) => x.s + x.sep).join('')
+    .replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+const teachingHalf = (sentence, bad) => {
+  const at = sentence.indexOf(':');
+  const rest = at >= 0 ? sentence.slice(at + 1).trim() : '';
+  return rest && !bad(rest) ? rest.charAt(0).toUpperCase() + rest.slice(1) : '';
+};
+/* The pointer sentence goes (its teaching half stays in place) and "Here's the NCERT diagram:" closes the text, so
+ * the lead sits right above the image instead of stranded mid-reply. */
+function inlineFigureText(text, lead = INLINE_LEAD) {
+  const items = splitKeepingBreaks(text);
+  let changed = false;
+  for (const it of items) {
+    if (PANEL_CLAIM_SENTENCE_RE.test(it.s)) {
       changed = true;
-      if (!led) { out.push(INLINE_LEAD); led = true; }
-      const at = sentence.indexOf(':');
-      const rest = at >= 0 ? sentence.slice(at + 1).trim() : '';
-      if (rest && !PANEL_CLAIM_SENTENCE_RE.test(rest)) out.push(rest.charAt(0).toUpperCase() + rest.slice(1));
-      continue;
+      it.s = teachingHalf(it.s, (r) => PANEL_CLAIM_SENTENCE_RE.test(r));
+      if (!it.s && it.sep !== '\n') it.sep = '';
     }
-    out.push(sentence);
   }
   if (!changed) return { text, changed: false };
-  return { text: out.join(' ').replace(/[ \t]{2,}/g, ' ').trim(), changed: true };
+  const body = joinKeepingBreaks(items);
+  return { text: body ? `${body}\n\n${lead}` : lead, changed: true };
+}
+/* A figure shown as a one-tap NCERT PAGE button (no inline image): a panel pointer becomes a pointer at that button. */
+const PAGE_BUTTON_LEAD = 'Tap the "See Fig. on NCERT" button below to open the exact NCERT page.';
+function pageFigureText(text) {
+  return inlineFigureText(text, PAGE_BUTTON_LEAD);
 }
 function honestPanelText(text, hasFigure) {
-  const parts = String(text).split(/(?<=[.!?])\s+|\n/);
+  const items = splitKeepingBreaks(text);
   let changed = false;
   let pointed = false;
-  const out = [];
-  for (const sentence of parts) {
-    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(sentence);
-    if (claim || INTERNAL_JARGON_RE.test(sentence)) {
+  for (const it of items) {
+    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(it.s);
+    if (claim || INTERNAL_JARGON_RE.test(it.s)) {
       changed = true;
-      if (!pointed) out.push(NCERT_BUTTON_LINE);
-      pointed = true;
       // "Look at the diagram beside us: the ray bends ..." keeps its teaching half (after the colon).
-      const at = sentence.indexOf(':');
-      const rest = at >= 0 ? sentence.slice(at + 1).trim() : '';
-      if (rest && !PANEL_CLAIM_SENTENCE_RE.test(rest) && !INTERNAL_JARGON_RE.test(rest)) {
-        out.push(rest.charAt(0).toUpperCase() + rest.slice(1));
-      }
-      continue;
+      const rest = teachingHalf(it.s, (r) => PANEL_CLAIM_SENTENCE_RE.test(r) || INTERNAL_JARGON_RE.test(r));
+      const parts = [];
+      if (!pointed) parts.push(NCERT_BUTTON_LINE);
+      pointed = true;
+      if (rest) parts.push(rest);
+      it.s = parts.join(' ');
+      if (!it.s && it.sep !== '\n') it.sep = '';
     }
-    out.push(sentence);
   }
   if (!changed) return { text, changed: false };
-  return { text: out.filter((x) => x !== undefined).join(' ').replace(/[ \t]{2,}/g, ' ').trim(), changed: true };
+  return { text: joinKeepingBreaks(items), changed: true };
 }
 
 /**
@@ -307,7 +439,12 @@ function normalizeFigures(input) {
     const key = f && typeof f.key === 'string' ? f.key.trim() : '';
     const label = f && typeof f.label === 'string' ? f.label.trim() : '';
     if (/^[a-z0-9-]+$/.test(key) && label) {
-      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true });
+      // TUTOR-AUTO-FIG-1: `cues` (the figure's own words, e.g. "stomata", "kidney") are for the server's concept
+      // matcher ONLY - never prompt text. Whitelisted to short lower-case words.
+      const cues = Array.isArray(f.cues)
+        ? f.cues.filter((c) => typeof c === 'string' && /^[a-z0-9-]{2,30}$/.test(c)).slice(0, 30)
+        : [];
+      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true, ...(cues.length ? { cues } : {}) });
     }
   }
   return out.slice(0, 40); // a topic has a handful; cap defensively
@@ -1103,6 +1240,8 @@ function createTutorRoute(deps) {
     // returned key against exactly this set so only a real, curated figure can surface.
     const figures = normalizeFigures(payload.figures);
     const figureKeys = new Set(figures.map((f) => f.key));
+    // TUTOR-AUTO-FIG-1: the figure keys already shown earlier in THIS thread (client-reported, whitelisted).
+    const shownFigures = normalizeShownFigures(payload.shownFigures, figureKeys);
     // Build lane: the just-board-marked C&I work handed as return-turn context (Piece 1 + the
     // eval-gated §6.3 digest). Additive + optional — rebuilt at the trust boundary; null when
     // absent or malformed, and the prompt then renders no block. The tutor never grades (D-TUT-8):
@@ -1265,6 +1404,11 @@ function createTutorRoute(deps) {
       if (!raw) {
         return sendJson(res, 502, { error: 'The tutor returned an empty reply. Please try again.' });
       }
+      // TUTOR-AUTO-FIG-1 (eval HS05): leaked chain-of-thought is never a reply - same honest fallback as an empty one.
+      if (isReasoningLeak(raw)) {
+        telemetry.increment('tutor.reasoning_leak');
+        return sendJson(res, 502, { error: 'The tutor returned an empty reply. Please try again.' });
+      }
       // Fix 3: pull the machine-readable intent tag OUT of the prose the student sees, and
       // return it as a sibling `offer` field the UI gates ONE round-trip CTA on. Robust:
       // a missing/garbled tag yields offer:null (no CTA, never a crash). Runs on the model
@@ -1303,7 +1447,7 @@ function createTutorRoute(deps) {
         }
       }
       // The template points at no diagram, so an overridden reply never opens a panel.
-      const figure = offerSource === 'attribution-override' ? null : figureOut.figure;
+      let figure = offerSource === 'attribution-override' ? null : figureOut.figure;
       // TUTOR-FIX-2 T11 safety net: the model emitted no offer, but the student plainly asked
       // to be checked / to practise -> set the offer anyway (never overrides a model tag).
       if (!offer && offerIntent) {
@@ -1329,10 +1473,26 @@ function createTutorRoute(deps) {
           telemetry.increment('tutor.drawing_rejected');
         }
       }
+      // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
+      // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).
+      if (!figure && !drawing && offerSource !== 'attribution-override') {
+        const auto = resolveAutoFigure({
+          studentText: studentLast,
+          replyText: text,
+          figures,
+          shownKeys: shownFigures,
+          conceptLabel: concept,
+          studentTexts: studentTurns.slice(-4),
+        });
+        if (auto) {
+          figure = auto;
+          telemetry.increment('tutor.figure_auto');
+        }
+      }
       // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
       const figOption = figure ? figures.find((f) => f.key === figure) : null;
-      if (figOption && figOption.hasImage) {
-        const inline = inlineFigureText(text);
+      if (figOption && (figOption.hasImage || figOption.hasNcertPage)) {
+        const inline = figOption.hasImage ? inlineFigureText(text) : pageFigureText(text);
         if (inline.changed) {
           text = inline.text;
           telemetry.increment('tutor.inline_figure_wording');
@@ -1378,6 +1538,10 @@ module.exports = {
   figureFitsAsk,
   honestPanelText,
   inlineFigureText,
+  pageFigureText,
+  resolveAutoFigure,
+  isReasoningLeak,
+  normalizeShownFigures,
   normalizeDemoQuestion,
   normalizeFigures,
   normalizeReturnedWork,

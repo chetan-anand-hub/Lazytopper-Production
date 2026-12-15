@@ -10,7 +10,7 @@ import { renderHook, waitFor, act, cleanup } from "@testing-library/react";
 const { track, callTutor, stored } = vi.hoisted(() => ({
   track: vi.fn(),
   callTutor: vi.fn(),
-  stored: { messages: [] as Array<{ role: string; content: string; kind?: string }> },
+  stored: { messages: [] as Array<{ role: string; content: string; kind?: string; figure?: string }> },
 }));
 vi.mock("../../analytics/analytics", () => ({ trackOnboardingEvent: track }));
 vi.mock("../../services/sessionRecords", () => ({
@@ -98,5 +98,33 @@ describe("[FU-PRACTICE-COUNT-PASSTHROUGH] · the overlay seed carries the studen
     act(() => r.result.current.send("Test me with 5 questions"));
     await waitFor(() => expect(callTutor).toHaveBeenCalled());
     expect(new URL(`https://x${r.result.current.quickPracticeHref}`).searchParams.get("count")).toBe("5");
+  });
+});
+
+// TUTOR-AUTO-FIG-1 - the request reports the figures this thread already showed, so the server attaches a concept's
+// figure on its FIRST explanation only.
+describe("TUTOR-AUTO-FIG-1 · shownFigures on the wire", () => {
+  it("a fresh thread sends none; the next turn sends the one the reply carried", async () => {
+    callTutor.mockResolvedValue({ reply: "Nephrons filter blood.", offer: null, figure: "excretion-nephron" });
+    const r = render();
+    act(() => r.result.current.send("how does the kidney work?"));
+    await waitFor(() => expect(r.result.current.status).toBe("idle"));
+    expect(callTutor.mock.calls[0][0].shownFigures).toEqual([]);
+    act(() => r.result.current.send("and the ureter?"));
+    await waitFor(() => expect(callTutor).toHaveBeenCalledTimes(2));
+    expect(callTutor.mock.calls[1][0].shownFigures).toEqual(["excretion-nephron"]);
+  });
+
+  it("a restored thread reports every figure it already showed, once", async () => {
+    stored.messages = [
+      { role: "user", content: "heart?" },
+      { role: "tutor", content: "Four chambers.", figure: "transportation-heart-and-double-circulation" },
+      { role: "user", content: "again" },
+      { role: "tutor", content: "Again.", figure: "transportation-heart-and-double-circulation" },
+    ];
+    const r = render();
+    act(() => r.result.current.send("now the kidney"));
+    await waitFor(() => expect(callTutor).toHaveBeenCalled());
+    expect(callTutor.mock.calls[0][0].shownFigures).toEqual(["transportation-heart-and-double-circulation"]);
   });
 });

@@ -44,3 +44,22 @@ describe("T4.1 · renderableFiguresForTopic", () => {
     expect(offeredSomewhere).toBe(true);
   });
 });
+
+// TUTOR-AUTO-FIG-1 - each option carries its figure's cue words for the SERVER's concept matcher (never the label).
+describe("TUTOR-AUTO-FIG-1 · figure cues", () => {
+  it("the nephron option carries kidney / urine cues; the label stays the model's label", () => {
+    const opts = renderableFiguresForTopic({ subject: "science", topicKey: "life-processes" });
+    const nephron = opts.find((f) => f.key === "excretion-nephron")!;
+    expect(nephron.cues).toEqual(expect.arrayContaining(["kidney", "nephron", "urine"]));
+    expect(nephron.label).not.toMatch(/kidney/);
+    const stomata = opts.find((f) => f.key === "transport-in-plants-xylem-phloem")!;
+    expect(stomata.cues).toEqual(expect.arrayContaining(["stomata", "guard", "pore"]));
+    for (const f of opts) for (const c of f.cues ?? []) expect(c).toMatch(/^[a-z0-9-]{2,30}$/);
+  });
+  it("a page-only concept carries its curated cues; a concept with neither sends none", () => {
+    const elec = renderableFiguresForTopic({ subject: "science", topicKey: "electricity" });
+    expect(elec.find((f) => f.key === "joules-heating")?.cues).toEqual(expect.arrayContaining(["heat", "heater"]));
+    const cg = renderableFiguresForTopic({ subject: "maths", topicKey: "coordinate-geometry" });
+    expect(cg.find((f) => f.key === "midpoint-formula")?.cues).toBeUndefined();
+  });
+});

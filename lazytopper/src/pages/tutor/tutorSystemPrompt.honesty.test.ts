@@ -137,7 +137,7 @@ describe("TUTOR-MIND-4 - NCERT page honesty", () => {
 
   it("the NCERT-page claim is tied to the marker: only for a key marked [real NCERT page available]", () => {
     const p = build({ figures: LIGHT });
-    expect(p).toMatch(/Say the real NCERT page is in the panel ONLY if the key you chose is marked \[real NCERT page available\]; for a key without that marker, just emit the tag and describe the diagram, with no claim about an NCERT page/);
+    expect(p).toMatch(/Say the real NCERT page is one tap away ONLY if the key you chose is marked \[real NCERT page available\]; for a key without that marker, just emit the tag and describe the diagram, with no claim about an NCERT page/);
     expect(p).not.toMatch(/and tell them it is in the panel/);
   });
 

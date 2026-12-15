@@ -1108,7 +1108,7 @@ function figurePanelBlock(figures) {
     );
   }
   const items = list
-    .map((f) => `    - ${f.key}: ${f.label}${f.hasNcertPage === true ? ' [real NCERT page available]' : ''}`)
+    .map((f) => `    - ${f.key}: ${f.label}${f.hasNcertPage === true ? ' [real NCERT page available]' : ''}${f.hasImage === true ? ' [shown inline]' : ''}`)
     .join('\n');
   // The page directive is emitted ONLY when a listed key actually carries a page. With none, it
   // would describe a marker that appears nowhere in the list above — telling the model to look
@@ -1118,12 +1118,12 @@ function figurePanelBlock(figures) {
     ? ''
     : `\nTHE NCERT PAGE — SAY IT, DON'T WAIT TO BE ASKED: a key marked ` +
       `"[real NCERT page available]" above has the ACTUAL page from the student's own NCERT textbook, ` +
-      `and the app puts it in that same panel. On the turn where you signal that key, TELL THE STUDENT ` +
-      `it is there, in plain words a 15-year-old would use — e.g. "the real NCERT page for this is ` +
-      `right there in the panel if you want to see it." ★ Do this UNPROMPTED, every time. A student ` +
+      `and the app puts a one-tap button for that exact page under your reply. On the turn where you signal that key, TELL THE STUDENT ` +
+      `it is there, in plain words a 15-year-old would use — e.g. "tap the NCERT page button under this ` +
+      `answer to see the real figure." ★ Do this UNPROMPTED, every time. A student ` +
       `does not know the page exists and will never think to ask for it; waiting to be asked means it ` +
       `is never seen. ★ Mention it ONLY together with that key's \`[[figure:<key>]]\` signal — the page ` +
-      `lives in the panel, and the panel only opens when you signal; mentioning it on any other turn ` +
+      `button appears only on a turn where you signal; mentioning it on any other turn ` +
       `points the student at something that is not on their screen. ★ NEVER state a page number, a ` +
       `chapter number, or a link. You are told only THAT a real page exists — never WHICH one — and ` +
       `the app resolves and shows the correct page itself. A guessed page number sends a student ` +
@@ -1140,17 +1140,20 @@ function figurePanelBlock(figures) {
     `THE SIGNAL (machine-readable, on its OWN line): when — and ONLY when — one of these diagrams ` +
     `genuinely helps the point you are making THIS turn, put \`[[figure:<key>]]\` on its own line, EXACTLY in that ` +
     `form (never inside $ $, \\[ \\], \\text{}, backticks or bold; never write a key, a caption or "Figure:" anywhere in your prose), ` +
-    `using EXACTLY one key from the list above. You may then refer to it naturally ("look at the ` +
-    `diagram beside us"). Emit at most ONE figure tag per turn; if none of the listed diagrams fits ` +
+    `using EXACTLY one key from the list above. You may then refer to it naturally ("here's the ` +
+    `diagram"). Emit at most ONE figure tag per turn; if none of the listed diagrams fits ` +
     `what you are explaining, emit NO figure tag and do NOT mention a diagram. NEVER signal a key ` +
     `that is not in the list, and NEVER describe a figure you have not signalled — the app shows ` +
     `only the real curated asset for the key you emit. The tag is stripped and never shown; if you ` +
     `also emit an offer tag, put each on its own separate line (order does not matter to the app).` +
+    `\n★ A key marked [shown inline] appears as a picture right under your text, not in a panel: never say "panel", ` +
+    `"beside us" or "side" about it, in any language. When it is a labelled diagram the student must draw in the exam, ` +
+    `also list the labels CBSE marks on it, one per line, so they can draw it themselves.` +
     ncertPageDirective +
     `\nWHEN THE STUDENT ASKS TO SEE THE NCERT PAGE OR DIAGRAM ("show me the NCERT page", "show me with the NCERT ` +
     `diagram", "NCERT figure for this"): if a concept in the list above fits what they are asking about, emit ` +
-    `that concept's \`[[figure:<key>]]\` THIS turn (one tag, on its own line). Say the real NCERT page is in the ` +
-    `panel ONLY if the key you chose is marked [real NCERT page available]; for a key without that marker, just ` +
+    `that concept's \`[[figure:<key>]]\` THIS turn (one tag, on its own line). Say the real NCERT page is one tap ` +
+    `away ONLY if the key you chose is marked [real NCERT page available]; for a key without that marker, just ` +
     `emit the tag and describe the diagram, with no claim about an NCERT page. ` +
     `★ NEVER say "I cannot show you the NCERT page" (or "I can only give you the wording") when a listed concept ` +
     `fits and is marked [real NCERT page available] — that is false, the app shows it.\n` +
