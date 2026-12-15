@@ -5,8 +5,7 @@
  *   - loads through `lazyWithRetry`;
  *   - a small boundary with a null fallback calls `onFailed` (the shell closes the picker);
  *   - the lazy component is REBUILT on failure, because React.lazy caches a rejection for good.
- * Note: the picker has a named export only, so the factory maps it to `default`; a URL-retry of
- * the module namespace has no `default`, and then the original error reaches the boundary.
+ * The picker module has a `default` export so lazyWithRetry's URL-retry path works.
  * Type-only import below: the picker itself is never statically imported.
  */
 import { Component, Suspense, type ReactNode } from "react";
@@ -14,7 +13,7 @@ import { lazyWithRetry } from "../../lib/lazyWithRetry";
 import type { NcertChapterPickerProps } from "./NcertChapterPicker";
 
 const load = () =>
-  lazyWithRetry(() => import("./NcertChapterPicker").then((m) => ({ default: m.NcertChapterPicker })));
+  lazyWithRetry(() => import("./NcertChapterPicker"));
 let LazyNcertChapterPicker = load();
 
 class PickerLoadBoundary extends Component<{ onFailed: () => void; children: ReactNode }, { failed: boolean }> {

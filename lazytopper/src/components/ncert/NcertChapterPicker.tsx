@@ -164,3 +164,5 @@ export function NcertChapterPicker({ open, onClose }: NcertChapterPickerProps) {
     document.body,
   );
 }
+
+export default NcertChapterPicker;
