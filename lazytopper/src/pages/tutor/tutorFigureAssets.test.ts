@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { conceptFigureCatalogue } from "./conceptVisualCatalogue.data";
-import { NCERT_FIGURE_ASSETS, inlineFigureFor } from "./tutorFigureAssets";
+import { NCERT_FIGURE_ASSETS, NCERT_PAGE_ASSETS, inlineFigureFor, pageAssetUrl } from "./tutorFigureAssets";
 
 const ROOT = join(process.cwd(), "public/figures/solutions/ncert-science");
 const walk = (d: string): string[] =>
@@ -29,5 +29,30 @@ describe("tutorFigureAssets", () => {
     }
     console.log(`INLINE-FIG coverage: ${withImg}/${conceptFigureCatalogue.length} with image; without: ${without.join(", ")}`);
     expect(withImg).toBeGreaterThan(0);
+  });
+});
+
+// TUTOR-AUTO-FIG-1 - the figures cropped from each page-only concept's own NCERT page.
+describe("TUTOR-AUTO-FIG-1 · NCERT page crops", () => {
+  it("every crop file exists, is used exactly once, and sits on its concept's curated NCERT page", () => {
+    const files = readdirSync(join(process.cwd(), "src/pages/tutor/ncert-figures")).filter((f) => f.endsWith(".webp")).sort();
+    const used = Object.values(NCERT_PAGE_ASSETS).flat().map((a) => a.file).sort();
+    expect(used).toEqual(files);
+    for (const [key, list] of Object.entries(NCERT_PAGE_ASSETS)) {
+      const row = conceptFigureCatalogue.find((r) => r.conceptKey === key)!;
+      expect(row, key).toBeTruthy();
+      for (const a of list) {
+        expect(pageAssetUrl(a.file), a.file).toBeTruthy();
+        expect(a.page, key).toBe(row.ncertPage?.page);
+        // a crop names its NCERT figure; a text-only page is a preview and never claims a figure number
+        expect(Boolean(a.fig) !== Boolean(a.preview), key).toBe(true);
+      }
+    }
+  });
+  it("every catalogue concept with an NCERT page and no other image now renders an inline image", () => {
+    for (const row of conceptFigureCatalogue) {
+      if (!row.ncertPage) continue;
+      expect(inlineFigureFor({ subject: row.subject, topicKey: row.topicKey, conceptKey: row.conceptKey }), row.conceptKey).not.toBeNull();
+    }
   });
 });

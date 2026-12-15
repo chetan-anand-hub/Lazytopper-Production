@@ -786,7 +786,10 @@ export function useTutorSession({
             }
           }
         }
-        const res = await callTutor({
+        // TUTOR-AUTO-FIG-1: the figures this thread has already shown, so the server attaches a concept's figure on
+        // its FIRST explanation only (it rides as an extra field: the server whitelists it against `figures`).
+        const shownFigures = [...new Set(convo.flatMap((m) => (m.role === "tutor" && m.figure ? [m.figure] : [])))];
+        const request: Parameters<typeof callTutor>[0] & { shownFigures: string[] } = {
           uid: uid || "",
           topicKey,
           topicLabel,
@@ -805,7 +808,9 @@ export function useTutorSession({
           // alongside an anchor (the live defect: the tutor answered the older zinc question).
           returnedWork: returnedWorkForAnchor(returnedWorkRef.current, anchorQuestion),
           anchorQuestion,
-        });
+          shownFigures,
+        };
+        const res = await callTutor(request);
         // ME-ENGINE-1 PR-2 (G8) — the doubt counts as Tutor ACTIVITY only once the Tutor has
         // ANSWERED it: one synced, timestamped event (metadata only — the text stays in the
         // thread). A failed reply (5xx, premium, network) throws above and records nothing; a

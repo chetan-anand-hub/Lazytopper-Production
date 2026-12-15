@@ -98,12 +98,65 @@ export const NCERT_FIGURE_ASSETS: Readonly<Record<string, readonly NcertFigureAs
   "ionic-bond-and-properties": [A("metals-and-non-metals/ncert-fig-3-5-sodium-chloride.webp", "3.5", "Formation of sodium chloride", ["sodium", "chloride", "nacl", "ionic"], true)],
 };
 
+/* TUTOR-AUTO-FIG-1 (owner ruling 15 Dec 07:01: "it should open the diagram in line with the explanation") - the
+ * concepts whose only visual was an NCERT PAGE now carry the real figure from that page, cropped from our own
+ * Storage copy of the chapter PDF (ncert/{subject}/ch{N}.pdf): pdftoppm 200 dpi -> crop to the figure -> webp q80,
+ * every crop eye-checked. A page with NO figure (text + formulae only) carries a crop of that page's section
+ * instead, captioned as a page preview - never a claimed diagram. Files live beside this module (src/pages/tutor,
+ * bundled into the lazy tutor chunk only). NCERT only: nothing AI-drawn. */
+export interface NcertPageAsset {
+  /** File in ./ncert-figures/. */
+  file: string;
+  /** Printed NCERT figure number ("7.5"); absent on a page preview. */
+  fig?: string;
+  title: string;
+  /** The printed NCERT page the crop comes from. */
+  page: number;
+  words: readonly string[];
+  primary?: boolean;
+  /** A crop of the page's text (the page has no figure). */
+  preview?: true;
+}
+const P = (file: string, page: number, title: string, words: string[], fig?: string, extra: Partial<NcertPageAsset> = {}): NcertPageAsset => ({
+  file, page, title, words, ...(fig ? { fig } : {}), ...extra,
+});
+export const NCERT_PAGE_ASSETS: Readonly<Record<string, readonly NcertPageAsset[]>> = {
+  // maths
+  "basic-proportionality-theorem-bpt": [P("ncert-fig-6-10-bpt.webp", 80, "Theorem 6.1: DE \u2225 BC divides AB and AC in the same ratio", [], "6.10")],
+  "distance-formula": [P("ncert-fig-7-5-distance-formula.webp", 102, "Distance between P(x\u2081, y\u2081) and Q(x\u2082, y\u2082)", [], "7.5")],
+  "section-formula-internal-division": [P("ncert-fig-7-10-section-formula.webp", 106, "P(x, y) divides AB internally in the ratio m\u2081 : m\u2082", [], "7.10")],
+  "area-of-a-sector": [P("ncert-fig-11-3-sector.webp", 155, "Sector OAPB of angle \u03b8", [], "11.3")],
+  "tangent-perp-radius-at-point-of-contact": [P("ncert-fig-10-5-tangent-radius.webp", 147, "Theorem 10.1: OP \u27c2 the tangent XY at P", [], "10.5")],
+  "pythagorean-identities": [P("ncert-fig-8-21-right-triangle.webp", 128, "Right triangle ABC, right-angled at B", [], "8.21")],
+  "ratios-at-standard-angles": [
+    P("ncert-fig-8-14-45-degrees.webp", 122, "Trigonometric ratios of 45\u00b0", ["45"], "8.14", { primary: true }),
+    P("ncert-fig-8-15-30-60-degrees.webp", 122, "Trigonometric ratios of 30\u00b0 and 60\u00b0", ["30", "60"], "8.15"),
+  ],
+  // science
+  "joules-heating": [P("ncert-fig-11-13-resistive-circuit.webp", 189, "A steady current in a purely resistive circuit", [], "11.13")],
+  "lens-formula-and-magnification": [P("ncert-fig-9-16-convex-lens-images.webp", 155, "Images formed by a convex lens", [], "9.16")],
+  "mirror-formula-and-magnification": [P("ncert-fig-9-9-sign-convention.webp", 143, "The New Cartesian Sign Convention for spherical mirrors", [], "9.9")],
+  // pages with no figure: the NCERT section itself, as a page preview
+  "electrical-power": [P("ncert-page-191-electric-power.webp", 191, "11.8 Electric Power", [], undefined, { preview: true })],
+  "lens-power-dioptre": [P("ncert-page-157-power-of-a-lens.webp", 157, "9.3.8 Power of a Lens", [], undefined, { preview: true })],
+  "scattering-of-light": [P("ncert-page-169-scattering-of-light.webp", 169, "10.6 Scattering of Light", [], undefined, { preview: true })],
+  "reactions-of-ethanol-and-ethanoic-acid": [P("ncert-page-72-reactions-of-ethanol.webp", 72, "Reactions of Ethanol", [], undefined, { preview: true })],
+};
+const pageAssetUrls = import.meta.glob("./ncert-figures/*.webp", { eager: true, import: "default", query: "?url" }) as Record<string, string>;
+export const pageAssetUrl = (file: string): string | null => pageAssetUrls[`./ncert-figures/${file}`] ?? null;
+
 const BASE = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
 const ncertSrc = (file: string): string => `${BASE}/figures/solutions/ncert-science/${file}`;
 
+/** TUTOR-AUTO-FIG-1 - the figure's own words ("stomata", "kidney"), sent as `cues` for the SERVER's concept matcher
+ *  (never prompt text): a student asking "how does the kidney work?" gets the nephron figure without the word "diagram". */
+export function figureCuesFor(conceptKey: string): string[] {
+  return [...new Set([...(NCERT_FIGURE_ASSETS[conceptKey] ?? []), ...(NCERT_PAGE_ASSETS[conceptKey] ?? [])].flatMap((a) => a.words))].filter((w) => /^[a-z0-9-]{2,30}$/.test(w));
+}
+
 /** The figure titles of a concept, for the option label the model reads ("... - diagrams: Human heart; ..."). */
 export function figureTitlesFor(conceptKey: string): string[] {
-  return (NCERT_FIGURE_ASSETS[conceptKey] ?? []).map((a) => a.title);
+  return [...(NCERT_FIGURE_ASSETS[conceptKey] ?? []), ...(NCERT_PAGE_ASSETS[conceptKey] ?? []).filter((a) => !a.preview)].map((a) => a.title);
 }
 
 const wordsOf = (text: string): Set<string> =>
@@ -122,6 +175,8 @@ export interface InlineFigure {
   alt: string;
   caption: string;
   source: "ncert" | "notes" | "bank";
+  /** TUTOR-AUTO-FIG-1: a crop of a text-only NCERT page (no figure on it) - its link never says "Fig.". */
+  preview?: true;
 }
 
 /** The image to show inline for a tutor reply's `figure` key, or null when there is none (honest fallback). */
@@ -143,6 +198,17 @@ export function inlineFigureFor(args: {
   if (visual.body.kind === "image") {
     const caption = studentCaption(visual.body.caption, visual.conceptLabel);
     return { src: visual.body.url, alt: caption, caption, source: visual.body.source };
+  }
+  // TUTOR-AUTO-FIG-1: the figure cropped from the concept's own NCERT page (or that page's section as a preview).
+  const pageList = NCERT_PAGE_ASSETS[args.conceptKey] ?? [];
+  if (pageList.length) {
+    const w = wordsOf(args.ask ?? "");
+    const pa = pageList.find((a) => a.words.some((x) => w.has(x))) ?? pageList.find((a) => a.primary) ?? pageList[0];
+    const src = pageAssetUrl(pa.file);
+    if (src) {
+      const caption = pa.preview ? `NCERT p.${pa.page} \u00b7 ${pa.title} (page preview)` : `NCERT Fig ${pa.fig} \u00b7 ${pa.title}`;
+      return { src, alt: `NCERT p.${pa.page}: ${pa.title}`, caption, source: "ncert", ...(pa.preview ? { preview: true as const } : {}) };
+    }
   }
   return null;
 }

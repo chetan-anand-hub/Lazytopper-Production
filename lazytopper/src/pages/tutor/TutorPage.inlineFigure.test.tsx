@@ -69,7 +69,7 @@ describe("tutor inline NCERT figure", () => {
     expect(img.getAttribute("alt")).toBeTruthy();
     expect(img.getAttribute("loading")).toBe("lazy");
     expect(screen.getByTestId("tutor-inline-figure").textContent).toContain(cap);
-    expect(screen.getByTestId("tutor-inline-figure-ncert").textContent).toBe("Open the NCERT page");
+    expect(screen.getByTestId("tutor-inline-figure-ncert").textContent).toMatch(/^See Fig\. on NCERT p\.\d+$/);
     expect(screen.queryByText(/See the diagram/)).toBeNull();
     // reload: a fresh mount from the same stored thread shows the same image, no panel open
     first.unmount();
@@ -78,11 +78,14 @@ describe("tutor inline NCERT figure", () => {
     expect(document.querySelector(".lt-exp")).toBeNull();
   });
 
-  it("a concept with no image asset falls back honestly: no <img>, the button stays", () => {
+  it("TUTOR-AUTO-FIG-1: a concept whose figure was only on its NCERT page now shows that figure inline (cropped from the page)", () => {
     H.messages = thread("show the mirror formula", "mirror-formula-and-magnification");
     mount("/tutor/10/science/light-reflection-and-refraction");
-    expect(screen.queryByTestId("tutor-inline-figure")).toBeNull();
-    expect(screen.getByText(/See the diagram/)).toBeTruthy();
+    const fig = screen.getByTestId("tutor-inline-figure");
+    expect((fig.querySelector("img") as HTMLImageElement).getAttribute("src")).toContain("ncert-fig-9-9-sign-convention");
+    expect(fig.textContent).toContain("NCERT Fig 9.9");
+    expect(screen.getByTestId("tutor-inline-figure-ncert").textContent).toBe("See Fig. on NCERT p.143");
+    expect(screen.queryByText(/See the diagram/)).toBeNull();
   });
 
   it("a Maths drawing turn is unaffected (no inline NCERT figure)", () => {

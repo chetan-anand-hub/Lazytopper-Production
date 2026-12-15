@@ -48,7 +48,7 @@ import TutorQuickPracticeOverlay from "./TutorQuickPracticeOverlay";
 import { safeInternalReturnTo } from "./tutorPath";
 import ExplanationPanel from "./ExplanationPanel";
 import { arrivalDividerIndex, arrivalDividerText, starterChips } from "./conceptArrival";
-import { tutorNcertLinks } from "./tutorNcert";
+import { ncertFigurePageLink, tutorNcertLinks } from "./tutorNcert";
 import { inlineFigureFor } from "./tutorFigureAssets";
 import { PROGRESS_BACK_LABEL, matchChapterConcept, returnsToProgress } from "./progressArrival";
 import { selectBankQuestions } from "../../data/bankQuery";
@@ -543,9 +543,14 @@ function TutorSession() {
 
   // TUTOR-VISUAL-1 V1/V4 - the NCERT Hub rows of this chapter (codes jemh1NN / jesc1NN come from the Hub's
   // own source); a resolved figure with a real NCERT page opens the reader AT that page.
+  // TUTOR-AUTO-FIG-1 §1.3: before any figure is shown, the arrival concept's page (when it has one) moves the button too.
+  const arrivalPage = useMemo(
+    () => (arrivalKey ? resolveConceptVisual({ subject, topicKey: canonicalTopicKey, conceptKey: arrivalKey })?.ncertPage ?? null : null),
+    [arrivalKey, subject, canonicalTopicKey],
+  );
   const ncertLinks = useMemo(
-    () => tutorNcertLinks(canonicalTopicKey, selfHref, resolvedVisual?.ncertPage ?? null),
-    [canonicalTopicKey, selfHref, resolvedVisual],
+    () => tutorNcertLinks(canonicalTopicKey, selfHref, resolvedVisual?.ncertPage ?? arrivalPage),
+    [canonicalTopicKey, selfHref, resolvedVisual, arrivalPage],
   );
 
   const openFigure = (key: string) => {
@@ -628,18 +633,16 @@ function TutorSession() {
       }
       // TUTOR-INLINE-FIG-1: the figure image itself, right in the bubble (no panel needed; works on a phone).
       let inlineFig: ReturnType<typeof inlineFigureFor> = null;
-      let figNcertLink: ReturnType<typeof tutorNcertLinks>[number] | undefined;
+      let figNcertLink: ReturnType<typeof ncertFigurePageLink> = null;
       if (m.figure) {
         let ask = "";
         for (let j = i - 1; j >= 0; j--) {
           if (messages[j].role === "user") { ask = messages[j].content; break; }
         }
         inlineFig = inlineFigureFor({ subject, topicKey: canonicalTopicKey, conceptKey: m.figure, ask });
-        if (inlineFig) {
-          const page = resolveConceptVisual({ subject, topicKey: canonicalTopicKey, conceptKey: m.figure })?.ncertPage ?? null;
-          const links = tutorNcertLinks(canonicalTopicKey, selfHref, page);
-          figNcertLink = links.find((l) => l.page) ?? links[0];
-        }
+        // TUTOR-AUTO-FIG-1: the exact NCERT page of this concept (its own chapter), or nothing - never page 1 in its place.
+        const page = resolveConceptVisual({ subject, topicKey: canonicalTopicKey, conceptKey: m.figure })?.ncertPage ?? null;
+        figNcertLink = ncertFigurePageLink(page, selfHref);
       }
       return (
         <div
@@ -677,13 +680,19 @@ function TutorSession() {
                 <span>{inlineFig.caption}</span>
                 {figNcertLink && (
                   <Link className="lt-tutor__figlink" to={figNcertLink.to} data-testid="tutor-inline-figure-ncert">
-                    Open the NCERT page
+                    {inlineFig.preview && figNcertLink.page ? figNcertLink.label.replace("See Fig. on", "Open") : figNcertLink.label}
                   </Link>
                 )}
               </figcaption>
             </figure>
           )}
-          {m.figure && !inlineFig && (
+          {/* TUTOR-AUTO-FIG-1 §1.2: no image but the NCERT page is known -> one tap opens the reader AT that page. */}
+          {m.figure && !inlineFig && figNcertLink && (
+            <Link className="lt-tutor__refchip" to={figNcertLink.to} data-testid="tutor-figure-ncert-page">
+              <span aria-hidden="true">&#128214;</span> {figNcertLink.label}
+            </Link>
+          )}
+          {m.figure && !inlineFig && !figNcertLink && (
             <button
               type="button"
               className="lt-tutor__refchip"
@@ -1465,6 +1474,7 @@ const TUTOR_CSS = `
   cursor: pointer;
 }
 .lt-tutor__refchip:hover { background: var(--lt-green-tint); }
+a.lt-tutor__refchip { text-decoration: none; min-height: 40px; box-sizing: border-box; }
 
 /* TUTOR-FIX-1: honest note under a tutor turn the model stopped at its token limit. */
 .lt-tutor__cutnote {

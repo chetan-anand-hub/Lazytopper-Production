@@ -105,7 +105,7 @@ export const conceptFigureCatalogue: ConceptFigureRow[] = [
     gap: false,
     vocabSource: "boardEssentials",
     scopeCaveat: "No notes figure isolates the lone 90° at a single contact point (notes c2 figure_ref: null). Interactive-primary.",
-    ncertPage: { subject: "maths", chapter: 10, page: 146 },
+    ncertPage: { subject: "maths", chapter: 10, page: 147 }, // TUTOR-AUTO-FIG-1: the page that carries the figure (eye-checked on our Storage PDF)
   },
   {
     conceptKey: "two-tangents-from-external-point-equal",
@@ -194,7 +194,7 @@ export const conceptFigureCatalogue: ConceptFigureRow[] = [
     ],
     gap: false,
     vocabSource: "boardEssentials",
-    ncertPage: { subject: "maths", chapter: 11, page: 156 },
+    ncertPage: { subject: "maths", chapter: 11, page: 155 }, // TUTOR-AUTO-FIG-1: the page that carries the figure (eye-checked on our Storage PDF)
   },
   {
     conceptKey: "area-of-a-segment",
@@ -250,7 +250,7 @@ export const conceptFigureCatalogue: ConceptFigureRow[] = [
     ],
     gap: false,
     vocabSource: "boardEssentials",
-    ncertPage: { subject: "maths", chapter: 8, page: 121 },
+    ncertPage: { subject: "maths", chapter: 8, page: 122 }, // TUTOR-AUTO-FIG-1: the page that carries the figure (eye-checked on our Storage PDF)
   },
   {
     conceptKey: "pythagorean-identities",
@@ -296,7 +296,7 @@ export const conceptFigureCatalogue: ConceptFigureRow[] = [
     gap: false,
     vocabSource: "boardEssentials",
     scopeCaveat: "The spec's own figure asset fig_distance_plane is a generator spec that does not exist on disk — not referenced.",
-    ncertPage: { subject: "maths", chapter: 7, page: 100 },
+    ncertPage: { subject: "maths", chapter: 7, page: 102 }, // TUTOR-AUTO-FIG-1: the page that carries the figure (eye-checked on our Storage PDF)
   },
   {
     conceptKey: "section-formula-internal-division",
@@ -643,7 +643,7 @@ export const conceptFigureCatalogue: ConceptFigureRow[] = [
     alternates: [],
     gap: true,
     vocabSource: "boardEssentials",
-    ncertPage: { subject: "chemistry", chapter: 4, page: 71 },
+    ncertPage: { subject: "chemistry", chapter: 4, page: 72 }, // TUTOR-AUTO-FIG-1: the page that carries the figure (eye-checked on our Storage PDF)
   },
   {
     conceptKey: "soaps-vs-detergents",
