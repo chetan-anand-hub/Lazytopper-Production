@@ -105,7 +105,7 @@ describe("DesktopShell rail — the routed destinations (anti-regression)", () =
 });
 
 describe("DesktopShell rail — the NCERT Hub picker (NCERT-BOOKS-1b; renamed NCERT-HUB-1)", () => {
-  it("stays a real link to /ncert-class-10 (crawlable; new-tab works) and a plain click opens the picker", () => {
+  it("stays a real link to /ncert-class-10 (crawlable; new-tab works) and a plain click opens the picker", async () => {
     renderShell();
     const link = screen.getByRole("link", { name: "NCERT Hub" });
     expect(link.getAttribute("href")).toBe("/ncert-class-10");
@@ -116,12 +116,13 @@ describe("DesktopShell rail — the NCERT Hub picker (NCERT-BOOKS-1b; renamed NC
     expect(screen.queryByTestId("ncert-picker")).toBeNull();
 
     fireEvent.click(link);
-    expect(screen.getByTestId("ncert-picker")).toBeTruthy();
+    expect(await screen.findByTestId("ncert-picker")).toBeTruthy();
   });
 
-  it("Maths → chapter; Science → Chemistry / Biology / Physics → chapter", () => {
+  it("Maths → chapter; Science → Chemistry / Biology / Physics → chapter", async () => {
     renderShell();
     fireEvent.click(screen.getByRole("link", { name: "NCERT Hub" }));
+    await screen.findByTestId("ncert-picker-chapter"); // PERF3-TRIM-1: the picker is a lazy chunk
     const chapterOptions = () =>
       Array.from((screen.getByTestId("ncert-picker-chapter") as HTMLSelectElement).options).map((o) => o.text);
 

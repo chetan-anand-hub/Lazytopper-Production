@@ -1,6 +1,6 @@
 import { matchPath } from "react-router-dom";
 
-import { NCERT_HUB_PATH, ncertHubPathForSolutionsSlug } from "../../config/ncertBooks";
+import { NCERT_HUB_PATH, ncertHubPathForSlugLight as ncertHubPathForSolutionsSlug } from "../../config/ncertHubPath";
 
 /**
  * NAV-1 (owner, 4 Nov 2026): "How will students know that they have to click the logo to go home? Better to give

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import LinkSignInMethodModal from "../auth/LinkSignInMethodModal";
 // SETTINGS-1: lazy slot (retry + failure boundary) keeps the Settings window out of the entry chunk.
 import SettingsModalSlot from "../account/SettingsModalSlot";
@@ -11,7 +11,8 @@ import { holdsBoardPass } from "../../lib/nav/boardPass";
 import { trackNavPricingTap } from "../../analytics/analytics";
 import { MistakeIntelCard } from "./MistakeIntelCard";
 import { TutorPickerModal } from "../../lib/desktop/homeDestinations";
-import { NcertChapterPicker } from "../ncert/NcertChapterPicker";
+// PERF3-TRIM-1: the picker (and the NCERT table) load only when the rail opens it.
+const NcertChapterPicker = lazy(() => import("../ncert/NcertChapterPicker").then((m) => ({ default: m.NcertChapterPicker })));
 import PendingBell from "../home/PendingBell";
 import TrialAsk from "../trial/TrialAsk";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
@@ -847,7 +848,11 @@ export function DesktopShell({ children }: DesktopShellProps) {
 
       {/* NCERT-BOOKS-1b — the rail's NCERT Books picker, mounted at the shell root for the same
           stacking / containing-block reason as TutorPickerModal. Renders null while closed. */}
-      <NcertChapterPicker open={ncertOpen} onClose={() => setNcertOpen(false)} />
+      {ncertOpen && (
+        <Suspense fallback={null}>
+          <NcertChapterPicker open={ncertOpen} onClose={() => setNcertOpen(false)} />
+        </Suspense>
+      )}
 
       {/* SETTINGS-1: the Settings window, same shell-root mounting reason as below. */}
       {settingsOpen && (
