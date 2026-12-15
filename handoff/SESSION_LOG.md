@@ -1,3 +1,14 @@
+## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`)
+
+**PROVENANCE.** Merge SHAs [git: REST `pulls/<N>`, ancestry of trunk checked]; rulings [owner], relayed by the coordinator.
+
+- Merged: `#2140` (14 Dec), `#2141`, `#2142`, `#2143` (15 Dec). Trunk `002b6ea0`.
+- Themes: tutor shows NCERT diagrams inline with no prompt words, auto-attached by code; Hinglish tutor eval and the three defects it found, fixed in `#2143`; NCERT picker made lazy, entry headroom back to about 2,150 B gz.
+- Tutor prompt: 7 lines changed in `#2143`, owner-approved 15 Dec 06:42 and 07:01. Independent review went HOLD, then PASS-WITH-FOLLOW-UP, then fixed.
+- Eval spend (eval key only): Rs 12.02 (`#2141`), Rs 15.91 (`#2143`).
+- Ops: Firestore TTL policy created on `parentFullReports.expiresAt` (Building at 06:3x). Lighthouse mobile re-run in a quiet window: `/` 98, `/check-improve` 68, C12 test-series about 75, `/class-12/pricing` about 75; field INP on `/` fails at 244 ms.
+- Method: the owner allowed `DesktopShell.tsx` for `#2142` only; merge approval for this session's PRs was given by the owner.
+
 ## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`)
 
 **PROVENANCE.** Merge SHAs and titles [git: squash commits on trunk]; the 13 Dec list is from the 13 Dec cofounder handoff [coordinator]; rulings [owner], relayed by the coordinator. Merge times are not restated here: the 13 Dec handoff gave none. No independent review was done on `#2126` or `#2128` (owner's call); a light post-merge review is worth doing.

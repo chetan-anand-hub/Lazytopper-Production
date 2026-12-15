@@ -24,6 +24,28 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`) FOLLOW-UPS
+
+*(Every ID below has its own heading, per standing rule 1. Earlier follow-ups carry over unchanged unless closed here.)*
+
+### [FU-C12-LCP-8S]
+Class 12 pages are slow on mobile lab: LCP about 8 s (C12 standard test-series 8.6 s, `/class-12/pricing` 7.9 s; PSI web 15 Dec 06:41-06:45 IST). Find and fix the LCP element.
+
+### [FU-INP-244]
+Field Core Web Vitals on `/` fail on INP at 244 ms (lab score is 98). Find the slow interaction.
+
+### [FU-TUTOR-PANEL-SIDE-HAI]
+A line like "figure mein AB side hai 5 cm" is still occasionally read as a claim about the figure panel. Rare. Source: `#2143` eval.
+
+### [FU-TUTOR-LIVE-AUTOFIG]
+Owner live tutor check of `#2143` is pending: a plain ask shows an inline figure; a page-preview concept; the "See Fig. on NCERT p.N" link opens the reader at that page.
+
+### CLOSED on 15 Dec
+- `[FU-PERF3-TRIM-400]` CLOSED by `#2142` (entry 170,050 gz against 172,200; headroom about 2,150 B).
+- `[FU-TUTOR-STOMATA-THIN]` CLOSED, fixed in `#2143` (figure now attaches inline).
+- `[FU-TUTOR-HINGLISH-UNTESTED]` CLOSED for the eval (`#2141`, 8 of 10 clean, defects fixed in `#2143`); a re-check on the production model is still owed.
+- `[FU-PARENT-REPORT-TTL]`: Firestore TTL policy created on `parentFullReports.expiresAt` on 15 Dec but status was Building at about 06:3x; closes once it shows Serving.
+
 ## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`) FOLLOW-UPS
 
 *(Every ID below has its own heading, per standing rule 1. Earlier 13 Dec follow-ups carry over unchanged: My results re-reads the whole sessionRecords collection per Progress visit (CAPACITY_10K); `#2118` Applied-page rescue card untested; `#2124` worksheet weak topics limited to this device's log; Chapter Test record with no topicKey falls back to /practice-hub; stale comment `MeProgressPage.tsx:1621`; "Me / Progress" in code comments; paused Ads campaigns still list Mon/Fri.)*

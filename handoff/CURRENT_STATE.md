@@ -1,3 +1,26 @@
+## [CURRENT - 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`)]
+
+*(Daily docs PR for the merges after `#2139` (`d20d3fe5`) under CLAUDE.md section 10. Trunk at writing: **`002b6ea0`** (`#2143`) [git: `origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs [git: REST `pulls/<N>` merge_commit_sha, each an ancestor of trunk]; rulings [owner], relayed by the coordinator; ops and Lighthouse figures [coordinator].
+
+**Stage.** The tutor now shows NCERT diagrams inline, attached by code on the first explanation of a figure-bearing concept, with no "diagram" word needed (`#2140`, `#2143`). The NCERT chapter picker is lazy and entry headroom is back (`#2142`). Hinglish tutor eval run (`#2141`). **PR state:** none open known to this block [coordinator]. **Owner live tutor check of `#2143` is PENDING.**
+
+**Trunk merges.**
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2140` | `ebfe2c07` | TUTOR-INLINE-FIG-1 (14 Dec): NCERT diagrams shown inline in tutor replies [git] |
+| `#2141` | `960fca71` | TUTOR-EVAL-HINGLISH-1 (15 Dec): ops eval data only (13 Hinglish prompts, `run.cjs --set/--ids`, results `2026-12-15-hinglish.*`); eval key spend Rs 12.02; 8 of 10 clean; found a reasoning leak (HS05), Hindi panel wording (HM04) and stomata line-break loss, fixed in `#2143` [git] |
+| `#2142` | `8fffae46` | PERF3-TRIM-1 (15 Dec): `NcertChapterPicker` lazy via `NcertChapterPickerSlot` (`lazyWithRetry` + local boundary); `routeParents` uses new `config/ncertHubPath.ts`; entry gz 171,869 to 170,050 against the 172,200 budget (budget unchanged); owner allowed `DesktopShell.tsx` for this PR only. Live-verified: picker open / close / reopen on desktop; `/ncert-solutions/triangles` back goes to hub maths `ch=triangles`. Closes `[FU-PERF3-TRIM-400]` [git; coordinator] |
+| `#2143` | `002b6ea0` | TUTOR-AUTO-FIG-1 (15 Dec): figures auto-attach on the first explanation of a figure-bearing concept; 14 page-only concepts now inline (10 NCERT crops + 4 page previews), coverage 67 of 69; "See Fig. on NCERT p.N" opens the reader at that page; NCERT Ch button opens at the concept page; 5 catalogue page refs corrected; fixes from `#2141` (line breaks, multilingual panel wording with a pointing-verb rule, reasoning-leak guard, CBSE labels per line); 7 prompt lines changed (owner approved 15 Dec 06:42 and 07:01); independent review HOLD, then PASS-WITH-FOLLOW-UP, then fixed; eval Rs 15.91 on the eval key [git; coordinator] |
+
+**Budgets and flags.** PERF-3 entry budget stays **172,200 gz**; entry now 170,050 gz (headroom about 2,150 B) [coordinator]. Hinglish eval ran on the EVAL key only; a production-model re-check is still owed.
+
+**Ops done 15 Dec [coordinator].** Firestore TTL policy created on `parentFullReports.expiresAt` in the console; it was Building at about 06:3x, so `[FU-PARENT-REPORT-TTL]` closes once status shows Serving. AI Studio shared prepaid balance Rs 7,700.47 (15 Dec); UPI-QR only (owner to-do).
+
+**Lighthouse mobile, PSI web, 15 Dec 06:41-06:45 IST (vs 13 Dec).** `/` 98 (was 64); `/check-improve` 68 (47); Class 12 standard test-series about 75 (54), LCP 8.6 s; `/class-12/pricing` about 75 (61), LCP 7.9 s. Field Core Web Vitals on `/` FAIL on INP 244 ms.
+
 ## [CURRENT - 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`)]
 
 *(Daily docs PR for 13 Dec and 14 Dec under CLAUDE.md section 10. It records every PR merged after the 13 Dec early-IST block (`#2112`, trunk `353fd6d2`), which had no docs PR of its own for 13 Dec. Trunk at writing: **`8d127d95`** (`#2138`) [git: `origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*
