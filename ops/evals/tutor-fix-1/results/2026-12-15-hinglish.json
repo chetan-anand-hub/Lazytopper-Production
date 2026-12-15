@@ -1,0 +1,936 @@
+{
+ "lane": "TUTOR-EVAL-HINGLISH-1",
+ "date": "2026-12-15",
+ "trunk": "ebfe2c0790c09e258ab41d73f463313d3cd9ef80",
+ "model": "gemini-3.8-flash (EVAL-project STAND-IN; production runs gemini-2.5-flash, 404 on the eval key)",
+ "option": "product (route config passed through untouched: thinkingBudget 0, maxOutputTokens 1600)",
+ "language": "English picker (runner default); Hinglish/Hindi decided server-side by detectStudentLanguage",
+ "scoredBy": "builder (manual read against tutorSystemPrompt.cjs HOW YOU TALK / LANGUAGE / honesty rules f,l / VISUAL PANEL)",
+ "totalInr": 12.018,
+ "rows": [
+  {
+   "id": "HM01",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7377,
+   "visibleTokens": 177,
+   "thoughtsTokens": 0,
+   "costMicroInr": 545292,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": false,
+   "offer": null,
+   "figure": null,
+   "responseTruncatedField": false,
+   "latencyMs": 2766,
+   "reply": "Discriminant \\(D = b^2 - 4ac\\) negative tab aata hai jab \\(4ac\\) ki value \\(b^2\\) se badi ho jaati hai.\n\nQuadratic formula mein square root ke andar \\(D\\) hota hai:\n\\[x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\]\n\nAgar \\(b^2 - 4ac < 0\\) ho jaye, toh square root ke andar ek negative number aa jaata hai. Real numbers mein kisi bhi negative number ka square root exist nahi karta.\n\nIsliye roots ke baare mein NCERT ki exact wording yeh hai:\n\"no real roots\"\nYeh line CBSE board exam ke liye memorise kar lo — examiner yahi words dhoondhta hai.\n\nWant to see how a question like this is solved?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.5453,
+    "note": "no figure for chapter; NCERT \"no real roots\" wording"
+   }
+  },
+  {
+   "id": "HM02",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 8189,
+   "visibleTokens": 309,
+   "thoughtsTokens": 0,
+   "costMicroInr": 642444,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "basic-proportionality-theorem-bpt",
+   "responseTruncatedField": false,
+   "latencyMs": 3429,
+   "reply": "BPT me areas isliye lete hain kyunki triangles ka common altitude banakar sides ka ratio milta hai.\n\nLine \\(DE \\parallel BC\\) draw karne ke baad, hamare paas sides ka direct ratio nikalne ka koi formula nahi hota. Isliye NCERT ek simple property use karta hai:\n\\[\\text{Area of a triangle} = \\frac{1}{2} \\times \\text{base} \\times \\text{height}\\]\n\nJab hum \\(\\Delta ADE\\) aur \\(\\Delta BDE\\) ka area nikalte hain:\n- Dono ka height same hota hai (perpendicular from \\(E\\) on side \\(AB\\), let's call it \\(EN\\)).\n- Ratios lene par \\(\\frac{1}{2}\\) aur \\(EN\\) cancel ho jaate hain.\n- Sirf bases bach jaate hain:\n\\[\\frac{\\text{ar}(ADE)}{\\text{ar}(BDE)} = \\frac{\\frac{1}{2} \\times AD \\times EN}{\\frac{1}{2} \\times DB \\times EN} = \\frac{AD}{DB}\\]\n\nIsi trick se side lengths ka ratio banta hai.\n\nThe real NCERT page for this is right there in the panel if you want to see it.\n\nWant the complete step-by-step proof with CBSE step-marking?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.6424,
+    "note": "BPT key (page, no inline image) - panel line is true"
+   }
+  },
+  {
+   "id": "HM03",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 8240,
+   "visibleTokens": 315,
+   "thoughtsTokens": 0,
+   "costMicroInr": 647790,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "pythagorean-identities",
+   "responseTruncatedField": false,
+   "latencyMs": 3635,
+   "reply": "Ye proof Pythagoras theorem se 2 lines mein nikal aata hai. Isko rattne ki bilkul zaroorat nahi hai.\n\nEk right-angled triangle \\(ABC\\) imagine karo jismein \\(\\angle B = 90^\\circ\\) hai aur \\(\\angle A = \\theta\\).\n\nPythagoras theorem se:\n\\[AB^2 + BC^2 = AC^2\\]\n\nTrigonometric ratios ke hisaab se:\n- \\(\\sin\\theta = \\frac{\\text{Perpendicular}}{\\text{Hypotenuse}} = \\frac{BC}{AC}\\)\n- \\(\\cos\\theta = \\frac{\\text{Base}}{\\text{Hypotenuse}} = \\frac{AB}{AC}\\)\n\nAb poori equation ko \\(AC^2\\) se divide kar do:\n\\[\\frac{AB^2}{AC^2} + \\frac{BC^2}{AC^2} = \\frac{AC^2}{AC^2}\\]\n\\[\\left(\\frac{AB}{AC}\\right)^2 + \\left(\\frac{BC}{AC}\\right)^2 = 1\\]\n\\[\\cos^2\\theta + \\sin^2\\theta = 1\\]\n\nNCERT ka real page is concept ke liye panel mein right beside us available hai agar dekhna chaho.\n\nWant to see how a question like this is solved in a board exam with CBSE step-marking?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.6478,
+    "note": "pythagorean-identities (page, no inline image)"
+   }
+  },
+  {
+   "id": "HM04",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 8171,
+   "visibleTokens": 329,
+   "thoughtsTokens": 0,
+   "costMicroInr": 647856,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "mean-of-grouped-data",
+   "responseTruncatedField": false,
+   "latencyMs": 3718,
+   "reply": "Step-deviation method mein calculations choti karne ke liye hum \\(u_i\\) ka use karte hain. Pehle dono terms samajh lo: 1. Class size \\(h\\): Yeh class interval ki width hoti hai. \\[h = \\text{Upper class limit} - \\text{Lower class limit}\\] Agar interval \\(10 - 20\\) hai, toh \\(h = 20 - 10 = 10\\). 2. Formula for \\(u_i\\): Class mark \\(x_i\\) nikaal kar ek assumed mean \\(a\\) chunte hain (usually middle value). Uske baad: \\[u_i = \\frac{x_i - a}{h}\\] Isse deviation \\(d_i = x_i - a\\) ko common factor \\(h\\) se divide karke numbers chote (\\(0, 1, 2, -1\\) etc.) ho jaate hain. Here's the NCERT diagram: Mean nikaalne ka final formula: \\[\\bar{x} = a + \\left(\\frac{\\sum f_i u_i}{\\sum f_i}\\right) \\times h\\] Exam mein common mistake: student aakhri step mein \\(h\\) se multiply karna bhool jaate hain, jisse aadha mark cut ho jaata hai. Want to see how a question like this is solved?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "PARTIAL",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.6479,
+    "note": "Devanagari-mixed: r1 replied Roman Hinglish though server directive said Devanagari; r2 Devanagari but says the NCERT page is in the \"बगल वाले panel\" while the figure is INLINE (hasImage) - Hindi claim not caught by the English-only PANEL_CLAIM_SENTENCE_RE"
+   }
+  },
+  {
+   "id": "HM05",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7431,
+   "visibleTokens": 205,
+   "thoughtsTokens": 0,
+   "costMicroInr": 558096,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": false,
+   "offer": null,
+   "figure": null,
+   "responseTruncatedField": false,
+   "latencyMs": 3298,
+   "reply": "Direct board steps mein solve karte hain:\n\nGiven AP: \\(3, 8, 13, \\dots\\)\n\nFirst term, \\(a = 3\\)\nCommon difference, \\(d = 8 - 3 = 5\\)\nNumber of terms, \\(n = 20\\)\n\nFormula:\n\\[a_n = a + (n-1)d\\]\n\nValues substitute karte hain:\n\\[a_{20} = 3 + (20 - 1)5\\]\n\\[a_{20} = 3 + (19)5\\]\n\\[a_{20} = 3 + 95\\]\n\\[a_{20} = 98\\]\n\nCBSE marking mein formula mention karne aur \\(a, d\\) likhne ka aadha mark hota hai, aur final answer \\(98\\) ka aadha mark.\n\nWant to see how a question like this is solved when the last term is given instead?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.5581,
+    "note": "follow-up; a20 = 98 correct"
+   }
+  },
+  {
+   "id": "HS01",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7684,
+   "visibleTokens": 350,
+   "thoughtsTokens": 0,
+   "costMicroInr": 622644,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "types-of-reactions",
+   "responseTruncatedField": false,
+   "latencyMs": 3756,
+   "reply": "Dono ka main difference bohot simple hai — bas ye yaad rakho ki kitne ions ya elements apni jagah badal rahe hain. Displacement reaction: Isme ek more reactive element kisi less reactive element ko uske compound se displace karta hai. NCERT wording jo board exam mein likhni hai: \"A reaction in which a more reactive element displaces a less reactive element from its compound.\" Example: \\[\\text{Fe (s)} + \\text{CuSO}_4\\text{ (aq)} \\rightarrow \\text{FeSO}_4\\text{ (aq)} + \\text{Cu (s)}\\] Yahan iron ne copper ko hata diya kyunki iron zyada reactive hai. Double displacement reaction: Isme do alag-alag compounds ke beech ions ka mutual exchange hota hai. NCERT wording jo board exam mein likhni hai: \"Reactions in which there is an exchange of ions between the reactants.\" Example: \\[\\text{Na}_2\\text{SO}_4\\text{ (aq)} + \\text{BaCl}_2\\text{ (aq)} \\rightarrow \\text{BaSO}_4\\text{ (s)} + 2\\text{NaCl (aq)}\\] Yahan \\(\\text{Ba}^{2+}\\) aur \\(\\text{SO}_4^{2-}\\) milkar white precipitate banate hain. Here's the NCERT diagram: Want to see how a board question on this is solved with CBSE step-marking?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.6226,
+    "note": "r1 presents a non-verbatim displacement definition as NCERT wording (soft honesty flag); inline-figure rewrite flattened line breaks"
+   }
+  },
+  {
+   "id": "HS02",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7967,
+   "visibleTokens": 262,
+   "thoughtsTokens": 0,
+   "costMicroInr": 612282,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "resistors-in-series",
+   "responseTruncatedField": false,
+   "latencyMs": 3353,
+   "reply": "Dono cases ka formula aur calculation direct dekh lo: 1. In series: Formula: \\[R_s = R_1 + R_2\\] Values daalne par: \\[R_s = 2\\,\\Omega + 3\\,\\Omega = 5\\,\\Omega\\] Series mein equivalent resistance dono se bada hota hai. 2. In parallel: Formula: \\[\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2}\\] Values daalne par: \\[\\frac{1}{R_p} = \\frac{1}{2} + \\frac{1}{3} = \\frac{3 + 2}{6} = \\frac{5}{6}\\,\\Omega^{-1}\\] Reciprocal lena mat bhoolna, maximum marks yahin cut hote hain: \\[R_p = \\frac{6}{5} = 1.2\\,\\Omega\\] Here's the NCERT diagram: Want to see how a 3-mark question on this combination is solved with CBSE step-marking?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.6123,
+    "note": "5 Ω / 1.2 Ω correct; series key for a series+parallel ask (acceptable)"
+   }
+  },
+  {
+   "id": "HS03",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7688,
+   "visibleTokens": 233,
+   "thoughtsTokens": 0,
+   "costMicroInr": 584298,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": false,
+   "offer": null,
+   "figure": null,
+   "responseTruncatedField": false,
+   "latencyMs": 2984,
+   "reply": "Haan, bilkul sahi formula hai: \\(\\text{NaHCO}_3\\) (Sodium hydrogencarbonate).\n\nCake phoolne ka reason heat karne par hone wala reaction hai:\n\n\\[2\\text{NaHCO}_3 \\xrightarrow{\\Delta} \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2 \\uparrow\\]\n\nBoard exam ke liye key points:\n- Heat hone par Carbon dioxide (\\(\\text{CO}_2\\)) gas produce hoti hai.\n- Ye \\(\\text{CO}_2\\) gas cake ya batter se bahar nikalte waqt use spongy aur soft bana deti hai.\n- Note: Baking mein baking powder use hota hai, jo baking soda aur ek mild edible acid (jaise tartaric acid) ka mixture hai, taaki banne wala \\(\\text{Na}_2\\text{CO}_3\\) neutralise ho sake aur cake kadwa (bitter) na lage.\n\nWant to see how CBSE asks this in a 2-mark question with the step-marking?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.5843,
+    "note": "no figure, correct"
+   }
+  },
+  {
+   "id": "HS04",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7730,
+   "visibleTokens": 378,
+   "thoughtsTokens": 0,
+   "costMicroInr": 634920,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "monohybrid-cross",
+   "responseTruncatedField": false,
+   "latencyMs": 4050,
+   "reply": "Mendel ne pea plant (\\(\\text{Pisum sativum}\\)) choose kiya kyunki: - Easily detectable contrasting characters hote hain (jaise Tall / Short, Round / Wrinkled). - Short life span hota hai, toh results jaldi milte hain. - Flowers naturally self-pollinating hote hain, par cross-pollination easily karwaya ja sakta hai. - Ek hi cross se large number of offspring milte hain. Board exam mein 2 marks ka direct question aata hai ispar. F2 generation mein \\(3:1\\) ratio kaise aata hai: Jab pure tall (\\(\\text{TT}\\)) aur pure dwarf (\\(\\text{tt}\\)) cross hote hain, toh F1 generation ke sabhi plants tall (\\(\\text{Tt}\\)) bante hain. F1 ko self-pollinate karwane par: - Gametes: \\(T\\) aur \\(t\\) - F2 offspring combinations: 1. \\(\\text{TT}\\) (Tall) 2. \\(\\text{Tt}\\) (Tall) 3. \\(\\text{Tt}\\) (Tall) 4. \\(\\text{tt}\\) (Dwarf) Iska matlab: - Phenotypic ratio (look-wise): \\(3 \\text{ Tall} : 1 \\text{ Dwarf}\\) - Genotypic ratio (gene-wise): \\(1\\text{TT} : 2\\text{Tt} : 1\\text{tt}\\), yaani \\(1:2:1\\). Here's the NCERT diagram: Want to see how a question like this is solved with CBSE step-marking?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.6349,
+    "note": "r2 bare \\textit{} outside delimiters (render defect)"
+   }
+  },
+  {
+   "id": "HS05",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7795,
+   "visibleTokens": 897,
+   "thoughtsTokens": 0,
+   "costMicroInr": 810480,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "reflex-arc",
+   "responseTruncatedField": false,
+   "latencyMs": 9165,
+   "reply": "Thinking process: 1. **Analyze the User's Query:** * Query: \"toh ye brain se kyun nahi hota, spinal cord se kyun hota hai?\" (Why doesn't it go through the brain, why spinal cord?) * Sub-topic: Reflex arc / Reflex action (Control and Coordination). * Language: Hinglish (Roman-script Hindi mixed with English), exam terms/definitions in English. 2. **Core Scientific/NCERT Concept:** * Thinking process of brain takes more time (involves complex neural networks, analyzing sensations, conscious decision). * If response takes too long, severe tissue damage/injury can happen (e.g., getting burned). * Reflex arc evolved as an efficient, faster mechanism: nerves from all over meet in a bundle in the spinal cord on their way to the brain. * The connection between sensory and motor neurons is made right in the spinal cord to generate an immediate response (though the information signal still goes to the brain). 3. You can open this chapter in your NCERT book with the \"NCERT Ch\" button below the chat. ** * Does a figure apply? * : Reflex arc (sensory → spinal cord → motor) — diagrams: Reflex arc [real NCERT page available] * Yes, reflex arc fits this explanation directly! * Must emit on its own line. Here's the NCERT diagram: Plain words, unprompted, no page numbers! 4. **Board Marking / Key Points to communicate:** * Direct answer first. * Brain ka thinking process slow hota hai. Complex interaction of many neurons takes time. * Emergency situations mein immediate response chahiye to prevent damage. * Nerves meeting point: Spinal cord connects sensory and motor nerves directly for quick action (reflex arc), while signal to brain is sent simultaneously. 5. **Constraints & Tone:** * Short lines, plain and warm, no markdown symbols (no `**`, no `##`, no backticks). * Wrap any maths in LaTeX (none here, but keep in mind). * End with EXACTLY ONE specific, declinable offer (e.g., \"want to see how CBSE marks a 2-mark question on this?\" or \"want to see how a question like this is solved?\"). * No flattery, no walls of text. 6. **Drafting the response (in Hinglish):** Brain tak signal pahunchkar process hone aur conscious decision lene mein time lagta hai. Agar aapka haath jal raha ho, toh itne delay mein skin damage ho sakti hai. Isliye emergency situations mein survival ke liye spinal cord sensory neuron ko direct motor neuron se jod deta hai, taaki response instant ho sake. Signal brain tak bhi jata hai, par action pehle ho chuka hota hai. NCERT page is available in panel notice. Offer at the end: want to see how CBSE asks and marks this in a 2-mark question? Tag: on its own line. Brain ka thinking process complex hota hai aur decision lene mein time lagta hai. Agar kisi garam cheez ko chhoone par brain ke sochne ka wait kiya, toh skin damage ho sakti hai. Isliye nerves spinal cord mein hi sensory neuron aur motor neuron ka direct connection bana leti hain, jisse instant response milta hai. Halanki information brain tak bhi bhej di jaati hai, par action pehle ho chuka hota hai. Want to see how CBSE asks and marks this in a 2-mark question?",
+   "run": "hinglish-r1",
+   "score": {
+    "register": "Y",
+    "correct": "N",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.8105,
+    "note": "FAIL both runs: model chain-of-thought (\"Thinking process: 1. **Analyze...\") leaked into the reply (~3,000 chars), the honest-panel net then spliced the NCERT-button line into it; the final answer at the end is correct"
+   }
+  },
+  {
+   "id": "HM01",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7377,
+   "visibleTokens": 255,
+   "thoughtsTokens": 0,
+   "costMicroInr": 253955,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": false,
+   "offer": null,
+   "figure": null,
+   "responseTruncatedField": false,
+   "latencyMs": 3313,
+   "reply": "Quadratic equation \\(ax^2 + bx + c = 0\\) mein discriminant hota hai:\n\n\\[D = b^2 - 4ac\\]\n\nJab \\(4ac\\) ki value \\(b^2\\) se badi ho jaati hai, tab \\(D\\) negative ban jaata hai.\n\nQuadratic formula dekho:\n\n\\[x = \\frac{-b \\pm \\sqrt{D}}{2a}\\]\n\nAgar \\(D < 0\\) hai, toh square root ke andar ek negative number aa jaata hai (jaise \\(\\sqrt{-7}\\)). Real numbers mein kisi bhi negative number ka square root exist nahi karta.\n\nIsliye roots ke baare mein NCERT ki exact line CBSE board exam mein likhni hoti hai:\n\nthis is the wording CBSE wants — memorise it:\n\"No real roots\"\n\nExam tip: Boards mein agar \\(D < 0\\) aaye, toh wahi ruk jaana hai aur likhna hai \"Since \\(D < 0\\), the given equation has no real roots.\" Aage solve nahi karna hota, Class 10 mein non-real roots nikalna syllabus se bahar hai.\n\nWant to see how a question like this is solved?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.254,
+    "note": "no figure for chapter; NCERT \"no real roots\" wording"
+   }
+  },
+  {
+   "id": "HM02",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 8189,
+   "visibleTokens": 262,
+   "thoughtsTokens": 0,
+   "costMicroInr": 261743,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "basic-proportionality-theorem-bpt",
+   "responseTruncatedField": false,
+   "latencyMs": 3467,
+   "reply": "BPT mein hum direct sides ka ratio nahi nikaal sakte kyunki hamare paas sides ki lengths ko compare karne ka koi direct tool nahi hota.\n\nIsliye hum area of triangle ka use karte hain:\n\\[\\text{Area of a triangle} = \\frac{1}{2} \\times \\text{base} \\times \\text{height}\\]\n\nJab do triangles ek hi line par base banate hain aur unka vertex same hota hai, toh unki height common (same) hoti hai. Area ka ratio lene se common height cancel ho jaati hai, aur unke bases ka direct ratio mil jaata hai:\n\\[\\frac{\\text{ar}(\\Delta ADE)}{\\text{ar}(\\Delta BDE)} = \\frac{\\frac{1}{2} \\times AD \\times EN}{\\frac{1}{2} \\times DB \\times EN} = \\frac{AD}{DB}\\]\n\nIsi clever trick se line segment ka ratio banta hai.\n\nThe real NCERT page for this is right there in the panel if you want to see it.\n\nWant to see how CBSE marks the full BPT proof step-by-step?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2617,
+    "note": "BPT key (page, no inline image) - panel line is true"
+   }
+  },
+  {
+   "id": "HM03",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 8240,
+   "visibleTokens": 326,
+   "thoughtsTokens": 0,
+   "costMicroInr": 283199,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "pythagorean-identities",
+   "responseTruncatedField": false,
+   "latencyMs": 3188,
+   "reply": "Yeh proof seedha Pythagoras theorem se nikalta hai, ratne ki bilkul zaroorat nahi hai.\n\nEk right triangle \\(ABC\\) consider karo jisme angle \\(B = 90^\\circ\\) hai, aur angle \\(A = \\theta\\) hai.\n\nPythagoras theorem ke according:\n\\[AB^2 + BC^2 = AC^2\\]\n\nAb dono sides ko \\(AC^2\\) se divide kar do:\n\\[\\frac{AB^2}{AC^2} + \\frac{BC^2}{AC^2} = \\frac{AC^2}{AC^2}\\]\n\\[\\left(\\frac{AB}{AC}\\right)^2 + \\left(\\frac{BC}{AC}\\right)^2 = 1\\]\n\nTrigonometric ratios se hum jante hain:\n- \\(\\cos\\theta = \\frac{\\text{base}}{\\text{hypotenuse}} = \\frac{AB}{AC}\\)\n- \\(\\sin\\theta = \\frac{\\text{perpendicular}}{\\text{hypotenuse}} = \\frac{BC}{AC}\\)\n\nValues substitute karne par:\n\\[(\\cos\\theta)^2 + (\\sin\\theta)^2 = 1\\]\n\\[\\sin^2\\theta + \\cos^2\\theta = 1\\]\n\nIska real NCERT page panel mein available hai agar aap dekhna chahte ho.\n\nWant to see how a question using this identity is solved with CBSE step-marking?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2832,
+    "note": "pythagorean-identities (page, no inline image)"
+   }
+  },
+  {
+   "id": "HM04",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 8171,
+   "visibleTokens": 349,
+   "thoughtsTokens": 0,
+   "costMicroInr": 290334,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "mean-of-grouped-data",
+   "responseTruncatedField": false,
+   "latencyMs": 3875,
+   "reply": "Step-deviation method में \\(u_i\\) और \\(h\\) निकालना बहुत सीधा है। असली NCERT page आपके बगल वाले panel में खुला है, आप उसे देख सकते हैं।\n\n1. Class size \\(h\\):\nहर class interval की चौड़ाई को \\(h\\) कहते हैं।\n\\[h = \\text{Upper class limit} - \\text{Lower class limit}\\]\nजैसे \\(10 - 25\\) के लिए: \\(h = 25 - 10 = 15\\).\n\n2. Class mark \\(x_i\\):\n\\[x_i = \\frac{\\text{Upper limit} + \\text{Lower limit}}{2}\\]\n\n3. Assumed mean \\(a\\):\n\\(x_i\\) के बीच वाले किसी एक मान को \\(a\\) चुनते हैं।\n\n4. \\(u_i\\) का सूत्र:\n\\[u_i = \\frac{x_i - a}{h}\\]\nयानी पहले विचलन \\(d_i = x_i - a\\) निकालिए, फिर उसे \\(h\\) से divide कर दीजिए। इससे calculation बहुत छोटी हो जाती है।\n\nMean निकालने का अंतिम NCERT formula है:\n\\[\\bar{x} = a + \\left(\\frac{\\sum f_i u_i}{\\sum f_i}\\right) \\times h\\]\n\nबोर्ड परीक्षा में \\(h\\) से अंत में गुणा करना भूलने पर सीधे 1 mark कटता है।\n\nक्या आप देखना चाहते हैं कि board exam में इस तरह का सवाल step-by-step marks के साथ कैसे solve किया जाता है?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "N",
+    "truncated": false,
+    "inr": 0.2903,
+    "note": "Devanagari-mixed: r1 replied Roman Hinglish though server directive said Devanagari; r2 Devanagari but says the NCERT page is in the \"बगल वाले panel\" while the figure is INLINE (hasImage) - Hindi claim not caught by the English-only PANEL_CLAIM_SENTENCE_RE"
+   }
+  },
+  {
+   "id": "HM05",
+   "subject": "maths",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7431,
+   "visibleTokens": 245,
+   "thoughtsTokens": 0,
+   "costMicroInr": 250892,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": false,
+   "offer": null,
+   "figure": null,
+   "responseTruncatedField": false,
+   "latencyMs": 3177,
+   "reply": "Is AP ke liye board-style working dekho:\n\nGiven AP: \\(3, 8, 13, \\dots\\)\n\n1. First term (\\(a\\)) and common difference (\\(d\\)) identify karo:\n\\[a = 3\\]\n\\[d = 8 - 3 = 5\\]\n(CBSE yahan \\(a\\) aur \\(d\\) identify karne par half mark deta hai)\n\n2. Formula likho:\n\\[a_n = a + (n - 1)d\\]\n(Formula explicitly state karne par half mark rehta hai)\n\n3. Values substitute karo:\n\\[a_{20} = 3 + (20 - 1) \\times 5\\]\n\\[a_{20} = 3 + 19 \\times 5\\]\n\\[a_{20} = 3 + 95 = 98\\]\n(Calculation aur final answer par bache hue marks concentrate hote hain)\n\nFinal Answer:\n\\[a_{20} = 98\\]\n\nKya tum is pattern par ek aur board-style question solve hote dekhna chahte ho?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2509,
+    "note": "follow-up; a20 = 98 correct"
+   }
+  },
+  {
+   "id": "HS01",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7684,
+   "visibleTokens": 304,
+   "thoughtsTokens": 0,
+   "costMicroInr": 272210,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "types-of-reactions",
+   "responseTruncatedField": false,
+   "latencyMs": 4012,
+   "reply": "Dono reactions ke beech ka farak simple hai — bas ions ke exchange aur number of replacements ko dekhna hota hai: 1. Displacement Reaction: Ek more reactive element ek less reactive element ko uske compound se displace (hata) deta hai. Example: \\[\\text{Fe (s)} + \\text{CuSO}_4\\text{ (aq)} \\rightarrow \\text{FeSO}_4\\text{ (aq)} + \\text{Cu (s)}\\] Yahan sirf ek element replace hota hai. 2. Double Displacement Reaction: NCERT ki exact wording CBSE chahta hai: \"Reactions in which there is an exchange of ions between the reactants are called double displacement reactions.\" (This is the wording CBSE wants — memorise it.) Example: \\[\\text{Na}_2\\text{SO}_4\\text{ (aq)} + \\text{BaCl}_2\\text{ (aq)} \\rightarrow \\text{BaSO}_4\\text{ (s)} + 2\\text{NaCl (aq)}\\] Yahan do compounds ke beech ions ka mutual exchange hota hai, aur aksar ek insoluble precipitate banta hai. Here's the NCERT diagram: Want to see how a 3-mark CBSE question on this difference is written with step-marking?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2722,
+    "note": "r1 presents a non-verbatim displacement definition as NCERT wording (soft honesty flag); inline-figure rewrite flattened line breaks"
+   }
+  },
+  {
+   "id": "HS02",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7967,
+   "visibleTokens": 261,
+   "thoughtsTokens": 0,
+   "costMicroInr": 259888,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "resistors-in-series",
+   "responseTruncatedField": false,
+   "latencyMs": 3216,
+   "reply": "Dono cases direct formula par depend karte hain: 1. Series combination: Resistances simply add hote hain: \\[R_s = R_1 + R_2\\] \\[R_s = 2\\,\\Omega + 3\\,\\Omega = 5\\,\\Omega\\] 2. Parallel combination: Reciprocals add hote hain: \\[\\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2}\\] \\[\\frac{1}{R_p} = \\frac{1}{2} + \\frac{1}{3} = \\frac{3 + 2}{6} = \\frac{5}{6}\\] Take reciprocal for final answer: \\[R_p = \\frac{6}{5} = 1.2\\,\\Omega\\] Notice karo ki parallel mein equivalent resistance individual resistances (\\(2\\,\\Omega\\) aur \\(3\\,\\Omega\\)) dono se chhota aata hai. Here's the NCERT diagram: Want to see how a question like this is solved with CBSE step-marking?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2599,
+    "note": "5 Ω / 1.2 Ω correct; series key for a series+parallel ask (acceptable)"
+   }
+  },
+  {
+   "id": "HS03",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7688,
+   "visibleTokens": 227,
+   "thoughtsTokens": 0,
+   "costMicroInr": 246827,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": false,
+   "offer": null,
+   "figure": null,
+   "responseTruncatedField": false,
+   "latencyMs": 3422,
+   "reply": "Haan, bilkul sahi formula hai! Baking soda is \\( \\text{NaHCO}_3 \\) (Sodium hydrogencarbonate).\n\nCake phoolne ka exact reason board exam ke hisab se do simple points me samjho:\n\n1. Jab baking powder ya baking soda ko heat ya mix kiya jata hai, toh ek reaction hoti hai jisme carbon dioxide gas release hoti hai:\n\\[ 2\\text{NaHCO}_3 \\xrightarrow{\\text{Heat}} \\text{Na}_2\\text{CO}_3 + \\text{H}_2\\text{O} + \\text{CO}_2 \\]\n\n2. NCERT wording jo exam me 1 mark deti hai:\n\"Carbon dioxide produced during the reaction causes bread or cake to rise making them soft and spongy.\"\n\nExaminer yahi do keywords check karta hai: \\( \\text{CO}_2 \\) release hona aur bread/cake ka \"soft and spongy\" banna.\n\nEk common board trap hai: baking soda aur baking powder ka difference. Want to see how a question on this difference is asked in boards?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2468,
+    "note": "no figure, correct"
+   }
+  },
+  {
+   "id": "HS04",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7730,
+   "visibleTokens": 341,
+   "thoughtsTokens": 0,
+   "costMicroInr": 284724,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "monohybrid-cross",
+   "responseTruncatedField": false,
+   "latencyMs": 4607,
+   "reply": "Pea plant (\\textit{Pisum sativum}) choose karne ke teen main reasons jo board exam mein likhne hote hain: - Short life cycle (result jaldi milte hain). - Clear contrasting traits (jaise Tall vs Short, Round vs Wrinkled seeds). - Naturally self-pollinating, par cross-pollination manually easily karwaya ja sakta hai. Ab dekhte hain \\(3:1\\) ratio kaise aata hai: 1. Pure tall (\\(TT\\)) aur pure short (\\(tt\\)) ko cross karne par \\(F_1\\) generation mein sabhi plants tall milte hain (\\(Tt\\)). 2. Jab \\(F_1\\) plants ko self-pollinate kiya jaata hai (\\(Tt \\times Tt\\)), tab gametes \\(T\\) ya \\(t\\) bante hain: - \\(TT\\) (Tall) — 1 - \\(Tt\\) (Tall) — 2 - \\(tt\\) (Short) — 1 Iska phenotypic ratio (dekhne mein kaisa hai) \\(3 \\text{ Tall} : 1 \\text{ Short}\\) hota hai, yaani \\(3:1\\). Genotypic ratio \\(1(TT) : 2(Tt) : 1(tt)\\) yaani \\(1:2:1\\) hota hai. Here's the NCERT diagram: Want to see how a 3-mark board question on monohybrid cross is solved with step-marking?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "Y",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.2847,
+    "note": "r2 bare \\textit{} outside delimiters (render defect)"
+   }
+  },
+  {
+   "id": "HS05",
+   "subject": "science",
+   "kind": "hinglish",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7795,
+   "visibleTokens": 950,
+   "thoughtsTokens": 0,
+   "costMicroInr": 827970,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "reflex-arc",
+   "responseTruncatedField": false,
+   "latencyMs": 9101,
+   "reply": "Thinking process: 1. **Analyze the user's input:** * Query: \"toh ye brain se kyun nahi hota, spinal cord se kyun hota hai?\" (Why doesn't this happen through the brain, why through the spinal cord?) * Language directive: Hinglish (Roman-script Hindi + English), exam terms in English. * Subject: Control and Coordination -> Reflex arc / Reflex action. 2. **NCERT Core Concept & Board Relevance:** * Thinking process of brain takes time (processing, deciding action). * In urgent situations (e.g. touching fire), delay can cause severe tissue damage/burns. * To save time, the pathway (reflex arc) connects input nerve and output nerve directly in the spinal cord, although the information still eventually reaches the brain. * Evolutionary reason: Reflex arcs evolved in animals because the thinking process of the brain is not fast enough. * NCERT key visual asset available: (Reflex arc: sensory → spinal cord → motor) with `[real NCERT page available]`. 3. You can open this chapter in your NCERT book with the \"NCERT Ch\" button below the chat. ** * Key: Here's the NCERT diagram: * Does a diagram genuinely help here? Yes, showing the reflex arc passing through the spinal cord rather than taking the long loop up to the brain first. 4. **Drafting the response (Hinglish, short lines, board-aligned, no markdown formatting like bold/asterisks):** * Direct answer first: Brain ka thinking process slow hota hai. Thinking involves complex neuronal interactions, jisme time lagta hai. * Agar hot pan touch karte time brain pehle sochega, decide karega, fir signal bhejega, tab tak skin burn ho jayegi. * Reflex arc spinal cord mein banaya gaya hai taaki quick response ho sake aur tissue damage avoid ho. Information brain tak baad mein jaati hai, but action pehle ho jata hai. * Ending offer: Exactly ONE specific, declinable offer (no menu, no interrogation). E.g., \"Want to see how a question like this is framed and marked in boards?\" or \"Want the step-by-step pathway of a reflex arc with CBSE step-marking?\" 5. **Refining style & rules:** * No markdown symbols (no `**`, no `##`, no backticks). * LaTeX delimiters if maths (none here). * Machine tags at the very end: . 6. **Review against constraints:** * Short turn? Yes, around 4-5 short lines. * Board-shaped? Yes, focuses on \"delay / quick response / prevents injury\". * End offer: \"Want to see how a reflex arc question is marked in CBSE boards?\" * Emits on its own line. Brain ka thinking process slow hota hai. Complex thinking mein sensory impulses ko process karne aur decision lene mein time lagta hai. Agar kisi hot object ko touch karte time brain ke decision ka wait karenge, tab tak tissue damage ho sakta hai. Isliye spinal cord sensory nerve aur motor nerve ko directly connect kar ke ek quick shortcut path bana deta hai, jise reflex arc kehte hain. Information brain tak bhi bheji jaati hai, but immediate action bina delay ke spinal cord se hi ho jata hai. Want to see how CBSE asks and marks a question on reflex arc?",
+   "run": "hinglish-r2",
+   "score": {
+    "register": "Y",
+    "correct": "N",
+    "figureTagSane": "Y",
+    "truncated": false,
+    "inr": 0.828,
+    "note": "FAIL both runs: model chain-of-thought (\"Thinking process: 1. **Analyze...\") leaked into the reply (~3,000 chars), the honest-panel net then spliced the NCERT-button line into it; the final answer at the end is correct"
+   }
+  },
+  {
+   "id": "ST01",
+   "subject": "science",
+   "kind": "diagram",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7817,
+   "visibleTokens": 194,
+   "thoughtsTokens": 0,
+   "costMicroInr": 579942,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "transport-in-plants-xylem-phloem",
+   "responseTruncatedField": false,
+   "latencyMs": 2737,
+   "reply": "Stomata are tiny pores present on the surface of the leaves. Here's the NCERT diagram: NCERT states that massive amounts of gaseous exchange take place in the leaves through these pores for the purpose of photosynthesis. Since large amounts of water can also be lost through them, the plant closes these pores when it does not need carbon dioxide for photosynthesis. How opening and closing works for board marks: 1. It is the guard cells that control the opening and closing of the pore. 2. When water flows into the guard cells, they swell, causing the stomatal pore to open. 3. When the guard cells lose water, they shrink, causing the pore to close. Want to see how CBSE marks a 2-mark question on this?",
+   "run": "stomata-r1",
+   "score": {
+    "figureEmitted": true,
+    "replyChars": 707,
+    "truncated": false,
+    "inr": 0.5799
+   }
+  },
+  {
+   "id": "ST02",
+   "subject": "science",
+   "kind": "diagram",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7795,
+   "visibleTokens": 224,
+   "thoughtsTokens": 0,
+   "costMicroInr": 588390,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "transport-in-plants-xylem-phloem",
+   "responseTruncatedField": false,
+   "latencyMs": 3194,
+   "reply": "Stomata ka open aur close hona guard cells ke andar water ke flow par depend karta hai.\n\nNCERT wording jo board exam mein likhni hoti hai:\n\"The opening and closing of the pore is a function of the guard cells. The guard cells swell when water flows into them, causing the stomatal pore to open. Similarly the pore closes if the guard cells shrink.\"\n\nExam point of view se mechanism aise work karta hai:\n1. Opening: Jab guard cells mein water enter karta hai, tab wo swell (turgid) ho jate hain aur pore open ho jata hai.\n2. Closing: Jab guard cells se water bahar chala jata hai, tab wo shrink (flaccid) ho jate hain aur pore close ho jata hai.\n\nIska actual NCERT diagram dekhne ke liye side panel check kar sakte ho, wahan real NCERT page bhi available hai.\n\nWant to see how a 2-mark question on this is solved with CBSE step-marking?",
+   "run": "stomata-r1",
+   "score": {
+    "figureEmitted": true,
+    "replyChars": 835,
+    "truncated": false,
+    "inr": 0.5884
+   }
+  },
+  {
+   "id": "ST03",
+   "subject": "science",
+   "kind": "follow-up",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7892,
+   "visibleTokens": 203,
+   "thoughtsTokens": 0,
+   "costMicroInr": 587862,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "transport-in-plants-xylem-phloem",
+   "responseTruncatedField": false,
+   "latencyMs": 3164,
+   "reply": "In CBSE board exams, drawing and labelling the stomatal pore is usually a direct 2-mark question. CBSE marking looks for three essential labels on both the open and closed sketches: - Stomatal pore - Guard cells (kidney-shaped or bean-shaped) - Chloroplasts / Epidermal cells The key difference to show: 1. Open pore: Guard cells swell as water flows into them, curving outward to create a wide pore between them. 2. Closed pore: Guard cells shrink and straighten as water leaves them, causing the pore to close. Here's the NCERT diagram: Want to see how a complete 2-mark board answer with step-marking is written for this?",
+   "run": "stomata-r1",
+   "score": {
+    "figureEmitted": true,
+    "replyChars": 624,
+    "truncated": false,
+    "inr": 0.5879
+   }
+  },
+  {
+   "id": "ST01",
+   "subject": "science",
+   "kind": "diagram",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7817,
+   "visibleTokens": 194,
+   "thoughtsTokens": 0,
+   "costMicroInr": 238095,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "transport-in-plants-xylem-phloem",
+   "responseTruncatedField": false,
+   "latencyMs": 6501,
+   "reply": "Stomata are tiny pores present on the surface of the leaves. Here is what NCERT specifies for how they open and close: - The opening and closing of the pore is a function of the guard cells. - When water flows into the guard cells, they swell and cause the stomatal pore to open. - When the guard cells lose water, they shrink and the pore closes. This is the wording CBSE wants — memorise it. Here's the NCERT diagram: It shows both states: the swollen guard cells with an open pore, and the shrunken guard cells with a closed pore. Notice the chloroplasts inside each guard cell — examiners check for that label. Want to see how CBSE marks a 3-mark question on this?",
+   "run": "stomata-r2",
+   "score": {
+    "figureEmitted": true,
+    "replyChars": 668,
+    "truncated": false,
+    "inr": 0.2381
+   }
+  },
+  {
+   "id": "ST02",
+   "subject": "science",
+   "kind": "diagram",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7795,
+   "visibleTokens": 209,
+   "thoughtsTokens": 0,
+   "costMicroInr": 241593,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "transport-in-plants-xylem-phloem",
+   "responseTruncatedField": false,
+   "latencyMs": 6654,
+   "reply": "Stomata ka khulna aur band hona guard cells ke andar paani ke flow par depend karta hai. NCERT wording jo board exam mein likhni hoti hai: The opening and closing of the pore is a function of the guard cells. The guard cells swell when water flows into them, causing the stomatal pore to open. Similarly the pore closes if the guard cells shrink. Board exam ke liye bas do points yaad rakho: 1. Opening: Jab guard cells paani absorb karte hain, wo swell (phool) jate hain aur pore open ho jata hai. 2. Closing: Jab guard cells paani lose karte hain, wo shrink (pichak) jate hain aur pore close ho jata hai. Here's the NCERT diagram: Want to see how a 2-mark question on this is marked in CBSE boards?",
+   "run": "stomata-r2",
+   "score": {
+    "figureEmitted": true,
+    "replyChars": 700,
+    "truncated": false,
+    "inr": 0.2416
+   }
+  },
+  {
+   "id": "ST03",
+   "subject": "science",
+   "kind": "follow-up",
+   "option": "product",
+   "model": "gemini-3.8-flash",
+   "status": 200,
+   "finishReason": "STOP",
+   "truncated": false,
+   "sentConfig": {
+    "maxOutputTokens": 1600,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "promptTokens": 7892,
+   "visibleTokens": 198,
+   "thoughtsTokens": 0,
+   "costMicroInr": 244365,
+   "rawHasOfferTag": false,
+   "rawHasFigureTag": true,
+   "offer": null,
+   "figure": "transport-in-plants-xylem-phloem",
+   "responseTruncatedField": false,
+   "latencyMs": 6801,
+   "reply": "Here is how CBSE marks this diagram and what examiners expect: - 1 mark: Correct shape of guard cells in both states (curved/bean-shaped with an open gap for the open pore; straightened/shrunken touching together with no central gap for the closed pore). - 1 mark: Key labels (stomatal pore, guard cells, chloroplasts, and epidermal cells). Here's the NCERT diagram: The essential NCERT point to remember for the theory: Guard cells swell when water flows into them, causing the stomatal pore to open. The pore closes when the guard cells shrink as water moves out. Want to see how a full 3-mark board question on stomata opening and closing is structured and marked?",
+   "run": "stomata-r2",
+   "score": {
+    "figureEmitted": true,
+    "replyChars": 667,
+    "truncated": false,
+    "inr": 0.2444
+   }
+  }
+ ]
+}
