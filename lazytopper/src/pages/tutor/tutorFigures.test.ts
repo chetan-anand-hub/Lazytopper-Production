@@ -59,6 +59,8 @@ describe("TUTOR-AUTO-FIG-1 · figure cues", () => {
   it("a page-only concept carries its curated cues; a concept with neither sends none", () => {
     const elec = renderableFiguresForTopic({ subject: "science", topicKey: "electricity" });
     expect(elec.find((f) => f.key === "joules-heating")?.cues).toEqual(expect.arrayContaining(["heat", "heater"]));
+    const lp = renderableFiguresForTopic({ subject: "science", topicKey: "life-processes" });
+    expect(lp.find((f) => f.key === "respiration")?.cues).toEqual(expect.arrayContaining(["breathe", "breathing", "lungs"]));
     const cg = renderableFiguresForTopic({ subject: "maths", topicKey: "coordinate-geometry" });
     expect(cg.find((f) => f.key === "midpoint-formula")?.cues).toBeUndefined();
   });

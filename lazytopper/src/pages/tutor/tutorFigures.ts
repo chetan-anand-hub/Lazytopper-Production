@@ -22,9 +22,11 @@ export type TutorFigureWireOption = CatalogueFigureOption & {
   cues?: string[];
 };
 
-/** TUTOR-AUTO-FIG-1 - cue words for concepts with NO NCERT figure file (their figure is the NCERT page), so the
+/** TUTOR-AUTO-FIG-1 - cue words for concepts with NO NCERT figure file (their figure is the NCERT page or a notes image), so the
  *  server can still tell that "how much heat does a heater make?" is Joule's heating. Matcher-only, never prompt text. */
 const PAGE_CUES: Readonly<Record<string, readonly string[]>> = {
+  // a figure concept whose figure is a notes image (no NCERT file, so no cues of its own)
+  respiration: ["breathing", "breathe", "breath", "lungs", "alveoli", "respire"],
   "area-of-a-sector": ["sector"],
   "tangent-perp-radius-at-point-of-contact": ["perpendicular", "radius", "contact"],
   "distance-formula": ["distance"],

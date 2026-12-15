@@ -97,7 +97,10 @@ test('resolveAutoFigure: never when the student said they do not want a diagram 
   assert.equal(auto('explain the heart without a diagram'), null);
   assert.equal(auto('heart samjhao, diagram nahi chahiye'), null);
   assert.equal(auto('heart samjhao', { studentTexts: ['no diagrams please', 'heart samjhao'] }), null);
-  assert.equal(auto('हृदय heart समझाओ, चित्र नहीं'), null);
+  assert.equal(auto('हृदय heart समझाओ, चित्र नहीं चाहिए'), null);
+  assert.equal(auto('heart samjhao, diagram mat dikhao'), null);
+  assert.equal(auto('explain the heart, skip the diagram'), null);
+  assert.equal(auto('बिना चित्र heart समझाओ'), null);
 });
 
 test('cues and shownFigures are whitelisted at the trust boundary; cues never reach the label', () => {
@@ -184,4 +187,43 @@ test('resolveAutoFigure: a key phrase in the ask outweighs a shared word; an ask
   ];
   // The reply leans on "radius perpendicular to tangent" - but the ask named a two-tangents question: never a third concept.
   assert.equal(resolveAutoFigure({ studentText: 'Why are the tangents from an outside point equal?', replyText: 'OA = OB (radii) and the radius is perpendicular to the tangent at the point of contact, so PA = PB: the two tangents from an external point are equal.', figures: CIRCLES, shownKeys: [] }), 'two-tangents-from-external-point-equal');
+});
+
+/* ── independent review of #2143 (HOLD) ─────────────────────────────────────────────────────── */
+
+test('review 1: ordinary "side mein / side pe / control panel" sentences are never rewritten as panel claims', () => {
+  for (const ok of ['Equation ke left side mein 2x hai, right side par 8.', 'dono side pe 3 add karo', 'The control panel shows voltage.']) {
+    assert.deepEqual(honestPanelText(ok, false), { text: ok, changed: false }, ok);
+    assert.equal(inlineFigureText(ok).changed, false, ok);
+  }
+  // true claims (a diagram / page word with the panel / side wording) are still caught
+  for (const claim of ['Diagram side panel check kar sakte ho.', 'NCERT page बगल वाले panel में है।', 'Diagram side mein dekho.', 'चित्र पैनल में देखो।', 'Look at the diagram beside us.']) {
+    assert.equal(honestPanelText(claim, false).changed, true, claim);
+  }
+});
+
+test('review 2: confusion about a diagram is not a refusal - it shows the diagram', () => {
+  assert.equal(auto("I don't understand the diagram of the heart"), 'transportation-heart-and-double-circulation');
+  assert.equal(auto('heart ka diagram nahi samjha'), 'transportation-heart-and-double-circulation');
+  // and it does not switch auto-attach off for the turns after it
+  assert.equal(auto('how does the kidney work?', { studentTexts: ['heart ka diagram nahi samjha', 'how does the kidney work?'] }), 'excretion-nephron');
+  assert.equal(auto('how does the kidney work?', { studentTexts: ["I don't understand the diagram of the heart", 'how does the kidney work?'] }), 'excretion-nephron');
+});
+
+test('review 3: light stems - "digested" finds digestion, "breathe" finds respiration; "stomach" never meets "stomata"', () => {
+  const RESP = { key: 'respiration', label: 'Respiration (aerobic vs anaerobic + alveoli exchange)', cues: ['breathing', 'breathe', 'breath', 'lungs', 'alveoli', 'respire'] };
+  const F = LP.map((f) => (f.key === 'respiration' ? RESP : f));
+  const a = (t) => resolveAutoFigure({ studentText: t, replyText: '', figures: F, shownKeys: [] });
+  assert.equal(a('what happens to food after it is digested?'), 'nutrition-in-humans');
+  assert.equal(a('why do we breathe faster after running?'), 'respiration');
+  assert.equal(a('what happens to food in the stomach'), 'nutrition-in-humans');
+  assert.equal(a('how do stomata open?'), 'transport-in-plants-xylem-phloem');
+});
+
+test('review 4: an off-topic first ask never attaches the arrival concept; a generic explain ask does', () => {
+  const R = 'Respiration (aerobic vs anaerobic + alveoli exchange)';
+  assert.equal(auto('syllabus for boards?', { conceptLabel: R }), null);
+  assert.equal(auto('how many marks is this chapter?', { conceptLabel: R }), null);
+  assert.equal(auto('explain this please', { conceptLabel: R }), 'respiration');
+  assert.equal(auto('ye samjhao', { conceptLabel: R }), 'respiration');
 });
