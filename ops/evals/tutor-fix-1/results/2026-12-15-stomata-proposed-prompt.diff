@@ -1,0 +1,21 @@
+--- a/lazytopper/server/prompts/tutorSystemPrompt.cjs
++++ b/lazytopper/server/prompts/tutorSystemPrompt.cjs
+@@ -1108,7 +1108,7 @@
+     );
+   }
+   const items = list
+-    .map((f) => `    - ${f.key}: ${f.label}${f.hasNcertPage === true ? ' [real NCERT page available]' : ''}`)
++    .map((f) => `    - ${f.key}: ${f.label}${f.hasNcertPage === true ? ' [real NCERT page available]' : ''}${f.hasImage === true ? ' [shown inline]' : ''}`)
+     .join('\n');
+   // The page directive is emitted ONLY when a listed key actually carries a page. With none, it
+   // would describe a marker that appears nowhere in the list above — telling the model to look
+@@ -1146,6 +1146,9 @@
+     `that is not in the list, and NEVER describe a figure you have not signalled — the app shows ` +
+     `only the real curated asset for the key you emit. The tag is stripped and never shown; if you ` +
+     `also emit an offer tag, put each on its own separate line (order does not matter to the app).` +
++    `\n★ A key marked [shown inline] appears as a picture right under your text, not in a panel: never say "panel", ` +
++    `"beside us" or "side" about it, in any language. When it is a labelled diagram the student must draw in the exam, ` +
++    `also list the labels CBSE marks on it, one per line, so they can draw it themselves.` +
+     ncertPageDirective +
+     `\nWHEN THE STUDENT ASKS TO SEE THE NCERT PAGE OR DIAGRAM ("show me the NCERT page", "show me with the NCERT ` +
+     `diagram", "NCERT figure for this"): if a concept in the list above fits what they are asking about, emit ` +

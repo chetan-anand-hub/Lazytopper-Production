@@ -7,7 +7,7 @@
 // thinkingConfig / maxOutputTokens per option, so options are compared before any product edit;
 // `--option=product` passes the route's own config through untouched (the post-fix check).
 //
-//   node ops/evals/tutor-fix-1/run.cjs --option=baseline|A|B|product --set=sample|all [--model=gemini-2.5-flash] --out=<file.json>
+//   node ops/evals/tutor-fix-1/run.cjs --option=baseline|A|B|product --set=sample|all|hinglish|stomata [--ids=ID,ID] [--model=gemini-2.5-flash] --out=<file.json>
 //
 // --model: production runs gemini-2.5-flash, which returns 404 "no longer available to new users" on the eval
 // project; a different model is a STAND-IN and every result from it is labelled with that model.
@@ -69,7 +69,15 @@ async function main() {
   });
 
   const all = JSON.parse(fs.readFileSync(path.join(__dirname, 'prompts.json'), 'utf8')).prompts;
-  const prompts = set === 'all' ? all : all.filter((p) => p.sample);
+  // TUTOR-EVAL-HINGLISH-1 (additive): --ids=A,B picks rows by id; --set=<name> other than all/sample picks rows
+  // whose `set` (or `kind`) is <name>, e.g. --set=hinglish / --set=stomata. all / sample behave as before.
+  const ids = arg('ids', '');
+  const idSet = ids ? new Set(ids.split(',').map((s) => s.trim()).filter(Boolean)) : null;
+  const prompts = idSet ? all.filter((p) => idSet.has(p.id))
+    : set === 'all' ? all
+    : set === 'sample' ? all.filter((p) => p.sample)
+    : all.filter((p) => p.set === set || p.kind === set);
+  if (prompts.length === 0) throw new Error(`no prompts match --set=${set}${ids ? ` --ids=${ids}` : ''}`);
 
   async function runOne(p) {
     let captured = null;
