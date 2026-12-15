@@ -11,7 +11,8 @@ import { holdsBoardPass } from "../../lib/nav/boardPass";
 import { trackNavPricingTap } from "../../analytics/analytics";
 import { MistakeIntelCard } from "./MistakeIntelCard";
 import { TutorPickerModal } from "../../lib/desktop/homeDestinations";
-import { NcertChapterPicker } from "../ncert/NcertChapterPicker";
+// PERF3-TRIM-1: the slot lazy-loads the picker (and the NCERT table) with chunk-failure handling.
+import NcertChapterPickerSlot from "../ncert/NcertChapterPickerSlot";
 import PendingBell from "../home/PendingBell";
 import TrialAsk from "../trial/TrialAsk";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
@@ -847,7 +848,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
 
       {/* NCERT-BOOKS-1b — the rail's NCERT Books picker, mounted at the shell root for the same
           stacking / containing-block reason as TutorPickerModal. Renders null while closed. */}
-      <NcertChapterPicker open={ncertOpen} onClose={() => setNcertOpen(false)} />
+      {ncertOpen && <NcertChapterPickerSlot open={ncertOpen} onClose={() => setNcertOpen(false)} />}
 
       {/* SETTINGS-1: the Settings window, same shell-root mounting reason as below. */}
       {settingsOpen && (

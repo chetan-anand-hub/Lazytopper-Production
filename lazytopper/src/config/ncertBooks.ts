@@ -18,6 +18,7 @@
  */
 import type { NoteSubject } from "../components/notes/noteSpec.types";
 import { SOLUTIONS_PAGES } from "./solutionsPages";
+import { NCERT_HUB_PATH } from "./ncertHubPath";
 
 export type NcertBook = "Maths" | "Science";
 
@@ -147,7 +148,7 @@ export function ncertRowsForSlug(slug: string): NcertBookChapter[] {
 /** The hub's subject key, as it appears in `?subject=`. */
 export type NcertHubSubject = "maths" | "science";
 
-export const NCERT_HUB_PATH = "/ncert-class-10";
+export { NCERT_HUB_PATH };
 
 export function ncertHubSubjectOf(book: NcertBook): NcertHubSubject {
   return book === "Maths" ? "maths" : "science";
