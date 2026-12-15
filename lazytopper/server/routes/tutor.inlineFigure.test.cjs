@@ -227,3 +227,31 @@ test('review 4: an off-topic first ask never attaches the arrival concept; a gen
   assert.equal(auto('explain this please', { conceptLabel: R }), 'respiration');
   assert.equal(auto('ye samjhao', { conceptLabel: R }), 'respiration');
 });
+
+/* ── re-review of #2143 (PASS-WITH-FOLLOW-UP) ───────────────────────────────────────────────── */
+
+test('re-review 1: a visual word plus "side" is teaching, not a claim; pointing verbs and "side panel" still are', () => {
+  for (const ok of ['Figure ke left side mein P hai, right side pe Q.', 'Triangle ke dono side pe figure mein angle mark karo.', 'Is page ke left side mein formula likha hai.']) {
+    assert.deepEqual(honestPanelText(ok, false), { text: ok, changed: false }, ok);
+    assert.equal(inlineFigureText(ok).changed, false, ok);
+  }
+  for (const claim of ['Side panel mein dekho.', 'Right side panel mein dekho.', 'Diagram side mein dekho.', 'NCERT page बगल वाले panel में है।', 'चित्र पैनल में देखो।', 'Diagram side panel check kar sakte ho.']) {
+    assert.equal(honestPanelText(claim, false).changed, true, claim);
+  }
+});
+
+test('re-review 2: a request that mentions "no image" is not a refusal; "diagram ki zarurat nahi" is', () => {
+  assert.equal(auto('why is there no image of the heart?'), 'transportation-heart-and-double-circulation');
+  assert.equal(auto('heart samjhao, diagram ki zarurat nahi'), null);
+  assert.equal(auto('no diagram'), null);
+  assert.equal(auto('explain the heart, no diagrams please'), null);
+  assert.equal(auto('explain the heart, no need for a diagram'), null);
+});
+
+test('re-review 3: "digestive system" names digestion (a generic "system" never ties it); help + another subject is not the arrival concept', () => {
+  assert.equal(auto('what is digestive system'), 'nutrition-in-humans');
+  const R = 'Respiration (aerobic vs anaerobic + alveoli exchange)';
+  assert.equal(auto('help me with homework on chemistry', { conceptLabel: R }), null);
+  assert.equal(auto('please help', { conceptLabel: R }), 'respiration');
+  assert.equal(auto("I don't understand this concept", { conceptLabel: R }), 'respiration');
+});

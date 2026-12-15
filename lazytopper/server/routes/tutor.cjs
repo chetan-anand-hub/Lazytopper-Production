@@ -247,7 +247,13 @@ function figureFitsAsk(studentText, figureKey, figureLabel) {
 const FIG_WORD = '(?:diagrams?|figures?|pictures?|images?|chitra)';
 const OPT_OUT_RE = new RegExp(
   [
-    `\\b(?:no|without|skip)\\s+(?:the\\s+|a\\s+|any\\s+)?${FIG_WORD}\\b`,
+    // "no" alone is not refusal framing ("why is there no image of the heart?" is a request): only "without" / "skip",
+    // "no diagram please / needed", "no need for a diagram", or a message that is just "no diagram".
+    `\\b(?:without|skip)\\s+(?:the\\s+|a\\s+|any\\s+)?${FIG_WORD}\\b`,
+    `\\bno\\s+${FIG_WORD}\\s+(?:please|pls|needed|required|chahiye)\\b`,
+    `^\\s*no\\s+${FIG_WORD}\\s*[.!]*\\s*$`,
+    `\\bno\\s+need\\s+(?:of|for)\\s+(?:a\\s+|the\\s+|any\\s+)?${FIG_WORD}\\b`,
+    `\\b${FIG_WORD}\\s+ki\\s+(?:koi\\s+)?(?:zarurat|jarurat|zaroorat|jaroorat)\\s+(?:nahi|nahin|nai)\\b`,
     `\\b(?:don'?t|do\\s+not)\\s+(?:show|send|give|want|need|draw)(?:\\s+me)?(?:\\s+(?:the|a|any))?\\s+${FIG_WORD}\\b`,
     `\\b${FIG_WORD}\\s+(?:mat|na)\\s+(?:dikhao|dikhana|dikhaiye|bhejo|do|banao)\\b`,
     `\\b${FIG_WORD}\\s+(?:nahi|nahin|nai)\\s+chahiye\\b`,
@@ -261,7 +267,9 @@ const HI_VISUAL_ASK_RE = /चित्र|डायग्राम|आरेख|
 const AUTO_STOP = new Set(['diagram', 'figure', 'picture', 'image', 'formula', 'kaise', 'kya', 'hota', 'hoti', 'karta', 'karte',
   'samjhao', 'samjha', 'batao', 'bata', 'kyun', 'kaun', 'kitna', 'iska', 'iski', 'uska', 'wala', 'wali', 'matlab', 'example',
   'question', 'answer', 'class', 'chapter', 'board', 'exam', 'marks', 'mark', 'step', 'steps', 'their', 'which', 'where', 'when',
-  'these', 'those', 'because', 'other', 'first', 'second', 'value', 'given', 'using', 'like', 'more', 'than', 'then', 'only']);
+  'these', 'those', 'because', 'other', 'first', 'second', 'value', 'given', 'using', 'like', 'more', 'than', 'then', 'only',
+  // generic structure words ("digestive system" vs "excretory system"): never the word that names a concept
+  'system', 'process', 'structure', 'function', 'part', 'parts', 'type', 'types']);
 // A light stem for the AUTO matcher only: "digested" / "digestion" / "digestive" -> "digest", "breathe" / "breathing" ->
 // "breath". A suffix is dropped only when 5+ letters remain, and prefix matching stays at 6+ letters (wordHits), so
 // "stomach" still never meets "stomata".
@@ -270,6 +278,7 @@ const autoStem = (w) => {
   return s.length >= 5 ? s : w;
 };
 const autoWords = (text) => [...new Set(contentWords(text).filter((w) => !AUTO_STOP.has(w)).map(autoStem))];
+const GENERIC_WORDS_RE = /^(?:explain|teach|help|start|understand|confus\w*|samjh\w*|samajh\w*|bataiye|shuru|again|please|topic|concept|properly|simple|simply|detail|basic\w*)$/;
 const GENERIC_ASK_RE = /\b(?:explain|teach|help|start|understand|confus\w*|samjh\w*|samajh\w*|batao|bataiye|shuru)\b|समझा|समझ|बताओ|बताइए/i;
 function isVisualAsk(text) {
   const t = String(text || '');
@@ -334,7 +343,9 @@ function resolveAutoFigure({ studentText, replyText, figures, shownKeys, concept
     if (reply && reply.key) key = reply.key;
     // The arrival concept only for an ask about IT: a generic explain/help ask ("explain this", "samjhao"), never an
     // off-topic one ("syllabus for boards?").
-    else if (arrival && shown.length === 0 && GENERIC_ASK_RE.test(String(studentText || ''))) key = arrival.key;
+    // ... and nothing else named: "help me with homework on chemistry" is not about the arrival concept.
+    else if (arrival && shown.length === 0 && GENERIC_ASK_RE.test(String(studentText || ''))
+      && autoWords(studentText).every((w) => GENERIC_WORDS_RE.test(w))) key = arrival.key;
   }
   if (!key) return null;
   if (shown.includes(key) && !visual) return null; // first explanation only; a visual ask repeats it
@@ -368,7 +379,14 @@ const HI_PANEL_CLAIM_RE = /(?<!solar\s)\bpanels?\b|पैनल|बगल|\bbaga
 // ... but only together with a diagram / figure / page word: "Equation ke left side mein 2x hai", "dono side pe 3 add
 // karo" and "The control panel shows voltage" are ordinary sentences, never a claim.
 const CLAIM_VISUAL_WORD_RE = /\b(?:diagrams?|figures?|fig|pictures?|images?|pages?|chitra|tasveer)\b|चित्र|डायग्राम|आरेख|पेज|पृष्ठ/i;
-const PANEL_CLAIM_SENTENCE_RE = { test: (s) => EN_PANEL_CLAIM_RE.test(s) || (HI_PANEL_CLAIM_RE.test(s) && CLAIM_VISUAL_WORD_RE.test(s)) };
+// The re-review: a visual word plus "side" is still teaching ("Figure ke left side mein P hai, right side pe Q.").
+// A claim is the "side panel" bigram, or a pointing verb right after side / panel / बगल ("side mein dekho",
+// "panel में है") in a sentence that names a diagram / figure / page.
+const SIDE_PANEL_RE = /\bside[\s-]*panels?\b|साइड\s*पैनल/i;
+const HI_POINTING_RE = /(?:(?<!solar\s)\bpanels?\b|पैनल|बगल|\bbagal\b|\bside\b|साइड)\s*(?:(?:me|mein|main|par|pe|में|पर)\s*)?(?:dekh\w*|check\s+kar\w*|hai\b|है|देखो|देखिए|देखें)/i;
+const PANEL_CLAIM_SENTENCE_RE = {
+  test: (s) => EN_PANEL_CLAIM_RE.test(s) || SIDE_PANEL_RE.test(s) || (HI_POINTING_RE.test(s) && CLAIM_VISUAL_WORD_RE.test(s)),
+};
 const INTERNAL_JARGON_RE = /\bvisual\s+panel(\s+list)?\b|\bpanel\s+list\b|\bour\s+(figure|visual)\s+list\b|\bcurated\s+(set|list|diagram)s?\b/i;
 const NCERT_BUTTON_LINE = 'You can open this chapter in your NCERT book with the "NCERT Ch" button below the chat.';
 /* TUTOR-INLINE-FIG-1: when the reply's figure is rendered INLINE in the bubble, a sentence that points at a panel
