@@ -1,3 +1,13 @@
+## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings (owner's messages of 15 Dec, relayed by the coordinator); the rest **[coordinator]**.
+
+- [owner] 15 Dec: `DesktopShell.tsx` allowed for the lazy picker only (`#2142`). Reason: entry headroom was about 350 B and the picker had to leave the entry chunk; the file is otherwise globally forbidden.
+- [owner] 15 Dec: tutor Hinglish eval on the EVAL key only (`#2141`, `#2143`). Reason: keep paid test spend off the production key.
+- [owner] 15 Dec 06:42: the tutor must show diagrams inline with no prompt words needed; where no figure exists, an NCERT page fallback in one tap (`#2143`). Reason: students should not have to know to ask for a diagram.
+- [owner] 15 Dec 07:01: "diagram in line with the explanation", so crops and page previews are shown inline, not behind a link (`#2143`). Reason: the figure belongs beside the words it explains.
+- [owner] 15 Dec: merge approval for this session's PRs (`#2141`-`#2143`).
+
 ## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings (owner's messages of 13-14 Dec, relayed by the coordinator); the rest **[coordinator]**. Where a reason is the coordinator's summary it says so.

@@ -1,3 +1,10 @@
+## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`) - MERGED
+
+- DONE, tutor: `#2140` TUTOR-INLINE-FIG-1, `#2143` TUTOR-AUTO-FIG-1 (figures auto-attach, 14 page-only concepts inline, coverage 67 of 69).
+- DONE, tutor eval: `#2141` TUTOR-EVAL-HINGLISH-1 (eval data only).
+- DONE, perf: `#2142` PERF3-TRIM-1 (picker lazy; `[FU-PERF3-TRIM-400]` closed).
+- OPEN: owner live tutor check of `#2143`; Lighthouse follow-ups (`[FU-C12-LCP-8S]`, `[FU-INP-244]`); production-model Hinglish re-check; Class 12 MI with the full Class 12 product.
+
 ## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`) - MERGED
 
 - DONE, Progress (`/me`): `#2123` My results, `#2126` ME-PROGRESS-2, `#2129` -3, `#2132` -4, `#2134` -5, `#2135` -6.

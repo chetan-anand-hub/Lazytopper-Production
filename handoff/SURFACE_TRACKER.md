@@ -1,3 +1,11 @@
+> **2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** none changed; no mark or grader prompt rule moved. The tutor surface moved (below).
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Tutor | NCERT diagrams inline in replies (`#2140`); figures auto-attach on first explanation of a figure-bearing concept, 14 page-only concepts inline, "See Fig. on NCERT p.N" opens the reader at the page, NCERT Ch button opens at the concept page, Hinglish / multilingual panel wording and line-break fixes (`#2143`) | **merged, live** | `[FU-TUTOR-LIVE-AUTOFIG]` owner live check; `[FU-TUTOR-PANEL-SIDE-HAI]`; production-model Hinglish re-check |
+| NCERT chapter picker / hub path | picker lazy, new `config/ncertHubPath.ts` (`#2142`) | **merged, live** | - |
+
+
 > **2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** The parent report is a NEW surface. **Grading surfaces (CLAUDE.md section 4a):** `#2124` changes which mistakes count as weak (read model, all surfaces that read MI); `#2130` sends working, step marks and mistakeType to the tutor from every scorecard entry point and counts a correct tutor check as won back; no mark or grader prompt rule changed.
 
 | surface | what moved (PR) | state | owed |

@@ -1,3 +1,15 @@
+## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`002b6ea0`** (`#2143`).
+
+1. **Confirm live = trunk** (`/version.json`), then the **owner live tutor check of `#2143`** (`[FU-TUTOR-LIVE-AUTOFIG]`): a plain ask shows the figure inline; a page-preview concept; the "See Fig. on NCERT p.N" link opens the reader at that page; NCERT Ch button opens at the concept page.
+2. **Lighthouse follow-ups:** `[FU-C12-LCP-8S]` (Class 12 pages LCP about 8 s on mobile lab) and `[FU-INP-244]` (field INP 244 ms on `/`).
+3. **Production-model Hinglish re-check** of the tutor (the `#2141` eval ran on the eval key); `[FU-TUTOR-PANEL-SIDE-HAI]` is a rare residual.
+4. Then the 13 Dec list below: light post-merge review of `#2126` and `#2128`; My results re-reads the whole sessionRecords collection per Progress visit (CAPACITY_10K); other 13 Dec carry-overs.
+5. **Ops:** confirm the Firestore TTL on `parentFullReports.expiresAt` shows Serving, then close `[FU-PARENT-REPORT-TTL]`.
+
+**Owner to-dos (remind):** AI Studio backup payment (shared prepaid balance Rs 7,700.47 on 15 Dec; UPI-QR only); two Class 12 test purchases; Google Ads top-up (ads are off on Mondays and Fridays); Meta test events with Pallabi; Resend plan; reCAPTCHA Enterprise check in Firebase.
+
 ## 2026-12-14 (daily; covers 13 Dec and 14 Dec merges, written 14 Dec IST) - trunk #2118 to #2128, #2129 to #2130, #2132 to #2136, #2138 (trunk `8d127d95`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`8d127d95`** (`#2138`).
