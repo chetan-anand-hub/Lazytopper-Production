@@ -40,7 +40,7 @@ export interface QuickCheckTarget extends TutorTurnCheck {
 /** Narrower than refersToCheck: is this message really the student's one ask for help on the check? "How do I write a
  *  5 mark answer" talks about answers, not about the card, and must not use up the hint. */
 const ASKS_HELP =
-  /\b(hint|clue|quick check|options?|(this|the|ye|yeh|is|your) (question|sawaa?l|ques)|samajh n|nahi (aata|pata|samjha)|(don'?t|do not|not) (know|get|getting|understand|understanding)|stuck|confused|the answer)\b|सवाल|प्रश्न|समझ/i;
+  /\b(hint|clue|quick check|options?|(this|the|ye|yeh|is|your) (question|sawaa?l|ques)|samajh n|nahi (aata|pata|samjha)|(don'?t|do not|not) (know|get|getting|understand|understanding)(?=( (it|this|that))?[\s.?!]*$)|stuck|confused|the answer)\b|सवाल|प्रश्न|समझ/i;
 export function asksHelpOnCheck(text: string): boolean {
   return ASKS_HELP.test(text) || OPTION_LETTER.test(text) || TYPED_GUESS.test(text.trim());
 }

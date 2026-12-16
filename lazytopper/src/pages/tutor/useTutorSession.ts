@@ -893,7 +893,7 @@ export function useTutorSession({
           returnedWork: returnedWorkForAnchor(returnedWorkRef.current, anchorQuestion),
           anchorQuestion,
           ...(quickChecks.length > 0 ? { quickChecks } : {}),
-          ...(setWork ? { setWork } : {}),
+          ...(setWork ? { setWork } : setRef ? { setMissing: true as const } : {}),
           shownFigures,
         };
         const res = await callTutor(request);
@@ -1023,6 +1023,7 @@ export function useTutorSession({
         const rich = gradedResponse
           ? composeCheckImproveRichReturnOpener(record, gradedResponse, label)
           : null;
+        setWorkCacheRef.current = null; // a sheet can be graded again under the same id
         refreshBriefRef.current();
         injectReturn(rich ?? composeReturnOpener(record, label, "check-improve"), { id: record.id });
       }

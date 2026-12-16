@@ -221,6 +221,8 @@ export interface TutorRequest {
   quickChecks?: TutorQuickCheck[];
   /** TUTOR-LOOP-1 - the whole set or paper the student came back from: every question, their answer and the marks. */
   setWork?: TutorSetWork;
+  /** True when the thread has such a set but it could not be read in time for this message. */
+  setMissing?: true;
 }
 
 /** TUTOR-LOOP-1 - one question of that set. Text / options / key come from our bank (or the student's own saved

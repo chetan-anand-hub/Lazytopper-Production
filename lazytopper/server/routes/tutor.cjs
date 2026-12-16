@@ -765,7 +765,15 @@ function normalizeSetWork(input) {
  * phrase ("question 2 marks or 3") and a number the set does not hold name nothing.
  */
 const SET_Q_RE = /\b(?:q|ques|question|sawaa?l)\s{0,3}\.?\s{0,3}(?:no\.?|number)?\s{0,3}(\d{1,2})\b(?!\s{0,3}(?:marks?\b|mark\b|or\b|of\s+(?:ncert|exemplar|the\s+(?:ncert|book|exercise))|(?:in|from)\s+(?:ncert|exemplar|the\s+book)|[.]\d))/gi;
-const OTHER_BOOK_RE = /\b(?:ncert|exemplar|exercise|textbook)\b/i;
+const OTHER_BOOK_RE = /\b(?:ncert|exemplar|exercise|textbook|school|tuition|coaching|homework)\b/i;
+const BACK_TO_OPENED_RE = /\b(?:first|original|earlier|pehl[aei]|my\s+own)\s+(?:wal[aei]\s+)?(?:question|one|ques|sawaa?l)\b|\bback\s+to\s+(?:my|the|that)\s+question\b/i;
+/** A tutor reply without its closing question (an offer, not a move). Linear: no regex over the whole text. */
+function withoutClosingQuestion(text) {
+  const t = text.trimEnd();
+  if (!t.endsWith('?')) return t;
+  const body = t.slice(0, -1);
+  return t.slice(0, Math.max(body.lastIndexOf('.'), body.lastIndexOf('!'), body.lastIndexOf('?'), body.lastIndexOf('\n')) + 1);
+}
 const MOVES_ON_RE = /\b(?:next|another|other)\s+(?:one|question|mistake)\b|\bones?\s+i\s+(?:missed|got\s+wrong)\b|\bagl[ai]\b/i;
 function setPositionOf(setWork, turns) {
   if (!setWork) return { focus: null, leftAt: -1 };
@@ -776,7 +784,8 @@ function setPositionOf(setWork, turns) {
   for (let i = start; i < turns.length; i += 1) {
     const student = turns[i].role === 'user';
     // A tutor reply's closing question is an offer ("Want Q4 next?"), not a move.
-    const text = student ? String(turns[i].content) : String(turns[i].content).replace(/[^.!?\n]*\?\s*$/, '');
+    const raw = String(turns[i].content).slice(0, MAX_TURN_CHARS);
+    const text = student ? raw : withoutClosingQuestion(raw);
     let named = null;
     if (!(student && OTHER_BOOK_RE.test(text))) {
       for (const m of text.matchAll(SET_Q_RE)) {
@@ -785,6 +794,7 @@ function setPositionOf(setWork, turns) {
         if (hit && (student || !named)) named = hit;
       }
     }
+    if (!named && student && setWork.openedOn && BACK_TO_OPENED_RE.test(text)) named = setWork.questions.find((q) => q.n === setWork.openedOn) || null;
     if (named) focus = named;
     if (leftAt < 0 && ((named && named.n !== setWork.openedOn) || (student && MOVES_ON_RE.test(text)))) leftAt = i;
   }
@@ -1458,7 +1468,9 @@ function createTutorRoute(deps) {
     // the tutor contradicted the anchor's key (also once the check itself has aged out of the request).
     const firstTapped = rawKept.findIndex((m) => m.role === 'user' && m.check && typeof m.check.correct === 'boolean');
     // ... and the same from the first turn that left the opened question for another one of the paper.
-    const offAnchorFrom = [firstTapped, setPosition.leftAt].filter((i) => i >= 0).sort((a, b) => a - b)[0];
+    // The chat has a paper behind it but it did not load this time: where the thread stands is unknown, so no claim counts.
+    const setMissing = !setWork && payload.setMissing === true;
+    const offAnchorFrom = setMissing ? 0 : [firstTapped, setPosition.leftAt].filter((i) => i >= 0).sort((a, b) => a - b)[0];
     const canFlag = !!flagUid;
     // TUTOR-VISUAL-1 V6: what this chapter may draw (biology / chemistry: nothing).
     const topicKeyIn = String(payload.topicKey || '').trim().toLowerCase();
@@ -1655,7 +1667,7 @@ function createTutorRoute(deps) {
       const guess = freshCheck && BARE_GUESS_RE.test(studentLast.trim()) ? (/\b([a-d])\b(?!.*\b[a-d]\b)/i.exec(studentLast) || [])[1] : '';
       const hintTurn = !!freshCheck && !isVisualAsk(studentLast)
         && !(guess && guess.toUpperCase() === freshCheck.answerLetter)
-        && (checkInPlay || (!anchorQuestion && !setFocus && /\b(?:hint|clue|this\s+question|options?|sawaa?l)\b/i.test(studentLast)));
+        && (guess || /\bquick check\b/i.test(studentLast) || (!anchorQuestion && !setFocus && /\b(?:hint|clue|this\s+question|options?|sawaa?l)\b/i.test(studentLast)));
       if (hintTurn && figure) figure = null;
       // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
       // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).

@@ -167,6 +167,23 @@ test('TUTOR-LOOP-1: a tutor-led walk through the paper never gets the opened que
   assert.doesNotMatch((await ask([...walks[0], { role: 'tutor', content: 'ok' }, { role: 'user', content: 'back to Q1' }], undefined, ANCHORED)).prompt, /moved on to/);
 });
 
+test('TUTOR-LOOP-1: back to the opened question without its number, another source, a set that did not load', async () => {
+  const walk = [{ role: 'user', content: 'explain Q2' }, said];
+  for (const c of ['ok back to my first question, why not A', 'pehla wala question samjhao']) {
+    assert.doesNotMatch((await ask([...walk, { role: 'user', content: c }], undefined, ANCHORED)).prompt, /moved on to/, c);
+  }
+  assert.doesNotMatch((await ask([{ role: 'user', content: 'solve Q2 from my school test' }], undefined, ANCHORED)).prompt, /moved on to/);
+  const missing = [{ role: 'user', content: 'explain Q2' }, { role: 'tutor', content: 'The correct answer is B.' }, { role: 'user', content: 'ok and' }];
+  assert.doesNotMatch((await ask(missing, undefined, { anchorQuestion: ANCHOR, setMissing: true })).last, /The key is final/);
+  assert.match((await ask(missing, undefined, { anchorQuestion: ANCHOR })).last, /The key is final/);
+});
+
+test('TUTOR-LOOP-1: an oversized turn cannot hold the server', async () => {
+  const t0 = process.hrtime.bigint();
+  await ask([{ role: 'user', content: 'explain Q2' }, { role: 'tutor', content: 'a '.repeat(200000) }, { role: 'user', content: 'q '.repeat(200000) }], undefined, ANCHORED);
+  assert.ok(Number(process.hrtime.bigint() - t0) / 1e6 < 1000);
+});
+
 test('TUTOR-LOOP-1: marks phrases and other books name no question; the last one asked for wins', async () => {
   for (const c of ['question 2 marks answer how to write', 'explain Q2 of NCERT exercise', 'is question 2 marks or 3', 'why is it C']) {
     assert.doesNotMatch((await ask([{ role: 'user', content: c }], undefined, ANCHORED)).prompt, /moved on to/, c);
