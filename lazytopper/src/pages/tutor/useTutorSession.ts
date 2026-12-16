@@ -68,6 +68,7 @@ import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
 import { quickCheckTargets } from "./tutorQuickCheck";
 import { composeSetReturnOpener, lostQuestionIds, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
+import { claimVisit, movedOnFrom, visitClaimed, withArrival } from "./tutorArrival";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -295,6 +296,8 @@ export function useTutorSession({
   // TUTOR-FIX-2 T4: only keys the panel can actually render are offered (server-valid == visible).
   const figures = useMemo(() => renderableFiguresForTopic({ subject, topicKey }), [subject, topicKey]);
 
+  // What this link brought the student here about (TUTOR-REARRIVE-1).
+  const visitKey = `${topicKey}|${fromRecordId ?? ""}|${fromQuestionId ?? ""}|${progressArrival ? concept ?? "chapter" : ""}`;
   const briefRef = useRef<TutorBrief | null>(null);
   const refreshBriefRef = useRef<() => void>(() => undefined);
   const coverageRef = useRef<TutorCoverage>(
@@ -336,6 +339,24 @@ export function useTutorSession({
     },
     [user, topicKey, topicLabel, subject],
   );
+
+  // TUTOR-REARRIVE-1 - add an arrival's opener. Coming back to a question after other work in this chat IS a new
+  // arrival: live, 16 Dec 2026, a worksheet opened a second time was answered from the practice set done in between.
+  // A reload of the same page (phones do it to background tabs) is not: it adds nothing when the thread already holds
+  // the opener. Kept in a ref so a longer cloud copy of the thread that loads afterwards does not drop it.
+  const messagesRef = useRef(messages);
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+  const arrivalRef = useRef<{ turn: TutorTurn; fresh: boolean } | null>(null);
+  const addArrival = useCallback((turn: TutorTurn, fresh: boolean) => {
+    arrivalRef.current = { turn, fresh };
+    setMessages((prev) => {
+      const next = withArrival(prev, turn, fresh);
+      if (next !== prev) persist(next, null);
+      return next;
+    });
+  }, [persist]);
 
   // Inject the reframed return-opener + clear the holding state (both legs share this).
   const injectReturn = useCallback(
@@ -513,14 +534,24 @@ export function useTutorSession({
   // Mount: reconcile the cloud thread + resolve any pending round-trip.
   useEffect(() => {
     mountedRef.current = true;
+    arrivalRef.current = null;
     if (!uid) return;
     let live = true;
+    const newVisit = ((!!fromRecordId && !!fromQuestionId) || !!progressArrival) && !visitClaimed(visitKey);
     (async () => {
       const session = await loadTutorSessionFromCloud(uid, topicKey);
       if (!live || !session) return;
       if (session.coverage) coverageRef.current = session.coverage;
-      setMessages((prev) => (session.messages.length > prev.length ? session.messages : prev));
-      const marker = session.pending ?? null;
+      setMessages((prev) => {
+        if (session.messages.length <= prev.length) return prev;
+        const arrival = arrivalRef.current;
+        if (!arrival) return session.messages;
+        const merged = withArrival(session.messages, arrival.turn, arrival.fresh);
+        persist(merged, null); // the opener alone was saved before this longer copy arrived
+        return merged;
+      });
+      // A new visit about something else (a scorecard question, a Progress concept) wins over an old unfinished practice.
+      const marker = newVisit || arrivalRef.current?.fresh ? null : session.pending ?? null;
       updatePending(marker);
       if (marker) void resolvePendingRoundTrip(marker);
     })();
@@ -581,16 +612,15 @@ export function useTutorSession({
         const loaded = await loadScorecardHop(uid, fromRecordId, fromQuestionId);
         if (!live || !loaded) return;
         const { record, hit, questionText, ownUpload } = loaded;
-        returnedWorkRef.current = buildScorecardReturnedWork(questionText, hit.result);
         const opener = composeScorecardQuestionOpener(hit.qNumber, hit.result, recordLabel(record), { ownUpload });
         const pickMeta = scorecardPickOf(hit.result);
+        const turn = returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId));
+        const fresh = claimVisit(visitKey);
+        // A reload after the student went on to other work here (a practice set): that work stays the subject.
+        if (!fresh && movedOnFrom(messagesRef.current, turn)) return;
+        returnedWorkRef.current = buildScorecardReturnedWork(questionText, hit.result);
         updatePending(null);
-        setMessages((prev) => {
-          if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-          const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId))];
-          persist(next, null);
-          return next;
-        });
+        addArrival(turn, fresh);
         setReturnFollow(opener.follow ?? null);
       } catch {
         /* honest-or-silent: the normal tutor stays */
@@ -632,12 +662,7 @@ export function useTutorSession({
       returnedWorkRef.current = buildScorecardReturnedWork(questionText, null);
       const opener = composeSignedOutAskOpener(ask, topicLabel, questionText);
       updatePending(null);
-      setMessages((prev) => {
-        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, null))];
-        persist(next, null);
-        return next;
-      });
+      addArrival(returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, null)), claimVisit(visitKey));
       setReturnFollow(opener.follow);
     })();
     return () => {
@@ -689,12 +714,7 @@ export function useTutorSession({
       returnedWorkRef.current = buildScorecardReturnedWork(questionText, null);
       const opener = composePracticeAskOpener(ask, topicLabel, questionText);
       updatePending(null);
-      setMessages((prev) => {
-        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, ask.correct))];
-        persist(next, null);
-        return next;
-      });
+      addArrival(returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, ask.correct)), claimVisit(visitKey));
       setReturnFollow(opener.follow);
     })();
     return () => {
@@ -817,12 +837,7 @@ export function useTutorSession({
       }
       if (!live) return;
       const opener = concept ? composeProgressConceptOpener(concept, briefRef.current, topicLabel) : composeProgressChapterOpener(briefRef.current, topicLabel);
-      setMessages((prev) => {
-        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text)];
-        persist(next, null);
-        return next;
-      });
+      addArrival(returnResultTurn(opener.text), claimVisit(visitKey));
       setReturnFollow(opener.follow);
     })();
     return () => {
