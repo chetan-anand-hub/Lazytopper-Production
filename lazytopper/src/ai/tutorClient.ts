@@ -43,6 +43,14 @@ export interface TutorTurnCheck {
   correct?: boolean;
 }
 
+/** TUTOR-LOOP-1 - the student's OWN saved record id, or (an unfinished practice set has no record) the time window
+ *  its answers were given in. */
+export interface TutorSetRef {
+  id?: string;
+  since?: number;
+  until?: number;
+}
+
 export interface TutorTurn {
   role: "user" | "tutor";
   content: string;
@@ -53,6 +61,8 @@ export interface TutorTurn {
   meta?: TutorTurnMeta;
   /** TUTOR-QUICKCHECK-CTX-1 - on a STUDENT turn only: the quick check it was sent under (see tutorQuickCheck.ts). */
   check?: TutorTurnCheck;
+  /** TUTOR-LOOP-1 - on a "return-result" opener: which set or paper the student came back from (tutorSetWork.ts). */
+  set?: TutorSetRef;
   /** Present on a tutor turn when the model earned a round-trip CTA (Fix 3). */
   offer?: TutorOffer;
   /** Stage 3 — the conceptKey of a curated diagram the model signalled for THIS turn's
@@ -207,10 +217,32 @@ export interface TutorRequest {
   /** TUTOR-QUICKCHECK-CTX-1 - the "Quick check" questions the app showed in this chat (oldest first, at most 2),
    *  with their key and the student's tap. Separate from `anchorQuestion`: both may be present. */
   quickChecks?: TutorQuickCheck[];
+  /** TUTOR-LOOP-1 - the whole set or paper the student came back from: every question, their answer and the marks. */
+  setWork?: TutorSetWork;
 }
 
-/** `onScreen` - the card was under the latest reply when the student sent this message. */
-export type TutorQuickCheck = TutorAnchorQuestion & { onScreen?: boolean };
+/** TUTOR-LOOP-1 - one question of that set. Text / options / key come from our bank (or the student's own saved
+ *  sheet); absent when the question is from a chapter this chat has not loaded. `marked` = the steps that lost marks. */
+export type TutorSetQuestion = Partial<Omit<TutorAnchorQuestion, "id" | "source" | "marks">> & {
+  n: number;
+  result: "full" | "partial" | "zero" | "not-attempted" | "not-graded";
+  awarded?: number;
+  total?: number;
+  marked?: TutorReturnedStep[];
+};
+export interface TutorSetWork {
+  title: string;
+  surface: string;
+  awarded: number;
+  total: number;
+  /** False: the student left the set part-way; the questions are the ones answered, in that order. */
+  finished: boolean;
+  questions: TutorSetQuestion[];
+}
+
+/** `onScreen` - the card was under the latest reply when the student sent this message. `hinted` - the student has
+ *  already had one round of help on it without answering, so the next reply gives the answer (owner, 16 Dec 2026). */
+export type TutorQuickCheck = TutorAnchorQuestion & { onScreen?: boolean; hinted?: boolean };
 
 /** TUTOR-ANCHOR-KEY-1 - one bank question with its answer key, resolved on the client BY ID from the bank
  *  (never typed by the student). `questionText` is the FULL stem: the 180-character shortening exists for

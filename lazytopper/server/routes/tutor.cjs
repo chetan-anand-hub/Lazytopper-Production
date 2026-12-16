@@ -322,7 +322,7 @@ function bestOption(text, options, minScore, minHits) {
   if (tied.length > 1) return { tie: tied.map((x) => x.key) }; // a tie is never guessed
   return top;
 }
-function resolveAutoFigure({ studentText, replyText, figures, shownKeys, conceptLabel, studentTexts }) {
+function resolveAutoFigure({ studentText, replyText, figures, shownKeys, conceptLabel, studentTexts, focusText }) {
   const options = Array.isArray(figures) ? figures : [];
   if (options.length === 0) return null;
   if (saysNoFigure(studentTexts && studentTexts.length ? studentTexts : [studentText])) return null;
@@ -339,7 +339,9 @@ function resolveAutoFigure({ studentText, replyText, figures, shownKeys, concept
     if (among && among.key) key = among.key;
   } else if (visual && (shown.length || arrival)) key = shown.length ? shown[shown.length - 1] : arrival.key;
   else {
-    const reply = bestOption(replyText, options, 1.5, 2);
+    // TUTOR-LOOP-1: "Why is the answer B?" names no concept - the question being explained does.
+    const focus = focusText ? bestOption(focusText, options, 1.5, 2) : null;
+    const reply = focus && focus.key ? focus : bestOption(replyText, options, 1.5, 2);
     if (reply && reply.key) key = reply.key;
     // The arrival concept only for an ask about IT: a generic explain/help ask ("explain this", "samjhao"), never an
     // off-topic one ("syllabus for boards?").
@@ -690,7 +692,7 @@ function normalizeQuickChecks(input) {
   return (Array.isArray(input) ? input.slice(-2) : [])
     .map((c) => {
       const q = normalizeAnchorQuestion(c);
-      return q && c.onScreen === true ? { ...q, onScreen: true } : q;
+      return q ? { ...q, ...(c.onScreen === true ? { onScreen: true } : {}), ...(c.hinted === true && !q.studentPick ? { hinted: true } : {}) } : q;
     })
     .filter(Boolean);
 }
@@ -701,7 +703,7 @@ function normalizeQuickChecks(input) {
  * one). While true, the anchor's key machinery stands down: "the answer is B" is about the check, so it must not be
  * "corrected" to the anchor's key or filed as a dispute of it.
  */
-const BARE_GUESS_RE = /^(?:(?:ok(?:ay)?|so|then|hmm|maybe|i think|is|it|its|it['’]s|the|answer|ans|option)[\s,:]*)*\(?[a-d]\)?\s*(?:hai|right|correct)?\s*[.?!]*$/i;
+const BARE_GUESS_RE = /^(?:(?:ok(?:ay)?|so|then|hmm|maybe|shayad|i think|i guess|my|guess|mujhe|lagta|hai|is|it|its|it['’]s|the|correct|right|answer|ans|option|should|must|would|be)[\s,:]*)*\(?[a-d]\)?(?:\s+(?:hai|hoga|right|correct|is|the|answer|option|na)\b)*\s*[.?!]*$/i;
 function quickCheckInPlay(quickChecks, studentLast, turns) {
   if (quickChecks.length === 0) return false;
   if (quickChecks.some((c) => c.studentPick)) return true;
@@ -710,8 +712,63 @@ function quickCheckInPlay(quickChecks, studentLast, turns) {
   if (named(studentLast) || recent.some((m) => m.check && named(m.content))) return true;
   return quickChecks.some((c) => c.onScreen) && BARE_GUESS_RE.test(studentLast.trim());
 }
+/**
+ * TUTOR-LOOP-1 - the whole set or paper the student came back from, rebuilt at the trust boundary: question text,
+ * options, key and steps through the anchor normaliser, the faulty steps through the returned-work one, numbers
+ * clamped, words whitelisted. Detail is bounded by one shared budget; past it a question keeps its marks line only.
+ */
+const SET_RESULTS = new Set(['full', 'partial', 'zero', 'not-attempted', 'not-graded']);
+const SET_DETAIL_BUDGET = 12000;
+function normalizeSetWork(input) {
+  const sw = input && typeof input === 'object' && !Array.isArray(input) ? input : null;
+  if (!sw || !Array.isArray(sw.questions)) return null;
+  const seen = new Set();
+  const entries = [];
+  for (const raw of sw.questions.slice(0, 45)) {
+    const n = raw && typeof raw === 'object' ? raw.n : null;
+    if (!Number.isInteger(n) || n < 1 || n > 99 || seen.has(n) || !SET_RESULTS.has(raw.result)) continue;
+    seen.add(n);
+    const q = { n, result: raw.result };
+    const total = rwMarks(raw.total);
+    const awarded = rwMarks(raw.awarded);
+    if (total !== undefined) q.total = total;
+    if (awarded !== undefined && total !== undefined && awarded <= total) q.awarded = awarded;
+    const marked = normalizeReturnedWork({ steps: Array.isArray(raw.marked) ? raw.marked.slice(0, 4) : [] });
+    entries.push({ q, detail: normalizeAnchorQuestion(raw), marked: marked ? marked.steps : null });
+  }
+  if (entries.length === 0) return null;
+  // The questions that lost marks get the budget first.
+  let budget = SET_DETAIL_BUDGET;
+  for (const e of [...entries].sort((a, b) => Number(a.q.result === 'full') - Number(b.q.result === 'full'))) {
+    const size = JSON.stringify([e.detail, e.marked]).length;
+    if (size > budget) continue;
+    budget -= size;
+    if (e.detail) Object.assign(e.q, e.detail);
+    if (e.marked) e.q.marked = e.marked;
+  }
+  const out = {
+    title: cleanAnchorLine(sw.title, 120).text,
+    surface: cleanAnchorLine(sw.surface, 40).text || 'graded set',
+    finished: sw.finished === true,
+    questions: entries.map((e) => e.q),
+  };
+  const total = rwMarks(sw.total);
+  const awarded = rwMarks(sw.awarded);
+  if (total !== undefined && awarded !== undefined && total > 0 && awarded <= total) Object.assign(out, { awarded, total });
+  return out;
+}
+/** The question of that set the student is on: the newest "Q3" / "question 3" in their last few messages. */
+const SET_Q_RE = /\b(?:q|ques|question|sawaa?l)\s*\.?\s*(?:no\.?|number)?\s*(\d{1,2})\b/i;
+function setFocusOf(setWork, studentTexts) {
+  if (!setWork) return null;
+  for (let i = studentTexts.length - 1; i >= 0 && i >= studentTexts.length - 4; i -= 1) {
+    const m = SET_Q_RE.exec(studentTexts[i]);
+    if (m) return setWork.questions.find((q) => q.n === Number(m[1])) || null;
+  }
+  return null;
+}
 // An earlier tutor turn that said it could not see the question outweighs the instructions unless told otherwise.
-const DENIED_SIGHT_RE = /\b(?:can(?:no|['\u2019])?t|do(?: not|n['\u2019]t)|unable to)\s+(?:\w+\s+)?see\b[^.!?]{0,80}\b(?:question|option)/i;
+const DENIED_SIGHT_RE = /\b(?:can(?:no|['\u2019])?t|do(?: not|n['\u2019]t)|unable to)\s+(?:\w+\s+)?see\b[^.!?]{0,80}\b(?:question|option|practice|attempt|set\b)/i;
 
 /**
  * TUTOR-ANCHOR-KEY-1 - should the "the key is final, correct yourself" note ride the student's latest turn?
@@ -1318,6 +1375,7 @@ function createTutorRoute(deps) {
     // anchor is stale context and never reaches the prompt - the anchored question is what the student is on.
     const returnedWork = returnedWorkMatchesAnchor(normalizeReturnedWork(payload.returnedWork), anchorQuestion);
     const quickChecks = normalizeQuickChecks(payload.quickChecks);
+    const setWork = normalizeSetWork(payload.setWork);
 
     // Map the conversation to Gemini turns (user | model), dropping empties and
     // capping both history length and per-turn size.
@@ -1367,6 +1425,11 @@ function createTutorRoute(deps) {
     // TUTOR-KEY-TRUST-1: the prompt may say "I've flagged it" ONLY when the server will really log (verified uid + a keyed anchor + Firestore).
     const flagUid = await resolveFlagUid(req, anchorQuestion);
     const checkInPlay = quickCheckInPlay(quickChecks, studentLast, rawKept);
+    const setFocus = checkInPlay ? null : setFocusOf(setWork, rawKept.filter((m) => m.role === 'user').map((m) => String(m.content)));
+    // The student moved from the question they opened the chat about to another one: the anchor's key must not be
+    // applied to it (same reason as quickCheckInPlay).
+    const onOtherSetQuestion = !!(setFocus && setFocus.questionText && anchorQuestion && setFocus.questionText !== anchorQuestion.questionText);
+    const movedTo = checkInPlay ? 'the QUICK CHECK' : onOtherSetQuestion ? `Q${setFocus.n} of their ${setWork.surface}` : '';
     // Tutor replies from the first TAPPED check onward may state that check's answer, so they are never evidence that
     // the tutor contradicted the anchor's key (also once the check itself has aged out of the request).
     const firstTapped = rawKept.findIndex((m) => m.role === 'user' && m.check && typeof m.check.correct === 'boolean');
@@ -1376,7 +1439,7 @@ function createTutorRoute(deps) {
     const drawKinds = drawKindsFor(subject, topicKeyIn);
     const systemPrompt = buildTutorSystemPrompt({ topicLabel: chapterGiven, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, canFlag, drawKinds,
       // TUTOR-POLISH-1: true only when logKeyDisputes WILL file the 'challenge' report this turn (same predicate as there).
-      keyDisputed: canFlag && !checkInPlay && studentDisputesKey(studentLast), checkInPlay });
+      keyDisputed: canFlag && !movedTo && studentDisputesKey(studentLast), checkInPlay, movedTo, setWork });
 
     // Language stickiness (Stage-1 follow-up Fix 1). The leading system prompt's language
     // instruction loses weight against many recent turns in another language, so a selector
@@ -1426,13 +1489,18 @@ function createTutorRoute(deps) {
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the quick check question shown in this chat, its options and its key are in your instructions. ` +
         `If the message above is about it, answer from them: never say you cannot see it and never ask the student to share it. ` +
-        `If it says they have NOT answered it yet, give a hint, not the key, unless they clearly ask for the answer. ` +
+        `If it says they have NOT answered it yet, follow the rule written there (one hint first, then the full answer). ` +
         `If the message is about something else, ignore this note.]`;
+    }
+    if (setWork && convo.some((t) => t.role === 'model' && DENIED_SIGHT_RE.test(t.parts[0].text))) {
+      convo[convo.length - 1].parts[0].text +=
+        `\n\n[System note: the set the student did, question by question with their answers, is in your instructions. ` +
+        `If you said earlier that you could not see it, that is no longer true.]`;
     }
     // TUTOR-ANCHOR-KEY-1: earlier tutor turns that hedged or contradicted the key must not outweigh it.
     // TUTOR-CHALLENGE-1: with row-level mismatch evidence the main prompt already says the key may be mis-entered,
     // so the "key is final" note would contradict it - skip it then.
-    if (!checkInPlay && !detectKeyMismatch(anchorQuestion) && anchorNoteApplies(studentLast, convo.slice(0, firstTapped >= 0 ? firstTapped : -1).filter((t) => t.role === 'model').map((t) => t.parts[0].text), anchorQuestion)) {
+    if (!movedTo && !detectKeyMismatch(anchorQuestion) && anchorNoteApplies(studentLast, convo.slice(0, firstTapped >= 0 ? firstTapped : -1).filter((t) => t.role === 'model').map((t) => t.parts[0].text), anchorQuestion)) {
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the question the student is asking about, and its OFFICIAL ANSWER KEY, are in your ` +
         `instructions. The key is final: if you gave a different answer earlier in this chat, correct it plainly ` +
@@ -1544,7 +1612,7 @@ function createTutorRoute(deps) {
       let drawing = null;
       if (drawOut.block !== null && offerSource !== 'attribution-override') {
         const studentWords = convo.filter((m) => m.role === 'user').slice(-4).map((m) => (m.parts || []).map((p) => (p && typeof p.text === 'string' ? p.text : '')).join(' ')).join('\n');
-        const sourceText = [studentWords, anchorQuestion ? anchorQuestion.questionText : '', ...quickChecks.map((c) => c.questionText), returnedWork && returnedWork.question ? returnedWork.question : ''].join('\n');
+        const sourceText = [studentWords, anchorQuestion ? anchorQuestion.questionText : '', ...quickChecks.map((c) => c.questionText), setFocus && setFocus.questionText ? setFocus.questionText : '', returnedWork && returnedWork.question ? returnedWork.question : ''].join('\n');
         const d = normalizeDrawSpec(drawOut.block, { subject, topicKey: topicKeyIn, sourceText });
         if (d.ok) {
           drawing = d.spec;
@@ -1554,15 +1622,22 @@ function createTutorRoute(deps) {
           telemetry.increment('tutor.drawing_rejected');
         }
       }
+      // TUTOR-LOOP-1: the one hint on an unanswered check never carries a figure (it would show the answer); the full answer does.
+      const hintTurn = !checkInPlay && quickChecks.some((c) => c.onScreen && !c.studentPick && !c.hinted)
+        && /\b(?:hint|clue|question|options?|sawaa?l)\b/i.test(studentLast) && !isVisualAsk(studentLast) && !setFocus;
+      if (hintTurn && figure) figure = null;
       // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
       // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).
-      if (!figure && !drawing && offerSource !== 'attribution-override') {
+      if (!figure && !drawing && !hintTurn && offerSource !== 'attribution-override') {
+        // Only a question being EXPLAINED (tapped, or past its one hint) lends its words; a first hint shows no figure.
+        const explained = checkInPlay || quickChecks.some((c) => c.hinted) ? quickChecks.find((c) => c.studentPick || c.hinted) : setFocus;
         const auto = resolveAutoFigure({
           studentText: studentLast,
           replyText: text,
           figures,
           shownKeys: shownFigures,
           conceptLabel: concept,
+          focusText: explained ? [explained.questionText, explained.answer, ...(explained.solutionSteps || [])].filter(Boolean).join(' ') : '',
           studentTexts: studentTurns.slice(-4),
         });
         if (auto) {
@@ -1589,7 +1664,7 @@ function createTutorRoute(deps) {
       }
       // TUTOR-KEY-TRUST-1: log disputes (server-only write, at most one per question/uid/day/kind). Never blocks or fails the reply.
       // Fire-and-forget: the reply never waits on the log (flushDisputeLogs lets tests await it).
-      track(logKeyDisputes({ uid: flagUid, anchorQuestion, studentLast: checkInPlay ? '' : studentLast, modelFlag: checkInPlay ? null : flagOut.keyFlag }));
+      track(logKeyDisputes({ uid: flagUid, anchorQuestion, studentLast: movedTo ? '' : studentLast, modelFlag: movedTo ? null : flagOut.keyFlag }));
       // TUTOR-FIX-1: honest cut-off signal — true only when the model stopped at its token limit.
       const truncated = Boolean(reply && reply.finishReason === 'MAX_TOKENS');
       // offerSource is additive ('model' | 'safety-net' | null); older clients ignore it.

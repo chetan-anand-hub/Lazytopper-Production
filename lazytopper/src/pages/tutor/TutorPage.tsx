@@ -27,7 +27,7 @@ import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { desktopTopicBySlug } from "../../lib/desktop/topics";
 import { FORMATIVE_ONLY_TOPICS, isBoardChapterKey } from "../../config/syllabus2026-27";
 import { MathText } from "../../components/question/MathText";
-import { keepsCheckInThread } from "./tutorQuickCheck";
+import { checkToKeep, keepsCheckInThread } from "./tutorQuickCheck";
 import { TutorText } from "./TutorText";
 // TUTOR-STICKY-1 — the daily "Fix 3 lost marks" opener, the one-tap check after an explanation, and the
 // trial-ending summary at the top of the thread.
@@ -448,6 +448,8 @@ function TutorSession() {
     lastTurn.kind !== "away-cue" &&
     lastTurn.kind !== "return-result" &&
     !lastTurn.truncated;
+  // TUTOR-LOOP-1 - after a hint the same card stays for the student to try; its copy in the thread is hidden meanwhile.
+  const keptCheckId = checkOffered ? checkToKeep(messages) : null;
   const sendWithCheck = (text: string, image?: TutorTurn["image"]) => {
     const live = checkOffered ? liveCheckRef.current : null;
     if (!live || live.at !== messages.length) return send(text, image);
@@ -616,7 +618,7 @@ function TutorSession() {
       if (m.role === "user") {
         return (
           <Fragment key={i}>
-          {m.check && keepsCheckInThread(m) && <TutorCheckRecap topicKey={canonicalTopicKey} check={m.check} />}
+          {m.check && keepsCheckInThread(m) && m.check.q !== keptCheckId && !messages.slice(i + 1).some((x) => x.check?.q === m.check!.q && keepsCheckInThread(x)) && <TutorCheckRecap topicKey={canonicalTopicKey} check={m.check} />}
           <div className="lt-tutor__s">
             <span>
               {m.image ? (
@@ -832,6 +834,7 @@ function TutorSession() {
                 concept={concept}
                 anchorId={questionId}
                 excludeIds={offeredCheckIdsRef.current}
+                keepId={keptCheckId}
                 fixKey={fixKey || null}
                 uid={user && !user.isLocalSession ? user.uid : null}
                 user={user}

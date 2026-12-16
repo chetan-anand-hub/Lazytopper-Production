@@ -16,7 +16,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toStoredTurns, toWireTurns } from "../../ai/tutorImage";
-import { callTutor, type TutorBrief, type TutorTurn, type TutorReturnedWork, type TutorAnchorQuestion, type TutorQuickCheck, type TutorTurnCheck } from "../../ai/tutorClient";
+import { callTutor, type TutorBrief, type TutorTurn, type TutorReturnedWork, type TutorAnchorQuestion, type TutorQuickCheck, type TutorTurnCheck, type TutorSetRef, type TutorSetWork } from "../../ai/tutorClient";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import { assembleTutorBrief } from "./tutorContextBrief";
 import type { AuthUser } from "../../context/AuthContext";
@@ -67,6 +67,7 @@ import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn 
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
 import { quickCheckTargets } from "./tutorQuickCheck";
+import { composeSetReturnOpener, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord } from "./tutorSetWork";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -213,6 +214,9 @@ export function __resetFirstTutorMessageForTests(): void {
   firstMessageSent.clear();
 }
 
+/** TUTOR-LOOP-1 - how long a message waits for the set the student came back from. */
+const SET_WAIT_MS = 5000;
+
 /** TUTOR-MIND-1 — how long the first send waits for the brief before going without it. */
 const BRIEF_WAIT_MS = 2500;
 
@@ -292,6 +296,7 @@ export function useTutorSession({
   const figures = useMemo(() => renderableFiguresForTopic({ subject, topicKey }), [subject, topicKey]);
 
   const briefRef = useRef<TutorBrief | null>(null);
+  const refreshBriefRef = useRef<() => void>(() => undefined);
   const coverageRef = useRef<TutorCoverage>(
     loadTutorSessionLocal(uid, topicKey)?.coverage ?? { ...EMPTY_COVERAGE },
   );
@@ -334,16 +339,52 @@ export function useTutorSession({
 
   // Inject the reframed return-opener + clear the holding state (both legs share this).
   const injectReturn = useCallback(
-    (opener: { text: string; follow?: TutorFork }) => {
+    (opener: { text: string; follow?: TutorFork }, set?: TutorSetRef) => {
       updatePending(null);
       setMessages((prev) => {
-        const next: TutorTurn[] = [...prev, { role: "tutor", content: opener.text, kind: "return-result" }];
+        const next: TutorTurn[] = [...prev, { role: "tutor", content: opener.text, kind: "return-result", ...(set ? { set } : {}) }];
         persist(next, null);
         return next;
       });
       setReturnFollow(opener.follow ?? null);
     },
     [updatePending, persist],
+  );
+
+  // TUTOR-LOOP-1 - the set / paper behind a return opener, rebuilt from the student's OWN saved work (uid-scoped
+  // reads) and the bank. Cached per reference; a failed read is not cached, so the next message tries again.
+  const setWorkCacheRef = useRef<{ key: string; work: TutorSetWork } | null>(null);
+  const loadSetWork = useCallback(
+    async (ref: TutorSetRef): Promise<TutorSetWork | null> => {
+      const key = setRefKey(ref);
+      if (setWorkCacheRef.current?.key === key) return setWorkCacheRef.current.work;
+      if (!uid) return null;
+      try {
+        const rowsFor = async (keys: string[]) => {
+          const chapters = [...new Set([topicKey, ...(keys.length <= 3 ? keys : [])])];
+          await ensureBankChapters(chapters);
+          return new Map(selectBankQuestions({ topicKeys: chapters }).map((q) => [String((q as { id?: unknown }).id ?? ""), q] as const));
+        };
+        let work: TutorSetWork | null = null;
+        if (ref.id) {
+          const record = (await getSessionRecordsFromCloud(uid)).find((r) => r.id === ref.id && recordBelongsToUid(r, uid));
+          if (!record) return null;
+          const payload = await getSessionPerQuestion(uid, record.perQuestionRef);
+          work = setWorkFromRecord(record, payload, await rowsFor(record.topicKeys ?? []));
+        } else if (typeof ref.since === "number") {
+          const until = ref.until ?? Number.POSITIVE_INFINITY;
+          const attempts = (await getAttemptsFromCloud(uid, { start: ref.since })).filter(
+            (a) => a.timestamp > ref.since! && a.timestamp <= until && canonicalSlugMatches(a.topicKey, topicKey),
+          );
+          work = setWorkFromAttempts(attempts, await rowsFor([]));
+        }
+        if (work) setWorkCacheRef.current = { key, work };
+        return work;
+      } catch {
+        return null;
+      }
+    },
+    [uid, topicKey],
   );
 
   // Poll for the returning result and inject the reframed opener (D-TUT-6). The PRACTICE
@@ -358,6 +399,11 @@ export function useTutorSession({
       // auto mount poll) injecting two openers.
       if (resolvingRef.current) return;
       resolvingRef.current = true;
+      // TUTOR-LOOP-1 - the student is back with new work: older one-shot work is stale, and the mistake brief is re-read.
+      const comeBack = () => {
+        returnedWorkRef.current = null;
+        refreshBriefRef.current();
+      };
       try {
 
       for (let attempt = 0; attempt < 4; attempt++) {
@@ -384,8 +430,11 @@ export function useTutorSession({
             const payload = await getSessionPerQuestion(uid, qpRecord.perQuestionRef);
             if (!mountedRef.current) return;
             const rich = composePracticeRecordReturnOpener(qpRecord, payload, topicLabel);
-            if (rich) {
-              injectReturn(rich);
+            const opener = rich ?? composeSetReturnOpener(await loadSetWork({ id: qpRecord.id }), topicLabel);
+            if (!mountedRef.current) return;
+            if (opener) {
+              comeBack();
+              injectReturn(opener, { id: qpRecord.id });
               return;
             }
           }
@@ -393,7 +442,8 @@ export function useTutorSession({
           if (!mountedRef.current) return;
           const mine = matchReturningAttempts(attempts, marker, canonicalSlugMatches);
           if (mine.length) {
-            injectReturn(composePracticeReturnOpener(mine, topicLabel));
+            comeBack();
+            injectReturn(composePracticeReturnOpener(mine, topicLabel), qpRecord ? { id: qpRecord.id } : { since: marker.departureTs, until: Date.now() });
             return;
           }
         } else {
@@ -402,7 +452,8 @@ export function useTutorSession({
           const match = matchReturningRecord(records, marker);
           if (match) {
             const surface = marker.surface === "worksheet" ? "worksheet" : "check-improve";
-            injectReturn(composeReturnOpener(match, topicLabel, surface));
+            comeBack();
+            injectReturn(composeReturnOpener(match, topicLabel, surface), { id: match.id });
             return;
           }
         }
@@ -421,7 +472,7 @@ export function useTutorSession({
         resolvingRef.current = false;
       }
     },
-    [uid, topicLabel, injectReturn],
+    [uid, topicLabel, injectReturn, loadSetWork],
   );
 
   // Mount: reconcile the cloud thread + resolve any pending round-trip.
@@ -670,15 +721,21 @@ export function useTutorSession({
   useEffect(() => {
     if (!uid) return;
     let live = true;
-    // TUTOR-MIND-1: the promise is kept so the first send can wait (briefly) for the brief.
-    const p = assembleTutorBrief({ uid, topicKey, subject })
-      .then((b) => {
-        if (live) briefRef.current = b;
-      })
-      .catch(() => {
-        /* honest-or-silent */
-      });
-    briefPromiseRef.current = p;
+    // TUTOR-LOOP-1: read again when the student comes back with graded work; an older read never overwrites a newer one.
+    let run = 0;
+    const read = () => {
+      const mine = ++run;
+      // TUTOR-MIND-1: the promise is kept so the first send can wait (briefly) for the brief.
+      briefPromiseRef.current = assembleTutorBrief({ uid, topicKey, subject })
+        .then((b) => {
+          if (live && mine === run) briefRef.current = b;
+        })
+        .catch(() => {
+          /* honest-or-silent */
+        });
+    };
+    read();
+    refreshBriefRef.current = read;
     return () => {
       live = false;
     };
@@ -801,12 +858,17 @@ export function useTutorSession({
                 rows.find((q) => String((q as { id?: unknown }).id ?? "") === t.q),
                 { pick: t.pick ?? null, correct: t.correct ?? null },
               );
-              if (built) quickChecks.push({ ...built, ...(t.onScreen ? { onScreen: true } : {}) });
+              if (built) quickChecks.push({ ...built, ...(t.onScreen ? { onScreen: true } : {}), ...(t.hinted ? { hinted: true } : {}) });
             }
           } catch {
             /* no bank row: the turn goes out without the check */
           }
         }
+        // TUTOR-LOOP-1: the whole set the student came back from (a short wait; without it the turn still goes out).
+        const setRef = setRefOf(convo);
+        const setWork = setRef
+          ? await Promise.race([loadSetWork(setRef), new Promise<null>((resolve) => setTimeout(() => resolve(null), SET_WAIT_MS))])
+          : null;
         // TUTOR-AUTO-FIG-1: the figures this thread has already shown, so the server attaches a concept's figure on
         // its FIRST explanation only (it rides as an extra field: the server whitelists it against `figures`).
         const shownFigures = [...new Set(convo.flatMap((m) => (m.role === "tutor" && m.figure ? [m.figure] : [])))];
@@ -830,6 +892,7 @@ export function useTutorSession({
           returnedWork: returnedWorkForAnchor(returnedWorkRef.current, anchorQuestion),
           anchorQuestion,
           ...(quickChecks.length > 0 ? { quickChecks } : {}),
+          ...(setWork ? { setWork } : {}),
           shownFigures,
         };
         const res = await callTutor(request);
@@ -883,7 +946,7 @@ export function useTutorSession({
         sendingRef.current = false;
       }
     },
-    [uid, user, topicKey, topicLabel, subject, concept, language, persist, figures, fromQuestionId],
+    [uid, user, topicKey, topicLabel, subject, concept, language, persist, figures, fromQuestionId, loadSetWork],
   );
 
   const send = useCallback(
@@ -959,7 +1022,8 @@ export function useTutorSession({
         const rich = gradedResponse
           ? composeCheckImproveRichReturnOpener(record, gradedResponse, label)
           : null;
-        injectReturn(rich ?? composeReturnOpener(record, label, "check-improve"));
+        refreshBriefRef.current();
+        injectReturn(rich ?? composeReturnOpener(record, label, "check-improve"), { id: record.id });
       }
     },
     [injectReturn, recordLabel],

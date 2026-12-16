@@ -1,0 +1,83 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
+
+/** TUTOR-LOOP-1 - practise from the tutor, come back, and the tutor holds the whole set (the real hook). */
+const M = vi.hoisted(() => ({ records: vi.fn(), payload: vi.fn(), attempts: vi.fn(), callTutor: vi.fn(), brief: vi.fn(), save: vi.fn(), rows: [] as unknown[], thread: null as unknown }));
+vi.mock("../../services/sessionRecords", async (orig) => ({ ...(await orig<typeof import("../../services/sessionRecords")>()), getSessionRecordsFromCloud: M.records, getSessionPerQuestion: M.payload }));
+vi.mock("../../services/practiceInsights", () => ({ getAttemptsFromCloud: M.attempts }));
+vi.mock("../../services/tutorSessionStore", () => ({ loadTutorSessionLocal: () => M.thread, loadTutorSessionFromCloud: async () => null, recordTutorTurn: () => undefined, saveTutorSession: M.save }));
+vi.mock("../../ai/tutorClient", () => ({ callTutor: M.callTutor }));
+vi.mock("./tutorContextBrief", () => ({ assembleTutorBrief: M.brief }));
+vi.mock("../../data/bankChapters/loader", () => ({ ensureBankChapters: async () => undefined }));
+vi.mock("../../data/bankQuery", () => ({ selectBankQuestions: () => M.rows }));
+vi.mock("./tutorDemoQuestion", () => ({ selectTutorDemoQuestion: () => null }));
+vi.mock("./conceptVisualCatalogue", () => ({ catalogueFiguresForTopic: () => [] }));
+import { useTutorSession } from "./useTutorSession";
+
+const row = (id: string) => ({ id, questionText: `Text ${id}`, options: ["one", "two"], answer: "two", format: "MCQ", marks: 1 });
+const tap = (qNumber: number, marksAwarded: number, pickedOption: string) => ({ qNumber, ok: true, couldNotRead: false, totalMarks: 1, marksAwarded, annotatedSteps: [], objective: true, mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 }, pickedOption });
+const render = () =>
+  renderHook(() =>
+    useTutorSession({ user: { uid: "u1", isLocalSession: false } as never, topicKey: "heredity", topicLabel: "Heredity", subject: "science", concept: null, language: "English", selfHref: "/tutor/10/Science/heredity" } as never),
+  );
+const last = () => M.callTutor.mock.calls[M.callTutor.mock.calls.length - 1][0];
+
+beforeEach(() => {
+  M.rows = [row("a"), row("b")];
+  M.thread = null;
+  M.records.mockReset().mockResolvedValue([]);
+  M.payload.mockReset().mockResolvedValue(null);
+  M.attempts.mockReset().mockResolvedValue([]);
+  M.brief.mockReset().mockResolvedValue(null);
+  M.save.mockReset();
+  M.callTutor.mockReset().mockResolvedValue({ reply: "ok", offer: null });
+});
+afterEach(cleanup);
+
+const finished = () => {
+  M.records.mockImplementation(async () => [{ id: "QP-1", surface: "quick-practice", title: "Heredity", subject: "science", topicKeys: ["heredity"], questionIds: ["a", "b"], marksAwarded: 1, marksTotal: 2, gradedAt: Date.now() + 1000, perQuestionRef: "qp:QP-1", dedupKey: "u1::QP-1", fourType: {} }]);
+  M.payload.mockResolvedValue({ response: { results: [tap(1, 1, "two"), tap(2, 0, "one")] } });
+};
+
+describe("the practice loop", () => {
+  it("a finished set: the opener names the missed question, the next message carries the whole set, the brief is re-read", async () => {
+    finished();
+    const r = render();
+    await waitFor(() => expect(M.brief).toHaveBeenCalledTimes(1));
+    act(() => r.result.current.openQuickPracticeOverlay());
+    act(() => r.result.current.closeQuickPractice());
+    await waitFor(() => expect(r.result.current.messages).toHaveLength(1));
+    expect(r.result.current.messages[0]).toMatchObject({ kind: "return-result", set: { id: "QP-1" } });
+    expect(r.result.current.messages[0].content).toContain("Q2 slipped");
+    expect(M.brief).toHaveBeenCalledTimes(2);
+    act(() => void r.result.current.send("Let's go through Q2 from my practice set."));
+    await waitFor(() => expect(M.callTutor).toHaveBeenCalled());
+    expect(last().setWork.questions).toHaveLength(2);
+    expect(last().setWork.questions[1]).toMatchObject({ n: 2, result: "zero", questionText: "Text b", studentPick: "one", answerLetter: "B" });
+  });
+
+  it("left part-way: the answers given so far reach the tutor", async () => {
+    M.attempts.mockImplementation(async () => [{ id: "x", questionId: "b", topicKey: "heredity", correct: false, timestamp: Date.now() + 5, pickedOption: "one" }]);
+    const r = render();
+    act(() => r.result.current.openQuickPracticeOverlay());
+    await new Promise((res) => setTimeout(res, 10));
+    act(() => r.result.current.closeQuickPractice());
+    await waitFor(() => expect(r.result.current.messages).toHaveLength(1));
+    expect(r.result.current.messages[0].set).toMatchObject({ since: expect.any(Number), until: expect.any(Number) });
+  });
+
+  it("a reopened thread rebuilds the set; another account's record gives nothing", async () => {
+    finished();
+    M.thread = { messages: [{ role: "tutor", content: "You scored 1 out of 2", kind: "return-result", set: { id: "QP-1" } }], pending: null };
+    const r = render();
+    act(() => void r.result.current.send("why was Q2 wrong"));
+    await waitFor(() => expect(M.callTutor).toHaveBeenCalledTimes(1));
+    expect(last().setWork.questions[1].studentPick).toBe("one");
+    cleanup();
+    M.records.mockResolvedValue([{ id: "QP-1", dedupKey: "someone-else::QP-1", perQuestionRef: "x" }]);
+    const other = render();
+    act(() => void other.result.current.send("why was Q2 wrong"));
+    await waitFor(() => expect(M.callTutor).toHaveBeenCalledTimes(2));
+    expect("setWork" in last()).toBe(false);
+  });
+});
