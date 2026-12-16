@@ -34,20 +34,26 @@ export interface QuickCheckTarget extends TutorTurnCheck {
   onScreen: boolean;
   /** True when the student already asked about it once, untapped: one hint is enough, so now they get the answer. */
   hinted: boolean;
+  /** True when the LATEST message asks for help on this untapped card, or briefly carries on after its hint. */
+  asked: boolean;
 }
 
-/** Narrower than refersToCheck: is this message really the student's one ask for help on the check? "How do I write a
- *  5 mark answer" talks about answers, not about the card, and must not use up the hint. */
-const ASKS_HELP =
-  /\b(hint|clue|quick check|options?|(this|the|ye|yeh|is|your) (question|sawaa?l|ques)|samajh n|nahi (aata|pata|samjha)|(don'?t|do not|not) (know|get|getting|understand|understanding)(?=( (it|this|that))?[\s.?!]*$)|stuck|confused|the answer)\b|सवाल|प्रश्न|समझ/i;
-export function asksHelpOnCheck(text: string): boolean {
-  return ASKS_HELP.test(text) || OPTION_LETTER.test(text) || TYPED_GUESS.test(text.trim());
+/** Narrower than refersToCheck: is this WHOLE message a plain ask for help on the card, or a try at it? Short only, and
+ *  never a photo: "I am stuck on this question: a train travels 360 km", "what is the role of vitamin C" and "how do I
+ *  write a 5 mark answer" are other doubts. */
+const PLAIN_ASK =
+  /\b(hint|clue|help|quick check|(this|ye|yeh) (question|sawaa?l|ques)|samajh n\w*|nahi (aata|pata|samjha)|stuck|confused)\b|\b(don'?t|do not|not) (know|get|getting|understand|understanding)( (it|this|that))?\W*$|समझ/i;
+const PLAIN_ASK_MAX_WORDS = 9;
+const isShort = (text: string) => text.trim().split(/\s+/).length <= PLAIN_ASK_MAX_WORDS;
+export function asksHelpOnCheck(turn: Pick<TutorTurn, "content" | "image" | "hasImage">): boolean {
+  if (turn.image || turn.hasImage || !isShort(turn.content)) return false;
+  return PLAIN_ASK.test(turn.content) || TYPED_GUESS.test(turn.content.trim());
 }
 /** A reply that has already given the key away ("Option B is correct"): the card must not stay to be tapped. */
 const REVEALS = /\b(is|are|hai) (absolutely |also )?(correct|right|sahi|spot on)\b|\b(correct|right|sahi) (answer|option|jawab|ratio)\b|\b(the )?answer (is|hai)\b|spot on|सही/i;
 
 const askedUntapped = (m: TutorTurn, q: string) =>
-  m.role === "user" && m.check?.q === q && typeof m.check.correct !== "boolean" && asksHelpOnCheck(m.content);
+  m.role === "user" && m.check?.q === q && typeof m.check.correct !== "boolean" && asksHelpOnCheck(m);
 
 /** The untapped check to keep on screen under the latest reply: the student has asked about it ONCE, so the card
  *  stays for them to try after the hint. After the second ask the answer has been given, and a new check comes. */
@@ -83,7 +89,8 @@ export function quickCheckTargets(messages: readonly TutorTurn[]): QuickCheckTar
     const hinted =
       typeof c.correct !== "boolean" &&
       (onScreen ? messages.slice(start, i).some((p) => askedUntapped(p, c.q)) : askedUntapped(m, c.q));
-    return { ...c, onScreen, hinted };
+    const asked = onScreen && typeof c.correct !== "boolean" && (asksHelpOnCheck(m) || (hinted && !m.image && !m.hasImage && carriesOn(m.content)));
+    return { ...c, onScreen, hinted, asked };
   };
   const latest = turns[0];
   if (!latest) return [];
@@ -101,5 +108,8 @@ export function quickCheckTargets(messages: readonly TutorTurn[]): QuickCheckTar
     }
     if (!about && !carriesOn(t.m.content)) break;
   }
+  // While a tapped check is under discussion, "I don't get it" is about that one; only a hint or a try means the new card.
+  if (now && earlier && typeof earlier.correct === "boolean" && now.asked)
+    now.asked = /\b(hint|clue|quick check)\b/i.test(latest.m.content) || TYPED_GUESS.test(latest.m.content.trim());
   return [earlier, now].filter((c): c is QuickCheckTarget => c !== null);
 }

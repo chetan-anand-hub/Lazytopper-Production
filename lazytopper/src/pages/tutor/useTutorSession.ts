@@ -859,7 +859,7 @@ export function useTutorSession({
                 rows.find((q) => String((q as { id?: unknown }).id ?? "") === t.q),
                 { pick: t.pick ?? null, correct: t.correct ?? null },
               );
-              if (built) quickChecks.push({ ...built, ...(t.onScreen ? { onScreen: true } : {}), ...(t.hinted ? { hinted: true } : {}) });
+              if (built) quickChecks.push({ ...built, ...(t.onScreen ? { onScreen: true } : {}), ...(t.hinted ? { hinted: true } : {}), ...(t.asked ? { asked: true } : {}) });
             }
           } catch {
             /* no bank row: the turn goes out without the check */

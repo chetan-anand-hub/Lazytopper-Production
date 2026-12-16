@@ -247,8 +247,8 @@ export interface TutorSetWork {
 }
 
 /** `onScreen` - the card was under the latest reply when the student sent this message. `hinted` - the student has
- *  already had one round of help on it without answering, so the next reply gives the answer (owner, 16 Dec 2026). */
-export type TutorQuickCheck = TutorAnchorQuestion & { onScreen?: boolean; hinted?: boolean };
+ *  already had one round of help on it without answering (`asked` - this message asks for help on it), so the next reply gives the answer (owner, 16 Dec 2026). */
+export type TutorQuickCheck = TutorAnchorQuestion & { onScreen?: boolean; hinted?: boolean; asked?: boolean };
 
 /** TUTOR-ANCHOR-KEY-1 - one bank question with its answer key, resolved on the client BY ID from the bank
  *  (never typed by the student). `questionText` is the FULL stem: the 180-character shortening exists for
