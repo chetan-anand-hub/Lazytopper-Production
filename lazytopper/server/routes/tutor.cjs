@@ -1525,19 +1525,21 @@ function createTutorRoute(deps) {
     }
     // TUTOR-CHECK-NOTE-1: the production model answered "give me a hint" about the chapter instead of the card on screen
     // (live, 16 Dec 2026), so the exact question and what to do are the last thing it reads. With another question
-    // open (an anchor, a numbered question of a paper) only a message that names the quick check, or the follow-up
-    // to its hint, is about the card.
-    const askedCheck = quickChecks.find((c) => c.asked && ((!anchorQuestion && !setFocus) || checkInPlay || c.hinted)) || null;
+    // open (an anchor, a numbered question of a paper) only a thread that named the quick check is about the card.
+    const askedCheck = quickChecks.find((c) => c.asked && ((!anchorQuestion && !setFocus) || checkInPlay)) || null;
+    const guess = BARE_GUESS_RE.test(studentLast.trim()) ? ((/\b([a-d])\b(?!.*\b[a-d]\b)/i.exec(studentLast) || [])[1] || '').toUpperCase() : '';
+    const guessRight = !!(askedCheck && guess && guess === askedCheck.answerLetter);
     if (askedCheck) {
       const stem = askedCheck.questionText.replace(/\s+/g, ' ').slice(0, 400);
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the student means the quick check on their screen: "${stem}"` +
         `${askedCheck.options ? ` Options: ${askedCheck.options.join(' | ')}` : ''}. ` +
-        (askedCheck.hinted
+        (guessRight
+          ? `They answered ${guess}, which is RIGHT: confirm it and explain why it is right and why the others are not.`
+          : askedCheck.hinted
           ? `They have already had their one hint. Answer it now: begin with the correct option${askedCheck.answerLetter ? ` (${askedCheck.answerLetter})` : ''}, then explain fully why it is right and why each other option is wrong.`
-          : `They have not answered it. If the message is an answer, say whether it is right${askedCheck.answerLetter ? ` (the key is ${askedCheck.answerLetter}, for you only)` : ''}: a right one is confirmed and explained, a wrong one gets the hint. ` +
-            `Otherwise give one short hint on THIS question, without stating or describing the correct option, unless they plainly ask for the answer.`) +
-        `]`;
+          : `${guess ? `They answered ${guess}, which is NOT right: say so kindly, then give` : 'They have not answered it: give'} one short hint on THIS question, without stating or describing the correct option, unless they plainly ask for the answer.`) +
+        ` If the message is clearly about something else, ignore this note.]`;
     }
     // TUTOR-QUICKCHECK-CTX-1: same reason, for the quick check on screen (or a thread where the tutor already denied it).
     if (!askedCheck && quickChecks.length > 0 && (quickChecks.some((c) => c.onScreen && c.studentPick)
@@ -1682,9 +1684,8 @@ function createTutorRoute(deps) {
       // In a chat opened about another question only "quick check" or a typed guess means the check; a right guess is
       // confirmed and explained, so it keeps its figure.
       const freshCheck = quickChecks.find((c) => c.onScreen && !c.studentPick && !c.hinted);
-      const guess = freshCheck && BARE_GUESS_RE.test(studentLast.trim()) ? (/\b([a-d])\b(?!.*\b[a-d]\b)/i.exec(studentLast) || [])[1] : '';
       const hintTurn = !!freshCheck && !isVisualAsk(studentLast)
-        && !(guess && guess.toUpperCase() === freshCheck.answerLetter)
+        && !(guess && guess === freshCheck.answerLetter)
         && (!!guess || askedCheck === freshCheck || /\bquick check\b/i.test(studentLast));
       if (hintTurn && figure) figure = null;
       // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation

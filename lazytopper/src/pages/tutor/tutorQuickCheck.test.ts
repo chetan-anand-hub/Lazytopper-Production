@@ -60,6 +60,17 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     expect(quickCheckTargets(ask)[0].asked).toBe(true);
     expect(quickCheckTargets([...ask, t(), u("still not getting it", { q: "Q1" })])[0]).toMatchObject({ hinted: true, asked: true });
     expect(quickCheckTargets([...ask, t(), u("what is a fuse wire made of", { q: "Q1" })])[0].asked).toBe(false);
+    // none of these is a plain ask about the card
+    const asked = (m: TutorTurn) => quickCheckTargets([m])[0].asked;
+    for (const c of ["what is the role of vitamin C", "is hepatitis B a virus", "I am stuck on this question: a train travels 360 km at a uniform speed", "why does option pricing matter"])
+      expect(asked(u(c, { q: "Q1" })), c).toBe(false);
+    expect(asked({ ...u("Please explain this question.", { q: "Q1" }), hasImage: true })).toBe(false); // a photo doubt
+    for (const c of ["give me a hint", "i dont know this question, give me a hint", "samajh nahi aaya", "is it C?"]) expect(asked(u(c, { q: "Q1" })), c).toBe(true);
+    // a follow-up to the tapped check is never moved to the new card; a hint is
+    const tapped = [u("why B?", { q: "Q1", pick: "x", correct: false }), t()];
+    expect(quickCheckTargets([...tapped, u("but why not C?", { q: "Q2" })])[1].asked).toBe(false);
+    expect(quickCheckTargets([...tapped, u("i dont get it", { q: "Q2" })])[1].asked).toBe(false);
+    expect(quickCheckTargets([...tapped, u("hint", { q: "Q2" })])[1].asked).toBe(true);
     // tapping the new card makes it the only subject
     expect(quickCheckTargets([...run.slice(0, 2), u("why B?", { q: "Q2", pick: "y", correct: false })]).map((c) => c.q)).toEqual(["Q2"]);
   });

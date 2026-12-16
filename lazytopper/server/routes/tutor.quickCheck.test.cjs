@@ -133,6 +133,12 @@ test('TUTOR-CHECK-NOTE-1: help on the card on screen names that question last; a
   assert.doesNotMatch((await ask([{ role: 'user', content: 'what is a gene' }], [untapped])).last, /on their screen/);
   assert.doesNotMatch((await ask([{ role: 'user', content: 'give me a hint' }], [asked], { anchorQuestion: ANCHOR })).last, /on their screen/);
   assert.match((await ask([{ role: 'user', content: 'a hint for the quick check' }], [asked], { anchorQuestion: ANCHOR })).last, /on their screen/);
+  // anchored: two asks about the opened question never order the card's answer
+  assert.doesNotMatch((await ask([{ role: 'user', content: 'still not getting this question' }], [{ ...asked, hinted: true }], { anchorQuestion: ANCHOR })).last, /on their screen/);
+  // the key is worked out in code: never handed over with a hint
+  assert.doesNotMatch(hint, /key is|\(B\)/);
+  assert.match((await ask([{ role: 'user', content: 'is it B?' }], [asked])).last, /answered B, which is RIGHT/);
+  assert.match((await ask([{ role: 'user', content: 'is it A?' }], [asked])).last, /answered A, which is NOT right/);
   assert.doesNotMatch((await ask([{ role: 'user', content: 'why B' }], [{ ...CHECK, asked: true }])).last, /on their screen/); // tapped: never
 });
 
