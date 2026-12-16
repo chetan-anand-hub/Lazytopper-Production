@@ -14,7 +14,7 @@ import type { PracticeAttempt } from "../../services/practiceInsights";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import { isGradedQuestion, isQuestionNotAttempted } from "../../lib/mistakeDisplay";
 import { buildAnchorQuestion, type AnchorBankRow } from "./tutorAnchorQuestion";
-import { buildReturnedWork, type ReturnOpener } from "./tutorRoundTrip";
+import { buildReturnedWork, findScorecardQuestion, isSavedPaperRecord, type ReturnOpener } from "./tutorRoundTrip";
 
 /** Questions sent with their full text, options, key and steps (lost marks first); the rest go as a marks line. */
 const MAX_DETAILED = 12;
@@ -34,12 +34,12 @@ export function setRefOf(messages: readonly TutorTurn[]): TutorSetRef | null {
     const m = messages[i];
     if (m.kind !== "return-result") continue;
     if (m.set && (m.set.id || typeof m.set.since === "number")) return m.set;
-    return m.meta?.from ? { id: m.meta.from } : null;
+    return m.meta?.from ? { id: m.meta.from, q: m.meta.q } : null;
   }
   return null;
 }
 
-export const setRefKey = (r: TutorSetRef): string => r.id ?? `${r.since}-${r.until ?? ""}`;
+export const setRefKey = (r: TutorSetRef): string => (r.id ? `${r.id}|${r.q ?? ""}` : undefined) ?? `${r.since}-${r.until ?? ""}`;
 
 const lostFirst = (a: TutorSetQuestion, b: TutorSetQuestion) =>
   Number(a.result === "full") - Number(b.result === "full") || a.n - b.n;
@@ -69,10 +69,12 @@ export function setWorkFromRecord(
   record: SessionRecord,
   payload: SessionPerQuestionPayload | null,
   rowsById: ReadonlyMap<string, AnchorBankRow>,
+  openedId?: string | null,
 ): TutorSetWork | null {
   const results = payload?.response?.results ?? [];
   if (results.length === 0) return null;
-  const ids = record.questionIds ?? [];
+  // A saved paper is joined to the bank by position only when its results line up 1:1 with its ids.
+  const ids = isSavedPaperRecord(record) && results.length !== (record.questionIds ?? []).length ? [] : record.questionIds ?? [];
   const questions = results.map((r, i): TutorSetQuestion => {
     const total = Number(r.totalMarks) || 0;
     const graded = isGradedQuestion(r);
@@ -101,7 +103,9 @@ export function setWorkFromRecord(
       ...(marked.length > 0 && result !== "not-attempted" ? { marked } : {}),
     };
   });
+  const openedOn = openedId ? findScorecardQuestion(record, payload, openedId)?.qNumber : undefined;
   return {
+    ...(openedOn ? { openedOn } : {}),
     title: String(record.title || "").trim(),
     surface: SURFACE_LABEL[record.surface] ?? "graded set",
     awarded: Number(record.marksAwarded) || 0,

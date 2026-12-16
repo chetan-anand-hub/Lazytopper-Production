@@ -1509,7 +1509,7 @@ function setWorkBlock(setWork, hasAnchor) {
     `RULES FOR THIS SET:\n` +
       `- "Q3", "the ones I missed", "my practice" or "my test" means these questions. ` +
       (hasAnchor ? `The question they opened this chat about has its own block above and stays the default for "this question".\n` : `"This question" means the one you are both on.\n`) +
-      `- Going through missed ones: take ONE at a time, lost marks first, and say its number. For each: what they chose or wrote, where it went wrong, the right answer and why, ` +
+      `- Going through missed ones: take ONE at a time, lost marks first, and START the reply with its number ("Q4: ..."). For each: what they chose or wrote, where it went wrong, the right answer and why, ` +
       `with a figure from your figure list (or a drawing you are allowed to make) when it shows the idea. Then offer the next one.\n` +
       `- The marks are final and not yours to change. A blank is not a mistake: teach it as a fresh question. Never recite the whole list or the marks of every question.\n` +
       `- A key written here is the official one: explain it, never a different answer. Where no key or no text is given, do not guess it: say they can tap "Ask the tutor" on that question in its scorecard to open it with you.`,
@@ -1563,7 +1563,7 @@ function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
       `- Not answered, no hint yet: give ONE useful hint and let them try, unless they clearly ask for the answer. A hint is one short nudge ` +
       `(the idea to recall, or the first step to try) ending in a question back to them. It never says or describes the key: not its number, ratio or word in any form, not the result of the working, ` +
       `and no figure, drawing or list of the options that gives it away.\n` +
-      `- Not answered, already helped once: never a second hint. State the correct option, then explain it fully: the concept, the steps that lead to it, ` +
+      `- Not answered, already helped once (as marked above, or you can see your own hint on it in this chat): never a second hint. State the correct option, then explain it fully: the concept, the steps that lead to it, ` +
       `and why each other option is wrong. If a figure in your figure list (or a drawing you are allowed to make) shows the idea, include it.\n` +
       `- If they TYPE an answer instead of tapping, treat it as their try: right -> say so and explain why it is right; wrong on the first try -> say it is not that one and give the one hint; ` +
       `wrong after that -> the full answer as above.\n` +

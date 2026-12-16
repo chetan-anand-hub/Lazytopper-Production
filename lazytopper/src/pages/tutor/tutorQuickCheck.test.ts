@@ -33,6 +33,10 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     const twice = [...once, u("still not getting this question", { q: "Q1" })];
     expect(quickCheckTargets(twice)).toEqual([{ q: "Q1", onScreen: true, hinted: true }]);
     expect(checkToKeep([...twice, t()])).toBeNull(); // answered in full: a new check may come
+    // the key already given away, or a message that is not about the card: no kept card, no hint used up
+    expect(checkToKeep([u("is it B?", { q: "Q1" }), t({ content: "Option B is correct, because..." })])).toBeNull();
+    expect(checkToKeep([u("is it A?", { q: "Q1" }), t({ content: "Not that one. How many show the trait?" })])).toBe("Q1");
+    expect(quickCheckTargets([u("How do I write a 5 mark answer", { q: "Q1" }), t(), u("hint please", { q: "Q1" })])[0].hinted).toBe(false);
     // a card moved on to another check meanwhile: the earlier one still counts as hinted
     expect(quickCheckTargets([...once, u("is it B?", { q: "Q2" })]).map((c) => [c.q, c.hinted])).toEqual([["Q1", true], ["Q2", false]]);
     // an unrelated message under the card is not a hint, and a tap ends the hint rule

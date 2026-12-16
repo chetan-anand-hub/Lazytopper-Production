@@ -102,6 +102,16 @@ describe("TutorCheckCard", () => {
     expect(recordAttemptMock).not.toHaveBeenCalled();
   });
 
+  it("TUTOR-LOOP-1: after the tutor helped on it, the same card comes back; a right tap is not recorded as mastery", async () => {
+    recordAttemptMock.mockClear();
+    mount({ keepId: "Q-NEW", excludeIds: ["Q-NEW"] });
+    await screen.findByTestId("tutor-check");
+    fireEvent.click(screen.getByTestId("tutor-check-opt-1"));
+    expect(screen.getByTestId("tutor-check-result").textContent).toContain("Right");
+    expect(recordAttemptMock).not.toHaveBeenCalled();
+    expect(readClearedFixes("u1")).toEqual({});
+  });
+
   it("a right tap on a chapter-fallback question: neutral line, the daily-fix item is NOT ticked", async () => {
     bank.rows = [{ ...row, subtopic: "Something else" }];
     mount();

@@ -37,8 +37,18 @@ export interface QuickCheckTarget extends TutorTurnCheck {
   hinted: boolean;
 }
 
+/** Narrower than refersToCheck: is this message really the student's one ask for help on the check? "How do I write a
+ *  5 mark answer" talks about answers, not about the card, and must not use up the hint. */
+const ASKS_HELP =
+  /\b(hint|clue|quick check|options?|(this|the|ye|yeh|is|your) (question|sawaa?l|ques)|samajh n|nahi (aata|pata|samjha)|(don'?t|do not|not) (know|get|getting|understand|understanding)|stuck|confused|the answer)\b|सवाल|प्रश्न|समझ/i;
+export function asksHelpOnCheck(text: string): boolean {
+  return ASKS_HELP.test(text) || OPTION_LETTER.test(text) || TYPED_GUESS.test(text.trim());
+}
+/** A reply that has already given the key away ("Option B is correct"): the card must not stay to be tapped. */
+const REVEALS = /\b(is|are|hai) (absolutely |also )?(correct|right|sahi|spot on)\b|\b(correct|right|sahi) (answer|option|jawab|ratio)\b|\b(the )?answer (is|hai)\b|spot on|सही/i;
+
 const askedUntapped = (m: TutorTurn, q: string) =>
-  m.role === "user" && m.check?.q === q && typeof m.check.correct !== "boolean" && refersToCheck(m.content);
+  m.role === "user" && m.check?.q === q && typeof m.check.correct !== "boolean" && asksHelpOnCheck(m.content);
 
 /** The untapped check to keep on screen under the latest reply: the student has asked about it ONCE, so the card
  *  stays for them to try after the hint. After the second ask the answer has been given, and a new check comes. */
@@ -47,6 +57,7 @@ export function checkToKeep(messages: readonly TutorTurn[]): string | null {
   while (i >= 0 && messages[i].role !== "user") i -= 1;
   const q = i >= 0 ? messages[i].check?.q : undefined;
   if (!q || !askedUntapped(messages[i], q)) return null;
+  if (messages.slice(i + 1).some((m) => m.role === "tutor" && REVEALS.test(m.content))) return null;
   return messages.slice(0, i).some((m) => askedUntapped(m, q)) ? null : q;
 }
 

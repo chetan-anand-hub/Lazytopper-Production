@@ -47,6 +47,8 @@ export interface TutorTurnCheck {
  *  its answers were given in. */
 export interface TutorSetRef {
   id?: string;
+  /** The question of that record the chat was opened about (a scorecard hop only). */
+  q?: string;
   since?: number;
   until?: number;
 }
@@ -237,6 +239,8 @@ export interface TutorSetWork {
   total: number;
   /** False: the student left the set part-way; the questions are the ones answered, in that order. */
   finished: boolean;
+  /** The number of the question this chat was opened about (a scorecard hop); absent after a practice return. */
+  openedOn?: number;
   questions: TutorSetQuestion[];
 }
 

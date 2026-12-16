@@ -215,7 +215,7 @@ export function __resetFirstTutorMessageForTests(): void {
 }
 
 /** TUTOR-LOOP-1 - how long a message waits for the set the student came back from. */
-const SET_WAIT_MS = 5000;
+const SET_WAIT_MS = 3000;
 
 /** TUTOR-MIND-1 — how long the first send waits for the brief before going without it. */
 const BRIEF_WAIT_MS = 2500;
@@ -356,7 +356,7 @@ export function useTutorSession({
   const setWorkCacheRef = useRef<{ key: string; work: TutorSetWork } | null>(null);
   const loadSetWork = useCallback(
     async (ref: TutorSetRef): Promise<TutorSetWork | null> => {
-      const key = setRefKey(ref);
+      const key = `${uid}|${setRefKey(ref)}`;
       if (setWorkCacheRef.current?.key === key) return setWorkCacheRef.current.work;
       if (!uid) return null;
       try {
@@ -370,7 +370,7 @@ export function useTutorSession({
           const record = (await getSessionRecordsFromCloud(uid)).find((r) => r.id === ref.id && recordBelongsToUid(r, uid));
           if (!record) return null;
           const payload = await getSessionPerQuestion(uid, record.perQuestionRef);
-          work = setWorkFromRecord(record, payload, await rowsFor(record.topicKeys ?? []));
+          work = setWorkFromRecord(record, payload, await rowsFor(record.topicKeys ?? []), ref.q);
         } else if (typeof ref.since === "number") {
           const until = ref.until ?? Number.POSITIVE_INFINITY;
           const attempts = (await getAttemptsFromCloud(uid, { start: ref.since })).filter(
@@ -426,6 +426,7 @@ export function useTutorSession({
           const records = await getSessionRecordsFromCloud(uid);
           if (!mountedRef.current) return;
           const qpRecord = matchReturningPracticeRecord(records, marker, canonicalSlugMatches);
+          setWorkCacheRef.current = null; // the same set can be graded again under the same id
           if (qpRecord) {
             const payload = await getSessionPerQuestion(uid, qpRecord.perQuestionRef);
             if (!mountedRef.current) return;

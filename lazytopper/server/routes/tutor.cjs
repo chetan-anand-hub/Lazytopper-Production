@@ -752,20 +752,43 @@ function normalizeSetWork(input) {
     finished: sw.finished === true,
     questions: entries.map((e) => e.q),
   };
+  if (Number.isInteger(sw.openedOn) && seen.has(sw.openedOn)) out.openedOn = sw.openedOn;
   const total = rwMarks(sw.total);
   const awarded = rwMarks(sw.awarded);
   if (total !== undefined && awarded !== undefined && total > 0 && awarded <= total) Object.assign(out, { awarded, total });
   return out;
 }
-/** The question of that set the student is on: the newest "Q3" / "question 3" in their last few messages. */
-const SET_Q_RE = /\b(?:q|ques|question|sawaa?l)\s*\.?\s*(?:no\.?|number)?\s*(\d{1,2})\b/i;
-function setFocusOf(setWork, studentTexts) {
-  if (!setWork) return null;
-  for (let i = studentTexts.length - 1; i >= 0 && i >= studentTexts.length - 4; i -= 1) {
-    const m = SET_Q_RE.exec(studentTexts[i]);
-    if (m) return setWork.questions.find((q) => q.n === Number(m[1])) || null;
+/**
+ * Where the thread stands inside that set, by question NUMBER: which question it is on now, and the first turn that left
+ * the question the chat was opened about. Read from both sides since the newest return opener (the tutor says the number
+ * of each question it takes up, so "ok, next one" is followed too). A number in another book ("Q4 of NCERT"), a marks
+ * phrase ("question 2 marks or 3") and a number the set does not hold name nothing.
+ */
+const SET_Q_RE = /\b(?:q|ques|question|sawaa?l)\s{0,3}\.?\s{0,3}(?:no\.?|number)?\s{0,3}(\d{1,2})\b(?!\s{0,3}(?:marks?\b|mark\b|or\b|of\s+(?:ncert|exemplar|the\s+(?:ncert|book|exercise))|(?:in|from)\s+(?:ncert|exemplar|the\s+book)|[.]\d))/gi;
+const OTHER_BOOK_RE = /\b(?:ncert|exemplar|exercise|textbook)\b/i;
+const MOVES_ON_RE = /\b(?:next|another|other)\s+(?:one|question|mistake)\b|\bones?\s+i\s+(?:missed|got\s+wrong)\b|\bagl[ai]\b/i;
+function setPositionOf(setWork, turns) {
+  if (!setWork) return { focus: null, leftAt: -1 };
+  let start = 0;
+  turns.forEach((m, i) => { if (m.kind === 'return-result') start = i; });
+  let focus = null;
+  let leftAt = -1;
+  for (let i = start; i < turns.length; i += 1) {
+    const student = turns[i].role === 'user';
+    // A tutor reply's closing question is an offer ("Want Q4 next?"), not a move.
+    const text = student ? String(turns[i].content) : String(turns[i].content).replace(/[^.!?\n]*\?\s*$/, '');
+    let named = null;
+    if (!(student && OTHER_BOOK_RE.test(text))) {
+      for (const m of text.matchAll(SET_Q_RE)) {
+        const hit = setWork.questions.find((q) => q.n === Number(m[1]));
+        // A tutor reply is about the FIRST question it names ("Q2: ... want Q3 next?"); a student asks for the last one.
+        if (hit && (student || !named)) named = hit;
+      }
+    }
+    if (named) focus = named;
+    if (leftAt < 0 && ((named && named.n !== setWork.openedOn) || (student && MOVES_ON_RE.test(text)))) leftAt = i;
   }
-  return null;
+  return { focus, leftAt };
 }
 // An earlier tutor turn that said it could not see the question outweighs the instructions unless told otherwise.
 const DENIED_SIGHT_RE = /\b(?:can(?:no|['\u2019])?t|do(?: not|n['\u2019]t)|unable to)\s+(?:\w+\s+)?see\b[^.!?]{0,80}\b(?:question|option|practice|attempt|set\b)/i;
@@ -1425,14 +1448,17 @@ function createTutorRoute(deps) {
     // TUTOR-KEY-TRUST-1: the prompt may say "I've flagged it" ONLY when the server will really log (verified uid + a keyed anchor + Firestore).
     const flagUid = await resolveFlagUid(req, anchorQuestion);
     const checkInPlay = quickCheckInPlay(quickChecks, studentLast, rawKept);
-    const setFocus = checkInPlay ? null : setFocusOf(setWork, rawKept.filter((m) => m.role === 'user').map((m) => String(m.content)));
+    const setPosition = setPositionOf(setWork, rawKept);
+    const setFocus = checkInPlay ? null : setPosition.focus;
     // The student moved from the question they opened the chat about to another one: the anchor's key must not be
     // applied to it (same reason as quickCheckInPlay).
-    const onOtherSetQuestion = !!(setFocus && setFocus.questionText && anchorQuestion && setFocus.questionText !== anchorQuestion.questionText);
+    const onOtherSetQuestion = !!(setFocus && anchorQuestion && setFocus.n !== setWork.openedOn);
     const movedTo = checkInPlay ? 'the QUICK CHECK' : onOtherSetQuestion ? `Q${setFocus.n} of their ${setWork.surface}` : '';
     // Tutor replies from the first TAPPED check onward may state that check's answer, so they are never evidence that
     // the tutor contradicted the anchor's key (also once the check itself has aged out of the request).
     const firstTapped = rawKept.findIndex((m) => m.role === 'user' && m.check && typeof m.check.correct === 'boolean');
+    // ... and the same from the first turn that left the opened question for another one of the paper.
+    const offAnchorFrom = [firstTapped, setPosition.leftAt].filter((i) => i >= 0).sort((a, b) => a - b)[0];
     const canFlag = !!flagUid;
     // TUTOR-VISUAL-1 V6: what this chapter may draw (biology / chemistry: nothing).
     const topicKeyIn = String(payload.topicKey || '').trim().toLowerCase();
@@ -1500,7 +1526,7 @@ function createTutorRoute(deps) {
     // TUTOR-ANCHOR-KEY-1: earlier tutor turns that hedged or contradicted the key must not outweigh it.
     // TUTOR-CHALLENGE-1: with row-level mismatch evidence the main prompt already says the key may be mis-entered,
     // so the "key is final" note would contradict it - skip it then.
-    if (!movedTo && !detectKeyMismatch(anchorQuestion) && anchorNoteApplies(studentLast, convo.slice(0, firstTapped >= 0 ? firstTapped : -1).filter((t) => t.role === 'model').map((t) => t.parts[0].text), anchorQuestion)) {
+    if (!movedTo && !detectKeyMismatch(anchorQuestion) && anchorNoteApplies(studentLast, convo.slice(0, offAnchorFrom === undefined ? -1 : offAnchorFrom).filter((t) => t.role === 'model').map((t) => t.parts[0].text), anchorQuestion)) {
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the question the student is asking about, and its OFFICIAL ANSWER KEY, are in your ` +
         `instructions. The key is final: if you gave a different answer earlier in this chat, correct it plainly ` +
@@ -1623,8 +1649,13 @@ function createTutorRoute(deps) {
         }
       }
       // TUTOR-LOOP-1: the one hint on an unanswered check never carries a figure (it would show the answer); the full answer does.
-      const hintTurn = !checkInPlay && quickChecks.some((c) => c.onScreen && !c.studentPick && !c.hinted)
-        && /\b(?:hint|clue|question|options?|sawaa?l)\b/i.test(studentLast) && !isVisualAsk(studentLast) && !setFocus;
+      // In a chat opened about another question only "quick check" or a typed guess means the check; a right guess is
+      // confirmed and explained, so it keeps its figure.
+      const freshCheck = quickChecks.some((c) => c.studentPick) ? null : quickChecks.find((c) => c.onScreen && !c.hinted);
+      const guess = freshCheck && BARE_GUESS_RE.test(studentLast.trim()) ? (/\b([a-d])\b(?!.*\b[a-d]\b)/i.exec(studentLast) || [])[1] : '';
+      const hintTurn = !!freshCheck && !isVisualAsk(studentLast)
+        && !(guess && guess.toUpperCase() === freshCheck.answerLetter)
+        && (checkInPlay || (!anchorQuestion && !setFocus && /\b(?:hint|clue|this\s+question|options?|sawaa?l)\b/i.test(studentLast)));
       if (hintTurn && figure) figure = null;
       // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
       // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).

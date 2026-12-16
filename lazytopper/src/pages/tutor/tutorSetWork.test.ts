@@ -55,6 +55,14 @@ describe("TUTOR-LOOP-1 - the whole set the student came back from", () => {
     expect(set.questions.slice(30).every((q) => q.options)).toBe(true);
   });
 
+  it("a scorecard hop: the opened question is named by number; a misaligned saved paper gets no bank text", () => {
+    const res = [tap(1, 1), tap(2, 0), tap(3, 0)];
+    expect(setWorkFromRecord(record({ surface: "chapter-test" }), payload(res), rows, "b")!.openedOn).toBe(2);
+    expect(setWorkFromRecord(record(), payload(res), rows)!.openedOn).toBeUndefined();
+    const off = setWorkFromRecord(record({ surface: "chapter-test" }), payload(res.slice(0, 2)), rows)!;
+    expect(off.questions.every((q) => !q.questionText)).toBe(true);
+  });
+
   it("an unfinished set: the answers so far, newest answer per question, and no numbered opener", () => {
     const at = (questionId: string, correct: boolean, timestamp: number, over = {}) => ({ id: `${questionId}${timestamp}`, questionId, correct, timestamp, topicKey: "heredity", ...over }) as never;
     const set = setWorkFromAttempts([at("b", false, 2, { pickedOption: "(c) three" }), at("a", false, 1), at("a", true, 3)], rows)!;
@@ -66,7 +74,7 @@ describe("TUTOR-LOOP-1 - the whole set the student came back from", () => {
   it("the newest return opener decides which set the thread is about", () => {
     const back = (over = {}) => ({ role: "tutor" as const, content: "x", kind: "return-result" as const, ...over });
     expect(setRefOf([back({ set: { id: "QP-1" } }), { role: "user", content: "ok" }])).toEqual({ id: "QP-1" });
-    expect(setRefOf([back({ meta: { q: "a", from: "CT-1" } })])).toEqual({ id: "CT-1" });
+    expect(setRefOf([back({ meta: { q: "a", from: "CT-1" } })])).toEqual({ id: "CT-1", q: "a" });
     expect(setRefOf([back({ set: { id: "QP-1" } }), back()])).toBeNull();
   });
 });

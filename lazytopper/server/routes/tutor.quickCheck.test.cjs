@@ -147,29 +147,60 @@ test('TUTOR-LOOP-1: the whole set reaches the model, junk does not', async () =>
   for (const junk of ['x', [], {}, { questions: [] }, null]) assert.doesNotMatch((await ask(why, undefined, { setWork: junk })).prompt, /THE STUDENT HAS DONE/);
 });
 
+const ANCHORED = { setWork: { ...SET, openedOn: 1 }, anchorQuestion: ANCHOR };
+const said = { role: 'tutor', content: 'Q2: the correct answer is B, 3:1. Want Q3 next?' };
+test('TUTOR-LOOP-1: a tutor-led walk through the paper never gets the opened question\'s key applied', async () => {
+  const walks = [
+    [{ role: 'user', content: 'go through the ones I missed' }, said, { role: 'user', content: 'why not A' }],
+    [{ role: 'user', content: 'explain Q2' }, said, ...['ok', 'hmm', 'and', 'so', 'why not A'].flatMap((c, i) => (i ? [{ role: 'tutor', content: 'The answer is B.' }, { role: 'user', content: c }] : [{ role: 'user', content: c }]))],
+    [{ role: 'user', content: 'now Q3 please' }, { role: 'tutor', content: 'The correct answer is B.' }, { role: 'user', content: 'why not A' }], // Q3 has no text
+  ];
+  for (const w of walks) {
+    const { prompt, last } = await ask(w, undefined, ANCHORED);
+    assert.doesNotMatch(last, /The key is final/);
+    assert.match(prompt, /moved on to Q[23] of their Quick Practice set/);
+  }
+  // an offer is not a move: the student is still on the opened question
+  const offer = await ask([{ role: 'user', content: 'why is it C' }, { role: 'tutor', content: 'Because r is reduced. Want to go through Q2 next?' }, { role: 'user', content: 'but why not A' }], undefined, ANCHORED);
+  assert.doesNotMatch(offer.prompt, /moved on to/);
+  // back on the opened question: it is the subject again
+  assert.doesNotMatch((await ask([...walks[0], { role: 'tutor', content: 'ok' }, { role: 'user', content: 'back to Q1' }], undefined, ANCHORED)).prompt, /moved on to/);
+});
+
+test('TUTOR-LOOP-1: marks phrases and other books name no question; the last one asked for wins', async () => {
+  for (const c of ['question 2 marks answer how to write', 'explain Q2 of NCERT exercise', 'is question 2 marks or 3', 'why is it C']) {
+    assert.doesNotMatch((await ask([{ role: 'user', content: c }], undefined, ANCHORED)).prompt, /moved on to/, c);
+  }
+  assert.match((await ask([{ role: 'user', content: 'I know Q2, explain Q3' }], undefined, ANCHORED)).prompt, /moved on to Q3/);
+});
+
 test('TUTOR-LOOP-1: on another question of the paper, the key of the question they opened about stands down', async () => {
   const thread = [{ role: 'user', content: 'now explain Q2' }, { role: 'tutor', content: 'The correct answer is B, 3:1.' }, { role: 'user', content: 'why not A' }];
   const other = await ask(thread, undefined, { setWork: SET, anchorQuestion: ANCHOR });
   assert.match(other.prompt, /moved on to Q2 of their Quick Practice set/);
   assert.doesNotMatch(other.last, /The key is final/);
-  const same = await ask([{ role: 'user', content: 'explain Q2 again' }], undefined, { setWork: SET, anchorQuestion: { ...ANCHOR, questionText: 'F2 ratio?' } });
+  const same = await ask([{ role: 'user', content: 'explain Q2 again' }], undefined, { setWork: { ...SET, openedOn: 2 }, anchorQuestion: ANCHOR });
   assert.doesNotMatch(same.prompt, /moved on to/);
 });
 
 test('TUTOR-LOOP-1: the one hint shows no figure; the full answer after it does', async () => {
   const { studentPick, verdict, ...untapped } = CHECK;
   const figures = [{ key: 'monohybrid-cross', label: 'Monohybrid cross of tall and short plants', hasImage: true }];
-  const go = async (content, check) => {
+  const go = async (content, check, extra = {}) => {
     const route = createTutorRoute({
       sendJson: (res, status, body) => { res.status = status; res.body = body; }, readJson: async (req) => req.body,
       callGemini: async () => ({ text: 'Think about the monohybrid cross of tall and short plants.\n[[figure:monohybrid-cross]]', finishReason: 'STOP' }),
       GEMINI_TUTOR_MODEL: 'g', GEMINI_MODEL: 'g', ACTIVE_PROVIDER: 'gemini', isStubMode: () => false, resolveVerifiedUid: async () => 'u1',
     });
     const res = {};
-    await route.handleTutorRequest({ body: { subject: 'science', topicKey: 'heredity', topicLabel: 'Heredity', figures, messages: [{ role: 'user', content }], quickChecks: [check] } }, res);
+    await route.handleTutorRequest({ body: { subject: 'science', topicKey: 'heredity', topicLabel: 'Heredity', figures, messages: [{ role: 'user', content }], quickChecks: [check], ...extra } }, res);
     return res.body.figure || null;
   };
   assert.equal(await go('help me with this question', untapped), null);
   assert.equal(await go('help me with this question', { ...untapped, hinted: true }), 'monohybrid-cross');
   assert.equal(await go('explain the monohybrid cross', untapped), 'monohybrid-cross');
+  assert.equal(await go('give me a hint for the quick check', untapped), null);
+  assert.equal(await go('is it A?', untapped), null); // a wrong first guess gets the hint
+  assert.equal(await go('is it B?', untapped), 'monohybrid-cross'); // a right one is confirmed and explained
+  assert.equal(await go('I still do not get this question', untapped, { anchorQuestion: ANCHOR }), 'monohybrid-cross'); // about the opened question
 });
