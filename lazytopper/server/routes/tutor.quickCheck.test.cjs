@@ -180,7 +180,7 @@ test('TUTOR-LOOP-1: back to the opened question without its number, another sour
 
 test('TUTOR-LOOP-1: an oversized turn cannot hold the server', async () => {
   const t0 = process.hrtime.bigint();
-  await ask([{ role: 'user', content: 'explain Q2' }, { role: 'tutor', content: 'a '.repeat(200000) }, { role: 'user', content: 'q '.repeat(200000) }], undefined, ANCHORED);
+  await ask([{ role: 'user', content: 'explain Q2' }, { role: 'tutor', content: 'a '.repeat(200000) }, { role: 'user', content: 'q '.repeat(200000) }], undefined, { ...ANCHORED, anchorQuestion: { ...ANCHOR, questionText: `${' '.repeat(120000)}x` } });
   assert.ok(Number(process.hrtime.bigint() - t0) / 1e6 < 1000);
 });
 

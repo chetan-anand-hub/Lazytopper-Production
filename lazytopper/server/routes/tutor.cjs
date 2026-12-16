@@ -637,7 +637,9 @@ function cleanAnchorLine(v, max) {
 // The stem may keep single newlines (the options of a stem-embedded list); control chars are stripped.
 function cleanAnchorStem(v, max) {
   if (typeof v !== 'string') return '';
+  // Bounded BEFORE the replaces: a huge run of spaces made the newline rule quadratic (about 7 s of blocked server).
   return v
+    .slice(0, max * 2)
     .replace(/\[\[|\]\]/g, '')
     .replace(/\r\n?/g, '\n')
     .replace(/[\u0000-\u0009\u000B-\u001F\u007F\u2028\u2029]/g, ' ')
