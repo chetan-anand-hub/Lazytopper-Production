@@ -22,7 +22,7 @@ describe("TUTOR-MATH-NEST-1 - a formula wrapped twice still renders", () => {
   });
 
   it("leaves ordinary, separate and unbalanced text exactly as written", () => {
-    for (const t of ["It costs $5 and $6", "\\(a\\) and \\[b\\]", "open \\(a and \\(b\\)", "\\(a\\]", "\\[x \\\\[2pt] y\\]", "I paid $5 for \\(x = 2\\)"])
+    for (const t of ["It costs $5 and $6", "\\(a\\) and \\[b\\]", "open \\(a and \\(b\\)", "\\(a\\]", "\\[x \\\\[2pt] y\\]", "I paid $5 for \\(x = 2\\)", "\\[x = 2 \\text{ since \\(x^2 > 0\\)}\\]", "$x$ \\(+\\) $y$"])
       expect(unnestMath(t)).toBe(t);
     const t0 = performance.now();
     unnestMath("\\( $ ".repeat(20000));

@@ -56,6 +56,8 @@ export function splitBold(text: string): TextPart[] {
  *  is kept, and dollars touching it are dropped. Unbalanced delimiters leave the text exactly as written. */
 export function unnestMath(text: string): string {
   if (!text.includes("\\(") && !text.includes("\\[")) return text;
+  // Math inside \text{...} is valid nesting (KaTeX reads it): leave such a reply as written.
+  if (/\\text\{[^{}]{0,200}\\[([]/.test(text)) return text;
   let out = "";
   let last = 0;
   let depth = 0;
@@ -76,7 +78,7 @@ export function unnestMath(text: string): string {
   if (depth !== 0) return text;
   return (out + text.slice(last))
     .replace(/\\([([]) ?\${1,2}([^$\n]{1,400})\${1,2} ?\\([)\]])/g, "\\$1$2\\$3")
-    .replace(/\${1,2} ?(\\\([^$\n]{1,400}\\\)|\\\[[^$\n]{1,400}\\\]) ?\${1,2}/g, "$1");
+    .replace(/(?<![^\s(:])\${1,2} ?(\\\([^$\n]{1,400}\\\)|\\\[[^$\n]{1,400}\\\]) ?\${1,2}(?![A-Za-z0-9\\])/g, "$1");
 }
 
 export function TutorText({ text: raw }: { text: string }): React.ReactElement {
