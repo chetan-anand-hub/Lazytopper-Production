@@ -62,6 +62,7 @@ export function checkToKeep(messages: readonly TutorTurn[]): string | null {
 
 /** A short follow-up ("but why", "ok and then?", "samajh nahi aaya") that carries on with whatever came before. */
 const CARRIES_ON = /^\W*(ok|okay|yes|no|but|so|and|then|still|why|how|haan|nahi|par|phir|kyu|kyun|samajh|explain|again|more|matlab)\b/i;
+const carriesOn = (text: string) => text.trim().split(/\s+/).length <= 4 && CARRIES_ON.test(text);
 
 /** The checks the next request carries, oldest first: the one on screen with the latest message, plus the one the
  *  student was ALREADY discussing in an unbroken run of messages up to now (every reply brings a new card, so "ok, so
@@ -98,7 +99,7 @@ export function quickCheckTargets(messages: readonly TutorTurn[]): QuickCheckTar
       if (!earlier || typeof c.correct === "boolean") earlier = c;
       if (typeof c.correct === "boolean") break;
     }
-    if (!about && !CARRIES_ON.test(t.m.content)) break;
+    if (!about && !carriesOn(t.m.content)) break;
   }
   return [earlier, now].filter((c): c is QuickCheckTarget => c !== null);
 }

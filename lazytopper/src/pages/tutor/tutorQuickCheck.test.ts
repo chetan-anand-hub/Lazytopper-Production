@@ -53,6 +53,8 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     expect(quickCheckTargets(live).map((c) => c.q)).toEqual(["SEX"]);
     const run = [u("why B?", { q: "Q1", pick: "x", correct: false }), t(), u("so why not A?", { q: "Q2" }), t(), u("and C?", { q: "Q3" })];
     expect(quickCheckTargets(run).map((c) => c.q)).toEqual(["Q1", "Q3"]);
+    const topic = [...run.slice(0, 2), u("how does the heart work", { q: "X" }), t(), u("give me a hint", { q: "Q2" })];
+    expect(quickCheckTargets(topic).map((c) => c.q)).toEqual(["Q2"]);
     // tapping the new card makes it the only subject
     expect(quickCheckTargets([...run.slice(0, 2), u("why B?", { q: "Q2", pick: "y", correct: false })]).map((c) => c.q)).toEqual(["Q2"]);
   });
