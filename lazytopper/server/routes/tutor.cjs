@@ -683,6 +683,21 @@ function normalizeAnchorQuestion(input) {
 }
 
 /**
+ * TUTOR-QUICKCHECK-CTX-1 - the one-tap "Quick check" questions the app showed in this chat (oldest first, at most
+ * two). Each is rebuilt by the same trust-boundary normaliser as the anchor; `onScreen` is a strict boolean.
+ */
+function normalizeQuickChecks(input) {
+  return (Array.isArray(input) ? input.slice(-2) : [])
+    .map((c) => {
+      const q = normalizeAnchorQuestion(c);
+      return q && c.onScreen === true ? { ...q, onScreen: true } : q;
+    })
+    .filter(Boolean);
+}
+// An earlier tutor turn that said it could not see the question outweighs the instructions unless told otherwise.
+const DENIED_SIGHT_RE = /\b(?:can(?:no|['\u2019])?t|do(?: not|n['\u2019]t)|unable to)\s+(?:\w+\s+)?see\b[^.!?]{0,80}\b(?:question|option)/i;
+
+/**
  * TUTOR-ANCHOR-KEY-1 - should the "the key is final, correct yourself" note ride the student's latest turn?
  * ONLY when (a) an earlier TUTOR turn in this thread stated an answer that differs from the key - it named a
  * different option letter as the answer, or (for a roman-numeral key such as "(i) and (iii)") left out part of
@@ -1286,6 +1301,7 @@ function createTutorRoute(deps) {
     // TUTOR-KEY-TRUST-1 item 0 (belt and braces with the client): a returnedWork about ANOTHER question than the
     // anchor is stale context and never reaches the prompt - the anchored question is what the student is on.
     const returnedWork = returnedWorkMatchesAnchor(normalizeReturnedWork(payload.returnedWork), anchorQuestion);
+    const quickChecks = normalizeQuickChecks(payload.quickChecks);
 
     // Map the conversation to Gemini turns (user | model), dropping empties and
     // capping both history length and per-turn size.
@@ -1338,7 +1354,7 @@ function createTutorRoute(deps) {
     // TUTOR-VISUAL-1 V6: what this chapter may draw (biology / chemistry: nothing).
     const topicKeyIn = String(payload.topicKey || '').trim().toLowerCase();
     const drawKinds = drawKindsFor(subject, topicKeyIn);
-    const systemPrompt = buildTutorSystemPrompt({ topicLabel: chapterGiven, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, canFlag, drawKinds,
+    const systemPrompt = buildTutorSystemPrompt({ topicLabel: chapterGiven, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, canFlag, drawKinds,
       // TUTOR-POLISH-1: true only when logKeyDisputes WILL file the 'challenge' report this turn (same predicate as there).
       keyDisputed: canFlag && studentDisputesKey(studentLast) });
 
@@ -1383,6 +1399,14 @@ function createTutorRoute(deps) {
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the marked question (and the student's pick, if given) are in your instructions; ` +
         `if you said earlier that you could not see them, that is no longer true - use them now.]`;
+    }
+    // TUTOR-QUICKCHECK-CTX-1: same reason, for the quick check on screen (or a thread where the tutor already denied it).
+    if (quickChecks.length > 0 && (quickChecks.some((c) => c.onScreen && c.studentPick)
+      || convo.some((t) => t.role === 'model' && DENIED_SIGHT_RE.test(t.parts[0].text)))) {
+      convo[convo.length - 1].parts[0].text +=
+        `\n\n[System note: the quick check question shown in this chat, its options and its key are in your instructions. ` +
+        `If the message above is about it, answer from them: never say you cannot see it and never ask the student to share it. ` +
+        `If the message is about something else, ignore this note.]`;
     }
     // TUTOR-ANCHOR-KEY-1: earlier tutor turns that hedged or contradicted the key must not outweigh it.
     // TUTOR-CHALLENGE-1: with row-level mismatch evidence the main prompt already says the key may be mis-entered,
@@ -1499,7 +1523,7 @@ function createTutorRoute(deps) {
       let drawing = null;
       if (drawOut.block !== null && offerSource !== 'attribution-override') {
         const studentWords = convo.filter((m) => m.role === 'user').slice(-4).map((m) => (m.parts || []).map((p) => (p && typeof p.text === 'string' ? p.text : '')).join(' ')).join('\n');
-        const sourceText = [studentWords, anchorQuestion ? anchorQuestion.questionText : '', returnedWork && returnedWork.question ? returnedWork.question : ''].join('\n');
+        const sourceText = [studentWords, anchorQuestion ? anchorQuestion.questionText : '', ...quickChecks.map((c) => c.questionText), returnedWork && returnedWork.question ? returnedWork.question : ''].join('\n');
         const d = normalizeDrawSpec(drawOut.block, { subject, topicKey: topicKeyIn, sourceText });
         if (d.ok) {
           drawing = d.spec;

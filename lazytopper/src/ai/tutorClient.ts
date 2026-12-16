@@ -35,6 +35,14 @@ export interface TutorTurnMeta {
   correct?: boolean;
 }
 
+/** TUTOR-QUICKCHECK-CTX-1 - the one-tap "Quick check" on screen when the student sent a turn: the bank id and,
+ *  once tapped, the option text and whether it was right. Ids/option text from our bank, never free text. */
+export interface TutorTurnCheck {
+  q: string;
+  pick?: string;
+  correct?: boolean;
+}
+
 export interface TutorTurn {
   role: "user" | "tutor";
   content: string;
@@ -43,6 +51,8 @@ export interface TutorTurn {
    *  reopened thread can rebuild its question context. Ids/option text from our bank; never free
    *  student text. Never sent to the model as a turn field (the server rebuilds messages). */
   meta?: TutorTurnMeta;
+  /** TUTOR-QUICKCHECK-CTX-1 - on a STUDENT turn only: the quick check it was sent under (see tutorQuickCheck.ts). */
+  check?: TutorTurnCheck;
   /** Present on a tutor turn when the model earned a round-trip CTA (Fix 3). */
   offer?: TutorOffer;
   /** Stage 3 — the conceptKey of a curated diagram the model signalled for THIS turn's
@@ -194,7 +204,13 @@ export interface TutorRequest {
    *  question (cold entry, per-concept "Stuck?", Answer Checker's own upload). The server rebuilds it at
    *  the trust boundary (normalizeAnchorQuestion) before it reaches the prompt. */
   anchorQuestion?: TutorAnchorQuestion | null;
+  /** TUTOR-QUICKCHECK-CTX-1 - the "Quick check" questions the app showed in this chat (oldest first, at most 2),
+   *  with their key and the student's tap. Separate from `anchorQuestion`: both may be present. */
+  quickChecks?: TutorQuickCheck[];
 }
+
+/** `onScreen` - the card was under the latest reply when the student sent this message. */
+export type TutorQuickCheck = TutorAnchorQuestion & { onScreen?: boolean };
 
 /** TUTOR-ANCHOR-KEY-1 - one bank question with its answer key, resolved on the client BY ID from the bank
  *  (never typed by the student). `questionText` is the FULL stem: the 180-character shortening exists for

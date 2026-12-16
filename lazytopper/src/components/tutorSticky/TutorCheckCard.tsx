@@ -9,6 +9,7 @@ import { istDay, nextFix } from "../../lib/tutorSticky/dailyFix";
 import { markFixClearedEverywhere } from "../../lib/tutorSticky/dailyFixCloud";
 import { recordAttempt } from "../../services/practiceInsights";
 import type { AuthUser } from "../../context/AuthContext";
+import type { TutorTurnCheck } from "../../ai/tutorClient";
 
 /** TUTOR-MI-FIX-1 S4 - the attempt surface of a correct one-tap tutor check. */
 export const TUTOR_CHECK_SURFACE = "tutor-check";
@@ -38,6 +39,8 @@ export interface TutorCheckCardProps {
   onOffered: (id: string) => void;
   /** The student asks the tutor to explain the answer. */
   onAsk: (text: string) => void;
+  /** TUTOR-QUICKCHECK-CTX-1 - the student tapped an option (its text and the verdict), so the tutor can be told. */
+  onPicked?: (pick: string, correct: boolean) => void;
   /** The check finished (right, wrong) or there was nothing honest to ask (null). */
   onResolved: (correct: boolean | null) => void;
 }
@@ -49,7 +52,7 @@ export interface TutorCheckCardProps {
  * graded attempt (TUTOR-MI-FIX-1 S4); a wrong one records nothing.
  */
 export default function TutorCheckCard(props: TutorCheckCardProps) {
-  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, user = null, onOffered, onAsk, onResolved, topicLabel } = props;
+  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, user = null, onOffered, onPicked, onAsk, onResolved, topicLabel } = props;
   const [question, setQuestion] = useState<CheckQuestion | null | undefined>(undefined);
   const [picked, setPicked] = useState<number | null>(null);
   // Held in refs so a parent re-render never re-runs the (once per mounted card) selection.
@@ -126,6 +129,7 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
       // Only a question on the SAME concept counts as working through the lost mark; a chapter fallback does not.
       if (uid && fixKey && question.sameConcept) markFixClearedEverywhere(uid, fixKey, istDay(Date.now()));
     }
+    onPicked?.(question.options[i], ok);
     onResolvedRef.current(ok);
   };
 
@@ -173,13 +177,62 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
               type="button"
               className="lt-tchk__btn"
               data-testid="tutor-check-explain"
-              onClick={() => onAsk(`Why is the answer ${letterOf(question.correctIndex)}? Please explain simply.`)}
+              onClick={() => onAsk(`Quick check: Why is the answer ${letterOf(question.correctIndex)}? Please explain simply.`)}
             >
               Explain this one
             </button>
           ) : null}
         </div>
       ) : null}
+    </section>
+  );
+}
+
+/**
+ * TUTOR-QUICKCHECK-CTX-1 - a check the student asked the tutor about, kept in the thread above their message
+ * (the live card goes away when the thread moves on, which left "Why is the answer B?" with no question in
+ * sight). Read-only. The key shows only when the student had tapped an option.
+ */
+export function TutorCheckRecap({ topicKey, check }: { topicKey: string; check: TutorTurnCheck }) {
+  const [question, setQuestion] = useState<CheckQuestion | null>(null);
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      try {
+        await ensureBankChapters([topicKey]);
+        const row = selectBankQuestions({ topicKeys: [topicKey], format: "MCQ" }).find((r) => String(r.id) === check.q);
+        if (live) setQuestion(row ? selectCheckQuestion({ rows: [row] }) : null);
+      } catch {
+        /* no bank, no recap: the message itself still shows */
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [topicKey, check.q]);
+  if (!question) return null;
+  const tapped = typeof check.correct === "boolean";
+  return (
+    <section className="lt-tchk" aria-label="Quick check you asked about" data-testid="tutor-check-recap">
+      <p className="lt-tchk__kicker">Quick check{question.subtopic ? ` · ${question.subtopic}` : ""}</p>
+      <div className="lt-tchk__q">
+        <MathText text={question.questionText} />
+      </div>
+      <ul className="lt-tchk__opts" role="list">
+        {question.options.map((o, i) => {
+          const right = tapped && i === question.correctIndex;
+          const wrong = tapped && !right && o === check.pick;
+          return (
+            <li key={i} className={`lt-tchk__opt lt-tchk__opt--static${right ? " lt-tchk__opt--right" : wrong ? " lt-tchk__opt--wrong" : ""}`}>
+              <span className="lt-tchk__letter">{letterOf(i)}.</span>
+              <span>
+                <MathText text={o} />
+                {right ? <span className="lt-tchk__tag"> (correct answer)</span> : wrong ? <span className="lt-tchk__tag"> (your pick)</span> : null}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

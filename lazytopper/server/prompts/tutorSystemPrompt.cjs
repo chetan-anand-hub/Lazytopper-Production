@@ -481,7 +481,7 @@ function syllabusBlock() {
  *   (routes/tutor.cjs normalizeAnchorQuestion). Absent -> no block. The key is FINAL.
  * @returns {string}
  */
-function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
+function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
   const subj = subject === 'science' ? 'Science' : subject === 'maths' ? 'Maths' : 'Maths/Science';
   // TUTOR-FIX-2 T5: no chapter (a cold /tutor/10/:subject entry) -> the SUBJECT names the session,
   // never "this topic".
@@ -653,6 +653,9 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
   lines.push(returnedWorkBlock(returnedWork));
 
   lines.push(anchorQuestionBlock(anchorQuestion, canFlag === true, keyDisputed === true && canFlag === true));
+
+  const quickCheckLines = quickCheckBlock(quickChecks, !!(anchorQuestion || returnedWork));
+  if (quickCheckLines) lines.push(quickCheckLines);
 
   lines.push(honestyBlock());
 
@@ -1461,6 +1464,52 @@ function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed) {
         : `- Emit no keyflag tag in this chat.\n`) +
       `- This block wins over the demonstration question for anything about THIS question. Quote only what is written above - ` +
       `never invent an option, a step or a value that is not here.`,
+  );
+  return parts.join('\n');
+}
+
+/**
+ * TUTOR-QUICKCHECK-CTX-1 - the one-tap "Quick check" MCQs the app put under the tutor's replies. The live defect
+ * (16 Dec, Heredity): the card's own "Explain this one" asked "Why is the answer B?" and the tutor said it could
+ * not see the question. Emitted only when a check was shown, so every other prompt is byte-unchanged.
+ */
+function quickCheckBlock(quickChecks, hasOtherQuestion) {
+  const list = (Array.isArray(quickChecks) ? quickChecks : []).filter((c) => c && typeof c.questionText === 'string' && c.questionText.trim());
+  if (!list.length) return '';
+  const q = (v) => String(v).replace(/["\u201c\u201d]/g, "'");
+  const parts = [
+    `\nTHE QUICK CHECK SHOWN IN THIS CHAT (context to teach from)`,
+    `Under your replies the app shows the student a one-tap multiple-choice "Quick check". To the student, YOU asked it. ` +
+      `${list.length > 1 ? 'The two most recent ones are' : 'It is'} written below in full, so you CAN see the question and every option: never say you cannot, and never ask the student to type, share or photograph it.`,
+  ];
+  list.forEach((c, i) => {
+    const title = list.length > 1 ? (i === list.length - 1 ? 'NEWEST CHECK' : 'EARLIER CHECK') : 'THE CHECK';
+    const tapped = !!c.studentPick && (c.verdict === 'right' || c.verdict === 'wrong');
+    const key = c.answer || c.finalAnswer || '';
+    const rows = [`- ${title}: "${q(c.questionText.slice(0, 3000))}"`];
+    if (Array.isArray(c.options) && c.options.length) rows.push(c.options.map((o) => `    ${q(o)}`).join('\n'));
+    if (key) rows.push(`    Key: ${c.answerLetter ? `option ${c.answerLetter} - ` : ''}"${q(key)}"`);
+    if (Array.isArray(c.solutionSteps) && c.solutionSteps.length) rows.push(`    Explanation: ${c.solutionSteps.map((s) => q(s.slice(0, 800))).join(' ')}`);
+    rows.push(
+      tapped
+        ? `    The student tapped '${q(c.studentPick)}' (${c.verdict}). The card has already shown them the key.`
+        : `    The student has NOT answered it yet.`,
+    );
+    const mismatch = key ? detectKeyMismatch(c) : null;
+    if (mismatch) rows.push(`    ROW CHECK: ${mismatch.reason} Say plainly that our key may be mis-entered; do not insist on it.`);
+    parts.push(rows.join('\n'));
+  });
+  parts.push(
+    `RULES FOR A QUICK CHECK:\n` +
+      `- "The quick check", "the question you gave", "this question", "the answer" or an option letter means a check above` +
+      (list.length > 1 ? `: the one the student tapped or was just discussing, otherwise the newest` : '') + `. ` +
+      (hasOtherQuestion
+        ? `The question they opened this chat about is separate: when they clearly mean that one ("my question", their marks, their working), answer about that one.\n`
+        : `\n`) +
+      `- Tapped: explain why the key is right, and if they picked another option, why that one is wrong. The key is final unless a ROW CHECK says otherwise.\n` +
+      `- Not answered yet: do not give the key away. Help with a hint and let them try, unless they clearly ask for the answer.\n` +
+      `- If their message is about something else, answer that and do not bring the check up.\n` +
+      `- It is worth 0 or 1 on the answer alone: no partial-credit talk. Quote only what is written above; never invent an option.`,
   );
   return parts.join('\n');
 }

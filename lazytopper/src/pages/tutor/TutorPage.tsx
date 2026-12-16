@@ -27,12 +27,13 @@ import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { desktopTopicBySlug } from "../../lib/desktop/topics";
 import { FORMATIVE_ONLY_TOPICS, isBoardChapterKey } from "../../config/syllabus2026-27";
 import { MathText } from "../../components/question/MathText";
+import { keepsCheckInThread } from "./tutorQuickCheck";
 import { TutorText } from "./TutorText";
 // TUTOR-STICKY-1 — the daily "Fix 3 lost marks" opener, the one-tap check after an explanation, and the
 // trial-ending summary at the top of the thread.
 import DailyFixCard from "../../components/tutorSticky/DailyFixCard";
 import TrialTutorSummary from "../../components/tutorSticky/TrialTutorSummary";
-import TutorCheckCard, { TutorNextFix } from "../../components/tutorSticky/TutorCheckCard";
+import TutorCheckCard, { TutorCheckRecap, TutorNextFix } from "../../components/tutorSticky/TutorCheckCard";
 // LOW-END-1: maths on the first screen — KaTeX up front, never a plain-text stand-in.
 import "../../components/question/katexEager";
 import NcertPageModal, { type NcertPageRef } from "../../components/notes/NcertPageModal";
@@ -53,7 +54,7 @@ import { inlineFigureFor } from "./tutorFigureAssets";
 import { PROGRESS_BACK_LABEL, matchChapterConcept, returnsToProgress } from "./progressArrival";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
-import type { TutorTurn } from "../../ai/tutorClient";
+import type { TutorTurn, TutorTurnCheck } from "../../ai/tutorClient";
 import UsageWarning from "../../components/usage/UsageWarning";
 import {
   resolveConceptVisual,
@@ -349,9 +350,9 @@ function TutorSession() {
     setArrivalDecided(true);
     setArrivalIdx(arrivalDividerIndex({ concept, messages, pending }));
   }, [arrivalDecided, messages, concept, pending]);
-  const send = (text: string, image?: TutorTurn["image"]) => {
+  const send = (text: string, image?: TutorTurn["image"], check?: TutorTurnCheck) => {
     studentSentRef.current = true;
-    return image ? sendToTutor(text, image) : sendToTutor(text);
+    return check ? sendToTutor(text, image, check) : image ? sendToTutor(text, image) : sendToTutor(text);
   };
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
   // TUTOR-IMAGE-1: one photo per message, held until Send. A PDF is refused here (the tutor reads photos).
@@ -429,6 +430,9 @@ function TutorSession() {
   const [liveReplyAt, setLiveReplyAt] = useState<number | null>(null);
   const [checkDoneAt, setCheckDoneAt] = useState<number | null>(null);
   const offeredCheckIdsRef = useRef<string[]>([]);
+  // TUTOR-QUICKCHECK-CTX-1 - the check on screen right now (and its tap). A message sent while it is there carries
+  // it, so the tutor can see the question its own chat is showing.
+  const liveCheckRef = useRef<(TutorTurnCheck & { at: number }) | null>(null);
   if (prevStatus !== status) {
     setPrevStatus(status);
     if (prevStatus === "sending" && status === "idle") setLiveReplyAt(messages.length);
@@ -444,6 +448,13 @@ function TutorSession() {
     lastTurn.kind !== "away-cue" &&
     lastTurn.kind !== "return-result" &&
     !lastTurn.truncated;
+  const sendWithCheck = (text: string, image?: TutorTurn["image"]) => {
+    const live = checkOffered ? liveCheckRef.current : null;
+    if (!live || live.at !== messages.length) return send(text, image);
+    const { at: _at, ...check } = live;
+    void _at;
+    return send(text, image, check);
+  };
   const arrivalDivider =
     arrivalIdx !== null && concept ? (
       <div className="lt-tutor__now" role="separator" data-testid="tutor-concept-divider">
@@ -566,13 +577,13 @@ function TutorSession() {
     // Clear the draft and the photo only once the message was accepted (never a silent drop).
     if (photo && (photo.imageMimeType === "image/jpeg" || photo.imageMimeType === "image/png")) {
       const image = { imageBase64: photo.imageBase64, imageMimeType: photo.imageMimeType };
-      if (send(text || TUTOR_IMAGE_ONLY_TEXT, image) === false) return;
+      if (sendWithCheck(text || TUTOR_IMAGE_ONLY_TEXT, image) === false) return;
       setDraft("");
       photoTray.clear();
       setPhoto(null);
       return;
     }
-    if (send(text) === false) return;
+    if (sendWithCheck(text) === false) return;
     setDraft("");
   };
 
@@ -604,7 +615,9 @@ function TutorSession() {
   const renderTurn = (m: TutorTurn, i: number) => {
       if (m.role === "user") {
         return (
-          <div key={i} className="lt-tutor__s">
+          <Fragment key={i}>
+          {m.check && keepsCheckInThread(m) && <TutorCheckRecap topicKey={canonicalTopicKey} check={m.check} />}
+          <div className="lt-tutor__s">
             <span>
               {m.image ? (
                 <img
@@ -618,6 +631,7 @@ function TutorSession() {
               <MathText text={m.content.trim()} />
             </span>
           </div>
+          </Fragment>
         );
       }
       if (m.kind === "away-cue") {
@@ -823,8 +837,12 @@ function TutorSession() {
                 user={user}
                 onOffered={(id) => {
                   offeredCheckIdsRef.current = [...offeredCheckIdsRef.current, id];
+                  liveCheckRef.current = { q: id, at: liveReplyAt };
                 }}
-                onAsk={send}
+                onPicked={(pick, correct) => {
+                  if (liveCheckRef.current) liveCheckRef.current = { ...liveCheckRef.current, pick, correct };
+                }}
+                onAsk={sendWithCheck}
                 onResolved={() => setCheckDoneAt(liveReplyAt)}
               />
             )}
