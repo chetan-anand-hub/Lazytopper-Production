@@ -75,6 +75,8 @@ describe("TUTOR-LOOP-1 - the whole set the student came back from", () => {
     expect(on[0]).toBe(20);
     expect(on).toContain(21);
     expect(trimSetWork(full, [{ role: "user", content: "explain Q30" }]).order!.slice(0, 2)).toEqual([30, 31]);
+    const listed = { role: "tutor" as const, content: "You lost marks on Q2, Q4, Q6 and Q24. Where shall we start?" };
+    expect(trimSetWork(full, [listed, { role: "user", content: "Q24 please" }]).order![0]).toBe(24);
     expect(detailed([{ role: "user", content: "explain question 38" }])).toContain(38);
   });
 

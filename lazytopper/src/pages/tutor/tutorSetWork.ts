@@ -58,14 +58,14 @@ const Q_MENTION = /\b(?:q|ques|question|sawaa?l)\s{0,3}\.?\s{0,3}(?:no\.?|number
  * the other lost marks, then the rest. Everything else goes as a marks line.
  */
 export function trimSetWork(work: TutorSetWork, messages: readonly TutorTurn[]): TutorSetWork {
-  const named: number[] = [];
+  const named: number[] = []; // newest mention first
   for (const m of messages.slice(-4).reverse()) {
     const found = [...m.content.slice(0, 4000).matchAll(Q_MENTION)].map((x) => Number(x[1]));
     named.push(...found.filter((n) => !named.includes(n)));
   }
   const at = work.questions.some((q) => q.n === named[0]) ? named[0] : 0;
   const rank = (q: TutorSetQuestion) => (named.includes(q.n) ? 0 : q.result === "full" ? 3 : q.n > at ? 1 : 2);
-  const order = [...work.questions].sort((a, b) => rank(a) - rank(b) || a.n - b.n).slice(0, MAX_DETAILED).map((q) => q.n);
+  const order = [...work.questions].sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? named.indexOf(a.n) - named.indexOf(b.n) : a.n - b.n)).slice(0, MAX_DETAILED).map((q) => q.n);
   const keep = new Set(order);
   return {
     ...work,
