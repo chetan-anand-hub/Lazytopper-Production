@@ -481,7 +481,7 @@ function syllabusBlock() {
  *   (routes/tutor.cjs normalizeAnchorQuestion). Absent -> no block. The key is FINAL.
  * @returns {string}
  */
-function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, checkInPlay, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
+function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, checkInPlay, movedTo, setWork, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
   const subj = subject === 'science' ? 'Science' : subject === 'maths' ? 'Maths' : 'Maths/Science';
   // TUTOR-FIX-2 T5: no chapter (a cold /tutor/10/:subject entry) -> the SUBJECT names the session,
   // never "this topic".
@@ -652,9 +652,12 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
 
   lines.push(returnedWorkBlock(returnedWork));
 
-  lines.push(anchorQuestionBlock(anchorQuestion, canFlag === true, keyDisputed === true && canFlag === true, checkInPlay === true));
+  lines.push(anchorQuestionBlock(anchorQuestion, canFlag === true, keyDisputed === true && canFlag === true, movedTo || ''));
 
-  const quickCheckLines = quickCheckBlock(quickChecks, !!(anchorQuestion || returnedWork), checkInPlay === true);
+  const setLines = setWorkBlock(setWork, !!anchorQuestion);
+  if (setLines) lines.push(setLines);
+
+  const quickCheckLines = quickCheckBlock(quickChecks, !!(anchorQuestion || returnedWork || setWork), checkInPlay === true);
   if (quickCheckLines) lines.push(quickCheckLines);
 
   lines.push(honestyBlock());
@@ -1370,7 +1373,7 @@ function returnedWorkBlock(returnedWork) {
  * the answer alone (CLAUDE.md section 13): no partial-credit talk. The demonstration question keeps its own
  * job ("see how it's solved"); for "this question" this block wins.
  */
-function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed, checkInPlay) {
+function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed, movedTo) {
   const a = anchorQuestion && typeof anchorQuestion === 'object' ? anchorQuestion : null;
   const text = a && typeof a.questionText === 'string' ? a.questionText.trim() : '';
   if (!text) return '';
@@ -1386,14 +1389,14 @@ function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed, checkInPlay) 
   const format = typeof a.format === 'string' && a.format.trim() ? `${a.format.trim()} ` : '';
   const parts = [
     `\nTHE QUESTION THE STUDENT OPENED THIS CHAT ABOUT, WITH ITS OFFICIAL ANSWER KEY (context to teach from - nobody in the chat said this)`,
-    (checkInPlay
-      ? `The student came here from THIS exact ${marks}${format}question, but the chat has moved on to the QUICK CHECK described below: ` +
-        `"this question", "the answer" or an option letter now means the quick check. Use THIS block only when they clearly go back to the ` +
-        `question they came in with; its key says nothing about the quick check. `
+    (movedTo
+      ? `The student came here from THIS exact ${marks}${format}question, but the chat has moved on to ${movedTo} described below: ` +
+        `"this question", "the answer" or an option letter now means that one. Use THIS block only when they clearly go back to the ` +
+        `question they came in with; its key says nothing about the other one. `
       : `The student came here from THIS exact ${marks}${format}question and is looking at it right now. When they say "this question", "the answer", ` +
         `"the right option" or name an option letter, they mean it - not the demonstration question and not another one. `) +
       `PRECEDENCE: if an "EARLIER MARKED QUESTION" or "WORK THE STUDENT JUST HAD BOARD-MARKED" block appears above, that is earlier context; ` +
-      (checkInPlay ? `` : `questions about "this question" refer to THIS anchored question. `) + `The question and its options are written below, so never say you cannot see them.`,
+      (movedTo ? `` : `questions about "this question" refer to THIS anchored question. `) + `The question and its options are written below, so never say you cannot see them.`,
     `- The question, complete and verbatim:\n    "${q(text.slice(0, 3000))}"`,
   ];
   if (options.length) parts.push(`- The options:\n${options.map((o) => `    ${q(o)}`).join('\n')}`);
@@ -1473,6 +1476,47 @@ function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed, checkInPlay) 
 }
 
 /**
+ * TUTOR-LOOP-1 - the whole set or paper the student came back from. Before it, "go through the ones I missed" after
+ * Quick Practice reached a model that had only a score line. Emitted only when the client rebuilt a set from the
+ * student's own saved record, so every other prompt is byte-unchanged.
+ */
+const SET_RESULT_LABEL = { full: 'full marks', partial: 'lost some marks', zero: 'wrong', 'not-attempted': 'left blank (not a mistake)', 'not-graded': 'not graded' };
+function setWorkBlock(setWork, hasAnchor) {
+  const sw = setWork && typeof setWork === 'object' && Array.isArray(setWork.questions) && setWork.questions.length ? setWork : null;
+  if (!sw) return '';
+  const q = (v) => String(v).replace(/["\u201c\u201d]/g, "'");
+  const rows = sw.questions.map((x) => {
+    const marks = Number.isFinite(x.awarded) && Number.isFinite(x.total) ? `, ${x.awarded}/${x.total}` : '';
+    const out = [`- Q${x.n} (${SET_RESULT_LABEL[x.result]}${marks})${x.questionText ? `: "${q(x.questionText.slice(0, 900))}"` : ': question text not loaded here'}`];
+    if (x.options) out.push(`    Options: ${x.options.map(q).join(' | ')}`);
+    if (x.studentPick) out.push(`    The student chose: '${q(x.studentPick)}'`);
+    const key = x.answer || x.finalAnswer;
+    if (key) out.push(`    Key: ${x.answerLetter ? `option ${x.answerLetter} - ` : ''}"${q(key)}"`);
+    if (x.solutionSteps) out.push(`    Solution: ${x.solutionSteps.slice(0, 6).map((s, i) => `${i + 1}) ${q(s.slice(0, 300))}`).join(' ')}`);
+    (x.marked || []).forEach((s) => {
+      out.push(`    Step "${q(s.description)}" - ${s.status}${Number.isFinite(s.awarded) && Number.isFinite(s.max) ? ` (${s.awarded}/${s.max})` : ''}` +
+        `${RW_GROUP_LABEL[s.type] ? `, mistake type: ${RW_GROUP_LABEL[s.type]}` : ''}${s.work ? `; the student wrote: "${q(s.work)}"` : ''}${s.note ? `; the board's note: "${q(s.note)}"` : ''}`);
+    });
+    return out.join('\n');
+  });
+  const score = Number.isFinite(sw.awarded) && Number.isFinite(sw.total) ? `, scored ${sw.awarded} out of ${sw.total}` : '';
+  return [
+    `\nTHE ${sw.surface.toUpperCase()} THE STUDENT HAS DONE (context to teach from)`,
+    `The student did this ${sw.surface}${sw.title ? ` ("${q(sw.title)}")` : ''}${score}. ` +
+      (sw.finished ? '' : `They stopped before finishing it: these are the questions they answered, numbered in the order they answered them. `) +
+      `Every question, what they answered and how it was marked is below, so you CAN see their work: never say you cannot, and never ask them to paste it.`,
+    rows.join('\n'),
+    `RULES FOR THIS SET:\n` +
+      `- "Q3", "the ones I missed", "my practice" or "my test" means these questions. ` +
+      (hasAnchor ? `The question they opened this chat about has its own block above and stays the default for "this question".\n` : `"This question" means the one you are both on.\n`) +
+      `- Going through missed ones: take ONE at a time, lost marks first, and START the reply with its number ("Q4: ..."). For each: what they chose or wrote, where it went wrong, the right answer and why, ` +
+      `with a figure from your figure list (or a drawing you are allowed to make) when it shows the idea. Then offer the next one.\n` +
+      `- The marks are final and not yours to change. A blank is not a mistake: teach it as a fresh question. Never recite the whole list or the marks of every question.\n` +
+      `- A key written here is the official one: explain it, never a different answer. Where no key or no text is given, do not guess it: say they can tap "Ask the tutor" on that question in its scorecard to open it with you.`,
+  ].join('\n');
+}
+
+/**
  * TUTOR-QUICKCHECK-CTX-1 - the one-tap "Quick check" MCQs the app put under the tutor's replies. The live defect
  * (16 Dec, Heredity): the card's own "Explain this one" asked "Why is the answer B?" and the tutor said it could
  * not see the question. Emitted only when a check was shown, so every other prompt is byte-unchanged.
@@ -1497,7 +1541,9 @@ function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
     rows.push(
       tapped
         ? `    The student tapped '${q(c.studentPick)}' (${c.verdict}). The card has already shown them the key.`
-        : `    The student has NOT answered it yet.`,
+        : c.hinted
+          ? `    The student has NOT tapped an answer, and you have ALREADY helped once. ONE HINT IS THE LIMIT: give the full answer now.`
+          : `    The student has NOT answered it yet, and has had no hint.`,
     );
     const mismatch = key ? detectKeyMismatch(c) : null;
     if (mismatch) rows.push(`    ROW CHECK: ${mismatch.reason} Say plainly that our key may be mis-entered; do not insist on it.`);
@@ -1514,7 +1560,13 @@ function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
         ? `The question they opened this chat about is separate: when they clearly mean that one ("my question", their marks, their working), answer about that one.\n`
         : `\n`)) +
       `- Tapped: explain why the key is right, and if they picked another option, why that one is wrong. The key is final unless a ROW CHECK says otherwise.\n` +
-      `- Not answered yet: do not give the key away. Help with a hint and let them try, unless they clearly ask for the answer.\n` +
+      `- Not answered, no hint yet: give ONE useful hint and let them try, unless they clearly ask for the answer. A hint is one short nudge ` +
+      `(the idea to recall, or the first step to try) ending in a question back to them. It never says or describes the key: not its number, ratio or word in any form, not the result of the working, ` +
+      `and no figure, drawing or list of the options that gives it away.\n` +
+      `- Not answered, already helped once (as marked above, or you can see your own hint on it in this chat): never a second hint. State the correct option, then explain it fully: the concept, the steps that lead to it, ` +
+      `and why each other option is wrong. If a figure in your figure list (or a drawing you are allowed to make) shows the idea, include it.\n` +
+      `- If they TYPE an answer instead of tapping, treat it as their try: right -> say so and explain why it is right; wrong on the first try -> say it is not that one and give the one hint; ` +
+      `wrong after that -> the full answer as above.\n` +
       `- If their message is about something else, answer that and do not bring the check up.\n` +
       `- It is worth 0 or 1 on the answer alone: no partial-credit talk. Quote only what is written above; never invent an option.`,
   );

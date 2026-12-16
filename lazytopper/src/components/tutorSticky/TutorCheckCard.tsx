@@ -30,6 +30,8 @@ export interface TutorCheckCardProps {
   anchorId?: string | null;
   /** Bank ids already offered / anchored in this thread (never offered again). */
   excludeIds: readonly string[];
+  /** TUTOR-LOOP-1 - show THIS check again (the student asked for a hint and has not answered it yet). */
+  keepId?: string | null;
   /** The daily-fix item this thread is about (URL `fix`), if any: a right answer clears it. */
   fixKey?: string | null;
   uid?: string | null;
@@ -52,7 +54,7 @@ export interface TutorCheckCardProps {
  * graded attempt (TUTOR-MI-FIX-1 S4); a wrong one records nothing.
  */
 export default function TutorCheckCard(props: TutorCheckCardProps) {
-  const { topicKey, subject, concept, anchorId, excludeIds, fixKey, uid, user = null, onOffered, onPicked, onAsk, onResolved, topicLabel } = props;
+  const { topicKey, subject, concept, anchorId, excludeIds, keepId, fixKey, uid, user = null, onOffered, onPicked, onAsk, onResolved, topicLabel } = props;
   const [question, setQuestion] = useState<CheckQuestion | null | undefined>(undefined);
   const [picked, setPicked] = useState<number | null>(null);
   // Held in refs so a parent re-render never re-runs the (once per mounted card) selection.
@@ -77,10 +79,11 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
           format: "MCQ",
         });
         const anchorRow = anchorId ? rows.find((r) => String(r.id) === anchorId) : undefined;
+        const kept = keepId ? rows.filter((r) => String(r.id) === keepId) : [];
         chosen = selectCheckQuestion({
-          rows,
+          rows: kept.length > 0 ? kept : rows,
           concept: concept || (anchorRow ? String(anchorRow.subtopic ?? "") : ""),
-          excludeIds: anchorId ? [...excludeRef.current, anchorId] : excludeRef.current,
+          excludeIds: kept.length > 0 ? [] : anchorId ? [...excludeRef.current, anchorId] : excludeRef.current,
         });
       } catch {
         chosen = null; // no bank, no check: the tutor simply carries on
@@ -99,12 +102,13 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
       live = false;
     };
     // The selection runs once per mounted card (the parent keys the card by tutor turn).
-  }, [topicKey, subject, concept, anchorId]);
+  }, [topicKey, subject, concept, anchorId, keepId]);
 
   if (!question) return null;
   const answered = picked !== null;
   const correct = answered ? gradeCheckPick(question, picked) : false;
 
+  const helped = !!keepId && question.id === keepId;
   const choose = (i: number) => {
     if (answered) return;
     setPicked(i);
@@ -115,7 +119,8 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
       // account through the same attempt front door graded practice uses (1/1, the bank id), so Mistake
       // Intelligence's won-back rule shrinks that concept's open gap. It never touches a past paper's marks.
       // A wrong pick records nothing (the check stays a check, not a grade).
-      recordAttempt(user, {
+      // TUTOR-LOOP-1: a right tap AFTER the tutor helped on this very question is not evidence of mastery: not recorded.
+      if (!helped) recordAttempt(user, {
         subject: subject === "science" ? "science" : "maths",
         topic: topicLabel,
         topicKey,
@@ -128,7 +133,7 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
         submissionId: question.id,
       });
       // Only a question on the SAME concept counts as working through the lost mark; a chapter fallback does not.
-      if (uid && fixKey && question.sameConcept) markFixClearedEverywhere(uid, fixKey, istDay(Date.now()));
+      if (!helped && uid && fixKey && question.sameConcept) markFixClearedEverywhere(uid, fixKey, istDay(Date.now()));
     }
     onPicked?.(question.options[i], ok);
     onResolvedRef.current(ok);

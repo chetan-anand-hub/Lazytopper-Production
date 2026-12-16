@@ -210,9 +210,10 @@ check(
 // (byte-identical) thin composeReturnOpener as the honest floor (the tutor never grades; poll-free).
 // TUTOR-FIX-2 T6: both openers now take `label` = the RETURNED record's own chapter
 // (recordLabel(record)), not the tutor's topicLabel, when they differ.
+// TUTOR-LOOP-1: the opener also carries the record id, so the tutor can rebuild the whole sheet.
 check(
   "RETURN: closeCheckImprove composes the RICH opener with the thin composeReturnOpener as the floor",
-  /const label = recordLabel\(record\);[\s\S]*?const rich = gradedResponse\s*\?\s*composeCheckImproveRichReturnOpener\(record, gradedResponse, label\)\s*:\s*null;[\s\S]*?injectReturn\(rich \?\? composeReturnOpener\(record, label, "check-improve"\)\);/.test(hook),
+  /const label = recordLabel\(record\);[\s\S]*?const rich = gradedResponse\s*\?\s*composeCheckImproveRichReturnOpener\(record, gradedResponse, label\)\s*:\s*null;[\s\S]*?injectReturn\(rich \?\? composeReturnOpener\(record, label, "check-improve"\), \{ id: record\.id \}\);/.test(hook),
 );
 // The graded question + eval-gated digest are assembled into one-shot returnedWork model context.
 check(
