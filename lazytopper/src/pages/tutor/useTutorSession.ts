@@ -67,7 +67,7 @@ import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn 
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
 import { quickCheckTargets } from "./tutorQuickCheck";
-import { composeSetReturnOpener, lostQuestionIds, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
+import { composeSetReturnOpener, isNewestArrival, lostQuestionIds, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -337,6 +337,16 @@ export function useTutorSession({
     [user, topicKey, topicLabel, subject],
   );
 
+  // TUTOR-REARRIVE-1 - add an arrival's opener. A reload of the same link adds nothing (the newest opener already says
+  // it), but coming back to a question after other work in this chat IS a new arrival: live, 16 Dec 2026, a worksheet
+  // opened a second time was answered from the practice set done in between. Kept in a ref so a longer cloud copy of
+  // the thread that loads afterwards does not drop it.
+  const arrivalRef = useRef<TutorTurn | null>(null);
+  const arrive = useCallback((prev: TutorTurn[], turn: TutorTurn): TutorTurn[] => {
+    arrivalRef.current = turn;
+    return isNewestArrival(prev, turn) ? prev : [...prev, turn];
+  }, []);
+
   // Inject the reframed return-opener + clear the holding state (both legs share this).
   const injectReturn = useCallback(
     (opener: { text: string; follow?: TutorFork }, set?: TutorSetRef) => {
@@ -519,7 +529,11 @@ export function useTutorSession({
       const session = await loadTutorSessionFromCloud(uid, topicKey);
       if (!live || !session) return;
       if (session.coverage) coverageRef.current = session.coverage;
-      setMessages((prev) => (session.messages.length > prev.length ? session.messages : prev));
+      setMessages((prev) => {
+        if (session.messages.length <= prev.length) return prev;
+        const arrival = arrivalRef.current;
+        return arrival && !isNewestArrival(session.messages, arrival) ? [...session.messages, arrival] : session.messages;
+      });
       const marker = session.pending ?? null;
       updatePending(marker);
       if (marker) void resolvePendingRoundTrip(marker);
@@ -586,8 +600,8 @@ export function useTutorSession({
         const pickMeta = scorecardPickOf(hit.result);
         updatePending(null);
         setMessages((prev) => {
-          if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-          const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId))];
+          const next = arrive(prev, returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId)));
+          if (next === prev) return prev;
           persist(next, null);
           return next;
         });
@@ -633,8 +647,8 @@ export function useTutorSession({
       const opener = composeSignedOutAskOpener(ask, topicLabel, questionText);
       updatePending(null);
       setMessages((prev) => {
-        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, null))];
+        const next = arrive(prev, returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, null)));
+        if (next === prev) return prev;
         persist(next, null);
         return next;
       });
@@ -690,8 +704,8 @@ export function useTutorSession({
       const opener = composePracticeAskOpener(ask, topicLabel, questionText);
       updatePending(null);
       setMessages((prev) => {
-        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, ask.correct))];
+        const next = arrive(prev, returnResultTurn(opener.text, returnMetaOf(ask.q, ask.pick, ask.correct)));
+        if (next === prev) return prev;
         persist(next, null);
         return next;
       });
@@ -818,8 +832,8 @@ export function useTutorSession({
       if (!live) return;
       const opener = concept ? composeProgressConceptOpener(concept, briefRef.current, topicLabel) : composeProgressChapterOpener(briefRef.current, topicLabel);
       setMessages((prev) => {
-        if (prev.some((m) => m.kind === "return-result" && m.content === opener.text)) return prev;
-        const next: TutorTurn[] = [...prev, returnResultTurn(opener.text)];
+        const next = arrive(prev, returnResultTurn(opener.text));
+        if (next === prev) return prev;
         persist(next, null);
         return next;
       });

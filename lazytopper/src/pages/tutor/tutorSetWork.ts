@@ -39,6 +39,17 @@ export function setRefOf(messages: readonly TutorTurn[]): TutorSetRef | null {
   return null;
 }
 
+/** Is `turn` the thread's NEWEST return opener already: same words, same paper, same question? */
+export function isNewestArrival(messages: readonly TutorTurn[], turn: TutorTurn): boolean {
+  for (let i = messages.length - 1; i >= 0; i -= 1) {
+    const m = messages[i];
+    if (m.kind !== "return-result") continue;
+    if (m.content !== turn.content) return false;
+    return !m.meta || (m.meta.q === turn.meta?.q && m.meta.from === turn.meta?.from); // an old thread's opener has no meta
+  }
+  return false;
+}
+
 export const setRefKey = (r: TutorSetRef): string => (r.id ? `${r.id}|${r.q ?? ""}` : undefined) ?? `${r.since}-${r.until ?? ""}`;
 
 /** A question that lost marks or was left blank: the ones the tutor is asked about. */

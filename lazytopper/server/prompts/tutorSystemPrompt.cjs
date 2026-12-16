@@ -1507,7 +1507,7 @@ function setWorkBlock(setWork, hasAnchor) {
       `Every question, what they answered and how it was marked is below, so you CAN see their work: never say you cannot, and never ask them to paste it.`,
     rows.join('\n'),
     `RULES FOR THIS SET:\n` +
-      `- "Q3", "the ones I missed", "my practice" or "my test" means these questions. ` +
+      `- "Q3", "the ones I missed", "my practice" or "my test" means these questions. A number that is not listed above is not in this ${sw.surface}: say so and ask which paper they mean, never answer from another question. ` +
       (hasAnchor ? `The question they opened this chat about has its own block above and stays the default for "this question".\n` : `"This question" means the one you are both on.\n`) +
       `- Going through missed ones: take ONE at a time, lost marks first, and START the reply with its number ("Q4: ..."). For each: what they chose or wrote, where it went wrong, the right answer and why, ` +
       `with a figure from your figure list (or a drawing you are allowed to make) when it shows the idea. Then offer the next one.\n` +

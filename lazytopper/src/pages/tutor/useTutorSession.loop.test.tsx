@@ -75,6 +75,33 @@ describe("the practice loop", () => {
     M.ensure.mockImplementation(async () => undefined);
   });
 
+  it("TUTOR-REARRIVE-1: opening the same paper again after other work switches back to it; a reload adds nothing", async () => {
+    finished();
+    const rec = (await M.records())[0];
+    M.records.mockResolvedValue([rec, { ...rec, id: "CT-9", surface: "chapter-test", dedupKey: "u1::CT-9", perQuestionRef: "ct:9" }]);
+    const hop = () =>
+      renderHook(() =>
+        useTutorSession({ user: { uid: "u1", isLocalSession: false } as never, topicKey: "heredity", topicLabel: "Heredity", subject: "science", concept: null, language: "English", selfHref: "/t", fromRecordId: "CT-9", fromQuestionId: "b" } as never),
+      );
+    const first = hop();
+    await waitFor(() => expect(first.result.current.messages).toHaveLength(1));
+    const opener = first.result.current.messages[0];
+    cleanup();
+    M.thread = { messages: [opener], pending: null }; // a reload
+    const again = hop();
+    await act(async () => void (await new Promise((res) => setTimeout(res, 30))));
+    expect(again.result.current.messages).toHaveLength(1);
+    cleanup();
+    const practised = { role: "tutor", content: "You scored 1 out of 2", kind: "return-result", set: { id: "QP-1" } };
+    M.thread = { messages: [opener, { role: "user", content: "ok" }, practised], pending: null };
+    const back = hop();
+    await waitFor(() => expect(back.result.current.messages).toHaveLength(4));
+    act(() => void back.result.current.send("explain Q2"));
+    await waitFor(() => expect(M.callTutor).toHaveBeenCalled());
+    expect(last().setWork.surface).toBe("Chapter Test");
+    expect(last().setWork.openedOn).toBe(2);
+  });
+
   it("left part-way: the answers given so far reach the tutor", async () => {
     M.attempts.mockImplementation(async () => [{ id: "x", questionId: "b", topicKey: "heredity", correct: false, timestamp: Date.now() + 5, pickedOption: "one" }]);
     const r = render();
