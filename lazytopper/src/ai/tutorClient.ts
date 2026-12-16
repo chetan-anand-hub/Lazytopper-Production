@@ -243,6 +243,8 @@ export interface TutorSetWork {
   finished: boolean;
   /** The number of the question this chat was opened about (a scorecard hop); absent after a practice return. */
   openedOn?: number;
+  /** Question numbers, most relevant to this message first: the server spends its text budget in this order. */
+  order?: number[];
   questions: TutorSetQuestion[];
 }
 

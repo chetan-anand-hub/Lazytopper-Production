@@ -2,13 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 
 /** TUTOR-LOOP-1 - practise from the tutor, come back, and the tutor holds the whole set (the real hook). */
-const M = vi.hoisted(() => ({ records: vi.fn(), payload: vi.fn(), attempts: vi.fn(), callTutor: vi.fn(), brief: vi.fn(), save: vi.fn(), rows: [] as unknown[], thread: null as unknown }));
+const M = vi.hoisted(() => ({ records: vi.fn(), payload: vi.fn(), attempts: vi.fn(), callTutor: vi.fn(), brief: vi.fn(), save: vi.fn(), rows: [] as unknown[], ensure: vi.fn(async (_k: string[]) => undefined as void), thread: null as unknown }));
 vi.mock("../../services/sessionRecords", async (orig) => ({ ...(await orig<typeof import("../../services/sessionRecords")>()), getSessionRecordsFromCloud: M.records, getSessionPerQuestion: M.payload }));
 vi.mock("../../services/practiceInsights", () => ({ getAttemptsFromCloud: M.attempts }));
 vi.mock("../../services/tutorSessionStore", () => ({ loadTutorSessionLocal: () => M.thread, loadTutorSessionFromCloud: async () => null, recordTutorTurn: () => undefined, saveTutorSession: M.save }));
 vi.mock("../../ai/tutorClient", () => ({ callTutor: M.callTutor }));
 vi.mock("./tutorContextBrief", () => ({ assembleTutorBrief: M.brief }));
-vi.mock("../../data/bankChapters/loader", () => ({ ensureBankChapters: async () => undefined }));
+vi.mock("../../data/bankChapters/loader", () => ({ ensureBankChapters: M.ensure }));
 vi.mock("../../data/bankQuery", () => ({ selectBankQuestions: () => M.rows }));
 vi.mock("./tutorDemoQuestion", () => ({ selectTutorDemoQuestion: () => null }));
 vi.mock("./conceptVisualCatalogue", () => ({ catalogueFiguresForTopic: () => [] }));
@@ -54,6 +54,25 @@ describe("the practice loop", () => {
     await waitFor(() => expect(M.callTutor).toHaveBeenCalled());
     expect(last().setWork.questions).toHaveLength(2);
     expect(last().setWork.questions[1]).toMatchObject({ n: 2, result: "zero", questionText: "Text b", studentPick: "one", answerLetter: "B" });
+  });
+
+  it("TUTOR-PAPER-TEXT-1: a mixed paper loads the chapters of its lost marks once; one that fails costs only itself", async () => {
+    const ids = ["APQ-M-RN-001", "ELEC-NCERT-11-SA-029"];
+    M.rows = ids.map(row);
+    M.ensure.mockClear().mockImplementation(async (k) => { if (k[0] === "electricity") throw new Error("offline"); });
+    M.records.mockResolvedValue([{ id: "FM-1", surface: "full-mock", title: "Mock", subject: "science", topicKeys: [], questionIds: ids, marksAwarded: 0, marksTotal: 2, gradedAt: 1, perQuestionRef: "fm:1", dedupKey: "u1::FM-1", fourType: {} }]);
+    M.payload.mockResolvedValue({ response: { results: [tap(1, 0, "one"), tap(2, 0, "one")] } });
+    M.thread = { messages: [{ role: "tutor", content: "Q1", kind: "return-result", set: { id: "FM-1" } }], pending: null };
+    const r = render();
+    act(() => void r.result.current.send("explain Q1"));
+    await waitFor(() => expect(M.callTutor).toHaveBeenCalled());
+    expect(last().setWork.questions).toHaveLength(2);
+    expect(last().setWork.questions[0].questionText).toBe("Text APQ-M-RN-001");
+    const asked = M.ensure.mock.calls.map((c) => c[0][0]);
+    expect(asked).toContain("real-numbers");
+    expect(asked).toContain("electricity");
+    expect(M.payload).toHaveBeenCalledTimes(1); // the early read and the message share one load
+    M.ensure.mockImplementation(async () => undefined);
   });
 
   it("left part-way: the answers given so far reach the tutor", async () => {

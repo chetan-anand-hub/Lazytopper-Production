@@ -65,9 +65,11 @@ export function trimSetWork(work: TutorSetWork, messages: readonly TutorTurn[]):
   }
   const at = work.questions.some((q) => q.n === named[0]) ? named[0] : 0;
   const rank = (q: TutorSetQuestion) => (named.includes(q.n) ? 0 : q.result === "full" ? 3 : q.n > at ? 1 : 2);
-  const keep = new Set([...work.questions].sort((a, b) => rank(a) - rank(b) || a.n - b.n).slice(0, MAX_DETAILED).map((q) => q.n));
+  const order = [...work.questions].sort((a, b) => rank(a) - rank(b) || a.n - b.n).slice(0, MAX_DETAILED).map((q) => q.n);
+  const keep = new Set(order);
   return {
     ...work,
+    order,
     questions: work.questions.slice(0, MAX_QUESTIONS).map((q) => {
       if (keep.has(q.n)) return q;
       const { n, result, awarded, total, questionText } = q;
