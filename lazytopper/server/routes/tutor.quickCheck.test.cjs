@@ -217,6 +217,7 @@ test('TUTOR-LOOP-1: the one hint shows no figure; the full answer after it does'
   assert.equal(await go('help me with this question', { ...untapped, hinted: true }), 'monohybrid-cross');
   assert.equal(await go('explain the monohybrid cross', untapped), 'monohybrid-cross');
   assert.equal(await go('give me a hint for the quick check', untapped), null);
+  assert.equal(await go('give me a hint', { ...CHECK, onScreen: undefined }, { quickChecks: [{ ...CHECK, onScreen: undefined }, untapped] }), null); // an older tap does not unlock it
   assert.equal(await go('is it A?', untapped), null); // a wrong first guess gets the hint
   assert.equal(await go('is it B?', untapped), 'monohybrid-cross'); // a right one is confirmed and explained
   assert.equal(await go('I still do not get this question', untapped, { anchorQuestion: ANCHOR }), 'monohybrid-cross'); // about the opened question

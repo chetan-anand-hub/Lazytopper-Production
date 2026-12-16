@@ -47,6 +47,18 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     for (const guess of ["b", "I think it is a", "is it A?", "mujhe lagta hai c"]) expect(refersToCheck(guess), guess).toBe(true);
   });
 
+  it("TUTOR-CHECK-FOCUS-1: a change of topic drops the older check; a run of follow-ups keeps the tapped one", () => {
+    // the live case: an earlier check was asked about, then a new topic, then "a hint" for the card on screen now
+    const live = [u("which options were there in that question", { q: "OLD" }), t(), u("what is a gene", { q: "X" }), t(), u("i dont know this question, give me a hint", { q: "SEX" })];
+    expect(quickCheckTargets(live).map((c) => c.q)).toEqual(["SEX"]);
+    const run = [u("why B?", { q: "Q1", pick: "x", correct: false }), t(), u("so why not A?", { q: "Q2" }), t(), u("and C?", { q: "Q3" })];
+    expect(quickCheckTargets(run).map((c) => c.q)).toEqual(["Q1", "Q3"]);
+    const topic = [...run.slice(0, 2), u("how does the heart work", { q: "X" }), t(), u("give me a hint", { q: "Q2" })];
+    expect(quickCheckTargets(topic).map((c) => c.q)).toEqual(["Q2"]);
+    // tapping the new card makes it the only subject
+    expect(quickCheckTargets([...run.slice(0, 2), u("why B?", { q: "Q2", pick: "y", correct: false })]).map((c) => c.q)).toEqual(["Q2"]);
+  });
+
   it("an untapped check stays in the thread only when the student asked about it", () => {
     expect(keepsCheckInThread(u("what are genes", { q: "Q1" }))).toBe(false);
     expect(keepsCheckInThread(u("what does this question mean", { q: "Q1" }))).toBe(true);

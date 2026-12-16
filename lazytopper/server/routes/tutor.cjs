@@ -1665,11 +1665,13 @@ function createTutorRoute(deps) {
       // TUTOR-LOOP-1: the one hint on an unanswered check never carries a figure (it would show the answer); the full answer does.
       // In a chat opened about another question only "quick check" or a typed guess means the check; a right guess is
       // confirmed and explained, so it keeps its figure.
-      const freshCheck = quickChecks.some((c) => c.studentPick) ? null : quickChecks.find((c) => c.onScreen && !c.hinted);
+      const freshCheck = quickChecks.find((c) => c.onScreen && !c.studentPick && !c.hinted);
+      // With an earlier tapped check still under discussion, only a plain ask for help means the new card.
+      const helpRe = quickChecks.some((c) => c.studentPick) ? /\b(?:hint|clue)\b/i : /\b(?:hint|clue|this\s+question|options?|sawaa?l)\b/i;
       const guess = freshCheck && BARE_GUESS_RE.test(studentLast.trim()) ? (/\b([a-d])\b(?!.*\b[a-d]\b)/i.exec(studentLast) || [])[1] : '';
       const hintTurn = !!freshCheck && !isVisualAsk(studentLast)
         && !(guess && guess.toUpperCase() === freshCheck.answerLetter)
-        && (guess || /\bquick check\b/i.test(studentLast) || (!anchorQuestion && !setFocus && /\b(?:hint|clue|this\s+question|options?|sawaa?l)\b/i.test(studentLast)));
+        && (guess || /\bquick check\b/i.test(studentLast) || (!anchorQuestion && !setFocus && helpRe.test(studentLast)));
       if (hintTurn && figure) figure = null;
       // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
       // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).
