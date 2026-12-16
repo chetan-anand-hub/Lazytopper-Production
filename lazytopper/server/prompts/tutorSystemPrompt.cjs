@@ -1531,7 +1531,7 @@ function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
       `${list.length > 1 ? 'The two most recent ones are' : 'It is'} written below in full, so you CAN see the question and every option: never say you cannot, and never ask the student to type, share or photograph it.`,
   ];
   list.forEach((c, i) => {
-    const title = list.length > 1 ? (i === list.length - 1 ? 'NEWEST CHECK' : 'EARLIER CHECK') : 'THE CHECK';
+    const title = list.length > 1 ? (c.onScreen ? 'CHECK ON SCREEN NOW' : 'CHECK YOU WERE JUST DISCUSSING') : 'THE CHECK';
     const tapped = !!c.studentPick && (c.verdict === 'right' || c.verdict === 'wrong');
     const key = c.answer || c.finalAnswer || '';
     const rows = [`- ${title}: "${q(c.questionText.slice(0, 3000))}"`];
@@ -1555,7 +1555,7 @@ function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
         ? `- "The quick check" or "the question you gave" means the check above. Any other "this question", "the answer" or option letter still means the question they opened this chat about.\n`
         :
       `- "The quick check", "the question you gave", "this question", "the answer" or an option letter means a check above` +
-      (list.length > 1 ? `: the one the student tapped or was just discussing, otherwise the newest` : '') + `. ` +
+      (list.length > 1 ? `: asking for a hint, saying they do not know "this question", or typing a try means the one ON SCREEN NOW; only a follow-up to your last explanation ("so why not A?") means the one you were just discussing` : '') + `. ` +
       (hasOtherQuestion
         ? `The question they opened this chat about is separate: when they clearly mean that one ("my question", their marks, their working), answer about that one.\n`
         : `\n`)) +

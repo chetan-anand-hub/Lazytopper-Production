@@ -11,7 +11,6 @@ import type { TutorTurn, TutorTurnCheck } from "../../ai/tutorClient";
 
 /** A check stops riding the request after this many later student turns. */
 const WINDOW_TURNS = 6;
-const MAX_CHECKS = 2;
 
 const REFERS = /\b(quick check|questions?|ques|options?|hint|answer|sawaa?l|jawaa?b)\b|सवाल|प्रश्न|विकल्प|उत्तर|जवाब/i;
 // A bare capital letter names an option ("why not C"); "A" is left out because it is also a word.
@@ -61,25 +60,45 @@ export function checkToKeep(messages: readonly TutorTurn[]): string | null {
   return messages.slice(0, i).some((m) => askedUntapped(m, q)) ? null : q;
 }
 
-/** The checks the next request carries, oldest first: the newest one, plus the one the student was on before it
- *  (every reply brings a new card, so "ok, so why not A?" is usually about the earlier one). A newer return
- *  opener means the thread moved to other work, so older checks are dropped. */
+/** A short follow-up ("but why", "ok and then?", "samajh nahi aaya") that carries on with whatever came before. */
+const CARRIES_ON = /^\W*(ok|okay|yes|no|but|so|and|then|still|why|how|haan|nahi|par|phir|kyu|kyun|samajh|explain|again|more|matlab)\b/i;
+
+/** The checks the next request carries, oldest first: the one on screen with the latest message, plus the one the
+ *  student was ALREADY discussing in an unbroken run of messages up to now (every reply brings a new card, so "ok, so
+ *  why not A?" is usually about the earlier one). One message on another topic ends that run: live, 16 Dec 2026, a
+ *  hint went to a check from minutes earlier instead of the card on screen. A newer return opener ends it too. */
 export function quickCheckTargets(messages: readonly TutorTurn[]): QuickCheckTarget[] {
-  const out: QuickCheckTarget[] = [];
-  let studentTurns = 0;
-  for (let i = messages.length - 1; i >= 0 && out.length < MAX_CHECKS; i -= 1) {
-    const m = messages[i];
-    if (m.kind === "return-result") break;
-    if (m.role !== "user") continue;
-    studentTurns += 1;
-    if (studentTurns > WINDOW_TURNS) break;
-    const c = m.check;
-    if (!c || typeof c.q !== "string" || !c.q || out.some((o) => o.q === c.q)) continue;
-    if (out.length > 0 && !keepsCheckInThread(m)) continue;
+  let start = 0;
+  messages.forEach((m, i) => {
+    if (m.kind === "return-result") start = i + 1;
+  });
+  const turns = messages
+    .map((m, i) => ({ m, i }))
+    .filter(({ m, i }) => i >= start && m.role === "user")
+    .slice(-WINDOW_TURNS)
+    .reverse();
+  const target = ({ m, i }: { m: TutorTurn; i: number }, onScreen: boolean): QuickCheckTarget => {
+    const c = m.check!;
     const hinted =
       typeof c.correct !== "boolean" &&
-      (studentTurns === 1 ? messages.slice(0, i).some((p) => askedUntapped(p, c.q)) : askedUntapped(m, c.q));
-    out.push({ ...c, onScreen: studentTurns === 1, hinted });
+      (onScreen ? messages.slice(start, i).some((p) => askedUntapped(p, c.q)) : askedUntapped(m, c.q));
+    return { ...c, onScreen, hinted };
+  };
+  const latest = turns[0];
+  if (!latest) return [];
+  const now = latest.m.check?.q ? target(latest, true) : null;
+  // The card on screen is the subject once they tapped it, or asked about it before.
+  if (now && (typeof now.correct === "boolean" || now.hinted)) return [now];
+  let earlier: QuickCheckTarget | null = null;
+  for (const t of turns.slice(1)) {
+    const about = keepsCheckInThread(t.m);
+    if (about && t.m.check!.q !== now?.q) {
+      const c = target(t, false);
+      // In one run the TAPPED check is the subject; cards that merely sat under its follow-ups are not.
+      if (!earlier || typeof c.correct === "boolean") earlier = c;
+      if (typeof c.correct === "boolean") break;
+    }
+    if (!about && !CARRIES_ON.test(t.m.content)) break;
   }
-  return out.reverse();
+  return [earlier, now].filter((c): c is QuickCheckTarget => c !== null);
 }
