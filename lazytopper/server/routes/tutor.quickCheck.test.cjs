@@ -198,6 +198,13 @@ test('TUTOR-LOOP-1: back to the opened question without its number, another sour
   assert.match((await ask(missing, undefined, { anchorQuestion: ANCHOR })).last, /The key is final/);
 });
 
+test('TUTOR-PAPER-TEXT-1: in a long paper the question asked about keeps its text whatever its number', async () => {
+  const long = { ...SET, openedOn: undefined, questions: Array.from({ length: 38 }, (_x, i) => ({ n: i + 1, result: 'zero', awarded: 0, total: 5, questionText: `Long ${i + 1} `.repeat(120) })) };
+  const at = async (order) => (await ask([{ role: 'user', content: 'explain Q36' }], undefined, { setWork: { ...long, order } })).prompt;
+  assert.match(await at([36, 37, 38]), /- Q36 \(wrong, 0\/5\): "Long 36/);
+  assert.match(await at(undefined), /- Q36 \(wrong, 0\/5\): question text not loaded/);
+});
+
 test('TUTOR-LOOP-1: an oversized turn cannot hold the server', async () => {
   const t0 = process.hrtime.bigint();
   await ask([{ role: 'user', content: 'explain Q2' }, { role: 'tutor', content: 'a '.repeat(200000) }, { role: 'user', content: 'q '.repeat(200000) }], undefined, { ...ANCHORED, anchorQuestion: { ...ANCHOR, questionText: `${' '.repeat(120000)}x` } });

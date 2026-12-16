@@ -739,9 +739,11 @@ function normalizeSetWork(input) {
     entries.push({ q, detail: normalizeAnchorQuestion(raw), marked: marked ? marked.steps : null });
   }
   if (entries.length === 0) return null;
-  // The questions that lost marks get the budget first.
+  // The budget goes to the questions this message is about first (the client's order), then to those that lost marks.
+  const order = Array.isArray(sw.order) ? sw.order.slice(0, 45) : [];
+  const rank = (e) => { const i = order.indexOf(e.q.n); return i >= 0 ? i : 100 + Number(e.q.result === 'full'); };
   let budget = SET_DETAIL_BUDGET;
-  for (const e of [...entries].sort((a, b) => Number(a.q.result === 'full') - Number(b.q.result === 'full'))) {
+  for (const e of [...entries].sort((a, b) => rank(a) - rank(b))) {
     const size = JSON.stringify([e.detail, e.marked]).length;
     if (size > budget) continue;
     budget -= size;

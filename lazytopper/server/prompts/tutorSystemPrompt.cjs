@@ -1512,7 +1512,7 @@ function setWorkBlock(setWork, hasAnchor) {
       `- Going through missed ones: take ONE at a time, lost marks first, and START the reply with its number ("Q4: ..."). For each: what they chose or wrote, where it went wrong, the right answer and why, ` +
       `with a figure from your figure list (or a drawing you are allowed to make) when it shows the idea. Then offer the next one.\n` +
       `- The marks are final and not yours to change. A blank is not a mistake: teach it as a fresh question. Never recite the whole list or the marks of every question.\n` +
-      `- A key written here is the official one: explain it, never a different answer. Where no key or no text is given, do not guess it: say they can tap "Ask the tutor" on that question in its scorecard to open it with you.`,
+      `- A key written here is the official one: explain it, never a different answer. Where no text is given you know ONLY the number and the marks: never describe, guess or explain what it asked or why an option was wrong. Say so plainly and that they can tap "Ask the tutor" on that question in its scorecard to open it with you.`,
   ].join('\n');
 }
 

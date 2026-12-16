@@ -67,7 +67,7 @@ import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn 
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
 import { quickCheckTargets } from "./tutorQuickCheck";
-import { composeSetReturnOpener, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord } from "./tutorSetWork";
+import { composeSetReturnOpener, lostQuestionIds, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -353,39 +353,73 @@ export function useTutorSession({
 
   // TUTOR-LOOP-1 - the set / paper behind a return opener, rebuilt from the student's OWN saved work (uid-scoped
   // reads) and the bank. Cached per reference; a failed read is not cached, so the next message tries again.
-  const setWorkCacheRef = useRef<{ key: string; work: TutorSetWork } | null>(null);
+  const setWorkCacheRef = useRef<{ key: string; work: TutorSetWork; complete: boolean } | null>(null);
+  const setWorkInflightRef = useRef<{ key: string; run: Promise<TutorSetWork | null> } | null>(null);
+  const forgetSetWork = useCallback(() => {
+    setWorkCacheRef.current = null;
+    setWorkInflightRef.current = null;
+  }, []);
   const loadSetWork = useCallback(
-    async (ref: TutorSetRef): Promise<TutorSetWork | null> => {
+    (ref: TutorSetRef): Promise<TutorSetWork | null> => {
       const key = `${uid}|${setRefKey(ref)}`;
-      if (setWorkCacheRef.current?.key === key) return setWorkCacheRef.current.work;
-      if (!uid) return null;
-      try {
-        const rowsFor = async (keys: string[]) => {
-          const chapters = [...new Set([topicKey, ...(keys.length <= 3 ? keys : [])])];
-          await ensureBankChapters(chapters);
-          return new Map(selectBankQuestions({ topicKeys: chapters }).map((q) => [String((q as { id?: unknown }).id ?? ""), q] as const));
-        };
-        let work: TutorSetWork | null = null;
-        if (ref.id) {
-          const record = (await getSessionRecordsFromCloud(uid)).find((r) => r.id === ref.id && recordBelongsToUid(r, uid));
-          if (!record) return null;
-          const payload = await getSessionPerQuestion(uid, record.perQuestionRef);
-          work = setWorkFromRecord(record, payload, await rowsFor(record.topicKeys ?? []), ref.q);
-        } else if (typeof ref.since === "number") {
+      const cached = setWorkCacheRef.current;
+      if (cached?.key === key && cached.complete) return Promise.resolve(cached.work);
+      if (setWorkInflightRef.current?.key === key) return setWorkInflightRef.current.run;
+      if (!uid) return Promise.resolve(null);
+      const rowsOf = (chapters: string[]) =>
+        new Map(selectBankQuestions({ topicKeys: chapters }).map((q) => [String((q as { id?: unknown }).id ?? ""), q] as const));
+      const mine = { key, run: Promise.resolve<TutorSetWork | null>(null) };
+      const keep = (work: TutorSetWork | null, complete: boolean) => {
+        if (work && setWorkInflightRef.current === mine) setWorkCacheRef.current = { key, work, complete };
+        return work;
+      };
+      const read = async (): Promise<TutorSetWork | null> => {
+        if (!ref.id) {
+          if (typeof ref.since !== "number") return null;
           const until = ref.until ?? Number.POSITIVE_INFINITY;
           const attempts = (await getAttemptsFromCloud(uid, { start: ref.since })).filter(
             (a) => a.timestamp > ref.since! && a.timestamp <= until && canonicalSlugMatches(a.topicKey, topicKey),
           );
-          work = setWorkFromAttempts(attempts, await rowsFor([]));
+          await ensureBankChapters([topicKey]);
+          return keep(setWorkFromAttempts(attempts, rowsOf([topicKey])), true);
         }
-        if (work) setWorkCacheRef.current = { key, work };
-        return work;
-      } catch {
-        return null;
-      }
+        const record = (await getSessionRecordsFromCloud(uid)).find((r) => r.id === ref.id && recordBelongsToUid(r, uid));
+        if (!record) return null;
+        const payload = await getSessionPerQuestion(uid, record.perQuestionRef);
+        // The marks and this chapter's questions are usable at once; on a slow phone the first message goes with these.
+        const loaded: string[] = [];
+        await ensureBankChapters([topicKey]).then(() => loaded.push(topicKey), () => undefined);
+        const first = keep(setWorkFromRecord(record, payload, rowsOf(loaded), ref.q), false);
+        // TUTOR-PAPER-TEXT-1: a mixed worksheet or full mock needs other chapters too. Only the ones holding its lost
+        // marks are loaded (the id index names them); one chapter that fails to load costs only its own questions.
+        const lost = lostQuestionIds(record, payload);
+        if (!first || lost.length === 0) return keep(first, true);
+        const { bankRowMeta } = await import("../../data/bankChapters/bankIdIndex");
+        const others = [...new Set(lost.map((id) => bankRowMeta(id)?.topicKey ?? ""))].filter((k) => k && k !== topicKey);
+        await Promise.all(others.map((k) => ensureBankChapters([k]).then(() => loaded.push(k), () => undefined)));
+        return keep(setWorkFromRecord(record, payload, rowsOf(loaded), ref.q), loaded.length === others.length + 1);
+      };
+      setWorkInflightRef.current = mine;
+      mine.run = read()
+        .catch(() => (setWorkCacheRef.current?.key === key ? setWorkCacheRef.current.work : null))
+        .finally(() => {
+          if (setWorkInflightRef.current === mine) setWorkInflightRef.current = null;
+        });
+      return mine.run;
     },
     [uid, topicKey],
   );
+
+  // Start reading the paper as soon as the thread points at one, so the first question does not wait for it.
+  const primedSetRef = useRef("");
+  useEffect(() => {
+    // Only on arrival (the return opener is the newest turn): reopening an old chat downloads nothing by itself.
+    const ref = messages[messages.length - 1]?.kind === "return-result" ? setRefOf(messages) : null;
+    const key = ref && uid ? `${uid}|${setRefKey(ref)}` : "";
+    if (!ref || !key || primedSetRef.current === key) return;
+    primedSetRef.current = key;
+    void loadSetWork(ref);
+  }, [messages, uid, loadSetWork]);
 
   // Poll for the returning result and inject the reframed opener (D-TUT-6). The PRACTICE
   // leg reads QP's graded session record first and falls back to `practiceInsights`
@@ -426,7 +460,7 @@ export function useTutorSession({
           const records = await getSessionRecordsFromCloud(uid);
           if (!mountedRef.current) return;
           const qpRecord = matchReturningPracticeRecord(records, marker, canonicalSlugMatches);
-          setWorkCacheRef.current = null; // the same set can be graded again under the same id
+          forgetSetWork(); // the same set can be graded again under the same id
           if (qpRecord) {
             const payload = await getSessionPerQuestion(uid, qpRecord.perQuestionRef);
             if (!mountedRef.current) return;
@@ -473,7 +507,7 @@ export function useTutorSession({
         resolvingRef.current = false;
       }
     },
-    [uid, topicLabel, injectReturn, loadSetWork],
+    [uid, topicLabel, injectReturn, loadSetWork, forgetSetWork],
   );
 
   // Mount: reconcile the cloud thread + resolve any pending round-trip.
@@ -867,9 +901,13 @@ export function useTutorSession({
         }
         // TUTOR-LOOP-1: the whole set the student came back from (a short wait; without it the turn still goes out).
         const setRef = setRefOf(convo);
-        const setWork = setRef
+        const loadedSet = setRef
           ? await Promise.race([loadSetWork(setRef), new Promise<null>((resolve) => setTimeout(() => resolve(null), SET_WAIT_MS))])
           : null;
+        // Still loading other chapters: go with the marks and this chapter's questions rather than nothing.
+        const partSet = setRef && setWorkCacheRef.current?.key === `${uid}|${setRefKey(setRef)}` ? setWorkCacheRef.current.work : null;
+        const sendSet = loadedSet ?? partSet;
+        const setWork = sendSet ? trimSetWork(sendSet, convo) : null;
         // TUTOR-AUTO-FIG-1: the figures this thread has already shown, so the server attaches a concept's figure on
         // its FIRST explanation only (it rides as an extra field: the server whitelists it against `figures`).
         const shownFigures = [...new Set(convo.flatMap((m) => (m.role === "tutor" && m.figure ? [m.figure] : [])))];
@@ -1023,12 +1061,12 @@ export function useTutorSession({
         const rich = gradedResponse
           ? composeCheckImproveRichReturnOpener(record, gradedResponse, label)
           : null;
-        setWorkCacheRef.current = null; // a sheet can be graded again under the same id
+        forgetSetWork(); // a sheet can be graded again under the same id
         refreshBriefRef.current();
         injectReturn(rich ?? composeReturnOpener(record, label, "check-improve"), { id: record.id });
       }
     },
-    [injectReturn, recordLabel],
+    [injectReturn, recordLabel, forgetSetWork],
   );
 
   // ── QP OVERLAY (the C&I overlay's twin) — replaces the navigate leg for the practice CTA ──
