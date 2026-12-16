@@ -1,3 +1,10 @@
+> **2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** no mark, mistake type or grader prompt moved on any of the six. Their saved results are now READ by the tutor as a whole paper.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Tutor | quick check visible to the model (`#2147`, `#2149`, `#2150`); one hint then the full answer, whole set / paper on return (`#2148`, `#2152`, `#2153`); nested formulas (`#2151`) | **merged, live, live-verified** | `[FU-TUTOR-RELOAD-PHONE]`, `[FU-TUTOR-EARLY-SEND-LOST]` |
+| Quick Practice, Worksheet, Chapter Test, Full Mock, Answer Checker | pages unchanged; their saved record feeds the tutor (`setWork`) | **live** | - |
+
 > **2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** none changed; no mark or grader prompt rule moved. The tutor surface moved (below).
 
 | surface | what moved (PR) | state | owed |
