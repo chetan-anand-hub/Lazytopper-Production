@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeSetReturnOpener, setRefOf, setWorkFromAttempts, setWorkFromRecord } from "./tutorSetWork";
+import { composeSetReturnOpener, lostQuestionIds, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
 
 const row = (id: string, over = {}) => ({ id, questionText: `Text ${id}`, options: ["one", "two", "three", "four"], answer: "two", format: "MCQ", marks: 1, ...over });
 const rows = new Map(["a", "b", "c"].map((id) => [id, row(id)] as const));
@@ -49,7 +49,9 @@ describe("TUTOR-LOOP-1 - the whole set the student came back from", () => {
   it("a long paper keeps full detail on the lost marks only", () => {
     const ids = Array.from({ length: 39 }, (_x, i) => `q${i + 1}`);
     const many = new Map(ids.map((id) => [id, row(id)] as const));
-    const set = setWorkFromRecord(record({ questionIds: ids }), payload(ids.map((_id, i) => tap(i + 1, i >= 30 ? 0 : 1))), many)!;
+    const results = ids.map((_id, i) => tap(i + 1, i >= 30 ? 0 : 1));
+    expect(lostQuestionIds(record({ questionIds: ids }), payload(results))).toEqual(ids.slice(30)); // only these chapters load
+    const set = trimSetWork(setWorkFromRecord(record({ questionIds: ids }), payload(results), many)!, []);
     expect(set.questions).toHaveLength(39);
     expect(set.questions.filter((q) => q.options).length).toBe(12);
     expect(set.questions.slice(30).every((q) => q.options)).toBe(true);
@@ -61,6 +63,18 @@ describe("TUTOR-LOOP-1 - the whole set the student came back from", () => {
     expect(setWorkFromRecord(record(), payload(res), rows)!.openedOn).toBeUndefined();
     const off = setWorkFromRecord(record({ surface: "chapter-test" }), payload(res.slice(0, 2)), rows)!;
     expect(off.questions.every((q) => !q.questionText)).toBe(true);
+  });
+
+  it("TUTOR-PAPER-TEXT-1: the detail follows the student through a long paper", () => {
+    const ids = Array.from({ length: 38 }, (_x, i) => `q${i + 1}`);
+    const many = new Map(ids.map((id) => [id, row(id)] as const));
+    const full = setWorkFromRecord(record({ questionIds: ids }), payload(ids.map((_id, i) => tap(i + 1, 0))), many)!;
+    const detailed = (msgs: Parameters<typeof trimSetWork>[1]) => trimSetWork(full, msgs).questions.filter((q) => q.options).map((q) => q.n);
+    expect(detailed([])).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    const on = detailed([{ role: "tutor", content: "Q20: the answer is B. Ready for the next one?" }, { role: "user", content: "yes next" }]);
+    expect(on[0]).toBe(20);
+    expect(on).toContain(21);
+    expect(detailed([{ role: "user", content: "explain question 38" }])).toContain(38);
   });
 
   it("an unfinished set: the answers so far, newest answer per question, and no numbered opener", () => {

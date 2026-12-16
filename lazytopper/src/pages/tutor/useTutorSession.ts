@@ -67,7 +67,7 @@ import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn 
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
 import { quickCheckTargets } from "./tutorQuickCheck";
-import { composeSetReturnOpener, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord } from "./tutorSetWork";
+import { composeSetReturnOpener, lostQuestionIds, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -360,8 +360,11 @@ export function useTutorSession({
       if (setWorkCacheRef.current?.key === key) return setWorkCacheRef.current.work;
       if (!uid) return null;
       try {
-        const rowsFor = async (keys: string[]) => {
-          const chapters = [...new Set([topicKey, ...(keys.length <= 3 ? keys : [])])];
+        // TUTOR-PAPER-TEXT-1: a mixed worksheet or full mock needs other chapters too. Only the ones holding its lost
+        // marks are loaded (the id index names them); a page that has just shown the paper already has them cached.
+        const rowsFor = async (ids: string[]) => {
+          const { bankRowMeta } = ids.length > 0 ? await import("../../data/bankChapters/bankIdIndex") : { bankRowMeta: () => null };
+          const chapters = [...new Set([topicKey, ...ids.map((id) => bankRowMeta(id)?.topicKey ?? "").filter(Boolean)])];
           await ensureBankChapters(chapters);
           return new Map(selectBankQuestions({ topicKeys: chapters }).map((q) => [String((q as { id?: unknown }).id ?? ""), q] as const));
         };
@@ -370,7 +373,7 @@ export function useTutorSession({
           const record = (await getSessionRecordsFromCloud(uid)).find((r) => r.id === ref.id && recordBelongsToUid(r, uid));
           if (!record) return null;
           const payload = await getSessionPerQuestion(uid, record.perQuestionRef);
-          work = setWorkFromRecord(record, payload, await rowsFor(record.topicKeys ?? []), ref.q);
+          work = setWorkFromRecord(record, payload, await rowsFor(lostQuestionIds(record, payload)), ref.q);
         } else if (typeof ref.since === "number") {
           const until = ref.until ?? Number.POSITIVE_INFINITY;
           const attempts = (await getAttemptsFromCloud(uid, { start: ref.since })).filter(
@@ -386,6 +389,16 @@ export function useTutorSession({
     },
     [uid, topicKey],
   );
+
+  // Start reading the paper as soon as the thread points at one, so the first question does not wait for it.
+  const primedSetRef = useRef("");
+  useEffect(() => {
+    const ref = setRefOf(messages);
+    const key = ref && uid ? `${uid}|${setRefKey(ref)}` : "";
+    if (!ref || !key || primedSetRef.current === key) return;
+    primedSetRef.current = key;
+    void loadSetWork(ref);
+  }, [messages, uid, loadSetWork]);
 
   // Poll for the returning result and inject the reframed opener (D-TUT-6). The PRACTICE
   // leg reads QP's graded session record first and falls back to `practiceInsights`
@@ -867,9 +880,10 @@ export function useTutorSession({
         }
         // TUTOR-LOOP-1: the whole set the student came back from (a short wait; without it the turn still goes out).
         const setRef = setRefOf(convo);
-        const setWork = setRef
+        const loadedSet = setRef
           ? await Promise.race([loadSetWork(setRef), new Promise<null>((resolve) => setTimeout(() => resolve(null), SET_WAIT_MS))])
           : null;
+        const setWork = loadedSet ? trimSetWork(loadedSet, convo) : null;
         // TUTOR-AUTO-FIG-1: the figures this thread has already shown, so the server attaches a concept's figure on
         // its FIRST explanation only (it rides as an extra field: the server whitelists it against `figures`).
         const shownFigures = [...new Set(convo.flatMap((m) => (m.role === "tutor" && m.figure ? [m.figure] : [])))];

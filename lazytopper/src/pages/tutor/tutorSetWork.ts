@@ -41,17 +41,39 @@ export function setRefOf(messages: readonly TutorTurn[]): TutorSetRef | null {
 
 export const setRefKey = (r: TutorSetRef): string => (r.id ? `${r.id}|${r.q ?? ""}` : undefined) ?? `${r.since}-${r.until ?? ""}`;
 
-const lostFirst = (a: TutorSetQuestion, b: TutorSetQuestion) =>
-  Number(a.result === "full") - Number(b.result === "full") || a.n - b.n;
+/** A question that lost marks or was left blank: the ones the tutor is asked about. */
+export function lostQuestionIds(record: SessionRecord, payload: SessionPerQuestionPayload | null): string[] {
+  const ids = record.questionIds ?? [];
+  return (payload?.response?.results ?? [])
+    .filter((r) => isGradedQuestion(r) && (Number(r.marksAwarded) || 0) < (Number(r.totalMarks) || 0))
+    .map((r) => String(ids[r.qNumber - 1] ?? ""))
+    .filter(Boolean);
+}
 
-/** Keep the detail on the questions the tutor is most likely to be asked about. */
-function trimDetail(questions: TutorSetQuestion[]): TutorSetQuestion[] {
-  const keep = new Set([...questions].sort(lostFirst).slice(0, MAX_DETAILED).map((q) => q.n));
-  return questions.slice(0, MAX_QUESTIONS).map((q) => {
-    if (keep.has(q.n)) return q;
-    const { n, result, awarded, total, questionText } = q;
-    return { n, result, ...(awarded !== undefined ? { awarded } : {}), ...(total !== undefined ? { total } : {}), ...(questionText ? { questionText: questionText.slice(0, 120) } : {}) };
-  });
+const Q_MENTION = /\b(?:q|ques|question|sawaa?l)\s{0,3}\.?\s{0,3}(?:no\.?|number)?\s{0,3}(\d{1,2})\b/gi;
+
+/**
+ * What one request carries: full detail for the questions the thread is on. First the ones named in the last few turns,
+ * then the lost marks that come AFTER the latest of them (so "next one" works on the 13th mistake as on the first), then
+ * the other lost marks, then the rest. Everything else goes as a marks line.
+ */
+export function trimSetWork(work: TutorSetWork, messages: readonly TutorTurn[]): TutorSetWork {
+  const named: number[] = [];
+  for (const m of messages.slice(-4).reverse()) {
+    const found = [...m.content.slice(0, 4000).matchAll(Q_MENTION)].map((x) => Number(x[1]));
+    named.push(...found.filter((n) => !named.includes(n)));
+  }
+  const at = work.questions.some((q) => q.n === named[0]) ? named[0] : 0;
+  const rank = (q: TutorSetQuestion) => (named.includes(q.n) ? 0 : q.result === "full" ? 3 : q.n > at ? 1 : 2);
+  const keep = new Set([...work.questions].sort((a, b) => rank(a) - rank(b) || a.n - b.n).slice(0, MAX_DETAILED).map((q) => q.n));
+  return {
+    ...work,
+    questions: work.questions.slice(0, MAX_QUESTIONS).map((q) => {
+      if (keep.has(q.n)) return q;
+      const { n, result, awarded, total, questionText } = q;
+      return { n, result, ...(awarded !== undefined ? { awarded } : {}), ...(total !== undefined ? { total } : {}), ...(questionText ? { questionText: questionText.slice(0, 120) } : {}) };
+    }),
+  };
 }
 
 function detailOf(row: AnchorBankRow | undefined, pick: string, correct: boolean | null): Partial<TutorSetQuestion> {
@@ -111,7 +133,7 @@ export function setWorkFromRecord(
     awarded: Number(record.marksAwarded) || 0,
     total: Number(record.marksTotal) || 0,
     finished: true,
-    questions: trimDetail(questions),
+    questions,
   };
 }
 
@@ -140,7 +162,7 @@ export function setWorkFromAttempts(
     awarded: questions.reduce((s, q) => s + (q.awarded ?? 0), 0),
     total: questions.reduce((s, q) => s + (q.total ?? 0), 0),
     finished: false,
-    questions: trimDetail(questions),
+    questions,
   };
 }
 
