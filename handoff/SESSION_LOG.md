@@ -4,7 +4,7 @@
 
 - Merged: `#2147` to `#2153`. All tutor. No grading change, no change to marks.
 - Started from the owner's report: the tutor said it could not see the question it had just shown. Cause: the quick check is picked and graded on the device and was never sent to the model.
-- Independent review rejected 5 times across the lane and each finding was reproduced: an anchor key "correcting" a right answer about another question, mastery recorded after the key was given, a quadratic scan that could block the server, a reload switching papers.
+- Independent review rejected 6 times across the lane and each finding was reproduced: an anchor key "correcting" a right answer about another question, mastery recorded after the key was given, a quadratic scan that could block the server, a reload switching papers.
 - Live checks on the production model found what tests and the eval model did not: help given about an older check; a bare "give me a hint" answered about the chapter; no text for other chapters; a reopened question answered from another paper.
 - Eval key only, about 30 calls on gemini-3.8-flash (cost not measured). The eval model followed prompt rules that the production model ignored.
 - Ads: Class 12 campaign serving; 9 negatives added (Part 2 log).
