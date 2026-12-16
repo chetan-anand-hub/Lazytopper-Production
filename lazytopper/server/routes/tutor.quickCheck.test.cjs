@@ -77,6 +77,29 @@ test('anchored thread, follow-up on a check: the anchor key never overrides a co
   assert.doesNotMatch(prompt, /not the demonstration question and not another one/);
 });
 
+test('anchored thread, two cards the student ignored: the thread stays on the anchor', async () => {
+  const { studentPick, verdict, ...untapped } = CHECK;
+  const thread = [
+    { role: 'user', content: 'why is the answer to my question C?', check: { q: 'HER-1' } },
+    { role: 'tutor', content: 'The correct answer is B.' },
+    { role: 'user', content: 'I still do not get this question', check: { q: 'HER-2' } },
+  ];
+  const { prompt, last } = await ask(thread, [{ ...untapped, onScreen: undefined }, { ...untapped, id: 'HER-2' }], { anchorQuestion: ANCHOR });
+  assert.match(last, /The key is final/);
+  assert.doesNotMatch(prompt, /the chat has moved on to the QUICK CHECK/);
+});
+
+test('anchored thread, a typed guess with an untapped card on screen answers the card; a real dispute still reaches the anchor', async () => {
+  const { studentPick, verdict, ...untapped } = CHECK;
+  for (const guess of ['I think it is B', 'option B', '(b)', 'the answer is B', 'B?']) {
+    const { prompt, last } = await ask([{ role: 'user', content: guess }], [untapped], { anchorQuestion: ANCHOR });
+    assert.match(prompt, /the chat has moved on to the QUICK CHECK/, guess);
+    assert.doesNotMatch(last, /The key is final/, guess);
+  }
+  const { prompt } = await ask([{ role: 'user', content: 'the answer is B, not C, your key is wrong' }], [untapped], { anchorQuestion: ANCHOR });
+  assert.doesNotMatch(prompt, /the chat has moved on to the QUICK CHECK/);
+});
+
 test('anchored thread, long after a tapped check: its old answer still never triggers the anchor note', async () => {
   const thread = [{ ...why[0], check: { q: 'HER-1', pick: 'TT and TT', correct: false } }, { role: 'tutor', content: 'The correct answer is B.' }, { role: 'user', content: 'explain genes' }];
   assert.doesNotMatch((await ask(thread, undefined, { anchorQuestion: ANCHOR })).last, /The key is final/);

@@ -695,13 +695,20 @@ function normalizeQuickChecks(input) {
     .filter(Boolean);
 }
 /**
- * Is the thread on a quick check right now, rather than on the question it was opened about? True when one was tapped,
- * when an earlier one is still being discussed, or when the student names it. A lone untapped card is NOT enough (every
- * reply brings one). While true, the anchor's key machinery stands down: "the answer is B" is about the check, so it
- * must not be "corrected" to the anchor's key or filed as a dispute of it.
+ * Is the thread on a quick check right now, rather than on the question it was opened about? True when a check was
+ * tapped, when the student named the quick check (now, or on the recent turn that carried it), or when they type a bare
+ * option guess with an untapped card on screen. Untapped cards alone are NOT enough, however many (every reply brings
+ * one). While true, the anchor's key machinery stands down: "the answer is B" is about the check, so it must not be
+ * "corrected" to the anchor's key or filed as a dispute of it.
  */
-function quickCheckInPlay(quickChecks, studentLast) {
-  return quickChecks.length > 1 || quickChecks.some((c) => c.studentPick) || (quickChecks.length > 0 && /\bquick check\b/i.test(studentLast));
+const BARE_GUESS_RE = /^(?:(?:ok(?:ay)?|so|then|hmm|maybe|i think|is|it|its|it['’]s|the|answer|ans|option)[\s,:]*)*\(?[a-d]\)?\s*(?:hai|right|correct)?\s*[.?!]*$/i;
+function quickCheckInPlay(quickChecks, studentLast, turns) {
+  if (quickChecks.length === 0) return false;
+  if (quickChecks.some((c) => c.studentPick)) return true;
+  const named = (t) => /\bquick check\b/i.test(t);
+  const recent = turns.filter((m) => m.role === 'user').slice(-6);
+  if (named(studentLast) || recent.some((m) => m.check && named(m.content))) return true;
+  return quickChecks.some((c) => c.onScreen) && BARE_GUESS_RE.test(studentLast.trim());
 }
 // An earlier tutor turn that said it could not see the question outweighs the instructions unless told otherwise.
 const DENIED_SIGHT_RE = /\b(?:can(?:no|['\u2019])?t|do(?: not|n['\u2019]t)|unable to)\s+(?:\w+\s+)?see\b[^.!?]{0,80}\b(?:question|option)/i;
@@ -1359,7 +1366,7 @@ function createTutorRoute(deps) {
     // An empty topicLabel lets the prompt name the subject and say no chapter was chosen (T5).
     // TUTOR-KEY-TRUST-1: the prompt may say "I've flagged it" ONLY when the server will really log (verified uid + a keyed anchor + Firestore).
     const flagUid = await resolveFlagUid(req, anchorQuestion);
-    const checkInPlay = quickCheckInPlay(quickChecks, studentLast);
+    const checkInPlay = quickCheckInPlay(quickChecks, studentLast, rawKept);
     // Tutor replies from the first TAPPED check onward may state that check's answer, so they are never evidence that
     // the tutor contradicted the anchor's key (also once the check itself has aged out of the request).
     const firstTapped = rawKept.findIndex((m) => m.role === 'user' && m.check && typeof m.check.correct === 'boolean');
