@@ -122,6 +122,20 @@ test('no check -> the prompt is byte-identical to before', () => {
   assert.ok(!base.includes('QUICK CHECK SHOWN'));
 });
 
+test('TUTOR-CHECK-NOTE-1: help on the card on screen names that question last; another open question keeps its meaning', async () => {
+  const { studentPick, verdict, ...untapped } = CHECK;
+  const asked = { ...untapped, asked: true };
+  const hint = (await ask([{ role: 'user', content: 'give me a hint' }], [asked])).last;
+  assert.ok(hint.includes(CHECK.questionText) && hint.includes('B. Tt and Tt'));
+  assert.match(hint, /one short hint on THIS question/);
+  const full = (await ask([{ role: 'user', content: 'still not getting it' }], [{ ...asked, hinted: true }])).last;
+  assert.match(full, /already had their one hint\. Answer it now: begin with the correct option \(B\)/);
+  assert.doesNotMatch((await ask([{ role: 'user', content: 'what is a gene' }], [untapped])).last, /on their screen/);
+  assert.doesNotMatch((await ask([{ role: 'user', content: 'give me a hint' }], [asked], { anchorQuestion: ANCHOR })).last, /on their screen/);
+  assert.match((await ask([{ role: 'user', content: 'a hint for the quick check' }], [asked], { anchorQuestion: ANCHOR })).last, /on their screen/);
+  assert.doesNotMatch((await ask([{ role: 'user', content: 'why B' }], [{ ...CHECK, asked: true }])).last, /on their screen/); // tapped: never
+});
+
 test('TUTOR-LOOP-1: one hint is the limit - after it the model must give the full answer', async () => {
   const { studentPick, verdict, ...untapped } = CHECK;
   assert.match((await ask([{ role: 'user', content: 'hint please' }], [untapped])).prompt, /has had no hint/);
@@ -213,11 +227,12 @@ test('TUTOR-LOOP-1: the one hint shows no figure; the full answer after it does'
     await route.handleTutorRequest({ body: { subject: 'science', topicKey: 'heredity', topicLabel: 'Heredity', figures, messages: [{ role: 'user', content }], quickChecks: [check], ...extra } }, res);
     return res.body.figure || null;
   };
-  assert.equal(await go('help me with this question', untapped), null);
-  assert.equal(await go('help me with this question', { ...untapped, hinted: true }), 'monohybrid-cross');
+  const askedNow = { ...untapped, asked: true };
+  assert.equal(await go('help me with this question', askedNow), null);
+  assert.equal(await go('help me with this question', { ...askedNow, hinted: true }), 'monohybrid-cross');
   assert.equal(await go('explain the monohybrid cross', untapped), 'monohybrid-cross');
-  assert.equal(await go('give me a hint for the quick check', untapped), null);
-  assert.equal(await go('give me a hint', { ...CHECK, onScreen: undefined }, { quickChecks: [{ ...CHECK, onScreen: undefined }, untapped] }), null); // an older tap does not unlock it
+  assert.equal(await go('give me a hint for the quick check', askedNow), null);
+  assert.equal(await go('give me a hint', { ...CHECK, onScreen: undefined }, { quickChecks: [{ ...CHECK, onScreen: undefined }, askedNow] }), null); // an older tap does not unlock it
   assert.equal(await go('is it A?', untapped), null); // a wrong first guess gets the hint
   assert.equal(await go('is it B?', untapped), 'monohybrid-cross'); // a right one is confirmed and explained
   assert.equal(await go('I still do not get this question', untapped, { anchorQuestion: ANCHOR }), 'monohybrid-cross'); // about the opened question

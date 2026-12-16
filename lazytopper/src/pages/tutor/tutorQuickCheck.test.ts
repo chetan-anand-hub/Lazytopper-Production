@@ -8,7 +8,7 @@ const t = (over: Partial<TutorTurn> = {}): TutorTurn => ({ role: "tutor", conten
 describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => {
   it("the check on screen rides, with its tap", () => {
     expect(quickCheckTargets([u("hi"), t(), u("Why is the answer B?", { q: "Q1", pick: "ohm", correct: false })])).toEqual([
-      { q: "Q1", pick: "ohm", correct: false, onScreen: true, hinted: false },
+      { q: "Q1", pick: "ohm", correct: false, onScreen: true, hinted: false, asked: false },
     ]);
   });
 
@@ -31,7 +31,7 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     expect(quickCheckTargets(once.slice(0, 1))[0].hinted).toBe(false);
     expect(checkToKeep(once)).toBe("Q1"); // the card stays for them to try
     const twice = [...once, u("still not getting this question", { q: "Q1" })];
-    expect(quickCheckTargets(twice)).toEqual([{ q: "Q1", onScreen: true, hinted: true }]);
+    expect(quickCheckTargets(twice)).toEqual([{ q: "Q1", onScreen: true, hinted: true, asked: true }]);
     expect(checkToKeep([...twice, t()])).toBeNull(); // answered in full: a new check may come
     // the key already given away, or a message that is not about the card: no kept card, no hint used up
     expect(checkToKeep([u("is it B?", { q: "Q1" }), t({ content: "Option B is correct, because..." })])).toBeNull();
@@ -55,6 +55,11 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     expect(quickCheckTargets(run).map((c) => c.q)).toEqual(["Q1", "Q3"]);
     const topic = [...run.slice(0, 2), u("how does the heart work", { q: "X" }), t(), u("give me a hint", { q: "Q2" })];
     expect(quickCheckTargets(topic).map((c) => c.q)).toEqual(["Q2"]);
+    // the live case 2: a bare ask, then a bare follow-up, are both about the card; another topic is not
+    const ask = [u("give me a hint", { q: "Q1" })];
+    expect(quickCheckTargets(ask)[0].asked).toBe(true);
+    expect(quickCheckTargets([...ask, t(), u("still not getting it", { q: "Q1" })])[0]).toMatchObject({ hinted: true, asked: true });
+    expect(quickCheckTargets([...ask, t(), u("what is a fuse wire made of", { q: "Q1" })])[0].asked).toBe(false);
     // tapping the new card makes it the only subject
     expect(quickCheckTargets([...run.slice(0, 2), u("why B?", { q: "Q2", pick: "y", correct: false })]).map((c) => c.q)).toEqual(["Q2"]);
   });

@@ -34,6 +34,8 @@ export interface QuickCheckTarget extends TutorTurnCheck {
   onScreen: boolean;
   /** True when the student already asked about it once, untapped: one hint is enough, so now they get the answer. */
   hinted: boolean;
+  /** True when the LATEST message asks for help on this untapped card, or briefly carries on after its hint. */
+  asked: boolean;
 }
 
 /** Narrower than refersToCheck: is this message really the student's one ask for help on the check? "How do I write a
@@ -83,7 +85,8 @@ export function quickCheckTargets(messages: readonly TutorTurn[]): QuickCheckTar
     const hinted =
       typeof c.correct !== "boolean" &&
       (onScreen ? messages.slice(start, i).some((p) => askedUntapped(p, c.q)) : askedUntapped(m, c.q));
-    return { ...c, onScreen, hinted };
+    const asked = onScreen && typeof c.correct !== "boolean" && (asksHelpOnCheck(m.content) || (hinted && carriesOn(m.content)));
+    return { ...c, onScreen, hinted, asked };
   };
   const latest = turns[0];
   if (!latest) return [];
