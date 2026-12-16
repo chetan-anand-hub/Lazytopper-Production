@@ -1,3 +1,17 @@
+## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`11588409`** (`#2153`).
+
+1. **Applied Maths (241) chapter list** (`[FU-C12-APPLIED-CHAPTER-LIST]`): check the 30 chapter-test names against the 241 syllabus.
+2. **Ads:** 17 Dec judge of the 10 Dec changes incl. the Gulf stop rule; Class 12 campaign at Rs 8k (Rs 1,069 after day one); Bengaluru untouched until 22 Dec. Detail: Project doc `claude/ADS_CHANGE_LOG_PART2.md`.
+3. `[FU-C12-LCP-8S]`, `[FU-INP-244]`.
+4. Production-model Hinglish re-check of the tutor.
+5. **Ops:** Firestore TTL on `parentFullReports.expiresAt` shows Serving, then close `[FU-PARENT-REPORT-TTL]`.
+6. 13 Dec carry-overs (light post-merge review of `#2126`, `#2128`; My results re-reads the whole sessionRecords collection per Progress visit).
+7. Tutor leftovers (low): `[FU-TUTOR-EARLY-SEND-LOST]`, `[FU-TUTOR-RELOAD-PHONE]`, `[FU-TUTOR-PREVIEW-WORDING]`, `[FU-TUTOR-SET-FOCUS-STICKY]`.
+
+**Owner to-dos (remind):** Google Ads funds Rs 27,179 on 16 Dec, about till Sat 19 Dec, and no 15 Dec payment is listed; AI Studio backup payment; two Class 12 test purchases; Meta test events with Pallabi; Resend plan; reCAPTCHA Enterprise check; repo back to private.
+
 ## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`002b6ea0`** (`#2143`).

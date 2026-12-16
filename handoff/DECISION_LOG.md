@@ -1,3 +1,14 @@
+## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 16 Dec; the rest **[coordinator]**.
+
+- [owner] 07:25: one hint, then the answer with a detailed explanation and a figure where needed. Reason: a student who is still stuck after a hint must not be left without the answer.
+- [owner] 07:25: the loop must be complete for Quick Practice and the other surfaces. Reason: the tutor should know what the student did there.
+- [owner] 09:35: a right tap AFTER the tutor helped on that question is not recorded as mastery and does not clear a daily fix. Reason: it is not evidence that the student knows it.
+- [owner] 06:26: merge approval for this session's PRs.
+- [coordinator] The quick check and the paper ride in their own request fields (`quickChecks`, `setWork`), not in `anchorQuestion`. Reason: the question the student came in about must not be lost.
+- [coordinator] Where the production model ignores a prompt rule, the rule moves to a generation-time note or to code (`#2150`). Reason: the eval key cannot run the production model.
+
 ## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings (owner's messages of 15 Dec, relayed by the coordinator); the rest **[coordinator]**.

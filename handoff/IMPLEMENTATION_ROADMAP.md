@@ -1,3 +1,9 @@
+## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`) - MERGED
+
+- DONE, tutor loop: `#2147`, `#2148`, `#2149`, `#2150`, `#2152`, `#2153`. DONE, display: `#2151`.
+- CLOSED: `[FU-TUTOR-LIVE-AUTOFIG]` (owner live check of `#2143`, passed 16 Dec).
+- OPEN: `[FU-C12-APPLIED-CHAPTER-LIST]`, `[FU-C12-LCP-8S]`, `[FU-INP-244]`, production-model Hinglish re-check.
+
 ## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`) - MERGED
 
 - DONE, tutor: `#2140` TUTOR-INLINE-FIG-1, `#2143` TUTOR-AUTO-FIG-1 (figures auto-attach, 14 page-only concepts inline, coverage 67 of 69).

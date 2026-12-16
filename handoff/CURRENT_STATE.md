@@ -1,3 +1,25 @@
+## [CURRENT - 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)]
+
+*(Daily docs PR for the merges after `#2144` (`acb48cc3`) under CLAUDE.md section 10. Trunk at writing: **`11588409`** (`#2153`). Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs [git: REST `pulls/<N>/merge`, each on trunk]; live checks [coordinator, on the owner's account and the production model]; rulings [owner].
+
+**Stage.** The tutor loop is complete: the tutor sees the quick-check questions shown in its own chat, gives one hint and then the full answer, and holds the whole set or paper the student came back from. **PR state:** none open. The owner live tutor check of `#2143` is DONE (passed).
+
+**Trunk merges.**
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2147` | `9517cfd6` | TUTOR-QUICKCHECK-CTX-1: the one-tap check (question, options, key, tap) rides the request; the asked check stays in the thread |
+| `#2148` | `9629b0a9` | TUTOR-LOOP-1: one hint then the full answer; `setWork` = the whole practice set / paper, rebuilt from the student's own record; typed guesses; question text bounded before cleaning (a 7 s server block) |
+| `#2149` | `28fa971f` | TUTOR-CHECK-FOCUS-1: help goes to the check on screen |
+| `#2150` | `36cb68d5` | TUTOR-CHECK-NOTE-1: a generation-time note names that check to the model (the production model ignored the prompt rule) |
+| `#2151` | `b4ffc02` | TUTOR-MATH-NEST-1: a formula wrapped in two pairs of delimiters renders |
+| `#2152` | `4ca72bf1` | TUTOR-PAPER-TEXT-1: text for every lost question in a mixed worksheet or full mock; detail follows the question asked |
+| `#2153` | `11588409` | TUTOR-REARRIVE-1: reopening a question after other work in the chat is a new arrival; a reload is not |
+
+**Live-verified 16 Dec [coordinator]:** quick check (Heredity, Electricity; Quadratics at 390px), hint then answer, practice finished and left part-way, chapter test, full mock, mixed worksheet, Answer Checker, Progress "Ask tutor", practice listed in My results, `#2143` figures (BPT figure + reader at p.80, Electric Power page preview at 390px, Light on request). **Not checked:** a real phone reload.
+
 ## [CURRENT - 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`)]
 
 *(Daily docs PR for the merges after `#2139` (`d20d3fe5`) under CLAUDE.md section 10. Trunk at writing: **`002b6ea0`** (`#2143`) [git: `origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*

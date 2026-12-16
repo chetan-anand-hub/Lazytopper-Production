@@ -24,6 +24,26 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)
+
+### [FU-C12-APPLIED-CHAPTER-LIST]
+The Applied Maths (241) test-series page lists 30 chapter tests whose names overlap: "Determinants", "Matrices and Determinants" and "Unit II: Algebra (Matrices and Determinants)"; "Unit III: Calculus" beside four part-calculus rows; "Inferential Statistics and Time-Based Data" beside "Time-Based Data". Seen live 16 Dec. Not checked against the 241 syllabus.
+
+### [FU-TUTOR-EARLY-SEND-LOST]
+Older than 16 Dec. A message sent before a longer cloud copy of the thread loads can disappear when that copy replaces the local one (`useTutorSession.ts`, the mount reconcile).
+
+### [FU-TUTOR-RELOAD-PHONE]
+`#2153` tells a reload from a new visit by a mark on `window.history.state`. Tested in jsdom and by a desktop Chrome reload after a new visit. A background tab restored on a real Android phone after in-chat practice is not checked.
+
+### [FU-TUTOR-PREVIEW-WORDING]
+For a page-preview concept the reply can say "Tap the NCERT page button ... to see the real figure" while the preview is already shown under it (Electric Power, 16 Dec).
+
+### [FU-TUTOR-SET-FOCUS-STICKY]
+Inside a paper the question in focus holds until the student names another number or returns to the opened one. A false match outside the listed phrases would hold too (low; review note on `#2148`). Also low: a chapter chunk that keeps failing makes each message wait up to 3 s.
+
+### CLOSED on 16 Dec
+- `[FU-TUTOR-LIVE-AUTOFIG]` CLOSED: live check of `#2143` passed (inline figure, page preview, reader opens at the page).
+
 ## 2026-12-15 (daily; covers 14 Dec and 15 Dec merges, written 15 Dec IST) - trunk #2140 to #2143 (trunk `002b6ea0`) FOLLOW-UPS
 
 *(Every ID below has its own heading, per standing rule 1. Earlier follow-ups carry over unchanged unless closed here.)*
