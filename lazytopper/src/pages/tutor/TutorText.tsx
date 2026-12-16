@@ -51,8 +51,36 @@ export function splitBold(text: string): TextPart[] {
   return parts.length ? parts : [{ text, bold: false }];
 }
 
+/** TUTOR-MATH-NEST-1 - the model sometimes wraps one formula twice: `\(\[x\]\)`, `\[\(x\)\]`, `$\[x\]$`, `\[$x$\]`. KaTeX
+ *  cannot read delimiters inside a formula, so the student saw raw red code (live, 16 Dec 2026). Only the OUTERMOST pair
+ *  is kept, and dollars touching it are dropped. Unbalanced delimiters leave the text exactly as written. */
+export function unnestMath(text: string): string {
+  if (!text.includes("\\(") && !text.includes("\\[")) return text;
+  let out = "";
+  let last = 0;
+  let depth = 0;
+  let outer = "";
+  for (const m of text.matchAll(/\\\\|\\[()[\]]/g)) {
+    const tok = m[0];
+    if (tok === "\\\\") continue; // a LaTeX line break ("\\[2pt]" is not a delimiter)
+    const opens = tok === "\\(" || tok === "\\[";
+    if (!opens && depth === 0) return text;
+    if (opens) depth += 1;
+    const keep = depth === 1;
+    if (keep && opens) outer = tok;
+    if (keep && !opens && tok !== (outer === "\\(" ? "\\)" : "\\]")) return text;
+    if (!opens) depth -= 1;
+    out += text.slice(last, m.index) + (keep ? tok : "");
+    last = m.index + tok.length;
+  }
+  if (depth !== 0) return text;
+  return (out + text.slice(last))
+    .replace(/\\([([]) ?\${1,2}([^$\n]{1,400})\${1,2} ?\\([)\]])/g, "\\$1$2\\$3")
+    .replace(/\${1,2} ?(\\\([^$\n]{1,400}\\\)|\\\[[^$\n]{1,400}\\\]) ?\${1,2}/g, "$1");
+}
+
 export function TutorText({ text: raw }: { text: string }): React.ReactElement {
-  const text = tidyBullets(String(raw ?? ""));
+  const text = tidyBullets(unnestMath(String(raw ?? "")));
   const parts = splitBold(text);
   if (parts.length === 1 && !parts[0].bold) return <MathText text={text} />;
   return (
