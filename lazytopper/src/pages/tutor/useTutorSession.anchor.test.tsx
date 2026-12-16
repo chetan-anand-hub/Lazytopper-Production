@@ -182,4 +182,32 @@ describe("TUTOR-ANCHOR-KEY-1 · the tutor request carries the exact question and
     expect(lastRequest().anchorQuestion).toMatchObject({ id: QID, answer: "(i) and (iii)", answerLetter: "C" });
     expect(lastRequest().returnedWork ?? null).toBeNull();
   });
+
+  it("TUTOR-QUICKCHECK-CTX-1: a check on screen rides the request in full, beside the anchor, and on the follow-up", async () => {
+    const CHECK_ROW = { ...ROW, id: "CHK-1", questionText: "Which gas turns lime water milky?", options: ["O2", "CO2", "H2", "N2"], answer: "CO2", finalAnswer: undefined };
+    selectBank.mockImplementation(() => [ROW, CHECK_ROW]);
+    const r = render({ q: QID });
+    await settle();
+    act(() => r.result.current.send("Quick check: Why is the answer B?", undefined, { q: "CHK-1", pick: "O2", correct: false }));
+    await waitFor(() => expect(callTutor).toHaveBeenCalledTimes(1));
+    const first = callTutor.mock.calls[0][0];
+    expect(first.anchorQuestion).toMatchObject({ id: QID });
+    expect(first.quickChecks).toHaveLength(1);
+    expect(first.quickChecks[0]).toMatchObject({
+      id: "CHK-1", questionText: CHECK_ROW.questionText, options: ["A. O2", "B. CO2", "C. H2", "D. N2"],
+      answerLetter: "B", studentPick: "O2", verdict: "wrong", onScreen: true,
+    });
+    await waitFor(() => expect(r.result.current.status).toBe("idle"));
+    act(() => r.result.current.send("still not clear"));
+    await waitFor(() => expect(callTutor).toHaveBeenCalledTimes(2));
+    expect(callTutor.mock.calls[1][0].quickChecks[0]).toMatchObject({ id: "CHK-1" });
+    expect(callTutor.mock.calls[1][0].quickChecks[0].onScreen).toBeUndefined();
+  });
+
+  it("TUTOR-QUICKCHECK-CTX-1: with no check the request has no quickChecks field", async () => {
+    const r = render();
+    act(() => r.result.current.send("hello"));
+    await waitFor(() => expect(callTutor).toHaveBeenCalled());
+    expect("quickChecks" in callTutor.mock.calls[0][0]).toBe(false);
+  });
 });

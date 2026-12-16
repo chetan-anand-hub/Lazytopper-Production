@@ -126,6 +126,34 @@ describe("the one-tap check", () => {
     expect(screen.queryByTestId("tutor-check")).toBeNull();
   });
 
+  it("TUTOR-QUICKCHECK-CTX-1: 'Explain this one' and a typed doubt both carry the check on screen and the tap", async () => {
+    H.state = { messages: [u("Why?")], status: "sending" };
+    const view = render(tree("/tutor/10/science/electricity"));
+    H.state = { messages: [u("Why?"), t()], status: "idle" };
+    view.rerender(tree("/tutor/10/science/electricity"));
+    await screen.findByTestId("tutor-check");
+    const box = screen.getByRole("textbox");
+    fireEvent.change(box, { target: { value: "what does this question mean" } });
+    fireEvent.submit(box.closest("form")!);
+    expect(H.send).toHaveBeenLastCalledWith("what does this question mean", undefined, { q: "Q-CHECK" });
+    fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
+    fireEvent.click(screen.getByTestId("tutor-check-explain"));
+    expect(H.send).toHaveBeenLastCalledWith(expect.stringContaining("Why is the answer B?"), undefined, { q: "Q-CHECK", pick: "volt", correct: false });
+  });
+
+  it("TUTOR-QUICKCHECK-CTX-1: the check the student asked about stays in the thread, key shown only once tapped", async () => {
+    H.state = { messages: [u("Why?"), t(), { ...u("Why is the answer B?"), check: { q: "Q-CHECK", pick: "volt", correct: false } }, t()] };
+    const view = render(tree("/tutor/10/science/electricity"));
+    const recap = await screen.findByTestId("tutor-check-recap");
+    expect(recap.textContent).toContain("Which unit measures resistance?");
+    expect(recap.textContent).toContain("ohm (correct answer)");
+    expect(recap.textContent).toContain("volt (your pick)");
+    view.unmount();
+    H.state = { messages: [{ ...u("give me a hint"), check: { q: "Q-CHECK" } }, t()] };
+    render(tree("/tutor/10/science/electricity"));
+    expect((await screen.findByTestId("tutor-check-recap")).textContent).not.toContain("correct answer");
+  });
+
   it("opened from the daily card (?fix=): once checked, the NEXT lost mark is offered", async () => {
     H.fix = { access: "open", uid: "u1", items: [item("m1"), item("m2")] };
     H.state = { messages: [u("Why?")], status: "sending" };

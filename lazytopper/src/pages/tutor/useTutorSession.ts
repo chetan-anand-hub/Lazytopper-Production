@@ -16,7 +16,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toStoredTurns, toWireTurns } from "../../ai/tutorImage";
-import { callTutor, type TutorBrief, type TutorTurn, type TutorReturnedWork, type TutorAnchorQuestion } from "../../ai/tutorClient";
+import { callTutor, type TutorBrief, type TutorTurn, type TutorReturnedWork, type TutorAnchorQuestion, type TutorQuickCheck, type TutorTurnCheck } from "../../ai/tutorClient";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import { assembleTutorBrief } from "./tutorContextBrief";
 import type { AuthUser } from "../../context/AuthContext";
@@ -66,6 +66,7 @@ import { getMistakeLogs } from "../../services/mistakeLogService";
 import { latestReturnMeta, restoredReturnedWork, returnMetaOf, returnResultTurn } from "./tutorReturnMeta";
 import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
+import { quickCheckTargets } from "./tutorQuickCheck";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -124,7 +125,7 @@ export interface UseTutorSession {
   /** A one-shot quick-reply offered after a reframed return-opener. */
   returnFollow: TutorFork | null;
   /** false when the message was NOT accepted (a turn is already in flight, or the text is empty). */
-  send: (text: string, image?: TutorTurn["image"]) => boolean;
+  send: (text: string, image?: TutorTurn["image"], check?: TutorTurnCheck) => boolean;
   retry: () => void;
   /** Open Check & Improve as an in-tree overlay over the tutor (build v1.1). The
    *  check-improve leg NO LONGER navigates/polls; closing the panel IS the return. */
@@ -786,6 +787,26 @@ export function useTutorSession({
             }
           }
         }
+        // TUTOR-QUICKCHECK-CTX-1: the one-tap checks shown in this chat, resolved by id from the bank like the anchor.
+        const quickChecks: TutorQuickCheck[] = [];
+        const checkTargets = bankReady ? quickCheckTargets(convo) : [];
+        if (checkTargets.length > 0) {
+          try {
+            const rows = selectBankQuestions({
+              subject: subject === "maths" ? "Maths" : subject === "science" ? "Science" : undefined,
+              topicKeys: [topicKey],
+            });
+            for (const t of checkTargets) {
+              const built = buildAnchorQuestion(
+                rows.find((q) => String((q as { id?: unknown }).id ?? "") === t.q),
+                { pick: t.pick ?? null, correct: t.correct ?? null },
+              );
+              if (built) quickChecks.push({ ...built, ...(t.onScreen ? { onScreen: true } : {}) });
+            }
+          } catch {
+            /* no bank row: the turn goes out without the check */
+          }
+        }
         // TUTOR-AUTO-FIG-1: the figures this thread has already shown, so the server attaches a concept's figure on
         // its FIRST explanation only (it rides as an extra field: the server whitelists it against `figures`).
         const shownFigures = [...new Set(convo.flatMap((m) => (m.role === "tutor" && m.figure ? [m.figure] : [])))];
@@ -808,6 +829,7 @@ export function useTutorSession({
           // alongside an anchor (the live defect: the tutor answered the older zinc question).
           returnedWork: returnedWorkForAnchor(returnedWorkRef.current, anchorQuestion),
           anchorQuestion,
+          ...(quickChecks.length > 0 ? { quickChecks } : {}),
           shownFigures,
         };
         const res = await callTutor(request);
@@ -865,7 +887,7 @@ export function useTutorSession({
   );
 
   const send = useCallback(
-    (text: string, image?: TutorTurn["image"]) => {
+    (text: string, image?: TutorTurn["image"], check?: TutorTurnCheck) => {
       const clean = text.trim();
       if (!clean || sendingRef.current) return false;
       setReturnFollow(null);
@@ -876,7 +898,7 @@ export function useTutorSession({
       if (concept && !coverageRef.current.worked.includes(concept)) {
         coverageRef.current = { ...coverageRef.current, worked: [...coverageRef.current.worked, concept] };
       }
-      const next: TutorTurn[] = [...messages, { role: "user", content: clean, ...(image ? { image } : {}) }];
+      const next: TutorTurn[] = [...messages, { role: "user", content: clean, ...(image ? { image } : {}), ...(check ? { check } : {}) }];
       trackFirstTutorMessage(messages, { uid, topicKey, subject });
       setMessages(next);
       persist(next, null);
