@@ -101,6 +101,11 @@ describe("the practice loop", () => {
     const reloaded = hop();
     await act(async () => void (await new Promise((res) => setTimeout(res, 30))));
     expect(reloaded.result.current.messages).toHaveLength(3);
+    act(() => void reloaded.result.current.send("why did I lose this mark"));
+    await waitFor(() => expect(M.callTutor).toHaveBeenCalledTimes(1));
+    expect(last().returnedWork ?? null).toBeNull(); // the worksheet question is not sent beside the practice set
+    expect(last().setWork.surface).toBe("Quick Practice set");
+    M.callTutor.mockClear();
     cleanup();
     visit(); // "Ask the tutor" tapped again
     const back = hop();

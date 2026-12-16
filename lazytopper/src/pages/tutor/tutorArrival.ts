@@ -44,3 +44,9 @@ export function withArrival(messages: TutorTurn[], turn: TutorTurn, fresh: boole
     : messages.some((m) => m.kind === "return-result" && m.content === turn.content);
   return held ? messages : [...messages, turn];
 }
+
+/** Does the thread hold this opener, with a later arrival (a practice set, another question) after it? */
+export function movedOnFrom(messages: readonly TutorTurn[], turn: TutorTurn): boolean {
+  const openers = messages.filter((m) => m.kind === "return-result");
+  return openers.some((m) => m.content === turn.content) && !isNewestArrival(messages, turn);
+}

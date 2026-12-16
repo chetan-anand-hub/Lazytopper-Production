@@ -68,7 +68,7 @@ import { renderableFiguresForTopic } from "./tutorFigures";
 import { anchorTargetOf, buildAnchorQuestion, returnedWorkForAnchor } from "./tutorAnchorQuestion";
 import { quickCheckTargets } from "./tutorQuickCheck";
 import { composeSetReturnOpener, lostQuestionIds, setRefKey, setRefOf, setWorkFromAttempts, setWorkFromRecord, trimSetWork } from "./tutorSetWork";
-import { claimVisit, visitClaimed, withArrival } from "./tutorArrival";
+import { claimVisit, movedOnFrom, visitClaimed, withArrival } from "./tutorArrival";
 // TUTOR-FIX-2 (S-C, tutor UI) — typed error states, the practice count, the returned record's
 // own chapter label, and the once-per-thread first-message event.
 import { classifyTutorError, type TutorErrorState } from "./tutorErrorState";
@@ -344,6 +344,10 @@ export function useTutorSession({
   // arrival: live, 16 Dec 2026, a worksheet opened a second time was answered from the practice set done in between.
   // A reload of the same page (phones do it to background tabs) is not: it adds nothing when the thread already holds
   // the opener. Kept in a ref so a longer cloud copy of the thread that loads afterwards does not drop it.
+  const messagesRef = useRef(messages);
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
   const arrivalRef = useRef<{ turn: TutorTurn; fresh: boolean } | null>(null);
   const addArrival = useCallback((turn: TutorTurn, fresh: boolean) => {
     arrivalRef.current = { turn, fresh };
@@ -533,7 +537,7 @@ export function useTutorSession({
     arrivalRef.current = null;
     if (!uid) return;
     let live = true;
-    const newVisit = (!!fromQuestionId || !!progressArrival) && !visitClaimed(visitKey);
+    const newVisit = ((!!fromRecordId && !!fromQuestionId) || !!progressArrival) && !visitClaimed(visitKey);
     (async () => {
       const session = await loadTutorSessionFromCloud(uid, topicKey);
       if (!live || !session) return;
@@ -608,11 +612,15 @@ export function useTutorSession({
         const loaded = await loadScorecardHop(uid, fromRecordId, fromQuestionId);
         if (!live || !loaded) return;
         const { record, hit, questionText, ownUpload } = loaded;
-        returnedWorkRef.current = buildScorecardReturnedWork(questionText, hit.result);
         const opener = composeScorecardQuestionOpener(hit.qNumber, hit.result, recordLabel(record), { ownUpload });
         const pickMeta = scorecardPickOf(hit.result);
+        const turn = returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId));
+        const fresh = claimVisit(visitKey);
+        // A reload after the student went on to other work here (a practice set): that work stays the subject.
+        if (!fresh && movedOnFrom(messagesRef.current, turn)) return;
+        returnedWorkRef.current = buildScorecardReturnedWork(questionText, hit.result);
         updatePending(null);
-        addArrival(returnResultTurn(opener.text, returnMetaOf(fromQuestionId, pickMeta?.pick, pickMeta ? pickMeta.correct : null, fromRecordId)), claimVisit(visitKey));
+        addArrival(turn, fresh);
         setReturnFollow(opener.follow ?? null);
       } catch {
         /* honest-or-silent: the normal tutor stays */
