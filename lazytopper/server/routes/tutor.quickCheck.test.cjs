@@ -66,6 +66,32 @@ test('it sits beside the anchored question, never in place of it', async () => {
   assert.match(prompt, /The question they opened this chat about is separate/);
 });
 
+const ANCHOR = { id: 'W-9', questionText: 'Which is a redox reaction?', options: ['A. p', 'B. q', 'C. r', 'D. s'], answer: 'r', answerLetter: 'C' };
+test('anchored thread, follow-up on a check: the anchor key never overrides a correct check answer', async () => {
+  const thread = [why[0], { role: 'tutor', content: 'The correct answer is B, because both parents carry t.' }, { role: 'user', content: 'ok but why not A?' }];
+  const earlier = { ...CHECK, onScreen: undefined };
+  const { studentPick, verdict, ...fresh } = { ...CHECK, id: 'HER-2', questionText: 'Newest card' };
+  const { prompt, last } = await ask(thread, [earlier, fresh], { anchorQuestion: ANCHOR });
+  assert.doesNotMatch(last, /The key is final/);
+  assert.match(prompt, /the chat has moved on to the QUICK CHECK/);
+  assert.doesNotMatch(prompt, /not the demonstration question and not another one/);
+});
+
+test('anchored thread, long after a tapped check: its old answer still never triggers the anchor note', async () => {
+  const thread = [{ ...why[0], check: { q: 'HER-1', pick: 'TT and TT', correct: false } }, { role: 'tutor', content: 'The correct answer is B.' }, { role: 'user', content: 'explain genes' }];
+  assert.doesNotMatch((await ask(thread, undefined, { anchorQuestion: ANCHOR })).last, /The key is final/);
+});
+
+test('anchored thread, a lone untapped card: the anchor keeps its meaning and its key protection', async () => {
+  const { studentPick, verdict, ...untapped } = CHECK;
+  const thread = [{ role: 'user', content: 'why is it C' }, { role: 'tutor', content: 'The correct answer is B.' }, { role: 'user', content: 'explain again' }];
+  const { prompt, last } = await ask(thread, [untapped], { anchorQuestion: ANCHOR });
+  assert.match(last, /The key is final/);
+  assert.match(prompt, /not the demonstration question and not another one/);
+  assert.match(prompt, /still means the question they opened this chat about/);
+  assert.equal((await ask(thread, undefined, { anchorQuestion: ANCHOR })).last, last);
+});
+
 test('no check -> the prompt is byte-identical to before', () => {
   const args = { topicLabel: 'Heredity', subject: 'science', nowMs: 1 };
   const base = buildTutorSystemPrompt(args);

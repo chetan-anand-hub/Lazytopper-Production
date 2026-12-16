@@ -694,6 +694,15 @@ function normalizeQuickChecks(input) {
     })
     .filter(Boolean);
 }
+/**
+ * Is the thread on a quick check right now, rather than on the question it was opened about? True when one was tapped,
+ * when an earlier one is still being discussed, or when the student names it. A lone untapped card is NOT enough (every
+ * reply brings one). While true, the anchor's key machinery stands down: "the answer is B" is about the check, so it
+ * must not be "corrected" to the anchor's key or filed as a dispute of it.
+ */
+function quickCheckInPlay(quickChecks, studentLast) {
+  return quickChecks.length > 1 || quickChecks.some((c) => c.studentPick) || (quickChecks.length > 0 && /\bquick check\b/i.test(studentLast));
+}
 // An earlier tutor turn that said it could not see the question outweighs the instructions unless told otherwise.
 const DENIED_SIGHT_RE = /\b(?:can(?:no|['\u2019])?t|do(?: not|n['\u2019]t)|unable to)\s+(?:\w+\s+)?see\b[^.!?]{0,80}\b(?:question|option)/i;
 
@@ -1350,13 +1359,17 @@ function createTutorRoute(deps) {
     // An empty topicLabel lets the prompt name the subject and say no chapter was chosen (T5).
     // TUTOR-KEY-TRUST-1: the prompt may say "I've flagged it" ONLY when the server will really log (verified uid + a keyed anchor + Firestore).
     const flagUid = await resolveFlagUid(req, anchorQuestion);
+    const checkInPlay = quickCheckInPlay(quickChecks, studentLast);
+    // Tutor replies from the first TAPPED check onward may state that check's answer, so they are never evidence that
+    // the tutor contradicted the anchor's key (also once the check itself has aged out of the request).
+    const firstTapped = rawKept.findIndex((m) => m.role === 'user' && m.check && typeof m.check.correct === 'boolean');
     const canFlag = !!flagUid;
     // TUTOR-VISUAL-1 V6: what this chapter may draw (biology / chemistry: nothing).
     const topicKeyIn = String(payload.topicKey || '').trim().toLowerCase();
     const drawKinds = drawKindsFor(subject, topicKeyIn);
     const systemPrompt = buildTutorSystemPrompt({ topicLabel: chapterGiven, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, canFlag, drawKinds,
       // TUTOR-POLISH-1: true only when logKeyDisputes WILL file the 'challenge' report this turn (same predicate as there).
-      keyDisputed: canFlag && studentDisputesKey(studentLast) });
+      keyDisputed: canFlag && !checkInPlay && studentDisputesKey(studentLast), checkInPlay });
 
     // Language stickiness (Stage-1 follow-up Fix 1). The leading system prompt's language
     // instruction loses weight against many recent turns in another language, so a selector
@@ -1406,12 +1419,13 @@ function createTutorRoute(deps) {
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the quick check question shown in this chat, its options and its key are in your instructions. ` +
         `If the message above is about it, answer from them: never say you cannot see it and never ask the student to share it. ` +
+        `If it says they have NOT answered it yet, give a hint, not the key, unless they clearly ask for the answer. ` +
         `If the message is about something else, ignore this note.]`;
     }
     // TUTOR-ANCHOR-KEY-1: earlier tutor turns that hedged or contradicted the key must not outweigh it.
     // TUTOR-CHALLENGE-1: with row-level mismatch evidence the main prompt already says the key may be mis-entered,
     // so the "key is final" note would contradict it - skip it then.
-    if (!detectKeyMismatch(anchorQuestion) && anchorNoteApplies(studentLast, convo.slice(0, -1).filter((t) => t.role === 'model').map((t) => t.parts[0].text), anchorQuestion)) {
+    if (!checkInPlay && !detectKeyMismatch(anchorQuestion) && anchorNoteApplies(studentLast, convo.slice(0, firstTapped >= 0 ? firstTapped : -1).filter((t) => t.role === 'model').map((t) => t.parts[0].text), anchorQuestion)) {
       convo[convo.length - 1].parts[0].text +=
         `\n\n[System note: the question the student is asking about, and its OFFICIAL ANSWER KEY, are in your ` +
         `instructions. The key is final: if you gave a different answer earlier in this chat, correct it plainly ` +
@@ -1568,7 +1582,7 @@ function createTutorRoute(deps) {
       }
       // TUTOR-KEY-TRUST-1: log disputes (server-only write, at most one per question/uid/day/kind). Never blocks or fails the reply.
       // Fire-and-forget: the reply never waits on the log (flushDisputeLogs lets tests await it).
-      track(logKeyDisputes({ uid: flagUid, anchorQuestion, studentLast, modelFlag: flagOut.keyFlag }));
+      track(logKeyDisputes({ uid: flagUid, anchorQuestion, studentLast: checkInPlay ? '' : studentLast, modelFlag: checkInPlay ? null : flagOut.keyFlag }));
       // TUTOR-FIX-1: honest cut-off signal — true only when the model stopped at its token limit.
       const truncated = Boolean(reply && reply.finishReason === 'MAX_TOKENS');
       // offerSource is additive ('model' | 'safety-net' | null); older clients ignore it.

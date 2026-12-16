@@ -86,6 +86,7 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
         chosen = null; // no bank, no check: the tutor simply carries on
       }
       if (!live) return;
+      setPicked(null); // a new question (the concept changed) never inherits the last one's tap
       setQuestion(chosen);
       if (chosen) {
         onOfferedRef.current(chosen.id);

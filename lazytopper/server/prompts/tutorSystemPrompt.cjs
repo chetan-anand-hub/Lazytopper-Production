@@ -481,7 +481,7 @@ function syllabusBlock() {
  *   (routes/tutor.cjs normalizeAnchorQuestion). Absent -> no block. The key is FINAL.
  * @returns {string}
  */
-function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
+function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language, demoQuestion, figures, returnedWork, anchorQuestion, quickChecks, checkInPlay, canFlag, keyDisputed, nowMs, drawKinds } = {}) {
   const subj = subject === 'science' ? 'Science' : subject === 'maths' ? 'Maths' : 'Maths/Science';
   // TUTOR-FIX-2 T5: no chapter (a cold /tutor/10/:subject entry) -> the SUBJECT names the session,
   // never "this topic".
@@ -652,9 +652,9 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
 
   lines.push(returnedWorkBlock(returnedWork));
 
-  lines.push(anchorQuestionBlock(anchorQuestion, canFlag === true, keyDisputed === true && canFlag === true));
+  lines.push(anchorQuestionBlock(anchorQuestion, canFlag === true, keyDisputed === true && canFlag === true, checkInPlay === true));
 
-  const quickCheckLines = quickCheckBlock(quickChecks, !!(anchorQuestion || returnedWork));
+  const quickCheckLines = quickCheckBlock(quickChecks, !!(anchorQuestion || returnedWork), checkInPlay === true);
   if (quickCheckLines) lines.push(quickCheckLines);
 
   lines.push(honestyBlock());
@@ -1370,7 +1370,7 @@ function returnedWorkBlock(returnedWork) {
  * the answer alone (CLAUDE.md section 13): no partial-credit talk. The demonstration question keeps its own
  * job ("see how it's solved"); for "this question" this block wins.
  */
-function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed) {
+function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed, checkInPlay) {
   const a = anchorQuestion && typeof anchorQuestion === 'object' ? anchorQuestion : null;
   const text = a && typeof a.questionText === 'string' ? a.questionText.trim() : '';
   if (!text) return '';
@@ -1386,10 +1386,14 @@ function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed) {
   const format = typeof a.format === 'string' && a.format.trim() ? `${a.format.trim()} ` : '';
   const parts = [
     `\nTHE QUESTION THE STUDENT OPENED THIS CHAT ABOUT, WITH ITS OFFICIAL ANSWER KEY (context to teach from - nobody in the chat said this)`,
-    `The student came here from THIS exact ${marks}${format}question and is looking at it right now. When they say "this question", "the answer", ` +
-      `"the right option" or name an option letter, they mean it - not the demonstration question and not another one. ` +
+    (checkInPlay
+      ? `The student came here from THIS exact ${marks}${format}question, but the chat has moved on to the QUICK CHECK described below: ` +
+        `"this question", "the answer" or an option letter now means the quick check. Use THIS block only when they clearly go back to the ` +
+        `question they came in with; its key says nothing about the quick check. `
+      : `The student came here from THIS exact ${marks}${format}question and is looking at it right now. When they say "this question", "the answer", ` +
+        `"the right option" or name an option letter, they mean it - not the demonstration question and not another one. `) +
       `PRECEDENCE: if an "EARLIER MARKED QUESTION" or "WORK THE STUDENT JUST HAD BOARD-MARKED" block appears above, that is earlier context; ` +
-      `questions about "this question" refer to THIS anchored question. The question and its options are written below, so never say you cannot see them.`,
+      (checkInPlay ? `` : `questions about "this question" refer to THIS anchored question. `) + `The question and its options are written below, so never say you cannot see them.`,
     `- The question, complete and verbatim:\n    "${q(text.slice(0, 3000))}"`,
   ];
   if (options.length) parts.push(`- The options:\n${options.map((o) => `    ${q(o)}`).join('\n')}`);
@@ -1473,7 +1477,7 @@ function anchorQuestionBlock(anchorQuestion, canFlag, keyDisputed) {
  * (16 Dec, Heredity): the card's own "Explain this one" asked "Why is the answer B?" and the tutor said it could
  * not see the question. Emitted only when a check was shown, so every other prompt is byte-unchanged.
  */
-function quickCheckBlock(quickChecks, hasOtherQuestion) {
+function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
   const list = (Array.isArray(quickChecks) ? quickChecks : []).filter((c) => c && typeof c.questionText === 'string' && c.questionText.trim());
   if (!list.length) return '';
   const q = (v) => String(v).replace(/["\u201c\u201d]/g, "'");
@@ -1501,11 +1505,14 @@ function quickCheckBlock(quickChecks, hasOtherQuestion) {
   });
   parts.push(
     `RULES FOR A QUICK CHECK:\n` +
+      (hasOtherQuestion && !checkInPlay
+        ? `- "The quick check" or "the question you gave" means the check above. Any other "this question", "the answer" or option letter still means the question they opened this chat about.\n`
+        :
       `- "The quick check", "the question you gave", "this question", "the answer" or an option letter means a check above` +
       (list.length > 1 ? `: the one the student tapped or was just discussing, otherwise the newest` : '') + `. ` +
       (hasOtherQuestion
         ? `The question they opened this chat about is separate: when they clearly mean that one ("my question", their marks, their working), answer about that one.\n`
-        : `\n`) +
+        : `\n`)) +
       `- Tapped: explain why the key is right, and if they picked another option, why that one is wrong. The key is final unless a ROW CHECK says otherwise.\n` +
       `- Not answered yet: do not give the key away. Help with a hint and let them try, unless they clearly ask for the answer.\n` +
       `- If their message is about something else, answer that and do not bring the check up.\n` +
