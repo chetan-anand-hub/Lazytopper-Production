@@ -1,3 +1,8 @@
+## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`) - MERGED
+
+- DONE, search and AI visibility: `#2157` FREE-CHANNELS-1. DONE, tutor display: `#2158` TUTOR-FORMULA-BREAKS-1.
+- OPEN: `[FU-C12-APPLIED-CHAPTER-LIST]`, `[FU-C12-LCP-8S]`, `[FU-INP-244]`, production-model Hinglish re-check.
+
 ## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`) - MERGED
 
 - DONE, tutor loop: `#2147`, `#2148`, `#2149`, `#2150`, `#2152`, `#2153`. DONE, display: `#2151`.

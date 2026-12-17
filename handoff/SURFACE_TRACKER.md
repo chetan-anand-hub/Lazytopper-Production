@@ -1,3 +1,11 @@
+> **2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** none changed.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Tutor | no empty line after a displayed formula (`#2158`) | **merged** | `[FU-TUTOR-INSIDEMATH-LINEBREAK]` |
+| Free study material, daily-question and free-MCQ pages | formula sheets, channels, Test Series links (`#2157`) | **merged, live, live-verified** | - |
+| Class 12 pages | text for crawlers that run no scripts (`#2157`); nothing on screen changed | **merged, live** | - |
+
 > **2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** no mark, mistake type or grader prompt moved on any of the six. Their saved results are now READ by the tutor as a whole paper.
 
 | surface | what moved (PR) | state | owed |

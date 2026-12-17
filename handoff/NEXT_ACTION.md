@@ -1,3 +1,14 @@
+## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`6b84a56e`** (`#2158`).
+
+1. **Channel posts** for the Class 10 and Class 12 Test Series: drafts are with the owner; post only after his yes.
+2. **Ads:** 19 Dec Board Pass to Rs 1,950 only if it is not learning; judge 22 Dec. Detail: Project doc `claude/ADS_CHANGE_LOG_PART2.md`.
+3. `[FU-C12-APPLIED-CHAPTER-LIST]`, then `[FU-C12-LCP-8S]`, `[FU-INP-244]`.
+4. Production-model Hinglish re-check of the tutor; Firestore TTL Serving check (`[FU-PARENT-REPORT-TTL]`); 13 Dec carry-overs; low tutor leftovers, now with `[FU-TUTOR-INSIDEMATH-LINEBREAK]`.
+
+**Owner to-dos (remind):** AI Studio backup payment; Meta daily spend from Pallabi; two Class 12 test purchases; Resend plan; reCAPTCHA Enterprise check.
+
 ## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`11588409`** (`#2153`).
