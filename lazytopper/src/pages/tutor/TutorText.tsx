@@ -9,7 +9,8 @@
 // TUTOR-BULLETS-1 — likewise a line that starts with a markdown bullet (`* ` or `- `) shows as `• `,
 // so the student never sees a stray asterisk. Only at the start of a line, never inside a math span.
 
-import React from "react";
+import React, { useMemo } from "react";
+import katex from "katex";
 import { MathText } from "../../components/question/MathText";
 
 export interface TextPart {
@@ -81,17 +82,70 @@ export function unnestMath(text: string): string {
     .replace(/(?<![^\s(:])\${1,2} ?(\\\([^$\n]{1,400}\\\)|\\\[[^$\n]{1,400}\\\]) ?\${1,2}(?![A-Za-z0-9\\])/g, "$1");
 }
 
-/** TUTOR-FORMULA-BREAKS-1 (owner, 17 Dec 2026) - a displayed formula `\\[ ... \\]` is already its own block with its own spacing, and
- *  the bubble keeps newlines (pre-wrap), so the newline the model writes after it showed as an extra empty line. The newlines that
- *  touch a displayed formula are dropped; every other newline stays. Only a balanced `\\[ ... \\]` pair counts. */
+/** Does KaTeX draw this as a displayed block? A formula it cannot read shows as inline red text, so its newlines must stay. */
+function drawsAsBlock(latex: string): boolean {
+  if (!latex.trim()) return false;
+  try {
+    katex.renderToString(latex, { displayMode: true, throwOnError: true, output: "html", trust: false, strict: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** TUTOR-FORMULA-BREAKS-1 (owner, 17 Dec 2026) - a displayed formula \[ ... \] is its own block with its own spacing, and the
+ *  bubble keeps newlines (pre-wrap), so the newline the model writes after it showed as an extra empty line. Newlines touching a
+ *  displayed formula that really draws are dropped; every other newline stays. Display only: the stored message is untouched. */
 export function tidyFormulaBreaks(text: string): string {
-  return text.replace(/(?:[ \t]*\n)*[ \t]*((?<!\\)\\\[(?:(?!(?<!\\)\\\])[\s\S])*(?<!\\)\\\])(?:[ \t]*\n)*/g, "$1");
+  if (!text.includes("\\[")) return text;
+  let out = "";
+  let i = 0;
+  let afterBlock = false;
+  const addGap = (gap: string, beforeBlock: boolean): void => {
+    let g = gap;
+    if (afterBlock) {
+      const lead = /^\s*/.exec(g)?.[0] ?? "";
+      const nl = lead.lastIndexOf("\n");
+      if (nl !== -1) g = g.slice(nl + 1);
+    }
+    if (beforeBlock) {
+      const body = g.trimEnd();
+      if (g.indexOf("\n", body.length) !== -1) g = body;
+    }
+    out += g;
+  };
+  let gapStart = 0;
+  while (i < text.length) {
+    if (text[i] !== "\\") {
+      i += 1;
+      continue;
+    }
+    if (text[i + 1] !== "[") {
+      i += 2; // any other escape, "\\" included: "\\[2pt]" is not a delimiter
+      continue;
+    }
+    const close = text.indexOf("\\]", i + 2);
+    if (close === -1) break;
+    if (!drawsAsBlock(text.slice(i + 2, close))) {
+      i = close + 2;
+      continue;
+    }
+    addGap(text.slice(gapStart, i), true);
+    out += text.slice(i, close + 2);
+    afterBlock = true;
+    i = close + 2;
+    gapStart = i;
+  }
+  addGap(text.slice(gapStart), false);
+  return out;
 }
 
 export function TutorText({ text: raw }: { text: string }): React.ReactElement {
-  const text = tidyFormulaBreaks(tidyBullets(unnestMath(String(raw ?? ""))));
-  const parts = splitBold(text);
-  if (parts.length === 1 && !parts[0].bold) return <MathText text={text} />;
+  const parts = useMemo(
+    () => splitBold(tidyBullets(unnestMath(String(raw ?? "")))).map((p) => (p.bold ? p : { ...p, text: tidyFormulaBreaks(p.text) })),
+    [raw],
+  );
+  if (parts.length === 1 && !parts[0].bold) return <MathText text={parts[0].text} />;
   return (
     <>
       {parts.map((p, i) =>
