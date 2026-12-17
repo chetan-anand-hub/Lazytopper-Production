@@ -59,7 +59,7 @@ function seriesHead(paper: "Standard" | "Applied", code: "041" | "241"): C12SeoH
     description:
       `CBSE Class 12 ${paper} Mathematics (${code}) test series: ${C12_SEO_CHAPTER_TESTS} chapter tests + ${C12_SEO_FULL_PAPERS} full ` +
       `board-pattern papers, answers step-marked like a CBSE examiner. ${PRICE}.`,
-    lastmod: "2026-12-13",
+    lastmod: "2026-12-17",
   };
 }
 
@@ -70,14 +70,14 @@ export const C12_SEO_HEADS: Readonly<Record<string, C12SeoHead>> = {
     description:
       "CBSE Class 12 Maths for the 2027 boards: Standard (041) and Applied (241) Test Series with written answers " +
       "marked like a CBSE examiner, plus Exam Trends.",
-    lastmod: "2026-12-13",
+    lastmod: "2026-12-17",
   },
   "/class-12/maths": {
     title: "Class 12 Maths: Standard (041) or Applied (241) | LazyTopper",
     description:
       "Choose your CBSE Class 12 Maths paper, Standard (041) or Applied (241), then open its Test Series " +
       `(${SERIES}) or Exam Trends.`,
-    lastmod: "2026-12-13",
+    lastmod: "2026-12-17",
   },
   "/class-12/maths/standard/test-series": seriesHead("Standard", "041"),
   "/class-12/maths/applied/test-series": seriesHead("Applied", "241"),
@@ -85,14 +85,14 @@ export const C12_SEO_HEADS: Readonly<Record<string, C12SeoHead>> = {
     title: "Class 12 Maths Exam Trends: Chapter Weightage | LazyTopper",
     description:
       "CBSE Class 12 Standard Maths (041): every chapter ranked into three priority bands from ten CBSE board exams.",
-    lastmod: "2026-12-13",
+    lastmod: "2026-12-17",
   },
   "/class-12/pricing": {
     title: "Class 12 Maths Test Series Pricing | LazyTopper",
     description:
       `Class 12 Maths Test Series: Standard (041) and Applied (241), sold separately, each ${PRICE}. ` +
       `One payment, valid till ${C12_SEO_VALID_TILL}; nothing renews.`,
-    lastmod: "2026-12-13",
+    lastmod: "2026-12-17",
   },
 };
 

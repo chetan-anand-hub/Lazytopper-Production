@@ -75,6 +75,7 @@ import { faqJsonLdForPath } from "../../src/components/seo/faqContent";
 import { packsAnswerJsonLd } from "../../src/components/seo/packsProductLd";
 import { testimonialVideoJsonLdFor } from "./testimonialVideoJsonLd";
 import { C12_SEO_HEADS, C12_SEO_OG_IMAGE, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
+import { class12NoscriptBody } from "./class12StaticBody";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const LAZYTOPPER_ROOT = resolve(here, "..", "..");
@@ -929,6 +930,8 @@ export function writeClass12Seo(outDir: string, template: string, flag: string |
     let html = applyHead(template, { path, url: c12SeoUrl(path), title: head.title, description: head.description });
     html = replaceExactlyOnce(html, OG_IMAGE_TAG, `<meta property="og:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta property=og:image>", path);
     html = replaceExactlyOnce(html, TWITTER_IMAGE_TAG, `<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta name=twitter:image>", path);
+    // FREE-CHANNELS-1: readable text for crawlers that run no scripts (the page body is client-rendered).
+    html = replaceExactlyOnce(html, /<\/body>/, `${class12NoscriptBody(path)}\n  </body>`, "</body>", path);
     const relative = path.replace(/^\//, "");
     for (const target of [`${relative}.html`, join(relative, "index.html")]) {
       const file = join(outDir, target);

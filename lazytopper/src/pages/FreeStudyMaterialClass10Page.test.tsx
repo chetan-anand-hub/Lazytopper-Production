@@ -30,12 +30,12 @@ describe("FREE-DL-1 /free-study-material-class-10", () => {
   it("every download is a committed file under public/, saved with the download attribute", () => {
     const { container } = page();
     const downloads = [...container.querySelectorAll("a[download]")].map((a) => a.getAttribute("href") as string);
-    expect(downloads.length).toBe(6 + 26);
+    expect(downloads.length).toBe(8 + 26);
     for (const href of downloads) {
       expect(href.startsWith("/")).toBe(true);
       expect(existsSync(resolve(process.cwd(), "public", href.slice(1))), href).toBe(true);
     }
-    for (const id of ["free-dl-syllabus", "free-dl-keywords", "free-dl-rubric"]) expect(screen.getByTestId(id)).toBeTruthy();
+    for (const id of ["free-dl-formula-maths", "free-dl-formula-physics", "free-dl-syllabus", "free-dl-keywords", "free-dl-rubric"]) expect(screen.getByTestId(id)).toBeTruthy();
   });
 
   it("FREE-PYQ-2: 26 chapter PYQ files are open; the two whole-subject files go through a free sign-in back to this page", () => {
@@ -51,6 +51,13 @@ describe("FREE-DL-1 /free-study-material-class-10", () => {
       expect(decodeURIComponent(href.split("redirect=")[1])).toBe(`${FREE_STUDY_PATH}?pyq=${subject}`);
       expect(existsSync(resolve(process.cwd(), "public", `free/pyq/lazytopper-class-10-${subject}-all-chapters-pyqs.pdf`))).toBe(true);
     }
+  });
+
+  it("FREE-CHANNELS-1: names all three channels, what each gives, and links them by our short links", () => {
+    page();
+    const list = screen.getByTestId("free-channels");
+    expect([...list.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/whatsapp", "/telegram", "/discord"]);
+    expect(list.textContent).toMatch(/formula sheets/);
   });
 
   it("sells nothing, claims no affiliation, and uses none of the banned words", () => {
