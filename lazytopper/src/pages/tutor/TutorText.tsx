@@ -81,8 +81,15 @@ export function unnestMath(text: string): string {
     .replace(/(?<![^\s(:])\${1,2} ?(\\\([^$\n]{1,400}\\\)|\\\[[^$\n]{1,400}\\\]) ?\${1,2}(?![A-Za-z0-9\\])/g, "$1");
 }
 
+/** TUTOR-FORMULA-BREAKS-1 (owner, 17 Dec 2026) - a displayed formula `\\[ ... \\]` is already its own block with its own spacing, and
+ *  the bubble keeps newlines (pre-wrap), so the newline the model writes after it showed as an extra empty line. The newlines that
+ *  touch a displayed formula are dropped; every other newline stays. Only a balanced `\\[ ... \\]` pair counts. */
+export function tidyFormulaBreaks(text: string): string {
+  return text.replace(/(?:[ \t]*\n)*[ \t]*((?<!\\)\\\[(?:(?!(?<!\\)\\\])[\s\S])*(?<!\\)\\\])(?:[ \t]*\n)*/g, "$1");
+}
+
 export function TutorText({ text: raw }: { text: string }): React.ReactElement {
-  const text = tidyBullets(unnestMath(String(raw ?? "")));
+  const text = tidyFormulaBreaks(tidyBullets(unnestMath(String(raw ?? ""))));
   const parts = splitBold(text);
   if (parts.length === 1 && !parts[0].bold) return <MathText text={text} />;
   return (
