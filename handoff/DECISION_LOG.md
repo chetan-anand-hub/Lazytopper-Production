@@ -1,3 +1,13 @@
+## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 17 Dec; the rest **[coordinator]**.
+
+- [owner] 07:58: no ad money on free downloads; show the free pages on Google, Bing, `llms.txt` and AI tools instead. Reason: 173 clicks, Rs 14,633, no purchase in 30 days.
+- [owner] 07:59, 08:16, 08:17: make the WhatsApp, Telegram and Discord channels findable, link them with the site for search and sales, and market the Class 10 and Class 12 Test Series on them.
+- [owner] Merge approval for this session's PRs.
+- [coordinator] Class 12 crawler text is a `<noscript>` block. Reason: nothing on screen, no layout shift and no script-budget cost, and it states only what the pages show.
+- [coordinator] The formula newline is trimmed at display, not in the prompt. Reason: it also fixes saved chats and does not depend on the model obeying.
+
 ## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 16 Dec; the rest **[coordinator]**.

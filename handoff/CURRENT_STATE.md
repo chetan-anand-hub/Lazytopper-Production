@@ -1,3 +1,18 @@
+## [CURRENT - 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)]
+
+*(Daily docs PR for the merges after `#2153` under CLAUDE.md section 10. Trunk at writing: **`6b84a56e`** (`#2158`). Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs [git: REST `pulls/<N>/merge`, each on trunk]; live checks [coordinator]; rulings [owner].
+
+**Stage.** Free material, the three channels and Class 12 are readable by search engines and AI crawlers. Tutor replies no longer show an empty line after a formula. **PR state:** none open.
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2157` | `d40549fd` | FREE-CHANNELS-1: Maths and Physics formula sheets (until now only on Discord and Telegram) on `/free-study-material-class-10`, watermarked; a channels section and two FAQs there; formula-sheet and channel answers in `llms.txt`; Test Series and channel links on the daily-question and free-MCQ pages; a `<noscript>` text block on the six Class 12 pages, whose served body was empty |
+| `#2158` | `6b84a56e` | TUTOR-FORMULA-BREAKS-1: newlines touching a displayed formula are dropped at render in `TutorText`; stored messages, prompts and grading unchanged |
+
+**Live [coordinator].** `#2157`: both PDFs 200, page checked on desktop and 390px, IndexNow 200 for 51 changed URLs, sitemap resubmitted (204), Google indexing requested for the free page.
+
 ## [CURRENT - 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)]
 
 *(Daily docs PR for the merges after `#2144` (`acb48cc3`) under CLAUDE.md section 10. Trunk at writing: **`11588409`** (`#2153`). Earlier `[CURRENT ...]` blocks are left as written.)*

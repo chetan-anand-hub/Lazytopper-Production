@@ -1,3 +1,13 @@
+## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)
+
+**PROVENANCE.** Merge SHAs [git: REST `pulls/<N>/merge`, each on trunk]; live checks [coordinator]; rulings [owner].
+
+- Merged: `#2157`, `#2158`. No grading change, no change to marks.
+- The Discord server's only files that were nowhere on the site were the two formula sheets. Two lines in them were outside the 2026-27 syllabus (the irrationality of the root of a general prime; the red Sun at sunrise and sunset) and were replaced before publishing.
+- The committed `llms.txt` is Class 10 only by design: the build adds Class 12. Read the LIVE file before judging what AI tools see.
+- Tutor: the owner reported one unnecessary line break. Reproduced on his Arithmetic Progression chat: 14 of 14 displayed formulas were followed by one. Independent review PASS-WITH-NOTES; its three notes were fixed and tested.
+- Ads (off-repo): budgets cut to Rs 6,400 a running day, Gulf, Delhi NCR and Mumbai paused, 16 free-page sitelinks paused (Part 2 log).
+
 ## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)
 
 **PROVENANCE.** Merge SHAs [git: REST `pulls/<N>/merge`, each on trunk]; live checks [coordinator, on the owner's account and the production model]; rulings [owner].

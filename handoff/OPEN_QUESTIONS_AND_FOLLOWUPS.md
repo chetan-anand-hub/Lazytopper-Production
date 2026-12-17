@@ -24,6 +24,11 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)
+
+### `[FU-TUTOR-INSIDEMATH-LINEBREAK]` - OPEN - LOW
+In `TutorText.tsx`, `insideMath` counts a LaTeX line break with spacing (`\\\\[2pt]`) as an opening delimiter, so in a reply that has one, later bullets and bold stay as raw `*` and `**`. Found by the independent review of `#2158`; it was there before that PR.
+
 ## 2026-12-16 (daily; covers 16 Dec merges, written 16 Dec IST) - trunk #2147 to #2153 (trunk `11588409`)
 
 ### [FU-C12-APPLIED-CHAPTER-LIST]
