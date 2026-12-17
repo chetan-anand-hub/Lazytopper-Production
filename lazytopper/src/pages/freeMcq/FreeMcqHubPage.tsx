@@ -53,6 +53,9 @@ export default function FreeMcqHubPage() {
           <h2 id="mcq-more">Study more</h2>
           <ul className="lt-mcq__links">
             <li><Link to={FREE_MCQ_CHECKER_TO}>{FREE_MCQ_CHECKER_LABEL}</Link></li>
+            {/* FREE-CHANNELS-1: the pages our channel posts land on lead to the Test Series and to the channels. */}
+            <li><Link to="/test-series">CBSE Class 10 Test Series, Maths and Science</Link></li>
+            <li><Link to="/free-study-material-class-10">Free PDFs and our free WhatsApp, Telegram and Discord channels</Link></li>
             <li><Link to="/cbq-class-10">Class 10 CBQs by chapter</Link></li>
             <li><Link to="/question-bank-class-10">Class 10 question bank</Link></li>
           </ul>

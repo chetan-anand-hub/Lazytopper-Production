@@ -156,7 +156,17 @@ export const FREE_STUDY_FAQ: readonly FaqItem[] = [
   {
     question: "Are these Class 10 PDFs really free?",
     answer:
-      "Yes. The chapter-wise PYQ files, the syllabus weightage sheet, the must-write keywords for all 27 chapters, the examiner-style grading rubric and the Crash Course sample chapters download with no sign-up and no payment. Only the all-chapters PYQ file for a subject asks for a free sign-in.",
+      "Yes. The formula sheets, the chapter-wise PYQ files, the syllabus weightage sheet, the must-write keywords for all 27 chapters, the examiner-style grading rubric and the Crash Course sample chapters download with no sign-up and no payment. Only the all-chapters PYQ file for a subject asks for a free sign-in.",
+  },
+  {
+    question: "Where can I download a Class 10 formula sheet PDF for free?",
+    answer:
+      "On this page. The Maths formula sheet (7 pages, one per unit) and the Physics formula sheet (4 pages, one per chapter) cover the CBSE 2026-27 syllabus and download with no sign-up.",
+  },
+  {
+    question: "Is there a free WhatsApp, Telegram or Discord channel for CBSE Class 10?",
+    answer:
+      "Yes. LazyTopper has a free WhatsApp channel, a free Telegram channel and a free Discord server for CBSE Class 10 Maths and Science. Each posts the Important Question of the Day with its step-marked answer. The Discord server also has rooms for free chapter MCQs, formula sheets, the official CBSE sample papers and doubts. The links are on this page.",
   },
   {
     question: "Which years do the chapter-wise PYQs cover?",

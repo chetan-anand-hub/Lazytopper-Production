@@ -110,6 +110,9 @@ export default function DailyQuestionPage() {
             <li>
               <Link to={DAILY_HUB_PATH} data-testid="daily-hub-link">All Important Questions of the Day</Link>
             </li>
+            {/* FREE-CHANNELS-1: the pages our channel posts land on lead to the Test Series and to the channels. */}
+            <li><Link to="/test-series">CBSE Class 10 Test Series, Maths and Science</Link></li>
+            <li><Link to="/free-study-material-class-10">Free PDFs and our free WhatsApp, Telegram and Discord channels</Link></li>
           </ul>
         </section>
 

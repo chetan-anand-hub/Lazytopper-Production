@@ -714,10 +714,10 @@ describe("FU-C12-INDEXING-SUBMIT: the Class 12 URLs reach the ping diff", () => 
     const after = c12PingAfter(SITEMAP_BEFORE, "1");
     expect(PING_SRC).toContain(C12_PING_MARKER);
     expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", SEO_SRC, PING_SRC), after)).toEqual([]);
-    const moved = SEO_SRC.replace(/("\/class-12\/pricing":[\s\S]*?lastmod: ")2026-12-13/, "$12026-12-01");
+    const moved = SEO_SRC.replace(/("\/class-12\/pricing":[\s\S]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-12-01");
     expect(moved).not.toBe(SEO_SRC);
     expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", moved, PING_SRC), after)).toEqual([c12SeoUrl("/class-12/pricing")]);
-    const seriesMoved = SEO_SRC.replace(/(function seriesHead[\s\S]*?lastmod: ")2026-12-13/, "$12026-12-01");
+    const seriesMoved = SEO_SRC.replace(/(function seriesHead[\s\S]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-12-01");
     expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", seriesMoved, PING_SRC), after)).toEqual([
       c12SeoUrl("/class-12/maths/standard/test-series"),
       c12SeoUrl("/class-12/maths/applied/test-series"),

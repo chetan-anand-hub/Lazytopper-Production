@@ -191,6 +191,12 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
         const robots = a.match(/<meta\b[^>]*name="robots"[^>]*>/gi) ?? [];
         expect(robots).toHaveLength(1);
         expect(robots[0]).not.toMatch(/noindex/);
+        // FREE-CHANNELS-1: a crawler that runs no scripts reads real text, with only the Class 12 price in it.
+        const ns: string[] = a.match(/<noscript><main>[\s\S]*?<\/main><\/noscript>/g) ?? [];
+        expect(ns, path).toHaveLength(1);
+        expect((ns[0] ?? "").replace(/<[^>]+>/g, " ").length, path).toBeGreaterThan(300);
+        for (const m of (ns[0] ?? "").match(/₹[\d,]+/g) ?? []) expect(m).toBe("₹1,499");
+        expect((ns[0] ?? "")).not.toContain(`href="${path}"`);
       }
       expect(readFileSync(join(dir, "sitemap.xml"), "utf8")).toBe(withC12Sitemap(SITEMAP));
       expect(readFileSync(join(dir, "llms.txt"), "utf8")).toBe(withC12Llms(LLMS));

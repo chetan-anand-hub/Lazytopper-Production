@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import SeoLandingShell from "../components/seoPages/SeoLandingShell";
 import { FREE_STUDY_PATH } from "../components/seoPages/seoPages";
-import { GRADING_RUBRIC_PDF, SYLLABUS_2027_PDF } from "../config/freeDownloads";
+import { FORMULA_SHEET_MATHS_PDF, FORMULA_SHEET_PHYSICS_PDF, GRADING_RUBRIC_PDF, SYLLABUS_2027_PDF } from "../config/freeDownloads";
 import { FREE_STUDY_FAQ } from "../components/seo/faqContent";
 import FreePyqBundleLink from "../components/seoPages/FreePyqBundleLink";
 import { FREE_PYQ_YEARS, freePyqChapters } from "../lib/packs/freePyq";
@@ -25,13 +25,31 @@ interface FreePdf {
 }
 
 /** The free channels (short links on our domain: vercel.json redirects to the WhatsApp channel, Telegram and Discord). */
-const CHANNELS: ReadonlyArray<{ label: string; href: string }> = [
-  { label: "WhatsApp", href: "/whatsapp" },
-  { label: "Telegram", href: "/telegram" },
-  { label: "Discord", href: "/discord" },
+const CHANNELS: ReadonlyArray<{ label: string; href: string; what: string }> = [
+  { label: "WhatsApp channel", href: "/whatsapp", what: "the Important Question of the Day every morning, with its step-marked answer, and links to new free PDFs." },
+  { label: "Telegram channel", href: "/telegram", what: "the same daily question, plus free PDFs you can save and print." },
+  {
+    label: "Discord server",
+    href: "/discord",
+    what: "the freebies sorted into rooms: daily question, free Maths MCQs, free Science MCQs, formula sheets, the official CBSE sample papers, and a room to ask doubts.",
+  },
 ];
 
 const PDFS: readonly FreePdf[] = [
+  {
+    href: FORMULA_SHEET_MATHS_PDF,
+    title: "Maths formula sheet: every unit",
+    what: "All Class 10 Maths formulas for 2026-27, one page per unit: algebra, coordinate geometry, trigonometry values and identities, areas, volumes, statistics and probability, with board tips.",
+    pages: "7 pages",
+    testId: "free-dl-formula-maths",
+  },
+  {
+    href: FORMULA_SHEET_PHYSICS_PDF,
+    title: "Physics formula sheet: all 4 chapters",
+    what: "Light, the Human Eye, Electricity and Magnetic Effects: formulas, sign convention, units and rules, one page per chapter.",
+    pages: "4 pages",
+    testId: "free-dl-formula-physics",
+  },
   {
     href: SYLLABUS_2027_PDF,
     title: "Syllabus 2027: unit weightage and high-yield portions",
@@ -63,7 +81,7 @@ export default function FreeStudyMaterialClass10Page() {
       path={FREE_STUDY_PATH}
       testId="free-study-page"
       eyebrow="CBSE Class 10 · Maths and Science · 2026-27"
-      sub="Free PDFs for the 2027 boards: chapter-wise previous year questions with solutions, the syllabus with unit marks, the must-write keywords of every chapter, an examiner-style grading rubric and sample Crash Course chapters. No sign-up needed to download."
+      sub="Free PDFs for the 2027 boards: Maths and Physics formula sheets, chapter-wise previous year questions with solutions, the syllabus with unit marks, the must-write keywords of every chapter, an examiner-style grading rubric and sample Crash Course chapters. No sign-up needed to download."
       cta={{ to: "#free-pdfs", label: "Download the free PDFs", testId: "free-cta-hero" }}
       faq={FREE_STUDY_FAQ}
     >
@@ -157,15 +175,18 @@ export default function FreeStudyMaterialClass10Page() {
       </section>
 
       <section aria-labelledby="free-channels-h">
-        <h2 id="free-channels-h">New free PDFs on our channels</h2>
-        <p>Every new free PDF and the daily important question are posted on our WhatsApp, Telegram and Discord channels first.</p>
-        <div className="lt-seol__actions" data-testid="free-channels">
+        <h2 id="free-channels-h">Free WhatsApp, Telegram and Discord channels for Class 10</h2>
+        <p>LazyTopper runs three free channels for CBSE Class 10 Maths and Science. Joining costs nothing. Pick the app you already use:</p>
+        <ul data-testid="free-channels">
           {CHANNELS.map((l) => (
-            <a key={l.href} className="lt-seol__btn" href={l.href} target="_blank" rel="noopener">
-              {l.label} channel
-            </a>
+            <li key={l.href}>
+              <a href={l.href} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+              : {l.what}
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section aria-labelledby="free-check-h">
