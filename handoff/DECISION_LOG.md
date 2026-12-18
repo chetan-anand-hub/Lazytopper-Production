@@ -1,3 +1,12 @@
+## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 18 Dec; the rest **[coordinator]**.
+
+- [owner] 22:16: build the sign-in fix; merge approval for this session's PRs.
+- [coordinator] Popup, not a redirect fix, for the Android installed app. Reason: the redirect's state lives in one tab's sessionStorage and Android opens Google's return in another tab; the popup keeps the app window.
+- [coordinator] iOS home-screen apps are left on the redirect. Reason: no evidence of failure, and a popup from an iOS home-screen app is its own risk.
+- [coordinator] The UA read went into `authSignal.ts` rather than a new module. Reason: the SPEED-CI-3 guard lists every UA reader so the Answer Checker's first frame stays the same in-app; `authSignal.ts` is already on that list and the read happens on a Google tap only.
+
 ## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 17 Dec; the rest **[coordinator]**.

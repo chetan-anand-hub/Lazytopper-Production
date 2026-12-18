@@ -1,3 +1,8 @@
+## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
+
+### `[FU-GOOGLE-IOS-HOMESCREEN-REDIRECT]` - OPEN - LOW
+`#2162` keeps the popup only for the Android installed app. An iPhone home-screen app still takes the redirect (`inAppBrowser` excludes `standalone`, `utils/inAppBrowser.ts`). There is no evidence that it fails there. Test once from an iPhone home-screen icon; if it shows "missing initial state", extend `isAndroidInstalledApp` (rename) to iOS, checking first that the popup works in an iOS home-screen app.
+
 # STANDING RULES FOR THIS BOARD
 *(Permanent. Above the dated sections deliberately, so they do not scroll away. Added 2026-07-27.)*
 

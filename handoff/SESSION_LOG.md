@@ -1,3 +1,13 @@
+## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
+
+**PROVENANCE.** Merge SHA [git: REST `pulls/2162/merge`, content checked on trunk]; live check [owner, 18 Dec 23:52]; rulings [owner].
+
+- Merged: `#2162`. No grading change, no change to marks.
+- Owner report: Google sign-in failed on his Android phone in Chrome, while SMS OTP and desktop worked. Screenshot: Firebase "missing initial state". Cause found: the installed home-screen app (no address bar in the screenshot; manifest `display: standalone`) took the redirect, and Google's return landed in another tab. Owner's test: a normal Chrome tab worked.
+- Coordinator first misread the live authDomain (it is `www.lazytopper.com` with `VITE_GOOGLE_SIGNIN_MODE=redirect`, since 3 Nov) and corrected it before any change.
+- Independent review: PASS-WITH-FOLLOW-UP, then PASS; its two notes (no timeout, silent close) were fixed in the PR. CI's first run was red: the SPEED-CI-3 guard caught a new user-agent reader, which was moved into `authSignal.ts`.
+- Merged in a quiet Railway window (last grading log about 4 h old); live `/version.json` = `d9b7aeeb`.
+
 ## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)
 
 **PROVENANCE.** Merge SHAs [git: REST `pulls/<N>/merge`, each on trunk]; live checks [coordinator]; rulings [owner].
