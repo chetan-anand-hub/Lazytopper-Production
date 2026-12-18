@@ -14,6 +14,7 @@ import {
   trackLoginSuccess,
   withTimeout,
   currentGooglePopupMayHang,
+  currentIsAndroidInstalledApp,
   isPhoneClient,
   shouldRescueToPhone,
   describePhoneError,
@@ -2113,8 +2114,11 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       // Review of #1505: a redirect only survives storage partitioning when the authDomain IS this
       // host (the /__/auth proxy). Until VITE_FIREBASE_AUTH_DOMAIN is switched, everyone keeps the popup.
       sameHost: currentAuthDomainIsThisHost(),
+      // GOOGLE-PWA-POPUP-1 — the installed app on Android: Google's return lands in another tab.
+      installedApp: currentIsAndroidInstalledApp(),
     });
     if (flow === "redirect" && (await startGoogleRedirect())) return;
+    const popupMayHang = currentGooglePopupMayHang() || currentIsAndroidInstalledApp();
     // The popup — today's path. Also the one-time fallback when the redirect could not start.
     googleFlowRef.current = "popup";
     trackLoginAttempt("google", "popup");
@@ -2126,7 +2130,8 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     try {
       // SIGNIN-RESCUE-1 - the cap is armed ONLY where a popup can truly hang (in-app browsers / webviews).
       // Desktop and normal mobile browsers await the popup with no timeout, as before AUTH-SIGNAL-1.
-      await (currentGooglePopupMayHang()
+      // GOOGLE-PWA-POPUP-1 — the installed app on Android is capped and rescued like an in-app browser.
+      await (popupMayHang
         ? withTimeout(signInWithGoogle(), GOOGLE_POPUP_TIMEOUT_MS)
         : signInWithGoogle());
       // Navigation is handled by the `user` effect once auth state updates.
@@ -2147,7 +2152,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       // the buttons are simply ready again (the error above still counts it). EXCEPT in an in-app
       // browser (iOS Instagram / Facebook / YouTube): there Google shows disallowed_useragent and
       // closing that window is how the student gives up, so they still get the message + phone step.
-      const inAppClose = isGoogleCancel(err) && currentGooglePopupMayHang();
+      const inAppClose = isGoogleCancel(err) && popupMayHang;
       if (isGoogleCancel(err) && !inAppClose) return;
       const message = describeAuthError(err);
       if (shouldRescueToPhone(err) || inAppClose) {
