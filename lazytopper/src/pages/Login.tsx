@@ -44,6 +44,7 @@ import {
   chooseGoogleFlow,
   clearSigninIntent,
   currentAuthDomainIsThisHost,
+  currentIsAndroidInstalledApp,
   currentGoogleSigninMode,
   hasRedirectOptIn,
   noteRedirectOptIn,
@@ -2113,6 +2114,8 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       // Review of #1505: a redirect only survives storage partitioning when the authDomain IS this
       // host (the /__/auth proxy). Until VITE_FIREBASE_AUTH_DOMAIN is switched, everyone keeps the popup.
       sameHost: currentAuthDomainIsThisHost(),
+      // GOOGLE-PWA-POPUP-1 — the installed app on Android: Google's return lands in another tab.
+      installedApp: currentIsAndroidInstalledApp(),
     });
     if (flow === "redirect" && (await startGoogleRedirect())) return;
     // The popup — today's path. Also the one-time fallback when the redirect could not start.

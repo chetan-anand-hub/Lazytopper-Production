@@ -5,6 +5,7 @@ import {
   SIGNIN_INTENT_TTL_MS,
   authDomainIsThisHost,
   chooseGoogleFlow,
+  isAndroidInstalledApp,
   clearSigninIntent,
   hasRedirectOptIn,
   hasSigninIntent,
@@ -56,6 +57,20 @@ describe("GOOGLE-REDIRECT-1 · which flow", () => {
   it("review of #1505: never redirects when the authDomain is another host (storage partitioning)", () => {
     expect(chooseGoogleFlow({ mode: "redirect", optedIn: true, inApp: false, sameHost: false })).toBe("popup");
     expect(chooseGoogleFlow({ mode: "redirect-test", optedIn: true, inApp: false, sameHost: false })).toBe("popup");
+  });
+  it("GOOGLE-PWA-POPUP-1: the installed app on Android never redirects (Google's return lands in another tab)", () => {
+    expect(chooseGoogleFlow({ mode: "redirect", optedIn: false, inApp: false, sameHost: true, installedApp: true })).toBe("popup");
+    expect(chooseGoogleFlow({ mode: "redirect-test", optedIn: true, inApp: false, sameHost: true, installedApp: true })).toBe("popup");
+    // a normal Chrome tab is unchanged
+    expect(chooseGoogleFlow({ mode: "redirect", optedIn: false, inApp: false, sameHost: true, installedApp: false })).toBe("redirect");
+  });
+  it("isAndroidInstalledApp: Android AND an installed display mode; iPhone and normal tabs are not", () => {
+    const android = "Mozilla/5.0 (Linux; Android 14; RMX3741) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
+    const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+    expect(isAndroidInstalledApp(android, true)).toBe(true);
+    expect(isAndroidInstalledApp(android, false)).toBe(false);
+    expect(isAndroidInstalledApp(iphone, true)).toBe(false);
+    expect(isAndroidInstalledApp(undefined, true)).toBe(false);
   });
   it("authDomainIsThisHost: exact host, case-insensitive; empty never matches", () => {
     expect(authDomainIsThisHost("www.lazytopper.com", "www.lazytopper.com")).toBe(true);

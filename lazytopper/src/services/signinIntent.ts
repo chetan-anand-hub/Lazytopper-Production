@@ -103,16 +103,42 @@ export function currentAuthDomainIsThisHost(): boolean {
 }
 
 /**
- * Pure: which Google flow this tap uses. In-app browsers never redirect, and nor does a page
- * whose authDomain is another host (`sameHost` false), where the result would be lost.
+ * GOOGLE-PWA-POPUP-1 — the INSTALLED app (home-screen icon) on ANDROID. Leaving it for
+ * accounts.google.com opens Google in a separate Chrome tab, and Google's return lands THERE,
+ * where this tab's sessionStorage does not exist: Firebase's handler then stops on "missing initial
+ * state" (owner's phone, 18 Dec 2026; a normal Chrome tab signed in fine). So the installed app
+ * keeps the popup. iOS home-screen apps are left as they are (no evidence either way).
+ * Pure: the user agent and whether the page runs in an installed-app display mode.
+ */
+export function isAndroidInstalledApp(userAgent: unknown, installedDisplayMode: boolean): boolean {
+  return installedDisplayMode && typeof userAgent === "string" && /Android/i.test(userAgent);
+}
+
+export function currentIsAndroidInstalledApp(): boolean {
+  try {
+    const mm = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia : null;
+    const installed =
+      mm !== null &&
+      ["standalone", "fullscreen", "minimal-ui"].some((m) => mm.call(window, `(display-mode: ${m})`).matches);
+    return isAndroidInstalledApp(typeof navigator !== "undefined" ? navigator.userAgent : "", installed);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Pure: which Google flow this tap uses. In-app browsers never redirect, nor does the installed
+ * app on Android (`installedApp`, see above), nor a page whose authDomain is another host
+ * (`sameHost` false), where the result would be lost.
  */
 export function chooseGoogleFlow(input: {
   mode: GoogleSigninMode;
   optedIn: boolean;
   inApp: boolean;
   sameHost: boolean;
+  installedApp?: boolean;
 }): GoogleFlow {
-  if (input.inApp || !input.sameHost) return "popup";
+  if (input.inApp || input.installedApp || !input.sameHost) return "popup";
   if (input.mode === "redirect") return "redirect";
   if (input.mode === "redirect-test" && input.optedIn) return "redirect";
   return "popup";
