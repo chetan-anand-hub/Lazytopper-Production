@@ -1,3 +1,17 @@
+## [CURRENT - 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)]
+
+*(Daily docs PR for the merges after `#2159` under CLAUDE.md section 10. Trunk at writing: **`d9b7aeeb`** (`#2162`). Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHA [git: REST `pulls/2162/merge`, content checked on trunk]; live check [owner, 18 Dec 23:52]; rulings [owner].
+
+**Stage.** Google sign-in works from the installed home-screen app on Android. **PR state:** none open.
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2162` | `d9b7aeeb` | GOOGLE-PWA-POPUP-1: on Android in an installed display mode (`standalone` / `fullscreen` / `minimal-ui`), `chooseGoogleFlow` returns the popup instead of the redirect; that popup gets the in-app timeout cap and the phone rescue on close. Live read `currentIsAndroidInstalledApp` lives in `utils/authSignal.ts` (already a listed UA reader in the SPEED-CI-3 guard). Normal tabs, iOS and in-app browsers unchanged |
+
+**Live [owner].** Before: from the home-screen icon, Google returned to Firebase's handler page "Unable to process request due to missing initial state" (Google's return lands in a separate Chrome tab without the app's sessionStorage); a normal Chrome tab worked. After `#2162`: owner signed in with Google from the home-screen app on his Android phone (18 Dec 23:52).
+
 ## [CURRENT - 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)]
 
 *(Daily docs PR for the merges after `#2153` under CLAUDE.md section 10. Trunk at writing: **`6b84a56e`** (`#2158`). Earlier `[CURRENT ...]` blocks are left as written.)*

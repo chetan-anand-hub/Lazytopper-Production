@@ -1,3 +1,9 @@
+> **2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`) (CLAUDE.md section 10).** Merge SHA [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** none changed.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Login (Google) | installed Android app uses the popup, with timeout and phone rescue (`#2162`) | **merged, live, live-verified** | `[FU-GOOGLE-IOS-HOMESCREEN-REDIRECT]` |
+
 > **2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** none changed.
 
 | surface | what moved (PR) | state | owed |

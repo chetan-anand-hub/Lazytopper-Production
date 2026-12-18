@@ -1,3 +1,8 @@
+## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`) - MERGED
+
+- DONE, sign-in: `#2162` GOOGLE-PWA-POPUP-1 (live-verified by the owner on Android).
+- OPEN: `[FU-GOOGLE-IOS-HOMESCREEN-REDIRECT]`, `[FU-C12-APPLIED-CHAPTER-LIST]`, `[FU-C12-LCP-8S]`, `[FU-INP-244]`.
+
 ## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`) - MERGED
 
 - DONE, search and AI visibility: `#2157` FREE-CHANNELS-1. DONE, tutor display: `#2158` TUTOR-FORMULA-BREAKS-1.

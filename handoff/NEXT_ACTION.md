@@ -1,3 +1,14 @@
+## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`d9b7aeeb`** (`#2162`).
+
+1. **Ads (read only), 19 Dec after 06:37:** daily cost since 17 Dec, learning status, whether the scheduled check raised Board Pass to Rs 1,950. Judge purchases 22 Dec. No ads on Mondays and Fridays.
+2. Channel visits and orders: `ts10_dec`, `ts12_dec`, `formula_sheets`, `tg_start_pin`.
+3. `[FU-C12-APPLIED-CHAPTER-LIST]`, then `[FU-C12-LCP-8S]`, `[FU-INP-244]`.
+4. Production-model Hinglish re-check; `[FU-PARENT-REPORT-TTL]` Serving check; 13 Dec carry-overs; low tutor leftovers; `[FU-GOOGLE-IOS-HOMESCREEN-REDIRECT]` (low).
+
+**Owner to-dos (remind):** Google Ads balance; AI Studio backup payment; Meta daily spend from Pallabi; two Class 12 test purchases; Resend plan; reCAPTCHA Enterprise check.
+
 ## 2026-12-17 (daily; covers 17 Dec merges, written 17 Dec IST) - trunk #2157 to #2158 (trunk `6b84a56e`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`6b84a56e`** (`#2158`).
