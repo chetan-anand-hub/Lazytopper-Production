@@ -108,22 +108,11 @@ export function currentAuthDomainIsThisHost(): boolean {
  * where this tab's sessionStorage does not exist: Firebase's handler then stops on "missing initial
  * state" (owner's phone, 18 Dec 2026; a normal Chrome tab signed in fine). So the installed app
  * keeps the popup. iOS home-screen apps are left as they are (no evidence either way).
- * Pure: the user agent and whether the page runs in an installed-app display mode.
+ * Pure: the user agent and whether the page runs in an installed-app display mode. The live read
+ * (`currentIsAndroidInstalledApp`) is in utils/authSignal.ts, the sign-in module that already reads the UA.
  */
 export function isAndroidInstalledApp(userAgent: unknown, installedDisplayMode: boolean): boolean {
   return installedDisplayMode && typeof userAgent === "string" && /Android/i.test(userAgent);
-}
-
-export function currentIsAndroidInstalledApp(): boolean {
-  try {
-    const mm = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia : null;
-    const installed =
-      mm !== null &&
-      ["standalone", "fullscreen", "minimal-ui"].some((m) => mm.call(window, `(display-mode: ${m})`).matches);
-    return isAndroidInstalledApp(typeof navigator !== "undefined" ? navigator.userAgent : "", installed);
-  } catch {
-    return false;
-  }
 }
 
 /**

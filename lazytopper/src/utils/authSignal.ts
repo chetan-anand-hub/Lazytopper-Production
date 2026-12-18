@@ -1,5 +1,6 @@
 import { trackOnboardingEvent } from "../analytics/analytics";
 import { inAppBrowser, uaClass, type UaClass } from "./inAppBrowser";
+import { isAndroidInstalledApp } from "../services/signinIntent";
 
 /**
  * AUTH-SIGNAL-1 — measure and bound sign-in, and say something useful when it fails.
@@ -118,6 +119,22 @@ export function currentGooglePopupMayHang(): boolean {
   try {
     const nav = typeof navigator !== "undefined" ? (navigator as Navigator & { standalone?: boolean }) : null;
     return nav ? googlePopupMayHang(nav.userAgent, nav.standalone === true) : false;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * GOOGLE-PWA-POPUP-1 — the live read for `isAndroidInstalledApp` (services/signinIntent.ts): Android
+ * AND the page runs as the installed home-screen app. Read on a Google tap only; renders nothing.
+ */
+export function currentIsAndroidInstalledApp(): boolean {
+  try {
+    const mm = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia : null;
+    const installed =
+      mm !== null &&
+      ["standalone", "fullscreen", "minimal-ui"].some((m) => mm.call(window, `(display-mode: ${m})`).matches);
+    return isAndroidInstalledApp(typeof navigator !== "undefined" ? navigator.userAgent : "", installed);
   } catch {
     return false;
   }
