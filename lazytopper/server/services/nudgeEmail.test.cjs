@@ -956,6 +956,17 @@ test('comeback: eligibility - 2..30 days, zero activity, once ever, opted out, p
   assert.equal(s.calls.length, before);
 });
 
+test('C12-SIGNUP-FLOW-1: comeback (a /practice/10 link) never goes to a Class 12 student; a Class 10 one still gets it', async () => {
+  const users = { c12: gUser('a@gmail.com'), c10: gUser('b@gmail.com') };
+  const subs = { c12: sub(NOW - 5 * DAY), c10: sub(NOW - 5 * DAY) };
+  const s = setup({ env: ENV_CB, users, subs });
+  s.db.docs.set('studentClasses/c12', { studentClass: '12', setBy: 'signup' });
+  const r = await s.make().runOnce();
+  assert.equal(r.byKind.comeback, 1);
+  assert.deepEqual(s.calls.map((c) => c.body.to[0] || c.body.to), ['b@gmail.com']);
+  assert.ok(!s.calls.some((c) => JSON.stringify(c.body).includes('/practice/10') && JSON.stringify(c.body).includes('a@gmail.com')));
+});
+
 test('comeback: any session record (even not graded) means activity, no email', async () => {
   const s = setup({ env: ENV_CB, subs: { u1: sub(NOW - 5 * DAY) } });
   s.db.docs.set('sessionRecords/u1/records/p', { id: 'p', surface: 'quick-practice', gradedAt: NOW - 4 * DAY, status: 'partial' });

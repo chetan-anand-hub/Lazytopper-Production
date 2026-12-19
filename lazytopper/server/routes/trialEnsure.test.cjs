@@ -81,6 +81,10 @@ function makeWorld({ accounts = { u1: NOW - 2 * HOUR }, preexisting = {}, eraseD
           const p = `${name}/${id}`;
           return {
             __p: p,
+            // C12-SIGNUP-FLOW-1: the route reads studentClasses/{uid} before the transaction.
+            async get() {
+              return { exists: store.has(p), data: () => store.get(p) };
+            },
             async delete() {
               writes.push({ op: 'delete', path: p });
               store.delete(p);
@@ -221,4 +225,22 @@ test('unavailable admin SDK -> 503', async () => {
   const routes = createTrialEnsureRoutes({ sendJson });
   await routes.handleEnsureSignupTrial(makeReq(undefined, {}), res);
   assert.equal(res.statusCode, 503);
+});
+
+// ── C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): a Class 12 sign-up gets NO trial ──────────────────────────
+test('C12-SIGNUP-FLOW-1: a <24h Class 12 account is refused (409) and no trial document is created', async () => {
+  const w = makeWorld();
+  w.store.set('studentClasses/u1', { studentClass: '12', setBy: 'signup' });
+  const res = await call(w);
+  assert.equal(res.statusCode, 409);
+  assert.equal(w.store.has(`${SUBSCRIPTIONS_COLLECTION}/u1`), false);
+  assert.deepEqual(w.writes, []);
+});
+
+test('C12-SIGNUP-FLOW-1: a Class 10 class doc changes nothing - the restore still creates the trial', async () => {
+  const w = makeWorld();
+  w.store.set('studentClasses/u1', { studentClass: '10', setBy: 'signup' });
+  const res = await call(w);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.created, true);
 });

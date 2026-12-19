@@ -42,6 +42,7 @@ import {
   PERIOD_OPTIONS,
   PLAN_OPTIONS,
   approxCityText,
+  studentClassText,
   rowCostCell,
   summaryUrl,
   type ListResponse,
@@ -169,6 +170,8 @@ interface RowSource {
   gbraid?: boolean;
   wbraid?: boolean;
   fbclid: boolean;
+  /** C12-SIGNUP-FLOW-1: the first page after sign-up; present only when stored. */
+  postSignupLanding?: string | null;
 }
 
 /** Hover text: every coarse field, so a campaign can be read exactly. */
@@ -182,6 +185,7 @@ function sourceTitle(source: RowSource | null | undefined): string | undefined {
     source.utm_term && `keyword: ${source.utm_term}`,
     source.ref && `referrer: ${source.ref}`,
     source.landing && `landed on: ${source.landing}`,
+    source.postSignupLanding && `after sign-up: ${source.postSignupLanding}`,
     source.gclid && "Google Ads click (gclid)",
     (source.gbraid || source.wbraid) && "Google Ads app-campaign click (gbraid/wbraid)",
     source.fbclid && "Meta click (fbclid)",
@@ -480,6 +484,7 @@ export default function StudentsAdminPage() {
                         <th scope="col">Last active</th>
                         <th scope="col">AI cost (30 days, INR)</th>
                         <th scope="col">City (approx.)</th>
+                        <th scope="col">Class</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -564,6 +569,7 @@ export default function StudentsAdminPage() {
                             <CostCell row={row} since={list.data.sources.usageLedger.since} />
                           </td>
                           <td data-label="City (approx.)" data-testid="sa-city">{approxCityText(row.approxCity)}</td>
+                          <td data-label="Class" data-testid="sa-class">{studentClassText(row.studentClass)}</td>
                         </tr>
                       ))}
                     </tbody>

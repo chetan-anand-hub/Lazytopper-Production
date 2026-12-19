@@ -175,7 +175,7 @@ describe("getRedirectResult — only with an intent, only once", () => {
     expect(H.trackSignUpIfNew).toHaveBeenCalledWith(cred);
     expect(H.sendVisitSourceIfNewUser).toHaveBeenCalledWith(cred);
     expect(H.startTrialIfNewAccount).toHaveBeenCalledTimes(1);
-    expect(H.startTrialIfNewAccount).toHaveBeenCalledWith(cred);
+    expect(H.startTrialIfNewAccount).toHaveBeenCalledWith(cred, "10"); // C12-SIGNUP-FLOW-1: + the sign-up class (Class 10 here)
     expect(H.markNewAccountLandingIfNew).toHaveBeenCalledWith(cred);
     expect(fbAuth.signInWithPopup).not.toHaveBeenCalled();
     // Login clears the intent after using it; the provider leaves it for Login on success.

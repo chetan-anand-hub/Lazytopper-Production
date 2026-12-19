@@ -252,7 +252,70 @@ function createSignupSourceRoutes(deps = {}) {
     }
   }
 
-  return { handleSignupSource };
+  /**
+   * C12-SIGNUP-FLOW-1 — POST /api/signup-landing { path }: the FIRST page a brand-new account was sent to after sign-up
+   * (owner question: "visitors from the Class 12 ad group — which pages do they land on after sign-up?"). Same limits as
+   * the source: verified uid only, account <= SIGNUP_LANDING_MAX_AGE_MS old, a path only (no query, no hash), and ONCE:
+   * it is added to the account's EXISTING signupSources/{uid} as `postSignupLanding` and never rewritten. No source doc
+   * yet (the source POST is still in flight) -> 404, which the client retries once; an account that never had a source
+   * recorded keeps none (the GA4 `post_signup_landing` event still counts it).
+   */
+  async function handleSignupLanding(req, res) {
+    try {
+      if (!verifiedCaller || !firebaseAdmin || typeof firebaseAdmin.auth !== 'function' || !adminFirestore) {
+        return sendJson(res, 503, { ok: false, error: 'landing recording unavailable' });
+      }
+      const verification = await verifiedCaller.resolveVerifiedCaller(req);
+      const uid = verification && typeof verification.uid === 'string' ? verification.uid.trim() : '';
+      if (!uid) return sendJson(res, 401, { ok: false, error: 'Unauthorized: valid ID token required' });
+      const nowMs = now();
+      if (overCap(uid, nowMs)) return sendJson(res, 429, { ok: false, error: 'too many requests' });
+      const read = await readBoundedJson(req, MAX_BODY_BYTES);
+      if (read.tooLarge) return sendJson(res, 413, { ok: false, error: 'body too large' });
+      if (read.invalid) return sendJson(res, 400, { ok: false, error: 'invalid JSON' });
+      const checked = validateLanding(read.body);
+      if (!checked.ok) return sendJson(res, 400, { ok: false, error: checked.error });
+      let createdMs = NaN;
+      try {
+        const user = await firebaseAdmin.auth().getUser(uid);
+        createdMs = Date.parse(user && user.metadata && user.metadata.creationTime);
+      } catch {
+        return sendJson(res, 401, { ok: false, error: 'Unauthorized: account not found' });
+      }
+      const age = nowMs - createdMs;
+      if (!Number.isFinite(age) || age > SIGNUP_LANDING_MAX_AGE_MS) {
+        return sendJson(res, 409, { ok: false, error: 'account too old to record a landing' });
+      }
+      const ref = adminFirestore.collection(SIGNUP_SOURCES_COLLECTION).doc(uid);
+      const snap = await ref.get();
+      if (!snap || !snap.exists) return sendJson(res, 404, { ok: false, error: 'no source recorded yet' });
+      const data = snap.data() || {};
+      if (typeof data.postSignupLanding !== 'string') {
+        const FieldValue = firebaseAdmin.firestore && firebaseAdmin.firestore.FieldValue;
+        await ref.update({ postSignupLanding: checked.path, ...(FieldValue ? { postSignupAt: FieldValue.serverTimestamp() } : {}) });
+      }
+      res.statusCode = 204;
+      return res.end();
+    } catch {
+      return sendJson(res, 500, { ok: false, error: 'landing not recorded' });
+    }
+  }
+
+  return { handleSignupSource, handleSignupLanding };
+}
+
+/** C12-SIGNUP-FLOW-1: how long after account creation the post-sign-up landing may still be recorded. */
+const SIGNUP_LANDING_MAX_AGE_MS = 30 * 60 * 1000;
+
+/** PURE. { path } only, a path in the landing charset (no query / hash), <= LANDING_MAX. */
+function validateLanding(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return { ok: false, error: 'body must be an object' };
+  for (const key of Object.keys(body)) if (key !== 'path') return { ok: false, error: `unknown field: ${key}` };
+  const p = body.path;
+  if (typeof p !== 'string' || p.length === 0 || p.length > LANDING_MAX || !LANDING_CHARSET.test(p)) {
+    return { ok: false, error: 'path must be a path without query or hash' };
+  }
+  return { ok: true, path: p };
 }
 
 /** The ONE-LINE mount used by server/index.cjs; built once, on the first request. */
@@ -262,9 +325,17 @@ function handleSignupSourceRequest(req, res, deps) {
   return mounted.handleSignupSource(req, res);
 }
 
+function handleSignupLandingRequest(req, res, deps) {
+  if (!mounted) mounted = createSignupSourceRoutes(deps);
+  return mounted.handleSignupLanding(req, res);
+}
+
 module.exports = {
   createSignupSourceRoutes,
   handleSignupSourceRequest,
+  handleSignupLandingRequest,
+  validateLanding,
+  SIGNUP_LANDING_MAX_AGE_MS,
   validateSource,
   SIGNUP_SOURCE_PATH,
   SIGNUP_SOURCES_COLLECTION,

@@ -1177,3 +1177,18 @@ test('★ VISITOR-GEO-1: erasure deletes approxCities/{uid}, and only that one',
   assert.equal(byId(result, 'approxCities').status, STATUS.DELETED);
   assert.equal(store.docs.has(`approxCities/${OTHER}`), true, "another student's city was touched");
 });
+
+/* C12-SIGNUP-FLOW-1 — studentClasses/{uid} is a single server-only document keyed on the uid.
+   MUTATION: drop the `studentClasses` entry from studentDataMap.ts => RED. */
+test('★ C12-SIGNUP-FLOW-1: erasure deletes studentClasses/{uid}, and only that one', async () => {
+  const seed = {
+    [`studentClasses/${UID}`]: { studentClass: '12', setBy: 'signup' },
+    [`studentClasses/${OTHER}`]: { studentClass: '10', setBy: 'signup' },
+  };
+  const { service, store } = makeService({ seed, files: [], users: [] });
+  const result = await service.eraseAccount(UID);
+  assert.ok(store.deleted.includes(`studentClasses/${UID}`), 'the class document was never targeted');
+  assert.equal(store.docs.has(`studentClasses/${UID}`), false, 'the class is still readable after erasure');
+  assert.equal(byId(result, 'studentClasses').status, STATUS.DELETED);
+  assert.equal(store.docs.has(`studentClasses/${OTHER}`), true, "another student's class was touched");
+});

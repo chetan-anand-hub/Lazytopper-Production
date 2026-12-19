@@ -41,6 +41,7 @@
  * `trial_email_sent`, and `trialEmails/{uid}.status == "sent"`.
  */
 
+const { classTenEmailGate } = require('./studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
 const crypto = require('crypto');
 const { VALIDITY_LABEL } = require('./validityWindow.cjs'); // VALIDITY-FEB27
 const passPricing = require('./passPricing.cjs');
@@ -653,6 +654,13 @@ function createTrialEndingEmailer(deps = {}) {
           if (config.mode === 'send' && (PERMANENT_SKIP_REASONS.has(who.reason) || who.reason === 'email-unverified')) {
             await writeSkipMarker(ledgerRef, decision, who.reason, nowMs);
           }
+          continue;
+        }
+        // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): a Class 12 student gets no trial emails (no Class 12 trial
+        // exists); an unreadable class skips this run rather than risk a Class 10 email to a Class 12 student.
+        const classGate = await classTenEmailGate(adminFirestore, uid);
+        if (classGate !== 'ok') {
+          skip(classGate);
           continue;
         }
         const counts = await readCounts(uid, decision.trialStartMs);

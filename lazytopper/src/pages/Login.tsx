@@ -2,7 +2,7 @@ import { type CSSProperties, type FormEvent, lazy, Suspense, useEffect, useMemo,
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth, type AuthUser } from "../context/AuthContext";
 import { useSubscription } from "../hooks/useSubscription";
-import { trackNamedEvent } from "../analytics/analytics";
+import { trackNamedEvent, trackPostSignupLanding } from "../analytics/analytics";
 import {
   authErrorCode,
   describeAuthError,
@@ -36,6 +36,7 @@ import { trackUxEvent } from "../services/uxTelemetry";
 import { creditPendingReferral } from "../services/referralService";
 import { prewarmPopupRedirectResolver } from "../services/firebaseClient";
 import { NEW_ACCOUNT_LANDING_PATH, newAccountGoesHome, takeNewAccountLanding } from "../services/newAccountLanding";
+import { class12HomeHints, currentSignupClass, postAuthTargetFor, readCachedClass, recordPostSignupLanding } from "../services/studentClass"; // C12-SIGNUP-FLOW-1
 import { BRAND_MARK_SRC } from "../config/brandMark";
 import { inAppSigninNote } from "../components/auth/inAppSigninCopy";
 import "../components/auth/inAppSigninBanner.css";
@@ -1747,12 +1748,16 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
   const [offerReset, setOfferReset] = useState(false);
   // C12-SIGNIN-1 - the phone code never came (30 s) or reCAPTCHA failed: offer the email route.
   const [phoneStalled, setPhoneStalled] = useState(false);
-  // C12-SIGNIN-1 - Class 12 framing comes ONLY from the safe ?redirect= param pointing under /class-12.
+  // C12-SIGNIN-1 - Class 12 framing from the safe ?redirect= param pointing under /class-12.
+  // C12-SIGNUP-FLOW-1 (G) - ... and, when nothing points elsewhere, from the class this device last saw (a Class 12
+  // student signing in again from "/" or plain /login), a /class-12 page this door sits on, or a tab that landed on
+  // /class-12. The SAME rule decides the class a sign-up here records (services/studentClass.ts signupClassFromContext),
+  // so the framing a student sees is the class they get.
   const isClass12Login = useMemo(() => {
     const raw = searchParams.get("redirect");
-    if (!isUsableSigninTarget(raw)) return false;
-    return isClass12Route(raw.split(/[?#]/)[0]);
-  }, [searchParams]);
+    if (isUsableSigninTarget(raw) && isClass12Route(raw.split(/[?#]/)[0])) return true;
+    return currentSignupClass(returnIntent?.target ?? null) === "12";
+  }, [searchParams, returnIntent]);
 
   /**
    * ★★ THE UNLOCK — the page no longer GUESSES who is new. The student says so.
@@ -1897,10 +1902,15 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       const uid = user.uid;
       void import("../services/guestPay").then((m) => m.claimOncePerSession(uid, { force: true })).catch(() => undefined);
     }
+    // C12-SIGNUP-FLOW-1 - the student's class, as this device knows it for THIS uid (a new account cached it at sign-up;
+    // a returning student, from an earlier lookup). Unknown -> null: "/" then asks the server (RootEntry).
+    const studentClass = readCachedClass(user.uid);
     if (isStartTrial && !trialIntentConsumed.current) {
       trialIntentConsumed.current = true;
       const status = subscription.status;
+      // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): no trial of any kind for a Class 12 student.
       const eligible =
+        studentClass !== "12" &&
         subscription.hydrated &&
         status.tier !== "premium" &&
         !status.trialStartDate;
@@ -1924,7 +1934,18 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       clearSigninIntent();
       resetRedirectOutcome();
     }
-    navigate(isNewAccount && newAccountGoesHome(explicitTarget) ? NEW_ACCOUNT_LANDING_PATH : nextPath, { replace: true });
+    const baseTarget = isNewAccount && newAccountGoesHome(explicitTarget) ? NEW_ACCOUNT_LANDING_PATH : nextPath;
+    // C12-SIGNUP-FLOW-1 (B) - a Class 12 student never lands on a Class 10 home: a GENERAL target ("/", /browse, /me,
+    // /pricing) becomes the Class 12 subject they came from (its page leads to Test Series and Exam Trends), else the
+    // /class-12 picker. A specific page (a /class-12 paper, anything they asked for) is unchanged; Class 10 is unchanged.
+    const finalTarget = postAuthTargetFor(baseTarget, studentClass, explicitTarget, ...class12HomeHints());
+    // C12-SIGNUP-FLOW-1 (F) - where a brand-new account was sent first: GA4 event + its signupSources doc (path only).
+    if (isNewAccount) {
+      const landedClass = studentClass === "12" ? "12" : "10";
+      trackPostSignupLanding(finalTarget, landedClass);
+      void recordPostSignupLanding(finalTarget);
+    }
+    navigate(finalTarget, { replace: true });
     // `subscription` is read when the effect runs; `awaitingTrialHydration` flipping
     // is what re-runs it once this uid's record has hydrated.
     // eslint-disable-next-line react-hooks/exhaustive-deps
