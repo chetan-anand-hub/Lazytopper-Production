@@ -90,6 +90,8 @@ describe("warmSittingChunks", () => {
       "PaperCheckExtras",
       "TestAnalysisPanel",
       "MissingPageUploadDialog",
+      "results/MissingPageDialog",
+      "grading/MissingPagesDialog",
     ]) {
       expect(src).toContain(name);
     }

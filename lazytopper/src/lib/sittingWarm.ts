@@ -41,6 +41,9 @@ export const SITTING_CHUNKS: readonly ChunkLoader[] = [
   () => import("../components/testAnalysis/TestAnalysisPanel"),
   () => import("../components/testAnalysis/C12TestAnalysisPanel"),
   () => import("../components/grading/MissingPageUploadDialog"),
+  // its own inner lazy dialogs, and the one PracticePage loads directly (opened at upload)
+  () => import("../components/results/MissingPageDialog"),
+  () => import("../components/grading/MissingPagesDialog"),
   () => import("../components/checkimprove/MarkOnPhoto"),
 ];
 
