@@ -216,7 +216,7 @@ function addOrAlternatives(
       let best: CanonicalQuestion | null = null;
       let bestScore = Infinity;
       for (const q of cands) {
-        const score = useOf(q) + (String(q.difficulty) === d.difficulty ? 0 : 1) + (q.topicKey === d.topicKey ? 0 : 0.5) + rng() * 0.9;
+        const score = useOf(q) + (String(q.difficulty) === d.difficulty ? 0 : 1) + rng() * 0.9;
         if (score < bestScore) {
           bestScore = score;
           best = q;
