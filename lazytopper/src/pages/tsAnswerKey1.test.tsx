@@ -37,6 +37,17 @@ vi.mock("../services/sessionRecords", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../services/sessionRecords")>();
   return { ...actual, getSessionRecordsFromCloud: async (uid?: string | null) => actual.loadLocalSessionRecords(uid) };
 });
+const served = vi.hoisted(() => ({ calls: [] as Array<{ surface: string; ids: string[] }> }));
+vi.mock("../lib/freshSet/servedHistory", async (orig) => {
+  const actual = await orig<typeof import("../lib/freshSet/servedHistory")>();
+  return {
+    ...actual,
+    recordServed: vi.fn((owner: unknown, entry: { surface: string; ids: string[] }) => {
+      served.calls.push(entry);
+      return (actual.recordServed as (o: unknown, e: unknown) => unknown)(owner, entry);
+    }),
+  };
+});
 const pdf = vi.hoisted(() => ({ calls: [] as Array<{ paper: { worksheetId: string; questions: unknown[] }; kind: string; code?: string }> }));
 vi.mock("../components/worksheet/worksheetPdfExport", async (orig) => {
   const actual = await orig<typeof import("../components/worksheet/worksheetPdfExport")>();
@@ -69,6 +80,7 @@ function mount(url: string) {
 beforeEach(() => {
   window.localStorage.clear();
   pdf.calls = [];
+  served.calls = [];
   auth.signedIn = true;
   resetTestSeriesOwnershipForTests();
   resetOwnedPacksCache();
@@ -94,8 +106,11 @@ describe.each(SURFACES)("TS-ANSWER-KEY-1 · Class 10 $name start screen", ({ url
     expect(screen.queryByTestId("start-answer-key-paywall")).toBeNull();
     // nothing is exported (no answers revealed) until the student taps it
     expect(pdf.calls).toHaveLength(0);
+    served.calls = [];
     fireEvent.click(key);
     await waitFor(() => expect(pdf.calls).toHaveLength(1));
+    // Review nit 1: a key-only export records the paper as served, exactly like the paper download.
+    await waitFor(() => expect(served.calls.map((c) => c.ids)).toContainEqual(pdf.calls[0].paper.questions.map((q) => String((q as { id?: unknown }).id ?? ""))));
     await waitFor(() => expect((screen.getByRole("button", { name: paper }) as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(screen.getByRole("button", { name: paper }));
     await waitFor(() => expect(pdf.calls).toHaveLength(2));

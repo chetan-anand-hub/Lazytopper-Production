@@ -27,7 +27,7 @@
       "src/classes/class12/Class12Pricing.test.tsx": "C12-ANNOUNCE-1: /class-12/pricing reuses the Test Series plan card (the Buy's GST total via buyDisplay)",
       "src/classes/class12/Class12Runner.test.tsx": "C12-TS-RUNNER-1: the Class 10 runner pages read the clock (pack price tags, the sitting timer)",
       "src/classes/class12/Class12TestSeries.test.tsx": "C12-TS-UI-REVAMP-1: the Class 12 Test Series page reads the clock (the Buy's GST total via buyDisplay, the calendar's Now row)",
-      "src/classes/class12/tsAnswerKey1.c12.test.tsx": "TS-ANSWER-KEY-1: the Class 10 runner pages read the clock (pack price tags, the sitting timer)",
+      "src/classes/class12/tsAnswerKey1.c12.test.tsx": "TS-ANSWER-KEY-1: the Class 12 Test Series pages (Class12App on the shared Chapter Test / Full Mock runner) read the clock (pack price tags, the sitting timer)",
       "src/components/account/AccountDataControls.test.tsx": "runtime recorder: repo code read the clock at downloadMyDataFromServer (C:\\Projects\\LT-worktrees\\a17-ci-speed-1\\lazytopper\\src\\services\\accountDataService.ts:385:15)",
       "src/components/auth/entitlementGating.render.test.tsx": "PRICING-1 runtime recorder: reads the clock at render, at monthlyInline (src/config/pricing.ts:207:78)",
       "src/components/auth/MockViewGate.dailyTiers.test.tsx": "runtime recorder: repo code read the clock at getDayStamp (C:\\Projects\\LT-worktrees\\a17-ci-speed-1\\lazytopper\\src\\components\\auth\\MockViewGate.tsx:60:15)",

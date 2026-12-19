@@ -1580,12 +1580,20 @@ export default function ChapterTestPage() {
       return;
     }
     setStartKeyBusy(true);
+    setDownloading(true);
+    setPdfError(null);
     try {
-      await downloadSolution();
+      if (!(await guardDownload("chapter-test", paper.worksheetId, chapterCover(topicKey)))) return;
+      await exportWorksheetPdf(paper, "answers", nomen.code);
+      // Review nit 1: the paper is SERVED, as on "Download this test" (no pending-upload record: no question paper left the page).
+      markServed(paper);
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
+      setDownloading(false);
       setStartKeyBusy(false);
     }
-  }, [paper, nomen, downloading, seriesDownloadAccess, restoredPaper, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeries, downloadSolution]);
+  }, [paper, nomen, downloading, seriesDownloadAccess, restoredPaper, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeries, guardDownload, topicKey, markServed]);
   // LIMITS-1 PR-2 — the graded sheet is the per-answer detail: the SAME server lock as the scorecard
   // (same kind + key) decides whether this page may print it. "open" when the flag is off.
   const gradedSheetOpen =

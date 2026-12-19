@@ -167,6 +167,7 @@ import { useDetailLock } from "../components/results/useDetailLock";
 import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { sectionDisplayNameOf } from "../components/results/sectionTypeLens";
+import { uniformMarksOf } from "../components/chaptertest/chapterTestBlueprint";
 import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../components/worksheet/pdfPreload";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
@@ -306,9 +307,7 @@ function sectionHeadOf(
 ): string | undefined {
   const name = sectionDisplayNameOf(section, sectionFormats(questions, section));
   if (!name) return (chemistry ? SECTION_HEAD_CHEMISTRY[section] : undefined) ?? SECTION_HEAD[section];
-  const rows = (questions ?? []).filter((q) => q.section === section);
-  const first = rows.length > 0 ? Number(rows[0].marks) || 0 : null;
-  const m = first !== null && rows.every((q) => (Number(q.marks) || 0) === first) ? first : null;
+  const m = uniformMarksOf((questions ?? []).filter((q) => q.section === section));
   return `Section ${section} · ${name}${m !== null ? ` · ${m} marks` : ""}`;
 }
 
@@ -2336,12 +2335,25 @@ export default function FullMockPage() {
       return;
     }
     setStartKeyBusy(true);
+    setDownloading(true);
+    setPdfError(null);
     try {
-      await downloadSolution();
+      if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: c10SessionSubject }))) return;
+      await exportWorksheetPdf(paperForExport, "answers", codeForExport);
+      // Review nit 1: the paper is SERVED, as on "Download this paper" (no pending-upload record: no question paper left the page).
+      if (!pc)
+        recordServed(servedOwnerId, {
+          surface: "full-mock",
+          scope: sessionSubject,
+          ids: paperForExport.questions.map((q) => String(q.id ?? "")),
+        });
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
+      setDownloading(false);
       setStartKeyBusy(false);
     }
-  }, [paperForExport, downloading, seriesDownloadAccess, activeMock, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeriesPaper, inProgress, downloadSolution]);
+  }, [paperForExport, codeForExport, downloading, seriesDownloadAccess, activeMock, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeriesPaper, inProgress, guardDownload, c10SessionSubject, pc, servedOwnerId, sessionSubject]);
   // LIMITS-1 PR-2 — the graded sheet is the per-answer detail: the SAME server lock as the scorecard
   // (same kind + key) decides whether this page may print it. "open" when the flag is off.
   const gradedSheetOpen =
