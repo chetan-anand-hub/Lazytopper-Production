@@ -10,8 +10,8 @@ import type { C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 export interface C12PaperClass {
   classLevel: "12";
   product: C12Product;
-  /** "S" (Standard 041) / "A" (Applied 241) - the record-code tag. */
-  tag: "S" | "A";
+  /** "S" (Standard 041) / "A" (Applied 241) / "C" (Chemistry 043) - the record-code tag. */
+  tag: "S" | "A" | "C";
   kind: "chapter" | "mock";
   /** 1-based paper number in its product's catalogue. */
   number: number;

@@ -28,13 +28,14 @@ import {
   C12_FM_MAX_PAPERS_PER_ROW,
   C12_FM_MIN_CBQ_MARKS,
   C12_FULL_PAPERS_PER_PRODUCT,
+  C12_MATHS_PRODUCTS,
   C12_PRODUCTS,
   C12_UNITS,
   FAMILY_OF,
   c12ChapterTests,
   c12FullPapers,
   unitOfChapter,
-  type C12Product,
+  type C12MathsProduct,
 } from "./c12Catalogue";
 import { familyIndex, ineligibleReason } from "./c12Eligibility";
 import { buildC12Manifest, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds } from "./c12Manifest";
@@ -55,13 +56,13 @@ const serverChecks = createRequire(import.meta.url)("../../../server/services/te
 };
 const quietLogger = { error: () => undefined };
 
-const BANKS: Record<C12Product, readonly CanonicalQuestion[]> = { standard: class12MathsBank, applied: class12AppliedMathsBank };
+const BANKS: Record<C12MathsProduct, readonly CanonicalQuestion[]> = { standard: class12MathsBank, applied: class12AppliedMathsBank };
 const PRODUCT_OF_FAMILY = { "c12-std": "standard", "c12-app": "applied" } as const;
 
 type AppliedMinutes = { SOLVE_MINUTES: Readonly<Record<string, number>> };
 const APPLIED_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/applied-maths/solveTime/*.minutes.ts", { eager: true });
 const APPLIED_MINUTES: Record<string, number> = Object.assign({}, ...Object.values(APPLIED_MAPS).map((m) => m.SOLVE_MINUTES));
-const SOLVE: Record<C12Product, Readonly<Record<string, number>>> = { standard: C12_MATHS_SOLVE_MINUTES, applied: APPLIED_MINUTES };
+const SOLVE: Record<C12MathsProduct, Readonly<Record<string, number>>> = { standard: C12_MATHS_SOLVE_MINUTES, applied: APPLIED_MINUTES };
 
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
 
@@ -72,15 +73,15 @@ const CT_SECTIONS = "AAAAAABBBBCCCDD";
 function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): string[] {
   const errs: string[] = [];
   const ctx = Object.fromEntries(
-    C12_PRODUCTS.map((p) => {
+    C12_MATHS_PRODUCTS.map((p) => {
       const bank = BANKS[p];
       return [p, { byId: new Map(bank.map((q) => [String(q.id), q])), fam: familyIndex(bank), units: unitOfChapter(p) }];
     }),
-  ) as Record<C12Product, { byId: Map<string, CanonicalQuestion>; fam: Map<string, string>; units: Map<string, string> }>;
+  ) as Record<C12MathsProduct, { byId: Map<string, CanonicalQuestion>; fam: Map<string, string>; units: Map<string, string> }>;
   const fmUse = new Map<string, number>();
   for (const e of entries) {
     const at = e.key;
-    const product = PRODUCT_OF_FAMILY[e.family];
+    const product = (PRODUCT_OF_FAMILY as Partial<Record<string, C12MathsProduct>>)[e.family];
     if (!product) {
       errs.push(`${at}: unknown family ${String(e.family)}`);
       continue;
@@ -166,7 +167,7 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
 
 function catalogueErrors(entries: readonly C12ManifestEntry[]): string[] {
   const errs: string[] = [];
-  const want = C12_PRODUCTS.flatMap((p) => [...c12ChapterTests(p), ...c12FullPapers(p)]);
+  const want = C12_MATHS_PRODUCTS.flatMap((p) => [...c12ChapterTests(p), ...c12FullPapers(p)]);
   if (entries.length !== want.length) errs.push(`${entries.length} entries, catalogue ${want.length}`);
   want.forEach((d, i) => {
     const e = entries[i];
@@ -196,8 +197,19 @@ describe("C12 Test Series papers", () => {
       for (const d of [...c12ChapterTests(p), ...c12FullPapers(p)]) expect(d.family).toBe(FAMILY_OF[p]);
     }
     const all = C12_PRODUCTS.flatMap((p) => [...c12ChapterTests(p), ...c12FullPapers(p)]);
-    expect(new Set(all.map((d) => d.key)).size).toBe(160);
-    expect(new Set(all.map((d) => d.worksheetIdPrefix)).size).toBe(160);
+    // CHEM-PRODUCT-1: 3 products x 80 (Standard, Applied, Chemistry); no prefix is a prefix of another.
+    expect(new Set(all.map((d) => d.key)).size).toBe(240);
+    expect(new Set(all.map((d) => d.worksheetIdPrefix)).size).toBe(240);
+    for (const a of all) for (const b of all) if (a !== b) expect(b.worksheetIdPrefix.startsWith(a.worksheetIdPrefix), `${a.key} / ${b.key}`).toBe(false);
+    // Chemistry: every one of the 10 chapters 3x, "<Chapter>, Paper 1..3", codes C12C-CT-01..30 / C12C-FM-01..50, keys TS12C-.
+    const chem = c12ChapterTests("chemistry");
+    expect(chem.map((d) => d.paperCode)).toEqual(Array.from({ length: 30 }, (_, i) => `C12C-CT-${String(i + 1).padStart(2, "0")}`));
+    expect(chem.slice(0, 3).map((d) => d.title)).toEqual(["Solutions, Paper 1", "Solutions, Paper 2", "Solutions, Paper 3"]);
+    expect(chem[29].title).toBe("Biomolecules, Paper 3");
+    expect(chem.every((d) => d.key.startsWith("TS12C-CT-") && d.worksheetIdPrefix.startsWith("ct-c12c-") && d.topicKeys.length === 1)).toBe(true);
+    expect(c12FullPapers("chemistry").map((d) => d.paperCode)).toEqual(Array.from({ length: 50 }, (_, i) => `C12C-FM-${String(i + 1).padStart(2, "0")}`));
+    expect(c12FullPapers("chemistry")[0].title).toBe("Chemistry (043) Full-Length Paper 1");
+    expect(C12_UNITS.chemistry.reduce((s, u) => s + u.marks, 0)).toBe(70);
     // Standard: every chapter 2x, the four heaviest 3x.
     const std = new Map<string, number>();
     for (const d of c12ChapterTests("standard")) std.set(d.topicKeys[0], (std.get(d.topicKeys[0]) ?? 0) + 1);

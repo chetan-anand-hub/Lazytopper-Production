@@ -7,15 +7,16 @@
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import { computePaperDifficulty, type DifficultyQuestion, type PaperDifficultyMap } from "../testSeries/paperDifficulty";
-import { C12_PRODUCTS, c12ChapterTests, c12FullPapers, type C12Product } from "./c12Catalogue";
+import { C12_MATHS_PRODUCTS, c12ChapterTests, c12FullPapers, type C12MathsProduct } from "./c12Catalogue";
 import type { C12PaperIds } from "./c12Manifest";
 import labels from "./c12PaperDifficulty.json";
 
 export const C12_PAPER_DIFFICULTY = labels as unknown as PaperDifficultyMap;
 
-export function computeC12Difficulty(ids: C12PaperIds, banks: Record<C12Product, readonly CanonicalQuestion[]>): PaperDifficultyMap {
+export function computeC12Difficulty(ids: C12PaperIds, banks: Record<C12MathsProduct, readonly CanonicalQuestion[]>): PaperDifficultyMap {
   const out: PaperDifficultyMap = {};
-  for (const product of C12_PRODUCTS) {
+  // CHEM-PRODUCT-1: the Maths products only; Chemistry's labels come with its papers (a paper without a label shows none).
+  for (const product of C12_MATHS_PRODUCTS) {
     const byId = new Map(banks[product].map((q) => [String(q.id), q]));
     const qs = (key: string): DifficultyQuestion[] =>
       (ids[key]?.ids ?? []).flatMap((id) => {

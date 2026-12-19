@@ -10,21 +10,24 @@
  */
 import type { C12Family, C12Product } from "./c12Catalogue";
 import { formatInr } from "../../config/pricing";
-import { c12TestSeriesEnabled } from "./c12Flag";
+import { c12ChemEnabled, c12TestSeriesEnabled } from "./c12Flag";
 
-export { c12TestSeriesEnabled };
+export { c12ChemEnabled, c12TestSeriesEnabled };
 
-export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app";
+export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem";
 
 export interface C12ProductInfo {
   product: C12Product;
-  /** The registry paper slug (`/class-12/maths/<slug>/...`). */
-  paperSlug: "standard" | "applied";
+  /** The registry paper slug (`/class-12/maths/<slug>/...`); Chemistry has one paper, so its slug is the subject's own. */
+  paperSlug: "standard" | "applied" | "chemistry";
+  /** CHEM-PRODUCT-1: the registry subject slug (`/class-12/<subject>`) and the subject's name in copy. */
+  subjectSlug: "maths" | "chemistry";
+  subjectLabel: "Maths" | "Chemistry";
   sku: C12SeriesSku;
   /** `<sku>:all` - the packEntitlements doc id the server grants. */
   packId: string;
   family: C12Family;
-  code: "041" | "241";
+  code: "041" | "241" | "043";
   label: string;
   /** "Standard (041)". */
   shortLabel: string;
@@ -38,6 +41,8 @@ export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
   standard: {
     product: "standard",
     paperSlug: "standard",
+    subjectSlug: "maths",
+    subjectLabel: "Maths",
     sku: "test_series_c12_std",
     packId: "test_series_c12_std:all",
     family: "c12-std",
@@ -49,6 +54,8 @@ export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
   applied: {
     product: "applied",
     paperSlug: "applied",
+    subjectSlug: "maths",
+    subjectLabel: "Maths",
     sku: "test_series_c12_app",
     packId: "test_series_c12_app:all",
     family: "c12-app",
@@ -57,7 +64,34 @@ export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
     shortLabel: "Applied (241)",
     baseInr: C12_SERIES_BASE_INR,
   },
+  // CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): "Class 12 Chemistry Test Series (043)", Rs 1,499 + GST, valid till 31 Mar 2027. Mirrors
+  // the server (packProducts.cjs C12_SERIES test_series_c12_chem, family c12-chem). Dark until VITE_C12_CHEM=1 (c12ProductEnabled).
+  chemistry: {
+    product: "chemistry",
+    paperSlug: "chemistry",
+    subjectSlug: "chemistry",
+    subjectLabel: "Chemistry",
+    sku: "test_series_c12_chem",
+    packId: "test_series_c12_chem:all",
+    family: "c12-chem",
+    code: "043",
+    label: "Chemistry",
+    shortLabel: "Chemistry (043)",
+    baseInr: C12_SERIES_BASE_INR,
+  },
 };
+
+/** CHEM-PRODUCT-1: is this product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM. */
+export function c12ProductEnabled(product: C12Product): boolean {
+  return product === "chemistry" ? c12ChemEnabled() : c12TestSeriesEnabled();
+}
+
+/** CHEM-PRODUCT-1: the product of a Class 12 route (`/class-12/maths/<paper>/...` or `/class-12/chemistry/...`), or null. */
+export function c12ProductOfRoute(subject: string | undefined | null, paper?: string | null): C12Product | null {
+  if (subject === "chemistry") return "chemistry";
+  if (subject === "maths") return c12ProductOfPaper(paper);
+  return null;
+}
 
 /** The product of a registry paper slug, or null. */
 export function c12ProductOfPaper(slug: string | undefined | null): C12Product | null {
@@ -69,9 +103,10 @@ export function c12PriceLine(): string {
   return `${formatInr(C12_SERIES_BASE_INR)} + GST · valid till ${C12_SERIES_VALID_TILL}`;
 }
 
-/** The product's Test Series page. */
+/** The product's Test Series page (Maths: `/class-12/maths/<paper>/test-series`; Chemistry: `/class-12/chemistry/test-series`). */
 export function c12SeriesPath(product: C12Product): string {
-  return `/class-12/maths/${C12_PRODUCT_INFO[product].paperSlug}/test-series`;
+  const info = C12_PRODUCT_INFO[product];
+  return info.subjectSlug === "maths" ? `/class-12/maths/${info.paperSlug}/test-series` : `/class-12/${info.subjectSlug}/test-series`;
 }
 /** A chapter test (`ct`) or full paper (`fm`), 1-based number. */
 export function c12PaperPath(product: C12Product, kind: "chapter" | "mock", n: number): string {

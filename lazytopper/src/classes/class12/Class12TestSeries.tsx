@@ -15,7 +15,8 @@ import { testSeriesChecksExplainer } from "../../lib/packs/packLabels";
 // C12-CHECKS-1: the checks-policy words (1 per full paper, 2 per chapter test, Rs 29 + GST re-check) once the cutoff passes.
 import { checksPolicyLive, CHECKS_FAQ_A } from "../../lib/checksPolicy/checksPolicy";
 import { freeWrittenCheckDisabled } from "../../lib/testSeries/seriesAccess";
-import { C12_FM_MIN_CBQ_MARKS, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
+import { C12_FM_MIN_CBQ_MARKS, C12_FM_TOTAL_MARKS_OF, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
+import { c12ReadyCount } from "../../lib/testSeriesC12/c12Paper";
 import { buyC12Series, c12PayFirstMode, readC12BuyParam, type C12BuyOutcome, type C12PayFirstMode } from "../../lib/testSeriesC12/c12Checkout";
 // C12-PAYFIRST-1: Class 10's own signed-out pay-first pieces (in-app hop / guard, the up-front "Pay in Chrome" option, the parent panel,
 // the page-reset resume), each reused as is. This page is a lazy route, so none of it reaches the entry chunk.
@@ -41,13 +42,13 @@ import {
   C12_PRODUCT_INFO,
   C12_SERIES_VALID_TILL,
   c12PriceLine,
-  c12ProductOfPaper,
+  c12ProductEnabled,
+  c12ProductOfRoute,
   c12SeriesPath,
-  c12TestSeriesEnabled,
 } from "../../lib/testSeriesC12/c12Products";
 import { C12_CHECKS_SELLING_LINE, c12ChecksShort } from "../../lib/testSeriesC12/c12ChecksCopy";
 import { c12CurrentRow, c12Schedule, type C12ScheduleRow } from "../../lib/testSeriesC12/c12Schedule";
-import { c12DifficultyKeyOf, c12SeriesItems, c12SeriesProgress, type C12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
+import { c12DifficultyKeyOf, c12PickerSubject, c12SeriesItems, c12SeriesProgress, type C12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
 import type { SeriesProgress } from "../../lib/testSeries/testSeries";
 import { getSessionRecordsFromCloudIn } from "../../services/sessionRecords";
 import { class12PaperPath, class12SurfacePath, findPaper, findSubject } from "../registry";
@@ -88,11 +89,25 @@ export function c12PerTestLine(baseInr: number, total: number): string {
   return `₹${Math.round(baseInr / Math.max(1, total))} per test`;
 }
 
+/**
+ * CHEM-PRODUCT-1: the product's name in copy - "Class 12 Maths Test Series · Standard (041)" (unchanged) or
+ * "Class 12 Chemistry Test Series (043)" (owner ruling 19 Dec 2026).
+ */
+export function c12SeriesName(product: C12Product): string {
+  const info = C12_PRODUCT_INFO[product];
+  return c12PayName(info.sku) ?? `Class 12 ${info.subjectLabel} Test Series · ${info.shortLabel}`;
+}
+
+/** CHEM-PRODUCT-1: competency-based marks per full paper - Maths at least 40 of 80 (owner 12 Dec); Chemistry at least half of 70. */
+function cbqMarksOf(product: C12Product): number {
+  return product === "chemistry" ? Math.ceil(C12_FM_TOTAL_MARKS_OF.chemistry / 2) : C12_FM_MIN_CBQ_MARKS;
+}
+
 /** The message a student forwards to a parent: what it is, the price, the link, and how the payment reaches the STUDENT's account. */
 export function c12ParentMessage(product: C12Product, url: string): string {
   const info = C12_PRODUCT_INFO[product];
   return (
-    `I'd like the LazyTopper Class 12 Maths Test Series, ${info.shortLabel}: ${c12PriceLine()}. One payment, nothing renews.\n${url}\n` +
+    `I'd like the LazyTopper ${info.subjectLabel === "Maths" ? `Class 12 Maths Test Series, ${info.shortLabel}` : c12SeriesName(product)}: ${c12PriceLine()}. One payment, nothing renews.\n${url}\n` +
     "It has to be bought on my account, so please pay on my phone while I'm signed in."
   );
 }
@@ -130,14 +145,17 @@ function ComingSoon({ product }: { product: C12Product }) {
         <div className="lt-sp__w lt-ts-hero__in">
           <div className="lt-ts-hero__copy">
             <h1 className="lt-ts-hero__h1">
-              <span className="lt-sp-eyebrow lt-ts-hero__eyebrow">CBSE Class 12 Maths Test Series · {info.shortLabel}</span>{" "}
+              <span className="lt-sp-eyebrow lt-ts-hero__eyebrow">CBSE {c12SeriesName(product)}</span>{" "}
               <span className="lt-ts-hero__h1-l">Coming soon.</span>
             </h1>
             <p className="lt-ts-hero__lede">
-              The Class 12 Maths Test Series is on its way. It is not open yet, so there is nothing to take or buy here today.
+              The Class 12 {info.subjectLabel} Test Series is on its way. It is not open yet, so there is nothing to take or buy here today.
             </p>
-            <Link className="lt-ts-btn lt-ts-btn--ghost" to={class12PaperPath("maths", info.paperSlug)}>
-              Back to {info.label}
+            <Link
+              className="lt-ts-btn lt-ts-btn--ghost"
+              to={info.subjectSlug === "maths" ? class12PaperPath("maths", info.paperSlug) : `/class-12/${info.subjectSlug}`}
+            >
+              Back to {info.subjectSlug === "maths" ? info.label : `Class 12 ${info.label}`}
             </Link>
           </div>
         </div>
@@ -387,6 +405,7 @@ export function OfferCard({
   cardRef,
   signedOut = false,
   rescue = null,
+  arriving = false,
 }: {
   product: C12Product;
   items: C12SeriesItems;
@@ -399,6 +418,8 @@ export function OfferCard({
   signedOut?: boolean;
   /** C12-PAYFIRST-1: Class 10's PayRescueCard after a failed payment closed the sheet (useC12Buy's `rescue`). */
   rescue?: ReactNode;
+  /** CHEM-PRODUCT-1: none of the product's papers is ready yet - an honest "arriving" line instead of a Buy (nothing is sold before it exists). */
+  arriving?: boolean;
 }) {
   const info = C12_PRODUCT_INFO[product];
   const total = items.chapters.length + items.mocks.length;
@@ -424,7 +445,7 @@ export function OfferCard({
     }
     if (!openWhatsAppLink(text, (url, target) => window.open(url, target))) setShareFallback(whatsAppShareUrl(text));
   };
-  const selling = !(state.phase === "ready" && state.owns) && state.phase !== "loading";
+  const selling = !(state.phase === "ready" && state.owns) && state.phase !== "loading" && !arriving;
   return (
     <div className="lt-ts-offer lt-ts-offer--ts lt-ts-offer--hero lt-c12-ts-offer" data-testid="c12-ts-offer" ref={cardRef}>
       <p className="lt-ts-offer__tag">Class 12 · {info.shortLabel}</p>
@@ -456,6 +477,10 @@ export function OfferCard({
       ) : state.phase === "loading" ? (
         <p className="lt-ts-offer__owner" data-testid="c12-ts-checking">
           Checking your plan…
+        </p>
+      ) : arriving ? (
+        <p className="lt-ts-offer__owner" data-testid="c12-ts-arriving-buy">
+          The papers are being set now. You can buy the Test Series as soon as they are ready.
         </p>
       ) : (
         <>
@@ -526,8 +551,11 @@ function FreeTestBox({
   items,
   signedIn,
   freeTest,
+  fullMarks = 80,
 }: {
   items: C12SeriesItems;
+  /** CHEM-PRODUCT-1: the product's full-paper marks (Maths 80, Chemistry 70). */
+  fullMarks?: number;
   signedIn: boolean;
   freeTest: {
     paperKey: string | null;
@@ -564,7 +592,7 @@ function FreeTestBox({
                 key: "fm",
                 href: fm1.href,
                 name: "Full-length paper",
-                detail: `Paper ${fm1.n} · 80 marks, 3 hours`,
+                detail: `Paper ${fm1.n} · ${fullMarks} marks, 3 hours`,
               },
             ]
           : []),
@@ -621,12 +649,12 @@ function Calendar({ rows, current }: { rows: C12ScheduleRow[]; current: C12Sched
 }
 
 /** Class 10's footer row (PublicLegalFooter's classes and order), Class 12 links only. */
-function Class12Footer({ paperSlug }: { paperSlug: string }) {
+function Class12Footer({ paperSlug, maths = true }: { paperSlug: string; maths?: boolean }) {
   return (
     <footer className="lt-public-legal lt-c12-ts-foot" aria-label="Legal" data-testid="c12-ts-footer">
       <span>{`© 2026 ${LEGAL_ENTITY_NAME}`}</span>
       <Link to="/class-12">Class 12 home</Link>
-      <Link to={class12SurfacePath("maths", "exam-trends", paperSlug)}>Class 12 Maths exam trends</Link>
+      {maths && <Link to={class12SurfacePath("maths", "exam-trends", paperSlug)}>Class 12 Maths exam trends</Link>}
       <Link to="/legal/privacy">Privacy</Link>
       <Link to="/legal/terms">Terms</Link>
       <Link to="/legal/refund">Cancellation Policy</Link>
@@ -649,6 +677,12 @@ function SeriesBody({ product }: { product: C12Product }) {
   const items = useMemo(() => c12SeriesItems(product), [product]);
   const { state, refresh } = useC12Ownership(uid, product);
   const { buying, onBuy, sheet, rescue } = useC12Buy(product, uid, refresh, { authLoading, state });
+  const isMaths = info.subjectSlug === "maths";
+  const fullMarks = C12_FM_TOTAL_MARKS_OF[product];
+  const seriesName = c12SeriesName(product);
+  // CHEM-PRODUCT-1: a product whose papers have not landed yet (Chemistry before CHEM-PAPERS) shows "papers arriving", never a picker
+  // of papers that do not exist, no free test and no Buy.
+  const arriving = useMemo(() => c12ReadyCount(product) === 0, [product]);
   const [progress, setProgress] = useState<SeriesProgress | null>(null);
   useEffect(() => {
     if (authLoading || !signedIn || !user?.uid) {
@@ -669,7 +703,7 @@ function SeriesBody({ product }: { product: C12Product }) {
   const freeOn = !freeWrittenCheckDisabled();
   // The free box: signed out (once auth has resolved), or signed in without the series and with the server's free-test state.
   const freeTest = state.phase === "ready" && !state.owns ? state.freeTest : null;
-  const showFree = freeOn && !authLoading && (!signedIn || freeTest !== null);
+  const showFree = freeOn && !arriving && !authLoading && (!signedIn || freeTest !== null);
   const allTests = useMemo(() => [...items.chapters, ...items.mocks], [items]);
   const nextTest = progress ? (allTests.find((t) => (progress.byCode[t.code]?.status ?? "not-started") === "not-started") ?? null) : null;
 
@@ -690,16 +724,16 @@ function SeriesBody({ product }: { product: C12Product }) {
     io.observe(el);
     return () => io.disconnect();
   }, [owns]);
-  const showSticky = cardGone && !owns && state.phase !== "loading";
+  const showSticky = cardGone && !owns && !arriving && state.phase !== "loading";
 
   const choosePoints = [
     {
       title: "Board pattern",
-      body: `Every full-length paper is an 80-mark, 3-hour ${info.label} (${info.code}) paper in Sections A to E, as in the 2026-27 board paper.`,
+      body: `Every full-length paper is ${fullMarks === 80 ? "an" : "a"} ${fullMarks}-mark, 3-hour ${info.label} (${info.code}) paper in Sections A to E, as in the 2026-27 board paper.`,
     },
     {
       title: "Competency-based share",
-      body: `At least ${C12_FM_MIN_CBQ_MARKS} of the 80 marks in each full-length paper are competency-based questions.`,
+      body: `At least ${cbqMarksOf(product)} of the ${fullMarks} marks in each full-length paper are competency-based questions.`,
     },
     {
       title: "Step marking",
@@ -715,10 +749,15 @@ function SeriesBody({ product }: { product: C12Product }) {
     },
   ];
   const faq = [
-    {
-      q: "Standard (041) or Applied (241): which one should I buy?",
-      a: "Buy the one your school has registered you for. They are separate board papers and separate Test Series, each with its own 80 tests; one does not include the other. If you are not sure, ask your school which Maths paper is on your registration.",
-    },
+    isMaths
+      ? {
+          q: "Standard (041) or Applied (241): which one should I buy?",
+          a: "Buy the one your school has registered you for. They are separate board papers and separate Test Series, each with its own 80 tests; one does not include the other. If you are not sure, ask your school which Maths paper is on your registration.",
+        }
+      : {
+          q: `Does the ${info.label} Test Series include Maths?`,
+          a: `No. The Class 12 ${info.label} Test Series (${info.code}) is its own product with its own 80 tests. The Class 12 Maths Test Series (Standard 041, Applied 241) is bought separately, and neither includes the other.`,
+        },
     {
       q: "What do Section A and Sections B to E mean?",
       a: "Section A is the MCQs and Assertion-Reason questions: they are marked the moment you submit. Sections B to E are written answers: you write them on paper, upload a photo, and each answer is marked step by step.",
@@ -733,7 +772,7 @@ function SeriesBody({ product }: { product: C12Product }) {
     },
   ];
 
-  const paperSeg = (
+  const paperSeg = !isMaths ? undefined : (
     <div className="lt-ts-pick__seg" role="group" aria-label="Maths paper" data-testid="c12-ts-paper-seg">
       {(["standard", "applied"] as const).map((p) => (
         <button
@@ -758,7 +797,7 @@ function SeriesBody({ product }: { product: C12Product }) {
     <>
       <main
         className="lt-sp lt-ts lt-c12-ts"
-        aria-label={`LazyTopper Class 12 Maths Test Series ${info.shortLabel}`}
+        aria-label={isMaths ? `LazyTopper Class 12 Maths Test Series ${info.shortLabel}` : `LazyTopper ${seriesName}`}
         data-testid="c12-test-series"
         data-product={product}
       >
@@ -767,7 +806,7 @@ function SeriesBody({ product }: { product: C12Product }) {
             <div className="lt-ts-hero__copy">
               <h1 id="c12-ts-h1" className="lt-ts-hero__h1">
                 <span className="lt-sp-eyebrow lt-ts-hero__eyebrow" data-testid="c12-ts-eyebrow">
-                  CBSE Class 12 Maths Test Series · {info.shortLabel}
+                  CBSE {seriesName}
                 </span>{" "}
                 <span className="lt-ts-hero__h1-l">{C12_TS_H1_LINES[0]}</span>{" "}
                 <span className="lt-ts-hero__h1-l">{C12_TS_H1_LINES[1]}</span>
@@ -786,7 +825,7 @@ function SeriesBody({ product }: { product: C12Product }) {
                 <strong>
                   {items.chapters.length} chapter tests + {items.mocks.length} full-length board papers
                 </strong>
-                {freeOn ? " · your first test is free, written answers marked too" : ""}
+                {arriving ? " · the papers are being set now" : freeOn ? " · your first test is free, written answers marked too" : ""}
               </p>
             </div>
             <div className="lt-ts-hero__side">
@@ -816,6 +855,7 @@ function SeriesBody({ product }: { product: C12Product }) {
                   cardRef={cardRef}
                   signedOut={!authLoading && !signedIn}
                   rescue={rescue}
+                  arriving={arriving}
                 />
               )}
               <div className="lt-ts-me" data-testid="c12-ts-progress">
@@ -847,7 +887,7 @@ function SeriesBody({ product }: { product: C12Product }) {
             </div>
             {showFree && (
               <div className="lt-ts-hero__free lt-c12-ts-free">
-                <FreeTestBox items={items} signedIn={signedIn} freeTest={freeTest} />
+                <FreeTestBox items={items} signedIn={signedIn} freeTest={freeTest} fullMarks={fullMarks} />
               </div>
             )}
           </div>
@@ -857,9 +897,16 @@ function SeriesBody({ product }: { product: C12Product }) {
           <h2 id="c12-ts-tests-h" className="lt-sp-h2">
             Take a test
           </h2>
+          {arriving ? (
+            <div className="lt-et-empty" data-testid="c12-ts-arriving">
+              The {items.chapters.length} chapter tests and {items.mocks.length} full-length papers ({fullMarks} marks, 3 hours) are being
+              set and checked now. They will appear here as soon as they are ready; nothing is open to take yet.
+            </div>
+          ) : (
+          <>
           <p className="lt-sp-lede" data-testid="c12-ts-picker-lede">
-            {items.chapters.length} board-pattern chapter tests, plus {items.mocks.length} full-length board papers (80 marks, 3 hours).
-            Pick your paper, then a test.
+            {items.chapters.length} board-pattern chapter tests, plus {items.mocks.length} full-length board papers ({fullMarks} marks, 3 hours).
+            {isMaths ? " Pick your paper, then a test." : " Pick a test."}
           </p>
           <TestSeriesPaperPicker
             chapters={items.chapters}
@@ -867,13 +914,15 @@ function SeriesBody({ product }: { product: C12Product }) {
             rounds={items.rounds}
             progress={progress}
             mocksPerSubject={items.mocks.length}
-            subjects={["Maths"]}
+            subjects={[c12PickerSubject(product)]}
             difficulty={C12_PAPER_DIFFICULTY}
             difficultyKeyOf={c12DifficultyKeyOf}
             memoryKey={memoryKeyOf(product)}
             roundLabel={(r) => `Full-length papers ${r.from}–${r.to}`}
             lead={paperSeg}
           />
+          </>
+          )}
         </section>
 
         <section className="lt-sp__w lt-ts-sec" aria-labelledby="c12-ts-how-h">
@@ -913,7 +962,7 @@ function SeriesBody({ product }: { product: C12Product }) {
 
         <section className="lt-sp__w lt-ts-sec" aria-labelledby="c12-ts-choose-h" data-testid="c12-ts-choose">
           <h2 id="c12-ts-choose-h" className="lt-sp-h2">
-            How to choose a CBSE Class 12 {info.label === "Applied Mathematics" ? "Applied Maths" : "Maths"} test series for 2027
+            How to choose a CBSE Class 12 {info.label === "Applied Mathematics" ? "Applied Maths" : isMaths ? "Maths" : info.label} test series for 2027
           </h2>
           <p className="lt-sp-lede">
             Check five things before you pay: the papers follow the 2026-27 {info.label} ({info.code}) board pattern, about half the marks
@@ -933,7 +982,7 @@ function SeriesBody({ product }: { product: C12Product }) {
           <SalesFaq items={faq} headingId="c12-ts-faq-h" testId="c12-ts-faq" />
         </div>
 
-        {schedule && (
+        {schedule && !arriving && (
           <section className="lt-sp__w lt-ts-sec" aria-labelledby="c12-ts-cal-h">
             <h2 id="c12-ts-cal-h" className="lt-sp-h2">
               Your pre-boards calendar
@@ -944,7 +993,7 @@ function SeriesBody({ product }: { product: C12Product }) {
         )}
       </main>
       <div className="lt-ts-foot lt-c12-ts-footwrap">
-        <Class12Footer paperSlug={info.paperSlug} />
+        <Class12Footer paperSlug={info.paperSlug} maths={isMaths} />
       </div>
       {sheet}
       <C12PayFirstHosts />
@@ -973,17 +1022,24 @@ function SeriesBody({ product }: { product: C12Product }) {
   );
 }
 
+/**
+ * `/class-12/maths/:paper/test-series` and (CHEM-PRODUCT-1) `/class-12/chemistry/test-series` - the SAME page for every Class 12 product.
+ * Chemistry is served only while the registry marks it live (VITE_C12_CHEM=1); otherwise its honest coming-soon subject page.
+ */
 export default function Class12TestSeries() {
-  const { subject, paper: paperSlug } = useParams();
+  const { subject: subjectParam, paper: paperSlug } = useParams();
+  // The static `chemistry/test-series` route carries no params: it is the Chemistry page.
+  const subject = subjectParam ?? (paperSlug === undefined ? "chemistry" : undefined);
   const entry = findSubject("12", subject);
   const paper = entry ? findPaper(entry, paperSlug) : null;
-  const product = c12ProductOfPaper(paper?.slug);
-  useClass12Title(paper ? `Class 12 ${paper.label} Test Series` : "Class 12");
+  const product = c12ProductOfRoute(entry?.slug, paper?.slug);
+  const label = product ? (product === "chemistry" ? C12_PRODUCT_INFO.chemistry.label : paper?.label) : null;
+  useClass12Title(label ? `Class 12 ${label} Test Series` : "Class 12");
   if (!entry) return <Navigate to="/class-12" replace />;
-  if (!paper || !product || entry.slug !== "maths") return <Navigate to={`/class-12/${entry.slug}`} replace />;
+  if (!product || (product === "chemistry" && entry.status !== "live")) return <Navigate to={`/class-12/${entry.slug}`} replace />;
   return (
-    <Class12Page title="Test Series" subtitle={`Class 12 ${paper.label}`} bare>
-      {c12TestSeriesEnabled() ? <SeriesBody product={product} /> : <ComingSoon product={product} />}
+    <Class12Page title="Test Series" subtitle={`Class 12 ${label}`} bare>
+      {c12ProductEnabled(product) ? <SeriesBody product={product} /> : <ComingSoon product={product} />}
     </Class12Page>
   );
 }

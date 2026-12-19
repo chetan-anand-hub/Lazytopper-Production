@@ -9,7 +9,7 @@
  */
 export type RecordsNamespace = "c10" | "c12";
 
-const C12_CODE = /^(?:(?:fm|ct):)?(?:FM|CT)-C12[SA]-/;
+const C12_CODE = /^(?:(?:fm|ct):)?(?:FM|CT)-C12[SAC]-/; // CHEM-PRODUCT-1: + C (Chemistry 043)
 
 /** The namespace a record code / per-question ref belongs to. */
 export function recordsNamespaceOf(idOrRef: string | null | undefined): RecordsNamespace {

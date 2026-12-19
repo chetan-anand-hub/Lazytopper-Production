@@ -36,8 +36,8 @@ export interface C12AnalysedQuestion extends AnalysedQuestion {
 
 /** Which product a Class 12 worksheetId belongs to (`ct-c12s-..` / `fm-c12a-..`), or null for anything else (incl. Class 10). */
 export function c12ProductOfWorksheetId(worksheetId: string | null | undefined): C12Product | null {
-  const m = /^(?:ct|fm)-c12([sa])-/.exec(String(worksheetId ?? ""));
-  return m ? (m[1] === "s" ? "standard" : "applied") : null;
+  const m = /^(?:ct|fm)-c12([sac])-/.exec(String(worksheetId ?? ""));
+  return m ? (m[1] === "s" ? "standard" : m[1] === "c" ? "chemistry" : "applied") : null;
 }
 
 /** Knowledge-gap marks of ONE graded question (owner rule: weak = knowledge gaps only). */

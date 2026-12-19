@@ -59,7 +59,7 @@ const DEFAULT_DEPS: C12BuyDeps = {
 /** The Razorpay sheet's line for a product. */
 export function c12CheckoutDescription(product: C12Product): string {
   const p = C12_PRODUCT_INFO[product];
-  return `Class 12 Maths Test Series · ${p.shortLabel} · 30 chapter tests + 50 full papers · valid till ${C12_SERIES_VALID_TILL}`;
+  return `Class 12 ${p.subjectLabel} Test Series · ${p.shortLabel} · 30 chapter tests + 50 full papers · valid till ${C12_SERIES_VALID_TILL}`;
 }
 
 /**

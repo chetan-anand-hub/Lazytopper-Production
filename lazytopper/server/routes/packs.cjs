@@ -264,7 +264,11 @@ function createPackRoutes(deps = {}) {
       const c12PolicyFields = (x) => Object.fromEntries(['policy', 'checksPerFullPaper', 'checksPerChapterPaper', 'extra', 'recheckBaseInr'].filter((k) => x[k] !== undefined).map((k) => [k, x[k]]));
       const { isLivePack } = require('../services/testSeriesChecks.cjs');
       const c12Now = now();
-      for (const [field, family, sku] of [['std', 'c12-std', 'test_series_c12_std'], ['app', 'c12-app', 'test_series_c12_app']]) {
+      // CHEM-PRODUCT-1: Chemistry (043) rides along only once it is launched (TS_C12_CHEM_ENABLED=1) or the caller holds a Chemistry pack
+      // (an admin grant), so every response before launch is byte-identical to the Maths-only one.
+      const c12Rows = [['std', 'c12-std', 'test_series_c12_std'], ['app', 'c12-app', 'test_series_c12_app']];
+      if (String((env && env.TS_C12_CHEM_ENABLED) || '').trim() === '1' || packs.some((p) => p && p.sku === 'test_series_c12_chem')) c12Rows.push(['chem', 'c12-chem', 'test_series_c12_chem']);
+      for (const [field, family, sku] of c12Rows) {
         // `owns` = a LIVE pack of this product (its own sku + packId, not past its end date) - an expired one never reads "can check".
         const owns = packs.some((p) => p && p.sku === sku && isLivePack(p, c12Now, family));
         const entry = { owns, active: owns };

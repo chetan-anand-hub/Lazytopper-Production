@@ -56,7 +56,7 @@ const plain = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F\u00
  *   Organisms Reproduce (paper 2)" · TS-FS-M-LA-1 -> "Maths Focus Set LA 1" · TS-CU-M-… -> "Maths chosen-chapters paper".
  */
 const SUBJECTS = { M: 'Maths', S: 'Science' };
-const C12_PRODUCTS = { S: 'Mathematics (041)', A: 'Applied Mathematics (241)' };
+const C12_PRODUCTS = { S: 'Mathematics (041)', A: 'Applied Mathematics (241)', C: 'Chemistry (043)' }; // CHEM-PRODUCT-1: + C
 const SMALL = new Set(['and', 'of', 'its', 'to', 'do', 'the', 'in']);
 const titleCase = (slug) => String(slug || '').split('-').filter(Boolean).map((w, i) => (i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 function serverPaperTitle(paperKey, worksheetId) {
@@ -75,7 +75,7 @@ function serverPaperTitle(paperKey, worksheetId) {
   m = /^TS-CU-([MS])-/.exec(key);
   if (m) return `${SUBJECTS[m[1]]} chosen-chapters paper`;
   // C12-CHECKS-2: a Class 12 Test Series paper (TS12S = Mathematics 041, TS12A = Applied Mathematics 241), named from its key alone.
-  m = /^TS12([SA])-(FM|CT)-(\d{1,2})$/.exec(key);
+  m = /^TS12([SAC])-(FM|CT)-(\d{1,2})$/.exec(key);
   if (m) return `Class 12 ${C12_PRODUCTS[m[1]]} ${m[2] === 'FM' ? 'Full-Length Paper' : 'Chapter Test'} ${Number(m[3])}`;
   return null;
 }

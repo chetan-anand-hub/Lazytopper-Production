@@ -15,13 +15,18 @@ import { CLASS12_MATHS } from "../../curriculum/class12Maths";
 import { C12_AMATH_CHAPTERS } from "../../data/questionBanks/class12/applied-maths/chapters";
 import type { C12Section } from "./c12Eligibility";
 
-export type C12Product = "standard" | "applied";
-export type C12Family = "c12-std" | "c12-app";
+/** CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): + "chemistry", the Class 12 Chemistry Test Series (043), a THIRD separate product. */
+export type C12Product = "standard" | "applied" | "chemistry";
+export type C12Family = "c12-std" | "c12-app" | "c12-chem";
+/** The two Maths products (the Maths manifest generator and its guard build only these). */
+export type C12MathsProduct = "standard" | "applied";
 
-export const C12_PRODUCTS: readonly C12Product[] = ["standard", "applied"];
-export const FAMILY_OF: Readonly<Record<C12Product, C12Family>> = { standard: "c12-std", applied: "c12-app" };
-/** Short tag inside keys / prefixes: S (041) / A (241). */
-const TAG: Readonly<Record<C12Product, "s" | "a">> = { standard: "s", applied: "a" };
+export const C12_PRODUCTS: readonly C12Product[] = ["standard", "applied", "chemistry"];
+export const C12_MATHS_PRODUCTS: readonly C12MathsProduct[] = ["standard", "applied"];
+export const FAMILY_OF: Readonly<Record<C12Product, C12Family>> = { standard: "c12-std", applied: "c12-app", chemistry: "c12-chem" };
+/** Short tag inside keys / prefixes: S (041) / A (241) / C (Chemistry 043). */
+export const C12_TAG: Readonly<Record<C12Product, "s" | "a" | "c">> = { standard: "s", applied: "a", chemistry: "c" };
+const TAG = C12_TAG;
 
 export const C12_CHAPTER_TESTS_PER_PRODUCT = 30;
 export const C12_FULL_PAPERS_PER_PRODUCT = 50;
@@ -81,7 +86,29 @@ const APPLIED_UNITS: readonly C12Unit[] = [
   { unit: "VII", name: "Financial Mathematics", marks: 15 },
   { unit: "VIII", name: "Linear Programming", marks: 8 },
 ];
-export const C12_UNITS: Readonly<Record<C12Product, readonly C12Unit[]>> = { standard: STANDARD_UNITS, applied: APPLIED_UNITS };
+/**
+ * CHEM-PRODUCT-1: Chemistry (043) 2026-27, 70 marks theory - one unit per chapter (plan of record C12_CHEM_PLAN_v1.0 §Syllabus). The
+ * topicKeys are the CHEM-INFRA bank's (`c12-chem-*`); the chapter list lives here because src/data/** is outside this lane.
+ */
+const CHEMISTRY_CHAPTERS: ReadonlyArray<{ key: string; title: string; unit: string; marks: number }> = [
+  { key: "c12-chem-solutions", title: "Solutions", unit: "I", marks: 7 },
+  { key: "c12-chem-electrochemistry", title: "Electrochemistry", unit: "II", marks: 9 },
+  { key: "c12-chem-chemical-kinetics", title: "Chemical Kinetics", unit: "III", marks: 7 },
+  { key: "c12-chem-d-and-f-block", title: "The d- and f-Block Elements", unit: "IV", marks: 7 },
+  { key: "c12-chem-coordination-compounds", title: "Coordination Compounds", unit: "V", marks: 7 },
+  { key: "c12-chem-haloalkanes-and-haloarenes", title: "Haloalkanes and Haloarenes", unit: "VI", marks: 6 },
+  { key: "c12-chem-alcohols-phenols-ethers", title: "Alcohols, Phenols and Ethers", unit: "VII", marks: 6 },
+  { key: "c12-chem-aldehydes-ketones-carboxylic-acids", title: "Aldehydes, Ketones and Carboxylic Acids", unit: "VIII", marks: 8 },
+  { key: "c12-chem-amines", title: "Amines", unit: "IX", marks: 6 },
+  { key: "c12-chem-biomolecules", title: "Biomolecules", unit: "X", marks: 7 },
+];
+const CHEMISTRY_UNITS: readonly C12Unit[] = CHEMISTRY_CHAPTERS.map((c) => ({ unit: c.unit, name: c.title, marks: c.marks }));
+export const C12_UNITS: Readonly<Record<C12Product, readonly C12Unit[]>> = { standard: STANDARD_UNITS, applied: APPLIED_UNITS, chemistry: CHEMISTRY_UNITS };
+
+/** CHEM-PRODUCT-1: a product's full paper - Maths 80 marks, Chemistry 70 marks (2026-27 SQP), both 3 hours. */
+export const C12_FM_TOTAL_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 80, applied: 80, chemistry: 70 };
+/** CHEM-PRODUCT-1: chapter tests per chemistry chapter ("<Chapter>, Paper 1..3"; 10 x 3 = 30). */
+export const C12_CHEM_PAPERS_PER_CHAPTER = 3;
 
 export interface C12ChapterInfo {
   key: string;
@@ -92,6 +119,7 @@ export interface C12ChapterInfo {
 export const C12_CHAPTERS: Readonly<Record<C12Product, readonly C12ChapterInfo[]>> = {
   standard: CLASS12_MATHS.chapters.map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
   applied: Object.values(C12_AMATH_CHAPTERS).map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
+  chemistry: CHEMISTRY_CHAPTERS.map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
 };
 
 /** chapter key -> unit, for a product. */
@@ -180,9 +208,18 @@ function standardTests(): Array<{ title: string; topics: string[] }> {
   return out;
 }
 
+/** CHEM-PRODUCT-1: every chemistry chapter three times, "<Chapter>, Paper 1..3", syllabus order (C12C-CT-01..30). */
+function chemistryTests(): Array<{ title: string; topics: string[] }> {
+  const out: Array<{ title: string; topics: string[] }> = [];
+  for (const c of C12_CHAPTERS.chemistry) {
+    for (let k = 1; k <= C12_CHEM_PAPERS_PER_CHAPTER; k += 1) out.push({ title: `${c.title}, Paper ${k}`, topics: [c.key] });
+  }
+  return out;
+}
+
 /** The 30 chapter tests of a product, in catalogue order. */
 export function c12ChapterTests(product: C12Product): C12ChapterTestDef[] {
-  const list = product === "standard" ? standardTests() : APPLIED_TESTS;
+  const list = product === "standard" ? standardTests() : product === "chemistry" ? chemistryTests() : APPLIED_TESTS;
   const units = unitOfChapter(product);
   const t = TAG[product];
   return list.map((x, i) => {
@@ -205,7 +242,7 @@ export function c12ChapterTests(product: C12Product): C12ChapterTestDef[] {
 /** The 50 full-length papers of a product. */
 export function c12FullPapers(product: C12Product): C12FullPaperDef[] {
   const t = TAG[product];
-  const label = product === "standard" ? "Mathematics (041)" : "Applied Mathematics (241)";
+  const label = product === "standard" ? "Mathematics (041)" : product === "chemistry" ? "Chemistry (043)" : "Applied Mathematics (241)";
   return Array.from({ length: C12_FULL_PAPERS_PER_PRODUCT }, (_, i) => {
     const n = i + 1;
     return {

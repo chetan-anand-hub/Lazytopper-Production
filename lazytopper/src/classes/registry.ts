@@ -12,6 +12,8 @@
  * This slice carries NO question bank, grading, trial or pricing data (those are later slices).
  */
 
+import { c12ChemEnabled } from "../lib/testSeriesC12/c12Flag";
+
 export type OtherClassLevel = "12";
 export type Class12SubjectKey = "maths" | "physics" | "chemistry" | "biology";
 export type SubjectStatus = "live" | "coming-soon" | "hidden";
@@ -105,12 +107,18 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     subject: "chemistry",
     slug: "chemistry",
     label: "Chemistry",
-    status: "coming-soon",
+    // CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): live with its Test Series once VITE_C12_CHEM=1 (and VITE_TS_C12_ENABLED=1); until then
+    // the honest coming-soon page, exactly as before. Getters read the build-time flag on each look (tests stub it per case).
+    get status(): SubjectStatus {
+      return c12ChemEnabled() ? "live" : "coming-soon";
+    },
     cbseCode: "043",
     codeLine: "CBSE subject code 043",
     idPrefix: "C12C",
     topicKeyPrefix: "c12-chem-",
-    surfaces: [],
+    get surfaces(): readonly Class12SurfaceKey[] {
+      return c12ChemEnabled() ? ["test-series"] : [];
+    },
   },
   {
     classLevel: "12",

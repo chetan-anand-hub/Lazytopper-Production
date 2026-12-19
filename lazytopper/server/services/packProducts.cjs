@@ -36,12 +36,17 @@ const PACK_PRODUCTS = Object.freeze({
   // TS_C12_ENABLED was never "1" in production, so c12SeriesOnSale refused every Class 12 order).
   test_series_c12_std: Object.freeze({ priceInr: 1499, needsTarget: null }),
   test_series_c12_app: Object.freeze({ priceInr: 1499, needsTarget: null }),
+  // CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): Class 12 Chemistry Test Series (043), a THIRD separate Class 12 product, Rs 1,499 + GST,
+  // packId `test_series_c12_chem:all`, valid till 31 Mar 2027. Never covered by (and never covering) a Maths series or any Class 10 SKU.
+  // NOT on sale until TS_C12_ENABLED=1 AND TS_C12_CHEM_ENABLED=1 (c12SeriesOnSale).
+  test_series_c12_chem: Object.freeze({ priceInr: 1499, needsTarget: null }),
 });
 
 /** C12-TS-SERVER-1: the two Class 12 Maths Test Series SKUs, and the manifest `family` each one's papers carry. */
 const C12_SERIES = Object.freeze({
   test_series_c12_std: Object.freeze({ family: 'c12-std', label: 'Class 12 Maths Test Series \u2014 Standard' }),
   test_series_c12_app: Object.freeze({ family: 'c12-app', label: 'Class 12 Maths Test Series \u2014 Applied' }),
+  test_series_c12_chem: Object.freeze({ family: 'c12-chem', label: 'Class 12 Chemistry Test Series (043)' }), // CHEM-PRODUCT-1
 });
 const isC12SeriesSku = (sku) => typeof sku === 'string' && Object.prototype.hasOwnProperty.call(C12_SERIES, sku);
 /** The one packId of a Class 12 series SKU (`<sku>:all`). */
@@ -130,7 +135,9 @@ function testSeriesSaleDisabled(env = process.env) {
 function c12SeriesOnSale(sku, env = process.env) {
   if (!isC12SeriesSku(sku)) return false;
   if (String((env && env.TS_C12_ENABLED) || '').trim() !== '1') return false;
-  const sw = sku === 'test_series_c12_std' ? 'TS_C12_STD_DISABLED' : 'TS_C12_APP_DISABLED';
+  // CHEM-PRODUCT-1: Chemistry (043) has its own launch flag on top of TS_C12_ENABLED (default OFF), so it can merge dark.
+  if (sku === 'test_series_c12_chem' && String((env && env.TS_C12_CHEM_ENABLED) || '').trim() !== '1') return false;
+  const sw = sku === 'test_series_c12_std' ? 'TS_C12_STD_DISABLED' : sku === 'test_series_c12_app' ? 'TS_C12_APP_DISABLED' : 'TS_C12_CHEM_DISABLED';
   return !/^(1|true|on|yes)$/i.test(String((env && env[sw]) || '').trim());
 }
 

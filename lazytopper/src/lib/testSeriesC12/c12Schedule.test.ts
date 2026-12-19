@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { C12_MATHS_BOARD_DATE, c12CurrentRow, c12Schedule } from "./c12Schedule";
+import { C12_CHEM_BOARD_DATE, C12_MATHS_BOARD_DATE, c12CurrentRow, c12Schedule } from "./c12Schedule";
 
 describe("C12-TS-UI-REVAMP-1 - the Class 12 Maths pre-boards calendar", () => {
   it("the board date is CBSE's 9 Mar 2027 (date sheet of 6 Nov 2026), the same for Standard and Applied", () => {
@@ -27,5 +27,12 @@ describe("C12-TS-UI-REVAMP-1 - the Class 12 Maths pre-boards calendar", () => {
 
   it("an unreadable date gives no calendar (never an invented one)", () => {
     expect(c12Schedule("standard", "9 March")).toBeNull();
+  });
+
+  it("CHEM-PRODUCT-1: Chemistry (043) runs to its own board date, Sat 27 Feb 2027", () => {
+    expect(C12_CHEM_BOARD_DATE).toBe("2027-02-27");
+    const rows = c12Schedule("chemistry")!;
+    expect(rows[3].to).toBe("2027-02-26");
+    expect(rows[3].body).toContain("Board exam on 27 Feb 2027.");
   });
 });

@@ -5,9 +5,16 @@
  * one picker chapter with papers 1..3. Progress comes ONLY from the student's real Class 12 records. PURE.
  */
 import type { SeriesChapterTest, SeriesFullMock, SeriesMockRound, SeriesProgress, SeriesTestProgress } from "../testSeries/testSeries";
+import { C12_PRODUCT_INFO } from "./c12Products";
 import { c12PaperKeyOfWorksheetId } from "./c12Access";
 import { c12ChapterTests, c12FullPapers, type C12Product } from "./c12Catalogue";
 import { c12PaperPath } from "./c12Products";
+
+/** CHEM-PRODUCT-1: the picker's subject of a product - "Maths" for both Maths papers, "Chemistry" for 043 (never "Science"). */
+export type C12PickerSubject = "Maths" | "Chemistry";
+export function c12PickerSubject(product: C12Product): C12PickerSubject {
+  return C12_PRODUCT_INFO[product].subjectLabel;
+}
 
 /** "Integrals, Paper 2" -> { stem: "Integrals", paper: 2 }. */
 function stemOf(title: string): { stem: string; paper: number } {
@@ -16,22 +23,23 @@ function stemOf(title: string): { stem: string; paper: number } {
 }
 
 export interface C12SeriesItems {
-  chapters: SeriesChapterTest[];
-  mocks: SeriesFullMock[];
+  chapters: SeriesChapterTest<C12PickerSubject>[];
+  mocks: SeriesFullMock<C12PickerSubject>[];
   rounds: SeriesMockRound[];
 }
 
 export function c12SeriesItems(product: C12Product): C12SeriesItems {
   const stems = new Map<string, number>();
-  const chapters: SeriesChapterTest[] = c12ChapterTests(product).map((d) => {
+  const subject = c12PickerSubject(product);
+  const chapters: SeriesChapterTest<C12PickerSubject>[] = c12ChapterTests(product).map((d) => {
     const { stem, paper } = stemOf(d.title);
     if (!stems.has(stem)) stems.set(stem, stems.size + 1);
     const index = stems.get(stem) as number;
     const baseCode = `${d.paperCode.slice(0, 4)}-CH${String(index).padStart(2, "0")}`;
-    return { kind: "chapter", code: d.paperCode, baseCode, subject: "Maths", index, paper, topicKey: baseCode, label: stem, href: c12PaperPath(product, "chapter", d.number) };
+    return { kind: "chapter", code: d.paperCode, baseCode, subject, index, paper, topicKey: baseCode, label: stem, href: c12PaperPath(product, "chapter", d.number) };
   });
   const fulls = c12FullPapers(product);
-  const mocks: SeriesFullMock[] = fulls.map((d) => ({ kind: "mock", code: d.paperCode, subject: "Maths", n: d.number, href: c12PaperPath(product, "mock", d.number) }));
+  const mocks: SeriesFullMock<C12PickerSubject>[] = fulls.map((d) => ({ kind: "mock", code: d.paperCode, subject, n: d.number, href: c12PaperPath(product, "mock", d.number) }));
   return { chapters, mocks, rounds: [{ id: "round1", from: 1, to: fulls.length }] };
 }
 
@@ -67,6 +75,7 @@ export function c12SeriesProgress(product: C12Product, records: readonly Rec[]):
     byCode,
     done: Object.values(byCode).filter((p) => p.status !== "not-started").length,
     total: chapters.length + mocks.length,
-    mockTrend: { Maths: trend, Science: [] },
+    // The Class 10 shape carries Maths / Science only: a Maths product's trend under Maths; Chemistry's is not put under any Class 10 key.
+    mockTrend: { Maths: product === "chemistry" ? [] : trend, Science: [] },
   };
 }

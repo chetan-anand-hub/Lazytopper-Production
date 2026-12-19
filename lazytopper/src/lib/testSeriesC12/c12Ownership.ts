@@ -48,7 +48,7 @@ export interface MineC12 {
 }
 export type FetchPacks = () => Promise<MineC12>;
 
-const C12_KEY = /^TS12[SA]-(CT|FM)-\d{2}$/;
+const C12_KEY = /^TS12[SAC]-(CT|FM)-\d{2}$/; // CHEM-PRODUCT-1: + C
 const posInt = (v: unknown): number | undefined => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : undefined);
 /** C12-CHECKS-1: the policy fields, sanitised (unknown / bad values dropped). PURE. */
 export function readC12PolicyFields(raw: Record<string, unknown>): C12PolicyFields {
@@ -67,7 +67,7 @@ export function readC12PolicyFields(raw: Record<string, unknown>): C12PolicyFiel
   }
   return out;
 }
-const FIELD: Record<C12Product, "std" | "app"> = { standard: "std", applied: "app" };
+const FIELD: Record<C12Product, "std" | "app" | "chem"> = { standard: "std", applied: "app", chemistry: "chem" };
 
 /** The server's `c12.<std|app>` entry -> a sane value. PURE. */
 export function readC12Entry(raw: unknown, packs: ReadonlyArray<{ packId: string }>, product: C12Product): C12Ownership {
