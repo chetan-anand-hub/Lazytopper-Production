@@ -419,7 +419,8 @@ function inlineFigureText(text, lead = INLINE_LEAD) {
   const items = splitKeepingBreaks(text);
   let changed = false;
   for (const it of items) {
-    if (PANEL_CLAIM_SENTENCE_RE.test(it.s)) {
+    // Review of 202c3fb: a sentence about the question's OWN figure is not a pointer at ours (never rewritten).
+    if (PANEL_CLAIM_SENTENCE_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s)) {
       changed = true;
       it.s = teachingHalf(it.s, (r) => PANEL_CLAIM_SENTENCE_RE.test(r));
       if (!it.s && it.sep !== '\n') it.sep = '';
@@ -442,7 +443,9 @@ function honestPanelText(text, hasFigure) {
   let changed = false;
   let pointed = false;
   for (const it of items) {
-    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s);
+    // A panel claim stays a claim even when it names NCERT ("the NCERT page is in the panel"); only the question's own
+    // figure and a figure the student draws are exempt here.
+    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s) && !STUDENT_DRAWS_RE.test(it.s);
     if (claim || INTERNAL_JARGON_RE.test(it.s)) {
       changed = true;
       // "Look at the diagram beside us: the ray bends ..." keeps its teaching half (after the colon).
@@ -470,14 +473,55 @@ const DRAW_CLAIM_RE = new RegExp(
   'i',
 );
 // Review of #2167: a pointer at the NCERT book, a numbered figure, or how to draw it in the exam is teaching, never a claim.
-const DRAW_TEACHING_RE = /\bdiagram\s+rules?\b|\bncert\b|\bfig(?:ure)?\.?\s*\d+(?:\.\d+)?|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\b(?:textbook|your\s+book|in\s+the\s+exam)\b/i;
+const DRAW_TEACHING_RE = /\bdiagram\s+rules?\b|\bncert\b|\bfig(?:ure)?\.?\s*\d+(?:\.\d+)?|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\byou\s+(?:draw|drew)\b|\b(?:textbook|your\s+book|in\s+the\s+exam)\b/i;
 /** The figure option a reply's pointer sentence names ("See the diagram of the neuron"), or null. Only pointer sentences
  *  are read, a tie is never guessed, and the options are this chapter's own. */
+// Hinglish pointers: "neuron ka diagram dekho", "diagram mein dekho", "figure dekho".
+const HI_FIGURE_POINTER_RE = /\b(?:ka|ki|ke)\s+(?:diagram|figure|chitra)\s+(?:dekho|dekhiye|dekh\s+lo)\b|\b(?:diagram|figure|chitra)\s+(?:mein|me|main)\s+dekho\b|\b(?:diagram|figure|chitra)\s+(?:dekho|dekhiye|dekh\s+lo)\b/i;
+const isFigurePointer = (s) => PANEL_CLAIM_SENTENCE_RE.test(s) || DRAW_CLAIM_RE.test(s) || HI_FIGURE_POINTER_RE.test(s);
+/** A sentence about the question's own figure, a figure the student draws, or the NCERT book: never ours to attach. */
+const isExemptPointer = (s) => QUESTION_FIGURE_RE.test(s) || DRAW_TEACHING_RE.test(s);
+const STUDENT_DRAWS_RE = /\byou\s+(?:draw|drew)\b|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\bin\s+the\s+exam\b/i;
+const singular = (w) => w.replace(/(?<=[a-z]{3})(?:es|s)$/, '');
+/** The noun a pointer names: "the diagram of the motor neuron" -> "neuron"; "neuron ka diagram" -> "neuron". */
+function pointerNoun(sentence) {
+  const en = /\b(?:diagram|figure|picture|drawing|sketch)\s+of\s+(?:the\s+|a\s+|an\s+)?([a-z][a-z\s-]{1,40}?)(?=\s*(?:[:.,;!?]|$|\b(?:in|on|below|above|here|which|that|to|and)\b))/i.exec(sentence);
+  const hi = /\b([a-z][a-z-]{2,30})\s+(?:ka|ki|ke)\s+(?:diagram|figure|chitra)\b/i.exec(sentence);
+  const phrase = (en && en[1]) || (hi && hi[1]) || '';
+  const last = phrase.trim().split(/\s+/).pop() || '';
+  return last ? singular(last.toLowerCase()) : '';
+}
+/** The head noun of a catalogue label: "Structure of a neuron (dendrite, ...)" -> "neuron"; "Reflex arc (...)" -> "arc". */
+function labelHead(label) {
+  const head = String(label || '').split(/\s*[(\u2014]|\s+-\s+/)[0].trim();
+  const last = head.split(/\s+/).pop() || '';
+  return singular(last.toLowerCase());
+}
+/**
+ * Review of 202c3fb: the figure a reply's pointer names, deterministically. (1) A label whose HEAD noun is the pointer's
+ * noun wins ("the neuron" -> "Structure of a neuron", never "Reflex arc (... neuron ...)"); several such labels -> the
+ * higher score, then the chapter's catalogue order; a named noun with no such label attaches nothing. (2) A pointer that
+ * names no noun ("see the diagram") needs a strong match (score >= 1.5 and >= 2 content
+ * words, the reply-based auto-figure's bar). Exempt sentences (the question's own figure, a figure the student draws,
+ * NCERT pointers) are never read. Options are this chapter's only.
+ */
 function figurePointerKey(text, figures) {
-  const pointers = splitKeepingBreaks(text).map((x) => x.s)
-    .filter((s) => (PANEL_CLAIM_SENTENCE_RE.test(s) || DRAW_CLAIM_RE.test(s)) && !QUESTION_FIGURE_RE.test(s));
+  const pointers = splitKeepingBreaks(text).map((x) => x.s).filter((s) => isFigurePointer(s) && !isExemptPointer(s));
   if (!pointers.length) return null;
-  const hit = bestOption(pointers.join(' '), figures, 0.0001, 1);
+  const nouns = new Set(pointers.map(pointerNoun).filter(Boolean));
+  if (nouns.size) {
+    const heads = figures.filter((f) => nouns.has(labelHead(f.label)));
+    if (heads.length === 1) return heads[0].key;
+    if (heads.length > 1) {
+      const scored = scoreOptions(pointers.join(' '), heads);
+      const order = (k) => heads.findIndex((f) => f.key === k);
+      scored.sort((a, b) => b.score - a.score || order(a.key) - order(b.key));
+      return scored[0].key;
+    }
+    // The pointer NAMES a figure ("the diagram of the body") that no label of this chapter is about: nothing to attach.
+    return null;
+  }
+  const hit = bestOption(pointers.join(' '), figures, 1.5, 2);
   return hit && hit.key ? hit.key : null;
 }
 function honestDrawClaimText(text, shown, closing) {
@@ -485,7 +529,7 @@ function honestDrawClaimText(text, shown, closing) {
   const items = splitKeepingBreaks(text);
   let changed = false;
   for (const it of items) {
-    if (DRAW_CLAIM_RE.test(it.s) && !DRAW_TEACHING_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s)) {
+    if ((DRAW_CLAIM_RE.test(it.s) || HI_FIGURE_POINTER_RE.test(it.s)) && !DRAW_TEACHING_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s)) {
       changed = true;
       it.s = teachingHalf(it.s, (r) => DRAW_CLAIM_RE.test(r));
       if (!it.s && it.sep !== '\n') it.sep = '';
@@ -1741,27 +1785,8 @@ function createTutorRoute(deps) {
         && !(guess && guess === freshCheck.answerLetter)
         && (!!guess || askedCheck === freshCheck || /\bquick check\b/i.test(studentLast));
       if (hintTurn && figure) figure = null;
-      // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
-      // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).
-      if (!figure && !drawing && !hintTurn && offerSource !== 'attribution-override') {
-        // Only a question being EXPLAINED (tapped, or past its one hint) lends its words; a first hint shows no figure.
-        const explained = (askedCheck && askedCheck.hinted ? askedCheck : null) || (checkInPlay ? quickChecks.find((c) => c.studentPick || c.hinted) : setFocus);
-        const auto = resolveAutoFigure({
-          studentText: studentLast,
-          replyText: text,
-          figures,
-          shownKeys: shownFigures,
-          conceptLabel: concept,
-          focusText: explained ? [explained.questionText, explained.answer, ...(explained.solutionSteps || [])].filter(Boolean).join(' ') : '',
-          studentTexts: studentTurns.slice(-4),
-        });
-        if (auto) {
-          figure = auto;
-          telemetry.increment('tutor.figure_auto');
-        }
-      }
       // Owner ruling 19 Dec 08:58 (restating 15 Dec): a reply that POINTS at a figure ("See the diagram of the neuron: ...")
-      // must show it. Before either honesty net rewrites the pointer, the figure it names is looked up among THIS chapter's
+      // must show it, and the figure it NAMES wins over the auto-figure. Before either honesty net rewrites the pointer, the figure it names is looked up among THIS chapter's
       // figure options only (the client sends the current chapter's catalogue rows; never another chapter's). A match is
       // attached exactly like the auto-figure, so the existing rewrites point the sentence at it: inline image ->
       // "Here's the NCERT diagram:", page only -> the "See Fig. on NCERT" button that opens that page. No match -> the
@@ -1771,6 +1796,26 @@ function createTutorRoute(deps) {
         if (pointer) {
           figure = pointer;
           telemetry.increment('tutor.figure_from_pointer');
+        }
+      }
+      // TUTOR-AUTO-FIG-1: no valid tag from the model -> the concept's figure is attached by code (first explanation
+      // of that concept in the thread; never with a drawing, an override, or a student who said no diagram).
+      if (!figure && !drawing && !hintTurn && offerSource !== 'attribution-override') {
+        // Only a question being EXPLAINED (tapped, or past its one hint) lends its words; a first hint shows no figure.
+        const explained = (askedCheck && askedCheck.hinted ? askedCheck : null) || (checkInPlay ? quickChecks.find((c) => c.studentPick || c.hinted) : setFocus);
+        const auto = resolveAutoFigure({
+          studentText: studentLast,
+          // Review of 202c3fb: exempt sentences (the question's own figure, a figure the student draws, NCERT) never pick a figure.
+          replyText: splitKeepingBreaks(text).map((x) => x.s).filter((x) => !isExemptPointer(x)).join(' '),
+          figures,
+          shownKeys: shownFigures,
+          conceptLabel: concept,
+          focusText: explained ? [explained.questionText, explained.answer, ...(explained.solutionSteps || [])].filter(Boolean).join(' ') : '',
+          studentTexts: studentTurns.slice(-4),
+        });
+        if (auto) {
+          figure = auto;
+          telemetry.increment('tutor.figure_auto');
         }
       }
       // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.

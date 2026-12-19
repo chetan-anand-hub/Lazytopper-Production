@@ -5,7 +5,7 @@
 //   (b) a plain "here is the diagram" with nothing shown was not caught by the panel-claim net.
 const test = require('node:test');
 const assert = require('node:assert');
-const { createTutorRoute, honestDrawClaimText } = require('./tutor.cjs');
+const { createTutorRoute, honestDrawClaimText, figurePointerKey, inlineFigureText } = require('./tutor.cjs');
 
 function route(text, events = []) {
   const r = createTutorRoute({
@@ -197,4 +197,38 @@ test('a Maths reply with no figure pointer is unaffected', async () => {
   const b = await runFig('maths', 'some-applications-of-trigonometry', text, 'how far is it', []);
   assert.equal(b.reply, text);
   assert.equal(b.figure, null);
+});
+
+// Review of 202c3fb (probes /tmp/rv2167/fig4.cjs).
+const CC3 = [
+  ...CC,
+  { key: 'reflex-arc', label: 'Reflex arc (receptor, sensory neuron, relay neuron, motor neuron, effector)', hasImage: true, hasNcertPage: true },
+];
+
+test('the owner\'s case: "See the diagram of the neuron." picks the neuron figure over the reflex arc (head noun, no tie)', async () => {
+  assert.equal(figurePointerKey('See the diagram of the neuron.', CC3), 'structure-of-a-neuron');
+  assert.equal(figurePointerKey('See the diagram of the reflex arc: the spinal cord relays.', CC3), 'reflex-arc');
+  const b = await runFig('science', 'control-and-coordination', 'See the diagram of the neuron: the dendrites receive the signal.', 'tell me more', CC3);
+  assert.equal(b.figure, 'structure-of-a-neuron');
+});
+
+test('weak or exempt pointers attach nothing', async () => {
+  assert.equal(figurePointerKey('Look at the diagram of the body: the cell sends signals.', CC3), null);
+  assert.equal(figurePointerKey('In the exam, look at the diagram of a neuron you draw: label the axon.', CC3), null);
+  const b = await runFig('science', 'control-and-coordination', 'In the exam, look at the diagram of a neuron you draw: label the axon.', 'how to label', CC3);
+  assert.equal(b.figure, null);
+  assert.equal(b.reply, 'In the exam, look at the diagram of a neuron you draw: label the axon.');
+});
+
+test('Hinglish pointers are recognised', () => {
+  assert.equal(figurePointerKey('Neuron ka diagram dekho: dendrites signal lete hain.', CC3), 'structure-of-a-neuron');
+  assert.equal(figurePointerKey('Reflex arc ka diagram dekhiye.', CC3), 'reflex-arc');
+  assert.equal(honestDrawClaimText('Diagram mein dekho: signal aage jaata hai.', false, 'X').changed, true);
+});
+
+test('inlineFigureText never rewrites a sentence about the question\'s own figure', async () => {
+  const t = 'Look at the figure given with the question: X is the axon.';
+  assert.equal(inlineFigureText(t).changed, false);
+  const b = await runFig('science', 'control-and-coordination', t, 'what is the axon of a neuron', CC3);
+  assert.ok(b.reply.startsWith(t), b.reply);
 });
