@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 122" width="595" height="122" role="img" aria-label="Table: Experiment | [A] / mol L⁻¹ | [B] / mol L⁻¹ | Rate / mol L⁻¹ s⁻¹">
+<title>Table: Experiment | [A] / mol L⁻¹ | [B] / mol L⁻¹ | Rate / mol L⁻¹ s⁻¹</title>
+<rect x="0" y="0" width="595" height="122" fill="#ffffff"/>
+<rect x="1" y="1" width="593" height="30" fill="#e8edf5"/>
+<text x="67.3" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Experiment</text>
+<text x="202.5" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">[A] / mol L⁻¹</text>
+<text x="340.2" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">[B] / mol L⁻¹</text>
+<text x="501.6" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Rate / mol L⁻¹ s⁻¹</text>
+<text x="67.3" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1</text>
+<text x="202.5" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.10</text>
+<text x="340.2" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.10</text>
+<text x="501.6" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">2.0 × 10⁻³</text>
+<text x="67.3" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">2</text>
+<text x="202.5" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.20</text>
+<text x="340.2" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.10</text>
+<text x="501.6" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">8.0 × 10⁻³</text>
+<text x="67.3" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3</text>
+<text x="202.5" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.20</text>
+<text x="340.2" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.20</text>
+<text x="501.6" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.6 × 10⁻²</text>
+<line x1="1" y1="1.0" x2="594" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="594" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="594" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="594" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="594" y2="121.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="121" stroke="#15233a" stroke-width="1.4"/>
+<line x1="133.6" y1="1" x2="133.6" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="271.4" y1="1" x2="271.4" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="409.0" y1="1" x2="409.0" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="594.2" y1="1" x2="594.2" y2="121" stroke="#15233a" stroke-width="1.4"/>
+</svg>

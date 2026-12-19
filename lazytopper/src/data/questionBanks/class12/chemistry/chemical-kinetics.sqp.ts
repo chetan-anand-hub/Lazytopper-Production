@@ -299,15 +299,15 @@ export const C12C_CHEMICAL_KINETICS_SQP: C12CRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Dependence of the rate of reaction on concentration and temperature is used to rule out unsuitable mechanisms. The mechanism means all the elementary steps that produce the overall reaction. For H₂ + Br₂ → 2HBr the rate was found proportional to the concentration of H₂ and to the square root of the concentration of Br₂, and it was inhibited by increasing HBr. These observations are not consistent with bimolecular collisions of one molecule of each kind. The accepted mechanism is more complicated and involves dissociation of bromine molecules into atoms followed by reactions between atoms and molecules. The mechanism cannot be predicted from the overall stoichiometry.\n(a) Predict the rate expression and order for H₂ + Br₂ → 2HBr. What are the units of the rate constant?\n(b) How will the rate change if the concentration of Br₂ is tripled?\n(c) A reaction between A and B is found to be first order in both A and B (rate = k[A][B]). Which mechanism is consistent with this? Mechanism 1: A → C + D (slow); B + C → E (fast). Mechanism 2: A + B → C + D (slow); C → E (fast).",
-    "answer": "(a) k[H₂][Br₂]1/2, order 3/2; (c) mechanism 2",
+    "answer": "(a) k[H₂][Br₂]¹ᐟ², order 3/2; (c) mechanism 2",
     "solutionSteps": [
-      "[½ mark] (a) Rate = k[H₂][Br₂]1/2",
+      "[½ mark] (a) Rate = k[H₂][Br₂]¹ᐟ²",
       "[½ mark] Order = 3/2",
-      "[1 mark] Units of k = mol-1/2 L1/2 s⁻¹",
-      "[1 mark] (b) Rate′ = k[H₂][3Br₂]1/2 = √3 × rate (rate increases 1.73 times).",
+      "[1 mark] Units of k = mol⁻¹ᐟ² L¹ᐟ² s⁻¹",
+      "[1 mark] (b) Rate′ = k[H₂][3Br₂]¹ᐟ² = √3 × rate (rate increases 1.73 times).",
       "[1 mark] (c) Mechanism 2: the slow step is rate determining, so its rate law is k[A][B]; mechanism 1 would give rate = k[A]."
     ],
-    "finalAnswer": "(a) k[H₂][Br₂]1/2, order 3/2; (c) mechanism 2",
+    "finalAnswer": "(a) k[H₂][Br₂]¹ᐟ², order 3/2; (c) mechanism 2",
     "isCompetencyBased": true
   },
   {
@@ -322,15 +322,15 @@ export const C12C_CHEMICAL_KINETICS_SQP: C12CRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Dependence of the rate of reaction on concentration and temperature is used to rule out unsuitable mechanisms. The mechanism means all the elementary steps that produce the overall reaction. For H₂ + Br₂ → 2HBr the rate was found proportional to the concentration of H₂ and to the square root of the concentration of Br₂, and it was inhibited by increasing HBr. These observations are not consistent with bimolecular collisions of one molecule of each kind. The accepted mechanism is more complicated and involves dissociation of bromine molecules into atoms followed by reactions between atoms and molecules. The mechanism cannot be predicted from the overall stoichiometry.\n(a) Predict the rate expression and order for H₂ + Br₂ → 2HBr. What are the units of the rate constant?\n(b) What change in the concentration of H₂ will triple the rate of reaction?\n(c) A reaction between A and B is found to be first order in both A and B (rate = k[A][B]). Which mechanism is consistent with this? Mechanism 1: A → C + D (slow); B + C → E (fast). Mechanism 2: A + B → C + D (slow); C → E (fast).",
-    "answer": "(a) k[H₂][Br₂]1/2, order 3/2; (c) mechanism 2",
+    "answer": "(a) k[H₂][Br₂]¹ᐟ², order 3/2; (c) mechanism 2",
     "solutionSteps": [
-      "[½ mark] (a) Rate = k[H₂][Br₂]1/2",
+      "[½ mark] (a) Rate = k[H₂][Br₂]¹ᐟ²",
       "[½ mark] Order = 3/2",
-      "[1 mark] Units of k = mol-1/2 L1/2 s⁻¹",
+      "[1 mark] Units of k = mol⁻¹ᐟ² L¹ᐟ² s⁻¹",
       "[1 mark] (b) The rate is proportional to [H₂], so [H₂] must be tripled.",
       "[1 mark] (c) Mechanism 2: the slow step is rate determining, so its rate law is k[A][B]; mechanism 1 would give rate = k[A]."
     ],
-    "finalAnswer": "(a) k[H₂][Br₂]1/2, order 3/2; (c) mechanism 2",
+    "finalAnswer": "(a) k[H₂][Br₂]¹ᐟ², order 3/2; (c) mechanism 2",
     "isCompetencyBased": true
   },
   {
@@ -484,7 +484,7 @@ export const C12C_CHEMICAL_KINETICS_SQP: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The values of log k and 1/T for a reaction are given below. The plot of log k against 1/T is shown in Fig. 3.\n\nS.No. | log k | 1/T (K⁻¹)\n1 | −4.46 | 0.00333\n2 | −3.91 | 0.00323\n3 | −3.37 | 0.00313\n4 | −2.82 | 0.00303\n5 | −2.31 | 0.00294\n\nHere k is the rate constant and T the absolute temperature. Calculate Ea for the reaction. (R = 8.314 J K⁻¹ mol⁻¹)",
+    "questionText": "The values of log k and 1/T for a reaction are given below. The plot of log k against 1/T is shown in Fig. 3.\nHere k is the rate constant and T the absolute temperature. Calculate Ea for the reaction. (R = 8.314 J K⁻¹ mol⁻¹)",
     "answer": "Ea ≈ 105.3 kJ mol⁻¹",
     "solutionSteps": [
       "[½ mark] log k = log A – Ea/(2.303 R T), so the slope of the graph = –Ea/(2.303 R).",
@@ -495,6 +495,6 @@ export const C12C_CHEMICAL_KINETICS_SQP: C12CRow[] = [
     "finalAnswer": "Ea ≈ 105.3 kJ mol⁻¹",
     "isCompetencyBased": true,
     "requiresDiagram": true,
-    "diagramDescription": "Fig. 3: plot of log k vs 1/T"
+    "diagramDescription": "Table of log k and 1/T, and Fig. 3: plot of log k against 1/T"
   }
 ];

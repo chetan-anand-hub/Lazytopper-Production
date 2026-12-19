@@ -437,7 +437,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
       "[1 mark] Correct option: (C) A is true but R is false. A is true (pKa 4.19 against 4.76). R is false: the sp²-hybridised phenyl carbon is electron-withdrawing (–I), which is what stabilises the benzoate ion."
     ],
     "finalAnswer": "(C) A is true but R is false.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "AKC-acid-ar"
   },
   {
     "id": "C12C-LT-AKC-018",
@@ -1696,7 +1697,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A student has four unlabelled bottles P, Q, R and S. Each contains a pure organic liquid or solid. She performs a set of tests on each and records them (✓ = positive, ✗ = negative):\nCompound | Formula | 2,4-DNP | Tollens' | Fehling's | I₂/NaOH | NaHCO₃\nP | C₄H₈O | ✓ | ✗ | ✗ | ✓ | ✗\nQ (straight chain) | C₄H₈O | ✓ | ✓ | ✓ | ✗ | ✗\nR | C₇H₆O | ✓ | ✓ | ✗ | ✗ | ✗\nS | C₇H₆O₂ | ✗ | ✗ | ✗ | ✗ | ✓\n(i) Identify P and Q. (1)\n(ii) R gives a positive Tollens' test but a negative Fehling's test. Identify R and explain the difference. (1)\n(iii) Write the equation for the reaction of S with NaHCO₃ and name the hydrocarbon obtained when the sodium salt formed is heated with soda lime. (2)",
+    "questionText": "A student has four unlabelled bottles P, Q, R and S. Each contains a pure organic liquid or solid. She performs a set of tests on each and records them (✓ = positive, ✗ = negative):\n(i) Identify P and Q. (1)\n(ii) R gives a positive Tollens' test but a negative Fehling's test. Identify R and explain the difference. (1)\n(iii) Write the equation for the reaction of S with NaHCO₃ and name the hydrocarbon obtained when the sodium salt formed is heated with soda lime. (2)",
     "answer": "(i) P = butan-2-one, Q = butanal. (ii) R = benzaldehyde. (iii) Benzene.",
     "solutionSteps": [
       "[1 mark] (i) P: DNP + (carbonyl), Tollens'/Fehling' – (ketone), iodoform + (CH₃CO–): butan-2-one. Q: carbonyl, Tollens' and Fehling's + (aliphatic aldehyde), straight chain: butanal.",
@@ -1706,6 +1707,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) P = butan-2-one, Q = butanal. (ii) R = benzaldehyde. (iii) Benzene.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Compound | Formula | 2,4-DNP | Tollens' | Fehling's | I₂/NaOH | NaHCO₃",
     "variantFamily": "AKC-case-tests"
   },
   {
@@ -1719,7 +1722,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A student has four unlabelled bottles P, Q, R and S. Each contains a pure organic liquid or solid. She performs a set of tests on each and records them (✓ = positive, ✗ = negative):\nCompound | Formula | 2,4-DNP | Tollens' | Fehling's | I₂/NaOH | NaHCO₃\nP | C₄H₈O | ✓ | ✗ | ✗ | ✓ | ✗\nQ (straight chain) | C₄H₈O | ✓ | ✓ | ✓ | ✗ | ✗\nR | C₇H₆O | ✓ | ✓ | ✗ | ✗ | ✗\nS | C₇H₆O₂ | ✗ | ✗ | ✗ | ✗ | ✓\n(i) Identify P and Q. (1)\n(ii) R gives a positive Tollens' test but a negative Fehling's test. Identify R and explain the difference. (1)\n(iii) Write the balanced equation for the reaction of P with I₂/NaOH and name the two organic products. (2)",
+    "questionText": "A student has four unlabelled bottles P, Q, R and S. Each contains a pure organic liquid or solid. She performs a set of tests on each and records them (✓ = positive, ✗ = negative):\n(i) Identify P and Q. (1)\n(ii) R gives a positive Tollens' test but a negative Fehling's test. Identify R and explain the difference. (1)\n(iii) Write the balanced equation for the reaction of P with I₂/NaOH and name the two organic products. (2)",
     "answer": "(i) P = butan-2-one, Q = butanal. (ii) R = benzaldehyde. (iii) Sodium propanoate and iodoform.",
     "solutionSteps": [
       "[1 mark] (i) P: DNP + (carbonyl), Tollens'/Fehling' – (ketone), iodoform + (CH₃CO–): butan-2-one. Q: carbonyl, Tollens' and Fehling's + (aliphatic aldehyde), straight chain: butanal.",
@@ -1729,6 +1732,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) P = butan-2-one, Q = butanal. (ii) R = benzaldehyde. (iii) Sodium propanoate and iodoform.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Compound | Formula | 2,4-DNP | Tollens' | Fehling's | I₂/NaOH | NaHCO₃",
     "variantFamily": "AKC-case-tests"
   },
   {
@@ -1742,7 +1747,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The approximate pKa values (298 K) of some carboxylic acids are given (the values for benzoic acid and its 4-nitro and 4-methoxy derivatives and for CF₃COOH and CH₃COOH are those printed in NCERT):\nAcid | pKa\nCF₃COOH | 0.23\nCH₃COOH | 4.76\nHCOOH | 3.75\nC₆H₅COOH | 4.19\n4-O₂N–C₆H₄COOH | 3.41\n4-CH₃O–C₆H₄COOH | 4.46\n(Use: antilog 0.53 = 3.39.)\n(i) How many times is the dissociation constant of CF₃COOH greater than that of CH₃COOH? (1)\n(ii) Arrange HCOOH, C₆H₅COOH, 4-O₂N–C₆H₄COOH and 4-CH₃O–C₆H₄COOH in decreasing order of acid strength. (1)\n(iii) Predict, with a reason, whether the pKa of ClCH₂CH₂COOH is less than that of C₆H₅COOH (4.19) or more than that of CH₃COOH (4.76). (2)",
+    "questionText": "The approximate pKa values (298 K) of some carboxylic acids are given (the values for benzoic acid and its 4-nitro and 4-methoxy derivatives and for CF₃COOH and CH₃COOH are those printed in NCERT):\n(Use: antilog 0.53 = 3.39.)\n(i) How many times is the dissociation constant of CF₃COOH greater than that of CH₃COOH? (1)\n(ii) Arrange HCOOH, C₆H₅COOH, 4-O₂N–C₆H₄COOH and 4-CH₃O–C₆H₄COOH in decreasing order of acid strength. (1)\n(iii) Predict, with a reason, whether the pKa of ClCH₂CH₂COOH is less than that of C₆H₅COOH (4.19) or more than that of CH₃COOH (4.76). (2)",
     "answer": "(i) About 3.39 × 10⁴ times. (ii) 4-nitro > formic > benzoic > 4-methoxy. (iii) Less than 4.19.",
     "solutionSteps": [
       "[1 mark] (i) Ka(CF₃COOH)/Ka(CH₃COOH) = antilog (4.76 − 0.23) = antilog 4.53 = 3.39 × 10⁴, i.e. about 34 000 times.",
@@ -1752,6 +1757,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) About 3.39 × 10⁴ times. (ii) 4-nitro > formic > benzoic > 4-methoxy. (iii) Less than 4.19.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Acid | pKa",
     "variantFamily": "AKC-acid-order"
   },
   {
@@ -1765,7 +1772,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The approximate pKa values (298 K) of some carboxylic acids are given (the values for benzoic acid and its 4-nitro and 4-methoxy derivatives and for CF₃COOH and CH₃COOH are those printed in NCERT):\nAcid | pKa\nCF₃COOH | 0.23\nCH₃COOH | 4.76\nHCOOH | 3.75\nC₆H₅COOH | 4.19\n4-O₂N–C₆H₄COOH | 3.41\n4-CH₃O–C₆H₄COOH | 4.46\n(Use: antilog 0.53 = 3.39.)\n(i) How many times is the dissociation constant of CF₃COOH greater than that of CH₃COOH? (1)\n(ii) Arrange HCOOH, C₆H₅COOH, 4-O₂N–C₆H₄COOH and 4-CH₃O–C₆H₄COOH in decreasing order of acid strength. (1)\n(iii) Predict, with a reason, whether the pKa of C₆H₅CH₂COOH is less than or more than that of benzoic acid (4.19). (2)",
+    "questionText": "The approximate pKa values (298 K) of some carboxylic acids are given (the values for benzoic acid and its 4-nitro and 4-methoxy derivatives and for CF₃COOH and CH₃COOH are those printed in NCERT):\n(Use: antilog 0.53 = 3.39.)\n(i) How many times is the dissociation constant of CF₃COOH greater than that of CH₃COOH? (1)\n(ii) Arrange HCOOH, C₆H₅COOH, 4-O₂N–C₆H₄COOH and 4-CH₃O–C₆H₄COOH in decreasing order of acid strength. (1)\n(iii) Predict, with a reason, whether the pKa of C₆H₅CH₂COOH is less than or more than that of benzoic acid (4.19). (2)",
     "answer": "(i) About 3.39 × 10⁴ times. (ii) 4-nitro > formic > benzoic > 4-methoxy. (iii) More than 4.19.",
     "solutionSteps": [
       "[1 mark] (i) Ka(CF₃COOH)/Ka(CH₃COOH) = antilog (4.76 − 0.23) = antilog 4.53 = 3.39 × 10⁴, i.e. about 34 000 times.",
@@ -1775,6 +1782,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) About 3.39 × 10⁴ times. (ii) 4-nitro > formic > benzoic > 4-methoxy. (iii) More than 4.19.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Acid | pKa",
     "variantFamily": "AKC-acid-order"
   },
   {
@@ -1834,7 +1843,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Four carbonyl compounds were treated separately with HCN in the presence of a trace of base under identical conditions. The time for 50% conversion into the cyanohydrin was measured (illustrative data):\nCompound | Formula | Time for 50% conversion\nW | CH₃CH₂COCH₂CH₃ | 450 min\nX | CH₃COCH₂CH₃ | 200 min\nY | CH₃CH₂CHO | 10 min\nZ | C₆H₅COC₆H₅ | no detectable reaction in 24 h\n(i) Arrange W, X, Y and Z in decreasing order of reactivity towards HCN and give the main reason for the position of Y. (1)\n(ii) Explain why Z does not react. (1)\n(iii) Predict, with a reason, whether 4-nitrobenzaldehyde would react faster or slower than 4-methoxybenzaldehyde under the same conditions. (2)",
+    "questionText": "Four carbonyl compounds were treated separately with HCN in the presence of a trace of base under identical conditions. The time for 50% conversion into the cyanohydrin was measured (illustrative data):\n(i) Arrange W, X, Y and Z in decreasing order of reactivity towards HCN and give the main reason for the position of Y. (1)\n(ii) Explain why Z does not react. (1)\n(iii) Predict, with a reason, whether 4-nitrobenzaldehyde would react faster or slower than 4-methoxybenzaldehyde under the same conditions. (2)",
     "answer": "(i) Y > X > W > Z. (ii) Resonance and steric hindrance. (iii) 4-Nitrobenzaldehyde faster.",
     "solutionSteps": [
       "[1 mark] (i) Y > X > W > Z. Y (aldehyde) reacts fastest: one alkyl group and one H on C=O, so less +I effect and less steric hindrance than in a ketone.",
@@ -1844,6 +1853,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) Y > X > W > Z. (ii) Resonance and steric hindrance. (iii) 4-Nitrobenzaldehyde faster.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Compound | Formula | Time for 50% conversion",
     "variantFamily": "AKC-reactivity-order"
   },
   {
@@ -1857,7 +1868,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Four carbonyl compounds were treated separately with HCN in the presence of a trace of base under identical conditions. The time for 50% conversion into the cyanohydrin was measured (illustrative data):\nCompound | Formula | Time for 50% conversion\nW | CH₃CH₂COCH₂CH₃ | 450 min\nX | CH₃COCH₂CH₃ | 200 min\nY | CH₃CH₂CHO | 10 min\nZ | C₆H₅COC₆H₅ | no detectable reaction in 24 h\n(i) Arrange W, X, Y and Z in decreasing order of reactivity towards HCN and give the main reason for the position of Y. (1)\n(ii) Explain why Z does not react. (1)\n(iii) Predict, with a reason, whether cyclohexanone would react faster or slower than pentan-3-one (W) under the same conditions. (2)",
+    "questionText": "Four carbonyl compounds were treated separately with HCN in the presence of a trace of base under identical conditions. The time for 50% conversion into the cyanohydrin was measured (illustrative data):\n(i) Arrange W, X, Y and Z in decreasing order of reactivity towards HCN and give the main reason for the position of Y. (1)\n(ii) Explain why Z does not react. (1)\n(iii) Predict, with a reason, whether cyclohexanone would react faster or slower than pentan-3-one (W) under the same conditions. (2)",
     "answer": "(i) Y > X > W > Z. (ii) Resonance and steric hindrance. (iii) Cyclohexanone faster.",
     "solutionSteps": [
       "[1 mark] (i) Y > X > W > Z. Y (aldehyde) reacts fastest: one alkyl group and one H on C=O, so less +I effect and less steric hindrance than in a ketone.",
@@ -1867,6 +1878,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) Y > X > W > Z. (ii) Resonance and steric hindrance. (iii) Cyclohexanone faster.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Compound | Formula | Time for 50% conversion",
     "variantFamily": "AKC-reactivity-order"
   },
   {

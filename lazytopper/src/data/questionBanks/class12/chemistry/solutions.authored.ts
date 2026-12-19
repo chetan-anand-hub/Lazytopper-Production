@@ -1670,7 +1670,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Liquids A and B form a solution at 300 K. The vapour pressures of pure A and pure B are 100 torr and 50 torr. The measured partial pressures over three solutions are:\nx(A) | p(A) / torr | p(B) / torr\n0.25 | 31 | 44\n0.50 | 61 | 31\n0.75 | 84 | 19\n(a) For x(A) = 0.50, compare the observed partial pressures with the values expected from Raoult's law. What type of deviation is shown?\n(b) State the sign of ΔmixH and of ΔmixV.\n(c) What kind of azeotrope can this system form?",
+    "questionText": "Liquids A and B form a solution at 300 K. The vapour pressures of pure A and pure B are 100 torr and 50 torr. The measured partial pressures over three solutions are:\n(a) For x(A) = 0.50, compare the observed partial pressures with the values expected from Raoult's law. What type of deviation is shown?\n(b) State the sign of ΔmixH and of ΔmixV.\n(c) What kind of azeotrope can this system form?",
     "answer": "(a) Positive deviation; (b) ΔmixH > 0, ΔmixV > 0; (c) minimum-boiling azeotrope",
     "solutionSteps": [
       "[½ mark] (a) Raoult values at x(A) = 0.50: p(A) = 50 torr and p(B)",
@@ -1680,7 +1680,9 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
       "[½ mark] Answer with unit: 103 torr, which is greater than the vapour pressure of pure A (100 torr); the total vapour pressure curve therefore passes through a maximum, so a minimum-boiling azeotrope can form."
     ],
     "finalAnswer": "(a) Positive deviation; (b) ΔmixH > 0, ΔmixV > 0; (c) minimum-boiling azeotrope",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: x(A) | p(A) / torr | p(B) / torr"
   },
   {
     "id": "C12C-LT-SOL-057",
@@ -1896,7 +1898,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Four 0.10 m aqueous solutions were prepared: A (sucrose), B (NaCl), C (CaCl₂) and D (a weak monobasic acid HX). Their freezing point depressions were measured (Kf for water = 1.86 K kg mol⁻¹):\nSolution | ΔTf / K\nA | 0.186\nB | 0.349\nC | 0.520\nD | 0.197\n(i) Which solution contains a non-electrolyte? Give a reason.\n(ii) Calculate the van't Hoff factor of solution C and the degree of dissociation of CaCl₂.\n(iii) Calculate the degree of dissociation of HX.",
+    "questionText": "Four 0.10 m aqueous solutions were prepared: A (sucrose), B (NaCl), C (CaCl₂) and D (a weak monobasic acid HX). Their freezing point depressions were measured (Kf for water = 1.86 K kg mol⁻¹):\n(i) Which solution contains a non-electrolyte? Give a reason.\n(ii) Calculate the van't Hoff factor of solution C and the degree of dissociation of CaCl₂.\n(iii) Calculate the degree of dissociation of HX.",
     "answer": "(i) A; (ii) i = 2.80, α = 0.90; (iii) α ≈ 0.06",
     "solutionSteps": [
       "[½ mark] (i) Solution A: i = 0.186/(1.86 × 0.10)",
@@ -1907,7 +1909,9 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
       "[1 mark] HX ⇌ H⁺ + X⁻ gives i = 1 + α, so α = 0.06 (about 6%)."
     ],
     "finalAnswer": "(i) A; (ii) i = 2.80, α = 0.90; (iii) α ≈ 0.06",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Solution | ΔTf / K"
   },
   {
     "id": "C12C-LT-SOL-064B",
@@ -1920,7 +1924,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Four 0.10 m aqueous solutions were prepared: A (sucrose), B (NaCl), C (CaCl₂) and D (a weak monobasic acid HX). Their freezing point depressions were measured (Kf for water = 1.86 K kg mol⁻¹):\nSolution | ΔTf / K\nA | 0.186\nB | 0.349\nC | 0.520\nD | 0.197\n(i) Which solution contains a non-electrolyte? Give a reason.\n(ii) Calculate the van't Hoff factor of solution C and the degree of dissociation of CaCl₂.\n(iii) Arrange the four solutions in increasing order of their freezing points and justify the order.",
+    "questionText": "Four 0.10 m aqueous solutions were prepared: A (sucrose), B (NaCl), C (CaCl₂) and D (a weak monobasic acid HX). Their freezing point depressions were measured (Kf for water = 1.86 K kg mol⁻¹):\n(i) Which solution contains a non-electrolyte? Give a reason.\n(ii) Calculate the van't Hoff factor of solution C and the degree of dissociation of CaCl₂.\n(iii) Arrange the four solutions in increasing order of their freezing points and justify the order.",
     "answer": "(i) A; (ii) i = 2.80, α = 0.90; (iii) C < B < D < A",
     "solutionSteps": [
       "[½ mark] (i) Solution A: i = 0.186/(1.86 × 0.10)",
@@ -1931,7 +1935,9 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
       "[1 mark] the order of increasing freezing point is C < B < D < A (largest depression freezes lowest), since the depression is proportional to i·m and the molality is the same."
     ],
     "finalAnswer": "(i) A; (ii) i = 2.80, α = 0.90; (iii) C < B < D < A",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Solution | ΔTf / K"
   },
   {
     "id": "C12C-LT-SOL-065A",

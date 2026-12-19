@@ -4,8 +4,15 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 import { CLASS12_CHEMISTRY } from "../../../../curriculum/class12Chemistry";
 
-/** A chemistry row. `variantFamily` groups practice variants of one template (not yet a CanonicalQuestion field). */
-export type C12CRow = CanonicalQuestion & { variantFamily?: string };
+/** Why a row is kept off board-pattern papers (CHEM-CONTENT-2). Pinned equal to PIN_NOTES in scripts/c12chem/rowsToTs.mjs.
+ *    internal-choice - "Do/Answer any N of …" inside one question (the choice would be printed inside one slot).
+ *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer). */
+export const C12_CHEM_PIN_NOTES = ["internal-choice", "case-5-mark"] as const;
+export type C12ChemPinNote = (typeof C12_CHEM_PIN_NOTES)[number];
+
+/** A chemistry row. `variantFamily` groups practice variants (authored) and near-duplicate official rows (not yet a CanonicalQuestion
+ *  field). `pinEligible: false` (+ `pinNote`) keeps a row off a pinned Test Series paper; it stays in the bank for practice. */
+export type C12CRow = CanonicalQuestion & { variantFamily?: string; pinEligible?: false; pinNote?: C12ChemPinNote };
 
 export interface ChemChapter {
   key: string;

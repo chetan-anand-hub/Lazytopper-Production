@@ -166,7 +166,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "CH₃NH₂ > (CH₃)₂NH > (CH₃)₃N",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-01"
   },
   {
     "id": "C12C-PYQ-2019-56-1-3-22",
@@ -279,7 +280,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "C₂H₅NH₂ > (C₂H₅)₂NH > C₆H₅NH₂",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-01"
   },
   {
     "id": "C12C-PYQ-2019-56-3-1-11",
@@ -803,14 +805,14 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "An aromatic compound (A) of molecular formula C₇H₇ON undergoes a series of reactions as shown below. Write the structures of A, B, C, D and E in the following reactions :\nC₇H₇ON (A) —Br₂/KOH→ C₆H₅NH₂ —NaNO₂ + HCl, 273 K→ B —CuCN, Δ→ C\nC₆H₅NH₂ —CHCl₃, NaOH→ D\nB —H₂ (as printed)→ E",
+    "questionText": "An aromatic compound (A) of molecular formula C₇H₇ON undergoes a series of reactions as shown below. Write the structures of A, B, C, D and E in the following reactions :\nC₇H₇ON (A) —Br₂/KOH→ C₆H₅NH₂ —NaNO₂ + HCl, 273 K→ B —CuCN, Δ→ C\nC₆H₅NH₂ —CHCl₃, NaOH→ D\nB —H₃PO₂, CH₃CH₂OH→ E",
     "answer": "A = C₆H₅CONH₂, B = C₆H₅N₂Cl, C = C₆H₅CN, D = C₆H₅NC, E = C₆H₆",
     "solutionSteps": [
       "[1 mark] A = C₆H₅CONH₂ (benzamide; Hoffmann bromamide degradation gives aniline).",
       "[1 mark] B = C₆H₅N₂⁺Cl⁻ (benzenediazonium chloride).",
       "[1 mark] C = C₆H₅CN (Sandmeyer-type reaction with CuCN).",
       "[1 mark] D = C₆H₅NC (carbylamine reaction).",
-      "[1 mark] E = C₆H₆ (benzene). (Any other answer for E only is accepted.)"
+      "[1 mark] E = C₆H₆ (benzene; H₃PO₂/ethanol replaces –N₂⁺Cl⁻ by H)."
     ],
     "finalAnswer": "A = C₆H₅CONH₂, B = C₆H₅N₂Cl, C = C₆H₅CN, D = C₆H₅NC, E = C₆H₆",
     "isCompetencyBased": true,
@@ -862,7 +864,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(i) (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂; (ii) C₆H₅NH₂ < (C₂H₅)₂NH < C₂H₅NH₂; (iii) C₆H₅NH₂ > NH₃ > C₂H₅NH₂",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-1-1-07A",
@@ -938,7 +942,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-2-1-12B",
@@ -963,7 +969,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-3-1-03",
@@ -1245,7 +1253,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "acetanilide; 2,4,6-tribromoaniline; anilinium chloride",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/B/5"
+    "pyqSet": "56/B/5",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-B-5-07B",
@@ -1507,7 +1517,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) C₆H₅–CH₂–NH₂",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-03"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-34A",
@@ -1682,7 +1693,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Phenol",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-04"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-08",
@@ -1736,7 +1748,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-18"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-32A",
@@ -1861,9 +1874,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(i) p-⁺H₃N–C₆H₄–SO₃⁻; (ii) acetylation",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Zwitter ion of sulphanilic acid"
+    "pyqSet": "56/5/1"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-24B",
@@ -2039,7 +2050,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) II > III > I",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/1"
+    "pyqSet": "56/C/1",
+    "variantFamily": "NEAR-EXEMP-9-mcq-13"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C1-11",
@@ -2117,7 +2129,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) HCl released by hydrolysis of FeCl₂; (b) H-bonding with water; (c) pyridine removes HCl; (d) anilinium ion is m-directing",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/1"
+    "pyqSet": "56/C/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C2-29",
@@ -2141,7 +2155,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) lone pair availability reduced; (b) H-bonding decreases; (c) salt with AlCl₃; (d) intermolecular H-bonding",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/2"
+    "pyqSet": "56/C/2",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C3-29",
@@ -2165,7 +2181,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) resonance; (b) weaker H-bonding; (c) basic strength increases; (d) resonance raises o/p electron density",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/3"
+    "pyqSet": "56/C/3",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-1-1-16",
@@ -2221,7 +2239,9 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "pyqYear": "2024",
     "pyqSet": "56/1/1",
     "requiresDiagram": true,
-    "diagramDescription": "Source figure"
+    "diagramDescription": "Source figure",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-1-3-14",
@@ -2248,7 +2268,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2024-56-1-3-14"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-16",
@@ -2275,7 +2296,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-1-3-14"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-22",
@@ -2328,7 +2350,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2024-56-2-2-13"
   },
   {
     "id": "C12C-PYQ-2024-56-2-2-15",
@@ -2436,7 +2459,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-16"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-07",
@@ -2463,7 +2487,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) CH₃CH₂NH₂",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2024-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-08",
@@ -2517,7 +2542,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-16"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-28",
@@ -2570,7 +2596,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) (CH₃)₂NH",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2024-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2024-56-3-2-08",
@@ -2986,7 +3013,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) CH₃–OH",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-EXEMP-9-mcq-14"
   },
   {
     "id": "C12C-PYQ-2024-56-B-11",
@@ -3036,7 +3064,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "explanations with equations",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2024-56-B-27"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-5",
@@ -3140,7 +3169,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(D) LiAlH₄ in ether",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-EXEMP-9-mcq-10"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-20",
@@ -3235,7 +3265,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-2-13"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-30A",
@@ -3310,7 +3341,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(C) ArCONH₂",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-EXEMP-9-mcq-12"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-08",
@@ -3379,7 +3411,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Arrange the following compounds as asked : 3 (a) in decreasing order of pKb values C₂H₅NH₂, (C₂H₅)₂NH, C₆H₅NHCH₃, C₆H₅NH₂ (b) increasing order of boiling point C₂H₅OH, C₂H₅NH₂, (CH₃)₂NH (c) increasing order of solubility in water C₆H₅NH₂, (C₂H₅)₂NH, C₂H₅NH₂",
+    "questionText": "Arrange the following compounds as asked : (a) in decreasing order of pKb values C₂H₅NH₂, (C₂H₅)₂NH, C₆H₅NHCH₃, C₆H₅NH₂ (b) increasing order of boiling point C₂H₅OH, C₂H₅NH₂, (CH₃)₂NH (c) increasing order of solubility in water C₆H₅NH₂, (C₂H₅)₂NH, C₂H₅NH₂",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] (a) Decreasing pKb: C₆H₅NH₂ > C₆H₅NHCH₃ > C₂H₅NH₂ > (C₂H₅)₂NH (as given in the official scheme).",
@@ -3572,7 +3604,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-28"
   },
   {
     "id": "C12C-PYQ-2025-56-6-2-06",
@@ -3626,7 +3659,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) N₂",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/2"
+    "pyqSet": "56/6/2",
+    "variantFamily": "NEAR-EXEMP-9-mcq-15"
   },
   {
     "id": "C12C-PYQ-2025-56-6-2-15",
@@ -3964,7 +3998,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Phenol",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-04"
   },
   {
     "id": "C12C-PYQ-2025-56B-20A",
@@ -4246,7 +4281,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Aromatic primary amines can be prepared by Gabriel Phthalimide synthesis. 1 Reason (R) : Aryl halides do not undergo nucleophilic substitution with the anion formed by phthalimide.",
+    "questionText": "Assertion (A) : Aromatic primary amines can be prepared by Gabriel Phthalimide synthesis. Reason (R) : Aryl halides do not undergo nucleophilic substitution with the anion formed by phthalimide.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4260,7 +4295,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(D) (A) is false, but (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-2-13"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-30A",
@@ -4286,7 +4322,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/2/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answers: (a)(ii) p-toluidine; (c)(i) 2-(N,N-dimethylamino)naphthalene, tertiary; (c)(ii) 2-naphthylamine, primary"
+    "diagramDescription": "Compounds given in (a)(ii) and (c): (a)(ii) p-nitrotoluene; (c)(i); (c)(ii)"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-30B",
@@ -4312,7 +4348,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/2/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answer (a)(ii): p-toluidine (4-methylaniline)"
+    "diagramDescription": "(a)(ii) p-Nitrotoluene, the reactant"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-05",
@@ -4339,7 +4375,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) C₆H₅SO₂Cl",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-06",
@@ -4366,7 +4403,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) benzylamine, C₆H₅CH₂NH₂",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-03"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-15",
@@ -4416,7 +4454,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-27"
   },
   {
     "id": "C12C-PYQ-2026-56-3-2-07",
@@ -4443,7 +4482,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) CHCl₃ + KOH (ethanolic)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2026-56-3-2-23",
@@ -4466,7 +4506,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-27"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-04",
@@ -4547,7 +4588,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-18"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-25",
@@ -4570,7 +4612,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-28"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-14",
@@ -4621,7 +4664,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/4/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answers: (a) A acetanilide, B p-bromoacetanilide, C p-bromoaniline; (b) A 3-bromo-4-methylaniline, B its diazonium ion, C 2-bromotoluene"
+    "diagramDescription": "Starting compounds (a) and (b): (a) aniline; (b) 2-bromo-4-nitrotoluene"
   },
   {
     "id": "C12C-PYQ-2026-56-4-2-06",
@@ -4832,9 +4875,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 4-hydroxyazobenzene (b) Sn/HCl then CHCl₃ + alc. KOH",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Answer (a): 4-hydroxyazobenzene"
+    "pyqSet": "56/5/1"
   },
   {
     "id": "C12C-PYQ-2026-56-5-3-19",
@@ -4856,9 +4897,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) p-aminoazobenzene (b) nitration then Sn/HCl",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/3",
-    "requiresDiagram": true,
-    "diagramDescription": "Answers: (a) 4-aminoazobenzene; (b) 4-chloroaniline"
+    "pyqSet": "56/5/3"
   },
   {
     "id": "C12C-PYQ-2026-56B-10",
@@ -4962,7 +5001,8 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2024-56-B-27"
   },
   {
     "id": "C12C-PYQ-2026-COMPTT-5671-1",

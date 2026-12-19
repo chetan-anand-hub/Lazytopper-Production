@@ -80,7 +80,8 @@ export const C12C_BIOMOLECULES_NCERT: C12CRow[] = [
       "[1 mark] Disaccharides (give two monosaccharide units on hydrolysis): maltose (glucose + glucose) and lactose (galactose + glucose)."
     ],
     "finalAnswer": "Monosaccharides: ribose, 2-deoxyribose, galactose, fructose; disaccharides: maltose, lactose",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-10-ex-4"
   },
   {
     "id": "C12C-NCERT-10-ex-5",

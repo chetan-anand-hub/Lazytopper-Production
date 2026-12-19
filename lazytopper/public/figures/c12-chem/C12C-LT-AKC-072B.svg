@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 212" width="245" height="212" role="img" aria-label="Table: Acid | pKa">
+<title>Table: Acid | pKa</title>
+<rect x="0" y="0" width="245" height="212" fill="#ffffff"/>
+<rect x="1" y="1" width="243" height="30" fill="#e8edf5"/>
+<text x="92.1" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Acid</text>
+<text x="213.8" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">pKa</text>
+<text x="92.1" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CF₃COOH</text>
+<text x="213.8" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.23</text>
+<text x="92.1" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CH₃COOH</text>
+<text x="213.8" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4.76</text>
+<text x="92.1" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">HCOOH</text>
+<text x="213.8" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3.75</text>
+<text x="92.1" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">C₆H₅COOH</text>
+<text x="213.8" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4.19</text>
+<text x="92.1" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4-O₂N–C₆H₄COOH</text>
+<text x="213.8" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3.41</text>
+<text x="92.1" y="201.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4-CH₃O–C₆H₄COOH</text>
+<text x="213.8" y="201.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4.46</text>
+<line x1="1" y1="1.0" x2="244" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="244" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="244" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="244" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="244" y2="121.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="151.0" x2="244" y2="151.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="181.0" x2="244" y2="181.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="211.0" x2="244" y2="211.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="211" stroke="#15233a" stroke-width="1.4"/>
+<line x1="183.1" y1="1" x2="183.1" y2="211" stroke="#15233a" stroke-width="0.6"/>
+<line x1="244.5" y1="1" x2="244.5" y2="211" stroke="#15233a" stroke-width="1.4"/>
+</svg>

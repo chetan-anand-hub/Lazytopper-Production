@@ -208,7 +208,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "Cyclohexyl chloride",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-04"
   },
   {
     "id": "C12C-PYQ-2019-56-2-1-21",
@@ -254,7 +255,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "p-Nitrochlorobenzene; –NO₂ is electron withdrawing",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-04"
   },
   {
     "id": "C12C-PYQ-2019-56-3-1-05",
@@ -573,7 +575,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-16"
   },
   {
     "id": "C12C-PYQ-2020-56-2-1-30",
@@ -618,7 +621,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "p-Dichlorobenzene",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-EXEMP-6-sa-45"
   },
   {
     "id": "C12C-PYQ-2020-56-4-1-32B",
@@ -751,7 +755,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "A = (CH₃)₂CHCH₂Br, B = (CH₃)₂C=CH₂, C = (CH₃)₃CBr, D = (CH₃)₂CHCH₂CH₂CH(CH₃)₂",
     "isCompetencyBased": true,
     "pyqYear": "2020",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-NCERT-6-ex-21"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-09",
@@ -778,7 +783,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Swarts reaction",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-09"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-22",
@@ -827,7 +833,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2023",
     "pyqSet": "56/1/1",
     "requiresDiagram": true,
-    "diagramDescription": "2,4,6-Trinitrophenol (picric acid)"
+    "diagramDescription": "(b) 2,4,6-trinitrochlorobenzene, the reactant"
   },
   {
     "id": "C12C-PYQ-2023-56-1-2-27",
@@ -955,7 +961,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-18"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-27",
@@ -981,7 +988,9 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2023",
     "pyqSet": "56/2/1",
     "requiresDiagram": true,
-    "diagramDescription": "Bromocyclobutane (part d)"
+    "diagramDescription": "Bromocyclobutane (part d)",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-56-2-2-01",
@@ -1008,7 +1017,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) CH₂=C(Br)–CH₃",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-01"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-01",
@@ -1035,7 +1045,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Phosgene gas",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-01"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-06",
@@ -1116,7 +1127,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) They have the same specific rotation.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-17",
@@ -1143,7 +1155,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-18"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-31A",
@@ -1247,7 +1260,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) CH₂=CH–CH₂–CH₂–Cl",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-01"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-06",
@@ -1485,7 +1499,9 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "any three: (a) −NO₂ activation; (b) racemic; (c) phosgene; (d) but-2-ene",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C1-2",
@@ -1534,9 +1550,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(i) 1-chloro-4-ethylcyclohexane (structure); (ii) H₂SO₄ oxidises HI to I₂",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/1",
-    "requiresDiagram": true,
-    "diagramDescription": "1-chloro-4-ethylcyclohexane"
+    "pyqSet": "56/C/1"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C1-21B",
@@ -2292,7 +2306,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Phosgene",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-01"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-09",
@@ -2321,7 +2336,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2024",
     "pyqSet": "56/5/1",
     "requiresDiagram": true,
-    "diagramDescription": "Source figure"
+    "diagramDescription": "Source figure",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-09"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-15",
@@ -2400,7 +2416,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2024",
     "pyqSet": "56/5/2",
     "requiresDiagram": true,
-    "diagramDescription": "Source figure"
+    "diagramDescription": "Source figure",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-09"
   },
   {
     "id": "C12C-PYQ-2024-56-5-2-28",
@@ -2450,7 +2467,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) SN2 reaction",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-EXEMP-6-mcq-16"
   },
   {
     "id": "C12C-PYQ-2024-56-B-19",
@@ -2497,7 +2515,9 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "any three of (a)-(d)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-7",
@@ -2548,7 +2568,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2024",
     "pyqSet": "56/S/1",
     "requiresDiagram": true,
-    "diagramDescription": "Product (a)"
+    "diagramDescription": "Reactants (a) and (b): (a) 4-nitroethylbenzene; (b) 1-methylcyclohexene"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-25",
@@ -2677,7 +2697,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2025",
     "pyqSet": "56/1/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answers: (a) 1-(1-bromoethyl)-4-chlorobenzene; (b) 1-bromo-1-methylcyclohexane; (c) 4-(chloromethyl)phenol"
+    "diagramDescription": "Reactants (a), (b) and (c): (a) 4-chloroethylbenzene; (b) 1-methylcyclohexene; (c) 4-(hydroxymethyl)phenol"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-26B",
@@ -3006,7 +3026,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-16"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-25",
@@ -3127,7 +3148,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2025",
     "pyqSet": "56/6/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answer products (a) and (b)"
+    "diagramDescription": "Reactants (a) and (b): (a) 1-methylcyclohexene; (b) cyclohexene"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-26",
@@ -3181,7 +3202,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(D) CH₃Cl, Na, Dry ether",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/2"
+    "pyqSet": "56/6/2",
+    "variantFamily": "NEAR-PYQ-2025-56-6-2-02"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-02",
@@ -3208,7 +3230,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Chlorobenzene, Na, Dry ether",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/3"
+    "pyqSet": "56/6/3",
+    "variantFamily": "NEAR-PYQ-2025-56-6-2-02"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-19",
@@ -3232,7 +3255,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2025",
     "pyqSet": "56/6/3",
     "requiresDiagram": true,
-    "diagramDescription": "Answer products: (a) 1-(1-bromoethyl)-2-nitrobenzene; (b) 2-chloroacetophenone and 4-chloroacetophenone"
+    "diagramDescription": "Reactants (a) and (b): (a) 2-ethylnitrobenzene; (b) chlorobenzene"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-07",
@@ -3272,7 +3295,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Why are haloarenes less reactive towards nucleophilic substitution reaction ? How does the presence of nitro (–NO₂) group at ortho- and para-positions in haloarenes increase the reactivity towards nucleophilic substitution reaction ? 2",
+    "questionText": "Why are haloarenes less reactive towards nucleophilic substitution reaction ? How does the presence of nitro (–NO₂) group at ortho- and para-positions in haloarenes increase the reactivity towards nucleophilic substitution reaction ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] C–X acquires partial double bond character through resonance and the carbon is sp² hybridised (shorter bond), so haloarenes are less reactive.",
@@ -3333,7 +3356,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Swarts reaction",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/2"
+    "pyqSet": "56/7/2",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-09"
   },
   {
     "id": "C12C-PYQ-2025-56-7-3-07",
@@ -3518,7 +3542,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both A and R are true, and R is the correct explanation of A.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-EXEMP-6-ar-89"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-23",
@@ -3566,7 +3591,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2025",
     "pyqSet": "56/S/1",
     "requiresDiagram": true,
-    "diagramDescription": "1-Bromo-2-methylpropane"
+    "diagramDescription": "1-Bromo-2-methylpropane",
+    "variantFamily": "NEAR-PYQ-2025-COMPTT-56S1-25A"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-25B",
@@ -3614,7 +3640,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2025",
     "pyqSet": "56/S/3",
     "requiresDiagram": true,
-    "diagramDescription": "1-Bromo-2-methylpropane"
+    "diagramDescription": "1-Bromo-2-methylpropane",
+    "variantFamily": "NEAR-PYQ-2025-COMPTT-56S1-25A"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-09",
@@ -3641,7 +3668,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) They have the same specific rotation.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-01"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-18",
@@ -3690,7 +3718,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Butan–2–ol",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-EXEMP-6-mcq-22"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-21",
@@ -3712,9 +3741,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "As above",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Structure"
+    "pyqSet": "56/2/1"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-26",
@@ -3739,7 +3766,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/2/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answer (a): 3-bromocyclohexene"
+    "diagramDescription": "(a) Cyclohexene, the reactant"
   },
   {
     "id": "C12C-PYQ-2026-56-2-2-26",
@@ -3764,7 +3791,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/2/2",
     "requiresDiagram": true,
-    "diagramDescription": "Answer (a): 1-(1-bromoethyl)-3-nitrobenzene"
+    "diagramDescription": "(a) 3-Nitroethylbenzene, the reactant"
   },
   {
     "id": "C12C-PYQ-2026-56-2-3-21",
@@ -3786,9 +3813,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) toluene (b) but-2-ene",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/3",
-    "requiresDiagram": true,
-    "diagramDescription": "Answer (a): toluene"
+    "pyqSet": "56/2/3"
   },
   {
     "id": "C12C-PYQ-2026-56-2-3-26",
@@ -3838,9 +3863,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) 4-chlorotoluene (CH₃ and Cl para on a benzene ring)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Option (B): 4-chlorotoluene, the correct answer"
+    "pyqSet": "56/3/1"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-17",
@@ -4012,7 +4035,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(D) Phosgene gas",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-01"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-21",
@@ -4036,7 +4060,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/4/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answers: (a) 2,4-dinitrophenol; (b) 2-bromo-2-methylbutane"
+    "diagramDescription": "Reactants (a) and (b): (a) 1-chloro-2,4-dinitrobenzene; (b) 2-methylbut-2-ene"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-28",
@@ -4061,7 +4085,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/4/1",
     "requiresDiagram": true,
-    "diagramDescription": "Structure"
+    "diagramDescription": "(b) 1-Bromo-1-methylcyclohexane, the reactant",
+    "variantFamily": "NEAR-PYQ-2026-56-4-1-28"
   },
   {
     "id": "C12C-PYQ-2026-56-4-2-03",
@@ -4194,7 +4219,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/5/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answers: (i)(I) tert-butyl bromide; (i)(II) 1-methylcyclohexene; (ii)(I) biphenyl; (ii)(II) 2-bromo-2-(4-nitrophenyl)propane"
+    "diagramDescription": "Compounds given in the question: (i)(II) 1-bromo-1-methylcyclohexane; (ii)(I) chlorobenzene; (ii)(II) 4-nitroisopropylbenzene",
+    "variantFamily": "NEAR-PYQ-2026-56-4-1-28"
   },
   {
     "id": "C12C-PYQ-2026-56B-08",
@@ -4221,7 +4247,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Phosgene",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-01"
   },
   {
     "id": "C12C-PYQ-2026-56B-20",

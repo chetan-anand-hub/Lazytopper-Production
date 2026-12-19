@@ -52,7 +52,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Resonance stabilisation of p-nitrophenoxide ion by -NO₂ explains the higher acidity; R explains A."
     ],
     "finalAnswer": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-ar-62"
   },
   {
     "id": "C12C-EXEMP-7-ar-63",
@@ -102,7 +103,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] The C-O-C angle in ethers (about 111.7°) is slightly greater than the tetrahedral angle, so A is false. R is true and is the reason for the increased angle."
     ],
     "finalAnswer": "Assertion is false but Reason is true.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-ar-64"
   },
   {
     "id": "C12C-EXEMP-7-ar-66",
@@ -248,7 +250,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Products: phenol and iodomethane, C₆H₅OH + CH₃I (phenol does not react further to give C₆H₅I)."
     ],
     "finalAnswer": "Phenol and iodomethane",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-la-71"
   },
   {
     "id": "C12C-EXEMP-7-la-72",
@@ -371,7 +374,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] PCC is a mild oxidant that stops at the aldehyde stage, whereas KMnO₄ gives the acid. H₂ and LiAlH₄ are reducing agents."
     ],
     "finalAnswer": "treatment with pyridinium chlorochromate",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-mcq-4"
   },
   {
     "id": "C12C-EXEMP-7-mcq-5",
@@ -575,7 +579,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Phenols are more acidic than alcohols, and the electron-withdrawing -Cl in m-chlorophenol further stabilises the phenoxide ion."
     ],
     "finalAnswer": "m-Chlorophenol",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-mcq-13"
   },
   {
     "id": "C12C-EXEMP-7-mcq-15",
@@ -627,7 +632,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Boiling point rises with molecular mass; among isomers, branching lowers it, so secondary butan-2-ol boils lower than straight-chain butan-1-ol."
     ],
     "finalAnswer": "Propan-1-ol < butan-2-ol < butan-1-ol < pentan-1-ol",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-mcq-16"
   },
   {
     "id": "C12C-EXEMP-7-mcq-17",
@@ -918,7 +924,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] (b) CH₃CH₂OH → CH₃COOH with a strong oxidising agent such as acidified KMnO₄ or K₂Cr₂O₇."
     ],
     "finalAnswer": "(a) PCC (CrO₃, pyridine, HCl); (b) acidified KMnO₄ or K₂Cr₂O₇",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-sa-29"
   },
   {
     "id": "C12C-EXEMP-7-sa-30",
@@ -938,7 +945,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Reagent: acidified KMnO₄ (or acidified K₂Cr₂O₇, or alkaline KMnO₄ followed by acidification)."
     ],
     "finalAnswer": "Acidified KMnO₄ (or alkaline KMnO₄ followed by H₃O⁺, or acidified K₂Cr₂O₇ / CrO₃ in the Jones reagent)",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-sa-29"
   },
   {
     "id": "C12C-EXEMP-7-sa-31",
@@ -998,9 +1006,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] The white precipitate is 2,4,6-tribromophenol."
     ],
     "finalAnswer": "2,4,6-Tribromophenol",
-    "isCompetencyBased": false,
-    "requiresDiagram": true,
-    "diagramDescription": "2,4,6-Tribromophenol"
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-7-sa-34",

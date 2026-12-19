@@ -779,7 +779,8 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Solubility is inversely related to KH. KH order: Ar (40.39) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵), so solubility increases as Ar < CO₂ < CH₄ < HCHO."
     ],
     "finalAnswer": "Ar < CO₂ < CH₄ < HCHO",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-1-mcq-26"
   },
   {
     "id": "C12C-EXEMP-1-mcq-28",
@@ -1239,7 +1240,8 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
       "[1 mark] So the snow melts even below 0 °C (depression of freezing point), and the road is cleared."
     ],
     "finalAnswer": "Depression of freezing point.",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-1-sa-44"
   },
   {
     "id": "C12C-EXEMP-1-sa-45",

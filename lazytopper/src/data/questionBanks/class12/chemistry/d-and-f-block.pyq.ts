@@ -24,7 +24,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 5Fe²⁺ + MnO₄⁻ + 8H⁺ → Mn²⁺ + 4H₂O + 5Fe³⁺; (b) 2MnO₄⁻ + H₂O + I⁻ → 2MnO₂ + 2OH⁻ + IO₃⁻",
     "isCompetencyBased": false,
     "pyqYear": "2018",
-    "pyqSet": "56/1"
+    "pyqSet": "56/1",
+    "variantFamily": "NEAR-PYQ-2018-56-1-10"
   },
   {
     "id": "C12C-PYQ-2018-56-1-16",
@@ -209,7 +210,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "A = Na₂CrO₄, B = Na₂Cr₂O₇, C = K₂Cr₂O₇, D = Na₂SO₄",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-09"
   },
   {
     "id": "C12C-PYQ-2019-56-2-1-18",
@@ -621,7 +623,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "See equations",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2018-56-1-10"
   },
   {
     "id": "C12C-PYQ-2020-56-3-1-01",
@@ -826,7 +829,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2020-56-4-2-18"
   },
   {
     "id": "C12C-PYQ-2020-56-5-1-35A",
@@ -1044,7 +1048,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "Definition and two consequences",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2022-56-1-2-11B"
   },
   {
     "id": "C12C-PYQ-2022-56-1-3-08A",
@@ -1228,7 +1233,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "Definition, cause (4f shielding), two consequences",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2022-56-1-2-11B"
   },
   {
     "id": "C12C-PYQ-2022-56-3-3-04",
@@ -1510,7 +1516,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 2Mn²⁺ + 5NO₃⁻ + 3H₂O; (b) 2Cr³⁺ + 7H₂O",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-21"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-34",
@@ -1819,7 +1826,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(c) IO₃⁻",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-EXEMP-4-mcq-16"
   },
   {
     "id": "C12C-PYQ-2023-56-3-2-12",
@@ -1846,7 +1854,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Sc",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2023-56-3-3-12",
@@ -2193,7 +2202,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Co³⁺",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-PYQ-2023-56-5-2-06"
   },
   {
     "id": "C12C-PYQ-2023-56-5-2-35",
@@ -2245,7 +2255,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Sc",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2023-56-B-34A",
@@ -2325,7 +2336,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) +3",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/1"
+    "pyqSet": "56/C/1",
+    "variantFamily": "NEAR-EXEMP-4-mcq-7"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C1-17",
@@ -2453,7 +2465,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2024-56-1-1-14"
   },
   {
     "id": "C12C-PYQ-2024-56-1-1-33A",
@@ -2613,7 +2626,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2024-56-1-1-14"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-01",
@@ -2662,7 +2676,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "poor 4f shielding; 5f shields even less",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-NCERT-4-in-10"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-19B",
@@ -2813,7 +2828,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Sc",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-19",
@@ -2835,7 +2851,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "balanced ionic equations",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-21"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-29A",
@@ -2981,7 +2998,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "balanced ionic equations",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2024-56-3-3-20"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-06",
@@ -3061,7 +3079,9 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "any five of (a)-(g)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-05",
@@ -3141,7 +3161,9 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "any five of (a)-(g)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-B-03",
@@ -3195,7 +3217,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Cr³⁺",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-5-2-06"
   },
   {
     "id": "C12C-PYQ-2024-56-B-32A",
@@ -3302,7 +3325,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both A and R are true, and R is the correct explanation of A.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-EXEMP-4-ar-59"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-31",
@@ -3329,7 +3353,9 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "Any five of (a) to (g) answered correctly",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-03",
@@ -3452,7 +3478,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "A = Na₂CrO₄, B = Na₂Cr₂O₇, C = K₂Cr₂O₇, D = I₂",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-09"
   },
   {
     "id": "C12C-PYQ-2025-56-1-3-18",
@@ -3474,7 +3501,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2024-56-3-3-20"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-04",
@@ -3646,7 +3674,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(D) Lanthanoids are radioactive in nature.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-06"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-09",
@@ -3700,7 +3729,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-14"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-24",
@@ -3713,7 +3743,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Give explanation for each of the following observations : 3 (a) With the same d-orbital configuration (d4), Mn³⁺ ion is an oxidising agent whereas Cr²⁺ ion is a reducing agent. (b) Actinoid contraction is greater from element to element than that among lanthanoids. (c) Transition metals form large number of interstitial compounds with H, B, C and N. 15",
+    "questionText": "Give explanation for each of the following observations : (a) With the same d-orbital configuration (d⁴), Mn³⁺ ion is an oxidising agent whereas Cr²⁺ ion is a reducing agent. (b) Actinoid contraction is greater from element to element than that among lanthanoids. (c) Transition metals form large number of interstitial compounds with H, B, C and N.",
     "answer": "Explanations as above",
     "solutionSteps": [
       "[½ mark] (a) Mn³⁺ → Mn²⁺ gives the extra stable half-filled d⁵ configuration, so Mn³⁺ is a good oxidising agent.",
@@ -3778,7 +3808,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-14"
   },
   {
     "id": "C12C-PYQ-2025-56-4-3-02",
@@ -3832,7 +3863,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Zr and Hf have almost identical atomic radii.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-06"
   },
   {
     "id": "C12C-PYQ-2025-56-4-3-09",
@@ -4018,7 +4050,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-13"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-32A",
@@ -4095,7 +4128,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Sc",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/2"
+    "pyqSet": "56/6/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2025-56-6-2-13",
@@ -4122,7 +4156,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/2"
+    "pyqSet": "56/6/2",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-13"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-04",
@@ -4230,7 +4265,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-15"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-31A",
@@ -4334,7 +4370,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/2"
+    "pyqSet": "56/7/2",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-15"
   },
   {
     "id": "C12C-PYQ-2025-56-7-3-01",
@@ -4415,7 +4452,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Sc",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2025-56B-13",
@@ -4519,7 +4557,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Cu",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-31A",
@@ -4636,7 +4675,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Actinoids show irregularities in their electronic configurations. 1 Reason (R) : In actinoids 5f, 6d and 7s orbitals are of comparable energies.",
+    "questionText": "Assertion (A) : Actinoids show irregularities in their electronic configurations. Reason (R) : In actinoids 5f, 6d and 7s orbitals are of comparable energies.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4650,7 +4689,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-15"
   },
   {
     "id": "C12C-PYQ-2026-56-1-3-03",
@@ -4717,7 +4757,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Zinc, cadmium and mercury are not considered as transition elements. 1 Reason (R) : These elements have completely filled orbitals in their ground state as well as in their common oxidation states.",
+    "questionText": "Assertion (A) : Zinc, cadmium and mercury are not considered as transition elements. Reason (R) : These elements have completely filled orbitals in their ground state as well as in their common oxidation states.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4893,7 +4933,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) CrO₄²⁻",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-13",
@@ -4920,7 +4961,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2024-56-1-1-14"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-31A",
@@ -4933,7 +4975,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) (i) Describe giving reason which one of the following pairs has the property indicated : (I) Fe or Cu − higher melting point (II) Ti³⁺ or Sc³⁺ − coloured in aqueous solution (III) Cr or Zn − higher third ionisation enthalpy (ii) Write the ionic equations for the oxidizing action of – 4 MnO in acidic medium with : (I) Fe²⁺ ion (II) I⁻ ion OR (b) (i) A black-brown coloured solid",
+    "questionText": "(i) Describe giving reason which one of the following pairs has the property indicated : (I) Fe or Cu − higher melting point (II) Ti³⁺ or Sc³⁺ − coloured in aqueous solution (III) Cr or Zn − higher third ionisation enthalpy (ii) Write the ionic equations for the oxidizing action of MnO₄⁻ in acidic medium with : (I) Fe²⁺ ion (II) I⁻ ion",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (a)(i)(I) Fe has the higher melting point (more unpaired d electrons than Cu, stronger metallic bonding).",
@@ -4958,7 +5000,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) (i) Describe giving reason which one of the following pairs has the property indicated : (I) Fe or Cu − higher melting point (II) Ti³⁺ or Sc³⁺ − coloured in aqueous solution (III) Cr or Zn − higher third ionisation enthalpy (ii) Write the ionic equations for the oxidizing action of – 4 MnO in acidic medium with : (I) Fe²⁺ ion (II) I⁻ ion OR (b) (i) A black-brown coloured solid",
+    "questionText": "(i) A black-brown coloured solid (A) when fused with KOH in the presence of air, produces a dark green coloured compound (B) which on electrolytic oxidation in alkaline medium gives a dark purple coloured compound (C). Identify (A), (B) and (C). Write the reactions involved. (ii) What happens when an acidic solution of the green compound (B) is allowed to stand for some time ? Also write the equation involved. What is this type of reaction called ?",
     "answer": "A = MnO₂, B = K₂MnO₄, C = KMnO₄; disproportionation",
     "solutionSteps": [
       "[1 mark] (b)(i) A = MnO₂, B = K₂MnO₄, C = KMnO₄.",
@@ -4997,7 +5039,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Cr₂O₇²⁻",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2026-56-3-2-13",
@@ -5024,7 +5067,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2024-56-1-1-14"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-08",
@@ -5051,7 +5095,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Cu",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-12"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-14",
@@ -5145,7 +5190,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) (i) Account for the following : (I) MnO is basic while Mn₂O₇ is acidic. (II) Iron has higher enthalpy of atomization than that of copper. (III) Mn³⁺ is a stronger oxidising agent than Cr³⁺. (ii) How do you prepare potassium dichromate from sodium chromate ? Write balanced chemical equation for each step. OR (b) Answer the following questions : (i) Why is chemistry of actinoids more complicated as compared to lanthanoids ? (ii) E°(M²⁺/M) values are not regular for first row transition elements (3d series). Why ? (iii) Identify the following : (I) Oxoanion of chromium which is stable in acidic medium. (II) The lanthanoid element that exhibits +4 oxidation state. (iv) Write the products obtained on heating KMnO₄. (v) Predict which of the following ions will be coloured in aqueous solution : Cu⁺, Sc³⁺, Fe²⁺, Ti³⁺, Zn²⁺",
+    "questionText": "(i) Account for the following : (I) MnO is basic while Mn₂O₇ is acidic. (II) Iron has higher enthalpy of atomization than that of copper. (III) Mn³⁺ is a stronger oxidising agent than Cr³⁺. (ii) How do you prepare potassium dichromate from sodium chromate ? Write balanced chemical equation for each step.",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (a)(i)(I) Mn is in the low oxidation state +2 in MnO (basic) and in the high state +7 in Mn₂O₇ (acidic).",
@@ -5170,7 +5215,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) (i) Account for the following : (I) MnO is basic while Mn₂O₇ is acidic. (II) Iron has higher enthalpy of atomization than that of copper. (III) Mn³⁺ is a stronger oxidising agent than Cr³⁺. (ii) How do you prepare potassium dichromate from sodium chromate ? Write balanced chemical equation for each step. OR (b) Answer the following questions : (i) Why is chemistry of actinoids more complicated as compared to lanthanoids ? (ii) E°(M²⁺/M) values are not regular for first row transition elements (3d series). Why ? (iii) Identify the following : (I) Oxoanion of chromium which is stable in acidic medium. (II) The lanthanoid element that exhibits +4 oxidation state. (iv) Write the products obtained on heating KMnO₄. (v) Predict which of the following ions will be coloured in aqueous solution : Cu⁺, Sc³⁺, Fe²⁺, Ti³⁺, Zn²⁺",
+    "questionText": "Answer the following questions : (i) Why is chemistry of actinoids more complicated as compared to lanthanoids ? (ii) E°(M²⁺/M) values are not regular for first row transition elements (3d series). Why ? (iii) Identify the following : (I) Oxoanion of chromium which is stable in acidic medium. (II) The lanthanoid element that exhibits +4 oxidation state. (iv) Write the products obtained on heating KMnO₄. (v) Predict which of the following ions will be coloured in aqueous solution : Cu⁺, Sc³⁺, Fe²⁺, Ti³⁺, Zn²⁺",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (b)(i) Actinoids are radioactive and show a wide range of oxidation states (5f, 6d, 7s energies are close).",
@@ -5330,7 +5375,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) (i) (I) Why do transition metals show variable oxidation states ? 1 (II) Out of Mn²⁺ and Ti²⁺ which will be more paramagnetic and why ? [Atomic No. : Ti = 22, Mn = 25] 1 (III) Which ion is the strongest oxidising agent in the options given below : Cr³⁺, V³⁺, Mn³⁺ Give reason. 1 [Atomic No. : Cr = 24, V = 23, Mn = 25] (ii) Complete and balance the following equations : (I) 2MnO₂ + 4KOH + O₂ ⟶ (II) 5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ ⟶ OR (b) (i) What is meant by lanthanoid contraction ? (ii) Why do transition metals form coloured compounds ? (iii) Why are E°(M²⁺/M) values for Mn and Zn more negative than expected ? (iv) Which is the most stable oxidation state of Cu and why ? (v) Why is Ce⁴⁺ in aqueous solution a good oxidising agent ?",
+    "questionText": "(i) (I) Why do transition metals show variable oxidation states ? (II) Out of Mn²⁺ and Ti²⁺ which will be more paramagnetic and why ? [Atomic No. : Ti = 22, Mn = 25] (III) Which ion is the strongest oxidising agent in the options given below : Cr³⁺, V³⁺, Mn³⁺ Give reason. [Atomic No. : Cr = 24, V = 23, Mn = 25] (ii) Complete and balance the following equations : (I) 2MnO₂ + 4KOH + O₂ ⟶ (II) 5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ ⟶",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (a)(i)(I) ns and (n−1)d electrons have similar energies and both take part in bonding, giving variable oxidation states.",
@@ -5355,7 +5400,7 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) (i) (I) Why do transition metals show variable oxidation states ? 1 (II) Out of Mn²⁺ and Ti²⁺ which will be more paramagnetic and why ? [Atomic No. : Ti = 22, Mn = 25] 1 (III) Which ion is the strongest oxidising agent in the options given below : Cr³⁺, V³⁺, Mn³⁺ Give reason. 1 [Atomic No. : Cr = 24, V = 23, Mn = 25] (ii) Complete and balance the following equations : (I) 2MnO₂ + 4KOH + O₂ ⟶ (II) 5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ ⟶ OR (b) (i) What is meant by lanthanoid contraction ? (ii) Why do transition metals form coloured compounds ? (iii) Why are E°(M²⁺/M) values for Mn and Zn more negative than expected ? (iv) Which is the most stable oxidation state of Cu and why ? (v) Why is Ce⁴⁺ in aqueous solution a good oxidising agent ?",
+    "questionText": "(i) What is meant by lanthanoid contraction ? (ii) Why do transition metals form coloured compounds ? (iii) Why are E°(M²⁺/M) values for Mn and Zn more negative than expected ? (iv) Which is the most stable oxidation state of Cu and why ? (v) Why is Ce⁴⁺ in aqueous solution a good oxidising agent ?",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (b)(i) Lanthanoid contraction: gradual decrease in the atomic and ionic radii from La to Lu because of poor shielding by the 4f electrons.",
@@ -5394,7 +5439,8 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2020-56-4-2-18"
   },
   {
     "id": "C12C-PYQ-2026-56B-33A",

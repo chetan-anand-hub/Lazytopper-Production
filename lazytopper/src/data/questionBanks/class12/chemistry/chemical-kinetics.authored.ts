@@ -467,7 +467,7 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The initial rates measured for the reaction A + B → products are:\nExperiment | [A] / mol L⁻¹ | [B] / mol L⁻¹ | Rate / mol L⁻¹ s⁻¹\n1 | 0.10 | 0.10 | 2.0 × 10⁻³\n2 | 0.20 | 0.10 | 8.0 × 10⁻³\n3 | 0.20 | 0.20 | 1.6 × 10⁻²\nThe rate law is:",
+    "questionText": "The initial rates measured for the reaction A + B → products are:\nThe rate law is:",
     "options": [
       "rate = k[A][B]",
       "rate = k[A][B]²",
@@ -479,7 +479,9 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
       "[1 mark] Correct option: (C) rate = k[A]²[B]. Experiments 1 and 2: [A] doubles, rate ×4, so order in A is 2. Experiments 2 and 3: [B] doubles, rate ×2, so order in B is 1."
     ],
     "finalAnswer": "(C) rate = k[A]²[B]",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Experiment | [A] / mol L⁻¹ | [B] / mol L⁻¹ | Rate / mol L⁻¹ s⁻¹"
   },
   {
     "id": "C12C-LT-KIN-007",
@@ -1363,7 +1365,8 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
       "[1 mark] Correct option: (C) A is true but R is false. A is true. R is false: Ea is practically independent of temperature; it is the fraction of effective molecules that increases."
     ],
     "finalAnswer": "(C) A is true but R is false.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-LT-KIN-041"
   },
   {
     "id": "C12C-LT-KIN-042",
@@ -1577,7 +1580,7 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The initial rates of the reaction P + Q → products were measured at 300 K:\nExperiment | [P] / mol L⁻¹ | [Q] / mol L⁻¹ | Initial rate / mol L⁻¹ s⁻¹\n1 | 0.20 | 0.10 | 3.0 × 10⁻³\n2 | 0.40 | 0.10 | 3.0 × 10⁻³\n3 | 0.40 | 0.30 | 2.7 × 10⁻²\n(a) Find the order with respect to P and with respect to Q.\n(b) Write the rate law and the overall order.\n(c) Calculate the rate constant with its unit.",
+    "questionText": "The initial rates of the reaction P + Q → products were measured at 300 K:\n(a) Find the order with respect to P and with respect to Q.\n(b) Write the rate law and the overall order.\n(c) Calculate the rate constant with its unit.",
     "answer": "(a) 0 in P, 2 in Q; (b) rate = k[Q]²; (c) k = 0.30 L mol⁻¹ s⁻¹",
     "solutionSteps": [
       "[1 mark] (a) Experiments 1 and 2: [P] doubles, rate unchanged, so the order in P is 0. Experiments 2 and 3: [Q] triples, rate becomes 9 times (3²), so the order in Q is 2.",
@@ -1587,7 +1590,9 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
       "[½ mark] Answer with unit: 0.30 L mol⁻¹ s⁻¹"
     ],
     "finalAnswer": "(a) 0 in P, 2 in Q; (b) rate = k[Q]²; (c) k = 0.30 L mol⁻¹ s⁻¹",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Experiment | [P] / mol L⁻¹ | [Q] / mol L⁻¹ | Initial rate / mol L⁻¹ s⁻¹"
   },
   {
     "id": "C12C-LT-KIN-052",
@@ -1699,7 +1704,7 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The concentration of a reactant R was measured at different times:\nTime / min | 0 | 10 | 20 | 30 | 40\n[R] / mol L⁻¹ | 1.00 | 0.85 | 0.70 | 0.55 | 0.40\n(a) Find the order of the reaction. Give a reason.\n(b) Calculate the rate constant.\n(c) Calculate the half-life of the reaction.",
+    "questionText": "The concentration of a reactant R was measured at different times:\n(a) Find the order of the reaction. Give a reason.\n(b) Calculate the rate constant.\n(c) Calculate the half-life of the reaction.",
     "answer": "(a) zero order; (b) 0.015 mol L⁻¹ min⁻¹; (c) 33.3 min",
     "solutionSteps": [
       "[1 mark] (a) Zero order: [R] falls by the same amount (0.15 mol L⁻¹) in every 10 min, so the plot of [R] against t is a straight line.",
@@ -1709,7 +1714,9 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
       "[½ mark] Answer with unit: 33.3 min"
     ],
     "finalAnswer": "(a) zero order; (b) 0.015 mol L⁻¹ min⁻¹; (c) 33.3 min",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Time / min, [R] / mol L⁻¹"
   },
   {
     "id": "C12C-LT-KIN-057",
@@ -1821,7 +1828,7 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The concentration of a reactant A in a reaction A → products was measured at 298 K:\nTime / s | 0 | 100 | 200 | 300\n[A] / mol L⁻¹ | 0.80 | 0.50 | 0.31 | 0.20\n(log 1.6 = 0.2041; log 2.58 = 0.4116; log 4 = 0.6021; antilog 0.018 = 1.04)\n(a) Calculate k for the intervals 0–100 s, 0–200 s and 0–300 s using the first order equation. Does the result show that the reaction is first order?\n(b) Give the average value of k.\n(c) Using the average k, calculate the concentration of A after 500 s.",
+    "questionText": "The concentration of a reactant A in a reaction A → products was measured at 298 K:\n(log 1.6 = 0.2041; log 2.58 = 0.4116; log 4 = 0.6021; antilog 0.018 = 1.04)\n(a) Calculate k for the intervals 0–100 s, 0–200 s and 0–300 s using the first order equation. Does the result show that the reaction is first order?\n(b) Give the average value of k.\n(c) Using the average k, calculate the concentration of A after 500 s.",
     "answer": "(a) k ≈ 4.7 × 10⁻³ s⁻¹ in each interval (first order); (b) 4.69 × 10⁻³ s⁻¹; (c) 0.077 mol L⁻¹",
     "solutionSteps": [
       "[½ mark] (a) k₁ = (2.303/100) × 0.2041",
@@ -1834,7 +1841,9 @@ export const C12C_CHEMICAL_KINETICS_AUTHORED: C12CRow[] = [
       "[½ mark] Answer with unit: 0.077 mol L⁻¹"
     ],
     "finalAnswer": "(a) k ≈ 4.7 × 10⁻³ s⁻¹ in each interval (first order); (b) 4.69 × 10⁻³ s⁻¹; (c) 0.077 mol L⁻¹",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Time / s, [A] / mol L⁻¹"
   },
   {
     "id": "C12C-LT-KIN-062",

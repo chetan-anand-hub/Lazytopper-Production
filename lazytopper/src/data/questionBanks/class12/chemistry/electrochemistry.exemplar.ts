@@ -401,7 +401,8 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
       "[1 mark] The most negative E° (−0.74 V, Cr³⁺/Cr) belongs to the couple whose reduced form, Cr, is the strongest reducing agent."
     ],
     "finalAnswer": "Cr",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-2-mcq-11"
   },
   {
     "id": "C12C-EXEMP-2-mcq-9",
@@ -426,7 +427,8 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
       "[1 mark] The most positive E° (1.51 V, MnO₄⁻/Mn²⁺) belongs to the couple whose oxidised form, MnO₄⁻, is the strongest oxidising agent."
     ],
     "finalAnswer": "MnO₄⁻",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-2-mcq-11"
   },
   {
     "id": "C12C-EXEMP-2-mcq-10",
@@ -476,7 +478,8 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
       "[1 mark] The most positive E° (1.51 V) means the reduced form Mn²⁺ is the hardest to oxidise, so it is the most stable reduced species."
     ],
     "finalAnswer": "Mn²⁺",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-2-mcq-11"
   },
   {
     "id": "C12C-EXEMP-2-mcq-12",
@@ -501,7 +504,8 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
       "[1 mark] The most negative E° (−0.74 V, Cr³⁺/Cr) means the oxidised form Cr³⁺ is the hardest to reduce, so it is the most stable oxidised species."
     ],
     "finalAnswer": "Cr³⁺",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-2-mcq-11"
   },
   {
     "id": "C12C-EXEMP-2-mcq-14",

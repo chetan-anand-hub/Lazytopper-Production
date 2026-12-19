@@ -1669,7 +1669,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Relative rates of substitution of alkyl bromides. The table gives approximate, rounded, illustrative relative rates (taking the value for C₂H₅Br as 1) for the reaction of RBr under two sets of conditions. Condition X: NaI in dry acetone. Condition Y: heating in formic acid (a poorly nucleophilic polar solvent).\n\nRBr | Rate in X | Rate in Y\nCH₃Br | 145 | 0.6\nC₂H₅Br | 1 | 1\n(CH₃)₂CHBr | 0.008 | 12\n(CH₃)₃CBr | ≈0 | 10⁸\n\nStudy the data and answer.\n(i) The mechanism of substitution under condition X is: (A) SN1 (B) SN2 (C) free radical substitution (D) electrophilic substitution\n(ii) The sharp rise in rate in Y from CH₃Br to (CH₃)₃CBr is mainly due to: (A) decreasing steric hindrance (B) increasing stability of the carbocation formed (C) decreasing C–Br bond enthalpy only (D) increasing polarity of the solvent\n(iii) Explain why (CH₃)₃CBr is almost unreactive under X but extremely reactive under Y. Which of the two conditions would give a racemic product from a chiral tertiary bromide? (2)\nOR\n(iii) Arrange CH₃Br, C₂H₅Br and (CH₃)₂CHBr in decreasing order of rate under X and under Y, and give the reason for the change in order. (2)",
+    "questionText": "Relative rates of substitution of alkyl bromides. The table gives approximate, rounded, illustrative relative rates (taking the value for C₂H₅Br as 1) for the reaction of RBr under two sets of conditions. Condition X: NaI in dry acetone. Condition Y: heating in formic acid (a poorly nucleophilic polar solvent). (see the table)\nStudy the data and answer.\n(i) The mechanism of substitution under condition X is: (A) SN1 (B) SN2 (C) free radical substitution (D) electrophilic substitution\n(ii) The sharp rise in rate in Y from CH₃Br to (CH₃)₃CBr is mainly due to: (A) decreasing steric hindrance (B) increasing stability of the carbocation formed (C) decreasing C–Br bond enthalpy only (D) increasing polarity of the solvent\n(iii) Explain why (CH₃)₃CBr is almost unreactive under X but extremely reactive under Y. Which of the two conditions would give a racemic product from a chiral tertiary bromide? (2)\nOR\n(iii) Arrange CH₃Br, C₂H₅Br and (CH₃)₂CHBr in decreasing order of rate under X and under Y, and give the reason for the change in order. (2)",
     "answer": "(i) B; (ii) B; (iii) steric hindrance blocks backside attack; carbocation stable; condition Y gives racemic",
     "solutionSteps": [
       "[1 mark] (i) (B) SN2. The rates fall as the carbon becomes more crowded, which is the SN2 pattern.",
@@ -1679,6 +1679,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) B; (ii) B; (iii) steric hindrance blocks backside attack; carbocation stable; condition Y gives racemic",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: RBr | Rate in X | Rate in Y",
     "variantFamily": "HAL-CASE"
   },
   {
@@ -1692,7 +1694,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Relative rates of substitution of alkyl bromides. The table gives approximate, rounded, illustrative relative rates (taking the value for C₂H₅Br as 1) for the reaction of RBr under two sets of conditions. Condition X: NaI in dry acetone. Condition Y: heating in formic acid (a poorly nucleophilic polar solvent).\n\nRBr | Rate in X | Rate in Y\nCH₃Br | 145 | 0.6\nC₂H₅Br | 1 | 1\n(CH₃)₂CHBr | 0.008 | 12\n(CH₃)₃CBr | ≈0 | 10⁸\n\nStudy the data and answer.\n(i) The mechanism of substitution under condition X is: (A) SN1 (B) SN2 (C) free radical substitution (D) electrophilic substitution\n(ii) The sharp rise in rate in Y from CH₃Br to (CH₃)₃CBr is mainly due to: (A) decreasing steric hindrance (B) increasing stability of the carbocation formed (C) decreasing C–Br bond enthalpy only (D) increasing polarity of the solvent\n(iii) Explain why (CH₃)₃CBr is almost unreactive under X but extremely reactive under Y. Which of the two conditions would give a racemic product from a chiral tertiary bromide? (2)\nOR\n(iii) Arrange CH₃Br, C₂H₅Br and (CH₃)₂CHBr in decreasing order of rate under X and under Y, and give the reason for the change in order. (2)",
+    "questionText": "Relative rates of substitution of alkyl bromides. The table gives approximate, rounded, illustrative relative rates (taking the value for C₂H₅Br as 1) for the reaction of RBr under two sets of conditions. Condition X: NaI in dry acetone. Condition Y: heating in formic acid (a poorly nucleophilic polar solvent). (see the table)\nStudy the data and answer.\n(i) The mechanism of substitution under condition X is: (A) SN1 (B) SN2 (C) free radical substitution (D) electrophilic substitution\n(ii) The sharp rise in rate in Y from CH₃Br to (CH₃)₃CBr is mainly due to: (A) decreasing steric hindrance (B) increasing stability of the carbocation formed (C) decreasing C–Br bond enthalpy only (D) increasing polarity of the solvent\n(iii) Explain why (CH₃)₃CBr is almost unreactive under X but extremely reactive under Y. Which of the two conditions would give a racemic product from a chiral tertiary bromide? (2)\nOR\n(iii) Arrange CH₃Br, C₂H₅Br and (CH₃)₂CHBr in decreasing order of rate under X and under Y, and give the reason for the change in order. (2)",
     "answer": "(i) B; (ii) B; (iii) X: CH₃Br > C₂H₅Br > (CH₃)₂CHBr; Y: (CH₃)₂CHBr > C₂H₅Br > CH₃Br",
     "solutionSteps": [
       "[1 mark] (i) (B) SN2. The rates fall as the carbon becomes more crowded, which is the SN2 pattern.",
@@ -1702,6 +1704,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) B; (ii) B; (iii) X: CH₃Br > C₂H₅Br > (CH₃)₂CHBr; Y: (CH₃)₂CHBr > C₂H₅Br > CH₃Br",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: RBr | Rate in X | Rate in Y",
     "variantFamily": "HAL-CASE"
   },
   {
@@ -1761,7 +1765,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Kinetic study of two bromides. A student studies the alkaline hydrolysis of two bromides, P (a primary bromide) and Q (a tertiary bromide), in aqueous ethanol at constant temperature and measures the initial rate. (Illustrative data.)\n\nBromide | [RBr] / mol L⁻¹ | [OH⁻] / mol L⁻¹ | Initial rate / mol L⁻¹ s⁻¹\nP | 0.10 | 0.10 | 2.0 × 10⁻⁴\nP | 0.20 | 0.10 | 4.0 × 10⁻⁴\nP | 0.10 | 0.20 | 4.0 × 10⁻⁴\nQ | 0.10 | 0.10 | 3.0 × 10⁻⁵\nQ | 0.20 | 0.10 | 6.0 × 10⁻⁵\nQ | 0.10 | 0.20 | 3.0 × 10⁻⁵\n(i) The rate law for P is: (A) rate = k[RBr] (B) rate = k[RBr][OH⁻] (C) rate = k[OH⁻] (D) rate = k[RBr]²[OH⁻]\n(ii) The mechanism of the hydrolysis of Q is: (A) SN2 (B) SN1 (C) electrophilic substitution (D) free radical substitution\n(iii) Calculate the rate constant of P with its unit, and state the overall order of its reaction. (2)\nOR\n(iii) Calculate the rate constant of Q with its unit. If an optically active secondary bromide reacted by the same mechanism as P, what would happen to the configuration at the carbon bearing the halogen? Give the reason. (2)",
+    "questionText": "Kinetic study of two bromides. A student studies the alkaline hydrolysis of two bromides, P (a primary bromide) and Q (a tertiary bromide), in aqueous ethanol at constant temperature and measures the initial rate. (Illustrative data.) (see the table)\n(i) The rate law for P is: (A) rate = k[RBr] (B) rate = k[RBr][OH⁻] (C) rate = k[OH⁻] (D) rate = k[RBr]²[OH⁻]\n(ii) The mechanism of the hydrolysis of Q is: (A) SN2 (B) SN1 (C) electrophilic substitution (D) free radical substitution\n(iii) Calculate the rate constant of P with its unit, and state the overall order of its reaction. (2)\nOR\n(iii) Calculate the rate constant of Q with its unit. If an optically active secondary bromide reacted by the same mechanism as P, what would happen to the configuration at the carbon bearing the halogen? Give the reason. (2)",
     "answer": "(i) B; (ii) B; (iii) k = 2.0 × 10⁻² L mol⁻¹ s⁻¹; overall second order",
     "solutionSteps": [
       "[1 mark] (i) (B) rate = k[RBr][OH⁻]: doubling either concentration doubles the rate.",
@@ -1771,6 +1775,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) B; (ii) B; (iii) k = 2.0 × 10⁻² L mol⁻¹ s⁻¹; overall second order",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Bromide | [RBr] / mol L⁻¹ | [OH⁻] / mol L⁻¹ | Initial rate / mol L⁻¹ s⁻¹",
     "variantFamily": "HAL-CASE"
   },
   {
@@ -1784,7 +1790,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Kinetic study of two bromides. A student studies the alkaline hydrolysis of two bromides, P (a primary bromide) and Q (a tertiary bromide), in aqueous ethanol at constant temperature and measures the initial rate. (Illustrative data.)\n\nBromide | [RBr] / mol L⁻¹ | [OH⁻] / mol L⁻¹ | Initial rate / mol L⁻¹ s⁻¹\nP | 0.10 | 0.10 | 2.0 × 10⁻⁴\nP | 0.20 | 0.10 | 4.0 × 10⁻⁴\nP | 0.10 | 0.20 | 4.0 × 10⁻⁴\nQ | 0.10 | 0.10 | 3.0 × 10⁻⁵\nQ | 0.20 | 0.10 | 6.0 × 10⁻⁵\nQ | 0.10 | 0.20 | 3.0 × 10⁻⁵\n(i) The rate law for P is: (A) rate = k[RBr] (B) rate = k[RBr][OH⁻] (C) rate = k[OH⁻] (D) rate = k[RBr]²[OH⁻]\n(ii) The mechanism of the hydrolysis of Q is: (A) SN2 (B) SN1 (C) electrophilic substitution (D) free radical substitution\n(iii) Calculate the rate constant of P with its unit, and state the overall order of its reaction. (2)\nOR\n(iii) Calculate the rate constant of Q with its unit. If an optically active secondary bromide reacted by the same mechanism as P, what would happen to the configuration at the carbon bearing the halogen? Give the reason. (2)",
+    "questionText": "Kinetic study of two bromides. A student studies the alkaline hydrolysis of two bromides, P (a primary bromide) and Q (a tertiary bromide), in aqueous ethanol at constant temperature and measures the initial rate. (Illustrative data.) (see the table)\n(i) The rate law for P is: (A) rate = k[RBr] (B) rate = k[RBr][OH⁻] (C) rate = k[OH⁻] (D) rate = k[RBr]²[OH⁻]\n(ii) The mechanism of the hydrolysis of Q is: (A) SN2 (B) SN1 (C) electrophilic substitution (D) free radical substitution\n(iii) Calculate the rate constant of P with its unit, and state the overall order of its reaction. (2)\nOR\n(iii) Calculate the rate constant of Q with its unit. If an optically active secondary bromide reacted by the same mechanism as P, what would happen to the configuration at the carbon bearing the halogen? Give the reason. (2)",
     "answer": "(i) B; (ii) B; (iii) k = 3.0 × 10⁻⁴ s⁻¹; inversion of configuration",
     "solutionSteps": [
       "[1 mark] (i) (B) rate = k[RBr][OH⁻]: doubling either concentration doubles the rate.",
@@ -1794,6 +1800,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) B; (ii) B; (iii) k = 3.0 × 10⁻⁴ s⁻¹; inversion of configuration",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Bromide | [RBr] / mol L⁻¹ | [OH⁻] / mol L⁻¹ | Initial rate / mol L⁻¹ s⁻¹",
     "variantFamily": "HAL-CASE"
   },
   {

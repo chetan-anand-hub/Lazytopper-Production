@@ -304,7 +304,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "≈ 0.051 mol L⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-NCERT-1-ex-22"
   },
   {
     "id": "C12C-PYQ-2020-56-1-1-06",
@@ -392,7 +393,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "5.08 g",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-NCERT-1-in-11"
   },
   {
     "id": "C12C-PYQ-2020-56-2-1-11",
@@ -465,7 +467,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Tf ≈ −1.55 °C",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-34"
   },
   {
     "id": "C12C-PYQ-2020-56-3-1-37A",
@@ -784,7 +787,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "60 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-01",
@@ -811,7 +815,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Osmotic pressure",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-02",
@@ -838,7 +843,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) low atmospheric pressure",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-02"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-19",
@@ -906,7 +912,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Mᵇ ≈ 180 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2023-56-1-2-26",
@@ -1033,7 +1040,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "140 mm Hg",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-19"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-29",
@@ -1085,7 +1093,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) shows a positive deviation from Raoult's law",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-07",
@@ -1112,7 +1121,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Temperature",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-07"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-15",
@@ -1166,7 +1176,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) shows large negative deviation from Raoult's law.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-25",
@@ -1237,7 +1248,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "negative deviation; temperature rises",
     "isCompetencyBased": true,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-23"
   },
   {
     "id": "C12C-PYQ-2023-56-3-3-10",
@@ -1313,7 +1325,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 0·25",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-29",
@@ -1364,7 +1377,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 0·5",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-4-2-15",
@@ -1418,7 +1432,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2023-56-4-3-15"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-07",
@@ -1445,7 +1460,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) shows positive deviation.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-07"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-09",
@@ -1990,7 +2006,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) shows positive deviation from Raoult's law",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-09",
@@ -2040,7 +2057,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "75 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-26",
@@ -2087,7 +2105,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "78·0 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2024-56-2-3-08",
@@ -2114,7 +2133,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) < 60 mL",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-08"
   },
   {
     "id": "C12C-PYQ-2024-56-2-3-21",
@@ -2137,7 +2157,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "150 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-11",
@@ -2259,7 +2280,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "90 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2024-56-3-2-13",
@@ -2336,7 +2358,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "155 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-18"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-32A",
@@ -2432,7 +2455,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "180 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-18"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-06",
@@ -2486,7 +2510,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 3",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-32A",
@@ -2563,7 +2588,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 2",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-5-3-01",
@@ -2590,7 +2616,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 3",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-B-01",
@@ -2617,7 +2644,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Low atmospheric pressure",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-02"
   },
   {
     "id": "C12C-PYQ-2024-56-B-15",
@@ -2644,7 +2672,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-4-3-15"
   },
   {
     "id": "C12C-PYQ-2024-56-B-17",
@@ -2690,7 +2719,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Tb ≈ 100·347°C",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-24",
@@ -2713,7 +2743,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "ΔTb ≈ 0.35 K",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-30A",
@@ -2782,7 +2813,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "ΔTb ≈ 0.17 K",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/2"
+    "pyqSet": "56/S/2",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-01",
@@ -2859,7 +2891,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-23"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-17B",
@@ -2954,7 +2987,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "0.042 mol",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2025-56-1-3-22"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-22",
@@ -3048,7 +3082,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "n(CO₂) = 6 × 10⁻² mol (0.06 mol)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2025-56-1-3-22"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-05",
@@ -3226,7 +3261,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "ΔTb = 0.162 K",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-17B",
@@ -3249,7 +3285,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "140 mm Hg",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-19"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-22A",
@@ -3363,7 +3400,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "State Henry’s law. Why are aquatic species more comfortable in cold water as compared to warm water ? 2",
+    "questionText": "State Henry’s law. Why are aquatic species more comfortable in cold water as compared to warm water ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Henry's law: at constant temperature the solubility of a gas in a liquid is directly proportional to the partial pressure of the gas above the liquid (p = KH x).",
@@ -3447,7 +3484,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) less than 50 mL",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/3"
+    "pyqSet": "56/6/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-08"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-17",
@@ -3460,7 +3498,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Define osmotic pressure. Why is measurement of osmotic pressure method preferred for the determination of molar masses of macromolecules such as proteins and polymers ? 2",
+    "questionText": "Define osmotic pressure. Why is measurement of osmotic pressure method preferred for the determination of molar masses of macromolecules such as proteins and polymers ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Osmotic pressure is the excess pressure that must be applied on the solution side to just stop osmosis.",
@@ -3496,7 +3534,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) 1% CaCl₂",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-02"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-14",
@@ -3536,7 +3575,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "What is meant by positive deviation from Raoult’s law ? Give an example. What type of azeotrope is formed by positive deviation ? 2",
+    "questionText": "What is meant by positive deviation from Raoult’s law ? Give an example. What type of azeotrope is formed by positive deviation ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Positive deviation: the vapour pressure of the solution is higher than expected from Raoult's law (A–B interactions weaker than A–A and B–B).",
@@ -3648,7 +3687,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) shows negative deviation from Raoult’s law.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2025-56B-11",
@@ -3675,7 +3715,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) temperature",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-07"
   },
   {
     "id": "C12C-PYQ-2025-56B-33A",
@@ -3752,7 +3793,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Ar < CO₂ < CH₄ < HCHO",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-EXEMP-1-mcq-26"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-8",
@@ -3856,7 +3898,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) 0.1 M CaCl₂",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-02"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-13",
@@ -3869,7 +3912,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. 1 Reason (R) : Components of an azeotrope have the same composition in liquid and vapour phase and boil at a constant temperature.",
+    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. Reason (R) : Components of an azeotrope have the same composition in liquid and vapour phase and boil at a constant temperature.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -3906,7 +3949,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Negative deviation; boiling point increases",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2026-56-1-1-17"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-24",
@@ -3957,7 +4001,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) 0.1 M CaCl₂",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-02"
   },
   {
     "id": "C12C-PYQ-2026-56-1-2-15",
@@ -3970,7 +4015,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Components of azeotropes are easily separated by fractional distillation. 1 Reason (R) : Components of an azeotrope have same composition in liquid and vapour phase.",
+    "questionText": "Assertion (A) : Components of azeotropes are easily separated by fractional distillation. Reason (R) : Components of an azeotrope have same composition in liquid and vapour phase.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4024,7 +4069,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. 1 Reason (R) : Minimum boiling azeotrope is formed by the solutions showing large positive deviation from Raoult’s law.",
+    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. Reason (R) : Minimum boiling azeotrope is formed by the solutions showing large positive deviation from Raoult’s law.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4061,7 +4106,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Negative deviation; boiling point increases",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2026-56-1-1-17"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-22",
@@ -4084,7 +4130,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "60 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-NCERT-1-eg-8"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-29A",
@@ -4097,7 +4144,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Osmosis is a process by which the molecules of a solvent pass from a solution of low solute concentration to a solution of high solute concentration through a semi-permeable membrane. Osmotic pressure is a colligative property. When the applied pressure on a solution exceeds its osmotic pressure, reverse osmosis occurs. When two solutions are separated by a semipermeable membrane and they have same osmotic pressure they are said to be isotonic. Of the two solutions separated by a semipermeable membrane, if one is a lower osmotic pressure, it is said to be hypotonic relative to the second solution. If it has a higher osmotic pressure, than the second solution, it is said to be hypertonic relative to the second solution. The osmotic pressure associated with the fluid inside the blood cell is equivalent to that of 0.9% (mass/volume) sodium chloride solution called normal saline solution and it is safe to inject intravenously. Osmotic pressure is vital in daily life and nature. It helps in explain, why IV fluids match blood’s osmotic pressure, its also the principle behind food preservation using salt or sugar. (a) Calculate the amount of CaCl₂ (i = 2.59) dissolved in 2.46 litre of water such that its osmotic pressure is 0.70 atm at 27°C. [Given : R = 0.082 L atm K⁻¹ mol⁻¹, molar mass of CaCl₂ = 111 g mol⁻¹] 2 (b) When raisins are kept in water, they get swollen. Name the phenomenon involved in this process. 1 OR (b) Why osmotic pressure is more advantageous than other colligative properties ? 1 (c) Which phenomenon is responsible for desalination of sea water ?",
+    "questionText": "Osmosis is a process by which the molecules of a solvent pass from a solution of low solute concentration to a solution of high solute concentration through a semi-permeable membrane. Osmotic pressure is a colligative property. When the applied pressure on a solution exceeds its osmotic pressure, reverse osmosis occurs. When two solutions are separated by a semipermeable membrane and they have same osmotic pressure they are said to be isotonic. Of the two solutions separated by a semipermeable membrane, if one is a lower osmotic pressure, it is said to be hypotonic relative to the second solution. If it has a higher osmotic pressure, than the second solution, it is said to be hypertonic relative to the second solution. The osmotic pressure associated with the fluid inside the blood cell is equivalent to that of 0.9% (mass/volume) sodium chloride solution called normal saline solution and it is safe to inject intravenously. Osmotic pressure is vital in daily life and nature. It helps in explain, why IV fluids match blood’s osmotic pressure, its also the principle behind food preservation using salt or sugar. (a) Calculate the amount of CaCl₂ (i = 2.59) dissolved in 2.46 litre of water such that its osmotic pressure is 0.70 atm at 27°C. [Given : R = 0.082 L atm K⁻¹ mol⁻¹, molar mass of CaCl₂ = 111 g mol⁻¹] (b) When raisins are kept in water, they get swollen. Name the phenomenon involved in this process. OR (b) Why osmotic pressure is more advantageous than other colligative properties ? (c) Which phenomenon is responsible for desalination of sea water ?",
     "answer": "(a) 3.0 g (b) Osmosis (c) Reverse osmosis",
     "solutionSteps": [
       "[1 mark] (a) π = iCRT, so C = 0.70 / (2.59 × 0.082 × 300) = 1.10 × 10⁻² mol L⁻¹.",
@@ -4278,7 +4325,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "271.6 K (−1.55 °C)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-34"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-12",
@@ -4305,7 +4353,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) is an ideal solution.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-07"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-07",
@@ -4403,7 +4452,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Depression of freezing point",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-EXEMP-1-sa-44"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-26",
@@ -4461,7 +4511,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate the freezing point of a solution when 10·5 g of MgBr₂ was dissolved in 250 g of water, assuming MgBr₂ undergoes complete dissociation. 3 (Given : Molar mass of MgBr₂ = 184 g mol⁻¹, Kf for water = 1·86 K kg mol⁻¹) (ii) Write two differences between ideal and non-ideal solutions. OR (b) (i) A solution is prepared by dissolving 0·025 g of potassium sulphate in 2 L of water at 27°C. Assuming potassium sulphate is completely dissociated, determine its osmotic pressure. 3 (Given : R = 0·082 L atm K⁻¹ mol⁻¹, Molar mass of K₂SO₄ = 174 g mol⁻¹) (ii) What type of azeotrope will be formed by a solution of acetone and chloroform ? Give reason.",
+    "questionText": "(i) Calculate the freezing point of a solution when 10·5 g of MgBr₂ was dissolved in 250 g of water, assuming MgBr₂ undergoes complete dissociation. (Given : Molar mass of MgBr₂ = 184 g mol⁻¹, Kf for water = 1·86 K kg mol⁻¹) (ii) Write two differences between ideal and non-ideal solutions.",
     "answer": "Tf = 271.88 K",
     "solutionSteps": [
       "[1 mark] (a)(i) MgBr₂ dissociates completely: i = 3.",
@@ -4486,7 +4536,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate the freezing point of a solution when 10·5 g of MgBr₂ was dissolved in 250 g of water, assuming MgBr₂ undergoes complete dissociation. 3 (Given : Molar mass of MgBr₂ = 184 g mol⁻¹, Kf for water = 1·86 K kg mol⁻¹) (ii) Write two differences between ideal and non-ideal solutions. OR (b) (i) A solution is prepared by dissolving 0·025 g of potassium sulphate in 2 L of water at 27°C. Assuming potassium sulphate is completely dissociated, determine its osmotic pressure. 3 (Given : R = 0·082 L atm K⁻¹ mol⁻¹, Molar mass of K₂SO₄ = 174 g mol⁻¹) (ii) What type of azeotrope will be formed by a solution of acetone and chloroform ? Give reason.",
+    "questionText": "(i) A solution is prepared by dissolving 0·025 g of potassium sulphate in 2 L of water at 27°C. Assuming potassium sulphate is completely dissociated, determine its osmotic pressure. (Given : R = 0·082 L atm K⁻¹ mol⁻¹, Molar mass of K₂SO₄ = 174 g mol⁻¹) (ii) What type of azeotrope will be formed by a solution of acetone and chloroform ? Give reason.",
     "answer": "π = 5.3 × 10⁻³ atm; maximum boiling azeotrope",
     "solutionSteps": [
       "[1 mark] (b)(i) K₂SO₄ → 2K⁺ + SO₄²⁻, so i = 3.",
@@ -4525,7 +4575,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Osmotic pressure",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-01"
   },
   {
     "id": "C12C-PYQ-2026-56B-02",
@@ -4540,16 +4591,16 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "For an electrolyte consisting of a monovalent cation and a monovalent anion undergoing dissociation in water, the van’t Hoff factor (i) is :",
     "options": [
-      "less than",
-      "equal to",
-      "greater than",
-      "greater than"
+      "less than 1",
+      "equal to 1",
+      "greater than 1",
+      "greater than 2"
     ],
-    "answer": "greater than",
+    "answer": "greater than 1",
     "solutionSteps": [
       "[1 mark] A dissociating 1:1 electrolyte produces two particles per formula unit, so i is greater than 1."
     ],
-    "finalAnswer": "(C) greater than",
+    "finalAnswer": "(C) greater than 1",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "56B"
@@ -4673,7 +4724,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "M₂ = 180 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2026-COMPTT-5671-24",

@@ -578,7 +578,8 @@ export const C12C_D_AND_F_BLOCK_NCERT: C12CRow[] = [
       "[1 mark] Also, actinoids are radioactive and their later members are known only in tiny amounts, which makes their chemistry less smooth than that of lanthanoids."
     ],
     "finalAnswer": "Actinoids show wider oxidation states, greater contraction, are more reactive and radioactive.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-4-ex-20"
   },
   {
     "id": "C12C-NCERT-4-ex-21",
@@ -847,7 +848,8 @@ export const C12C_D_AND_F_BLOCK_NCERT: C12CRow[] = [
       "[1 mark] (iii) Both are reactive metals; the actinoids are highly reactive, especially when finely divided, and radioactive."
     ],
     "finalAnswer": "Actinoids: 5f/6d/7s, wider oxidation states (+3 to +7), more reactive and radioactive.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-4-ex-20"
   },
   {
     "id": "C12C-NCERT-4-ex-34",
@@ -1108,6 +1110,7 @@ export const C12C_D_AND_F_BLOCK_NCERT: C12CRow[] = [
       "[1 mark] Hence the effective nuclear charge increases faster, so the size decreases more from element to element than in the lanthanoids."
     ],
     "finalAnswer": "5f electrons shield the nuclear charge even less effectively than 4f electrons.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-4-in-10"
   }
 ];

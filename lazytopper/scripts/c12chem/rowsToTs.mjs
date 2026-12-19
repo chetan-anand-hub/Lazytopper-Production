@@ -50,6 +50,10 @@ export const PRINTED = { A: { marks: 1, formats: ["MCQ", "AR", "VSA"] }, B: { ma
 export const STORED_SECTION = { A: "A", B: "B", C: "C", D: "E", E: "D" };
 export const FORMAT = { MCQ: "MCQ", AR: "Assertion-Reasoning", VSA: "VSA", Short: "Short", Long: "Long", "Case-Based": "Case-Based" };
 export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-cbq": "cbq", "cbse-casebank": "cbq", ncert: "ncert", "ncert-exemplar": "exemplar", authored: "authored" };
+/** CHEM-CONTENT-2: why a row is kept off board-pattern papers (pinEligible false). Pinned equal to chapters.ts by index.test.ts.
+ *    internal-choice - "Do/Answer any N of …" inside one question: the paper's choice is printed inside one slot.
+ *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer). */
+export const PIN_NOTES = ["internal-choice", "case-5-mark"];
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const GROUP_ORDER = GROUPS;
 const GROUP_NOTE = {
@@ -193,6 +197,11 @@ export function toStored(r) {
     out.diagramDescription = r.figure.caption || (r.figure.kind === "structure" ? "Structure" : r.figure.kind === "svg" ? "Figure" : "Source figure");
   }
   if (present(r.variantFamily) && r.variantFamily !== "") out.variantFamily = r.variantFamily;
+  // CHEM-CONTENT-2: a row that must never be PINNED on a board-pattern paper (it stays in the bank for practice). pinNote says why.
+  if (r.pinEligible === false) {
+    out.pinEligible = false;
+    out.pinNote = r.pinNote;
+  }
   return out;
 }
 
@@ -228,6 +237,9 @@ export function structuralErrors(rows) {
       } else errs.push(`${at}: figure.kind must be "structure", "page-crop" or "svg"`);
     }
     if (present(r.minutes) && (!Number.isInteger(r.minutes) || r.minutes <= 0)) errs.push(`${at}: minutes must be a positive whole number`);
+    if (present(r.pinEligible) && r.pinEligible !== false) errs.push(`${at}: pinEligible, when present, must be false (omit it for an eligible row)`);
+    if (r.pinEligible === false && !PIN_NOTES.includes(r.pinNote)) errs.push(`${at}: pinEligible false needs pinNote, one of ${PIN_NOTES.join("|")}`);
+    if (present(r.pinNote) && r.pinEligible !== false) errs.push(`${at}: pinNote without pinEligible false`);
   }
   for (const r of rows) {
     if (!present(r.duplicateOf)) continue;

@@ -43,7 +43,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_NCERT: C12CRow[] = [
       "[1 mark] Butanal is more polar than ethoxyethane (stronger dipole–dipole attraction); butane has only weak van der Waals forces: butane < ethoxyethane < butanal < butan-1-ol."
     ],
     "finalAnswer": "CH₃CH₂CH₂CH₃ < C₂H₅OC₂H₅ < CH₃CH₂CH₂CHO < CH₃CH₂CH₂CH₂OH",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-8-eg-2"
   },
   {
     "id": "C12C-NCERT-8-eg-4",
@@ -306,7 +307,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_NCERT: C12CRow[] = [
       "[1 mark] Oxidation to benzene-1,2-dicarboxylic (phthalic) acid shows two ortho substituents; C₉H₁₀O = C₆H₄(CHO)(C₂H₅): 2-ethylbenzaldehyde."
     ],
     "finalAnswer": "2-Ethylbenzaldehyde",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-NCERT-8-ex-10"
   },
   {
     "id": "C12C-NCERT-8-ex-12",
@@ -641,7 +643,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_NCERT: C12CRow[] = [
       "[1 mark] Order: CH₃CH₂CH₃ < CH₃OCH₃ < CH₃CHO < CH₃CH₂OH."
     ],
     "finalAnswer": "CH₃CH₂CH₃ < CH₃OCH₃ < CH₃CHO < CH₃CH₂OH",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-8-eg-2"
   },
   {
     "id": "C12C-NCERT-8-in-4",

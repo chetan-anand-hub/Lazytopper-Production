@@ -1463,7 +1463,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_AUTHORED: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A student heats three alcohols with 85% H₃PO₄ and records the lowest temperature at which an alkene forms. (Rounded, illustrative values.)\n\nAlcohol | Temperature / K\nPropan-1-ol | 450\nButan-2-ol | 410\n2-Methylbutan-2-ol | 350\n\n(i) Name the major alkene obtained from each alcohol.\n(ii) Explain the trend in temperature in terms of the intermediate.\n(iii) Name the rule that decides the major alkene from 2-methylbutan-2-ol, and name that alkene.",
+    "questionText": "A student heats three alcohols with 85% H₃PO₄ and records the lowest temperature at which an alkene forms. (Rounded, illustrative values.) (see the table)\n(i) Name the major alkene obtained from each alcohol.\n(ii) Explain the trend in temperature in terms of the intermediate.\n(iii) Name the rule that decides the major alkene from 2-methylbutan-2-ol, and name that alkene.",
     "answer": "(i) propene, but-2-ene, 2-methylbut-2-ene; (ii) carbocation stability; (iii) Zaitsev's rule, 2-methylbut-2-ene",
     "solutionSteps": [
       "[1 mark] (i) Propene, but-2-ene and 2-methylbut-2-ene respectively.",
@@ -1472,6 +1472,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) propene, but-2-ene, 2-methylbut-2-ene; (ii) carbocation stability; (iii) Zaitsev's rule, 2-methylbut-2-ene",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Alcohol | Temperature / K",
     "variantFamily": "APE-CBQ"
   },
   {

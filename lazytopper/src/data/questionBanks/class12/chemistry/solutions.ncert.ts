@@ -163,7 +163,8 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] M₂ = Kb × w₂ × 1000 / (ΔTb × w₁) = 2.53 × 1.8 × 1000 / (0.88 × 90) = 58 g mol⁻¹."
     ],
     "finalAnswer": "58 g mol⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-1-eg-8"
   },
   {
     "id": "C12C-NCERT-1-eg-9",
@@ -724,7 +725,8 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] C₂ = 0.2 × (1.52 / 4.98) = 0.061 M."
     ],
     "finalAnswer": "0.061 M",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-1-ex-22"
   },
   {
     "id": "C12C-NCERT-1-ex-23",
@@ -1347,7 +1349,8 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] w₂ = 1.5 × 176 × 75 / (3.9 × 1000) = 5.08 g."
     ],
     "finalAnswer": "≈ 5.08 g",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-1-in-11"
   },
   {
     "id": "C12C-NCERT-1-in-12",
