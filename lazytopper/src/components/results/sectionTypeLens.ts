@@ -47,19 +47,55 @@ export function paperSubjectOf(questions: ReadonlyArray<{ subject?: unknown }> |
 }
 
 /**
- * CHEM-SECTION-LABELS-1 - the CBSE name of section `section` on a paper of `subject`, given the formats of the questions in it.
- * Not Chemistry: SECTION_LABEL, exactly as before (Class 10 and Class 12 Maths are untouched). Chemistry: D / E are named from what
- * the questions ARE - all case-based → "Case study", all long → "Long" - so a result saved before this lane (stamped with the
- * bank's stored letter, D = the 5-mark long answers) is still named for its contents; otherwise the 043 printed name.
+ * TS-ANSWER-KEY-1 (owner ruling 19 Dec 2026, 19:54 IST: "check real CBSE class 12th board pattern and fix these labels specially
+ * D/E") - what section D / E HOLDS, read from its rows' own `format` (the type lens's case / long detection, typeKeyOf - never the
+ * marks): "case" (all case-based), "long" (all long answer), "mixed" (both), or null (no rows, or a row of any other / unknown format:
+ * the caller keeps today's label). Real patterns: Class 10 and Class 12 Maths print D long / E case; Class 12 Chemistry (043) prints
+ * D case / E long; a chapter test's single D holds whichever its chapter has.
+ */
+export type SectionContent = "case" | "long" | "mixed";
+/** One row of a section: its `format` string, or `{ format, marks }`. A 5-mark row stored "Case-Based" (a situation-based long
+ *  answer, e.g. C12 Maths C12M-CBSECB-54 in Section D) is a LONG answer: CBSE prints 5-mark questions only in the long-answer
+ *  section and marks them as long answers; its case studies are the 4-mark sub-part questions. The format decides; marks only
+ *  ever turn a "case" format into "long" at exactly 5 marks. */
+function rowKindOf(row: unknown): "case" | "long" | null {
+  const obj = row !== null && typeof row === "object" ? (row as { format?: unknown; marks?: unknown }) : null;
+  const k = typeKeyOf(obj ? obj.format : row);
+  if (k === "long") return "long";
+  if (k !== "case") return null;
+  return obj && Number(obj.marks) === 5 ? "long" : "case";
+}
+export function sectionContentOf(formats: ReadonlyArray<unknown>): SectionContent | null {
+  if (formats.length === 0) return null;
+  const keys = formats.map(rowKindOf);
+  if (keys.some((k) => k === null)) return null;
+  const hasCase = keys.includes("case");
+  const hasLong = keys.includes("long");
+  return hasCase && hasLong ? "mixed" : hasCase ? "case" : "long";
+}
+
+/** TS-ANSWER-KEY-1 - the START-SCREEN / in-test name of section D / E from its rows ("Case-based", "Long answer", "Long / case");
+ *  undefined for A-C or when the rows do not settle it (the caller keeps today's label). */
+export function sectionDisplayNameOf(section: string, formats: ReadonlyArray<unknown>): string | undefined {
+  if (section !== "D" && section !== "E") return undefined;
+  const c = sectionContentOf(formats);
+  return c === "case" ? "Case-based" : c === "long" ? "Long answer" : c === "mixed" ? "Long / case" : undefined;
+}
+
+/**
+ * The CBSE name of section `section` on a paper of `subject`, given the formats of the questions in it (scorecard "By section" and
+ * graded sheet). TS-ANSWER-KEY-1 generalised CHEM-SECTION-LABELS-1 to EVERY subject: D / E are named from what the questions ARE -
+ * all case-based → "Case study", all long → "Long", a genuine mix → "Long / case" - so a section is never named for the other kind.
+ * Rows that do not settle it: SECTION_LABEL (Chemistry: the 043 printed names, CHEM_SECTION_LABEL). A-C are never renamed.
  */
 export function sectionNameOf(section: string, formats: ReadonlyArray<unknown>, subject?: unknown): string | undefined {
-  if (!isChemistrySubject(subject)) return SECTION_LABEL[section];
-  if ((section === "D" || section === "E") && formats.length > 0) {
-    const keys = formats.map(typeKeyOf);
-    if (keys.every((k) => k === "case")) return "Case study";
-    if (keys.every((k) => k === "long")) return "Long";
+  if (section === "D" || section === "E") {
+    const c = sectionContentOf(formats);
+    if (c === "case") return "Case study";
+    if (c === "long") return "Long";
+    if (c === "mixed") return "Long / case";
   }
-  return CHEM_SECTION_LABEL[section];
+  return isChemistrySubject(subject) ? CHEM_SECTION_LABEL[section] : SECTION_LABEL[section];
 }
 
 /** "C", "c", "Section C" → "C"; anything else → null (never a guess). */
@@ -181,7 +217,7 @@ export function deriveSectionLens(
       continue;
     }
     const b = buckets.get(sec) ?? { awarded: 0, total: 0, count: 0, check: false, formats: [] };
-    b.formats.push(r.format);
+    b.formats.push({ format: r.format, marks: r.totalMarks }); // TS-ANSWER-KEY-1: marks ride along (a 5-mark "case" is a long answer)
     b.awarded = r2(b.awarded + (Number(r.marksAwarded) || 0));
     b.total = r2(b.total + (Number(r.totalMarks) || 0));
     b.count += 1;

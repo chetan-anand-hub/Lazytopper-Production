@@ -166,6 +166,7 @@ import ResultsScorecard, { revealGradedSheet } from "../components/results/Resul
 import { useDetailLock } from "../components/results/useDetailLock";
 import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
+import { sectionDisplayNameOf } from "../components/results/sectionTypeLens";
 import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../components/worksheet/pdfPreload";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
@@ -291,6 +292,25 @@ const SECTION_HEAD_CHEMISTRY: Record<string, string> = {
   D: "Section D · Case-based · 4 marks",
   E: "Section E · Long answer · 5 marks",
 };
+
+/** TS-ANSWER-KEY-1 - the formats of the paper's questions in section `section` (names D / E by what they hold; sectionDisplayNameOf). */
+function sectionFormats(questions: ReadonlyArray<{ section?: unknown; format?: unknown; marks?: unknown }> | null | undefined, section: string): unknown[] {
+  return (questions ?? []).filter((q) => q.section === section).map((q) => ({ format: q.format, marks: q.marks }));
+}
+/** TS-ANSWER-KEY-1 - the in-test header of a section: D / E named from their rows ("Section E · Case-based · 4 marks"); rows that
+ *  do not settle it keep the printed tables (Chemistry's own first). */
+function sectionHeadOf(
+  questions: ReadonlyArray<{ section?: unknown; format?: unknown; marks?: unknown }> | null | undefined,
+  section: string,
+  chemistry: boolean,
+): string | undefined {
+  const name = sectionDisplayNameOf(section, sectionFormats(questions, section));
+  if (!name) return (chemistry ? SECTION_HEAD_CHEMISTRY[section] : undefined) ?? SECTION_HEAD[section];
+  const rows = (questions ?? []).filter((q) => q.section === section);
+  const first = rows.length > 0 ? Number(rows[0].marks) || 0 : null;
+  const m = first !== null && rows.every((q) => (Number(q.marks) || 0) === first) ? first : null;
+  return `Section ${section} · ${name}${m !== null ? ` · ${m} marks` : ""}`;
+}
 
 /** Bar segment grow class (lt-fm__g1..g20) for a unit: its marks scaled so the largest
  *  unit is g20 — proportional across the bar (presentation only). */
@@ -2305,6 +2325,23 @@ export default function FullMockPage() {
       setDownloading(false);
     }
   }, [paperForExport, codeForExport, downloading, guardDownload, seriesDownloadAccess]);
+  // TS-ANSWER-KEY-1 (owner report 19 Dec 2026): the answer key of the paper SERVED, offered on the start screen for a student
+  // who sits it offline. Gated exactly like "Download this paper": the same access, the same new-paper claim on a fresh draw,
+  // and (inside downloadSolution) the same guardDownload key as the paper — a paper and its key share one download.
+  const [startKeyBusy, setStartKeyBusy] = useState(false);
+  const downloadKeyAtStart = useCallback(async () => {
+    if (!paperForExport || downloading || !seriesDownloadAccess) return;
+    if (!activeMock && !claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && onSeriesPaper), location.search)) {
+      setPaperNotice(inProgress ? NEW_PAPER_LIMIT_SAVED_LINE : NEW_PAPER_LIMIT_LINE);
+      return;
+    }
+    setStartKeyBusy(true);
+    try {
+      await downloadSolution();
+    } finally {
+      setStartKeyBusy(false);
+    }
+  }, [paperForExport, downloading, seriesDownloadAccess, activeMock, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeriesPaper, inProgress, downloadSolution]);
   // LIMITS-1 PR-2 — the graded sheet is the per-answer detail: the SAME server lock as the scorecard
   // (same kind + key) decides whether this page may print it. "open" when the flag is off.
   const gradedSheetOpen =
@@ -2795,7 +2832,7 @@ export default function FullMockPage() {
                         >
                           <span>
                             <span className="lt-ct__sec-tag">{row.section}</span>
-                            {row.label}
+                            {sectionDisplayNameOf(row.section, sectionFormats(draw.paper.questions, row.section)) ?? row.label}
                           </span>
                           <span className="lt-ct__bp-meta">
                             {row.actualCount > 0
@@ -2918,13 +2955,28 @@ export default function FullMockPage() {
                           onClick={downloadPaper}
                           disabled={downloading}
                         >
-                          {downloading ? "Preparing…" : focusActive ? "⤓ Download this paper (PDF)" : "⤓ Download this paper (PDF) — recommended for a 3-hour sitting"}
+                          {downloading && !startKeyBusy ? "Preparing…" : focusActive ? "⤓ Download this paper (PDF)" : "⤓ Download this paper (PDF) — recommended for a 3-hour sitting"}
                         </button>
                       ) : seriesAccess.checking ? (
                         <AccessChecking />
                       ) : (
                         <DownloadWithPlanLink onPaywall={dlPaywallOn ? openDlPaywall : undefined} />
                       )}
+                      {seriesDownloadAccess ? (
+                        <button
+                          type="button"
+                          className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm"
+                          onClick={() => void downloadKeyAtStart()}
+                          disabled={downloading}
+                          data-testid="start-answer-key"
+                        >
+                          {startKeyBusy ? "Preparing…" : "⤓ Answer key (PDF)"}
+                        </button>
+                      ) : dlPaywallOn ? (
+                        <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm" onClick={openDlPaywall} data-testid="start-answer-key-paywall">
+                          ⤓ Answer key (PDF)
+                        </button>
+                      ) : null}
                       {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}
                     </div>
                     {pdfError && (
@@ -3131,7 +3183,7 @@ export default function FullMockPage() {
           <div className="lt-ct__fsbody">
             <div className="lt-ct__fsq">
               <div className="lt-ct__sechead">
-                {(pc?.product === "chemistry" ? SECTION_HEAD_CHEMISTRY[currentQuestion.section] : undefined) ?? SECTION_HEAD[currentQuestion.section] ?? `Section ${currentQuestion.section}`}
+                {sectionHeadOf(activeMock?.paper.questions, currentQuestion.section, pc?.product === "chemistry") ?? `Section ${currentQuestion.section}`}
               </div>
               <div className="lt-ct__qhead">
                 <div className="lt-ct__qnum lt-ct__fr">Q{currentQNumber}.</div>

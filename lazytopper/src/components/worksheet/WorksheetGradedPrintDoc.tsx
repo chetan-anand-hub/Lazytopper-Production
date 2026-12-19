@@ -262,7 +262,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
         {/* Per-question blocks by section */}
         {orderedSecs.map((sec) => (
           <div key={sec} className="lt-gp__qsec">
-            <div className="lt-gp__qsech">{sec === "?" ? "Other questions" : sectionHeading(sec, groups.get(sec)!.map((r) => byNumber.get(r.qNumber)?.format), ws.subject)}</div>
+            <div className="lt-gp__qsech">{sec === "?" ? "Other questions" : sectionHeading(sec, groups.get(sec)!.map((r) => ({ format: byNumber.get(r.qNumber)?.format, marks: r.totalMarks })), ws.subject)}</div>
             {groups.get(sec)!.map((r) => {
               const q = byNumber.get(r.qNumber);
               const graded = isGradedQuestion(r);
