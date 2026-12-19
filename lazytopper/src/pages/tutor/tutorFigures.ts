@@ -43,6 +43,21 @@ const PAGE_CUES: Readonly<Record<string, readonly string[]>> = {
   "mirror-formula-and-magnification": ["mirror", "magnification", "focal"],
 };
 
+// TUTOR-FIX-1219b (live 19 Dec: "why does one test tube collect double the gas" found no figure although NCERT Fig 1.6,
+// electrolysis of water, is the chapter's catalogued figure): the figure's OWN caption words (best + alternates) are cues
+// too, not only the concept label. Content words only; the server applies its usual strength thresholds.
+const CAPTION_STOP = new Set([
+  "ncert", "fig", "figure", "diagram", "the", "and", "with", "from", "this", "that", "these", "those", "into", "onto", "its",
+  "their", "row", "rows", "cites", "names", "shows", "shown", "show", "matches", "match", "literally", "worked", "example",
+  "type", "types", "giving", "gives", "label", "labels", "labelled", "legend", "direction", "same", "real", "page", "only",
+  "both", "each", "also", "than", "then", "when", "which", "where", "what", "while", "here", "there", "case", "part", "parts",
+  "exactly", "classic", "question", "questions", "math", "maths", "cbse", "board", "standard", "simple", "used", "uses",
+]);
+export function captionCues(text: string | undefined): string[] {
+  const words = String(text || "").toLowerCase().replace(/[^a-z-]+/g, " ").split(" ");
+  return [...new Set(words.filter((w) => /^[a-z][a-z-]{3,29}$/.test(w) && !CAPTION_STOP.has(w)))];
+}
+
 export function renderableFiguresForTopic(args: {
   subject: "maths" | "science" | "";
   topicKey: string;
@@ -56,9 +71,11 @@ export function renderableFiguresForTopic(args: {
       // The figure titles ride in the label so the model (and the server's ask-fit check) can tell that
       // "stomata" / "nephron" / "rainbow" is a diagram this concept really has.
       const titles = figureTitlesFor(f.key);
-      const cues = [...new Set([...figureCuesFor(f.key), ...(PAGE_CUES[f.key] ?? [])])];
+      const cues = [...new Set([...figureCuesFor(f.key), ...(PAGE_CUES[f.key] ?? []), ...captionCues(f.captionText)])].slice(0, 30);
+      const { captionText: _caption, ...wire } = f;
+      void _caption;
       return {
-        ...f,
+        ...wire,
         label: titles.length ? `${f.label} \u2014 diagrams: ${titles.join("; ")}` : f.label,
         hasImage: figureHasInlineImage({ subject: args.subject, topicKey: args.topicKey, conceptKey: f.key }),
         ...(cues.length ? { cues } : {}),

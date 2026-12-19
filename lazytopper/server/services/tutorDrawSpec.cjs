@@ -211,16 +211,21 @@ function validateHeights(s) {
   const h = isNum(s.height) ? s.height : null;
   const d = isNum(s.distance) ? s.distance : null;
   const ang = isNum(s.angle) ? s.angle : null;
+  // TUTOR-FIX-1219b: a slant length (a ladder, a kite string, a wire) with the angle it makes with the ground.
+  const sl = isNum(s.slant) ? s.slant : null;
   if (ang !== null && !inRange(ang, 1, 89)) return fail('bad angle');
+  if (sl !== null && !inRange(sl, 0.01, 100000)) return fail('bad slant');
   if (h !== null && !inRange(h, 0.01, 100000)) return fail('bad height');
   if (d !== null && !inRange(d, 0.01, 100000)) return fail('bad distance');
   const type = s.view === 'depression' ? 'depression' : 'elevation';
   let H; let D; let A; const given = [];
-  if (ang !== null && h !== null) { A = ang; H = h; D = h / Math.tan(ang * DEG); given.push(ang, h); }
+  let S = null;
+  if (ang !== null && sl !== null && h === null && d === null) { A = ang; S = sl; H = sl * Math.sin(ang * DEG); D = sl * Math.cos(ang * DEG); given.push(ang, sl); }
+  else if (ang !== null && h !== null) { A = ang; H = h; D = h / Math.tan(ang * DEG); given.push(ang, h); }
   else if (ang !== null && d !== null) { A = ang; D = d; H = d * Math.tan(ang * DEG); given.push(ang, d); }
   else if (h !== null && d !== null) { H = h; D = d; A = Math.atan(h / d) / DEG; given.push(h, d); }
   else return fail('need two of height, distance, angle');
-  return { ok: true, spec: { kind: 'heights', view: type, height: r4(H), distance: r4(D), angle: r4(A), unit: typeof s.unit === 'string' && /^[a-z]{1,3}$/.test(s.unit) ? s.unit : 'm', given: { height: h, distance: d, angle: ang } }, given };
+  return { ok: true, spec: { kind: 'heights', view: type, height: r4(H), distance: r4(D), angle: r4(A), ...(S !== null ? { slant: r4(S) } : {}), unit: typeof s.unit === 'string' && /^[a-z]{1,3}$/.test(s.unit) ? s.unit : 'm', given: { height: h, distance: d, angle: ang, ...(sl !== null ? { slant: sl } : {}) } }, given };
 }
 
 function validateFactorTree(s) {
@@ -357,6 +362,44 @@ function normalizeDrawSpec(blockText, { subject, topicKey, sourceText } = {}) {
   return { ok: true, spec: res.spec };
 }
 
+/**
+ * TUTOR-FIX-1219b (owner rule, live 19 Dec: "A 10 m ladder leans against a wall and makes 60 degrees with the ground"
+ * got a full solution and NO drawing; it drew only after "Show the diagram"). Maths draws its own figure whenever the
+ * setup needs one, asked or not. This reads a heights-and-distances setup straight from the student's words — ONE
+ * angle (1..89 degrees) and ONE length whose role is unambiguous (a ladder / string / wire -> slant; a tower / pole /
+ * building / tree -> height; a shadow / "away" / "from the foot" -> distance) — and returns a raw spec, or null.
+ * The spec still goes through normalizeDrawSpec: every value must be in the source text. Never guesses a role.
+ */
+const SLANT_WORDS = /\b(ladder|string|rope|wire|slant|cable)\b/i;
+const HEIGHT_WORDS = /\b(tower|pole|building|tree|cliff|lighthouse|chimney|wall|tall|high|height|tank|statue|flagstaff|flag\s*staff|minar)\b/i;
+const DIST_WORDS = /\b(shadow|away|distance|foot|base|from\s+the)\b/i;
+const SETUP_WORDS = /\b(elevation|depression|ladder|leans|inclined|kite|shadow|tower|pole|lighthouse|angle\s+with\s+the\s+ground|makes\s+an?\s+angle)\b/i;
+function autoHeightsSpec(text) {
+  const t = String(text || '');
+  if (!SETUP_WORDS.test(t)) return null;
+  const angles = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(?:°|\u00b0|degrees?|deg\b|\^\\circ|\^\{\\circ\})/gi)].map((m) => Number(m[1]));
+  if (angles.length !== 1 || !(angles[0] >= 1 && angles[0] <= 89)) return null;
+  const lengths = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(m|cm|km|metres?|meters?)\b/gi)];
+  if (lengths.length !== 1) return null;
+  const m = lengths[0];
+  const at = m.index || 0;
+  const near = t.slice(Math.max(0, at - 30), Math.min(t.length, at + m[0].length + 30));
+  const roles = [SLANT_WORDS.test(near) && 'slant', HEIGHT_WORDS.test(near) && 'height', DIST_WORDS.test(near) && 'distance'].filter(Boolean);
+  // "a 10 m ladder ... against a wall": the ladder is the length; the wall is where it leans.
+  const after = t.slice(at + m[0].length, at + m[0].length + 14);
+  const role = roles.includes('slant')
+    ? 'slant'
+    : /^\s*(high|tall|in\s+height)\b/i.test(after)
+      ? 'height'
+      : /^\s*(away|from)\b/i.test(after) || (/\bshadow\b/i.test(near) && /^\s*long\b/i.test(after))
+        ? 'distance'
+        : roles.length === 1 ? roles[0] : null;
+  if (!role) return null;
+  const unitWord = m[2].toLowerCase();
+  const unit = unitWord === 'cm' ? 'cm' : unitWord === 'km' ? 'km' : 'm';
+  return { kind: 'heights', view: /\bdepression\b/i.test(t) ? 'depression' : 'elevation', angle: angles[0], [role]: Number(m[1]), unit };
+}
+
 const DRAW_FAILED_LINE = "I couldn't draw that accurately from these numbers, so I've kept it to words. Check the values, or tell me the exact question.";
 
-module.exports = { drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };
+module.exports = { autoHeightsSpec, drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };

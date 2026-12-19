@@ -224,6 +224,9 @@ export interface CatalogueFigureOption {
    *  server/routes/tutor.cjs rebuilds each option as a fresh object, so a field added here
    *  and nowhere else is silently dropped before the prompt is built. Keep the two in step. */
   hasNcertPage: boolean;
+  /** TUTOR-FIX-1219b — the figure's own caption text (best + alternates `why`, e.g. "NCERT Fig 1.6 — electrolysis of
+   *  water ..."), for the server's concept matching only (folded into `cues`; never prompt text). */
+  captionText?: string;
 }
 
 /**
@@ -250,7 +253,8 @@ export function catalogueFiguresForTopic(args: {
     if (canon(row.topicKey) !== topic) continue;
     if (args.subject && row.subject !== args.subject) continue;
     if (row.best.kind === "none" && !row.ncertPage) continue; // nothing at all to show
-    out.push({ key: row.conceptKey, label: row.conceptLabel, hasNcertPage: Boolean(row.ncertPage) });
+    const captionText = [row.best, ...(row.alternates ?? [])].map((f) => f.why ?? "").join(" ").trim();
+    out.push({ key: row.conceptKey, label: row.conceptLabel, hasNcertPage: Boolean(row.ncertPage), ...(captionText ? { captionText } : {}) });
   }
   return out;
 }
