@@ -1,0 +1,87 @@
+// @vitest-environment node
+// CHEM-INFRA-1: the JSON -> TS pipeline, proven on three hand-made rows (scripts/c12chem/fixtures/rows.fixture.json: an MCQ, a
+// Nernst numerical, a phenol row with a SMILES structure) plus one duplicateOf row, before any content lane delivers.
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+import { run, structuralErrors } from "../../../../../scripts/c12chem/rowsToTs.mjs";
+import { estimateSolveMinutes } from "../../../../lib/solveTime/estimate";
+import type { C12CRow } from "./chapters";
+import { checkC12CRows, rowNotationErrors } from "./guards";
+
+const FIXTURE = resolve(__dirname, "../../../../../scripts/c12chem/fixtures/rows.fixture.json");
+const tmp = mkdtempSync(join(tmpdir(), "c12chem-"));
+afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+const hasRdkit = spawnSync("python3", ["-c", "import rdkit"]).status === 0;
+
+describe("CHEM-INFRA-1 generator", () => {
+  const out = join(tmp, "bank");
+  const pub = join(tmp, "public");
+  const p = run([FIXTURE, "--out", out, "--public", pub, "--no-figures"]);
+
+  it("writes one file per chapter + source, a minutes map each, index and figures; drops the duplicate", () => {
+    expect(p.rowCount).toBe(3);
+    expect(p.dropped).toBe(1);
+    expect(readdirSync(out).sort()).toEqual([
+      "alcohols-phenols-ethers.authored.ts", "electrochemistry.authored.ts", "figures.ts", "index.ts", "solutions.authored.ts", "solveTime",
+    ]);
+    expect(readdirSync(join(out, "solveTime")).sort()).toEqual([
+      "alcohols-phenols-ethers.authored.minutes.ts", "electrochemistry.authored.minutes.ts", "solutions.authored.minutes.ts",
+    ]);
+  });
+  it("the generated rows pass the bank and notation guards, and the minutes follow the rule or carry a reason", async () => {
+    const { class12ChemistryBank: rows } = (await import(join(out, "index.ts"))) as { class12ChemistryBank: C12CRow[] };
+    expect(rows.map((q) => q.id)).toEqual(["C12C-LT-ALC-001", "C12C-LT-ELC-001", "C12C-LT-SOL-001"]);
+    expect(checkC12CRows(rows)).toEqual([]);
+    expect(rows.flatMap(rowNotationErrors)).toEqual([]);
+    expect(rows.every((q) => q.subject === "Science" && q.classLevel === "12")).toBe(true);
+    const alc = rows[0];
+    expect(alc.requiresDiagram).toBe(true);
+    expect(alc.diagramDescription).toBe("Phenol");
+    const sol = (await import(join(out, "solveTime/solutions.authored.minutes.ts"))) as { SOLVE_MINUTES: Record<string, number> };
+    expect(sol.SOLVE_MINUTES["C12C-LT-SOL-001"]).toBe(estimateSolveMinutes(rows[2]));
+    const a = (await import(join(out, "solveTime/alcohols-phenols-ethers.authored.minutes.ts"))) as { SOLVE_MINUTES: Record<string, number>; SOLVE_MINUTES_OVERRIDES: Record<string, string> };
+    expect(a.SOLVE_MINUTES["C12C-LT-ALC-001"]).toBe(7);
+    expect(a.SOLVE_MINUTES_OVERRIDES["C12C-LT-ALC-001"]).toMatch(/fixture/);
+    const fig = (await import(join(out, "figures.ts"))) as { CLASS12_CHEM_FIGURE_VISUALS: { questionId: string; filePath: string }[] };
+    expect(fig.CLASS12_CHEM_FIGURE_VISUALS.map((f) => [f.questionId, f.filePath])).toEqual([["C12C-LT-ALC-001", "/figures/c12-chem/C12C-LT-ALC-001.svg"]]);
+  });
+  it("printed section letters are converted: printed D (4-mark case) -> stored E, printed E (5-mark long) -> stored D", () => {
+    const rows = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, unknown>[];
+    const base = { ...rows[1], id: "C12C-LT-ELC-002", duplicateOf: null };
+    const caseRow = { ...base, id: "C12C-LT-ELC-003", section: "D", marks: 4, format: "Case-Based", solutionSteps: ["[4 marks] a"] };
+    const longRow = { ...base, id: "C12C-LT-ELC-004", section: "E", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"] };
+    const tmpJson = join(tmp, "de.json");
+    writeFileSync(tmpJson, JSON.stringify([caseRow, longRow]));
+    const q = run([tmpJson, "--out", join(tmp, "de"), "--public", join(tmp, "depub"), "--no-figures"]);
+    const text = readFileSync(join(tmp, "de", "electrochemistry.authored.ts"), "utf8");
+    expect(q.rowCount).toBe(2);
+    expect(text).toMatch(/"id": "C12C-LT-ELC-003",[\s\S]*?"section": "E",\s*"marks": 4/);
+    expect(text).toMatch(/"id": "C12C-LT-ELC-004",[\s\S]*?"section": "D",\s*"marks": 5/);
+  });
+  it("structural errors are reported, not written", () => {
+    const r = { id: "C12C-LT-SOL-009", topicKey: "c12-chem-solid-state", section: "D", marks: 5, format: "Long", source: "web", solutionSteps: [], __file: "x" };
+    const errs = structuralErrors([r, { ...r }, { ...r, id: "C12C-LT-SOL-010", duplicateOf: "C12C-NOPE" }]);
+    expect(errs.join("\n")).toMatch(/duplicate id/);
+    expect(errs.join("\n")).toMatch(/not one of the 10 c12-chem-\* keys/);
+    expect(errs.join("\n")).toMatch(/printed section D carries 4/);
+    expect(errs.join("\n")).toMatch(/source web/);
+    expect(errs.join("\n")).toMatch(/duplicateOf C12C-NOPE/);
+  });
+  it.skipIf(!hasRdkit)("renders the SMILES with RDKit: navy on white, viewBox set, small, deterministic", () => {
+    const pubR = join(tmp, "pubR");
+    run([FIXTURE, "--out", join(tmp, "bankR"), "--public", pubR]);
+    const svgPath = join(pubR, "figures/c12-chem/C12C-LT-ALC-001.svg");
+    const first = readFileSync(svgPath, "utf8");
+    expect(first).toMatch(/viewBox='0 0 \d+ \d+'/);
+    expect(new Set(first.match(/#[0-9A-F]{6}/gi)?.map((c) => c.toUpperCase()))).toEqual(new Set(["#14213D", "#FFFFFF"]));
+    expect(first.length).toBeLessThan(40_000);
+    run([FIXTURE, "--out", join(tmp, "bankR"), "--public", pubR]);
+    expect(readFileSync(svgPath, "utf8")).toBe(first);
+    const manifest = JSON.parse(readFileSync(join(pubR, "figures/c12-chem/manifest.json"), "utf8"));
+    expect(manifest.entries[0]).toMatchObject({ rowId: "C12C-LT-ALC-001", kind: "structure", smiles: "Oc1ccccc1" });
+    expect(manifest.entries[0].sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+});

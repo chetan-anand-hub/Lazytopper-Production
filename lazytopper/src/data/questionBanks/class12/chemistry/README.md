@@ -1,0 +1,53 @@
+# Class 12 Chemistry (043) question bank (CHEM-INFRA-1, 19 Dec 2026)
+
+Plan of record: `C12_CHEM_PLAN_v1.0_2026-12-19` (10 chapters, 70 marks; OUT list). Curriculum entry:
+`src/curriculum/class12Chemistry.ts` (chapters, `syllabus.in` sub-topics) and `class12ChemistryBanned.ts`.
+
+## Row shape (no type change)
+
+- `classLevel: "12"`, id prefix `C12C-`, topicKey `c12-chem-*`.
+- `subject: "Science"`. `CanonicalQuestion.subject` is `LTSubjectKey = "Maths" | "Science"`; Class 10 chemistry rows are
+  Science rows, and the 041/241 banks keep `"Maths"` and tell their rows apart by id/topicKey prefix. Chemistry does the same:
+  the `C12C-` id and the `c12-chem-` topicKey mark a row as Class 12 Chemistry, never the subject string.
+- `variantFamily` (authored rows) is carried as `C12CRow = CanonicalQuestion & { variantFamily?: string }` (`chapters.ts`).
+- Provenance fields (`questionProvenance`, `origin`, `shapedFrom`, `modelledOn`) are NOT written yet:
+  `src/data/ltGenerated.guard.test.ts` allows them only under `class12/(maths|applied-maths)`. Authored rows are told by
+  their `C12C-LT-` id until that guard's allowlist gains `chemistry` (follow-up FU-C12-CHEM-PROVENANCE).
+
+## Sections: stored letters differ from the printed paper
+
+The 043 paper prints **D = 2 × 4-mark case-based** and **E = 3 × 5-mark long answer**. Every other bank, the solve-time rule
+(`src/lib/solveTime/estimate.ts`) and the deploy-time validator (`scripts/src/validateQuestionBanks.ts`, run by the root
+`build`/`build:backend`: A→1, B→2, C→3, D→5, E→4) use the opposite letters. Rows are therefore STORED with the repo's slot
+letters: a case-based row is `section: "E"`, a 5-mark long answer `section: "D"`. Content JSON uses the PRINTED letters; the
+generator converts. A paper renderer maps back with `C12_CHEM_PRINTED_SECTION` (`chapters.ts`).
+
+## Files: generated, never hand-edited
+
+```
+node lazytopper/scripts/c12chem/rowsToTs.mjs /home/claude/c12chem/out/*/rows.json
+```
+
+Pass EVERY lane's `rows.json` in one run: the bank is rewritten from the inputs (files generated earlier and no longer produced
+are deleted). It writes `<chapter>.<pyq|sqp|cbq|authored>.ts` (board + compartment → pyq; SQP → sqp; CBSE question bank and
+case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`, `index.ts`, and the figures under
+`public/figures/c12-chem/` with `manifest.json`. Rows with `duplicateOf` are dropped. Output is deterministic.
+`--no-figures` skips rendering (bindings are still written).
+
+- Solve time: the rule's value; a lane value off the rule is kept only with a one-line `minutesReason` (else the rule is used
+  and the generator warns).
+- Figures: `figure.kind = "structure"` → RDKit draws the exact SMILES to `<rowId>.svg` (navy #14213D on white, viewBox set;
+  `scripts/c12chem/renderFigures.py`, needs `pip install rdkit --break-system-packages`). `figure.kind = "page-crop"` →
+  `<rowId>.webp` cropped from the source PDF (`file` relative to `/home/claude/c12chem/src` or absolute; `page` 1-based;
+  `bbox` in PDF points, top-left origin). The row gets `requiresDiagram: true` and the caption as `diagramDescription`.
+  Bindings (`figures.ts`) have the Class 12 Maths shape; they are not yet spread into `getFiguresForQuestion()`
+  (`src/data/visualConceptRegistry.ts`), which is outside this lane.
+
+## Guards
+
+`index.test.ts` (classLevel, subject, id families, topicKey, sub-topic ∈ curriculum `in`, banned list, stored section/marks/format,
+"[N mark]" steps — `½`, `1½`, `0.5` all parse — summing to marks, MCQ/A-R four options with the answer among them, PYQ year/set,
+authored code/family, unique ids, no `duplicateOf`, figure bindings + manifest sha256; isolation from the Class 10, 041 and 241
+banks), `notation.guard.test.ts` (no raw `^`/`_`, no ASCII arrows, no ASCII-digit formulas, ions or `× 10-3`),
+`solveTime/solveTime.guard.test.ts`, `pipeline.test.ts` (fixture `scripts/c12chem/fixtures/rows.fixture.json` through the generator).
+Rules live in `guards.ts`. Out-of-syllabus rows are not rows: see `EXCLUDED_ROWS.md`.
