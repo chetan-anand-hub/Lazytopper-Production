@@ -7,7 +7,9 @@ describe("caption cues", () => {
   it("the electrolysis figure's caption words reach the wire cues of its concept", () => {
     const opts = renderableFiguresForTopic({ subject: "science", topicKey: "chemical-reactions-and-equations" });
     const types = opts.find((o) => o.key === "types-of-reactions");
-    expect(types?.cues).toEqual(expect.arrayContaining(["electrolysis", "water"]));
+    // separate from `cues`, so the server holds caption matches to the strong bar
+    expect(types?.captionCues).toEqual(expect.arrayContaining(["electrolysis", "water"]));
+    expect(types?.cues ?? []).not.toContain("electrolysis");
     // the caption text itself never goes on the wire
     expect(opts.every((o) => !("captionText" in o))).toBe(true);
   });
@@ -18,5 +20,7 @@ describe("caption cues", () => {
       "decomposition",
     ]);
     expect(captionCues(undefined)).toEqual([]);
+    // review of #2169: filler never becomes a cue
+    expect(captionCues("It needs the whole half of the exact chapter itself, rising toward the inset view.")).toEqual([]);
   });
 });

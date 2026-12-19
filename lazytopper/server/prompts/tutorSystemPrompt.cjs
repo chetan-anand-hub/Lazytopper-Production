@@ -713,24 +713,25 @@ const SPLIT_LABEL = Object.freeze({
   examTechnique: 'exam technique',
   notAttempted: 'not attempted',
   unrecorded: 'no mistake type recorded',
+  shortfall: 'not covered by any recorded group',
 });
 
 const r1 = (n) => Math.round(n * 10) / 10;
 /** TUTOR-FIX-1219b — the chapter split as [group, marks] parts that ALWAYS sum to the total returned: every non-zero
- *  group, and when the parts fall short of the stated chapter figure, the shortfall added to "no mistake type recorded". */
+ *  group exactly as sent, and when they fall short of the stated chapter figure, the shortfall as its own part. */
 function splitParts(byGroup, chMarks) {
   const order = ['knowledge', 'careless', 'examTechnique', 'notAttempted', 'unrecorded'];
   const val = (g) => (typeof byGroup[g] === 'number' && Number.isFinite(byGroup[g]) && byGroup[g] > 0 ? r1(byGroup[g]) : 0);
   const parts = order.map((g) => [g, val(g)]).filter(([, v]) => v > 0);
   let total = r1(parts.reduce((s, [, v]) => s + v, 0));
+  // Review of #2169: the recorded buckets stay exactly as sent; the shortfall is its OWN labelled part.
+  let shortfall = 0;
   if (typeof chMarks === 'number' && chMarks - total > 0.05) {
-    const gap = r1(chMarks - total);
-    const u = parts.find(([g]) => g === 'unrecorded');
-    if (u) u[1] = r1(u[1] + gap);
-    else parts.push(['unrecorded', gap]);
+    shortfall = r1(chMarks - total);
+    parts.push(['shortfall', shortfall]);
     total = r1(chMarks);
   }
-  return { parts, total };
+  return { parts, total, shortfall };
 }
 
 function marksText(n) {
@@ -844,7 +845,7 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
       // TUTOR-FIX-1219b (live again 19 Dec): the parts the client sends can sum to LESS than the chapter figure stated above
       // (7 lost, parts 5.5). The shortfall is then its own part ("no mistake type recorded"), so the line always sums to the
       // largest total the student is told. splitParts() does the sum; tutorSystemPrompt.fix1219b.test pins sum == total.
-      const { parts: shown, total } = splitParts(byGroup, chMarks);
+      const { parts: shown, total, shortfall } = splitParts(byGroup, chMarks);
       const blank = chMarks !== null ? r1(total - chMarks) : 0;
       const whole =
         blank > 0.05 && chMarks !== null
@@ -855,6 +856,12 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
         `${shown.map(([g, v]) => `${SPLIT_LABEL[g]} ${v}`).join(', ')}. When you tell the student how their marks ` +
         `split, name EVERY part of this line, so the parts add up to the total you say — never only some of them.`,
       );
+      if (shortfall > 0) {
+        facts.push(
+          `- ${marksText(shortfall)}: part of this chapter's total that no recorded group covers — do NOT attribute these to ` +
+          `concept gaps, careless slips or exam technique.`,
+        );
+      }
     }
     if (unrecorded > 0) {
       facts.push(
@@ -903,7 +910,7 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
         // TUTOR-FIX-1219b: the "of which" parts always add up to the total (the rest is named, never left out).
         const tot = num(c.marksLost) || 0;
         const named = (num(c.knowledgeGapMarks) || 0) + (num(c.carelessMarks) || 0) + (num(c.examTechniqueMarks) || 0) + (num(c.wonBackMarks) || 0);
-        if (tot - named > 0.05) split.push(`no mistake type recorded or not attempted ${r1(tot - named)}`);
+        if (tot - named > 0.05) split.push(`not covered by any recorded group ${r1(tot - named)}`);
         bits.push(`of which ${split.join(', ')} (these add up to ${r1(tot)})`);
       }
       if (att !== null) bits.push(`${att} graded ${att === 1 ? 'question' : 'questions'}`);

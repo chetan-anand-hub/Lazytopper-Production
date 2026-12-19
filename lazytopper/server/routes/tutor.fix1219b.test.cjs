@@ -94,3 +94,50 @@ test('6: "Tap the NCERT page button under this answer to see the real figure" be
   const r = inlineFigureText('The gas at the cathode is hydrogen. Tap the NCERT page button under this answer to see the real figure.');
   assert.equal(r.text, "The gas at the cathode is hydrogen.\n\nHere's the NCERT diagram:");
 });
+
+/* Review of #2169 — probes as tests */
+test('review 1: a length bound to the wrong noun never draws', () => {
+  assert.equal(autoHeightsSpec('A boy 1.5 m tall sees a tower at 60°. How far is the tower?'), null);
+  assert.equal(autoHeightsSpec('A wall 5 m high; the ladder makes 30° with the ground. How long is the ladder?'), null);
+  assert.equal(autoHeightsSpec('A ladder leans against a 6 m wall at 60 degrees.'), null);
+  assert.equal(autoHeightsSpec('A 10 m ladder and a 20 m tower, the angle is 30 degrees.'), null);
+  assert.deepEqual(autoHeightsSpec('From a point 40 m from the foot of a tower, the angle of elevation of its top is 30°.'), { kind: 'heights', view: 'elevation', angle: 30, distance: 40, unit: 'm' });
+  assert.deepEqual(autoHeightsSpec('A pole 20 m high casts a shadow when the sun is at 45 degrees.'), { kind: 'heights', view: 'elevation', angle: 45, height: 20, unit: 'm' });
+});
+
+test('review 1: the observer case through the route draws nothing', async () => {
+  const b = await run({ student: 'A boy 1.5 m tall sees a tower at 60°. How far is the tower?', reply: 'We need the tower height too.' });
+  assert.equal(b.drawing, undefined);
+});
+
+test('review 2: advice about NCERT with no quotation is never touched', () => {
+  for (const t of ['Learn the exact NCERT definition from your book.', 'The NCERT definition reads differently, so check it.']) {
+    assert.equal(honestNcertQuote(t, '').changed, false, t);
+  }
+  const colon = honestNcertQuote('Exact NCERT wording:\n"A reflex action is a sudden involuntary response."', '');
+  assert.equal(colon.text, 'In simple words:\n"A reflex action is a sudden involuntary response."');
+});
+
+test('review 5: general CBSE marking keeps its tags; stated marks (student or the tutor\'s own question) keep step marks', async () => {
+  const chem = 'In CBSE marking, the balanced equation earns ½ mark and the state symbols earn ½ mark.\nZn + H2SO4 → ZnSO4 + H2 (½ mark)';
+  assert.equal(stripInventedMarks(chem).changed, false);
+  const own = 'In a 3-mark question, each step carries 1 mark.\nStep 1: sin 60° = h / 10 (1 mark)';
+  const b = await run({ student: LADDER, reply: own });
+  assert.equal(b.reply, own);
+  // no marks anywhere: the per-step claims still go
+  const none = await run({ student: LADDER, reply: 'Step 1: sin 60° = h / 10 (1 mark)' });
+  assert.equal(none.reply, 'Step 1: sin 60° = h / 10');
+});
+
+test('review 4: caption words alone never attach on one shared word; the electrolysis question attaches Fig 1.6', () => {
+  const F = [
+    { key: 'types-of-reactions', label: 'Types of reactions (combination, decomposition, displacement, double displacement)', hasNcertPage: true, hasImage: true, captionCues: ['electrolysis', 'water', 'decomposition', 'precipitate'] },
+    { key: 'oxidation-and-reduction', label: 'Oxidation and reduction (redox)', hasNcertPage: true, hasImage: true, cues: ['redox'] },
+  ];
+  const auto = (s) => resolveAutoFigure({ studentText: s, replyText: '', figures: F, shownKeys: [], conceptLabel: '', studentTexts: [s] });
+  assert.equal(auto('what is the formula of water'), null);
+  assert.equal(auto('why do we need water daily'), null);
+  assert.equal(auto('When current is passed through water, why does one test tube collect double the gas of the other?'), 'types-of-reactions');
+  // two caption words reach the strong bar on their own
+  assert.equal(auto('explain the electrolysis of water'), 'types-of-reactions');
+});

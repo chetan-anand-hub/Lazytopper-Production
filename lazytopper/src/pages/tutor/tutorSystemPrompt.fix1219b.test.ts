@@ -30,8 +30,43 @@ describe("(3) every split sums to the total the student is told", () => {
   it("the live brief: the whole-split line names the missing 1.5 and totals exactly 7", () => {
     const p = build({ marksLost: 7, byGroup: { knowledge: 0.5, careless: 2.5, examTechnique: 2.5 } });
     expect(p).toContain(
-      "- The WHOLE split, every part (together exactly 7 marks): knowledge gap 0.5, careless slips 2.5, exam technique 2.5, no mistake type recorded 1.5.",
+      "- The WHOLE split, every part (together exactly 7 marks): knowledge gap 0.5, careless slips 2.5, exam technique 2.5, not covered by any recorded group 1.5.",
     );
+    expect(p).toContain("- 1.5 marks: part of this chapter's total that no recorded group covers");
+  });
+
+  // Review of #2169: one source of truth — every number the brief shows agrees with the whole-split line.
+  it.each<[Record<string, number>, number]>([
+    [{ knowledge: 0.5, careless: 2.5, examTechnique: 2.5 }, 7],
+    [{ knowledge: 0.5, careless: 2.5, examTechnique: 2.5, unrecorded: 1.5 }, 7],
+    [{ knowledge: 2, careless: 1, notAttempted: 1, unrecorded: 0.5 }, 6],
+    [{ careless: 3, examTechnique: 1 }, 4],
+  ])("brief numbers agree: byGroup %j, chapter %s", (byGroup, marksLost) => {
+    const p = build({ marksLost, byGroup });
+    const whole = /- The WHOLE split, every part \(together exactly ([\d.]+) marks?[^)]*\)?\)?: ([^\n]*?)\. When you tell/.exec(p);
+    expect(whole).not.toBeNull();
+    const parts = Object.fromEntries(
+      whole![2].split(", ").map((x) => { const m = /^(.*) ([\d.]+)$/.exec(x)!; return [m[1], Number(m[2])]; }),
+    );
+    // the whole line sums to its stated total
+    expect(Math.round(Object.values(parts).reduce((a, b) => a + b, 0) * 10) / 10).toBe(Number(whole![1]));
+    // the recorded-types line uses the same numbers
+    const rec = /- Recorded mistake types for these chapter marks: ([^\n]*)\./.exec(p)!;
+    const LABEL: Record<string, string> = {
+      "concept/knowledge gaps": "knowledge gap", "careless slips": "careless slips",
+      "exam technique (presentation, steps, units)": "exam technique", "not attempted": "not attempted",
+    };
+    for (const m of rec[1].matchAll(/(.+?) ([\d.]+)(?:, |$)/g)) {
+      expect(parts[LABEL[m[1]]], m[0]).toBe(Number(m[2]));
+    }
+    // the unrecorded and shortfall lines too
+    const un = /- ([\d.]+) marks?: no mistake type recorded/.exec(p);
+    if (un) expect(parts["no mistake type recorded"]).toBe(Number(un[1]));
+    const sf = /- ([\d.]+) marks?: part of this chapter's total that no recorded group covers/.exec(p);
+    if (sf) expect(parts["not covered by any recorded group"]).toBe(Number(sf[1]));
+    // the buckets are never changed from what was sent
+    expect(parts["knowledge gap"] ?? 0).toBe(byGroup.knowledge ?? 0);
+    expect(parts["no mistake type recorded"] ?? 0).toBe(byGroup.unrecorded ?? 0);
   });
 
   it("a concept row's 'of which' parts also add up to its total", () => {
@@ -39,7 +74,7 @@ describe("(3) every split sums to the total the student is told", () => {
       concepts: [{ name: "Heights and distances", marksLost: 7, attempts: 4, knowledgeGapMarks: 0.5, carelessMarks: 2.5, examTechniqueMarks: 2.5 }],
     });
     expect(p).toContain(
-      "Heights and distances (7 marks lost IN TOTAL, of which open concept gap 0.5, careless 2.5, exam technique 2.5, no mistake type recorded or not attempted 1.5 (these add up to 7)",
+      "Heights and distances (7 marks lost IN TOTAL, of which open concept gap 0.5, careless 2.5, exam technique 2.5, not covered by any recorded group 1.5 (these add up to 7)",
     );
   });
 });

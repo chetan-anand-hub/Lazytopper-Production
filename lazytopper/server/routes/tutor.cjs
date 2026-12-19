@@ -349,6 +349,13 @@ function resolveAutoFigure({ studentText, replyText, figures, shownKeys, concept
     else if (arrival && shown.length === 0 && GENERIC_ASK_RE.test(String(studentText || ''))
       && autoWords(studentText).every((w) => GENERIC_WORDS_RE.test(w))) key = arrival.key;
   }
+  if (!key) {
+    // TUTOR-FIX-1219b: the figure's own caption words ("electrolysis", "water") as a last resort, at the reply-based
+    // auto-figure's strong bar (score >= 1.5 and >= 2 matching words) — one shared word ("water") never attaches.
+    const withCaptions = options.map((f) => ({ ...f, cues: [...(f.cues || []), ...(f.captionCues || [])] }));
+    const cap = bestOption(`${studentText || ''} ${replyText || ''}`, withCaptions, 1.5, 2);
+    if (cap && cap.key) key = cap.key;
+  }
   if (!key) return null;
   if (shown.includes(key) && !visual) return null; // first explanation only; a visual ask repeats it
   return key;
@@ -555,11 +562,23 @@ const STEP_MARK_SENTENCE_RE = new RegExp(
   `^\\s*(?:\\(?\\w\\)?\\s*)?(?:this|that|it|each|the\\s+(?:first|second|third|next|last|final)?\\s*(?:step|line|part|answer|formula|substitution|working|conclusion|unit))\\b[^.!?\\n]{0,40}\\b(?:earns?|gets?|carr(?:y|ies)|is\\s+worth|fetch(?:es)?|will\\s+(?:get|earn|fetch)|gives?\\s+you)\\s+(?:you\\s+)?(?:a\\s+|the\\s+)?${MARK_N}\\s*marks?\\b`,
   'i',
 );
-const MARK_CONTEXT_KEEP_RE = /\b(?:you\s+lost|lost|chapter|board\s+paper|weightage|unit|syllabus|in\s+general|cbse\s+(?:gives|awards))\b/i;
+// Review of #2169: a GENERAL explanation of CBSE marking (the prompt's own chemistry rule: balanced equation ½ + state
+// symbols ½; units; the examiner; the marking scheme) keeps its "(½ mark)" tags.
+const MARK_CONTEXT_KEEP_RE = /\b(?:you\s+lost|lost|chapter|board\s+paper|weightage|syllabus|in\s+general|cbse|examiners?|marking\s+scheme|balanced\s+equation|state\s+symbols?|units?\s+(?:loses?|costs?|earns?))\b/i;
+/** Marks stated for the question in the STUDENT's words ("(3 marks)", "a 2-mark question"). */
 function marksStatedIn(texts) {
   return texts.some((t) => /\b\d+(?:\.\d+)?\s*-?\s*marks?\b|\(\s*\d+\s*\)\s*$/i.test(String(t || '')));
 }
+/** Marks stated for a question in the TUTOR's own reply ("in a 3-mark question", "this question carries 3 marks") —
+ *  never a per-step tag like "(1 mark)". */
+const REPLY_QUESTION_MARKS_RE = /\b\d+\s*-?\s*marks?\s+(?:question|answer|problem|sum)\b|\b(?:question|problem|sum)\b[^.!?\n]{0,30}\b(?:carries|is\s+worth|worth|of|for)\s+\d+\s+marks\b/i;
+function replyStatesQuestionMarks(text) {
+  return REPLY_QUESTION_MARKS_RE.test(String(text || ''));
+}
+const GENERAL_MARKING_RE = /\b(?:cbse|marking\s+scheme|examiners?)\b[^.\n]{0,80}\bmarks?\b|\b(?:balanced\s+equation|state\s+symbols?)\b[^.\n]{0,60}\bmarks?\b/i;
 function stripInventedMarks(text) {
+  // A reply that explains CBSE marking in general (what the prompt asks for) keeps its "(½ mark)" tags throughout.
+  if (GENERAL_MARKING_RE.test(text)) return { text, changed: false };
   const items = splitKeepingBreaks(text);
   let changed = false;
   for (const it of items) {
@@ -590,8 +609,14 @@ function honestNcertQuote(text, givenText) {
   let changed = false;
   for (const it of items) {
     if (!NCERT_QUOTE_CLAIM_RE.test(it.s)) continue;
-    const q = /["“]([^"”]{12,})["”]/.exec(it.s) || /["“]([^"”]{12,})["”]/.exec(text);
-    if (q && given.includes(q[1].trim())) continue; // the words really are from our NCERT source
+    // Review of #2169: only a sentence that PRESENTS quoted text as NCERT's wording — the quote in the sentence itself,
+    // or the sentence ends in a colon and the next one is the quote. Advice ("Learn the exact NCERT definition from
+    // your book.") has no quotation and is left alone.
+    const idx = items.indexOf(it);
+    const nextS = idx + 1 < items.length ? items[idx + 1].s : '';
+    const q = /["“]([^"”]{12,})["”]/.exec(it.s) || (/:\s*$/.test(it.s) ? /^\s*["“]([^"”]{12,})["”]/.exec(nextS) : null);
+    if (!q) continue;
+    if (given.includes(q[1].trim())) continue; // the words really are from our NCERT source
     changed = true;
     const colon = it.s.indexOf(':');
     if (colon >= 0 && NCERT_QUOTE_CLAIM_RE.test(it.s.slice(0, colon))) {
@@ -632,7 +657,11 @@ function normalizeFigures(input) {
       const cues = Array.isArray(f.cues)
         ? f.cues.filter((c) => typeof c === 'string' && /^[a-z0-9-]{2,30}$/.test(c)).slice(0, 30)
         : [];
-      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true, ...(cues.length ? { cues } : {}) });
+      // TUTOR-FIX-1219b: the figure's caption words, held apart (strong-match only, see resolveAutoFigure).
+      const captionCues = Array.isArray(f.captionCues)
+        ? f.captionCues.filter((c) => typeof c === 'string' && /^[a-z0-9-]{4,30}$/.test(c)).slice(0, 30)
+        : [];
+      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true, ...(cues.length ? { cues } : {}), ...(captionCues.length ? { captionCues } : {}) });
     }
   }
   return out.slice(0, 40); // a topic has a handful; cap defensively
@@ -1907,7 +1936,7 @@ function createTutorRoute(deps) {
       // TUTOR-FIX-1219b: no invented per-step marks; no false "exact NCERT wording" claims.
       if (!marksStatedIn([studentLast, ...studentTurns.slice(-4), anchorQuestion && anchorQuestion.marks ? `${anchorQuestion.marks} marks` : '',
         demoQuestion && demoQuestion.marks ? `${demoQuestion.marks} marks` : '', setFocus && setFocus.marks ? `${setFocus.marks} marks` : '',
-        returnedWork && returnedWork.marks ? `${returnedWork.marks} marks` : ''])) {
+        returnedWork && returnedWork.marks ? `${returnedWork.marks} marks` : '']) && !replyStatesQuestionMarks(text)) {
         const noMarks = stripInventedMarks(text);
         if (noMarks.changed) {
           text = noMarks.text;
@@ -1972,6 +2001,7 @@ module.exports = {
   stripInventedMarks,
   honestNcertQuote,
   marksStatedIn,
+  replyStatesQuestionMarks,
   figurePointerKey,
   inlineFigureText,
   pageFigureText,

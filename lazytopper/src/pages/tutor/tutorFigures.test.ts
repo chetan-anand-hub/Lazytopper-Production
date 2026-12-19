@@ -56,15 +56,16 @@ describe("TUTOR-AUTO-FIG-1 · figure cues", () => {
     expect(stomata.cues).toEqual(expect.arrayContaining(["stomata", "guard", "pore"]));
     for (const f of opts) for (const c of f.cues ?? []) expect(c).toMatch(/^[a-z0-9-]{2,30}$/);
   });
-  it("a page-only concept carries its curated cues; a concept with neither sends only its own caption words", () => {
+  it("a page-only concept carries its curated cues; a concept with neither sends none (its caption words ride apart)", () => {
     const elec = renderableFiguresForTopic({ subject: "science", topicKey: "electricity" });
     expect(elec.find((f) => f.key === "joules-heating")?.cues).toEqual(expect.arrayContaining(["heat", "heater"]));
     const lp = renderableFiguresForTopic({ subject: "science", topicKey: "life-processes" });
     expect(lp.find((f) => f.key === "respiration")?.cues).toEqual(expect.arrayContaining(["breathe", "breathing", "lungs"]));
     const cg = renderableFiguresForTopic({ subject: "maths", topicKey: "coordinate-geometry" });
-    // TUTOR-FIX-1219b: no asset / page cues, so only the words of its own figure captions (never another concept's).
-    const mid = cg.find((f) => f.key === "midpoint-formula")?.cues ?? [];
-    expect(mid).toEqual(expect.arrayContaining(["midpoint", "section", "formula"]));
-    for (const w of ["ncert", "fig", "the", "classic", "exactly", "question"]) expect(mid).not.toContain(w);
+    const midpoint = cg.find((f) => f.key === "midpoint-formula");
+    expect(midpoint?.cues).toBeUndefined();
+    // TUTOR-FIX-1219b: its own caption words ride apart, filler-free
+    expect(midpoint?.captionCues).toEqual(expect.arrayContaining(["midpoint", "section", "formula"]));
+    for (const w of ["ncert", "fig", "the", "classic", "exactly", "question"]) expect(midpoint?.captionCues).not.toContain(w);
   });
 });

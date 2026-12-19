@@ -370,10 +370,26 @@ function normalizeDrawSpec(blockText, { subject, topicKey, sourceText } = {}) {
  * building / tree -> height; a shadow / "away" / "from the foot" -> distance) — and returns a raw spec, or null.
  * The spec still goes through normalizeDrawSpec: every value must be in the source text. Never guesses a role.
  */
-const SLANT_WORDS = /\b(ladder|string|rope|wire|slant|cable)\b/i;
-const HEIGHT_WORDS = /\b(tower|pole|building|tree|cliff|lighthouse|chimney|wall|tall|high|height|tank|statue|flagstaff|flag\s*staff|minar)\b/i;
-const DIST_WORDS = /\b(shadow|away|distance|foot|base|from\s+the)\b/i;
+// Review of #2169: every length is BOUND to the noun it measures, and only a setup where that binding is the side the
+// angle relates to draws. An observer's height ("a boy 1.5 m tall"), a second object, or a wall height while the ladder
+// is the unknown -> nothing. A wrong unasked drawing is worse than none.
+const NOUN_ROLES = [
+  [/\b(ladder|string|rope|wire|cable)\b/i, 'slant'],
+  [/\b(tower|pole|building|tree|cliff|lighthouse|chimney|tank|statue|flag\s*staff|flagstaff|minar|temple|hill)\b/i, 'height'],
+  [/\b(shadow)\b/i, 'distance'],
+  [/\b(away|distance|from\s+the\s+(?:foot|base|bottom))\b/i, 'distance'],
+  [/\b(wall)\b/i, 'wall'],
+  [/\b(boy|girl|man|woman|person|observer|student|child|he|she|his|her|eye|eyes|eye-level|height\s+of\s+the\s+(?:boy|girl|man|observer))\b/i, 'observer'],
+];
 const SETUP_WORDS = /\b(elevation|depression|ladder|leans|inclined|kite|shadow|tower|pole|lighthouse|angle\s+with\s+the\s+ground|makes\s+an?\s+angle)\b/i;
+function nounsIn(clause) {
+  const out = [];
+  for (const [re, role] of NOUN_ROLES) {
+    const g = new RegExp(re.source, 'gi');
+    for (const m of clause.matchAll(g)) out.push({ role, at: m.index || 0, end: (m.index || 0) + m[0].length });
+  }
+  return out;
+}
 function autoHeightsSpec(text) {
   const t = String(text || '');
   if (!SETUP_WORDS.test(t)) return null;
@@ -381,20 +397,33 @@ function autoHeightsSpec(text) {
   if (angles.length !== 1 || !(angles[0] >= 1 && angles[0] <= 89)) return null;
   const lengths = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(m|cm|km|metres?|meters?)\b/gi)];
   if (lengths.length !== 1) return null;
+  // Any person in the setup brings an eye level the simple figure cannot show honestly: draw nothing.
+  if (nounsIn(t).some((n) => n.role === 'observer')) return null;
   const m = lengths[0];
   const at = m.index || 0;
-  const near = t.slice(Math.max(0, at - 30), Math.min(t.length, at + m[0].length + 30));
-  const roles = [SLANT_WORDS.test(near) && 'slant', HEIGHT_WORDS.test(near) && 'height', DIST_WORDS.test(near) && 'distance'].filter(Boolean);
-  // "a 10 m ladder ... against a wall": the ladder is the length; the wall is where it leans.
+  // The clause holding the length (split at , ; . ? !).
+  const cStart = Math.max(t.lastIndexOf(',', at), t.lastIndexOf(';', at), t.lastIndexOf('.', at - 1), t.lastIndexOf('?', at), t.lastIndexOf('!', at)) + 1;
+  const ends = [',', ';', '?', '!'].map((c) => t.indexOf(c, at)).concat([t.slice(at).search(/\.(?:\s|$)/) >= 0 ? at + t.slice(at).search(/\.(?:\s|$)/) : -1]).filter((i) => i >= 0);
+  const cEnd = ends.length ? Math.min(...ends) : t.length;
+  const clause = t.slice(cStart, cEnd);
+  const numAt = at - cStart;
+  const nouns = nounsIn(clause);
+  if (!nouns.length) return null;
+  // The noun nearest the number in its own clause is what the number measures.
+  const dist = (n) => (n.end <= numAt ? numAt - n.end : n.at - (numAt + m[0].length));
+  nouns.sort((x, y) => dist(x) - dist(y));
+  const bound = nouns[0];
+  if (nouns.length > 1 && dist(nouns[1]) === dist(bound) && nouns[1].role !== bound.role) return null;
+  let role = bound.role;
+  const all = new Set(nounsIn(t).map((n) => n.role));
+  if (role === 'wall') return null; // a wall's height while the ladder (slant) is the unknown: never drawn as the ladder
+  if (role === 'slant' && all.has('height')) return null; // a ladder AND a tower: two objects
+  if (role === 'height' && all.has('slant')) return null;
+  // "The shadow of a pole is 20 m long": the shadow, not the pole, is 20 m.
   const after = t.slice(at + m[0].length, at + m[0].length + 14);
-  const role = roles.includes('slant')
-    ? 'slant'
-    : /^\s*(high|tall|in\s+height)\b/i.test(after)
-      ? 'height'
-      : /^\s*(away|from)\b/i.test(after) || (/\bshadow\b/i.test(near) && /^\s*long\b/i.test(after))
-        ? 'distance'
-        : roles.length === 1 ? roles[0] : null;
-  if (!role) return null;
+  if (role === 'height' && /^\s*long\b/i.test(after) && all.has('distance')) role = 'distance';
+  if (role === 'distance' && /^\s*(high|tall)\b/i.test(after)) role = 'height';
+  if (!['slant', 'height', 'distance'].includes(role)) return null;
   const unitWord = m[2].toLowerCase();
   const unit = unitWord === 'cm' ? 'cm' : unitWord === 'km' ? 'km' : 'm';
   return { kind: 'heights', view: /\bdepression\b/i.test(t) ? 'depression' : 'elevation', angle: angles[0], [role]: Number(m[1]), unit };
