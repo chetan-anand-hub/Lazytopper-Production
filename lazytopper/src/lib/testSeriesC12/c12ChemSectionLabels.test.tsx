@@ -135,23 +135,56 @@ describe("CHEM-SECTION-LABELS-1 - Class 12 Maths and Class 10 are unchanged", ()
     expect(ct.blueprint.map(({ section, label, targetCount, marksEach, autoGraded }) => ({ section, label, targetCount, marksEach, autoGraded }))).toEqual(
       CT_BLUEPRINT.map((s) => ({ ...s })),
     );
-    // The heading is named by letter alone off Chemistry, whatever the formats in it (as before this lane).
-    expect(sheet(ct.paper, "Chapter Test").headings.at(-1)).toBe("Section D · Long");
+    // TS-ANSWER-KEY-1 (owner 19 Dec 2026, 19:54 IST): a section is named for the rows in it on EVERY subject - slot D holds two
+    // 4-mark case studies, so it reads "Case study" (it read "Long" by letter alone before).
+    expect(sheet(ct.paper, "Chapter Test").headings.at(-1)).toBe("Section D · Case study");
   });
 
-  it("sectionNameOf off Chemistry is SECTION_LABEL whatever the formats (Class 10 'Maths' / 'Science', Class 12 Maths)", () => {
-    for (const subject of [undefined, "Maths", "Science", "maths", "science"])
-      for (const s of ["A", "B", "C", "D", "E"])
-        for (const formats of [[], ["Case-Based"], ["Long"], ["Case-Based", "Case-Based"], ["Long", "Case-Based"]])
-          expect(sectionNameOf(s, formats, subject)).toBe(SECTION_LABEL[s]);
+  // TS-ANSWER-KEY-1: was "SECTION_LABEL whatever the formats" off Chemistry - the owner ruled (19 Dec, 19:54 IST) that D / E are
+  // named for their rows on every subject; A-C and rows that do not settle it keep SECTION_LABEL.
+  it("sectionNameOf on every subject: D / E by contents, A-C and unknown rows by letter", () => {
+    for (const subject of [undefined, "Maths", "Science", "maths", "science", "Chemistry"]) {
+      for (const s of ["A", "B", "C"]) for (const formats of [[], ["Case-Based"], ["Long"]]) expect(sectionNameOf(s, formats, subject)).toBe(SECTION_LABEL[s]);
+      for (const s of ["D", "E"]) {
+        expect(sectionNameOf(s, ["Case-Based", "Case-Based"], subject)).toBe("Case study");
+        expect(sectionNameOf(s, ["Long"], subject)).toBe("Long");
+        expect(sectionNameOf(s, ["Long", "Case-Based"], subject)).toBe("Long / case");
+        // a 5-mark "Case-Based" row (a situation-based long answer, e.g. C12M-CBSECB-54) is a long answer
+        expect(sectionNameOf(s, [{ format: "Long", marks: 5 }, { format: "Case-Based", marks: 5 }], subject)).toBe("Long");
+        expect(sectionNameOf(s, [{ format: "Case-Based", marks: 4 }], subject)).toBe("Case study");
+      }
+      expect(sectionNameOf("D", [], subject)).toBe(subject === "Chemistry" ? "Case study" : SECTION_LABEL.D);
+      expect(sectionNameOf("E", ["mcq"], subject)).toBe(subject === "Chemistry" ? "Long" : SECTION_LABEL.E);
+    }
   });
 
-  it("a Class 10 lens with no subject reads exactly as before", () => {
+  it("a Class 10 lens with no subject names D / E by their rows (TS-ANSWER-KEY-1; it read D · Long / E · Case study by letter before)", () => {
     const rows = [
-      { qNumber: 1, section: "D", format: "Case-Based", totalMarks: 5 },
-      { qNumber: 2, section: "E", format: "Long", totalMarks: 4 },
+      { qNumber: 1, section: "D", format: "Case-Based", totalMarks: 4 },
+      { qNumber: 2, section: "E", format: "Long", totalMarks: 5 },
+      { qNumber: 3, section: "C", format: "Short", totalMarks: 3 },
     ].map((r) => ({ ...r, couldNotRead: false, ok: true, marksAwarded: 1 }) as WorksheetQuestionGrade);
     const lens = deriveSectionLens({ results: rows })!;
-    expect(lens.rows.map((r) => r.label)).toEqual(["D · Long", "E · Case study"]);
+    expect(lens.rows.map((r) => r.label)).toEqual(["C · Short", "D · Case study", "E · Long"]);
+  });
+});
+
+describe("TS-ANSWER-KEY-1 - Chemistry chapter test D is named by the rows in it (owner screenshot: CT-02 read 'D Case-based 2 x 5')", async () => {
+  const chem = await loadC12Bank("chemistry");
+  it("CT-02 (two 5-mark long answers): start screen 'Long answer' 2 x 5 = 10, scorecard / sheet 'D · Long'", () => {
+    const ct = buildC12ChapterTestFrom({ ...c12PaperDef("chemistry", "chapter", 2)! }, chem, ID)!.drawn;
+    const d = ct.blueprint.find((r) => r.section === "D")!;
+    expect([d.label, d.actualCount, d.uniformMarks, d.actualMarks, d.marksEach]).toEqual(["Long answer", 2, 5, 10, 5]);
+    expect(lensOf(ct.paper).rows.at(-1)!.label).toBe("D · Long");
+    expect(sheet(ct.paper, "Chapter Test").headings.at(-1)).toBe("Section D · Long");
+  });
+  it("all 30 Chemistry chapter tests: D's start-screen name matches its rows (case 4 -> Case-based, long 5 -> Long answer)", () => {
+    for (let n = 1; n <= 30; n++) {
+      const ct = buildC12ChapterTestFrom({ ...c12PaperDef("chemistry", "chapter", n)! }, chem, ID)!.drawn;
+      const rows = ct.paper.questions.filter((q) => q.section === "D");
+      const d = ct.blueprint.find((r) => r.section === "D")!;
+      const want = rows.every((q) => /case/i.test(String(q.format)) && q.marks === 4) ? "Case-based" : rows.every((q) => /long/i.test(String(q.format))) ? "Long answer" : "Long / case";
+      expect(d.label, `CT-${n}`).toBe(want);
+    }
   });
 });

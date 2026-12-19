@@ -13,6 +13,7 @@ import type { PersistedWorksheetQuestion } from "../../services/worksheetSession
 import { C12_CHAPTERS, C12_UNITS, unitOfChapter, type C12Product } from "./c12Catalogue";
 import { isGeneratedOrAuthoredRow } from "../boardQuestions/selectionRule";
 import { c12PaperDef, loadC12Bank, resolveC12Paper, type C12PaperDef } from "./c12Paper";
+import { sectionContentOf } from "../../components/results/sectionTypeLens";
 
 export interface C12Identity {
   worksheetId: string;
@@ -50,9 +51,18 @@ const CHEM_FM_SECTION: Readonly<Record<string, { label: string; marksEach: numbe
   D: { label: "Case-based", marksEach: 4 },
   E: { label: "Long answer", marksEach: 5 },
 };
-const CHEM_CT_SECTION: Readonly<Record<string, { label: string; marksEach: number }>> = {
-  D: { label: "Case-based", marksEach: 4 },
-};
+/**
+ * TS-ANSWER-KEY-1 - a Chemistry CHAPTER TEST's section D is named from the rows actually in it (it holds 5-mark long answers on
+ * most chapter tests, 4-mark case studies on some): all case-based -> "Case-based" (4 each), all long -> "Long answer" (5 each);
+ * mixed or empty keeps the shared CT_BLUEPRINT row ("Long / case"). #2180 had set "Case-based" unconditionally.
+ */
+function chemCtSection(section: string, rows: readonly PersistedWorksheetQuestion[]): { label: string; marksEach: number } | undefined {
+  if (section !== "D") return undefined;
+  const c = sectionContentOf(rows.map((q) => ({ format: q.format, marks: q.marks })));
+  if (c === "case") return { label: "Case-based", marksEach: 4 };
+  if (c === "long") return { label: "Long answer", marksEach: 5 };
+  return undefined;
+}
 
 function resolved(def: C12PaperDef, bank: readonly CanonicalQuestion[], id: C12Identity) {
   const tail = id.worksheetId.startsWith(def.worksheetIdPrefix) ? id.worksheetId.slice(def.worksheetIdPrefix.length) : id.worksheetId;
@@ -130,7 +140,7 @@ export function buildC12ChapterTestFrom(def: C12PaperDef, bank: readonly Canonic
   const totalMarks = qs.reduce((s, q) => s + q.marks, 0);
   const blueprint: CTBlueprintRow[] = CT_BLUEPRINT.map((s) => {
     const rows = qs.filter((q) => q.section === s.section);
-    return { ...s, ...(def.product === "chemistry" ? CHEM_CT_SECTION[s.section] : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
+    return { ...s, ...(def.product === "chemistry" ? chemCtSection(s.section, rows) : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
   });
   const objectiveCount = qs.filter((q) => q.section === "A").length;
   return {
