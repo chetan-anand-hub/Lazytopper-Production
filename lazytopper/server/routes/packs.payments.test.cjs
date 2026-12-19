@@ -1369,6 +1369,36 @@ test('C12-TS-RUNNER-1 · /mine?c12=1 says which Class 12 product is owned (its o
   assert.ok(calls.some((c) => c[0] === 'free' && c[2] === 'c12-std'));
 });
 
+test('CHEM-PRODUCT-1 · /mine?c12=1 carries `chem` only once Chemistry is launched (or owned); a Maths pack never reads as Chemistry and vice versa', async (t) => {
+  const testSeriesChecks = {
+    status: async () => ({ active: true, validUntilMs: 1, checksPerPaper: 2, used: {} }),
+    freeTestStatus: async () => ({ paperKey: null, checksPerPaper: 2, used: 0 }),
+  };
+  const dbA = memoryFirestore();
+  seedPack(dbA, 'c1', 'test_series_c12_std', 'all');
+  const dark = await start({ db: dbA, testSeriesChecks, licensees: { c1: { name: 'Riya', email: 'riya@example.com' } } });
+  t.after(dark.close);
+  const before = await call(dark.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c1') });
+  assert.equal(before.status, 200, before.text);
+  assert.deepEqual(Object.keys(before.json.c12).sort(), ['app', 'std'], 'dark: no chem field');
+  // The pack routes read the launch flag from process.env (their default env).
+  const prev = process.env.TS_C12_CHEM_ENABLED;
+  process.env.TS_C12_CHEM_ENABLED = '1';
+  t.after(() => { if (prev === undefined) delete process.env.TS_C12_CHEM_ENABLED; else process.env.TS_C12_CHEM_ENABLED = prev; });
+  const after = await call(dark.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c1') });
+  delete process.env.TS_C12_CHEM_ENABLED;
+  assert.equal(after.json.c12.std.owns, true);
+  assert.equal(after.json.c12.chem.owns, false, 'a Standard Maths pack never reads as Chemistry');
+  const dbB = memoryFirestore();
+  seedPack(dbB, 'c2', 'test_series_c12_chem', 'all');
+  const granted = await start({ db: dbB, testSeriesChecks, licensees: { c2: { name: 'Riya', email: 'riya@example.com' } } });
+  t.after(granted.close);
+  const owner = await call(granted.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c2') });
+  assert.equal(owner.json.c12.chem.owns, true, 'a Chemistry pack is reported even before launch');
+  assert.equal(owner.json.c12.std.owns, false);
+  assert.equal(owner.json.c12.app.owns, false);
+});
+
 test('C12-CHECKS-1 · /mine?c12=1 carries the checks-policy fields (1 per full paper, 2 per chapter, extra, the Rs 29 price) for the owner and the free test', async (t) => {
   const db = memoryFirestore();
   seedPack(db, 'c1', 'test_series_c12_app', 'all');

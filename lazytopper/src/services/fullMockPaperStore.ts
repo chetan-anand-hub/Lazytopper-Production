@@ -39,7 +39,8 @@ export interface FullMockPaperSnapshot {
   /** The durable FM-{S}-{NN} code — the doc id and the session-record id. */
   code: string;
   name: string;
-  subject: "Maths" | "Science";
+  /** CHEM-PRODUCT-1: + "Chemistry" (a Class 12 Chemistry sitting; Class 10 snapshots are Maths / Science as before). */
+  subject: "Maths" | "Science" | "Chemistry";
   grade: string;
   /** The drawn paper, whole — the SAME questions the student sat. */
   paper: PersistedWorksheet;

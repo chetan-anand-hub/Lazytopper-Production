@@ -11,6 +11,15 @@ import { EXAM_TRENDS_CLASS12_STYLES } from "../../pages/examTrendsClass12.styles
 import { type ClassSubjectEntry, switchTargetPath, visibleSubjects } from "../registry";
 import { c12RobotsFor, c12SeoHeadFor, c12SeoOn, c12SeoUrl } from "./class12Seo";
 
+/** CHEM-PRODUCT-1: Chemistry launched (VITE_C12_CHEM=1 on top of sales), read as the literal Vite rewrites (c12Flag.c12ChemEnabled). */
+function c12ChemSeoOn(): boolean {
+  try {
+    return c12SalesOn() && c12SeoOn(import.meta.env.VITE_C12_CHEM);
+  } catch {
+    return false;
+  }
+}
+
 /** Class 12 sales on (VITE_TS_C12_ENABLED=1), read as the literal Vite rewrites - the same rule as c12TestSeriesEnabled(). */
 function c12SalesOn(): boolean {
   try {
@@ -83,8 +92,8 @@ function metaTag(key: "name" | "property", name: string, value: string): HeadTag
 function useClass12Head() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const head = c12SalesOn() ? c12SeoHeadFor(pathname) : null;
-    const tags: HeadTag[] = [metaTag("name", "robots", c12RobotsFor(pathname, head !== null))];
+    const head = c12SalesOn() ? c12SeoHeadFor(pathname, c12ChemSeoOn()) : null;
+    const tags: HeadTag[] = [metaTag("name", "robots", c12RobotsFor(pathname, head !== null, c12ChemSeoOn()))];
     if (head) {
       const url = c12SeoUrl(pathname);
       tags.push(
@@ -114,7 +123,7 @@ function useClass12Head() {
 export function useClass12Title(title: string) {
   const { pathname } = useLocation();
   useEffect(() => {
-    const head = c12SalesOn() ? c12SeoHeadFor(pathname) : null;
+    const head = c12SalesOn() ? c12SeoHeadFor(pathname, c12ChemSeoOn()) : null;
     document.title = head ? head.title : `${title} | LazyTopper`;
   }, [title, pathname]);
 }

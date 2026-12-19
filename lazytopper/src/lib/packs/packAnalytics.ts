@@ -50,7 +50,7 @@ export type PackSkuName = "pack_chapter" | "pack_mock" | "pack_subject" | "pack_
  * C12-PAYFIRST-1: the Class 12 Maths Test Series SKUs report through the SAME checkout / purchase events as a Class 10 pack (their own
  * sku as the item / content id). Additive: a Class 10 sku's payload is unchanged.
  */
-export type C12PackSkuName = "test_series_c12_std" | "test_series_c12_app";
+export type C12PackSkuName = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem"; // CHEM-PRODUCT-1: + Chemistry (043)
 
 export interface PackCheckoutDetails {
   sku: PackSkuName | C12PackSkuName;

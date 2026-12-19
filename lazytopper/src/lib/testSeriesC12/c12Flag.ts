@@ -13,3 +13,22 @@ export function c12TestSeriesEnabled(): boolean {
     return false;
   }
 }
+
+/**
+ * CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): the Class 12 Chemistry Test Series (043) launch flag, on top of VITE_TS_C12_ENABLED.
+ * Dark until VITE_C12_CHEM is exactly "1" (the server's own switch is TS_C12_CHEM_ENABLED); the literal expression Vite rewrites.
+ */
+export function c12ChemEnabled(): boolean {
+  if (!c12TestSeriesEnabled()) return false;
+  try {
+    const raw: unknown = import.meta.env.VITE_C12_CHEM;
+    return typeof raw === "string" && raw.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** CHEM-PRODUCT-1: is this Class 12 product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM. */
+export function c12ProductEnabled(product: "standard" | "applied" | "chemistry"): boolean {
+  return product === "chemistry" ? c12ChemEnabled() : c12TestSeriesEnabled();
+}

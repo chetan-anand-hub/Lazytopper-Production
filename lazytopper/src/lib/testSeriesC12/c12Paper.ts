@@ -13,8 +13,11 @@ import { worksheetQuestionInput } from "../../services/worksheetGradeService";
 import { C12_CHAPTERS, c12ChapterTests, c12FullPapers, type C12ChapterTestDef, type C12FullPaperDef, type C12Product } from "./c12Catalogue";
 import type { C12PaperIds } from "./c12Manifest";
 import pinned from "./c12PaperIds.json";
+// CHEM-PRODUCT-1: the Chemistry (043) pins, written by lane CHEM-PAPERS in the SAME shape (key "TS12C-CT-01" -> { ids, sections,
+// family: "c12-chem" }). `{}` until the papers land: then every Chemistry paper is "arriving" (c12PaperReady), never a made-up one.
+import chemPinned from "./c12ChemPaperIds.json";
 
-const ALL = pinned as unknown as C12PaperIds;
+const ALL: C12PaperIds = { ...(pinned as unknown as C12PaperIds), ...(chemPinned as unknown as C12PaperIds) };
 
 export type C12PaperDef = (C12ChapterTestDef | C12FullPaperDef) & { kind: "chapter" | "mock" };
 
@@ -29,11 +32,35 @@ export function c12PinnedSpec(key: string) {
   return ALL[key] ?? null;
 }
 
+/** CHEM-PRODUCT-1: is this catalogue paper pinned (its questions exist)? A Chemistry paper is not until CHEM-PAPERS lands. */
+export function c12PaperReady(def: { key: string; family: string }): boolean {
+  const spec = ALL[def.key];
+  return !!spec && spec.family === def.family && spec.ids.length > 0 && spec.ids.length === spec.sections.length;
+}
+
+/** CHEM-PRODUCT-1: how many of a product's 80 papers are pinned (0 = the whole series is still arriving). */
+export function c12ReadyCount(product: C12Product): number {
+  return [...c12ChapterTests(product), ...c12FullPapers(product)].filter(c12PaperReady).length;
+}
+
+/**
+ * CHEM-PRODUCT-1: the Chemistry bank, from CHEM-INFRA's `src/data/questionBanks/class12/chemistry/index.ts` (export
+ * `class12ChemistryBank`). Read through import.meta.glob so this file builds before that folder exists (then: no rows, no papers).
+ */
+const CHEM_BANK = import.meta.glob<{ class12ChemistryBank?: readonly CanonicalQuestion[] }>("../../data/questionBanks/class12/chemistry/index.ts");
+
 /** Lazily load a product's Class 12 bank (its own chunk; the Test Series page itself never loads it). */
 export async function loadC12Bank(product: C12Product): Promise<readonly CanonicalQuestion[]> {
   if (product === "standard") return (await import("../../data/questionBanks/class12/maths/index")).class12MathsBank;
+  if (product === "chemistry") {
+    const load = Object.values(CHEM_BANK)[0];
+    return load ? ((await load()).class12ChemistryBank ?? []) : [];
+  }
   return (await import("../../data/questionBanks/class12/applied-maths/index")).class12AppliedMathsBank;
 }
+
+/** CHEM-PRODUCT-1: the paper's subject as the grade request names it ("Maths" for both Maths products, "Chemistry"). */
+const subjectOf = (product: C12Product): string => (product === "chemistry" ? "Chemistry" : "Maths");
 
 export interface C12ResolvedPaper {
   def: C12PaperDef;
@@ -62,7 +89,7 @@ export function resolveC12Paper(def: C12PaperDef, bank: readonly CanonicalQuesti
     questions.push({
       qNumber: questions.length + 1,
       id,
-      subject: "Maths",
+      subject: subjectOf(def.product),
       topicKey: q.topicKey,
       topicLabel: titles.get(q.topicKey) ?? q.topicKey,
       section: spec.sections[i],
@@ -84,7 +111,7 @@ export function resolveC12Paper(def: C12PaperDef, bank: readonly CanonicalQuesti
       worksheetId: `${def.worksheetIdPrefix}${tail}`,
       createdAt,
       title: def.title,
-      subject: "Maths",
+      subject: subjectOf(def.product),
       grade: "12",
       sectionFilter: "All",
       totalMarks,

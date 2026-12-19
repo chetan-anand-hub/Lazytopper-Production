@@ -104,7 +104,7 @@ export type SessionSurface =
  *  A QP record with `partial` would surface in the Home "awaiting your answer sheet"
  *  nudge for a session with nothing to upload.) */
 export type SessionStatus = "graded" | "pending-upload" | "partial";
-export type SessionSubject = "maths" | "science";
+export type SessionSubject = "maths" | "science" | "chemistry";
 
 /** Check & Improve topic PROVENANCE (locked C&I spec 2026-07-10 §1) — mirrors the
  *  detect step's `marksSource`. `bank-matched` = the question resolved to a

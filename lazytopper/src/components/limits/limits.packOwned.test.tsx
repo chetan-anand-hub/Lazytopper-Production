@@ -88,7 +88,7 @@ describe("★ call sites pass coverage", () => {
   it("worksheet, chapter test (x2), full mock (x2)", () => {
     expect(src("components/worksheet/WorksheetGenerator.tsx")).toMatch(/guardDownload\("worksheet", generated\.worksheetId, worksheetCover\(generated\.questions\)\)/);
     expect(src("pages/ChapterTestPage.tsx").match(/guardDownload\("chapter-test", paper\.worksheetId, chapterCover\(topicKey\)\)/g)?.length).toBe(2);
-    expect(src("pages/FullMockPage.tsx").match(/guardDownload\("full-mock", paperForExport\.worksheetId, \{ subject: sessionSubject \}\)/g)?.length).toBe(2);
+    expect(src("pages/FullMockPage.tsx").match(/guardDownload\("full-mock", paperForExport\.worksheetId, \{ subject: c10SessionSubject \}\)/g)?.length).toBe(2);
   });
 });
 

@@ -222,7 +222,8 @@ import {
 
 // "pick" (AWAIT-1): a downloaded paper's Section A picks, before its upload step.
 type Phase = "setup" | "taking" | "results" | "pick";
-type SubjectKey = "Maths" | "Science";
+// CHEM-PRODUCT-1: "Chemistry" only on a Class 12 Chemistry paper (from its PaperClassContext); Class 10 routes are Maths / Science.
+type SubjectKey = "Maths" | "Science" | "Chemistry";
 
 const SECTION_HEAD: Record<string, string> = {
   A: "Section A · Objective · 1 mark each",
@@ -327,8 +328,12 @@ export default function ChapterTestPage() {
   const readPageRecords = (uid: string | null | undefined) =>
     pc ? getSessionRecordsFromCloudIn(uid, "c12").then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
   const grade = pc ? "12" : params.grade || "10";
-  const subject = pc ? "Maths" : subjectFromParam(params.subject || sp.get("subject") || "Maths");
-  const sessionSubject: SessionSubject = subject === "Science" ? "science" : "maths";
+  // CHEM-PRODUCT-1: a Class 12 paper's subject is its PRODUCT's (Chemistry 043 -> "Chemistry", never "Science"), not a hard-coded Maths.
+  const subject: SubjectKey = pc ? (pc.product === "chemistry" ? "Chemistry" : "Maths") : subjectFromParam(params.subject || sp.get("subject") || "Maths");
+  const sessionSubject: SessionSubject = subject === "Science" ? "science" : subject === "Chemistry" ? "chemistry" : "maths";
+  // The Class 10 helpers (series / random draws, tutor, Class 10 offers) only ever run on a Class 10 route: their Maths | Science key.
+  const c10Subject: "Maths" | "Science" = subject === "Science" ? "Science" : "Maths";
+  const c10SessionSubject: "maths" | "science" = c10Subject === "Science" ? "science" : "maths";
   const rawTopicKey = pc ? pc.paperKey : params.topicKey || sp.get("topic") || "";
   // C12-TS-RUNNER-1: a Class 12 test is keyed by its paper key (TS12S-CT-01): unique per test, never a Class 10 chapter slug.
   const topicKey = pc ? pc.paperKey : normalizeTopicKey(rawTopicKey) || rawTopicKey;
@@ -519,7 +524,7 @@ export default function ChapterTestPage() {
     import("../lib/testSeries/pinnedChapterTest")
       .then((m) =>
         m.buildSeriesChapterTest(`TS-${seriesTest.code}`, {
-          subject,
+          subject: c10Subject,
           topicKey,
           topicLabel: topicName,
           grade,
@@ -542,7 +547,7 @@ export default function ChapterTestPage() {
     if (!mintedNomen || !bank.ready) return null;
     if (pinActive) return pinState?.drawn ?? null;
     return drawChapterTest({
-      subject,
+      subject: c10Subject,
       topicKey,
       topicLabel: topicName,
       grade,
@@ -1972,7 +1977,7 @@ export default function ChapterTestPage() {
             navigate(withScorecardReviewParam(location.pathname + searchWithoutReview(location.search), record.id), { replace: true });
             navigate(
               buildTutorPath({
-                subject,
+                subject: c10Subject,
                 topicKey: hop.topicKey,
                 grade: String(grade),
                 source: "scorecard",
@@ -2386,7 +2391,7 @@ export default function ChapterTestPage() {
                     {!pc && downloadedNote && isSignedIn && (
                       <PassOwnerOfferLazy
                         placement="pass_download"
-                        hint={{ chapterSlug: chapterCover(topicKey)?.chapters[0] ?? null, chapterName: topicName, subject: sessionSubject }}
+                        hint={{ chapterSlug: chapterCover(topicKey)?.chapters[0] ?? null, chapterName: topicName, subject: c10SessionSubject }}
                       />
                     )}
 

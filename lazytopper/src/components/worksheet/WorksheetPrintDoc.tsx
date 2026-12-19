@@ -47,6 +47,11 @@ const SECTION_MARK_HINT: Record<string, string> = {
   E: "4 marks each",
 };
 const SECTION_MARKS: Record<string, number> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
+/** CHEM-PRODUCT-1: a Class 12 Chemistry (043) paper's sections are D 2 case studies x 4 and E 3 long answers x 5 (Maths: D 5, E 4).
+ *  Only a paper whose subject IS "Chemistry" reads these; every Class 10 / Maths sheet is byte-identical. */
+const CHEM_SECTION_MARK_HINT: Record<string, string> = { ...SECTION_MARK_HINT, D: "4 marks each", E: "5 marks each" };
+const CHEM_SECTION_MARKS: Record<string, number> = { ...SECTION_MARKS, D: 4, E: 5 };
+const isChemPaper = (ws: { subject?: unknown }): boolean => ws.subject === "Chemistry";
 const SECTION_ORDER = ["A", "B", "C", "D", "E"];
 
 function formatDate(iso: string): string {
@@ -256,7 +261,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
             <div className="lt-wsp__sechead">
               <div className="lt-wsp__sechrow">
                 <span className="lt-wsp__sectitle">{sec === "?" ? "Other questions" : `Section ${sec}`}</span>
-                {sec !== "?" && <span className="lt-wsp__sechint">{SECTION_MARK_HINT[sec]}</span>}
+                {sec !== "?" && <span className="lt-wsp__sechint">{(isChemPaper(ws) ? CHEM_SECTION_MARK_HINT : SECTION_MARK_HINT)[sec]}</span>}
               </div>
               <span className="lt-wsp__secrule" />
             </div>
@@ -265,7 +270,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
               isAnswers ? (
                 <AnswerBlock key={q.qNumber} q={q} section={secOf.get(q.qNumber) ?? ""} renderSolutionFigure={renderSolutionFigure} />
               ) : (
-                <QuestionBlock key={q.qNumber} q={q} />
+                <QuestionBlock key={q.qNumber} q={q} chem={isChemPaper(ws)} />
               ),
             )}
           </section>
@@ -288,7 +293,8 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
   );
 }
 
-function QuestionBlock({ q }: { q: PersistedWorksheetQuestion }) {
+function QuestionBlock({ q, chem = false }: { q: PersistedWorksheetQuestion; chem?: boolean }) {
+  const SECTION_MARKS_OF = chem ? CHEM_SECTION_MARKS : SECTION_MARKS;
   const marks = Number(q.marks) || 1;
   const hasOptions = Array.isArray(q.options) && q.options.length > 0;
   const rules = hasOptions ? 0 : Math.max(2, Math.min(6, marks));
@@ -298,7 +304,7 @@ function QuestionBlock({ q }: { q: PersistedWorksheetQuestion }) {
   const trend = c12TrendTagFor(q.id);
   const source = trend && trend.askedIn.length > 0 ? "" : sourceTagFor(q);
   const sec = String(q.section || "").toUpperCase();
-  const oddMarks = SECTION_MARKS[sec] !== undefined && SECTION_MARKS[sec] !== marks;
+  const oddMarks = SECTION_MARKS_OF[sec] !== undefined && SECTION_MARKS_OF[sec] !== marks;
   return (
     <div className="lt-wsp__q">
       <span className="lt-wsp__qn">Q{q.qNumber}.</span>

@@ -19,6 +19,7 @@ import Class12SubjectPicker from "./Class12SubjectPicker";
  *   /class-12/:subject/:paper/exam-trends   the paper's Exam Trends (Standard live, Applied coming soon)
  *   /class-12/:subject/:paper/test-series   the paper's Test Series (C12-TS-UI-1; "Coming soon" until VITE_TS_C12_ENABLED=1)
  *   /class-12/:subject/:paper/test-series/(ct|fm)/:n   one chapter test / full paper of it, on the Class 10 runner (C12-TS-RUNNER-1)
+ *   /class-12/chemistry/test-series[/(ct|fm)/:n]   CHEM-PRODUCT-1: the Chemistry (043) Test Series (VITE_C12_CHEM=1)
  *   anything else                           back inside Class 12
  *
  * Class 10 is untouched: this module and everything it imports load only through App's `import()`.
@@ -39,6 +40,10 @@ export default function Class12App() {
     <Routes>
       <Route index element={<Class12SubjectPicker />} />
       <Route path="pricing" element={<Suspense fallback={null}><Class12Pricing /></Suspense>} />
+      {/* CHEM-PRODUCT-1: Chemistry (043) has one paper, so its Test Series sits at /class-12/chemistry/test-series (the page itself
+          sends a flag-off visit to the coming-soon subject page). */}
+      <Route path="chemistry/test-series" element={<Suspense fallback={null}><Class12TestSeries /></Suspense>} />
+      <Route path="chemistry/test-series/:kind/:n" element={<Suspense fallback={null}><Class12Runner /></Suspense>} />
       <Route path=":subject" element={<Class12SubjectHome />} />
       <Route path=":subject/:seg" element={<Class12SubjectSegment />} />
       <Route path=":subject/:paper/exam-trends" element={<Class12ExamTrends />} />

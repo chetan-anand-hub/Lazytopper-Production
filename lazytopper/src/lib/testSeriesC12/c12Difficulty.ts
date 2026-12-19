@@ -13,10 +13,13 @@ import labels from "./c12PaperDifficulty.json";
 
 export const C12_PAPER_DIFFICULTY = labels as unknown as PaperDifficultyMap;
 
-export function computeC12Difficulty(ids: C12PaperIds, banks: Record<C12Product, readonly CanonicalQuestion[]>): PaperDifficultyMap {
+export function computeC12Difficulty(ids: C12PaperIds, banks: Partial<Record<C12Product, readonly CanonicalQuestion[]>>): PaperDifficultyMap {
   const out: PaperDifficultyMap = {};
+  // CHEM-PRODUCT-1: every product whose bank is given (Chemistry once its bank and pins land); each labelled within itself.
   for (const product of C12_PRODUCTS) {
-    const byId = new Map(banks[product].map((q) => [String(q.id), q]));
+    const bank = banks[product];
+    if (!bank) continue;
+    const byId = new Map(bank.map((q) => [String(q.id), q]));
     const qs = (key: string): DifficultyQuestion[] =>
       (ids[key]?.ids ?? []).flatMap((id) => {
         const q = byId.get(id);
@@ -25,8 +28,10 @@ export function computeC12Difficulty(ids: C12PaperIds, banks: Record<C12Product,
     Object.assign(
       out,
       computePaperDifficulty([
-        ...c12ChapterTests(product).map((d) => ({ key: d.key, kind: "chapter" as const, subject: "Maths" as const, topicKey: d.topicKeys.join("+"), number: d.number, questions: qs(d.key) })),
-        ...c12FullPapers(product).map((d) => ({ key: d.key, kind: "mock" as const, subject: "Maths" as const, topicKey: null, number: d.number, questions: qs(d.key) })),
+        // Only PINNED papers are labelled (a Chemistry paper with no pins yet gets no label - never an invented one). `subject` is
+        // computePaperDifficulty's internal grouping key only; each product is labelled on its own.
+        ...c12ChapterTests(product).filter((d) => ids[d.key]).map((d) => ({ key: d.key, kind: "chapter" as const, subject: "Maths" as const, topicKey: d.topicKeys.join("+"), number: d.number, questions: qs(d.key) })),
+        ...c12FullPapers(product).filter((d) => ids[d.key]).map((d) => ({ key: d.key, kind: "mock" as const, subject: "Maths" as const, topicKey: null, number: d.number, questions: qs(d.key) })),
       ]),
     );
   }

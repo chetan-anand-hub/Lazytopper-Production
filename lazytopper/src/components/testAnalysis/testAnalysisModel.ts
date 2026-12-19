@@ -30,6 +30,11 @@ import {
 
 export type AnalysisSurface = "chapter-test" | "full-mock";
 export type DisplaySubject = "Maths" | "Science";
+/** CHEM-PRODUCT-1: the subject an analysed row may carry - a Class 12 Chemistry row is "Chemistry" (never "Science"). Class 10 rows are
+ *  DisplaySubject as before; the Class 10-only helpers (practice links, mock trend) keep DisplaySubject. */
+export type AnalysedSubject = DisplaySubject | "Chemistry";
+/** A row whose subject is a Class 10 one (the Class 10 practice-link helpers below take only these). PURE. */
+export const isClass10Row = <R extends { subject: AnalysedSubject }>(r: R): r is R & { subject: DisplaySubject } => r.subject !== "Chemistry";
 export type MissKind = "wrong" | "partial" | "not-attempted";
 
 import { TS_RETRY_SRC } from "./retrySrc";
@@ -49,7 +54,7 @@ export interface AnalysedQuestion {
   worksheetId: string;
   testTitle: string;
   surface: AnalysisSurface;
-  subject: DisplaySubject;
+  subject: AnalysedSubject;
   gradedAt: number;
   qNumber: number;
   id: string | null;
@@ -166,7 +171,7 @@ export function buildRetryPlan(rows: readonly AnalysedQuestion[], returnTo: stri
   // GRADE-RESULT-COPY-1 - only questions the student attempted and lost marks on; a question left
   // unanswered is shown as "Not attempted - not a mistake" everywhere else, so it is not "lost" here.
   const notAttemptedCount = rows.filter((r) => r.miss === "not-attempted").length;
-  const missed = missedOnly(rows).filter((r) => r.miss !== "not-attempted");
+  const missed = missedOnly(rows).filter((r) => r.miss !== "not-attempted").filter(isClass10Row);
   const byChapter = new Map<string, { label: string; subject: DisplaySubject; ids: string[] }>();
   let unroutable = 0;
   for (const r of missed) {
@@ -289,7 +294,7 @@ const attemptedOnly = (rows: readonly AnalysedQuestion[]): AnalysedQuestion[] =>
 export function weakestChapters(rows: readonly AnalysedQuestion[], limit = 3, minMarks = MIN_CHAPTER_MARKS): WeakChapter[] {
   const byKey = new Map<string, { chapter: string; label: string; subject: DisplaySubject; awarded: number; total: number }>();
   // NOT-ATTEMPTED-1: attempted questions only (the MIN_CHAPTER_MARKS floor is then a floor of ATTEMPTED marks).
-  for (const r of attemptedOnly(rows)) {
+  for (const r of attemptedOnly(rows).filter(isClass10Row)) {
     if (!r.chapter || r.total <= 0) continue;
     const key = `${r.subject}|${r.chapter}`;
     const b = byKey.get(key) ?? { chapter: r.chapter, label: r.chapterLabel ?? r.chapter, subject: r.subject, awarded: 0, total: 0 };
@@ -324,7 +329,7 @@ export interface NotAttemptedChapter {
 export function notAttemptedChapters(rows: readonly AnalysedQuestion[]): NotAttemptedChapter[] {
   const attempted = new Set(attemptedOnly(rows).filter((r) => r.chapter).map((r) => `${r.subject}|${r.chapter}`));
   const byKey = new Map<string, NotAttemptedChapter>();
-  for (const r of rows) {
+  for (const r of rows.filter(isClass10Row)) {
     if (r.miss !== "not-attempted" || !r.chapter) continue;
     const key = `${r.subject}|${r.chapter}`;
     if (attempted.has(key)) continue;
