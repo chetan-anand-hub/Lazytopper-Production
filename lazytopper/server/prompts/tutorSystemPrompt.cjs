@@ -911,7 +911,7 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
         const tot = num(c.marksLost) || 0;
         const named = (num(c.knowledgeGapMarks) || 0) + (num(c.carelessMarks) || 0) + (num(c.examTechniqueMarks) || 0) + (num(c.wonBackMarks) || 0);
         if (tot - named > 0.05) split.push(`not covered by any recorded group ${r1(tot - named)}`);
-        bits.push(`of which ${split.join(', ')} (these add up to ${r1(tot)})`);
+        bits.push(`of which ${split.join(', ')}, these add up to ${r1(tot)}`);
       }
       if (att !== null) bits.push(`${att} graded ${att === 1 ? 'question' : 'questions'}`);
       if (c.trend === 'improving' || c.trend === 'worsening' || c.trend === 'stable') bits.push(friendlyTrend(c.trend));

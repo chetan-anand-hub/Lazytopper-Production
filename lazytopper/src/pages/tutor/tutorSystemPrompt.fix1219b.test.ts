@@ -74,7 +74,7 @@ describe("(3) every split sums to the total the student is told", () => {
       concepts: [{ name: "Heights and distances", marksLost: 7, attempts: 4, knowledgeGapMarks: 0.5, carelessMarks: 2.5, examTechniqueMarks: 2.5 }],
     });
     expect(p).toContain(
-      "Heights and distances (7 marks lost IN TOTAL, of which open concept gap 0.5, careless 2.5, exam technique 2.5, not covered by any recorded group 1.5 (these add up to 7)",
+      "Heights and distances (7 marks lost IN TOTAL, of which open concept gap 0.5, careless 2.5, exam technique 2.5, not covered by any recorded group 1.5, these add up to 7",
     );
   });
 });
