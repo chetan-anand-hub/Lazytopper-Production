@@ -59,6 +59,7 @@ import {
   drawChapterTest,
   describeChapterTestPaper,
   blueprintRowArithmetic,
+  uniformMarksOf,
   type ChapterTestPaperFacts,
   objectiveQuestions,
   subjectiveQuestions,
@@ -152,6 +153,7 @@ import {
   withScorecardReviewParam,
 } from "./tutor/tutorRoundTrip";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
+import { sectionDisplayNameOf } from "../components/results/sectionTypeLens";
 import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../components/worksheet/pdfPreload";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
@@ -234,6 +236,18 @@ const SECTION_HEAD: Record<string, string> = {
   C: "Section C · Short answer · 3 marks",
   D: "Section D · Long / case",
 };
+/** TS-ANSWER-KEY-1 - the formats of the paper's questions in section `section` (names D / E by what they hold; sectionDisplayNameOf). */
+function sectionFormats(questions: ReadonlyArray<{ section?: unknown; format?: unknown; marks?: unknown }> | null | undefined, section: string): unknown[] {
+  return (questions ?? []).filter((q) => q.section === section).map((q) => ({ format: q.format, marks: q.marks }));
+}
+/** TS-ANSWER-KEY-1 - the in-test header of a section: D named from its rows ("Section D · Case-based · 4 marks"), else SECTION_HEAD. */
+function sectionHeadOf(questions: ReadonlyArray<{ section?: unknown; format?: unknown; marks?: unknown }> | null | undefined, section: string): string | undefined {
+  const name = sectionDisplayNameOf(section, sectionFormats(questions, section));
+  if (!name) return SECTION_HEAD[section];
+  const rows = (questions ?? []).filter((q) => q.section === section);
+  const m = uniformMarksOf(rows);
+  return `Section ${section} · ${name}${m !== null ? ` · ${m} marks` : ""}`;
+}
 const SECTION_MARK_HINT: Record<string, string> = {
   B: "write on paper ✍️",
   C: "write on paper ✍️",
@@ -1583,6 +1597,31 @@ export default function ChapterTestPage() {
       setDownloading(false);
     }
   }, [paper, nomen, downloading, guardDownload, seriesDownloadAccess]);
+  // TS-ANSWER-KEY-1 (owner report 19 Dec 2026): the answer key of the paper SERVED, offered on the start screen for a student
+  // who sits it offline. Gated exactly like "Download this test": the same access, the same new-paper claim on a fresh draw,
+  // and (inside downloadSolution) the same guardDownload key as the paper — a paper and its key share one download.
+  const [startKeyBusy, setStartKeyBusy] = useState(false);
+  const downloadKeyAtStart = useCallback(async () => {
+    if (!paper || !nomen || downloading || !seriesDownloadAccess) return;
+    if (!restoredPaper && !claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && onSeries), location.search)) {
+      setLimitNotice(NEW_PAPER_LIMIT_LINE);
+      return;
+    }
+    setStartKeyBusy(true);
+    setDownloading(true);
+    setPdfError(null);
+    try {
+      if (!(await guardDownload("chapter-test", paper.worksheetId, chapterCover(topicKey)))) return;
+      await exportWorksheetPdf(paper, "answers", nomen.code);
+      // Review nit 1: the paper is SERVED, as on "Download this test" (no pending-upload record: no question paper left the page).
+      markServed(paper);
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
+    } finally {
+      setDownloading(false);
+      setStartKeyBusy(false);
+    }
+  }, [paper, nomen, downloading, seriesDownloadAccess, restoredPaper, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeries, guardDownload, topicKey, markServed]);
   // LIMITS-1 PR-2 — the graded sheet is the per-answer detail: the SAME server lock as the scorecard
   // (same kind + key) decides whether this page may print it. "open" when the flag is off.
   const gradedSheetOpen =
@@ -2294,7 +2333,7 @@ export default function ChapterTestPage() {
                         >
                           <span>
                             <span className="lt-ct__sec-tag">{row.section}</span>
-                            {row.label}
+                            {sectionDisplayNameOf(row.section, sectionFormats((restoredPaper ?? draw?.paper)?.questions, row.section)) ?? row.label}
                           </span>
                           <span className="lt-ct__bp-meta">
                             {row.actualCount > 0
@@ -2375,13 +2414,28 @@ export default function ChapterTestPage() {
                           onClick={downloadTest}
                           disabled={downloading}
                         >
-                          {downloading ? "Preparing…" : "↓ Download this test (PDF)"}
+                          {downloading && !startKeyBusy ? "Preparing…" : "↓ Download this test (PDF)"}
                         </button>
                       ) : seriesAccess.checking ? (
                         <AccessChecking />
                       ) : (
                         <DownloadWithPlanLink onPaywall={dlPaywallOn ? openDlPaywall : undefined} />
                       )}
+                      {seriesDownloadAccess ? (
+                        <button
+                          type="button"
+                          className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm"
+                          onClick={() => void downloadKeyAtStart()}
+                          disabled={downloading}
+                          data-testid="start-answer-key"
+                        >
+                          {startKeyBusy ? "Preparing…" : "↓ Answer key (PDF)"}
+                        </button>
+                      ) : dlPaywallOn ? (
+                        <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm" onClick={openDlPaywall} data-testid="start-answer-key-paywall">
+                          ↓ Answer key (PDF)
+                        </button>
+                      ) : null}
                       {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}
                     </div>
                     {pdfError && (
@@ -2567,7 +2621,7 @@ export default function ChapterTestPage() {
           <div className="lt-ct__fsbody">
             <div className="lt-ct__fsq">
               <div className="lt-ct__sechead">
-                {SECTION_HEAD[currentQuestion.section] ?? `Section ${currentQuestion.section}`}
+                {sectionHeadOf(paper?.questions, currentQuestion.section) ?? `Section ${currentQuestion.section}`}
               </div>
               <div className="lt-ct__qhead">
                 <div className="lt-ct__qnum lt-ct__fr">Q{currentQNumber}.</div>
