@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import type { C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { C12_PRODUCT_INFO, c12ProductEnabled, c12SeriesPath } from "../../lib/testSeriesC12/c12Products";
-import { readMathsPaper } from "./paperPref";
+import { readMathsPaper, rememberTsSubject } from "./paperPref";
 
 /**
  * C12-TS-SUBJECT-TABS-1 (owner ruling 19 Dec 2026): ONE Class 12 Test Series page with SUBJECT TABS, as Class 10's Test Series has
@@ -51,6 +51,8 @@ export default function C12SubjectTabs({ product }: { product: C12Product }) {
 
   const open = (t: C12TsTab) => {
     if (!t.live || t.selected || !t.to) return;
+    // C12-TS-NAV-CURRENT-1: remember the subject BEFORE navigating, so the shell's "Test Series" link is right on the very next render.
+    if (t.id === "maths" || t.id === "chemistry") rememberTsSubject(t.id);
     navigate(t.to);
   };
   // Arrow keys move focus between the LIVE tabs (Home / End to the first / last); Enter or Space opens one (manual activation:

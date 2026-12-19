@@ -41,6 +41,15 @@ function chemOpen(): boolean {
  * C12-TS-SUBJECT-TABS-1: Chemistry's page when that was the last subject tab opened and Chemistry is open on this build.
  */
 export function class12TestSeriesPath(): string {
+  // C12-TS-NAV-CURRENT-1: on a Class 12 Test Series page (or one of its papers) the sidebar / tab bar "Test Series" is THAT subject's
+  // page. The remembered subject is written by the page in an effect, AFTER the shell has rendered, so reading it alone sent a student
+  // who had just landed on Chemistry (e.g. from an ad) to Maths, and lagged one tab switch behind.
+  try {
+    const here = /^\/class-12\/(chemistry\/test-series|maths\/(?:standard|applied)\/test-series)(?:\/|$)/.exec(window.location.pathname);
+    if (here && (here[1] !== "chemistry/test-series" || chemOpen())) return `/class-12/${here[1]}`;
+  } catch {
+    /* no location: fall through */
+  }
   try {
     if (window.localStorage.getItem(C12_TS_SUBJECT_KEY) === "chemistry" && chemOpen()) return "/class-12/chemistry/test-series";
   } catch {
