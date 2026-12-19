@@ -10,7 +10,7 @@ import { class12MathsBank } from "../maths/index";
 import { class12AppliedMathsBank } from "../applied-maths/index";
 import { CHAPTER_CODES, PIN_NOTES } from "../../../../../scripts/c12chem/rowsToTs.mjs";
 import { C12_CHEM_CHAPTERS, C12_CHEM_PIN_NOTES, C12_CHEM_PRINTED_SECTION, C12_CHEM_STORED_SECTION, type C12CRow } from "./chapters";
-import { CLASS12_CHEM_FIGURE_VISUALS, getClass12ChemFiguresForQuestion } from "./figures";
+import { CLASS12_CHEM_FIGURE_VISUALS, getClass12ChemFiguresForQuestion } from "../../../figures/class12ChemistryFigureVisuals";
 import { checkC12CRows, stepMark } from "./guards";
 import { class12ChemistryBank } from "./index";
 
@@ -27,9 +27,9 @@ function servedImporters(): string[] {
       if (!/\.(ts|tsx)$/.test(n) || /\.(test|spec)\.tsx?$/.test(n)) continue;
       if (p.startsWith(resolve(__dirname))) continue;
       if (p.startsWith(join(SRC, "lib", "testSeriesC12"))) continue;
-      // CHEM-PAPERS-1: the figure BINDINGS (./figures.ts: id -> file, no rows, a type-only import) are served through
-      // getFiguresForQuestion (visualConceptRegistry.ts); every other import of this folder is still a hit.
-      if (/(?:from|import\()\s*["'][^"']*class12\/chemistry(?!\/figures["'])/.test(readFileSync(p, "utf8"))) hits.push(relative(SRC, p));
+      // BANK-LEAN-1: the figure bindings live outside this folder (src/data/figures/class12ChemistryFigureVisuals.ts), so EVERY
+      // import of this folder from outside it is a hit - the registry included.
+      if (/(?:from|import\()\s*["'][^"']*class12\/chemistry/.test(readFileSync(p, "utf8"))) hits.push(relative(SRC, p));
     }
   };
   walk(SRC);

@@ -348,7 +348,7 @@ import { SCIENCE_FIGURE_VISUALS } from "./figures/scienceFigureVisuals";
 import { CLASS12_MATHS_FIGURE_VISUALS } from "./figures/class12MathsFigureVisuals";
 // CHEM-PAPERS-1: the Class 12 Chemistry figures (CHEM-INFRA-1 bindings, public/figures/c12-chem/), served like the Maths ones so a
 // Chemistry Test Series paper shows its figure and the paper surfaces stop treating those rows as figure-missing (figureSafe Rule 5).
-import { CLASS12_CHEM_FIGURE_VISUALS } from "./questionBanks/class12/chemistry/figures";
+import { CLASS12_CHEM_FIGURE_VISUALS } from "./figures/class12ChemistryFigureVisuals";
 
 export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS, CLASS12_MATHS_FIGURE_VISUALS, CLASS12_CHEM_FIGURE_VISUALS };
 

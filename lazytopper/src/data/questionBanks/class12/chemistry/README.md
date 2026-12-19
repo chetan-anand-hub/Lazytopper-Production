@@ -50,7 +50,8 @@ The run is atomic: every figure is produced and checked first; on any failure no
 
 Pass EVERY lane's `rows.json` in one run: the bank is rewritten from the inputs (files generated earlier and no longer produced
 are deleted). It writes `<chapter>.<pyq|sqp|cbq|authored>.ts` (board + compartment → pyq; SQP → sqp; CBSE question bank and
-case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`, `index.ts`, and the figures under
+case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `index.ts`, the figure bindings
+(`src/data/figures/class12ChemistryFigureVisuals.ts`, outside this folder), and the figures under
 `public/figures/c12-chem/` with `manifest.json`. Rows with `duplicateOf` are dropped. Output is deterministic.
 `--no-figures` skips rendering (bindings are still written).
 
@@ -64,8 +65,9 @@ case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`,
   matplotlib, `file` an .svg under a `figs/` folder, absolute or relative to its rows.json) → copied to `<rowId>.svg` after
   `sanitiseSvg()`: prolog/DOCTYPE/metadata/comments, scripts, foreignObject, on* handlers and every non-"#" href/url() removed,
   viewBox ensured; over 60 KB, not an <svg>, or no derivable viewBox fails the run. The row gets `requiresDiagram: true` and the caption as `diagramDescription`.
-  Bindings (`figures.ts`) have the Class 12 Maths shape; CHEM-PAPERS-1 spread them into `getFiguresForQuestion()`
-  (`src/data/visualConceptRegistry.ts`), so every paper surface shows them.
+  Bindings (`src/data/figures/class12ChemistryFigureVisuals.ts`, beside the Class 12 Maths ones and in their shape) are spread into
+  `getFiguresForQuestion()` (`src/data/visualConceptRegistry.ts`), so every paper surface shows them. They live OUTSIDE this folder so
+  the registry, which Class 10 pages reach, never pulls in a question bank (`src/config/bankReach.guard.test.ts`, BANK-LEAN-1).
 
 ## Live figure check (opt-in)
 

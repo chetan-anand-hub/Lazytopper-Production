@@ -8,7 +8,8 @@
  * Reads one or more lane files (row JSON schema: C12_CHEM_PLAN_v1.0_2026-12-19) and REWRITES the whole chemistry bank from them:
  *   <bankDir>/<chapter>.<pyq|sqp|cbq|authored>.ts      rows (board + comptt -> pyq; sqp; cbse-cbq + cbse-casebank -> cbq; authored)
  *   <bankDir>/solveTime/<same stem>.minutes.ts         SOLVE_MINUTES (+ SOLVE_MINUTES_OVERRIDES)
- *   <bankDir>/figures.ts                               id-keyed figure bindings (same VisualConcept shape as Class 12 Maths)
+ *   src/data/figures/class12ChemistryFigureVisuals.ts  id-keyed figure bindings (same VisualConcept shape and folder as Class 12
+ *                                                      Maths; outside questionBanks/ so the registry never reaches the bank, BANK-LEAN-1)
  *   <bankDir>/index.ts                                 class12ChemistryBank
  *   <publicDir>/figures/c12-chem/<rowId>.svg|.webp     structure figures (RDKit, from SMILES) and page crops, via renderFigures.py;
  *                                                      app-drawn SVGs (figure.kind "svg", e.g. matplotlib) copied after sanitiseSvg()
@@ -57,6 +58,8 @@ export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-cbq
  *                      short ask, or fewer than 4 marking steps.
  *    two-correct-options - an MCQ with two defensible options (CHEM-PAPERS-1 examiner review): kept off a pinned paper. */
 export const PIN_NOTES = ["internal-choice", "case-5-mark", "thin-5-mark", "two-correct-options"];
+/** Where the figure bindings are written (relative to lazytopper/), beside src/data/figures/class12MathsFigureVisuals.ts. */
+export const FIGURES_TS = "src/data/figures/class12ChemistryFigureVisuals.ts";
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const GROUP_ORDER = GROUPS;
 const GROUP_NOTE = {
@@ -390,8 +393,9 @@ export function figuresTs(figs) {
     `${MARKER}\n// Figures for Class 12 Chemistry rows (CHEM-INFRA-1), id-keyed, same entry shape as src/data/figures/class12MathsFigureVisuals.ts.\n` +
     `// Structures are drawn by RDKit from the row's SMILES (scripts/c12chem/renderFigures.py); page crops come from the source PDF.\n` +
     `// Assets: public/figures/c12-chem/<rowId>.svg|.webp, pinned by public/figures/c12-chem/manifest.json (sha256).\n` +
-    `// WIRING: spread into getFiguresForQuestion() (src/data/visualConceptRegistry.ts, CHEM-PAPERS-1).\n` +
-    `import type { VisualConcept } from "../../../visualConceptRegistry";\n\n` +
+    `// WIRING: spread into getFiguresForQuestion() (src/data/visualConceptRegistry.ts, CHEM-PAPERS-1). It lives in src/data/figures/,\n` +
+    `// NOT in the bank folder, so the registry (reached by Class 10 pages) never pulls in a question bank (bankReach.guard, BANK-LEAN-1).\n` +
+    `import type { VisualConcept } from "../visualConceptRegistry";\n\n` +
     `export const CLASS12_CHEM_FIGURE_VISUALS: VisualConcept[] = [${entries.length ? `\n${entries.join("\n")}\n` : ""}];\n\n` +
     `/** Exact, id-keyed lookup; never heuristic. */\nexport function getClass12ChemFiguresForQuestion(questionId: string | undefined | null): VisualConcept[] {\n` +
     `  if (!questionId) return [];\n  return CLASS12_CHEM_FIGURE_VISUALS.filter((f) => f.questionId === questionId);\n}\n`
@@ -399,15 +403,18 @@ export function figuresTs(figs) {
 }
 
 function parseArgs(argv) {
-  const a = { inputs: [], out: join(APP, "src/data/questionBanks/class12/chemistry"), pub: join(APP, "public"), srcRoot: null, figures: true };
+  const a = { inputs: [], out: join(APP, "src/data/questionBanks/class12/chemistry"), pub: join(APP, "public"), figuresTs: null, srcRoot: null, figures: true };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i];
     if (x === "--out") a.out = resolve(argv[++i]);
     else if (x === "--public") a.pub = resolve(argv[++i]);
+    else if (x === "--figures-ts") a.figuresTs = resolve(argv[++i]);
     else if (x === "--src-root") a.srcRoot = resolve(argv[++i]);
     else if (x === "--no-figures") a.figures = false;
     else a.inputs.push(resolve(x));
   }
+  // The figure bindings default beside Class 12 Maths (src/data/figures/); a run with its own --out (tests) keeps them in that folder.
+  if (!a.figuresTs) a.figuresTs = a.out === join(APP, "src/data/questionBanks/class12/chemistry") ? join(APP, FIGURES_TS) : join(a.out, "figures.ts");
   return a;
 }
 
@@ -468,7 +475,11 @@ export function run(argv) {
     for (const d of [a.out, join(a.out, "solveTime")])
       for (const n of readdirSync(d)) if (GEN.test(n) && readFileSync(join(d, n), "utf8").startsWith(MARKER)) rmSync(join(d, n));
     for (const [rel, text] of p.files) writeFileSync(join(a.out, rel), text);
-    writeFileSync(join(a.out, "figures.ts"), figuresTs(p.figures));
+    // BANK-LEAN-1: an earlier generator wrote the bindings into the bank folder; that file is retired (only ever generated).
+    const old = join(a.out, "figures.ts");
+    if (old !== a.figuresTs && existsSync(old) && readFileSync(old, "utf8").startsWith(MARKER)) rmSync(old);
+    mkdirSync(dirname(a.figuresTs), { recursive: true });
+    writeFileSync(a.figuresTs, figuresTs(p.figures));
 
     const figDir = join(a.pub, "figures/c12-chem");
     mkdirSync(figDir, { recursive: true });

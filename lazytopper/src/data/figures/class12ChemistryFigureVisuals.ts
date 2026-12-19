@@ -2,8 +2,9 @@
 // Figures for Class 12 Chemistry rows (CHEM-INFRA-1), id-keyed, same entry shape as src/data/figures/class12MathsFigureVisuals.ts.
 // Structures are drawn by RDKit from the row's SMILES (scripts/c12chem/renderFigures.py); page crops come from the source PDF.
 // Assets: public/figures/c12-chem/<rowId>.svg|.webp, pinned by public/figures/c12-chem/manifest.json (sha256).
-// WIRING: spread into getFiguresForQuestion() (src/data/visualConceptRegistry.ts, CHEM-PAPERS-1).
-import type { VisualConcept } from "../../../visualConceptRegistry";
+// WIRING: spread into getFiguresForQuestion() (src/data/visualConceptRegistry.ts, CHEM-PAPERS-1). It lives in src/data/figures/,
+// NOT in the bank folder, so the registry (reached by Class 10 pages) never pulls in a question bank (bankReach.guard, BANK-LEAN-1).
+import type { VisualConcept } from "../visualConceptRegistry";
 
 export const CLASS12_CHEM_FIGURE_VISUALS: VisualConcept[] = [
   { id: "chem-c12-c12c-cbq-v2-31", title: "Source figure", chapter: "c12-chem-solutions", subject: "science", filePath: "/figures/c12-chem/C12C-CBQ-V2-31.webp", keywords: [], isInteractive: false, questionId: "C12C-CBQ-V2-31" },
