@@ -22,6 +22,8 @@ import type { CanonicalQuestion } from "../../data/predictionTypes";
 import { class12MathsBank } from "../../data/questionBanks/class12/maths/index";
 import { class12AppliedMathsBank } from "../../data/questionBanks/class12/applied-maths/index";
 import { C12_MATHS_SOLVE_MINUTES } from "../../data/solveTime/class12Maths";
+import { C12_CHEM_PRINTED_SECTION } from "../../data/questionBanks/class12/chemistry/chapters";
+import { getFiguresForQuestion } from "../../data/visualConceptRegistry";
 import { seriesKeyOfWorksheetId } from "../testSeries/testSeries";
 import {
   C12_CHAPTER_TESTS_PER_PRODUCT,
@@ -43,7 +45,7 @@ import {
   type C12MathsProduct,
   type C12Product,
 } from "./c12Catalogue";
-import { familyIndex, ineligibleReason } from "./c12Eligibility";
+import { C12_CHEM_PRINTED_SECTION_OF_STORED, c12RowSection, familyIndex, ineligibleReason } from "./c12Eligibility";
 import { buildC12Manifest, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
@@ -76,10 +78,15 @@ type AppliedMinutes = { SOLVE_MINUTES: Readonly<Record<string, number>> };
 const APPLIED_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/applied-maths/solveTime/*.minutes.ts", { eager: true });
 const APPLIED_MINUTES: Record<string, number> = Object.assign({}, ...Object.values(APPLIED_MAPS).map((m) => m.SOLVE_MINUTES));
 const SOLVE: Record<C12MathsProduct, Readonly<Record<string, number>>> = { standard: C12_MATHS_SOLVE_MINUTES, applied: APPLIED_MINUTES };
-/** A row's solve time: Maths from its solve-time index; Chemistry from the row's own `minutes` (plan of record row JSON). */
+// CHEM-PAPERS-1: the Chemistry bank keeps solve times beside the rows, as Applied does (solveTime/<chapter>.<source>.minutes.ts,
+// written by the CHEM-INFRA generator); the rows carry no `minutes` field.
+const CHEM_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/chemistry/solveTime/*.minutes.ts", { eager: true });
+const CHEM_MINUTES: Record<string, number> = Object.assign({}, ...Object.values(CHEM_MAPS).map((m) => m.SOLVE_MINUTES));
+/** A row's solve time: Maths from its solve-time index; Chemistry from its solve-time map, or (synthetic rows) its own `minutes`. */
 const hasSolveTime = (product: C12Product, q: CanonicalQuestion): boolean =>
   product === "chemistry"
-    ? typeof (q as CanonicalQuestion & { minutes?: unknown }).minutes === "number" && ((q as CanonicalQuestion & { minutes: number }).minutes > 0)
+    ? (CHEM_MINUTES[String(q.id)] ?? 0) > 0 ||
+      (typeof (q as CanonicalQuestion & { minutes?: unknown }).minutes === "number" && (q as CanonicalQuestion & { minutes: number }).minutes > 0)
     : Object.prototype.hasOwnProperty.call(SOLVE[product], String(q.id));
 
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
@@ -152,7 +159,9 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
     if (e.kind === "mock") {
       if (sections !== c12FmSections(product)) errs.push(`${at}: sections ${sections}`);
       rows.forEach((q, i) => {
-        if (q.section !== sections[i] || Number(q.marks) !== want[sections[i] as keyof typeof want]) errs.push(`${at}: ${q.id} section/marks ${q.section}/${q.marks} in slot ${sections[i]}`);
+        // CHEM-PAPERS-1: a Chemistry row is read on its PRINTED letter (the bank stores D 5 long / E 4 case; c12RowSection).
+        const rs = c12RowSection(q, product);
+        if (rs !== sections[i] || Number(q.marks) !== want[sections[i] as keyof typeof want]) errs.push(`${at}: ${q.id} section/marks ${rs}/${q.marks} in slot ${sections[i]}`);
         if (sections[i] === caseSec && q.format !== "Case-Based") errs.push(`${at}: ${q.id} in ${caseSec} is not a case study`);
       });
       const a = rows.filter((_, i) => sections[i] === "A");
@@ -169,6 +178,10 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         for (const q of rows) byDiff.set(String(q.difficulty), (byDiff.get(String(q.difficulty)) ?? 0) + Number(q.marks));
         for (const d of ["Easy", "Medium", "Hard"]) if (!byDiff.get(d)) errs.push(`${at}: no ${d} question`);
         for (const [d, m] of byDiff) if (m > 0.6 * marks) errs.push(`${at}: ${d} is ${m} of ${marks} marks`);
+        // CHEM-PAPERS-1: every Chemistry full paper carries at least one diagram-based question (a figure bound to the row, served
+        // by getFiguresForQuestion, so it renders on the paper). Synthetic banks (no bound figures) are exempt.
+        if (rows.some((q) => /^C12C-(?!LT-X-|LT-SYN-)/.test(String(q.id))) && !rows.some((q) => getFiguresForQuestion(String(q.id)).length > 0))
+          errs.push(`${at}: no diagram-based question`);
       }
       const byUnit = new Map<string, number>();
       for (const q of rows) byUnit.set(units.get(q.topicKey) ?? "?", (byUnit.get(units.get(q.topicKey) ?? "?") ?? 0) + Number(q.marks));
@@ -184,11 +197,12 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       rows.forEach((q, i) => {
         const s = sections[i];
         // The CT "D" slot holds a long answer or a case study, each at its product's marks (the case one Case-Based).
+        const rs = c12RowSection(q, product);
         const ok =
           s === "D"
-            ? (q.section === "D" || q.section === "E") && Number(q.marks) === want[q.section as "D" | "E"] && (q.section !== caseSec || q.format === "Case-Based")
-            : q.section === s && Number(q.marks) === { A: 1, B: 2, C: 3 }[s as "A" | "B" | "C"];
-        if (!ok) errs.push(`${at}: ${q.id} (${q.section}/${q.marks}) in slot ${s}`);
+            ? (rs === "D" || rs === "E") && Number(q.marks) === want[rs as "D" | "E"] && (rs !== caseSec || q.format === "Case-Based")
+            : rs === s && Number(q.marks) === { A: 1, B: 2, C: 3 }[s as "A" | "B" | "C"];
+        if (!ok) errs.push(`${at}: ${q.id} (${rs}/${q.marks}) in slot ${s}`);
         if (def && !def.topicKeys.includes(q.topicKey)) errs.push(`${at}: ${q.id} is from ${q.topicKey}, outside the test's chapters`);
       });
       if (marks < 31 || marks > 33) errs.push(`${at}: ${marks} marks`);
@@ -313,6 +327,10 @@ describe("C12 Test Series papers", () => {
     }
   });
 
+  it("CHEMISTRY: the paper reads a row on the bank's own printed letter (C12_CHEM_PRINTED_SECTION, chapters.ts)", () => {
+    expect({ ...C12_CHEM_PRINTED_SECTION_OF_STORED }).toEqual({ ...C12_CHEM_PRINTED_SECTION });
+  });
+
   it("CHEMISTRY: the rule checker bites on a synthetic 70-mark paper (wrong pattern, a Maths-shaped E, a repeated family, low CBQ)", () => {
     const sec = c12FmSections("chemistry");
     expect(sec).toBe("A".repeat(16) + "BBBBB" + "CCCCCCC" + "DD" + "EEE");
@@ -324,8 +342,10 @@ describe("C12 Test Series papers", () => {
       ({ id: `C12C-LT-X-${(n += 1)}`, topicKey: "c12-chem-solutions", subtopic: "s", section, marks, format: section === "A" ? "MCQ" : "Short",
         difficulty: "Medium", questionText: `Synthetic chemistry question ${n} long enough to stand on its own as a stem.`, options: section === "A" ? ["a", "b", "c", "d"] : undefined,
         answer: section === "A" ? "a" : "x", solutionSteps: ["[1 mark] x"], isCompetencyBased: false, minutes: 2, ...extra }) as unknown as CanonicalQuestion;
-    const rows = [...sec].map((s) => row(s, c12SectionMarks("chemistry")[s as "A"]));
-    // E rows as 4-mark case studies (the MATHS shape) must be reported.
+    // Rows carry the bank's STORED letters (printed D case x4 is stored E; printed E long x5 is stored D).
+    const stored = (p: string) => ({ D: "E", E: "D" } as Record<string, string>)[p] ?? p;
+    const rows = [...sec].map((s) => row(stored(s), c12SectionMarks("chemistry")[s as "A"], s === "D" ? { format: "Case-Based" } : {}));
+    // A 4-mark case study in a printed E (long answer) slot (the MATHS shape) must be reported.
     rows[rows.length - 1] = row("E", 4, { format: "Case-Based" });
     const qids = rows.map((q) => String(q.id));
     const e = { key: "TS12C-FM-01", subject: "Chemistry", kind: "mock", number: 1, paperCode: "C12C-FM-01", topicKey: null, worksheetIdPrefix: "fm-c12c-01--",
@@ -334,7 +354,7 @@ describe("C12 Test Series papers", () => {
     ALL_BANKS.chemistry = rows;
     try {
       const v = violations([e], { [e.key]: { ids: qids, sections: sec, family: "c12-chem" } });
-      expect(v.some((x) => /section\/marks E\/4/.test(x)), v.join("\n")).toBe(true);
+      expect(v.some((x) => /section\/marks D\/4 in slot E/.test(x)), v.join("\n")).toBe(true);
       expect(v.some((x) => /CBQ marks/.test(x))).toBe(true);
       expect(v.some((x) => /no Easy question|Medium is/.test(x))).toBe(true);
       expect(v.some((x) => /unit /.test(x)), "unit marks").toBe(ch.length > 1);
@@ -363,8 +383,9 @@ describe("C12 Test Series papers", () => {
       for (let k = 0; k < 16; k += 1) add(t, "A", 1, "Assertion-Reasoning", k);
       for (let k = 0; k < 16; k += 1) add(t, "B", 2, "Short", k);
       for (let k = 0; k < 16; k += 1) add(t, "C", 3, "Short", k);
-      for (let k = 0; k < 10; k += 1) add(t, "D", 4, "Case-Based", k);
-      for (let k = 0; k < 10; k += 1) add(t, "E", 5, "Long", k);
+      // STORED letters (bank README): a 4-mark case study is stored E, a 5-mark long answer stored D.
+      for (let k = 0; k < 10; k += 1) add(t, "E", 4, "Case-Based", k);
+      for (let k = 0; k < 10; k += 1) add(t, "D", 5, "Long", k);
     }
     const saved = ALL_BANKS.chemistry;
     ALL_BANKS.chemistry = bank;

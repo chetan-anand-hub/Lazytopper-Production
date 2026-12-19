@@ -25,7 +25,7 @@ import {
   type C12Product,
   type FmSlotKind,
 } from "./c12Catalogue";
-import { familyIndex, ineligibleReason, isAssertionReason, isCbqRow, type C12Section } from "./c12Eligibility";
+import { c12RowSection, familyIndex, ineligibleReason, isAssertionReason, isCbqRow, type C12Section } from "./c12Eligibility";
 
 /** FNV-1a 32-bit of a string -> mulberry32 stream in [0, 1). Deterministic; never Math.random. */
 export function seededRng(seed: string): () => number {
@@ -52,8 +52,11 @@ function shuffled<T>(xs: readonly T[], rng: () => number): T[] {
   return a;
 }
 
-export const kindOf = (q: CanonicalQuestion): FmSlotKind =>
-  q.section === "A" ? (isAssertionReason(q) ? "AR" : "MCQ") : (String(q.section) as FmSlotKind);
+/** A row's slot kind on a product's paper (CHEM-PAPERS-1: Chemistry reads the PRINTED section, c12RowSection). */
+export const kindOf = (q: CanonicalQuestion, product: C12Product = "standard"): FmSlotKind => {
+  const sec = c12RowSection(q, product);
+  return sec === "A" ? (isAssertionReason(q) ? "AR" : "MCQ") : (sec as FmSlotKind);
+};
 
 export interface C12Pool {
   product: C12Product;
@@ -136,7 +139,7 @@ function toDrawn(pool: C12Pool, q: CanonicalQuestion, section: C12Section): C12D
   return {
     id: String(q.id),
     section,
-    kind: kindOf(q),
+    kind: kindOf(q, pool.product),
     marks: Number(q.marks),
     unit: pool.unitOf(q),
     topicKey: q.topicKey,
@@ -256,7 +259,7 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
   const rowUse = new Map<string, number>();
   const byUnitKind = new Map<string, CanonicalQuestion[]>();
   for (const q of pool.rows) {
-    const k = `${pool.unitOf(q)}|${kindOf(q)}`;
+    const k = `${pool.unitOf(q)}|${kindOf(q, pool.product)}`;
     const list = byUnitKind.get(k) ?? [];
     list.push(q);
     byUnitKind.set(k, list);
@@ -369,7 +372,7 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
       for (const spec of [...C12_CT_BLUEPRINT].reverse()) {
         for (let i = 0; i < spec.count && !failed; i += 1) {
           let cands = chapterRows.filter(
-            (q) => spec.from.includes(String(q.section) as C12Section) && !fams.has(pool.famOf.get(String(q.id)) as string),
+            (q) => spec.from.includes(c12RowSection(q, pool.product)) && !fams.has(pool.famOf.get(String(q.id)) as string),
           );
           if (spec.section === "A" && drawn.filter((d) => d.kind === "AR").length >= CT_MAX_AR) {
             const mcq = cands.filter((q) => !isAssertionReason(q));

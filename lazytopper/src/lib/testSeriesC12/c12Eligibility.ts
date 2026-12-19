@@ -13,6 +13,21 @@ export type C12Section = "A" | "B" | "C" | "D" | "E";
 /** The row's own section and marks, as the MATHS paper slots read them (CHEM-PRODUCT-1: per product, c12SectionMarks). */
 export const SECTION_MARKS: Readonly<Record<C12Section, number>> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
 
+/**
+ * CHEM-PAPERS-1: the Chemistry bank STORES the repo's slot letters (D = 5-mark long answer, E = 4-mark case-based; bank README
+ * "Sections: stored letters differ from the printed paper", the deploy-time validator's A1 B2 C3 D5 E4), while the 043 paper PRINTS
+ * D = 2 x 4-mark case-based and E = 3 x 5-mark long answer. This is the bank's own C12_CHEM_PRINTED_SECTION (chapters.ts; the guard
+ * pins the two equal), kept here so this pure module imports nothing from the bank.
+ */
+const CHEM_PRINTED_SECTION: Readonly<Record<string, C12Section>> = { A: "A", B: "B", C: "C", D: "E", E: "D" };
+export { CHEM_PRINTED_SECTION as C12_CHEM_PRINTED_SECTION_OF_STORED };
+
+/** The section a row takes on a product's PAPER: Maths = the stored letter; Chemistry = the printed 043 letter (D <-> E). PURE. */
+export function c12RowSection(q: CanonicalQuestion, product: C12Product = "standard"): C12Section {
+  const stored = String(q.section);
+  return (product === "chemistry" ? CHEM_PRINTED_SECTION[stored] : undefined) ?? (stored as C12Section);
+}
+
 /** A Challenge row (owner ruling 10-11 Dec: never on a board-pattern paper). Ids `C12M-CH-...` / any `-CH-` segment, or a flag. */
 export function isChallengeRow(q: CanonicalQuestion): boolean {
   const flagged = (q as CanonicalQuestion & { challenge?: unknown }).challenge === true;
@@ -32,7 +47,8 @@ function visibleText(q: CanonicalQuestion): string {
  *   figure-missing  - publishability Rule 5 (figureSafe.needsMissingFigure): the stem demands a supplied figure and none is bound.
  *   objective-key   - an MCQ / A-R row whose key does not resolve to one of its options (would score a right pick 0).
  *   shape           - section / marks / format do not match the product's 2026-27 slot (Maths: A 1 objective, B 2, C 3, D 5, E 4 case;
- *                     CHEM-PRODUCT-1 Chemistry: A 1 objective, B 2, C 3, D 4 case, E 5).
+ *                     CHEM-PRODUCT-1 Chemistry: A 1 objective, B 2, C 3, D 4 case, E 5 - read on the PRINTED letter,
+ *                     c12RowSection, since the bank stores D 5 / E 4 case).
  *   no-text         - empty stem.
  */
 export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "standard"): string | null {
@@ -41,7 +57,7 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
   if (!String(q.questionText ?? "").trim()) return "no-text";
   if (/\[Figure/i.test(visibleText(q))) return "figure-tag";
   if (needsMissingFigure(q)) return "figure-missing";
-  const sec = String(q.section) as C12Section;
+  const sec = c12RowSection(q, product);
   if (!(sec in marksOf) || Number(q.marks) !== marksOf[sec]) return "shape";
   if (sec === "A") {
     if (!isMcqShaped(q)) return "shape";
