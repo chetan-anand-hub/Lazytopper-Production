@@ -20,6 +20,7 @@ import { repairRecordSubject } from "../lib/paperSubject";
 import type { WorksheetGradeResponse } from "../ai/aiClient";
 import type { SessionRecord } from "./sessionRecords";
 import type { CanonicalQuestion } from "../data/predictionTypes";
+import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { buildQuickPracticeGradedSheet, quickPracticeHasGradedSheet } from "./quickPracticeGradedSheet";
 import {
   coachingLine,
@@ -70,6 +71,64 @@ async function servedRowsFor(record: SessionRecord): Promise<Map<string, Canonic
   return byId;
 }
 
+/**
+ * C12-STORED-SHEET-1 - which Class 12 Test Series paper a record is a sitting of, or null for every Class 10 record. Read from the
+ * paper's worksheetId (`fm-c12s-02--...`), else the sitting code (`FM-C12S-02-S1`). Pure; no Class 12 module is loaded here.
+ */
+export type C12StoredPaperRef = { product: "standard" | "applied" | "chemistry"; kind: "chapter" | "mock"; n: number };
+const C12_WS = /^(ct|fm)-c12([sac])-(\d+)--/;
+const C12_CODE = /^(?:(?:fm|ct):)?(CT|FM)-C12([SAC])-(\d+)(?:-|$)/;
+const C12_PRODUCT: Readonly<Record<string, C12StoredPaperRef["product"]>> = { s: "standard", a: "applied", c: "chemistry" };
+export function c12StoredPaperRefOf(record: Pick<SessionRecord, "id" | "worksheetId">): C12StoredPaperRef | null {
+  const m = C12_WS.exec(String(record.worksheetId ?? "")) ?? C12_CODE.exec(String(record.id ?? ""));
+  if (!m) return null;
+  const product = C12_PRODUCT[m[2].toLowerCase()];
+  const n = Number(m[3]);
+  if (!product || !Number.isInteger(n) || n < 1) return null;
+  return { product, kind: m[1].toLowerCase() === "fm" ? "mock" : "chapter", n };
+}
+
+/**
+ * C12-STORED-SHEET-1 - a restored Class 12 sitting's paper, rebuilt EXACTLY as the live runner builds it (c12Paper.resolveC12Paper
+ * over the product's own Class 12 bank - never the Class 10 loaders), in the record's own question order. So the sheet carries the
+ * live sheet's question text, options, solutions, model answers, printed sections and grade "12". An id the bank no longer serves
+ * keeps its stored result with no text (honest-or-absent, as Class 10). Lazy: the Class 12 bank loads on click, in its own chunk.
+ */
+async function c12StoredPaper(record: SessionRecord, ref: C12StoredPaperRef, response: WorksheetGradeResponse): Promise<PersistedWorksheet | null> {
+  try {
+    const c12 = await import("../lib/testSeriesC12/c12Paper");
+    const def = c12.c12PaperDef(ref.product, ref.kind, ref.n);
+    if (!def) return null;
+    const bank = await c12.loadC12Bank(ref.product);
+    const wsId = String(record.worksheetId ?? "");
+    const tail = wsId.startsWith(def.worksheetIdPrefix) ? wsId.slice(def.worksheetIdPrefix.length) : record.id;
+    const resolved = c12.resolveC12Paper(def, bank, tail, new Date(record.gradedAt).toISOString());
+    if (!resolved) return null;
+    const paper = resolved.paper;
+    const byId = new Map(paper.questions.map((q) => [q.id, q]));
+    const totalByQ = new Map(response.results.map((r) => [r.qNumber, Number(r.totalMarks) || 0]));
+    const ids = Array.isArray(record.questionIds) && record.questionIds.length > 0 ? record.questionIds.map(String) : paper.questions.map((q) => q.id);
+    const questions: PersistedWorksheetQuestion[] = ids.map((id, i) => {
+      const q = byId.get(id);
+      if (q) return { ...q, qNumber: i + 1 };
+      return { qNumber: i + 1, id, subject: paper.subject, topicKey: "", topicLabel: "", section: "", marks: totalByQ.get(i + 1) ?? 0, questionText: "" };
+    });
+    return {
+      ...paper,
+      // The live runner's own fields (c12Runner.resolved / buildC12FullMockFrom): the sitting's code, its name, A-E on a full paper.
+      worksheetId: wsId || paper.worksheetId,
+      code: record.id,
+      name: record.title,
+      title: record.title,
+      sectionFilter: ref.kind === "mock" ? "A-E" : paper.sectionFilter,
+      questions,
+      totalMarks: questions.reduce((s, q) => s + (Number(q.marks) || 0), 0),
+    };
+  } catch {
+    return null; /* the Class 12 bank could not load: the Class 10-shaped fallback below prints the stored results without text */
+  }
+}
+
 /** Download the restored Chapter Test / Full Mock's graded sheet. Resolves quietly when there is no sheet. */
 export async function downloadStoredPaperGradedSheet(
   record: SessionRecord,
@@ -78,7 +137,11 @@ export async function downloadStoredPaperGradedSheet(
   onProgress?: (done: number, total: number) => void,
 ): Promise<void> {
   if (!response || !hasStoredPaperSheet(response)) return;
-  const rows = await servedRowsFor(record);
+  const c12Ref = c12StoredPaperRefOf(record);
+  const c12Paper = c12Ref ? await c12StoredPaper(record, c12Ref, response) : null;
+  if (c12Paper) return exportStoredSheet(record, response, c12Paper, response, c12Paper.title, onProgress);
+  // A Class 12 record never reads the Class 10 bank (its ids are not there): its rows print the stored results without text.
+  const rows = c12Ref ? new Map<string, CanonicalQuestion>() : await servedRowsFor(record);
   const ids = Array.isArray(record.questionIds) ? record.questionIds.map(String) : [];
   const sheet = buildQuickPracticeGradedSheet({
     questions: ids.map((id) => rows.get(id) ?? { id }),
@@ -87,23 +150,35 @@ export async function downloadStoredPaperGradedSheet(
     code: record.id,
     // REVEAL-SUBJECT-1: the subject the paper's own code encodes wins over a stored one saved from the wrong page ("Science ·
     // Maths · Mock #2" on the running header).
-    subject: repairRecordSubject(record).subject === "science" ? "Science" : "Maths",
-    grade: "10",
+    subject: c12Ref ? (c12Ref.product === "chemistry" ? "Chemistry" : "Maths") : repairRecordSubject(record).subject === "science" ? "Science" : "Maths",
+    grade: c12Ref ? "12" : "10",
     createdAt: new Date(record.gradedAt).toISOString(),
   });
   if (!sheet) return;
+  await exportStoredSheet(record, response, sheet.ws, sheet.response, sheet.name, onProgress);
+}
+
+/** Print a restored sheet through the SHARED live export (one path for Class 10 and Class 12). */
+async function exportStoredSheet(
+  record: SessionRecord,
+  response: WorksheetGradeResponse,
+  sheetWs: PersistedWorksheet,
+  sheetResponse: WorksheetGradeResponse,
+  sheetName: string,
+  onProgress?: (done: number, total: number) => void,
+): Promise<void> {
   // The scorecard's own paper total (stored with the grade, else on the record): the header and the
   // pending line must agree with it even when rows are unattempted or ungraded.
   const storedTotal = Number(response.worksheetTotalMarks) || Number(record.marksTotal) || 0;
-  const ws = storedTotal > 0 ? { ...sheet.ws, totalMarks: storedTotal } : sheet.ws;
-  const printedResponse = storedTotal > 0 ? { ...sheet.response, worksheetTotalMarks: storedTotal } : sheet.response;
+  const ws = storedTotal > 0 ? { ...sheetWs, totalMarks: storedTotal } : sheetWs;
+  const printedResponse = storedTotal > 0 ? { ...sheetResponse, worksheetTotalMarks: storedTotal } : sheetResponse;
   const { exportGradedWorksheetPdf } = await import("../components/worksheet/worksheetPdfExport");
   await exportGradedWorksheetPdf({
     ws,
     response: printedResponse,
     // Owner ruling (9 Dec 2026): the paper code is the sheet's Ref line only, never in its title or running header.
-    name: paperNameWithoutCode(sheet.name, sheet.code),
-    code: sheet.code,
+    name: paperNameWithoutCode(sheetName, record.id),
+    code: record.id,
     // The live Chapter Test / Full Mock download prints the shared coaching line of the response.
     coaching: storedCoaching(record, response),
     // SHEET-HEADER-1 — the record's own kind (Chapter Test / Full Mock, never the doc default) and marking time.

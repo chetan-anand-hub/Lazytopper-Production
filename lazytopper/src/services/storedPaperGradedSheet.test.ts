@@ -47,3 +47,72 @@ describe("downloadStoredPaperGradedSheet - header kind + marking date", () => {
     expect(args().gradedAt).toBe(at);
   });
 });
+
+// C12-STORED-SHEET-1 (live defect 19 Dec 2026) - a reopened Class 12 sitting printed "CLASS 10" and no model answers: the restored
+// sheet read only the Class 10 bank. It now rebuilds the paper the live runner builds, from the product's own Class 12 bank.
+import pinnedMaths from "../lib/testSeriesC12/c12PaperIds.json";
+import pinnedChem from "../lib/testSeriesC12/c12ChemPaperIds.json";
+import { c12StoredPaperRefOf } from "./storedPaperGradedSheet";
+import { c12PaperDef, loadC12Bank, resolveC12Paper } from "../lib/testSeriesC12/c12Paper";
+
+type SentWs = { grade: string; subject: string; worksheetId: string; code?: string; totalMarks: number; questions: Array<{ qNumber: number; id: string; questionText: string; section: string; options?: string[]; solutionSteps?: string[]; finalAnswer?: string; answer?: string }> };
+const sentWs = () => (exp.run.mock.calls[0] as unknown as [{ ws: SentWs; name: string; code: string }])[0];
+const PINS = { ...(pinnedMaths as Record<string, { ids: string[] }>), ...(pinnedChem as Record<string, { ids: string[] }>) };
+
+const CASES = [
+  { label: "Maths (041) full paper", product: "standard", kind: "mock", n: 2, key: "TS12S-FM-02", id: "FM-C12S-02-S1", ws: "fm-c12s-02--abc", surface: "full-mock", subject: "Maths" },
+  { label: "Applied Maths (241) chapter test", product: "applied", kind: "chapter", n: 1, key: "TS12A-CT-01", id: "CT-C12A-01-S1", ws: "ct-c12a-01--abc", surface: "chapter-test", subject: "Maths" },
+  { label: "Chemistry (043) full paper", product: "chemistry", kind: "mock", n: 2, key: "TS12C-FM-02", id: "FM-C12C-02-S1", ws: "fm-c12c-02--abc", surface: "full-mock", subject: "Chemistry" },
+  { label: "Chemistry (043) chapter test", product: "chemistry", kind: "chapter", n: 1, key: "TS12C-CT-01", id: "CT-C12C-01-S2", ws: "ct-c12c-01--abc", surface: "chapter-test", subject: "Chemistry" },
+] as const;
+
+describe("C12-STORED-SHEET-1 - a reopened Class 12 result prints the Class 12 sheet", () => {
+  it("reads the paper ref from the worksheetId, else the sitting code; a Class 10 record is never Class 12", () => {
+    expect(c12StoredPaperRefOf({ id: "FM-C12S-02-S1", worksheetId: "fm-c12s-02--x" })).toEqual({ product: "standard", kind: "mock", n: 2 });
+    expect(c12StoredPaperRefOf({ id: "CT-C12C-07-S1", worksheetId: "" })).toEqual({ product: "chemistry", kind: "chapter", n: 7 });
+    expect(c12StoredPaperRefOf({ id: "FM-M-01", worksheetId: "fm-abc" })).toBeNull();
+    expect(c12StoredPaperRefOf({ id: "CT-M-X-01", worksheetId: "ct-m-x" })).toBeNull();
+  });
+
+  for (const c of CASES) {
+    it(`${c.label}: header grade 12, subject ${c.subject}, every row resolved with the live paper's text and model answer`, async () => {
+      const ids = PINS[c.key].ids;
+      const results = ids.map((_, i) => row(i + 1, 1, 1));
+      const rec = { id: c.id, worksheetId: c.ws, surface: c.surface, title: "Paper", subject: "maths", questionIds: ids, marksTotal: 0, gradedAt: Date.UTC(2026, 11, 19) } as unknown as SessionRecord;
+      await downloadStoredPaperGradedSheet(rec, { ok: true, results, gradedMarksAwarded: 1, gradedMarksTotal: 1, gradedCount: ids.length, totalQuestions: ids.length, pendingCount: 0 } as never);
+      const ws = sentWs().ws;
+      expect(ws.grade).toBe("12");
+      expect(ws.subject).toBe(c.subject);
+      expect(ws.worksheetId).toBe(c.ws);
+      expect(sentWs().code).toBe(c.id);
+      // The live runner's paper for the same pins, question for question.
+      const def = c12PaperDef(c.product, c.kind, c.n)!;
+      const live = resolveC12Paper(def, await loadC12Bank(c.product), "abc", "2026-12-19T00:00:00.000Z")!.paper;
+      expect(ws.questions.map((q) => q.id)).toEqual(ids);
+      for (const q of ws.questions) {
+        const l = live.questions.find((x) => x.id === q.id)!;
+        expect(q.questionText).toBe(l.questionText);
+        expect(q.questionText.trim().length).toBeGreaterThan(0);
+        expect(q.section).toBe(l.section);
+        expect(q.options).toEqual(l.options);
+        expect(q.solutionSteps).toEqual(l.solutionSteps);
+        expect(q.finalAnswer).toEqual(l.finalAnswer);
+      }
+      // Every written question carries a model answer (no "Worked solution not available").
+      for (const q of ws.questions.filter((x) => x.section !== "A")) {
+        expect((q.solutionSteps?.length ?? 0) > 0 || !!q.finalAnswer || !!q.answer).toBe(true);
+      }
+      expect(ws.totalMarks).toBe(live.totalMarks);
+    });
+  }
+
+  it("Class 10 control: unchanged shape (grade 10, qp: id, bank rows only)", async () => {
+    await downloadStoredPaperGradedSheet(record, response());
+    const ws = sentWs().ws;
+    expect(ws.grade).toBe("10");
+    expect(ws.subject).toBe("Maths");
+    expect(ws.worksheetId).toBe("qp:CT-M-X-01");
+    expect(sentWs().code).toBe("CT-M-X-01");
+    expect(ws.questions.map((q) => q.id)).toEqual(["a", "b"]);
+  });
+});
