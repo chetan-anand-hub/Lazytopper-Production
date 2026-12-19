@@ -134,12 +134,12 @@
       "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
       "page": 61,
       "bbox": [
-        150,
+        157.5,
         280,
         470,
         442.3
       ],
-      "sha256": "8371c09a247507e0e50cdbed9d7114770533109444016a2a9edaa9cc6b758d1d"
+      "sha256": "27e4bdd2d72272906cc13ca30444ec55ac371871201a6e729ec2902b74dd26ce"
     },
     {
       "rowId": "C12C-CBQ-V2-152",
@@ -2369,10 +2369,10 @@
       "bbox": [
         45,
         400.6,
-        520,
-        520
+        390,
+        505
       ],
-      "sha256": "7ac6cbfef2d7a9e41ff2cab3773e3b92aa94c265df3a72a57412f80604d71792"
+      "sha256": "3481ba9ea0fc5b39c5d20a4d71974f49057e41719e89e8e757717a95be3df435"
     },
     {
       "rowId": "C12C-NCERT-8-in-9",
@@ -2774,11 +2774,11 @@
       "page": 5,
       "bbox": [
         50,
-        562,
+        580,
         570,
         772
       ],
-      "sha256": "532a2cd18d061a42282c9af66d0895749f3b7046af85ffaa5d804aec364ecc76"
+      "sha256": "0564e696ce12dc3466d18f80e453245a51d7ad2a443c5600cb67074aa939d231"
     },
     {
       "rowId": "C12C-PYQ-2024-56-2-1-20",
@@ -3508,12 +3508,12 @@
       "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Chemistry-SQP.pdf",
       "page": 15,
       "bbox": [
-        320,
+        340,
         633.6,
         480,
         760
       ],
-      "sha256": "d32161b3698d5aed0ea50c85b9a959e52f026c855d3e04be903272d444cacc30"
+      "sha256": "fb163a680587bcae05013c58b2e86976490eba5c3369f459370489d631966dd4"
     },
     {
       "rowId": "C12C-SQP-2026-27-1",

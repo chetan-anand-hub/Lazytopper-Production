@@ -45,7 +45,7 @@ import {
   type C12MathsProduct,
   type C12Product,
 } from "./c12Catalogue";
-import { C12_CHEM_PRINTED_SECTION_OF_STORED, c12RowSection, familyIndex, ineligibleReason } from "./c12Eligibility";
+import { C12_CHEM_PRINTED_SECTION_OF_STORED, c12RowSection, familyIndex, ineligibleReason, isNearDup, nearDupKey } from "./c12Eligibility";
 import { buildC12Manifest, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
@@ -144,6 +144,14 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         errs.push(`${at}: ${id} has its OR sibling on the paper`);
       if (!hasSolveTime(product, q)) errs.push(`${at}: ${id} has no solve time`);
     });
+    // CHEM-PAPERS-1: no two rows of one Chemistry paper are near-duplicates (stem token Jaccard >= 0.5 AND character ratio >= 0.6,
+    // the paper reviewer's test; e.g. the CT-06 Sn/Cr cell MCQ and the CT-11 lanthanoid-contraction pair of #2172's first pins).
+    if (product === "chemistry") {
+      const keys = rows.map(nearDupKey);
+      for (let i = 0; i < rows.length; i += 1)
+        for (let j = i + 1; j < rows.length; j += 1)
+          if (isNearDup(keys[i], keys[j])) errs.push(`${at}: ${rows[i].id} and ${rows[j].id} are near-duplicates`);
+    }
     const written = rows.filter((_, i) => sections[i] !== "A").map((q) => String(q.id));
     if (JSON.stringify(written) !== JSON.stringify(e.sectionBEQuestionIds)) errs.push(`${at}: written ids are not Sections B-E`);
     for (const id of written) {
@@ -206,6 +214,11 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         if (def && !def.topicKeys.includes(q.topicKey)) errs.push(`${at}: ${q.id} is from ${q.topicKey}, outside the test's chapters`);
       });
       if (marks < 31 || marks > 33) errs.push(`${at}: ${marks} marks`);
+      // CHEM-PAPERS-1: a Chemistry chapter test's Section D holds ONE kind (2 case x4 or 2 long x5), so its header is true.
+      if (product === "chemistry") {
+        const dMarks = new Set(rows.filter((_, i) => sections[i] === "D").map((q) => Number(q.marks)));
+        if (dMarks.size > 1) errs.push(`${at}: Section D mixes ${[...dMarks].join(" and ")}-mark questions`);
+      }
     }
   }
   for (const [k, n] of fmUse) if (n > C12_FM_MAX_PAPERS_PER_ROW) errs.push(`${k} is on ${n} full papers (cap ${C12_FM_MAX_PAPERS_PER_ROW})`);
@@ -331,6 +344,22 @@ describe("C12 Test Series papers", () => {
     expect({ ...C12_CHEM_PRINTED_SECTION_OF_STORED }).toEqual({ ...C12_CHEM_PRINTED_SECTION });
   });
 
+  it("CHEMISTRY: pinEligible false, an OR internal choice, a case study in E, and the reviewer's near-duplicate pairs never reach a paper", () => {
+    const base = { id: "C12C-X-1", topicKey: "c12-chem-solutions", subtopic: "s", section: "D", marks: 5, format: "Long", difficulty: "Medium",
+      questionText: "Explain osmosis and reverse osmosis with one use of each, and state one difference between them.", answer: "x", solutionSteps: ["[5 marks] x"] } as unknown as CanonicalQuestion;
+    expect(ineligibleReason(base, "chemistry")).toBeNull();
+    expect(ineligibleReason({ ...base, pinEligible: false, pinNote: "internal-choice" } as unknown as CanonicalQuestion, "chemistry")).toBe("pin-ineligible");
+    expect(ineligibleReason({ ...base, format: "Case-Based" } as CanonicalQuestion, "chemistry"), "5-mark case in printed E").toBe("shape");
+    expect(ineligibleReason({ ...base, questionText: `${base.questionText}\nOR\nDescribe reverse osmosis.` } as CanonicalQuestion, "chemistry"), "an OR alternative").toBe("internal-choice");
+    const byId = new Map(CHEM_BANK.map((q) => [String(q.id), q]));
+    const fam = familyIndex(CHEM_BANK);
+    for (const [a, b] of [["C12C-PYQ-2024-COMPTT-56S1-1", "C12C-PYQ-2025-56-1-1-02"], ["C12C-PYQ-2022-56-1-2-11B", "C12C-PYQ-2022-56-3-2-07"]]) {
+      if (!byId.has(a) || !byId.has(b)) continue;
+      expect(fam.get(a), `${a} / ${b} are one family (CHEM-CONTENT-2 variantFamily)`).toBe(fam.get(b));
+    }
+    expect(CHEM_BANK.filter((q) => (q as CanonicalQuestion & { pinEligible?: unknown }).pinEligible === false).every((q) => ineligibleReason(q, "chemistry") !== null)).toBe(true);
+  });
+
   it("CHEMISTRY: the rule checker bites on a synthetic 70-mark paper (wrong pattern, a Maths-shaped E, a repeated family, low CBQ)", () => {
     const sec = c12FmSections("chemistry");
     expect(sec).toBe("A".repeat(16) + "BBBBB" + "CCCCCCC" + "DD" + "EEE");
@@ -372,7 +401,8 @@ describe("C12 Test Series papers", () => {
       const objective = section === "A";
       bank.push({
         id: `C12C-LT-SYN-${n}`, topicKey, subtopic: "s", section, marks, format, difficulty: D[k % D.length],
-        questionText: `Synthetic ${topicKey} ${section} item ${n}: a stem that is unique to this row and long enough to read.`,
+        // Distinct words per row (CHEM-PAPERS-1's near-duplicate check compares stems; numbered copies of one sentence are near-dupes).
+        questionText: `Synthetic ${topicKey} ${section}: ${Array.from({ length: 8 }, (_, w) => `w${(n * 7919 + w * 104729) % 1000003}`).join(" ")}?`,
         ...(objective ? { options: [`p${n}`, `q${n}`, `r${n}`, `s${n}`], answer: `p${n}` } : { answer: "x" }),
         solutionSteps: ["[1 mark] x"], isCompetencyBased: k % 2 === 0, minutes: 2,
       } as unknown as CanonicalQuestion);

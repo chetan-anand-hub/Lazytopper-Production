@@ -50,6 +50,13 @@ const SECTION_MARKS: Record<string, number> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
 const CHEM_SECTION_MARK_HINT: Record<string, string> = { ...SECTION_MARK_HINT, D: "4 marks each", E: "5 marks each" };
 const CHEM_SECTION_MARKS: Record<string, number> = { ...SECTION_MARKS, D: 4, E: 5 };
 const isChemPaper = (ws: { subject?: unknown }): boolean => ws.subject === "Chemistry";
+/** CHEM-PAPERS-1: a Chemistry section's header states the marks its questions ACTUALLY carry ("5 marks each" when a chapter test's
+ *  Section D holds two 5-mark long answers), never the full paper's fixed hint. Mixed marks read "4 or 5 marks". */
+function chemSectionHint(sec: string, qs: readonly PersistedWorksheetQuestion[]): string {
+  const ms = [...new Set(qs.map((q) => Number(q.marks) || 0))].filter((m) => m > 0).sort((a, b) => a - b);
+  if (ms.length === 1) return `${ms[0]} mark${ms[0] === 1 ? "" : "s"} each`;
+  return ms.length > 1 ? `${ms.join(" or ")} marks` : CHEM_SECTION_MARK_HINT[sec];
+}
 const SECTION_ORDER = ["A", "B", "C", "D", "E"];
 
 function formatDate(iso: string): string {
@@ -259,7 +266,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
             <div className="lt-wsp__sechead">
               <div className="lt-wsp__sechrow">
                 <span className="lt-wsp__sectitle">{sec === "?" ? "Other questions" : `Section ${sec}`}</span>
-                {sec !== "?" && <span className="lt-wsp__sechint">{(isChemPaper(ws) ? CHEM_SECTION_MARK_HINT : SECTION_MARK_HINT)[sec]}</span>}
+                {sec !== "?" && <span className="lt-wsp__sechint">{isChemPaper(ws) ? chemSectionHint(sec, qs) : SECTION_MARK_HINT[sec]}</span>}
               </div>
               <span className="lt-wsp__secrule" />
             </div>
@@ -268,7 +275,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
               isAnswers ? (
                 <AnswerBlock key={q.qNumber} q={q} section={secOf.get(q.qNumber) ?? ""} renderSolutionFigure={renderSolutionFigure} />
               ) : (
-                <QuestionBlock key={q.qNumber} q={q} chem={isChemPaper(ws)} />
+                <QuestionBlock key={q.qNumber} q={q} chem={isChemPaper(ws)} sectionMarksSame={isChemPaper(ws) && new Set(qs.map((x) => Number(x.marks) || 1)).size === 1} />
               ),
             )}
           </section>
@@ -291,7 +298,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
   );
 }
 
-function QuestionBlock({ q, chem = false }: { q: PersistedWorksheetQuestion; chem?: boolean }) {
+function QuestionBlock({ q, chem = false, sectionMarksSame = false }: { q: PersistedWorksheetQuestion; chem?: boolean; sectionMarksSame?: boolean }) {
   const SECTION_MARKS_OF = chem ? CHEM_SECTION_MARKS : SECTION_MARKS;
   const marks = Number(q.marks) || 1;
   const hasOptions = Array.isArray(q.options) && q.options.length > 0;
@@ -299,7 +306,8 @@ function QuestionBlock({ q, chem = false }: { q: PersistedWorksheetQuestion; che
   const optionTexts = hasOptions ? stripOptionLabels(q.options!) : [];
   const source = sourceTagFor(q);
   const sec = String(q.section || "").toUpperCase();
-  const oddMarks = SECTION_MARKS_OF[sec] !== undefined && SECTION_MARKS_OF[sec] !== marks;
+  // CHEM-PAPERS-1: on a Chemistry paper the header already states the marks when its section is uniform, so no "[5]" per question.
+  const oddMarks = !sectionMarksSame && SECTION_MARKS_OF[sec] !== undefined && SECTION_MARKS_OF[sec] !== marks;
   return (
     <div className="lt-wsp__q">
       <span className="lt-wsp__qn">Q{q.qNumber}.</span>
