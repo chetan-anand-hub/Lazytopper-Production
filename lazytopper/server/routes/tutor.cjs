@@ -701,6 +701,7 @@ function normalizeDemoQuestion(input) {
 const RW_WORK_BUDGET = 1500;
 const RW_NOTE_BUDGET = 1200;
 const RW_MAX_STEPS = 20;
+const RW_MAX_PRACTICE = 10;
 const RW_GROUPS = new Set(['knowledge', 'careless', 'examTechnique']);
 function rwFree(v, max) {
   if (typeof v !== 'string' || max <= 0) return '';
@@ -760,7 +761,40 @@ function normalizeReturnedWork(input) {
   const qTotal = marks ? rwMarks(marks.total) : undefined;
   const lostIn = rw.lost && typeof rw.lost === 'object' ? rw.lost : null;
   const lostMarks = lostIn ? rwMarks(lostIn.marks) : undefined;
-  if (!question && !hasImageQuestion && steps.length === 0 && lostMarks === undefined) return null;
+  // TUTOR-PRACTICE-RETURN-1 - the Quick Practice set the student just closed: per question their pick (with the
+  // card's verdict and the key), their typed working (sharing the SAME working budget as the steps) and whether
+  // that working was marked. Rebuilt field by field; a pick without a verdict is dropped.
+  const practice = [];
+  if (Array.isArray(rw.practice)) {
+    for (const it of rw.practice) {
+      if (practice.length >= RW_MAX_PRACTICE) break;
+      if (!it || typeof it !== 'object') continue;
+      const q = Number.isInteger(it.q) && it.q >= 1 && it.q <= 99 ? it.q : null;
+      if (q === null) continue;
+      const item = { q };
+      const pq = rwFree(it.question, 600);
+      if (pq) item.question = pq;
+      const pick = rwFree(it.pick, 200);
+      if (pick && typeof it.correct === 'boolean') {
+        item.pick = pick;
+        item.correct = it.correct;
+        const key = rwFree(it.key, 200);
+        if (key) item.key = key;
+      }
+      const work = rwFree(it.work, Math.min(300, workBudget));
+      if (work) {
+        item.work = work;
+        workBudget -= work.length;
+        item.workMarked = it.workMarked === true;
+      }
+      const pm = it.marks && typeof it.marks === 'object' ? it.marks : null;
+      const pa = pm ? rwMarks(pm.awarded) : undefined;
+      const pt = pm ? rwMarks(pm.total) : undefined;
+      if (pa !== undefined && pt !== undefined && pt > 0 && pa <= pt) item.marks = { awarded: pa, total: pt };
+      if (item.pick || item.work || item.marks) practice.push(item);
+    }
+  }
+  if (!question && !hasImageQuestion && steps.length === 0 && lostMarks === undefined && practice.length === 0) return null;
   const out = {};
   if (qAwarded !== undefined && qTotal !== undefined && qTotal > 0 && qAwarded <= qTotal) out.marks = { awarded: qAwarded, total: qTotal };
   if (lostMarks !== undefined && lostMarks > 0) {
@@ -780,6 +814,7 @@ function normalizeReturnedWork(input) {
   if (question) out.question = question;
   if (hasImageQuestion) out.hasImageQuestion = true;
   if (steps.length) out.steps = steps;
+  if (practice.length) out.practice = practice;
   return out;
 }
 

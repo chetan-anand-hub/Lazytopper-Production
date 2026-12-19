@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TutorTurn } from "../../ai/tutorClient";
-import { checkToKeep, keepsCheckInThread, quickCheckTargets, refersToCheck } from "./tutorQuickCheck";
+import { checkExcludeIds, checkToKeep, keepsCheckInThread, quickCheckTargets, refersToCheck } from "./tutorQuickCheck";
 import { checkHintAsk } from "../../components/tutorSticky/TutorCheckCard";
 
 const u = (content: string, check?: TutorTurn["check"]): TutorTurn => ({ role: "user", content, ...(check ? { check } : {}) });
@@ -89,5 +89,18 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     expect(refersToCheck("why not C")).toBe(true);
     expect(refersToCheck("A gene is what")).toBe(false);
     expect(refersToCheck("ye sawal samjhao")).toBe(true);
+  });
+});
+
+describe("TUTOR-PRACTICE-RETURN-1 (item 5) — checkExcludeIds", () => {
+  it("adds every check the thread recorded (a restored chat) to the ones offered on this visit, once each", () => {
+    const thread = [
+      { check: { q: "law-1", pick: "(b) x", correct: false } },
+      { check: undefined },
+      { check: { q: "law-1" } },
+      { check: { q: "mirror-2", correct: true } },
+    ] as Parameters<typeof checkExcludeIds>[1];
+    expect(checkExcludeIds(["fresh-9"], thread)).toEqual(["fresh-9", "law-1", "mirror-2"]);
+    expect(checkExcludeIds([], [])).toEqual([]);
   });
 });

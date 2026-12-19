@@ -39,6 +39,7 @@ import {
   composeCheckImproveRichReturnOpener,
   composePracticeReturnOpener,
   composePracticeRecordReturnOpener,
+  withPracticePicks,
   matchReturningRecord,
   matchReturningAttempts,
   matchReturningPracticeRecord,
@@ -58,6 +59,7 @@ import {
   type PracticeTutorAsk,
 } from "./practiceTutorAsk";
 import { practiceOwnerTag } from "../../lib/practice/practiceReturnSnapshot";
+import { practiceReturnedWork, type PracticeHandback } from "./practiceHandback";
 import { selectBankQuestions } from "../../data/bankQuery";
 import { ensureBankChapters } from "../../data/bankChapters/loader";
 import { composeProgressChapterOpener, composeProgressConceptOpener } from "./progressArrival";
@@ -152,7 +154,7 @@ export interface UseTutorSession {
   /** Close the QP overlay + read back the graded record (poll-with-retries handles the
    *  persist→read race). A partial set with no record keeps the holding banner, exactly as the
    *  navigate leg did. */
-  closeQuickPractice: () => void;
+  closeQuickPractice: (handback?: PracticeHandback | null) => void;
   /** The seed URL for the overlay's MemoryRouter — the SAME buildQuickPracticeRoundTripHref
    *  string the navigate leg used, so the hosted PracticePage sees a real tutor→QP visit. */
   quickPracticeHref: string;
@@ -269,6 +271,10 @@ export function useTutorSession({
   // question AND, when the digest ships, what held up. EPHEMERAL — a ref, never persisted to the
   // thread; cleared to null on a bare pre-grade escape. [FU-TUTOR-OVERLAY-QUESTION-TO-MODEL].
   const returnedWorkRef = useRef<TutorReturnedWork | null>(null);
+  // TUTOR-PRACTICE-RETURN-1 — what the student did in the Quick Practice panel (picks, typed working, the
+  // grader's marks if the set was finished), handed back IN MEMORY on close. Read by the next practice
+  // resolve only; never persisted, never in a URL.
+  const practiceHandbackRef = useRef<PracticeHandback | null>(null);
 
   // Mirror `pending` in a ref so callbacks persist the CURRENT marker, never a stale
   // closure copy (Fix 2 — clearing on re-engage must not be undone by an in-flight
@@ -455,8 +461,11 @@ export function useTutorSession({
       if (resolvingRef.current) return;
       resolvingRef.current = true;
       // TUTOR-LOOP-1 - the student is back with new work: older one-shot work is stale, and the mistake brief is re-read.
+      // TUTOR-PRACTICE-RETURN-1: a practice return carries the panel's handback as the new one-shot context.
+      const handback = marker.surface === "practice" ? practiceHandbackRef.current : null;
       const comeBack = () => {
-        returnedWorkRef.current = null;
+        returnedWorkRef.current = practiceReturnedWork(handback);
+        practiceHandbackRef.current = null;
         refreshBriefRef.current();
       };
       try {
@@ -490,7 +499,7 @@ export function useTutorSession({
             if (!mountedRef.current) return;
             if (opener) {
               comeBack();
-              injectReturn(opener, { id: qpRecord.id });
+              injectReturn(withPracticePicks(opener, handback?.items || []), { id: qpRecord.id });
               return;
             }
           }
@@ -499,7 +508,14 @@ export function useTutorSession({
           const mine = matchReturningAttempts(attempts, marker, canonicalSlugMatches);
           if (mine.length) {
             comeBack();
-            injectReturn(composePracticeReturnOpener(mine, topicLabel), qpRecord ? { id: qpRecord.id } : { since: marker.departureTs, until: Date.now() });
+            injectReturn(composePracticeReturnOpener(mine, topicLabel, handback), qpRecord ? { id: qpRecord.id } : { since: marker.departureTs, until: Date.now() });
+            return;
+          }
+          // TUTOR-PRACTICE-RETURN-1: typed working records no attempt, so a set with only working has none to read —
+          // on the LAST try the handback (what the panel itself held) still lets the tutor answer to it honestly.
+          if (attempt === 3 && handback && handback.items.length) {
+            comeBack();
+            injectReturn(composePracticeReturnOpener([], topicLabel, handback), { since: marker.departureTs, until: Date.now() });
             return;
           }
         } else {
@@ -1124,8 +1140,9 @@ export function useTutorSession({
   // Close the panel + resolve the graded round-trip (poll-with-retries absorbs the persist→read
   // race). On success the reframed opener is injected (composePracticeRecordReturnOpener) and the
   // marker cleared; a partial set with no record keeps the marker → the holding banner (unchanged).
-  const closeQuickPractice = useCallback(() => {
+  const closeQuickPractice = useCallback((handback?: PracticeHandback | null) => {
     setQuickPracticeOverlayOpen(false);
+    practiceHandbackRef.current = handback ?? null;
     const marker = pendingRef.current;
     if (marker && marker.surface === "practice") void resolvePendingRoundTrip(marker);
   }, [resolvePendingRoundTrip]);

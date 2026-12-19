@@ -1331,6 +1331,67 @@ const RW_GROUP_LABEL = Object.freeze({
   careless: 'a careless slip',
   examTechnique: 'exam technique (how it was written)',
 });
+/**
+ * TUTOR-PRACTICE-RETURN-1 - the Quick Practice set the student just closed in the tutor's own panel. Live finding
+ * (owner, 19 Dec 2026): back from the set, the tutor explained the key of an A-R question but never said the
+ * student had picked C, nor touched the belief they had typed ("the angle of incidence along the normal is 90
+ * degrees"). This block hands the model the student's OWN pick and words, per question, and tells it to teach to
+ * them. Working the session did not mark is labelled so, and the model may never grade it (D-TUT-8).
+ */
+function practiceSetBlock(practice, steps) {
+  const q = (v) => String(v).replace(/["\u201c\u201d]/g, "'");
+  const list = practice
+    .map((p) => {
+      let line = `    - Q${p.q}` + (typeof p.question === 'string' && p.question ? `: "${q(p.question).slice(0, 600)}"` : '');
+      if (typeof p.pick === 'string' && p.pick && typeof p.correct === 'boolean') {
+        line += `\n        the student picked: '${q(p.pick)}' (${p.correct ? 'the right option' : 'NOT the right option'})`;
+        if (!p.correct && typeof p.key === 'string' && p.key) line += `; the key is '${q(p.key)}'`;
+      }
+      if (typeof p.work === 'string' && p.work) {
+        line += p.workMarked === true
+          ? `\n        the student's own typed working (marked by the board): "${q(p.work)}"`
+          : `\n        the student's own typed working (NOT MARKED — nobody has graded it): "${q(p.work)}"`;
+      }
+      const m = p.marks && typeof p.marks === 'object' ? p.marks : null;
+      if (m && Number.isFinite(m.awarded) && Number.isFinite(m.total)) line += `\n        the board's marks for it: ${m.awarded} out of ${m.total}`;
+      return line;
+    })
+    .join('\n');
+  const parts = [
+    `\nTHE QUICK PRACTICE SET THE STUDENT JUST CLOSED (context to teach from — nobody in the chat said this)`,
+    `The student has just come back from a Quick Practice set in this chat. Below is, per question, what THEY did: ` +
+      `the option they picked and their own typed working. The card's verdicts and any board marks are FINAL and NOT yours to change.`,
+    `- The questions and their answers:\n${list}`,
+  ];
+  if (steps.length) {
+    const digest = steps
+      .map((s) => {
+        let line = `    - ${Number.isFinite(s.q) ? `Q${s.q} ` : ''}${Number.isFinite(s.n) ? `step ${s.n}` : 'step'}: "${String(s.description).slice(0, 200)}" — ${s.status}`;
+        if (RW_GROUP_LABEL[s.type]) line += ` — mistake type: ${RW_GROUP_LABEL[s.type]}`;
+        if (typeof s.note === 'string' && s.note) line += `\n        the board's note: "${s.note}"`;
+        return line;
+      })
+      .join('\n');
+    parts.push(`- What the board found on the working it marked, step by step:\n${digest}`);
+  }
+  parts.push(
+    `RAILS FOR THIS CONTEXT (READ CAREFULLY):\n` +
+      `- TEACH TO THEIR OWN ANSWER. When you go through a question above, first name the option THEY chose ("You chose C"), ` +
+      `then what in their own choice or working went wrong. If their working states a belief, a value or a reason, QUOTE it ` +
+      `and correct THAT exact belief with the right fact and why (for example, a student who wrote an angle is 90 degrees ` +
+      `when it is 0 degrees is told plainly "it is 0 degrees, not 90", and why). NEVER explain only the key as if you had ` +
+      `not seen their answer, and never say you cannot see what they picked or wrote — it is above.\n` +
+      `- If their reasoning is right and only the pick slipped, say so — do not invent a misconception.\n` +
+      `- UNMARKED WORKING: working shown as NOT MARKED has not been graded by anyone. NEVER give it marks or a score, and ` +
+      `never say it would earn or lose marks. Say plainly it has not been marked yet; you may say whether the reasoning ` +
+      `is right and teach the fix; if they want it marked, offer Answer Checker with \`[[offer:check-improve]]\`.\n` +
+      `- Quote ONLY what is written above; never describe a pick, a step or working that is not here. You did NOT grade ` +
+      `this and you never will.\n` +
+      `- Stay concise (a few short lines, per HOW YOU TALK): one question at a time, the one that slipped first.`,
+  );
+  return parts.join('\n');
+}
+
 function returnedWorkBlock(returnedWork) {
   const rw = returnedWork && typeof returnedWork === 'object' ? returnedWork : null;
   if (!rw) return '';
@@ -1340,7 +1401,9 @@ function returnedWorkBlock(returnedWork) {
     ? rw.steps.filter((s) => s && typeof s.description === 'string' && typeof s.status === 'string')
     : [];
   const hasLost = !!(rw.lost && typeof rw.lost === 'object' && Number.isFinite(rw.lost.marks));
-  if (!question && !hasImage && steps.length === 0 && !hasLost) return '';
+  const practice = Array.isArray(rw.practice) ? rw.practice.filter((p) => p && Number.isFinite(p.q)) : [];
+  if (!question && !hasImage && steps.length === 0 && !hasLost && practice.length === 0) return '';
+  if (practice.length) return practiceSetBlock(practice, steps);
 
   const subject = question
     ? `the exact question they worked${steps.length ? `, and which steps the board found correct or not` : ''}`
