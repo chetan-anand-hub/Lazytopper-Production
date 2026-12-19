@@ -42,6 +42,18 @@ function pyqCountOf(bank: ReadonlyMap<string, CanonicalQuestion>, questions: rea
   }).length;
 }
 
+/**
+ * CHEM-SECTION-LABELS-1 - the start screen's section names. Chemistry (043) prints D = case-based (4 marks) and E = long answer
+ * (5 marks); the shared FM_BLUEPRINT / CT_BLUEPRINT name them the Maths way (D long, E case). Maths papers keep the shared rows.
+ */
+const CHEM_FM_SECTION: Readonly<Record<string, { label: string; marksEach: number }>> = {
+  D: { label: "Case-based", marksEach: 4 },
+  E: { label: "Long answer", marksEach: 5 },
+};
+const CHEM_CT_SECTION: Readonly<Record<string, { label: string; marksEach: number }>> = {
+  D: { label: "Case-based", marksEach: 4 },
+};
+
 function resolved(def: C12PaperDef, bank: readonly CanonicalQuestion[], id: C12Identity) {
   const tail = id.worksheetId.startsWith(def.worksheetIdPrefix) ? id.worksheetId.slice(def.worksheetIdPrefix.length) : id.worksheetId;
   const r = resolveC12Paper(def, bank, tail, id.createdAt ?? new Date().toISOString());
@@ -80,7 +92,7 @@ export function buildC12FullMockFrom(def: C12PaperDef, bank: readonly CanonicalQ
   const totalMarks = qs.reduce((s, q) => s + q.marks, 0);
   const blueprint: FMBlueprintRow[] = FM_BLUEPRINT.map((s) => {
     const rows = qs.filter((q) => q.section === s.section);
-    return { ...s, actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
+    return { ...s, ...(def.product === "chemistry" ? CHEM_FM_SECTION[s.section] : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
   });
   const objectiveCount = qs.filter((q) => q.section === "A").length;
   const pyqCount = pyqCountOf(byId, qs);
@@ -118,7 +130,7 @@ export function buildC12ChapterTestFrom(def: C12PaperDef, bank: readonly Canonic
   const totalMarks = qs.reduce((s, q) => s + q.marks, 0);
   const blueprint: CTBlueprintRow[] = CT_BLUEPRINT.map((s) => {
     const rows = qs.filter((q) => q.section === s.section);
-    return { ...s, actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
+    return { ...s, ...(def.product === "chemistry" ? CHEM_CT_SECTION[s.section] : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
   });
   const objectiveCount = qs.filter((q) => q.section === "A").length;
   return {

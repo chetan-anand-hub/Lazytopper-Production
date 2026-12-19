@@ -28,7 +28,7 @@ import type { SessionRecord } from "../../services/sessionRecords";
 // BANK-SPLIT-1 PR-2 (L2): both lookups read the generated id index (ids + tags of every
 // served row, no question content) instead of the bank, so this module leaves the bank graph.
 import { bankIndexEntries, bankRowMeta } from "../../data/bankChapters/bankIdIndex";
-import { stampFromPaper, stampLens } from "./sectionTypeLens";
+import { isChemistrySubject, paperSubjectOf, stampFromPaper, stampLens } from "./sectionTypeLens";
 import { sectionFromTotalMarks } from "../worksheet/worksheetMiSelector";
 import {
   aggregateFourType,
@@ -288,7 +288,7 @@ export function chapterTestScorecardVariant(input: ChapterTestVariantInput): Sco
     fourType: aggregateFourType(response),
     marksLost: aggregateMarksLost(response),
     // SCORECARD-SECTION-TYPE-1 - the bank row's REAL section (A-E, E no longer folded into D) and type.
-    ...sectionTypeLensFields(chapterTestLensResponse(response, input.questions)),
+    ...sectionTypeLensFields(chapterTestLensResponse(response, input.questions), paperSubjectOf(input.questions)),
     conceptLens: input.questions ? deriveChapterTestConceptLens(response, input.questions) : null,
     // NOT-ATTEMPTED-LINE-1 - a Chapter Test is one chapter: the line names its CONCEPTS with the most not-attempted marks.
     notAttemptedNote: input.questions ? notAttemptedNoteFor(deriveChapterTestConceptLens(response, input.questions), response) : null,
@@ -392,7 +392,7 @@ export function storedChapterTestScorecardVariant(
     fourType: record.fourType,
     // PR-2 (B7) — marks when the stored payload carries them; a count-only record stays counts (G5).
     marksLost: response ? aggregateMarksLost(response) : null,
-    ...(response ? sectionTypeLensFields(chapterTestLensResponse(response, conceptQuestions)) : {}),
+    ...(response ? sectionTypeLensFields(chapterTestLensResponse(response, conceptQuestions), record.subject) : {}),
     conceptLens: conceptQuestions ? deriveChapterTestConceptLens(response!, conceptQuestions) : null,
     notAttemptedNote: conceptQuestions && response ? notAttemptedNoteFor(deriveChapterTestConceptLens(response, conceptQuestions), response) : null,
     pending: null,
@@ -533,9 +533,12 @@ export function storedFullMockScorecardVariant(
             ),
             (r) => {
               const slot = sectionFromTotalMarks(r.totalMarks);
-              return slot ? { section: slot, sectionBasis: "bank" } : null;
+              // CHEM-SECTION-LABELS-1 - Chemistry (043) prints the 4-mark case studies as D and the 5-mark long answers as E.
+              const printed = slot && isChemistrySubject(record.subject) ? (slot === "D" ? "E" : slot === "E" ? "D" : slot) : slot;
+              return printed ? { section: printed, sectionBasis: "bank" } : null;
             },
           ),
+          record.subject,
         )
       : {}),
     chapterLens,

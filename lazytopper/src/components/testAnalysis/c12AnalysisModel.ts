@@ -18,7 +18,7 @@ import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { SessionPerQuestionPayload, SessionRecord } from "../../services/sessionRecords";
 import { effectiveTypeCounts, isGradedQuestion, marksLostToWork, questionMarksLost } from "../../lib/mistakeDisplay";
 import { isChallengeRow } from "../../lib/testSeriesC12/c12Eligibility";
-import { C12_CHAPTERS, c12ChapterTests, c12FullPapers, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
+import { C12_CHAPTERS, C12_TAG, c12ChapterTests, c12FullPapers, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { c12PaperPath } from "../../lib/testSeriesC12/c12Products";
 import { isUnattemptedLoss, MIN_CHAPTER_MARKS, missedOnly, type AnalysedQuestion, type AnalysisSurface } from "./testAnalysisModel";
 
@@ -162,7 +162,7 @@ export function c12ChapterTestsOf(product: C12Product, chapter: string): number[
 
 /** Numbers of the product's papers of a kind that the worksheetIds show as sat. */
 export function c12TakenNumbers(product: C12Product, kind: "chapter" | "mock", worksheetIds: Iterable<string>): Set<number> {
-  const tag = product === "standard" ? "s" : "a";
+  const tag = C12_TAG[product]; // CHEM-SECTION-LABELS-1: Chemistry is "c" (was read as Applied "a", so no Chemistry paper counted as taken)
   const re = new RegExp(`^${kind === "chapter" ? "ct" : "fm"}-c12${tag}-(\\d+)--`);
   const out = new Set<number>();
   for (const id of worksheetIds) {

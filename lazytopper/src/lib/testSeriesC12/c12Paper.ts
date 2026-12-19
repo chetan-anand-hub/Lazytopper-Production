@@ -103,7 +103,10 @@ export function resolveC12Paper(def: C12PaperDef, bank: readonly CanonicalQuesti
       // paper and the "Asked in" chip can name the set ("Asked in 2023 (Set 56/1/1) · 2024").
       ...(q.pyqYear ? { pyqYear: q.pyqYear } : {}),
       ...((q as { pyqSet?: string | number }).pyqSet ? { pyqSet: (q as { pyqSet?: string | number }).pyqSet } : {}),
-      bankSection: String(q.section),
+      // CHEM-SECTION-LABELS-1: the section the scorecard and graded sheet file this question under. Maths: the bank row's own
+      // letter (= its slot). Chemistry: the PRINTED 043 letter (the pinned slot; the bank stores D 5-mark long / E 4-mark case
+      // and c12Papers.guard pins c12RowSection(row) === slot), so the "By section" table agrees with the paper the student sat.
+      bankSection: def.product === "chemistry" ? spec.sections[i] : String(q.section),
       format: String(q.format),
     });
   });
