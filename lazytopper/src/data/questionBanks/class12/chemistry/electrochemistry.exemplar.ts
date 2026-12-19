@@ -593,7 +593,7 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The positive value of the standard electrode potential of Cu²⁺/Cu indicates that .\n(i) this redox couple is a stronger reducing agent than the H⁺/H₂ couple.\n(ii) this redox couple is a stronger oxidising agent than H⁺/H₂.\n(iii) Cu can displace H₂ from acid.\n(iv) Cu cannot displace H₂ from acid.\nWhich of the following combinations is correct?",
+    "questionText": "The positive value of the standard electrode potential of Cu²⁺/Cu indicates that ………\n(i) this redox couple is a stronger reducing agent than the H⁺/H₂ couple.\n(ii) this redox couple is a stronger oxidising agent than H⁺/H₂.\n(iii) Cu can displace H₂ from acid.\n(iv) Cu cannot displace H₂ from acid.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iv)",
       "(ii) and (iii)",
@@ -643,7 +643,7 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "The conductivity of an electrolytic solution depends on .\n(i) nature of electrolyte.\n(ii) concentration of electrolyte.\n(iii) power of the AC source.\n(iv) distance between the electrodes.\nWhich of the following combinations is correct?",
+    "questionText": "The conductivity of an electrolytic solution depends on ………\n(i) nature of electrolyte.\n(ii) concentration of electrolyte.\n(iii) power of the AC source.\n(iv) distance between the electrodes.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (ii)",
       "(i) and (iv)",
@@ -668,7 +668,7 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Λ°m(H₂O) is equal to .\n(i) Λ°m(HCl) + Λ°m(NaOH) − Λ°m(NaCl)\n(ii) Λ°m(HNO₃) + Λ°m(NaNO₃) − Λ°m(NaOH)\n(iii) Λ°(HNO₃) + Λ°m(NaOH) − Λ°m(NaNO₃)\n(iv) Λ°m(NH₄OH) + Λ°m(HCl) − Λ°m(NH₄Cl)\nWhich of the following combinations is correct?",
+    "questionText": "Λ°m(H₂O) is equal to ………\n(i) Λ°m(HCl) + Λ°m(NaOH) − Λ°m(NaCl)\n(ii) Λ°m(HNO₃) + Λ°m(NaNO₃) − Λ°m(NaOH)\n(iii) Λ°(HNO₃) + Λ°m(NaOH) − Λ°m(NaNO₃)\n(iv) Λ°m(NH₄OH) + Λ°m(HCl) − Λ°m(NH₄Cl)\nWhich of the following combinations is correct?",
     "options": [
       "(ii) and (iv)",
       "(i) and (iii)",
@@ -718,7 +718,7 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The molar conductivity of an ionic solution depends on .\n(i) temperature.\n(ii) distance between electrodes.\n(iii) concentration of electrolytes in solution.\n(iv) surface area of electrodes.\nWhich of the following combinations is correct?",
+    "questionText": "The molar conductivity of an ionic solution depends on ………\n(i) temperature.\n(ii) distance between electrodes.\n(iii) concentration of electrolytes in solution.\n(iv) surface area of electrodes.\nWhich of the following combinations is correct?",
     "options": [
       "(ii) and (iii)",
       "(i) and (iii)",

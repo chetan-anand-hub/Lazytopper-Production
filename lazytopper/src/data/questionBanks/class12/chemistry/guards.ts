@@ -73,6 +73,7 @@ export function checkC12CRows(rows: readonly C12CRow[]): string[] {
     if (pin === false && !(C12_CHEM_PIN_NOTES as readonly unknown[]).includes(q.pinNote)) errs.push(`${at}: pinEligible false needs a pinNote (${C12_CHEM_PIN_NOTES.join("|")})`);
     if (q.pinNote !== undefined && pin !== false) errs.push(`${at}: pinNote without pinEligible false`);
     if (pin === false && q.pinNote === "case-5-mark" && !(q.format === "Case-Based" && q.marks === 5)) errs.push(`${at}: case-5-mark is only for a 5-mark Case-Based row`);
+    if (pin === false && q.pinNote === "thin-5-mark" && !(q.format === "Long" && q.marks === 5)) errs.push(`${at}: thin-5-mark is only for a 5-mark Long row`);
     if (INTERNAL_CHOICE.test(q.questionText ?? "") && pin !== false) errs.push(`${at}: the stem prints an internal choice ("any N"): needs pinEligible false, pinNote "internal-choice"`);
     // Every 5-mark case study is off the papers: stored D prints as E (long answer) and the 4-mark case slot cannot take it.
     if (q.format === "Case-Based" && q.marks === 5 && !(pin === false && q.pinNote === "case-5-mark")) errs.push(`${at}: a 5-mark Case-Based row needs pinEligible false, pinNote "case-5-mark"`);

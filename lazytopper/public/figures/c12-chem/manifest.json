@@ -115,17 +115,10 @@
     },
     {
       "rowId": "C12C-CBQ-V2-97",
-      "kind": "page-crop",
-      "file": "/figures/c12-chem/C12C-CBQ-V2-97.webp",
-      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
-      "page": 60,
-      "bbox": [
-        125,
-        290.4,
-        440,
-        587.8
-      ],
-      "sha256": "3b7c511e1f590033bdb33fa3c45e137db33273967f9871a51b93e8f571b7fc12"
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-97.svg",
+      "sourceSvg": "papers3/figs/C12C-CBQ-V2-97.svg",
+      "sha256": "2d342e0ce1b79321aa4e6709ff95b1bde568fa499635f7fe9d4834dd68e9389f"
     },
     {
       "rowId": "C12C-CBQ-V2-99",
@@ -1245,7 +1238,7 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-LT-DGM-AMN-010A.svg",
       "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-010A.svg",
-      "sha256": "443cf5504bd8a913f11286249aac02e25897e989bebd9830fa53d9413d4b0bca"
+      "sha256": "bc1191415f0d73632e185db6d15b7c30b6d175a16feed4f0948e9dbff6e55b05"
     },
     {
       "rowId": "C12C-LT-DGM-AMN-010B",
@@ -2270,13 +2263,6 @@
       "sha256": "64373c544c79bd5fefe86154acf486bbc3dda8012cd2d8e5a64ea814423b937c"
     },
     {
-      "rowId": "C12C-NCERT-7-in-8",
-      "kind": "structure",
-      "file": "/figures/c12-chem/C12C-NCERT-7-in-8.svg",
-      "smiles": "[O-]c1ccccc1[N+](=O)[O-].[O-]c1ccc(cc1)[N+](=O)[O-]",
-      "sha256": "957d1e9ff05eaf8d8e1810388e74770e4159031190c565f43ae2ba77b27b88d2"
-    },
-    {
       "rowId": "C12C-NCERT-7-in-11",
       "kind": "page-crop",
       "file": "/figures/c12-chem/C12C-NCERT-7-in-11.webp",
@@ -2719,10 +2705,10 @@
       "bbox": [
         55,
         295.7,
-        560,
-        470
+        300,
+        405
       ],
-      "sha256": "ec6e074c423480e423055dc0a3ef2a2aabfec02b327f4383b9b29971977db34b"
+      "sha256": "3a7f6839c4225277bb2d9054c75467164eb3377bbb02568958c360fb52aa1126"
     },
     {
       "rowId": "C12C-PYQ-2024-56-1-3-19",
@@ -2928,11 +2914,11 @@
       "page": 5,
       "bbox": [
         65,
-        108,
+        116,
         425,
         180
       ],
-      "sha256": "ed3afc36c5a354eceda6edc2b97aac311a6560837790a7ce726048886bfb309f"
+      "sha256": "e9438a38acad6a97fe63da8ee2a1930066d22efd66c389de126ac27119a0ae56"
     },
     {
       "rowId": "C12C-PYQ-2024-56-4-1-08",
@@ -3401,7 +3387,7 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-SQP-2024-25-30A.svg",
       "sourceSvg": "content2/figs/C12C-SQP-2024-25-30A.svg",
-      "sha256": "37417e32f663a40196f16ddfe353ff4929f3cbc8c5d2b66ace4eb99f1927f41e"
+      "sha256": "5c2221a3bc065f45a8da8d1f5c0de0e71388af0062ec3422531d3e35abbe99c3"
     },
     {
       "rowId": "C12C-SQP-2024-25-30B",

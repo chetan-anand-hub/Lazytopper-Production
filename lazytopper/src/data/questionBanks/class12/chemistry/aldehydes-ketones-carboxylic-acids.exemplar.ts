@@ -361,7 +361,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Cannizzaro's reaction is NOT given by . (i) 1-methylcyclohexane-1-carbaldehyde (ii) benzaldehyde (iii) HCHO (iv) CH₃CHO",
+    "questionText": "Cannizzaro's reaction is NOT given by ……… (i) 1-methylcyclohexane-1-carbaldehyde (ii) benzaldehyde (iii) HCHO (iv) CH₃CHO",
     "options": [
       "1-Methylcyclohexane-1-carbaldehyde",
       "Benzaldehyde",

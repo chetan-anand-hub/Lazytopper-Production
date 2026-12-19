@@ -52,8 +52,9 @@ export const FORMAT = { MCQ: "MCQ", AR: "Assertion-Reasoning", VSA: "VSA", Short
 export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-cbq": "cbq", "cbse-casebank": "cbq", ncert: "ncert", "ncert-exemplar": "exemplar", authored: "authored" };
 /** CHEM-CONTENT-2: why a row is kept off board-pattern papers (pinEligible false). Pinned equal to chapters.ts by index.test.ts.
  *    internal-choice - "Do/Answer any N of …" inside one question: the paper's choice is printed inside one slot.
- *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer). */
-export const PIN_NOTES = ["internal-choice", "case-5-mark"];
+ *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer).
+ *    thin-5-mark     - a 5-mark long answer that is one single numerical (CHEM-PAPERS-1 review): too thin for a 5-mark Section E slot. */
+export const PIN_NOTES = ["internal-choice", "case-5-mark", "thin-5-mark"];
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const GROUP_ORDER = GROUPS;
 const GROUP_NOTE = {

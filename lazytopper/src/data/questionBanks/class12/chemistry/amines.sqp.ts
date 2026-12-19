@@ -246,7 +246,7 @@ export const C12C_AMINES_SQP: C12CRow[] = [
     "finalAnswer": "(a) basic strength falls as electronegativity rises; (b) 9.1; (c) 3.5",
     "isCompetencyBased": true,
     "requiresDiagram": true,
-    "diagramDescription": "Table: Substituent X | Electronegativity of X | Substituted piperidine pKa | Substituted propylamine | pKa"
+    "diagramDescription": "Table: Substituent X | Electronegativity of X | Substituted piperidine pKa | Substituted propylamine | Propylamine pKa"
   },
   {
     "id": "C12C-SQP-2024-25-30B",

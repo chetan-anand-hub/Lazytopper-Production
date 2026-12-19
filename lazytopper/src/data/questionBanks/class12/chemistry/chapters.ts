@@ -6,8 +6,9 @@ import { CLASS12_CHEMISTRY } from "../../../../curriculum/class12Chemistry";
 
 /** Why a row is kept off board-pattern papers (CHEM-CONTENT-2). Pinned equal to PIN_NOTES in scripts/c12chem/rowsToTs.mjs.
  *    internal-choice - "Do/Answer any N of …" inside one question (the choice would be printed inside one slot).
- *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer). */
-export const C12_CHEM_PIN_NOTES = ["internal-choice", "case-5-mark"] as const;
+ *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer).
+ *    thin-5-mark     - a 5-mark long answer that is one single numerical (CHEM-PAPERS-1 review): too thin for a 5-mark Section E slot. */
+export const C12_CHEM_PIN_NOTES = ["internal-choice", "case-5-mark", "thin-5-mark"] as const;
 export type C12ChemPinNote = (typeof C12_CHEM_PIN_NOTES)[number];
 
 /** A chemistry row. `variantFamily` groups practice variants (authored) and near-duplicate official rows (not yet a CanonicalQuestion

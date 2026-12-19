@@ -131,6 +131,10 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     expect(checkC12CRows([good({ pinEligible: true as unknown as false, pinNote: "internal-choice" })])).toHaveLength(2);
     expect(checkC12CRows([good({ pinNote: "internal-choice" })])).toHaveLength(1);
     expect(checkC12CRows([good({ pinEligible: false, pinNote: "case-5-mark" })])).toHaveLength(1);
+    // thin-5-mark (CHEM-PAPERS-1): only on a 5-mark long answer
+    const long5 = { section: "D", marks: 5, format: "Long" as const, solutionSteps: ["[5 marks] a"] };
+    expect(checkC12CRows([good({ ...long5, pinEligible: false, pinNote: "thin-5-mark" })])).toEqual([]);
+    expect(checkC12CRows([good({ pinEligible: false, pinNote: "thin-5-mark" })])).toHaveLength(1);
     // internal choice printed inside one stem must be kept off the papers
     const choice = "Attempt any five of the following : (a) x (b) y";
     expect(checkC12CRows([good({ questionText: choice })])).toHaveLength(1);

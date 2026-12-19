@@ -234,14 +234,14 @@ export const C12C_HALOALKANES_AND_HALOARENES_NCERT: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Name the following halides according to the IUPAC system and classify them as alkyl, allyl, benzyl, vinyl or aryl halides: (vii) CH₃C(Cl)(C₂H₅)CH₂CH₃ (viii) CH₃CH=C(Cl)CH₂CH(CH₃)₂ (ix) CH₃CH=CHC(Br)(CH₃)₂ (x) p-ClC₆H₄CH₂CH(CH₃)₂ (xi) m-ClCH₂C₆H₄CH₂C(CH₃)₃ (xii) o-BrC₆H₄CH(CH₃)CH₂CH₃",
-    "answer": "(vii) 3-chloro-3-methylpentane, tertiary alkyl; (viii) 3-chloro-5-methylhex-2-ene, vinyl; (ix) 4-bromo-4-methylpent-2-ene, tertiary allylic; (x) 1-chloro-4-(2-methylpropyl)benzene, aryl; (xi) 1-(chloromethyl)-3-(2,2-dimethylpropyl)benzene, primary benzylic; (xii) 1-bromo-2-(1-methylpropyl)benzene [2-(2-bromophenyl)butane], aryl",
+    "questionText": "Name the following halides according to the IUPAC system and classify them as alkyl, allyl, benzyl, vinyl or aryl halides: (i) CH₃C(Cl)(C₂H₅)CH₂CH₃ (ii) CH₃CH=C(Cl)CH₂CH(CH₃)₂ (iii) CH₃CH=CHC(Br)(CH₃)₂ (iv) p-ClC₆H₄CH₂CH(CH₃)₂ (v) m-ClCH₂C₆H₄CH₂C(CH₃)₃ (vi) o-BrC₆H₄CH(CH₃)CH₂CH₃",
+    "answer": "(i) 3-chloro-3-methylpentane, tertiary alkyl; (ii) 3-chloro-5-methylhex-2-ene, vinyl; (iii) 4-bromo-4-methylpent-2-ene, tertiary allylic; (iv) 1-chloro-4-(2-methylpropyl)benzene, aryl; (v) 1-(chloromethyl)-3-(2,2-dimethylpropyl)benzene, primary benzylic; (vi) 1-bromo-2-(1-methylpropyl)benzene [2-(2-bromophenyl)butane], aryl",
     "solutionSteps": [
-      "[1 mark] (vii) 3-Chloro-3-methylpentane (tertiary alkyl); (viii) 3-chloro-5-methylhex-2-ene (vinyl, Cl on the sp² carbon).",
-      "[1 mark] (ix) 4-Bromo-4-methylpent-2-ene (tertiary allylic); (x) 1-chloro-4-(2-methylpropyl)benzene (aryl).",
-      "[1 mark] (xi) 1-(Chloromethyl)-3-(2,2-dimethylpropyl)benzene (primary benzylic); (xii) 1-bromo-2-(1-methylpropyl)benzene (aryl)."
+      "[1 mark] (i) 3-Chloro-3-methylpentane (tertiary alkyl); (ii) 3-chloro-5-methylhex-2-ene (vinyl, Cl on the sp² carbon).",
+      "[1 mark] (iii) 4-Bromo-4-methylpent-2-ene (tertiary allylic); (iv) 1-chloro-4-(2-methylpropyl)benzene (aryl).",
+      "[1 mark] (v) 1-(Chloromethyl)-3-(2,2-dimethylpropyl)benzene (primary benzylic); (vi) 1-bromo-2-(1-methylpropyl)benzene (aryl)."
     ],
-    "finalAnswer": "(vii) 3-chloro-3-methylpentane, tertiary alkyl; (viii) 3-chloro-5-methylhex-2-ene, vinyl; (ix) 4-bromo-4-methylpent-2-ene, tertiary allylic; (x) 1-chloro-4-(2-methylpropyl)benzene, aryl; (xi) 1-(chloromethyl)-3-(2,2-dimethylpropyl)benzene, primary benzylic; (xii) 1-bromo-2-(1-methylpropyl)benzene [2-(2-bromophenyl)butane], aryl",
+    "finalAnswer": "(i) 3-chloro-3-methylpentane, tertiary alkyl; (ii) 3-chloro-5-methylhex-2-ene, vinyl; (iii) 4-bromo-4-methylpent-2-ene, tertiary allylic; (iv) 1-chloro-4-(2-methylpropyl)benzene, aryl; (v) 1-(chloromethyl)-3-(2,2-dimethylpropyl)benzene, primary benzylic; (vi) 1-bromo-2-(1-methylpropyl)benzene [2-(2-bromophenyl)butane], aryl",
     "isCompetencyBased": false
   },
   {

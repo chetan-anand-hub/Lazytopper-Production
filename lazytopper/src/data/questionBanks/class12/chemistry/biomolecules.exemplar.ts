@@ -693,7 +693,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Carbohydrates are classified on the basis of their behaviour on hydrolysis and also as reducing or non-reducing sugars. Sucrose is a .\n(i) monosaccharide\n(ii) disaccharide\n(iii) reducing sugar\n(iv) non-reducing sugar\nWhich of the following combinations is correct?",
+    "questionText": "Carbohydrates are classified on the basis of their behaviour on hydrolysis and also as reducing or non-reducing sugars. Sucrose is a ………\n(i) monosaccharide\n(ii) disaccharide\n(iii) reducing sugar\n(iv) non-reducing sugar\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iv)",
       "(ii) and (iv)",
@@ -793,7 +793,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Lysine, H₂N–(CH₂)₄–CH(NH₂)–COOH, is .\n(i) an α-amino acid\n(ii) a basic amino acid\n(iii) an amino acid synthesised in the body\n(iv) a β-amino acid\nWhich of the following combinations is correct?",
+    "questionText": "Lysine, H₂N–(CH₂)₄–CH(NH₂)–COOH, is ………\n(i) an α-amino acid\n(ii) a basic amino acid\n(iii) an amino acid synthesised in the body\n(iv) a β-amino acid\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iii)",
       "(i) and (ii)",

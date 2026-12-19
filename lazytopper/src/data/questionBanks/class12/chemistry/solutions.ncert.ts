@@ -933,7 +933,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] ΔTf = i Kf m = 1.0634 × 1.86 × 0.3265 = 0.65 K."
     ],
     "finalAnswer": "≈ 0.65 K",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-33",
@@ -956,7 +958,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Hence van't Hoff factor = 1.0753 and Ka = 3.07 × 10⁻³."
     ],
     "finalAnswer": "i = 1.0753; Ka = 3.07 × 10⁻³",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-34",

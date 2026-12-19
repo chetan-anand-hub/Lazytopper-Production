@@ -573,7 +573,7 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The most reactive amine towards dilute hydrochloric acid is . (i) CH₃NH₂ (ii) (CH₃)₂NH (iii) (CH₃)₃N (iv) aniline",
+    "questionText": "The most reactive amine towards dilute hydrochloric acid is ……… (i) CH₃NH₂ (ii) (CH₃)₂NH (iii) (CH₃)₃N (iv) aniline",
     "options": [
       "CH₃NH₂",
       "(CH₃)₂NH",
@@ -727,7 +727,7 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Among the following amines, the strongest Brønsted base is . (i) aniline (ii) ammonia (iii) pyrrole (iv) pyrrolidine",
+    "questionText": "Among the following amines, the strongest Brønsted base is ……… (i) aniline (ii) ammonia (iii) pyrrole (iv) pyrrolidine",
     "options": [
       "Aniline",
       "Ammonia",

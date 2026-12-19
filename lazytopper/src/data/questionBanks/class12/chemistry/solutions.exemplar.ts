@@ -818,7 +818,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Relative lowering of vapour pressure is a colligative property because .\n(i) it depends on the concentration of a non-electrolyte solute in solution and does not depend on the nature of the solute molecules.\n(ii) it depends on the number of particles of an electrolyte solute in solution and does not depend on the nature of the solute particles.\n(iii) it depends on the concentration of a non-electrolyte solute in solution as well as on the nature of the solute molecules.\n(iv) it depends on the concentration of an electrolyte or non-electrolyte solute in solution as well as on the nature of the solute molecules.\nWhich of the following combinations is correct?",
+    "questionText": "Relative lowering of vapour pressure is a colligative property because ………\n(i) it depends on the concentration of a non-electrolyte solute in solution and does not depend on the nature of the solute molecules.\n(ii) it depends on the number of particles of an electrolyte solute in solution and does not depend on the nature of the solute particles.\n(iii) it depends on the concentration of a non-electrolyte solute in solution as well as on the nature of the solute molecules.\n(iv) it depends on the concentration of an electrolyte or non-electrolyte solute in solution as well as on the nature of the solute molecules.\nWhich of the following combinations is correct?",
     "options": [
       "(ii) and (iii)",
       "(i) and (iv)",
@@ -843,7 +843,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "The van't Hoff factor i is given by the expression .\n(i) i = Normal molar mass / Abnormal molar mass\n(ii) i = Abnormal molar mass / Normal molar mass\n(iii) i = Observed colligative property / Calculated colligative property\n(iv) i = Calculated colligative property / Observed colligative property\nWhich of the following combinations is correct?",
+    "questionText": "The van't Hoff factor i is given by the expression ………\n(i) i = Normal molar mass / Abnormal molar mass\n(ii) i = Abnormal molar mass / Normal molar mass\n(iii) i = Observed colligative property / Calculated colligative property\n(iv) i = Calculated colligative property / Observed colligative property\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (ii)",
       "(i) and (iii)",
@@ -893,7 +893,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "In isotonic solutions .\n(i) solute and solvent both are the same.\n(ii) osmotic pressure is the same.\n(iii) solute and solvent may or may not be the same.\n(iv) solute is always the same, solvent may be different.\nWhich of the following combinations is correct?",
+    "questionText": "In isotonic solutions ………\n(i) solute and solvent both are the same.\n(ii) osmotic pressure is the same.\n(iii) solute and solvent may or may not be the same.\n(iv) solute is always the same, solvent may be different.\nWhich of the following combinations is correct?",
     "options": [
       "(ii) and (iv)",
       "(ii) and (iii)",
@@ -945,7 +945,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Colligative properties are observed when .\n(i) a non-volatile solid is dissolved in a volatile liquid.\n(ii) a non-volatile liquid is dissolved in another volatile liquid.\n(iii) a gas is dissolved in a non-volatile liquid.\n(iv) a volatile liquid is dissolved in another volatile liquid.\nWhich of the following combinations is correct?",
+    "questionText": "Colligative properties are observed when ………\n(i) a non-volatile solid is dissolved in a volatile liquid.\n(ii) a non-volatile liquid is dissolved in another volatile liquid.\n(iii) a gas is dissolved in a non-volatile liquid.\n(iv) a volatile liquid is dissolved in another volatile liquid.\nWhich of the following combinations is correct?",
     "options": [
       "(ii) and (iii)",
       "(i) and (iii)",

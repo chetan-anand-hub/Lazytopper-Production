@@ -581,7 +581,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "An aqueous pink solution of cobalt(II) chloride changes to deep blue on addition of excess HCl. This is because .\n(i) [Co(H₂O)₆]²⁺ is transformed into [CoCl₆]⁴⁻.\n(ii) [Co(H₂O)₆]²⁺ is transformed into [CoCl₄]²⁻.\n(iii) tetrahedral complexes have smaller crystal field splitting than octahedral complexes.\n(iv) tetrahedral complexes have larger crystal field splitting than octahedral complexes.\nWhich of the following combinations is correct?",
+    "questionText": "An aqueous pink solution of cobalt(II) chloride changes to deep blue on addition of excess HCl. This is because ………\n(i) [Co(H₂O)₆]²⁺ is transformed into [CoCl₆]⁴⁻.\n(ii) [Co(H₂O)₆]²⁺ is transformed into [CoCl₄]²⁻.\n(iii) tetrahedral complexes have smaller crystal field splitting than octahedral complexes.\n(iv) tetrahedral complexes have larger crystal field splitting than octahedral complexes.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iii)",
       "(ii) and (iv)",

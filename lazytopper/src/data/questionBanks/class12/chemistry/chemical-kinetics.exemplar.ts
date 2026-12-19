@@ -683,7 +683,7 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The rate law cannot be determined from the balanced chemical equation if .\n(i) a reverse reaction is involved.\n(ii) it is an elementary reaction.\n(iii) it is a sequence of elementary reactions.\n(iv) any of the reactants is in excess.\nWhich of the following combinations is correct?",
+    "questionText": "The rate law cannot be determined from the balanced chemical equation if ………\n(i) a reverse reaction is involved.\n(ii) it is an elementary reaction.\n(iii) it is a sequence of elementary reactions.\n(iv) any of the reactants is in excess.\nWhich of the following combinations is correct?",
     "options": [
       "(i), (ii) and (iii)",
       "(i), (ii) and (iv)",
@@ -733,7 +733,7 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "For a complex reaction .\n(i) order of the overall reaction is the same as the molecularity of the slowest step.\n(ii) order of the overall reaction is less than the molecularity of the slowest step.\n(iii) order of the overall reaction is greater than the molecularity of the slowest step.\n(iv) molecularity of the slowest step is never zero or non-integer.\nWhich of the following combinations is correct?",
+    "questionText": "For a complex reaction ………\n(i) order of the overall reaction is the same as the molecularity of the slowest step.\n(ii) order of the overall reaction is less than the molecularity of the slowest step.\n(iii) order of the overall reaction is greater than the molecularity of the slowest step.\n(iv) molecularity of the slowest step is never zero or non-integer.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (ii)",
       "(i) and (iv)",

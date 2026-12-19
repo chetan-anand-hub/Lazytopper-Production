@@ -922,16 +922,16 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "An electrochemical cell behaves like an electrolytic cell when",
     "options": [
-      "Ecell = Eexternal",
+      "Ecell = Eₑₓₜₑᵣₙₐₗ",
       "Ecell = 0",
-      "Eexternal > Ecell",
-      "Eexternal < Ecell"
+      "Eₑₓₜₑᵣₙₐₗ > Ecell",
+      "Eₑₓₜₑᵣₙₐₗ < Ecell"
     ],
-    "answer": "Eexternal > Ecell",
+    "answer": "Eₑₓₜₑᵣₙₐₗ > Ecell",
     "solutionSteps": [
-      "[1 mark] Correct option is (C) Eexternal > Ecell: when the opposing external potential exceeds the cell potential, current is forced in the reverse direction."
+      "[1 mark] Correct option is (C) Eₑₓₜₑᵣₙₐₗ > Ecell: when the opposing external potential exceeds the cell potential, current is forced in the reverse direction."
     ],
-    "finalAnswer": "(C) Eexternal > Ecell",
+    "finalAnswer": "(C) Eₑₓₜₑᵣₙₐₗ > Ecell",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "56/4/2"

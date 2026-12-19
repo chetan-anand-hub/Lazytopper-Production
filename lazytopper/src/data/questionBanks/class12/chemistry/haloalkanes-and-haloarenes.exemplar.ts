@@ -262,7 +262,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The order of reactivity of the following alcohols with halogen acids is . (A) CH₃CH₂CH₂OH (B) CH₃CH₂CH(OH)CH₃ (C) CH₃CH₂C(CH₃)₂OH",
+    "questionText": "The order of reactivity of the following alcohols with halogen acids is ……… (A) CH₃CH₂CH₂OH (B) CH₃CH₂CH(OH)CH₃ (C) CH₃CH₂C(CH₃)₂OH",
     "options": [
       "(A) > (B) > (C)",
       "(C) > (B) > (A)",
@@ -723,7 +723,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The reaction of toluene with chlorine in the presence of iron and in the absence of light yields . (i) benzyl chloride (ii) o-chlorotoluene (iii) p-chlorotoluene (iv) a mixture of (ii) and (iii)",
+    "questionText": "The reaction of toluene with chlorine in the presence of iron and in the absence of light yields ……… (i) benzyl chloride (ii) o-chlorotoluene (iii) p-chlorotoluene (iv) a mixture of (ii) and (iii)",
     "options": [
       "Benzyl chloride",
       "o-Chlorotoluene",

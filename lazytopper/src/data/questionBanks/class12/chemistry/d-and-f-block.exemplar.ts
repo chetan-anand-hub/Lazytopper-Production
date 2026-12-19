@@ -850,7 +850,7 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "In the form of dichromate, Cr(VI) is a strong oxidising agent in acidic medium but Mo(VI) in MoO₃ and W(VI) in WO₃ are not because .\n(i) Cr(VI) is more stable than Mo(VI) and W(VI).\n(ii) Mo(VI) and W(VI) are more stable than Cr(VI).\n(iii) Higher oxidation states of heavier members of group 6 of the transition series are more stable.\n(iv) Lower oxidation states of heavier members of group 6 of the transition series are more stable.\nWhich of the following combinations is correct?",
+    "questionText": "In the form of dichromate, Cr(VI) is a strong oxidising agent in acidic medium but Mo(VI) in MoO₃ and W(VI) in WO₃ are not because ………\n(i) Cr(VI) is more stable than Mo(VI) and W(VI).\n(ii) Mo(VI) and W(VI) are more stable than Cr(VI).\n(iii) Higher oxidation states of heavier members of group 6 of the transition series are more stable.\n(iv) Lower oxidation states of heavier members of group 6 of the transition series are more stable.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (ii)",
       "(ii) and (iii)",
@@ -1000,7 +1000,7 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Although +3 is the characteristic oxidation state for lanthanoids, cerium also shows +4 because .\n(i) it has variable ionisation enthalpy.\n(ii) it has a tendency to attain noble gas configuration.\n(iii) it has a tendency to attain f⁰ configuration.\n(iv) it resembles Pb⁴⁺.\nWhich of the following combinations is correct?",
+    "questionText": "Although +3 is the characteristic oxidation state for lanthanoids, cerium also shows +4 because ………\n(i) it has variable ionisation enthalpy.\n(ii) it has a tendency to attain noble gas configuration.\n(iii) it has a tendency to attain f⁰ configuration.\n(iv) it resembles Pb⁴⁺.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iii)",
       "(ii) and (iv)",
