@@ -298,6 +298,16 @@ describe("C12-STORED-SHEET-1 · Chapter Test reopened result - answer key", () =
     noRecordingCalls();
   }, 120000);
 
+  it("★★ review must-fix: another chapter's test reopened on this chapter's page -> no answer key, no graded sheet", async () => {
+    const OTHER = "CT-M-POLYNOMIALS-03";
+    store.list = [record({ id: OTHER, topicKeys: ["polynomials"], title: "Polynomials · Test #3", perQuestionRef: `ct:${OTHER}`, dedupKey: `student-1::${OTHER}` })];
+    mount(`${PAGE}?review=${OTHER}`);
+    await screen.findByRole("button", { name: "Done" }, { timeout: 60000 });
+    expect(document.body.textContent).toContain("Polynomials · Test #3");
+    expect(screen.queryByRole("button", { name: /Download worked solutions/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Download graded answer sheet/ })).toBeNull();
+  }, 90000);
+
   it("★ not entitled to downloads (and no paywall on a non-series test) -> no answer key, as the live card", async () => {
     tsGate.canDownload = false;
     mount(`${PAGE}?review=${CODE}`);

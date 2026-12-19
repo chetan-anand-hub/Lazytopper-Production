@@ -24,7 +24,7 @@ import { useActiveTime } from "../components/meProgress/useActiveTime";
 import { notAttemptedNoteFor } from "../lib/notAttemptedLine";
 import { deltaArrow, notAttemptedDeltaNote } from "../components/results/scoreDelta";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
-import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
+import { paperSessionSubject, repairRecordSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -963,13 +963,16 @@ export default function FullMockPage() {
   // tutor trip, so the live paper is gone: the sheet is rebuilt from the stored payload + the
   // record's bank ids). Offered only when something was graded and the detail lock is open.
   const [reopenDownloading, setReopenDownloading] = useState(false);
+  // C12-STORED-SHEET-1 (review must-fix) - this page's download access is for ITS paper's subject; a reopened record of another
+  // subject (the history lists every subject) gets no graded sheet or answer key here. A Class 12 page reads only its own sittings.
+  const reopenDownloadAccess = seriesDownloadAccess && !!reopen && (!!pc || repairRecordSubject(reopen.record).subject === c10SessionSubject);
   const reopenSheetOpen =
     useDetailLock(
       reopen ? { kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId } : undefined,
       Boolean(reopen && hasStoredPaperSheet(reopen.response)),
     ) === "open";
   const downloadReopenSheet = useCallback(async () => {
-    if (!reopen || reopenDownloading) return;
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
     setReopenDownloading(true);
     setPdfError(null);
     setPdfProgress(PDF_MAKING_LINE);
@@ -981,7 +984,7 @@ export default function FullMockPage() {
       setReopenDownloading(false);
       setPdfProgress(null);
     }
-  }, [reopen, reopenDownloading, onPdfProgress]);
+  }, [reopen, reopenDownloading, reopenDownloadAccess, onPdfProgress]);
 
   // ── History panel + banner ───────────────────────────────────────────────────
   const [panelOpen, setPanelOpen] = useState(false);
@@ -2119,7 +2122,7 @@ export default function FullMockPage() {
   // C12-STORED-SHEET-1 (owner, 19 Dec 2026) - the reopened result's answer key: the SAME worked-solutions PDF the live "Solution key"
   // prints, for the paper rebuilt from its record (Class 12 from its own bank, lazy), under the SAME access gate and download guard.
   const downloadReopenSolution = useCallback(async () => {
-    if (!reopen || reopenDownloading || !seriesDownloadAccess) return;
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
     setReopenDownloading(true);
     setPdfError(null);
     try {
@@ -2135,7 +2138,7 @@ export default function FullMockPage() {
     } finally {
       setReopenDownloading(false);
     }
-  }, [reopen, reopenDownloading, seriesDownloadAccess, guardDownload, c10SessionSubject]);
+  }, [reopen, reopenDownloading, reopenDownloadAccess, guardDownload, c10SessionSubject]);
   const downloadPaper = useCallback(async () => {
     if (!paperForExport || downloading || !seriesDownloadAccess) return;
     // CT-RESUME-2: downloading the NEW draw (not the mock being sat) is a new paper.
@@ -2510,11 +2513,11 @@ export default function FullMockPage() {
                     return c ? customPaperLabel(c.chapters.length) : null;
                   })(),
                 }),
-            ...(seriesDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
+            ...(reopenDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
               : {}),
             // C12-STORED-SHEET-1 - the answer key, gated exactly as the live card's (an owner downloads; else the view-only paywall).
-            ...(seriesDownloadAccess
+            ...(reopenDownloadAccess
               ? { onDownloadSolution: () => void downloadReopenSolution() }
               : dlPaywallOn
                 ? { onDownloadSolution: openDlPaywall }

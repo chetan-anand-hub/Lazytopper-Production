@@ -285,6 +285,16 @@ describe("C12-STORED-SHEET-1 · Full Mock reopened result - answer key", () => {
     expect(writes.record).not.toHaveBeenCalled();
   }, 120000);
 
+  it("★★ review must-fix: a Science mock reopened on the Maths page (Maths access only) -> no answer key, no graded sheet", async () => {
+    const SCI = "FM-S-02";
+    store.list = [record({ id: SCI, subject: "science", worksheetId: "fm-s-1", title: "Science · Mock #2", perQuestionRef: `fm:${SCI}`, dedupKey: `student-1::${SCI}` })];
+    mount(`${PAGE}?review=${SCI}`);
+    await screen.findByRole("button", { name: "Done" }, { timeout: 60000 });
+    expect(document.body.textContent).toContain("Science · Mock #2");
+    expect(screen.queryByRole("button", { name: /Download worked solutions/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Download graded answer sheet/ })).toBeNull();
+  }, 90000);
+
   it("★ not entitled to downloads (and no paywall on a non-series paper) -> no answer key, as the live card", async () => {
     tsGate.canDownload = false;
     mount(`${PAGE}?review=${CODE}`);

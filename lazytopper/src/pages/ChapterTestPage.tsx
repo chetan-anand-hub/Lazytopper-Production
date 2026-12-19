@@ -749,13 +749,16 @@ export default function ChapterTestPage() {
   // tutor trip, so the live paper is gone: the sheet is rebuilt from the stored payload + the
   // record's bank ids). Offered only when something was graded and the detail lock is open.
   const [reopenDownloading, setReopenDownloading] = useState(false);
+  // C12-STORED-SHEET-1 (review must-fix) - this page's download access is for ITS chapter; ?review=<id> can reopen another chapter's
+  // test, which gets no graded sheet or answer key here. A Class 12 page reads only its own sittings.
+  const reopenDownloadAccess = seriesDownloadAccess && !!reopen && (!!pc || topicRecords.some((r) => r.id === reopen.record.id));
   const reopenSheetOpen =
     useDetailLock(
       reopen ? { kind: "chapter-test", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId } : undefined,
       Boolean(reopen && hasStoredPaperSheet(reopen.response)),
     ) === "open";
   const downloadReopenSheet = useCallback(async () => {
-    if (!reopen || reopenDownloading) return;
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
     setReopenDownloading(true);
     setPdfError(null);
     setPdfProgress(PDF_MAKING_LINE);
@@ -767,11 +770,11 @@ export default function ChapterTestPage() {
       setReopenDownloading(false);
       setPdfProgress(null);
     }
-  }, [reopen, reopenDownloading, onPdfProgress]);
+  }, [reopen, reopenDownloading, reopenDownloadAccess, onPdfProgress]);
   // C12-STORED-SHEET-1 (owner, 19 Dec 2026) - the reopened result's answer key: the SAME worked-solutions PDF the live "Solution key"
   // prints, for the paper rebuilt from its record (Class 12 from its own bank, lazy), under the SAME access gate and download guard.
   const downloadReopenSolution = useCallback(async () => {
-    if (!reopen || reopenDownloading || !seriesDownloadAccess) return;
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
     setReopenDownloading(true);
     setPdfError(null);
     try {
@@ -787,7 +790,7 @@ export default function ChapterTestPage() {
     } finally {
       setReopenDownloading(false);
     }
-  }, [reopen, reopenDownloading, seriesDownloadAccess, guardDownload, topicKey]);
+  }, [reopen, reopenDownloading, reopenDownloadAccess, guardDownload, topicKey]);
 
   // GRADING-JOBS-1 J2 — a background grade of this chapter's test survives a reload: the paper,
   // its frozen objective score and its code are stored WITH the job (the answers were already
@@ -2105,11 +2108,11 @@ export default function ChapterTestPage() {
             }),
             response: reopen.response,
             awaitingDetail: reopen.awaitingDetail,
-            ...(seriesDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
+            ...(reopenDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
               : {}),
             // C12-STORED-SHEET-1 - the answer key, gated exactly as the live card's (an owner downloads; else the view-only paywall).
-            ...(seriesDownloadAccess
+            ...(reopenDownloadAccess
               ? { onDownloadSolution: () => void downloadReopenSolution() }
               : dlPaywallOn
                 ? { onDownloadSolution: openDlPaywall }
