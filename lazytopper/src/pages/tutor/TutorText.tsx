@@ -20,11 +20,20 @@ export interface TextPart {
 
 const BOLD = /\*\*(?!\s)([^*\n]+?)(?<!\s)\*\*/g;
 
-/** Is the position `at` inside an unclosed \( or \[ math span of `text`? */
-function insideMath(text: string, at: number): boolean {
+/** Is the position `at` inside an unclosed \( or \[ math span of `text`?
+ *  TUTOR-FIX-1219 ([FU-TUTOR-INSIDEMATH-LINEBREAK]): a LaTeX line break `\\` (as in `\\[2pt]`) is one token, never the
+ *  start of a `\[` delimiter — counting it as one left every later bullet and bold in the reply raw. */
+export function insideMath(text: string, at: number): boolean {
   const head = text.slice(0, at);
-  const open = (head.match(/\\\(/g) ?? []).length - (head.match(/\\\)/g) ?? []).length;
-  const openDisplay = (head.match(/\\\[/g) ?? []).length - (head.match(/\\\]/g) ?? []).length;
+  let open = 0;
+  let openDisplay = 0;
+  for (const m of head.matchAll(/\\\\|\\[()[\]]/g)) {
+    const tok = m[0];
+    if (tok === "\\(") open += 1;
+    else if (tok === "\\)") open -= 1;
+    else if (tok === "\\[") openDisplay += 1;
+    else if (tok === "\\]") openDisplay -= 1;
+  }
   return open > 0 || openDisplay > 0;
 }
 
@@ -50,6 +59,109 @@ export function splitBold(text: string): TextPart[] {
   }
   if (last < text.length) parts.push({ text: text.slice(last), bold: false });
   return parts.length ? parts : [{ text, bold: false }];
+}
+
+// TUTOR-FIX-1219 (item 2) — `*weaker*` showed with its asterisks. One star on each side of a word run, outside maths, is
+// emphasis. Never: a `**` (bold is split first), a line bullet (tidyBullets turns `* ` into `• ` first), a product
+// (`2*3*4`, `a * b`: the star must touch a word on the inside and must NOT touch a word, digit or backslash outside).
+const ITALIC = /(?<![*\w\\])\*(?![\s*])([^*\n]+?)(?<![\s*\\])\*(?![*\w])/g;
+
+export interface ItalicPart {
+  text: string;
+  italic: boolean;
+}
+
+/** Split plain (non-bold) text into plain and italic parts. Pure; a star inside an open math span is left alone. */
+export function splitItalic(text: string): ItalicPart[] {
+  const parts: ItalicPart[] = [];
+  let last = 0;
+  for (const m of text.matchAll(ITALIC)) {
+    const at = m.index ?? 0;
+    if (insideMath(text, at)) continue;
+    if (at > last) parts.push({ text: text.slice(last, at), italic: false });
+    parts.push({ text: m[1], italic: true });
+    last = at + m[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last), italic: false });
+  return parts.length ? parts : [{ text, italic: false }];
+}
+
+// TUTOR-FIX-1219 (item 3) — the model put a whole sentence in a displayed formula:
+// `\[ \text{Let AB be the tower of height } 50 \text{ m, and C be the point on the ground at a distance } x ... \]`.
+// KaTeX drew it as one unbreakable line that ran off the bubble with a sideways scrollbar. A formula whose \text{}
+// holds a sentence (SIX words or more) is prose: it is rewritten as ordinary text, with any real maths between the
+// \text{} groups kept as small inline formulas \( ... \), so it wraps like the rest of the reply. A short label
+// (`\text{ cm}`, `\text{area of } \triangle ABC`) is untouched. Display only: the stored message is unchanged.
+const TEXT_GROUP = /\\(?:text|mathrm|textrm)\{([^{}]*)\}/g;
+const PROSE_WORDS = 6;
+
+function proseOfFormula(latex: string): string | null {
+  const words = [...latex.matchAll(TEXT_GROUP)].map((m) => m[1]).join(" ").trim().split(/\s+/).filter(Boolean);
+  if (words.length < PROSE_WORDS) return null;
+  let out = "";
+  let last = 0;
+  const addMath = (chunk: string) => {
+    const parts = chunk.split(/\\\\(?:\[[^\]]*\])?/);
+    parts.forEach((p, i) => {
+      if (i > 0) out += "\n";
+      const m = p.replace(/\\[,;:! ]|\\q?quad\b|~/g, " ").replace(/^[\s&]+|[\s&]+$/g, "");
+      if (m) out += /^[.,;:!?]+$/.test(m) ? m : `\\(${m}\\)`;
+    });
+  };
+  for (const m of latex.matchAll(TEXT_GROUP)) {
+    const at = m.index ?? 0;
+    addMath(latex.slice(last, at));
+    if (out && !/\s$/.test(out) && !/^\s/.test(m[1]) && last !== at) out += " ";
+    out += m[1];
+    last = at + m[0].length;
+  }
+  const tail = latex.slice(last);
+  if (tail.trim()) {
+    if (out && !/\s$/.test(out)) out += " ";
+    addMath(tail);
+  }
+  return out.replace(/[ \t]{2,}/g, " ").trim();
+}
+
+/** Rewrite a \[ ... \] or \( ... \) formula that holds a sentence as wrapping text. Pure; anything else is unchanged. */
+export function unwrapProseMath(text: string): string {
+  if (!/\\(?:text|mathrm|textrm)\{/.test(text)) return text;
+  let out = "";
+  let i = 0;
+  let copied = 0;
+  while (i < text.length) {
+    if (text[i] !== "\\") {
+      i += 1;
+      continue;
+    }
+    const kind = text[i + 1];
+    if (kind !== "[" && kind !== "(") {
+      i += 2; // any other escape, "\\" included: "\\[2pt]" is not a delimiter
+      continue;
+    }
+    const closeTok = kind === "[" ? "\\]" : "\\)";
+    let j = i + 2;
+    let close = -1;
+    while (j < text.length) {
+      if (text[j] === "\\") {
+        if (text.startsWith(closeTok, j)) {
+          close = j;
+          break;
+        }
+        j += 2;
+        continue;
+      }
+      j += 1;
+    }
+    if (close === -1) break;
+    const prose = proseOfFormula(text.slice(i + 2, close));
+    if (prose !== null) {
+      out += text.slice(copied, i) + prose;
+      copied = close + 2;
+    }
+    i = close + 2;
+  }
+  return copied === 0 ? text : out + text.slice(copied);
 }
 
 /** TUTOR-MATH-NEST-1 - the model sometimes wraps one formula twice: `\(\[x\]\)`, `\[\(x\)\]`, `$\[x\]$`, `\[$x$\]`. KaTeX
@@ -142,10 +254,22 @@ export function tidyFormulaBreaks(text: string): string {
 
 export function TutorText({ text: raw }: { text: string }): React.ReactElement {
   const parts = useMemo(
-    () => splitBold(tidyBullets(unnestMath(String(raw ?? "")))).map((p) => (p.bold ? p : { ...p, text: tidyFormulaBreaks(p.text) })),
+    () =>
+      splitBold(tidyBullets(unwrapProseMath(unnestMath(String(raw ?? ""))))).map((p) =>
+        p.bold ? p : { ...p, text: tidyFormulaBreaks(p.text) },
+      ),
     [raw],
   );
-  if (parts.length === 1 && !parts[0].bold) return <MathText text={parts[0].text} />;
+  const plain = (text: string, key: number) => {
+    const it = splitItalic(text);
+    if (it.length === 1 && !it[0].italic) return <MathText key={key} text={text} />;
+    return (
+      <React.Fragment key={key}>
+        {it.map((q, j) => (q.italic ? <em key={j}><MathText text={q.text} /></em> : <MathText key={j} text={q.text} />))}
+      </React.Fragment>
+    );
+  };
+  if (parts.length === 1 && !parts[0].bold) return plain(parts[0].text, 0);
   return (
     <>
       {parts.map((p, i) =>
@@ -154,7 +278,7 @@ export function TutorText({ text: raw }: { text: string }): React.ReactElement {
             <MathText text={p.text} />
           </strong>
         ) : (
-          <MathText key={i} text={p.text} />
+          plain(p.text, i)
         ),
       )}
     </>

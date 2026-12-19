@@ -1,6 +1,6 @@
 // TUTOR-STICKY-1 — the one-tap check: objective, key-resolving, same concept when possible, deterministic.
 import { describe, expect, it } from "vitest";
-import { gradeCheckPick, selectCheckQuestion, type CheckBankRow } from "./checkQuestion";
+import { checkHintOf, gradeCheckPick, selectCheckQuestion, type CheckBankRow } from "./checkQuestion";
 
 const mcq = (id: string, subtopic: string, over: Partial<CheckBankRow> = {}): CheckBankRow => ({
   id,
@@ -58,5 +58,26 @@ describe("gradeCheckPick", () => {
     expect(gradeCheckPick(q, 2)).toBe(true);
     expect(gradeCheckPick(q, 0)).toBe(false);
     expect(gradeCheckPick(q, 9)).toBe(false);
+  });
+});
+
+
+describe("TUTOR-FIX-1219 checkHintOf (one hint before the answer)", () => {
+  const options = ["Baking powder", "Lime", "Ammonium hydroxide solution", "Hydrochloric acid"];
+  it("the first worked step is the hint when it does not give the key away", () => {
+    expect(checkHintOf(["Red→blue means the solution is BASIC. To reverse, we need an ACID.", "Only HCl is an acid.", "Answer: (D)"], options, 3)).toBe(
+      "Red→blue means the solution is BASIC. To reverse, we need an ACID.",
+    );
+  });
+  it("no hint when the step names the verdict, an option letter, ticks options or names an option's text", () => {
+    expect(checkHintOf(["The answer is HCl.", "x"], options, 3)).toBeNull();
+    expect(checkHintOf(["Option (d) is right.", "x"], options, 3)).toBeNull();
+    expect(checkHintOf(["temperature increases (i) ✓", "x"], options, 3)).toBeNull();
+    expect(checkHintOf(["Hydrochloric acid is a strong acid.", "x"], options, 3)).toBeNull();
+    expect(checkHintOf(["Lime is basic, so it cannot reverse it.", "x"], options, 3)).toBeNull();
+  });
+  it("no hint from a single-step row (the step is the answer) or no steps", () => {
+    expect(checkHintOf(["Acids turn blue litmus red."], options, 3)).toBeNull();
+    expect(checkHintOf([], options, 3)).toBeNull();
   });
 });

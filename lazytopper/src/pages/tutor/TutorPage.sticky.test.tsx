@@ -136,9 +136,13 @@ describe("the one-tap check", () => {
     fireEvent.change(box, { target: { value: "what does this question mean" } });
     fireEvent.submit(box.closest("form")!);
     expect(H.send).toHaveBeenLastCalledWith("what does this question mean", undefined, { q: "Q-CHECK" });
+    // TUTOR-FIX-1219: the first wrong tap asks the tutor for ONE hint, carrying the untapped check (the hint path).
     fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
+    expect(H.send).toHaveBeenLastCalledWith("Quick check: I picked A. A hint please?", undefined, { q: "Q-CHECK" });
+    // the second wrong tap shows the key; "Explain this one" carries that tap
+    fireEvent.click(screen.getByTestId("tutor-check-opt-2"));
     fireEvent.click(screen.getByTestId("tutor-check-explain"));
-    expect(H.send).toHaveBeenLastCalledWith(expect.stringContaining("Why is the answer B?"), undefined, { q: "Q-CHECK", pick: "volt", correct: false });
+    expect(H.send).toHaveBeenLastCalledWith(expect.stringContaining("Why is the answer B?"), undefined, { q: "Q-CHECK", pick: "ampere", correct: false });
   });
 
   it("TUTOR-QUICKCHECK-CTX-1: the check the student asked about stays in the thread, key shown only once tapped", async () => {
@@ -163,6 +167,8 @@ describe("the one-tap check", () => {
     await screen.findByTestId("tutor-check");
     expect(screen.queryByTestId("tutor-next-fix")).toBeNull(); // not before the check is answered
     fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
+    expect(screen.queryByTestId("tutor-next-fix")).toBeNull(); // TUTOR-FIX-1219: a first wrong tap is a hint, not the end
+    fireEvent.click(screen.getByTestId("tutor-check-opt-2"));
     await waitFor(() => expect(screen.getByTestId("tutor-next-fix-go").getAttribute("href")).toBe("/tutor/10/Science/light?fix=m2"));
   });
 });

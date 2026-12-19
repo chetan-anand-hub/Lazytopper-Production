@@ -512,6 +512,8 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
     `maths must be FULLY wrapped, delimiters included, on that line.\n` +
     `    - NEVER $...$ or $$...$$ (the app renders \\(...\\) / \\[...\\] only; a bare $ shows as a literal dollar ` +
     `sign, and a bare \\sin^{2} renders corrupted).\n` +
+    `    - Sentences are never put inside maths delimiters: words stay in the open prose and only the maths goes inside ` +
+    `(WRONG: "\\[\\text{Let AB be the tower of height } 50 \\text{ m}\\]"; RIGHT: "Let AB be the tower of height \\(50\\) m").\n` +
     `    - RIGHT: "\\(\\sin\\theta = \\frac{p}{h}\\)" inline; a step on its own line "\\[\\tan 60^\\circ = \\sqrt{3}\\]"; ` +
     `a derivation line "\\[\\text{LHS} = \\frac{(1+\\sin\\theta)^2 + \\cos^2\\theta}{\\cos\\theta(1+\\sin\\theta)}\\]".\n` +
     `    - WRONG (bare, will render as raw source): \\text{LHS} = \\frac{...}  or  \\sin^{2}\\theta = ...  — these ` +
@@ -532,6 +534,9 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
     `- Board-shaped working: show steps the way the CBSE scheme marks them; correct CBSE terminology and ` +
     `SI units; when you solve an example, apply CBSE step-marking (half- and one-mark steps) and name where ` +
     `the marks concentrate.\n` +
+    `- Never state how many marks a question carries or how its marks split ("this carries 2 marks: 1 for ... and 1 for ...") ` +
+    `unless those marks come from the question given to you in this chat (its own marks and marking steps). When you explain ` +
+    `CBSE marking of a chemical equation in general: the balanced equation earns ½ mark and the state symbols / conditions earn ½ mark.\n` +
     `- Coach answer-writing, not just facts: how many steps, what the examiner looks for, where students ` +
     `leak marks. That is your edge over a generic explainer.\n` +
     `- A wrong fact or wrong proof is worse than none. If unsure, say you are unsure. Never state what you ` +
@@ -584,6 +589,8 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
     `THE SIGNAL (machine-readable, MUST be the VERY LAST line of your reply, nothing after it):\n` +
     `- \`[[offer:practice]]\` on the turns described under PRACTICE and "I KEEP LOSING MARKS" above, or the turn ` +
     `where you have just offered practice and the student is expected to accept next.\n` +
+    `- ★ A reply that mentions practice questions or a practice set in ANY way ("the app can give you some practice ` +
+    `questions") carries \`[[offer:practice]]\` and points at Practise this chapter. Never mention practice without the tag.\n` +
     `- ★ PRACTISING IS NOT BEING TAUGHT. Asking to be GIVEN questions to do is practice (tag). A request to SEE ` +
     `something solved is a TEACHING request and is YOUR job: "show me how this is solved", "can you give me an ` +
     `example?", "what would a board question on this look like?", "walk me through one" — answer these YOURSELF ` +
@@ -700,6 +707,14 @@ const GROUP_LABEL = Object.freeze({
   unrecorded: 'no reason recorded',
 });
 const TYPED_GROUPS = Object.freeze(['knowledge', 'careless', 'examTechnique', 'notAttempted']);
+// TUTOR-FIX-1219 - the words of the one whole-split line (student-facing phrasing the model can repeat).
+const SPLIT_LABEL = Object.freeze({
+  knowledge: 'concept gaps',
+  careless: 'careless slips',
+  examTechnique: 'exam technique',
+  notAttempted: 'left blank (not attempted)',
+  unrecorded: 'no mistake type recorded',
+});
 
 function marksText(n) {
   return `${n} ${n === 1 ? 'mark' : 'marks'}`;
@@ -804,6 +819,23 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
     allUnrecorded = unrecorded > 0 && typed.length === 0;
     if (typed.length) {
       facts.push(`- Recorded mistake types for these chapter marks: ${typed.map((g) => `${GROUP_LABEL[g]} ${num(byGroup[g])}`).join(', ')}.`);
+      // TUTOR-FIX-1219 (live 19 Dec: "You lost 7 marks: 0.5 concept gap, 2.5 careless, 2.5 exam technique" = 5.5). The
+      // model quoted the typed groups and dropped the rest. The WHOLE split is now one line whose parts are summed here,
+      // in code, so the model never adds anything up: every non-zero part, the total they make, and how much of that
+      // total was on questions left blank (the chapter figure above counts attempted questions only).
+      const parts = [...typed, ...(unrecorded > 0 ? ['unrecorded'] : [])];
+      const r1 = (n) => Math.round(n * 10) / 10;
+      const total = r1(parts.reduce((s, g) => s + (num(byGroup[g]) || 0), 0));
+      const blank = chMarks !== null ? r1(total - chMarks) : 0;
+      const whole =
+        blank > 0.05 && chMarks !== null
+          ? `${marksText(total)} lost in this chapter in all (${chMarks} on questions attempted, ${blank} on questions left blank)`
+          : marksText(total);
+      facts.push(
+        `- The WHOLE split, every part (together exactly ${whole}): ` +
+        `${parts.map((g) => `${SPLIT_LABEL[g]} ${num(byGroup[g])}`).join(', ')}. When you tell the student how their marks ` +
+        `split, name EVERY part of this line, so the parts add up to the total you say — never only some of them.`,
+      );
     }
     if (unrecorded > 0) {
       facts.push(
@@ -1199,7 +1231,7 @@ function drawBlock(drawKinds) {
   }
   return (
     `\nDRAWINGS (the app draws EXACTLY, from a spec you write — you never draw)\n` +
-    `When the student asks you to draw, sketch, plot or show a graph / figure of something below, write ONE spec ` +
+    `When the student asks you to draw, sketch, plot or show a graph / figure / diagram of something below ("show the diagram" too), write ONE spec ` +
     `on its own lines, exactly like this:\n[[draw]]\n{ ...JSON... }\n[[/draw]]\n` +
     `Allowed specs in this chapter:\n` +
     kinds.map((k) => `    - ${DRAW_SCHEMAS[k]}`).join('\n') + `\n` +
@@ -1208,7 +1240,8 @@ function drawBlock(drawKinds) {
     `nothing if a value is not theirs. ★ Write the spec, then one short line about what the drawing shows ` +
     `("here's the graph — it cuts the x-axis at 2 and 3"); compute those facts yourself correctly, never ` +
     `guess. ★ No ASCII art, no image links, no other shapes. Biology and other labelled anatomy are NEVER ` +
-    `drawn — point to the "NCERT Ch" button for the book's figure. ★ At most one spec per reply.`
+    `drawn — point to the "NCERT Ch" button for the book's figure. ★ At most one spec per reply. ★ Never write "here is ` +
+    `the diagram" (or that a drawing is shown) unless THIS reply contains the spec.`
   );
 }
 

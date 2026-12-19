@@ -131,7 +131,18 @@ export function offerForTutorTurn(messages: ReadonlyArray<IntentTurn>, index: nu
   if (u < 0) return null;
   let p = u - 1;
   while (p >= 0 && (messages[p].role !== "tutor" || messages[p].kind === "away-cue")) p--;
-  return detectOfferIntent(messages[u].content, p >= 0 ? messages[p].content : null)?.offer ?? null;
+  return detectOfferIntent(messages[u].content, p >= 0 ? messages[p].content : null)?.offer ?? (replyOffersPractice(m.content) ? "practice" : null);
+}
+
+/**
+ * TUTOR-FIX-1219 (live 19 Dec: "The app can give you some practice questions on acids." with no button) — a reply that
+ * itself promises practice questions / a practice set gets the practice CTA (Practise this chapter's own route), even
+ * when the model forgot the tag and the student did not ask. A dead-end promise is never left on screen.
+ */
+const REPLY_PRACTICE_RE =
+  /\bpracti[cs]e\s+(questions?|set|sets|problems?|sums|mcqs?|sawaa?l)\b|\b(questions?|problems?)\s+to\s+practi[cs]e\b|\bpracti[cs]e\s+(this|the)\s+chapter\b/i;
+export function replyOffersPractice(reply: string): boolean {
+  return REPLY_PRACTICE_RE.test(String(reply || ""));
 }
 
 /* ── [FU-PRACTICE-COUNT-PASSTHROUGH] ─────────────────────────────────────────────────────── */
