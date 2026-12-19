@@ -574,7 +574,9 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-PYQ-2020-56-2-1-14",
@@ -5463,7 +5465,9 @@ export const C12C_D_AND_F_BLOCK_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-PYQ-2026-56B-33B",

@@ -4627,7 +4627,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "P = 1-phenylethanol; Q = acetophenone; R = sodium benzoate; S = iodoform; (ii) benzyl alcohol + potassium benzoate",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-33B",

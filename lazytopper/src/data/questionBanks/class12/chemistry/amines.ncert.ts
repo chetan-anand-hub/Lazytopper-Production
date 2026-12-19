@@ -105,7 +105,9 @@ export const C12C_AMINES_NCERT: C12CRow[] = [
       "[1 mark] Oxidation of the CH₃ group with alkaline KMnO₄ followed by acidification gives 2-bromobenzoic acid."
     ],
     "finalAnswer": "4-Nitrotoluene → (Br₂/Fe) 2-bromo-4-nitrotoluene → (Sn/HCl) 4-amino-2-bromotoluene → (NaNO₂/HCl, 273–278 K) diazonium salt → (H₃PO₂) 2-bromotoluene → (alkaline KMnO₄, then H₃O⁺) 2-bromobenzoic acid",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-9-ex-1",

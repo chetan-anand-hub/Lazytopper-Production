@@ -1178,7 +1178,9 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "E°cell = 2·651 V; ΔrG° = –511·6 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-PYQ-2020-56-B-35B",

@@ -15,7 +15,8 @@ Plan of record: `C12_CHEM_PLAN_v1.0_2026-12-19` (10 chapters, 70 marks; OUT list
 - `pinEligible: false` + `pinNote` (CHEM-CONTENT-2) keeps a row off a pinned Test Series paper; it stays in the bank for practice.
   `internal-choice`: the stem prints "Do/Answer any N" across its own parts (guard: `INTERNAL_CHOICE` in `guards.ts`);
   `case-5-mark`: a 5-mark case study (2022 Term 2), which has no slot on a 2026-27 paper (guard: every 5-mark Case-Based row);
-  `thin-5-mark`: a 5-mark long answer that is one single numerical, too thin for a 5-mark Section E slot (CHEM-PAPERS-1 review).
+  `thin-5-mark`: a 5-mark long answer too thin for a 5-mark Section E slot (a single numerical, a single short ask, or fewer
+  than 4 marking steps; CHEM-PAPERS-1 review).
   The paper assembler must honour it (`src/lib/testSeriesC12/c12Eligibility.ts`, outside this folder).
 - Data tables are never `|`-separated stem lines (newlines collapse and no renderer draws tables): a table is an SVG figure
   (`figure.kind = "svg"`, an accessible `<svg role="img">` with `<title>`).

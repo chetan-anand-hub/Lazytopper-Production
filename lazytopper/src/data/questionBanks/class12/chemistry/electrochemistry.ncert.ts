@@ -404,7 +404,9 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] Ka = 1.85 × 10⁻⁵ mol L⁻¹."
     ],
     "finalAnswer": "Λm = 32.76 S cm² mol⁻¹; Ka = 1.85 × 10⁻⁵",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-2-ex-12",

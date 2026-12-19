@@ -247,7 +247,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Percentage association = 99.2 %."
     ],
     "finalAnswer": "99.2 %",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-eg-13",
@@ -270,7 +272,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Ka = [CH₃COO⁻][H⁺] / [CH₃COOH] = (0.0106 × 0.041)² / [0.0106 (1 − 0.041)] = 1.86 × 10⁻⁵."
     ],
     "finalAnswer": "i = 1.041; Ka = 1.86 × 10⁻⁵",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-1",
@@ -705,7 +709,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] A = 110.87 − 2 × 42.64 = 25.58 u."
     ],
     "finalAnswer": "A = 25.58 u, B = 42.64 u",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-22",
