@@ -1234,6 +1234,8 @@ function drawBlock(drawKinds) {
     `\nDRAWINGS (the app draws EXACTLY, from a spec you write — you never draw)\n` +
     `When the student asks you to draw, sketch, plot or show a graph / figure / diagram of something below ("show the diagram" too), write ONE spec ` +
     `on its own lines, exactly like this:\n[[draw]]\n{ ...JSON... }\n[[/draw]]\n` +
+    `★ Do the same WITHOUT being asked when the explanation is about something a figure makes clear (a heights-and-distances ` +
+    `or geometry question, the graph of a function, a circuit, a ray diagram) and its values are in the chat.\n` +
     `Allowed specs in this chapter:\n` +
     kinds.map((k) => `    - ${DRAW_SCHEMAS[k]}`).join('\n') + `\n` +
     `★ Every value comes from the student's OWN question or numbers (or the question this chat is about). Never ` +

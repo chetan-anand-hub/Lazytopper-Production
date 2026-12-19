@@ -55,5 +55,7 @@ describe("prompt lines (owner-approved 19 Dec)", () => {
     const m = buildTutorSystemPrompt({ topicLabel: "Some Applications of Trigonometry", subject: "maths", drawKinds: ["heights"] }) as string;
     expect(m).toContain('show a graph / figure / diagram of something below ("show the diagram" too)');
     expect(m).toContain('Never write "here is the diagram" (or that a drawing is shown) unless THIS reply contains the spec.');
+    // owner ruling 19 Dec 08:38: figures wherever the concept needs one, asked or not
+    expect(m).toContain("★ Do the same WITHOUT being asked when the explanation is about something a figure makes clear");
   });
 });

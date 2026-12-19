@@ -1758,8 +1758,9 @@ function createTutorRoute(deps) {
         telemetry.increment('tutor.panel_claim_rewritten');
       }
       // TUTOR-FIX-1219: never "here is the diagram" with nothing shown (a rejected spec already says so).
-      // Review of #2167: only when the student ASKED to see something and nothing was drawn or shown.
-      if (isVisualAsk(studentLast) && !(drawOut.block !== null && !drawing)) {
+      // Owner ruling 19 Dec 08:38: figures are shown wherever a concept needs one, asked or not, so the net runs on EVERY
+      // reply where nothing was drawn or shown (NCERT / Fig x.y / how-to-draw / in-the-exam sentences are exempt).
+      if (!(drawOut.block !== null && !drawing)) {
         const noDraw = honestDrawClaimText(text, !!figure || !!drawing, drawKinds.length ? DRAW_NOT_SHOWN_LINE : NCERT_BUTTON_LINE);
         if (noDraw.changed) {
           text = noDraw.text;

@@ -80,9 +80,40 @@ test('NCERT / numbered-figure / how-to-draw sentences are teaching, never a clai
   }
 });
 
-test('the net runs only when the student asked to SEE something', async () => {
-  const res = await route('Here is the diagram idea in words: AB is the tower.')({
+test('owner ruling 19 Dec: a concept reply with no visual ask and a false "here is the diagram" is cleaned', async () => {
+  const res = await route('Angle of elevation is measured up from the horizontal. Here is the diagram for it.')({
     messages: [{ role: 'student', content: 'what is angle of elevation?' }],
   });
-  assert.equal(res.body.reply, 'Here is the diagram idea in words: AB is the tower.');
+  assert.ok(!/here is the diagram/i.test(res.body.reply), res.body.reply);
+  assert.ok(res.body.reply.startsWith('Angle of elevation is measured up from the horizontal.'));
+});
+
+test('owner ruling 19 Dec: an explanation of a heights-and-distances question draws WITHOUT a visual ask', async () => {
+  const res = await route(`AB is the tower, C the point on the ground.\n${DRAW}\nSo tan 30 = 50 / BC.`)({
+    messages: [{ role: 'student', content: 'A tower is 50 m high and the angle of elevation of its top is 30 degrees. How far is the point from the foot?' }],
+  });
+  assert.equal(res.body.drawing && res.body.drawing.kind, 'heights');
+  assert.ok(!/No drawing came through/.test(res.body.reply));
+});
+
+test('the three exempt sentences survive on a non-visual ask too', async () => {
+  const text = 'Look at the diagram of the human heart in NCERT Fig 6.10. Here is how you draw the ray diagram in the exam. See the graph of V against I in your NCERT.';
+  const res = await route(text)({ messages: [{ role: 'student', content: 'explain this' }] });
+  // The draw-claim net leaves all three; the older panel net (V3) may still turn "look at the diagram" into the NCERT-button pointer.
+  assert.ok(res.body.reply.includes('Here is how you draw the ray diagram in the exam.'));
+  assert.ok(res.body.reply.includes('See the graph of V against I in your NCERT.'));
+  assert.ok(/NCERT/.test(res.body.reply.split('Here is how')[0]));
+  assert.ok(!/No drawing came through/.test(res.body.reply));
+});
+
+test('Science (Physics): an electricity explanation draws a circuit from the student\'s numbers without an ask', async () => {
+  const r = createTutorRoute({
+    sendJson: (res, status, body) => { res.status = status; res.body = body; },
+    readJson: async (req) => req.body,
+    callGemini: async () => ({ text: 'The two resistors share the current.\n[[draw]]\n{"kind":"circuit","arrangement":"series","resistors":[2,4],"voltage":6}\n[[/draw]]', finishReason: 'STOP' }),
+    GEMINI_TUTOR_MODEL: 'm', GEMINI_MODEL: 'm', ACTIVE_PROVIDER: 'gemini', isStubMode: () => false, telemetry: { increment: () => {} },
+  });
+  const res = {};
+  await r.handleTutorRequest({ body: { subject: 'science', topicKey: 'electricity', topicLabel: 'Electricity', messages: [{ role: 'student', content: 'A 2 ohm and a 4 ohm resistor are in series across 6 V. Find the current.' }] } }, res);
+  assert.equal(res.body.drawing && res.body.drawing.kind, 'circuit');
 });
