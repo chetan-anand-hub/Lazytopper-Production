@@ -34,7 +34,7 @@
 
 **Incident [coordinator].** The owner's upload "asked to reload": `#2181` deployed mid-upload, a lazy chunk was renamed and the ErrorBoundary asked for a reload. Fixed by `#2185`. Merge rule from now: merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open.
 
-**Ads [coordinator].** "Search | Class 12 Science | Test Series" (Chemistry ad group) enabled about 22:55 IST, Rs 500/day.
+**Ads [coordinator].** "Search | Class 12 Science | Test Series" (Chemistry ad group) enabled about 22:15 IST, Rs 500/day.
 
 **Repository visibility [gh].** `private: false` at writing; see `[FU-REPO-PRIVATE]`.
 

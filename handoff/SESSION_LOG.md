@@ -10,7 +10,7 @@
 - `#2188` forensics: nothing removed the start-screen answer key; it was only ever on results.
 - Section labels checked against real papers (owner 19:54): Chemistry 043 D = case-based 2 x 4, E = long 3 x 5 (2023 to 2026 papers + 2026-27 SQP); Maths and Class 10 keep D long, E case.
 - Lessons: pinned `guardDownload` counts in `limits.test.tsx` + `limits.packOwned.test.tsx` move with any new download; new clock-reading tests need `node lazytopper/scripts/testClock/dateSensitive.mjs --write`.
-- Ads: "Search | Class 12 Science | Test Series" enabled about 22:55 IST, Rs 500/day.
+- Ads: "Search | Class 12 Science | Test Series" enabled about 22:15 IST, Rs 500/day.
 
 ## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
 
