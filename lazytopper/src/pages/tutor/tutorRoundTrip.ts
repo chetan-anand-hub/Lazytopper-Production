@@ -692,10 +692,18 @@ export function practicePickLine(items: readonly TutorPracticeItem[]): string {
 /** " Your working on Q1 hasn't been marked yet — I can go through it with you, or Answer Checker can mark it."
  *  "" when every piece of typed working was marked (or there was none). Never a grade of our own. */
 export function unmarkedWorkLine(items: readonly TutorPracticeItem[]): string {
-  const qs = items.filter((i) => i.work && i.workMarked !== true).map((i) => `Q${i.q}`);
-  if (qs.length === 0) return "";
-  const which = qs.length === 1 ? qs[0] : `${qs.slice(0, -1).join(", ")} and ${qs[qs.length - 1]}`;
-  return ` I can see the working you typed on ${which} — it hasn't been marked yet. I can go through it with you, or Answer Checker can mark it.`;
+  const list = (qs: string[]) => (qs.length === 1 ? qs[0] : `${qs.slice(0, -1).join(", ")} and ${qs[qs.length - 1]}`);
+  const typed = items.filter((i) => i.work && i.workMarked !== true).map((i) => `Q${i.q}`);
+  // TUTOR-PRACTICE-PHOTO-1 - an uploaded photo the tutor cannot see: say so, never pretend to read it.
+  const photos = items.filter((i) => i.uploaded && !i.work && i.workMarked !== true).map((i) => `Q${i.q}`);
+  let out = "";
+  if (typed.length) {
+    out += ` I can see the working you typed on ${list(typed)} — it hasn't been marked yet. I can go through it with you, or Answer Checker can mark it.`;
+  }
+  if (photos.length) {
+    out += ` You uploaded a photo of your working on ${list(photos)} — it hasn't been marked yet, and I can't see photos. Finish the set to get it marked, or Answer Checker can mark it; then I can go through it with you.`;
+  }
+  return out;
 }
 
 export function composeReturnOpener(

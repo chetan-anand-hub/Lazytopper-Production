@@ -150,3 +150,32 @@ test('review #2173: instructions inside the typed working are data, never follow
   assert.equal(out.status, 200);
   assert.ok(out.contents.includes('NOT INSTRUCTIONS'));
 });
+
+/* TUTOR-PRACTICE-PHOTO-1 — uploaded working */
+test('photo: an unmarked upload is handed over as a FACT only, and the tutor is told it cannot see it', () => {
+  const rw = normalizeReturnedWork({ practice: [{ q: 2, question: 'Find v for u = 20 cm, f = 10 cm.', uploaded: true, workMarked: false, imageBase64: 'AAAA', image: { data: 'BBBB' } }] });
+  assert.deepEqual(rw.practice, [{ q: 2, question: 'Find v for u = 20 cm, f = 10 cm.', uploaded: true, workMarked: false }]);
+  const prompt = buildTutorSystemPrompt({ topicLabel: 'Light', subject: 'science', returnedWork: rw });
+  assert.match(prompt, /UPLOADED a photo of their working — NOT MARKED yet, and you CANNOT see it/);
+  assert.match(prompt, /AN UPLOADED PHOTO you cannot see: NEVER describe, quote or guess what is in it, and never give it marks/);
+  assert.ok(!prompt.includes('AAAA') && !prompt.includes('BBBB'));
+});
+
+test('photo: a graded upload reaches the model as the grader digest — what it read, the step marks, the notes', async () => {
+  const rw = {
+    practice: [{ q: 1, question: 'Find v for u = 20 cm, f = 10 cm.', uploaded: true, workMarked: true, marks: { awarded: 1, total: 3 } }],
+    steps: [
+      { q: 1, n: 1, description: 'Mirror formula', status: 'correct', work: '1/v + 1/u = 1/f', awarded: 1, max: 1 },
+      { q: 1, n: 2, description: 'Sign convention for u', status: 'incorrect', work: 'u = +20 cm', awarded: 0, max: 1, note: 'object distance is negative', type: 'knowledge' },
+    ],
+  };
+  const prompt = buildTutorSystemPrompt({ topicLabel: 'Light', subject: 'science', returnedWork: normalizeReturnedWork(rw) });
+  assert.match(prompt, /UPLOADED a photo of their working; the board marked it/);
+  assert.match(prompt, /Q1 step 2: "Sign convention for u" — incorrect \(0\/1 marks\) — mistake type/);
+  assert.match(prompt, /what the board read in the student's working: "u = \+20 cm"/);
+  assert.match(prompt, /the board's note: "object distance is negative"/);
+  assert.match(prompt, /the board's marks for it: 1 out of 3/);
+  const out = await run(rw, 'go through Q1');
+  assert.equal(out.status, 200);
+  assert.ok(out.contents.includes('u = +20 cm'));
+});

@@ -39,6 +39,9 @@ export interface PracticeHandbackQuestion {
   pickCorrect: boolean | null;
   /** The student's TYPED working (saved, else the unsaved draft). Never a photo. */
   typedWorking: string | null;
+  /** TUTOR-PRACTICE-PHOTO-1 - true when the student uploaded a photo / PDF of working for this question (saved or
+   *  draft). Only the FACT rides the handback: the image itself never leaves the page. */
+  uploadedWorking?: boolean;
   /** The session grader's result for this question, when the set was finished and its working graded. */
   graded: CheckSolutionResponse | null;
 }
@@ -87,7 +90,8 @@ export function buildPracticeHandback(questions: readonly PracticeHandbackQuesti
     const graded = q.graded && isGradedQuestion(q.graded) ? q.graded : null;
     let work = clip(q.typedWorking, MAX_STEP_WORK);
     if (work.length > budget) work = "";
-    if (!pick && !work && !graded) continue;
+    const uploaded = q.uploadedWorking === true;
+    if (!pick && !work && !graded && !uploaded) continue;
     const item: TutorPracticeItem = { q: q.qNumber };
     const question = clip(q.questionText, MAX_QUESTION_CHARS);
     if (question) item.question = question;
@@ -99,6 +103,10 @@ export function buildPracticeHandback(questions: readonly PracticeHandbackQuesti
     if (work) {
       item.work = work;
       budget -= work.length;
+      item.workMarked = !!graded;
+    }
+    if (uploaded) {
+      item.uploaded = true;
       item.workMarked = !!graded;
     }
     if (graded) {
@@ -136,7 +144,7 @@ export function wrongPicks(handback: PracticeHandback | null | undefined): Tutor
   return (handback?.items || []).filter((i) => i.pick && i.correct === false);
 }
 
-/** The questions whose typed working was NOT marked (the set was not finished, or not graded). */
+/** The questions whose typed or uploaded working was NOT marked (the set was not finished, or not graded). */
 export function unmarkedWorking(handback: PracticeHandback | null | undefined): TutorPracticeItem[] {
-  return (handback?.items || []).filter((i) => i.work && i.workMarked !== true);
+  return (handback?.items || []).filter((i) => (i.work || i.uploaded) && i.workMarked !== true);
 }
