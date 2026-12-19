@@ -77,7 +77,7 @@ export function toStored(r) {
   const out = {
     id: r.id,
     classLevel: "12",
-    subject: "Science",
+    subject: "Chemistry",
     topicKey: r.topicKey,
     subtopic: r.subtopic,
     section: STORED_SECTION[r.section],
@@ -196,7 +196,7 @@ export function plan(rows) {
   const spreads = order.map((k) => `  ...${constName(...k.split("."))},`).join("\n");
   files.set(
     "index.ts",
-    `${MARKER}\n/**\n * Class 12 Chemistry (043) question bank (CHEM-INFRA-1). Rows: classLevel "12", subject "Science", id prefix C12C-, topicKey\n` +
+    `${MARKER}\n/**\n * Class 12 Chemistry (043) question bank (CHEM-INFRA-1). Rows: classLevel "12", subject "Chemistry", id prefix C12C-, topicKey\n` +
       ` * c12-chem-*. NEVER spread this array into \`canonicalQuestionBank\`; served only through the Class 12 Test Series. See ./README.md.\n */\n` +
       `import type { C12CRow } from "./chapters";\n${imports ? `${imports}\n` : ""}\nexport const class12ChemistryBank: C12CRow[] = [${spreads ? `\n${spreads}\n` : ""}];\n`,
   );

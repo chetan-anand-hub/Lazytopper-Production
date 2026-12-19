@@ -6,9 +6,10 @@ Plan of record: `C12_CHEM_PLAN_v1.0_2026-12-19` (10 chapters, 70 marks; OUT list
 ## Row shape (no type change)
 
 - `classLevel: "12"`, id prefix `C12C-`, topicKey `c12-chem-*`.
-- `subject: "Science"`. `CanonicalQuestion.subject` is `LTSubjectKey = "Maths" | "Science"`; Class 10 chemistry rows are
-  Science rows, and the 041/241 banks keep `"Maths"` and tell their rows apart by id/topicKey prefix. Chemistry does the same:
-  the `C12C-` id and the `c12-chem-` topicKey mark a row as Class 12 Chemistry, never the subject string.
+- `subject: "Chemistry"` (owner ruling 19 Dec 2026: in Classes 11/12 Chemistry, Physics and Biology are independent subjects,
+  not "Science"). `CanonicalQuestion.subject` is `LTSubjectKey | C12SubjectKey`; `LTSubjectKey` stays `"Maths" | "Science"`
+  so every Class 10 Record/switch/filter stays exhaustive. A Class 10-only engine narrows with `asLTSubjectKey()`, which throws
+  on a Class 11/12 subject. Guards: every row here is "Chemistry"; no Class 10 row carries a Class 11/12 subject.
 - `variantFamily` (authored rows) is carried as `C12CRow = CanonicalQuestion & { variantFamily?: string }` (`chapters.ts`).
 - Provenance fields (`questionProvenance`, `origin`, `shapedFrom`, `modelledOn`) are NOT written yet:
   `src/data/ltGenerated.guard.test.ts` allows them only under `class12/(maths|applied-maths)`. Authored rows are told by

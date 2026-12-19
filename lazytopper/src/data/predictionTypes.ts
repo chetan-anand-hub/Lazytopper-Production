@@ -10,6 +10,19 @@
 // Subjects covered in LazyTopper v1
 export type LTSubjectKey = "Maths" | "Science";
 
+/**
+ * Class 11/12 independent subjects (owner ruling 19 Dec 2026, CHEM-INFRA-1): in Classes 11 and 12, Chemistry, Physics and
+ * Biology are separate subjects, not a "Science" cluster. Kept OUT of LTSubjectKey on purpose, so every Class 10 Record, switch
+ * and filter keyed on LTSubjectKey stays exhaustive and unchanged; only CanonicalQuestion.subject is widened.
+ */
+export type C12SubjectKey = "Chemistry" | "Physics" | "Biology";
+
+/** Narrow a row's subject to the Class 10 key for Class 10-only engines; a Class 11/12 science subject there is a wiring bug. */
+export function asLTSubjectKey(subject: LTSubjectKey | C12SubjectKey): LTSubjectKey {
+  if (subject === "Maths" || subject === "Science") return subject;
+  throw new Error(`asLTSubjectKey: ${subject} is a Class 11/12 subject and never reaches a Class 10 engine`);
+}
+
 // Difficulty buckets (aligned with existing DifficultyKey)
 export type DifficultyLevel = "Easy" | "Medium" | "Hard";
 
@@ -40,7 +53,8 @@ export type QuestionFormat =
 // practice engine.  Additional metadata can be added later as needed.
 export interface CanonicalQuestion {
   id: string;
-  subject: LTSubjectKey;
+  /** "Maths" | "Science" for Class 10 (and Class 12 Maths / Applied Maths); a C12SubjectKey only on Class 11/12 science rows. */
+  subject: LTSubjectKey | C12SubjectKey;
   topicKey: string;
   subtopic: string;
   section: string;

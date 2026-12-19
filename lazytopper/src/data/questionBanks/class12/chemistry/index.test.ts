@@ -35,7 +35,7 @@ function servedImporters(): string[] {
 }
 
 const good = (o: Partial<C12CRow> = {}): C12CRow => ({
-  id: "C12C-SQP-2026-27-20", classLevel: "12", subject: "Science", topicKey: "c12-chem-electrochemistry", subtopic: "Nernst equation",
+  id: "C12C-SQP-2026-27-20", classLevel: "12", subject: "Chemistry", topicKey: "c12-chem-electrochemistry", subtopic: "Nernst equation",
   section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying", questionText: "q",
   solutionSteps: ["[1 mark] a", "[½ mark] b", "[½ mark] c"], ...o,
 });
@@ -49,7 +49,11 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     expect(canonicalQuestionBank.filter((q) => q.id.startsWith("C12C-") || q.topicKey.startsWith("c12-chem-")).length).toBe(0);
     expect(class12MathsBank.some((q) => q.id.startsWith("C12C-"))).toBe(false);
     expect(class12AppliedMathsBank.some((q) => q.id.startsWith("C12C-"))).toBe(false);
-    expect(class12ChemistryBank.every((q) => q.id.startsWith("C12C-") && q.topicKey.startsWith("c12-chem-"))).toBe(true);
+    expect(class12ChemistryBank.every((q) => q.id.startsWith("C12C-") && q.topicKey.startsWith("c12-chem-") && q.subject === "Chemistry")).toBe(true);
+    // Owner ruling 19 Dec 2026: Chemistry / Physics / Biology are Class 11/12 subjects only; no Class 10 row ever carries one.
+    const C12_SUBJECTS = new Set<string>(["Chemistry", "Physics", "Biology"]);
+    expect(canonicalQuestionBank.filter((q) => C12_SUBJECTS.has(q.subject)).map((q) => q.id)).toEqual([]);
+    expect(canonicalQuestionBank.every((q) => q.subject === "Maths" || q.subject === "Science")).toBe(true);
   });
   it("chapters: 10 keys, the generator's code table equals chapters.ts, D/E maps are inverse", () => {
     expect(Object.keys(C12_CHEM_CHAPTERS)).toHaveLength(10);
@@ -84,6 +88,7 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     expect(checkC12CRows([good()])).toEqual([]);
     expect(checkC12CRows([good({ classLevel: undefined })])).toHaveLength(1);
     expect(checkC12CRows([good({ subject: "Maths" })])).toHaveLength(1);
+    expect(checkC12CRows([good({ subject: "Science" })])).toHaveLength(1);
     expect(checkC12CRows([good({ topicKey: "c12-chem-solid-state" })])).toHaveLength(1);
     expect(checkC12CRows([good({ subtopic: "Colloids" })])).toHaveLength(2); // not IN, and banned
     expect(checkC12CRows([good({ id: "C12M-PYQ-2024-65-1-1-3" })])).toHaveLength(1);

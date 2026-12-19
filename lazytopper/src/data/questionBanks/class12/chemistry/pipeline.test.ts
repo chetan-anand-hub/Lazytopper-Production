@@ -36,7 +36,7 @@ describe("CHEM-INFRA-1 generator", () => {
     expect(rows.map((q) => q.id)).toEqual(["C12C-LT-ALC-001", "C12C-LT-ELC-001", "C12C-LT-SOL-001"]);
     expect(checkC12CRows(rows)).toEqual([]);
     expect(rows.flatMap(rowNotationErrors)).toEqual([]);
-    expect(rows.every((q) => q.subject === "Science" && q.classLevel === "12")).toBe(true);
+    expect(rows.every((q) => q.subject === "Chemistry" && q.classLevel === "12")).toBe(true);
     const alc = rows[0];
     expect(alc.requiresDiagram).toBe(true);
     expect(alc.diagramDescription).toBe("Phenol");

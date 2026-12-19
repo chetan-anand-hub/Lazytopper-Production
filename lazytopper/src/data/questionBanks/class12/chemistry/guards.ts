@@ -29,7 +29,7 @@ export function checkC12CRows(rows: readonly C12CRow[]): string[] {
   for (const q of rows) {
     const at = q.id;
     if (q.classLevel !== "12") errs.push(`${at}: classLevel must be "12"`);
-    if (q.subject !== "Science") errs.push(`${at}: subject must be "Science"`);
+    if (q.subject !== "Chemistry") errs.push(`${at}: subject must be "Chemistry"`);
     const ch = C12_CHEM_CHAPTERS[q.topicKey];
     if (!ch) errs.push(`${at}: topicKey ${q.topicKey} is not a c12-chem-* chapter`);
     else if (!ch.subtopics.includes(q.subtopic)) errs.push(`${at}: subtopic "${q.subtopic}" is not in ${q.topicKey} (curriculum class12Chemistry.ts)`);
