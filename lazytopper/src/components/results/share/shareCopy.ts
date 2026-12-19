@@ -60,6 +60,8 @@ export const SHARE_LABELS = {
   coverageOne: "question graded",
   coverageMany: "questions graded",
   notAttempted: "Not attempted (not a mistake)",
+  /** NA-INCOMPLETE-1 */
+  leftIncomplete: "Left incomplete (not a mistake)",
   untyped: "Marks lost, reason not recorded",
   objectiveRight: "Right",
   objectiveWrong: "Wrong",

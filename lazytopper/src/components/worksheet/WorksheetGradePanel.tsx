@@ -30,7 +30,6 @@ import {
 } from "../results/scorecardVariants";
 import {
   MISTAKE_TYPE_LABEL,
-  coachingLine,
   effectivePaperCounts,
   isQuestionNotAttempted,
   stepDisplay,
@@ -47,6 +46,7 @@ import {
   questionMarksLost,
   splitWithdrawnSteps,
 } from "../../lib/mistakeDisplay";
+import { questionNotAttemptedSplit, coachingLineWithIncomplete } from "../../lib/notAttemptedSplit";
 import { MarksLostLines, RubricBlock, WithdrawnWorkBlock } from "../results/GradeStateParts";
 import { MathText } from "../question/MathText";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
@@ -137,7 +137,7 @@ function isLeakySummary(summary: string | undefined, gradedCount: number): boole
 /** Product-voice coaching line — SCORECARD-MI-1: the ONE `coachingLine` in lib/mistakeDisplay
  *  (owner's three groups, counts in mistakes, never "Clean" while marks were lost — GA-24). */
 function buildCoaching(response: WorksheetGradeResponse): string {
-  return coachingLine({
+  return coachingLineWithIncomplete({
     marksAwarded: response.gradedMarksAwarded,
     marksTotal: response.gradedMarksTotal,
     counts: effectivePaperCounts(response.results),
@@ -147,7 +147,7 @@ function buildCoaching(response: WorksheetGradeResponse): string {
     notGradedCount: pendingBreakdown(response.results, response.pendingCount).notGraded,
     pendingCount: response.pendingCount,
     notAttemptedCount: response.results.filter((r) => isQuestionNotAttempted(r)).length,
-  });
+  }, paperMarksLost(response.results));
 }
 
 type MiBanner = "saved" | "no-mistakes" | "local-only" | "none";
@@ -258,7 +258,7 @@ function QuestionResult({ ws, g, onMark, markBusy }: { ws: PersistedWorksheet; g
       <WithdrawnWorkBlock steps={g.annotatedSteps} />
       {g.teacherNote && <div className="lt-wg__qexaminer"><MathText text={g.teacherNote} /></div>}
       <RubricBlock rubric={g.rubric} />
-      {qMarks && <MarksLostLines marks={qMarks} />}
+      {qMarks && <MarksLostLines marks={qMarks} incomplete={questionNotAttemptedSplit(g).incomplete > 0} />}
     </div>
   );
 }

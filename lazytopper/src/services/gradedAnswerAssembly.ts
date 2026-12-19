@@ -40,6 +40,7 @@ import {
   splitWithdrawnSteps,
   type GradedQuestionLike,
 } from "../lib/mistakeDisplay";
+import { questionNotAttemptedSplit } from "../lib/notAttemptedSplit";
 
 /** The student-facing chip text for a mistake kind — the ONE map in lib/mistakeDisplay,
  *  re-exported under its historical name for existing importers (SCORECARD-MI-1). */
@@ -221,6 +222,9 @@ export function buildGradedAnswer(src: GradedAnswerSource): ScorecardGradedAnswe
     marksAwarded: src.marksAwarded,
     marksLostByType: src.marksLostByType,
   });
+  // NA-INCOMPLETE-1 — a skipped part of an ANSWERED question is "Left incomplete", not "Not attempted".
+  const marksLostIncomplete =
+    questionNotAttemptedSplit({ totalMarks: src.totalMarks, marksAwarded: src.marksAwarded, marksLostByType: src.marksLostByType }).incomplete > 0;
 
   return {
     label: src.label,
@@ -240,6 +244,7 @@ export function buildGradedAnswer(src: GradedAnswerSource): ScorecardGradedAnswe
     ...(withdrawn.length > 0 ? { withdrawnSteps: withdrawn } : {}),
     ...(readRubric(src.rubric) ? { rubric: readRubric(src.rubric) } : {}),
     ...(marksLost ? { marksLost } : {}),
+    ...(marksLost && marksLostIncomplete ? { marksLostIncomplete: true } : {}),
   };
 }
 

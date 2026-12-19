@@ -192,6 +192,11 @@ export interface SessionRecord {
    *  count-only (`fourType`), is never converted and is never given invented marks (G5). */
   marksLostByType?: MarksLostByType;
   marksLostByTypeVersion?: typeof MARKS_LOST_BY_TYPE_VERSION;
+  /** NA-INCOMPLETE-1 — ADDITIVE OPTIONAL (present only when > 0). The part of `marksLostByType.unattempted` that was
+   *  not-attempted / crossed-out STEPS of questions the student DID answer ("Left incomplete"). `marksLostByType` stays
+   *  the grader's merged split exactly as before (it sums to the loss); a reader that wants whole-blank questions only
+   *  subtracts this. Absent on every older record — read exactly as before. */
+  marksLostIncomplete?: number;
   /** SCORECARD-MI-1 PR-2 (H5, B2/A3) — ADDITIVE OPTIONAL. Check & Improve only: each
    *  question's OWN subject and chapter, so a mixed Maths + Science paper is listed under
    *  both subjects (`sessionRecordSubjects`) instead of under the paper's single `subject`.

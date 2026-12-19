@@ -406,20 +406,27 @@ function oParts(q: Any): Marks | null {
 }
 /** The paper's marks as the GRADER filed them (graded questions only; a graded loss with no usable
  *  split is "reason not recorded"). R2: the display must EQUAL this, bucket for bucket. */
-function oPaper(results: Any[]): { lost: number; byType: Marks; anySplit: boolean } {
+function oPaper(results: Any[]): { lost: number; byType: Marks; anySplit: boolean; incomplete: number } {
   let byType = zero();
   let lost = 0;
   let anySplit = false;
+  let incomplete = 0;
   for (const q of results) {
     if (!oGraded(q)) continue;
     lost = r2(lost + oLost(q));
     const p = oParts(q);
     if (p) {
       anySplit = true;
-      byType = addM(byType, p);
+      // NA-INCOMPLETE-1 (owner ruling 19 Dec 2026): "not attempted" is a WHOLE question with no answer (nothing awarded, the
+      // grader's whole loss in `unattempted`); a skipped part of an answered question is shown apart as "Left incomplete".
+      const whole = (Number(q.marksAwarded) || 0) <= 0 && Math.abs(p.unattempted - (Number(q.totalMarks) || 0)) <= EPS;
+      if (!whole && p.unattempted > 0) {
+        incomplete = r2(incomplete + p.unattempted);
+        byType = addM(byType, { ...p, unattempted: 0 });
+      } else byType = addM(byType, p);
     } else if (oLost(q) > 0) byType = { ...byType, untyped: r2(byType.untyped + oLost(q)) };
   }
-  return { lost, byType, anySplit };
+  return { lost, byType, anySplit, incomplete };
 }
 /** v1 "not attempted" (owner ruling + R1): graded, nothing awarded, and EVERY marked
  *  (non-withdrawn) step is a not-attempted step. One "missing" part beside attempted work is NOT. */
@@ -547,7 +554,8 @@ function checkPaper(S: string, paper: Any) {
   if (!o.anySplit) {
     check(S, "paper.marksLost.nullWithoutGradedSplit", pm === null, JSON.stringify(pm));
   } else {
-    check(S, "paper.byType.sumsToLost", !!pm && Math.abs(sumMarks(pm.byType) - pm.lost) <= EPS && Math.abs(pm.lost - o.lost) <= EPS, `byType ${pm ? sumMarks(pm.byType) : "∅"} · lost ${pm?.lost} · oracle ${o.lost}`);
+    check(S, "paper.byType.sumsToLost", !!pm && Math.abs(sumMarks(pm.byType) + (pm.incomplete ?? 0) - pm.lost) <= EPS && Math.abs(pm.lost - o.lost) <= EPS, `byType ${pm ? sumMarks(pm.byType) : "∅"} + incomplete ${pm?.incomplete ?? 0} · lost ${pm?.lost} · oracle ${o.lost}`);
+    check(S, "paper.incomplete=oracle", !!pm && Math.abs((pm.incomplete ?? 0) - o.incomplete) <= EPS, `${pm?.incomplete ?? 0} vs ${o.incomplete}`);
     check(S, "paper.byType=oracle", !!pm && sameMarks(pm.byType, o.byType), `${JSON.stringify(pm?.byType)} vs grader ${JSON.stringify(o.byType)}`);
     const onlyGraded = paperMarksLost(results.filter(oGraded));
     check(S, "paper.notGraded.excluded", !!pm && !!onlyGraded && sameMarks(onlyGraded.byType, pm.byType) && onlyGraded.lost === pm.lost, "");
@@ -657,7 +665,7 @@ async function replay(b: Body) {
   const block = sc.baseElement.querySelector('[data-testid="sc-marks-lost"]');
   if (!allPending && o.lost > 0) {
     const groups = Array.from(block?.querySelectorAll("[data-marks]") ?? []).reduce((s, e) => s + Number(e.getAttribute("data-marks")), 0);
-    const rows = Array.from(sc.baseElement.querySelectorAll('[data-group="not-attempted"][data-marks], [data-group="untyped"][data-marks], [data-group="option-only"][data-marks]'))
+    const rows = Array.from(sc.baseElement.querySelectorAll('[data-group="not-attempted"][data-marks], [data-group="left-incomplete"][data-marks], [data-group="untyped"][data-marks], [data-group="option-only"][data-marks]'))
       .filter((e) => !block?.contains(e))
       .reduce((s, e) => s + Number(e.getAttribute("data-marks")), 0);
     check(S, "scorecard.rendered.sumsToLost", !!block && Math.abs(r2(groups + rows) - o.lost) <= EPS, `groups ${groups} + rows ${rows} vs lost ${o.lost}`);

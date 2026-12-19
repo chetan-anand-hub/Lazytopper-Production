@@ -23,17 +23,17 @@ import type { CanonicalQuestion } from "../data/predictionTypes";
 import { getWorksheetSession, type PersistedWorksheet, type PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { buildQuickPracticeGradedSheet, quickPracticeHasGradedSheet } from "./quickPracticeGradedSheet";
 import {
-  coachingLine,
   effectivePaperCounts,
   gradeStateOf,
   isQuestionNotAttempted,
   paperMarksLost,
   pendingBreakdown,
 } from "../lib/mistakeDisplay";
+import { coachingLineWithIncomplete } from "../lib/notAttemptedSplit";
 
 /** The live Chapter Test / Full Mock coaching footer, input for input (each page's own `coachingLine`). */
 function storedCoaching(record: SessionRecord, resp: WorksheetGradeResponse): string {
-  return coachingLine({
+  return coachingLineWithIncomplete({
     marksAwarded: resp.gradedMarksAwarded,
     marksTotal: resp.gradedMarksTotal,
     counts: effectivePaperCounts(resp.results),
@@ -43,7 +43,7 @@ function storedCoaching(record: SessionRecord, resp: WorksheetGradeResponse): st
     pendingCount: resp.pendingCount,
     notAttemptedCount: resp.results.filter((r) => isQuestionNotAttempted(r)).length,
     practiseWhat: record.surface === "full-mock" ? "the chapters that cost you marks" : "this chapter",
-  });
+  }, paperMarksLost(resp.results));
 }
 
 /** Whether a stored response has a graded sheet at all (the live pages' own `gradedCount > 0` gate). */

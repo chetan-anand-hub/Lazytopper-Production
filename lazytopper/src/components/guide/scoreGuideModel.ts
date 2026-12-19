@@ -271,7 +271,7 @@ const LOST_ROWS = ["conceptual", "calculation", "silly", "presentation", "unatte
 
 /** The lost-marks rows the card PRINTS, as separate numbers: "reason not recorded" is the untyped marks LESS
  *  the "Option only" row (SCORECARD-SECTION-TYPE-1 prints those apart), so each is compared on its own. */
-function printedLostRows(pm: NonNullable<ScorecardVariant["marksLost"]>): Record<(typeof LOST_ROWS)[number] | "optionOnly", number> {
+function printedLostRows(pm: NonNullable<ScorecardVariant["marksLost"]>): Record<(typeof LOST_ROWS)[number] | "optionOnly" | "incomplete", number> {
   const by = pm.byType;
   const option = Math.min(Number(pm.optionOnly) || 0, Number(by.untyped) || 0);
   return {
@@ -282,6 +282,8 @@ function printedLostRows(pm: NonNullable<ScorecardVariant["marksLost"]>): Record
     unattempted: Number(by.unattempted) || 0,
     untyped: Math.max(0, (Number(by.untyped) || 0) - option),
     optionOnly: option,
+    // NA-INCOMPLETE-1 - the card's "Left incomplete" row (skipped parts of answered questions), printed apart.
+    incomplete: Number(pm.incomplete) || 0,
   };
 }
 
@@ -349,7 +351,7 @@ function printedBiggestLoss(v: ScorecardVariant): { type: MiType; text: string; 
     // "Biggest loss" only when no other lost-marks row (Not attempted, reason not recorded, the
     // other types) is larger; a tie still makes it (one of) the biggest.
     const rows = printedLostRows(v.marksLost);
-    const dominant = rows.optionOnly <= top && LOST_ROWS.every((k) => k === best || !(rows[k] > top));
+    const dominant = rows.optionOnly <= top && rows.incomplete <= top && LOST_ROWS.every((k) => k === best || !(rows[k] > top));
     return { type: best, text: marksWithUnit(top), lead: dominant ? L.biggest : L.mostMistake };
   }
   if (v.fourType) {
@@ -375,6 +377,7 @@ function printedOptionLead(v: ScorecardVariant): { marks: number; text: string }
   if (MI_ORDER.some((t) => !(option > (Number(by[t]) || 0)))) return null;
   if (option < (Number(by.unattempted) || 0)) return null;
   if (option < printedLostRows(pm).untyped) return null;
+  if (option < printedLostRows(pm).incomplete) return null;
   return { marks: option, text: marksWithUnit(option) };
 }
 
@@ -385,7 +388,7 @@ function printedBlankDominant(v: ScorecardVariant): boolean {
   const blank = Number(by.unattempted) || 0;
   if (!(blank > 0)) return false;
   const rows = printedLostRows(v.marksLost);
-  return rows.optionOnly <= blank && LOST_ROWS.every((k) => k === "unattempted" || !(rows[k] > blank));
+  return rows.optionOnly <= blank && rows.incomplete <= blank && LOST_ROWS.every((k) => k === "unattempted" || !(rows[k] > blank));
 }
 
 /** The card's own printed improvement ("▲ 9 marks vs …" on Full Mock, "▲ 4 marks since your last

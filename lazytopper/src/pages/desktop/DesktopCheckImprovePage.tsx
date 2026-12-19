@@ -92,6 +92,7 @@ import {
   splitWithdrawnSteps,
   v2GradeFields,
 } from "../../lib/mistakeDisplay";
+import { questionNotAttemptedSplit } from "../../lib/notAttemptedSplit";
 import {
   GradeStateNotice,
   MarksLostLines,
@@ -2403,7 +2404,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         // The paper's counts — and on a v2 paper its marks — go through the ONE coaching
         // function, which names the owner's three groups (lib/mistakeDisplay).
         counts: effectivePaperCounts(ws.results),
-        ...(pm ? { marks: pm.byType } : {}),
+        ...(pm ? { marks: pm.byType, paperMarks: pm } : {}),
         notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
         mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
         notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
@@ -5493,7 +5494,7 @@ const DesktopCheckImprovePageInner: React.FC<{
               <span style={chipBase}>This answer</span>
             </div>
             {/* PR-2 (B7) — where this answer's marks went, in MARKS (v2 grades only). */}
-            {questionMarksLost(result) && <MarksLostLines marks={questionMarksLost(result)!} />}
+            {questionMarksLost(result) && <MarksLostLines marks={questionMarksLost(result)!} incomplete={questionNotAttemptedSplit(result).incomplete > 0} />}
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {(Object.keys(MISTAKE_LABELS) as MistakeType[]).map((key) => {
                 const meta = MISTAKE_LABELS[key];

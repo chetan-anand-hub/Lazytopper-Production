@@ -33,6 +33,7 @@ import {
   stepShowsType,
   type GradedQuestionLike,
 } from "../../lib/mistakeDisplay";
+import { LEFT_INCOMPLETE_HINT, leftIncompleteLine } from "../../lib/leftIncompleteCopy";
 import type { CheckSolutionAnnotatedStep } from "../../ai/aiClient";
 
 /**
@@ -190,6 +191,11 @@ export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLik
         {pm.byType.unattempted > 0 && (
           <span className="lt-gp__chip lt-gp__chip--na" data-group="not-attempted" data-marks={pm.byType.unattempted}>
             {NOT_ATTEMPTED.label} · {marksWithUnit(pm.byType.unattempted)}
+          </span>
+        )}
+        {(pm.incomplete ?? 0) > 0 && (
+          <span className="lt-gp__chip lt-gp__chip--na" data-group="left-incomplete" data-marks={pm.incomplete} title={LEFT_INCOMPLETE_HINT}>
+            {leftIncompleteLine(pm.incomplete ?? 0)}
           </span>
         )}
         {optionOnly > 0 && (

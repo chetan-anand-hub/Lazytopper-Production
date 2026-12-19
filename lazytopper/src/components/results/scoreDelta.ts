@@ -7,13 +7,20 @@
  * "Unknown" is `null`: a count-only grade or an older record never has its share guessed. PURE: no imports.
  */
 
-/** The Not-attempted marks a stored record carries (its versioned `marksLostByType.unattempted`), or null when it carries none. */
+/** The Not-attempted marks a stored record carries (its versioned `marksLostByType.unattempted`), or null when it carries none.
+ *  NA-INCOMPLETE-1: a record that also carries `marksLostIncomplete` (skipped parts of ANSWERED questions, merged into
+ *  `unattempted`) has it taken out, so "not attempted" means whole blank questions; an older record reads exactly as before. */
 export function recordNotAttemptedMarks(
-  record: { marksLostByType?: Partial<Record<string, number>> | null; marksLostByTypeVersion?: unknown } | null | undefined,
+  record:
+    | { marksLostByType?: Partial<Record<string, number>> | null; marksLostByTypeVersion?: unknown; marksLostIncomplete?: number | null }
+    | null
+    | undefined,
 ): number | null {
   if (!record || record.marksLostByTypeVersion == null || !record.marksLostByType) return null;
   const n = Number(record.marksLostByType.unattempted);
-  return Number.isFinite(n) ? Math.max(0, n) : null;
+  if (!Number.isFinite(n)) return null;
+  const inc = Number(record.marksLostIncomplete);
+  return Math.max(0, Math.round((n - (Number.isFinite(inc) && inc > 0 ? inc : 0)) * 100) / 100);
 }
 
 /** The arrow for a change of `delta` marks, or null when there is no change (R4b: a drop always shows its arrow). */

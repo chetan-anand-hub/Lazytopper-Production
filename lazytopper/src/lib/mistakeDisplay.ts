@@ -723,12 +723,20 @@ export function isOptionOnlyQuestion(q: { objective?: boolean | null; format?: s
   return isOptionPickQuestion(q) && !hasStudentWorking(q);
 }
 
+/* NA-INCOMPLETE-1 — the "Left incomplete" copy (label, explainer, "Left incomplete · N marks") lives in lib/leftIncompleteCopy.ts,
+ * read only by the lazy scorecard / sheet / share chunks (PERF-3 entry-chunk budget). */
+
 export interface PaperMarksLost {
+  /** NA-INCOMPLETE-1 — marks lost on not-attempted / crossed-out STEPS of questions the student DID answer
+   *  (`questionNotAttemptedSplit(q).incomplete`). Kept OUT of `byType.unattempted` (which counts only whole questions with
+   *  no answer). Absent when 0. `byType` + `incomplete` sum to `lost`. */
+  incomplete?: number;
   /** SCORECARD-SECTION-TYPE-1 - the part of `byType.untyped` that is wrong option picks (MCQ /
    *  Assertion-Reason) with no working typed: "Option only - no working to diagnose". Absent/0 when
    *  none (or when the rows carry no objective flag). Never exceeds `byType.untyped`. */
   optionOnly?: number;
-  /** Per bucket, over the GRADED questions only. Sums to `lost`. */
+  /** Per bucket, over the GRADED questions only. `unattempted` = whole questions with no answer ONLY (NA-INCOMPLETE-1);
+   *  with `incomplete` it sums to `lost`. */
   byType: MarksLostByType;
   /** total − awarded over the graded questions. */
   lost: number;
@@ -748,6 +756,7 @@ export function paperMarksLost(questions: ReadonlyArray<GradedQuestionLike> | nu
   let lost = 0;
   let unsplitCount = 0;
   let optionOnly = 0;
+  let incomplete = 0;
   let any = false;
   for (const q of questions ?? []) {
     if (!isGradedQuestion(q)) continue;
@@ -756,7 +765,11 @@ export function paperMarksLost(questions: ReadonlyArray<GradedQuestionLike> | nu
     const m = questionMarksLost(q);
     if (m) {
       any = true;
-      byType = addMarksLost(byType, m);
+      // NA-INCOMPLETE-1: a skipped part of an ANSWERED (non-objective) question is "Left incomplete", not "Not attempted"
+      // (the same rule as lib/notAttemptedSplit `questionNotAttemptedSplit`).
+      const inc = isQuestionNotAttempted(q) || isOptionPickQuestion(q) ? 0 : m.unattempted;
+      incomplete = roundMarks(incomplete + inc);
+      byType = addMarksLost(byType, inc > 0 ? { ...m, unattempted: 0 } : m);
       if (m.untyped > 0 && isOptionOnlyQuestion(q)) optionOnly = roundMarks(optionOnly + m.untyped);
     } else if (qLost > 0) {
       unsplitCount += 1;
@@ -764,7 +777,15 @@ export function paperMarksLost(questions: ReadonlyArray<GradedQuestionLike> | nu
       if (isOptionOnlyQuestion(q)) optionOnly = roundMarks(optionOnly + qLost);
     }
   }
-  return any ? { byType, lost, unsplitCount, ...(optionOnly > 0 ? { optionOnly: Math.min(optionOnly, byType.untyped) } : {}) } : null;
+  return any
+    ? {
+        byType,
+        lost,
+        unsplitCount,
+        ...(optionOnly > 0 ? { optionOnly: Math.min(optionOnly, byType.untyped) } : {}),
+        ...(incomplete > 0 ? { incomplete } : {}),
+      }
+    : null;
 }
 
 /** A paper's honest totals over its GRADED questions only (a question that was not graded is

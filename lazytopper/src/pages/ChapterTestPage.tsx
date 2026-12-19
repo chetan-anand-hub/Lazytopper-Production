@@ -35,13 +35,13 @@ import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
 import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import {
-  coachingLine as sharedCoachingLine,
   effectivePaperCounts,
   isQuestionNotAttempted,
   gradeStateOf,
   pendingBreakdown,
   paperMarksLost,
 } from "../lib/mistakeDisplay";
+import { coachingLineWithIncomplete } from "../lib/notAttemptedSplit";
 import {
   getSessionRecordsFromCloud,
   getSessionRecordsFromCloudIn,
@@ -297,7 +297,7 @@ function mintChapterTestId(): string {
 function coachingLine(resp: WorksheetGradeResponse): string {
   // SCORECARD-MI-1 — the ONE coaching function (lib/mistakeDisplay): owner's groups, counts in
   // mistakes, and never "Clean" while marks were lost (GA-24).
-  return sharedCoachingLine({
+  return coachingLineWithIncomplete({
     marksAwarded: resp.gradedMarksAwarded,
     marksTotal: resp.gradedMarksTotal,
     counts: effectivePaperCounts(resp.results),
@@ -308,7 +308,7 @@ function coachingLine(resp: WorksheetGradeResponse): string {
     pendingCount: resp.pendingCount,
     notAttemptedCount: resp.results.filter((r) => isQuestionNotAttempted(r)).length,
     practiseWhat: "this chapter",
-  });
+  }, paperMarksLost(resp.results));
 }
 
 /** J2 — what a Chapter Test background grade stores beside its job, to resume after a reload. */
