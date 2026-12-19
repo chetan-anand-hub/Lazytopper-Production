@@ -81,9 +81,9 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       expect(screen.getByTestId("c12-ts-buy").textContent).toBe("Get the Test Series · ₹1,499 + GST (₹1,769 total)");
       expect(screen.getByTestId("c12-ts-forward").textContent).toBe("Forward link to parents");
       expect(screen.getByTestId("c12-ts-signin").getAttribute("href")).toBe(`/login?redirect=${encodeURIComponent(`/class-12/maths/${slug}/test-series`)}`);
-      // the paper switch is the picker's FIRST row (where Class 10 shows Maths | Science), the current paper pressed
+      // C12-PICKER-PARITY-1: the paper switch is the picker's FIRST segment (where Class 10 shows Maths | Science), the current paper pressed
       const seg = screen.getByTestId("c12-ts-paper-seg");
-      expect(screen.getByTestId("ts-picker").firstElementChild).toBe(seg);
+      expect(screen.getByTestId("ts-picker").querySelector(".lt-tsc-seg")).toBe(seg);
       expect(screen.getByTestId(`c12-ts-paper-${slug}`).getAttribute("aria-pressed")).toBe("true");
       // signed out: "Take 1 test free" with the first chapter test and full-length paper 1 of THIS paper
       expect(screen.getByTestId("c12-ts-free").textContent).toContain("Take 1 test free");
@@ -95,13 +95,29 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       expect(screen.getByTestId("c12-ts-cal-final").textContent).toContain("Board exam on 9 Mar 2027");
       expect(screen.getByTestId("c12-ts-footer").textContent).not.toMatch(/Class 10/);
       expect(screen.getByTestId("c12-ts-contents").textContent).toContain("30 chapter tests + 50 full-length board papers");
-      // the Class 10 picker itself: no subject segment (one subject), chapters and the full-length list
+      // C12-PICKER-PARITY-1: the Class 10 chooser's layout - "Test Series" + "How it works", a numbered chapter list, paper tiles,
+      // "Start <Chapter> · Paper N →"; no subject segment (one subject)
       const picker = screen.getByTestId("ts-picker");
+      expect(picker.getAttribute("data-layout")).toBe("tiles");
+      expect(picker.classList.contains("lt-tsc-pop")).toBe(true);
+      expect(picker.querySelector(".lt-tsc-title")?.textContent).toBe("Test Series");
+      expect(screen.getByTestId("ts-pick-how").getAttribute("href")).toBe("#c12-ts-how-h");
       expect(screen.queryByTestId("ts-pick-subject")).toBeNull();
-      expect((screen.getByTestId("ts-pick-chapter") as HTMLSelectElement).options.length).toBeGreaterThan(10);
+      expect(picker.querySelector("select")).toBeNull();
+      expect(picker.querySelectorAll(".lt-tsc-row").length).toBeGreaterThan(10);
+      expect(picker.querySelector(".lt-tsc-row .lt-tsc-num")?.textContent).toBe("01");
+      expect(screen.getByTestId("ts-pick-chapter-C12" + (slug === "standard" ? "S" : "A") + "-CH01").getAttribute("aria-pressed")).toBe("true");
+      // a chapter with several papers shows the paper tiles and "· Paper N"; a one-paper chapter shows neither (as Class 10 at P = 1)
+      const tiles = screen.queryAllByTestId(/^ts-pick-paper-\d$/);
+      const ch1 = picker.querySelector(".lt-tsc-row .lt-tsc-name")?.textContent ?? "";
+      expect(screen.getByTestId("ts-start").textContent).toBe(tiles.length > 1 ? `Start ${ch1} · Paper 1 →` : `Start ${ch1} →`);
+      expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/ct/1`);
       fireEvent.click(screen.getByTestId("ts-pick-type-full"));
-      expect((screen.getByTestId("ts-pick-full") as HTMLSelectElement).options.length).toBe(50);
+      expect(picker.querySelectorAll(".lt-tsc-tiles .lt-tsc-tile").length).toBe(50);
+      expect(screen.getByTestId("ts-start").textContent).toBe("Start Maths · Full-Length Test 1 →");
       expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/1`);
+      fireEvent.click(screen.getByTestId("ts-pick-mock-7"));
+      expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/7`);
       expect(picker.textContent).toMatch(/Easier|Standard|Harder/);
       // never a Class 10 product or the Board Pass on this page
       // C12-PRICE-1499: ₹1,499 is now the Class 12 price itself, so the leak check names Class 10's figures instead (Test Series

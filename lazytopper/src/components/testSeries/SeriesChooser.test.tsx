@@ -118,8 +118,14 @@ describe("SeriesChooser — TS-MORE-1: P = 5 is live from code (no prop)", () =>
     await mount();
     expect(screen.getByTestId("ts-chapter-polynomials").textContent).toContain("1 of 5 done");
     fireEvent.click(screen.getByTestId("ts-chapter-polynomials"));
-    expect(screen.getByTestId("ts-paper-3").getAttribute("aria-label")).toMatch(/graded 20 of 40/);
+    expect(screen.getByTestId("ts-paper-3").getAttribute("aria-label")).toMatch(/done, 20 of 40 marks/);
     expect(screen.getByTestId("ts-paper-1").getAttribute("aria-label")).toMatch(/not started/);
+    // TS-STATE-COLOUR-1: graded paper 3 is green with its score; paper 1 stays plain; the chapter row (1 of 5) is in progress
+    expect(screen.getByTestId("ts-paper-3").className).toContain("lt-tsc-tile--done");
+    expect(screen.getByTestId("ts-paper-3").textContent).toContain("20/40");
+    expect(screen.getByTestId("ts-paper-1").className).toBe("lt-tsc-tile");
+    expect(screen.getByTestId("ts-chapter-polynomials").className).toContain("lt-tsc-row--prog");
+    expect(screen.getByTestId("ts-chapter-polynomials").getAttribute("aria-label")).toContain("in progress, 1 of 5 done");
     fireEvent.click(screen.getByTestId("ts-paper-3"));
     fireEvent.click(screen.getByTestId("ts-go"));
     expect((await screen.findByTestId("probe")).getAttribute("data-url")).toBe("/chapter-test/10/Maths/polynomials?series=1&paper=3&returnTo=%2Fpractice-hub");

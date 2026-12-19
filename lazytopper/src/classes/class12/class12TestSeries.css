@@ -80,36 +80,50 @@
   }
 }
 
-/* ── Take a test: the Class 10 picker, roomier (nothing truncates, no cramped third column) ── */
-.lt-c12-ts .lt-ts-pick {
-  max-width: 760px;
+/* ── Take a test (C12-PICKER-PARITY-1, owner 19 Dec 2026): the Class 10 Test Series chooser's card (seriesChooser.css), set in the
+   page instead of a dialog - same tiles, chapter list, segments and green Start. Only the dialog-only parts change here. ── */
+.lt-c12-ts .lt-tsc-pop.lt-tsc-inline {
+  width: 100%;
+  max-width: 640px;
+  max-height: none;
+  margin-top: 4px;
+  border: 1px solid hsl(222, 35%, 90%);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 25, 50, 0.08);
 }
-/* Signed out the picker's count line repeats the line above it ("50 full-length papers · Maths" then "50 tests"): one is enough. */
-.lt-c12-ts .lt-ts-pick:not(:has(.lt-ts-mini__bar)) .lt-ts-mini {
-  display: none;
+.lt-c12-ts .lt-tsc-title {
+  margin: 0;
+  font-family: "Fraunces", "Source Serif Pro", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: hsl(222, 47%, 16%);
 }
-.lt-c12-ts .lt-ts-pick__go .lt-ts-pick__btn {
-  white-space: normal;
+/* The chapter list scrolls inside the card (as in the dialog), so Start stays close to the tiles. */
+.lt-c12-ts .lt-tsc-inline .lt-tsc-body {
+  max-height: 440px;
+}
+.lt-c12-ts .lt-tsc-inline .lt-tsc-round h3 {
+  font-family: inherit;
+}
+.lt-c12-ts a.lt-tsc-go,
+.lt-c12-ts span.lt-tsc-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
   line-height: 1.25;
-  padding-top: 8px;
-  padding-bottom: 8px;
+  color: #fff;
 }
-@media (min-width: 768px) {
-  .lt-c12-ts .lt-ts-pick__go {
-    flex-wrap: wrap;
-  }
-  .lt-c12-ts .lt-ts-pick__go .lt-ts-diff__note {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .lt-c12-ts .lt-ts-pick__state {
-    flex: 1 1 160px;
-  }
-  .lt-c12-ts .lt-ts-pick__row {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr);
-  }
-  .lt-c12-ts .lt-ts-pick__row .lt-ts-pick__seg--4 {
-    align-self: end;
+.lt-c12-ts a.lt-tsc-more {
+  color: hsl(222, 47%, 24%);
+}
+.lt-c12-ts span.lt-tsc-go[aria-disabled="true"] {
+  opacity: 0.5;
+}
+@media (min-width: 640px) {
+  .lt-c12-ts .lt-tsc-pop.lt-tsc-inline {
+    padding: 20px 22px 0;
   }
 }
 

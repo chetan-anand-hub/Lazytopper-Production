@@ -208,6 +208,50 @@
   color: hsl(152, 55%, 26%);
   font-weight: 600;
 }
+/* TS-STATE-COLOUR-1 (owner, 19 Dec 2026): taken vs not taken, from the student's own records - always with words too ("32/40",
+   "In progress", "k of P done"), never colour alone. Not started keeps the plain white tile / row. Soft amber = in progress (answers
+   awaiting marks); soft green fill + green border = done (graded). A selected tile / row that has a state keeps its state colours and
+   gains a navy ring, so "selected" and "done" never look alike. */
+.lt-tsc-tile--prog,
+.lt-tsc-row--prog {
+  background: #fff7e6;
+  border-color: var(--lt-sp-amber-deep, #f0a31a);
+}
+.lt-tsc-tile--prog .lt-tsc-tile__s,
+.lt-tsc-row--prog .lt-tsc-prog {
+  color: #6b4500;
+  font-weight: 700;
+}
+.lt-tsc-tile--done,
+.lt-tsc-row--done {
+  background: hsl(152, 48%, 90%);
+  border-color: hsl(152, 55%, 32%);
+}
+.lt-tsc-tile--done .lt-tsc-tile__s,
+.lt-tsc-row--done .lt-tsc-prog {
+  color: hsl(152, 60%, 20%);
+  font-weight: 700;
+}
+.lt-tsc-tile--prog[aria-pressed="true"],
+.lt-tsc-tile--done[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px hsl(222, 47%, 24%);
+}
+.lt-tsc-row--prog[aria-pressed="true"] {
+  background: #fff7e6;
+  border-color: var(--lt-sp-amber-deep, #f0a31a);
+  box-shadow: inset 3px 0 0 hsl(222, 47%, 24%), 0 0 0 2px hsl(222, 47%, 24%);
+}
+.lt-tsc-row--done[aria-pressed="true"] {
+  background: hsl(152, 48%, 90%);
+  box-shadow: inset 3px 0 0 hsl(222, 47%, 24%), 0 0 0 2px hsl(222, 47%, 24%);
+}
+/* "In progress" must fit a five-a-row tile on a 360 px phone. */
+.lt-tsc-tile--prog .lt-tsc-tile__s {
+  max-width: 100%;
+  font-size: 10px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
 /* TS-DIFF-2: the difficulty filter (4 segments), the per-tile label and the one-line explainer. Calm tones, no red: harder is not worse.
    The label line has a reserved height, so tiles do not move when the labels arrive. */
 .lt-tsc-seg--4 {

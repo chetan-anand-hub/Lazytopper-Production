@@ -57,6 +57,7 @@ import { rememberMathsPaper } from "./paperPref";
 import "../../components/salesPages/salesPages.css";
 import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
+import "../../components/testSeries/seriesChooser.css";
 import "./class12TestSeries.css";
 
 /**
@@ -775,12 +776,11 @@ function SeriesBody({ product }: { product: C12Product }) {
   ];
 
   const paperSeg = !isMaths ? undefined : (
-    <div className="lt-ts-pick__seg" role="group" aria-label="Maths paper" data-testid="c12-ts-paper-seg">
+    <div className="lt-tsc-seg" role="group" aria-label="Maths paper" data-testid="c12-ts-paper-seg">
       {(["standard", "applied"] as const).map((p) => (
         <button
           key={p}
           type="button"
-          className="lt-ts-pick__segbtn"
           aria-pressed={p === product}
           onClick={() => {
             if (p === product) return;
@@ -923,6 +923,8 @@ function SeriesBody({ product }: { product: C12Product }) {
             roundLabel={(r) => `Full-length papers ${r.from}–${r.to}`}
             lead={paperSeg}
             fullPaperMarks={fullMarks}
+            layout="tiles"
+            howHref="#c12-ts-how-h"
           />
           </>
           )}
