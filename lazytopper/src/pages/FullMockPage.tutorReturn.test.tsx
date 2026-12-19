@@ -51,19 +51,20 @@ vi.mock("../services/fullMockGradeService", async (importOriginal) => ({
 }));
 
 // TUTOR-RETURN-SHEET-1 - the shared graded-sheet exporter is observed, never run; the detail lock is steerable.
-const sheet = vi.hoisted(() => ({ exportGraded: vi.fn(async () => "x.pdf"), lock: "open" as "open" | "locked" }));
+const sheet = vi.hoisted(() => ({ exportGraded: vi.fn(async () => "x.pdf"), exportKey: vi.fn(async () => "k.pdf"), lock: "open" as "open" | "locked" }));
 vi.mock("../components/worksheet/worksheetPdfExport", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../components/worksheet/worksheetPdfExport")>()),
   exportGradedWorksheetPdf: sheet.exportGraded,
+  exportWorksheetPdf: sheet.exportKey, // C12-STORED-SHEET-1: the answer key exporter, observed
 }));
 vi.mock("../components/results/useDetailLock", () => ({ useDetailLock: () => sheet.lock }));
 // TEST-SERIES-1: these flows pin the path of an account entitled to every test, written-answer checks, the PDFs and the
 // scorecard's tutor (a Board Pass holder); the free / trial gates are pinned in *.seriesGate.test.tsx.
-const tsGate = vi.hoisted(() => ({ boardPass: true }));
+const tsGate = vi.hoisted(() => ({ boardPass: true, canDownload: true }));
 vi.mock("../components/testSeries/WrittenCheckGate", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../components/testSeries/WrittenCheckGate")>()),
   useSeriesPaperAccess: () => true,
-  useSeriesAccess: () => ({ canCheck: true, canDownload: true, checking: false, failed: false, ownsSeries: false, status: null, retry: () => undefined }), // MYPACKS-TS-1: the pages read the three-state hook
+  useSeriesAccess: () => ({ canCheck: true, canDownload: tsGate.canDownload, checking: false, failed: false, ownsSeries: false, status: null, retry: () => undefined }), // MYPACKS-TS-1: the pages read the three-state hook
   useBoardPassHolder: () => tsGate.boardPass,
 }));
 
@@ -150,6 +151,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   tsGate.boardPass = true;
+  tsGate.canDownload = true;
   cleanup();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -260,4 +262,33 @@ describe("CI-TUTOR-RETURN-1 · Full Mock - browser Back from the tutor reopens t
     mount(`${PAGE}?review=FM-M-99`);
     await waitFor(() => expect(screen.getByTestId("review-opening").textContent).toContain("couldn’t open that result"));
   });
+});
+
+
+// C12-STORED-SHEET-1 (owner, 19 Dec 2026) - a reopened result offers the answer key the live card offers, for THAT paper.
+describe("C12-STORED-SHEET-1 · Full Mock reopened result - answer key", () => {
+  it("★★ an entitled account gets 'Download worked solutions (PDF)': the paper's own questions, answers kind, the record's code", async () => {
+    sheet.exportKey.mockClear();
+    store.list = [record({ questionIds: [ID_FULL, ID_LOST] })];
+    store.response = { ...RESPONSE, results: [grade(1, 1, 1), grade(2, 3, 1)], gradedCount: 2, totalQuestions: 2 };
+    mount(`${PAGE}?review=${CODE}`);
+    const key = await screen.findByRole("button", { name: /Download worked solutions \(PDF\)/ }, { timeout: 60000 });
+    fireEvent.click(key);
+    await waitFor(() => expect(sheet.exportKey).toHaveBeenCalledTimes(1), { timeout: 60000 });
+    const [paper, kind, code] = sheet.exportKey.mock.calls[0] as unknown as [{ grade: string; questions: Array<{ id: string; questionText: string; solutionSteps?: string[] }> }, string, string];
+    expect(kind).toBe("answers");
+    expect(code).toBe(CODE);
+    expect(paper.grade).toBe("10");
+    expect(paper.questions.map((q) => q.id)).toEqual([ID_FULL, ID_LOST]);
+    expect(paper.questions.every((q) => q.questionText.length > 0)).toBe(true);
+    expect(writes.payload).not.toHaveBeenCalled();
+    expect(writes.record).not.toHaveBeenCalled();
+  }, 120000);
+
+  it("★ not entitled to downloads (and no paywall on a non-series paper) -> no answer key, as the live card", async () => {
+    tsGate.canDownload = false;
+    mount(`${PAGE}?review=${CODE}`);
+    await screen.findByRole("button", { name: "Done" }, { timeout: 60000 });
+    expect(screen.queryByRole("button", { name: /Download worked solutions/ })).toBeNull();
+  }, 90000);
 });

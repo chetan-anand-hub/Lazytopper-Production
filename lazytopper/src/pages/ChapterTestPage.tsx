@@ -117,7 +117,7 @@ import {
 } from "../components/results/scorecardBankLenses";
 import ResultsScorecard, { revealGradedSheet } from "../components/results/ResultsScorecard";
 import { useDetailLock } from "../components/results/useDetailLock";
-import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
+import { downloadStoredPaperGradedSheet, hasStoredPaperSheet, storedPaperForSolutionKey } from "../services/storedPaperGradedSheet";
 // FOLLOWUPS-1 B — the scorecard's tutor hop + the tutor's return to THIS saved scorecard.
 import {
   chapterTestDeltaLine,
@@ -768,6 +768,26 @@ export default function ChapterTestPage() {
       setPdfProgress(null);
     }
   }, [reopen, reopenDownloading, onPdfProgress]);
+  // C12-STORED-SHEET-1 (owner, 19 Dec 2026) - the reopened result's answer key: the SAME worked-solutions PDF the live "Solution key"
+  // prints, for the paper rebuilt from its record (Class 12 from its own bank, lazy), under the SAME access gate and download guard.
+  const downloadReopenSolution = useCallback(async () => {
+    if (!reopen || reopenDownloading || !seriesDownloadAccess) return;
+    setReopenDownloading(true);
+    setPdfError(null);
+    try {
+      const paper = await storedPaperForSolutionKey(reopen.record);
+      if (!paper) {
+        setPdfError(PDF_EXPORT_FAILED_LINE); // honest: a question of this paper is no longer served, so no key is printed
+        return;
+      }
+      if (!(await guardDownload("chapter-test", paper.worksheetId, chapterCover(topicKey)))) return;
+      await exportWorksheetPdf(paper, "answers", reopen.record.id);
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
+    } finally {
+      setReopenDownloading(false);
+    }
+  }, [reopen, reopenDownloading, seriesDownloadAccess, guardDownload, topicKey]);
 
   // GRADING-JOBS-1 J2 — a background grade of this chapter's test survives a reload: the paper,
   // its frozen objective score and its code are stored WITH the job (the answers were already
@@ -2088,6 +2108,12 @@ export default function ChapterTestPage() {
             ...(seriesDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
               : {}),
+            // C12-STORED-SHEET-1 - the answer key, gated exactly as the live card's (an owner downloads; else the view-only paywall).
+            ...(seriesDownloadAccess
+              ? { onDownloadSolution: () => void downloadReopenSolution() }
+              : dlPaywallOn
+                ? { onDownloadSolution: openDlPaywall }
+                : {}),
             // Awaiting-sheet records offer "Upload answer sheet" — never after the lookup just failed
             // (PAPER-REBUILD-1, D102: re-running it was the owner's dead loop).
             onUploadSheet:

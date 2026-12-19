@@ -449,7 +449,7 @@ export function storedFullMockScorecardVariant(
   storedRecord: SessionRecord,
   input: StoredFullMockVariantInput,
 ): ScorecardVariant {
-  const { gradedDateLabel, response: storedResponse, onDone, onDownloadGraded, downloading = false } = input;
+  const { gradedDateLabel, response: storedResponse, onDone, onDownloadGraded, onDownloadSolution, downloading = false } = input;
   // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
   const response = storedResponseForDisplay(storedResponse);
   const record = storedRecordForDisplay(storedRecord, storedResponse);
@@ -495,6 +495,10 @@ export function storedFullMockScorecardVariant(
       busy: downloading,
       busyLabel: "Preparing PDF…",
     });
+  }
+  // C12-STORED-SHEET-1 - the answer key, as the stored chapter test already offers it (the host gates it like the live button).
+  if (onDownloadSolution) {
+    actions.push({ label: "Download worked solutions (PDF)", tone: "secondary", onClick: onDownloadSolution });
   }
   actions.push(doneAction);
 

@@ -1907,6 +1907,8 @@ export interface StoredFullMockVariantInput {
   response?: WorksheetGradeResponse | null;
   onDone: () => void;
   onDownloadGraded?: () => void;
+  /** C12-STORED-SHEET-1 - the reopened result's answer key ("Download worked solutions (PDF)"), wired as on the live card. */
+  onDownloadSolution?: () => void;
   downloading?: boolean;
   /** Override for the awaiting-sheet detail — the host sets the honest
    *  cross-device line when this device has no cached paper to grade against. */

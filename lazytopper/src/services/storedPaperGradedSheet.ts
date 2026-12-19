@@ -20,7 +20,7 @@ import { repairRecordSubject } from "../lib/paperSubject";
 import type { WorksheetGradeResponse } from "../ai/aiClient";
 import type { SessionRecord } from "./sessionRecords";
 import type { CanonicalQuestion } from "../data/predictionTypes";
-import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
+import { getWorksheetSession, type PersistedWorksheet, type PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { buildQuickPracticeGradedSheet, quickPracticeHasGradedSheet } from "./quickPracticeGradedSheet";
 import {
   coachingLine,
@@ -186,4 +186,77 @@ async function exportStoredSheet(
     gradedAt: record.gradedAt,
     ...(onProgress ? { onProgress } : {}),
   });
+}
+
+/**
+ * C12-STORED-SHEET-1 (scope addition, owner 19 Dec 2026) - the ANSWER KEY of a reopened Chapter Test / Full Mock: the paper the
+ * student sat, rebuilt from its record so the reopened card's "Download worked solutions (PDF)" prints what the live "Solution key"
+ * printed. Order of preference:
+ *   1. this device still holds the paper (the live one, byte for byte);
+ *   2. a Class 12 sitting -> the live runner's own build over its Class 12 bank (lazy), in the record's order;
+ *   3. a Class 10 sitting -> its served bank rows in the record's order, each filed in the paper's mark slot (Full Mock 1/2/3/5/4 ->
+ *      A/B/C/D/E; Chapter Test 1/2/3 -> A/B/C, 4-5 -> D), exactly as the blueprints slot them.
+ * HONEST-OR-ABSENT: a key is never printed with a question missing - one id the bank no longer serves -> null (the host shows its
+ * honest "could not make the PDF" line). Display only: nothing graded, scored or written.
+ */
+export async function storedPaperForSolutionKey(
+  record: SessionRecord,
+  savedPaper: PersistedWorksheet | null = record.worksheetId ? getWorksheetSession(record.worksheetId) : null,
+): Promise<PersistedWorksheet | null> {
+  if (record.surface !== "full-mock" && record.surface !== "chapter-test") return null;
+  const ids = Array.isArray(record.questionIds) ? record.questionIds.map(String) : [];
+  if (savedPaper && ids.length > 0 && savedPaper.questions.length === ids.length && savedPaper.questions.every((q, i) => String(q.id) === ids[i])) {
+    return { ...savedPaper, code: savedPaper.code ?? record.id };
+  }
+  const c12Ref = c12StoredPaperRefOf(record);
+  if (c12Ref) {
+    const paper = await c12StoredPaper(record, c12Ref, { ok: true, results: [] } as unknown as WorksheetGradeResponse);
+    return paper && paper.questions.every((q) => q.questionText.trim()) ? paper : null;
+  }
+  if (ids.length === 0) return null;
+  const rows = await servedRowsFor(record);
+  if (!ids.every((id) => rows.has(id))) return null;
+  const subject = repairRecordSubject(record).subject === "science" ? "Science" : "Maths";
+  let labelOf = (k: string) => k;
+  try {
+    const { resolveTopicDisplayName } = await import("../utils/topicResolver");
+    labelOf = (k: string) => resolveTopicDisplayName(subject, k);
+  } catch {
+    /* the label is display only: the topic key stands in */
+  }
+  const fm = record.surface === "full-mock";
+  const slotOf = (marks: number): string =>
+    marks <= 1 ? "A" : marks === 2 ? "B" : marks === 3 ? "C" : fm ? (marks === 4 ? "E" : "D") : "D";
+  const questions: PersistedWorksheetQuestion[] = ids.map((id, i) => {
+    const q = rows.get(id)!;
+    const marks = Number(q.marks) || 0;
+    return {
+      qNumber: i + 1,
+      id,
+      subject,
+      topicKey: q.topicKey,
+      topicLabel: labelOf(q.topicKey),
+      section: slotOf(marks),
+      marks,
+      questionText: q.questionText,
+      ...(Array.isArray(q.options) && q.options.length > 0 ? { options: [...q.options] } : {}),
+      ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
+      ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
+      ...(q.answer !== undefined ? { answer: q.answer } : {}),
+      ...(typeof q.section === "string" && q.section ? { bankSection: String(q.section).toUpperCase() } : {}),
+      ...(q.format ? { format: String(q.format) } : {}),
+    };
+  });
+  return {
+    worksheetId: record.worksheetId,
+    createdAt: new Date(record.gradedAt).toISOString(),
+    title: record.title,
+    subject,
+    grade: "10",
+    sectionFilter: fm ? "A-E" : "All",
+    totalMarks: questions.reduce((s, q) => s + q.marks, 0),
+    questions,
+    code: record.id,
+    name: record.title,
+  };
 }

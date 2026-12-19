@@ -116,3 +116,63 @@ describe("C12-STORED-SHEET-1 - a reopened Class 12 result prints the Class 12 sh
     expect(ws.questions.map((q) => q.id)).toEqual(["a", "b"]);
   });
 });
+
+// C12-STORED-SHEET-1 (scope addition) - the reopened result's ANSWER KEY is the paper the student sat.
+import { storedPaperForSolutionKey } from "./storedPaperGradedSheet";
+import { bankIndexEntries } from "../data/bankChapters/bankIdIndex";
+import { storedFullMockScorecardVariant, storedChapterTestScorecardVariant } from "../components/results/scorecardBankLenses";
+
+describe("C12-STORED-SHEET-1 - storedPaperForSolutionKey", () => {
+  for (const c of CASES.filter((x) => x.kind === "mock" || x.product === "chemistry")) {
+    it(`${c.label}: the live runner's paper, grade 12, every question with its worked solution`, async () => {
+      const ids = PINS[c.key].ids;
+      const rec = { id: c.id, worksheetId: c.ws, surface: c.surface, title: "Paper", subject: "maths", questionIds: ids, gradedAt: 1 } as unknown as SessionRecord;
+      const paper = (await storedPaperForSolutionKey(rec, null))!;
+      expect(paper.grade).toBe("12");
+      expect(paper.subject).toBe(c.subject);
+      const live = resolveC12Paper(c12PaperDef(c.product, c.kind, c.n)!, await loadC12Bank(c.product), "abc", "x")!.paper;
+      expect(paper.questions.map((q) => q.id)).toEqual(live.questions.map((q) => q.id));
+      expect(paper.questions.map((q) => [q.section, q.questionText, q.solutionSteps, q.finalAnswer])).toEqual(live.questions.map((q) => [q.section, q.questionText, q.solutionSteps, q.finalAnswer]));
+      expect(paper.code).toBe(c.id);
+    });
+  }
+
+  // Real served Class 10 maths rows (served = in the generated id index), one per mark value.
+  const servedRows = async () => {
+    const loader = await import("../data/bankChapters/loader");
+    await loader.ensureBankSubject("maths");
+    const served = new Set([...bankIndexEntries()].map(([id]) => id));
+    return loader.getBankRowsForSubject("maths").filter((q) => served.has(String(q.id)));
+  };
+  const byMarks = async (m: number) => (await servedRows()).find((q) => Number(q.marks) === m)?.id;
+  it("Class 10 full mock: served rows in record order, each in its mark slot (1/2/3/5/4 -> A/B/C/D/E), grade 10", async () => {
+    const ids = (await Promise.all([1, 2, 3, 5, 4].map(byMarks))).filter((x): x is string => !!x).map(String);
+    expect(ids).toHaveLength(5);
+    const rec = { id: "FM-M-03", worksheetId: "fm-xyz", surface: "full-mock", title: "Maths · Mock #3", subject: "maths", questionIds: ids, gradedAt: 1 } as unknown as SessionRecord;
+    const paper = (await storedPaperForSolutionKey(rec, null))!;
+    expect(paper.grade).toBe("10");
+    expect(paper.worksheetId).toBe("fm-xyz");
+    expect(paper.questions.map((q) => q.id)).toEqual(ids);
+    const slot: Record<number, string> = { 1: "A", 2: "B", 3: "C", 4: "E", 5: "D" };
+    for (const q of paper.questions) expect(q.section).toBe(slot[q.marks]);
+    expect(paper.questions.every((q) => q.questionText.length > 0)).toBe(true);
+  });
+  it("Class 10: one id the bank no longer serves -> no key (never a key with a question missing)", async () => {
+    const rec = { id: "CT-M-X-01", worksheetId: "ct-1", surface: "chapter-test", title: "T", subject: "maths", questionIds: [String(await byMarks(1)), "gone-zz"], gradedAt: 1 } as unknown as SessionRecord;
+    expect(await storedPaperForSolutionKey(rec, null)).toBeNull();
+  });
+  it("this device's saved paper wins when it is the same paper", async () => {
+    const saved = { worksheetId: "ct-1", createdAt: "x", title: "T", subject: "Maths", grade: "10", sectionFilter: "All", totalMarks: 1, questions: [{ qNumber: 1, id: "q1", subject: "Maths", topicKey: "", topicLabel: "", section: "A", marks: 1, questionText: "Q" }] };
+    const rec = { id: "CT-M-X-01", worksheetId: "ct-1", surface: "chapter-test", title: "T", subject: "maths", questionIds: ["q1"], gradedAt: 1 } as unknown as SessionRecord;
+    expect((await storedPaperForSolutionKey(rec, saved))!.questions[0].questionText).toBe("Q");
+  });
+  it("the stored scorecards carry the key action only when the host wires it", () => {
+    const rec = { ...record, id: "FM-M-01", surface: "full-mock", status: "graded", fourType: null } as unknown as SessionRecord;
+    const label = "Download worked solutions (PDF)";
+    const fm = (on?: () => void) => storedFullMockScorecardVariant(rec, { gradedDateLabel: "x", response: response(), onDone: () => {}, ...(on ? { onDownloadSolution: on } : {}) });
+    expect(fm(() => {}).actions.some((a) => a.label === label)).toBe(true);
+    expect(fm().actions.some((a) => a.label === label)).toBe(false);
+    const ct = storedChapterTestScorecardVariant({ ...record, status: "graded", fourType: null } as unknown as SessionRecord, { gradedDateLabel: "x", response: response(), onDone: () => {}, onDownloadSolution: () => {} });
+    expect(ct.actions.some((a) => a.label === label)).toBe(true);
+  });
+});
