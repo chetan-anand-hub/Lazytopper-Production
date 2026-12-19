@@ -16,7 +16,7 @@ import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../servi
 import { PRINT_FIGURE_CSS, PrintQuestionFigures, type RenderSolutionFigure } from "./printFigures";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { C12TrendChips } from "../testSeries/C12TrendChips";
-import { SECTION_LABEL as LENS_SECTION_LABEL, deriveSectionLens, stampFromPaper } from "../results/sectionTypeLens";
+import { deriveSectionLens, sectionNameOf, stampFromPaper } from "../results/sectionTypeLens";
 import {
   GRADED_SHEET_CSS,
   SheetLegend,
@@ -45,8 +45,12 @@ import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/ai
  */
 
 /** Design 4 — ONE section-label source: the A–E table's CBSE names (components/results/sectionTypeLens), used for the
- *  group headings too ("Section B · Very short"). */
-const sectionHeading = (sec: string): string => (LENS_SECTION_LABEL[sec] ? `Section ${sec} · ${LENS_SECTION_LABEL[sec]}` : `Section ${sec}`);
+ *  group headings too ("Section B · Very short"). CHEM-SECTION-LABELS-1: the same name rule as the table (sectionNameOf), so a
+ *  Chemistry paper's D heading reads "Case study" and its E "Long"; every other subject's heading is unchanged. */
+const sectionHeading = (sec: string, formats: ReadonlyArray<unknown>, subject: unknown): string => {
+  const name = sectionNameOf(sec, formats, subject);
+  return name ? `Section ${sec} · ${name}` : `Section ${sec}`;
+};
 const SECTION_ORDER = ["A", "B", "C", "D", "E"];
 
 function formatDate(when: string | number | null | undefined): string {
@@ -139,7 +143,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
   // Chapter Test's paper `section` is a marks-band SLOT, never the bank's, so it is not a fallback there (a restored one is
   // rebuilt from the bank rows themselves, `qp:` ids, whose section IS the bank's).
   const slotOnly = kindLabel === GRADED_SHEET_KIND["chapter-test"] && !String(ws.worksheetId ?? "").startsWith("qp:");
-  const sectionLens = deriveSectionLens(stampFromPaper({ ...response, results: rows }, ws.questions, { blueprintFallback: !slotOnly }));
+  const sectionLens = deriveSectionLens(stampFromPaper({ ...response, results: rows }, ws.questions, { blueprintFallback: !slotOnly }), ws.subject);
   // notGraded (owner-approved 2026-10-05) — never called an unreadable page, never "all read".
   const { unread: unreadCount, mismatch: mismatchCount, notGraded: notGradedCount, notFound: notFoundCount } = pendingBreakdown(
     response.results,
@@ -258,7 +262,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
         {/* Per-question blocks by section */}
         {orderedSecs.map((sec) => (
           <div key={sec} className="lt-gp__qsec">
-            <div className="lt-gp__qsech">{sec === "?" ? "Other questions" : sectionHeading(sec)}</div>
+            <div className="lt-gp__qsech">{sec === "?" ? "Other questions" : sectionHeading(sec, groups.get(sec)!.map((r) => byNumber.get(r.qNumber)?.format), ws.subject)}</div>
             {groups.get(sec)!.map((r) => {
               const q = byNumber.get(r.qNumber);
               const graded = isGradedQuestion(r);

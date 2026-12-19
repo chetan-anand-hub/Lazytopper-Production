@@ -29,6 +29,39 @@ export const SECTION_LABEL: Readonly<Record<string, string>> = {
   E: "Case study",
 };
 
+/**
+ * CHEM-SECTION-LABELS-1 - the Class 12 Chemistry (043) paper PRINTS D = 4-mark case-based and E = 5-mark long answer (the
+ * Maths / Class 10 pattern above is the other way round). Used only when the paper's subject is Chemistry.
+ */
+export const CHEM_SECTION_LABEL: Readonly<Record<string, string>> = { ...SECTION_LABEL, D: "Case study", E: "Long" };
+
+/** CHEM-SECTION-LABELS-1 - "Chemistry" (a paper's subject) or "chemistry" (a stored record's); anything else is not. */
+export function isChemistrySubject(subject: unknown): boolean {
+  return typeof subject === "string" && subject.trim().toLowerCase() === "chemistry";
+}
+
+/** CHEM-SECTION-LABELS-1 - the subject of a paper's questions (every question of one paper carries the paper's subject). */
+export function paperSubjectOf(questions: ReadonlyArray<{ subject?: unknown }> | null | undefined): string | undefined {
+  const s = questions?.find((q) => typeof q.subject === "string" && q.subject)?.subject;
+  return typeof s === "string" ? s : undefined;
+}
+
+/**
+ * CHEM-SECTION-LABELS-1 - the CBSE name of section `section` on a paper of `subject`, given the formats of the questions in it.
+ * Not Chemistry: SECTION_LABEL, exactly as before (Class 10 and Class 12 Maths are untouched). Chemistry: D / E are named from what
+ * the questions ARE - all case-based → "Case study", all long → "Long" - so a result saved before this lane (stamped with the
+ * bank's stored letter, D = the 5-mark long answers) is still named for its contents; otherwise the 043 printed name.
+ */
+export function sectionNameOf(section: string, formats: ReadonlyArray<unknown>, subject?: unknown): string | undefined {
+  if (!isChemistrySubject(subject)) return SECTION_LABEL[section];
+  if ((section === "D" || section === "E") && formats.length > 0) {
+    const keys = formats.map(typeKeyOf);
+    if (keys.every((k) => k === "case")) return "Case study";
+    if (keys.every((k) => k === "long")) return "Long";
+  }
+  return CHEM_SECTION_LABEL[section];
+}
+
 /** "C", "c", "Section C" → "C"; anything else → null (never a guess). */
 export function normaliseSectionLetter(v: unknown): string | null {
   if (v == null) return null;
@@ -130,9 +163,13 @@ function plural(n: number, one: string, many: string): string {
  * The by-section table over a response's GRADED questions, from each row's stamped `section`.
  * Null when no graded question carries a section (the lens is then simply absent).
  */
-export function deriveSectionLens(response: Pick<WorksheetGradeResponse, "results"> | null | undefined): SectionLens | null {
+export function deriveSectionLens(
+  response: Pick<WorksheetGradeResponse, "results"> | null | undefined,
+  /** CHEM-SECTION-LABELS-1 - the paper's subject; only "Chemistry" changes a name (sectionNameOf). */
+  subject?: unknown,
+): SectionLens | null {
   if (!response || !Array.isArray(response.results)) return null;
-  const buckets = new Map<string, { awarded: number; total: number; count: number; check: boolean }>();
+  const buckets = new Map<string, { awarded: number; total: number; count: number; check: boolean; formats: unknown[] }>();
   let unplaced = 0;
   let sawRead = false;
   let sawCheck = false;
@@ -143,7 +180,8 @@ export function deriveSectionLens(response: Pick<WorksheetGradeResponse, "result
       unplaced += 1;
       continue;
     }
-    const b = buckets.get(sec) ?? { awarded: 0, total: 0, count: 0, check: false };
+    const b = buckets.get(sec) ?? { awarded: 0, total: 0, count: 0, check: false, formats: [] };
+    b.formats.push(r.format);
     b.awarded = r2(b.awarded + (Number(r.marksAwarded) || 0));
     b.total = r2(b.total + (Number(r.totalMarks) || 0));
     b.count += 1;
@@ -158,7 +196,7 @@ export function deriveSectionLens(response: Pick<WorksheetGradeResponse, "result
     const b = buckets.get(s)!;
     return {
       section: s,
-      label: `${s} · ${SECTION_LABEL[s]}`,
+      label: `${s} · ${sectionNameOf(s, b.formats, subject)}`,
       awarded: b.awarded,
       total: b.total,
       lost: r2(Math.max(0, b.total - b.awarded)),
@@ -280,6 +318,8 @@ export interface PaperLensQuestion {
   /** The bank row's OWN section (Chapter Test / Full Mock papers drawn after this lane). */
   bankSection?: string;
   format?: string;
+  /** CHEM-SECTION-LABELS-1 - the paper's subject (a PersistedWorksheetQuestion carries it); read by paperSubjectOf. */
+  subject?: string;
 }
 
 /**
