@@ -27,7 +27,9 @@ function servedImporters(): string[] {
       if (!/\.(ts|tsx)$/.test(n) || /\.(test|spec)\.tsx?$/.test(n)) continue;
       if (p.startsWith(resolve(__dirname))) continue;
       if (p.startsWith(join(SRC, "lib", "testSeriesC12"))) continue;
-      if (/(?:from|import\()\s*["'][^"']*class12\/chemistry/.test(readFileSync(p, "utf8"))) hits.push(relative(SRC, p));
+      // CHEM-PAPERS-1: the figure BINDINGS (./figures.ts: id -> file, no rows, a type-only import) are served through
+      // getFiguresForQuestion (visualConceptRegistry.ts); every other import of this folder is still a hit.
+      if (/(?:from|import\()\s*["'][^"']*class12\/chemistry(?!\/figures["'])/.test(readFileSync(p, "utf8"))) hits.push(relative(SRC, p));
     }
   };
   walk(SRC);

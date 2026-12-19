@@ -340,7 +340,9 @@ export function sanitiseSvg(text, where = "svg") {
   s = s.replace(/<\/?a\b[^>]*>/gi, "");
   // Foreign namespaces (e.g. xmlns:rdkit from an embedded RDKit drawing) and their prefixed attributes; xlink:href and xml:* stay.
   s = s.replace(/\s+xmlns:(?!xlink\b)[\w.-]+\s*=\s*(?:"[^"]*"|'[^']*')/g, "");
-  s = s.replace(/\s+(?!xlink:href\b|xml:)[A-Za-z][\w.-]*:[\w.-]+\s*=\s*(?:"[^"]*"|'[^']*')/g, "");
+  // CHEM-PAPERS-1: xmlns:xlink stays too - dropping the declaration while xlink:href stays made 49 matplotlib SVGs invalid XML, which
+  // an <img> refuses to draw (a broken figure on the paper).
+  s = s.replace(/\s+(?!xlink:href\b|xmlns:xlink\b|xml:)[A-Za-z][\w.-]*:[\w.-]+\s*=\s*(?:"[^"]*"|'[^']*')/g, "");
   s = s.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
   s = s.replace(/\s+(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?!["'#])[^\s>]+)/gi, "");
   s = s.replace(/url\(\s*(?!["']?#)[^)]*\)/gi, "none");
@@ -373,7 +375,7 @@ export function figuresTs(figs) {
     `${MARKER}\n// Figures for Class 12 Chemistry rows (CHEM-INFRA-1), id-keyed, same entry shape as src/data/figures/class12MathsFigureVisuals.ts.\n` +
     `// Structures are drawn by RDKit from the row's SMILES (scripts/c12chem/renderFigures.py); page crops come from the source PDF.\n` +
     `// Assets: public/figures/c12-chem/<rowId>.svg|.webp, pinned by public/figures/c12-chem/manifest.json (sha256).\n` +
-    `// WIRING: not yet spread into getFiguresForQuestion() (src/data/visualConceptRegistry.ts); use getClass12ChemFiguresForQuestion().\n` +
+    `// WIRING: spread into getFiguresForQuestion() (src/data/visualConceptRegistry.ts, CHEM-PAPERS-1).\n` +
     `import type { VisualConcept } from "../../../visualConceptRegistry";\n\n` +
     `export const CLASS12_CHEM_FIGURE_VISUALS: VisualConcept[] = [${entries.length ? `\n${entries.join("\n")}\n` : ""}];\n\n` +
     `/** Exact, id-keyed lookup; never heuristic. */\nexport function getClass12ChemFiguresForQuestion(questionId: string | undefined | null): VisualConcept[] {\n` +

@@ -84,6 +84,8 @@ describe("CHEM-INFRA-1 generator", () => {
       expect(() => sanitiseSvg(wrap(inner), inner), inner).toThrow(why);
     // same-document references survive
     expect(sanitiseSvg(wrap('<defs><path id="g1" d="M0 0"/></defs><use xlink:href="#g1"/><g clip-path="url(#c)"/>'))).toMatch(/xlink:href="#g1"[\s\S]*url\(#c\)/);
+    // CHEM-PAPERS-1: ...and so does the xlink namespace they need (without it the SVG is not well-formed and an <img> shows nothing).
+    expect(sanitiseSvg(wrap('<use xlink:href="#g1"/>'))).toMatch(/^<svg[^>]*\sxmlns:xlink="http:\/\/www\.w3\.org\/1999\/xlink"/);
   });
   it("sanitiseSvg fails loudly: not an svg, no size to derive a viewBox, over 60 KB", () => {
     expect(() => sanitiseSvg("<html></html>")).toThrow(/not an <svg>/);

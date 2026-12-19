@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="546" height="116" viewBox="0 0 546 116"><svg x="0" y="0.0" version='1.1' baseProfile='full'
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="546" height="116" viewBox="0 0 546 116"><svg x="0" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='110px' height='110px' viewBox='0 0 110 110'>
 
@@ -42,6 +43,7 @@ L 61.8 21.8
 </svg>
 <line x1="122" y1="55.0" x2="182" y2="55.0" stroke="#15233a" stroke-width="1.6"/><polygon points="184,55.0 175,50.5 175,59.5" fill="#15233a"/><text x="153.0" y="47.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">H⁺</text><text x="153.0" y="73.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">step 1</text><text x="211.0" y="61.0" text-anchor="middle" font-size="18" font-weight="bold" font-family="DejaVu Sans, Arial" fill="#15233a">X</text><line x1="238" y1="55.0" x2="308" y2="55.0" stroke="#15233a" stroke-width="1.6"/><polygon points="310,55.0 301,50.5 301,59.5" fill="#15233a"/><text x="274.0" y="47.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">− H₂O</text><text x="274.0" y="73.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">step 2</text><text x="337.0" y="61.0" text-anchor="middle" font-size="18" font-weight="bold" font-family="DejaVu Sans, Arial" fill="#15233a">Y</text><line x1="364" y1="55.0" x2="424" y2="55.0" stroke="#15233a" stroke-width="1.6"/><polygon points="426,55.0 417,50.5 417,59.5" fill="#15233a"/><text x="395.0" y="47.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">− H⁺</text><text x="395.0" y="73.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">step 3</text><svg x="438" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='100px' height='110px' viewBox='0 0 100 110'>
 

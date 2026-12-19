@@ -53,8 +53,8 @@ case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`,
   matplotlib, `file` an .svg under a `figs/` folder, absolute or relative to its rows.json) → copied to `<rowId>.svg` after
   `sanitiseSvg()`: prolog/DOCTYPE/metadata/comments, scripts, foreignObject, on* handlers and every non-"#" href/url() removed,
   viewBox ensured; over 60 KB, not an <svg>, or no derivable viewBox fails the run. The row gets `requiresDiagram: true` and the caption as `diagramDescription`.
-  Bindings (`figures.ts`) have the Class 12 Maths shape; they are not yet spread into `getFiguresForQuestion()`
-  (`src/data/visualConceptRegistry.ts`), which is outside this lane.
+  Bindings (`figures.ts`) have the Class 12 Maths shape; CHEM-PAPERS-1 spread them into `getFiguresForQuestion()`
+  (`src/data/visualConceptRegistry.ts`), so every paper surface shows them.
 
 ## Live figure check (opt-in)
 
