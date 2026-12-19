@@ -787,11 +787,16 @@ function normalizeReturnedWork(input) {
         workBudget -= work.length;
         item.workMarked = it.workMarked === true;
       }
+      // TUTOR-PRACTICE-PHOTO-1 - only the FACT of an uploaded photo / PDF (never image bytes): boolean only.
+      if (it.uploaded === true) {
+        item.uploaded = true;
+        item.workMarked = it.workMarked === true;
+      }
       const pm = it.marks && typeof it.marks === 'object' ? it.marks : null;
       const pa = pm ? rwMarks(pm.awarded) : undefined;
       const pt = pm ? rwMarks(pm.total) : undefined;
       if (pa !== undefined && pt !== undefined && pt > 0 && pa <= pt) item.marks = { awarded: pa, total: pt };
-      if (item.pick || item.work || item.marks) practice.push(item);
+      if (item.pick || item.work || item.marks || item.uploaded) practice.push(item);
     }
   }
   if (!question && !hasImageQuestion && steps.length === 0 && lostMarks === undefined && practice.length === 0) return null;

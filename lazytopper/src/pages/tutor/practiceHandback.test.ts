@@ -123,3 +123,46 @@ describe("composePracticeReturnOpener with the handback", () => {
     expect(withPracticePicks(already, items)).toEqual(already);
   });
 });
+
+describe("TUTOR-PRACTICE-PHOTO-1 — uploaded (photo / PDF) working", () => {
+  const photoGraded = {
+    ok: true, totalMarks: 3, marksAwarded: 1, percentage: 33, teacherNote: "",
+    mistakeSummary: { conceptual: 1, calculation: 0, presentation: 0, silly: 0 },
+    annotatedSteps: [
+      { stepNumber: 1, description: "Mirror formula", status: "correct", marksAwarded: 1, marksDeducted: 0, marksAvailable: 1, studentWork: "1/v + 1/u = 1/f", teacherAnnotation: "" },
+      { stepNumber: 2, description: "Sign convention for u", status: "incorrect", marksAwarded: 0, marksDeducted: 1, marksAvailable: 1, studentWork: "u = +20 cm", teacherAnnotation: "object distance is negative", mistakeType: "conceptual" },
+    ],
+  } as unknown as CheckSolutionResponse;
+
+  it("a finished set whose PHOTO was graded reaches the tutor as the grader's digest: what it read, marks, notes", () => {
+    const hb = buildPracticeHandback([q({ pickIndex: null, pickCorrect: null, typedWorking: null, uploadedWorking: true, graded: photoGraded })])!;
+    expect(hb.items[0]).toMatchObject({ q: 1, uploaded: true, workMarked: true, marks: { awarded: 1, total: 3 } });
+    const rw = practiceReturnedWork(hb)!;
+    const s2 = rw.steps?.find((s) => s.n === 2);
+    expect(s2).toMatchObject({ q: 1, status: "incorrect", work: "u = +20 cm", note: "object distance is negative", awarded: 0, max: 1, type: "knowledge" });
+    // same shape as typed working that was graded
+    const typed = practiceReturnedWork(buildPracticeHandback([q({ pickIndex: null, pickCorrect: null, typedWorking: "u = +20", graded: photoGraded })]))!;
+    expect(typed.steps).toEqual(rw.steps);
+    expect(unmarkedWorking(hb)).toHaveLength(0);
+    expect(composePracticeReturnOpener([], "Light", hb).text).not.toContain("hasn't been marked");
+  });
+
+  it("a photo uploaded but not marked: said so, offers marking, never reads it or gives marks", () => {
+    const hb = buildPracticeHandback([q({ qNumber: 2, pickIndex: null, pickCorrect: null, typedWorking: null, uploadedWorking: true })])!;
+    expect(hb.items[0]).toEqual({ q: 2, question: expect.any(String), uploaded: true, workMarked: false });
+    expect(practiceReturnedWork(hb)?.steps).toBeUndefined();
+    expect(unmarkedWorking(hb)).toHaveLength(1);
+    const o = composePracticeReturnOpener([], "Light", hb);
+    expect(o.text).toContain("You uploaded a photo of your working on Q2 — it hasn't been marked yet, and I can't see photos.");
+    expect(o.text).toContain("Answer Checker can mark it");
+    expect(o.text).not.toMatch(/\d+\s*(?:\/|out of)\s*\d+/);
+  });
+
+  it("the image itself is never in the handback", () => {
+    const withImage = { ...photoGraded, imageBase64: "AAAA/9j/BIGPHOTO", imageMimeType: "image/jpeg" } as unknown as CheckSolutionResponse;
+    const hb = buildPracticeHandback([q({ uploadedWorking: true, graded: withImage })]);
+    const wire = JSON.stringify(practiceReturnedWork(hb));
+    expect(wire).not.toContain("BIGPHOTO");
+    expect(wire).not.toMatch(/imageBase64|image\/jpeg|base64/);
+  });
+});

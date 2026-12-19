@@ -348,6 +348,9 @@ export interface TutorPracticeItem {
   correct?: boolean;
   work?: string;
   workMarked?: boolean;
+  /** TUTOR-PRACTICE-PHOTO-1 - the student UPLOADED a photo / PDF of their working for this question. The image is
+   *  never sent to the tutor: when it was marked (`workMarked`), what the grader read rides the step digest. */
+  uploaded?: true;
   marks?: { awarded: number; total: number };
 }
 

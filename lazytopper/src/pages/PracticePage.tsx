@@ -3389,6 +3389,8 @@ const packTopicKey = useMemo(() => {
             keyIndex: opts ? resolveCorrectOptionIndex(undefined, q.answer ? String(q.answer) : undefined, opts) : null,
             pickCorrect: verdict === "correct" ? true : verdict === "wrong" ? false : null,
             typedWorking: typed(savedAnswers[qId]) ?? typed(draftAnswersRef.current[qId]),
+            // TUTOR-PRACTICE-PHOTO-1 - only the fact of an upload; the image never leaves this page.
+            uploadedWorking: [savedAnswers[qId], draftAnswersRef.current[qId]].some((w) => !!w && (w.kind === "photo" || w.kind === "pdf")),
             graded,
           };
         }),
