@@ -157,3 +157,53 @@ test('coverage: the observer at ground level, the kite at a height, and the rope
     'Two towers of 30 m and 60 m, angle 45 degrees',
   ]) assert.equal(autoHeightsSpec(q), null, q);
 });
+
+/* Review of 3e66fb6 — the reviewer's 20 heights phrasings (h2.cjs), verbatim: each draws exactly its role or nothing */
+const H2 = [
+ // [text, expected role or null]
+ ['The angle of elevation of the top of a tower from a point on the ground, which is 30 m away from the foot of the tower, is 30°. Find the height of the tower.', 'distance'],
+ ['A tower stands vertically on the ground. From a point on the ground which is 15 m away from the foot of the tower, the angle of elevation of the top of the tower is found to be 60°. Find the height of the tower.', 'distance'],
+ ['A kite is flying at a height of 60 m above the ground. The string attached to the kite is tied to a point on the ground and makes 60° with the ground. Find the length of the string.', 'height'],
+ ['A kite is flying with a string of 100 m making 60° with the ground. Find its height.', 'slant'],
+ ['A 10 m ladder leans against a wall and makes 60 degrees with the ground. How high does it reach?', 'slant'],
+ ['A ladder makes an angle of 60° with the ground when placed against a wall. If the foot of the ladder is 2 m away from the wall, find the length of the ladder.', 'distance'],
+ ['The shadow of a tower is 20 m long when the sun\'s altitude (angle of elevation) is 60°. Find the height of the tower.', 'distance'],
+ ['A pole 6 m high casts a shadow 2√3 m long on the ground. Find the angle of elevation of the sun.', null],
+ ['From the top of a 7 m high building, the angle of elevation of the top of a cable tower is 60° and the angle of depression of its foot is 45°.', null],
+ ['From the top of a building 60 m high the angle of depression of a car on the road is 30°. How far is the car from the building?', 'height'],
+ ['A man is 30 m away from a tower. The angle of elevation of the top of the tower from his eye is 60°. Find the height.', 'distance'],
+ ['An observer 1.5 m tall is 28.5 m away from a chimney. The angle of elevation of the top of the chimney from her eyes is 45°.', null],
+ ['A boy 1.5 m tall sees a tower at 60°', null],
+ ['A wall 5 m high; the ladder makes 30°', null],
+ ['A tree breaks due to storm and the broken part bends so that the top of the tree touches the ground making an angle 30° with it. The distance between the foot of the tree to the point where the top touches the ground is 8 m.', null],
+ ['The angle of elevation of the top of a 50 m high lighthouse from a ship is 30°. How far is the ship?', 'height'],
+ ['A circus artist is climbing a 20 m long rope, which is tightly stretched and tied from the top of a vertical pole to the ground. Find the height of the pole, if the angle made by the rope with the ground level is 30°.', 'slant'],
+ ['A contractor plans to install a slide of length 3 m inclined at 30° to the ground for children.', 'slant?'],
+ ['From a point P on the ground the angle of elevation of the top of a 10 m tall building is 30°.', 'height'],
+ ['The angle of depression of a boat from the top of a 75 m high lighthouse is 30°.', 'height'],
+];
+test('h2 table: 13 draw with the right role, the rest draw nothing, none wrong', () => {
+  let drew = 0;
+  for (const [q, exp] of H2) {
+    const r = autoHeightsSpec(q);
+    const n = r && normalizeDrawSpec(JSON.stringify(r), { subject: 'maths', topicKey: 'some-applications-of-trigonometry', sourceText: q });
+    const role = r ? ['slant', 'height', 'distance'].find((k) => k in r) : null;
+    if (r && n && n.ok) {
+      drew += 1;
+      assert.equal(role, exp, q);
+    } else {
+      assert.ok(exp === null || exp === 'slant?', `missed: ${q}`);
+    }
+  }
+  assert.equal(drew, 13);
+});
+
+test('"at a height of" from a viewpoint, and a second person, draw nothing', () => {
+  for (const q of [
+    'A man whose eyes are at a height of 1.5 m sees the top of a tower at 30°.',
+    'A man whose eye level is at a height of 1.6 m sees the top of a tower at 30°.',
+    'A boy on a platform at a height of 2 m sees a kite at 60°.',
+    'From a window at a height of 15 m, the angle of elevation of the top of a tower is 30°.',
+    'A man is 30 m away from a tower; his friend sees it at 60°.',
+  ]) assert.equal(autoHeightsSpec(q), null, q);
+});

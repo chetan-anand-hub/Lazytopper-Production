@@ -379,7 +379,7 @@ const NOUN_ROLES = [
   [/\b(shadow)\b/i, 'distance'],
   [/\b(away|distance|from\s+the\s+(?:foot|base|bottom))\b/i, 'distance'],
   [/\b(wall)\b/i, 'wall'],
-  [/\b(boy|girl|man|woman|person|observer|student|child|he|she|his|her|eye|eyes|eye-level|height\s+of\s+the\s+(?:boy|girl|man|observer))\b/i, 'observer'],
+  [/\b(boy|girl|man|woman|person|observer|student|child|friend|he|she|his|her|eye|eyes|eye-level|height\s+of\s+the\s+(?:boy|girl|man|observer))\b/i, 'observer'],
 ];
 const SETUP_WORDS = /\b(elevation|depression|ladder|leans|inclined|kite|shadow|tower|pole|lighthouse|angle\s+with\s+the\s+ground|makes\s+an?\s+angle)\b/i;
 function nounsIn(clause) {
@@ -407,7 +407,16 @@ function autoHeightsSpec(text) {
   const numAt = at - cStart;
   const nouns = nounsIn(clause);
   // "at a height of 60 m" names its own role (the kite), whatever nouns the clause has.
-  const atHeight = /\bat\s+a\s+height\s+of\s*$/i.test(t.slice(Math.max(0, at - 20), at));
+  // Review of 3e66fb6: only when nobody looks from a raised viewpoint (eyes, a window, a platform, a roof, a balcony, the
+  // top of a building) and no person is in the setup — otherwise "at a height of" is the viewpoint, not the object.
+  const VIEWPOINT = /\b(eyes?|eye[-\s]level|window|platform|roof|balcony|terrace|top\s+of\s+(?:a|the)\s+(?:building|tower|cliff|hill|lighthouse|house))\b/i;
+  const PERSON = /\b(boy|girl|man|woman|person|observer|student|child|friend)\b/gi;
+  const persons = new Set([...t.matchAll(PERSON)].map((p) => p[1].toLowerCase()));
+  const atHeight = /\bat\s+a\s+height\s+of\s*$/i.test(t.slice(Math.max(0, at - 20), at)) && !VIEWPOINT.test(t) && persons.size === 0;
+  // A distance bound to a person counts only when that same person sees the angle: two different people -> nothing.
+  if (persons.size > 1) return null;
+  // "at a height of N m" that is NOT the object's height is a viewpoint's (eyes, a window, a platform): nothing to draw.
+  if (!atHeight && /\bat\s+a\s+height\s+of\s*$/i.test(t.slice(Math.max(0, at - 20), at))) return null;
   if (!nouns.length && !atHeight) return null;
   if (!nouns.length) nouns.push({ role: 'height', at: numAt, end: numAt });
   // The noun nearest the number in its own clause is what the number measures.
@@ -421,7 +430,7 @@ function autoHeightsSpec(text) {
   // otherwise the eye level is ignored, as NCERT does. "at a height of 60 m" (the kite) is the height. A rope / string
   // with a pole or tower that has no number (NCERT Ex 9.1 Q1) is the slant — there is only one length, so the other
   // object is the unknown.
-  if (/\bat\s+a\s+height\s+of\s*$/i.test(t.slice(Math.max(0, at - 20), at))) role = 'height';
+  if (atHeight) role = 'height';
   if (role === 'observer' || role === 'wall') return null; // a person's height, or a wall's while the ladder is unknown
   // "The shadow of a pole is 20 m long": the shadow, not the pole, is 20 m.
   const after = t.slice(at + m[0].length, at + m[0].length + 14);
