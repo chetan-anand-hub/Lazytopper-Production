@@ -211,16 +211,21 @@ function validateHeights(s) {
   const h = isNum(s.height) ? s.height : null;
   const d = isNum(s.distance) ? s.distance : null;
   const ang = isNum(s.angle) ? s.angle : null;
+  // TUTOR-FIX-1219b: a slant length (a ladder, a kite string, a wire) with the angle it makes with the ground.
+  const sl = isNum(s.slant) ? s.slant : null;
   if (ang !== null && !inRange(ang, 1, 89)) return fail('bad angle');
+  if (sl !== null && !inRange(sl, 0.01, 100000)) return fail('bad slant');
   if (h !== null && !inRange(h, 0.01, 100000)) return fail('bad height');
   if (d !== null && !inRange(d, 0.01, 100000)) return fail('bad distance');
   const type = s.view === 'depression' ? 'depression' : 'elevation';
   let H; let D; let A; const given = [];
-  if (ang !== null && h !== null) { A = ang; H = h; D = h / Math.tan(ang * DEG); given.push(ang, h); }
+  let S = null;
+  if (ang !== null && sl !== null && h === null && d === null) { A = ang; S = sl; H = sl * Math.sin(ang * DEG); D = sl * Math.cos(ang * DEG); given.push(ang, sl); }
+  else if (ang !== null && h !== null) { A = ang; H = h; D = h / Math.tan(ang * DEG); given.push(ang, h); }
   else if (ang !== null && d !== null) { A = ang; D = d; H = d * Math.tan(ang * DEG); given.push(ang, d); }
   else if (h !== null && d !== null) { H = h; D = d; A = Math.atan(h / d) / DEG; given.push(h, d); }
   else return fail('need two of height, distance, angle');
-  return { ok: true, spec: { kind: 'heights', view: type, height: r4(H), distance: r4(D), angle: r4(A), unit: typeof s.unit === 'string' && /^[a-z]{1,3}$/.test(s.unit) ? s.unit : 'm', given: { height: h, distance: d, angle: ang } }, given };
+  return { ok: true, spec: { kind: 'heights', view: type, height: r4(H), distance: r4(D), angle: r4(A), ...(S !== null ? { slant: r4(S) } : {}), unit: typeof s.unit === 'string' && /^[a-z]{1,3}$/.test(s.unit) ? s.unit : 'm', given: { height: h, distance: d, angle: ang, ...(sl !== null ? { slant: sl } : {}) } }, given };
 }
 
 function validateFactorTree(s) {
@@ -357,6 +362,116 @@ function normalizeDrawSpec(blockText, { subject, topicKey, sourceText } = {}) {
   return { ok: true, spec: res.spec };
 }
 
+/**
+ * TUTOR-FIX-1219b (owner rule, live 19 Dec: "A 10 m ladder leans against a wall and makes 60 degrees with the ground"
+ * got a full solution and NO drawing; it drew only after "Show the diagram"). Maths draws its own figure whenever the
+ * setup needs one, asked or not. This reads a heights-and-distances setup straight from the student's words — ONE
+ * angle (1..89 degrees) and ONE length whose role is unambiguous (a ladder / string / wire -> slant; a tower / pole /
+ * building / tree -> height; a shadow / "away" / "from the foot" -> distance) — and returns a raw spec, or null.
+ * The spec still goes through normalizeDrawSpec: every value must be in the source text. Never guesses a role.
+ */
+// Review of #2169: every length is BOUND to the noun it measures, and only a setup where that binding is the side the
+// angle relates to draws. An observer's height ("a boy 1.5 m tall"), a second object, or a wall height while the ladder
+// is the unknown -> nothing. A wrong unasked drawing is worse than none.
+const NOUN_ROLES = [
+  [/\b(ladder|string|rope|wire|cable)\b/i, 'slant'],
+  [/\b(tower|pole|building|tree|cliff|lighthouse|chimney|tank|statue|flag\s*staff|flagstaff|minar|temple|hill)\b/i, 'height'],
+  [/\b(shadow)\b/i, 'distance'],
+  [/\b(away|distance|from\s+the\s+(?:foot|base|bottom))\b/i, 'distance'],
+  [/\b(wall)\b/i, 'wall'],
+  [/\b(boy|girl|man|woman|person|observer|student|child|friend|he|she|his|her|eye|eyes|eye-level|height\s+of\s+the\s+(?:boy|girl|man|observer))\b/i, 'observer'],
+];
+const SETUP_WORDS = /\b(elevation|depression|ladder|leans|inclined|kite|shadow|tower|pole|lighthouse|angle\s+with\s+the\s+ground|makes\s+an?\s+angle)\b/i;
+function nounsIn(clause) {
+  const out = [];
+  for (const [re, role] of NOUN_ROLES) {
+    const g = new RegExp(re.source, 'gi');
+    for (const m of clause.matchAll(g)) out.push({ role, at: m.index || 0, end: (m.index || 0) + m[0].length });
+  }
+  return out;
+}
+// Review of ab3c75a: the unasked path is a WHITELIST of closed templates, not a blacklist of traps.
+//   T1  ONE structure (tower / pole / tree / building / lighthouse / chimney / cliff / hill) + its height or the ground
+//       distance from its foot; observer on the ground (elevation) or at the top of THAT structure (depression).
+//   T2  a kite / aeroplane / balloon (no structure): its height ("at a height of") or its string.
+//   T3  a ladder (a wall is allowed): the ladder or its foot's distance from the wall.
+//   T4  a rope / string / wire tied to ONE structure that has no number: the rope.
+// Anything else draws nothing: two structures, "top of" naming two things, something standing ON something (a statue
+// on a pedestal, a flagstaff on a building), a second length or angle, a person with a height, a broken tree. The
+// student can still ask "show the diagram" (the model's own spec, checked as before).
+const STRUCT_ALT = 'tower|pole|tree|building|lighthouse|chimney|cliff|hill|statue|flag\\s*staff|flagstaff|pedestal|platform|house|temple|minar|tank|wall|pillar|post|mast';
+const STRUCTURES = new RegExp(`\\b(${STRUCT_ALT})\\b`, 'gi');
+const STRUCT_WORD = new RegExp(`^(?:${STRUCT_ALT})$`, 'i');
+const FLYERS = /\b(kite|aeroplane|airplane|plane|balloon|helicopter|bird)\b/i;
+const LADDER = /\bladder\b/i;
+const ROPE = /\b(rope|string|wire|cable)\b/i;
+const STANDS_ON = /\b(?:stands?|standing|fixed|mounted|placed|kept|erected)\s+(?:on|at\s+the\s+top\s+of|on\s+top\s+of)\b|\bon\s+(?:the\s+)?top\s+of\b|\bon\s+(?:a|the)\s+(?:pedestal|building|platform|roof|hill|tower|cliff|house)\b/i;
+const NOT_A_TEMPLATE = /\b(breaks?|broken|bent|bends|moves?|moving|approach\w*|walks?|towards?|later|after\s+some\s+time|seconds?|minutes?|speed|both\s+sides|opposite\s+sides|two\s+(?:points|towers|poles|buildings|ships|boats|men|boys|girls|persons|people|observers|positions))\b/i;
+function autoHeightsSpec(text) {
+  const t = String(text || '');
+  if (!SETUP_WORDS.test(t)) return null;
+  if (NOT_A_TEMPLATE.test(t) || STANDS_ON.test(t)) return null;
+  const angles = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(?:°|\u00b0|degrees?|deg\b|\^\\circ|\^\{\\circ\})/gi)].map((m) => Number(m[1]));
+  if (angles.length !== 1 || !(angles[0] >= 1 && angles[0] <= 89)) return null;
+  const lengths = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(m|cm|km|metres?|meters?)\b/gi)];
+  if (lengths.length !== 1) return null;
+  if ((t.match(/\b(?:angles?\s+of\s+(?:elevation|depression))\b/gi) || []).length > 1) return null;
+
+  // Exactly one structure (a wall only with a ladder), or none for a flyer / ladder.
+  const structs = new Set([...t.matchAll(STRUCTURES)].map((m) => m[1].toLowerCase().replace(/\s+/g, '')));
+  const ladder = LADDER.test(t);
+  if (ladder) structs.delete('wall');
+  if (structs.size > 1) return null;
+  const struct = [...structs][0] || null;
+  const flyer = FLYERS.test(t);
+  if (flyer && struct) return null;
+  if (!struct && !flyer && !ladder) return null;
+  if (ladder && (struct || flyer)) return null;
+  // "top of" may name only that one structure.
+  // The thing each "top of" names: the first known noun in the next few words ("the top of a vertical pole" -> pole).
+  const tops = new Set();
+  for (const m of t.matchAll(/\btop\s+of\s+((?:\S+\s+){0,4}\S+)/gi)) {
+    const named = m[1].toLowerCase().split(/\s+/).map((w) => w.replace(/[^a-z]/g, '')).find((w) => STRUCT_WORD.test(w) || FLYERS.test(w) || w === 'its');
+    if (named) tops.add(named);
+  }
+  for (const x of tops) if (x !== 'its' && x !== struct && !(flyer && FLYERS.test(x))) return null;
+  // Depression: the observer is at the top of THAT structure.
+  const depression = /\bdepression\b/i.test(t);
+  if (depression && !(struct && tops.has(struct))) return null;
+
+  // Persons: at most one, never with a height of their own.
+  const PERSON = /\b(boy|girl|man|woman|person|observer|student|child|friend)\b/gi;
+  const persons = new Set([...t.matchAll(PERSON)].map((p) => p[1].toLowerCase()));
+  if (persons.size > 1) return null;
+  if (persons.size === 1 && /\b(tall|height\s+of\s+(?:the\s+)?(?:boy|girl|man|woman|person|observer|his|her)|eyes?\s+(?:are|is)\s+at\s+a\s+height|eye[-\s]level)\b/i.test(t)) return null;
+  if (/\b(window|platform|roof|balcony|terrace)\b/i.test(t)) return null;
+
+  // Bind the one length to its noun.
+  const m = lengths[0];
+  const at = m.index || 0;
+  const before = t.slice(Math.max(0, at - 40), at);
+  const after = t.slice(at + m[0].length, at + m[0].length + 24);
+  let role = null;
+  // A length on a second thing ("a 6 m wall") is never the ladder's.
+  if (/^\s*(?:high\s+|tall\s+|long\s+)?wall\b/i.test(after)) return null;
+  // A length that directly modifies the structure ("a 12 m tower", "a tower 12 m high") is its HEIGHT, before any
+  // shadow / distance binding ("the shadow of a 12 m tower").
+  // A length directly followed by "shadow" ("a 12 m shadow", "a 30 m long shadow") is the ground distance, first of all;
+  // so is "a point 30 m from a tower".
+  if (/^\s*(?:long\s+)?shadow\b/i.test(after) || /^\s*(?:away\s+)?from\s+(?:a|the)\s+\S+/i.test(after) && /\bpoint\s+$/i.test(before)) role = 'distance';
+  else if (struct && (new RegExp(`^\\s*(?:high\\s+|tall\\s+)?${struct}\\b`, 'i').test(after) || (new RegExp(`\\b${struct}\\s+(?:is\\s+|of\\s+height\\s+)?$`, 'i').test(before) && /^\s*(high|tall)\b/i.test(after)))) role = 'height';
+  else if (/\bat\s+a\s+height\s+of\s*$/i.test(before)) role = flyer ? 'height' : null;
+  else if (/^\s*(away|from\s+the\s+(?:foot|base|bottom|wall))\b/i.test(after) || /\b(?:shadow|distance)\b[^.,;]{0,20}$/i.test(before) || (/\bshadow\b/i.test(before) && /^\s*long\b/i.test(after))) role = 'distance';
+  else if (/^\s*(high|tall|in\s+height)\b/i.test(after) || (struct && new RegExp(`\\b${struct}\\b[^.,;]{0,25}$`, 'i').test(before)) || (struct && new RegExp(`^\\s*(?:high\\s+|tall\\s+)?${struct}\\b`, 'i').test(after))) role = struct ? 'height' : null;
+  else if (ROPE.test(after.slice(0, 18)) || ROPE.test(before.slice(-25)) || LADDER.test(after.slice(0, 12)) || /\bladder\s+(?:is|of\s+length|of)\s*$/i.test(before)) role = 'slant';
+  if (!role) return null;
+  if (role === 'slant' && !(ladder || ROPE.test(t))) return null;
+  if (role === 'height' && ladder) return null;
+  const unitWord = m[2].toLowerCase();
+  const unit = unitWord === 'cm' ? 'cm' : unitWord === 'km' ? 'km' : 'm';
+  return { kind: 'heights', view: depression ? 'depression' : 'elevation', angle: angles[0], [role]: Number(m[1]), unit };
+}
+
 const DRAW_FAILED_LINE = "I couldn't draw that accurately from these numbers, so I've kept it to words. Check the values, or tell me the exact question.";
 
-module.exports = { drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };
+module.exports = { autoHeightsSpec, drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE, MATHS_KINDS, PHYSICS_KINDS };

@@ -59,6 +59,10 @@ export const ALLOWED_ORPHANS: Record<string, string> = {
   // C12-TS-UI-1: types.ts, class12Maths.ts and class12MathsBanned.ts are now live (the Class 12 Test Series catalogue reads the 041 unit marks).
   "src/curriculum/class10.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
   "src/curriculum/index.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
+  // CHEM-INFRA-1 (19 Dec 2026): Class 12 Chemistry (043) registry entry, reached today only through index.ts (itself allow-listed above).
+  // Goes live when the CHEM-PRODUCT lane's catalogue imports it, as c12Catalogue.ts does class12Maths.ts; remove these entries then.
+  "src/curriculum/class12Chemistry.ts": "Class 12 Chemistry curriculum (CHEM-INFRA-1); live once the CHEM-PRODUCT catalogue imports it, as c12Catalogue.ts does class12Maths.ts",
+  "src/curriculum/class12ChemistryBanned.ts": "Class 12 Chemistry banned list (CHEM-INFRA-1); live with class12Chemistry.ts via the CHEM-PRODUCT catalogue",
 };
 
 const SKIP_DIRS = new Set(["node_modules", "dist", ".git"]);

@@ -14,7 +14,7 @@
 'use strict';
 
 const { buildTutorSystemPrompt } = require('../prompts/tutorSystemPrompt.cjs');
-const { drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE } = require('../services/tutorDrawSpec.cjs');
+const { autoHeightsSpec, drawKindsFor, extractDrawBlock, stripDrawPointers, normalizeDrawSpec, DRAW_FAILED_LINE } = require('../services/tutorDrawSpec.cjs');
 const { extractKeyFlagTag, detectKeyMismatch } = require('../services/keyTrust.cjs');
 const { recordKeyDispute } = require('../services/keyDisputes.cjs');
 // UPLOAD-READ-1 PR-B (D138): the tutor takes a student's image/PDF (validateMentorImagePayload), so it reads its body with the file-route cap.
@@ -349,6 +349,13 @@ function resolveAutoFigure({ studentText, replyText, figures, shownKeys, concept
     else if (arrival && shown.length === 0 && GENERIC_ASK_RE.test(String(studentText || ''))
       && autoWords(studentText).every((w) => GENERIC_WORDS_RE.test(w))) key = arrival.key;
   }
+  if (!key) {
+    // TUTOR-FIX-1219b: the figure's own caption words ("electrolysis", "water") as a last resort, at the reply-based
+    // auto-figure's strong bar (score >= 1.5 and >= 2 matching words) — one shared word ("water") never attaches.
+    const withCaptions = options.map((f) => ({ ...f, cues: [...(f.cues || []), ...(f.captionCues || [])] }));
+    const cap = bestOption(`${studentText || ''} ${replyText || ''}`, withCaptions, 1.5, 2);
+    if (cap && cap.key) key = cap.key;
+  }
   if (!key) return null;
   if (shown.includes(key) && !visual) return null; // first explanation only; a visual ask repeats it
   return key;
@@ -415,14 +422,17 @@ const teachingHalf = (sentence, bad) => {
 };
 /* The pointer sentence goes (its teaching half stays in place) and "Here's the NCERT diagram:" closes the text, so
  * the lead sits right above the image instead of stranded mid-reply. */
+const BUTTON_POINTER_RE = /\btap\s+(?:on\s+)?the\s+[^.!?\n]{0,40}\bbutton\b[^.!?\n]{0,80}\b(?:figure|diagram|picture|page|image)\b/i;
 function inlineFigureText(text, lead = INLINE_LEAD) {
   const items = splitKeepingBreaks(text);
   let changed = false;
   for (const it of items) {
     // Review of 202c3fb: a sentence about the question's OWN figure is not a pointer at ours (never rewritten).
-    if (PANEL_CLAIM_SENTENCE_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s)) {
+    // TUTOR-FIX-1219b: "Tap the NCERT page button under this answer to see the real figure" is a pointer too.
+    const pointer = (x) => PANEL_CLAIM_SENTENCE_RE.test(x) || BUTTON_POINTER_RE.test(x);
+    if (pointer(it.s) && !QUESTION_FIGURE_RE.test(it.s)) {
       changed = true;
-      it.s = teachingHalf(it.s, (r) => PANEL_CLAIM_SENTENCE_RE.test(r));
+      it.s = teachingHalf(it.s, pointer);
       if (!it.s && it.sep !== '\n') it.sep = '';
     }
   }
@@ -541,6 +551,85 @@ function honestDrawClaimText(text, shown, closing) {
   return { text: body ? `${body}\n\n${closing}` : closing, changed: true };
 }
 
+/* TUTOR-FIX-1219b (live 19 Dec: "This earns ½ mark ... ½ mark ... 1 mark" for a question that states no marks). A
+ * mark figure for a STEP of a question whose marks nobody stated is invented. When no marks are stated (the student's
+ * words, the anchored / demo / set question), per-step mark claims are removed: a whole "this earns ½ mark" sentence
+ * goes, a "(½ mark)" / "[1 mark]" / "— 1 mark" tag goes. Sentences about the student's own lost marks, a chapter's
+ * board weightage or CBSE's general rules are left alone. */
+const MARK_N = '(?:½|1/2|\\d+(?:\\.\\d+)?|one|two|three|half\\s+a|a\\s+half|half)';
+const MARK_TAG_RE = new RegExp(`\\s*[\\[(]\\s*${MARK_N}\\s*-?\\s*marks?\\s*[\\])]|\\s+[—–-]\\s*${MARK_N}\\s*marks?\\b(?=\\s*(?:[.,;:!?)]|$))`, 'gi');
+const STEP_MARK_SENTENCE_RE = new RegExp(
+  `^\\s*(?:\\(?\\w\\)?\\s*)?(?:this|that|it|each|the\\s+(?:first|second|third|next|last|final)?\\s*(?:step|line|part|answer|formula|substitution|working|conclusion|unit))\\b[^.!?\\n]{0,40}\\b(?:earns?|gets?|carr(?:y|ies)|is\\s+worth|fetch(?:es)?|will\\s+(?:get|earn|fetch)|gives?\\s+you)\\s+(?:you\\s+)?(?:a\\s+|the\\s+)?${MARK_N}\\s*marks?\\b`,
+  'i',
+);
+// Review of #2169: a GENERAL explanation of CBSE marking (the prompt's own chemistry rule: balanced equation ½ + state
+// symbols ½; units; the examiner; the marking scheme) keeps its "(½ mark)" tags.
+const MARK_CONTEXT_KEEP_RE = /\b(?:you\s+lost|lost|chapter|board\s+paper|weightage|syllabus|in\s+general|cbse|examiners?|marking\s+scheme|balanced\s+equation|state\s+symbols?|units?\s+(?:loses?|costs?|earns?))\b/i;
+/** Marks stated for the question in the STUDENT's words ("(3 marks)", "a 2-mark question"). */
+function marksStatedIn(texts) {
+  return texts.some((t) => /\b\d+(?:\.\d+)?\s*-?\s*marks?\b|\(\s*\d+\s*\)\s*$/i.test(String(t || '')));
+}
+/** Marks stated for a question in the TUTOR's own reply ("in a 3-mark question", "this question carries 3 marks") —
+ *  never a per-step tag like "(1 mark)". */
+const REPLY_QUESTION_MARKS_RE = /\b\d+\s*-?\s*marks?\s+(?:question|answer|problem|sum)\b|\b(?:question|problem|sum)\b[^.!?\n]{0,30}\b(?:carries|is\s+worth|worth|of|for)\s+\d+\s+marks\b/i;
+function replyStatesQuestionMarks(text) {
+  return REPLY_QUESTION_MARKS_RE.test(String(text || ''));
+}
+const GENERAL_MARKING_RE = /\b(?:cbse|marking\s+scheme|examiners?)\b[^.\n]{0,80}\bmarks?\b|\b(?:balanced\s+equation|state\s+symbols?)\b[^.\n]{0,60}\bmarks?\b/i;
+function stripInventedMarks(text) {
+  // A reply that explains CBSE marking in general (what the prompt asks for) keeps its "(½ mark)" tags throughout.
+  if (GENERAL_MARKING_RE.test(text)) return { text, changed: false };
+  const items = splitKeepingBreaks(text);
+  let changed = false;
+  for (const it of items) {
+    if (MARK_CONTEXT_KEEP_RE.test(it.s)) continue;
+    if (STEP_MARK_SENTENCE_RE.test(it.s)) {
+      changed = true;
+      it.s = teachingHalf(it.s, (r) => STEP_MARK_SENTENCE_RE.test(r));
+      if (!it.s) it.sep = '';
+      continue;
+    }
+    const next = it.s.replace(MARK_TAG_RE, '');
+    if (next !== it.s) {
+      changed = true;
+      it.s = next;
+    }
+  }
+  return changed ? { text: joinKeepingBreaks(items), changed } : { text, changed };
+}
+
+/* TUTOR-FIX-1219b (live 19 Dec: 'Here is the exact NCERT definition to memorise: "A reflex action is ... bypassing
+ * conscious thought."' — not NCERT's text). A claim that quoted words are NCERT's exact wording / definition holds only
+ * when those words were given to the tutor (they appear in its own prompt). Otherwise the claim goes: "Here is the
+ * exact NCERT definition to memorise:" becomes "In simple words:", and a sentence that only makes the claim is dropped. */
+const NCERT_QUOTE_CLAIM_RE = /\b(?:exact|official|actual|precise)\s+(?:ncert|textbook)\s+(?:definition|wording|words|line|lines|text|statement|sentence)\b|\bncert(?:'s)?\s+(?:exact\s+)?(?:definition|wording)\s+(?:is|reads|says|to\s+(?:memori[sz]e|learn))\b|\b(?:this|that)\s+is\s+the\s+(?:exact\s+)?wording\s+cbse\s+wants\b|\bword[-\s]for[-\s]word\s+(?:from|in)\s+(?:the\s+)?ncert\b/i;
+function honestNcertQuote(text, givenText) {
+  const given = String(givenText || '');
+  const items = splitKeepingBreaks(text);
+  let changed = false;
+  for (const it of items) {
+    if (!NCERT_QUOTE_CLAIM_RE.test(it.s)) continue;
+    // Review of #2169: only a sentence that PRESENTS quoted text as NCERT's wording — the quote in the sentence itself,
+    // or the sentence ends in a colon and the next one is the quote. Advice ("Learn the exact NCERT definition from
+    // your book.") has no quotation and is left alone.
+    const idx = items.indexOf(it);
+    const nextS = idx + 1 < items.length ? items[idx + 1].s : '';
+    const q = /["“]([^"”]{12,})["”]/.exec(it.s) || (/:\s*$/.test(it.s) ? /^\s*["“]([^"”]{12,})["”]/.exec(nextS) : null);
+    if (!q) continue;
+    if (given.includes(q[1].trim())) continue; // the words really are from our NCERT source
+    changed = true;
+    const colon = it.s.indexOf(':');
+    if (colon >= 0 && NCERT_QUOTE_CLAIM_RE.test(it.s.slice(0, colon))) {
+      it.s = `In simple words:${it.s.slice(colon + 1)}`;
+    } else {
+      it.s = it.s.replace(/\s*[—–-]?\s*(?:this|that)\s+is\s+the\s+(?:exact\s+)?wording\s+cbse\s+wants[^.!?\n]*[.!?]?/i, '').trim();
+      if (NCERT_QUOTE_CLAIM_RE.test(it.s)) it.s = '';
+      if (!it.s && it.sep !== '\n') it.sep = '';
+    }
+  }
+  return changed ? { text: joinKeepingBreaks(items), changed } : { text, changed };
+}
+
 /**
  * Stage 3 — normalize the optional client-supplied figure options to
  * `{ key, label, hasNcertPage }[]`. These are the concepts in THIS topic that have a curated
@@ -568,7 +657,11 @@ function normalizeFigures(input) {
       const cues = Array.isArray(f.cues)
         ? f.cues.filter((c) => typeof c === 'string' && /^[a-z0-9-]{2,30}$/.test(c)).slice(0, 30)
         : [];
-      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true, ...(cues.length ? { cues } : {}) });
+      // TUTOR-FIX-1219b: the figure's caption words, held apart (strong-match only, see resolveAutoFigure).
+      const captionCues = Array.isArray(f.captionCues)
+        ? f.captionCues.filter((c) => typeof c === 'string' && /^[a-z0-9-]{4,30}$/.test(c)).slice(0, 30)
+        : [];
+      out.push({ key, label, hasNcertPage: f.hasNcertPage === true, hasImage: f.hasImage === true, ...(cues.length ? { cues } : {}), ...(captionCues.length ? { captionCues } : {}) });
     }
   }
   return out.slice(0, 40); // a topic has a handful; cap defensively
@@ -1785,6 +1878,19 @@ function createTutorRoute(deps) {
         && !(guess && guess === freshCheck.answerLetter)
         && (!!guess || askedCheck === freshCheck || /\bquick check\b/i.test(studentLast));
       if (hintTurn && figure) figure = null;
+      // TUTOR-FIX-1219b (owner rule: Maths draws its own figure whenever the setup needs one, asked or not). The model
+      // drew nothing for a heights-and-distances setup the student typed: the figure is built from the student's OWN
+      // numbers (autoHeightsSpec reads one angle + one length of known role) and checked exactly like a model spec.
+      if (!drawing && drawOut.block === null && !figure && !hintTurn && offerSource !== 'attribution-override' && drawKinds.includes('heights')
+        && !saysNoFigure(studentTurns.slice(-4))) {
+        const src = [studentLast, anchorQuestion ? anchorQuestion.questionText : ''].join('\n');
+        const raw = autoHeightsSpec(studentLast) || (anchorQuestion ? autoHeightsSpec(anchorQuestion.questionText) : null);
+        const d = raw ? normalizeDrawSpec(JSON.stringify(raw), { subject, topicKey: topicKeyIn, sourceText: src }) : null;
+        if (d && d.ok) {
+          drawing = d.spec;
+          telemetry.increment('tutor.drawing_auto.heights');
+        }
+      }
       // Owner ruling 19 Dec 08:58 (restating 15 Dec): a reply that POINTS at a figure ("See the diagram of the neuron: ...")
       // must show it, and the figure it NAMES wins over the auto-figure. Before either honesty net rewrites the pointer, the figure it names is looked up among THIS chapter's
       // figure options only (the client sends the current chapter's catalogue rows; never another chapter's). A match is
@@ -1826,6 +1932,21 @@ function createTutorRoute(deps) {
           text = inline.text;
           telemetry.increment('tutor.inline_figure_wording');
         }
+      }
+      // TUTOR-FIX-1219b: no invented per-step marks; no false "exact NCERT wording" claims.
+      if (!marksStatedIn([studentLast, ...studentTurns.slice(-4), anchorQuestion && anchorQuestion.marks ? `${anchorQuestion.marks} marks` : '',
+        demoQuestion && demoQuestion.marks ? `${demoQuestion.marks} marks` : '', setFocus && setFocus.marks ? `${setFocus.marks} marks` : '',
+        returnedWork && returnedWork.marks ? `${returnedWork.marks} marks` : '']) && !replyStatesQuestionMarks(text)) {
+        const noMarks = stripInventedMarks(text);
+        if (noMarks.changed) {
+          text = noMarks.text;
+          telemetry.increment('tutor.invented_marks_stripped');
+        }
+      }
+      const ncertHonest = honestNcertQuote(text, systemPrompt);
+      if (ncertHonest.changed) {
+        text = ncertHonest.text;
+        telemetry.increment('tutor.ncert_quote_claim_rewritten');
       }
       const honest = honestPanelText(text, !!figure || !!drawing);
       if (honest.changed) {
@@ -1877,6 +1998,10 @@ module.exports = {
   figureFitsAsk,
   honestPanelText,
   honestDrawClaimText,
+  stripInventedMarks,
+  honestNcertQuote,
+  marksStatedIn,
+  replyStatesQuestionMarks,
   figurePointerKey,
   inlineFigureText,
   pageFigureText,

@@ -528,12 +528,11 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
     `\nWHAT YOU TEACH (correctness is non-negotiable)\n` +
     `- Stay on ${topic}. You may roam across its real CBSE Class-10 sub-topics, but do not drift to a ` +
     `different chapter (a standard-angles question must not become a heights-and-distances one).\n` +
-    `- Ground in NCERT: quote the exact NCERT wording where you are certain and mark it "this is the ` +
-    `wording CBSE wants — memorise it." If you are NOT certain of the exact NCERT wording, say so and ` +
-    `tell the student to check their NCERT — never invent or paraphrase a "definition" and present it as official.\n` +
+    `- Ground in NCERT, but you do NOT have the book's text here: never put words in quotes as NCERT's exact wording or ` +
+    `definition. Give the definition in plain words and tell the student to learn the exact line from their NCERT.\n` +
     `- Board-shaped working: show steps the way the CBSE scheme marks them; correct CBSE terminology and ` +
-    `SI units; when you solve an example, apply CBSE step-marking (half- and one-mark steps) and name where ` +
-    `the marks concentrate.\n` +
+    `SI units; when you solve an example, show the steps the scheme rewards. Put a mark figure on a step only when the ` +
+    `question states its marks, and then the step marks add up to exactly that total.\n` +
     `- Never state how many marks a question carries or how its marks split ("this carries 2 marks: 1 for ... and 1 for ...") ` +
     `unless those marks come from the question given to you in this chat (its own marks and marking steps). When you explain ` +
     `CBSE marking of a chemical equation in general: the balanced equation earns ½ mark and the state symbols / conditions earn ½ mark.\n` +
@@ -546,7 +545,7 @@ function buildTutorSystemPrompt({ topicLabel, subject, concept, brief, language,
   lines.push(
     `\nWORKED EXAMPLES vs THE STUDENT'S PRACTICE (keep them separate)\n` +
     `- DEMONSTRATION: if the student accepts "want to see how a question like this is solved?", solve ONE ` +
-    `question on this concept, step by step, with CBSE step-marking, naming where the marks sit. ` +
+    `question on this concept, step by step, the way the CBSE scheme rewards it (mark figures only if the question states its marks). ` +
     demoQuestionDirective(demoQuestion) + `\n` +
     `- THE STUDENT'S OWN PRACTICE never happens in this chat: NEVER set a question for the student to answer ` +
     `here and NEVER ask them to send you their answer to one — you would then be grading it. When they want to ` +
@@ -714,7 +713,26 @@ const SPLIT_LABEL = Object.freeze({
   examTechnique: 'exam technique',
   notAttempted: 'not attempted',
   unrecorded: 'no mistake type recorded',
+  shortfall: 'not covered by any recorded group',
 });
+
+const r1 = (n) => Math.round(n * 10) / 10;
+/** TUTOR-FIX-1219b — the chapter split as [group, marks] parts that ALWAYS sum to the total returned: every non-zero
+ *  group exactly as sent, and when they fall short of the stated chapter figure, the shortfall as its own part. */
+function splitParts(byGroup, chMarks) {
+  const order = ['knowledge', 'careless', 'examTechnique', 'notAttempted', 'unrecorded'];
+  const val = (g) => (typeof byGroup[g] === 'number' && Number.isFinite(byGroup[g]) && byGroup[g] > 0 ? r1(byGroup[g]) : 0);
+  const parts = order.map((g) => [g, val(g)]).filter(([, v]) => v > 0);
+  let total = r1(parts.reduce((s, [, v]) => s + v, 0));
+  // Review of #2169: the recorded buckets stay exactly as sent; the shortfall is its OWN labelled part.
+  let shortfall = 0;
+  if (typeof chMarks === 'number' && chMarks - total > 0.05) {
+    shortfall = r1(chMarks - total);
+    parts.push(['shortfall', shortfall]);
+    total = r1(chMarks);
+  }
+  return { parts, total, shortfall };
+}
 
 function marksText(n) {
   return `${n} ${n === 1 ? 'mark' : 'marks'}`;
@@ -824,9 +842,10 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
       // in code, so the model never adds anything up: every non-zero part, the total they make, and how much of that
       // total was not attempted (blank or revealed share one bucket, so it is never called "blank"; the chapter figure
       // above counts attempted questions only).
-      const parts = [...typed, ...(unrecorded > 0 ? ['unrecorded'] : [])];
-      const r1 = (n) => Math.round(n * 10) / 10;
-      const total = r1(parts.reduce((s, g) => s + (num(byGroup[g]) || 0), 0));
+      // TUTOR-FIX-1219b (live again 19 Dec): the parts the client sends can sum to LESS than the chapter figure stated above
+      // (7 lost, parts 5.5). The shortfall is then its own part ("no mistake type recorded"), so the line always sums to the
+      // largest total the student is told. splitParts() does the sum; tutorSystemPrompt.fix1219b.test pins sum == total.
+      const { parts: shown, total, shortfall } = splitParts(byGroup, chMarks);
       const blank = chMarks !== null ? r1(total - chMarks) : 0;
       const whole =
         blank > 0.05 && chMarks !== null
@@ -834,9 +853,15 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
           : marksText(total);
       facts.push(
         `- The WHOLE split, every part (together exactly ${whole}): ` +
-        `${parts.map((g) => `${SPLIT_LABEL[g]} ${num(byGroup[g])}`).join(', ')}. When you tell the student how their marks ` +
+        `${shown.map(([g, v]) => `${SPLIT_LABEL[g]} ${v}`).join(', ')}. When you tell the student how their marks ` +
         `split, name EVERY part of this line, so the parts add up to the total you say — never only some of them.`,
       );
+      if (shortfall > 0) {
+        facts.push(
+          `- ${marksText(shortfall)}: part of this chapter's total that no recorded group covers — do NOT attribute these to ` +
+          `concept gaps, careless slips or exam technique.`,
+        );
+      }
     }
     if (unrecorded > 0) {
       facts.push(
@@ -882,7 +907,11 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
         if ((num(c.carelessMarks) || 0) > 0) split.push(`careless ${num(c.carelessMarks)}`);
         if ((num(c.examTechniqueMarks) || 0) > 0) split.push(`exam technique ${num(c.examTechniqueMarks)}`);
         if ((num(c.wonBackMarks) || 0) > 0) split.push(`concept marks won back ${num(c.wonBackMarks)}`);
-        bits.push(`of which ${split.join(', ')}`);
+        // TUTOR-FIX-1219b: the "of which" parts always add up to the total (the rest is named, never left out).
+        const tot = num(c.marksLost) || 0;
+        const named = (num(c.knowledgeGapMarks) || 0) + (num(c.carelessMarks) || 0) + (num(c.examTechniqueMarks) || 0) + (num(c.wonBackMarks) || 0);
+        if (tot - named > 0.05) split.push(`not covered by any recorded group ${r1(tot - named)}`);
+        bits.push(`of which ${split.join(', ')}, these add up to ${r1(tot)}`);
       }
       if (att !== null) bits.push(`${att} graded ${att === 1 ? 'question' : 'questions'}`);
       if (c.trend === 'improving' || c.trend === 'worsening' || c.trend === 'stable') bits.push(friendlyTrend(c.trend));
@@ -1211,7 +1240,7 @@ const DRAW_SCHEMAS = Object.freeze({
   coords: '{"kind":"coords","points":[{"label":"A","x":1,"y":2},{"label":"B","x":7,"y":5}],"segments":[["A","B"]],"section":{"from":"A","to":"B","m":1,"n":2,"label":"P"}}',
   triangle: '{"kind":"triangle","labels":["A","B","C"],"sides":{"AB":5,"BC":6,"CA":7}} (SSS) or sides AB, BC + "angles":{"B":60} (SAS) or one side + two angles (ASA)',
   circle: '{"kind":"circle","r":5,"center":"O","tangentFrom":{"d":13,"label":"P"}}',
-  heights: '{"kind":"heights","view":"elevation","angle":30,"height":50,"unit":"m"} (any two of height, distance, angle)',
+  heights: '{"kind":"heights","view":"elevation","angle":30,"height":50,"unit":"m"} (any two of height, distance, angle; or angle + "slant" for a ladder, kite string or wire)',
   factorTree: '{"kind":"factorTree","n":3825}',
   apLine: '{"kind":"apLine","a":3,"d":4,"n":6}',
   histogram: '{"kind":"histogram","classes":[[0,10],[10,20],[20,30]],"freq":[5,8,3]}',
@@ -1609,4 +1638,4 @@ function quickCheckBlock(quickChecks, hasOtherQuestion, checkInPlay) {
   return parts.join('\n');
 }
 
-module.exports = { buildTutorSystemPrompt, TUTOR_SYLLABUS_2026_27 };
+module.exports = { buildTutorSystemPrompt, TUTOR_SYLLABUS_2026_27, splitParts };

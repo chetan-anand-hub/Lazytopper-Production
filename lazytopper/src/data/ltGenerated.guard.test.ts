@@ -34,6 +34,7 @@ import {
   LT_GENERATED_QUESTION_IDS,
 } from "./canonicalQuestionBank";
 import type { CanonicalQuestion } from "./predictionTypes";
+import { asLTSubjectKey } from "./predictionTypes";
 import { BANK_FIX_1_PR2_WITHHOLD_CATEGORY } from "./bankFix/bankFix1Pr2Withholds";
 import { RULE5_BIND_1_WITHHOLD_CATEGORY } from "./bankFix/rule5Bind1Withholds"; // RULE5-BIND-1 (11 Oct): its category also feeds the template rule
 import { GARBLE_1_WITHHOLD_CATEGORY } from "./bankFix/garble1Withholds"; // GARBLE-1 (13 Oct): its category also feeds the template rule
@@ -361,7 +362,7 @@ describe("GEN-THIN-1 · thin concepts reach ≥ 10 and the surfaces really draw 
     for (const c of THIN_CONCEPTS) {
       const concept = PredictionCore.getLikelyQuestionsForConcept(c.slug, c.label);
       expect(new Set(concept.map((q) => q.id)).size, c.concept).toBeGreaterThanOrEqual(THIN_FLOOR);
-      const set = generatePracticeSet({ subject: GEN.find((q) => q.topicKey === c.slug)!.subject, topicKey: c.slug, conceptKey: c.label, totalQuestions: 10, shuffle: false });
+      const set = generatePracticeSet({ subject: asLTSubjectKey(GEN.find((q) => q.topicKey === c.slug)!.subject), topicKey: c.slug, conceptKey: c.label, totalQuestions: 10, shuffle: false });
       expect(new Set(set.questions.map((q) => q.id)).size, `${c.concept} practice set`).toBeGreaterThanOrEqual(8);
     }
   });
@@ -390,7 +391,7 @@ describe("GEN-THIN-1 · thin concepts reach ≥ 10 and the surfaces really draw 
     // had PASSED. Yielding once per chapter lets the reply be read; the assertions are unchanged.
     for (const slug of new Set(GEN.map((q) => q.topicKey))) {
       await yieldToEventLoop();
-      const subject = GEN.find((q) => q.topicKey === slug)!.subject;
+      const subject = asLTSubjectKey(GEN.find((q) => q.topicKey === slug)!.subject);
       let hits = 0;
       // [FU-CI-GEN-THIN-1-TIMEOUT] The claim is "SOME seeded draw of this chapter holds a generated row"
       // (hits > 0), so stop at the first one - exactly as the FULL MOCK case below does. Walking all 40 seeds

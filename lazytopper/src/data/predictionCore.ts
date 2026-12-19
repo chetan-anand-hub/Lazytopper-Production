@@ -6,6 +6,7 @@
 // functions will incorporate policy weighting, recency and other factors.
 
 import type { BloomLevel, CanonicalQuestion, DifficultyLevel, QuestionFormat } from "./predictionTypes";
+import { asLTSubjectKey } from "./predictionTypes";
 // BANK-SPLIT-1 PR-2 (L4): canonical rows come from the per-chapter cache, never the
 // aggregator. The route awaits ensureBankChapters / ensureBankSubject first; every read
 // below is synchronous and throws BankChapterNotLoadedError for a chapter not loaded.
@@ -407,7 +408,7 @@ export function computeBayesianMultiplierUncached(q: CanonicalQuestionWithScore)
   const targetYear = predictionTargetYear();
   const scored = scoreTopicRecurrenceConfidence({
     input: {
-      subject: q.subject,
+      subject: asLTSubjectKey(q.subject),
       topic: q.topicKey,
       subtopic: q.subtopic,
       marks: q.marks,

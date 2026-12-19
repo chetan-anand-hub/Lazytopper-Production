@@ -36,6 +36,11 @@ describe("buildDrawing", () => {
       { kind: "prism", apex: 60, incidence: 48, bands: ["red", "orange", "yellow", "green", "blue", "indigo", "violet"].map((name, i) => ({ name, n: 1.513 + i * 0.003, r1: 29.4 - i * 0.1, e: 40 + i * 0.3, deviation: 28 + i * 0.3 })) },
     ]) expect(buildDrawing(s), s.kind).not.toBeNull();
   });
+  it("TUTOR-FIX-1219b: a ladder (slant 10 m at 60°) labels the slant and states sin = height / slant", () => {
+    const d = buildDrawing({ kind: "heights", view: "elevation", height: 8.6603, distance: 5, angle: 60, slant: 10, unit: "m" })!;
+    expect(d.prims.some((p) => p.t === "text" && p.s === "10 m")).toBe(true);
+    expect(d.facts[0]).toBe("sin 60° = height / slant = 8.66 / 10");
+  });
   it("junk or non-finite -> null (nothing drawn)", () => {
     expect(buildDrawing({ kind: "graph", fns: [{ type: "quadratic", a: 0, b: 1, c: 1 }] })).toBeNull();
     expect(buildDrawing({ kind: "nephron" })).toBeNull();

@@ -1,0 +1,123 @@
+<svg width="265.32pt" height="222.007pt" viewBox="0 0 265.32 222.007" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 222.007
+L 265.32 222.007
+L 265.32 0
+L 0 0
+L 0 222.007
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 71.867 15.829
+Q 71.867 11.918 71.867 9.573
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 69.467 14.373
+L 71.867 9.573
+L 74.267 14.373
+z
+" clip-path="url(#p78277d48b5)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 71.867 206.962
+L 71.867 11.074
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 66.801 18.842
+L 76.933 18.842
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 66.801 88.754
+L 76.933 88.754
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 66.801 104.290
+L 76.933 104.290
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 66.801 115.773
+L 76.933 115.773
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 66.801 130.633
+L 76.933 130.633
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 66.801 141.441
+L 76.933 141.441
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 66.801 195.479
+L 76.933 195.479
+" clip-path="url(#p78277d48b5)" style="fill: none; stroke: #15233a; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="21.440" transform="rotate(-0 58.357 21.440)">+2.87 V</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="21.440" transform="rotate(-0 85.376 21.440)">F₂/F⁻</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="91.351" transform="rotate(-0 58.357 91.351)">+0.80 V</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="91.351" transform="rotate(-0 85.376 91.351)">Ag⁺/Ag</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="106.887" transform="rotate(-0 58.357 106.887)">+0.34 V</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="106.887" transform="rotate(-0 85.376 106.887)">Cu²⁺/Cu</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="118.370" transform="rotate(-0 58.357 118.370)">0.00 V</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="118.370" transform="rotate(-0 85.376 118.370)">H⁺/H₂</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="133.231" transform="rotate(-0 58.357 133.231)">−0.44 V</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="133.231" transform="rotate(-0 85.376 133.231)">Fe²⁺/Fe</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="144.038" transform="rotate(-0 58.357 144.038)">−0.76 V</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="144.038" transform="rotate(-0 85.376 144.038)">Zn²⁺/Zn</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="58.357" y="198.076" transform="rotate(-0 58.357 198.076)">−2.36 V</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="85.376" y="198.076" transform="rotate(-0 85.376 198.076)">Mg²⁺/Mg</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #15233a" transform="translate(163.056 19.866)">increasing</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #15233a" transform="translate(163.056 30.668)">oxidising power</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #15233a" transform="translate(163.056 41.471)">of the ion / molecule</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="71.867" y="215.405" transform="rotate(-0 71.867 215.405)">E° (reduction), 298 K</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p78277d48b5">
+   <rect x="4.32" y="4.32" width="256.68" height="212.774"/>
+  </clipPath>
+ </defs>
+</svg>

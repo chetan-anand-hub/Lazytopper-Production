@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { getCurriculum } from "./index";
 import { CLASS12_MATHS, SCOUT_SHA256 } from "./class12Maths";
 import { CLASS12_MATHS_BANNED_SUBTOPICS } from "./class12MathsBanned";
+import { CLASS12_CHEMISTRY_BANNED_SUBTOPICS } from "./class12ChemistryBanned";
 
 const c12 = getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" });
 
@@ -67,5 +68,35 @@ describe("C12-CURRICULUM-1 registry", () => {
   });
   it("getCurriculum throws on an unknown key", () => {
     expect(() => getCurriculum({ classLevel: "11", subject: "maths", session: "2026-27" })).toThrow();
+  });
+});
+
+describe("CHEM-INFRA-1 registry: Class 12 Chemistry (043)", () => {
+  const chem = getCurriculum({ classLevel: "12", subject: "chemistry", session: "2026-27" });
+  it("10 chapters in plan order with c12-chem-* keys and NCERT numbers 1–10", () => {
+    expect(chem.chapters.map((c) => c.key)).toEqual([
+      "c12-chem-solutions", "c12-chem-electrochemistry", "c12-chem-chemical-kinetics", "c12-chem-d-and-f-block",
+      "c12-chem-coordination-compounds", "c12-chem-haloalkanes-and-haloarenes", "c12-chem-alcohols-phenols-ethers",
+      "c12-chem-aldehydes-ketones-carboxylic-acids", "c12-chem-amines", "c12-chem-biomolecules",
+    ]);
+    expect(chem.chapters.map((c) => c.ncertChapter)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+  it("unit marks equal the plan's and sum to 70; each chapter's unit exists", () => {
+    expect(chem.units.map((u) => u.marks)).toEqual([7, 9, 7, 7, 7, 6, 6, 8, 6, 7]);
+    expect(chem.units.reduce((a, u) => a + u.marks, 0)).toBe(70);
+    const units = new Set(chem.units.map((u) => u.unit));
+    for (const c of chem.chapters) expect(units.has(c.unit), c.key).toBe(true);
+  });
+  it("banned list is wired in, names every OUT chapter, and never bans an IN sub-topic", () => {
+    expect(chem.bannedSubtopics).toEqual([...CLASS12_CHEMISTRY_BANNED_SUBTOPICS]);
+    for (const out of ["Solid State", "Surface Chemistry", "General Principles and Processes of Isolation of Elements", "p-Block Elements", "Polymers", "Chemistry in Everyday Life"])
+      expect(chem.bannedSubtopics).toContain(out);
+    const ins = chem.chapters.flatMap((c) => c.syllabus.in);
+    expect(new Set(ins).size).toBe(ins.length);
+    for (const s of ins) expect(chem.bannedSubtopics.includes(s), s).toBe(false);
+    expect(ins).toContain("Polyhalogen compounds");
+  });
+  it("Class 12 Maths is unchanged by the new entry", () => {
+    expect(getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" })).toBe(CLASS12_MATHS);
   });
 });
