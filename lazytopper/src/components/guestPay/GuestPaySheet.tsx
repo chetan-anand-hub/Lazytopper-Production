@@ -66,6 +66,7 @@ const PACK_SKU_NAMES: readonly (PackSkuName | C12PackSkuName)[] = [
   // C12-PAYFIRST-1: a signed-out Class 12 Test Series purchase is a sale too (its own sku; Class 10 entries above unchanged).
   "test_series_c12_std",
   "test_series_c12_app",
+  "test_series_c12_chem", // CHEM-PRODUCT-1
 ];
 
 /**

@@ -53,7 +53,7 @@ const msOf = (v) => (v instanceof Date ? v.getTime() : v && typeof v.toMillis ==
 function productOf(passType) {
   if (passType === 'month' || passType === 'till_boards') return 'pass';
   if (passType === 'test_series') return 'test_series';
-  if (passType === 'test_series_c12_std' || passType === 'test_series_c12_app') return 'test_series_c12'; // C12-TS-SERVER-1: Class 12 Maths Test Series (Standard / Applied), never mixed with Class 10
+  if (passType === 'test_series_c12_std' || passType === 'test_series_c12_app' || passType === 'test_series_c12_chem') return 'test_series_c12'; // C12-TS-SERVER-1: Class 12 Maths Test Series (Standard / Applied), never mixed with Class 10
   if (passType === 'pack_cbq') return 'cbq';
   if (typeof passType === 'string' && passType.startsWith('pack_')) return 'pack';
   if (typeof passType === 'string' && passType.startsWith('topup_')) return 'topup';

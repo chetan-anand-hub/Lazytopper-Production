@@ -10,6 +10,12 @@ import { c12FullPapers, type C12Product } from "./c12Catalogue";
 
 /** CBSE date sheet of 6 Nov 2026: Class 12 Mathematics (041) and Applied Mathematics (241), Tue 9 Mar 2027. */
 export const C12_MATHS_BOARD_DATE = "2027-03-09";
+/** CHEM-PRODUCT-1: the same date sheet puts Chemistry (043) on Sat 27 Feb 2027, 10:30 am - 1:30 pm (careers360 / adda247 copies of it). */
+export const C12_CHEM_BOARD_DATE = "2027-02-27";
+/** A product's board date. */
+export function c12BoardDate(product: C12Product): string {
+  return product === "chemistry" ? C12_CHEM_BOARD_DATE : C12_MATHS_BOARD_DATE;
+}
 
 export interface C12ScheduleRow {
   id: "chapters" | "round1" | "round2" | "final";
@@ -40,7 +46,7 @@ function dayBefore(iso: string): string {
  * Four rows: chapter tests (any time), pre-board round 1 (December), round 2 (January), final revision (1 Feb to the day before the
  * board). The 50 full-length papers are split into thirds (17 / 17 / 16), the last third in the final-revision row.
  */
-export function c12Schedule(product: C12Product, boardIso: string = C12_MATHS_BOARD_DATE): C12ScheduleRow[] | null {
+export function c12Schedule(product: C12Product, boardIso: string = c12BoardDate(product)): C12ScheduleRow[] | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(boardIso)) return null;
   const boardYear = Number(boardIso.slice(0, 4));
   const prev = boardYear - 1;

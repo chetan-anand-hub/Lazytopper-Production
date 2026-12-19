@@ -15,14 +15,17 @@
  *     record is frozen by the overlay acceptance gates (check_improve_ / quick_practice_overlay_additive_acceptance.mjs).
  */
 
-export type PaperSubject = "maths" | "science";
+/** CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): + "chemistry", the Class 12 Chemistry (043) papers - never "science". Only a paper
+ *  whose own subject label says Chemistry is one; no Class 10 id or code letter ever encodes it. */
+export type PaperSubject = "maths" | "science" | "chemistry";
 
-/** "Maths" / "Mathematics" / "maths" -> maths; "Science" -> science; anything else -> null. PURE. */
+/** "Maths" / "Mathematics" / "maths" -> maths; "Science" -> science; "Chemistry" -> chemistry; anything else -> null. PURE. */
 export function subjectFromLabel(label: unknown): PaperSubject | null {
   const s = String(label ?? "").trim().toLowerCase();
   if (!s) return null;
   if (/^sci/.test(s)) return "science";
   if (/^math/.test(s)) return "maths";
+  if (/^chem/.test(s)) return "chemistry";
   return null;
 }
 

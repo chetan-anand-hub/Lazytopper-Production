@@ -7,9 +7,10 @@
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import { isAutoGradeableObjective, isMcqShaped } from "../../components/practice/autoGradeableObjective";
 import { needsMissingFigure } from "../figureSafe";
+import { c12CaseSection, c12SectionMarks, type C12Product } from "./c12Catalogue";
 
 export type C12Section = "A" | "B" | "C" | "D" | "E";
-/** The row's own section and marks, as the paper slots read them. */
+/** The row's own section and marks, as the MATHS paper slots read them (CHEM-PRODUCT-1: per product, c12SectionMarks). */
 export const SECTION_MARKS: Readonly<Record<C12Section, number>> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
 
 /** A Challenge row (owner ruling 10-11 Dec: never on a board-pattern paper). Ids `C12M-CH-...` / any `-CH-` segment, or a flag. */
@@ -30,23 +31,25 @@ function visibleText(q: CanonicalQuestion): string {
  *                     class12MathsFigureVisuals.ts:5-9, so no bound figure renders).
  *   figure-missing  - publishability Rule 5 (figureSafe.needsMissingFigure): the stem demands a supplied figure and none is bound.
  *   objective-key   - an MCQ / A-R row whose key does not resolve to one of its options (would score a right pick 0).
- *   shape           - section / marks / format do not match the 2026-27 slot (A 1 objective, B 2, C 3, D 5, E 4 case).
+ *   shape           - section / marks / format do not match the product's 2026-27 slot (Maths: A 1 objective, B 2, C 3, D 5, E 4 case;
+ *                     CHEM-PRODUCT-1 Chemistry: A 1 objective, B 2, C 3, D 4 case, E 5).
  *   no-text         - empty stem.
  */
-export function ineligibleReason(q: CanonicalQuestion): string | null {
+export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "standard"): string | null {
+  const marksOf = c12SectionMarks(product);
   if (isChallengeRow(q)) return "challenge";
   if (!String(q.questionText ?? "").trim()) return "no-text";
   if (/\[Figure/i.test(visibleText(q))) return "figure-tag";
   if (needsMissingFigure(q)) return "figure-missing";
   const sec = String(q.section) as C12Section;
-  if (!(sec in SECTION_MARKS) || Number(q.marks) !== SECTION_MARKS[sec]) return "shape";
+  if (!(sec in marksOf) || Number(q.marks) !== marksOf[sec]) return "shape";
   if (sec === "A") {
     if (!isMcqShaped(q)) return "shape";
     if (!isAutoGradeableObjective(q)) return "objective-key";
     if (q.format !== "MCQ" && q.format !== "Assertion-Reasoning") return "shape";
   } else {
     if (isMcqShaped(q)) return "shape";
-    if (sec === "E" && q.format !== "Case-Based") return "shape";
+    if (sec === c12CaseSection(product) && q.format !== "Case-Based") return "shape";
   }
   return null;
 }

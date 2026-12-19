@@ -5,30 +5,33 @@
  * The values mirror c12Products.C12_PRODUCT_INFO; c12PayFirst.test.ts fails if the two ever differ.
  * Never a Class 10 SKU: every function answers null / false for one, so a Class 10 screen is byte-identical.
  */
-export type C12PaySku = "test_series_c12_std" | "test_series_c12_app";
+export type C12PaySku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem";
 
-const NAMES: Readonly<Record<C12PaySku, { short: string; slug: "standard" | "applied" }>> = {
-  test_series_c12_std: { short: "Standard (041)", slug: "standard" },
-  test_series_c12_app: { short: "Applied (241)", slug: "applied" },
+/** `path` = the product's Test Series page; `name` = its full product name on the pay screens. */
+const NAMES: Readonly<Record<C12PaySku, { short: string; name: string; path: string }>> = {
+  test_series_c12_std: { short: "Standard (041)", name: "Class 12 Maths Test Series · Standard (041)", path: "/class-12/maths/standard/test-series" },
+  test_series_c12_app: { short: "Applied (241)", name: "Class 12 Maths Test Series · Applied (241)", path: "/class-12/maths/applied/test-series" },
+  // CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): the product's own name, "Class 12 Chemistry Test Series (043)".
+  test_series_c12_chem: { short: "Chemistry (043)", name: "Class 12 Chemistry Test Series (043)", path: "/class-12/chemistry/test-series" },
 };
 
 export function isC12PaySku(sku: unknown): sku is C12PaySku {
-  return sku === "test_series_c12_std" || sku === "test_series_c12_app";
+  return sku === "test_series_c12_std" || sku === "test_series_c12_app" || sku === "test_series_c12_chem";
 }
 
-/** "Class 12 Maths Test Series · Standard (041)", or null for any other SKU. */
+/** "Class 12 Maths Test Series · Standard (041)" / "Class 12 Chemistry Test Series (043)", or null for any other SKU. */
 export function c12PayName(sku: unknown): string | null {
-  return isC12PaySku(sku) ? `Class 12 Maths Test Series · ${NAMES[sku].short}` : null;
+  return isC12PaySku(sku) ? NAMES[sku].name : null;
 }
 
-/** "Standard (041)" / "Applied (241)", or null. */
+/** "Standard (041)" / "Applied (241)" / "Chemistry (043)", or null. */
 export function c12PayShortName(sku: unknown): string | null {
   return isC12PaySku(sku) ? NAMES[sku].short : null;
 }
 
 /** The product's Test Series page ("/class-12/maths/standard/test-series"), or null for any other SKU. */
 export function c12PayPath(sku: unknown): string | null {
-  return isC12PaySku(sku) ? `/class-12/maths/${NAMES[sku].slug}/test-series` : null;
+  return isC12PaySku(sku) ? NAMES[sku].path : null;
 }
 
 /** The validity the server grants (packTerms.cjs C12_TEST_SERIES_UNTIL, shown short as on the page). */

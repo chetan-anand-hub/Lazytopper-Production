@@ -36,7 +36,7 @@ export interface FullMockSessionState {
   /** The durable FM-{S}-{NN} code — the storage key and the record id. */
   code: string;
   name: string;
-  subject: "Maths" | "Science";
+  subject: "Maths" | "Science" | "Chemistry"; // CHEM-PRODUCT-1: + a Class 12 Chemistry sitting
   grade: string;
   /** The drawn paper, persisted WHOLE — resume restores the same questions. */
   paper: PersistedWorksheet;

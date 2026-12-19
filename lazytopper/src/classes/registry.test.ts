@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { c12ChemEnabled } from "../lib/testSeriesC12/c12Flag";
 
 import {
   CLASS_SUBJECTS,
@@ -63,5 +64,19 @@ describe("C12 S1 · the class subject registry", () => {
       ["applied", "241"],
     ]);
     for (const s of CLASS_SUBJECTS.filter((e) => e.subject !== "maths")) expect(s.papers, s.slug).toBeUndefined();
+  });
+});
+
+describe("CHEM-PRODUCT-1 · Chemistry (043) goes live with its flags only", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("the registry's reading matches c12Flag.c12ChemEnabled for every flag combination", async () => {
+    const { findSubject } = await import("./registry");
+    for (const [ts, chem] of [["", ""], ["1", ""], ["", "1"], ["1", "1"], ["1", "true"]]) {
+      vi.stubEnv("VITE_TS_C12_ENABLED", ts);
+      vi.stubEnv("VITE_C12_CHEM", chem);
+      const entry = findSubject("12", "chemistry")!;
+      expect(entry.status === "live", `${ts}/${chem}`).toBe(c12ChemEnabled());
+      expect([...entry.surfaces]).toEqual(c12ChemEnabled() ? ["test-series"] : []);
+    }
   });
 });

@@ -55,7 +55,7 @@ describe("C12-CHECKS-1", () => {
 
   it("C12-CHECKS-2 · the Class 12 runner gate reads the server's per-paper allowance: a used full paper shows 0 of 1 + the re-check; a chapter test with 1 of 2 used still uploads", () => {
     const pc = { classLevel: "12", product: "std", tag: "S", kind: "mock", number: 1, paperKey: "TS12S-FM-01", title: "Paper 1", worksheetIdPrefix: "fm-c12s-01--",
-      seriesPath: "/class-12/maths/standard/test-series", productLabel: "Standard (041)", paperPath: "/x" } as unknown as C12PaperClass;
+      seriesPath: "/class-12/maths/standard/test-series", fullMarks: 80, subjectLabel: "Maths", seriesName: "Class 12 Maths Test Series · Standard (041)", productLabel: "Standard (041)", paperPath: "/x" } as unknown as C12PaperClass;
     const status = { ...V2.testSeries!, used: { "TS12S-FM-01": 1, "TS12S-CT-01": 1 } };
     const access = { canCheck: true, canDownload: true, checking: false, failed: false, ownsSeries: true, status, freeTest: null, retry: () => {} } as never;
     const { unmount } = render(

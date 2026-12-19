@@ -214,3 +214,48 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     expect(png.length).toBeLessThan(120 * 1024);
   });
 });
+
+describe("CHEM-PRODUCT-1 · Class 12 Chemistry (043) SEO - only once Chemistry is launched", () => {
+  it("Chemistry off: no Chemistry page is indexable and every Maths head is unchanged", async () => {
+    const { c12SeoHeads, C12_CHEM_SEO_HEADS } = await import("./class12Seo");
+    expect(c12SeoHeads(false)).toBe(C12_SEO_HEADS);
+    for (const path of Object.keys(C12_CHEM_SEO_HEADS)) {
+      expect(c12SeoHeadFor(path)).toBeNull();
+      expect(c12RobotsFor(path, true)).toBe("noindex, follow");
+    }
+  });
+
+  it("Chemistry on: /class-12/chemistry and its Test Series are indexable; /class-12 and /class-12/pricing name Chemistry; honest figures", async () => {
+    const { c12SeoHeads, C12_CHEM_SEO_HEADS } = await import("./class12Seo");
+    const heads = c12SeoHeads(true);
+    expect(heads["/class-12/chemistry/test-series"].title).toBe("CBSE Class 12 Chemistry (043) Test Series | LazyTopper");
+    expect(heads["/class-12/chemistry/test-series"].description).toContain("70-mark");
+    expect(heads["/class-12/chemistry/test-series"].description).toContain(C12_SEO_PRICE);
+    expect(heads["/class-12/pricing"].title).toContain("Chemistry");
+    expect(heads["/class-12"].title).toContain("Chemistry");
+    for (const path of Object.keys(C12_CHEM_SEO_HEADS)) expect(c12RobotsFor(path, true, true)).toBe("index, follow");
+    for (const h of Object.values(heads)) expect(h.title.length).toBeLessThanOrEqual(70);
+  });
+
+  it("build step with VITE_C12_CHEM=1: writes the Chemistry pages, lists them in the sitemap, and llms.txt no longer says Chemistry is coming soon", async () => {
+    const { c12SeoHeads } = await import("./class12Seo");
+    const dir = mkdtempSync(join(tmpdir(), "c12-seo-chem-"));
+    try {
+      writeFileSync(join(dir, "sitemap.xml"), SITEMAP, "utf8");
+      writeFileSync(join(dir, "llms.txt"), LLMS, "utf8");
+      const files = writeClass12Seo(dir, TEMPLATE, "1", "1");
+      expect(files).toHaveLength(Object.keys(c12SeoHeads(true)).length * 2);
+      const page = readFileSync(join(dir, "class-12/chemistry/test-series.html"), "utf8");
+      expect(page).toContain("<title>CBSE Class 12 Chemistry (043) Test Series | LazyTopper</title>");
+      expect(page).toContain("70-mark theory paper");
+      const xml = readFileSync(join(dir, "sitemap.xml"), "utf8");
+      expect(xml).toContain(`<loc>${c12SeoUrl("/class-12/chemistry/test-series")}</loc>`);
+      const llms = readFileSync(join(dir, "llms.txt"), "utf8");
+      expect(llms).not.toContain("Physics, Chemistry and Biology are coming soon");
+      expect(llms).toContain("Class 12 Physics and Biology are coming soon");
+      expect(llms).toContain(c12SeoUrl("/class-12/chemistry/test-series"));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});

@@ -2,9 +2,11 @@ import { lazy, Suspense, useMemo } from "react";
 import { Navigate, useParams } from "react-router-dom";
 
 import { PaperClassContext, type C12PaperClass } from "../../components/testSeries/paperClassContext";
-import { c12PaperDef } from "../../lib/testSeriesC12/c12Paper";
-import { C12_PRODUCT_INFO, c12PaperPath, c12ProductOfPaper, c12SeriesPath, c12TestSeriesEnabled } from "../../lib/testSeriesC12/c12Products";
+import { c12PaperDef, c12PaperReady } from "../../lib/testSeriesC12/c12Paper";
+import { C12_PRODUCT_INFO, c12PaperPath, c12ProductEnabled, c12ProductOfRoute, c12SeriesPath } from "../../lib/testSeriesC12/c12Products";
 import { findSubject } from "../registry";
+import { C12_FM_TOTAL_MARKS_OF } from "../../lib/testSeriesC12/c12Catalogue";
+import { c12PayName } from "../../lib/testSeriesC12/c12PayNames";
 import { useClass12Title } from "./Class12Page";
 
 /**
@@ -19,7 +21,8 @@ const ChapterTestPage = lazy(() => import("../../pages/ChapterTestPage"));
 export default function Class12Runner() {
   const { subject, paper: paperSlug, kind: kindSeg, n: nSeg } = useParams();
   const entry = findSubject("12", subject);
-  const product = c12ProductOfPaper(paperSlug);
+  // CHEM-PRODUCT-1: /class-12/chemistry/test-series/(ct|fm)/:n has no paper segment (`subject` comes from the static route: undefined).
+  const product = c12ProductOfRoute(subject ?? (paperSlug === undefined ? "chemistry" : undefined), paperSlug);
   const kind = kindSeg === "ct" ? "chapter" : kindSeg === "fm" ? "mock" : null;
   const def = product && kind ? c12PaperDef(product, kind, Number(nSeg)) : null;
   useClass12Title(def ? `${def.title} · Class 12 Test Series` : "Class 12 Test Series");
@@ -29,7 +32,7 @@ export default function Class12Runner() {
     return {
       classLevel: "12",
       product,
-      tag: product === "standard" ? "S" : "A",
+      tag: product === "standard" ? "S" : product === "chemistry" ? "C" : "A",
       kind,
       number: def.number,
       paperKey: def.key,
@@ -38,11 +41,20 @@ export default function Class12Runner() {
       seriesPath: c12SeriesPath(product),
       productLabel: info.shortLabel,
       paperPath: c12PaperPath(product, kind, def.number),
+      fullMarks: C12_FM_TOTAL_MARKS_OF[product],
+      subjectLabel: info.subjectLabel,
+      seriesName: c12PayName(info.sku) ?? `Class 12 ${info.subjectLabel} Test Series · ${info.shortLabel}`,
     };
   }, [product, kind, def]);
-  if (!entry || entry.slug !== "maths") return <Navigate to="/class-12" replace />;
-  if (!product) return <Navigate to="/class-12/maths" replace />;
-  if (!pc || !c12TestSeriesEnabled()) return <Navigate to={c12SeriesPath(product)} replace />;
+  if (product === "chemistry") {
+    // CHEM-PRODUCT-1: only a live Chemistry subject, and only a paper whose questions have landed (never an empty runner).
+    if (!c12ProductEnabled("chemistry")) return <Navigate to="/class-12/chemistry" replace />;
+    if (!pc || !def || !c12PaperReady(def)) return <Navigate to={c12SeriesPath(product)} replace />;
+  } else {
+    if (!entry || entry.slug !== "maths") return <Navigate to="/class-12" replace />;
+    if (!product) return <Navigate to="/class-12/maths" replace />;
+    if (!pc || !c12ProductEnabled(product)) return <Navigate to={c12SeriesPath(product)} replace />;
+  }
   return (
     <PaperClassContext.Provider value={pc}>
       <div data-class-level="12" data-testid="c12-runner" data-key={pc.paperKey}>

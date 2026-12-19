@@ -60,14 +60,20 @@ export const CT_PAPER_PARAM = "paper";
 export const FM_PAPER_PARAM = "paper";
 
 export type SeriesSubject = "Maths" | "Science";
+/**
+ * CHEM-PRODUCT-1 (owner ruling 19 Dec 2026: in Class 12, Chemistry is its own subject, never "Science"): the subjects the shared
+ * Test Series PICKER can group by. Class 10's items stay SeriesSubject (the type parameter's default); only the Class 12 Chemistry
+ * series names "Chemistry".
+ */
+export type PickerSubject = SeriesSubject | "Chemistry";
 
-export interface SeriesChapterTest {
+export interface SeriesChapterTest<S extends PickerSubject = SeriesSubject> {
   kind: "chapter";
   /** "CT-M01" … "CT-S13" for the chapter's paper 1; "CT-M01-2" … "CT-S13-5" for papers 2..5 (TS-MORE-1). */
   code: string;
   /** The chapter's own code ("CT-M01"), the same on all of its papers. */
   baseCode: string;
-  subject: SeriesSubject;
+  subject: S;
   /** 1-based within the subject, in syllabus order. */
   index: number;
   /** 1..SERIES_PAPERS_PER_CHAPTER: which of the chapter's series papers this is. */
@@ -77,11 +83,11 @@ export interface SeriesChapterTest {
   href: string;
 }
 
-export interface SeriesFullMock {
+export interface SeriesFullMock<S extends PickerSubject = SeriesSubject> {
   kind: "mock";
   /** "FM-M1" … "FM-S8". */
   code: string;
-  subject: SeriesSubject;
+  subject: S;
   n: number;
   href: string;
 }

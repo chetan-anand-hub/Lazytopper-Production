@@ -30,7 +30,7 @@ import TestAnalysisPanel from "./TestAnalysisPanel";
 
 const PC: C12PaperClass = {
   classLevel: "12", product: "standard", tag: "S", kind: "chapter", number: 1, paperKey: "TS12S-CT-01", title: "Paper", worksheetIdPrefix: "ct-c12s-01--",
-  seriesPath: "/class-12/maths/standard/test-series", productLabel: "Standard (041)", paperPath: "/class-12/maths/standard/test-series/ct/1",
+  seriesPath: "/class-12/maths/standard/test-series", fullMarks: 80, subjectLabel: "Maths", seriesName: "Class 12 Maths Test Series · Standard (041)", productLabel: "Standard (041)", paperPath: "/class-12/maths/standard/test-series/ct/1",
 };
 const lost = (k: string, n: number) => ({ conceptual: 0, calculation: 0, silly: 0, presentation: 0, unattempted: 0, untyped: 0, [k]: n });
 const g = (qNumber: number, awarded: number, total: number, by: ReturnType<typeof lost>): WorksheetQuestionGrade => ({

@@ -74,7 +74,7 @@ import { seoPageHeadForPath, seoPageJsonLd } from "../../src/components/seoPages
 import { faqJsonLdForPath } from "../../src/components/seo/faqContent";
 import { packsAnswerJsonLd } from "../../src/components/seo/packsProductLd";
 import { testimonialVideoJsonLdFor } from "./testimonialVideoJsonLd";
-import { C12_SEO_HEADS, C12_SEO_OG_IMAGE, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
+import { C12_SEO_OG_IMAGE, c12SeoHeads, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
 import { class12NoscriptBody } from "./class12StaticBody";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -918,20 +918,22 @@ async function resolveBasename(): Promise<string> {
  * sitemap.xml and llms.txt. The committed public/ files stay Class 10 only, so every Class 10 guard reads exactly what it read.
  * No JSON-LD: the Class 10 Test Series page carries none either. Returns the files written.
  */
-export function writeClass12Seo(outDir: string, template: string, flag: string | undefined): string[] {
+export function writeClass12Seo(outDir: string, template: string, flag: string | undefined, chemFlag?: string | undefined): string[] {
   if (!c12SeoOn(flag)) {
     // eslint-disable-next-line no-console
     console.log("C12_SEO: off (VITE_TS_C12_ENABLED is not 1) - Class 12 pages stay noindex, sitemap/llms unchanged");
     return [];
   }
+  // CHEM-PRODUCT-1: the Chemistry (043) pages join (and the /class-12 + pricing heads name Chemistry) only when VITE_C12_CHEM=1 too.
+  const chem = c12SeoOn(chemFlag);
   const written: string[] = [];
-  for (const [path, head] of Object.entries(C12_SEO_HEADS)) {
+  for (const [path, head] of Object.entries(c12SeoHeads(chem))) {
     // FU-C12-OG-IMAGE: the Class 12 share card replaces the Class 10 og:image / twitter:image (exactly one of each in the shell).
     let html = applyHead(template, { path, url: c12SeoUrl(path), title: head.title, description: head.description });
     html = replaceExactlyOnce(html, OG_IMAGE_TAG, `<meta property="og:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta property=og:image>", path);
     html = replaceExactlyOnce(html, TWITTER_IMAGE_TAG, `<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta name=twitter:image>", path);
     // FREE-CHANNELS-1: readable text for crawlers that run no scripts (the page body is client-rendered).
-    html = replaceExactlyOnce(html, /<\/body>/, `${class12NoscriptBody(path)}\n  </body>`, "</body>", path);
+    html = replaceExactlyOnce(html, /<\/body>/, `${class12NoscriptBody(path, chem)}\n  </body>`, "</body>", path);
     const relative = path.replace(/^\//, "");
     for (const target of [`${relative}.html`, join(relative, "index.html")]) {
       const file = join(outDir, target);
@@ -943,10 +945,10 @@ export function writeClass12Seo(outDir: string, template: string, flag: string |
   for (const [name, add] of [["sitemap.xml", withC12Sitemap], ["llms.txt", withC12Llms]] as const) {
     const file = join(outDir, name);
     if (!existsSync(file)) throw new Error(`C12_SEO: no built ${name} at ${file} - the Class 12 URLs would be advertised nowhere`);
-    writeFileSync(file, add(readFileSync(file, "utf8")), "utf8");
+    writeFileSync(file, add(readFileSync(file, "utf8"), chem), "utf8");
   }
   // eslint-disable-next-line no-console
-  console.log(`C12_SEO: on - pages=${written.length / 2} files=${written.length} + sitemap.xml + llms.txt`);
+  console.log(`C12_SEO: on - pages=${written.length / 2} files=${written.length} + sitemap.xml + llms.txt${chem ? " (Chemistry on)" : ""}`);
   return written;
 }
 
@@ -1004,7 +1006,7 @@ async function main(): Promise<void> {
   }
 
   // C12-SEO-1: kept out of `written`, so the Class 10 STATIC_HEADS line below reads exactly as before.
-  writeClass12Seo(outDir, template, process.env.VITE_TS_C12_ENABLED);
+  writeClass12Seo(outDir, template, process.env.VITE_TS_C12_ENABLED, process.env.VITE_C12_CHEM);
 
   // ★ NAMES ITS SUBJECT ON EVERY RUN, GREEN INCLUDED. A run that silently wrote
   // nothing — an empty path list, a template that stopped matching — must be

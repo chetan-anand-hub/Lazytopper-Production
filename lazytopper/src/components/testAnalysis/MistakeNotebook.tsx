@@ -8,6 +8,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { tagWhenSeriesPaper } from "../../lib/testSeries/seriesNav";
 import {
+  isClass10Row,
   missLabel,
   notebookChapters,
   notebookEntries,
@@ -115,7 +116,7 @@ export default function MistakeNotebook({
                       {r.miss ? missLabel(r.miss) : ""}
                     </span>
                   </span>
-                  {renderEntryAction ? renderEntryAction(r) : r.id && r.chapter ? (
+                  {renderEntryAction ? renderEntryAction(r) : r.id && r.chapter && isClass10Row(r) ? (
                     <Link
                       className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm"
                       to={tagWhenSeriesPaper(retryPracticePath({ subject: r.subject, chapter: r.chapter, ids: [r.id], returnTo }), loc.pathname, loc.search)}

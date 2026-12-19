@@ -29,6 +29,13 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+/* CHEM-PRODUCT-1: three cards (Standard, Applied, Chemistry) on a wide screen; two-up stays for the Maths-only page. */
+@media (min-width: 1100px) {
+  .lt-c12p-grid--3 {
+    max-width: 1280px;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
 .lt-c12p-card {
   display: flex;
   flex-direction: column;

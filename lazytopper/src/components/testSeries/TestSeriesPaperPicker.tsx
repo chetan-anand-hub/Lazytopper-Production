@@ -11,7 +11,7 @@ import {
   type PaperDifficultyLabel,
   type PaperDifficultyMap,
 } from "../../lib/testSeries/paperDifficulty";
-import type { SeriesChapterTest, SeriesFullMock, SeriesMockRound, SeriesProgress, SeriesSubject, SeriesTestProgress } from "../../lib/testSeries/testSeries";
+import type { PickerSubject, SeriesChapterTest, SeriesFullMock, SeriesMockRound, SeriesProgress, SeriesSubject, SeriesTestProgress } from "../../lib/testSeries/testSeries";
 import { FOCUS_THEMES, loadFocusSetMeta, type FocusSet, type FocusSetMeta, type FocusSetProgress, type FocusThemeId } from "../../lib/testSeries/focusSets";
 
 /**
@@ -46,8 +46,9 @@ import { FOCUS_THEMES, loadFocusSetMeta, type FocusSet, type FocusSetMeta, type 
 type SeriesType = "chapter" | "full" | "focus";
 
 export interface TestSeriesPaperPickerProps {
-  chapters: SeriesChapterTest[];
-  mocks: SeriesFullMock[];
+  /** CHEM-PRODUCT-1: Class 12 Chemistry items name "Chemistry" (PickerSubject); Class 10's are Maths / Science as before. */
+  chapters: SeriesChapterTest<PickerSubject>[];
+  mocks: SeriesFullMock<PickerSubject>[];
   rounds: SeriesMockRound[];
   /** The student's real series progress; null = signed out / still loading. */
   progress: SeriesProgress | null;
@@ -65,7 +66,7 @@ export interface TestSeriesPaperPickerProps {
    *   memoryKey      - the sessionStorage key of the remembered choice (default "lt-ts-picker"), so the two classes never share it;
    *   roundLabel     - the full-length optgroup label (default "Round 1 (Dec): 1–13").
    */
-  subjects?: readonly SeriesSubject[];
+  subjects?: readonly PickerSubject[];
   difficulty?: PaperDifficultyMap | null;
   difficultyKeyOf?: (code: string) => string;
   memoryKey?: string;
@@ -75,6 +76,8 @@ export interface TestSeriesPaperPickerProps {
    * segment. The Class 12 page puts its Standard (041) | Applied (241) segment here.
    */
   lead?: ReactNode;
+  /** CHEM-PRODUCT-1 (additive; absent = 80, Class 10 and C12 Maths): the full-length paper's marks (Class 12 Chemistry: 70). */
+  fullPaperMarks?: number;
 }
 
 export function statusWords(p: SeriesTestProgress | undefined, signedIn: boolean): string {
@@ -84,6 +87,8 @@ export function statusWords(p: SeriesTestProgress | undefined, signedIn: boolean
 }
 
 const SUBJECTS: readonly SeriesSubject[] = ["Maths", "Science"];
+/** CHEM-PRODUCT-1: every subject a remembered choice may name (each page keeps its own memory key). */
+const MEMORY_SUBJECTS: readonly PickerSubject[] = ["Maths", "Science", "Chemistry"];
 
 /** TS-NAV-2 kill switch (same reading as VITE_TS_NAV_DISABLED). */
 export function tsNav2Disabled(): boolean {
@@ -97,7 +102,7 @@ export function tsNav2Disabled(): boolean {
 export const TS_PICKER_STORAGE_KEY = "lt-ts-picker";
 
 export interface PickerMemory {
-  subject: SeriesSubject;
+  subject: PickerSubject;
   type: SeriesType;
   chapterKey: string;
   paper: number;
@@ -118,7 +123,7 @@ export function readPickerMemory(key: string = TS_PICKER_STORAGE_KEY): PickerMem
     if (!raw) return null;
     const o = JSON.parse(raw) as Record<string, unknown>;
     if (!o || typeof o !== "object") return null;
-    const subject = SUBJECTS.find((s) => s === o.subject);
+    const subject = MEMORY_SUBJECTS.find((s) => s === o.subject);
     const type = (["chapter", "full", "focus"] as const).find((t) => t === o.type);
     if (!subject || !type) return null;
     return {
@@ -204,12 +209,14 @@ export default function TestSeriesPaperPicker({
   memoryKey = TS_PICKER_STORAGE_KEY,
   roundLabel,
   lead,
+  fullPaperMarks = 80,
 }: TestSeriesPaperPickerProps) {
   const signedIn = Boolean(progress);
   // TS-NAV-2: the remembered choice (read once, on mount). A restored choice counts as the student's own: the "next test" seed never overrides it.
   const [memory] = useState(() => readPickerMemory(memoryKey));
   const writeMemory = (m: PickerMemory) => writePickerMemory(m, memoryKey);
-  const [subject, setSubject] = useState<SeriesSubject>(memory?.subject ?? "Maths");
+  // CHEM-PRODUCT-1: a remembered subject this page does not offer falls back to the page's first subject (Class 10: "Maths", as before).
+  const [subject, setSubject] = useState<PickerSubject>(memory && subjects.includes(memory.subject) ? memory.subject : (subjects[0] ?? "Maths"));
   const [type, setType] = useState<SeriesType>(memory?.type ?? "chapter");
   const [chapterKey, setChapterKey] = useState<string>(memory?.chapterKey ?? "");
   const [paper, setPaper] = useState(memory?.paper ?? 1);
@@ -267,7 +274,7 @@ export default function TestSeriesPaperPicker({
 
   const shownType: SeriesType = type === "focus" && !hasFocus ? "chapter" : type;
   const groups = useMemo(() => {
-    const m = new Map<string, SeriesChapterTest[]>();
+    const m = new Map<string, SeriesChapterTest<PickerSubject>[]>();
     for (const c of chapters) m.set(c.topicKey, [...(m.get(c.topicKey) ?? []), c]);
     return [...m.values()];
   }, [chapters]);
@@ -321,7 +328,7 @@ export default function TestSeriesPaperPicker({
     touched.current = true;
   };
 
-  const chapterLabel = (g: SeriesChapterTest[]) => {
+  const chapterLabel = (g: SeriesChapterTest<PickerSubject>[]) => {
     const c = g[0];
     const head = `${String(c.index).padStart(2, "0")} · ${c.label}`;
     return signedIn ? `${head} · ${startedCount(g.map((p) => p.code))} of ${g.length} done` : head;
@@ -538,7 +545,7 @@ export default function TestSeriesPaperPicker({
             />
           )}
           <label className="lt-ts-pick__fld lt-ts-pick__fld--wide">
-            <span className="lt-ts-pick__lbl">Full-length paper (80 marks, 3 hours)</span>
+            <span className="lt-ts-pick__lbl">Full-length paper ({fullPaperMarks} marks, 3 hours)</span>
             <select
               className="lt-ts-pick__ctl"
               value={fullTest?.n ?? 1}

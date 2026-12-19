@@ -64,7 +64,7 @@ function C12OfferButton({ pc, testIdPrefix }: { pc: C12PaperClass; testIdPrefix:
   return (
     <div className="lt-wcg__offers lt-wcg__offers--one">
       <Link className="lt-wcg__btn" to={pc.seriesPath} data-testid={`${testIdPrefix}-c12`}>
-        <span className="lt-wcg__main">Class 12 Maths Test Series · {pc.productLabel}</span>
+        <span className="lt-wcg__main">{pc.seriesName}</span>
         <span className="lt-wcg__price">{c12PriceLine()}</span>
       </Link>
     </div>
@@ -644,7 +644,7 @@ export function DownloadPaywall({ paperCode, signedIn, onClose }: { paperCode: s
     <div className="lt-wcg-tutor" role="dialog" aria-modal="true" aria-labelledby="lt-wcg-dlpw-h" data-testid="download-paywall">
       <div className="lt-wcg-tutor__card">
         <p id="lt-wcg-dlpw-h" className="lt-wcg__line">
-          {pc ? `Downloading and printing these papers and their solutions comes with the Class 12 Maths Test Series · ${pc.productLabel}.` : DOWNLOAD_PAYWALL_LINE}
+          {pc ? `Downloading and printing these papers and their solutions comes with the ${pc.seriesName}.` : DOWNLOAD_PAYWALL_LINE}
         </p>
         <SeriesOfferButtons testIdPrefix="download-paywall" showTotal onTap={(plan) => trackDownloadPaywall("pay_tap", paperCode, plan, signedIn)} />
         <button type="button" className="lt-wcg-tutor__close" onClick={onClose} data-testid="download-paywall-close">
