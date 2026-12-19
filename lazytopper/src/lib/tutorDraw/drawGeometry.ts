@@ -235,10 +235,17 @@ function heights(s: DrawSpec): Drawing | null {
     { t: "text", x: m.X(0) + 26, y: m.Y(0) - 4, s: `${fmt(ang)}°`, cls: "lab" },
   ];
   if (dep) prims.push({ t: "line", x1: m.X(D), y1: m.Y(H), x2: m.X(0), y2: m.Y(H), cls: "aux" });
+  // TUTOR-FIX-1219b: a slant length (ladder / kite string / wire) is labelled on the sloping side.
+  const S = num(s.slant);
+  const facts = [`tan ${fmt(ang)}° = height / distance = ${fmt(H)} / ${fmt(D)}`];
+  if (fin(S) && S > 0) {
+    prims.push({ t: "text", x: m.X(D / 2) - 10, y: m.Y(H / 2) - 6, s: `${fmt(S)} ${unit}`, anchor: "end", cls: "lab lab--side" });
+    facts.unshift(`sin ${fmt(ang)}° = height / slant = ${fmt(H)} / ${fmt(S)}`);
+  }
   return {
     title: dep ? "Angle of depression" : "Angle of elevation",
     prims,
-    facts: [`tan ${fmt(ang)}° = height / distance = ${fmt(H)} / ${fmt(D)}`],
+    facts,
   };
 }
 
