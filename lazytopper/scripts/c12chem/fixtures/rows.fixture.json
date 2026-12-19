@@ -1,0 +1,137 @@
+[
+  {
+    "id": "C12C-LT-SOL-001",
+    "topicKey": "c12-chem-solutions",
+    "subtopic": "Abnormal molar mass and van't Hoff factor",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which 0.1 mol kg⁻¹ aqueous solution, assuming complete dissociation, has the highest van't Hoff factor?",
+    "options": [
+      "(a) Glucose",
+      "(b) NaCl",
+      "(c) K₂SO₄",
+      "(d) Urea"
+    ],
+    "answer": "(c) K₂SO₄",
+    "solutionSteps": [
+      "[1 mark] K₂SO₄ → 2K⁺ + SO₄²⁻ gives three ions, so i = 3, the highest of the four. Correct option: (c)."
+    ],
+    "finalAnswer": "(c) K₂SO₄",
+    "isCompetencyBased": false,
+    "source": "authored",
+    "figure": null,
+    "duplicateOf": null,
+    "minutes": 1,
+    "variantFamily": "SOL-vant-hoff-highest-i"
+  },
+  {
+    "id": "C12C-LT-ELC-001",
+    "topicKey": "c12-chem-electrochemistry",
+    "subtopic": "Nernst equation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the EMF at 298 K of the cell Zn(s) | Zn²⁺(0.01 M) || Cu²⁺(0.1 M) | Cu(s). Given E°cell = 1.10 V and 2.303RT/F = 0.059 V.",
+    "answer": "1.1295 V",
+    "solutionSteps": [
+      "[1 mark] Cell reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s); n = 2.",
+      "[1 mark] Ecell = E°cell − (0.059/2) log([Zn²⁺]/[Cu²⁺]) = 1.10 − 0.0295 log(0.01/0.1)",
+      "[½ mark] = 1.10 − 0.0295 × (−1)",
+      "[½ mark] = 1.1295 V"
+    ],
+    "finalAnswer": "1.1295 V",
+    "isCompetencyBased": true,
+    "source": "authored",
+    "figure": null,
+    "duplicateOf": null,
+    "minutes": 5,
+    "variantFamily": "ELC-nernst-daniell-emf"
+  },
+  {
+    "id": "C12C-LT-ALC-001",
+    "topicKey": "c12-chem-alcohols-phenols-ethers",
+    "subtopic": "Chemical reactions of phenols",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Name the product formed when the compound shown is treated with bromine water, and write the reaction.",
+    "answer": "2,4,6-Tribromophenol",
+    "solutionSteps": [
+      "[1 mark] Product: 2,4,6-tribromophenol (white precipitate).",
+      "[½ mark] C₆H₅OH + 3Br₂(aq) → C₆H₂Br₃OH + 3HBr (balanced equation)",
+      "[½ mark] The –OH group activates the ring, so all ortho and para positions are substituted."
+    ],
+    "finalAnswer": "2,4,6-Tribromophenol",
+    "isCompetencyBased": false,
+    "source": "authored",
+    "figure": {
+      "kind": "structure",
+      "smiles": "Oc1ccccc1",
+      "caption": "Phenol"
+    },
+    "duplicateOf": null,
+    "minutes": 7,
+    "minutesReason": "fixture: an off-rule value with its reason",
+    "variantFamily": "ALC-phenol-bromination"
+  },
+  {
+    "id": "C12C-LT-KIN-001",
+    "topicKey": "c12-chem-chemical-kinetics",
+    "subtopic": "Integrated rate equations (zero and first order)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph shows ln[R] against time t for a reaction. Identify the order of the reaction and write how the rate constant k is obtained from the graph.",
+    "answer": "First order; k = −(slope)",
+    "solutionSteps": [
+      "[1 mark] ln[R] against t is a straight line, so the reaction is first order.",
+      "[1 mark] ln[R] = ln[R]₀ − kt",
+      "[1 mark] k = −slope of the line (unit s⁻¹)."
+    ],
+    "finalAnswer": "First order; k = −(slope), unit s⁻¹",
+    "isCompetencyBased": true,
+    "source": "authored",
+    "figure": {
+      "kind": "svg",
+      "file": "figs/fixture-graph.svg",
+      "caption": "Plot of ln[R] against t"
+    },
+    "duplicateOf": null,
+    "minutes": 5,
+    "variantFamily": "KIN-first-order-lnR-graph"
+  },
+  {
+    "id": "C12C-LT-SOL-002",
+    "topicKey": "c12-chem-solutions",
+    "subtopic": "Abnormal molar mass and van't Hoff factor",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Duplicate of C12C-LT-SOL-001 (dropped by the generator).",
+    "options": [
+      "(a) Glucose",
+      "(b) NaCl",
+      "(c) K₂SO₄",
+      "(d) Urea"
+    ],
+    "answer": "(c) K₂SO₄",
+    "solutionSteps": [
+      "[1 mark] As C12C-LT-SOL-001."
+    ],
+    "source": "authored",
+    "figure": null,
+    "duplicateOf": "C12C-LT-SOL-001",
+    "minutes": 1
+  }
+]

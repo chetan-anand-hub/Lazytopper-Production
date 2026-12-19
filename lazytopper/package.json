@@ -36,6 +36,7 @@
     "typecheck:test": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc -p tsconfig.test.json --noEmit",
     "typecheck:e2e": "tsc -p tests/e2e/tsconfig.json",
     "test:e2e": "playwright test --project=e2e-mobile --project=e2e-desktop",
+    "test:c12chem:figures": "node scripts/c12chem/checkFigures.mjs",
     "test:e2e:update": "playwright test --project=e2e-mobile --project=e2e-desktop --update-snapshots",
     "prebuild": "npm run bom:guard && node scripts/prebuild.cjs",
     "server": "node server/index.cjs",
