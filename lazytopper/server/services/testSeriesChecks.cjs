@@ -176,6 +176,13 @@ const familyOfPaper = (paper) => (paper && typeof paper.family === 'string' && O
 const isC12Paper = (paper) => FAMILIES[familyOfPaper(paper)].examClass === 12;
 /** The exam class (10 | 12) a paper is graded as - derived from the manifest, never from the request. PURE. */
 const examClassOfPaper = (paper) => FAMILIES[familyOfPaper(paper)].examClass;
+/**
+ * CHEM-GRADER-1 (owner rulings 19 Dec 2026): the Class 12 Chemistry (043) family. The product lane (CHEM-PRODUCT) registers it in
+ * FAMILIES with its SKU (keys TS12C-…, codes C12C-CT-NN / C12C-FM-NN); until then no paper is a Class 12 paper of this family. The
+ * grader reads the subject ONLY from here (via the admission verdict), never from the request. PURE: 'chemistry' | null.
+ */
+const C12_CHEM_FAMILY = 'c12-chem';
+const examSubjectOfPaper = (paper) => (isC12Paper(paper) && familyOfPaper(paper) === C12_CHEM_FAMILY ? 'chemistry' : null);
 
 /** Where TEST-SERIES-1 commits the manifest. */
 const MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapers.json');
@@ -1071,7 +1078,7 @@ function createTestSeriesChecks(deps = {}) {
     settleOnEnd(res, uid, paper, r.holdId, env, r.remark || null);
     emit(r.remark ? 'test_series.remark_free_held' : 'test_series.check_held');
     if (r.freeTest && !r.remark) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, version: r.version, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}), ...(isC12Paper(paper) ? { examClass: 12 } : {}) };
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, version: r.version, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}), ...(isC12Paper(paper) ? { examClass: 12, ...(examSubjectOfPaper(paper) ? { examSubject: examSubjectOfPaper(paper) } : {}) } : {}) };
   }
 
   /**
@@ -1503,6 +1510,8 @@ module.exports = {
   familyOfPaper,
   isC12Paper,
   examClassOfPaper,
+  examSubjectOfPaper,
+  C12_CHEM_FAMILY,
   C12_MANIFEST_PATH,
   C12_CHEM_MANIFEST_PATH,
   CHECKS_PER_PAPER,

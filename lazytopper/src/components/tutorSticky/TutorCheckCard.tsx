@@ -19,6 +19,12 @@ import "./tutorSticky.css";
 export const CHECK_RIGHT_COPY = "Right — nice recovery.";
 export const CHECK_RIGHT_NEUTRAL_COPY = "Right — nice work.";
 export const CHECK_WRONG_COPY = "Not this one — now you know it for the exam.";
+/** TUTOR-FIX-1219 (owner ruling 16 Dec) — the FIRST wrong tap: one hint, then another try. */
+export const CHECK_TRY_AGAIN_COPY = "Not this one — try once more.";
+/** The first wrong tap on a row with no honest hint of its own: the tutor is asked for ONE hint (the #2148 hint path). */
+export function checkHintAsk(picked: string): string {
+  return `Quick check: I picked ${picked}. A hint please?`;
+}
 
 export interface TutorCheckCardProps {
   topicKey: string;
@@ -57,6 +63,8 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
   const { topicKey, subject, concept, anchorId, excludeIds, keepId, fixKey, uid, user = null, onOffered, onPicked, onAsk, onResolved, topicLabel } = props;
   const [question, setQuestion] = useState<CheckQuestion | null | undefined>(undefined);
   const [picked, setPicked] = useState<number | null>(null);
+  // TUTOR-FIX-1219 — the first wrong tap (its index): the hint shows and the student tries again.
+  const [firstWrong, setFirstWrong] = useState<number | null>(null);
   // Held in refs so a parent re-render never re-runs the (once per mounted card) selection.
   const excludeRef = useRef(excludeIds);
   const onOfferedRef = useRef(onOffered);
@@ -90,6 +98,7 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
       }
       if (!live) return;
       setPicked(null); // a new question (the concept changed) never inherits the last one's tap
+      setFirstWrong(null);
       setQuestion(chosen);
       if (chosen) {
         onOfferedRef.current(chosen.id);
@@ -108,11 +117,21 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
   const answered = picked !== null;
   const correct = answered ? gradeCheckPick(question, picked) : false;
 
+  // TUTOR-LOOP-1: the tutor already gave a hint on this very question (the card was kept for another try).
   const helped = !!keepId && question.id === keepId;
   const choose = (i: number) => {
-    if (answered) return;
-    setPicked(i);
+    if (answered || i === firstWrong) return;
     const ok = gradeCheckPick(question, i);
+    // TUTOR-FIX-1219 (owner ruling 16 Dec: one hint first, then the answer with a full explanation). The FIRST wrong
+    // tap reveals nothing: the row's own hint shows and the student tries again. A row with no honest hint asks the
+    // tutor for ONE (the TUTOR-LOOP-1 path: the same card comes back under the hint, kept, and `helped`). Nothing is
+    // recorded and the card is not resolved yet. A wrong tap after any hint shows the key, as before.
+    if (!ok && firstWrong === null && !helped) {
+      setFirstWrong(i);
+      if (!question.hint) onAsk(checkHintAsk(letterOf(i)));
+      return;
+    }
+    setPicked(i);
     if (ok) {
       trackTutorSticky("tutor_check_correct", { surface: "tutor" });
       // TUTOR-MI-FIX-1 S4 (owner ruling 13 Dec) - a CORRECT check is a real graded answer: it is recorded to the
@@ -120,7 +139,8 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
       // Intelligence's won-back rule shrinks that concept's open gap. It never touches a past paper's marks.
       // A wrong pick records nothing (the check stays a check, not a grade).
       // TUTOR-LOOP-1: a right tap AFTER the tutor helped on this very question is not evidence of mastery: not recorded.
-      if (!helped) recordAttempt(user, {
+      // TUTOR-FIX-1219: likewise a right tap after the card's own hint.
+      if (!helped && firstWrong === null) recordAttempt(user, {
         subject: subject === "science" ? "science" : "maths",
         topic: topicLabel,
         topicKey,
@@ -133,7 +153,7 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
         submissionId: question.id,
       });
       // Only a question on the SAME concept counts as working through the lost mark; a chapter fallback does not.
-      if (!helped && uid && fixKey && question.sameConcept) markFixClearedEverywhere(uid, fixKey, istDay(Date.now()));
+      if (!helped && firstWrong === null && uid && fixKey && question.sameConcept) markFixClearedEverywhere(uid, fixKey, istDay(Date.now()));
     }
     onPicked?.(question.options[i], ok);
     onResolvedRef.current(ok);
@@ -149,13 +169,15 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
       </div>
       <ul className="lt-tchk__opts" role="list">
         {question.options.map((o, i) => {
-          const state = !answered ? "" : i === question.correctIndex ? " lt-tchk__opt--right" : i === picked ? " lt-tchk__opt--wrong" : "";
+          const state = !answered
+            ? i === firstWrong ? " lt-tchk__opt--wrong" : ""
+            : i === question.correctIndex ? " lt-tchk__opt--right" : i === picked || i === firstWrong ? " lt-tchk__opt--wrong" : "";
           return (
             <li key={i}>
               <button
                 type="button"
                 className={`lt-tchk__opt${state}`}
-                disabled={answered}
+                disabled={answered || i === firstWrong}
                 data-testid={`tutor-check-opt-${i}`}
                 onClick={() => choose(i)}
               >
@@ -168,6 +190,16 @@ export default function TutorCheckCard(props: TutorCheckCardProps) {
           );
         })}
       </ul>
+      {!answered && firstWrong !== null ? (
+        <div role="status" data-testid="tutor-check-hint">
+          <p className="lt-tchk__res lt-tchk__res--wrong">{CHECK_TRY_AGAIN_COPY}</p>
+          {question.hint ? (
+            <p className="lt-tchk__res">
+              Hint: <MathText text={question.hint} />
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       {answered ? (
         <div role="status" data-testid="tutor-check-result">
           <p className={`lt-tchk__res ${correct ? "lt-tchk__res--right" : "lt-tchk__res--wrong"}`}>
