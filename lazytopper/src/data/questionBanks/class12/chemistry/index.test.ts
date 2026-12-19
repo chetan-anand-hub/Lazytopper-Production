@@ -107,7 +107,7 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     expect(checkC12CRows([good({ id: "C12C-PYQ-2025-COMPTT-56S1-2", pyqYear: "2025", pyqSet: "56/S/1" })])).toEqual([]);
     expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07", pyqYear: "2025", pyqSet: "56-1-1" })])).toHaveLength(1); // dash form
     expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07", pyqYear: "2025", pyqSet: "56/2/1" })])).toHaveLength(1);
-    for (const id of ["C12C-CBQ-V2-21", "C12C-CBQ-QB-9", "C12C-CFPQ-3-12", "C12C-CASE-4A", "C12C-PQ-7", "C12C-NCERT-1-ex-10", "C12C-NCERT-10-in-3", "C12C-NCERT-2-eg-4", "C12C-EXEMP-1-ar-52", "C12C-EXEMP-12-sa-7"])
+    for (const id of ["C12C-CBQ-V2-21", "C12C-CBQ-V2-145-146", "C12C-CBQ-QB-9", "C12C-CFPQ-3-12", "C12C-CASE-4A", "C12C-PQ-7", "C12C-NCERT-1-ex-10", "C12C-NCERT-10-in-3", "C12C-NCERT-2-eg-4", "C12C-EXEMP-1-ar-52", "C12C-EXEMP-12-sa-7"])
       expect(checkC12CRows([good({ id })]), id).toEqual([]);
     expect(checkC12CRows([good({ id: "C12C-NCERT-1-zz-2" })])).toHaveLength(1);
     const mcq = { section: "A", marks: 1, format: "MCQ" as const, solutionSteps: ["[1 mark] a"], options: ["1", "2", "3", "4"] };
@@ -128,6 +128,7 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     expect(checkC12CRows([lt({ id: "C12C-LT-AKC-001", topicKey: "c12-chem-aldehydes-ketones-carboxylic-acids", subtopic: "Nucleophilic addition reactions" })])).toEqual([]);
     expect(checkC12CRows([lt({ id: "C12C-LT-ELC-1" })])).toHaveLength(1);
     expect(checkC12CRows([lt({ variantFamily: "" })])).toHaveLength(1);
+    expect(checkC12CRows([lt({ variantFamily: undefined })])).toEqual([]); // optional, as in Class 12 Maths
     expect(checkC12CRows([lt({ ...mcq, format: "Assertion-Reasoning", answer: "1", isCompetencyBased: true })])).toHaveLength(1);
   });
 });

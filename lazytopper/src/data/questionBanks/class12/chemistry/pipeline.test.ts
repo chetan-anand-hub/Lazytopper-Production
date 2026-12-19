@@ -6,10 +6,10 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { normaliseRow, run, sanitiseSvg, structuralErrors, toUnicodeFormulas } from "../../../../../scripts/c12chem/rowsToTs.mjs";
+import { normaliseRow, run, sanitiseSvg, structuralErrors, toUnicodeCharges, toUnicodeFormulas } from "../../../../../scripts/c12chem/rowsToTs.mjs";
 import { estimateSolveMinutes } from "../../../../lib/solveTime/estimate";
 import type { C12CRow } from "./chapters";
-import { checkC12CRows, N_SUB, notationErrors, rowNotationErrors } from "./guards";
+import { checkC12CRows, N_CHARGE, N_SUB, notationErrors, rowNotationErrors } from "./guards";
 
 const FIXTURE = resolve(__dirname, "../../../../../scripts/c12chem/fixtures/rows.fixture.json");
 const tmp = mkdtempSync(join(tmpdir(), "c12chem-"));
@@ -113,6 +113,13 @@ describe("CHEM-INFRA-1 generator", () => {
     for (const t of ["C4H11N", "K2Cr2O7 in H2SO4", "Ca(OH)2"]) {
       expect(notationErrors(t)).toContain(N_SUB); // the guard flags exactly what the converter fixes
       expect(notationErrors(toUnicodeFormulas(t))).toEqual([]);
+    }
+    expect(toUnicodeCharges("Fe2+ and Cr3+, MnO4-, SO42-, NO3-, NH4+, Cl- and I− ions")).toBe("Fe²⁺ and Cr³⁺, MnO₄⁻, SO₄²⁻, NO₃⁻, NH₄⁺, Cl⁻ and I⁻ ions");
+    for (const keep of ["C- and N-terminal", "a 2-3 mark question", "Section B- end", "x + y", "Cl-substituted", "E°cell = +0.34 V"])
+      expect(toUnicodeCharges(keep), keep).toBe(keep);
+    for (const t of ["Fe2+ ion", "the Cl- ion", "I− ion"]) {
+      expect(notationErrors(t), t).toContain(N_CHARGE);
+      expect(notationErrors(toUnicodeCharges(t)), t).toEqual([]);
     }
     const opts = ["Ca(OH)₂", "NaOH", "LiOH", "CsOH"];
     expect(normaliseRow({ id: "C12C-CBQ-V2-21", options: opts, answer: "(B) NaOH" }).answer).toBe("NaOH");

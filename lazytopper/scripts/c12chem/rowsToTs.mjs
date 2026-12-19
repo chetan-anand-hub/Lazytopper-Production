@@ -100,13 +100,43 @@ export function toUnicodeFormulas(text) {
     .map((part, i) => (i % 2 ? part : part.replace(FORMULA, (tok) => (isAsciiFormula(tok) ? tok.replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map((c) => SUB[c]).join("")) : tok))))
     .join("");
 }
+const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", "−": "⁻" };
+/** Monatomic ions written with a bare sign (no digit) that are converted; C-, N-, O-, S-, P-, B- are left alone ("C- and N-terminal"). */
+export const MONO_CHARGE = new Set(["H", "Li", "Na", "K", "Rb", "Cs", "Ag", "Cu", "F", "Cl", "Br", "I"]);
+/** An ion species with an ASCII charge, ending at a boundary (space, punctuation, end). Same pattern as guards.ts. */
+export const ION = /(?<![A-Za-z0-9])((?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+)([+−-])(?=[\s,.;:)\]]|$)/g;
+/** ASCII ion charges to Unicode (Fe2+ -> Fe²⁺, MnO4- -> MnO₄⁻, SO42- -> SO₄²⁻, Cl- -> Cl⁻), outside KaTeX spans, only when the
+ *  species parses entirely as element symbols. Monatomic: trailing digits are the charge. Polyatomic: the last count's final digit
+ *  is the charge when it has two or more digits (SO42-), else the charge is 1 (NO3-). */
+export function toUnicodeCharges(text) {
+  if (typeof text !== "string") return text;
+  const conv = (tok, body, sign) => {
+    if (/^SN[12]$/.test(body) || ![...body.matchAll(/[A-Z][a-z]?/g)].every((m) => ELEMENTS.has(m[0]))) return tok;
+    const units = body.match(/\(|[A-Z][a-z]?/g) ?? [];
+    const subs = (t) => t.replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map((c) => SUB[c]).join(""));
+    if (units.length === 1) {
+      const m = /^([A-Z][a-z]?)(\d*)$/.exec(body);
+      if (!m || (!m[2] && !MONO_CHARGE.has(m[1]))) return tok;
+      return m[1] + [...m[2]].map((c) => SUP[c]).join("") + SUP[sign];
+    }
+    const m = /^(.*?)(\d*)$/.exec(body);
+    let head = m[1], digits = m[2], charge = "";
+    if (digits.length >= 2) { charge = digits.slice(-1); digits = digits.slice(0, -1); }
+    return subs(head + digits) + [...charge].map((c) => SUP[c]).join("") + SUP[sign];
+  };
+  return text
+    .split(/(\\\(.+?\\\)|\\\[.+?\\\])/s)
+    .map((part, i) => (i % 2 ? part : part.replace(ION, conv)))
+    .join("");
+}
 const OPTION_LETTER = /^\s*\(?([A-Da-d])(?:\)|\.|$)\s*(.*)$/s;
 const squash = (t) => String(t).replace(/\s+/g, " ").trim();
 /** Mechanical normalisation of one input row (never changes meaning). */
 export function normaliseRow(r) {
   const q = { ...r };
-  for (const k of ["questionText", "answer", "finalAnswer"]) if (k in q) q[k] = toUnicodeFormulas(q[k]);
-  for (const k of ["options", "solutionSteps"]) if (Array.isArray(q[k])) q[k] = q[k].map(toUnicodeFormulas);
+  const fix = (t) => toUnicodeFormulas(toUnicodeCharges(t));
+  for (const k of ["questionText", "answer", "finalAnswer"]) if (k in q) q[k] = fix(q[k]);
+  for (const k of ["options", "solutionSteps"]) if (Array.isArray(q[k])) q[k] = q[k].map(fix);
   // CBSE booklet 4-mark items printed in Section D are case-based.
   if (q.section === "D" && q.marks === 4 && /^cbse-/.test(q.source ?? "") && q.format !== "Case-Based") q.format = "Case-Based";
   // MCQ / A-R key "(B) text" or "B" -> the option text itself (the Class 12 Maths convention: answer is one of the options).

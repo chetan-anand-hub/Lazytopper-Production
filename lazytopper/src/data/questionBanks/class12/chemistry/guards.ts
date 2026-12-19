@@ -19,7 +19,7 @@ export function stepMark(step: string): number | null {
 export const PYQ_ID = /^C12C-PYQ-(20[12]\d)(-COMPTT)?-([0-9A-Z]+(?:-[0-9A-Z]+)*)-(\d{1,2})[AB]?$/;
 export const SQP_ID = /^C12C-SQP-20\d\d-\d\d(?:-Term[12])?-\d{1,2}[AB]?$/;
 /** CBSE booklets and practice sets: competency Vol 2 (CBQ-V2-n), question bank (CBQ-QB…), CFPQ, case-study bank, practice questions. */
-export const BOOKLET_ID = /^C12C-(?:CBQ-V\d+-\d{1,4}|CBQ-QB[0-9A-Z-]*\d|CBQ-\d{1,4}|CFPQ-[0-9A-Za-z-]*\d|CASE-\d{1,4}|PQ-[0-9A-Za-z-]*\d)[AB]?$/;
+export const BOOKLET_ID = /^C12C-(?:CBQ-V\d+-\d{1,4}(?:-\d{1,4})?|CBQ-QB[0-9A-Z-]*\d|CBQ-\d{1,4}|CFPQ-[0-9A-Za-z-]*\d|CASE-\d{1,4}|PQ-[0-9A-Za-z-]*\d)[AB]?$/;
 /** NCERT textbook (in-text, exercise, example) and NCERT Exemplar (mcq, ar, sa, la, …). */
 export const NCERT_ID = /^C12C-(?:NCERT-\d{1,2}-(?:in|ex|eg)-\d{1,3}|EXEMP-\d{1,2}-[a-z]+-\d{1,3})[a-z]?[AB]?$/;
 /** Authored: C12C-LT-<CH>-NNN[A|B] and diagram rows C12C-LT-DGM-<CH>-NNN[A|B]. */
@@ -57,8 +57,9 @@ export function checkC12CRows(rows: readonly C12CRow[]): string[] {
     }
     if (auth) {
       if (ch && !ch.codes.includes(auth[1])) errs.push(`${at}: authored code ${auth[1]} does not match ${q.topicKey} (${ch.codes.join("|")})`);
+      // variantFamily is OPTIONAL (as the Class 12 Maths guard): checked only when present (coordinator ruling 19 Dec 2026).
       const fam = q.variantFamily;
-      if (typeof fam !== "string" || fam.trim() === "") errs.push(`${at}: authored rows carry a variantFamily`);
+      if (fam !== undefined && (typeof fam !== "string" || fam.trim() === "")) errs.push(`${at}: variantFamily, when present, is a non-empty string`);
       if (q.format === "Assertion-Reasoning" && q.isCompetencyBased) errs.push(`${at}: an A-R row is never flagged competency-based`);
     }
 
@@ -92,6 +93,7 @@ const ELEMENTS = new Set(
     "Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac " +
     "Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr").split(" "),
 );
+const MONO_CHARGE = new Set(["H", "Li", "Na", "K", "Rb", "Cs", "Ag", "Cu", "F", "Cl", "Br", "I"]);
 const SPAN = /\\\((.+?)\\\)|\\\[(.+?)\\\]/gs;
 const allElements = (tok: string) => [...tok.matchAll(/[A-Z][a-z]?/g)].every((m) => ELEMENTS.has(m[0]));
 
@@ -113,7 +115,9 @@ export function notationErrors(text: string): string[] {
     const tok = m[1];
     if (/[A-Za-z)]\d/.test(tok) && !/^SN[12]$/.test(tok) && (tok.match(/\(|[A-Z][a-z]?/g) ?? []).length >= 2 && allElements(tok)) { errs.push(N_SUB); break; }
   }
-  for (const m of out.matchAll(/(?<![A-Za-z])([A-Z][a-z]?)\d*[+−-](?=[\s,.;:)\]]|$)/g)) if (ELEMENTS.has(m[1])) { errs.push(N_CHARGE); break; }
+  // Same rule as toUnicodeCharges in scripts/c12chem/rowsToTs.mjs: a digit charge on any element, a bare sign only on MONO_CHARGE.
+  for (const m of out.matchAll(/(?<![A-Za-z0-9])([A-Z][a-z]?)(\d*)[+−-](?=[\s,.;:)\]]|$)/g))
+    if (ELEMENTS.has(m[1]) && (m[2] !== "" || MONO_CHARGE.has(m[1]))) { errs.push(N_CHARGE); break; }
   if (/[×x*]\s?10\s?(?:\*\*|[−-])\s?\d/.test(out)) errs.push(N_POW);
   if (/\u00C3|\u00E2\u20AC|\uFFFD|[\uE000-\uF8FF]|\$/.test(text)) errs.push(N_GLYPH);
   return errs;
