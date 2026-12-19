@@ -30,7 +30,6 @@ import {
 } from "../results/scorecardVariants";
 import {
   MISTAKE_TYPE_LABEL,
-  coachingLine,
   effectivePaperCounts,
   isQuestionNotAttempted,
   stepDisplay,
@@ -38,7 +37,6 @@ import {
   stepAnnotationText,
   stepForDisplay,
   gradeStateOf,
-  coachingMarksOf,
   paperMarksLost,
   gradeStateCopy,
   isGradedQuestion,
@@ -46,9 +44,9 @@ import {
   notGradedSummaryLine,
   pendingBreakdown,
   questionMarksLost,
-  questionNotAttemptedSplit,
   splitWithdrawnSteps,
 } from "../../lib/mistakeDisplay";
+import { questionNotAttemptedSplit, coachingLineWithIncomplete } from "../../lib/notAttemptedSplit";
 import { MarksLostLines, RubricBlock, WithdrawnWorkBlock } from "../results/GradeStateParts";
 import { MathText } from "../question/MathText";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
@@ -139,17 +137,17 @@ function isLeakySummary(summary: string | undefined, gradedCount: number): boole
 /** Product-voice coaching line — SCORECARD-MI-1: the ONE `coachingLine` in lib/mistakeDisplay
  *  (owner's three groups, counts in mistakes, never "Clean" while marks were lost — GA-24). */
 function buildCoaching(response: WorksheetGradeResponse): string {
-  return coachingLine({
+  return coachingLineWithIncomplete({
     marksAwarded: response.gradedMarksAwarded,
     marksTotal: response.gradedMarksTotal,
     counts: effectivePaperCounts(response.results),
     // SCORECARD-MI-1 PR-2 (B7) — in MARKS when the grade carries them (else counts, unit-labelled).
-    ...coachingMarksOf(paperMarksLost(response.results)),
+    marks: paperMarksLost(response.results)?.byType ?? null,
     mismatchCount: response.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
     notGradedCount: pendingBreakdown(response.results, response.pendingCount).notGraded,
     pendingCount: response.pendingCount,
     notAttemptedCount: response.results.filter((r) => isQuestionNotAttempted(r)).length,
-  });
+  }, paperMarksLost(response.results));
 }
 
 type MiBanner = "saved" | "no-mistakes" | "local-only" | "none";

@@ -36,11 +36,11 @@ import {
   questionChipText,
   questionChipType,
   questionMarksLost,
-  questionNotAttemptedSplit,
   readRubric,
   splitWithdrawnSteps,
   type GradedQuestionLike,
 } from "../lib/mistakeDisplay";
+import { questionNotAttemptedSplit } from "../lib/notAttemptedSplit";
 
 /** The student-facing chip text for a mistake kind — the ONE map in lib/mistakeDisplay,
  *  re-exported under its historical name for existing importers (SCORECARD-MI-1). */

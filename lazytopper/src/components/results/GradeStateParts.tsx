@@ -19,8 +19,6 @@ import { MathText } from "../question/MathText";
 import {
   MARKS_HEADING,
   NOT_ATTEMPTED,
-  LEFT_INCOMPLETE_HINT,
-  LEFT_INCOMPLETE_LABEL,
   RUBRIC_HEADING,
   UNTYPED_MARKS_LABEL,
   WITHDRAWN_HEADING,
@@ -33,6 +31,7 @@ import {
   type GradedQuestionLike,
   type MarksLostByType,
 } from "../../lib/mistakeDisplay";
+import { LEFT_INCOMPLETE_HINT, LEFT_INCOMPLETE_LABEL } from "../../lib/leftIncompleteCopy";
 
 interface StruckStep {
   stepNumber?: number;

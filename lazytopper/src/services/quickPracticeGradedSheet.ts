@@ -16,14 +16,13 @@ import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheet
 import {
   type GradeState,
   type NotGradedReason,
-  coachingLine,
   effectivePaperCounts,
   gradeStateOf,
   isQuestionNotAttempted,
-  coachingMarksOf,
   paperMarksLost,
   pendingBreakdown,
 } from "../lib/mistakeDisplay";
+import { coachingLineWithIncomplete } from "../lib/notAttemptedSplit";
 
 /** One question of the DISPLAYED set, in displayed order (index i ⇒ qNumber i + 1). A bank row or a
  *  live PracticeQuestion satisfies it structurally; a reopened set whose bank row could not load
@@ -162,16 +161,16 @@ export function buildQuickPracticeGradedSheet(args: {
   const wsQuestions = allQuestions.filter((q) => totalByQ.has(q.qNumber));
 
   const coaching = [
-    coachingLine({
+    coachingLineWithIncomplete({
       marksAwarded: response.gradedMarksAwarded,
       marksTotal: response.gradedMarksTotal,
       counts: effectivePaperCounts(response.results),
-      ...coachingMarksOf(paperMarksLost(response.results)),
+      marks: paperMarksLost(response.results)?.byType ?? null,
       mismatchCount: response.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
       notGradedCount: pendingBreakdown(response.results, response.pendingCount).notGraded,
       pendingCount: response.pendingCount,
       notAttemptedCount: response.results.filter((r) => isQuestionNotAttempted(r)).length,
-    }),
+    }, paperMarksLost(response.results)),
     note ?? "",
   ].filter((s) => s.trim()).join(" ");
 

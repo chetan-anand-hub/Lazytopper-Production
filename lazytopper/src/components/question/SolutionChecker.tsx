@@ -40,9 +40,9 @@ import {
   isGradedQuestion,
   gradeStateOf,
   questionMarksLost,
-  questionNotAttemptedSplit,
   splitWithdrawnSteps,
 } from "../../lib/mistakeDisplay";
+import { questionNotAttemptedSplit } from "../../lib/notAttemptedSplit";
 import { GradeStateNotice, MarksLostLines, RubricBlock, WithdrawnWorkBlock } from "../results/GradeStateParts";
 
 /**

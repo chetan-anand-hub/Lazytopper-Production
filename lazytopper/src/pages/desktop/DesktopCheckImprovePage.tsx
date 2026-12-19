@@ -87,13 +87,12 @@ import {
   isGradedQuestion,
   marksGroupRows,
   marksWithUnit,
-  coachingMarksOf,
   paperMarksLost,
   questionMarksLost,
-  questionNotAttemptedSplit,
   splitWithdrawnSteps,
   v2GradeFields,
 } from "../../lib/mistakeDisplay";
+import { questionNotAttemptedSplit } from "../../lib/notAttemptedSplit";
 import {
   GradeStateNotice,
   MarksLostLines,
@@ -2405,7 +2404,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         // The paper's counts — and on a v2 paper its marks — go through the ONE coaching
         // function, which names the owner's three groups (lib/mistakeDisplay).
         counts: effectivePaperCounts(ws.results),
-        ...(pm ? coachingMarksOf(pm) : {}),
+        ...(pm ? { marks: pm.byType, paperMarks: pm } : {}),
         notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
         mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
         notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,

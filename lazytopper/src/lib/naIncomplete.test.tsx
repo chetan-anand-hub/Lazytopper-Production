@@ -7,17 +7,15 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import type { WorksheetQuestionGrade } from "../ai/aiClient";
 import {
-  coachingLine,
   effectivePaperCounts,
   isLossOnlyNotAttempted,
-  leftIncompleteLine,
   marksLostToWork,
   marksLostTotal,
   paperMarksLost,
-  questionNotAttemptedSplit,
-  coachingMarksOf,
 } from "./mistakeDisplay";
+import { questionNotAttemptedSplit, coachingLineWithIncomplete } from "./notAttemptedSplit";
 import { notAttemptedMarksOf } from "./notAttemptedLine";
+import { leftIncompleteLine } from "./leftIncompleteCopy";
 import { SheetSummary, sheetAttemptedMarks } from "../components/results/GradedSheetParts";
 import { attemptedMarksLine } from "./scorePercent";
 import ResultsScorecard from "../components/results/ResultsScorecard";
@@ -79,10 +77,13 @@ describe("NA-INCOMPLETE-1 — the live Class 12 example", () => {
   });
 
   it("What to work on next: 5 not attempted, 6.5 left incomplete", () => {
-    const line = coachingLine({ marksAwarded: 38.5, marksTotal: 80, counts: effectivePaperCounts(rows), ...coachingMarksOf(paperMarksLost(rows)) });
+    const pm = paperMarksLost(rows);
+    const line = coachingLineWithIncomplete({ marksAwarded: 38.5, marksTotal: 80, counts: effectivePaperCounts(rows), marks: pm?.byType ?? null }, pm);
     expect(line).toContain("5 marks not attempted — not counted as a mistake.");
-    expect(line).toContain("6.5 marks left incomplete — parts of answered questions you skipped or crossed out, not counted as a mistake.");
+    expect(line).toContain("6.5 marks left incomplete — not counted as a mistake.");
     expect(line).not.toContain("11.5");
+    // placed right after the not-attempted sentence
+    expect(line).toContain("5 marks not attempted — not counted as a mistake. 6.5 marks left incomplete — not counted as a mistake.");
   });
 
   it("PDF graded sheet: hero 38.5 / 80, chips Not attempted · 5 marks and Left incomplete · 6.5 marks", () => {
@@ -126,6 +127,12 @@ describe("NA-INCOMPLETE-1 — the live Class 12 example", () => {
     const { marks } = recordFourTypeAndMarks([row(1, 2, 0, { unattempted: 2 }), row(2, 3, 1, { conceptual: 2 })] as never);
     expect(marks.marksLostByType?.unattempted).toBe(2);
     expect("marksLostIncomplete" in marks).toBe(false);
+  });
+
+  it("a COUNT-ONLY response (no v2 marksLostByType) gains no marks field at all — not even marksLostIncomplete", () => {
+    const v1 = [{ ...row(1, 5, 2), marksLostByType: undefined }, { ...row(2, 3, 0), marksLostByType: undefined }];
+    const { marks } = recordFourTypeAndMarks(v1 as never);
+    expect(marks).toEqual({});
   });
 
   it("share card: Not attempted 5 and Left incomplete 6.5 rows — no marks vanish", () => {
@@ -175,7 +182,7 @@ describe("NA-INCOMPLETE-1 — Class 10 control: only whole-question blanks, unch
     expect(pm.byType.unattempted).toBe(4);
     expect(pm.incomplete).toBeUndefined();
     expect(attemptedMarksLine(sheetAttemptedMarks(rows))).toBe("Of the 5 marks you attempted: 3 / 5 (60%)");
-    const line = coachingLine({ marksAwarded: 3, marksTotal: 9, counts: effectivePaperCounts(rows), ...coachingMarksOf(pm) });
+    const line = coachingLineWithIncomplete({ marksAwarded: 3, marksTotal: 9, counts: effectivePaperCounts(rows), marks: pm.byType }, pm);
     expect(line).toContain("4 marks not attempted — not counted as a mistake.");
     expect(line).not.toContain("left incomplete");
     const { container } = render(<SheetSummary awarded={3} total={9} scoreLabel="MARKS" status={null} facts={[]} rows={rows} />);

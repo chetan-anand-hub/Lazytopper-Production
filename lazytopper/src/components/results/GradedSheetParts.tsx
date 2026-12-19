@@ -10,8 +10,6 @@ import { sheetObjective, type SheetObjective } from "../../lib/gradedSheetObject
 import {
   MISTAKE_TYPE_LABEL,
   NOT_ATTEMPTED,
-  LEFT_INCOMPLETE_HINT,
-  leftIncompleteLine,
   UNTYPED_MARKS_LABEL,
   countWithUnit,
   effectivePaperCounts,
@@ -35,6 +33,7 @@ import {
   stepShowsType,
   type GradedQuestionLike,
 } from "../../lib/mistakeDisplay";
+import { LEFT_INCOMPLETE_HINT, leftIncompleteLine } from "../../lib/leftIncompleteCopy";
 import type { CheckSolutionAnnotatedStep } from "../../ai/aiClient";
 
 /**

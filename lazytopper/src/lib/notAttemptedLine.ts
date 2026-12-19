@@ -12,7 +12,8 @@
  *     the paper's marks.
  *   · Top NOT_ATTEMPTED_MAX_CHAPTERS rows, most not-attempted marks first. PURE.
  */
-import { isGradedQuestion, marksLostToWork, questionNotAttemptedSplit, type GradedQuestionLike } from "./mistakeDisplay";
+import { isGradedQuestion, marksLostToWork, type GradedQuestionLike } from "./mistakeDisplay";
+import { questionNotAttemptedSplit } from "./notAttemptedSplit";
 
 export const NOT_ATTEMPTED_MAX_CHAPTERS = 3;
 /** "Significant" beside a Weakest line: at least 10% of the paper's marks. */

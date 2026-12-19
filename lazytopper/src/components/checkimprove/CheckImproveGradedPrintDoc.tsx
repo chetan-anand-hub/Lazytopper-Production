@@ -1,7 +1,6 @@
 import {
   ANSWER_MISMATCH_COPY,
   COACHING_HEADING,
-  coachingLine,
   countWithUnit,
   effectivePaperCounts,
   gradeStateCopy,
@@ -10,13 +9,14 @@ import {
   isQuestionNotAttempted,
   notGradedSummaryLine,
   outOfScopeSummaryLine,
-  coachingMarksOf,
   paperMarksLost,
   pendingBreakdown,
   v2GradeFields,
   type MarksLostByType,
+  type PaperMarksLost,
   type MistakeTypeCounts,
 } from "../../lib/mistakeDisplay";
+import { coachingLineWithIncomplete } from "../../lib/notAttemptedSplit";
 import { missingPageSheetLines } from "../../lib/missingPage";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import {
@@ -140,8 +140,8 @@ export function buildCiCoaching(args: {
   counts: Partial<MistakeTypeCounts> | null;
   /** PR-2 (B7) — the paper's marks lost per bucket; when present the coaching speaks in marks. */
   marks?: MarksLostByType | null;
-  /** NA-INCOMPLETE-1 — `paperMarksLost(...).incomplete` (skipped / crossed-out parts of answered questions). */
-  incompleteMarks?: number;
+  /** NA-INCOMPLETE-1 — the paper's marks split, for its "Left incomplete" marks (skipped / crossed-out parts). */
+  paperMarks?: PaperMarksLost | null;
   /** Questions not graded because the answer does not match the question (owner addendum). */
   mismatchCount?: number;
   /** Questions the server did not grade (notGraded withheld / timeout / error). */
@@ -170,18 +170,17 @@ export function buildCiCoaching(args: {
       "From one step on you were solving a different question — check each line against the question as you go.",
     );
   }
-  const line = coachingLine({
+  const line = coachingLineWithIncomplete({
     marksAwarded: gradedMarksAwarded,
     marksTotal: gradedMarksTotal,
     counts: args.counts,
     marks: args.marks ?? null,
-    incompleteMarks: args.incompleteMarks ?? 0,
     pendingCount,
     notAttemptedCount: args.notAttemptedCount,
     mismatchCount: args.mismatchCount,
     notGradedCount: args.notGradedCount,
     outOfScopeCount: args.outOfScopeCount,
-  });
+  }, args.paperMarks);
   if (line) parts.push(line);
   return parts.join(" ");
 }
@@ -241,7 +240,7 @@ export function storedCheckImprovePrintProps(args: {
       gradedMarksAwarded: ws.gradedMarksAwarded,
       gradedMarksTotal: ws.gradedMarksTotal,
       counts: effectivePaperCounts(ws.results),
-      ...(pm ? coachingMarksOf(pm) : {}),
+      ...(pm ? { marks: pm.byType, paperMarks: pm } : {}),
       notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
       mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
       notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,

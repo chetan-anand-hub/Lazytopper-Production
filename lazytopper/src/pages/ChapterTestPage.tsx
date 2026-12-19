@@ -35,14 +35,13 @@ import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
 import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import {
-  coachingLine as sharedCoachingLine,
   effectivePaperCounts,
   isQuestionNotAttempted,
   gradeStateOf,
   pendingBreakdown,
-  coachingMarksOf,
   paperMarksLost,
 } from "../lib/mistakeDisplay";
+import { coachingLineWithIncomplete } from "../lib/notAttemptedSplit";
 import {
   getSessionRecordsFromCloud,
   getSessionRecordsFromCloudIn,
@@ -298,18 +297,18 @@ function mintChapterTestId(): string {
 function coachingLine(resp: WorksheetGradeResponse): string {
   // SCORECARD-MI-1 — the ONE coaching function (lib/mistakeDisplay): owner's groups, counts in
   // mistakes, and never "Clean" while marks were lost (GA-24).
-  return sharedCoachingLine({
+  return coachingLineWithIncomplete({
     marksAwarded: resp.gradedMarksAwarded,
     marksTotal: resp.gradedMarksTotal,
     counts: effectivePaperCounts(resp.results),
     // SCORECARD-MI-1 PR-2 (B7) — in MARKS when the grade carries them (else counts, unit-labelled).
-    ...coachingMarksOf(paperMarksLost(resp.results)),
+    marks: paperMarksLost(resp.results)?.byType ?? null,
     mismatchCount: resp.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
     notGradedCount: pendingBreakdown(resp.results, resp.pendingCount).notGraded,
     pendingCount: resp.pendingCount,
     notAttemptedCount: resp.results.filter((r) => isQuestionNotAttempted(r)).length,
     practiseWhat: "this chapter",
-  });
+  }, paperMarksLost(resp.results));
 }
 
 /** J2 — what a Chapter Test background grade stores beside its job, to resume after a reload. */

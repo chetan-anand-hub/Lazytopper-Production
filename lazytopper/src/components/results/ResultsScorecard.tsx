@@ -13,8 +13,6 @@ import {
   MARKS_HEADING,
   MISTAKES_BY_KIND_HEADING,
   NOT_ATTEMPTED,
-  LEFT_INCOMPLETE_HINT,
-  LEFT_INCOMPLETE_LABEL,
   UNTYPED_MARKS_LABEL,
   OPTION_ONLY_LABEL,
   countWithUnit,
@@ -27,6 +25,7 @@ import {
   stepAnnotationText,
   type PaperMarksLost,
 } from "../../lib/mistakeDisplay";
+import { LEFT_INCOMPLETE_HINT, LEFT_INCOMPLETE_LABEL } from "../../lib/leftIncompleteCopy";
 import { MarksLostLines, RubricBlock, WithdrawnWorkBlock } from "./GradeStateParts";
 import ShareScoreButton from "./share/ShareScoreButton";
 import { canShareScore } from "./share/shareCardModel";

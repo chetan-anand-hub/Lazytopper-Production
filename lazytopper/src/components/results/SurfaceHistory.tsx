@@ -28,10 +28,10 @@ import {
   pendingBreakdown,
   mistakeGroupOf,
   mistakeTypeLabel,
-  coachingMarksOf,
   paperMarksLost,
   toCounts,
 } from "../../lib/mistakeDisplay";
+import { coachingLineWithIncomplete } from "../../lib/notAttemptedSplit";
 
 /**
  * SurfaceHistory — Progress-Journey ARC · PR-3 (§3a): the per-surface HISTORY section.
@@ -141,15 +141,15 @@ function scoreTone(awarded: number, total: number): "good" | "mid" | "low" {
 export function storedCoaching(record: SessionRecord, grade?: WorksheetGradeResponse | null): string {
   const pm = grade && grade.ok ? paperMarksLost(grade.results) : null;
   if (grade && pm) {
-    return coachingLine({
+    return coachingLineWithIncomplete({
       marksAwarded: record.marksAwarded,
       marksTotal: record.marksTotal,
       counts: record.fourType,
-      ...coachingMarksOf(pm),
+      marks: pm.byType,
       pendingCount: Number(grade.pendingCount) || 0,
       mismatchCount: grade.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
       notGradedCount: pendingBreakdown(grade.results, Number(grade.pendingCount) || 0).notGraded,
-    });
+    }, pm);
   }
   return coachingLine({
     marksAwarded: record.marksAwarded,
