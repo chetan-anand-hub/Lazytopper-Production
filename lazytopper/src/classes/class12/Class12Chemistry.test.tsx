@@ -135,6 +135,27 @@ describe("CHEM-PRODUCT-1 · flag on", () => {
     await waitFor(() => expect(buy.calls).toEqual(["chemistry"]));
   });
 
+  it("C12-PICKER-PARITY-1: papers ready -> the Class 10 chooser layout: no paper segment, 3 paper tiles a chapter, 70-mark full papers", async () => {
+    on();
+    ready.chemistry = 80;
+    renderAt("/class-12/chemistry/test-series");
+    const picker = await screen.findByTestId("ts-picker");
+    expect(picker.getAttribute("data-layout")).toBe("tiles");
+    expect(screen.queryByTestId("c12-ts-paper-seg")).toBeNull();
+    expect(screen.queryByTestId("ts-pick-subject")).toBeNull();
+    expect(picker.querySelector("select")).toBeNull();
+    expect(screen.getAllByTestId(/^ts-pick-paper-\d$/)).toHaveLength(3);
+    const ch1 = picker.querySelector(".lt-tsc-row .lt-tsc-name")?.textContent ?? "";
+    expect(screen.getByTestId("ts-start").textContent).toBe(`Start ${ch1} · Paper 1 →`);
+    fireEvent.click(screen.getByTestId("ts-pick-paper-3"));
+    expect(screen.getByTestId("ts-start").textContent).toBe(`Start ${ch1} · Paper 3 →`);
+    expect(screen.getByTestId("ts-start").getAttribute("href")).toBe("/class-12/chemistry/test-series/ct/3");
+    fireEvent.click(screen.getByTestId("ts-pick-type-full"));
+    expect(screen.getByTestId("ts-start").textContent).toBe("Start Chemistry · Full-Length Test 1 →");
+    expect(screen.getByTestId("ts-pick-mock-1").getAttribute("aria-label")).toContain("70 marks");
+    expect(picker.textContent).not.toMatch(/fresh practice test/i);
+  });
+
   it("/class-12/pricing gets a third card, Chemistry (043), on the same card system; each Buy buys its own product", async () => {
     on();
     ready.chemistry = 80;

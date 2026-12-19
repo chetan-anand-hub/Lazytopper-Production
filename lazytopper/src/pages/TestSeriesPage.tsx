@@ -52,6 +52,7 @@ import { focusSetCount, focusSetProgress, focusSets as allFocusSets, tsFocusSets
 import SalesFaq from "../components/salesPages/SalesFaq";
 import { fairUseFaq } from "../components/salesPages/salesPagesCopy";
 import "../components/salesPages/salesPages.css";
+import "../components/testSeries/seriesChooser.css";
 import "./testSeriesPage.css";
 
 /**
@@ -713,6 +714,8 @@ export default function TestSeriesPage() {
                   focusSets={focusSets}
                   focusProgress={load.state === "ready" ? load.focus ?? null : null}
                   focusCount={focusSets.length > 0 ? focusSetCount() : 0}
+                  layout="tiles"
+                  howHref="#ts-how-h"
                 />
                 {load.state === "ready" && <MockTrend load={load} />}
               </section>
