@@ -73,12 +73,13 @@ export function notAttemptedNoteFor(
  * (`marksLostByType`) can say it; an older, count-only record says nothing (never guessed). PURE.
  */
 export function recordNotAttemptedLine(
-  record: { marksLostByType?: Partial<Record<string, number>> | null; marksLostByTypeVersion?: unknown; marksTotal?: number },
+  record: { marksLostByType?: Partial<Record<string, number>> | null; marksLostByTypeVersion?: unknown; marksTotal?: number; marksLostIncomplete?: number | null },
   chapterLabel: string,
 ): string | null {
   const m = record.marksLostByType;
   if (!m || record.marksLostByTypeVersion == null) return null;
-  const unattempted = Number(m.unattempted) || 0;
+  // NA-INCOMPLETE-1: skipped parts of answered questions (`marksLostIncomplete`, merged into `unattempted`) are not "not attempted".
+  const unattempted = Math.max(0, (Number(m.unattempted) || 0) - (Number(record.marksLostIncomplete) || 0));
   const mistakes = Object.entries(m).reduce((s, [k, v]) => (k === "unattempted" ? s : s + (Number(v) || 0)), 0);
   return notAttemptedLine([{ label: chapterLabel, notAttemptedLost: unattempted }], {
     paperTotal: Number(record.marksTotal) || 0,

@@ -76,6 +76,8 @@ export interface ShareCardModel {
   notAttemptedMarks: number;
   /** Marks lost with no reason recorded. 0 = not shown. */
   untypedMarks: number;
+  /** NA-INCOMPLETE-1 — skipped / crossed-out parts of answered questions ("Left incomplete"; never a mistake). 0 = not shown. */
+  incompleteMarks: number;
   /** Objective-only set: right / wrong, ONLY when the variant proves both. */
   objective: { right: number; wrong: number } | null;
   biggest: ShareBiggest | null;
@@ -232,6 +234,7 @@ function miOf(variant: ScorecardVariant): {
   rows: ShareTypeRow[] | null;
   notAttemptedMarks: number;
   untypedMarks: number;
+  incompleteMarks: number;
   objective: { right: number; wrong: number } | null;
 } {
   const counts = variant.fourType != null ? toCounts(variant.fourType) : null;
@@ -244,14 +247,14 @@ function miOf(variant: ScorecardVariant): {
       marks: roundMarks(pm.byType[type]),
       biggest: false,
     }));
-    return { mi: "marks", rows, notAttemptedMarks: roundMarks(pm.byType.unattempted), untypedMarks: roundMarks(pm.byType.untyped), objective: null };
+    return { mi: "marks", rows, notAttemptedMarks: roundMarks(pm.byType.unattempted), untypedMarks: roundMarks(pm.byType.untyped), incompleteMarks: roundMarks(pm.incomplete ?? 0), objective: null };
   }
   if (counts) {
     const rows = STORED_MISTAKE_TYPES.map((type) => ({ type, label: MISTAKE_TYPE_LABEL[type], count: counts[type], marks: null, biggest: false }));
-    return { mi: "counts", rows, notAttemptedMarks: 0, untypedMarks: 0, objective: null };
+    return { mi: "counts", rows, notAttemptedMarks: 0, untypedMarks: 0, incompleteMarks: 0, objective: null };
   }
   const objective = objectiveSplitOf(variant);
-  return { mi: objective ? "objective" : "none", rows: null, notAttemptedMarks: 0, untypedMarks: 0, objective };
+  return { mi: objective ? "objective" : "none", rows: null, notAttemptedMarks: 0, untypedMarks: 0, incompleteMarks: 0, objective };
 }
 
 /** The biggest loss: the type (or not-attempted) with the most MARKS lost; in a count-only
@@ -342,7 +345,7 @@ export function buildShareCardModel(variant: ScorecardVariant, opts: ShareModelO
   if (!canShareScore(variant) || variant.score.kind !== "marks") return null;
   const awarded = roundMarks(variant.score.awarded);
   const total = roundMarks(variant.score.total);
-  const { mi, rows, notAttemptedMarks, untypedMarks, objective } = miOf(variant);
+  const { mi, rows, notAttemptedMarks, untypedMarks, incompleteMarks, objective } = miOf(variant);
   const biggest = biggestOf(mi, rows, notAttemptedMarks, untypedMarks);
   const markedRows = rows ? rows.map((r) => ({ ...r, biggest: biggest?.kind === r.type })) : null;
   const coverage = coverageOf(variant);
@@ -372,6 +375,7 @@ export function buildShareCardModel(variant: ScorecardVariant, opts: ShareModelO
     noMistakeLoss,
     rows: markedRows,
     notAttemptedMarks,
+    incompleteMarks,
     untypedMarks,
     objective,
     biggest,

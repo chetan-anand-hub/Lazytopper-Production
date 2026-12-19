@@ -24,6 +24,8 @@ import ResultsScorecard from "../components/results/ResultsScorecard";
 import { aggregateMarksLost, type ScorecardVariant } from "../components/results/scorecardVariants";
 import { recordFourTypeAndMarks } from "../services/sessionRecordBuilders";
 import { recordNotAttemptedMarks } from "../components/results/scoreDelta";
+import { recordNotAttemptedLine } from "./notAttemptedLine";
+import { buildShareCardModel } from "../components/results/share/shareCardModel";
 
 afterEach(() => cleanup());
 
@@ -109,16 +111,46 @@ describe("NA-INCOMPLETE-1 — the live Class 12 example", () => {
     expect(screen.getByTestId("sc-left-incomplete").textContent).toBe("Left incomplete6.5 marks");
   });
 
-  it("the saved record (history cards, ▼ note, board-estimate NA rule) carries only the whole-blank 5", () => {
+  it("the saved record keeps the MERGED split (sums to 80 − 38.5) and adds marksLostIncomplete; record readers show the whole-blank 5", () => {
     const { marks } = recordFourTypeAndMarks(rows as never);
-    expect(marks.marksLostByType?.unattempted).toBe(5);
-    expect(recordNotAttemptedMarks({ ...marks, marksAwarded: 38.5, marksTotal: 80 } as never)).toBe(5);
+    expect(marks.marksLostByType?.unattempted).toBe(11.5); // merged, exactly as before this lane
+    expect(marks.marksLostIncomplete).toBe(6.5);
+    expect(marksLostTotal(marks.marksLostByType!)).toBe(80 - 38.5);
+    expect(recordNotAttemptedMarks(marks)).toBe(5);
+    expect(recordNotAttemptedLine({ ...marks, marksTotal: 80 }, "Calculus")).toBeNull(); // 5 < 10% of 80 beside real mistakes
+    // An OLDER record (no marksLostIncomplete) reads exactly as before.
+    expect(recordNotAttemptedMarks({ marksLostByType: marks.marksLostByType, marksLostByTypeVersion: 1 })).toBe(11.5);
+  });
+
+  it("a record with no skipped parts carries no marksLostIncomplete", () => {
+    const { marks } = recordFourTypeAndMarks([row(1, 2, 0, { unattempted: 2 }), row(2, 3, 1, { conceptual: 2 })] as never);
+    expect(marks.marksLostByType?.unattempted).toBe(2);
+    expect("marksLostIncomplete" in marks).toBe(false);
+  });
+
+  it("share card: Not attempted 5 and Left incomplete 6.5 rows — no marks vanish", () => {
+    const variant = {
+      surface: "full-mock", title: "Mathematics · Paper 2", subtitle: "FM-C12S-02-S1",
+      score: { kind: "marks", awarded: 38.5, total: 80 }, marksLost: aggregateMarksLost({ results: rows } as never), actions: [],
+    } as unknown as ScorecardVariant;
+    const m = buildShareCardModel(variant, { dateLabel: "19 Dec" })!;
+    expect(m.notAttemptedMarks).toBe(5);
+    expect(m.incompleteMarks).toBe(6.5);
   });
 
   it("unchanged: Left incomplete is never a mistake and MI's not-attempted front door is untouched", () => {
     expect(marksLostToWork(rows[2])).toBe(0); // Q30 lost only a skipped part: no mistake marks
     expect(isLossOnlyNotAttempted(rows[2])).toBe(true); // still no MI entry (same as before)
     expect(marksLostToWork(rows[4])).toBe(1); // Q37's slip is still a mistake
+  });
+});
+
+describe("NA-INCOMPLETE-1 — an objective question has no parts", () => {
+  it("an unanswered MCQ is Not attempted, never Left incomplete (even if a grade odd-shapes it)", () => {
+    const mcq = { ...row(5, 1, 0, { unattempted: 1 }), objective: true } as WorksheetQuestionGrade;
+    expect(questionNotAttemptedSplit(mcq)).toEqual({ notAttempted: 1, incomplete: 0 });
+    const odd = { ...row(6, 2, 1, { unattempted: 1 }), format: "MCQ" } as WorksheetQuestionGrade;
+    expect(questionNotAttemptedSplit(odd)).toEqual({ notAttempted: 1, incomplete: 0 });
   });
 });
 

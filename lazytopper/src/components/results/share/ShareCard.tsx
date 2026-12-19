@@ -113,6 +113,12 @@ export default function ShareCard({ model, qrDataUrl = null }: { model: ShareCar
                   <span className="lt-share__mk">{marksWithUnit(m.notAttemptedMarks)}</span>
                 </div>
               )}
+              {m.incompleteMarks > 0 && (
+                <div className="lt-share__xrow" data-testid="share-row-incomplete">
+                  <span>{SHARE_LABELS.leftIncomplete}</span>
+                  <span className="lt-share__mk">{marksWithUnit(m.incompleteMarks)}</span>
+                </div>
+              )}
               {m.untypedMarks > 0 && (
                 <div className="lt-share__xrow" data-testid="share-row-untyped">
                   <span>{SHARE_LABELS.untyped}</span>

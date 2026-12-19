@@ -27,6 +27,7 @@ import {
   isGradedQuestion,
   isLossOnlyNotAttempted,
   paperMarksLost,
+  roundMarks,
 } from "../lib/mistakeDisplay";
 import type {
   SessionFocusAggregates,
@@ -65,7 +66,7 @@ export function responseHasGradedWritten(
  */
 export function recordFourTypeAndMarks(
   results: WorksheetGradeResponse["results"],
-): { fourType: SessionFourType; marks: Pick<SessionRecord, "marksLostByType" | "marksLostByTypeVersion"> } {
+): { fourType: SessionFourType; marks: Pick<SessionRecord, "marksLostByType" | "marksLostByTypeVersion" | "marksLostIncomplete"> } {
   const fourType: SessionFourType = { conceptual: 0, calculation: 0, silly: 0, presentation: 0 };
   for (const r of results) {
     if (!isGradedQuestion(r) || isLossOnlyNotAttempted(r)) continue;
@@ -78,7 +79,15 @@ export function recordFourTypeAndMarks(
   const pm = paperMarksLost(results);
   return {
     fourType,
-    marks: pm ? { marksLostByType: pm.byType, marksLostByTypeVersion: MARKS_LOST_BY_TYPE_VERSION } : {},
+    // NA-INCOMPLETE-1 (cofounder review of #2187): the stored split stays MERGED, byte-identical to before (`unattempted` =
+    // whole blanks + skipped parts, summing to the loss); the "Left incomplete" part rides beside it, only when > 0.
+    marks: pm
+      ? {
+          marksLostByType: (pm.incomplete ?? 0) > 0 ? { ...pm.byType, unattempted: roundMarks(pm.byType.unattempted + (pm.incomplete ?? 0)) } : pm.byType,
+          marksLostByTypeVersion: MARKS_LOST_BY_TYPE_VERSION,
+          ...((pm.incomplete ?? 0) > 0 ? { marksLostIncomplete: pm.incomplete } : {}),
+        }
+      : {},
   };
 }
 

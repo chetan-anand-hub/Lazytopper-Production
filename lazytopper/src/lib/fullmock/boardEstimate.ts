@@ -50,6 +50,8 @@ export interface FullTestRecordLike {
   /** ESTIMATE-NA-1: the record's versioned marks split (SessionRecord carries it) - read ONLY through `recordNotAttemptedMarks`. */
   marksLostByType?: Partial<Record<string, number>> | null;
   marksLostByTypeVersion?: unknown;
+  /** NA-INCOMPLETE-1: skipped parts of answered questions, merged into `unattempted` - `recordNotAttemptedMarks` takes it out. */
+  marksLostIncomplete?: number | null;
 }
 
 /** One fully graded full-length paper's score, as the board view uses it. */

@@ -736,7 +736,8 @@ export function questionNotAttemptedSplit(q: GradedQuestionLike | null | undefin
   if (!q || !isGradedQuestion(q)) return { notAttempted: 0, incomplete: 0 };
   const m = questionMarksLost(q);
   if (!m) return { notAttempted: isQuestionNotAttempted(q) ? roundMarks(marksLostOn(q)) : 0, incomplete: 0 };
-  return isQuestionNotAttempted(q)
+  // An objective (MCQ / 1-mark) question has no parts: any not-attempted mark is the whole question's (reviewer nit, #2187).
+  return isQuestionNotAttempted(q) || isOptionPickQuestion(q)
     ? { notAttempted: roundMarks(m.unattempted), incomplete: 0 }
     : { notAttempted: 0, incomplete: roundMarks(m.unattempted) };
 }
