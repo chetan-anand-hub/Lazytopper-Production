@@ -236,6 +236,10 @@ const MUST_DRAW = [
   ['The shadow of a pole is 20 m long when the sun is at 45 degrees.', 'distance'],
   ['From a point 40 m from the foot of a tower, the angle of elevation of its top is 30°.', 'distance'],
   ['A kite is flying with a string of 100 m at 60 degrees.', 'slant'],
+  // a length modifying the structure is its height, before any shadow / distance word
+  ['When the sun is at an angle of elevation of 30°, the shadow of a 12 m tower is to be found.', 'height'],
+  ['Find the shadow of a 12 m pole when the sun is at 60°.', 'height'],
+  ['The distance of a 30 m tower from a point on the ground is to be found if the angle of elevation of its top is 45°.', 'height'],
 ];
 test('whitelist: every trap draws nothing', () => {
   for (const q of MUST_DRAW_NOTHING) assert.equal(autoHeightsSpec(q), null, q);
