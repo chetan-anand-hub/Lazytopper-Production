@@ -20,6 +20,7 @@ import {
   effectivePaperCounts,
   gradeStateOf,
   isQuestionNotAttempted,
+  coachingMarksOf,
   paperMarksLost,
   pendingBreakdown,
 } from "../lib/mistakeDisplay";
@@ -165,7 +166,7 @@ export function buildQuickPracticeGradedSheet(args: {
       marksAwarded: response.gradedMarksAwarded,
       marksTotal: response.gradedMarksTotal,
       counts: effectivePaperCounts(response.results),
-      marks: paperMarksLost(response.results)?.byType ?? null,
+      ...coachingMarksOf(paperMarksLost(response.results)),
       mismatchCount: response.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
       notGradedCount: pendingBreakdown(response.results, response.pendingCount).notGraded,
       pendingCount: response.pendingCount,

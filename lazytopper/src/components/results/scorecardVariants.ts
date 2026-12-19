@@ -340,6 +340,8 @@ export interface ScorecardGradedAnswer {
   rubric?: RubricPoint[] | null;
   /** SCORECARD-MI-1 PR-2 — "Where your marks went" for THIS answer, in marks (v2 grades only). */
   marksLost?: MarksLostByType | null;
+  /** NA-INCOMPLETE-1 — this answer WAS attempted: its `marksLost.unattempted` is "Left incomplete" (skipped / crossed-out parts). */
+  marksLostIncomplete?: boolean;
 }
 
 /**

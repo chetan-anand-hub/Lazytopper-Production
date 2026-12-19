@@ -11,6 +11,8 @@ import {
   MARKS_HEADING,
   MISTAKES_BY_KIND_HEADING,
   NOT_ATTEMPTED,
+  LEFT_INCOMPLETE_HINT,
+  LEFT_INCOMPLETE_LABEL,
   UNTYPED_MARKS_LABEL,
   OPTION_ONLY_LABEL,
   countWithUnit,
@@ -479,7 +481,7 @@ function GradedAnswerCard({ answer }: { answer: ScorecardGradedAnswer }) {
           from the note; this answer's lost marks in marks. Each renders nothing when absent. */}
       <WithdrawnWorkBlock steps={answer.withdrawnSteps} dark />
       <RubricBlock rubric={answer.rubric} dark />
-      {answer.marksLost && <MarksLostLines marks={answer.marksLost} dark />}
+      {answer.marksLost && <MarksLostLines marks={answer.marksLost} incomplete={answer.marksLostIncomplete === true} dark />}
       {answer.mistakeType && (
         <div
           className={answer.habit ? "lt-sc__ga-mtype lt-sc__ga-mtype--habit" : `lt-sc__ga-mtype lt-sc__ga-mtype--${colorKey}`}
@@ -660,6 +662,15 @@ function MarksBlock({ pm }: { pm: PaperMarksLost }) {
           {NOT_ATTEMPTED.label} — not counted as a mistake
           <span className="lt-sc__ct">{marksWithUnit(pm.byType.unattempted)}</span>
         </div>
+      )}
+      {(pm.incomplete ?? 0) > 0 && (
+        <>
+          <div className="lt-sc__row lt-sc__row--na" data-group="left-incomplete" data-marks={pm.incomplete} data-testid="sc-left-incomplete">
+            {LEFT_INCOMPLETE_LABEL}
+            <span className="lt-sc__ct">{marksWithUnit(pm.incomplete ?? 0)}</span>
+          </div>
+          <div className="lt-sc__care-note">{LEFT_INCOMPLETE_HINT}</div>
+        </>
       )}
       {(pm.optionOnly ?? 0) > 0 && (
         <div className="lt-sc__row lt-sc__row--na" data-group="option-only" data-marks={pm.optionOnly}>

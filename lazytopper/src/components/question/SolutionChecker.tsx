@@ -40,6 +40,7 @@ import {
   isGradedQuestion,
   gradeStateOf,
   questionMarksLost,
+  questionNotAttemptedSplit,
   splitWithdrawnSteps,
 } from "../../lib/mistakeDisplay";
 import { GradeStateNotice, MarksLostLines, RubricBlock, WithdrawnWorkBlock } from "../results/GradeStateParts";
@@ -1545,7 +1546,7 @@ export function SolutionChecker({
               where this answer's marks went, in marks (v2 grades only). */}
           <WithdrawnWorkBlock steps={result.annotatedSteps} />
           <RubricBlock rubric={result.rubric} />
-          {questionMarksLost(result) && <MarksLostLines marks={questionMarksLost(result)!} />}
+          {questionMarksLost(result) && <MarksLostLines marks={questionMarksLost(result)!} incomplete={questionNotAttemptedSplit(result).incomplete > 0} />}
           </>
           )}
 

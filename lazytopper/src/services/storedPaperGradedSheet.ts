@@ -26,6 +26,7 @@ import {
   effectivePaperCounts,
   gradeStateOf,
   isQuestionNotAttempted,
+  coachingMarksOf,
   paperMarksLost,
   pendingBreakdown,
 } from "../lib/mistakeDisplay";
@@ -36,7 +37,7 @@ function storedCoaching(record: SessionRecord, resp: WorksheetGradeResponse): st
     marksAwarded: resp.gradedMarksAwarded,
     marksTotal: resp.gradedMarksTotal,
     counts: effectivePaperCounts(resp.results),
-    marks: paperMarksLost(resp.results)?.byType ?? null,
+    ...coachingMarksOf(paperMarksLost(resp.results)),
     mismatchCount: resp.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
     notGradedCount: pendingBreakdown(resp.results, resp.pendingCount).notGraded,
     pendingCount: resp.pendingCount,

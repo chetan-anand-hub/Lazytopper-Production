@@ -43,6 +43,7 @@ import {
   isQuestionNotAttempted,
   gradeStateOf,
   pendingBreakdown,
+  coachingMarksOf,
   paperMarksLost,
 } from "../lib/mistakeDisplay";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
@@ -328,7 +329,7 @@ function coachingLine(resp: WorksheetGradeResponse): string {
     marksTotal: resp.gradedMarksTotal,
     counts: effectivePaperCounts(resp.results),
     // SCORECARD-MI-1 PR-2 (B7) — in MARKS when the grade carries them (else counts, unit-labelled).
-    marks: paperMarksLost(resp.results)?.byType ?? null,
+    ...coachingMarksOf(paperMarksLost(resp.results)),
     mismatchCount: resp.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
     notGradedCount: pendingBreakdown(resp.results, resp.pendingCount).notGraded,
     pendingCount: resp.pendingCount,

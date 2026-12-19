@@ -12,7 +12,7 @@
  *     the paper's marks.
  *   · Top NOT_ATTEMPTED_MAX_CHAPTERS rows, most not-attempted marks first. PURE.
  */
-import { isGradedQuestion, marksLostOn, marksLostToWork, type GradedQuestionLike } from "./mistakeDisplay";
+import { isGradedQuestion, marksLostToWork, questionNotAttemptedSplit, type GradedQuestionLike } from "./mistakeDisplay";
 
 export const NOT_ATTEMPTED_MAX_CHAPTERS = 3;
 /** "Significant" beside a Weakest line: at least 10% of the paper's marks. */
@@ -20,10 +20,10 @@ export const NOT_ATTEMPTED_SIGNIFICANT_SHARE = 0.1;
 
 const r2 = (n: number): number => Math.round(n * 100) / 100;
 
-/** One GRADED question's not-attempted marks (0 for a question that is not graded, or lost marks only to mistakes). */
+/** One GRADED question's not-attempted marks (0 for a question that is not graded, or lost marks only to mistakes).
+ *  NA-INCOMPLETE-1: only a WHOLE question with no answer counts; a skipped part of an answered question is "Left incomplete". */
 export function notAttemptedMarksOf(q: GradedQuestionLike): number {
-  if (!isGradedQuestion(q)) return 0;
-  return r2(Math.max(0, marksLostOn(q) - marksLostToWork(q)));
+  return r2(questionNotAttemptedSplit(q).notAttempted);
 }
 
 export interface NotAttemptedRow {

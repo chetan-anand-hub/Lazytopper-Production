@@ -10,6 +10,7 @@ import {
   isQuestionNotAttempted,
   notGradedSummaryLine,
   outOfScopeSummaryLine,
+  coachingMarksOf,
   paperMarksLost,
   pendingBreakdown,
   v2GradeFields,
@@ -139,6 +140,8 @@ export function buildCiCoaching(args: {
   counts: Partial<MistakeTypeCounts> | null;
   /** PR-2 (B7) — the paper's marks lost per bucket; when present the coaching speaks in marks. */
   marks?: MarksLostByType | null;
+  /** NA-INCOMPLETE-1 — `paperMarksLost(...).incomplete` (skipped / crossed-out parts of answered questions). */
+  incompleteMarks?: number;
   /** Questions not graded because the answer does not match the question (owner addendum). */
   mismatchCount?: number;
   /** Questions the server did not grade (notGraded withheld / timeout / error). */
@@ -172,6 +175,7 @@ export function buildCiCoaching(args: {
     marksTotal: gradedMarksTotal,
     counts: args.counts,
     marks: args.marks ?? null,
+    incompleteMarks: args.incompleteMarks ?? 0,
     pendingCount,
     notAttemptedCount: args.notAttemptedCount,
     mismatchCount: args.mismatchCount,
@@ -237,7 +241,7 @@ export function storedCheckImprovePrintProps(args: {
       gradedMarksAwarded: ws.gradedMarksAwarded,
       gradedMarksTotal: ws.gradedMarksTotal,
       counts: effectivePaperCounts(ws.results),
-      ...(pm ? { marks: pm.byType } : {}),
+      ...(pm ? coachingMarksOf(pm) : {}),
       notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
       mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
       notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,

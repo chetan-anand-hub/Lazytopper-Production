@@ -10,6 +10,8 @@ import { sheetObjective, type SheetObjective } from "../../lib/gradedSheetObject
 import {
   MISTAKE_TYPE_LABEL,
   NOT_ATTEMPTED,
+  LEFT_INCOMPLETE_HINT,
+  leftIncompleteLine,
   UNTYPED_MARKS_LABEL,
   countWithUnit,
   effectivePaperCounts,
@@ -190,6 +192,11 @@ export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLik
         {pm.byType.unattempted > 0 && (
           <span className="lt-gp__chip lt-gp__chip--na" data-group="not-attempted" data-marks={pm.byType.unattempted}>
             {NOT_ATTEMPTED.label} · {marksWithUnit(pm.byType.unattempted)}
+          </span>
+        )}
+        {(pm.incomplete ?? 0) > 0 && (
+          <span className="lt-gp__chip lt-gp__chip--na" data-group="left-incomplete" data-marks={pm.incomplete} title={LEFT_INCOMPLETE_HINT}>
+            {leftIncompleteLine(pm.incomplete ?? 0)}
           </span>
         )}
         {optionOnly > 0 && (

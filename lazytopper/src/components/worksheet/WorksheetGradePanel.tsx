@@ -37,6 +37,7 @@ import {
   stepAnnotationText,
   stepForDisplay,
   gradeStateOf,
+  coachingMarksOf,
   paperMarksLost,
   gradeStateCopy,
   isGradedQuestion,
@@ -44,6 +45,7 @@ import {
   notGradedSummaryLine,
   pendingBreakdown,
   questionMarksLost,
+  questionNotAttemptedSplit,
   splitWithdrawnSteps,
 } from "../../lib/mistakeDisplay";
 import { MarksLostLines, RubricBlock, WithdrawnWorkBlock } from "../results/GradeStateParts";
@@ -141,7 +143,7 @@ function buildCoaching(response: WorksheetGradeResponse): string {
     marksTotal: response.gradedMarksTotal,
     counts: effectivePaperCounts(response.results),
     // SCORECARD-MI-1 PR-2 (B7) — in MARKS when the grade carries them (else counts, unit-labelled).
-    marks: paperMarksLost(response.results)?.byType ?? null,
+    ...coachingMarksOf(paperMarksLost(response.results)),
     mismatchCount: response.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
     notGradedCount: pendingBreakdown(response.results, response.pendingCount).notGraded,
     pendingCount: response.pendingCount,
@@ -257,7 +259,7 @@ function QuestionResult({ ws, g, onMark, markBusy }: { ws: PersistedWorksheet; g
       <WithdrawnWorkBlock steps={g.annotatedSteps} />
       {g.teacherNote && <div className="lt-wg__qexaminer"><MathText text={g.teacherNote} /></div>}
       <RubricBlock rubric={g.rubric} />
-      {qMarks && <MarksLostLines marks={qMarks} />}
+      {qMarks && <MarksLostLines marks={qMarks} incomplete={questionNotAttemptedSplit(g).incomplete > 0} />}
     </div>
   );
 }

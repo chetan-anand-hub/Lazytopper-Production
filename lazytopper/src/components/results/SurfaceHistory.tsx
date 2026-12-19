@@ -28,6 +28,7 @@ import {
   pendingBreakdown,
   mistakeGroupOf,
   mistakeTypeLabel,
+  coachingMarksOf,
   paperMarksLost,
   toCounts,
 } from "../../lib/mistakeDisplay";
@@ -144,7 +145,7 @@ export function storedCoaching(record: SessionRecord, grade?: WorksheetGradeResp
       marksAwarded: record.marksAwarded,
       marksTotal: record.marksTotal,
       counts: record.fourType,
-      marks: pm.byType,
+      ...coachingMarksOf(pm),
       pendingCount: Number(grade.pendingCount) || 0,
       mismatchCount: grade.results.filter((r) => gradeStateOf(r) === "answer-mismatch").length,
       notGradedCount: pendingBreakdown(grade.results, Number(grade.pendingCount) || 0).notGraded,

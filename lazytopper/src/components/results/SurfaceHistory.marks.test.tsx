@@ -87,7 +87,8 @@ describe("storedCoaching — marks when the cached grade carries them, counts ot
     const line = storedCoaching(RECORD, V2_GRADE);
     expect(line).toContain("Learn this: 3 marks to gain");
     expect(line).toContain("You already know this: 0.5 marks to gain");
-    expect(line).toContain("1.5 marks not attempted — not counted as a mistake.");
+    // NA-INCOMPLETE-1: Q1 was ANSWERED (3.5 lost to work), so its 1.5 skipped marks are "left incomplete", not "not attempted".
+    expect(line).toContain("1.5 marks left incomplete — parts of answered questions you skipped or crossed out, not counted as a mistake.");
     expect(line).toContain("1 mark lost, reason not recorded.");
     expect(line).toContain("Re-upload the 1 pending page");
     // never the record's counts in a marks line

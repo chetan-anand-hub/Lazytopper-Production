@@ -19,6 +19,8 @@ import { MathText } from "../question/MathText";
 import {
   MARKS_HEADING,
   NOT_ATTEMPTED,
+  LEFT_INCOMPLETE_HINT,
+  LEFT_INCOMPLETE_LABEL,
   RUBRIC_HEADING,
   UNTYPED_MARKS_LABEL,
   WITHDRAWN_HEADING,
@@ -132,7 +134,18 @@ export function WithdrawnWorkBlock({ steps, dark = false }: { steps: ReadonlyArr
  * "Not attempted" and "Marks lost, reason not recorded" when they are non-zero. Nothing renders
  * when nothing was lost. `heading` is false where the host already titles the block.
  */
-export function MarksLostLines({ marks, heading = true, dark = false }: { marks: MarksLostByType; heading?: boolean; dark?: boolean }) {
+export function MarksLostLines({
+  marks,
+  heading = true,
+  dark = false,
+  incomplete = false,
+}: {
+  marks: MarksLostByType;
+  heading?: boolean;
+  dark?: boolean;
+  /** NA-INCOMPLETE-1 — the question WAS answered: its `unattempted` marks are skipped / crossed-out parts ("Left incomplete"). */
+  incomplete?: boolean;
+}) {
   const rows = marksGroupRows(marks).filter((r) => r.marks > 0);
   const anything = rows.length > 0 || marks.unattempted > 0 || marks.untyped > 0;
   if (!anything) return null;
@@ -160,8 +173,8 @@ export function MarksLostLines({ marks, heading = true, dark = false }: { marks:
           </li>
         ))}
         {marks.unattempted > 0 && (
-          <li className="lt-gsp__row lt-gsp__row--na" data-group="not-attempted">
-            <span>{NOT_ATTEMPTED.label} — not a mistake</span>
+          <li className="lt-gsp__row lt-gsp__row--na" data-group={incomplete ? "left-incomplete" : "not-attempted"} title={incomplete ? LEFT_INCOMPLETE_HINT : undefined}>
+            <span>{incomplete ? LEFT_INCOMPLETE_LABEL : NOT_ATTEMPTED.label} — not a mistake</span>
             <span className="lt-gsp__mk">{marksWithUnit(marks.unattempted)}</span>
           </li>
         )}

@@ -723,12 +723,48 @@ export function isOptionOnlyQuestion(q: { objective?: boolean | null; format?: s
   return isOptionPickQuestion(q) && !hasStudentWorking(q);
 }
 
+/**
+ * NA-INCOMPLETE-1 (owner ruling 19 Dec 2026) — the ONE split of a graded question's "not attempted" marks:
+ *   - `notAttempted`: the whole question had no answer (left blank, not found on the pages, revealed with "show the answer" —
+ *     `isQuestionNotAttempted`). Only these are "Not attempted" anywhere on a scorecard or graded sheet.
+ *   - `incomplete`: steps the grader marked not attempted INSIDE a question the student did answer (a part skipped, working
+ *     crossed out). Shown as "Left incomplete" — never a mistake type, never a weak area, but lost marks of an ATTEMPTED question.
+ * Display classification only: the grader's buckets, marks and step statuses are read exactly as returned. A count-only (v1)
+ * grade has no step marks, so its only not-attempted marks are a whole question's. PURE.
+ */
+export function questionNotAttemptedSplit(q: GradedQuestionLike | null | undefined): { notAttempted: number; incomplete: number } {
+  if (!q || !isGradedQuestion(q)) return { notAttempted: 0, incomplete: 0 };
+  const m = questionMarksLost(q);
+  if (!m) return { notAttempted: isQuestionNotAttempted(q) ? roundMarks(marksLostOn(q)) : 0, incomplete: 0 };
+  return isQuestionNotAttempted(q)
+    ? { notAttempted: roundMarks(m.unattempted), incomplete: 0 }
+    : { notAttempted: 0, incomplete: roundMarks(m.unattempted) };
+}
+
+/** NA-INCOMPLETE-1 — a paper's coaching marks: `marks` (byType, whole-question "not attempted" only) and `incompleteMarks`. */
+export function coachingMarksOf(pm: PaperMarksLost | null | undefined): { marks: MarksLostByType | null; incompleteMarks: number } {
+  return { marks: pm?.byType ?? null, incompleteMarks: pm?.incomplete ?? 0 };
+}
+
+/** NA-INCOMPLETE-1 — the exact copy of the "Left incomplete" line and its explainer. */
+export const LEFT_INCOMPLETE_LABEL = "Left incomplete";
+export const LEFT_INCOMPLETE_HINT = "Parts of answered questions you skipped or crossed out — not counted as a mistake.";
+/** "Left incomplete · 6.5 marks" */
+export function leftIncompleteLine(marks: number): string {
+  return `${LEFT_INCOMPLETE_LABEL} · ${marksWithUnit(marks)}`;
+}
+
 export interface PaperMarksLost {
+  /** NA-INCOMPLETE-1 — marks lost on not-attempted / crossed-out STEPS of questions the student DID answer
+   *  (`questionNotAttemptedSplit(q).incomplete`). Kept OUT of `byType.unattempted` (which counts only whole questions with
+   *  no answer). Absent when 0. `byType` + `incomplete` sum to `lost`. */
+  incomplete?: number;
   /** SCORECARD-SECTION-TYPE-1 - the part of `byType.untyped` that is wrong option picks (MCQ /
    *  Assertion-Reason) with no working typed: "Option only - no working to diagnose". Absent/0 when
    *  none (or when the rows carry no objective flag). Never exceeds `byType.untyped`. */
   optionOnly?: number;
-  /** Per bucket, over the GRADED questions only. Sums to `lost`. */
+  /** Per bucket, over the GRADED questions only. `unattempted` = whole questions with no answer ONLY (NA-INCOMPLETE-1);
+   *  with `incomplete` it sums to `lost`. */
   byType: MarksLostByType;
   /** total − awarded over the graded questions. */
   lost: number;
@@ -748,6 +784,7 @@ export function paperMarksLost(questions: ReadonlyArray<GradedQuestionLike> | nu
   let lost = 0;
   let unsplitCount = 0;
   let optionOnly = 0;
+  let incomplete = 0;
   let any = false;
   for (const q of questions ?? []) {
     if (!isGradedQuestion(q)) continue;
@@ -756,7 +793,10 @@ export function paperMarksLost(questions: ReadonlyArray<GradedQuestionLike> | nu
     const m = questionMarksLost(q);
     if (m) {
       any = true;
-      byType = addMarksLost(byType, m);
+      // NA-INCOMPLETE-1: a skipped part of an ANSWERED question is "Left incomplete", not "Not attempted".
+      const split = questionNotAttemptedSplit(q);
+      incomplete = roundMarks(incomplete + split.incomplete);
+      byType = addMarksLost(byType, split.incomplete > 0 ? { ...m, unattempted: split.notAttempted } : m);
       if (m.untyped > 0 && isOptionOnlyQuestion(q)) optionOnly = roundMarks(optionOnly + m.untyped);
     } else if (qLost > 0) {
       unsplitCount += 1;
@@ -764,7 +804,15 @@ export function paperMarksLost(questions: ReadonlyArray<GradedQuestionLike> | nu
       if (isOptionOnlyQuestion(q)) optionOnly = roundMarks(optionOnly + qLost);
     }
   }
-  return any ? { byType, lost, unsplitCount, ...(optionOnly > 0 ? { optionOnly: Math.min(optionOnly, byType.untyped) } : {}) } : null;
+  return any
+    ? {
+        byType,
+        lost,
+        unsplitCount,
+        ...(optionOnly > 0 ? { optionOnly: Math.min(optionOnly, byType.untyped) } : {}),
+        ...(incomplete > 0 ? { incomplete } : {}),
+      }
+    : null;
 }
 
 /** A paper's honest totals over its GRADED questions only (a question that was not graded is
@@ -1017,6 +1065,8 @@ export interface CoachingInput {
   /** PR-2 B7 · the paper's marks lost per bucket (`paperMarksLost(...).byType`). When present
    *  the line speaks in MARKS; absent (a count-only grade or record) it speaks in counts. */
   marks?: MarksLostByType | null;
+  /** NA-INCOMPLETE-1 — `paperMarksLost(...).incomplete`: parts of answered questions skipped / crossed out. Only with `marks`. */
+  incompleteMarks?: number | null;
   pendingCount?: number;
   notAttemptedCount?: number;
   /** Questions not graded because the answer did not match the question (owner addendum).
@@ -1050,6 +1100,8 @@ export function coachingLine(input: CoachingInput): string {
     if (g.technique > 0) parts.push(`The quickest wins: ${marksWithUnit(g.technique)} to gain — write the formula, the units and the conclusion every time.`);
     if (g.careless > 0) parts.push(`You already know this: ${marksWithUnit(g.careless)} to gain — slow down and check each line.`);
     if (g.notAttempted > 0) parts.push(`${marksWithUnit(g.notAttempted)} not attempted — not counted as a mistake.`);
+    const incomplete = roundMarks(Number(input.incompleteMarks) || 0);
+    if (incomplete > 0) parts.push(`${marksWithUnit(incomplete)} left incomplete — parts of answered questions you skipped or crossed out, not counted as a mistake.`);
     if (g.untyped > 0) parts.push(`${marksWithUnit(g.untyped)} lost, reason not recorded.`);
   } else {
     const g = groupCounts(input.counts);
