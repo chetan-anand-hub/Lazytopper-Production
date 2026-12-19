@@ -27,7 +27,8 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] Cu²⁺ oxidises I⁻ to I₂ and is reduced to Cu⁺ (giving Cu₂I₂), so CuI₂ does not exist; R explains A."
     ],
     "finalAnswer": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-4-ar-59"
   },
   {
     "id": "C12C-EXEMP-4-ar-61",
@@ -434,7 +435,8 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] +3 is the characteristic and common oxidation state of all lanthanoids."
     ],
     "finalAnswer": "+3",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-4-mcq-7"
   },
   {
     "id": "C12C-EXEMP-4-mcq-8",
@@ -659,7 +661,8 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] In alkaline medium: 2MnO₄⁻ + H₂O + I⁻ → 2MnO₂ + 2OH⁻ + IO₃⁻."
     ],
     "finalAnswer": "IO₃⁻",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-4-mcq-16"
   },
   {
     "id": "C12C-EXEMP-4-mcq-17",

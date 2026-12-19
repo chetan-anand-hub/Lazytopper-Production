@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 329 212" width="329" height="212" role="img" aria-label="Table: Substituent X | Position | pKb">
+<title>Table: Substituent X | Position | pKb</title>
+<rect x="0" y="0" width="329" height="212" fill="#ffffff"/>
+<rect x="1" y="1" width="327" height="30" fill="#e8edf5"/>
+<text x="78.0" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Substituent X</text>
+<text x="205.5" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Position</text>
+<text x="292.0" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">pKb</text>
+<text x="78.0" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">H (aniline)</text>
+<text x="205.5" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">–</text>
+<text x="292.0" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">9.38</text>
+<text x="78.0" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CH₃</text>
+<text x="205.5" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4</text>
+<text x="292.0" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">8.92</text>
+<text x="78.0" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">OCH₃</text>
+<text x="205.5" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4</text>
+<text x="292.0" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">8.66</text>
+<text x="78.0" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">Cl</text>
+<text x="205.5" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4</text>
+<text x="292.0" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">10.02</text>
+<text x="78.0" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">NO₂</text>
+<text x="205.5" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3</text>
+<text x="292.0" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">11.53</text>
+<text x="78.0" y="201.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">NO₂</text>
+<text x="205.5" y="201.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4</text>
+<text x="292.0" y="201.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">12.98</text>
+<line x1="1" y1="1.0" x2="328" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="328" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="328" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="328" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="328" y2="121.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="151.0" x2="328" y2="151.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="181.0" x2="328" y2="181.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="211.0" x2="328" y2="211.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="211" stroke="#15233a" stroke-width="1.4"/>
+<line x1="155.0" y1="1" x2="155.0" y2="211" stroke="#15233a" stroke-width="0.6"/>
+<line x1="255.9" y1="1" x2="255.9" y2="211" stroke="#15233a" stroke-width="0.6"/>
+<line x1="328.0" y1="1" x2="328.0" y2="211" stroke="#15233a" stroke-width="1.4"/>
+</svg>

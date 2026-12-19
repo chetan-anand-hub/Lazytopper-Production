@@ -10,7 +10,14 @@ Plan of record: `C12_CHEM_PLAN_v1.0_2026-12-19` (10 chapters, 70 marks; OUT list
   not "Science"). `CanonicalQuestion.subject` is `LTSubjectKey | C12SubjectKey`; `LTSubjectKey` stays `"Maths" | "Science"`
   so every Class 10 Record/switch/filter stays exhaustive. A Class 10-only engine narrows with `asLTSubjectKey()`, which throws
   on a Class 11/12 subject. Guards: every row here is "Chemistry"; no Class 10 row carries a Class 11/12 subject.
-- `variantFamily` (authored rows) is carried as `C12CRow = CanonicalQuestion & { variantFamily?: string }` (`chapters.ts`).
+- `variantFamily` (authored rows, and since CHEM-CONTENT-2 near-duplicate official rows: `NEAR-<first id>`) is carried as
+  `C12CRow = CanonicalQuestion & { variantFamily?: string; pinEligible?: false; pinNote?: ... }` (`chapters.ts`).
+- `pinEligible: false` + `pinNote` (CHEM-CONTENT-2) keeps a row off a pinned Test Series paper; it stays in the bank for practice.
+  `internal-choice`: the stem prints "Do/Answer any N" across its own parts (guard: `INTERNAL_CHOICE` in `guards.ts`);
+  `case-5-mark`: a 5-mark case study (2022 Term 2), which has no slot on a 2026-27 paper (guard: every 5-mark Case-Based row).
+  The paper assembler must honour it (`src/lib/testSeriesC12/c12Eligibility.ts`, outside this folder).
+- Data tables are never `|`-separated stem lines (newlines collapse and no renderer draws tables): a table is an SVG figure
+  (`figure.kind = "svg"`, an accessible `<svg role="img">` with `<title>`).
 - Provenance fields (`questionProvenance`, `origin`, `shapedFrom`, `modelledOn`) are NOT written yet:
   `src/data/ltGenerated.guard.test.ts` allows them only under `class12/(maths|applied-maths)`. Authored rows are told by
   their `C12C-LT-` id until that guard's allowlist gains `chemistry` (follow-up FU-C12-CHEM-PROVENANCE).
@@ -49,7 +56,8 @@ case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`,
 - Figures: `figure.kind = "structure"` → RDKit draws the exact SMILES to `<rowId>.svg` (navy #14213D on white, viewBox set;
   `scripts/c12chem/renderFigures.py`, needs `pip install rdkit --break-system-packages`). `figure.kind = "page-crop"` →
   `<rowId>.webp` cropped from the source PDF (`file` absolute, or relative to `--src-root <folder of the source PDFs>`, which is then required; `page` 1-based;
-  `bbox` in PDF points, top-left origin). `figure.kind = "svg"` (`{ file, caption }`, an app-drawn graph or diagram, e.g.
+  `bbox` in PDF points, top-left origin; a publisher watermark stamp, e.g. NCERT's "not to be republished", is blanked in memory
+  before the crop). `figure.kind = "svg"` (`{ file, caption }`, an app-drawn graph or diagram, e.g.
   matplotlib, `file` an .svg under a `figs/` folder, absolute or relative to its rows.json) → copied to `<rowId>.svg` after
   `sanitiseSvg()`: prolog/DOCTYPE/metadata/comments, scripts, foreignObject, on* handlers and every non-"#" href/url() removed,
   viewBox ensured; over 60 KB, not an <svg>, or no derivable viewBox fails the run. The row gets `requiresDiagram: true` and the caption as `diagramDescription`.

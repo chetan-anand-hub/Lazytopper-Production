@@ -368,7 +368,8 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Mass = 63.5 × 900/(2 × 96500) ≈ 0.296 g."
     ],
     "finalAnswer": "≈ 0.296 g",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-CBQ-V2-68"
   },
   {
     "id": "C12C-CBQ-V2-69",

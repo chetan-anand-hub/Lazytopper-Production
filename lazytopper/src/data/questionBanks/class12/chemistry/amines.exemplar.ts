@@ -52,7 +52,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] The strongly electron-withdrawing sulphonyl group makes the N-H hydrogen acidic, so the sulphonamide forms a soluble salt with alkali; R explains A."
     ],
     "finalAnswer": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-ar-70"
   },
   {
     "id": "C12C-EXEMP-9-ar-71",
@@ -77,7 +78,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] It has no hydrogen on nitrogen to be removed by alkali, so it is insoluble; R is true but is not the reason for insolubility."
     ],
     "finalAnswer": "Both Assertion and Reason are true, but Reason is not the correct explanation of Assertion.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-ar-70"
   },
   {
     "id": "C12C-EXEMP-9-ar-72",
@@ -400,7 +402,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] LiAlH₄ reduces -CONH₂ to -CH₂NH₂ without changing the number of carbon atoms."
     ],
     "finalAnswer": "LiAlH₄ in ether",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-mcq-10"
   },
   {
     "id": "C12C-EXEMP-9-mcq-11",
@@ -425,7 +428,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Hofmann bromamide degradation (Br₂/NaOH) converts an amide into a primary amine with one carbon atom less."
     ],
     "finalAnswer": "NaOH/Br₂",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-mcq-10"
   },
   {
     "id": "C12C-EXEMP-9-mcq-12",
@@ -450,7 +454,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] The reaction converts primary amides (RCONH₂, ArCONH₂) into primary amines with one carbon atom less."
     ],
     "finalAnswer": "ArCONH₂",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-mcq-12"
   },
   {
     "id": "C12C-EXEMP-9-mcq-13",
@@ -477,7 +482,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
     "finalAnswer": "II < I < III",
     "isCompetencyBased": false,
     "requiresDiagram": true,
-    "diagramDescription": "(I) aniline, (II) 4-nitroaniline, (III) 4-methylaniline"
+    "diagramDescription": "(I) aniline, (II) 4-nitroaniline, (III) 4-methylaniline",
+    "variantFamily": "NEAR-EXEMP-9-mcq-13"
   },
   {
     "id": "C12C-EXEMP-9-mcq-14",
@@ -502,7 +508,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Aliphatic primary amines give an unstable diazonium salt which decomposes to the alcohol and nitrogen: CH₃NH₂ + HNO₂ → CH₃OH + N₂ + H₂O."
     ],
     "finalAnswer": "CH₃OH",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-mcq-14"
   },
   {
     "id": "C12C-EXEMP-9-mcq-15",
@@ -527,7 +534,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] CH₃NH₂ + HNO₂ → CH₃OH + N₂ ↑ + H₂O."
     ],
     "finalAnswer": "N₂",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-9-mcq-15"
   },
   {
     "id": "C12C-EXEMP-9-mcq-16",
@@ -1207,9 +1215,7 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] IUPAC name: prop-2-en-1-amine."
     ],
     "finalAnswer": "CH₂=CH-CH₂-NH₂, prop-2-en-1-amine",
-    "isCompetencyBased": false,
-    "requiresDiagram": true,
-    "diagramDescription": "Allylamine (prop-2-en-1-amine)"
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-9-sa-53",
@@ -1426,7 +1432,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
     "finalAnswer": "Aniline → diazonium salt (HNO₂, 273-278 K) → HBF₄ → NaNO₂/Cu, heat → nitrobenzene → Br₂/FeBr₃ → m-bromonitrobenzene",
     "isCompetencyBased": false,
     "requiresDiagram": true,
-    "diagramDescription": "Aniline → 3-bromonitrobenzene"
+    "diagramDescription": "Aniline → 3-bromonitrobenzene",
+    "variantFamily": "NEAR-EXEMP-9-sa-64"
   },
   {
     "id": "C12C-EXEMP-9-sa-65a",
@@ -1449,7 +1456,8 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
     "finalAnswer": "Aniline → acetanilide → p-nitroacetanilide → p-nitroaniline → 2,6-dibromo-4-nitroaniline (Br₂/CH₃COOH) → diazonium salt → H₃PO₂/H₂O → 3,5-dibromonitrobenzene",
     "isCompetencyBased": false,
     "requiresDiagram": true,
-    "diagramDescription": "Conversions (i) and (ii)"
+    "diagramDescription": "Conversions (i) and (ii)",
+    "variantFamily": "NEAR-EXEMP-9-sa-64"
   },
   {
     "id": "C12C-EXEMP-9-sa-65b",

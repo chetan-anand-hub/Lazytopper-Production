@@ -139,7 +139,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "Gluconic acid; glucose oxime; glucose pentaacetate",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-24B"
   },
   {
     "id": "C12C-PYQ-2019-56-2-1-05A",
@@ -183,7 +184,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) glucose + glucose; (b) hydrogen bonding; (c) vitamin B₁₂",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-24A"
   },
   {
     "id": "C12C-PYQ-2019-56-2-1-24B",
@@ -250,7 +252,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) gluconic acid; (b) hydrogen bonding; (c) vitamin B₁₂",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-24A"
   },
   {
     "id": "C12C-PYQ-2019-56-3-1-24",
@@ -593,7 +596,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "Maltose",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-09"
   },
   {
     "id": "C12C-PYQ-2020-56-3-1-15",
@@ -663,7 +667,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "Lactose",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-09"
   },
   {
     "id": "C12C-PYQ-2020-56-3-2-26",
@@ -1155,7 +1160,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "double vs single stranded; thymine vs uracil",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-25"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-32A",
@@ -1328,7 +1334,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Starch",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-06",
@@ -1424,7 +1431,9 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) n-hexane; (b) saccharic acid; (c) gluconic acid; (d) cyanohydrin",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-56-3-2-05",
@@ -1478,7 +1487,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Vitamin K",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-06"
   },
   {
     "id": "C12C-PYQ-2023-56-3-3-07",
@@ -1505,7 +1515,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) C-1",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-3-3-07"
   },
   {
     "id": "C12C-PYQ-2023-56-3-3-08",
@@ -1588,7 +1599,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Maltose",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-12",
@@ -1615,7 +1627,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Vitamin B₁₂",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-31A",
@@ -1691,7 +1704,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Sucrose",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2023-56-4-2-12",
@@ -1718,7 +1732,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Vitamin C",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-4-3-11",
@@ -1745,7 +1760,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Lactose",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2023-56-4-3-12",
@@ -1772,7 +1788,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Vitamin D",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-10",
@@ -1848,7 +1865,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "cyanohydrin formation; –CHO group",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-25"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-29",
@@ -1872,7 +1890,9 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "any three: no free –CHO; zwitter ion; excreted in urine; specific base pairing",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-56-5-2-10",
@@ -1899,7 +1919,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) It gives 2,4 DNP test.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-EXEMP-10-mcq-10"
   },
   {
     "id": "C12C-PYQ-2023-56-5-3-10",
@@ -1948,7 +1969,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "glucose oxime; –CHO group",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-25"
   },
   {
     "id": "C12C-PYQ-2023-56-B-12",
@@ -1975,7 +1997,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) hydrogen bonds",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-EXEMP-10-mcq-5"
   },
   {
     "id": "C12C-PYQ-2023-56-B-32A",
@@ -2296,7 +2319,9 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "any three of: amide linkage; hydrogen bonds; starch; B/C and A/D/E/K",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-1-2-03",
@@ -2350,7 +2375,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Primary structure",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-EXEMP-10-mcq-11"
   },
   {
     "id": "C12C-PYQ-2024-56-1-2-18",
@@ -2448,7 +2474,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) glucose oxime; (b) glucose pentaacetate",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-24B"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-14",
@@ -2475,7 +2502,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-14"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-21",
@@ -2574,7 +2602,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-14"
   },
   {
     "id": "C12C-PYQ-2024-56-2-2-17",
@@ -2623,7 +2652,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-14"
   },
   {
     "id": "C12C-PYQ-2024-56-2-3-19",
@@ -2672,7 +2702,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Vitamin K",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-06"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-21",
@@ -2694,7 +2725,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) cyanohydrin; (b) saccharic acid",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2024-56-3-1-21"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-30A",
@@ -2868,7 +2900,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Ascorbic acid",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-EXEMP-10-mcq-7"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-15",
@@ -3054,7 +3087,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "monosaccharides: galactose, glucose; disaccharides: lactose, maltose",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-NCERT-10-ex-4"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-30A",
@@ -3127,7 +3161,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "monosaccharides: glucose, fructose; disaccharides: lactose, maltose",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-NCERT-10-ex-4"
   },
   {
     "id": "C12C-PYQ-2024-56-B-09",
@@ -3181,7 +3216,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-14"
   },
   {
     "id": "C12C-PYQ-2024-56-B-31",
@@ -3208,7 +3244,9 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "any five of (a)-(g)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-13",
@@ -3326,7 +3364,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(a) cyanohydrin; (b) saccharic acid",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/2"
+    "pyqSet": "56/S/2",
+    "variantFamily": "NEAR-PYQ-2024-56-3-1-21"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-11",
@@ -3353,7 +3392,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(C) It exists in furanose form.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-EXEMP-10-mcq-10"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-16",
@@ -3402,7 +3442,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-24B"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-28",
@@ -3623,7 +3664,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(D) (A) is false, but (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-14"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-28",
@@ -3646,7 +3688,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2025-56-2-1-28"
   },
   {
     "id": "C12C-PYQ-2025-56-2-2-28",
@@ -3975,7 +4018,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
       "primary structure of protein",
       "secondary structure of protein",
       "tertiary structure of protein",
-      "quaternary structure of protein 3 NH – CH"
+      "quaternary structure of protein"
     ],
     "answer": "secondary structure of protein",
     "solutionSteps": [
@@ -4011,7 +4054,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-14"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-21",
@@ -4096,7 +4140,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Write two differences between Amylose and Amylopectin components of starch. 2",
+    "questionText": "Write two differences between Amylose and Amylopectin components of starch.",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Amylose is a linear polymer of α-D-glucose with C1–C4 glycosidic linkages; amylopectin is branched with C1–C4 and C1–C6 linkages.",
@@ -4141,7 +4185,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Write two differences between DNA and RNA. 2",
+    "questionText": "Write two differences between DNA and RNA.",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] DNA is double stranded; RNA is single stranded.",
@@ -4150,7 +4194,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "As above",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/3"
+    "pyqSet": "56/7/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-25"
   },
   {
     "id": "C12C-PYQ-2025-56B-01",
@@ -4481,7 +4526,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The two strands of DNA are complementary to each other. 1 Reason (R) : The hydrogen bonds are formed between specific pairs of bases.",
+    "questionText": "Assertion (A) : The two strands of DNA are complementary to each other. Reason (R) : The hydrogen bonds are formed between specific pairs of bases.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4540,7 +4585,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2025-56-2-1-28"
   },
   {
     "id": "C12C-PYQ-2026-56-1-3-01",
@@ -4558,7 +4604,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
       "C – 1",
       "C – 2",
       "C – 3",
-      "C –"
+      "C – 5"
     ],
     "answer": "C – 2",
     "solutionSteps": [
@@ -4567,7 +4613,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(B) C – 2",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2023-56-3-3-07"
   },
   {
     "id": "C12C-PYQ-2026-56-1-3-20",
@@ -4706,7 +4753,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Glucose gets oxidized to six carbon gluconic acid on reaction with bromine water. 1 Reason (R) : The carbonyl group is absent in the open chain structure of glucose.",
+    "questionText": "Assertion (A) : Glucose gets oxidized to six carbon gluconic acid on reaction with bromine water. Reason (R) : The carbonyl group is absent in the open chain structure of glucose.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4955,7 +5002,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Starch",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-05"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-11",
@@ -5052,9 +5100,7 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": true,
     "pyqYear": "2026",
-    "pyqSet": "56/4/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Answer (c)(ii): alpha-D-glucopyranose (verified against D-glucose configuration; anomeric OH trans to CH2OH)"
+    "pyqSet": "56/4/1"
   },
   {
     "id": "C12C-PYQ-2026-56-4-2-19",
@@ -5180,7 +5226,8 @@ export const C12C_BIOMOLECULES_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-EXEMP-10-ar-60"
   },
   {
     "id": "C12C-PYQ-2026-56-5-1-20",

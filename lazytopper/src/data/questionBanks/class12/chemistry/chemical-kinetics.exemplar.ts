@@ -642,7 +642,8 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
       "[1 mark] For a pseudo first order reaction k′ = k[B] where B is the reactant present in large excess (its concentration stays effectively constant), so k′ depends on the concentration of the reactant in excess (as well as on temperature)."
     ],
     "finalAnswer": "depends on the concentration of the reactants present in excess",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-3-mcq-19"
   },
   {
     "id": "C12C-EXEMP-3-mcq-20",
@@ -821,7 +822,8 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
     "finalAnswer": "(i) and (iv)",
     "isCompetencyBased": false,
     "requiresDiagram": true,
-    "diagramDescription": "Graphs for a zero order reaction"
+    "diagramDescription": "Graphs for a zero order reaction",
+    "variantFamily": "NEAR-EXEMP-3-mcq-31"
   },
   {
     "id": "C12C-EXEMP-3-mcq-32",
@@ -848,7 +850,8 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
     "finalAnswer": "(i) and (iv)",
     "isCompetencyBased": false,
     "requiresDiagram": true,
-    "diagramDescription": "Graphs for a first order reaction"
+    "diagramDescription": "Graphs for a first order reaction",
+    "variantFamily": "NEAR-EXEMP-3-mcq-31"
   },
   {
     "id": "C12C-EXEMP-3-mcq-53",
@@ -1316,7 +1319,8 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Order is determined experimentally from the overall rate law (governed by the slowest step), so it is meaningful for every reaction."
     ],
     "finalAnswer": "A complex reaction has several steps with different molecularities.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-3-sa-51"
   },
   {
     "id": "C12C-EXEMP-3-sa-52",

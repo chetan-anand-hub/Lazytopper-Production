@@ -773,7 +773,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_NCERT: C12CRow[] = [
       "[1 mark] n-Butyl bromide with Na gives n-octane, so (d) differs from it, confirming the structure of (a)."
     ],
     "finalAnswer": "(a) (CH₃)₂CHCH₂Br; (b) (CH₃)₂C=CH₂; (c) (CH₃)₃CBr; (d) (CH₃)₂CHCH₂CH₂CH(CH₃)₂ (2,5-dimethylhexane)",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-6-ex-21"
   },
   {
     "id": "C12C-NCERT-6-ex-22",

@@ -69,7 +69,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "[Pd(NH₃)₄]Cl₂",
     "isCompetencyBased": false,
     "pyqYear": "2018",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2018-56-B-03"
   },
   {
     "id": "C12C-PYQ-2018-56-B-17",
@@ -116,7 +117,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "bis(ethane-1,2-diamine)dichloridoplatinum(II); cis and trans",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2019-56-1-1-10A"
   },
   {
     "id": "C12C-PYQ-2019-56-1-1-10B",
@@ -162,7 +164,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) [CoF₆]³⁻; (ii) [Co(en)₃]³⁺; (iii) [Co(en)₃]³⁺; (iv) [CoF₆]³⁻",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2019-56-1-1-11"
   },
   {
     "id": "C12C-PYQ-2019-56-1-2-10A",
@@ -185,7 +188,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Tetraamminedichloridochromium(III) ion; cis and trans geometrical isomers",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2019-56-1-1-10A"
   },
   {
     "id": "C12C-PYQ-2019-56-1-2-10B",
@@ -231,7 +235,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) [Co(C₂O₄)₃]³⁻ (ii) [Co(C₂O₄)₃]³⁻ (iii) [CoF₆]³⁻ (iv) [Co(C₂O₄)₃]³⁻",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2019-56-1-1-11"
   },
   {
     "id": "C12C-PYQ-2019-56-1-3-11",
@@ -255,7 +260,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) sp³d², paramagnetic; (ii) dsp³, diamagnetic",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-11"
   },
   {
     "id": "C12C-PYQ-2019-56-2-1-10A",
@@ -458,7 +464,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Aquacyanidobis(ethane-1,2-diamine)cobalt(III) ion",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2019-56-3-1-03A"
   },
   {
     "id": "C12C-PYQ-2019-56-3-1-03B",
@@ -479,7 +486,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(NH₄)₂[CoF₄]",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2019-56-3-1-03B"
   },
   {
     "id": "C12C-PYQ-2019-56-3-1-23",
@@ -545,7 +553,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Dichloridobis(ethane-1,2-diamine)cobalt(III) ion",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2019-56-3-1-03A"
   },
   {
     "id": "C12C-PYQ-2019-56-3-3-03B",
@@ -566,7 +575,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Na₂[NiCl₄]",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2019-56-3-1-03B"
   },
   {
     "id": "C12C-PYQ-2019-56-4-1-02A",
@@ -587,7 +597,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "[Cr(H₂O)₅Cl]Cl₂·H₂O",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2018-56-B-03"
   },
   {
     "id": "C12C-PYQ-2019-56-4-1-19",
@@ -611,7 +622,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) sp³d², paramagnetic; (ii) dsp², diamagnetic",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-11"
   },
   {
     "id": "C12C-PYQ-2019-56-5-1-05A",
@@ -632,7 +644,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Ionization isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2019-56-5-1-05A"
   },
   {
     "id": "C12C-PYQ-2019-56-5-1-05B",
@@ -653,7 +666,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "[CrCl₆]³⁻ < [Cr(NH₃)₆]³⁺ < [Cr(CN)₆]³⁻",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-EXEMP-5-sa-32"
   },
   {
     "id": "C12C-PYQ-2019-56-B-03",
@@ -768,7 +782,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Linkage isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-5-1-05A"
   },
   {
     "id": "C12C-PYQ-2020-56-2-1-17",
@@ -795,7 +810,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2020-56-2-1-31A",
@@ -842,7 +858,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "d²sp³ dia; sp³d² para; sp³ dia",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-11"
   },
   {
     "id": "C12C-PYQ-2020-56-3-1-14",
@@ -1047,7 +1064,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "tetracyanidonickelate(II), dsp²; hexaaquairon(II), sp³d²",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2020-56-4-1-24"
   },
   {
     "id": "C12C-PYQ-2020-56-4-2-14",
@@ -1098,7 +1116,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "tetracarbonylnickel(0), sp³; hexafluoridocobaltate(III), sp³d²",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2020-56-4-1-24"
   },
   {
     "id": "C12C-PYQ-2020-56-4-3-14",
@@ -1149,7 +1168,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "hexaamminecobalt(III), d²sp³; tetrachloridonickelate(II), sp³",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2020-56-4-1-24"
   },
   {
     "id": "C12C-PYQ-2020-56-5-1-24",
@@ -1395,7 +1415,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "sp³ para; d²sp³ dia; sp³d² para",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-1-3-11"
   },
   {
     "id": "C12C-PYQ-2022-56-2-1-04B",
@@ -1778,7 +1799,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) ionisation isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-EXEMP-5-mcq-10"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-18",
@@ -1805,7 +1827,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-32A",
@@ -2058,7 +2081,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) NO₂⁻",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-02"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-14",
@@ -2139,7 +2163,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) NH₄⁺",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-EXEMP-5-mcq-12"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-32A",
@@ -2326,7 +2351,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) [Fe(C₂O₄)₃]³⁻",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-14"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-25",
@@ -2372,7 +2398,9 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "any three of: d²sp³; cis/trans; weak vs strong field ligand; linkage isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-56-4-2-05",
@@ -2426,7 +2454,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) [Pt(en)₂Cl₂]²⁺",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-14"
   },
   {
     "id": "C12C-PYQ-2023-56-4-2-23",
@@ -3023,7 +3052,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Optical isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/3"
+    "pyqSet": "56/C/3",
+    "variantFamily": "NEAR-PYQ-2023-COMPTT-56C3-8"
   },
   {
     "id": "C12C-PYQ-2024-56-1-1-24",
@@ -3176,7 +3206,9 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "any five of (a)-(g)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-2-2-02",
@@ -3203,7 +3235,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) 6",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2024-56-2-2-02"
   },
   {
     "id": "C12C-PYQ-2024-56-2-2-03",
@@ -3257,7 +3290,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Geometrical isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-COMPTT-56C3-8"
   },
   {
     "id": "C12C-PYQ-2024-56-2-3-03",
@@ -3338,7 +3372,9 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "any five of (a)-(g)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-3-2-01",
@@ -3419,7 +3455,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) SCN⁻",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-02"
   },
   {
     "id": "C12C-PYQ-2024-56-3-3-02",
@@ -3469,7 +3506,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) cis and trans; (b) t₂g³ eg¹; (c) single donor atom",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-22"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-29A",
@@ -3541,7 +3579,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) cis and trans; (b) t₂g⁴ eg⁰; (c) binds through two donor atoms",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-22"
   },
   {
     "id": "C12C-PYQ-2024-56-4-3-22",
@@ -3565,7 +3604,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) cis and trans; (b) t₂g³ eg²; (c) ligand with two different donor atoms, bonding through one at a time",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-22"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-22",
@@ -3589,7 +3629,9 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "any three names",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-29A",
@@ -3639,7 +3681,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) ambidentate ligand; (b) ionisation isomerism; (c) CN 6, oxidation state +3",
     "isCompetencyBased": true,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-29B"
   },
   {
     "id": "C12C-PYQ-2024-56-5-2-25",
@@ -3663,7 +3706,9 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "any three names",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-5-3-29A",
@@ -3687,7 +3732,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 6; (b) hydrate isomerism; (c) t₂g³ eg¹; t₂g⁴ eg⁰",
     "isCompetencyBased": true,
     "pyqYear": "2024",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-29B"
   },
   {
     "id": "C12C-PYQ-2024-56-5-3-29B",
@@ -3711,7 +3757,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 6; (b) hydrate isomerism; (c) +3 and 6",
     "isCompetencyBased": true,
     "pyqYear": "2024",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-29B"
   },
   {
     "id": "C12C-PYQ-2024-56-B-05",
@@ -3990,7 +4037,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Diamminedichloridoplatinum (IV)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-EXEMP-5-mcq-5"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-13",
@@ -4286,7 +4334,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "Co: d²sp³ inner orbital; Ni: sp³d² outer orbital",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-NCERT-5-in-8"
   },
   {
     "id": "C12C-PYQ-2025-56-2-2-25",
@@ -4345,7 +4394,7 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "PtCl₄ . 2KCl doesn’t give precipitate of AgCl with AgNO₃ solution. Write the structural formula and IUPAC name of the complex. 2",
+    "questionText": "PtCl₄ . 2KCl doesn’t give precipitate of AgCl with AgNO₃ solution. Write the structural formula and IUPAC name of the complex.",
     "answer": "K₂[PtCl₆]; potassium hexachloridoplatinate(IV)",
     "solutionSteps": [
       "[1 mark] Since no AgCl precipitates, all six Cl⁻ are inside the coordination sphere: structural formula K₂[PtCl₆].",
@@ -4603,7 +4652,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-19A"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-19B",
@@ -4651,7 +4701,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-25A"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-25B",
@@ -4729,7 +4780,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) [Co(NH₃)₄Cl₂]⁺",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/2"
+    "pyqSet": "56/6/2",
+    "variantFamily": "NEAR-PYQ-2025-56-6-2-04"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-03",
@@ -4756,7 +4808,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) [Co(NH₃)₅(ONO)]²⁺",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/3"
+    "pyqSet": "56/6/3",
+    "variantFamily": "NEAR-PYQ-2025-56-6-2-04"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-10",
@@ -5019,7 +5072,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) pentaamminenitrito-O-cobalt(III) ion; (b) dsp², diamagnetic; (c) coordination isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2025-COMPTT-56S1-22"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-29A",
@@ -5090,7 +5144,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) dibromidobis(ethane-1,2-diamine)cobalt(III); (b) sp³, paramagnetic; (c) ionisation isomerism",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/3"
+    "pyqSet": "56/S/3",
+    "variantFamily": "NEAR-PYQ-2025-COMPTT-56S1-22"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-07",
@@ -5139,7 +5194,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-19A"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-19B",
@@ -5189,7 +5245,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) 6",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2026-56-1-2-07"
   },
   {
     "id": "C12C-PYQ-2026-56-1-3-07",
@@ -5216,7 +5273,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) 6",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2026-56-1-2-07"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-05",
@@ -5243,7 +5301,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) diamminedichloridoplatinum (II)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-EXEMP-5-mcq-5"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-06",
@@ -5315,7 +5374,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "t₂g⁴eg⁰ for (b)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2026-56-2-1-25"
   },
   {
     "id": "C12C-PYQ-2026-56-2-2-20",
@@ -5361,7 +5421,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "t₂g³eg¹ for (b)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2026-56-2-1-25"
   },
   {
     "id": "C12C-PYQ-2026-56-2-3-25",
@@ -5384,7 +5445,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "t₂g³eg² for (b)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2026-56-2-1-25"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-03",
@@ -5397,7 +5459,7 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The oxidation number of Co in [Co(en)₃]2(SO₄)₃ is :",
+    "questionText": "The oxidation number of Co in [Co(en)₃]₂(SO₄)₃ is :",
     "options": [
       "+ 3",
       "+ 2",
@@ -5505,7 +5567,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2025-56-6-1-25A"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-25B",
@@ -5753,7 +5816,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) 6",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-2-02"
   },
   {
     "id": "C12C-PYQ-2026-56-4-3-17",

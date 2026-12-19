@@ -171,7 +171,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "Picric acid; propan-1-ol; t-butyl methyl ether; iodoform test; ethanol < water < phenol",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-26A"
   },
   {
     "id": "C12C-PYQ-2019-56-2-1-26B",
@@ -354,7 +355,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) salicylic acid; (b) o- and p-methylanisole",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2019-56-4-2-09"
   },
   {
     "id": "C12C-PYQ-2019-56-4-2-21",
@@ -889,7 +891,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-EXEMP-7-ar-64"
   },
   {
     "id": "C12C-PYQ-2020-56-5-1-32A",
@@ -1061,7 +1064,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 1° < 2° < 3°",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-10"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-23A",
@@ -1107,9 +1111,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "Dehydration via protonation, carbocation, loss of H⁺; Reimer-Tiemann gives salicylaldehyde",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Salicylaldehyde (product of Reimer-Tiemann reaction)"
+    "pyqSet": "56/1/1"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-28",
@@ -1133,7 +1135,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "any three correct conversions",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-56-1-2-23A",
@@ -1201,7 +1205,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "any three correct conversions",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-09",
@@ -1662,7 +1668,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "CH₃CH₂OH →(H⁺, 443 K) CH₂=CH₂ via CH₃CH₂⁺",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-NCERT-7-ex-11"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-02",
@@ -1785,7 +1792,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-B-18"
   },
   {
     "id": "C12C-PYQ-2023-56-B-24",
@@ -2195,7 +2203,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "pyqYear": "2024",
     "pyqSet": "56/2/1",
     "requiresDiagram": true,
-    "diagramDescription": "Source figure"
+    "diagramDescription": "Source figure",
+    "variantFamily": "NEAR-EXEMP-7-mcq-13"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-06",
@@ -2275,7 +2284,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "any three preparations",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-2-2-05",
@@ -2464,7 +2475,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-B-18"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-26",
@@ -2514,7 +2526,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-B-18"
   },
   {
     "id": "C12C-PYQ-2024-56-3-3-04",
@@ -2678,7 +2691,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-EXEMP-7-ar-62"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-24",
@@ -2702,7 +2716,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "any three equations",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-4-2-13",
@@ -2839,7 +2855,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-16"
   },
   {
     "id": "C12C-PYQ-2024-56-5-2-07",
@@ -2965,7 +2982,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "standard equations",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2019-56-4-2-09"
   },
   {
     "id": "C12C-PYQ-2024-56-B-28",
@@ -3015,7 +3033,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) SN2 reaction",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2024-COMPTT-56S1-11"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-17",
@@ -3061,7 +3080,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 1-cyclohexylethanol; (b) picric acid; (c) o- and p-methoxyacetophenone; (d) acetone",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S2-22",
@@ -3085,7 +3106,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 1-methylcyclohexanol; (b) o-, p-bromophenol; (c) phenol; (d) phenol + CH₃I",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/2"
+    "pyqSet": "56/S/2",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-08",
@@ -3139,7 +3162,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-B-18"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-30A",
@@ -3317,7 +3341,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2019-56-2-1-26A"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-12",
@@ -3381,7 +3406,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) Can sodium ethoxide and t-butyl chloride be used for the preparation of t-butyl ethyl ether ? Give suitable explanation. Justify your answer by suggesting the appropriate starting material required for preparation of t-butyl ethyl ether. 2 (b) Give the IUPAC name of above mentioned ether.",
+    "questionText": "(a) Can sodium ethoxide and t-butyl chloride be used for the preparation of t-butyl ethyl ether ? Give suitable explanation. Justify your answer by suggesting the appropriate starting material required for preparation of t-butyl ethyl ether. (b) Give the IUPAC name of above mentioned ether.",
     "answer": "No; use C₂H₅Cl + (CH₃)₃CONa; 2-ethoxy-2-methylpropane",
     "solutionSteps": [
       "[½ mark] (a) No: sodium ethoxide is a strong nucleophile and a strong base.",
@@ -3392,7 +3417,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "No; use C₂H₅Cl + (CH₃)₃CONa; 2-ethoxy-2-methylpropane",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-28"
   },
   {
     "id": "C12C-PYQ-2025-56-4-2-22",
@@ -3405,7 +3431,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) Can sodium methoxide and t-butyl bromide be used for the preparation of t-butyl methyl ether. Give suitable reason. Justify your answer by suggesting the appropriate starting material if required for the preparation of t-butyl methyl ether. 2 (b) Give the IUPAC name of above mentioned ether. 1",
+    "questionText": "(a) Can sodium methoxide and t-butyl bromide be used for the preparation of t-butyl methyl ether. Give suitable reason. Justify your answer by suggesting the appropriate starting material if required for the preparation of t-butyl methyl ether. (b) Give the IUPAC name of above mentioned ether.",
     "answer": "No; use CH₃Br + (CH₃)₃CONa; 2-methoxy-2-methylpropane",
     "solutionSteps": [
       "[½ mark] (a) No: sodium methoxide is a strong nucleophile and a strong base.",
@@ -3416,7 +3442,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "No; use CH₃Br + (CH₃)₃CONa; 2-methoxy-2-methylpropane",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-28"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-03",
@@ -3443,7 +3470,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) treatment with PCC",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-EXEMP-7-mcq-4"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-20",
@@ -3456,7 +3484,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Explain the mechanism of acid catalysed hydration of ethene. 2",
+    "questionText": "Explain the mechanism of acid catalysed hydration of ethene.",
     "answer": "CH₃CH₂OH",
     "solutionSteps": [
       "[½ mark] Step 1: ethene is protonated by H₃O⁺ to form the carbocation CH₃CH₂⁺.",
@@ -3479,7 +3507,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Arrange the following compounds in the increasing order of their acidic strength : 1 3,5-dinitrophenol, 4-methylphenol, phenol, 2,4,6-trinitrophenol (b) What happens when : (write equations) 2 (i) Phenol is distilled with Zn dust ? (ii) Anisole is treated with HBr ?",
+    "questionText": "(a) Arrange the following compounds in the increasing order of their acidic strength : 3,5-dinitrophenol, 4-methylphenol, phenol, 2,4,6-trinitrophenol (b) What happens when : (write equations) (i) Phenol is distilled with Zn dust ? (ii) Anisole is treated with HBr ?",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (a) Increasing acidic strength: 4-methylphenol < phenol < 3,5-dinitrophenol < 2,4,6-trinitrophenol.",
@@ -3502,7 +3530,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Write the mechanism of dehydration of ethyl alcohol with conc. H₂SO₄ at 413 K. 2",
+    "questionText": "Write the mechanism of dehydration of ethyl alcohol with conc. H₂SO₄ at 413 K.",
     "answer": "Diethyl ether",
     "solutionSteps": [
       "[½ mark] Step 1: protonation of ethanol by H₂SO₄ gives C₂H₅OH₂⁺ (ethyl oxonium ion).",
@@ -3525,7 +3553,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Write the chemical equation for Williamson’s synthesis. 1 (b) Give a method to separate o-nitrophenol and p-nitrophenol. Explain the principle involved. 2",
+    "questionText": "(a) Write the chemical equation for Williamson’s synthesis. (b) Give a method to separate o-nitrophenol and p-nitrophenol. Explain the principle involved.",
     "answer": "Steam distillation",
     "solutionSteps": [
       "[1 mark] (a) Williamson synthesis: R–ONa + R′–X → R–O–R′ + NaX (e.g. C₂H₅ONa + CH₃Cl → C₂H₅OCH₃ + NaCl).",
@@ -3548,7 +3576,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Write the chemical equation for the following : 2 (i) Preparation of phenol from cumene (ii) Nitration of anisole (b) Complete the following : 1 (CH₃)3 C – O – CH₃ + HI →",
+    "questionText": "(a) Write the chemical equation for the following : (i) Preparation of phenol from cumene (ii) Nitration of anisole (b) Complete the following : (CH₃)₃C – O – CH₃ + HI →",
     "answer": "See steps",
     "solutionSteps": [
       "[1 mark] (a)(i) Cumene → (O₂) cumene hydroperoxide → (H₃O⁺) phenol + acetone.",
@@ -3585,7 +3613,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) SN2 reaction",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2024-COMPTT-56S1-11"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-16",
@@ -3845,7 +3874,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) 1° < 2° < 3°",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/2"
+    "pyqSet": "56/7/2",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-10"
   },
   {
     "id": "C12C-PYQ-2025-56-7-2-09",
@@ -3966,7 +3996,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : (CH₃)3C–O–CH₃ gives (CH₃)3C–I and CH₃OH on treatment with HI. Reason (R) : The reaction occurs by SN1 mechanism.",
+    "questionText": "Assertion (A) : (CH₃)₃C–O–CH₃ gives (CH₃)₃C–I and CH₃OH on treatment with HI. Reason (R) : The reaction occurs by SN1 mechanism.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4084,7 +4114,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) A is false but R is true.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-16"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-06",
@@ -4151,7 +4182,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The presence of –OH group in phenols directs the incoming group to meta position in the ring. 1 Reason (R) : –OH group in phenols activates the aromatic ring towards electrophilic substitution reaction.",
+    "questionText": "Assertion (A) : The presence of –OH group in phenols directs the incoming group to meta position in the ring. Reason (R) : –OH group in phenols activates the aromatic ring towards electrophilic substitution reaction.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4188,7 +4219,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2019-56-4-2-09"
   },
   {
     "id": "C12C-PYQ-2026-56-1-2-06",
@@ -4230,16 +4262,16 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(CH₃)₃C–OC₂H₅ on reaction with HI gives",
     "options": [
-      "(CH₃)3 C – I and C₂H₅ – I",
-      "(CH₃)3 C – OH and C₂H₅ – I",
-      "(CH₃)3 C – I and C₂H₅ – OH",
-      "(CH₃)3 C – OH and C₂H₅ – OH"
+      "(CH₃)₃C – I and C₂H₅ – I",
+      "(CH₃)₃C – OH and C₂H₅ – I",
+      "(CH₃)₃C – I and C₂H₅ – OH",
+      "(CH₃)₃C – OH and C₂H₅ – OH"
     ],
-    "answer": "(CH₃)3 C – I and C₂H₅ – OH",
+    "answer": "(CH₃)₃C – I and C₂H₅ – OH",
     "solutionSteps": [
       "[1 mark] The tertiary alkyl group forms the stable carbocation (SN1), so the products are (CH₃)₃C–I and C₂H₅–OH."
     ],
-    "finalAnswer": "(C) (CH₃)3 C – I and C₂H₅ – OH",
+    "finalAnswer": "(C) (CH₃)₃C – I and C₂H₅ – OH",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "56/1/2"
@@ -4282,7 +4314,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The presence of –OH group in phenols directs the incoming group at ortho- and para- positions. 1 Reason (R) : –OH group in phenols deactivates the aromatic ring.",
+    "questionText": "Assertion (A) : The presence of –OH group in phenols directs the incoming group at ortho- and para- positions. Reason (R) : –OH group in phenols deactivates the aromatic ring.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4323,7 +4355,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Propan-1-ol < butan-2-ol < butan-1-ol < pentan-1-ol",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-EXEMP-7-mcq-16"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-33A",
@@ -4529,9 +4562,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) 2-acetoxybenzoic acid (–OCOCH₃ and –COOH)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3",
-    "requiresDiagram": true,
-    "diagramDescription": "Option (D): 2-acetoxybenzoic acid (aspirin), the correct answer"
+    "pyqSet": "56/3/3"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-13",
@@ -4662,7 +4693,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "pyqYear": "2026",
     "pyqSet": "56/4/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answer (b)(ii): 5-methyl-2,4-dinitrophenol"
+    "diagramDescription": "(b) 3-Methylphenol, the compound to be dinitrated"
   },
   {
     "id": "C12C-PYQ-2026-56-4-2-04",
@@ -4797,7 +4828,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-EXEMP-7-ar-62"
   },
   {
     "id": "C12C-PYQ-2026-56-5-1-29A",

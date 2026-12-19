@@ -125,7 +125,8 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] k = (2.303 / t) log (p₀ / p) = (2.303 / 100) log (0.5 / 0.476) ≈ 4.9 × 10⁻⁴ s⁻¹ (NCERT quotes 4.98 × 10⁻⁴ s⁻¹ using rounded logarithms)."
     ],
     "finalAnswer": "k ≈ 4.9 × 10⁻⁴ s⁻¹",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-NCERT-3-eg-6"
   },
   {
     "id": "C12C-NCERT-3-eg-7",
@@ -771,7 +772,8 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] Ea = 0.6021 × 2.303 × 8.314 × (293 × 313 / 20) = 5.286 × 10⁴ J mol⁻¹ = 52.86 kJ mol⁻¹."
     ],
     "finalAnswer": "52.86 kJ mol⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-3-ex-30"
   },
   {
     "id": "C12C-NCERT-3-in-1",
@@ -871,7 +873,8 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] t = (2.303 / 1.15 × 10⁻³) log (5/3) = 2002.6 × 0.2218 = 444 s."
     ],
     "finalAnswer": "444 s",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-3-in-5"
   },
   {
     "id": "C12C-NCERT-3-in-6",

@@ -27,7 +27,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] D-(+)-glucose is dextrorotatory because of the (+) sign, which is determined experimentally. 'D' refers to the configuration at the last chiral carbon (relative to D-glyceraldehyde), not to the rotation, so R is false."
     ],
     "finalAnswer": "Assertion is true but Reason is false.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-ar-60"
   },
   {
     "id": "C12C-EXEMP-10-ar-62",
@@ -330,7 +331,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Which of the following pairs represents anomers? (α-D-glucopyranose and β-D-glucopyranose are shown in the figure.)",
+    "questionText": "Which of the following pairs represents anomers?",
     "options": [
       "α-D-glucopyranose and β-D-glucopyranose",
       "D-glucose and D-mannose",
@@ -342,9 +343,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Anomers are the cyclic hemiacetal forms of a monosaccharide that differ only in the configuration at the anomeric carbon (C-1). α- and β-D-glucopyranose differ only at C-1. D-glucose and D-mannose are C-2 epimers, D- and L-glucose are enantiomers, and glucose and fructose are an aldose and a ketose."
     ],
     "finalAnswer": "α-D-glucopyranose and β-D-glucopyranose",
-    "isCompetencyBased": false,
-    "requiresDiagram": true,
-    "diagramDescription": "α-D-glucopyranose and β-D-glucopyranose"
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-10-mcq-5",
@@ -369,7 +368,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] In an α-helix, hydrogen bonds form between the N-H of one amino acid residue and the C=O of another in the next turn."
     ],
     "finalAnswer": "hydrogen bonds",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-mcq-5"
   },
   {
     "id": "C12C-EXEMP-10-mcq-6",
@@ -419,7 +419,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Ascorbic acid is vitamin C."
     ],
     "finalAnswer": "Ascorbic acid",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-mcq-7"
   },
   {
     "id": "C12C-EXEMP-10-mcq-8",
@@ -469,7 +470,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Glucose exists in the six-membered pyranose ring form, not furanose. The other statements are true."
     ],
     "finalAnswer": "It is present in the furanose form",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-mcq-10"
   },
   {
     "id": "C12C-EXEMP-10-mcq-11",
@@ -494,7 +496,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Primary structure is the specific sequence of amino acids in the polypeptide chain."
     ],
     "finalAnswer": "primary structure",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-mcq-11"
   },
   {
     "id": "C12C-EXEMP-10-mcq-12",
@@ -1095,7 +1098,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Five acetyl groups are introduced, which shows five -OH groups."
     ],
     "finalAnswer": "Glucose forms a pentaacetate.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-sa-42"
   },
   {
     "id": "C12C-EXEMP-10-sa-43",
@@ -1258,7 +1262,8 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Hence the carbonyl group is an aldehyde (-CHO) at the end of the chain."
     ],
     "finalAnswer": "Oxime, cyanohydrin and bromine water oxidation to gluconic acid.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-10-sa-42"
   },
   {
     "id": "C12C-EXEMP-10-sa-51",

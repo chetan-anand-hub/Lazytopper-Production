@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 122" width="404" height="122" role="img" aria-label="Table: Amine | Boiling point/K | pKb (approx.)">
+<title>Table: Amine | Boiling point/K | pKb (approx.)</title>
+<rect x="0" y="0" width="404" height="122" fill="#ffffff"/>
+<rect x="1" y="1" width="402" height="30" fill="#e8edf5"/>
+<text x="42.8" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Amine</text>
+<text x="166.6" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Boiling point/K</text>
+<text x="325.9" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">pKb (approx.)</text>
+<text x="42.8" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">P</text>
+<text x="166.6" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">329.3</text>
+<text x="325.9" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3.00</text>
+<text x="42.8" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">Q</text>
+<text x="166.6" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">310.5</text>
+<text x="325.9" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">9.83</text>
+<text x="42.8" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">R</text>
+<text x="166.6" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">350.8</text>
+<text x="325.9" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3.22</text>
+<line x1="1" y1="1.0" x2="403" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="403" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="403" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="403" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="403" y2="121.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="121" stroke="#15233a" stroke-width="1.4"/>
+<line x1="84.6" y1="1" x2="84.6" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="248.5" y1="1" x2="248.5" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="403.2" y1="1" x2="403.2" y2="121" stroke="#15233a" stroke-width="1.4"/>
+</svg>

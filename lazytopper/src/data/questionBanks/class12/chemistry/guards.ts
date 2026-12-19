@@ -4,7 +4,7 @@
  */
 import type { CanonicalQuestion } from "../../../predictionTypes";
 import { CLASS12_CHEMISTRY_BANNED_SUBTOPICS } from "../../../../curriculum/class12ChemistryBanned";
-import { C12_CHEM_CHAPTERS, C12_CHEM_SECTION_MARKS, type C12CRow } from "./chapters";
+import { C12_CHEM_CHAPTERS, C12_CHEM_PIN_NOTES, C12_CHEM_SECTION_MARKS, type C12CRow } from "./chapters";
 
 const STEP = /^\s*\[(\d+(?:\.\d+)?|\d*½)\s*marks?\]/i;
 /** The mark of one "[N mark]" step ("½", "1½", "0.5", "2"), or null when the prefix is missing. */
@@ -26,6 +26,15 @@ export const NCERT_ID = /^C12C-(?:NCERT-\d{1,2}-(?:in|ex|eg)-\d{1,3}|EXEMP-\d{1,
 export const AUTHORED_ID = /^C12C-LT-(?:DGM-)?([A-Z]{3,4})-\d{3}[AB]?$/;
 
 const BANNED = new Set(CLASS12_CHEMISTRY_BANNED_SUBTOPICS);
+
+/** CHEM-CONTENT-2: a stem that prints an internal choice across its own parts ("Attempt any five of the following", "(any two) (i) …").
+ *  Such a row is never pinned on a paper (pinEligible false, pinNote "internal-choice"). "consequences (any two) of …" is content, not
+ *  a choice of parts, so the bare "(any N)" form counts only when a part marker follows. */
+const N = String.raw`(?:one|two|three|four|five|six|\d)`;
+export const INTERNAL_CHOICE = new RegExp(
+  String.raw`\b(?:attempt|answer|do)\s+any\s+${N}\b|\bany\s+${N}\s+(?:of the following|questions?\b)|\(\s*(?:do\s+|attempt\s+|answer\s+)?any\s+${N}\s*\.?\s*\)\s*:?\s*\((?:[a-e]|i{1,3}|iv|v|I{1,3})\)|\bany\s+${N}\s*:\s*\(`,
+  "i",
+);
 
 /** Every structural rule for a chemistry row. Empty means PASS. */
 export function checkC12CRows(rows: readonly C12CRow[]): string[] {
@@ -55,11 +64,21 @@ export function checkC12CRows(rows: readonly C12CRow[]): string[] {
         errs.push(`${at}: id family not recognised (PYQ, SQP, CBQ/CFPQ/CASE/PQ, NCERT, EXEMP, LT)`);
       if (q.pyqYear !== undefined || q.pyqSet !== undefined) errs.push(`${at}: only board-paper rows carry pyqYear / pyqSet`);
     }
+    // variantFamily (any row, CHEM-CONTENT-2: near-duplicate official rows share one), checked when present.
+    if (q.variantFamily !== undefined && (typeof q.variantFamily !== "string" || q.variantFamily.trim() === ""))
+      errs.push(`${at}: variantFamily, when present, is a non-empty string`);
+    // pinEligible (CHEM-CONTENT-2): only ever false, always with a known pinNote; never a pinNote alone.
+    const pin = (q as { pinEligible?: unknown }).pinEligible;
+    if (pin !== undefined && pin !== false) errs.push(`${at}: pinEligible, when present, must be false`);
+    if (pin === false && !(C12_CHEM_PIN_NOTES as readonly unknown[]).includes(q.pinNote)) errs.push(`${at}: pinEligible false needs a pinNote (${C12_CHEM_PIN_NOTES.join("|")})`);
+    if (q.pinNote !== undefined && pin !== false) errs.push(`${at}: pinNote without pinEligible false`);
+    if (pin === false && q.pinNote === "case-5-mark" && !(q.format === "Case-Based" && q.marks === 5)) errs.push(`${at}: case-5-mark is only for a 5-mark Case-Based row`);
+    if (INTERNAL_CHOICE.test(q.questionText ?? "") && pin !== false) errs.push(`${at}: the stem prints an internal choice ("any N"): needs pinEligible false, pinNote "internal-choice"`);
+    // Every 5-mark case study is off the papers: stored D prints as E (long answer) and the 4-mark case slot cannot take it.
+    if (q.format === "Case-Based" && q.marks === 5 && !(pin === false && q.pinNote === "case-5-mark")) errs.push(`${at}: a 5-mark Case-Based row needs pinEligible false, pinNote "case-5-mark"`);
     if (auth) {
       if (ch && !ch.codes.includes(auth[1])) errs.push(`${at}: authored code ${auth[1]} does not match ${q.topicKey} (${ch.codes.join("|")})`);
-      // variantFamily is OPTIONAL (as the Class 12 Maths guard): checked only when present (coordinator ruling 19 Dec 2026).
-      const fam = q.variantFamily;
-      if (fam !== undefined && (typeof fam !== "string" || fam.trim() === "")) errs.push(`${at}: variantFamily, when present, is a non-empty string`);
+      // variantFamily is OPTIONAL (as the Class 12 Maths guard): checked above, for every row, only when present (ruling 19 Dec 2026).
       if (q.format === "Assertion-Reasoning" && q.isCompetencyBased) errs.push(`${at}: an A-R row is never flagged competency-based`);
     }
 

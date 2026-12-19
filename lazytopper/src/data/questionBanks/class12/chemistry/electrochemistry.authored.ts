@@ -451,7 +451,8 @@ export const C12C_ELECTROCHEMISTRY_AUTHORED: C12CRow[] = [
       "[1 mark] Correct option: (B) a graphite rod surrounded by powdered MnO₂ and carbon. The zinc container is the anode; the graphite rod packed with MnO₂ and carbon is the cathode, and a paste of NH₄Cl and ZnCl₂ is the electrolyte."
     ],
     "finalAnswer": "(B) a graphite rod surrounded by powdered MnO₂ and carbon",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-LT-ELC-006"
   },
   {
     "id": "C12C-LT-ELC-007",
@@ -1917,7 +1918,7 @@ export const C12C_ELECTROCHEMISTRY_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The molar conductivities (Λm, in S cm² mol⁻¹) of two electrolytes at 298 K were measured at three concentrations:\nConcentration / mol L⁻¹ | KCl | Propanoic acid\n0.001 | 146.9 | 41.8\n0.010 | 141.2 | 13.4\n0.100 | 128.9 | 4.4\nThe limiting molar conductivity of propanoic acid is 385.6 S cm² mol⁻¹.\n(i) Which electrolyte is a strong electrolyte? Give a reason from the data.\n(ii) Calculate the degree of dissociation of propanoic acid at 0.010 mol L⁻¹.\n(iii) Why does the molar conductivity of propanoic acid rise much more steeply on dilution than that of KCl?",
+    "questionText": "The molar conductivities (Λm, in S cm² mol⁻¹) of two electrolytes at 298 K were measured at three concentrations:\nThe limiting molar conductivity of propanoic acid is 385.6 S cm² mol⁻¹.\n(i) Which electrolyte is a strong electrolyte? Give a reason from the data.\n(ii) Calculate the degree of dissociation of propanoic acid at 0.010 mol L⁻¹.\n(iii) Why does the molar conductivity of propanoic acid rise much more steeply on dilution than that of KCl?",
     "answer": "(i) KCl; (ii) 0.035; (iii) α rises on dilution for the weak electrolyte",
     "solutionSteps": [
       "[1 mark] (i) KCl: its Λm changes only slightly with concentration (146.9 to 128.9), whereas that of propanoic acid changes about ten-fold.",
@@ -1927,7 +1928,9 @@ export const C12C_ELECTROCHEMISTRY_AUTHORED: C12CRow[] = [
       "[1 mark] In KCl (fully ionised) only the inter-ionic attractions decrease, so the rise is small."
     ],
     "finalAnswer": "(i) KCl; (ii) 0.035; (iii) α rises on dilution for the weak electrolyte",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Concentration / mol L⁻¹ | KCl | Propanoic acid"
   },
   {
     "id": "C12C-LT-ELC-065B",
@@ -1940,7 +1943,7 @@ export const C12C_ELECTROCHEMISTRY_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The molar conductivities (Λm, in S cm² mol⁻¹) of two electrolytes at 298 K were measured at three concentrations:\nConcentration / mol L⁻¹ | KCl | Propanoic acid\n0.001 | 146.9 | 41.8\n0.010 | 141.2 | 13.4\n0.100 | 128.9 | 4.4\nThe limiting molar conductivity of propanoic acid is 385.6 S cm² mol⁻¹.\n(i) Which electrolyte is a strong electrolyte? Give a reason from the data.\n(ii) Calculate the degree of dissociation of propanoic acid at 0.010 mol L⁻¹.\n(iii) Calculate the dissociation constant of propanoic acid from the 0.010 mol L⁻¹ data.",
+    "questionText": "The molar conductivities (Λm, in S cm² mol⁻¹) of two electrolytes at 298 K were measured at three concentrations:\nThe limiting molar conductivity of propanoic acid is 385.6 S cm² mol⁻¹.\n(i) Which electrolyte is a strong electrolyte? Give a reason from the data.\n(ii) Calculate the degree of dissociation of propanoic acid at 0.010 mol L⁻¹.\n(iii) Calculate the dissociation constant of propanoic acid from the 0.010 mol L⁻¹ data.",
     "answer": "(i) KCl; (ii) 0.035; (iii) Ka = 1.25 × 10⁻⁵ (accept 1.25–1.27 × 10⁻⁵)",
     "solutionSteps": [
       "[1 mark] (i) KCl: its Λm changes only slightly with concentration (146.9 to 128.9), whereas that of propanoic acid changes about ten-fold.",
@@ -1952,7 +1955,9 @@ export const C12C_ELECTROCHEMISTRY_AUTHORED: C12CRow[] = [
       "[½ mark] Answer with unit: 1.25 × 10⁻⁵ mol L⁻¹"
     ],
     "finalAnswer": "(i) KCl; (ii) 0.035; (iii) Ka = 1.25 × 10⁻⁵ (accept 1.25–1.27 × 10⁻⁵)",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Concentration / mol L⁻¹ | KCl | Propanoic acid"
   },
   {
     "id": "C12C-LT-ELC-066A",

@@ -77,7 +77,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] The -NO₂ group withdraws electrons and stabilises the carbanion intermediate, which makes nucleophilic attack easier; R explains A."
     ],
     "finalAnswer": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-6-ar-89"
   },
   {
     "id": "C12C-EXEMP-6-ar-90",
@@ -633,7 +634,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Primary alkyl halides have little steric hindrance and form unstable primary carbocations, so they favour SN2."
     ],
     "finalAnswer": "SN2 reaction",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-6-mcq-16"
   },
   {
     "id": "C12C-EXEMP-6-mcq-17",
@@ -783,7 +785,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Only 2-bromobutane, CH₃CHBrCH₂CH₃, has a carbon attached to four different groups (H, Br, CH₃, C₂H₅)."
     ],
     "finalAnswer": "2-Bromobutane",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-6-mcq-22"
   },
   {
     "id": "C12C-EXEMP-6-mcq-24",
@@ -1304,7 +1307,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Stronger lattice forces need more energy to melt, so its melting point is higher than that of the ortho isomer."
     ],
     "finalAnswer": "p-Dibromobenzene.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-6-sa-45"
   },
   {
     "id": "C12C-EXEMP-6-sa-46",
@@ -1592,9 +1596,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] IUPAC name: 1-bromo-2,2-dimethylpropane."
     ],
     "finalAnswer": "1-Bromo-2,2-dimethylpropane, (CH₃)₃C-CH₂Br",
-    "isCompetencyBased": false,
-    "requiresDiagram": true,
-    "diagramDescription": "Neopentyl bromide"
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-6-sa-60",
@@ -1615,9 +1617,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Dichloro derivatives: (CH₃)₃CCHCl₂ and (CH₃)₂C(CH₂Cl)₂, i.e. two."
     ],
     "finalAnswer": "Neopentane, C(CH₃)₄",
-    "isCompetencyBased": true,
-    "requiresDiagram": true,
-    "diagramDescription": "Neopentane (2,2-dimethylpropane)"
+    "isCompetencyBased": true
   },
   {
     "id": "C12C-EXEMP-6-sa-61",
@@ -1889,7 +1889,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
     "finalAnswer": "tert-Butyl chloride, (CH₃)₃CCl",
     "isCompetencyBased": false,
     "requiresDiagram": true,
-    "diagramDescription": "tert-Butyl chloride"
+    "diagramDescription": "Isobutylene (2-methylpropene), the reactant"
   },
   {
     "id": "C12C-EXEMP-6-sa-78",

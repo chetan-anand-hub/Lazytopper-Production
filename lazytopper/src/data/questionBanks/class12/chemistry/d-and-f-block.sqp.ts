@@ -152,7 +152,9 @@ export const C12C_D_AND_F_BLOCK_SQP: C12CRow[] = [
       "[0 mark] (g) 10I⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 5I₂ (alternative part; any five parts earn 1 mark each)."
     ],
     "finalAnswer": "(a) Ti³⁺, Cu²⁺; (b) Zn; (c) Mn⁺ 3d⁵4s¹; (d) colourless, diamagnetic; (e) f-electron shielding; (f) +6; (g) 10I⁻ + 2MnO₄⁻ + 16H⁺ → 2Mn²⁺ + 8H₂O + 5I₂",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-SQP-2024-25-3",
@@ -306,7 +308,7 @@ export const C12C_D_AND_F_BLOCK_SQP: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Answer the following:\n(I) Are the enthalpies of atomisation of zinc and copper matched correctly? Justify your answer.\nElement | Enthalpy of atomisation (kJ mol⁻¹): Zinc 339; Copper 130\n(II) Out of sulphuric acid and hydrochloric acid, which will you prefer for permanganate titrations, and why?\n(III) Complete the equation: 5NO₂⁻ + 2MnO₄⁻ + 6H⁺ →",
+    "questionText": "Answer the following:\n(I) Are the enthalpies of atomisation of zinc and copper matched correctly? Justify your answer.\n(The enthalpies of atomisation given are in the table.)\n(II) Out of sulphuric acid and hydrochloric acid, which will you prefer for permanganate titrations, and why?\n(III) Complete the equation: 5NO₂⁻ + 2MnO₄⁻ + 6H⁺ →",
     "answer": "(I) No, they are interchanged; (II) H₂SO₄; (III) 2Mn²⁺ + 5NO₃⁻ + 3H₂O",
     "solutionSteps": [
       "[1 mark] (I) No. Zinc has no unpaired d electrons (3d¹⁰), so its interatomic metallic bonding is weak and its enthalpy of atomisation is low (130 kJ mol⁻¹); copper is 339 kJ mol⁻¹.",
@@ -314,7 +316,9 @@ export const C12C_D_AND_F_BLOCK_SQP: C12CRow[] = [
       "[1 mark] (III) 5NO₂⁻ + 2MnO₄⁻ + 6H⁺ → 2Mn²⁺ + 5NO₃⁻ + 3H₂O"
     ],
     "finalAnswer": "(I) No, they are interchanged; (II) H₂SO₄; (III) 2Mn²⁺ + 5NO₃⁻ + 3H₂O",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Element | Enthalpy of atomisation (kJ mol⁻¹)"
   },
   {
     "id": "C12C-SQP-2026-27-9",
