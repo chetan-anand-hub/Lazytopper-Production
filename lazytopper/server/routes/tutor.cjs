@@ -471,6 +471,15 @@ const DRAW_CLAIM_RE = new RegExp(
 );
 // Review of #2167: a pointer at the NCERT book, a numbered figure, or how to draw it in the exam is teaching, never a claim.
 const DRAW_TEACHING_RE = /\bdiagram\s+rules?\b|\bncert\b|\bfig(?:ure)?\.?\s*\d+(?:\.\d+)?|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\b(?:textbook|your\s+book|in\s+the\s+exam)\b/i;
+/** The figure option a reply's pointer sentence names ("See the diagram of the neuron"), or null. Only pointer sentences
+ *  are read, a tie is never guessed, and the options are this chapter's own. */
+function figurePointerKey(text, figures) {
+  const pointers = splitKeepingBreaks(text).map((x) => x.s)
+    .filter((s) => (PANEL_CLAIM_SENTENCE_RE.test(s) || DRAW_CLAIM_RE.test(s)) && !QUESTION_FIGURE_RE.test(s));
+  if (!pointers.length) return null;
+  const hit = bestOption(pointers.join(' '), figures, 0.0001, 1);
+  return hit && hit.key ? hit.key : null;
+}
 function honestDrawClaimText(text, shown, closing) {
   if (shown) return { text, changed: false };
   const items = splitKeepingBreaks(text);
@@ -1751,6 +1760,19 @@ function createTutorRoute(deps) {
           telemetry.increment('tutor.figure_auto');
         }
       }
+      // Owner ruling 19 Dec 08:58 (restating 15 Dec): a reply that POINTS at a figure ("See the diagram of the neuron: ...")
+      // must show it. Before either honesty net rewrites the pointer, the figure it names is looked up among THIS chapter's
+      // figure options only (the client sends the current chapter's catalogue rows; never another chapter's). A match is
+      // attached exactly like the auto-figure, so the existing rewrites point the sentence at it: inline image ->
+      // "Here's the NCERT diagram:", page only -> the "See Fig. on NCERT" button that opens that page. No match -> the
+      // nets below as before (the generic NCERT-Ch line last).
+      if (!figure && !drawing && !hintTurn && offerSource !== 'attribution-override' && figures.length && !saysNoFigure(studentTurns.slice(-4))) {
+        const pointer = figurePointerKey(text, figures);
+        if (pointer) {
+          figure = pointer;
+          telemetry.increment('tutor.figure_from_pointer');
+        }
+      }
       // TUTOR-VISUAL-1 V3: never a false "it's in the panel", never internal jargon.
       const figOption = figure ? figures.find((f) => f.key === figure) : null;
       if (figOption && (figOption.hasImage || figOption.hasNcertPage)) {
@@ -1810,6 +1832,7 @@ module.exports = {
   figureFitsAsk,
   honestPanelText,
   honestDrawClaimText,
+  figurePointerKey,
   inlineFigureText,
   pageFigureText,
   resolveAutoFigure,

@@ -155,3 +155,46 @@ test('an ASKED drawing that fails the number check still says so honestly', asyn
     'Show the diagram');
   assert.ok(/couldn't draw that accurately/.test(reply), reply);
 });
+
+// Owner ruling 19 Dec 08:58: a pointer at a figure SHOWS that figure (this chapter's catalogue only).
+async function runFig(subject, topicKey, text, student, figures) {
+  const r = createTutorRoute({
+    sendJson: (res, s, b) => { res.status = s; res.body = b; }, readJson: async (q) => q.body,
+    callGemini: async () => ({ text, finishReason: 'STOP' }), GEMINI_TUTOR_MODEL: 'm', GEMINI_MODEL: 'm', ACTIVE_PROVIDER: 'gemini', isStubMode: () => false, telemetry: { increment: () => {} },
+  });
+  const res = {};
+  await r.handleTutorRequest({ body: { subject, topicKey, topicLabel: topicKey, figures, messages: [{ role: 'student', content: student }] } }, res);
+  return res.body;
+}
+const CC = [
+  { key: 'structure-of-a-neuron', label: 'Structure of a neuron (dendrite, cell body, axon, synapse)', hasImage: true, hasNcertPage: true },
+  { key: 'plant-hormones', label: 'Plant hormones (auxin, gibberellin, cytokinin, abscisic acid)', hasImage: false, hasNcertPage: true },
+];
+
+test('neuron (Control & Coordination): the pointer attaches the neuron figure inline, never the generic button', async () => {
+  const b = await runFig('science', 'control-and-coordination', 'See the diagram of the neuron: the dendrites receive the signal.', 'what are dendrites', CC);
+  assert.equal(b.figure, 'structure-of-a-neuron');
+  assert.ok(b.reply.includes('The dendrites receive the signal.'));
+  assert.ok(b.reply.endsWith("Here's the NCERT diagram:"), b.reply);
+  assert.ok(!/NCERT Ch/.test(b.reply));
+});
+
+test('a concept with only an NCERT page: the pointer becomes the "See Fig. on NCERT" page button', async () => {
+  const b = await runFig('science', 'control-and-coordination', 'Look at the figure of plant hormones: auxin makes the shoot bend.', 'what does auxin do', CC);
+  assert.equal(b.figure, 'plant-hormones');
+  assert.ok(b.reply.includes('See Fig. on NCERT'), b.reply);
+  assert.ok(!/NCERT Ch/.test(b.reply));
+});
+
+test('a figure this chapter does not have: the generic NCERT Ch line, no figure from elsewhere', async () => {
+  const b = await runFig('science', 'control-and-coordination', 'See the diagram of the human heart: it has four chambers.', 'heart?', CC);
+  assert.equal(b.figure, null);
+  assert.ok(/NCERT Ch/.test(b.reply), b.reply);
+});
+
+test('a Maths reply with no figure pointer is unaffected', async () => {
+  const text = 'Use tan 30 = height / distance, so distance = 50 / tan 30.';
+  const b = await runFig('maths', 'some-applications-of-trigonometry', text, 'how far is it', []);
+  assert.equal(b.reply, text);
+  assert.equal(b.figure, null);
+});
