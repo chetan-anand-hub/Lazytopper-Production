@@ -25,8 +25,10 @@ import { C12_MATHS_SOLVE_MINUTES } from "../../data/solveTime/class12Maths";
 import { seriesKeyOfWorksheetId } from "../testSeries/testSeries";
 import {
   C12_CHAPTER_TESTS_PER_PRODUCT,
+  C12_FM_BLUEPRINT_OF,
   C12_FM_MAX_PAPERS_PER_ROW,
-  C12_FM_MIN_CBQ_MARKS,
+  C12_FM_MIN_CBQ_MARKS_OF,
+  C12_FM_TOTAL_MARKS_OF,
   C12_FULL_PAPERS_PER_PRODUCT,
   C12_MATHS_PRODUCTS,
   C12_PRODUCTS,
@@ -34,14 +36,21 @@ import {
   FAMILY_OF,
   c12ChapterTests,
   c12FullPapers,
+  c12CaseSection,
+  c12FmSections,
+  c12SectionMarks,
   unitOfChapter,
   type C12MathsProduct,
+  type C12Product,
 } from "./c12Catalogue";
 import { familyIndex, ineligibleReason } from "./c12Eligibility";
 import { buildC12Manifest, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
 const CLIENT_FILE = resolve(__dirname, "c12PaperIds.json");
+// CHEM-PRODUCT-1: the Chemistry (043) pins - lane CHEM-PAPERS writes both (same shapes, family "c12-chem"); checked by the SAME rules.
+const CHEM_SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12Chem.json");
+const CHEM_CLIENT_FILE = resolve(__dirname, "c12ChemPaperIds.json");
 const CLASS10_FILES = [
   resolve(__dirname, "../../../server/data/testSeriesPapers.json"),
   resolve(__dirname, "../../../server/data/testSeriesFocusSets.json"),
@@ -57,31 +66,39 @@ const serverChecks = createRequire(import.meta.url)("../../../server/services/te
 const quietLogger = { error: () => undefined };
 
 const BANKS: Record<C12MathsProduct, readonly CanonicalQuestion[]> = { standard: class12MathsBank, applied: class12AppliedMathsBank };
-const PRODUCT_OF_FAMILY = { "c12-std": "standard", "c12-app": "applied" } as const;
+// CHEM-PRODUCT-1: the Chemistry bank (CHEM-INFRA), read through a glob so this guard runs before the folder exists (then: no rows).
+const CHEM_BANK_MOD = import.meta.glob<{ class12ChemistryBank?: readonly CanonicalQuestion[] }>("../../data/questionBanks/class12/chemistry/index.ts", { eager: true });
+const CHEM_BANK: readonly CanonicalQuestion[] = Object.values(CHEM_BANK_MOD)[0]?.class12ChemistryBank ?? [];
+const ALL_BANKS: Record<C12Product, readonly CanonicalQuestion[]> = { ...BANKS, chemistry: CHEM_BANK };
+const PRODUCT_OF_FAMILY = { "c12-std": "standard", "c12-app": "applied", "c12-chem": "chemistry" } as const;
 
 type AppliedMinutes = { SOLVE_MINUTES: Readonly<Record<string, number>> };
 const APPLIED_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/applied-maths/solveTime/*.minutes.ts", { eager: true });
 const APPLIED_MINUTES: Record<string, number> = Object.assign({}, ...Object.values(APPLIED_MAPS).map((m) => m.SOLVE_MINUTES));
 const SOLVE: Record<C12MathsProduct, Readonly<Record<string, number>>> = { standard: C12_MATHS_SOLVE_MINUTES, applied: APPLIED_MINUTES };
+/** A row's solve time: Maths from its solve-time index; Chemistry from the row's own `minutes` (plan of record row JSON). */
+const hasSolveTime = (product: C12Product, q: CanonicalQuestion): boolean =>
+  product === "chemistry"
+    ? typeof (q as CanonicalQuestion & { minutes?: unknown }).minutes === "number" && ((q as CanonicalQuestion & { minutes: number }).minutes > 0)
+    : Object.prototype.hasOwnProperty.call(SOLVE[product], String(q.id));
 
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
 
-const FM_SECTIONS = "A".repeat(20) + "B".repeat(5) + "C".repeat(6) + "D".repeat(4) + "E".repeat(3);
 const CT_SECTIONS = "AAAAAABBBBCCCDD";
 
 /** Every rule violation of a set of papers (empty = PASS). Re-derives everything from the bank rows. */
 function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): string[] {
   const errs: string[] = [];
   const ctx = Object.fromEntries(
-    C12_MATHS_PRODUCTS.map((p) => {
-      const bank = BANKS[p];
+    C12_PRODUCTS.map((p) => {
+      const bank = ALL_BANKS[p];
       return [p, { byId: new Map(bank.map((q) => [String(q.id), q])), fam: familyIndex(bank), units: unitOfChapter(p) }];
     }),
-  ) as Record<C12MathsProduct, { byId: Map<string, CanonicalQuestion>; fam: Map<string, string>; units: Map<string, string> }>;
+  ) as Record<C12Product, { byId: Map<string, CanonicalQuestion>; fam: Map<string, string>; units: Map<string, string> }>;
   const fmUse = new Map<string, number>();
   for (const e of entries) {
     const at = e.key;
-    const product = (PRODUCT_OF_FAMILY as Partial<Record<string, C12MathsProduct>>)[e.family];
+    const product = (PRODUCT_OF_FAMILY as Partial<Record<string, C12Product>>)[e.family];
     if (!product) {
       errs.push(`${at}: unknown family ${String(e.family)}`);
       continue;
@@ -105,7 +122,7 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
     const famSeen = new Map<string, string>();
     rows.forEach((q, i) => {
       const id = String(q.id);
-      const why = ineligibleReason(q);
+      const why = ineligibleReason(q, product);
       if (why) errs.push(`${at}: ${id} is ineligible (${why})`);
       if (/(^|-)CH-/.test(id)) errs.push(`${at}: ${id} is a Challenge row`);
       if (/\[Figure/i.test(q.questionText)) errs.push(`${at}: ${id} prints [Figure`);
@@ -118,7 +135,7 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       const sib = id.replace(/(\d)[a-zA-Z]$/, "$1");
       if (sib !== id && rows.some((r, j) => j !== i && String(r.id) !== id && String(r.id).replace(/(\d)[a-zA-Z]$/, "$1") === sib))
         errs.push(`${at}: ${id} has its OR sibling on the paper`);
-      if (!Object.prototype.hasOwnProperty.call(SOLVE[product], id)) errs.push(`${at}: ${id} has no solve time`);
+      if (!hasSolveTime(product, q)) errs.push(`${at}: ${id} has no solve time`);
     });
     const written = rows.filter((_, i) => sections[i] !== "A").map((q) => String(q.id));
     if (JSON.stringify(written) !== JSON.stringify(e.sectionBEQuestionIds)) errs.push(`${at}: written ids are not Sections B-E`);
@@ -128,24 +145,37 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
     }
     if (Object.keys(e.textHashes).length !== written.length) errs.push(`${at}: textHashes has extra ids`);
     const marks = rows.reduce((s, q) => s + Number(q.marks), 0);
+    // CHEM-PRODUCT-1: the product's OWN pattern (Maths 80: A 18+2, B 5x2, C 6x3, D 4x5, E 3 case x4; Chemistry 70: A 12+4, B 5x2,
+    // C 7x3, D 2 case x4, E 3x5), CBQ floor and total.
+    const want = c12SectionMarks(product);
+    const caseSec = c12CaseSection(product);
     if (e.kind === "mock") {
-      if (sections !== FM_SECTIONS) errs.push(`${at}: sections ${sections}`);
-      const want: Record<string, number> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
+      if (sections !== c12FmSections(product)) errs.push(`${at}: sections ${sections}`);
       rows.forEach((q, i) => {
-        if (q.section !== sections[i] || Number(q.marks) !== want[sections[i]]) errs.push(`${at}: ${q.id} section/marks ${q.section}/${q.marks} in slot ${sections[i]}`);
-        if (sections[i] === "E" && q.format !== "Case-Based") errs.push(`${at}: ${q.id} in E is not a case study`);
+        if (q.section !== sections[i] || Number(q.marks) !== want[sections[i] as keyof typeof want]) errs.push(`${at}: ${q.id} section/marks ${q.section}/${q.marks} in slot ${sections[i]}`);
+        if (sections[i] === caseSec && q.format !== "Case-Based") errs.push(`${at}: ${q.id} in ${caseSec} is not a case study`);
       });
       const a = rows.filter((_, i) => sections[i] === "A");
       const ar = a.filter((q) => q.format === "Assertion-Reasoning").length;
       const mcq = a.filter((q) => q.format === "MCQ").length;
-      if (ar !== 2 || mcq !== 18) errs.push(`${at}: Section A has ${mcq} MCQ + ${ar} A-R`);
-      if (marks !== 80) errs.push(`${at}: ${marks} marks`);
+      const bp = C12_FM_BLUEPRINT_OF[product];
+      const wantAr = bp.find((x) => x.kind === "AR")?.count ?? 0;
+      const wantMcq = bp.find((x) => x.kind === "MCQ")?.count ?? 0;
+      if (ar !== wantAr || mcq !== wantMcq) errs.push(`${at}: Section A has ${mcq} MCQ + ${ar} A-R`);
+      if (marks !== C12_FM_TOTAL_MARKS_OF[product]) errs.push(`${at}: ${marks} marks`);
+      if (product === "chemistry") {
+        // Difficulty mix (target 30/50/20 by marks): all three levels on the paper, none above 60% of the marks.
+        const byDiff = new Map<string, number>();
+        for (const q of rows) byDiff.set(String(q.difficulty), (byDiff.get(String(q.difficulty)) ?? 0) + Number(q.marks));
+        for (const d of ["Easy", "Medium", "Hard"]) if (!byDiff.get(d)) errs.push(`${at}: no ${d} question`);
+        for (const [d, m] of byDiff) if (m > 0.6 * marks) errs.push(`${at}: ${d} is ${m} of ${marks} marks`);
+      }
       const byUnit = new Map<string, number>();
       for (const q of rows) byUnit.set(units.get(q.topicKey) ?? "?", (byUnit.get(units.get(q.topicKey) ?? "?") ?? 0) + Number(q.marks));
       for (const u of C12_UNITS[product]) if ((byUnit.get(u.unit) ?? 0) !== u.marks) errs.push(`${at}: unit ${u.unit} has ${byUnit.get(u.unit) ?? 0} marks, blueprint ${u.marks}`);
       if (byUnit.has("?")) errs.push(`${at}: a row outside the syllabus units`);
       const cbq = rows.filter((q) => q.isCompetencyBased === true).reduce((s, q) => s + Number(q.marks), 0);
-      if (cbq < C12_FM_MIN_CBQ_MARKS) errs.push(`${at}: ${cbq} CBQ marks`);
+      if (cbq < C12_FM_MIN_CBQ_MARKS_OF[product]) errs.push(`${at}: ${cbq} CBQ marks`);
       for (const q of rows) fmUse.set(`${product}|${q.id}`, (fmUse.get(`${product}|${q.id}`) ?? 0) + 1);
     } else {
       if (sections !== CT_SECTIONS) errs.push(`${at}: sections ${sections}`);
@@ -153,8 +183,11 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       if (!def) errs.push(`${at}: not in the catalogue`);
       rows.forEach((q, i) => {
         const s = sections[i];
+        // The CT "D" slot holds a long answer or a case study, each at its product's marks (the case one Case-Based).
         const ok =
-          s === "D" ? (q.section === "D" && q.marks === 5) || (q.section === "E" && q.marks === 4 && q.format === "Case-Based") : q.section === s && Number(q.marks) === { A: 1, B: 2, C: 3 }[s as "A" | "B" | "C"];
+          s === "D"
+            ? (q.section === "D" || q.section === "E") && Number(q.marks) === want[q.section as "D" | "E"] && (q.section !== caseSec || q.format === "Case-Based")
+            : q.section === s && Number(q.marks) === { A: 1, B: 2, C: 3 }[s as "A" | "B" | "C"];
         if (!ok) errs.push(`${at}: ${q.id} (${q.section}/${q.marks}) in slot ${s}`);
         if (def && !def.topicKeys.includes(q.topicKey)) errs.push(`${at}: ${q.id} is from ${q.topicKey}, outside the test's chapters`);
       });
@@ -177,8 +210,12 @@ function catalogueErrors(entries: readonly C12ManifestEntry[]): string[] {
   return errs;
 }
 
+const C12_CHAPTERS_TITLE_0 = c12ChapterTests("standard")[0].title;
 const readServer = () => JSON.parse(readFileSync(SERVER_FILE, "utf8")) as C12ManifestEntry[];
 const readClient = () => JSON.parse(readFileSync(CLIENT_FILE, "utf8")) as C12PaperIds;
+/** CHEM-PRODUCT-1: the Chemistry server manifest ([] while absent) and client pins ({} until CHEM-PAPERS lands). */
+const readChemServer = () => (existsSync(CHEM_SERVER_FILE) ? (JSON.parse(readFileSync(CHEM_SERVER_FILE, "utf8")) as C12ManifestEntry[]) : []);
+const readChemClient = () => JSON.parse(readFileSync(CHEM_CLIENT_FILE, "utf8")) as C12PaperIds;
 
 describe("C12 Test Series papers", () => {
   it("WRITE (LT_WRITE_C12_TEST_SERIES_MANIFEST=1 only): rebuilds both C12 files and never touches a Class 10 file", () => {
@@ -204,7 +241,9 @@ describe("C12 Test Series papers", () => {
     // Chemistry: every one of the 10 chapters 3x, "<Chapter>, Paper 1..3", codes C12C-CT-01..30 / C12C-FM-01..50, keys TS12C-.
     const chem = c12ChapterTests("chemistry");
     expect(chem.map((d) => d.paperCode)).toEqual(Array.from({ length: 30 }, (_, i) => `C12C-CT-${String(i + 1).padStart(2, "0")}`));
-    expect(chem.slice(0, 3).map((d) => d.title)).toEqual(["Solutions, Paper 1", "Solutions, Paper 2", "Solutions, Paper 3"]);
+    // Maths style: paper 1 is the bare chapter name (as "Integrals"), then ", Paper 2" / ", Paper 3".
+    expect(chem.slice(0, 3).map((d) => d.title)).toEqual(["Solutions", "Solutions, Paper 2", "Solutions, Paper 3"]);
+    expect(c12ChapterTests("standard").slice(0, 2).map((d) => d.title)).toEqual([C12_CHAPTERS_TITLE_0, `${C12_CHAPTERS_TITLE_0}, Paper 2`]);
     expect(chem[29].title).toBe("Biomolecules, Paper 3");
     expect(chem.every((d) => d.key.startsWith("TS12C-CT-") && d.worksheetIdPrefix.startsWith("ct-c12c-") && d.topicKeys.length === 1)).toBe(true);
     expect(c12FullPapers("chemistry").map((d) => d.paperCode)).toEqual(Array.from({ length: 50 }, (_, i) => `C12C-FM-${String(i + 1).padStart(2, "0")}`));
@@ -244,6 +283,102 @@ describe("C12 Test Series papers", () => {
     expect(serializeC12Manifest(a.entries)).toBe(serializeC12Manifest(b.entries));
     expect(catalogueErrors(a.entries)).toEqual([]);
     expect(violations(a.entries, a.paperIds)).toEqual([]);
+  }, 120_000);
+
+  it("WRITE CHEMISTRY (LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST=1 only): builds the 80 Chemistry papers from the Chemistry bank by the same assembler", () => {
+    if (process.env.LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST !== "1") return;
+    const before = [SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha);
+    const b = buildC12Manifest({ chemistry: CHEM_BANK }, serverChecks.canonicalQuestionTextHash, ["chemistry"]);
+    writeFileSync(CHEM_SERVER_FILE, serializeC12Manifest(b.entries));
+    writeFileSync(CHEM_CLIENT_FILE, serializeC12PaperIds(b.paperIds));
+    expect([SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha), "the Maths and Class 10 files are never touched").toEqual(before);
+  }, 120_000);
+
+  it("CHEMISTRY: the pinned papers (if any) meet every rule - 70-mark pattern (D case x4, E long x5), >= 35 CBQ marks, units, one row per family, row cap, difficulty mix", () => {
+    const entries = readChemServer();
+    const ids = readChemClient();
+    expect(Object.keys(ids).sort(), "client pins and server manifest list the same papers").toEqual(entries.map((e) => e.key).sort());
+    for (const e of entries) expect(e.family, e.key).toBe("c12-chem");
+    expect(violations(entries, ids)).toEqual([]);
+    if (entries.length > 0) {
+      const want = [...c12ChapterTests("chemistry"), ...c12FullPapers("chemistry")];
+      for (const e of entries) {
+        const d = want.find((x) => x.key === e.key);
+        expect(d, e.key).toBeTruthy();
+        expect([e.worksheetIdPrefix, e.paperCode, e.number]).toEqual([d!.worksheetIdPrefix, d!.paperCode, d!.number]);
+      }
+      const alone = serverChecks.loadManifest(CHEM_SERVER_FILE, quietLogger);
+      expect(alone.dropped).toBe(0);
+      expect(alone.count).toBe(entries.length);
+    }
+  });
+
+  it("CHEMISTRY: the rule checker bites on a synthetic 70-mark paper (wrong pattern, a Maths-shaped E, a repeated family, low CBQ)", () => {
+    const sec = c12FmSections("chemistry");
+    expect(sec).toBe("A".repeat(16) + "BBBBB" + "CCCCCCC" + "DD" + "EEE");
+    expect(c12SectionMarks("chemistry")).toEqual({ A: 1, B: 2, C: 3, D: 4, E: 5 });
+    expect(c12CaseSection("chemistry")).toBe("D");
+    const ch = C12_UNITS.chemistry;
+    let n = 0;
+    const row = (section: string, marks: number, extra: Partial<CanonicalQuestion> = {}): CanonicalQuestion =>
+      ({ id: `C12C-LT-X-${(n += 1)}`, topicKey: "c12-chem-solutions", subtopic: "s", section, marks, format: section === "A" ? "MCQ" : "Short",
+        difficulty: "Medium", questionText: `Synthetic chemistry question ${n} long enough to stand on its own as a stem.`, options: section === "A" ? ["a", "b", "c", "d"] : undefined,
+        answer: section === "A" ? "a" : "x", solutionSteps: ["[1 mark] x"], isCompetencyBased: false, minutes: 2, ...extra }) as unknown as CanonicalQuestion;
+    const rows = [...sec].map((s) => row(s, c12SectionMarks("chemistry")[s as "A"]));
+    // E rows as 4-mark case studies (the MATHS shape) must be reported.
+    rows[rows.length - 1] = row("E", 4, { format: "Case-Based" });
+    const qids = rows.map((q) => String(q.id));
+    const e = { key: "TS12C-FM-01", subject: "Chemistry", kind: "mock", number: 1, paperCode: "C12C-FM-01", topicKey: null, worksheetIdPrefix: "fm-c12c-01--",
+      questionIds: qids, sectionBEQuestionIds: [], textHashes: {}, family: "c12-chem" } as unknown as C12ManifestEntry;
+    const saved = ALL_BANKS.chemistry;
+    ALL_BANKS.chemistry = rows;
+    try {
+      const v = violations([e], { [e.key]: { ids: qids, sections: sec, family: "c12-chem" } });
+      expect(v.some((x) => /section\/marks E\/4/.test(x)), v.join("\n")).toBe(true);
+      expect(v.some((x) => /CBQ marks/.test(x))).toBe(true);
+      expect(v.some((x) => /no Easy question|Medium is/.test(x))).toBe(true);
+      expect(v.some((x) => /unit /.test(x)), "unit marks").toBe(ch.length > 1);
+    } finally {
+      ALL_BANKS.chemistry = saved;
+    }
+  });
+
+  it("CHEMISTRY: the SAME assembler builds all 80 Chemistry papers from a (synthetic) bank, and every one passes the Chemistry rules", () => {
+    const D = ["Easy", "Medium", "Medium", "Hard", "Easy", "Medium", "Medium", "Hard", "Medium", "Easy"];
+    const bank: CanonicalQuestion[] = [];
+    let n = 0;
+    const add = (topicKey: string, section: string, marks: number, format: string, k: number) => {
+      n += 1;
+      const objective = section === "A";
+      bank.push({
+        id: `C12C-LT-SYN-${n}`, topicKey, subtopic: "s", section, marks, format, difficulty: D[k % D.length],
+        questionText: `Synthetic ${topicKey} ${section} item ${n}: a stem that is unique to this row and long enough to read.`,
+        ...(objective ? { options: [`p${n}`, `q${n}`, `r${n}`, `s${n}`], answer: `p${n}` } : { answer: "x" }),
+        solutionSteps: ["[1 mark] x"], isCompetencyBased: k % 2 === 0, minutes: 2,
+      } as unknown as CanonicalQuestion);
+    };
+    for (const c of c12ChapterTests("chemistry").filter((_, i) => i % 3 === 0)) {
+      const t = c.topicKeys[0];
+      for (let k = 0; k < 40; k += 1) add(t, "A", 1, "MCQ", k);
+      for (let k = 0; k < 16; k += 1) add(t, "A", 1, "Assertion-Reasoning", k);
+      for (let k = 0; k < 16; k += 1) add(t, "B", 2, "Short", k);
+      for (let k = 0; k < 16; k += 1) add(t, "C", 3, "Short", k);
+      for (let k = 0; k < 10; k += 1) add(t, "D", 4, "Case-Based", k);
+      for (let k = 0; k < 10; k += 1) add(t, "E", 5, "Long", k);
+    }
+    const saved = ALL_BANKS.chemistry;
+    ALL_BANKS.chemistry = bank;
+    try {
+      const b = buildC12Manifest({ chemistry: bank }, serverChecks.canonicalQuestionTextHash, ["chemistry"]);
+      expect(b.entries).toHaveLength(80);
+      expect(b.entries.every((e) => e.family === "c12-chem" && e.subject === "Chemistry")).toBe(true);
+      const v = violations(b.entries, b.paperIds);
+      expect(v, v.join("\n")).toEqual([]);
+      const fm = b.entries.find((e) => e.kind === "mock")!;
+      expect(b.paperIds[fm.key].sections).toBe(c12FmSections("chemistry"));
+    } finally {
+      ALL_BANKS.chemistry = saved;
+    }
   }, 120_000);
 
   it("the rule checker bites (synthetic breakages are reported)", () => {

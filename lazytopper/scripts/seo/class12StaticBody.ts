@@ -7,7 +7,7 @@
  * it, so nothing on screen, no layout and no script budget changes. Every fact is one the page itself shows, read from class12Seo.ts
  * (whose figures class12Seo.test.ts pins to the product's own); no new claim is made here.
  */
-import { C12_SEO_CHAPTER_TESTS, C12_SEO_FULL_PAPERS, C12_SEO_HEADS, C12_SEO_PRICE, C12_SEO_VALID_TILL } from "../../src/classes/class12/class12Seo";
+import { C12_SEO_CHAPTER_TESTS, C12_SEO_FULL_PAPERS, C12_SEO_PRICE, C12_SEO_VALID_TILL, c12SeoHeads } from "../../src/classes/class12/class12Seo";
 
 const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const p = (s: string): string => `<p>${esc(s)}</p>`;
@@ -29,7 +29,18 @@ const MARKING =
   "Section A (MCQs and Assertion-Reason) is marked the moment you submit. For Sections B to E you write on paper and upload a photo; each answer is marked step by step like a CBSE examiner.";
 const PRICE = `Each Test Series is ${C12_SEO_PRICE}, one payment, valid till ${C12_SEO_VALID_TILL}. Nothing renews. Your first test is free, and its written answers are marked too.`;
 
+/** CHEM-PRODUCT-1: the Chemistry (043) pages' text (written only once Chemistry is on). */
+const CHEM_PATHS = new Set(["/class-12/chemistry", "/class-12/chemistry/test-series"]);
+const CHEM_EACH = `${C12_SEO_CHAPTER_TESTS} chapter tests and ${C12_SEO_FULL_PAPERS} full-length board-pattern papers (the 70-mark theory paper, 3 hours)`;
+
 function paragraphs(path: string): string[] {
+  if (CHEM_PATHS.has(path)) {
+    return [
+      `The CBSE Class 12 Chemistry (043) Test Series has ${CHEM_EACH} on the CBSE 2026-27 pattern, for the 2027 boards. It is its own product: it does not include Maths, and the Maths Test Series do not include it.`,
+      MARKING,
+      PRICE,
+    ];
+  }
   if (path === STANDARD || path === APPLIED) {
     const paper = path === STANDARD ? "Standard Mathematics (041)" : "Applied Mathematics (241)";
     return [`The CBSE Class 12 ${paper} Test Series has ${EACH} on the CBSE 2026-27 pattern, for the 2027 boards.`, MARKING, PRICE];
@@ -45,9 +56,9 @@ function paragraphs(path: string): string[] {
 }
 
 /** The `<noscript>` block for one indexable Class 12 page. THROWS for a path that is not one. */
-export function class12NoscriptBody(path: string): string {
-  const head = C12_SEO_HEADS[path];
+export function class12NoscriptBody(path: string, chem = false): string {
+  const head = c12SeoHeads(chem)[path];
   if (!head) throw new Error(`class12NoscriptBody: ${path} is not an indexable Class 12 page`);
-  const links = LINKS.filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
+  const links = [...LINKS, ...(chem ? [["/class-12/chemistry/test-series", "CBSE Class 12 Chemistry (043) Test Series"] as const] : [])].filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
   return `<noscript><main><h1>${esc(head.title.replace(/ \| LazyTopper$/, ""))}</h1>${paragraphs(path).map(p).join("")}<ul>${links.join("")}</ul></main></noscript>`;
 }

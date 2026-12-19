@@ -55,6 +55,42 @@ export const C12_FM_BLUEPRINT: readonly FmSectionSpec[] = [
   { section: "E", kind: "E", count: 3, marksEach: 4 },
 ];
 
+/**
+ * CHEM-PRODUCT-1 - the Chemistry (043) full paper, CBSE SQP 2026-27 (70 marks theory, 33 questions, 3 h): Q1-12 MCQ + Q13-16 A-R
+ * (1 each), B 5 x 2, C 7 x 3, D 2 CASE-BASED x 4, E 3 LONG ANSWER x 5. Note D and E are the other way round from Maths (D 5-mark long
+ * answer, E 4-mark case study).
+ */
+export const C12_CHEM_FM_BLUEPRINT: readonly FmSectionSpec[] = [
+  { section: "A", kind: "MCQ", count: 12, marksEach: 1 },
+  { section: "A", kind: "AR", count: 4, marksEach: 1 },
+  { section: "B", kind: "B", count: 5, marksEach: 2 },
+  { section: "C", kind: "C", count: 7, marksEach: 3 },
+  { section: "D", kind: "D", count: 2, marksEach: 4 },
+  { section: "E", kind: "E", count: 3, marksEach: 5 },
+];
+/** A product's full-paper blueprint. */
+export const C12_FM_BLUEPRINT_OF: Readonly<Record<C12Product, readonly FmSectionSpec[]>> = {
+  standard: C12_FM_BLUEPRINT,
+  applied: C12_FM_BLUEPRINT,
+  chemistry: C12_CHEM_FM_BLUEPRINT,
+};
+/** Competency-based marks per full paper: Maths >= 40 of 80 (owner 12 Dec); Chemistry >= 35 of 70 (half, the plan's >= 50%). */
+export const C12_FM_MIN_CBQ_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 40, applied: 40, chemistry: 35 };
+/** The marks of a row in each section of a product's paper (Maths A1 B2 C3 D5 E4; Chemistry A1 B2 C3 D4 E5). PURE. */
+export function c12SectionMarks(product: C12Product): Readonly<Record<C12Section, number>> {
+  const out = {} as Record<C12Section, number>;
+  for (const s of C12_FM_BLUEPRINT_OF[product]) out[s.section] = s.marksEach;
+  return out;
+}
+/** The section that holds the 4-mark CASE study in a product's paper (Maths E, Chemistry D). */
+export function c12CaseSection(product: C12Product): C12Section {
+  return product === "chemistry" ? "D" : "E";
+}
+/** The full paper's section string, slot by slot ("A" x 20 + "BBBBB" + ... for Maths; "A" x 16 + ... for Chemistry). */
+export function c12FmSections(product: C12Product): string {
+  return C12_FM_BLUEPRINT_OF[product].map((s) => s.section.repeat(s.count)).join("");
+}
+
 export interface CtSectionSpec {
   section: "A" | "B" | "C" | "D";
   count: number;
@@ -208,11 +244,12 @@ function standardTests(): Array<{ title: string; topics: string[] }> {
   return out;
 }
 
-/** CHEM-PRODUCT-1: every chemistry chapter three times, "<Chapter>, Paper 1..3", syllabus order (C12C-CT-01..30). */
+/** CHEM-PRODUCT-1: every chemistry chapter three times ("Solutions", "Solutions, Paper 2", "…, Paper 3"), syllabus order (C12C-CT-01..30). */
 function chemistryTests(): Array<{ title: string; topics: string[] }> {
   const out: Array<{ title: string; topics: string[] }> = [];
   for (const c of C12_CHAPTERS.chemistry) {
-    for (let k = 1; k <= C12_CHEM_PAPERS_PER_CHAPTER; k += 1) out.push({ title: `${c.title}, Paper ${k}`, topics: [c.key] });
+    // Maths style (standardTests): paper 1 is the bare chapter name ("Solutions"), then "Solutions, Paper 2" / "…, Paper 3".
+    for (let k = 1; k <= C12_CHEM_PAPERS_PER_CHAPTER; k += 1) out.push({ title: k === 1 ? c.title : `${c.title}, Paper ${k}`, topics: [c.key] });
   }
   return out;
 }

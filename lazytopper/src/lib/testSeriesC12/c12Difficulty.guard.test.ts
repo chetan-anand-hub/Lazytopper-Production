@@ -8,17 +8,26 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { class12MathsBank } from "../../data/questionBanks/class12/maths/index";
 import { class12AppliedMathsBank } from "../../data/questionBanks/class12/applied-maths/index";
+import type { CanonicalQuestion } from "../../data/predictionTypes";
 import { computeC12Difficulty } from "./c12Difficulty";
 import type { C12PaperIds } from "./c12Manifest";
 
 const FILE = resolve(__dirname, "c12PaperDifficulty.json");
-const ids = JSON.parse(readFileSync(resolve(__dirname, "c12PaperIds.json"), "utf8")) as C12PaperIds;
+const ids = {
+  ...(JSON.parse(readFileSync(resolve(__dirname, "c12PaperIds.json"), "utf8")) as C12PaperIds),
+  // CHEM-PRODUCT-1: the Chemistry pins (CHEM-PAPERS) are labelled by the same rule, over the Chemistry bank.
+  ...(JSON.parse(readFileSync(resolve(__dirname, "c12ChemPaperIds.json"), "utf8")) as C12PaperIds),
+};
+const CHEM = import.meta.glob<{ class12ChemistryBank?: readonly CanonicalQuestion[] }>("../../data/questionBanks/class12/chemistry/index.ts", { eager: true });
+const chemBank = Object.values(CHEM)[0]?.class12ChemistryBank ?? [];
 
 describe("C12 paper difficulty labels", () => {
-  it("are the Class 10 rule over the pinned C12 papers (160 labels)", () => {
-    const fresh = computeC12Difficulty(ids, { standard: class12MathsBank, applied: class12AppliedMathsBank });
+  it("are the Class 10 rule over the pinned C12 papers (160 Maths labels + one per pinned Chemistry paper)", () => {
+    const fresh = computeC12Difficulty(ids, { standard: class12MathsBank, applied: class12AppliedMathsBank, chemistry: chemBank });
     if (process.env.LT_WRITE_C12_DIFFICULTY === "1") writeFileSync(FILE, `${JSON.stringify(fresh)}\n`);
-    expect(Object.keys(fresh)).toHaveLength(160);
+    const chemPinned = Object.keys(ids).filter((k) => k.startsWith("TS12C-")).length;
+    expect(Object.keys(fresh)).toHaveLength(160 + chemPinned);
+    expect(Object.keys(fresh).filter((k) => k.startsWith("TS12C-"))).toHaveLength(chemPinned);
     expect(JSON.parse(readFileSync(FILE, "utf8"))).toEqual(fresh);
   });
 });

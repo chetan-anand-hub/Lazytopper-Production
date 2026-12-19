@@ -5,6 +5,8 @@ import { PaperClassContext, type C12PaperClass } from "../../components/testSeri
 import { c12PaperDef, c12PaperReady } from "../../lib/testSeriesC12/c12Paper";
 import { C12_PRODUCT_INFO, c12PaperPath, c12ProductEnabled, c12ProductOfRoute, c12SeriesPath } from "../../lib/testSeriesC12/c12Products";
 import { findSubject } from "../registry";
+import { C12_FM_TOTAL_MARKS_OF } from "../../lib/testSeriesC12/c12Catalogue";
+import { c12PayName } from "../../lib/testSeriesC12/c12PayNames";
 import { useClass12Title } from "./Class12Page";
 
 /**
@@ -39,6 +41,9 @@ export default function Class12Runner() {
       seriesPath: c12SeriesPath(product),
       productLabel: info.shortLabel,
       paperPath: c12PaperPath(product, kind, def.number),
+      fullMarks: C12_FM_TOTAL_MARKS_OF[product],
+      subjectLabel: info.subjectLabel,
+      seriesName: c12PayName(info.sku) ?? `Class 12 ${info.subjectLabel} Test Series · ${info.shortLabel}`,
     };
   }, [product, kind, def]);
   if (product === "chemistry") {

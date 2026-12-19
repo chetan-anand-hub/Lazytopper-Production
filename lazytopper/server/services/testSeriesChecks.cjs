@@ -174,6 +174,17 @@ const FAMILIES = Object.freeze({
 const DEFAULT_FAMILY = 'test_series';
 const familyOfPaper = (paper) => (paper && typeof paper.family === 'string' && Object.prototype.hasOwnProperty.call(FAMILIES, paper.family) ? paper.family : DEFAULT_FAMILY);
 const isC12Paper = (paper) => FAMILIES[familyOfPaper(paper)].examClass === 12;
+/** CHEM-PRODUCT-1: the family each Class 12 product tag requires (key "TS12<T>-", worksheet prefix "<ct|fm>-c12<t>-"). */
+const FAMILY_OF_C12_TAG = Object.freeze({ S: 'c12-std', A: 'c12-app', C: 'c12-chem' });
+/** True unless the key or prefix names a Class 12 product tag whose family differs from `family` (a tagless paper: true). PURE. */
+function familyMatchesTag(key, prefix, family) {
+  const tags = [];
+  const k = /^TS12([A-Z])-/.exec(String(key || ''));
+  if (k) tags.push(k[1]);
+  const w = /^(?:ct|fm)-c12([a-z])-/.exec(String(prefix || ''));
+  if (w) tags.push(w[1].toUpperCase());
+  return tags.every((t) => FAMILY_OF_C12_TAG[t] === family);
+}
 /** The exam class (10 | 12) a paper is graded as - derived from the manifest, never from the request. PURE. */
 const examClassOfPaper = (paper) => FAMILIES[familyOfPaper(paper)].examClass;
 /**
@@ -272,8 +283,11 @@ function indexManifest(raw) {
     const family = rawFamily === undefined || rawFamily === null ? DEFAULT_FAMILY : (typeof rawFamily === 'string' && Object.prototype.hasOwnProperty.call(FAMILIES, rawFamily) ? rawFamily : null);
     // A Class 12 prefix may never be, or extend, any other paper's prefix (the "no prefix is a prefix of another" rule across both files).
     const prefixClash = family !== null && family !== DEFAULT_FAMILY && prefix && [...prefixes].some((x) => x.startsWith(prefix) || prefix.startsWith(x));
+    // CHEM-PRODUCT-1 (fail closed): a paper whose key ("TS12C-…") or prefix ("ct-c12c-…") names a Class 12 product must carry THAT
+    // product's family - a Chemistry paper filed under a Maths family (or none) would be checked on the wrong pack.
+    const familyMismatch = !familyMatchesTag(key, prefix, family);
     const ok =
-      family !== null && !prefixClash
+      family !== null && !prefixClash && !familyMismatch
       && key && prefix && PREFIX_SHAPE.test(prefix) && questionIds && writtenIds && hashes && writtenIds.length > 0
       && questionIds.every(Boolean) && writtenIds.every(Boolean)
       && new Set(writtenIds).size === writtenIds.length
@@ -1511,6 +1525,7 @@ module.exports = {
   isC12Paper,
   examClassOfPaper,
   examSubjectOfPaper,
+  familyMatchesTag,
   C12_CHEM_FAMILY,
   C12_MANIFEST_PATH,
   C12_CHEM_MANIFEST_PATH,

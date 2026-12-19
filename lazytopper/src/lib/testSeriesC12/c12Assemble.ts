@@ -12,9 +12,10 @@ import type { CanonicalQuestion } from "../../data/predictionTypes";
 import {
   C12_CHAPTERS,
   C12_CT_BLUEPRINT,
-  C12_FM_BLUEPRINT,
+  C12_FM_BLUEPRINT_OF,
   C12_FM_MAX_PAPERS_PER_ROW,
-  C12_FM_MIN_CBQ_MARKS,
+  C12_FM_MIN_CBQ_MARKS_OF,
+  C12_FM_TOTAL_MARKS_OF,
   C12_UNITS,
   c12ChapterTests,
   c12FullPapers,
@@ -72,7 +73,7 @@ export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[
   const rows: CanonicalQuestion[] = [];
   const excluded: Record<string, string[]> = {};
   for (const q of bank) {
-    const why = ineligibleReason(q) ?? (units.has(q.topicKey) ? null : "unknown-chapter");
+    const why = ineligibleReason(q, product) ?? (units.has(q.topicKey) ? null : "unknown-chapter");
     if (why) (excluded[why] ??= []).push(String(q.id));
     else rows.push(q);
   }
@@ -123,6 +124,14 @@ function wantedDifficulty(got: Map<string, number>, total: number, offered: Set<
   return best;
 }
 
+/** CHEM-PRODUCT-1: all of Easy / Medium / Hard present and none above 60% of the paper's marks. PURE. */
+export function difficultyMixOk(qs: ReadonlyArray<{ difficulty: string; marks: number }>): boolean {
+  const total = qs.reduce((n, q) => n + q.marks, 0);
+  const by = new Map<string, number>();
+  for (const q of qs) by.set(q.difficulty, (by.get(q.difficulty) ?? 0) + q.marks);
+  return ["Easy", "Medium", "Hard"].every((d) => (by.get(d) ?? 0) > 0) && [...by.values()].every((m) => m <= 0.6 * total);
+}
+
 function toDrawn(pool: C12Pool, q: CanonicalQuestion, section: C12Section): C12DrawnQuestion {
   return {
     id: String(q.id),
@@ -148,7 +157,12 @@ function chapterRank(product: C12Product): Map<string, number> {
 
 const FM_KIND_ORDER: readonly FmSlotKind[] = ["MCQ", "AR", "B", "C", "D", "E"];
 const FM_SECTION_OF: Readonly<Record<FmSlotKind, C12Section>> = { MCQ: "A", AR: "A", B: "B", C: "C", D: "D", E: "E" };
-const FM_MARKS_OF: Readonly<Record<FmSlotKind, number>> = { MCQ: 1, AR: 1, B: 2, C: 3, D: 5, E: 4 };
+/** CHEM-PRODUCT-1: a slot kind's marks in a product's paper (Maths D 5 / E 4; Chemistry D 4 / E 5), from its blueprint. */
+function fmMarksOf(product: C12Product): Readonly<Record<FmSlotKind, number>> {
+  const out = {} as Record<FmSlotKind, number>;
+  for (const s of C12_FM_BLUEPRINT_OF[product]) out[s.kind] = s.marksEach;
+  return out;
+}
 
 /**
  * Give every slot a unit so the unit marks come out exactly. Randomised DFS over the 4/5/3/2-mark slots (largest first); the
@@ -160,6 +174,8 @@ function assignUnits(
   rng: () => number,
 ): Array<{ kind: FmSlotKind; unit: string }> | null {
   const units = C12_UNITS[product];
+  const C12_FM_BLUEPRINT = C12_FM_BLUEPRINT_OF[product];
+  const FM_MARKS_OF = fmMarksOf(product);
   const rem = new Map(units.map((u) => [u.unit, u.marks]));
   const aSlots = C12_FM_BLUEPRINT.filter((s) => s.section === "A").reduce((n, s) => n + s.count, 0);
   const total = units.reduce((n, u) => n + u.marks, 0);
@@ -199,7 +215,7 @@ function assignUnits(
     if (i === big.length) return leaf();
     const kind = big[i];
     const m = FM_MARKS_OF[kind];
-    // Prefer the units furthest above their fair share of Section A (unit marks / 80 x 20), with seeded noise, so the 1-mark
+    // Prefer the units furthest above their fair share of Section A (unit marks / total x A slots), with seeded noise, so the 1-mark
     // questions end up spread over the units roughly as the board spreads them (not 18 MCQs from one unit).
     const order = units
       .map((x) => ({ u: x.unit, w: (rem.get(x.unit) as number) - idealA.get(x.unit)! + rng() * 4 }))
@@ -247,6 +263,8 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
   }
   const papers: FmAssemblyResult["papers"] = [];
   const cap = C12_FM_MAX_PAPERS_PER_ROW;
+  const minCbq = C12_FM_MIN_CBQ_MARKS_OF[pool.product];
+  const totalMarks = C12_FM_TOTAL_MARKS_OF[pool.product];
   for (const def of defs) {
     let done: C12DrawnPaper | null = null;
     for (let attempt = 0; attempt < MAX_ATTEMPTS && !done; attempt += 1) {
@@ -274,11 +292,11 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
           failed = true;
           break;
         }
-        if (cbqMarks < C12_FM_MIN_CBQ_MARKS) {
+        if (cbqMarks < minCbq) {
           const c = cands.filter(isCbqRow);
           if (c.length > 0) cands = c;
         }
-        const want = wantedDifficulty(diffGot, 80, new Set(cands.map((q) => String(q.difficulty))));
+        const want = wantedDifficulty(diffGot, totalMarks, new Set(cands.map((q) => String(q.difficulty))));
         let best: CanonicalQuestion | null = null;
         let bestScore = Infinity;
         for (const q of cands) {
@@ -296,7 +314,10 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
         if (d.cbq) cbqMarks += d.marks;
         drawn.push(d);
       }
-      if (failed || cbqMarks < C12_FM_MIN_CBQ_MARKS) continue;
+      if (failed || cbqMarks < minCbq) continue;
+      // CHEM-PRODUCT-1: Chemistry's difficulty mix is a HARD rule (the guard re-checks it): Easy, Medium and Hard all on the paper,
+      // none above 60% of its marks. Maths keeps its soft 30/50/20 preference (its committed papers are unchanged).
+      if (pool.product === "chemistry" && !difficultyMixOk(drawn)) continue;
       drawn.sort(
         (a, b) =>
           FM_KIND_ORDER.indexOf(a.kind) - FM_KIND_ORDER.indexOf(b.kind) ||

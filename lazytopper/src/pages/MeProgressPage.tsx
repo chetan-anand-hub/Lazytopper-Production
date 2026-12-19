@@ -191,7 +191,7 @@ const PAPERS: DesktopSubject[] = ["Maths", "Science"];
 
 /** `SessionSubject` is LOWERCASE ("maths" | "science") - the scope key, not the label. */
 type PaperScopeKey = NonNullable<WindowedProgressScope["subject"]>;
-const paperScopeKey = (paper: DesktopSubject): PaperScopeKey =>
+const paperScopeKey = (paper: DesktopSubject): Extract<PaperScopeKey, "maths" | "science"> =>
   paper === "Science" ? "science" : "maths";
 
 /* ------------------ query helpers - BOTH nav mechanisms ------------------ */

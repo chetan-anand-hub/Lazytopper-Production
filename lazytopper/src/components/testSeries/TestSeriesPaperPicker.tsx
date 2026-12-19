@@ -76,6 +76,8 @@ export interface TestSeriesPaperPickerProps {
    * segment. The Class 12 page puts its Standard (041) | Applied (241) segment here.
    */
   lead?: ReactNode;
+  /** CHEM-PRODUCT-1 (additive; absent = 80, Class 10 and C12 Maths): the full-length paper's marks (Class 12 Chemistry: 70). */
+  fullPaperMarks?: number;
 }
 
 export function statusWords(p: SeriesTestProgress | undefined, signedIn: boolean): string {
@@ -207,6 +209,7 @@ export default function TestSeriesPaperPicker({
   memoryKey = TS_PICKER_STORAGE_KEY,
   roundLabel,
   lead,
+  fullPaperMarks = 80,
 }: TestSeriesPaperPickerProps) {
   const signedIn = Boolean(progress);
   // TS-NAV-2: the remembered choice (read once, on mount). A restored choice counts as the student's own: the "next test" seed never overrides it.
@@ -542,7 +545,7 @@ export default function TestSeriesPaperPicker({
             />
           )}
           <label className="lt-ts-pick__fld lt-ts-pick__fld--wide">
-            <span className="lt-ts-pick__lbl">Full-length paper (80 marks, 3 hours)</span>
+            <span className="lt-ts-pick__lbl">Full-length paper ({fullPaperMarks} marks, 3 hours)</span>
             <select
               className="lt-ts-pick__ctl"
               value={fullTest?.n ?? 1}

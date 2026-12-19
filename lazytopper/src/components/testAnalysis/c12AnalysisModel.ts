@@ -82,7 +82,8 @@ export function analyseC12Test(src: C12TestSource, bank: ReadonlyMap<string, Can
       worksheetId: src.worksheetId,
       testTitle: src.title,
       surface: src.surface,
-      subject: "Maths",
+      // CHEM-PRODUCT-1: the analysed row carries the PAPER's subject (Chemistry 043 -> "Chemistry"), never a hard-coded Maths.
+      subject: src.product === "chemistry" ? "Chemistry" : "Maths",
       gradedAt: src.gradedAt,
       qNumber: r.qNumber,
       id,

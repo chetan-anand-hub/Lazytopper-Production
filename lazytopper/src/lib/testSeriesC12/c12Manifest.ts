@@ -9,7 +9,7 @@
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { SeriesPaperManifestEntry, SeriesPinnedSpec } from "../testSeries/paperManifest";
 import { assembleChapterTests, assembleFullPapers, buildPool, type C12DrawnPaper, type C12Pool } from "./c12Assemble";
-import { C12_MATHS_PRODUCTS, type C12Family, type C12MathsProduct } from "./c12Catalogue";
+import { C12_MATHS_PRODUCTS, type C12Family, type C12Product } from "./c12Catalogue";
 
 export type C12ManifestEntry = Omit<SeriesPaperManifestEntry, "subject"> & { subject: "Maths" | "Chemistry"; family: C12Family };
 export type C12PinnedSpec = SeriesPinnedSpec & { family: C12Family };
@@ -21,24 +21,29 @@ export type RawTextHasher = (rawText: unknown) => string;
 export interface C12Build {
   entries: C12ManifestEntry[];
   paperIds: C12PaperIds;
-  pools: Record<C12MathsProduct, C12Pool>;
+  pools: Partial<Record<C12Product, C12Pool>>;
   /** key -> drawn paper (units, CBQ, family per question) for the report and the guard. */
   drawn: Map<string, C12DrawnPaper>;
-  fmRowUse: Record<C12MathsProduct, Map<string, number>>;
-  ctRowUse: Record<C12MathsProduct, Map<string, number>>;
+  fmRowUse: Partial<Record<C12Product, Map<string, number>>>;
+  ctRowUse: Partial<Record<C12Product, Map<string, number>>>;
 }
 
-/** The MATHS manifest (Standard 041 + Applied 241). CHEM-PRODUCT-1: Chemistry's papers are pinned by lane CHEM-PAPERS in their own
- *  files (c12ChemPaperIds.json / server/data/testSeriesPapersC12Chem.json, same shapes, family "c12-chem"), never by this build. */
-export function buildC12Manifest(banks: Record<C12MathsProduct, readonly CanonicalQuestion[]>, hashText: RawTextHasher): C12Build {
+/** The manifest of `products` (default: the MATHS products, Standard 041 + Applied 241, the testSeriesPapersC12.json build).
+ *  CHEM-PRODUCT-1: `["chemistry"]` builds the Chemistry papers by the SAME assembler and rules (its own 70-mark blueprint, CBQ >= 35,
+ *  unit marks, one row per family, the row cap) for c12ChemPaperIds.json / server/data/testSeriesPapersC12Chem.json. */
+export function buildC12Manifest(
+  banks: Partial<Record<C12Product, readonly CanonicalQuestion[]>>,
+  hashText: RawTextHasher,
+  products: readonly C12Product[] = C12_MATHS_PRODUCTS,
+): C12Build {
   const entries: C12ManifestEntry[] = [];
   const paperIds: C12PaperIds = {};
   const drawn = new Map<string, C12DrawnPaper>();
-  const pools = {} as Record<C12MathsProduct, C12Pool>;
-  const fmRowUse = {} as Record<C12MathsProduct, Map<string, number>>;
-  const ctRowUse = {} as Record<C12MathsProduct, Map<string, number>>;
-  for (const product of C12_MATHS_PRODUCTS) {
-    const pool = buildPool(product, banks[product]);
+  const pools = {} as Partial<Record<C12Product, C12Pool>>;
+  const fmRowUse = {} as Partial<Record<C12Product, Map<string, number>>>;
+  const ctRowUse = {} as Partial<Record<C12Product, Map<string, number>>>;
+  for (const product of products) {
+    const pool = buildPool(product, banks[product] ?? []);
     pools[product] = pool;
     const ct = assembleChapterTests(pool);
     const fm = assembleFullPapers(pool);
@@ -54,7 +59,7 @@ export function buildC12Manifest(banks: Record<C12MathsProduct, readonly Canonic
       for (const id of written) textHashes[id] = hashText((pool.byId.get(id) as CanonicalQuestion).questionText);
       entries.push({
         key: def.key,
-        subject: "Maths",
+        subject: product === "chemistry" ? "Chemistry" : "Maths",
         kind: paper.kind,
         number: def.number,
         paperCode: def.paperCode,

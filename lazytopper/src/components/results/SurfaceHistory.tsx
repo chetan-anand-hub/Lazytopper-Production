@@ -71,7 +71,7 @@ const SURFACE_COPY: Record<SessionSurface, { heading: string; empty: string }> =
   "quick-practice": { heading: "Your past sessions", empty: "Your finished practice sessions will appear here." },
 };
 
-const SUBJECTS: SessionSubject[] = ["maths", "science"];
+const SUBJECTS: Array<"maths" | "science"> = ["maths", "science"]; // Class 10 only (CHEM-PRODUCT-1: Chemistry records never list here)
 
 interface SurfaceHistoryProps {
   surface: SessionSurface;

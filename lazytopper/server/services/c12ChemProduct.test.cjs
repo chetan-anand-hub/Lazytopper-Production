@@ -42,18 +42,51 @@ test('separation: a Maths purchase never covers Chemistry and Chemistry never co
 });
 
 test('sale: Chemistry needs TS_C12_ENABLED=1 AND TS_C12_CHEM_ENABLED=1; its own kill switch; Maths unaffected by either', () => {
+  const realOnSale = P.isPackOnSale;
+  const P_ = { isPackOnSale: (sku, env, opts = { chemPinned: 80 }) => realOnSale(sku, env, opts) };
   const maths = { PACKS_ENABLED: '1', TS_C12_ENABLED: '1' };
   const on = { ...maths, TS_C12_CHEM_ENABLED: '1' };
-  assert.equal(P.isPackOnSale(CHEM, maths), false, 'default OFF even when Maths is on sale');
-  assert.equal(P.isPackOnSale(CHEM, { PACKS_ENABLED: '1', TS_C12_CHEM_ENABLED: '1' }), false, 'TS_C12_ENABLED still required');
-  for (const v of ['true', 'on', '2']) assert.equal(P.isPackOnSale(CHEM, { ...maths, TS_C12_CHEM_ENABLED: v }), false, v);
-  assert.equal(P.isPackOnSale(CHEM, on), true);
-  assert.equal(P.isPackOnSale(CHEM, { ...on, TS_C12_CHEM_DISABLED: '1' }), false);
+  assert.equal(P_.isPackOnSale(CHEM, maths), false, 'default OFF even when Maths is on sale');
+  assert.equal(P_.isPackOnSale(CHEM, { PACKS_ENABLED: '1', TS_C12_CHEM_ENABLED: '1' }), false, 'TS_C12_ENABLED still required');
+  for (const v of ['true', 'on', '2']) assert.equal(P_.isPackOnSale(CHEM, { ...maths, TS_C12_CHEM_ENABLED: v }), false, v);
+  assert.equal(P_.isPackOnSale(CHEM, on), true);
+  assert.equal(P_.isPackOnSale(CHEM, { ...on, TS_C12_CHEM_DISABLED: '1' }), false);
   for (const m of MATHS) {
-    assert.equal(P.isPackOnSale(m, maths), true, `${m} on sale without the Chemistry flag`);
-    assert.equal(P.isPackOnSale(m, { ...on, TS_C12_CHEM_DISABLED: '1' }), true, 'the Chemistry kill switch never stops Maths');
+    assert.equal(P_.isPackOnSale(m, maths), true, `${m} on sale without the Chemistry flag`);
+    assert.equal(P_.isPackOnSale(m, { ...on, TS_C12_CHEM_DISABLED: '1' }), true, 'the Chemistry kill switch never stops Maths');
   }
-  assert.equal(P.isPackOnSale(CHEM, { ...on, TS_C12_STD_DISABLED: '1', TS_C12_APP_DISABLED: '1' }), true, 'Maths kill switches never stop Chemistry');
+  assert.equal(P_.isPackOnSale(CHEM, { ...on, TS_C12_STD_DISABLED: '1', TS_C12_APP_DISABLED: '1' }), true, 'Maths kill switches never stop Chemistry');
+});
+
+test('fail closed: with the flags on, Chemistry is NOT on sale while no Chemistry paper is pinned (absent manifest = 0)', () => {
+  const on = { PACKS_ENABLED: '1', TS_C12_ENABLED: '1', TS_C12_CHEM_ENABLED: '1' };
+  assert.equal(P.isPackOnSale(CHEM, on, { chemPinned: 0 }), false);
+  assert.equal(P.isPackOnSale(CHEM, on, { chemPinned: 80 }), true);
+  const fs = require('fs');
+  if (!fs.existsSync(C12_CHEM_MANIFEST_PATH)) {
+    assert.equal(P.c12ChemPapersPinned(), 0);
+    assert.equal(P.isPackOnSale(CHEM, on), false, 'today: no pinned papers -> no order can be created');
+  }
+  assert.equal(P.isPackOnSale('test_series_c12_std', on, { chemPinned: 0 }), true, 'Maths never depends on the Chemistry pins');
+});
+
+test('fail closed: indexManifest drops a paper whose key / prefix tag names another family (Chemistry vs Maths, both ways)', () => {
+  const { familyMatchesTag } = require('./testSeriesChecks.cjs');
+  const e = (key, prefix, family) => entry(key, prefix, `${key}-b1`, `text ${key}`, family);
+  const good = indexManifest([e('TS12C-CT-01', 'ct-c12c-01--', 'c12-chem'), e('TS12S-CT-01', 'ct-c12s-01--', 'c12-std'), e('TS12A-CT-01', 'ct-c12a-01--', 'c12-app')]);
+  assert.equal(good.dropped, 0);
+  for (const [key, prefix, family] of [
+    ['TS12C-CT-02', 'ct-c12c-02--', 'c12-std'],
+    ['TS12C-CT-03', 'ct-c12c-03--', undefined],
+    ['TS12X-CT-04', 'ct-c12s-04--', 'c12-std'],
+    ['TS12S-CT-05', 'ct-c12s-05--', 'c12-chem'],
+    ['TS12A-FM-06', 'fm-c12a-06--', 'c12-chem'],
+    ['TS-CT-M99', 'fm-c12c-07--', 'c12-std'],
+  ]) {
+    assert.equal(familyMatchesTag(key, prefix, family ?? 'test_series'), false, key);
+    assert.equal(indexManifest([e(key, prefix, family)]).dropped, 1, key);
+  }
+  assert.equal(familyMatchesTag('TS-C12S-FM1', 'fm-tsc12s-1--', 'c12-std'), true, 'tagless legacy fixtures are unaffected');
 });
 
 test('validity: Chemistry ends 31 March 2027 (end of day IST), the Class 12 constant', () => {
@@ -170,4 +203,53 @@ test('gate: a Maths owner (Standard or Applied, even with Premium) is REFUSED on
   }
   const c10 = await ask(setup('premium', [pack('test_series')]), BODY.chem);
   assert.equal(c10.refused, true, 'Class 10 series + Premium never cover Chemistry');
+});
+
+/* ── grading: a c12-chem paper admitted by the REAL gate is graded with the Class 12 Chemistry rules, never Class 10 Science's ½ ── */
+
+const R = require('../grading/rules.cjs');
+const { createCheckSolutionRoute } = require('../routes/checkSolution.cjs');
+const CHEM_HEAD = 'CLASS 12 CHEMISTRY PAPER — CBSE CLASS XII CHEMISTRY (043) MARKING-SCHEME CONVENTIONS';
+const MATHS_HEAD = 'CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS';
+const STATESYM_C10 = 'an asked-for chemical equation written without state symbols loses ½ ONCE per question';
+const STATESYM_CHEM = 'STATE SYMBOLS (s/l/g/aq), CLASS 12 CHEMISTRY: the CBSE 043 schemes pay no mark for them';
+function gradingRoute() {
+  const calls = [];
+  const r = createCheckSolutionRoute({
+    sendJson: () => {}, readJson: async (req) => req,
+    callGemini: async (_m, contents) => { calls.push(contents); return { text: JSON.stringify({ results: [{ qNumber: 1, couldNotRead: false, annotatedSteps: [{ description: 'a', studentWork: 'x', status: 'correct', marksAwarded: 1, marksDeducted: 0, teacherAnnotation: 'ok', mistakeType: null, correctedWorking: null }] }], summary: 'ok' }), raw: {} }; },
+    GEMINI_MODEL: 'test-model', ACTIVE_PROVIDER: 'test', isStubMode: () => false,
+    extractJsonObjectFromText: (t) => { try { return JSON.parse(t); } catch { return null; } },
+    buildGeminiImagePart: () => ({ inlineData: {} }), validateMentorImagePayload: () => ({ ok: true }), makeFenceNonce: () => 'testnonce',
+  });
+  return { r, text: () => calls.map((c) => JSON.stringify(c)).join('') };
+}
+
+test('grading (structured path): gate -> route on a c12-chem paper carries CLASS12_CHEM_RULES and the CBSE state-symbol text, never the Class 10 ½ rule', async () => {
+  assert.ok(R.CLASS12_CHEM_RULES_ENABLED, 'the Chemistry block is on by default');
+  for (const extra of [{ imageBase64: 'BASE64', imageMimeType: 'application/pdf' }, {}]) {
+    const body = { ...BODY.chem, subject: 'Chemistry', ...extra, questions: BODY.chem.questions.map((q) => ({ ...q, ...(extra.imageBase64 ? {} : { textAnswer: 'molality = 0.1 mol kg⁻¹' }) })) };
+    const admitted = await ask(setup('free', [pack(CHEM)]), body);
+    assert.equal(admitted.refused, false);
+    assert.equal(admitted.req.lazytopperTestSeriesCheck.examSubject, 'chemistry', 'the stamp comes from the family, server-side');
+    const h = gradingRoute();
+    await h.r.handleGradeWorksheet(admitted.req.body ? { ...admitted.req.body, lazytopperTestSeriesCheck: admitted.req.lazytopperTestSeriesCheck } : admitted.req, {});
+    const text = h.text();
+    assert.ok(text.includes(CHEM_HEAD), 'Class 12 Chemistry conventions');
+    assert.ok(!text.includes(MATHS_HEAD), 'never the Maths conventions');
+    assert.ok(text.includes(STATESYM_CHEM), 'CBSE: no state-symbol mark unless the question asks');
+    assert.ok(!text.includes(STATESYM_C10), 'the Class 10 Science ½ state-symbol rule is absent');
+  }
+  // The same request on a Maths paper keeps the Maths block (no Chemistry text leaks).
+  const maths = await ask(setup('free', [pack('test_series_c12_std')]), BODY.std);
+  const m = gradingRoute();
+  await m.r.handleGradeWorksheet({ ...BODY.std, imageBase64: 'B', imageMimeType: 'application/pdf', lazytopperTestSeriesCheck: maths.req.lazytopperTestSeriesCheck }, {});
+  assert.ok(m.text().includes(MATHS_HEAD) && !m.text().includes(CHEM_HEAD));
+});
+
+test('grading (single-question path): not reachable for a Test Series paper - the Answer Checker never stamps Class 12 Chemistry', async () => {
+  const h = gradingRoute();
+  await h.r.handleCheckSolution({ question: TEXT.chem, marks: 3, subject: 'Chemistry', textAnswer: '0.1 mol/kg', examClass: 12, examSubject: 'chemistry', worksheetId: 'fm-c12c-01--abc' }, {});
+  assert.ok(h.text().length > 0);
+  assert.ok(!h.text().includes(CHEM_HEAD));
 });

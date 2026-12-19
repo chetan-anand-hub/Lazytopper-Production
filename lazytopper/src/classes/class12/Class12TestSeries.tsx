@@ -729,7 +729,9 @@ function SeriesBody({ product }: { product: C12Product }) {
   const choosePoints = [
     {
       title: "Board pattern",
-      body: `Every full-length paper is ${fullMarks === 80 ? "an" : "a"} ${fullMarks}-mark, 3-hour ${info.label} (${info.code}) paper in Sections A to E, as in the 2026-27 board paper.`,
+      body: isMaths
+        ? `Every full-length paper is an ${fullMarks}-mark, 3-hour ${info.label} (${info.code}) paper in Sections A to E, as in the 2026-27 board paper.`
+        : `Every full-length paper is a ${fullMarks}-mark, 3-hour ${info.label} (${info.code}) theory paper in Sections A to E, as in the 2026-27 board paper (the 30-mark practical is assessed at school).`,
     },
     {
       title: "Competency-based share",
@@ -920,6 +922,7 @@ function SeriesBody({ product }: { product: C12Product }) {
             memoryKey={memoryKeyOf(product)}
             roundLabel={(r) => `Full-length papers ${r.from}–${r.to}`}
             lead={paperSeg}
+            fullPaperMarks={fullMarks}
           />
           </>
           )}

@@ -27,6 +27,11 @@ export interface C12PaperClass {
   productLabel: string;
   /** The page's own URL (sign-in return). */
   paperPath: string;
+  /** CHEM-PRODUCT-1: the product's full-paper marks (Maths 80, Chemistry 70) and its subject name ("Maths" | "Chemistry") and its
+   *  series name in copy ("Class 12 Maths Test Series · Standard (041)" / "Class 12 Chemistry Test Series (043)"). */
+  fullMarks: number;
+  subjectLabel: "Maths" | "Chemistry";
+  seriesName: string;
 }
 
 export const PaperClassContext = createContext<C12PaperClass | null>(null);

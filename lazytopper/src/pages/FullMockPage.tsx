@@ -362,8 +362,13 @@ export default function FullMockPage() {
   const readPageRecords = (uid: string | null | undefined) =>
     pc ? getSessionRecordsFromCloudIn(uid, "c12").then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
   const grade = pc ? "12" : params.grade || "10";
+  // `subject` keys the Class 10 blueprints / draws (Maths | Science). CHEM-PRODUCT-1: a Class 12 paper's OWN subject comes from its
+  // product (Chemistry 043 -> "Chemistry", never "Science") and is what its record, sitting and analysis carry.
   const subject = pc ? "Maths" : subjectFromParam(params.subject || sp.get("subject") || "Maths");
-  const sessionSubject: SessionSubject = subject === "Science" ? "science" : "maths";
+  const paperClassSubject: FMSubject | "Chemistry" = pc?.product === "chemistry" ? "Chemistry" : subject;
+  const sessionSubject: SessionSubject = paperClassSubject === "Chemistry" ? "chemistry" : subject === "Science" ? "science" : "maths";
+  /** The Class 10 Maths | Science key the Class 10-only helpers (download limits, Board Pass offers) take. */
+  const c10SessionSubject: "maths" | "science" = subject === "Science" ? "science" : "maths";
   // TEST-SERIES-1 — `?paper=<n>` opens series Full Mock #n: the SAME paper as PDF Mock #n, for every student.
   // Kill switch: VITE_TEST_SERIES_DISABLED=1 (the param is then ignored and the fresh mock opens, as before).
   // C12-TS-RUNNER-1: a Class 12 paper's number comes from its route (always a series paper).
@@ -771,7 +776,7 @@ export default function FullMockPage() {
       saveFullMockPaperSnapshot(user, {
         code: eff.code,
         name: eff.name,
-        subject,
+        subject: paperClassSubject,
         grade,
         paper: a.paper,
         startedAt: a.startedAt,
@@ -826,7 +831,7 @@ export default function FullMockPage() {
     saveFullMockSession(sessionUid, {
       code: a.code,
       name: a.name,
-      subject,
+      subject: paperClassSubject,
       grade,
       paper: a.paper,
       startedAt: a.startedAt,
@@ -1084,7 +1089,7 @@ export default function FullMockPage() {
       saveFullMockSession(sessionUid, {
         code: a.code,
         name: a.name,
-        subject,
+        subject: paperClassSubject,
         grade,
         paper: a.paper,
         startedAt: a.startedAt,
@@ -1106,7 +1111,7 @@ export default function FullMockPage() {
       saveFullMockPaperSnapshot(user, {
         code: a.code,
         name: a.name,
-        subject,
+        subject: paperClassSubject,
         grade,
         paper: a.paper,
         startedAt: a.startedAt,
@@ -2113,7 +2118,7 @@ export default function FullMockPage() {
     }
     setDownloading(true); // busy BEFORE the guard: it can take a moment, and a second tap must do nothing
     setPdfError(null);
-    if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: sessionSubject }))) {
+    if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: c10SessionSubject }))) {
       setDownloading(false);
       return;
     }
@@ -2152,7 +2157,7 @@ export default function FullMockPage() {
               saveFullMockPaperSnapshot(user, {
                 code: dl.code,
                 name: dl.name,
-                subject,
+                subject: paperClassSubject,
                 grade,
                 paper: dlPaper,
                 // Not a sitting: the download moment, and no in-app duration.
@@ -2279,7 +2284,7 @@ export default function FullMockPage() {
     if (!paperForExport || downloading || !seriesDownloadAccess) return;
     setDownloading(true);
     setPdfError(null);
-    if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: sessionSubject }))) {
+    if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: c10SessionSubject }))) {
       setDownloading(false);
       return;
     }
@@ -2949,7 +2954,7 @@ export default function FullMockPage() {
                     )}
                     {/* PASS-OWNER-PACKS-1: a Board Pass owner who just downloaded this paper - ONE quiet line, this subject's Mock Pack. */}
                     {!pc && downloadedNote && isSignedIn && (
-                      <PassOwnerOfferLazy placement="pass_download" hint={{ subject: sessionSubject }} />
+                      <PassOwnerOfferLazy placement="pass_download" hint={{ subject: c10SessionSubject }} />
                     )}
 
                     {/* CBSE-PAGE-1 — a real <Link>, deliberately OUTSIDE
@@ -3459,7 +3464,7 @@ export default function FullMockPage() {
                 </div>
               </div>
               {/* PASS-OWNER-PACKS-1: a fully graded mock - ONE card under the result, this subject's Mock Pack (Board Pass owners only). */}
-              {!pc && <PassOwnerOfferLazy placement="pass_mock" hint={{ subject: sessionSubject }} />}
+              {!pc && <PassOwnerOfferLazy placement="pass_mock" hint={{ subject: c10SessionSubject }} />}
             </div>
           )}
 
@@ -3489,7 +3494,7 @@ export default function FullMockPage() {
                       }),
                 questionIds: [...activeMock.paper.questions].sort((x, y) => x.qNumber - y.qNumber).map((q) => String(q.id ?? "")),
               }}
-              secondsPerMark={FULL_MOCK_SECONDS_PER_MARK}
+              secondsPerMark={pc ? (180 * 60) / pc.fullMarks : FULL_MOCK_SECONDS_PER_MARK}
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, activeMock.code) : location.pathname}
             />
           </Suspense>
