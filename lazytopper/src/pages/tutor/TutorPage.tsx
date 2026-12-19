@@ -1212,9 +1212,13 @@ const TUTOR_CSS = `
 .lt-tutor__prevdel { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--lt-line); background: #fff; font-size: 18px; line-height: 1; cursor: pointer; color: var(--lt-ink); }
 .lt-tutor__phint { margin: 0 0 4px 2px; font-size: 12px; line-height: 1.3; color: var(--lt-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lt-tutor__photoerr { margin: 0 0 6px; font-size: 13px; line-height: 1.4; color: #b42318; font-weight: 600; }
-.lt-tutor__s span {
+/* TUTOR-FIX-1219 ([FU-TUTOR-STUDENT-BUBBLE-NESTED-SPAN]): the bubble is the ONE direct child span. A descendant selector
+   also styled MathText's own spans as nested bubbles (each block, padded, max-width 82% of the one around it), so "hi"
+   came out one letter per line. Inner spans stay plain inline text. */
+.lt-tutor__s > span {
   display: block;
   width: fit-content;
+  min-width: 0;
   background: var(--lt-green);
   color: #fff;
   font-size: 14.5px;

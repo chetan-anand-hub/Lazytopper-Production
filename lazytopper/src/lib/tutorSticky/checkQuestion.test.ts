@@ -1,6 +1,6 @@
 // TUTOR-STICKY-1 — the one-tap check: objective, key-resolving, same concept when possible, deterministic.
 import { describe, expect, it } from "vitest";
-import { gradeCheckPick, selectCheckQuestion, type CheckBankRow } from "./checkQuestion";
+import { checkHintOf, gradeCheckPick, selectCheckQuestion, type CheckBankRow } from "./checkQuestion";
 
 const mcq = (id: string, subtopic: string, over: Partial<CheckBankRow> = {}): CheckBankRow => ({
   id,
@@ -58,5 +58,36 @@ describe("gradeCheckPick", () => {
     expect(gradeCheckPick(q, 2)).toBe(true);
     expect(gradeCheckPick(q, 0)).toBe(false);
     expect(gradeCheckPick(q, 9)).toBe(false);
+  });
+});
+
+
+describe("TUTOR-FIX-1219 checkHintOf (one hint before the answer)", () => {
+  const options = ["Respiration", "Photosynthesis", "Transpiration", "Digestion"];
+  const HINT = "Think about what chlorophyll does with sunlight, water and carbon dioxide.";
+  it("the first worked step is the hint when it does not give the key away", () => {
+    expect(checkHintOf([HINT, "Plants make glucose.", "Answer: (b)"], options, 1)).toBe(HINT);
+  });
+  it("no hint when the step names the verdict, an option letter, ticks options or names an option's text", () => {
+    expect(checkHintOf(["The answer is photosynthesis.", "x"], options, 1)).toBeNull();
+    expect(checkHintOf(["Option (b) is right.", "x"], options, 1)).toBeNull();
+    expect(checkHintOf(["temperature increases (i) ✓", "x"], options, 1)).toBeNull();
+    expect(checkHintOf(["Digestion happens in animals, not here.", "x"], options, 1)).toBeNull();
+  });
+  it("no hint from a single-step row (the step is the answer) or no steps", () => {
+    expect(checkHintOf([HINT], options, 1)).toBeNull();
+    expect(checkHintOf([], options, 1)).toBeNull();
+  });
+  // Review of #2167 — every leak the reviewer found returns null (the tutor gives the hint instead).
+  it.each<[string, string[], number]>([
+    ["Sum of zeroes = -b/a = 4 + 5 = 9", ["7", "9", "11", "13"], 1],
+    ["HCF(12, 18) = 6", ["2", "3", "6", "9"], 2],
+    ["tan 60° = √3", ["1", "√3", "1/√3", "2"], 1],
+    ["Use sin 30° = 1/2, so height = 25 m", ["25 m", "50 m", "25√3 m", "100 m"], 0],
+    ["Zinc is more reactive than copper, so it displaces copper", ["Displacement", "Combination", "Decomposition", "Double displacement"], 0],
+    ["The discriminant b² − 4ac = 0 means equal roots", ["Two distinct real roots", "Two equal real roots", "No real roots", "More than two roots"], 1],
+    ["To reverse it we need an acid.", ["Baking powder", "Lime", "Ammonium hydroxide solution", "Hydrochloric acid"], 3],
+  ])("leak: %s -> null", (step, opts, key) => {
+    expect(checkHintOf([step, "x"], opts, key)).toBeNull();
   });
 });

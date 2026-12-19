@@ -97,8 +97,27 @@ describe("TUTOR-INPUT-1", () => {
     const span = document.querySelector(".lt-tutor__s span") as HTMLElement;
     expect(span.textContent).toBe("first line\nsecond line");
     const css = Array.from(document.querySelectorAll("style")).map((s) => s.textContent).join("\n");
-    expect(css).toMatch(/\.lt-tutor__s span \{[^}]*display: block;/);
-    expect(css).toMatch(/\.lt-tutor__s span \{[^}]*max-width: 82%;/);
-    expect(css).toMatch(/\.lt-tutor__s span \{[^}]*white-space: pre-wrap;/);
+    expect(css).toMatch(/\.lt-tutor__s > span \{[^}]*display: block;/);
+    expect(css).toMatch(/\.lt-tutor__s > span \{[^}]*max-width: 82%;/);
+    expect(css).toMatch(/\.lt-tutor__s > span \{[^}]*white-space: pre-wrap;/);
+  });
+
+  it("TUTOR-FIX-1219: only the bubble itself is styled; MathText's inner spans are not nested bubbles (the 'h / i' bug)", () => {
+    H.messages = [
+      { role: "user", content: "hi" },
+      { role: "tutor", content: "ok" },
+    ];
+    mount();
+    const bubble = document.querySelector(".lt-tutor__s > span") as HTMLElement;
+    expect(bubble.textContent).toBe("hi");
+    // MathText renders its own <span> inside the bubble: that span must not match the bubble rule.
+    const inner = bubble.querySelector("span");
+    expect(inner).not.toBeNull();
+    expect(inner!.matches(".lt-tutor__s > span")).toBe(false);
+    const css = Array.from(document.querySelectorAll("style")).map((s) => s.textContent).join("\n");
+    // No descendant-wide rule is left that would also style the inner spans.
+    expect(css).not.toMatch(/\.lt-tutor__s span\s*\{/);
+    expect(css).toMatch(/\.lt-tutor__s > span \{[^}]*width: fit-content;/);
+    expect(css).toMatch(/\.lt-tutor__s > span \{[^}]*overflow-wrap: anywhere;/);
   });
 });

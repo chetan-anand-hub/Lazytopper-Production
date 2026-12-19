@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { TutorTurn } from "../../ai/tutorClient";
 import { checkToKeep, keepsCheckInThread, quickCheckTargets, refersToCheck } from "./tutorQuickCheck";
+import { checkHintAsk } from "../../components/tutorSticky/TutorCheckCard";
 
 const u = (content: string, check?: TutorTurn["check"]): TutorTurn => ({ role: "user", content, ...(check ? { check } : {}) });
 const t = (over: Partial<TutorTurn> = {}): TutorTurn => ({ role: "tutor", content: "ok", ...over });
@@ -24,6 +25,12 @@ describe("TUTOR-QUICKCHECK-CTX-1 - which checks the tutor is told about", () => 
     expect(quickCheckTargets([u("why B?", { q: "Q1", pick: "x", correct: false }), t({ kind: "return-result" }), u("why?")])).toEqual([]);
     const later = Array.from({ length: 6 }, () => [t(), u("next")]).flat();
     expect(quickCheckTargets([u("why B?", { q: "Q1", pick: "x", correct: false }), ...later])).toEqual([]);
+  });
+
+  it("TUTOR-FIX-1219: the card's own first-wrong-tap hint ask keeps the same card for the second try", () => {
+    const ask = u(checkHintAsk("C"), { q: "Q1" });
+    expect(quickCheckTargets([ask])).toEqual([{ q: "Q1", onScreen: true, hinted: false, asked: true }]);
+    expect(checkToKeep([ask, t({ content: "Not quite. Which ion makes a solution acidic?" })])).toBe("Q1");
   });
 
   it("TUTOR-LOOP-1: one hint only - the second ask on the same untapped check is marked hinted", () => {

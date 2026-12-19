@@ -18,7 +18,7 @@ vi.mock("./useDailyFix", () => ({ useDailyFix: () => fix.state }));
 const recordAttemptMock = vi.hoisted(() => vi.fn((..._args: unknown[]) => "recorded"));
 vi.mock("../../services/practiceInsights", () => ({ recordAttempt: recordAttemptMock }));
 
-import TutorCheckCard, { CHECK_RIGHT_COPY, CHECK_RIGHT_NEUTRAL_COPY, TutorNextFix } from "./TutorCheckCard";
+import TutorCheckCard, { CHECK_RIGHT_COPY, CHECK_RIGHT_NEUTRAL_COPY, CHECK_TRY_AGAIN_COPY, TutorNextFix, checkHintAsk } from "./TutorCheckCard";
 import * as analytics from "../../analytics/analytics";
 import { readClearedFixes, istDay } from "../../lib/tutorSticky/dailyFix";
 
@@ -123,11 +123,63 @@ describe("TutorCheckCard", () => {
     expect(readClearedFixes("u1")).toEqual({});
   });
 
-  it("a wrong tap: shows the key, never clears the fix, offers to explain", async () => {
+  it("TUTOR-FIX-1219: the FIRST wrong tap gives the row's own hint, reveals nothing, and lets the student try again", async () => {
+    recordAttemptMock.mockClear();
+    bank.rows = [{
+      ...row,
+      questionText: "Which process makes food in green plants?",
+      options: ["Respiration", "Photosynthesis", "Transpiration", "Digestion"],
+      answer: "Photosynthesis",
+      solutionSteps: ["Think about what chlorophyll does with sunlight, water and carbon dioxide.", "Plants make glucose this way.", "Answer: (b)"],
+    }];
+    const cb = mount({ user: { uid: "u1", isLocalSession: false } as never });
+    await screen.findByTestId("tutor-check");
+    fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
+    const hint = screen.getByTestId("tutor-check-hint").textContent ?? "";
+    expect(hint).toContain(CHECK_TRY_AGAIN_COPY);
+    expect(hint).toContain("Hint: Think about what chlorophyll does");
+    expect(hint).not.toMatch(/answer is|photosynthesis/i);
+    expect(screen.queryByTestId("tutor-check-result")).toBeNull();
+    expect(cb.onAsk).not.toHaveBeenCalled();
+    expect(cb.onResolved).not.toHaveBeenCalled();
+    // the wrong option is locked; the others stay open
+    expect((screen.getByTestId("tutor-check-opt-0") as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByTestId("tutor-check-opt-2") as HTMLButtonElement).disabled).toBe(false);
+    // second try right: the result shows; not recorded as mastery (a hint was given)
+    fireEvent.click(screen.getByTestId("tutor-check-opt-1"));
+    expect(screen.getByTestId("tutor-check-result").textContent).toContain("Right");
+    expect(cb.onResolved).toHaveBeenCalledWith(true);
+    expect(recordAttemptMock).not.toHaveBeenCalled();
+  });
+
+  it("TUTOR-FIX-1219: a row with no honest hint asks the tutor for ONE hint (the hint path), never a generic line", async () => {
     const cb = mount();
+    await screen.findByTestId("tutor-check");
+    fireEvent.click(screen.getByTestId("tutor-check-opt-2"));
+    expect(cb.onAsk).toHaveBeenCalledWith(checkHintAsk("C"));
+    expect(screen.getByTestId("tutor-check-hint").textContent).toBe(CHECK_TRY_AGAIN_COPY);
+    expect(screen.queryByTestId("tutor-check-result")).toBeNull();
+    expect(cb.onResolved).not.toHaveBeenCalled();
+  });
+
+  it("TUTOR-FIX-1219: after the tutor's hint (card kept), a wrong tap shows the answer straight away", async () => {
+    const cb = mount({ keepId: "Q-NEW", excludeIds: ["Q-NEW"] });
     await screen.findByTestId("tutor-check");
     fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
     expect(screen.getByTestId("tutor-check-result").textContent).toContain("The answer is B.");
+    expect(cb.onAsk).not.toHaveBeenCalled();
+  });
+
+  it("a wrong tap after the hint: shows the key, never clears the fix, offers to explain", async () => {
+    const cb = mount();
+    await screen.findByTestId("tutor-check");
+    fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
+    expect(screen.queryByTestId("tutor-check-result")).toBeNull();
+    cb.onAsk.mockClear();
+    fireEvent.click(screen.getByTestId("tutor-check-opt-2"));
+    expect(screen.getByTestId("tutor-check-result").textContent).toContain("The answer is B.");
+    // the explanation is shown with the answer
+    expect(screen.getByTestId("tutor-check-result").textContent).toContain("Resistance is measured in ohm.");
     expect(cb.onResolved).toHaveBeenCalledWith(false);
     expect(track).not.toHaveBeenCalledWith("tutor_check_correct", expect.anything());
     expect(readClearedFixes("u1")).toEqual({});

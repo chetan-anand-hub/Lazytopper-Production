@@ -6,6 +6,7 @@ import { describe, it, expect } from "vitest";
 import {
   detectOfferIntent,
   offerForTutorTurn,
+  replyOffersPractice,
   practiceCountForThread,
   practiceCountFromText,
   OFFER_INTENT_TABLE,
@@ -142,6 +143,15 @@ describe("T11 · offerForTutorTurn — the model's tag wins, the rule fills the 
   });
   it("a return opener never gains an offer from the rule", () => {
     expect(offerForTutorTurn([u("grade my answer"), t({ kind: "return-result" })], 1)).toBeNull();
+  });
+  it("TUTOR-FIX-1219: a reply that promises practice questions gets the practice CTA (never a dead end)", () => {
+    const msgs = [u("what are acids?"), t({ content: "Acids give H+ ions in water. The app can give you some practice questions on acids." })];
+    expect(offerForTutorTurn(msgs, 1)).toBe("practice");
+    expect(replyOffersPractice("Tap Practise this chapter for a couple of board questions.")).toBe(true);
+    expect(replyOffersPractice("Board practice matters: write the unit every time.")).toBe(false);
+    expect(replyOffersPractice("Practice makes perfect.")).toBe(false);
+    // the model's own tag and the student's ask still win
+    expect(offerForTutorTurn([u("grade my answer"), t({ content: "Some practice questions help too." })], 1)).toBe("check-improve");
   });
 });
 

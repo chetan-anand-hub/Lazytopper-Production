@@ -166,6 +166,24 @@ async function buildLiveCases(): Promise<Record<string, string>> {
     language: "English",
     nowMs: FIXED_NOW_MS,
   });
+  // TUTOR-FIX-1219 — a chapter that can draw, with a graded brief: pins the DRAWINGS block and the whole-split line.
+  cases["tutor.maths.drawSplit"] = tutor.buildTutorSystemPrompt({
+    topicLabel: "Some Applications of Trigonometry",
+    subject: "maths",
+    language: "English",
+    nowMs: FIXED_NOW_MS,
+    drawKinds: ["heights"],
+    brief: {
+      hasData: true,
+      windowLabel: "last 30 days",
+      chapter: {
+        name: "Some Applications of Trigonometry",
+        marksLost: 7,
+        byGroup: { knowledge: 0.5, careless: 2.5, examTechnique: 2.5, notAttempted: 1, unrecorded: 1.5 },
+        topGroup: "careless",
+      },
+    },
+  });
   cases["tutor.cold"] = tutor.buildTutorSystemPrompt({
     topicLabel: "Class 10 Maths and Science",
     subject: "",
