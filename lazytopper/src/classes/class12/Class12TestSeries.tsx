@@ -655,6 +655,8 @@ function Class12Footer({ paperSlug, maths = true }: { paperSlug: string; maths?:
       <span>{`© 2026 ${LEGAL_ENTITY_NAME}`}</span>
       <Link to="/class-12">Class 12 home</Link>
       {maths && <Link to={class12SurfacePath("maths", "exam-trends", paperSlug)}>Class 12 Maths exam trends</Link>}
+      {/* CHIPS-2027-1: Chemistry's footer names its own Exam Trends (the Chemistry page is on only with VITE_C12_CHEM=1). */}
+      {!maths && <Link to={class12SurfacePath("chemistry", "exam-trends")}>Class 12 Chemistry exam trends</Link>}
       <Link to="/legal/privacy">Privacy</Link>
       <Link to="/legal/terms">Terms</Link>
       <Link to="/legal/refund">Cancellation Policy</Link>

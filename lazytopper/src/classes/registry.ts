@@ -130,7 +130,8 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     idPrefix: "C12C",
     topicKeyPrefix: "c12-chem-",
     get surfaces(): readonly Class12SurfaceKey[] {
-      return c12ChemEnabled() ? ["test-series"] : [];
+      // CHIPS-2027-1: Chemistry Exam Trends (/class-12/chemistry/exam-trends) goes live with the rest of Chemistry.
+      return c12ChemEnabled() ? ["exam-trends", "test-series"] : [];
     },
   },
   {

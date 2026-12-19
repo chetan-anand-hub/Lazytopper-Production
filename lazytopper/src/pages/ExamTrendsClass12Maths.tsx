@@ -37,6 +37,65 @@ import { EXAM_TRENDS_CLASS12_STYLES } from "./examTrendsClass12.styles";
 
 type Band = Class12TopicTier;
 
+/**
+ * CHIPS-2027-1 (Chemistry exam trends): the card's data shape, read structurally so a subject other than Maths can feed the SAME
+ * component. Class12TopicTrend (Maths) fits it unchanged.
+ */
+export interface C12TrendTopicView {
+  topicKey: string;
+  name: string;
+  unit?: string;
+  weightagePercent: number;
+  tier: Class12TopicTier;
+  volatile: boolean;
+  summary: string;
+  description: string;
+  subPattern: string;
+  conceptWeightage: Record<string, number>;
+  evidence: {
+    avgMarks10y: number;
+    perYear: Record<string, number | null>;
+    papersWith5PlusMarksPct: number;
+    singlePaperRange: [number, number] | readonly number[];
+    confidence: Class12TopicTrend["evidence"]["confidence"];
+    note?: string;
+    bankIncompleteNote?: string;
+  };
+}
+
+/** The subject's own figures and the few sentences that name them. MATHS_TRENDS_CONFIG reproduces the Maths page exactly. */
+export interface C12TrendsConfig {
+  /** data-exam-trends attribute value. */
+  dataAttr: string;
+  /** The hero's evidence chip ("10 CBSE board exams, 2016 to 2026"). */
+  heroChip: string;
+  examYears: readonly string[];
+  /** The scale every per-exam figure is on ("an 80-mark scale"). */
+  scaleLabel: string;
+  expectedMarks: (t: C12TrendTopicView) => number;
+  /** The first line of the card's detail ("Unit III: Calculus (35 marks in CBSE's paper design)."). */
+  unitLine: (t: C12TrendTopicView) => string;
+  /** One exam's entry in "Marks in each exam": "2018 (one paper set) 12.9", "2022 (Term II) not assessed". */
+  yearCell: (year: string, t: C12TrendTopicView) => string;
+}
+
+export const MATHS_TRENDS_CONFIG: C12TrendsConfig = {
+  dataAttr: "class12-maths",
+  heroChip: `${CLASS12_TRENDS_EXAM_COUNT} CBSE board exams, 2016 to 2026`,
+  examYears: CLASS12_TRENDS_EXAM_YEARS,
+  scaleLabel: "an 80-mark scale",
+  expectedMarks: (t) => class12ExpectedMarks(t),
+  unitLine: (t) => {
+    const unit = class12UnitMarks[t.unit as keyof typeof class12UnitMarks];
+    return `Unit ${t.unit}: ${unit.name} (${unit.cbseMarks} marks in CBSE's paper design).`;
+  },
+  yearCell: (y, t) => {
+    const v = t.evidence.perYear[y];
+    const tag = y === "2017" ? " (published collection)" : y === "2018" ? " (one paper set)" : y === "2022" ? " (Term II)" : "";
+    return `${y}${tag} ${v === null || v === undefined ? "not assessed" : fmt1(v)}`;
+  },
+};
+
 const BAND_ORDER: Band[] = ["must-crack", "high-roi", "good-to-do"];
 
 const BAND_DISPLAY: Record<Band, { label: string; definition: string; defaultOpen: boolean }> = {
@@ -122,14 +181,15 @@ function ChapterCard({
   topic,
   maxMarks,
   actions,
+  config,
 }: {
-  topic: Class12TopicTrend;
+  topic: C12TrendTopicView;
   maxMarks: number;
   actions?: React.ReactNode;
+  config: C12TrendsConfig;
 }) {
-  const marks = class12ExpectedMarks(topic);
+  const marks = config.expectedMarks(topic);
   const ev = topic.evidence;
-  const unit = class12UnitMarks[topic.unit];
   const [lo, hi] = ev.singlePaperRange;
   const within = Object.entries(topic.conceptWeightage).sort((a, b) => b[1] - a[1]);
   return (
@@ -172,21 +232,15 @@ function ChapterCard({
 
           <details className="lt-et-within">
             <summary>Marks by exam, and where they sit inside this chapter</summary>
-            <p>
-              Unit {topic.unit}: {unit.name} ({unit.cbseMarks} marks in CBSE&apos;s paper design).
-            </p>
+            <p>{config.unitLine(topic)}</p>
             <p>{topic.summary}</p>
             <p>
-              Over the 10 exams it averaged {fmt1(ev.avgMarks10y)} marks a paper (recent exams counted more) and
+              Over the {config.examYears.length} exams it averaged {fmt1(ev.avgMarks10y)} marks a paper (recent exams counted more) and
               carried 5 or more marks in about {ev.papersWith5PlusMarksPct}% of them.
             </p>
             <p>
-              Marks in each exam (on an 80-mark scale, syllabus-adjusted):{" "}
-              {CLASS12_TRENDS_EXAM_YEARS.map((y) => {
-                const v = ev.perYear[y];
-                const tag = y === "2017" ? " (published collection)" : y === "2018" ? " (one paper set)" : y === "2022" ? " (Term II)" : "";
-                return `${y}${tag} ${v === null ? "not assessed" : fmt1(v)}`;
-              }).join(", ")}
+              Marks in each exam (on {config.scaleLabel}, syllabus-adjusted):{" "}
+              {config.examYears.map((y) => config.yearCell(y, topic)).join(", ")}
               .
             </p>
             <p>Inside the chapter, in the current paper pattern:</p>
@@ -213,13 +267,15 @@ function PriorityBand({
   maxMarks,
   onToggleOpen,
   renderActions,
+  config,
 }: {
   band: Band;
-  topics: Class12TopicTrend[];
+  topics: C12TrendTopicView[];
   open: boolean;
   maxMarks: number;
   onToggleOpen: () => void;
-  renderActions?: (topic: Class12TopicTrend) => React.ReactNode;
+  renderActions?: (topic: C12TrendTopicView) => React.ReactNode;
+  config: C12TrendsConfig;
 }) {
   const display = BAND_DISPLAY[band];
   const count = topics.length;
@@ -250,6 +306,7 @@ function PriorityBand({
               topic={topic}
               maxMarks={maxMarks}
               actions={renderActions?.(topic)}
+              config={config}
             />
           ))}
         </div>
@@ -260,9 +317,11 @@ function PriorityBand({
 
 export interface ExamTrendsClass12MathsProps {
   /** Override the data (tests, previews). Defaults to the real Class 12 trends. */
-  topics?: Record<string, Class12TopicTrend>;
+  topics?: Record<string, C12TrendTopicView>;
   /** Per-chapter action buttons (Learn, Practice ...), supplied by the routing lane. Renders nothing when absent. */
-  renderActions?: (topic: Class12TopicTrend) => React.ReactNode;
+  renderActions?: (topic: C12TrendTopicView) => React.ReactNode;
+  /** CHIPS-2027-1: the subject's figures and wording; defaults to Maths (the page renders exactly as before). */
+  config?: C12TrendsConfig;
   /** C12 S2: the page's toolbar (subject toggle, paper switch), drawn at the foot of the hero, where Class 10 draws its
    *  Maths | Science toggle. Renders nothing when absent. */
   toolbar?: React.ReactNode;
@@ -272,6 +331,7 @@ export default function ExamTrendsClass12Maths({
   topics = class12MathTopicTrends.topics,
   renderActions,
   toolbar,
+  config = MATHS_TRENDS_CONFIG,
 }: ExamTrendsClass12MathsProps) {
   const [openBands, setOpenBands] = useState<Record<Band, boolean>>(() => ({
     "must-crack": BAND_DISPLAY["must-crack"].defaultOpen,
@@ -284,11 +344,11 @@ export default function ExamTrendsClass12Maths({
     [topics],
   );
   const maxMarks = useMemo(
-    () => sorted.reduce((m, t) => Math.max(m, class12ExpectedMarks(t)), 1),
-    [sorted],
+    () => sorted.reduce((m, t) => Math.max(m, config.expectedMarks(t)), 1),
+    [sorted, config],
   );
   const banded = useMemo(() => {
-    const groups: Record<Band, Class12TopicTrend[]> = { "must-crack": [], "high-roi": [], "good-to-do": [] };
+    const groups: Record<Band, C12TrendTopicView[]> = { "must-crack": [], "high-roi": [], "good-to-do": [] };
     sorted.forEach((t) => groups[t.tier].push(t));
     return groups;
   }, [sorted]);
@@ -296,12 +356,12 @@ export default function ExamTrendsClass12Maths({
   const hasTopics = sorted.length > 0;
 
   return (
-    <div className="lt-et" data-exam-trends="class12-maths">
+    <div className="lt-et" data-exam-trends={config.dataAttr}>
       <style>{EXAM_TRENDS_CLASS12_STYLES}</style>
       <header className="lt-et-hero">
         <span className="lt-et-cred">
           <IconAward />
-          {CLASS12_TRENDS_EXAM_COUNT} CBSE board exams, 2016 to 2026
+          {config.heroChip}
         </span>
         <h1>Exam Trends</h1>
         <p>
@@ -324,6 +384,7 @@ export default function ExamTrendsClass12Maths({
             maxMarks={maxMarks}
             onToggleOpen={() => setOpenBands((prev) => ({ ...prev, [band]: !prev[band] }))}
             renderActions={renderActions}
+            config={config}
           />
         ))
       )}

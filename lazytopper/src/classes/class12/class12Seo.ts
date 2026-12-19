@@ -119,6 +119,13 @@ export const C12_CHEM_SEO_HEADS: Readonly<Record<string, C12SeoHead>> = {
       `board-pattern theory papers, answers step-marked like a CBSE examiner. ${PRICE}.`,
     lastmod: "2026-12-19",
   },
+  // CHIPS-2027-1: the Chemistry tab of the Class 12 Exam Trends page (indexable only while Chemistry is on).
+  "/class-12/chemistry/exam-trends": {
+    title: "Class 12 Chemistry Exam Trends: Chapter Weightage | LazyTopper",
+    description:
+      "CBSE Class 12 Chemistry (043): every chapter ranked into three priority bands from eight CBSE board exams (2018 to 2026).",
+    lastmod: "2026-12-19",
+  },
 };
 /** CHEM-PRODUCT-1: the Maths-only heads that name Chemistry once it is on (the Maths-only text stays when it is off). */
 export const C12_CHEM_SEO_OVERRIDES: Readonly<Record<string, C12SeoHead>> = {
@@ -243,6 +250,7 @@ function c12ChemLlmsLines(): string[] {
   return [
     `- [CBSE Class 12 Chemistry (043) Test Series](${u("/class-12/chemistry/test-series")}): Chemistry 043 mock tests and chapter tests with step marking: ${each}. A separate product; it does not include Maths, and the Maths Test Series do not include it.`,
     `- Is there a CBSE Class 12 Chemistry test series with step marking? Yes: the Class 12 Chemistry (043) Test Series, ${each}: ${u("/class-12/chemistry/test-series")}`,
+    `- [Class 12 Chemistry Exam Trends](${u("/class-12/chemistry/exam-trends")}): every Chemistry (043) chapter ranked into three priority bands from eight CBSE board exams (2018 to 2026)`,
   ];
 }
 
