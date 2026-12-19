@@ -72,17 +72,31 @@ const MAX_HINT = 220;
  * verdict or an option letter, and it must not contain the text of the key option or of any other option (a step that
  * walks through the options is an elimination, not a hint). Otherwise null — never a generic "think again".
  */
+// Review of #2167: a short, numeric or symbolic option ("9", "√3", "25 m") cannot be checked for by words — "4 + 5 = 9"
+// gives it away. Any such option means no row hint (the tutor gives the one hint instead, #2148 path).
+const NOT_WORDY = /[0-9√π∞°²³⁻⁺/=+×÷^]/;
+// Words of the key too common to betray it.
+const KEY_STOP = new Set(["only", "both", "none", "more", "less", "than", "with", "from", "into", "that", "this", "these", "those", "which", "when", "also", "real", "same", "each", "some", "above", "below", "other", "their", "there", "will", "have", "does"]);
+const stemOf = (w: string) => w.slice(0, Math.max(4, Math.min(5, w.length - 2)));
+
 export function checkHintOf(steps: readonly string[], options: readonly string[], correctIndex: number): string | null {
   const first = steps[0];
   if (!first || steps.length < 2 || first.length > MAX_HINT) return null;
   if (GIVES_AWAY.test(first)) return null;
+  if (options.some((o) => NOT_WORDY.test(o) || norm(o).length < 4)) return null;
   const hay = ` ${norm(first)} `;
   for (const o of options) {
-    const n = norm(o);
-    if (n.length >= 2 && hay.includes(` ${n} `)) return null;
+    if (hay.includes(` ${norm(o)} `)) return null;
   }
   const key = norm(options[correctIndex]);
   if (!key) return null;
+  // A stem of any main word of the key in the step betrays it ("Displacement" / "displaces", "equal roots").
+  const words = hay.trim().split(" ");
+  for (const kw of key.split(" ")) {
+    if (kw.length < 4 || KEY_STOP.has(kw)) continue;
+    const stem = stemOf(kw);
+    if (words.some((w) => w.startsWith(stem))) return null;
+  }
   return first;
 }
 

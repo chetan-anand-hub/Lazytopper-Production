@@ -68,3 +68,21 @@ test('honestDrawClaimText: only a pointer at a shown visual is removed; teaching
   assert.equal(honestDrawClaimText('In the figure, AB is the tower.', false, 'X').changed, false);
   assert.equal(honestDrawClaimText('Here is the diagram.', true, 'X').changed, false);
 });
+
+// Review of #2167 — real teaching is never stripped.
+test('NCERT / numbered-figure / how-to-draw sentences are teaching, never a claim', () => {
+  for (const s of [
+    'Look at the diagram of the human heart in NCERT Fig 6.10.',
+    'Here is how you draw the ray diagram in the exam.',
+    'See the graph of V against I in your NCERT.',
+  ]) {
+    assert.equal(honestDrawClaimText(s, false, 'X').changed, false, s);
+  }
+});
+
+test('the net runs only when the student asked to SEE something', async () => {
+  const res = await route('Here is the diagram idea in words: AB is the tower.')({
+    messages: [{ role: 'student', content: 'what is angle of elevation?' }],
+  });
+  assert.equal(res.body.reply, 'Here is the diagram idea in words: AB is the tower.');
+});

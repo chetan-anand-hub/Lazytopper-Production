@@ -125,14 +125,20 @@ describe("TutorCheckCard", () => {
 
   it("TUTOR-FIX-1219: the FIRST wrong tap gives the row's own hint, reveals nothing, and lets the student try again", async () => {
     recordAttemptMock.mockClear();
-    bank.rows = [{ ...row, solutionSteps: ["Recall the unit named after the scientist who related V and I.", "R = V / I is measured in ohm.", "Answer: (b)"] }];
+    bank.rows = [{
+      ...row,
+      questionText: "Which process makes food in green plants?",
+      options: ["Respiration", "Photosynthesis", "Transpiration", "Digestion"],
+      answer: "Photosynthesis",
+      solutionSteps: ["Think about what chlorophyll does with sunlight, water and carbon dioxide.", "Plants make glucose this way.", "Answer: (b)"],
+    }];
     const cb = mount({ user: { uid: "u1", isLocalSession: false } as never });
     await screen.findByTestId("tutor-check");
     fireEvent.click(screen.getByTestId("tutor-check-opt-0"));
     const hint = screen.getByTestId("tutor-check-hint").textContent ?? "";
     expect(hint).toContain(CHECK_TRY_AGAIN_COPY);
-    expect(hint).toContain("Hint: Recall the unit named after the scientist");
-    expect(hint).not.toMatch(/answer is|ohm\b/i);
+    expect(hint).toContain("Hint: Think about what chlorophyll does");
+    expect(hint).not.toMatch(/answer is|photosynthesis/i);
     expect(screen.queryByTestId("tutor-check-result")).toBeNull();
     expect(cb.onAsk).not.toHaveBeenCalled();
     expect(cb.onResolved).not.toHaveBeenCalled();

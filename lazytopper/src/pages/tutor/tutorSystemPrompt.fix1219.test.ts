@@ -1,6 +1,6 @@
 // TUTOR-FIX-1219 — what the tutor prompt SAYS for four live defects of 19 Dec 2026:
 //   (6) "You lost 7 marks: 0.5 concept gap, 2.5 careless, 2.5 exam technique" (= 5.5): the split the model gets is now
-//       one line whose parts are summed in code, with the part on questions left blank named;
+//       one line whose parts are summed in code, with the not-attempted part named;
 //   (3) prose inside a displayed formula; (5) invented mark splits; (8) a practice promise with no button;
 //   (4) "here is the diagram" with nothing drawn.
 import { describe, it, expect } from "vitest";
@@ -20,14 +20,15 @@ describe("(6) the whole split adds up, in the data", () => {
   it("live case: 7 lost = 0.5 + 2.5 + 2.5 + 1.5 unrecorded — every part, and the total, in one line", () => {
     const p = build({ marksLost: 7, byGroup: { knowledge: 0.5, careless: 2.5, examTechnique: 2.5, unrecorded: 1.5 }, topGroup: "careless" });
     expect(p).toContain(
-      "- The WHOLE split, every part (together exactly 7 marks): concept gaps 0.5, careless slips 2.5, exam technique 2.5, no mistake type recorded 1.5. " +
+      "- The WHOLE split, every part (together exactly 7 marks): knowledge gap 0.5, careless slips 2.5, exam technique 2.5, no mistake type recorded 1.5. " +
         "When you tell the student how their marks split, name EVERY part of this line, so the parts add up to the total you say — never only some of them.",
     );
   });
-  it("marks on questions left blank are named, and the total says how much of it was attempted", () => {
+  it("not-attempted marks are named (never called blank: revealed answers share the bucket), and the total says how much was attempted", () => {
     const p = build({ marksLost: 7, byGroup: { knowledge: 0.5, careless: 2.5, examTechnique: 2.5, notAttempted: 3 } });
-    expect(p).toContain("(together exactly 8.5 marks lost in this chapter in all (7 on questions attempted, 1.5 on questions left blank))");
-    expect(p).toContain("left blank (not attempted) 3");
+    expect(p).toContain("(together exactly 8.5 marks lost in this chapter in all (7 on questions attempted, 1.5 not attempted))");
+    expect(p).toContain(", not attempted 3.");
+    expect(p).not.toContain("left blank");
   });
   it("an all-unrecorded chapter gets no split line (its own do-not-attribute line stands)", () => {
     const p = build({ marksLost: 4, byGroup: { unrecorded: 4 } });

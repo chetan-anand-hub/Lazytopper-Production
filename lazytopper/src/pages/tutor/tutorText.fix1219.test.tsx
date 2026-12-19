@@ -20,6 +20,8 @@ describe("single-asterisk emphasis", () => {
     expect(splitItalic("2*3*4 = 24")).toEqual([{ text: "2*3*4 = 24", italic: false }]);
     expect(splitItalic("a * b * c")).toEqual([{ text: "a * b * c", italic: false }]);
     expect(splitItalic("one * star")).toEqual([{ text: "one * star", italic: false }]);
+    expect(splitItalic("(2)*(3)*(4)")).toEqual([{ text: "(2)*(3)*(4)", italic: false }]);
+    expect(splitItalic("5*(x)*2")).toEqual([{ text: "5*(x)*2", italic: false }]);
     const m = "Take \\(a *b* c\\) now";
     expect(splitItalic(m)).toEqual([{ text: m, italic: false }]);
   });
@@ -61,6 +63,13 @@ describe("a sentence inside a formula is shown as wrapping text", () => {
       "\\(h = 50\\,\\text{m}\\)",
       "\\[\\tan 30^\\circ = \\frac{50}{x}\\]",
       "no maths here",
+      // review of #2167: \text{} inside \frac / \sqrt arguments, units with powers, and "=" chains stay maths
+      String.raw`\[\tan 30^\circ = \frac{\text{height of the tower}}{\text{distance from the foot}}\]`,
+      String.raw`\[\text{Molarity} = \frac{\text{moles of solute}}{\text{volume of solution in L}}\]`,
+      String.raw`\[M = \frac{0.5 \text{ mol}}{0.25 \text{ L}} = 2 \text{ mol L}^{-1}\]`,
+      String.raw`\[\text{Area of shaded region} = \text{area of circle} - \text{area of square} = 154 - 98 = 56 \text{ cm}^2\]`,
+      String.raw`\[\begin{aligned} \text{LHS} &= \sin^2\theta + \cos^2\theta \\ &= 1 = \text{RHS} \end{aligned}\]`,
+      String.raw`\[\sqrt{\text{sum of the squares of the two sides}}\]`,
     ]) {
       expect(unwrapProseMath(t)).toBe(t);
     }

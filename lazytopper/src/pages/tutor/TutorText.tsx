@@ -64,7 +64,7 @@ export function splitBold(text: string): TextPart[] {
 // TUTOR-FIX-1219 (item 2) — `*weaker*` showed with its asterisks. One star on each side of a word run, outside maths, is
 // emphasis. Never: a `**` (bold is split first), a line bullet (tidyBullets turns `* ` into `• ` first), a product
 // (`2*3*4`, `a * b`: the star must touch a word on the inside and must NOT touch a word, digit or backslash outside).
-const ITALIC = /(?<![*\w\\])\*(?![\s*])([^*\n]+?)(?<![\s*\\])\*(?![*\w])/g;
+const ITALIC = /(?<![*\w\\)\]])\*(?![\s*(\[])([^*\n]+?)(?<![\s*\\)\]])\*(?![*\w(\[])/g;
 
 export interface ItalicPart {
   text: string;
@@ -98,6 +98,15 @@ const PROSE_WORDS = 6;
 function proseOfFormula(latex: string): string | null {
   const words = [...latex.matchAll(TEXT_GROUP)].map((m) => m[1]).join(" ").trim().split(/\s+/).filter(Boolean);
   if (words.length < PROSE_WORDS) return null;
+  // Review of #2167: only a SENTENCE is prose. Every \text{} must sit at the top level (never inside \frac / \sqrt
+  // arguments), and outside the \text{} groups there may be only plain numbers, single letters and punctuation — no
+  // ^, _, =, operators or commands (tan 30° = \frac{\text{height}}{...}, "56 \text{ cm}^2" and "= \text{RHS}" stay maths).
+  for (const m of latex.matchAll(TEXT_GROUP)) {
+    const head = latex.slice(0, m.index ?? 0);
+    if ((head.match(/\{/g) ?? []).length !== (head.match(/\}/g) ?? []).length) return null;
+  }
+  const rest = latex.replace(TEXT_GROUP, " ").replace(/\\[,;:! ]|\\q?quad\b|~/g, " ");
+  if (!/^[\sA-Za-z0-9.,;:'()]*$/.test(rest)) return null;
   let out = "";
   let last = 0;
   const addMath = (chunk: string) => {

@@ -709,10 +709,10 @@ const GROUP_LABEL = Object.freeze({
 const TYPED_GROUPS = Object.freeze(['knowledge', 'careless', 'examTechnique', 'notAttempted']);
 // TUTOR-FIX-1219 - the words of the one whole-split line (student-facing phrasing the model can repeat).
 const SPLIT_LABEL = Object.freeze({
-  knowledge: 'concept gaps',
+  knowledge: 'knowledge gap',
   careless: 'careless slips',
   examTechnique: 'exam technique',
-  notAttempted: 'left blank (not attempted)',
+  notAttempted: 'not attempted',
   unrecorded: 'no mistake type recorded',
 });
 
@@ -822,14 +822,15 @@ function briefBlock(brief, { chapter, subj, nowMs } = {}) {
       // TUTOR-FIX-1219 (live 19 Dec: "You lost 7 marks: 0.5 concept gap, 2.5 careless, 2.5 exam technique" = 5.5). The
       // model quoted the typed groups and dropped the rest. The WHOLE split is now one line whose parts are summed here,
       // in code, so the model never adds anything up: every non-zero part, the total they make, and how much of that
-      // total was on questions left blank (the chapter figure above counts attempted questions only).
+      // total was not attempted (blank or revealed share one bucket, so it is never called "blank"; the chapter figure
+      // above counts attempted questions only).
       const parts = [...typed, ...(unrecorded > 0 ? ['unrecorded'] : [])];
       const r1 = (n) => Math.round(n * 10) / 10;
       const total = r1(parts.reduce((s, g) => s + (num(byGroup[g]) || 0), 0));
       const blank = chMarks !== null ? r1(total - chMarks) : 0;
       const whole =
         blank > 0.05 && chMarks !== null
-          ? `${marksText(total)} lost in this chapter in all (${chMarks} on questions attempted, ${blank} on questions left blank)`
+          ? `${marksText(total)} lost in this chapter in all (${chMarks} on questions attempted, ${blank} not attempted)`
           : marksText(total);
       facts.push(
         `- The WHOLE split, every part (together exactly ${whole}): ` +

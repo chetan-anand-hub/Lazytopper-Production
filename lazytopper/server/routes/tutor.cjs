@@ -466,12 +466,14 @@ const DRAW_CLAIM_RE = new RegExp(
     `|\\b${SHOWN_DRAW_WORD}\\s+(?:below|above)\\b|\\b(?:drawn|shown)\\s+(?:below|above)\\b`,
   'i',
 );
+// Review of #2167: a pointer at the NCERT book, a numbered figure, or how to draw it in the exam is teaching, never a claim.
+const DRAW_TEACHING_RE = /\bncert\b|\bfig(?:ure)?\.?\s*\d+(?:\.\d+)?|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\b(?:textbook|your\s+book|in\s+the\s+exam)\b/i;
 function honestDrawClaimText(text, shown, closing) {
   if (shown) return { text, changed: false };
   const items = splitKeepingBreaks(text);
   let changed = false;
   for (const it of items) {
-    if (DRAW_CLAIM_RE.test(it.s)) {
+    if (DRAW_CLAIM_RE.test(it.s) && !DRAW_TEACHING_RE.test(it.s)) {
       changed = true;
       it.s = teachingHalf(it.s, (r) => DRAW_CLAIM_RE.test(r));
       if (!it.s && it.sep !== '\n') it.sep = '';
@@ -1756,7 +1758,8 @@ function createTutorRoute(deps) {
         telemetry.increment('tutor.panel_claim_rewritten');
       }
       // TUTOR-FIX-1219: never "here is the diagram" with nothing shown (a rejected spec already says so).
-      if (!(drawOut.block !== null && !drawing)) {
+      // Review of #2167: only when the student ASKED to see something and nothing was drawn or shown.
+      if (isVisualAsk(studentLast) && !(drawOut.block !== null && !drawing)) {
         const noDraw = honestDrawClaimText(text, !!figure || !!drawing, drawKinds.length ? DRAW_NOT_SHOWN_LINE : NCERT_BUTTON_LINE);
         if (noDraw.changed) {
           text = noDraw.text;
