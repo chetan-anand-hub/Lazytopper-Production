@@ -1111,6 +1111,13 @@ function studentDisputesKey(text) {
 const squashText = (v) => String(v == null ? '' : v).toLowerCase().replace(/\s+/g, ' ').trim();
 function returnedWorkMatchesAnchor(rw, anchor) {
   if (!rw || !anchor) return rw;
+  // TUTOR-PRACTICE-RETURN-1 (review #2173): a Quick Practice handback has no single question to match, and it is
+  // fresh work from THIS visit. Keep its practice part (and the grader's digest of that set) whatever the anchor.
+  if (Array.isArray(rw.practice) && rw.practice.length) {
+    const kept = { practice: rw.practice };
+    if (Array.isArray(rw.steps) && rw.steps.length && !rw.question) kept.steps = rw.steps;
+    return kept;
+  }
   const r = squashText(rw.question);
   const a = squashText(anchor.questionText);
   if (!r) return null;
@@ -2046,6 +2053,7 @@ module.exports = {
   normalizeDemoQuestion,
   normalizeFigures,
   normalizeReturnedWork,
+  returnedWorkMatchesAnchor,
   normalizeAnchorQuestion,
   anchorNoteApplies,
   studentDisputesKey,

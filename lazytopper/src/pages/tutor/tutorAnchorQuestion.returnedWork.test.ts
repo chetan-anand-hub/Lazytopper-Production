@@ -19,3 +19,12 @@ describe("returnedWorkForAnchor", () => {
     expect(returnedWorkForAnchor(null, anchor)).toBeNull();
   });
 });
+
+describe("TUTOR-PRACTICE-RETURN-1 (review #2173) — a practice handback rides an anchored chat", () => {
+  it("keeps the practice items (and the set's digest) whatever question the chat was opened about", () => {
+    const anchor = { id: "x", questionText: "Which mirror is used as a rear-view mirror?" } as Parameters<typeof returnedWorkForAnchor>[1];
+    const rw = { practice: [{ q: 1, pick: "(c) x", correct: false, work: "incidence is 90" }], steps: [{ q: 1, n: 1, description: "d", status: "incorrect" }] };
+    expect(returnedWorkForAnchor(rw, anchor)).toEqual(rw);
+    expect(returnedWorkForAnchor({ question: "zinc and copper sulphate" }, anchor)).toBeNull();
+  });
+});
