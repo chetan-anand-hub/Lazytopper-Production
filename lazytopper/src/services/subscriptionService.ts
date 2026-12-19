@@ -1,5 +1,6 @@
 import { effectiveBoardPassEndMs } from "../config/validity";
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+import { readCachedClass } from "./studentClass"; // C12-SIGNUP-FLOW-1
 
 export type SubscriptionTier = "free" | "trial" | "premium";
 
@@ -632,6 +633,10 @@ export function activateTrial(uid: string): SubscriptionStatus {
   // rank a running paid pass above a trial for any write that still lands late.
   if (existing.passEnd) return existing;
   if (existing.trialStartDate) return existing;
+  // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): Class 12 gets NO trial. Every trial button on this device goes
+  // through here; a Class 12 account (as this device knows it) writes nothing. The SERVER is the authority whatever a
+  // device does: entitlement.cjs serves a trial on a Class 12 account as free, and the trial restore refuses one.
+  if (readCachedClass(uid) === "12") return existing;
 
   const status: SubscriptionStatus = {
     tier: "trial",

@@ -956,6 +956,17 @@ test('comeback: eligibility - 2..30 days, zero activity, once ever, opted out, p
   assert.equal(s.calls.length, before);
 });
 
+test('C12-SIGNUP-FLOW-1: comeback (a /practice/10 link) never goes to a Class 12 student; a Class 10 one still gets it', async () => {
+  const users = { c12: gUser('a@gmail.com'), c10: gUser('b@gmail.com') };
+  const subs = { c12: sub(NOW - 5 * DAY), c10: sub(NOW - 5 * DAY) };
+  const s = setup({ env: ENV_CB, users, subs });
+  s.db.docs.set('studentClasses/c12', { studentClass: '12', setBy: 'signup' });
+  const r = await s.make().runOnce();
+  assert.equal(r.byKind.comeback, 1);
+  assert.deepEqual(s.calls.map((c) => c.body.to[0] || c.body.to), ['b@gmail.com']);
+  assert.ok(!s.calls.some((c) => JSON.stringify(c.body).includes('/practice/10') && JSON.stringify(c.body).includes('a@gmail.com')));
+});
+
 test('comeback: any session record (even not graded) means activity, no email', async () => {
   const s = setup({ env: ENV_CB, subs: { u1: sub(NOW - 5 * DAY) } });
   s.db.docs.set('sessionRecords/u1/records/p', { id: 'p', surface: 'quick-practice', gradedAt: NOW - 4 * DAY, status: 'partial' });
@@ -1083,4 +1094,27 @@ test('send window: EMAIL_SEND_WINDOW_IST override is honoured; the hourly cadenc
   assert.notEqual((await e.runOnce()).reason, 'outside-send-window'); // invalid -> default, sending stays on
   e.schedule();
   assert.equal(timers.find((t) => t[0] === 'i')[2], e.config.intervalMs);
+});
+
+// ── C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): no trial emails for a Class 12 student ─────────────────
+test('C12-SIGNUP-FLOW-1: the D1 trial nudge never goes to a Class 12 student; a Class 10 one still gets it', async () => {
+  const s = setup({ users: { u1: gUser(), c12: gUser('c12@gmail.com') }, subs: { u1: sub(NOW - 25 * HOUR), c12: sub(NOW - 25 * HOUR) } });
+  s.db.docs.set('studentClasses/c12', { studentClass: '12', signupClass: '12', setBy: 'signup' });
+  const r = await s.make().runOnce();
+  assert.equal(r.sent, 1);
+  assert.deepEqual(s.calls.map((c) => c.body.to[0]), ['s@gmail.com']);
+  assert.equal(r.skipped['class-12'], 1);
+  assert.equal(s.db.docs.get('nudgeEmails/c12'), undefined, 'nothing claimed for the Class 12 student');
+});
+
+test('C12-SIGNUP-FLOW-1: founder_checkin never goes to a Class 12 student (signed up as 12, even after a switch)', async () => {
+  const s = setup({ env: ENV_C, subs: { u1: sub(OLD) } });
+  s.db.docs.set('studentClasses/u1', { studentClass: '10', signupClass: '12', setBy: 'switch' });
+  rec(s.db, 'u1', 'r1', NOW - 3 * DAY);
+  rec(s.db, 'u1', 'r2', NOW - 2 * DAY, 'quick-practice');
+  rec(s.db, 'u1', 'r3', NOW - 2 * DAY + 1, 'quick-practice');
+  day(s.db, 'u1', '2026-10-26', { lastSeenMs: NOW - 5 * HOUR });
+  const r = await s.make().runOnce();
+  assert.equal(r.byKind.founder_checkin || 0, 0);
+  assert.equal(s.calls.length, 0);
 });

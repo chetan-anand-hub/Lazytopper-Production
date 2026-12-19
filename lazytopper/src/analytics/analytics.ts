@@ -1164,6 +1164,20 @@ export function trackNamedEvent(name: NamedAnalyticsEvent, data?: { recipient: "
 }
 
 /**
+ * C12-SIGNUP-FLOW-1 - the FIRST page a brand-new account is sent to after sign-up (owner question: "visitors from the
+ * Class 12 ad group - which pages do they land on after sign-up?"). GA4 gets the REDACTED path (normalisePath: no query,
+ * no hash, ids redacted) and the coarse class ("10" / "12"); nothing else. Not a first-party activity event (no allow-list
+ * entry), not a Meta event.
+ */
+export function trackPostSignupLanding(path: string, studentClass: "10" | "12"): void {
+  try {
+    send("event", { name: "post_signup_landing" }, { ga4: { landing_path: normalisePath(path), student_class: studentClass } });
+  } catch {
+    /* analytics must never break the page */
+  }
+}
+
+/**
  * ONE-MINUTE-1 R4 - the first-minute ladder's five measurement events. The vendors (GA4 / Vercel) get the name plus a flat,
  * coarse `data`: `{ correct }` on the tap, `{ seconds_since_ladder_start }` on the typed grade (no question, answer, id or uid).
  * The first-party activity log gets the BARE NAME only (all five are in `NamedAnalyticsEvent` and both allow-lists),

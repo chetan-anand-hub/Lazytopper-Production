@@ -258,6 +258,18 @@ describe("8  what the client actually sends to Firestore", () => {
     expect(payload().tier).toBe("trial");
   });
 
+  it("C12-SIGNUP-FLOW-1: a Class 12 account (cached on this device) gets NO trial - nothing written, status unchanged", async () => {
+    const { cacheClass } = await import("./studentClass");
+    cacheClass("student-c12", "12");
+    setDocMock.mockClear();
+    const after = activateTrial("student-c12");
+    expect(after.tier).not.toBe("trial");
+    expect(after.trialStartDate ?? null).toBeNull();
+    expect(setDocMock).not.toHaveBeenCalled();
+    cacheClass("student-c10", "10");
+    expect(activateTrial("student-c10").tier).toBe("trial");
+  });
+
   it("8b every OTHER write omits trialStartDate, so the merge preserves the pinned value", () => {
     const status: SubscriptionStatus = {
       tier: "free",

@@ -831,3 +831,29 @@ test('GUEST-ABANDON-1 review D1: a stop recorded for the ADDRESS (guest stop lin
   const s2 = setup();
   assert.equal((await s2.emailer.runOnce()).sent, 1);
 });
+
+// ── C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): no trial emails for a Class 12 student ─────────────────
+test('C12-SIGNUP-FLOW-1: a Class 12 student (studentClasses/{uid}) is never sent the trial-ending email; Class 10 and no-doc still are', async () => {
+  const db = makeDb();
+  db.docs.set('studentClasses/u12', { studentClass: '12', setBy: 'signup' });
+  db.docs.set('studentClasses/u10', { studentClass: '10', setBy: 'signup' });
+  const w = setup({
+    db,
+    users: { u12: googleUser('c12@example.com'), u10: googleUser('c10@example.com'), u0: googleUser('old@example.com') },
+    subs: { u12: trialDoc(NOW - 1.5 * DAY), u10: trialDoc(NOW - 1.5 * DAY), u0: trialDoc(NOW - 1.5 * DAY) },
+  });
+  const r = await w.emailer.runOnce();
+  assert.equal(r.sent, 2);
+  assert.equal(r.skipped['class-12'], 1);
+  assert.equal(db.docs.get(`${TRIAL_EMAILS_COLLECTION}/u12`), undefined, 'no ledger claim for the Class 12 student');
+});
+
+test('C12-SIGNUP-FLOW-1: an unreadable class skips this run (never risks a Class 10 email to a Class 12 student)', async () => {
+  const db = makeDb();
+  const realCollection = db.collection.bind(db);
+  db.collection = (name) => (name === 'studentClasses' ? { doc: () => ({ get: async () => { throw new Error('UNAVAILABLE'); } }) } : realCollection(name));
+  const w = setup({ db });
+  const r = await w.emailer.runOnce();
+  assert.equal(r.sent, 0);
+  assert.equal(r.skipped['class-unreadable'], 1);
+});

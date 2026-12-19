@@ -26,7 +26,8 @@ import { expect, signInThroughLogin, test } from "./support/signedIn";
  *   POST /api/pay/guest/claim  services/guestPay.ts claimOncePerSession (verified-email account, CHECKOUT-WHO-1)
  *   GET  /api/packs/mine       services/packs.ts fetchMyPacks (owned packs; Home / shell)
  */
-const KNOWN_UNRECORDED_API = new Set(["GET /api/user/progress", "POST /api/pay/guest/claim", "GET /api/packs/mine"]);
+// C12-SIGNUP-FLOW-1: + the background class lookup on "/" (a failed read keeps today's home).
+const KNOWN_UNRECORDED_API = new Set(["GET /api/user/progress", "POST /api/pay/guest/claim", "GET /api/packs/mine", "GET /api/student-class"]);
 
 test.beforeEach(({}, testInfo) => {
   // tests/e2e is also the e2e-mobile/-desktop projects' testDir; this spec needs the emulator build.

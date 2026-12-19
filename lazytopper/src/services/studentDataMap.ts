@@ -838,6 +838,25 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "device half of the same capture is the sessionStorage key listed under `local-storage`.",
   },
 
+  // ── Firestore: the student's CBSE class (server-only, C12-SIGNUP-FLOW-1) ─────────
+  {
+    id: "studentClasses",
+    kind: "firestore-collection",
+    path: "studentClasses/{uid}",
+    holds:
+      "Which CBSE class the student is preparing for (Class 10 or Class 12), the class they signed up in, whether it " +
+      "was set at sign-up or changed by the student, and when.",
+    mechanism: "admin-sdk-required",
+    exportable: true,
+    notes:
+      "★★ Written ONLY by server/routes/studentClass.cjs (POST /api/student-class) through the Admin SDK, keyed on the " +
+      "VERIFIED uid: set once at sign-up (create-only, account <= 15 minutes old) or by an explicit class switch. Read " +
+      "by the student's own GET, the lifecycle emails (to skip Class 12 students where no Class 12 email exists) and " +
+      "the admin Students page. NOT declared in firestore.rules — browsers fall through to the deny-all catch-all. " +
+      "Erased with the account and included in the export. The device keeps a copy of the class (not of any " +
+      "entitlement) under the `local-storage` entry.",
+  },
+
   // ── Firestore: the student's approximate city (server-only, VISITOR-GEO-1) ───────
   {
     id: "approxCities",
@@ -1083,6 +1102,9 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     path: "localStorage['lazytopper.*']; sessionStorage['lazytopper.ci.draft.v1']; IndexedDB 'lazytopper.ciDraft'",
     holds:
       "★ Cached mistake logs, check results, attempt dedup keys, progress, streaks and " +
+      "C12-SIGNUP-FLOW-1: localStorage `lazytopper.studentClass` (the last signed-in student's uid and class, 10 or 12, " +
+      "so this device opens the right home and sign-in page; a routing hint, never an entitlement; the record is " +
+      "studentClasses/{uid} on our server). " +
       "auth state mirrored on the device. ACTIVATION-1: plus an in-progress Answer Checker " +
       "question and answer (text in sessionStorage, photos in IndexedDB) held for THIS TAB " +
       "only, for at most 30 minutes, across a sign-in — cleared on restore, on submit and on " +

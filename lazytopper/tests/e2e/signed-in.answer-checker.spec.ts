@@ -58,6 +58,8 @@ const KNOWN_UNRECORDED_API = new Set([
   "POST /api/pay/guest/claim",
   "GET /api/packs/mine",
   "GET /api/usage/me",
+  // C12-SIGNUP-FLOW-1: "/" asks for a signed-in student's class in the background (services/studentClassNet.ts); a failed read keeps today's home, nothing to record.
+  "GET /api/student-class",
 ]);
 
 test.beforeEach(({}, testInfo) => {

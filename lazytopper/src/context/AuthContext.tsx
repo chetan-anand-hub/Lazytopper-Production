@@ -22,6 +22,8 @@ import {
   RecaptchaVerifier,
   signInWithPhoneNumber,
   linkWithPhoneNumber,
+  getAdditionalUserInfo,
+  type UserCredential,
   type User as FirebaseUser,
   type ConfirmationResult,
 } from "firebase/auth";
@@ -40,6 +42,7 @@ import { OTP_NOT_REQUESTED_CODE, RECAPTCHA_NOT_READY_CODE } from "../utils/authS
 import { markNewAccountLanding, markNewAccountLandingIfNew } from "../services/newAccountLanding";
 import { sendVisitSourceIfNewUser, sendVisitSourceOnSignUp } from "../analytics/visitSource";
 import { startTrialForNewAccount, startTrialIfNewAccount } from "../services/newAccountTrial";
+import { currentSignupClass, recordSignupClassLater, type StudentClass } from "../services/studentClass";
 import { startOutboxSync } from "../services/sessionRecordsOutbox";
 import SaveStatusToast from "../components/common/SaveStatusToast";
 import SecondLoginPromptHost from "../components/signinLink/SecondLoginPromptHost";
@@ -51,6 +54,20 @@ import {
   type GoogleFlow,
 } from "../services/signinIntent";
 import { isCheckoutWhoClientEnabled } from "../services/checkoutWhoFlag";
+
+
+/**
+ * C12-SIGNUP-FLOW-1 — Google / phone are one call for a new AND a returning student: record the class only for a NEW
+ * account (`isNewUser`). A returning login never sets or changes a class. Never throws, never blocks.
+ */
+function recordClassIfNewAccount(credential: UserCredential, studentClass: StudentClass): void {
+  try {
+    if (!getAdditionalUserInfo(credential)?.isNewUser || !credential.user) return;
+    recordSignupClassLater(credential.user.uid, studentClass, () => credential.user.getIdToken());
+  } catch {
+    /* a class is never worth a failed sign-in */
+  }
+}
 
 export type AuthUser = {
   uid: string;
@@ -362,7 +379,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         trackSignUpIfNew(credential);
         sendVisitSourceIfNewUser(credential);
-        startTrialIfNewAccount(credential);
+        // C12-SIGNUP-FLOW-1 — the sign-up's class: Google sent us back to /login, so the intent keeps the target.
+        const redirectClass = currentSignupClass(readSigninIntent()?.target ?? null);
+        startTrialIfNewAccount(credential, redirectClass);
+        recordClassIfNewAccount(credential, redirectClass);
         markNewAccountLandingIfNew(credential);
         // A record too old (or malformed) for the Login page to use is cleared here; a usable one
         // is left for Login, which clears it once it has navigated.
@@ -499,7 +519,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sendVisitSourceIfNewUser(credential); // SOURCE-1: this visit's source, once, to our server
     // TRIAL-ON-SIGNUP-1 — a NEW account's 3-day trial starts here, once (same isNewUser
     // gate, inside the helper). Synchronous and before any await: see newAccountTrial.ts.
-    startTrialIfNewAccount(credential);
+    // C12-SIGNUP-FLOW-1 — a Class 12 sign-up gets no trial; its class is recorded once.
+    const googleClass = currentSignupClass();
+    startTrialIfNewAccount(credential, googleClass);
+    recordClassIfNewAccount(credential, googleClass);
     // LOGIN-HOME-1 (owner, 24 Oct 2026; was ACTIVATION-2 C) — a NEW account with no explicit redirect lands on Home.
     markNewAccountLandingIfNew(credential);
   }, []);
@@ -519,7 +542,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sendVisitSourceOnSignUp(() => credential.user.getIdToken()); // SOURCE-1: this visit's source, once, to our server
       // TRIAL-ON-SIGNUP-1 — this call created the account, so the trial starts here, once,
       // BEFORE the updateProfile await below (ordering matters — see newAccountTrial.ts).
-      startTrialForNewAccount(credential?.user?.uid);
+      // C12-SIGNUP-FLOW-1 — a Class 12 sign-up gets no trial; its class is recorded once (this call created the account).
+      const emailClass = currentSignupClass();
+      startTrialForNewAccount(credential?.user?.uid, emailClass);
+      if (credential?.user) recordSignupClassLater(credential.user.uid, emailClass, () => credential.user.getIdToken());
       markNewAccountLanding(); // LOGIN-HOME-1 (was ACTIVATION-2 C) — this call created the account
       const trimmedName = (displayName || "").trim();
       if (trimmedName && credential.user) {
@@ -693,7 +719,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sendVisitSourceIfNewUser(credential); // SOURCE-1: this visit's source, once, to our server
     // TRIAL-ON-SIGNUP-1 — a NEW phone account's trial starts here, once. ⚠ Not on the
     // link path below (confirmLinkPhoneOtp): linking is not a sign-up.
-    startTrialIfNewAccount(credential);
+    // C12-SIGNUP-FLOW-1 — a Class 12 sign-up gets no trial; its class is recorded once.
+    const phoneClass = currentSignupClass();
+    startTrialIfNewAccount(credential, phoneClass);
+    recordClassIfNewAccount(credential, phoneClass);
     markNewAccountLandingIfNew(credential); // LOGIN-HOME-1 (was ACTIVATION-2 C) — not on the link path either
 
     // ── THE NAME ────────────────────────────────────────────────────────────
