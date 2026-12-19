@@ -56,11 +56,18 @@ case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`,
   Bindings (`figures.ts`) have the Class 12 Maths shape; they are not yet spread into `getFiguresForQuestion()`
   (`src/data/visualConceptRegistry.ts`), which is outside this lane.
 
+## Live figure check (opt-in)
+
+`pnpm --filter lazytopper run test:c12chem:figures` (`scripts/c12chem/checkFigures.mjs`; needs Python rdkit, pymupdf, pillow)
+renders the fixture with RDKit and a page crop from a PDF made on the fly. The RDKit SVG must be byte-identical to
+`scripts/c12chem/fixtures/phenol.rdkit.svg` and deterministic. The default vitest run (and CI, which has no RDKit) checks that
+committed SVG instead, so it skips nothing. Run it after any change to `renderFigures.py` or an RDKit upgrade.
+
 ## Guards
 
 `index.test.ts` (classLevel, subject, id families, topicKey, sub-topic ∈ curriculum `in`, banned list, stored section/marks/format,
 "[N mark]" steps — `½`, `1½`, `0.5` all parse — summing to marks, MCQ/A-R four options with the answer among them, PYQ year/set,
 authored code/family, unique ids, no `duplicateOf`, figure bindings + manifest sha256; isolation from the Class 10, 041 and 241
 banks), `notation.guard.test.ts` (no raw `^`/`_`, no ASCII arrows, no ASCII-digit formulas, ions or `× 10-3`),
-`solveTime/solveTime.guard.test.ts`, `pipeline.test.ts` (fixture `scripts/c12chem/fixtures/rows.fixture.json` through the generator).
+`solveTime/solveTime.guard.test.ts`, `pipeline.test.ts` (fixture `scripts/c12chem/fixtures/rows.fixture.json` through the generator, with `--no-figures`).
 Rules live in `guards.ts`. Out-of-syllabus rows are not rows: see `EXCLUDED_ROWS.md`.

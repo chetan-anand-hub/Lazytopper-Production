@@ -1,7 +1,6 @@
 // @vitest-environment node
 // CHEM-INFRA-1: the JSON -> TS pipeline, proven on four hand-made rows (scripts/c12chem/fixtures/rows.fixture.json: an MCQ, a
 // Nernst numerical, a phenol row with a SMILES structure, a kinetics row with an app-drawn SVG graph) plus one duplicateOf row.
-import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -14,7 +13,6 @@ import { checkC12CRows, N_CHARGE, N_SUB, notationErrors, rowNotationErrors } fro
 const FIXTURE = resolve(__dirname, "../../../../../scripts/c12chem/fixtures/rows.fixture.json");
 const tmp = mkdtempSync(join(tmpdir(), "c12chem-"));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
-const hasRdkit = spawnSync("python3", ["-c", "import rdkit"]).status === 0;
 
 describe("CHEM-INFRA-1 generator", () => {
   const out = join(tmp, "bank");
@@ -159,18 +157,15 @@ describe("CHEM-INFRA-1 generator", () => {
     const bad = structuralErrors([{ ...r, topicKey: "c12-chem-solutions", section: "C", marks: 3, format: "Short", source: "authored", figure: { kind: "svg", file: "/tmp/plot.png" } }]);
     expect(bad.join("\n")).toMatch(/svg figure needs file/);
   });
-  it.skipIf(!hasRdkit)("renders the SMILES with RDKit: navy on white, viewBox set, small, deterministic", () => {
-    const pubR = join(tmp, "pubR");
-    run([FIXTURE, "--out", join(tmp, "bankR"), "--public", pubR]);
-    const svgPath = join(pubR, "figures/c12-chem/C12C-LT-ALC-001.svg");
-    const first = readFileSync(svgPath, "utf8");
-    expect(first).toMatch(/viewBox='0 0 \d+ \d+'/);
-    expect(new Set(first.match(/#[0-9A-F]{6}/gi)?.map((c) => c.toUpperCase()))).toEqual(new Set(["#14213D", "#FFFFFF"]));
-    expect(first.length).toBeLessThan(40_000);
-    run([FIXTURE, "--out", join(tmp, "bankR"), "--public", pubR]);
-    expect(readFileSync(svgPath, "utf8")).toBe(first);
-    const manifest = JSON.parse(readFileSync(join(pubR, "figures/c12-chem/manifest.json"), "utf8"));
-    expect(manifest.entries[0]).toMatchObject({ rowId: "C12C-LT-ALC-001", kind: "structure", smiles: "Oc1ccccc1" });
-    expect(manifest.entries[0].sha256).toMatch(/^[0-9a-f]{64}$/);
+  // Live RDKit / PyMuPDF rendering needs Python packages CI does not have, so it is an opt-in check
+  // (pnpm --filter lazytopper run test:c12chem:figures, scripts/c12chem/checkFigures.mjs). The default run checks the committed
+  // RDKit output instead: checkFigures.mjs proves a live render is byte-identical to this fixture.
+  it("the committed RDKit structure (phenol) is navy on white, has a viewBox, is small and passes the served-SVG sanitiser", () => {
+    const svg = readFileSync(resolve(__dirname, "../../../../../scripts/c12chem/fixtures/phenol.rdkit.svg"), "utf8");
+    expect(svg).toMatch(/viewBox='0 0 \d+ \d+'/);
+    expect(new Set(svg.match(/#[0-9A-F]{6}/gi)?.map((c) => c.toUpperCase()))).toEqual(new Set(["#14213D", "#FFFFFF"]));
+    expect(svg.length).toBeLessThan(40_000);
+    expect(() => sanitiseSvg(svg, "phenol")).not.toThrow();
+    expect(svg).not.toMatch(/<\?xml|<!--/);
   });
 });
