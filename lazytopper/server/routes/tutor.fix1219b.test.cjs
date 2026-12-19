@@ -207,3 +207,43 @@ test('"at a height of" from a viewpoint, and a second person, draw nothing', () 
     'A man is 30 m away from a tower; his friend sees it at 60°.',
   ]) assert.equal(autoHeightsSpec(q), null, q);
 });
+
+/* Review of ab3c75a — the unasked path is a WHITELIST. Every trap found so far draws nothing; the templates still draw. */
+const MUST_DRAW_NOTHING = [
+  'From the top of a 60 m high building, the angle of elevation of the top of a tower is 30°.',
+  'From the top of a 10 m building the angle of depression of the top of a pole is 30°.',
+  'A statue 1.6 m tall stands on a pedestal. From a point on the ground the angle of elevation of the top of the statue is 60°.',
+  'A flagstaff stands on the top of a 5 m high building. From a point on the ground the angle of elevation of the top of the flagstaff is 60°.',
+  'A man whose eyes are at a height of 1.5 m sees the top of a tower at 30°.',
+  'A man whose eye level is at a height of 1.6 m sees the top of a tower at 30°.',
+  'A boy on a platform at a height of 2 m sees a kite at 60°.',
+  'From a window at a height of 15 m, the angle of elevation of the top of a tower is 30°.',
+  'A man is 30 m away from a tower; his friend sees it at 60°.',
+  'A boy 1.5 m tall sees a tower at 60°. How far is the tower?',
+  'A wall 5 m high; the ladder makes 30° with the ground. How long is the ladder?',
+  'A ladder leans against a 6 m wall at 60 degrees.',
+  'A 10 m ladder and a 20 m tower, the angle is 30 degrees.',
+  'What is an angle of elevation?',
+  'Two towers of 30 m and 60 m, angle 45 degrees',
+  'A tree breaks due to storm and the broken part bends so that the top of the tree touches the ground making an angle 30° with it. The distance between the foot of the tree to the point where the top touches the ground is 8 m.',
+];
+const MUST_DRAW = [
+  ['A man is 30 m away from a tower and sees its top at an angle of elevation of 60°.', 'distance'],
+  ['A kite is flying at a height of 60 m above the ground. The string attached to the kite is tied to a point on the ground and makes 60° with the ground.', 'height'],
+  ['A circus artist is climbing a 20 m long rope, which is tightly stretched and tied from the top of a vertical pole to the ground. Find the height of the pole, if the angle made by the rope with the ground level is 30°.', 'slant'],
+  [LADDER, 'slant'],
+  ['A tower is 50 m high and the angle of elevation of its top is 30°.', 'height'],
+  ['The shadow of a pole is 20 m long when the sun is at 45 degrees.', 'distance'],
+  ['From a point 40 m from the foot of a tower, the angle of elevation of its top is 30°.', 'distance'],
+  ['A kite is flying with a string of 100 m at 60 degrees.', 'slant'],
+];
+test('whitelist: every trap draws nothing', () => {
+  for (const q of MUST_DRAW_NOTHING) assert.equal(autoHeightsSpec(q), null, q);
+});
+test('whitelist: the templates still draw with the right role', () => {
+  for (const [q, role] of MUST_DRAW) {
+    const r = autoHeightsSpec(q);
+    assert.ok(r, q);
+    assert.ok(role in r, `${q} -> ${JSON.stringify(r)}`);
+  }
+});
