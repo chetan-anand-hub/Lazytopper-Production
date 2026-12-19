@@ -1,3 +1,17 @@
+## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)
+
+**PROVENANCE.** Merge SHAs [git: REST `pulls?state=closed`]; live checks, incident and ads [coordinator]; rulings [owner].
+
+- Merged: `#2165` to `#2175`, `#2177`, `#2178`, `#2180` to `#2186`, `#2188`, `#2187` (23 PRs, 08:47 to 23:16 IST). Open: `#2179` (draft).
+- **Class 12 Chemistry (043) Test Series launched**: grader block, bank infra, bank, product, 30 CT + 50 FM papers, chips, SEO; flag `VITE_C12_CHEM=1` on Vercel and in GitHub Actions variables. Owner bought it; live E2E CT-01 24.5/31, FM-01 59.5/70.
+- Grading: `#2165` adds Chemistry conventions on Class 12 Chemistry questions only; no Class 10 mark rule changed.
+- Incident: `#2181` deployed during the owner's upload; a renamed lazy chunk made the error boundary ask for a reload. `#2185` fixes it; new quiet-window merge rule (NEXT_ACTION).
+- `#2186` found by the owner: a reopened Class 12 sheet said CLASS 10 with no worked solutions. Independent review caught a Class 10 pack-access hole in the same PR, fixed before merge.
+- `#2188` forensics: nothing removed the start-screen answer key; it was only ever on results.
+- Section labels checked against real papers (owner 19:54): Chemistry 043 D = case-based 2 x 4, E = long 3 x 5 (2023 to 2026 papers + 2026-27 SQP); Maths and Class 10 keep D long, E case.
+- Lessons: pinned `guardDownload` counts in `limits.test.tsx` + `limits.packOwned.test.tsx` move with any new download; new clock-reading tests need `node lazytopper/scripts/testClock/dateSensitive.mjs --write`.
+- Ads: "Search | Class 12 Science | Test Series" enabled about 22:15 IST, Rs 500/day.
+
 ## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
 
 **PROVENANCE.** Merge SHA [git: REST `pulls/2162/merge`, content checked on trunk]; live check [owner, 18 Dec 23:52]; rulings [owner].

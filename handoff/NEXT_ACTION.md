@@ -1,3 +1,19 @@
+## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`49abe221`** (`#2188`).
+
+1. **`#2187` NA-INCOMPLETE-1 merged (`14d5655`, 23:16 IST):** live-check Akash's paper FM-C12S-02-S1 (Not attempted 5, Left incomplete 6.5, 38.5/80) on two surfaces; then `[FU-PARENT-LEFT-INCOMPLETE]` and a ruling on `[FU-ME-LEFT-BLANK]`. PERF-3 entry headroom is ~116 bytes in CI: plan a code split before any entry-chunk growth.
+2. **`#2179` TS-OR-CHOICE-1** (draft): internal OR choices in Class 12 papers.
+3. `[FU-SHEET-Q33-LENIENT]`, `[FU-C12-TRIAL-UI]`, `[FU-PERF3-HEADROOM-200B]` (plan a code split before the next entry import).
+4. **Ads:** first day of the Chemistry ad group (Rs 500/day); `[FU-SCIENCE-ADS-NEGATIVES]` when Physics / Biology ad groups come.
+5. Carried: `[FU-C12-APPLIED-CHAPTER-LIST]`, `[FU-C12-LCP-8S]`, `[FU-INP-244]`, production-model Hinglish re-check.
+
+**Merge rule (from the `#2181` incident):** merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open.
+
+**Lessons for lanes.** Any new download changes the pinned `guardDownload` counts in `limits.test.tsx` and `limits.packOwned.test.tsx`: update both. A new test that reads the clock needs `node lazytopper/scripts/testClock/dateSensitive.mjs --write`.
+
+**Owner to-dos (remind):** repo back to private (`[FU-REPO-PRIVATE]`); Google Ads balance; AI Studio backup payment; Meta daily spend from Pallabi; Resend plan; reCAPTCHA Enterprise check.
+
 ## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`d9b7aeeb`** (`#2162`).

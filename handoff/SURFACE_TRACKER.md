@@ -1,3 +1,17 @@
+> **2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new** (Class 12 Chemistry is a new product surface, built to the owner's rulings in DECISION_LOG). **Grading surfaces (CLAUDE.md section 4a):** `#2165` adds the Chemistry block for Class 12 Chemistry Test Series only: Chapter Test and Full Mock (`C12C-CT-NN` / `C12C-FM-NN`, server-stamped via `handleGradeWorksheet`) YES; Answer Checker single and multi, Worksheet, Quick Practice NO (no series admission; per `#2165` body). Class 10 and Class 12 Maths prompts byte-identical (its tests). Live-verified on BOTH reached surfaces (CT-01, FM-01). `#2180` / `#2188` are labels only; `#2187` (merged `14d5655`) splits not-attempted counting on all six surfaces (display only; saved records unchanged + optional field).
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 Chemistry (043) Test Series (NEW) | grader `#2165`; infra `#2166`; bank `#2170`; product `#2168`; papers `#2172`; chips `#2171`; SEO `#2175` | **LIVE** (`VITE_C12_CHEM=1`), owner purchase, live E2E CT-01 24.5/31, FM-01 59.5/70 | `[FU-SHEET-Q33-LENIENT]`; `#2179` OR choices |
+| Class 12 Test Series page | one page with subject tabs (`#2182`); picker parity + taken / not taken colours (`#2174`); sidebar opens current subject (`#2183`) | **merged, live** | - |
+| Graded sheet / scorecard / start screen (section labels) | D / E named by contents: Chemistry D case, E long; Maths and Class 10 D long, E case (`#2180`, `#2188`) | **merged, live** | - |
+| Test Series start screen (all) | answer key PDF next to "Download this test" (`#2188`); a deploy no longer interrupts a sitting (`#2185`) | **merged, live** | - |
+| Reopened Class 12 result / graded sheet | Class 12 header and model answers; reopened answer key; Class 10 pack-access hole closed (`#2186`) | **merged, live** | - |
+| Class 12 paper resume | resumes only its own paper (`#2184`) | **merged, live** | - |
+| Class 12 sign-up, home, My results | stays in Class 12 (`#2177`); no Class 10 tabs (`#2181`) | **merged, live** | `[FU-C12-TRIAL-UI]` |
+| Tutor | `#2167`, `#2169`, `#2173`, `#2178` | **merged, live** | - |
+| Scorecard / parent page / Me (not attempted) | `#2187` **merged `14d5655`** | **live-check owed** | `[FU-PARENT-LEFT-INCOMPLETE]`, `[FU-ME-LEFT-BLANK]` |
+
 > **2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`) (CLAUDE.md section 10).** Merge SHA [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** none changed.
 
 | surface | what moved (PR) | state | owed |
