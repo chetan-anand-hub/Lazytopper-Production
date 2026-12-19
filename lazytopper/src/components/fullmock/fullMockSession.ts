@@ -154,8 +154,20 @@ export function fullMockJobStore(uid: string | null | undefined, code: string): 
   };
 }
 
-/** All of this device's saved mock sessions for a uid (newest first). */
-export function listFullMockSessions(uid: string | null | undefined, ns: RecordsNamespace = "c10"): FullMockSessionState[] {
+/**
+ * C12-RESUME-SCOPE-1 (live defect, 19 Dec 2026): a Class 12 paper page runs ONE paper, but every Class 12 sitting shares the "c12"
+ * namespace - so the Chemistry FM-1 page auto-resumed (and graded) a Maths FM-02 sitting and offered it as "in progress". A Class 12
+ * page passes its paper's worksheet-id prefix (`fm-c12c-01--`; the trailing `--` keeps paper 1 apart from paper 10); a sitting whose
+ * paper does not carry it is not this page's. No prefix (every Class 10 page) = every sitting of the namespace, exactly as before.
+ */
+export function sessionIsOfPaper(s: Pick<FullMockSessionState, "paper">, paperPrefix?: string): boolean {
+  if (!paperPrefix) return true;
+  const wid = s.paper?.worksheetId;
+  return typeof wid === "string" && wid.startsWith(paperPrefix);
+}
+
+/** All of this device's saved mock sessions for a uid (newest first). C12-RESUME-SCOPE-1: `paperPrefix` keeps only that paper's. */
+export function listFullMockSessions(uid: string | null | undefined, ns: RecordsNamespace = "c10", paperPrefix?: string): FullMockSessionState[] {
   if (typeof window === "undefined") return [];
   const prefix = `${KEY_PREFIX}.${uidToken(uid)}.`;
   const out: FullMockSessionState[] = [];
@@ -167,7 +179,7 @@ export function listFullMockSessions(uid: string | null | undefined, ns: Records
       if (!raw) continue;
       try {
         const parsed = JSON.parse(raw);
-        if (isSessionState(parsed) && recordsNamespaceOf(parsed.code) === ns) out.push(parsed);
+        if (isSessionState(parsed) && recordsNamespaceOf(parsed.code) === ns && sessionIsOfPaper(parsed, paperPrefix)) out.push(parsed);
       } catch {
         /* skip an unreadable blob */
       }
@@ -184,8 +196,10 @@ export function findInProgressSession(
   /** MISSING-PAGE-1: codes the account holds as submitted (submittedSittingCodes) — never "in progress". */
   submitted?: ReadonlySet<string>,
   ns: RecordsNamespace = "c10",
+  /** C12-RESUME-SCOPE-1: a Class 12 page's paper prefix - only THAT paper's sitting is "in progress" there. */
+  paperPrefix?: string,
 ): FullMockSessionState | null {
-  return listFullMockSessions(uid, ns).find((s) => s.phase === "taking" && !submitted?.has(s.code)) ?? null;
+  return listFullMockSessions(uid, ns, paperPrefix).find((s) => s.phase === "taking" && !submitted?.has(s.code)) ?? null;
 }
 
 /** Wall-clock remaining time — THE timer. ≤ 0 means the exam is over (the clock

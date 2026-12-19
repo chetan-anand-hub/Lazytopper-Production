@@ -58,7 +58,9 @@ export default function Class12Runner() {
   return (
     <PaperClassContext.Provider value={pc}>
       <div data-class-level="12" data-testid="c12-runner" data-key={pc.paperKey}>
-        <Suspense fallback={null}>{pc.kind === "mock" ? <FullMockPage /> : <ChapterTestPage />}</Suspense>
+        {/* C12-RESUME-SCOPE-1: keyed by the paper, so moving to another paper inside the runner starts that paper's page fresh -
+            no sitting, result or resume check of the previous paper is carried into the new paper's URL. */}
+        <Suspense fallback={null}>{pc.kind === "mock" ? <FullMockPage key={pc.paperKey} /> : <ChapterTestPage key={pc.paperKey} />}</Suspense>
       </div>
     </PaperClassContext.Provider>
   );

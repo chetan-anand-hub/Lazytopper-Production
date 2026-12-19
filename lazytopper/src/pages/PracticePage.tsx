@@ -805,6 +805,7 @@ import {
 } from "../services/quickPracticeGradedSheet";
 import { usePdfDownload } from "../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../components/worksheet/pdfPreload";
+import { useSittingGuard } from "../lib/sittingWarm"; // DEPLOY-MIDTEST-1
 import type { SolutionCheckerSavedWorking } from "../components/question/SolutionChecker";
 import { UpgradeSheet, labelForFeature } from "../components/subscription/UpgradeSheet";
 import QpBoardPassWall from "../components/practice/QpBoardPassWall";
@@ -3489,6 +3490,8 @@ const packTopicKey = useMemo(() => {
   const qpPdf = usePdfDownload();
   // PDF-LIGHT-1: a Quick Practice result on screen -> fetch the PDF engine when idle on a fast connection.
   usePdfPreload(batchResult !== null);
+  // DEPLOY-MIDTEST-1: a Quick Practice set being answered, graded or its result on screen -> hold the sitting guard + warm its chunks.
+  useSittingGuard(sessionAnswers.length > 0 || batchGrading || batchResult !== null);
   const qpClearPdfError = qpPdf.clearError;
   /** Show the scorecard (the Finish tap's own work; the gate's Continue / Skip lands here too). */
   const finishNow = useCallback(() => {

@@ -13,6 +13,7 @@ import { worksheetNomenclature } from "./worksheetModel";
 import { exportGradedWorksheetPdf } from "./worksheetPdfExport";
 import { usePdfDownload } from "./pdfExportStatus";
 import { usePdfPreload } from "./pdfPreload";
+import { useSittingGuard } from "../../lib/sittingWarm"; // DEPLOY-MIDTEST-1
 import { GRADED_SHEET_KIND } from "./WorksheetGradedPrintDoc";
 import ResultsScorecard from "../results/ResultsScorecard";
 import LockedDetailLazy from "../results/LockedDetailLazy";
@@ -357,6 +358,8 @@ export default function WorksheetGradePanel({
   const response = outcome?.response ?? null;
   // PDF-LIGHT-1: a grade on screen -> fetch the PDF engine when idle on a fast connection (never on a slow / metered one).
   usePdfPreload(Boolean(response));
+  // DEPLOY-MIDTEST-1: an answer sheet picked / uploading / grading, or its result on screen -> hold the sitting guard + warm its chunks.
+  useSittingGuard(fileName !== null || imageBase64 !== null || grading || Boolean(response));
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a FRESH grade (a restored grade has no pages and
   // this surface offers no "Upload all pages again" on it). `index` is the row in the result on screen.

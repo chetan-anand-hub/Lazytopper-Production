@@ -4,6 +4,8 @@ import { attemptedMarksLine, attemptedMarksOf, scorePercentLabel } from "../../l
 import { createPortal } from "react-dom";
 import type { CheckSolutionAnnotatedStep } from "../../ai/aiClient";
 import { MathText } from "../question/MathText";
+// DEPLOY-MIDTEST-1: a lost lazy chunk renders nothing here instead of reloading the page mid-sitting.
+import ChunkQuietBoundary from "../ChunkQuietBoundary";
 import {
   ANSWER_MISMATCH_COPY,
   COULD_NOT_READ_COPY,
@@ -886,13 +888,13 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
 
               {/* TS-BOARDSCORE-1 (owner ruling 23 Nov 2026) - a fully graded full-length paper only; absent renders nothing. */}
               {variant.boardScore && (
-                <Suspense fallback={null}>
+                <ChunkQuietBoundary><Suspense fallback={null}>
                   <BoardScoreBlock view={variant.boardScore} />
-                </Suspense>
+                </Suspense></ChunkQuietBoundary>
               )}
 
               {variant.sectionLens && variant.sectionLens.length > 0 && (
-                <Suspense fallback={null}>
+                <ChunkQuietBoundary><Suspense fallback={null}>
                   <SectionTypeLens
                     kind="section"
                     heading="By section"
@@ -906,10 +908,10 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                     }))}
                     note={variant.sectionLensNote}
                   />
-                </Suspense>
+                </Suspense></ChunkQuietBoundary>
               )}
               {variant.typeLens && variant.typeLens.length > 0 && (
-                <Suspense fallback={null}>
+                <ChunkQuietBoundary><Suspense fallback={null}>
                   <SectionTypeLens
                     kind="type"
                     heading="By question type"
@@ -922,7 +924,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                     }))}
                     note={variant.typeLensNote}
                   />
-                </Suspense>
+                </Suspense></ChunkQuietBoundary>
               )}
               {variant.chapterLens && variant.chapterLens.length > 0 && (
                 <ChapterLensBlock
@@ -968,9 +970,9 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                 <GradedSheetBlock answers={variant.gradedAnswers} />
               )}
               {detailLocked && (
-                <Suspense fallback={null}>
+                <ChunkQuietBoundary><Suspense fallback={null}>
                   <LockedDetail scoreLine={scoreLine(variant.score)} />
-                </Suspense>
+                </Suspense></ChunkQuietBoundary>
               )}
               {/* ASK-FIX-1 - one calm upgrade line for non-Premium students, from this result's own marks. */}
               {/* OFFERS-V2 - on a FRESH result it is the one buying block (headline, Board Pass card, pack rows) on all six grading surfaces;
@@ -1000,9 +1002,9 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
               ))}
             </div>
             {variant.writtenCheckOffers && (
-              <Suspense fallback={null}>
+              <ChunkQuietBoundary><Suspense fallback={null}>
                 <WrittenCheckOffers testIdPrefix="scorecard-wc" />
-              </Suspense>
+              </Suspense></ChunkQuietBoundary>
             )}
             {variant.footnote && <p className="lt-sc__foot">{variant.footnote}</p>}
           </div>
