@@ -45,6 +45,10 @@ function paragraphs(path: string): string[] {
     const paper = path === STANDARD ? "Standard Mathematics (041)" : "Applied Mathematics (241)";
     return [`The CBSE Class 12 ${paper} Test Series has ${EACH} on the CBSE 2026-27 pattern, for the 2027 boards.`, MARKING, PRICE];
   }
+  // CHIPS-2027-1: the Chemistry Exam Trends tab (written only once Chemistry is on).
+  if (path === "/class-12/chemistry/exam-trends") {
+    return ["Every CBSE Class 12 Chemistry (043) chapter, ranked into three priority bands from eight CBSE board exams (2018 to 2026), with recent years weighted more; chapter marks are CBSE's own 2026-27 paper design."];
+  }
   if (path === "/class-12/maths/standard/exam-trends") {
     return ["Every CBSE Class 12 Standard Maths (041) chapter, ranked into three priority bands from ten CBSE board exams, with recent years weighted more and adjusted for syllabus changes."];
   }
@@ -59,6 +63,6 @@ function paragraphs(path: string): string[] {
 export function class12NoscriptBody(path: string, chem = false): string {
   const head = c12SeoHeads(chem)[path];
   if (!head) throw new Error(`class12NoscriptBody: ${path} is not an indexable Class 12 page`);
-  const links = [...LINKS, ...(chem ? [["/class-12/chemistry/test-series", "CBSE Class 12 Chemistry (043) Test Series"] as const] : [])].filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
+  const links = [...LINKS, ...(chem ? ([["/class-12/chemistry/test-series", "CBSE Class 12 Chemistry (043) Test Series"], ["/class-12/chemistry/exam-trends", "Class 12 Chemistry Exam Trends"]] as const) : [])].filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
   return `<noscript><main><h1>${esc(head.title.replace(/ \| LazyTopper$/, ""))}</h1>${paragraphs(path).map(p).join("")}<ul>${links.join("")}</ul></main></noscript>`;
 }

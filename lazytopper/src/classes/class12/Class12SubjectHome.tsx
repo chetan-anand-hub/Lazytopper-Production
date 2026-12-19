@@ -12,6 +12,7 @@ import {
 } from "../registry";
 import Class12Page, { Class12PaperSwitch, Class12SubjectToggle, useClass12Title } from "./Class12Page";
 import { readMathsPaper, rememberMathsPaper } from "./paperPref";
+import { Class12SubjectExamTrends } from "./Class12ExamTrends";
 
 /**
  * `/class-12/:subject` — a subject's home, and `/class-12/:subject/:paper` — a paper's home (Class 10 card language).
@@ -174,5 +175,7 @@ export function Class12SubjectSegment() {
     }
     if (seg && Object.hasOwn(CLASS12_SURFACES, seg)) return <Navigate to={class12SurfacePath(entry.slug, seg as keyof typeof CLASS12_SURFACES, entry.papers[0].slug)} replace />;
   }
+  // CHIPS-2027-1: a one-paper subject's Exam Trends (/class-12/chemistry/exam-trends); it sends a subject not serving it home.
+  if (!entry.papers && seg === "exam-trends") return <Class12SubjectExamTrends entry={entry} />;
   return <Navigate to={`/class-12/${entry.slug}`} replace />;
 }

@@ -170,14 +170,15 @@ describe("C12 S1 · head tags", () => {
 });
 
 describe("C12 S2 · Maths Exam Trends per paper", () => {
-  it("Standard (041): the merged Class 12 Maths Exam Trends view, with the subject toggle and paper switch inside it", async () => {
+  it("Standard (041): the merged Class 12 Maths Exam Trends view, with the paper switch inside it", async () => {
     renderAt("/class-12/maths/standard/exam-trends");
     const wrap = screen.getByTestId("c12-exam-trends");
     expect(wrap.getAttribute("data-paper")).toBe("standard");
     expect(await screen.findByText(/Every chapter ranked into three priority bands/)).toBeTruthy();
     const view = wrap.querySelector('[data-exam-trends="class12-maths"]')!;
     expect(view.querySelectorAll("[data-band]").length).toBeGreaterThan(0);
-    expect(view.querySelector('[data-testid="c12-subject-switcher"]')).not.toBeNull();
+    // review #2171: one Exam Trends subject (Chemistry off) draws no switcher; the paper switch stays
+    expect(view.querySelector('[data-testid="c12-subject-switcher"]')).toBeNull();
     expect((view.querySelector('[data-testid="c12-paper-standard"]') as HTMLInputElement).checked).toBe(true);
     expect(document.title).toBe("Class 12 Standard Mathematics Exam Trends | LazyTopper");
   });
@@ -204,15 +205,24 @@ describe("C12 S2 · Maths Exam Trends per paper", () => {
     }
   });
 
-  it("the subject toggle on Exam Trends goes to the other subjects' homes (none serves Exam Trends yet)", async () => {
+  // CHIPS-2027-1 (owner ruling 19 Dec 2026, 12:03): the Exam Trends switcher lists only subjects whose Exam Trends is served.
+  it("Chemistry off: Maths is the only Exam Trends subject, so no switcher is drawn (no lone button)", async () => {
+    renderAt("/class-12/maths/standard/exam-trends");
+    await screen.findByText(/Every chapter ranked/);
+    expect(screen.queryByTestId("c12-subject-switcher")).toBeNull();
+    expect(screen.getByTestId("c12-paper-switch")).toBeTruthy(); // the paper switch stays
+  });
+
+  it("with Chemistry on, the switcher is Maths | Chemistry, each to its own Exam Trends URL", async () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    vi.stubEnv("VITE_C12_CHEM", "1");
     renderAt("/class-12/maths/standard/exam-trends");
     const seg = (await screen.findByTestId("c12-subject-switcher")).querySelector(".lt-et-seg")!;
-    expect([...seg.querySelectorAll("button")].map((b) => b.getAttribute("data-to"))).toEqual([
-      "/class-12/maths",
-      "/class-12/physics",
-      "/class-12/chemistry",
-      "/class-12/biology",
+    expect([...seg.querySelectorAll("button")].map((b) => [b.textContent, b.getAttribute("data-to"), b.getAttribute("aria-pressed")])).toEqual([
+      ["Maths", "/class-12/maths/standard/exam-trends", "true"],
+      ["Chemistry", "/class-12/chemistry/exam-trends", "false"],
     ]);
+    vi.unstubAllEnvs();
   });
 
   it("no link leaves Class 12 from Exam Trends (no per-chapter actions yet)", async () => {

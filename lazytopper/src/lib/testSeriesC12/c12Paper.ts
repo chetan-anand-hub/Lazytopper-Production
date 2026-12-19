@@ -99,6 +99,10 @@ export function resolveC12Paper(def: C12PaperDef, bank: readonly CanonicalQuesti
       ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
       ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
       ...(q.answer !== undefined ? { answer: q.answer } : {}),
+      // CHIPS-2027-1: a board row's own paper (year + set code) travels with it, only where the bank has it, so the printed
+      // paper and the "Asked in" chip can name the set ("Asked in 2023 (Set 56/1/1) · 2024").
+      ...(q.pyqYear ? { pyqYear: q.pyqYear } : {}),
+      ...((q as { pyqSet?: string | number }).pyqSet ? { pyqSet: (q as { pyqSet?: string | number }).pyqSet } : {}),
       bankSection: String(q.section),
       format: String(q.format),
     });

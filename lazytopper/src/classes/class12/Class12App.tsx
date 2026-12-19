@@ -20,6 +20,8 @@ import Class12SubjectPicker from "./Class12SubjectPicker";
  *   /class-12/:subject/:paper/test-series   the paper's Test Series (C12-TS-UI-1; "Coming soon" until VITE_TS_C12_ENABLED=1)
  *   /class-12/:subject/:paper/test-series/(ct|fm)/:n   one chapter test / full paper of it, on the Class 10 runner (C12-TS-RUNNER-1)
  *   /class-12/chemistry/test-series[/(ct|fm)/:n]   CHEM-PRODUCT-1: the Chemistry (043) Test Series (VITE_C12_CHEM=1)
+ *   /class-12/chemistry/exam-trends         CHIPS-2027-1: Chemistry (043) Exam Trends (VITE_C12_CHEM=1; else the subject page),
+ *                                           via :subject/:seg (a one-paper subject's surface)
  *   anything else                           back inside Class 12
  *
  * Class 10 is untouched: this module and everything it imports load only through App's `import()`.
