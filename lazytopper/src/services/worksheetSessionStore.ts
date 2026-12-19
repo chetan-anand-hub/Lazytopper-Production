@@ -36,7 +36,17 @@ export interface PersistedWorksheetQuestion {
    *  them. Absent on a paper drawn before this field (the lens then falls back or is omitted). */
   bankSection?: string;
   format?: string;
+  /** TS-OR-CHOICE-1 (additive, optional) - an INTERNAL CHOICE: this question's OR alternative (same section, same marks), which
+   *  the student may answer instead. ONE question number on the paper; the paper's marks count it once. Absent on every paper
+   *  without internal choices (every Class 10 paper today), so those papers are unchanged. See lib/orChoice.ts. */
+  orAlternative?: OrAlternativeQuestion;
+  /** TS-OR-CHOICE-1 - set ONLY on the request copy of an alternative (lib/orChoice.withOrAlternatives): the paper's question number it
+   *  is the OR alternative of. Never stored on a paper. */
+  orOf?: number;
 }
+
+/** TS-OR-CHOICE-1 - an OR alternative: a question of its own (id, text, marking scheme) without a number of its own. */
+export type OrAlternativeQuestion = Omit<PersistedWorksheetQuestion, "qNumber" | "orAlternative" | "orOf">;
 
 export interface PersistedWorksheet {
   worksheetId: string;

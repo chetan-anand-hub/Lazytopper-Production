@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { class12MathsBank } from "../../data/questionBanks/class12/maths/index";
 import { class12AppliedMathsBank } from "../../data/questionBanks/class12/applied-maths/index";
 import { C12_MATHS_PRODUCTS, c12ChapterTests, c12FullPapers, type C12MathsProduct } from "./c12Catalogue";
-import { c12GradeRequestBody, c12PaperDef, c12PaperReady, c12ReadyCount, loadC12Bank, resolveC12Paper } from "./c12Paper";
+import { c12GradeRequestBody, c12PaperDef, c12PaperReady, c12ReadyCount, loadC12Bank, resolveC12Paper, resolveC12PaperFrom } from "./c12Paper";
+import { buildC12Manifest } from "./c12Manifest";
+import { createRequire } from "node:module";
 import { ownsC12Product, c12PaperPath, c12SeriesPath } from "./c12Products";
 
 const BANKS: Record<C12MathsProduct, typeof class12MathsBank> = { standard: class12MathsBank, applied: class12AppliedMathsBank };
@@ -78,4 +80,44 @@ describe("C12 paper resolver", () => {
     expect(c12ReadyCount("chemistry")).toBeGreaterThanOrEqual(0);
     expect(c12ReadyCount("standard")).toBe(80);
   });
+
+  it("TS-OR-CHOICE-1: a paper pinned WITH internal choices resolves each choice onto its question (one number, marks counted once) and its grade request sends both options", () => {
+    const hash = (createRequire(import.meta.url)("../../../server/services/testSeriesChecks.cjs") as { canonicalQuestionTextHash: (t: unknown) => string }).canonicalQuestionTextHash;
+    const b = buildC12Manifest(BANKS, hash, ["standard"]);
+    const def = c12PaperDef("standard", "mock", 1)!;
+    const spec = b.paperIds[def.key];
+    expect(Object.keys(spec.or ?? {})).toHaveLength(9);
+    const r = resolveC12PaperFrom(def, spec, BANKS.standard, "t-1", T)!;
+    expect(r.missingIds).toEqual([]);
+    expect(r.paper.questions).toHaveLength(38);
+    expect(r.paper.totalMarks).toBe(80);
+    const withOr = r.paper.questions.filter((q) => q.orAlternative);
+    expect(withOr).toHaveLength(9);
+    for (const q of withOr) {
+      expect(q.section).not.toBe("A");
+      expect(q.orAlternative!.marks).toBe(q.marks);
+      expect(q.orAlternative!.section).toBe(q.section);
+      expect(q.orAlternative!.id).toBe(spec.or![q.id]);
+    }
+    const body = c12GradeRequestBody(r.paper);
+    expect(body.questions).toHaveLength(18 + 9);
+    const alts = body.questions.filter((q) => (q as { orOf?: number }).orOf !== undefined);
+    expect(alts.map((q) => q.questionId).sort()).toEqual(Object.values(spec.or!).sort());
+    // Every id the request names is a written id of the server manifest entry (so the per-id text-hash check admits it).
+    const entry = b.entries.find((e) => e.key === def.key)!;
+    for (const q of body.questions) expect(entry.sectionBEQuestionIds).toContain(q.questionId);
+    // A pinned alternative the bank no longer holds is left out (reported), the question asked without a choice.
+    const gone = resolveC12PaperFrom(def, { ...spec, or: { ...spec.or, [withOr[0].id]: "C12M-NOPE-1" } }, BANKS.standard, "t-1", T)!;
+    expect(gone.missingIds).toEqual(["C12M-NOPE-1"]);
+    expect(gone.paper.questions.filter((q) => q.orAlternative)).toHaveLength(8);
+  }, 60_000);
+
+  it("TS-OR-CHOICE-1 BACK-COMPAT: the committed (pre-OR) Maths pins resolve with NO internal choice", () => {
+    for (const p of C12_MATHS_PRODUCTS)
+      for (const d of [...c12ChapterTests(p), ...c12FullPapers(p)]) {
+        const r = resolveC12Paper(c12PaperDef(p, d.key.includes("-CT-") ? "chapter" : "mock", d.number)!, BANKS[p], "t", T)!;
+        expect(r.paper.questions.some((q) => "orAlternative" in q), d.key).toBe(false);
+      }
+  });
 });
+

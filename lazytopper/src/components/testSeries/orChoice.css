@@ -1,0 +1,7 @@
+/* TS-OR-CHOICE-1 - the internal choice ("OR") on the Chapter Test / Full Mock runner. */
+.lt-or { margin: 4px 0 8px; }
+.lt-or__divider { display: flex; align-items: center; gap: 12px; margin: 6px 0 2px; color: var(--lt-muted, #9aa4b2); }
+.lt-or__divider::before,
+.lt-or__divider::after { content: ""; flex: 1; border-top: 1px dashed currentColor; opacity: 0.6; }
+.lt-or__word { font-weight: 700; letter-spacing: 0.12em; font-size: 13px; color: var(--lt-ink, #e8edf5); }
+.lt-or__note { margin: 4px 0 10px; font-size: 13px; line-height: 1.45; color: var(--lt-green, #3ddc97); }

@@ -19,6 +19,7 @@
  * (pages/desktop/DesktopCheckImprovePage.tsx). No parallel step type is defined here, and
  * none should be.
  */
+import { orChoiceTag } from "../lib/orChoice";
 import type {
   CheckSolutionAnnotatedStep,
   CheckSolutionMistakeSummary,
@@ -278,7 +279,9 @@ export function buildGradedAnswersFromWorksheetResponse(
     const objective = (r.objective ?? meta?.objective ?? false) === true;
     const marks = Number(meta?.marks ?? r.totalMarks) || 0;
     const label = `Question ${r.qNumber}`;
-    const descriptor = marksDescriptor(marks, objective);
+    // TS-OR-CHOICE-1: an internal-choice question says which option was graded (absent on every other question).
+    const orTag = orChoiceTag(r);
+    const descriptor = orTag ? `${marksDescriptor(marks, objective)} · ${orTag}` : marksDescriptor(marks, objective);
 
     if (gradeStateOf(r) !== "graded") {
       // SCORECARD-MI-1 PR-2 — not graded (unreadable, option unread, or the answer does not

@@ -15,7 +15,8 @@
  */
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { CanonicalQuestion } from "../../data/predictionTypes";
@@ -45,6 +46,7 @@ import {
 } from "./c12Catalogue";
 import { familyIndex, ineligibleReason } from "./c12Eligibility";
 import { buildC12Manifest, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds } from "./c12Manifest";
+import { C12_FM_OR_OF } from "./c12Assemble";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
 const CLIENT_FILE = resolve(__dirname, "c12PaperIds.json");
@@ -105,20 +107,51 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
     }
     const { byId, fam, units } = ctx[product];
     const spec = ids[e.key];
+    // TS-OR-CHOICE-1: the server lists each OR alternative AFTER the paper's own rows (questionIds, sectionBEQuestionIds, textHashes);
+    // the client pins the paper's rows in `ids` and the pairs in `or`. A paper without choices has neither `or` nor `orPairs`.
+    const pairs = Object.entries(e.orPairs ?? {});
+    const paperIds = e.questionIds.slice(0, e.questionIds.length - pairs.length);
+    const altIds = e.questionIds.slice(paperIds.length);
     if (!spec) errs.push(`${at}: missing from the client file`);
     else {
-      if (JSON.stringify(spec.ids) !== JSON.stringify(e.questionIds)) errs.push(`${at}: client and server ids differ`);
+      if (JSON.stringify(spec.ids) !== JSON.stringify(paperIds)) errs.push(`${at}: client and server ids differ`);
       if (spec.family !== e.family) errs.push(`${at}: client and server family differ`);
+      if (JSON.stringify(spec.or ?? {}) !== JSON.stringify(e.orPairs ?? {})) errs.push(`${at}: client and server OR pairs differ`);
     }
+    const pairOrder = paperIds.filter((id) => e.orPairs && Object.prototype.hasOwnProperty.call(e.orPairs, id)).map((id) => (e.orPairs as Record<string, string>)[id]);
+    if (JSON.stringify(altIds) !== JSON.stringify(pairOrder) || pairOrder.length !== pairs.length) errs.push(`${at}: OR alternatives are not listed after the paper's rows, in paper order`);
     const sections = spec?.sections ?? "";
     if (new Set(e.questionIds).size !== e.questionIds.length) errs.push(`${at}: duplicate row`);
     const rows: CanonicalQuestion[] = [];
-    for (const id of e.questionIds) {
+    for (const id of paperIds) {
       const q = byId.get(id);
       if (!q) errs.push(`${at}: ${id} is not in the ${product} Class 12 bank`);
       else rows.push(q);
     }
-    if (rows.length !== e.questionIds.length) continue;
+    if (rows.length !== paperIds.length) continue;
+    // TS-OR-CHOICE-1: every alternative is an eligible row of the SAME stored section, marks and case-ness as its slot's row, never in
+    // Section A, of a family on no other row or alternative of the paper, from the slot's unit (full paper) / the test's chapters.
+    const ctDef = e.kind === "chapter" ? c12ChapterTests(product).find((d) => d.key === e.key) : undefined;
+    const famOnPaper = new Map(rows.map((q) => [fam.get(String(q.id)) as string, String(q.id)]));
+    for (const [pid, aid] of pairs) {
+      const p = byId.get(pid);
+      const a = byId.get(aid);
+      const i = paperIds.indexOf(pid);
+      if (!p || i < 0) { errs.push(`${at}: OR pair names ${pid}, not a row of the paper`); continue; }
+      if (!a) { errs.push(`${at}: OR alternative ${aid} is not in the ${product} Class 12 bank`); continue; }
+      const why = ineligibleReason(a, product);
+      if (why) errs.push(`${at}: OR alternative ${aid} is ineligible (${why})`);
+      if (sections[i] === "A") errs.push(`${at}: Section A slot ${pid} has an OR alternative`);
+      if (String(a.section) !== String(p.section) || Number(a.marks) !== Number(p.marks)) errs.push(`${at}: OR ${pid} (${p.section}/${p.marks}) vs ${aid} (${a.section}/${a.marks})`);
+      if ((a.format === "Case-Based") !== (p.format === "Case-Based")) errs.push(`${at}: OR ${pid} / ${aid} mixes a case study with a non-case question`);
+      if (e.kind === "mock" && units.get(a.topicKey) !== units.get(p.topicKey)) errs.push(`${at}: OR ${aid} is from another unit than ${pid}`);
+      if (ctDef && !ctDef.topicKeys.includes(a.topicKey)) errs.push(`${at}: OR ${aid} is outside the test's chapters`);
+      const f = fam.get(aid) as string;
+      if (famOnPaper.has(f)) errs.push(`${at}: OR ${aid} and ${famOnPaper.get(f)} are one family`);
+      famOnPaper.set(f, aid);
+      if (!hasSolveTime(product, a)) errs.push(`${at}: OR ${aid} has no solve time`);
+      if (e.kind === "mock") fmUse.set(`${product}|${aid}`, (fmUse.get(`${product}|${aid}`) ?? 0) + 1);
+    }
     const famSeen = new Map<string, string>();
     rows.forEach((q, i) => {
       const id = String(q.id);
@@ -137,8 +170,8 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         errs.push(`${at}: ${id} has its OR sibling on the paper`);
       if (!hasSolveTime(product, q)) errs.push(`${at}: ${id} has no solve time`);
     });
-    const written = rows.filter((_, i) => sections[i] !== "A").map((q) => String(q.id));
-    if (JSON.stringify(written) !== JSON.stringify(e.sectionBEQuestionIds)) errs.push(`${at}: written ids are not Sections B-E`);
+    const written = [...rows.filter((_, i) => sections[i] !== "A").map((q) => String(q.id)), ...altIds];
+    if (JSON.stringify(written) !== JSON.stringify(e.sectionBEQuestionIds)) errs.push(`${at}: written ids are not Sections B-E (then the OR alternatives)`);
     for (const id of written) {
       const h = serverChecks.canonicalQuestionTextHash((byId.get(id) as CanonicalQuestion).questionText);
       if (e.textHashes[id] !== h) errs.push(`${at}: ${id} text hash does not match the server's hash of the bank text`);
@@ -285,6 +318,35 @@ describe("C12 Test Series papers", () => {
     expect(violations(a.entries, a.paperIds)).toEqual([]);
   }, 120_000);
 
+  it("TS-OR-CHOICE-1: with OR choices OFF a fresh Maths build is BYTE-IDENTICAL to the committed (pre-OR) Maths pins", () => {
+    const b = buildC12Manifest(BANKS, serverChecks.canonicalQuestionTextHash, C12_MATHS_PRODUCTS, { orChoices: false });
+    expect(serializeC12Manifest(b.entries)).toBe(readFileSync(SERVER_FILE, "utf8"));
+    expect(serializeC12PaperIds(b.paperIds)).toBe(readFileSync(CLIENT_FILE, "utf8"));
+  }, 120_000);
+
+  it("TS-OR-CHOICE-1: a fresh build carries the SQP's internal choices (B-E only), each pair checked by the rules above", () => {
+    const b = buildC12Manifest(BANKS, serverChecks.canonicalQuestionTextHash);
+    for (const p of C12_MATHS_PRODUCTS) {
+      const want = Object.values(C12_FM_OR_OF[p]).reduce((s, n) => s + (n ?? 0), 0);
+      const fm = b.entries.filter((e) => e.kind === "mock" && PRODUCT_OF_FAMILY[e.family] === p);
+      const ct = b.entries.filter((e) => e.kind === "chapter" && PRODUCT_OF_FAMILY[e.family] === p);
+      const got = fm.map((e) => Object.keys(e.orPairs ?? {}).length);
+      // Best effort per slot, but the Maths banks fill every one.
+      expect(got.every((n) => n === want), `${p}: ${got.join(",")}`).toBe(true);
+      expect(ct.every((e) => Object.keys(e.orPairs ?? {}).length === 3), p).toBe(true);
+      for (const e of fm) {
+        const spec = b.paperIds[e.key];
+        for (const id of Object.keys(spec.or ?? {})) expect(spec.sections[spec.ids.indexOf(id)]).not.toBe("A");
+      }
+    }
+    expect(violations(b.entries, b.paperIds)).toEqual([]);
+    // The UNCHANGED server loader admits every paper with its alternatives as written ids (text-hash check per id).
+    const tmp = resolve(mkdtempSync(resolve(tmpdir(), "c12or-")), "c12or.json");
+    writeFileSync(tmp, serializeC12Manifest(b.entries));
+    const loaded = serverChecks.loadManifest(tmp, quietLogger);
+    expect([loaded.count, loaded.dropped]).toEqual([160, 0]);
+  }, 120_000);
+
   it("WRITE CHEMISTRY (LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST=1 only): builds the 80 Chemistry papers from the Chemistry bank by the same assembler", () => {
     if (process.env.LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST !== "1") return;
     const before = [SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha);
@@ -376,6 +438,8 @@ describe("C12 Test Series papers", () => {
       expect(v, v.join("\n")).toEqual([]);
       const fm = b.entries.find((e) => e.kind === "mock")!;
       expect(b.paperIds[fm.key].sections).toBe(c12FmSections("chemistry"));
+      // TS-OR-CHOICE-1: the Chemistry SQP's choices (B 1, C 1, D 2, E 3) on every full paper of the synthetic bank.
+      expect(b.entries.filter((e) => e.kind === "mock").every((e) => Object.keys(e.orPairs ?? {}).length === 7)).toBe(true);
     } finally {
       ALL_BANKS.chemistry = saved;
     }
@@ -393,6 +457,14 @@ describe("C12 Test Series papers", () => {
       const v = violations([bad], { [fm.key]: { ...ids[fm.key], ids: bad.questionIds } });
       expect(v.length, JSON.stringify(v)).toBeGreaterThan(0);
     }
+    // TS-OR-CHOICE-1: an OR "alternative" that is another paper's Section A row, offered for a Section B slot, is reported.
+    const other = entries.find((e) => e.kind === "mock" && e.key !== fm.key) as C12ManifestEntry;
+    const aRow = other.questionIds.find((id) => !fm.questionIds.includes(id) && !other.sectionBEQuestionIds.includes(id)) as string;
+    const bSlot = fm.sectionBEQuestionIds[0];
+    const withOr = { ...fm, questionIds: [...fm.questionIds, aRow], sectionBEQuestionIds: [...fm.sectionBEQuestionIds, aRow], textHashes: { ...fm.textHashes, [aRow]: "0".repeat(64) }, orPairs: { [bSlot]: aRow } };
+    const v = violations([withOr], { [fm.key]: { ...ids[fm.key], or: { [bSlot]: aRow } } });
+    expect(v.some((x) => /OR .*vs/.test(x)), v.join("\n")).toBe(true);
+    expect(v.some((x) => /text hash/.test(x)), v.join("\n")).toBe(true);
   });
 
   it("server loader admits all 160 C12 papers, alone and together with the Class 10 manifests (no key / prefix collision)", () => {

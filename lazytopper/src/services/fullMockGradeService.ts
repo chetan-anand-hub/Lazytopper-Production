@@ -50,6 +50,8 @@ import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
+import { orShownQuestion, withOrAlternatives } from "../lib/orChoice";
+import { mergeOrResponse } from "../lib/orChoiceMerge";
 import { mergeMissingPageReply } from "../lib/missingPage";
 import { missingPageJob, missingPageKey, priorMissingPage, missingPagePlanFor } from "./missingPagePlan";
 import type { MissingPageOutcome } from "./chapterTestGradeService";
@@ -264,13 +266,16 @@ export async function gradeFullMockUpload(args: {
     subjectiveResponse = await gradeWorksheet({
     worksheetId: paper.worksheetId,
     subject: paper.subject,
-    questions: subjectiveQuestions.map(chapterTestQuestionInput),
+    // TS-OR-CHOICE-1: an internal choice sends both options (lib/orChoice); the reply is merged back to one row each, below.
+    questions: withOrAlternatives(subjectiveQuestions).map(chapterTestQuestionInput),
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
     ...(recordPlan ? { recordPlan } : {}),
     // C12-GRADER-CONSENSUS-1: the Class 12 tray's flagged pages (absent on every Class 10 upload).
     ...(upload.pageQuality && upload.pageQuality.length > 0 ? { pageQuality: upload.pageQuality } : {}),
   }, { surface: "full-mock", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
+    // TS-OR-CHOICE-1: ONE row per internal-choice question before anything reads the reply (identity on a paper without one).
+    subjectiveResponse = mergeOrResponse(paper.questions, subjectiveResponse);
   } catch (err) {
     // J2b (D30-2) — an interrupted background grade: its FINAL graded rows are recorded now,
     // exactly as a normal graded row (same ids, so idempotent), then the interruption goes on
@@ -401,7 +406,8 @@ export async function markFullMockQuestion(args: {
 }): Promise<BankMarkOutcome> {
   const { user, paper, subject, response, index, image, focus } = args;
   const row = response.results[index];
-  const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+  // TS-OR-CHOICE-1: an internal choice is marked as the option that was graded (the first option when none was); one question.
+  const q = orShownQuestion(row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined, row);
   if (!row || !q) return { kind: "unread" };
   const reply = await gradeWorksheet(
     {
@@ -412,7 +418,9 @@ export async function markFullMockQuestion(args: {
     },
     { surface: "full-mock", paperKey: paper.worksheetId, markQ: q.qNumber },
   );
-  const merged = adoptBankMark(response, index, reply);
+  const adopted = adoptBankMark(response, index, reply);
+  // TS-OR-CHOICE-1: the marked row keeps which option it is.
+  const merged = adopted && row.orChoice ? { ...adopted, results: adopted.results.map((r, i) => (i === index ? { ...r, orChoice: row.orChoice } : r)) } : adopted;
   if (!merged) return { kind: "unread" };
   saveWorksheetGrade(paper.worksheetId, merged);
   try {
@@ -482,10 +490,11 @@ export async function gradeFullMockMissingPage(args: {
   }
   const job = missingPageJob(paper.worksheetId, { uid: jobUid, key, indexes, resume: !!prior });
   const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("full-mock", { key, code: args.code, subject, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber), ...(focus ? { focus } : {}) }) : undefined;
-  const reply = await gradeWorksheet(
-    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
+  const rawReply = await gradeWorksheet(
+    { worksheetId: paper.worksheetId, subject: paper.subject, questions: withOrAlternatives(listed).map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
     { surface: "full-mock", paperKey: paper.worksheetId, job },
   );
+  const reply = mergeOrResponse(paper.questions, rawReply); // TS-OR-CHOICE-1
   const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
   const local = mergeMissingPageReply(response, indexes, reply);
   if (local.changed.length === 0) return { kind: "unread", ...(prior ? { earlierPage: true as const } : {}) };

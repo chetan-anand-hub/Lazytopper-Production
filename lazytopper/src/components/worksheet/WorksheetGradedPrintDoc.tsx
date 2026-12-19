@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   ANSWER_MISMATCH_COPY,
   COACHING_HEADING,
@@ -14,6 +15,16 @@ import { notFoundNotAttemptedQNumbers } from "../../lib/notFoundNotAttempted";
 import { missingPageSheetLines } from "../../lib/missingPage";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { PRINT_FIGURE_CSS, PrintQuestionFigures, type RenderSolutionFigure } from "./printFigures";
+import { hasOrChoices, orChoiceLine, orOtherQuestion, orShownQuestion } from "../../lib/orChoice";
+
+/** TS-OR-CHOICE-1: the folded "other option" of an internal choice - in the CSS ONLY of a sheet that has one (every other sheet is
+ *  byte-identical). */
+const GRADED_OR_CSS = `
+.lt-gp__orother { margin: -4px 0 14px 34px; font-size: 12.5px; color: var(--gp-ink); }
+.lt-gp__orother > summary { cursor: pointer; color: #667; }
+.lt-gp__orstep { margin-top: 4px; white-space: pre-wrap; }
+`;
+import { MathText } from "../question/MathText";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { SECTION_LABEL as LENS_SECTION_LABEL, deriveSectionLens, stampFromPaper } from "../results/sectionTypeLens";
 import {
@@ -204,7 +215,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
 
   return (
     <div className="lt-gp">
-      <style>{GRADED_SHEET_CSS + PRINT_FIGURE_CSS}</style>
+      <style>{GRADED_SHEET_CSS + PRINT_FIGURE_CSS + (hasOrChoices(ws.questions) ? GRADED_OR_CSS : "")}</style>
 
       <div className="lt-gp__head">
         <div className="lt-gp__brand">
@@ -259,14 +270,18 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
           <div key={sec} className="lt-gp__qsec">
             <div className="lt-gp__qsech">{sec === "?" ? "Other questions" : sectionHeading(sec)}</div>
             {groups.get(sec)!.map((r) => {
-              const q = byNumber.get(r.qNumber);
+              // TS-OR-CHOICE-1: an internal choice shows the option that was GRADED (its text and model solution); the other is
+              // below it, folded. A question without one: q unchanged.
+              const q = orShownQuestion(byNumber.get(r.qNumber), r) ?? undefined;
+              const other = orOtherQuestion(byNumber.get(r.qNumber), r);
+              const orLine = orChoiceLine(r);
               const graded = isGradedQuestion(r);
               const state = gradeStateOf(r);
               return (
+                <Fragment key={r.qNumber}>
                 <SheetQuestion
-                  key={r.qNumber}
                   qNumber={r.qNumber}
-                  meta={q ? `${q.marks} mark${q.marks === 1 ? "" : "s"}` : ""}
+                  meta={q ? `${q.marks} mark${q.marks === 1 ? "" : "s"}${orLine ? ` · ${orLine}` : ""}` : ""}
                   pill={markPill(r, fullPaper && !graded)}
                   grade={r}
                   questionText={q?.questionText}
@@ -292,6 +307,20 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
                     </div>
                   }
                 />
+                {other ? (
+                  <details className="lt-gp__orother" data-testid="gp-or-other">
+                    <summary>The other option (OR) and its model solution</summary>
+                    <div className="lt-gp__qtext"><MathText text={other.questionText} /></div>
+                    <PrintQuestionFigures questionId={other.id} />
+                    {(other.solutionSteps ?? []).filter(Boolean).map((st, si) => (
+                      <div key={si} className="lt-gp__orstep"><MathText text={st} /></div>
+                    ))}
+                    {other.finalAnswer || other.answer ? (
+                      <div className="lt-gp__orstep">Answer: <MathText text={String(other.finalAnswer || other.answer)} /></div>
+                    ) : null}
+                  </details>
+                ) : null}
+                </Fragment>
               );
             })}
           </div>

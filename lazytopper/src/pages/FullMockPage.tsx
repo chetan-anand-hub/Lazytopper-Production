@@ -36,6 +36,7 @@ import { MathText } from "../components/question/MathText";
 // LOW-END-1: maths on the first screen — KaTeX up front, never a plain-text stand-in.
 import "../components/question/katexEager";
 import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
+import { OrAlternativeBlock, OrAnswerOneNote } from "../components/testSeries/OrAlternativeBlock";
 import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import {
   coachingLine as sharedCoachingLine,
@@ -3151,6 +3152,9 @@ export default function FullMockPage() {
                 marks={currentQuestion.marks}
                 questionId={String(currentQuestion.id)}
               />
+              {/* TS-OR-CHOICE-1: the internal choice ("OR" + the alternative); nothing for a question without one. */}
+              <OrAlternativeBlock question={currentQuestion} />
+              <OrAnswerOneNote question={currentQuestion} />
 
               {currentIsObjective && currentQuestion.options ? (
                 <div>

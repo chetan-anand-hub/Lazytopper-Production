@@ -34,6 +34,7 @@ const revealedLib = require('../services/revealedAnswers.cjs');
 const D = require('../grading/detect.cjs');
 const SS = require('../grading/subjectScope.cjs');
 const c12Consensus = require('../grading/c12Consensus.cjs'); // C12-GRADER-CONSENSUS-1: the Class 12 tray's pageQuality whitelist
+const orChoice = require('../grading/orChoice.cjs'); // TS-OR-CHOICE-1: internal-choice pairs (Class 12 series papers only)
 const { normaliseQuestionResult } = require('../grading/postprocess.cjs');
 // UPLOAD-READ-1 PR-B (D138): the ONE file ceiling and the largest body that reaches the app (see mentorImageSupport.cjs).
 const { FILE_ROUTE_MAX_BODY_BYTES, MAX_MENTOR_PDF_BYTES, formatLimitMb } = require('../mentorImageSupport.cjs');
@@ -1426,7 +1427,7 @@ function createCheckSolutionRoute(deps) {
     const examClass12 = !!(req && req.lazytopperTestSeriesCheck && req.lazytopperTestSeriesCheck.examClass === 12);
     // CHEM-GRADER-1: the Class 12 subject, from the same admission (manifest family 'c12-chem'); never from the request body.
     const examSubjectChem = examClass12 && req.lazytopperTestSeriesCheck.examSubject === 'chemistry';
-    const questions = (Array.isArray(payload.questions) ? payload.questions : [])
+    const questions = orChoice.stampOrPairs((Array.isArray(payload.questions) ? payload.questions : [])
       .map((q) => ({
         qNumber: Number(q && q.qNumber) || 0,
         marks: Number(q && q.marks) > 0 ? Number(q.marks) : 1,
@@ -1461,6 +1462,9 @@ function createCheckSolutionRoute(deps) {
         // SUBJECT-SCOPE-1: the Answer Checker read this question as another subject → not graded (see
         // gradeStructuredSet). Present only when true, so every other request is byte-identical.
         ...(q && q.outOfScope === true ? { outOfScope: true } : {}),
+        // TS-OR-CHOICE-1: an internal choice's alternative names its question - kept ONLY on a Class 12 series paper (examClass12 is
+        // the manifest's, never the body's); paired up by orChoice.stampOrPairs below. Every other request: no field, byte-identical.
+        ...(examClass12 && q && q.orOf !== undefined ? { orOf: q.orOf } : {}),
       }))
       .map((q) => (q.topic || q.topicLabel || !q.chapter ? q : { ...q, topicLabel: q.chapter }))
       // DETECT-OBJECTIVE-STABILITY-1 · a detect-read question that prints its options is objective (upgrade only).
@@ -1470,7 +1474,7 @@ function createCheckSolutionRoute(deps) {
       .map((q) => { const m = guardedObjectiveMarks(q, q.marks); return m === q.marks ? q : { ...q, marks: m }; })
       // C12-TS-SERVER-1: a Class 12 series paper grades as Class 12 (wording + LaTeX-aware key comparison); Class 10 questions are untouched.
       .map((q) => (examClass12 ? { ...q, examClass: 12, ...(examSubjectChem ? { examSubject: 'chemistry' } : {}) } : q))
-      .filter((q) => q.qNumber > 0 && q.questionText);
+      .filter((q) => q.qNumber > 0 && q.questionText));
     // C12-GRADER-CONSENSUS-1 (owner ruling 12 Dec 2026 ~17:15 IST): the photo-quality check's flagged pages ([{ page, small, blurry }]),
     // read ONLY on a Class 12 series paper (examClass12 comes from the manifest, never the body). Class 10: ignored, byte-identical.
     const pageQuality = examClass12 ? c12Consensus.sanitisePageQuality(payload.pageQuality) : null;
@@ -1652,7 +1656,7 @@ function createCheckSolutionRoute(deps) {
 
       // C9: a partial paper charges only the questions that were actually graded.
       setChargeableCount(res, chargeableCount(graded.results));
-      setUnreadableSummary(res, unreadableSummary(graded.results)); // TS-RECHECK-1
+      setUnreadableSummary(res, unreadableSummary(orChoice.orAccountedResults(questions, graded.results, isUnreadable))); // TS-RECHECK-1 (TS-OR-CHOICE-1: a pair counts once)
       // FREECHECK-ONEQ-1: an admitted free check was cut to its first question upstream (index.cjs); say so.
       return sendJson(res, 200, { ...buildWorksheetBody(graded, { worksheetId, acceptsV2, revealed }), ...freeCheckOneQuestion.fieldFor(payload), ...markPassField(req, graded, { worksheetId, questions, slot: paperSlotOf(res) }) });
     } catch (err) {
@@ -1742,7 +1746,7 @@ function createCheckSolutionRoute(deps) {
     return {
       body: asBytes({ ...buildWorksheetBody(graded, { worksheetId, acceptsV2, revealed }), ...markPassField(req, graded, { worksheetId, questions, slot }) }),
       graded: chargeableCount(graded.results),
-      ...unreadableSummary(graded.results), // TS-RECHECK-1: { unreadable, total }
+      ...unreadableSummary(orChoice.orAccountedResults(questions, graded.results, isUnreadable)), // TS-RECHECK-1: { unreadable, total } (TS-OR-CHOICE-1: a pair counts once)
       model: graded.modelUsed || null,
     };
   }

@@ -26,6 +26,7 @@
 //       pages it could not place (`unplacedAnswers`); a question the student simply skipped costs nothing.
 // Anything that fails a guard keeps its first-reading result, unchanged.
 
+const orChoice = require('./orChoice.cjs');
 const { gramContainment, stripAnswerLabel, firstLineInWork, delatex, compactText } = require('./postprocess.cjs');
 
 /** Reasons the second look may revisit (G1).
@@ -81,6 +82,8 @@ function missedIndices(questions, results) {
   results.forEach((r, i) => {
     if (!r || !SECOND_LOOK_REASONS.includes(r._reason)) return;
     if (counts.get(Number(questions[i] && questions[i].qNumber)) !== 1) return; // G5
+    // TS-OR-CHOICE-1: the option of an internal choice the student did not answer is not a missed answer (its sibling was graded).
+    if (orChoice.siblingGraded(questions, results, i)) return;
     out.push(i);
   });
   return out;

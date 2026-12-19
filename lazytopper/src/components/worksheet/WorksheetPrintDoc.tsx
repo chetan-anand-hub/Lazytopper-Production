@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { MathText } from "../question/MathText";
 import { stripOptionLabels, stripSourceTag } from "./worksheetPrintText";
 import { PRINT_FIGURE_CSS, PrintQuestionFigures, type RenderSolutionFigure } from "./printFigures";
@@ -6,6 +7,7 @@ import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { STAMP_ATTR } from "./pdfTemplateMarks";
 import { WM_GLYPH_ASCENT, WM_GLYPH_DESCENT, WM_GLYPH_PATH, WM_GLYPH_UPM, WM_GLYPH_WIDTH } from "./watermarkGlyphs";
 import { isObjectiveSteps, stripStepMarks } from "../../lib/marks/objectiveSteps";
+import { hasOrChoices, orAlternativeQuestion } from "../../lib/orChoice";
 
 const BRAND_WORDMARK_SRC = BRAND_MARK_SRC.replace(/[^/]+$/, "lazytopper-wordmark.png"); // public/brand/ - the owner's script wordmark
 
@@ -175,7 +177,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
 
   return (
     <div className="lt-wsp" data-kind={kind} data-question-count={ws.questions.length}>
-      <style>{PRINT_CSS + PRINT_FIGURE_CSS}</style>
+      <style>{PRINT_CSS + PRINT_FIGURE_CSS + (hasOrChoices(ws.questions) ? PRINT_OR_CSS : "")}</style>
       {templateMode ? <style>{TEMPLATE_CSS}</style> : null}
 
       {/* Subtle tiled diagonal watermark - absolute, BEHIND content (z-index 0). Omitted on a licensed copy. */}
@@ -266,7 +268,16 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
 
             {qs.map((q) =>
               isAnswers ? (
-                <AnswerBlock key={q.qNumber} q={q} section={secOf.get(q.qNumber) ?? ""} renderSolutionFigure={renderSolutionFigure} />
+                q.orAlternative ? (
+                  // TS-OR-CHOICE-1: an internal choice's key gives BOTH options' solutions, "OR" between them.
+                  <Fragment key={q.qNumber}>
+                    <AnswerBlock q={q} section={secOf.get(q.qNumber) ?? ""} renderSolutionFigure={renderSolutionFigure} />
+                    <div className="lt-wsp__or lt-wsp__or--key">OR</div>
+                    <AnswerBlock q={orAlternativeQuestion(q) as PersistedWorksheetQuestion} section={secOf.get(q.qNumber) ?? ""} renderSolutionFigure={renderSolutionFigure} />
+                  </Fragment>
+                ) : (
+                  <AnswerBlock key={q.qNumber} q={q} section={secOf.get(q.qNumber) ?? ""} renderSolutionFigure={renderSolutionFigure} />
+                )
               ) : (
                 <QuestionBlock key={q.qNumber} q={q} chem={isChemPaper(ws)} />
               ),
@@ -291,6 +302,13 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
   );
 }
 
+/** TS-OR-CHOICE-1: the "OR" line of an internal choice - added to the sheet's CSS ONLY on a paper that has one, so every other
+ *  paper's markup (and the PDF golden of the default render) is byte-identical. */
+const PRINT_OR_CSS = `
+.lt-wsp__or { text-align: center; font-weight: 700; letter-spacing: 0.12em; font-size: 15px; color: var(--p-ink); margin: 2px 0; }
+.lt-wsp__or--key { margin: -10px 0 12px; }
+`;
+
 function QuestionBlock({ q, chem = false }: { q: PersistedWorksheetQuestion; chem?: boolean }) {
   const SECTION_MARKS_OF = chem ? CHEM_SECTION_MARKS : SECTION_MARKS;
   const marks = Number(q.marks) || 1;
@@ -309,6 +327,16 @@ function QuestionBlock({ q, chem = false }: { q: PersistedWorksheetQuestion; che
           {oddMarks && <span className="lt-wsp__qmarks">[{marks}]</span>}
         </div>
         <PrintQuestionFigures questionId={q.id} />
+        {/* TS-OR-CHOICE-1: the internal choice, printed as the board paper prints it (nothing without one). */}
+        {q.orAlternative ? (
+          <>
+            <div className="lt-wsp__or">OR</div>
+            <div className="lt-wsp__qtext">
+              <MathText text={stripSourceTag(q.orAlternative.questionText)} />
+            </div>
+            <PrintQuestionFigures questionId={q.orAlternative.id} />
+          </>
+        ) : null}
         {hasOptions ? (
           <ol className={`lt-wsp__opts lt-wsp__opts--${optionsLayout(optionTexts)}`}>
             {optionTexts.map((opt, oi) => (

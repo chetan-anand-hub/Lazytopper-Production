@@ -29,6 +29,7 @@ import { PageGuide } from "../components/guide/pages/pageGuides";
 import { PreTestSlot } from "../components/guide/pages/preTestSlot";
 import { MathText, loadKatex } from "../components/question/MathText";
 import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
+import { OrAlternativeBlock, OrAnswerOneNote } from "../components/testSeries/OrAlternativeBlock";
 import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import {
@@ -2563,6 +2564,9 @@ export default function ChapterTestPage() {
                 marks={currentQuestion.marks}
                 questionId={String(currentQuestion.id)}
               />
+              {/* TS-OR-CHOICE-1: the internal choice ("OR" + the alternative); nothing for a question without one. */}
+              <OrAlternativeBlock question={currentQuestion} />
+              <OrAnswerOneNote question={currentQuestion} />
 
               {currentIsObjective && currentQuestion.options ? (
                 <div>

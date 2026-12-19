@@ -24,6 +24,7 @@
 // TEXT ONLY: the plan carries the paper's printed questions and the objective score. NEVER an image (minors' data).
 // PURE: no Firebase, no window, no fetch — the server runs it in plain Node.
 
+import { mergeOrResponse } from "../lib/orChoiceMerge";
 import type { CheckSolutionResponse, WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import type { ObjectiveScore } from "./chapterTestGradeService";
@@ -219,8 +220,11 @@ export function finalizeRecordPlan(plan: RecordPlan, gradeBody: WorksheetGradeRe
     if (!built) return null;
     return { record: built.record, payload: built.payload, mi: { v: RECORD_PLAN_VERSION, surface: "check-improve", worksheetId: built.record.worksheetId, items: [], ciSingle: built.mi } };
   }
+  // TS-OR-CHOICE-1: an internal choice's two rows become ONE (lib/orChoice) - the same merge the page applies to its reply, so the
+  // server's record of a closed page agrees with the page. Identity for every paper without OR choices.
+  const orBody = plan.kind === "ci-paper" ? gradeBody : mergeOrResponse(plan.kind === "worksheet" ? plan.worksheet.questions : plan.paper.questions, gradeBody);
   // MISSING-PAGE-1 (ruling D): a carried subset's rows go back into the paper first — the page's own merge (planCarry.ts).
-  const body = plan.carry ? mergeCarriedBody(plan.carry, planWorksheetId(plan), gradeBody) : gradeBody;
+  const body = plan.carry ? mergeCarriedBody(plan.carry, planWorksheetId(plan), orBody) : orBody;
   if (plan.kind === "ci-paper") {
     // DURABLE-CI-1 — an Answer Checker whole paper: the page's composition (ciRecordBuilders.ts), filed per question.
     if (!uid || !body || body.ok !== true || !Array.isArray(body.results) || body.results.length === 0) return null;

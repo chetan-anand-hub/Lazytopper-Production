@@ -15,6 +15,7 @@
 //                      with no photo carries its typed answer, if any, in its block.
 //   document         — ONE uploaded document (PDF/image) holds every answer, labelled Qn.
 
+const orChoice = require('./orChoice.cjs');
 const R = require('./rules.cjs');
 const { hintable } = require('./locate.cjs');
 const { fence, fencedNotInstructionsPrompt } = require('./fence.cjs');
@@ -65,9 +66,12 @@ function questionBlock(q, nonce) {
   const typedBlock = typed
     ? '\n' + INDENT + 'The student\'s typed answer is:\n' + fence(WORK_FENCE, typed, nonce, INDENT)
     : '';
+  // TS-OR-CHOICE-1: an internal choice's two options each say so (orChoice.cjs); '' for every other question (byte-identical).
+  const orLine = orChoice.orPromptLine(q);
   return (
     '  Q' + q.qNumber + '. [' + marks + ' mark(s)' + (label ? ' · ' + String(label) : '') + ']\n' +
     fence(QUESTION_FENCE, String(q.questionText || ''), nonce, INDENT) +
+    (orLine ? '\n' + INDENT + orLine : '') +
     scheme + pickedBlock + typedBlock
   );
 }

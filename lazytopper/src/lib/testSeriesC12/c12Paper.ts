@@ -10,6 +10,7 @@
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { worksheetQuestionInput } from "../../services/worksheetGradeService";
+import { withOrAlternatives } from "../orChoice";
 import { C12_CHAPTERS, c12ChapterTests, c12FullPapers, type C12ChapterTestDef, type C12FullPaperDef, type C12Product } from "./c12Catalogue";
 import type { C12PaperIds } from "./c12Manifest";
 import pinned from "./c12PaperIds.json";
@@ -74,33 +75,46 @@ export interface C12ResolvedPaper {
  * Returns null when the paper has no pinned entry or the entry's family does not match the product.
  */
 export function resolveC12Paper(def: C12PaperDef, bank: readonly CanonicalQuestion[], tail: string, createdAt: string): C12ResolvedPaper | null {
-  const spec = ALL[def.key];
+  return resolveC12PaperFrom(def, ALL[def.key], bank, tail, createdAt);
+}
+
+/** resolveC12Paper with the pinned entry given (TS-OR-CHOICE-1: so a test can pin a paper with internal choices). PURE. */
+export function resolveC12PaperFrom(def: C12PaperDef, spec: C12PaperIds[string] | undefined, bank: readonly CanonicalQuestion[], tail: string, createdAt: string): C12ResolvedPaper | null {
   if (!spec || spec.family !== def.family || spec.ids.length !== spec.sections.length) return null;
   const byId = new Map(bank.map((q) => [String(q.id), q]));
   const titles = new Map(C12_CHAPTERS[def.product].map((c) => [c.key, c.title]));
   const questions: PersistedWorksheetQuestion[] = [];
   const missingIds: string[] = [];
+  const asQuestion = (q: CanonicalQuestion, id: string, section: string) => ({
+    id,
+    subject: subjectOf(def.product),
+    topicKey: q.topicKey,
+    topicLabel: titles.get(q.topicKey) ?? q.topicKey,
+    section,
+    marks: Number(q.marks) || 0,
+    questionText: q.questionText,
+    ...(Array.isArray(q.options) && q.options.length > 0 ? { options: [...q.options] } : {}),
+    ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
+    ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
+    ...(q.answer !== undefined ? { answer: q.answer } : {}),
+    bankSection: String(q.section),
+    format: String(q.format),
+  });
   spec.ids.forEach((id, i) => {
     const q = byId.get(id);
     if (!q) {
       missingIds.push(id);
       return;
     }
+    // TS-OR-CHOICE-1: the slot's OR alternative (pinned in `or`), when the bank still holds it at the SAME marks. A missing or
+    // changed alternative is left out (the question is then asked without a choice), never replaced by another row.
+    const altId = spec.or?.[id];
+    const alt = altId ? byId.get(altId) : undefined;
+    if (altId && (!alt || Number(alt.marks) !== Number(q.marks))) missingIds.push(altId);
     questions.push({
       qNumber: questions.length + 1,
-      id,
-      subject: subjectOf(def.product),
-      topicKey: q.topicKey,
-      topicLabel: titles.get(q.topicKey) ?? q.topicKey,
-      section: spec.sections[i],
-      marks: Number(q.marks) || 0,
-      questionText: q.questionText,
-      ...(Array.isArray(q.options) && q.options.length > 0 ? { options: [...q.options] } : {}),
-      ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
-      ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
-      ...(q.answer !== undefined ? { answer: q.answer } : {}),
-      bankSection: String(q.section),
-      format: String(q.format),
+      ...asQuestion(q, id, spec.sections[i]),
+      ...(alt && altId && Number(alt.marks) === Number(q.marks) ? { orAlternative: asQuestion(alt, altId, spec.sections[i]) } : {}),
     });
   });
   const totalMarks = questions.reduce((s, q) => s + q.marks, 0);
@@ -128,6 +142,7 @@ export function c12GradeRequestBody(paper: PersistedWorksheet) {
   return {
     worksheetId: paper.worksheetId,
     paperKey: paper.worksheetId,
-    questions: written.map((q) => ({ ...worksheetQuestionInput(q), questionId: q.id })),
+    // TS-OR-CHOICE-1: an internal choice sends its alternative too (its own id, under orAltQNumber(n), with orOf: n).
+    questions: withOrAlternatives(written).map((q) => ({ ...worksheetQuestionInput(q), questionId: q.id, ...(typeof q.orOf === "number" ? { orOf: q.orOf } : {}) })),
   };
 }

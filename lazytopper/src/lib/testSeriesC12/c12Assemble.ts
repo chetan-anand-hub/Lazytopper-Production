@@ -98,6 +98,8 @@ export interface C12DrawnQuestion {
   cbq: boolean;
   difficulty: string;
   family: string;
+  /** TS-OR-CHOICE-1: the slot's OR alternative (same section and marks; never in Section A). Absent = no internal choice here. */
+  alt?: C12DrawnQuestion;
 }
 export interface C12DrawnPaper {
   key: string;
@@ -149,6 +151,83 @@ function toDrawn(pool: C12Pool, q: CanonicalQuestion, section: C12Section): C12D
 /** Paper order inside a section: syllabus (chapter) order, then draw order. */
 function chapterRank(product: C12Product): Map<string, number> {
   return new Map(C12_CHAPTERS[product].map((c, i) => [c.key, i]));
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// TS-OR-CHOICE-1 - internal choices (OR)
+// ------------------------------------------------------------------------------------------------------------------------------
+
+/**
+ * How many questions of each section carry an internal choice, mirroring each product's CBSE 2026-27 Sample Question Paper. Counted
+ * from the SQP's own OR questions as the banks transcribe them (an OR pair is two rows "<n>a"/"<n>b" or "<n>A"/"<n>B"):
+ *   Standard 041 (Q1-20 A, 21-25 B, 26-31 C, 32-35 D, 36-38 E): C12M-SQP-2026-27-21/23 (B), -28/29/30 (C), -32/34 (D), -36/37 (E).
+ *   Applied 241 (same numbering):                                  C12A-SQP-2026-27-21/24 (B), -26/28 (C), -33/35 (D), -36/37 (E).
+ *   Chemistry 043 (Q1-16 A, 17-21 B, 22-28 C, 29-30 D, 31-33 E):   C12C-SQP-2026-27-17 (B), -27 (C), -29/30 (D), -31/32/33 (E);
+ *                                                                   the SQP PDF (2026-27/Chemistry-SQP.pdf) prints "OR" 9 times:
+ *                                                                   once each in 17 and 27, twice in each case's part (III), once in 31-33.
+ * Section A never has one. A case study's SQP choice is inside its part (iii); a Test Series slot offers a whole second case study
+ * (owner design 19 Dec: "case with case, long with long"). A chapter test (no SQP of its own) carries one choice each in B, C and D.
+ * Best effort per slot: a slot with no eligible alternative is asked without a choice (the paper is never failed for it).
+ */
+export const C12_FM_OR_OF: Readonly<Record<C12Product, Readonly<Partial<Record<C12Section, number>>>>> = {
+  standard: { B: 2, C: 3, D: 2, E: 2 },
+  applied: { B: 2, C: 2, D: 2, E: 2 },
+  chemistry: { B: 1, C: 1, D: 2, E: 3 },
+};
+export const C12_CT_OR: Readonly<Partial<Record<C12Section, number>>> = { B: 1, C: 1, D: 1 };
+
+export interface C12AssembleOptions {
+  /** TS-OR-CHOICE-1: draw OR alternatives (default true). */
+  orChoices?: boolean;
+}
+
+/**
+ * Give up to `perSection[s]` written slots of a drawn paper an OR alternative (mutates `drawn[i].alt`). An alternative is an
+ * eligible row (the pool) of the SAME bank section and marks as the slot's row (so a case study with a case study, a long answer
+ * with a long answer), from `candidatesOf(slot)` (the slot's unit for a full paper, the test's chapters for a chapter test), of a
+ * family on no other row of the paper; the same difficulty is preferred, then the least-used family. Seeded by `rng` (its own
+ * stream, so the paper's own rows draw exactly as without choices). PURE apart from the mutation.
+ */
+function addOrAlternatives(
+  pool: C12Pool,
+  drawn: C12DrawnQuestion[],
+  perSection: Readonly<Partial<Record<C12Section, number>>>,
+  rng: () => number,
+  candidatesOf: (slot: C12DrawnQuestion) => readonly CanonicalQuestion[],
+  useOf: (q: CanonicalQuestion) => number,
+): void {
+  const fams = new Set(drawn.map((d) => d.family));
+  for (const sec of ["B", "C", "D", "E"] as const) {
+    let want = perSection[sec] ?? 0;
+    if (want <= 0) continue;
+    const slots = shuffled(drawn.filter((d) => d.section === sec), rng);
+    for (const d of slots) {
+      if (want <= 0) break;
+      const own = pool.byId.get(d.id) as CanonicalQuestion;
+      const cands = candidatesOf(d).filter(
+        (q) =>
+          String(q.id) !== d.id &&
+          String(q.section) === String(own.section) &&
+          Number(q.marks) === d.marks &&
+          (q.format === "Case-Based") === (own.format === "Case-Based") &&
+          !fams.has(pool.famOf.get(String(q.id)) as string),
+      );
+      if (cands.length === 0) continue;
+      let best: CanonicalQuestion | null = null;
+      let bestScore = Infinity;
+      for (const q of cands) {
+        const score = useOf(q) + (String(q.difficulty) === d.difficulty ? 0 : 1) + (q.topicKey === d.topicKey ? 0 : 0.5) + rng() * 0.9;
+        if (score < bestScore) {
+          bestScore = score;
+          best = q;
+        }
+      }
+      const alt = toDrawn(pool, best as CanonicalQuestion, d.section);
+      d.alt = alt;
+      fams.add(alt.family);
+      want -= 1;
+    }
+  }
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------
@@ -249,7 +328,7 @@ export interface FmAssemblyResult {
 
 const MAX_ATTEMPTS = 400;
 
-export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
+export function assembleFullPapers(pool: C12Pool, opts: C12AssembleOptions = {}): FmAssemblyResult {
   const defs = c12FullPapers(pool.product);
   const rank = chapterRank(pool.product);
   const famUse = new Map<string, number>();
@@ -318,6 +397,18 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       // CHEM-PRODUCT-1: Chemistry's difficulty mix is a HARD rule (the guard re-checks it): Easy, Medium and Hard all on the paper,
       // none above 60% of its marks. Maths keeps its soft 30/50/20 preference (its committed papers are unchanged).
       if (pool.product === "chemistry" && !difficultyMixOk(drawn)) continue;
+      // TS-OR-CHOICE-1: alternatives AFTER every hard rule passed on the paper's own rows (marks, units, CBQ share and difficulty mix
+      // are the PRIMARY rows' - the alternative is the same unit, section and marks, so the unit marks hold whichever is answered).
+      if (opts.orChoices !== false) {
+        addOrAlternatives(
+          pool,
+          drawn,
+          C12_FM_OR_OF[pool.product],
+          seededRng(`${def.key}|or#${attempt}`),
+          (d) => (byUnitKind.get(`${d.unit}|${d.kind}`) ?? []).filter(open),
+          (q) => famUse.get(pool.famOf.get(String(q.id)) as string) ?? 0,
+        );
+      }
       drawn.sort(
         (a, b) =>
           FM_KIND_ORDER.indexOf(a.kind) - FM_KIND_ORDER.indexOf(b.kind) ||
@@ -327,7 +418,8 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       done = { key: def.key, kind: "mock", questions: drawn, attempt };
     }
     if (!done) throw new Error(`C12 Test Series: ${def.key} could not be assembled within ${MAX_ATTEMPTS} attempts`);
-    for (const q of done.questions) {
+    // TS-OR-CHOICE-1: an alternative counts toward the reuse caps exactly like a row of the paper.
+    for (const q of done.questions.flatMap((x) => (x.alt ? [x, x.alt] : [x]))) {
       famUse.set(q.family, (famUse.get(q.family) ?? 0) + 1);
       rowUse.set(q.id, (rowUse.get(q.id) ?? 0) + 1);
     }
@@ -349,7 +441,7 @@ export interface CtAssemblyResult {
   rowUse: Map<string, number>;
 }
 
-export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
+export function assembleChapterTests(pool: C12Pool, opts: C12AssembleOptions = {}): CtAssemblyResult {
   const defs = c12ChapterTests(pool.product);
   const rank = chapterRank(pool.product);
   const rowUse = new Map<string, number>();
@@ -402,6 +494,16 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
         if (failed) break;
       }
       if (failed) continue;
+      if (opts.orChoices !== false) {
+        addOrAlternatives(
+          pool,
+          drawn,
+          C12_CT_OR,
+          seededRng(`${def.key}|or#${attempt}`),
+          () => chapterRows,
+          (q) => (rowUse.get(String(q.id)) ?? 0) * 4 + (famUse.get(pool.famOf.get(String(q.id)) as string) ?? 0) * 2,
+        );
+      }
       const secOrder = ["A", "B", "C", "D"];
       drawn.sort(
         (a, b) =>
@@ -413,7 +515,7 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
       done = { key: def.key, kind: "chapter", questions: drawn, attempt };
     }
     if (!done) throw new Error(`C12 Test Series: ${def.key} (${def.title}) could not be filled from distinct families`);
-    for (const q of done.questions) {
+    for (const q of done.questions.flatMap((x) => (x.alt ? [x, x.alt] : [x]))) {
       rowUse.set(q.id, (rowUse.get(q.id) ?? 0) + 1);
       famUse.set(q.family, (famUse.get(q.family) ?? 0) + 1);
     }

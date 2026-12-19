@@ -1072,6 +1072,16 @@ export interface WorksheetQuestionGrade extends GradeV2Fields {
    *  to this question on the uploaded pages, and the paper counts it as "Not attempted · 0" (like a CBSE board paper) instead of
    *  "not marked yet". The row is GRADED (0, its whole loss not attempted - never a mistake). Never set by the grader. */
   notFoundOnPages?: true;
+  /** TS-OR-CHOICE-1 - CLIENT-SET (lib/orChoice.mergeOrResponse) on the ONE row of an internal-choice (OR) question: which option
+   *  was graded and whether the student answered both. Absent on every question without an OR choice. */
+  orChoice?: {
+    graded: "primary" | "alternative";
+    /** The bank id of the graded option, and of the other one. */
+    questionId: string;
+    otherQuestionId: string;
+    /** Both options were answered: the higher-scoring one is kept (CBSE marking scheme 2026, General Instruction 17). */
+    bothAttempted: boolean;
+  };
   /** REVEAL-ANSWER-1 - the student chose "I didn't answer this — show the answer": Not attempted · 0, final, never a mistake,
    *  and the server will not mark this question of this paper again. Set by the page (lib/revealAnswer.ts) and by the server
    *  on a later grade of the paper (server/services/revealedAnswers.cjs). */

@@ -8,11 +8,15 @@
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { SeriesPaperManifestEntry, SeriesPinnedSpec } from "../testSeries/paperManifest";
-import { assembleChapterTests, assembleFullPapers, buildPool, type C12DrawnPaper, type C12Pool } from "./c12Assemble";
+import { assembleChapterTests, assembleFullPapers, buildPool, type C12AssembleOptions, type C12DrawnPaper, type C12Pool } from "./c12Assemble";
 import { C12_MATHS_PRODUCTS, type C12Family, type C12Product } from "./c12Catalogue";
 
-export type C12ManifestEntry = Omit<SeriesPaperManifestEntry, "subject"> & { subject: "Maths" | "Chemistry"; family: C12Family };
-export type C12PinnedSpec = SeriesPinnedSpec & { family: C12Family };
+/** TS-OR-CHOICE-1: `orPairs` (slot row id -> its OR alternative) when the paper has internal choices. Each alternative is a written
+ *  question of the paper for the server (in questionIds, sectionBEQuestionIds and textHashes, AFTER the paper's own rows), so a
+ *  grade request naming it is admitted by the unchanged per-id text-hash check. */
+export type C12ManifestEntry = Omit<SeriesPaperManifestEntry, "subject"> & { subject: "Maths" | "Chemistry"; family: C12Family; orPairs?: Record<string, string> };
+/** TS-OR-CHOICE-1: `or` maps a slot's row id to its OR alternative's row id (absent = a paper without internal choices). */
+export type C12PinnedSpec = SeriesPinnedSpec & { family: C12Family; or?: Record<string, string> };
 export type C12PaperIds = Record<string, C12PinnedSpec>;
 
 /** The server's hash of a RAW question text (it canonicalises internally). */
@@ -35,6 +39,7 @@ export function buildC12Manifest(
   banks: Partial<Record<C12Product, readonly CanonicalQuestion[]>>,
   hashText: RawTextHasher,
   products: readonly C12Product[] = C12_MATHS_PRODUCTS,
+  opts: C12AssembleOptions = {},
 ): C12Build {
   const entries: C12ManifestEntry[] = [];
   const paperIds: C12PaperIds = {};
@@ -45,8 +50,8 @@ export function buildC12Manifest(
   for (const product of products) {
     const pool = buildPool(product, banks[product] ?? []);
     pools[product] = pool;
-    const ct = assembleChapterTests(pool);
-    const fm = assembleFullPapers(pool);
+    const ct = assembleChapterTests(pool, opts);
+    const fm = assembleFullPapers(pool, opts);
     ctRowUse[product] = ct.rowUse;
     fmRowUse[product] = fm.rowUse;
     const push = (
@@ -55,8 +60,11 @@ export function buildC12Manifest(
       topicKey: string | null,
     ) => {
       const written = paper.questions.filter((q) => q.section !== "A").map((q) => q.id);
+      // TS-OR-CHOICE-1: the alternatives, in paper order, after the paper's own rows (Section A never has one).
+      const alts = paper.questions.flatMap((q) => (q.alt ? [{ id: q.id, alt: q.alt.id }] : []));
+      const orPairs = Object.fromEntries(alts.map((a) => [a.id, a.alt]));
       const textHashes: Record<string, string> = {};
-      for (const id of written) textHashes[id] = hashText((pool.byId.get(id) as CanonicalQuestion).questionText);
+      for (const id of [...written, ...alts.map((a) => a.alt)]) textHashes[id] = hashText((pool.byId.get(id) as CanonicalQuestion).questionText);
       entries.push({
         key: def.key,
         subject: product === "chemistry" ? "Chemistry" : "Maths",
@@ -65,12 +73,18 @@ export function buildC12Manifest(
         paperCode: def.paperCode,
         topicKey,
         worksheetIdPrefix: def.worksheetIdPrefix,
-        questionIds: paper.questions.map((q) => q.id),
-        sectionBEQuestionIds: written,
+        questionIds: [...paper.questions.map((q) => q.id), ...alts.map((a) => a.alt)],
+        sectionBEQuestionIds: [...written, ...alts.map((a) => a.alt)],
         textHashes,
         family: def.family,
+        ...(alts.length > 0 ? { orPairs } : {}),
       });
-      paperIds[def.key] = { ids: paper.questions.map((q) => q.id), sections: paper.questions.map((q) => q.section).join(""), family: def.family };
+      paperIds[def.key] = {
+        ids: paper.questions.map((q) => q.id),
+        sections: paper.questions.map((q) => q.section).join(""),
+        family: def.family,
+        ...(alts.length > 0 ? { or: orPairs } : {}),
+      };
       drawn.set(def.key, paper);
     };
     for (const { def, paper } of ct.papers) push(def, paper, def.topicKeys[0]);
