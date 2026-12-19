@@ -897,6 +897,8 @@ function createEntitlementGate(deps = {}) {
         ...(verdict.freeTest ? { freeTest: true } : {}),
         // C12-TS-SERVER-1: the exam class comes from the MANIFEST family (never the client); only a Class 12 paper carries it.
         ...(verdict.examClass === 12 ? { examClass: 12 } : {}),
+        // CHEM-GRADER-1: a Class 12 Chemistry paper (manifest family 'c12-chem') also carries its subject, for the grader's conventions block.
+        ...(verdict.examClass === 12 && verdict.examSubject === 'chemistry' ? { examSubject: 'chemistry' } : {}),
       };
       return 'admit';
     }

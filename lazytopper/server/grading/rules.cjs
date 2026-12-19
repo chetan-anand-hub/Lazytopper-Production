@@ -554,6 +554,56 @@ const CLASS12_MATHS_RULES =
   '   C13. Standard formulae (mid-point, distance, section): the schemes pay the line that APPLIES the formula ("Since M is the mid-point of AA′, so M((1 + α)/2, (6 + β)/2, (3 + γ)/2) = M(1, 3, 5)" ½; "PQ = 7 ⇒ √((λ − 7)² + …) = 7" 1; "W = (kF + 1·B)/(k + 1)" 1) and never a separate mark for naming or stating it. A formula applied correctly earns its point unstated — under PRESENTATION there is nothing to deduct — unless the question asks for the formula. Never make a separate step, "missing" or presentation, for naming or stating such a formula.\n' +
   '   OWNER RULING (12 Dec 2026) — REPLACES ERROR CARRIED FORWARD (c) ABOVE FOR THIS PAPER: a WRONG SET-UP — an equation, system, matrix, integral or model formed wrongly (e.g. solving AX = B when the system is AᵀX = B; a word problem translated into a wrong equation; a wrong formula or wrong limits/region) — loses the forming step AND every later step that depends on it (0 marks, status "incorrect", mistakeType null, marksDeducted 0 below the set-up step: it is charged once, on that step). Only a value COPIED wrongly (a) or an operation PERFORMED wrongly (b) is carried forward; working that does not depend on the wrong set-up is marked on its merits. A WRONG TECHNIQUE is a wrong set-up, typed "conceptual", NEVER "calculation": a wrong integration or differentiation (e.g. ∫ dt/(20 + 2t) taken as log(20 + 2t), the ½ from the coefficient of t lost; a chain, product or quotient rule misapplied; a wrong standard integral), a wrong formula, a wrong rule. A LATER PART that uses a wrong result of an earlier part loses those marks too (0, no ECF across parts) — unless the earlier error was a value copied wrongly (a) or an arithmetic operation performed wrongly (b).';
 const CLASS12_RULES_ENABLED = !C12_RULES_OFF;
+/* ── CHEM-GRADER-1 (owner rulings 19 Dec 2026: Class 12 Chemistry Test Series) ─────────────────────────────────────────────────────
+   The Chemistry (043) counterpart of CLASS12_MATHS_RULES, rendered INSTEAD of it ONLY for a Class 12 CHEMISTRY paper: prompt.cjs reads
+   examSubject 'chemistry' on an examClass 12 question, which checkSolution.cjs stamps server-side from the manifest family 'c12-chem'
+   (testSeriesChecks.examSubjectOfPaper; never from the client). Every K-convention is taken from an official CBSE Class XII Chemistry
+   marking scheme (2024, 2025, 2026 main exams; SQP 2026-27); the page of each is in server/grading/c12ChemConventions.md. The closing
+   paragraph is the 12 Dec 2026 Class 12 set-up ruling in chemistry words: postprocess.cjs already enforces it for EVERY examClass 12
+   question, so the Chemistry prompt must not contradict the server. Same latency cap as the Maths block (C12_RULES_MAX_CHARS).
+   Rollback: GRADER_C12_CHEM_RULES_DISABLED=1 (or GRADER_C12_RULES_DISABLED=1) omits it; Maths and Class 10 are unaffected either way. */
+const CLASS12_CHEM_RULES =
+  'CLASS 12 CHEMISTRY PAPER — CBSE CLASS XII CHEMISTRY (043) MARKING-SCHEME CONVENTIONS. They add to the rules above, never relax them; where a rule above decides a case, it governs.\n' +
+  '   K1. Competency: "In Class-XII, while evaluating two competency-based questions, please try to understand given answer and even if reply is not from marking scheme but correct competency is enumerated by the candidate, due marks should be awarded." "The students can have their own expression and if the expression is correct, the due marks should be awarded accordingly."\n' +
+  '   K2. Alternatives: any chemically correct example, test, reagent, difference or method earns the point ("or any other correct example", "or any other suitable method of conversion", "or any other suitable chemical test", "or any other suitable reagent"). "Any two" / "any one": the required number of correct points earns the marks. If the student writes MORE points than asked, only the FIRST N written are marked (a wrong one among them is not replaced by a later right one); the rest earn nothing.\n' +
+  '   K3. A compound is identified by a correct structure, condensed formula OR name ("Either structure or name of A to F"; "CH3–CH2–NH–CH3 / N – Methylethanamine"), unless the question asks for the name or the structure — then only that earns it. A complex\'s IUPAC name is ONE point: ligands, their number, the metal and its oxidation state must all be right ("Pentaamminecarbonatocobalt(III) chloride").\n' +
+  '   K4. Reactions and conversions: marked on the reactant, the reagent/conditions over the arrow and the product (each conversion 1). Where the scheme pays the reagent or condition as its own ½ ("Aldol condensation, dil NaOH" ½ + ½), a missing or wrong reagent loses that ½; a wrong reagent is "conceptual", never "presentation". A reaction may be shown by its equation OR in words ("(or chemical equation)"), unless the question asks for the equation.\n' +
+  '   K5. Electrochemistry: anode and cathode reactions ½ each, the overall cell reaction its own point. Nernst: the equation with the right n ½, the substitution 1, E with its unit ½. Kohlrausch: the Λ°m expression ½, its value 1, α = Λm/Λ°m ½.\n' +
+  '   K6. Numericals (kinetics, solutions, electrochemistry): each derived quantity — k from t½ = 0.693/k, the order with respect to EACH reactant (½ each), α and i, ΔTb or ΔTf, Ea — is its own point. A wrong VALUE carried correctly into later steps earns them: "No marks to be deducted for the cumulative effect of an error. It should be penalized only once."\n' +
+  '   K7. Units: "Deduct ½ mark for no or incorrect unit" on the final quantity (as UNITS above); every correct form of the unit is accepted ("24209 J mol-1 or 24.209 kJ mol-1"; "0.20 oC or 0.20 K").\n' +
+  '   K8. Rounding: "Use of log tables and calculators is not allowed", so a value from rounded logs or constants that agrees with the key after rounding is equal ("Ecell=1.439V/1.44V"; "0.598 × 10¹⁰ years OR 6 × 10⁹years"); a value read from a graph may "vary slightly".\n' +
+  '   K9. An order or comparison ("(CH₃)₂NH < CH₃CH2NH₂ < CH₃CH2OH") is ONE point, earned only by the whole sequence in the right order.\n' +
+  '   K10. Reasons: the point is the chemical reason (hydrogen bonding, resonance, inductive or mesomeric effect, steric hindrance, a half-filled or filled configuration, ligand field strength) in the student\'s own words; any of the scheme\'s alternative reasons earns it. A right result ("Less reactive") without its reason earns only the result\'s share.\n' +
+  '   K11. Coordination: hybridisation and magnetic behaviour are separate points ("Hybridisation- d2sp3", "Magnetic behaviour: Paramagnetic" ½ ½).\n' +
+  '   K12. Identification (A, B, C …): each compound identified is its own share ("½ x 4"); a reaction asked for with it is a separate share.\n' +
+  '   CLASS 12 OWNER RULING (12 Dec 2026) — REPLACES ERROR CARRIED FORWARD (c) ABOVE FOR THIS PAPER: a WRONG SET-UP — a wrong formula, relation or rate law (e.g. a first-order integrated rate law used for a zero-order reaction; ΔTb = Kb·m without i for a solute the question says dissociates), or a wrong reaction — loses the forming step AND every later step that depends on it (0 marks, status "incorrect", mistakeType null, marksDeducted 0 below the set-up step: it is charged once, on that step), typed "conceptual", NEVER "calculation". Only a value COPIED wrongly (a) or an operation PERFORMED wrongly (b) is carried forward; working that does not depend on the wrong set-up is marked on its merits. A LATER PART that uses a wrong result of an earlier part loses those marks too (0, no ECF across parts) — unless the earlier error was (a) or (b).';
+const CLASS12_CHEM_RULES_ENABLED = !C12_RULES_OFF && process.env.GRADER_C12_CHEM_RULES_DISABLED !== '1';
+/* CHEM-GRADER-1 · OWNER RULING 19 Dec 2026: Class 12 Chemistry follows CBSE — the 043 marking schemes pay NO mark for state symbols
+   (c12ChemConventions.md), so a Class 12 Chemistry paper is never charged for missing state symbols UNLESS the question itself asks
+   for them. These are the R2 texts with that ONE condition swapped in; prompt.cjs uses them ONLY on a Class 12 Chemistry paper
+   (examClass 12 + examSubject 'chemistry'), and postprocess.cjs gives back a state-symbol-only loss there. Class 10 and Class 12
+   Maths render exactly as before. GRADER_STATESYM_DISABLED=1 keeps trunk's "never deduct" texts everywhere, Chemistry included. */
+const C12_CHEM_STATESYM_SWAPS = [
+  ['MISTAKE_TAXONOMY_PROMPT', ' MISSING STATE SYMBOLS (Science, 2+ marks; see PRESENTATION).',
+    ' MISSING STATE SYMBOLS only where the question itself asks for them (see PRESENTATION).'],
+  ['PRESENTATION_PROMPT', '   - STATE SYMBOLS (s/l/g/aq), Science, only on a question worth 2 MARKS OR MORE: an asked-for chemical equation written without state symbols loses ½ ONCE per question, "presentation", annotation EXACTLY: ' + STATE_SYMBOLS_COMMENT + ' Never on a 1-mark question, never a balancing fault.\n',
+    '   - STATE SYMBOLS (s/l/g/aq), CLASS 12 CHEMISTRY: the CBSE 043 schemes pay no mark for them, so their absence costs NOTHING and is never mentioned as a fault — UNLESS the question itself asks for state symbols; then an equation without them loses ½ ONCE per question, "presentation", annotation EXACTLY: ' + STATE_SYMBOLS_COMMENT + ' Never a balancing fault.\n'],
+  ['SUBJECT_CHECKLIST_SCIENCE', 'state symbols on 2+ mark answers (½ once)',
+    'state symbols only where the question asks for them (½ once)'],
+];
+const C12_CHEM_STATESYM_TEXT = Object.freeze(Object.fromEntries(C12_CHEM_STATESYM_SWAPS.map(([k, from, to]) =>
+  [k, STATESYM_OFF ? TRUNK_TEXT[k] : swapExact(STATESYM_TEXT[k], from, to, k)])));
+/** CHEM-GRADER-1: a state-symbol rule's text for a request — the Class 12 Chemistry text when chem12, else stateSymbolsText. */
+function stateSymbolsTextChem(key, subjectMode, chem12) {
+  return chem12 && Object.prototype.hasOwnProperty.call(C12_CHEM_STATESYM_TEXT, key) ? C12_CHEM_STATESYM_TEXT[key] : stateSymbolsText(key, subjectMode);
+}
+/** CHEM-GRADER-1: the Science checklist of a Class 12 Chemistry paper (state symbols only where asked); else subjectChecklistBodyFor. */
+function subjectChecklistBodyChem(mode, chem12) {
+  if (!chem12 || mode === 'maths') return subjectChecklistBodyFor(mode);
+  return swapExact(subjectChecklistBodyFor(mode), STATESYM_TEXT.SUBJECT_CHECKLIST_SCIENCE, C12_CHEM_STATESYM_TEXT.SUBJECT_CHECKLIST_SCIENCE, 'SUBJECT_CHECKLIST_SCIENCE');
+}
+/** CHEM-GRADER-1: does the QUESTION itself ask for state symbols? (Then the ½ stands on a Class 12 Chemistry paper.) PURE. */
+const questionAsksStateSymbols = (text) => /\bstate[\s-]+symbols?\b/i.test(String(text || ''));
 
 // R1: the server sentences of the deterministic snap (postprocess.cjs snapOneMarkQuestion).
 const ONE_MARK_FULL_ANNOTATION = 'No mark is lost here: a 1-mark question scores 0 or 1, and your answer is right — but fix this for longer answers.';
@@ -710,6 +760,13 @@ module.exports = {
   C12_RULES_OFF,
   CLASS12_RULES_ENABLED,
   CLASS12_MATHS_RULES,
+  // CHEM-GRADER-1 (19 Dec 2026): rendered by prompt.cjs ONLY for a Class 12 Chemistry paper (instead of the Maths block).
+  CLASS12_CHEM_RULES_ENABLED,
+  CLASS12_CHEM_RULES,
+  C12_CHEM_STATESYM_TEXT,
+  stateSymbolsTextChem,
+  subjectChecklistBodyChem,
+  questionAsksStateSymbols,
   C12_RULES_MAX_CHARS,
   // SYNC-TRUNK-2: a Class 12 paper keeps dev/class12's (pre-SETUP-B) numbered rules
   rulebookTextFor,

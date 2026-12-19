@@ -1424,6 +1424,8 @@ function createCheckSolutionRoute(deps) {
     // here is a silent no-op.
     // C12-TS-SERVER-1: set ONLY by the series admission from the MANIFEST family (testSeriesChecks.decide) - never from the request body.
     const examClass12 = !!(req && req.lazytopperTestSeriesCheck && req.lazytopperTestSeriesCheck.examClass === 12);
+    // CHEM-GRADER-1: the Class 12 subject, from the same admission (manifest family 'c12-chem'); never from the request body.
+    const examSubjectChem = examClass12 && req.lazytopperTestSeriesCheck.examSubject === 'chemistry';
     const questions = (Array.isArray(payload.questions) ? payload.questions : [])
       .map((q) => ({
         qNumber: Number(q && q.qNumber) || 0,
@@ -1467,7 +1469,7 @@ function createCheckSolutionRoute(deps) {
       // GRADE-MARKS-1 · §13: an MCQ sent with marks > 1 is graded as its 1 mark (see guardedObjectiveMarks).
       .map((q) => { const m = guardedObjectiveMarks(q, q.marks); return m === q.marks ? q : { ...q, marks: m }; })
       // C12-TS-SERVER-1: a Class 12 series paper grades as Class 12 (wording + LaTeX-aware key comparison); Class 10 questions are untouched.
-      .map((q) => (examClass12 ? { ...q, examClass: 12 } : q))
+      .map((q) => (examClass12 ? { ...q, examClass: 12, ...(examSubjectChem ? { examSubject: 'chemistry' } : {}) } : q))
       .filter((q) => q.qNumber > 0 && q.questionText);
     // C12-GRADER-CONSENSUS-1 (owner ruling 12 Dec 2026 ~17:15 IST): the photo-quality check's flagged pages ([{ page, small, blurry }]),
     // read ONLY on a Class 12 series paper (examClass12 comes from the manifest, never the body). Class 10: ignored, byte-identical.

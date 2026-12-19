@@ -1493,6 +1493,7 @@ function typeStateSymbolSteps(steps, { totalMarks, subject }) {
   }
   return n;
 }
+const C12_CHEM_STATESYM_ANNOTATION = '✓ State symbols are not marked in Class 12 Chemistry unless the question asks for them.';
 const FORMAT_ONCE_ANNOTATION = 'This was already charged once in this question, so no further mark is lost here.';
 const FUDGED_LATER_ANNOTATION = 'This follows from a factorisation that does not multiply out to your own equation, so it cannot earn marks.';
 const FUDGED_NOTE = 'Your factorisation does not multiply out to your own quadratic (which has no real roots), so the roots and the answer that follow from it cannot earn marks, even though the final number looks right. Check a factorisation by expanding it.';
@@ -2432,9 +2433,21 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     //      Q2, GS-M07-a, GS-SUP-03, CP01-Q05, CP02-Q05, CP03-Q08: ½ in every key) — never a
     //      whole step. Only marks are restored here, never taken — and only within the room the
     //      question's cap leaves AFTER the ECF steps have earned theirs (applied below, with them).
+    // CHEM-GRADER-1 · OWNER RULING 19 Dec 2026: Class 12 Chemistry follows CBSE (the 043 schemes pay no mark for state symbols). On a
+    // Class 12 Chemistry question (examClass 12 + examSubject 'chemistry', stamped server-side) that does NOT itself ask for state
+    // symbols, a loss whose SOLE fault is missing state symbols is given back (up to ½), whatever the model typed it. Class 10 and
+    // Class 12 Maths never reach this. GRADER_STATESYM_DISABLED=1 leaves it off too (then no prompt rule asks for the deduction).
+    const chemNoStateSym = !R.STATESYM_OFF && Boolean(q && q.examClass === 12 && q.examSubject === 'chemistry') && !R.questionAsksStateSymbols(q.questionText);
+    if (chemNoStateSym) {
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged || s._restore) return;
+        const lostHere = half(s._available - s.marksAwarded);
+        if (lostHere > 0 && stateSymbolsSoleFault(s.teacherAnnotation)) s._restore = { amount: Math.min(0.5, lostHere), why: 'chemStateSymbols' };
+      });
+    }
     const formatSeen = new Set();
     steps.forEach((s, i) => {
-      if (zeroedBy.has(i) || s._flagged || s.mistakeType !== 'presentation') return;
+      if (zeroedBy.has(i) || s._flagged || s._restore || s.mistakeType !== 'presentation') return;
       const lostHere = half(s._available - s.marksAwarded);
       if (!(lostHere > 0)) return;
       const cls = formatOnceClasses().find((f) => f.re.test(s.teacherAnnotation));
@@ -2507,6 +2520,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         s.marksDeducted = half(Math.max(0, s.marksDeducted - add));
         room = half(room - add);
         s.status = s.marksAwarded >= s._available ? 'correct' : 'partial';
+        if (s._restore.why === 'chemStateSymbols') {
+          // CHEM-GRADER-1: nothing was wrong under the CBSE 043 scheme — the state-symbol remark is replaced, and a step now at
+          // full marks carries no mistake type.
+          s.teacherAnnotation = C12_CHEM_STATESYM_ANNOTATION;
+          if (s.marksAwarded >= s._available) { s.mistakeType = null; s.correctedWorking = null; }
+        }
         if (s._restore.why === 'formatOnce') {
           s.teacherAnnotation = String(s.teacherAnnotation || '').replace(/\s*$/, '') + ' ' + FORMAT_ONCE_ANNOTATION;
           s._restoredFormat = s._restore.cls;
