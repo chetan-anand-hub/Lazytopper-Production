@@ -117,3 +117,41 @@ test('Science (Physics): an electricity explanation draws a circuit from the stu
   await r.handleTutorRequest({ body: { subject: 'science', topicKey: 'electricity', topicLabel: 'Electricity', messages: [{ role: 'student', content: 'A 2 ohm and a 4 ohm resistor are in series across 6 V. Find the current.' }] } }, res);
   assert.equal(res.body.drawing && res.body.drawing.kind, 'circuit');
 });
+
+// Delta review of #2167 (probes /tmp/rv2167/net3.cjs).
+async function run(subject, topicKey, text, student) {
+  const r = createTutorRoute({
+    sendJson: (res, s, b) => { res.status = s; res.body = b; }, readJson: async (q) => q.body,
+    callGemini: async () => ({ text, finishReason: 'STOP' }), GEMINI_TUTOR_MODEL: 'm', GEMINI_MODEL: 'm', ACTIVE_PROVIDER: 'gemini', isStubMode: () => false, telemetry: { increment: () => {} },
+  });
+  const res = {};
+  await r.handleTutorRequest({ body: { subject, topicKey, topicLabel: topicKey, messages: [{ role: 'student', content: student }] } }, res);
+  return res.body.reply;
+}
+
+test('pointers at the question\'s OWN figure and "diagram rule" sentences are left alone (both nets)', async () => {
+  for (const [subject, topic, text, student] of [
+    ['science', 'electricity', 'Look at the circuit diagram in the question: the ammeter is in series.', 'where is the ammeter'],
+    ['science', 'light-reflection-and-refraction', 'Here is the ray diagram rule: a ray parallel to the axis passes through F after refraction.', 'rules for lens ray diagram'],
+    ['maths', 'some-applications-of-trigonometry', 'Look at the figure given with the question: BC is the shadow.', 'what is BC'],
+    ['maths', 'triangles', "In the question's figure, AB is parallel to DE.", 'why similar'],
+    ['science', 'life-processes', 'Diagram dekho NCERT mein, stomata ke guard cells phool jaate hain.', 'stomata kaise khulte hain'],
+    ['science', 'light-reflection-and-refraction', 'As shown in the figure in your textbook, the ray bends towards the normal.', 'why does light bend'],
+  ]) {
+    assert.equal(await run(subject, topic, text, student), text, text);
+  }
+});
+
+test('an UNASKED drawing that fails the number check is skipped silently (no "couldn\'t draw" line)', async () => {
+  const reply = await run('maths', 'some-applications-of-trigonometry',
+    `AB is the tower and C is the point.\n[[draw]]\n{"kind":"heights","view":"elevation","angle":45,"height":70,"unit":"m"}\n[[/draw]]\nHere is the diagram.`,
+    'what is angle of elevation?');
+  assert.equal(reply, 'AB is the tower and C is the point.');
+});
+
+test('an ASKED drawing that fails the number check still says so honestly', async () => {
+  const reply = await run('maths', 'some-applications-of-trigonometry',
+    `Here is the diagram.\n[[draw]]\n{"kind":"heights","view":"elevation","angle":45,"height":70,"unit":"m"}\n[[/draw]]`,
+    'Show the diagram');
+  assert.ok(/couldn't draw that accurately/.test(reply), reply);
+});

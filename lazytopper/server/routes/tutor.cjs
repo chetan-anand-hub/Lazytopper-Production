@@ -434,12 +434,15 @@ const PAGE_BUTTON_LEAD = 'Tap the "See Fig. on NCERT" button below to open the e
 function pageFigureText(text) {
   return inlineFigureText(text, PAGE_BUTTON_LEAD);
 }
+// Delta review of #2167: the question's OWN figure ("the circuit diagram in the question", "the figure given with the
+// question", "the question's figure") is on the student's paper/screen: pointing at it is never a false claim.
+const QUESTION_FIGURE_RE = /\b(?:in|with|of|from)\s+the\s+question\b|\bquestion'?s\s+(?:own\s+)?(?:figure|diagram|graph|picture)\b|\bgiven\s+(?:with|in)\s+the\s+question\b/i;
 function honestPanelText(text, hasFigure) {
   const items = splitKeepingBreaks(text);
   let changed = false;
   let pointed = false;
   for (const it of items) {
-    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(it.s);
+    const claim = !hasFigure && PANEL_CLAIM_SENTENCE_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s);
     if (claim || INTERNAL_JARGON_RE.test(it.s)) {
       changed = true;
       // "Look at the diagram beside us: the ray bends ..." keeps its teaching half (after the colon).
@@ -467,13 +470,13 @@ const DRAW_CLAIM_RE = new RegExp(
   'i',
 );
 // Review of #2167: a pointer at the NCERT book, a numbered figure, or how to draw it in the exam is teaching, never a claim.
-const DRAW_TEACHING_RE = /\bncert\b|\bfig(?:ure)?\.?\s*\d+(?:\.\d+)?|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\b(?:textbook|your\s+book|in\s+the\s+exam)\b/i;
+const DRAW_TEACHING_RE = /\bdiagram\s+rules?\b|\bncert\b|\bfig(?:ure)?\.?\s*\d+(?:\.\d+)?|\bhow\s+(?:to|you|do\s+you|we|i)\s+draw\b|\b(?:textbook|your\s+book|in\s+the\s+exam)\b/i;
 function honestDrawClaimText(text, shown, closing) {
   if (shown) return { text, changed: false };
   const items = splitKeepingBreaks(text);
   let changed = false;
   for (const it of items) {
-    if (DRAW_CLAIM_RE.test(it.s) && !DRAW_TEACHING_RE.test(it.s)) {
+    if (DRAW_CLAIM_RE.test(it.s) && !DRAW_TEACHING_RE.test(it.s) && !QUESTION_FIGURE_RE.test(it.s)) {
       changed = true;
       it.s = teachingHalf(it.s, (r) => DRAW_CLAIM_RE.test(r));
       if (!it.s && it.sep !== '\n') it.sep = '';
@@ -481,6 +484,7 @@ function honestDrawClaimText(text, shown, closing) {
   }
   if (!changed) return { text, changed: false };
   const body = joinKeepingBreaks(items);
+  if (!closing) return { text: body, changed: true };
   return { text: body ? `${body}\n\n${closing}` : closing, changed: true };
 }
 
@@ -1712,7 +1716,11 @@ function createTutorRoute(deps) {
           drawing = d.spec;
           telemetry.increment(`tutor.drawing.${d.spec.kind}`);
         } else {
-          text = `${stripDrawPointers(text)}\n\n${DRAW_FAILED_LINE}`.trim();
+          // Delta review of #2167: the "couldn't draw" line answers an explicit ask to SEE something. An UNASKED drawing
+          // (owner ruling 19 Dec: figures wherever a concept needs one) that fails the number check is skipped silently;
+          // only its pointer sentences go, so nothing claims a drawing that is not there.
+          if (isVisualAsk(studentLast)) text = `${stripDrawPointers(text)}\n\n${DRAW_FAILED_LINE}`.trim();
+          else text = honestDrawClaimText(text, false, '').text || text;
           telemetry.increment('tutor.drawing_rejected');
         }
       }
