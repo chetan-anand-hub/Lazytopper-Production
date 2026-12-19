@@ -116,8 +116,6 @@ afterEach(() => {
   window.sessionStorage.clear(); // TS-NAV-2: the picker remembers its choice per tab session - each test starts fresh
 });
 
-const pick = (id: string) => screen.getByTestId(id) as HTMLSelectElement;
-const choose = (id: string, value: string) => act(async () => void fireEvent.change(pick(id), { target: { value } }));
 const press = (id: string) => act(async () => void fireEvent.click(screen.getByTestId(id)));
 
 describe("/test-series — signed out", () => {
@@ -136,15 +134,20 @@ describe("/test-series — signed out", () => {
     expect(heroText).not.toMatch(/\bAI\b|answer key|Check & Improve/i);
     expect(screen.getByTestId("ts-rule").textContent).toBe("Your first test is free, written answers included · after that, written answers are checked with the Test Series or the Board Pass");
     expect(document.body.textContent).toContain("Free and trial accounts can take one test, with its written answers marked too. Pick the plan that fits you.");
-    // TS-UX-PAGE-1: no 180-link grid. One Start link; chapter / paper selects; nothing per test in the DOM but options.
+    // TS-UX-PAGE-1: no 180-link grid. One Start link. C12-PICKER-PARITY-1 (owner 19 Dec 2026, one structure everywhere): the picker is
+    // the Practice-hub chooser's card - a numbered chapter list and the chosen chapter's paper tiles, no selects.
     expect(screen.queryAllByTestId(/^ts-test-/)).toHaveLength(0);
     expect(screen.getAllByTestId("ts-start")).toHaveLength(1);
     // TS-FREE-PICKER: the signed-out hero's "Take 1 test free" adds exactly the 4 sample links (2 of them chapter tests); still no grid.
     expect(document.querySelectorAll('.lt-ts a[href*="series=1"]:not(.lt-ts-free__pick)').length).toBeLessThanOrEqual(1);
     expect(document.querySelectorAll(".lt-ts a.lt-ts-free__pick")).toHaveLength(4);
-    const chapterOptions = within(pick("ts-pick-chapter")).getAllByRole("option");
-    expect(chapterOptions).toHaveLength(seriesChapterTests().filter((c) => c.subject === "Maths" && c.paper === 1).length);
-    expect(within(pick("ts-pick-paper")).getAllByRole("option")).toHaveLength(t.papersPerChapter);
+    const picker = screen.getByTestId("ts-picker");
+    expect(picker.getAttribute("data-layout")).toBe("tiles");
+    expect(picker.querySelector("select")).toBeNull();
+    expect(picker.querySelector(".lt-tsc-title")?.textContent).toBe("Test Series");
+    expect(screen.getByTestId("ts-pick-how").getAttribute("href")).toBe("#ts-how-h");
+    expect(picker.querySelectorAll(".lt-tsc-row")).toHaveLength(seriesChapterTests().filter((c) => c.subject === "Maths" && c.paper === 1).length);
+    expect(screen.getAllByTestId(/^ts-pick-paper-\d+$/)).toHaveLength(t.papersPerChapter);
     expect(screen.getByTestId("ts-pick-subject-Maths").getAttribute("aria-pressed")).toBe("true");
   });
   it("Start follows the pickers, with the existing hrefs (chapterTestSeriesHref / fullMockSeriesHref)", async () => {
@@ -153,8 +156,8 @@ describe("/test-series — signed out", () => {
     expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(cts[0].href);
     // paper 3 of the second Maths chapter
     const second = cts.filter((c) => c.subject === "Maths" && c.paper === 1)[1];
-    await choose("ts-pick-chapter", second.baseCode);
-    await choose("ts-pick-paper", "3");
+    await press(`ts-pick-chapter-${second.baseCode}`);
+    await press("ts-pick-paper-3");
     const want = cts.find((c) => c.topicKey === second.topicKey && c.paper === 3)!;
     expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(want.href);
     expect(screen.getByTestId("ts-start").getAttribute("data-code")).toBe(want.code);
@@ -165,10 +168,10 @@ describe("/test-series — signed out", () => {
     // Full-length 1-N (rounds as groups), per subject
     await press("ts-pick-type-full");
     const mocks = seriesFullMocks().filter((m) => m.subject === "Science");
-    expect(within(pick("ts-pick-full")).getAllByRole("option")).toHaveLength(mocks.length);
-    await choose("ts-pick-full", String(mocks.length));
+    expect(screen.getAllByTestId(/^ts-pick-mock-\d+$/)).toHaveLength(mocks.length);
+    await press(`ts-pick-mock-${mocks.length}`);
     expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(mocks[mocks.length - 1].href);
-    expect(screen.getByTestId("ts-start").textContent).toContain(`Full-length test ${mocks.length}`);
+    expect(screen.getByTestId("ts-start").textContent).toBe(`Start Science · Full-Length Test ${mocks.length} →`);
   });
   it("shows a sign-in prompt and no progress — nothing is read, nothing invented", async () => {
     await mount();
@@ -176,7 +179,11 @@ describe("/test-series — signed out", () => {
     expect(screen.queryByTestId("ts-done")).toBeNull();
     expect(records.calls).toBe(0);
     expect(screen.getByTestId("ts-start").getAttribute("data-status")).toBe("not-started");
-    expect(within(pick("ts-pick-paper")).getAllByRole("option").every((o) => !/done|graded|attempted|not started/.test(o.textContent ?? ""))).toBe(true);
+    // signed out: no state colour, no state words on any tile or row (TS-STATE-COLOUR-1 reads only real records)
+    for (const el of screen.getAllByTestId(/^ts-pick-(paper|chapter)-/)) {
+      expect(el.className).not.toMatch(/--(done|prog)/);
+      expect(el.textContent ?? "").not.toMatch(/done|In progress|Not started|New|\d+\/\d+/);
+    }
     expect(screen.queryByTestId("ts-trend")).toBeNull();
   });
   it("the hero carries the offer (price, validity, per-test, its own Buy with the TOTAL, the checks line); the Board Pass line sits lower", async () => {
@@ -358,21 +365,28 @@ describe("/test-series — signed in", () => {
     expect(records.calls).toBe(1);
     expect(screen.getByTestId("ts-done").textContent).toBe(`3 of ${seriesTotals().total} tests done.`);
     // The pickers open on the first test not started: Real Numbers is graded, so paper 2 of it.
-    expect(pick("ts-pick-chapter").value).toBe(seriesChapterTests()[0].baseCode);
-    expect(pick("ts-pick-paper").value).toBe("2");
+    const [ct1, ct2] = [seriesChapterTests()[0], seriesChapterTests().find((c) => c.index === 2 && c.subject === "Maths")!];
+    expect(screen.getByTestId(`ts-pick-chapter-${ct1.baseCode}`).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByTestId("ts-pick-paper-2").getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(seriesChapterTests()[1].href);
-    const chapterOpts = within(pick("ts-pick-chapter")).getAllByRole("option").map((o) => o.textContent);
-    expect(chapterOpts[0]).toBe(`01 · Real Numbers · 1 of ${seriesTotals().papersPerChapter} done`);
-    expect(chapterOpts[1]).toContain(`02 · Polynomials · 1 of ${seriesTotals().papersPerChapter} done`);
-    await choose("ts-pick-paper", "1");
-    expect(screen.getByTestId("ts-pick-state").textContent).toBe("graded 24 of 30");
-    const paperOpts = within(pick("ts-pick-paper")).getAllByRole("option").map((o) => o.textContent);
-    expect(paperOpts[0]).toBe("Paper 1 · graded 24 of 30");
-    expect(paperOpts[1]).toBe("Paper 2 · not started");
+    // TS-STATE-COLOUR-1: rows and tiles in colour + words, from the records only
+    const row1 = screen.getByTestId(`ts-pick-chapter-${ct1.baseCode}`);
+    expect(row1.textContent).toBe(`01Real Numbers1 of ${seriesTotals().papersPerChapter} done`);
+    expect(row1.className).toContain("lt-tsc-row--prog");
+    expect(screen.getByTestId(`ts-pick-chapter-${ct2.baseCode}`).textContent).toContain(`1 of ${seriesTotals().papersPerChapter} done`);
+    expect(screen.getByTestId(`ts-pick-chapter-${seriesChapterTests().find((c) => c.index === 3 && c.subject === "Maths")!.baseCode}`).textContent).toContain("Not started");
+    const p1 = screen.getByTestId("ts-pick-paper-1");
+    expect(p1.textContent).toBe("124/30");
+    expect(p1.className).toContain("lt-tsc-tile--done");
+    expect(p1.getAttribute("aria-label")).toBe("Paper 1, done, 24 of 30 marks");
+    expect(screen.getByTestId("ts-pick-paper-2").textContent).toBe("2New");
+    await press(`ts-pick-chapter-${ct2.baseCode}`);
+    expect(screen.getByTestId("ts-pick-paper-1").className).toContain("lt-tsc-tile--prog");
+    expect(screen.getByTestId("ts-pick-paper-1").textContent).toBe("1In progress");
     await press("ts-pick-type-full");
-    const fullOpts = within(pick("ts-pick-full")).getAllByRole("option").map((o) => o.textContent);
-    expect(fullOpts[0]).toBe("Full-length 1 · not started");
-    expect(fullOpts[1]).toBe("Full-length 2 · graded 60 of 80");
+    expect(screen.getByTestId("ts-pick-mock-1").textContent).toBe("1Next");
+    expect(screen.getByTestId("ts-pick-mock-2").textContent).toBe("260/80");
+    expect(screen.getByTestId("ts-pick-mock-2").className).toContain("lt-tsc-tile--done");
     expect(screen.getByTestId("ts-trend-Maths").textContent).toContain("M2 · 75%");
     expect(screen.getByTestId("ts-trend-Science").textContent).toContain("No graded test yet");
   });
@@ -437,6 +451,12 @@ describe("/test-series — TS-PAGE-2 owners and the neutral state", () => {
     const css = (await import("node:fs")).readFileSync((await import("node:path")).resolve(__dirname, "testSeriesPage.css"), "utf8");
     for (const rule of [".lt-ts .lt-ts-pick__segbtn", ".lt-ts .lt-ts-pick__ctl", ".lt-ts .lt-ts-btn"]) {
       const block = css.slice(css.indexOf(`${rule} {`));
+      expect(block.slice(0, block.indexOf("}")), rule).toMatch(/min-height: (4[0-9]|5[0-9])px/);
+    }
+    // C12-PICKER-PARITY-1: the tiles picker's own controls (seriesChooser.css) - segments, rows, tiles, Start
+    const tsc = (await import("node:fs")).readFileSync((await import("node:path")).resolve(__dirname, "../components/testSeries/seriesChooser.css"), "utf8");
+    for (const rule of [".lt-tsc-seg button", ".lt-tsc-row", ".lt-tsc-tile", ".lt-tsc-go"]) {
+      const block = tsc.slice(tsc.indexOf(`${rule} {`));
       expect(block.slice(0, block.indexOf("}")), rule).toMatch(/min-height: (4[0-9]|5[0-9])px/);
     }
     expect(css).not.toContain("lt-ts-pp__a");

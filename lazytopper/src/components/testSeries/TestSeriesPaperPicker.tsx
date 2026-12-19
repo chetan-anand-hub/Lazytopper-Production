@@ -84,7 +84,8 @@ export interface TestSeriesPaperPickerProps {
    * "tiles" renders the Class 10 Practice-hub Test Series chooser's grammar and classes (SeriesChooser, seriesChooser.css - the page
    * imports that stylesheet): "Test Series" + "How it works", the segments, the All / Easier / Standard / Harder filter, the numbered
    * paper tiles, the numbered chapter list and ONE big green "Start <Chapter> · Paper N →". Same state, memory and hrefs as "selects".
-   * No Focus sets in this layout. Absent / "selects" = today's picker exactly (Class 10 /test-series).
+   * Focus sets (Class 10) become a third segment: question types as the list, sets as the tiles. Absent / "selects" = the old
+   * dropdown picker, kept for the tests that pin it.
    */
   layout?: "selects" | "tiles";
   /** "tiles": where "How it works" points (an in-page anchor). */
@@ -365,20 +366,25 @@ export default function TestSeriesPaperPicker({
     shownType === "focus" ? (focusProgress ? codes.filter((c) => (focusStatus(c)?.status ?? "not-started") !== "not-started").length : 0) : startedCount(codes);
 
   if (layout === "tiles") {
-    const tileType: "chapter" | "full" = shownType === "full" ? "full" : "chapter";
+    const tileType: SeriesType = shownType;
     const many = Boolean(group && group.length > 1);
     const chTile = tileType === "chapter" ? chapterTest : undefined;
     const nextMockN = progress ? subjectMocks.find((m) => (status(m.code)?.status ?? "not-started") === "not-started")?.n ?? null : null;
     const shownRounds = rounds.filter((r) => filteredMocks.some((m) => m.n >= r.from && m.n <= r.to));
-    const go = tileType === "chapter" ? chTile : fullTest;
+    const go = tileType === "chapter" ? chTile : tileType === "full" ? fullTest : focusTest;
+    const goStatus = go ? (go.kind === "focus" ? focusStatus(go.code) : status(go.code))?.status ?? "not-started" : "not-started";
     const cta =
       tileType === "chapter"
         ? chTile
           ? `Start ${chTile.label}${many ? ` · Paper ${chTile.paper}` : ""} →`
           : "Pick a chapter"
-        : fullTest
-          ? `Start ${subject} · Full-Length Test ${fullTest.n} →`
-          : "Start";
+        : tileType === "focus"
+          ? focusTest
+            ? `Start ${focusTest.themeTitle} · Set ${focusTest.n} →`
+            : "Start"
+          : fullTest
+            ? `Start ${subject} · Full-Length Test ${fullTest.n} →`
+            : "Start";
     const pickSubject = (s: PickerSubject) => {
       touch();
       setSubject(s);
@@ -387,6 +393,8 @@ export default function TestSeriesPaperPicker({
       setFullN(1);
       setChDiffFilter("all");
       setDiffFilter("all");
+      setFocusTheme("");
+      setFocusN(1);
     };
     const tileLabel = (code: string) => {
       const l = labelOf(code);
@@ -414,7 +422,7 @@ export default function TestSeriesPaperPicker({
             ))}
           </div>
         )}
-        <div className="lt-tsc-seg" role="group" aria-label="Kind of test" data-testid="ts-pick-type">
+        <div className={`lt-tsc-seg${hasFocus ? " lt-tsc-seg--3" : ""}`} role="group" aria-label="Kind of test" data-testid="ts-pick-type">
           <button
             type="button"
             aria-pressed={tileType === "chapter"}
@@ -437,6 +445,19 @@ export default function TestSeriesPaperPicker({
           >
             Full-length tests
           </button>
+          {hasFocus && (
+            <button
+              type="button"
+              aria-pressed={tileType === "focus"}
+              onClick={() => {
+                touch();
+                setType("focus");
+              }}
+              data-testid="ts-pick-type-focus"
+            >
+              Focus sets
+            </button>
+          )}
         </div>
         <div className="lt-tsc-body">
           {tileType === "chapter" ? (
@@ -528,6 +549,75 @@ export default function TestSeriesPaperPicker({
                 })}
               </ul>
             </>
+          ) : tileType === "focus" ? (
+            <div data-testid="ts-pick-focus-row">
+              <p className="lt-ts-focus__bonus" data-testid="ts-pick-focus-bonus">
+                <span className="lt-ts-focus__tag">Bonus</span>
+                <span>
+                  {focusCount} focus sets: short papers on one question type, on top of the series tests. Written answers, checked step by step.
+                </span>
+              </p>
+              {themeSets.length > 1 ? (
+                <div className="lt-tsc-papers lt-tsc-papers--top" role="group" aria-label="Set" data-testid="ts-pick-focus-sets">
+                  {themeSets.map((f) => {
+                    const st = focusStatus(f.code);
+                    return (
+                      <button
+                        key={f.code}
+                        type="button"
+                        className={`lt-tsc-tile${focusProgress ? stateClass("lt-tsc-tile", paperStateOf(st?.status)) : ""}`}
+                        aria-pressed={f.n === focusTest?.n}
+                        aria-label={`Set ${f.n}${metaWords(f.code).replace(/ · /g, ", ")}, ${stateWords(st?.status, st?.score)}`}
+                        onClick={() => {
+                          touch();
+                          setFocusN(f.n);
+                        }}
+                        data-testid={`ts-pick-focus-set-${f.n}`}
+                      >
+                        <span className="lt-tsc-tile__n">{f.n}</span>
+                        <span className="lt-tsc-tile__s">{tileStatusText(st?.status, st?.score, focusProgress ? "New" : "")}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
+              <ul className="lt-tsc-list" aria-label={`${subject} question types`} data-testid="ts-pick-focus-themes">
+                {subjectThemes.map((t, i) => {
+                  const sets = focusSets.filter((f) => f.subject === subject && f.theme === t.id);
+                  const sts = sets.map((f) => focusStatus(f.code)?.status);
+                  const rs = focusProgress ? rowStateOf(sts) : "new";
+                  const done = sts.filter((x) => x === "graded" || x === "attempted").length;
+                  const words = !focusProgress ? "" : done === 0 ? "Not started" : `${done} of ${sets.length} done`;
+                  const num = String(i + 1).padStart(2, "0");
+                  return (
+                    <li key={t.id}>
+                      <button
+                        type="button"
+                        className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
+                        aria-pressed={t.id === theme?.id}
+                        aria-label={`${num} ${t.title}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}`}
+                        onClick={() => {
+                          touch();
+                          setFocusTheme(t.id);
+                          setFocusN(1);
+                        }}
+                        data-testid={`ts-pick-focus-theme-${t.id}`}
+                      >
+                        <span className="lt-tsc-num">{num}</span>
+                        <span className="lt-tsc-name">{t.title}</span>
+                        <span className="lt-tsc-prog">{words}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {theme ? (
+                <p className="lt-tsc-diffnote" data-testid="ts-pick-focus-blurb">
+                  {theme.blurb}
+                  {focusTest && metaWords(focusTest.code) ? ` Set ${focusTest.n}${metaWords(focusTest.code)}.` : ""}
+                </p>
+              ) : null}
+            </div>
           ) : (
             <div data-testid="ts-pick-fulls">
               {diff ? (
@@ -583,7 +673,7 @@ export default function TestSeriesPaperPicker({
               ))}
             </div>
           )}
-          {diff && (tileType === "full" || many) ? (
+          {diff && (tileType === "full" || (tileType === "chapter" && many)) ? (
             <p className="lt-tsc-diffnote" data-testid="ts-pick-diff-note">
               {DIFFICULTY_EXPLAINER}
             </p>
@@ -596,7 +686,7 @@ export default function TestSeriesPaperPicker({
               to={go.href}
               data-testid="ts-start"
               data-code={go.code}
-              data-status={status(go.code)?.status ?? "not-started"}
+              data-status={goStatus}
               onClick={() => writeMemory(memoryNow(true))}
             >
               {cta}

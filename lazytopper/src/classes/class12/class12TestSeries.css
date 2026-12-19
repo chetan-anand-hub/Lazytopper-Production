@@ -80,52 +80,8 @@
   }
 }
 
-/* ── Take a test (C12-PICKER-PARITY-1, owner 19 Dec 2026): the Class 10 Test Series chooser's card (seriesChooser.css), set in the
-   page instead of a dialog - same tiles, chapter list, segments and green Start. Only the dialog-only parts change here. ── */
-.lt-c12-ts .lt-tsc-pop.lt-tsc-inline {
-  width: 100%;
-  max-width: 640px;
-  max-height: none;
-  margin-top: 4px;
-  border: 1px solid hsl(222, 35%, 90%);
-  border-radius: 18px;
-  box-shadow: 0 10px 30px rgba(15, 25, 50, 0.08);
-}
-.lt-c12-ts .lt-tsc-title {
-  margin: 0;
-  font-family: "Fraunces", "Source Serif Pro", Georgia, serif;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: hsl(222, 47%, 16%);
-}
-/* The chapter list scrolls inside the card (as in the dialog), so Start stays close to the tiles. */
-.lt-c12-ts .lt-tsc-inline .lt-tsc-body {
-  max-height: 440px;
-}
-.lt-c12-ts .lt-tsc-inline .lt-tsc-round h3 {
-  font-family: inherit;
-}
-.lt-c12-ts a.lt-tsc-go,
-.lt-c12-ts span.lt-tsc-go {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  text-decoration: none;
-  line-height: 1.25;
-  color: #fff;
-}
-.lt-c12-ts a.lt-tsc-more {
-  color: hsl(222, 47%, 24%);
-}
-.lt-c12-ts span.lt-tsc-go[aria-disabled="true"] {
-  opacity: 0.5;
-}
-@media (min-width: 640px) {
-  .lt-c12-ts .lt-tsc-pop.lt-tsc-inline {
-    padding: 20px 22px 0;
-  }
-}
+/* ── Take a test (C12-PICKER-PARITY-1): the shared in-page chooser card lives in seriesChooser.css (.lt-tsc-inline), the same
+   rules as Class 10 /test-series. ── */
 
 /* ── How your tests are marked: three numbered steps ── */
 .lt-c12-ts-how {

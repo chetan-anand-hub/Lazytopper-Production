@@ -368,3 +368,58 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* C12-PICKER-PARITY-1 / owner ruling 19 Dec 2026 ("one structure everywhere"): the SAME chooser card set inside a page (Class 10
+   /test-series, every Class 12 Test Series page) instead of a dialog - TestSeriesPaperPicker layout="tiles". Only the dialog-only
+   parts change: no overlay, a full border, a page-width card, Start as a link. */
+.lt-tsc-seg--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lt-tsc-seg--3 button {
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+.lt-tsc-pop.lt-tsc-inline {
+  width: 100%;
+  max-width: 640px;
+  max-height: none;
+  margin-top: 4px;
+  border: 1px solid hsl(222, 35%, 90%);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 25, 50, 0.08);
+}
+.lt-tsc-inline .lt-tsc-title {
+  margin: 0;
+  font-family: "Fraunces", "Source Serif Pro", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: hsl(222, 47%, 16%);
+}
+/* The chapter list scrolls inside the card (as in the dialog), so Start stays close to the tiles. */
+.lt-tsc-inline .lt-tsc-body {
+  max-height: 440px;
+}
+.lt-tsc-pop.lt-tsc-inline a.lt-tsc-go,
+.lt-tsc-pop.lt-tsc-inline span.lt-tsc-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.25;
+  color: #fff;
+}
+.lt-tsc-pop.lt-tsc-inline span.lt-tsc-go[aria-disabled="true"] {
+  opacity: 0.5;
+}
+.lt-tsc-pop.lt-tsc-inline a.lt-tsc-more {
+  color: hsl(222, 47%, 24%);
+}
+.lt-tsc-inline .lt-ts-focus__bonus {
+  margin: 0 0 10px;
+}
+@media (min-width: 640px) {
+  .lt-tsc-pop.lt-tsc-inline {
+    padding: 20px 22px 0;
+  }
+}
