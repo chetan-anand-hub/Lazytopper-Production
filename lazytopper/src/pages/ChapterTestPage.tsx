@@ -20,6 +20,9 @@ import { withPaperSubjects } from "../lib/paperSubject";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+// DEPLOY-MIDTEST-1: a deploy mid-sitting never reloads the page (guard + chunk warm-up; optional lazy parts fail quietly).
+import ChunkQuietBoundary from "../components/ChunkQuietBoundary";
+import { useSittingGuard } from "../lib/sittingWarm";
 import { Link, useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
 import { resolveTopicDisplayName, normalizeTopicKey } from "../utils/topicResolver";
 import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
@@ -118,7 +121,7 @@ import {
 } from "../components/results/scorecardBankLenses";
 import ResultsScorecard, { revealGradedSheet } from "../components/results/ResultsScorecard";
 import { useDetailLock } from "../components/results/useDetailLock";
-import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
+import { downloadStoredPaperGradedSheet, hasStoredPaperSheet, storedPaperForSolutionKey } from "../services/storedPaperGradedSheet";
 // FOLLOWUPS-1 B — the scorecard's tutor hop + the tutor's return to THIS saved scorecard.
 import {
   chapterTestDeltaLine,
@@ -721,6 +724,8 @@ export default function ChapterTestPage() {
   const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
   usePdfPreload(fullResponse !== null);
+  // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
+  useSittingGuard(phase !== "setup" || grading);
   // CT-RESUME-2: a daily-paper-limit refusal, shown right under the button that was tapped.
   const [limitNotice, setLimitNotice] = useState<string | null>(null);
   // `openStored` is declared further down; the picks guard reaches it through this ref.
@@ -763,13 +768,16 @@ export default function ChapterTestPage() {
   // tutor trip, so the live paper is gone: the sheet is rebuilt from the stored payload + the
   // record's bank ids). Offered only when something was graded and the detail lock is open.
   const [reopenDownloading, setReopenDownloading] = useState(false);
+  // C12-STORED-SHEET-1 (review must-fix) - this page's download access is for ITS chapter; ?review=<id> can reopen another chapter's
+  // test, which gets no graded sheet or answer key here. A Class 12 page reads only its own sittings.
+  const reopenDownloadAccess = seriesDownloadAccess && !!reopen && (!!pc || topicRecords.some((r) => r.id === reopen.record.id));
   const reopenSheetOpen =
     useDetailLock(
       reopen ? { kind: "chapter-test", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId } : undefined,
       Boolean(reopen && hasStoredPaperSheet(reopen.response)),
     ) === "open";
   const downloadReopenSheet = useCallback(async () => {
-    if (!reopen || reopenDownloading) return;
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
     setReopenDownloading(true);
     setPdfError(null);
     setPdfProgress(PDF_MAKING_LINE);
@@ -781,7 +789,27 @@ export default function ChapterTestPage() {
       setReopenDownloading(false);
       setPdfProgress(null);
     }
-  }, [reopen, reopenDownloading, onPdfProgress]);
+  }, [reopen, reopenDownloading, reopenDownloadAccess, onPdfProgress]);
+  // C12-STORED-SHEET-1 (owner, 19 Dec 2026) - the reopened result's answer key: the SAME worked-solutions PDF the live "Solution key"
+  // prints, for the paper rebuilt from its record (Class 12 from its own bank, lazy), under the SAME access gate and download guard.
+  const downloadReopenSolution = useCallback(async () => {
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
+    setReopenDownloading(true);
+    setPdfError(null);
+    try {
+      const paper = await storedPaperForSolutionKey(reopen.record);
+      if (!paper) {
+        setPdfError(PDF_EXPORT_FAILED_LINE); // honest: a question of this paper is no longer served, so no key is printed
+        return;
+      }
+      if (!(await guardDownload("chapter-test", paper.worksheetId, chapterCover(topicKey)))) return;
+      await exportWorksheetPdf(paper, "answers", reopen.record.id);
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
+    } finally {
+      setReopenDownloading(false);
+    }
+  }, [reopen, reopenDownloading, reopenDownloadAccess, guardDownload, topicKey]);
 
   // GRADING-JOBS-1 J2 — a background grade of this chapter's test survives a reload: the paper,
   // its frozen objective score and its code are stored WITH the job (the answers were already
@@ -2124,9 +2152,15 @@ export default function ChapterTestPage() {
             }),
             response: reopen.response,
             awaitingDetail: reopen.awaitingDetail,
-            ...(seriesDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
+            ...(reopenDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
               : {}),
+            // C12-STORED-SHEET-1 - the answer key, gated exactly as the live card's (an owner downloads; else the view-only paywall).
+            ...(reopenDownloadAccess
+              ? { onDownloadSolution: () => void downloadReopenSolution() }
+              : dlPaywallOn
+                ? { onDownloadSolution: openDlPaywall }
+                : {}),
             // Awaiting-sheet records offer "Upload answer sheet" — never after the lookup just failed
             // (PAPER-REBUILD-1, D102: re-running it was the owner's dead loop).
             onUploadSheet:
@@ -2775,7 +2809,7 @@ export default function ChapterTestPage() {
                 {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
                     "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
                 {user?.uid && fullResponse && (
-                  <Suspense fallback={null}>
+                  <ChunkQuietBoundary><Suspense fallback={null}>
                     <PaperCheckExtras
                       worksheetId={paper.worksheetId}
                       paperCode={nomen.code}
@@ -2784,7 +2818,7 @@ export default function ChapterTestPage() {
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}
                     />
-                  </Suspense>
+                  </Suspense></ChunkQuietBoundary>
                 )}
                 <NotFoundAddPageLine
                   response={fullResponse}
@@ -2899,7 +2933,7 @@ export default function ChapterTestPage() {
           {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. C12-ANALYSIS-1: on a Class 12 paper the
               same panel reads ONLY Class 12 records of its product (`c12`); Class 10 unchanged. */}
           {(
-          <Suspense fallback={null}>
+          <ChunkQuietBoundary><Suspense fallback={null}>
             <TestAnalysisPanel
               c12={pc}
               surface="chapter-test"
@@ -2921,7 +2955,7 @@ export default function ChapterTestPage() {
               secondsPerMark={chapterTestSecondsPerMark(paper.totalMarks ?? 0)}
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, nomen.code) : location.pathname}
             />
-          </Suspense>
+          </Suspense></ChunkQuietBoundary>
           )}
 
           {scorecardOpen && resultsPhase === "partial" && (

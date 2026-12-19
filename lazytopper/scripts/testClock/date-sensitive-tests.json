@@ -989,6 +989,7 @@
     "src/lib/packs/serverPdfDownload.test.ts",
     "src/lib/paperSubject.test.ts",
     "src/lib/scorePercent.test.tsx",
+    "src/lib/sittingGuard.test.tsx",
     "src/lib/testSeries/focusSets.test.ts",
     "src/lib/testSeries/freeTsWeekly.test.ts",
     "src/lib/testSeries/signedOutAttempt.test.ts",

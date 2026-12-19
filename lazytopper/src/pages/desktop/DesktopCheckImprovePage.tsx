@@ -35,6 +35,7 @@ import GradingJobRows from "../../components/grading/GradingJobRows";
 import { jobSavesToAccount } from "../../components/grading/gradingJobNotes";
 import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, usePdfDownload } from "../../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../../components/worksheet/pdfPreload";
+import { useSittingGuard } from "../../lib/sittingWarm"; // DEPLOY-MIDTEST-1
 import { isGradingJobGone, useGradingJob } from "../../components/grading/useGradingJob";
 import MobileShell from "../../components/mobile/MobileShell";
 import MobileSignUpButton from "../../components/mobile/MobileSignUpButton";
@@ -1839,6 +1840,8 @@ const DesktopCheckImprovePageInner: React.FC<{
   const livePdf = usePdfDownload(pdfFailedLine);
   // PDF-LIGHT-1: a grade (live or re-opened) on screen -> fetch the PDF engine when idle on a fast connection.
   usePdfPreload(result !== null || wsResult !== null || reopenResponse !== null);
+  // DEPLOY-MIDTEST-1: an answer sheet picked / uploading / grading, or its result on screen -> hold the sitting guard + warm its chunks.
+  useSittingGuard(imageBase64 !== null || status !== "idle" || detecting || result !== null || wsResult !== null);
   const downloading = livePdf.busy;
   const downloadError = livePdf.error;
   const [readProps, setReadProps] = useState<CheckImproveGradedPrintDocProps | null>(null);

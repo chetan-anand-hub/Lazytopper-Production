@@ -24,9 +24,12 @@ import { useActiveTime } from "../components/meProgress/useActiveTime";
 import { notAttemptedNoteFor } from "../lib/notAttemptedLine";
 import { deltaArrow, notAttemptedDeltaNote } from "../components/results/scoreDelta";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
-import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
+import { paperSessionSubject, repairRecordSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+// DEPLOY-MIDTEST-1: a deploy mid-sitting never reloads the page (guard + chunk warm-up; optional lazy parts fail quietly).
+import ChunkQuietBoundary from "../components/ChunkQuietBoundary";
+import { useSittingGuard } from "../lib/sittingWarm";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { trackUxEvent } from "../services/uxTelemetry";
@@ -164,7 +167,7 @@ import {
 } from "../components/results/scorecardBankLenses";
 import ResultsScorecard, { revealGradedSheet } from "../components/results/ResultsScorecard";
 import { useDetailLock } from "../components/results/useDetailLock";
-import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
+import { downloadStoredPaperGradedSheet, hasStoredPaperSheet, storedPaperForSolutionKey } from "../services/storedPaperGradedSheet";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { sectionDisplayNameOf } from "../components/results/sectionTypeLens";
 import { uniformMarksOf } from "../components/chaptertest/chapterTestBlueprint";
@@ -946,6 +949,8 @@ export default function FullMockPage() {
   const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
   usePdfPreload(fullResponse !== null);
+  // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
+  useSittingGuard(phase !== "setup" || grading);
   const downloadedRef = useRef(false);
   const [reopen, setReopen] = useState<{
     record: SessionRecord;
@@ -984,13 +989,16 @@ export default function FullMockPage() {
   // tutor trip, so the live paper is gone: the sheet is rebuilt from the stored payload + the
   // record's bank ids). Offered only when something was graded and the detail lock is open.
   const [reopenDownloading, setReopenDownloading] = useState(false);
+  // C12-STORED-SHEET-1 (review must-fix) - this page's download access is for ITS paper's subject; a reopened record of another
+  // subject (the history lists every subject) gets no graded sheet or answer key here. A Class 12 page reads only its own sittings.
+  const reopenDownloadAccess = seriesDownloadAccess && !!reopen && (!!pc || repairRecordSubject(reopen.record).subject === c10SessionSubject);
   const reopenSheetOpen =
     useDetailLock(
       reopen ? { kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId } : undefined,
       Boolean(reopen && hasStoredPaperSheet(reopen.response)),
     ) === "open";
   const downloadReopenSheet = useCallback(async () => {
-    if (!reopen || reopenDownloading) return;
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
     setReopenDownloading(true);
     setPdfError(null);
     setPdfProgress(PDF_MAKING_LINE);
@@ -1002,7 +1010,7 @@ export default function FullMockPage() {
       setReopenDownloading(false);
       setPdfProgress(null);
     }
-  }, [reopen, reopenDownloading, onPdfProgress]);
+  }, [reopen, reopenDownloading, reopenDownloadAccess, onPdfProgress]);
 
   // ── History panel + banner ───────────────────────────────────────────────────
   const [panelOpen, setPanelOpen] = useState(false);
@@ -2137,6 +2145,26 @@ export default function FullMockPage() {
   const nameForExport = activeMock?.name ?? paperName;
   // LIMITS-1: the weekly download limit (dark until VITE_LIMITS_ENABLED). A paper + its solutions share one key.
   const { guard: guardDownload, wall: downloadWall } = useLimitedDownload();
+  // C12-STORED-SHEET-1 (owner, 19 Dec 2026) - the reopened result's answer key: the SAME worked-solutions PDF the live "Solution key"
+  // prints, for the paper rebuilt from its record (Class 12 from its own bank, lazy), under the SAME access gate and download guard.
+  const downloadReopenSolution = useCallback(async () => {
+    if (!reopen || reopenDownloading || !reopenDownloadAccess) return;
+    setReopenDownloading(true);
+    setPdfError(null);
+    try {
+      const paper = await storedPaperForSolutionKey(reopen.record);
+      if (!paper) {
+        setPdfError(PDF_EXPORT_FAILED_LINE); // honest: a question of this paper is no longer served, so no key is printed
+        return;
+      }
+      if (!(await guardDownload("full-mock", paper.worksheetId, { subject: c10SessionSubject }))) return;
+      await exportWorksheetPdf(paper, "answers", reopen.record.id);
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
+    } finally {
+      setReopenDownloading(false);
+    }
+  }, [reopen, reopenDownloading, reopenDownloadAccess, guardDownload, c10SessionSubject]);
   const downloadPaper = useCallback(async () => {
     if (!paperForExport || downloading || !seriesDownloadAccess) return;
     // CT-RESUME-2: downloading the NEW draw (not the mock being sat) is a new paper.
@@ -2541,9 +2569,15 @@ export default function FullMockPage() {
                     return c ? customPaperLabel(c.chapters.length) : null;
                   })(),
                 }),
-            ...(seriesDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
+            ...(reopenDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
               : {}),
+            // C12-STORED-SHEET-1 - the answer key, gated exactly as the live card's (an owner downloads; else the view-only paywall).
+            ...(reopenDownloadAccess
+              ? { onDownloadSolution: () => void downloadReopenSolution() }
+              : dlPaywallOn
+                ? { onDownloadSolution: openDlPaywall }
+                : {}),
             onDone: () => setReopen(null),
             // MISSING-PAGE-1: the old "Upload all pages again" step is retired — the box uploads just the missing page.
             // PAPER-REBUILD-1 (D103a): the no-paper state's way forward, through the setup's own start.
@@ -3451,7 +3485,7 @@ export default function FullMockPage() {
                 {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
                     "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
                 {user?.uid && fullResponse && (
-                  <Suspense fallback={null}>
+                  <ChunkQuietBoundary><Suspense fallback={null}>
                     <PaperCheckExtras
                       worksheetId={activeMock.paper.worksheetId}
                       paperCode={activeMock.code}
@@ -3460,7 +3494,7 @@ export default function FullMockPage() {
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}
                     />
-                  </Suspense>
+                  </Suspense></ChunkQuietBoundary>
                 )}
                 <NotFoundAddPageLine
                   response={fullResponse}
@@ -3546,7 +3580,7 @@ export default function FullMockPage() {
           {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. C12-ANALYSIS-1: on a Class 12 paper the
               same panel reads ONLY Class 12 records of its product (`c12`); Class 10 unchanged. */}
           {(
-          <Suspense fallback={null}>
+          <ChunkQuietBoundary><Suspense fallback={null}>
             <TestAnalysisPanel
               c12={pc}
               surface="full-mock"
@@ -3572,7 +3606,7 @@ export default function FullMockPage() {
               secondsPerMark={pc ? (180 * 60) / pc.fullMarks : FULL_MOCK_SECONDS_PER_MARK}
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, activeMock.code) : location.pathname}
             />
-          </Suspense>
+          </Suspense></ChunkQuietBoundary>
           )}
 
           {scorecardOpen && resultsPhase === "partial" && (
