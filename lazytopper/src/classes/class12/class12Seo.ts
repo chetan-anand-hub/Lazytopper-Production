@@ -108,15 +108,15 @@ export const C12_CHEM_SEO_HEADS: Readonly<Record<string, C12SeoHead>> = {
   "/class-12/chemistry": {
     title: "CBSE Class 12 Chemistry (043) Test Series | LazyTopper",
     description:
-      `CBSE Class 12 Chemistry (043) for the 2027 boards: a Test Series of ${SERIES} on the 70-mark theory paper, ` +
-      "written answers marked like a CBSE examiner.",
+      `CBSE Class 12 Chemistry (043) for the 2027 boards: a Test Series of ${SERIES} (sample papers and mock tests) on the 70-mark ` +
+      "theory paper, written answers marked like a CBSE examiner.",
     lastmod: "2026-12-19",
   },
   "/class-12/chemistry/test-series": {
     title: "CBSE Class 12 Chemistry (043) Test Series | LazyTopper",
     description:
       `CBSE Class 12 Chemistry (043) test series: ${C12_SEO_CHAPTER_TESTS} chapter tests + ${C12_SEO_FULL_PAPERS} full 70-mark ` +
-      `board-pattern theory papers, answers step-marked like a CBSE examiner. ${PRICE}.`,
+      `sample papers and mock tests on the 2026-27 pattern, answers step-marked like a CBSE examiner. ${PRICE}.`,
     lastmod: "2026-12-19",
   },
 };
@@ -242,6 +242,9 @@ function c12ChemLlmsLines(): string[] {
   const each = `${SERIES_FULL} on the CBSE 2026-27 70-mark theory paper pattern, written answers marked step by step like a CBSE examiner, ${PRICE}, one payment, valid till ${C12_SEO_VALID_TILL}`;
   return [
     `- [CBSE Class 12 Chemistry (043) Test Series](${u("/class-12/chemistry/test-series")}): Chemistry 043 mock tests and chapter tests with step marking: ${each}. A separate product; it does not include Maths, and the Maths Test Series do not include it.`,
+    `- [Class 12 Chemistry](${u("/class-12/chemistry")}): the Chemistry (043) Test Series: ${C12_SEO_CHAPTER_TESTS} chapter tests and ${C12_SEO_FULL_PAPERS} full 70-mark papers`,
+    `- [Class 12 Test Series plans](${u("/class-12/pricing")}): Maths Standard (041), Maths Applied (241) and Chemistry (043) side by side, each ${PRICE}`,
+    `- Where can I get CBSE Class 12 Chemistry sample papers and mock tests for 2027? The ${C12_SEO_FULL_PAPERS} full-length 70-mark papers (and ${C12_SEO_CHAPTER_TESTS} chapter tests) of the Class 12 Chemistry (043) Test Series; written answers are photographed and marked step by step like a CBSE examiner: ${u("/class-12/chemistry/test-series")}`,
     `- Is there a CBSE Class 12 Chemistry test series with step marking? Yes: the Class 12 Chemistry (043) Test Series, ${each}: ${u("/class-12/chemistry/test-series")}`,
   ];
 }
@@ -251,7 +254,7 @@ export function c12LlmsSection(chem = false): string {
   const u = c12SeoUrl;
   const each = `${SERIES_FULL} on the CBSE 2026-27 pattern, written answers marked step by step like a CBSE examiner, ${PRICE}, one payment, valid till ${C12_SEO_VALID_TILL}`;
   return [
-    "## Class 12 Maths (CBSE 2026-27)",
+    chem ? "## Class 12 Maths and Chemistry (CBSE 2026-27)" : "## Class 12 Maths (CBSE 2026-27)",
     `LazyTopper has CBSE Class 12 Maths for the 2027 boards as two separate Test Series, one per paper: Applied Mathematics (241) and Standard Mathematics (041). Each has ${each}. They are sold on their own and are not part of the Class 10 Board Pass. Compare both: ${u("/class-12/pricing")}`,
     `- [CBSE Class 12 Applied Maths (241) Test Series](${u("/class-12/maths/applied/test-series")}): Applied Mathematics 241 mock tests and chapter tests with step marking: ${each}`,
     `- [CBSE Class 12 Standard Maths (041) Test Series](${u("/class-12/maths/standard/test-series")}): Standard Mathematics 041 mock tests and chapter tests with step marking: ${each}`,

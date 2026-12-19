@@ -7,7 +7,7 @@
  * it, so nothing on screen, no layout and no script budget changes. Every fact is one the page itself shows, read from class12Seo.ts
  * (whose figures class12Seo.test.ts pins to the product's own); no new claim is made here.
  */
-import { C12_SEO_CHAPTER_TESTS, C12_SEO_FULL_PAPERS, C12_SEO_PRICE, C12_SEO_VALID_TILL, c12SeoHeads } from "../../src/classes/class12/class12Seo";
+import { C12_SEO_BASE_INR, C12_SEO_CHAPTER_TESTS, C12_SEO_FULL_PAPERS, C12_SEO_PRICE, C12_SEO_VALID_TILL, c12SeoHeads, c12SeoUrl, C12_CHEM_SEO_HEADS } from "../../src/classes/class12/class12Seo";
 
 const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const p = (s: string): string => `<p>${esc(s)}</p>`;
@@ -61,4 +61,48 @@ export function class12NoscriptBody(path: string, chem = false): string {
   if (!head) throw new Error(`class12NoscriptBody: ${path} is not an indexable Class 12 page`);
   const links = [...LINKS, ...(chem ? [["/class-12/chemistry/test-series", "CBSE Class 12 Chemistry (043) Test Series"] as const] : [])].filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
   return `<noscript><main><h1>${esc(head.title.replace(/ \| LazyTopper$/, ""))}</h1>${paragraphs(path).map(p).join("")}<ul>${links.join("")}</ul></main></noscript>`;
+}
+
+/**
+ * CHEM-SEO-1 - the JSON-LD of the Chemistry (043) Test Series page (written only once Chemistry is on): a BreadcrumbList and a Course
+ * with one Offer, in one @graph. Every figure is the page's own (price and counts read from class12Seo.ts); no rating, no review count.
+ * The Maths Test Series pages carry no JSON-LD; this is the first for a Class 12 page. `null` for any other path.
+ */
+export function class12ChemJsonLd(path: string): Record<string, unknown> | null {
+  if (path !== "/class-12/chemistry/test-series") return null;
+  const head = C12_CHEM_SEO_HEADS[path];
+  const url = c12SeoUrl(path);
+  const home = c12SeoUrl("/class-12").replace(/\/class-12$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: home },
+          { "@type": "ListItem", position: 2, name: "Class 12", item: c12SeoUrl("/class-12") },
+          { "@type": "ListItem", position: 3, name: "Chemistry", item: c12SeoUrl("/class-12/chemistry") },
+          { "@type": "ListItem", position: 4, name: "Test Series", item: url },
+        ],
+      },
+      {
+        "@type": "Course",
+        name: "CBSE Class 12 Chemistry (043) Test Series",
+        description: head.description,
+        url,
+        educationalLevel: "Class 12",
+        about: { "@type": "Thing", name: "Chemistry" },
+        inLanguage: "en",
+        provider: { "@type": "Organization", name: "LazyTopper", url: home },
+        offers: {
+          "@type": "Offer",
+          url,
+          price: String(C12_SEO_BASE_INR),
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          description: `Excluding GST. One payment, valid till ${C12_SEO_VALID_TILL}; nothing renews.`,
+        },
+      },
+    ],
+  };
 }

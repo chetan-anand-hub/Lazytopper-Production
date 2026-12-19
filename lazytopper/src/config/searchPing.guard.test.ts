@@ -24,7 +24,7 @@ import {
   type PingRun,
   type RolloutDeps,
 } from "../../scripts/seo/searchPing";
-import { C12_SEO_HEADS, C12_SEO_PATHS, c12SeoUrl } from "../classes/class12/class12Seo";
+import { C12_CHEM_SEO_HEADS, C12_SEO_HEADS, C12_SEO_PATHS, c12SeoHeads, c12SeoUrl } from "../classes/class12/class12Seo";
 import { verdictForFiles } from "../../scripts/ops/vercel_ignore_build.mjs";
 import { SKIP_LINE, classifyLiveRead, decideInertSkip } from "../../scripts/ops/searchping_inert_skip.mjs";
 
@@ -744,5 +744,49 @@ describe("FU-C12-INDEXING-SUBMIT: the Class 12 URLs reach the ping diff", () => 
     const wf = parseYaml(readFileSync(WORKFLOW, "utf8")) as { jobs: Record<string, { steps: Array<{ name?: string; env?: Record<string, string> }> }> };
     const step = Object.values(wf.jobs).flatMap((j) => j.steps).find((st) => st.name === PING_STEP_NAME);
     expect(step?.env?.VITE_TS_C12_ENABLED).toBe("1");
+  });
+});
+
+describe("CHEM-SEO-1: the Chemistry (043) URLs reach the ping diff only with VITE_C12_CHEM=1", () => {
+  const SEO_SRC = readFileSync(resolve(process.cwd(), "src", "classes", "class12", "class12Seo.ts"), "utf8");
+  const PING_SRC = readFileSync(resolve(process.cwd(), "scripts", "seo", "searchPing.ts"), "utf8");
+  const chemUrls = Object.keys(C12_CHEM_SEO_HEADS).map(c12SeoUrl);
+
+  it("Chemistry off: byte-identical to the Maths-only sitemap", () => {
+    expect(c12PingAfter(SITEMAP_BEFORE, "1", undefined)).toBe(c12PingAfter(SITEMAP_BEFORE, "1"));
+    expect(c12PingAfter(SITEMAP_BEFORE, "1", "0")).toBe(c12PingAfter(SITEMAP_BEFORE, "1"));
+    expect(c12PingAfter(SITEMAP_BEFORE, "1", "")).not.toContain("/class-12/chemistry");
+    expect(c12PingAfter(SITEMAP_BEFORE, undefined, "1")).toBe(SITEMAP_BEFORE);
+  });
+
+  it("Chemistry on: the two Chemistry pages and the re-dated /class-12 + pricing are announced by a Maths-only previous ping", () => {
+    const after = c12PingAfter(SITEMAP_BEFORE, "1", "1");
+    expect(after).toContain(c12SeoUrl("/class-12/chemistry/test-series"));
+    // the previous ping (class12Seo.ts of the same commit, Chemistry off) knew only the Maths dates
+    const before = c12PingBefore(SITEMAP_BEFORE, "1", SEO_SRC, PING_SRC, undefined);
+    const urls = changedUrls(before, after);
+    expect(urls).toEqual(expect.arrayContaining([...chemUrls, c12SeoUrl("/class-12"), c12SeoUrl("/class-12/pricing")]));
+    expect(urls).toHaveLength(chemUrls.length + 2);
+  });
+
+  it("Chemistry on both sides and nothing moved: nothing is re-announced; a moved Chemistry <lastmod> is", () => {
+    const after = c12PingAfter(SITEMAP_BEFORE, "1", "1");
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", SEO_SRC, PING_SRC, "1"), after)).toEqual([]);
+    const moved = SEO_SRC.replace(/("\/class-12\/chemistry\/test-series":[\s\S]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-12-01");
+    expect(moved).not.toBe(SEO_SRC);
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", moved, PING_SRC, "1"), after)).toEqual([c12SeoUrl("/class-12/chemistry/test-series")]);
+    const ovMoved = SEO_SRC.replace(/(C12_CHEM_SEO_OVERRIDES[\s\S]*?"\/class-12\/pricing":[\s\S]*?lastmod: ")\d{4}-\d{2}-\d{2}/, "$12026-12-01");
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", ovMoved, PING_SRC, "1"), after)).toEqual([c12SeoUrl("/class-12/pricing")]);
+  });
+
+  it("parses the Chemistry heads and overrides from source, equal to the live tables", () => {
+    const parsed = c12LastmodsFromSource(SEO_SRC, true);
+    for (const [path, head] of Object.entries(c12SeoHeads(true))) expect(parsed.get(path), path).toBe(head.lastmod);
+    expect(c12LastmodsFromSource(SEO_SRC).has("/class-12/chemistry")).toBe(false);
+  });
+
+  it("the ping step reads VITE_C12_CHEM from the repo variable of that name", () => {
+    const wf = readFileSync(WORKFLOW, "utf8");
+    expect(wf).toContain("VITE_C12_CHEM: ${{ vars.VITE_C12_CHEM }}");
   });
 });
