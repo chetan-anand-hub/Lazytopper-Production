@@ -174,6 +174,7 @@ export const CLASS12_CHEMISTRY: CurriculumEntry = {
           "Dehydration of alcohols and its mechanism",
           "Distinguishing primary, secondary and tertiary alcohols",
           "Chemical reactions of phenols",
+          "Some commercially important alcohols",
           "Preparation of ethers",
           "Physical and chemical properties of ethers",
         ],

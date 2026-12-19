@@ -12,7 +12,7 @@ import { SOLVE_RULE } from "../../../../../../scripts/c12chem/rowsToTs.mjs";
 import { class12ChemistryBank } from "../index";
 
 type MinutesModule = { SOLVE_MINUTES?: Readonly<Record<string, number>>; SOLVE_MINUTES_OVERRIDES?: Readonly<Record<string, string>> };
-const BANK_FILES = import.meta.glob<Record<string, unknown>>(["../*.pyq.ts", "../*.sqp.ts", "../*.cbq.ts", "../*.authored.ts"], { eager: true });
+const BANK_FILES = import.meta.glob<Record<string, unknown>>(["../*.pyq.ts", "../*.sqp.ts", "../*.cbq.ts", "../*.ncert.ts", "../*.exemplar.ts", "../*.authored.ts"], { eager: true });
 const MAP_FILES = import.meta.glob<MinutesModule>("./*.minutes.ts", { eager: true });
 const stemOfBank = (k: string) => k.replace(/^\.\.\//, "").replace(/\.ts$/, "");
 const stemOfMap = (k: string) => k.replace(/^\.\//, "").replace(/\.minutes\.ts$/, "");

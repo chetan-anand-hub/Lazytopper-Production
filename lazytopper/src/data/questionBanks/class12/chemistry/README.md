@@ -26,8 +26,17 @@ generator converts. A paper renderer maps back with `C12_CHEM_PRINTED_SECTION` (
 ## Files: generated, never hand-edited
 
 ```
-node lazytopper/scripts/c12chem/rowsToTs.mjs /home/claude/c12chem/out/*/rows.json
+node lazytopper/scripts/c12chem/rowsToTs.mjs <every lane's rows.json> --src-root <folder of the source PDFs>
 ```
+
+Normalisation (mechanical, never changes meaning): ASCII formula counts → Unicode subscripts (C4H11N → C₄H₁₁N, only inside
+tokens that parse entirely as element symbols); an MCQ/A-R key "(B) text" or "B" → the option text (the Class 12 Maths convention);
+board `pyqSet` → slash form "56/1/1" (derived from the id when absent); SQP, booklet, NCERT, Exemplar and authored rows drop
+`pyqYear`/`pyqSet` (as the Maths SQP rows); a CBSE booklet 4-mark item printed in D → Case-Based. Sources: board, comptt, sqp,
+cbse-cbq, cbse-casebank, ncert, ncert-exemplar, authored (files `.pyq|.sqp|.cbq|.ncert|.exemplar|.authored.ts`).
+Id families: C12C-PYQ-…, C12C-SQP-…, C12C-CBQ-V2-n, C12C-CBQ-QB…, C12C-CFPQ-…, C12C-CASE-…, C12C-PQ-…,
+C12C-NCERT-<ch>-<in|ex|eg>-n, C12C-EXEMP-<ch>-<kind>-n, C12C-LT-[DGM-]<CH>-NNN[A|B] (codes per chapter in `chapters.ts`).
+The run is atomic: every figure is produced and checked first; on any failure nothing is written.
 
 Pass EVERY lane's `rows.json` in one run: the bank is rewritten from the inputs (files generated earlier and no longer produced
 are deleted). It writes `<chapter>.<pyq|sqp|cbq|authored>.ts` (board + compartment → pyq; SQP → sqp; CBSE question bank and
@@ -39,7 +48,7 @@ case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`,
   and the generator warns).
 - Figures: `figure.kind = "structure"` → RDKit draws the exact SMILES to `<rowId>.svg` (navy #14213D on white, viewBox set;
   `scripts/c12chem/renderFigures.py`, needs `pip install rdkit --break-system-packages`). `figure.kind = "page-crop"` →
-  `<rowId>.webp` cropped from the source PDF (`file` relative to `/home/claude/c12chem/src` or absolute; `page` 1-based;
+  `<rowId>.webp` cropped from the source PDF (`file` absolute, or relative to `--src-root <folder of the source PDFs>`, which is then required; `page` 1-based;
   `bbox` in PDF points, top-left origin). `figure.kind = "svg"` (`{ file, caption }`, an app-drawn graph or diagram, e.g.
   matplotlib, `file` an .svg under a `figs/` folder, absolute or relative to its rows.json) → copied to `<rowId>.svg` after
   `sanitiseSvg()`: prolog/DOCTYPE/metadata/comments, scripts, foreignObject, on* handlers and every non-"#" href/url() removed,

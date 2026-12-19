@@ -1,11 +1,11 @@
 """CHEM-INFRA-1 (19 Dec 2026): render Class 12 Chemistry figures at build time. Called by rowsToTs.mjs; not imported by the app.
 
-stdin: {"outDir": ..., "srcRoot": ..., "jobs": [{"rowId", "kind": "structure", "smiles", "out"} | {"rowId", "kind": "page-crop",
+stdin: {"outDir": ..., "jobs": [{"rowId", "kind": "structure", "smiles", "out"} | {"rowId", "kind": "page-crop",
         "file", "page", "bbox": [x0, y0, x1, y1], "out"}]}
   structure  -> <outDir>/<rowId>.svg   RDKit 2D depiction of the exact SMILES: black-and-white atom palette, every dark colour
                                        rewritten to one navy (#14213D), white background, viewBox kept, numbers rounded to 1 dp.
   page-crop  -> <outDir>/<rowId>.webp  PyMuPDF render of `bbox` (PDF points, top-left origin) on 1-based `page` of `file`
-                                       (relative to srcRoot unless absolute), 200 dpi, WebP quality 80.
+                                       (an absolute path; rowsToTs.mjs resolves it), 200 dpi, WebP quality 80.
 Requires: pip install rdkit --break-system-packages (and pymupdf + pillow for page crops). Fails loudly on a bad SMILES.
 """
 import io
@@ -76,9 +76,14 @@ def main() -> None:
             with open(dest, "w", encoding="utf-8", newline="\n") as f:
                 f.write(structure_svg(j["smiles"]))
         else:
-            src = j["file"] if os.path.isabs(j["file"]) else os.path.join(job["srcRoot"], j["file"])
+            src = j["file"]
+            if not os.path.isabs(src):
+                raise ValueError(f"{j['rowId']}: page-crop file must be absolute: {src}")
+            data = page_crop_webp(src, j["page"], j["bbox"])
+            if not data:
+                raise ValueError(f"{j['rowId']}: empty page crop")
             with open(dest, "wb") as f:
-                f.write(page_crop_webp(src, j["page"], j["bbox"]))
+                f.write(data)
     print(json.dumps({"rendered": len(job["jobs"])}))
 
 

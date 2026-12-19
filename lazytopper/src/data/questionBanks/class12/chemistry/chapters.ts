@@ -12,28 +12,30 @@ export interface ChemChapter {
   title: string;
   /** File stem: `<stem>.<pyq|sqp|cbq|authored>.ts`. */
   stem: string;
-  /** Authored-id code: C12C-LT-<code>-NNN. */
+  /** Primary authored-id code: C12C-LT-<code>-NNN. */
   code: string;
+  /** Every code an authored id of this chapter may use (the primary first; then codes the content lanes use). */
+  codes: readonly string[];
   subtopics: readonly string[];
 }
 
-const CODES: Readonly<Record<string, string>> = {
-  "c12-chem-solutions": "SOL",
-  "c12-chem-electrochemistry": "ELC",
-  "c12-chem-chemical-kinetics": "KIN",
-  "c12-chem-d-and-f-block": "DFB",
-  "c12-chem-coordination-compounds": "CRD",
-  "c12-chem-haloalkanes-and-haloarenes": "HAL",
-  "c12-chem-alcohols-phenols-ethers": "ALC",
-  "c12-chem-aldehydes-ketones-carboxylic-acids": "ALD",
-  "c12-chem-amines": "AMN",
-  "c12-chem-biomolecules": "BIO",
+const CODES: Readonly<Record<string, readonly string[]>> = {
+  "c12-chem-solutions": ["SOL"],
+  "c12-chem-electrochemistry": ["ELC"],
+  "c12-chem-chemical-kinetics": ["KIN"],
+  "c12-chem-d-and-f-block": ["DFB"],
+  "c12-chem-coordination-compounds": ["CRD", "CORD"],
+  "c12-chem-haloalkanes-and-haloarenes": ["HAL"],
+  "c12-chem-alcohols-phenols-ethers": ["ALC", "APE"],
+  "c12-chem-aldehydes-ketones-carboxylic-acids": ["ALD", "AKC"],
+  "c12-chem-amines": ["AMN"],
+  "c12-chem-biomolecules": ["BIO"],
 };
 
 export const C12_CHEM_CHAPTERS: Readonly<Record<string, ChemChapter>> = Object.fromEntries(
   CLASS12_CHEMISTRY.chapters.map((c) => [
     c.key,
-    { key: c.key, title: c.title, stem: c.key.replace(/^c12-chem-/, ""), code: CODES[c.key], subtopics: c.syllabus.in },
+    { key: c.key, title: c.title, stem: c.key.replace(/^c12-chem-/, ""), code: CODES[c.key][0], codes: CODES[c.key], subtopics: c.syllabus.in },
   ]),
 );
 

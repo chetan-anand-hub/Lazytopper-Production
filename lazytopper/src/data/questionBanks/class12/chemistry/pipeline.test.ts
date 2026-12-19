@@ -2,14 +2,14 @@
 // CHEM-INFRA-1: the JSON -> TS pipeline, proven on four hand-made rows (scripts/c12chem/fixtures/rows.fixture.json: an MCQ, a
 // Nernst numerical, a phenol row with a SMILES structure, a kinetics row with an app-drawn SVG graph) plus one duplicateOf row.
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { run, sanitiseSvg, structuralErrors } from "../../../../../scripts/c12chem/rowsToTs.mjs";
+import { normaliseRow, run, sanitiseSvg, structuralErrors, toUnicodeFormulas } from "../../../../../scripts/c12chem/rowsToTs.mjs";
 import { estimateSolveMinutes } from "../../../../lib/solveTime/estimate";
 import type { C12CRow } from "./chapters";
-import { checkC12CRows, rowNotationErrors } from "./guards";
+import { checkC12CRows, N_SUB, notationErrors, rowNotationErrors } from "./guards";
 
 const FIXTURE = resolve(__dirname, "../../../../../scripts/c12chem/fixtures/rows.fixture.json");
 const tmp = mkdtempSync(join(tmpdir(), "c12chem-"));
@@ -63,6 +63,30 @@ describe("CHEM-INFRA-1 generator", () => {
     expect(e).toMatchObject({ kind: "svg", file: "/figures/c12-chem/C12C-LT-KIN-001.svg", sourceSvg: "fixtures/figs/fixture-graph.svg" });
     expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
   });
+  it("sanitiseSvg rejects every bypass the review found (allowlist + final check)", () => {
+    const wrap = (inner: string) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">${inner}</svg>`;
+    // stripped silently
+    for (const inner of [
+      "<script>alert(1)</script>", '<image href="https://x.invalid/a.png"/>', '<set attributeName="href" to="javascript:alert(1)"/>',
+      '<animate attributeName="href" values="javascript:alert(1)"/>', '<foreignObject><div>x</div></foreignObject>', '<a href="https://x.invalid"><path d="M0 0"/></a>',
+      '<path d="M0 0" onclick="x()"/>', '<use href=javascript:alert(1)/>', '<style>@import "https://x.invalid/a.css";</style><path style="fill:url(data:image/png;base64,AAA)"/>', '<use xlink:href="https://x.invalid/s.svg#a"/>', '<path style="fill:url(https://x.invalid/p)"/>',
+    ]) {
+      const out = sanitiseSvg(wrap(inner), inner);
+      expect(out, inner).not.toMatch(/<script|<image|<set|<animate|<foreignObject|<a\b|onclick|x\.invalid|javascript|data:|@import/i);
+    }
+    // fail loudly
+    for (const [inner, why] of [
+      ["<style>path{fill:\\75 rl(x)}</style>", /CSS escape/],
+      ['<style>path{background:image-set("a.png" 1x)}</style>', /image-set|CSS image/],
+      ['<text>see https://x.invalid</text>', /external URL/],
+      ['<text>data:text/html,x</text>', /data: URI/],
+      ["<iframe2/>", /not allowed/],
+      ['<svg:script xmlns:svg="http://www.w3.org/2000/svg">alert(1)</svg:script>', /not allowed|namespaced/],
+    ] as const)
+      expect(() => sanitiseSvg(wrap(inner), inner), inner).toThrow(why);
+    // same-document references survive
+    expect(sanitiseSvg(wrap('<defs><path id="g1" d="M0 0"/></defs><use xlink:href="#g1"/><g clip-path="url(#c)"/>'))).toMatch(/xlink:href="#g1"[\s\S]*url\(#c\)/);
+  });
   it("sanitiseSvg fails loudly: not an svg, no size to derive a viewBox, over 60 KB", () => {
     expect(() => sanitiseSvg("<html></html>")).toThrow(/not an <svg>/);
     expect(() => sanitiseSvg("<svg><path d='M0 0'/></svg>")).toThrow(/no viewBox/);
@@ -81,6 +105,41 @@ describe("CHEM-INFRA-1 generator", () => {
     expect(q.rowCount).toBe(2);
     expect(text).toMatch(/"id": "C12C-LT-ELC-003",[\s\S]*?"section": "E",\s*"marks": 4/);
     expect(text).toMatch(/"id": "C12C-LT-ELC-004",[\s\S]*?"section": "D",\s*"marks": 5/);
+  });
+  it("normalisation: formulas to subscripts (never other numbers), option-letter keys, set codes, SQP tags, booklet case rows", () => {
+    expect(toUnicodeFormulas("C4H11N, K2Cr2O7, 2H2O, Ca(OH)2, Fe2(SO4)3")).toBe("C₄H₁₁N, K₂Cr₂O₇, 2H₂O, Ca(OH)₂, Fe₂(SO₄)₃");
+    for (const keep of ["Q12 and Q3", "SN1 and SN2", "2,4,6-tribromophenol", "10 mL of 0.1 M NaCl", "pH 7", "E°cell = 1.10 V", "\\(x^2\\) H2", "Section B2"])
+      expect(toUnicodeFormulas(keep), keep).toBe(keep);
+    for (const t of ["C4H11N", "K2Cr2O7 in H2SO4", "Ca(OH)2"]) {
+      expect(notationErrors(t)).toContain(N_SUB); // the guard flags exactly what the converter fixes
+      expect(notationErrors(toUnicodeFormulas(t))).toEqual([]);
+    }
+    const opts = ["Ca(OH)₂", "NaOH", "LiOH", "CsOH"];
+    expect(normaliseRow({ id: "C12C-CBQ-V2-21", options: opts, answer: "(B) NaOH" }).answer).toBe("NaOH");
+    expect(normaliseRow({ id: "C12C-CBQ-V2-21", options: opts, answer: "B" }).answer).toBe("NaOH");
+    expect(normaliseRow({ id: "C12C-CBQ-V2-21", options: opts, answer: "(B) KOH" }).answer).toBe("(B) KOH"); // mismatch left for the guard
+    expect(normaliseRow({ id: "C12C-PYQ-2024-56-1-1-07B", pyqSet: "56-1-1" }).pyqSet).toBe("56/1/1");
+    expect(normaliseRow({ id: "C12C-PYQ-2025-COMPTT-56S1-2", pyqSet: "56/S/1" }).pyqSet).toBe("56/S/1");
+    expect(normaliseRow({ id: "C12C-PYQ-2023-COMPTT-5611-3" })).toMatchObject({ pyqSet: "56/1/1", pyqYear: "2023" });
+    const sqp = normaliseRow({ id: "C12C-SQP-2025-26-5", pyqYear: "2025-26", pyqSet: "SQP" });
+    expect("pyqYear" in sqp || "pyqSet" in sqp).toBe(false);
+    expect(normaliseRow({ id: "C12C-CBQ-V2-36", source: "cbse-cbq", section: "D", marks: 4, format: "Short" }).format).toBe("Case-Based");
+    expect(normaliseRow({ id: "C12C-PYQ-2024-56-1-1-30", source: "board", section: "D", marks: 4, format: "Short" }).format).toBe("Short");
+  });
+  it("atomic: a failing figure writes nothing; a relative page-crop needs --src-root", () => {
+    const rows = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, unknown>[];
+    const badSvg = join(tmp, "bad", "figs", "x.svg");
+    mkdirSync(dirname(badSvg), { recursive: true });
+    writeFileSync(badSvg, "<svg viewBox='0 0 1 1'><text>https://x.invalid</text></svg>");
+    const j = join(tmp, "bad", "rows.json");
+    writeFileSync(j, JSON.stringify([rows[0], { ...rows[3], figure: { kind: "svg", file: badSvg, caption: "x" } }]));
+    const outB = join(tmp, "atomicBank");
+    expect(() => run([j, "--out", outB, "--public", join(tmp, "atomicPub"), "--no-figures"])).toThrow(/external URL/);
+    expect(existsSync(outB)).toBe(false);
+    expect(existsSync(join(tmp, "atomicPub"))).toBe(false);
+    writeFileSync(j, JSON.stringify([{ ...rows[0], figure: { kind: "page-crop", file: "4-sqp/x.pdf", page: 1, bbox: [0, 0, 10, 10] } }]));
+    expect(() => run([j, "--out", outB, "--public", join(tmp, "atomicPub"), "--no-figures"])).toThrow(/--src-root/);
+    expect(existsSync(outB)).toBe(false);
   });
   it("structural errors are reported, not written", () => {
     const r = { id: "C12C-LT-SOL-009", topicKey: "c12-chem-solid-state", section: "D", marks: 5, format: "Long", source: "web", solutionSteps: [], __file: "x" };

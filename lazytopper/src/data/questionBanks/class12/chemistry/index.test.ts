@@ -57,7 +57,7 @@ describe("Class 12 Chemistry (043) bank guards", () => {
   });
   it("chapters: 10 keys, the generator's code table equals chapters.ts, D/E maps are inverse", () => {
     expect(Object.keys(C12_CHEM_CHAPTERS)).toHaveLength(10);
-    expect(Object.fromEntries(Object.values(C12_CHEM_CHAPTERS).map((c) => [c.key, c.code]))).toEqual(CHAPTER_CODES);
+    expect(Object.fromEntries(Object.values(C12_CHEM_CHAPTERS).map((c) => [c.key, [...c.codes]]))).toEqual(CHAPTER_CODES);
     for (const [printed, stored] of Object.entries(C12_CHEM_STORED_SECTION)) expect(C12_CHEM_PRINTED_SECTION[stored]).toBe(printed);
   });
   it("figures: every requiresDiagram row is bound; every binding is a row; manifest == bindings; sha256, viewBox, no colours", () => {
@@ -102,8 +102,14 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     expect(checkC12CRows([good({ competencyVerified: true })])).toHaveLength(1);
     expect(checkC12CRows([good({ pyqYear: "2025" })])).toHaveLength(1);
     expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07" })])).toHaveLength(2);
-    expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07", pyqYear: "2025", pyqSet: "56-1-1" })])).toEqual([]);
-    expect(checkC12CRows([good({ id: "C12C-PYQ-2024-COMPTT-56-C-1-12B", pyqYear: "2024", pyqSet: "56-C-1" })])).toEqual([]);
+    expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07", pyqYear: "2025", pyqSet: "56/1/1" })])).toEqual([]);
+    expect(checkC12CRows([good({ id: "C12C-PYQ-2024-COMPTT-56-C-1-12B", pyqYear: "2024", pyqSet: "56/C/1" })])).toEqual([]);
+    expect(checkC12CRows([good({ id: "C12C-PYQ-2025-COMPTT-56S1-2", pyqYear: "2025", pyqSet: "56/S/1" })])).toEqual([]);
+    expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07", pyqYear: "2025", pyqSet: "56-1-1" })])).toHaveLength(1); // dash form
+    expect(checkC12CRows([good({ id: "C12C-PYQ-2025-56-1-1-07", pyqYear: "2025", pyqSet: "56/2/1" })])).toHaveLength(1);
+    for (const id of ["C12C-CBQ-V2-21", "C12C-CBQ-QB-9", "C12C-CFPQ-3-12", "C12C-CASE-4A", "C12C-PQ-7", "C12C-NCERT-1-ex-10", "C12C-NCERT-10-in-3", "C12C-NCERT-2-eg-4", "C12C-EXEMP-1-ar-52", "C12C-EXEMP-12-sa-7"])
+      expect(checkC12CRows([good({ id })]), id).toEqual([]);
+    expect(checkC12CRows([good({ id: "C12C-NCERT-1-zz-2" })])).toHaveLength(1);
     const mcq = { section: "A", marks: 1, format: "MCQ" as const, solutionSteps: ["[1 mark] a"], options: ["1", "2", "3", "4"] };
     expect(checkC12CRows([good({ ...mcq, answer: "2" })])).toEqual([]);
     expect(checkC12CRows([good({ ...mcq, answer: "5" })])).toHaveLength(1);
@@ -111,11 +117,15 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     // stored letters: E = 4-mark case-based, D = 5-mark long answer
     expect(checkC12CRows([good({ section: "E", marks: 4, format: "Case-Based", solutionSteps: ["[4 marks] a"] })])).toEqual([]);
     expect(checkC12CRows([good({ section: "D", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"] })])).toEqual([]);
-    expect(checkC12CRows([good({ section: "D", marks: 4, format: "Case-Based", solutionSteps: ["[4 marks] a"] })])).toHaveLength(2);
+    expect(checkC12CRows([good({ section: "D", marks: 5, format: "Case-Based", solutionSteps: ["[5 marks] a"] })])).toEqual([]);
+    expect(checkC12CRows([good({ section: "A", marks: 1, format: "VSA", solutionSteps: ["[1 mark] a"] })])).toEqual([]);
+    expect(checkC12CRows([good({ section: "D", marks: 4, format: "Case-Based", solutionSteps: ["[4 marks] a"] })])).toHaveLength(1);
     // authored rows
     const lt = (o: Partial<C12CRow> = {}) => good({ id: "C12C-LT-ELC-001", variantFamily: "ELC-x", ...o });
     expect(checkC12CRows([lt()])).toEqual([]);
     expect(checkC12CRows([lt({ id: "C12C-LT-SOL-001" })])).toHaveLength(1);
+    expect(checkC12CRows([lt({ id: "C12C-LT-DGM-ELC-004B" })])).toEqual([]);
+    expect(checkC12CRows([lt({ id: "C12C-LT-AKC-001", topicKey: "c12-chem-aldehydes-ketones-carboxylic-acids", subtopic: "Nucleophilic addition reactions" })])).toEqual([]);
     expect(checkC12CRows([lt({ id: "C12C-LT-ELC-1" })])).toHaveLength(1);
     expect(checkC12CRows([lt({ variantFamily: "" })])).toHaveLength(1);
     expect(checkC12CRows([lt({ ...mcq, format: "Assertion-Reasoning", answer: "1", isCompetencyBased: true })])).toHaveLength(1);
