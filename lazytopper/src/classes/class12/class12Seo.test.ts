@@ -248,12 +248,26 @@ describe("CHEM-PRODUCT-1 · Class 12 Chemistry (043) SEO - only once Chemistry i
       const page = readFileSync(join(dir, "class-12/chemistry/test-series.html"), "utf8");
       expect(page).toContain("<title>CBSE Class 12 Chemistry (043) Test Series | LazyTopper</title>");
       expect(page).toContain("70-mark theory paper");
+      // CHEM-SEO-1: Course + BreadcrumbList JSON-LD on the Chemistry Test Series page only, none with Chemistry off
+      const lds = (html: string): string[] => [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map((m) => m[1]);
+      const chemLd = lds(page).filter((t) => t.includes('"Course"'));
+      expect(chemLd).toHaveLength(1);
+      const graph = JSON.parse(chemLd[0])["@graph"];
+      expect(graph.map((n: { "@type": string }) => n["@type"])).toEqual(["BreadcrumbList", "Course"]);
+      expect(graph[1].offers.price).toBe("1499");
+      expect(graph[1].name).toBe("CBSE Class 12 Chemistry (043) Test Series");
+      expect(JSON.stringify(graph)).not.toMatch(/aggregateRating|review|coming soon/i);
+      expect(lds(readFileSync(join(dir, "class-12/chemistry.html"), "utf8")).some((t) => t.includes('"Course"'))).toBe(false);
+      expect(lds(readFileSync(join(dir, "class-12/maths/standard/test-series.html"), "utf8")).some((t) => t.includes('"Course"'))).toBe(false);
       const xml = readFileSync(join(dir, "sitemap.xml"), "utf8");
       expect(xml).toContain(`<loc>${c12SeoUrl("/class-12/chemistry/test-series")}</loc>`);
       const llms = readFileSync(join(dir, "llms.txt"), "utf8");
       expect(llms).not.toContain("Physics, Chemistry and Biology are coming soon");
       expect(llms).toContain("Class 12 Physics and Biology are coming soon");
       expect(llms).toContain(c12SeoUrl("/class-12/chemistry/test-series"));
+      expect(llms).toContain("## Class 12 Maths and Chemistry (CBSE 2026-27)");
+      expect(llms).toContain(c12SeoUrl("/class-12/chemistry"));
+      expect(llms).toContain("Chemistry sample papers and mock tests");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
