@@ -69,10 +69,10 @@ describe("CHEM-INFRA-1 generator", () => {
     for (const inner of [
       "<script>alert(1)</script>", '<image href="https://x.invalid/a.png"/>', '<set attributeName="href" to="javascript:alert(1)"/>',
       '<animate attributeName="href" values="javascript:alert(1)"/>', '<foreignObject><div>x</div></foreignObject>', '<a href="https://x.invalid"><path d="M0 0"/></a>',
-      '<path d="M0 0" onclick="x()"/>', '<use href=javascript:alert(1)/>', '<style>@import "https://x.invalid/a.css";</style><path style="fill:url(data:image/png;base64,AAA)"/>', '<use xlink:href="https://x.invalid/s.svg#a"/>', '<path style="fill:url(https://x.invalid/p)"/>',
+      '<path d="M0 0" onclick="x()"/>', '<svg xmlns:rdkit="http://www.rdkit.org/xml" viewBox="0 0 1 1"><path rdkit:atom="1" d="M0 0"/></svg>', '<use href=javascript:alert(1)/>', '<style>@import "https://x.invalid/a.css";</style><path style="fill:url(data:image/png;base64,AAA)"/>', '<use xlink:href="https://x.invalid/s.svg#a"/>', '<path style="fill:url(https://x.invalid/p)"/>',
     ]) {
       const out = sanitiseSvg(wrap(inner), inner);
-      expect(out, inner).not.toMatch(/<script|<image|<set|<animate|<foreignObject|<a\b|onclick|x\.invalid|javascript|data:|@import/i);
+      expect(out, inner).not.toMatch(/<script|<image|<set|<animate|<foreignObject|<a\b|onclick|x\.invalid|javascript|data:|@import|rdkit/i);
     }
     // fail loudly
     for (const [inner, why] of [

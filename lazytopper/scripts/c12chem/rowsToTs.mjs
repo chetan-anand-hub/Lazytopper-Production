@@ -308,6 +308,9 @@ export function sanitiseSvg(text, where = "svg") {
   s = s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
   for (const el of SVG_DROP) s = s.replace(new RegExp(`<${el}\\b[\\s\\S]*?(?:/>|</${el}\\s*>)`, "gi"), "");
   s = s.replace(/<\/?a\b[^>]*>/gi, "");
+  // Foreign namespaces (e.g. xmlns:rdkit from an embedded RDKit drawing) and their prefixed attributes; xlink:href and xml:* stay.
+  s = s.replace(/\s+xmlns:(?!xlink\b)[\w.-]+\s*=\s*(?:"[^"]*"|'[^']*')/g, "");
+  s = s.replace(/\s+(?!xlink:href\b|xml:)[A-Za-z][\w.-]*:[\w.-]+\s*=\s*(?:"[^"]*"|'[^']*')/g, "");
   s = s.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
   s = s.replace(/\s+(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?!["'#])[^\s>]+)/gi, "");
   s = s.replace(/url\(\s*(?!["']?#)[^)]*\)/gi, "none");
