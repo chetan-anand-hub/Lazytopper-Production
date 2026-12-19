@@ -397,8 +397,6 @@ function autoHeightsSpec(text) {
   if (angles.length !== 1 || !(angles[0] >= 1 && angles[0] <= 89)) return null;
   const lengths = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(m|cm|km|metres?|meters?)\b/gi)];
   if (lengths.length !== 1) return null;
-  // Any person in the setup brings an eye level the simple figure cannot show honestly: draw nothing.
-  if (nounsIn(t).some((n) => n.role === 'observer')) return null;
   const m = lengths[0];
   const at = m.index || 0;
   // The clause holding the length (split at , ; . ? !).
@@ -408,7 +406,10 @@ function autoHeightsSpec(text) {
   const clause = t.slice(cStart, cEnd);
   const numAt = at - cStart;
   const nouns = nounsIn(clause);
-  if (!nouns.length) return null;
+  // "at a height of 60 m" names its own role (the kite), whatever nouns the clause has.
+  const atHeight = /\bat\s+a\s+height\s+of\s*$/i.test(t.slice(Math.max(0, at - 20), at));
+  if (!nouns.length && !atHeight) return null;
+  if (!nouns.length) nouns.push({ role: 'height', at: numAt, end: numAt });
   // The noun nearest the number in its own clause is what the number measures.
   const dist = (n) => (n.end <= numAt ? numAt - n.end : n.at - (numAt + m[0].length));
   nouns.sort((x, y) => dist(x) - dist(y));
@@ -416,9 +417,12 @@ function autoHeightsSpec(text) {
   if (nouns.length > 1 && dist(nouns[1]) === dist(bound) && nouns[1].role !== bound.role) return null;
   let role = bound.role;
   const all = new Set(nounsIn(t).map((n) => n.role));
-  if (role === 'wall') return null; // a wall's height while the ladder (slant) is the unknown: never drawn as the ladder
-  if (role === 'slant' && all.has('height')) return null; // a ladder AND a tower: two objects
-  if (role === 'height' && all.has('slant')) return null;
+  // Coverage follow-up (owner: Maths draws unasked): a person blocks only when the length is THEIR height / eye level;
+  // otherwise the eye level is ignored, as NCERT does. "at a height of 60 m" (the kite) is the height. A rope / string
+  // with a pole or tower that has no number (NCERT Ex 9.1 Q1) is the slant — there is only one length, so the other
+  // object is the unknown.
+  if (/\bat\s+a\s+height\s+of\s*$/i.test(t.slice(Math.max(0, at - 20), at))) role = 'height';
+  if (role === 'observer' || role === 'wall') return null; // a person's height, or a wall's while the ladder is unknown
   // "The shadow of a pole is 20 m long": the shadow, not the pole, is 20 m.
   const after = t.slice(at + m[0].length, at + m[0].length + 14);
   if (role === 'height' && /^\s*long\b/i.test(after) && all.has('distance')) role = 'distance';

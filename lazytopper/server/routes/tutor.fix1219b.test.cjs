@@ -141,3 +141,19 @@ test('review 4: caption words alone never attach on one shared word; the electro
   // two caption words reach the strong bar on their own
   assert.equal(auto('explain the electrolysis of water'), 'types-of-reactions');
 });
+
+/* Coverage follow-up (owner: Maths draws unasked) — the three NCERT-shaped setups that drew nothing */
+test('coverage: the observer at ground level, the kite at a height, and the rope to a pole all draw', () => {
+  assert.deepEqual(autoHeightsSpec('A man is 30 m away from a tower and sees its top at an angle of elevation of 60°.'), { kind: 'heights', view: 'elevation', angle: 60, distance: 30, unit: 'm' });
+  assert.deepEqual(autoHeightsSpec('A kite is flying at a height of 60 m above the ground. The string attached to the kite is tied to a point on the ground and makes 60° with the ground.'), { kind: 'heights', view: 'elevation', angle: 60, height: 60, unit: 'm' });
+  assert.deepEqual(autoHeightsSpec('A circus artist is climbing a 20 m long rope, which is tightly stretched and tied from the top of a vertical pole to the ground. Find the height of the pole, if the angle made by the rope with the ground level is 30°.'), { kind: 'heights', view: 'elevation', angle: 30, slant: 20, unit: 'm' });
+  // every nothing-case stays nothing
+  for (const q of [
+    'A boy 1.5 m tall sees a tower at 60°. How far is the tower?',
+    'A wall 5 m high; the ladder makes 30° with the ground. How long is the ladder?',
+    'A ladder leans against a 6 m wall at 60 degrees.',
+    'A 10 m ladder and a 20 m tower, the angle is 30 degrees.',
+    'What is an angle of elevation?',
+    'Two towers of 30 m and 60 m, angle 45 degrees',
+  ]) assert.equal(autoHeightsSpec(q), null, q);
+});
