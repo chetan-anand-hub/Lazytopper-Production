@@ -127,6 +127,29 @@ describe("C12-TS-SUBJECT-TABS-1 · the page", () => {
     expect(class12TestSeriesPath()).toBe("/class-12/maths/standard/test-series");
   });
 
+  it("C12-TS-NAV-CURRENT-1: on a Test Series page (or its paper) the sidebar Test Series is THAT page, whatever is remembered", () => {
+    allOn();
+    try {
+      localStorage.setItem(TS_SUBJECT_KEY, "maths"); // stale: e.g. a student who just landed on Chemistry from an ad
+      window.history.pushState({}, "", "/class-12/chemistry/test-series");
+      expect(class12TestSeriesPath()).toBe("/class-12/chemistry/test-series");
+      window.history.pushState({}, "", "/class-12/chemistry/test-series/fm/1");
+      expect(class12TestSeriesPath()).toBe("/class-12/chemistry/test-series");
+      localStorage.setItem(TS_SUBJECT_KEY, "chemistry");
+      window.history.pushState({}, "", "/class-12/maths/applied/test-series/ct/3");
+      expect(class12TestSeriesPath()).toBe("/class-12/maths/applied/test-series");
+      // Off a Test Series page the remembered subject still decides.
+      window.history.pushState({}, "", "/class-12");
+      expect(class12TestSeriesPath()).toBe("/class-12/chemistry/test-series");
+      // Chemistry flag off: a Chemistry URL never makes the sidebar point at Chemistry.
+      vi.stubEnv("VITE_C12_CHEM", "");
+      window.history.pushState({}, "", "/class-12/chemistry/test-series");
+      expect(class12TestSeriesPath()).toBe("/class-12/maths/standard/test-series");
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
   it("Coming soon tabs are visibly disabled, inert, with no link", async () => {
     allOn();
     renderAt("/class-12/maths/standard/test-series");
