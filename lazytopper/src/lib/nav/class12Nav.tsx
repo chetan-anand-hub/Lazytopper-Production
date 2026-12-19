@@ -20,8 +20,32 @@ export function class12TrendsPath(): string {
   return `/class-12/maths/${paper}/exam-trends`;
 }
 
-/** C12-TS-RUNNER-1: the Maths Test Series page of the student's remembered paper (Standard when none is remembered yet). */
+/**
+ * C12-TS-SUBJECT-TABS-1: the subject tab of the Class 12 Test Series page last opened (classes/class12/paperPref.ts TS_SUBJECT_KEY,
+ * read here without importing it, as the paper key above).
+ */
+export const C12_TS_SUBJECT_KEY = "lt.c12.tsSubject";
+/** Chemistry's build flag (c12Flag.c12ChemEnabled), as the literal expressions Vite rewrites - no import into the entry chunk. */
+function chemOpen(): boolean {
+  try {
+    const ts: unknown = import.meta.env.VITE_TS_C12_ENABLED;
+    const chem: unknown = import.meta.env.VITE_C12_CHEM;
+    return typeof ts === "string" && ts.trim() === "1" && typeof chem === "string" && chem.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * C12-TS-RUNNER-1: the Test Series page of the student's remembered paper (Standard when none is remembered yet).
+ * C12-TS-SUBJECT-TABS-1: Chemistry's page when that was the last subject tab opened and Chemistry is open on this build.
+ */
 export function class12TestSeriesPath(): string {
+  try {
+    if (window.localStorage.getItem(C12_TS_SUBJECT_KEY) === "chemistry" && chemOpen()) return "/class-12/chemistry/test-series";
+  } catch {
+    /* no storage: Maths */
+  }
   return class12TrendsPath().replace(/\/exam-trends$/, "/test-series");
 }
 const onTestSeries = (current: string) => /\/test-series(\/|$)/.test(current);

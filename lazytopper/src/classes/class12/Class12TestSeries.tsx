@@ -53,7 +53,8 @@ import type { SeriesProgress } from "../../lib/testSeries/testSeries";
 import { getSessionRecordsFromCloudIn } from "../../services/sessionRecords";
 import { class12PaperPath, class12SurfacePath, findPaper, findSubject } from "../registry";
 import Class12Page, { useClass12Title } from "./Class12Page";
-import { rememberMathsPaper } from "./paperPref";
+import { rememberMathsPaper, rememberTsSubject } from "./paperPref";
+import C12SubjectTabs from "./C12SubjectTabs";
 import "../../components/salesPages/salesPages.css";
 import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
@@ -683,6 +684,10 @@ function SeriesBody({ product }: { product: C12Product }) {
   const isMaths = info.subjectSlug === "maths";
   const fullMarks = C12_FM_TOTAL_MARKS_OF[product];
   const seriesName = c12SeriesName(product);
+  // C12-TS-SUBJECT-TABS-1: this subject's tab is the one the sidebar "Test Series" opens next time (a UI preference; grants nothing).
+  useEffect(() => {
+    rememberTsSubject(info.subjectSlug);
+  }, [info.subjectSlug]);
   // CHEM-PRODUCT-1: a product whose papers have not landed yet (Chemistry before CHEM-PAPERS) shows "papers arriving", never a picker
   // of papers that do not exist, no free test and no Buy.
   const arriving = useMemo(() => c12ReadyCount(product) === 0, [product]);
@@ -805,6 +810,7 @@ function SeriesBody({ product }: { product: C12Product }) {
         data-testid="c12-test-series"
         data-product={product}
       >
+        <C12SubjectTabs product={product} />
         <header className="lt-ts-hero" aria-labelledby="c12-ts-h1">
           <div className="lt-sp__w lt-ts-hero__in">
             <div className="lt-ts-hero__copy">
