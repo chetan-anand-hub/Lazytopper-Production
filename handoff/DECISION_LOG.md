@@ -1,3 +1,25 @@
+## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 19 Dec, relayed by the coordinator; the rest **[coordinator]**. Reasons are the docs builder's short reading of each ruling, not the owner's words.
+
+- [owner] Class 12 Chemistry follows CBSE: no state-symbol deduction unless the question asks (`#2165`). Reason: the 043 marking schemes do not deduct for them.
+- [owner] In Class 11/12, Chemistry is its own subject, not "Science". Reason: CBSE runs it as a separate paper (043).
+- [owner] Follow the official 2027 marking scheme and the 2026-27 syllabus. Reason: the series must mark as the board will.
+- [owner] Include diagram questions; extract all NCERT + Exemplar; do not trim. Reason: full coverage of what the board can ask.
+- [owner] "Asked in" year chips + "Important for 2027" on Chemistry and Class 12 Maths (`#2171`). Reason: students see which questions matter.
+- [owner] Same structure as the Class 10 and Class 12 Maths series. Reason: one brand identity.
+- [owner] Colour-code taken / not taken papers (`#2174`). Reason: a student sees progress at a glance.
+- [owner] One combined Class 12 Test Series page with subject tabs (`#2182`). Reason: one place for every Class 12 paper.
+- [owner] Rs 1,499 + GST, a separate product; Rs 29 re-check for Chemistry as for Class 12 Maths. Reason: same pricing as Class 12 Maths.
+- [owner] No Class 12 trial; after sign-up Class 12 goes to Exam Trends and Test Series (`#2177`). Reason: Class 12 is sold as the Test Series.
+- [owner] Science ads campaign with one ad group per subject, Rs 500/day. Reason: one campaign, budget split by subject.
+- [owner] The hero stays X/80 like real CBSE. Reason: matches the real paper total.
+- [owner] 19:26 / 19:30: Not attempted = wholly blank questions; skipped steps = "Left incomplete" (`#2187`, open). Reason: a part-answered question was attempted.
+- [owner] 19:47: answer key downloadable from the start screen (`#2188`). Reason: students who write offline need it to check.
+- [owner] 19:54: check real patterns for section labels. [coordinator] Verified: Chemistry 043 D = case-based 2 x 4, E = long 3 x 5 (2023 to 2026 papers + 2026-27 SQP); Maths and Class 10 D long, E case. Labels follow contents (`#2180`, `#2188`). Reason: a fixed D/E label was wrong for Chemistry.
+- [coordinator] Merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open. Reason: `#2181` deployed during the owner's upload and forced a reload; `#2185` guards, the rule avoids the risk.
+- [coordinator] `#2186` merged only after the Class 10 pack-access hole found in review was fixed. Reason: a Maths-pack owner could get the Science key.
+
 ## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 18 Dec; the rest **[coordinator]**.

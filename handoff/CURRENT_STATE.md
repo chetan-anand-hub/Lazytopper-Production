@@ -1,3 +1,43 @@
+## [CURRENT - 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)]
+
+*(Daily docs PR for the merges after `#2163` (`b6e287f`) under CLAUDE.md section 10. Trunk at writing: **`49abe221`** (`#2188`) [git: `git rev-parse origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs and titles [git: REST `pulls?state=closed`, `merge_commit_sha`]; live E2E, flags, incident and ads [coordinator]; rulings [owner], relayed by the coordinator.
+
+**Stage.** **Class 12 Chemistry (043) Test Series is LIVE**: Rs 1,499 + GST, its own product, 30 chapter tests + 50 full 70-mark papers, `VITE_C12_CHEM=1` on Vercel and as a GitHub Actions variable. The owner bought it; live E2E CT-01 24.5/31, FM-01 59.5/70 [coordinator]. One Class 12 Test Series page with subject tabs. Answer key downloadable from every Test Series start screen. A deploy no longer interrupts a sitting or an upload.
+
+**PR state at writing.** OPEN: `#2187` NA-INCOMPLETE-1 (Not attempted = wholly blank questions; skipped parts = "Left incomplete"), CI fixes in progress. OPEN, draft: `#2179` TS-OR-CHOICE-1 (internal OR choices in Class 12 papers).
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2165` | `69a976b` | CHEM-GRADER-1: Class 12 Chemistry (043) grading conventions block |
+| `#2166` | `371ac7f` | CHEM-INFRA-1: Chemistry bank infra (curriculum, generator, RDKit figures, guards) |
+| `#2167` | `2499c47` | TUTOR-FIX-1219: 8 live tutor fixes |
+| `#2168` | `777d7b8` | CHEM-PRODUCT-1: Chemistry Test Series product, dark behind `VITE_C12_CHEM` / `TS_C12_CHEM_ENABLED` |
+| `#2169` | `75ed487` | TUTOR-FIX-1219b: tutor fixes round 2 (maths self-draw, marks, splits, figures, NCERT quotes) |
+| `#2170` | `8bdf457` | CHEM-CONTENT-1: Chemistry question bank (official + authored) |
+| `#2171` | `889ae6d` | CHIPS-2027-1: "Asked in" year chips + "Important for 2027" (Class 12 Chemistry and Maths) |
+| `#2172` | `aa81a12` | CHEM-PAPERS-1: 30 chapter tests + 50 full papers |
+| `#2173` | `a02d33f` | TUTOR-PRACTICE-RETURN-1: tutor reads practice picks + working on return |
+| `#2174` | `980a993` | C12-PICKER-PARITY-1 + TS-STATE-COLOUR-1: Class 12 picker matches Class 10; taken / not taken colour-coded |
+| `#2175` | `826a1ee` | CHEM-SEO-1: Chemistry Test Series in sitemap, IndexNow, llms, JSON-LD (behind flag) |
+| `#2177` | `ed1a698` | C12-SIGNUP-FLOW-1: Class 12 sign-ups stay in Class 12 (class saved, home, emails, metrics) |
+| `#2178` | `5307f12` | TUTOR-PRACTICE-PHOTO-1: tutor knows about photo-uploaded practice working |
+| `#2180` | `282022c` | CHEM-SECTION-LABELS-1: Chemistry D = case, E = long on scorecard, sheet and start screen |
+| `#2181` | `915c9d1` | C12-RESULTS-PANEL-1: Class 12 My results without the Class 10 Maths/Science tabs |
+| `#2182` | `0a8ab01` | C12-TS-SUBJECT-TABS-1: one Class 12 Test Series page with subject tabs |
+| `#2183` | `33e0ccd` | C12-TS-NAV-CURRENT-1: sidebar Test Series opens the subject the student is on |
+| `#2184` | `91fd95f` | C12-RESUME-SCOPE-1: a Class 12 paper page resumes only its own paper (it resumed another paper's sitting) |
+| `#2185` | `5c404e4` | DEPLOY-MIDTEST-1: sitting guard, warm lazy chunks, quiet error boundary; a deploy never interrupts a sitting or an upload |
+| `#2186` | `d64339d` | C12-STORED-SHEET-1: a reopened Class 12 result prints a Class 12 graded sheet with its model answers (was hard-coded grade 10 + Class 10 bank); reopened answer key too; a Class 10 pack-access hole found in review (Maths-pack owner could get the Science key) fixed before merge |
+| `#2188` | `49abe22` | TS-ANSWER-KEY-1: answer key PDF next to "Download this test" on every Test Series start screen; Chemistry CT section D named by contents |
+
+**Incident [coordinator].** The owner's upload "asked to reload": `#2181` deployed mid-upload, a lazy chunk was renamed and the ErrorBoundary asked for a reload. Fixed by `#2185`. Merge rule from now: merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open.
+
+**Ads [coordinator].** "Search | Class 12 Science | Test Series" (Chemistry ad group) enabled about 22:55 IST, Rs 500/day.
+
+**Repository visibility [gh].** `private: false` at writing; see `[FU-REPO-PRIVATE]`.
+
 ## [CURRENT - 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)]
 
 *(Daily docs PR for the merges after `#2159` under CLAUDE.md section 10. Trunk at writing: **`d9b7aeeb`** (`#2162`). Earlier `[CURRENT ...]` blocks are left as written.)*

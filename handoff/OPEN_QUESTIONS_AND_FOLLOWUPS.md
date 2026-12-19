@@ -1,3 +1,25 @@
+## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)
+
+**New (each has its own heading below):** `[FU-PARENT-LEFT-INCOMPLETE]`, `[FU-SHEET-Q33-LENIENT]`, `[FU-PERF3-HEADROOM-200B]`, `[FU-C12-TRIAL-UI]`, `[FU-ME-LEFT-BLANK]`, `[FU-SCIENCE-ADS-NEGATIVES]`. **Re-opened reminder:** `[FU-REPO-PRIVATE]` (repo `private: false` at writing [gh]; its 22 Nov entry stands as written). `[FU-PERF3-HEADROOM]` stays CLOSED (`#1865`); the new headroom item has its own ID.
+
+### [FU-PARENT-LEFT-INCOMPLETE]
+OPEN. The parent result page shows one merged not-attempted total. After `#2187` (Not attempted = wholly blank questions; skipped parts = "Left incomplete") it must show the two apart, as the student's scorecard does. [coordinator]
+
+### [FU-SHEET-Q33-LENIENT]
+OPEN, grading (Class 12 Chemistry). On the owner's live Chemistry FM-01, Q33 gave 5/5 for a nucleotide drawn without the phosphate. Check against the 043 scheme and, if a mark is owed back, fix on the Chemistry block (Chapter Test and Full Mock both reach it; CLAUDE.md section 4a). [coordinator]
+
+### [FU-PERF3-HEADROOM-200B]
+OPEN. The PERF-3 entry chunk is about 200 bytes under budget after 19 Dec. Plan a code split before the next PR that adds an entry import; compare raw entry bytes with trunk on a production-flag build. [coordinator]
+
+### [FU-C12-TRIAL-UI]
+OPEN. Class 12 has no trial (owner ruling 19 Dec), but about 19 screens still show trial UI to a Class 12 student. List them by reachability, then hide trial UI for Class 12. [coordinator]
+
+### [FU-ME-LEFT-BLANK]
+OPEN, owner ruling needed. Me/Progress "Left blank" is unchanged by `#2187` and still feeds weak areas. Decide whether "Left incomplete" parts count there and whether blanks should feed weak areas (CLAUDE.md: not-attempted is never a mistake). [coordinator]
+
+### [FU-SCIENCE-ADS-NEGATIVES]
+OPEN, ads (off-repo). The "Search | Class 12 Science | Test Series" campaign has physics and biology negatives while only the Chemistry ad group runs. Remove them when the Physics and Biology ad groups are added. [coordinator]
+
 ## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`)
 
 ### `[FU-GOOGLE-IOS-HOMESCREEN-REDIRECT]` - OPEN - LOW
