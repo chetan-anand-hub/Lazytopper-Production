@@ -27,6 +27,9 @@ import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+// DEPLOY-MIDTEST-1: a deploy mid-sitting never reloads the page (guard + chunk warm-up; optional lazy parts fail quietly).
+import ChunkQuietBoundary from "../components/ChunkQuietBoundary";
+import { useSittingGuard } from "../lib/sittingWarm";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { trackUxEvent } from "../services/uxTelemetry";
@@ -925,6 +928,8 @@ export default function FullMockPage() {
   const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
   usePdfPreload(fullResponse !== null);
+  // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
+  useSittingGuard(phase !== "setup" || grading);
   const downloadedRef = useRef(false);
   const [reopen, setReopen] = useState<{
     record: SessionRecord;
@@ -3385,7 +3390,7 @@ export default function FullMockPage() {
                 {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
                     "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
                 {user?.uid && fullResponse && (
-                  <Suspense fallback={null}>
+                  <ChunkQuietBoundary><Suspense fallback={null}>
                     <PaperCheckExtras
                       worksheetId={activeMock.paper.worksheetId}
                       paperCode={activeMock.code}
@@ -3394,7 +3399,7 @@ export default function FullMockPage() {
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}
                     />
-                  </Suspense>
+                  </Suspense></ChunkQuietBoundary>
                 )}
                 <NotFoundAddPageLine
                   response={fullResponse}
@@ -3480,7 +3485,7 @@ export default function FullMockPage() {
           {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. C12-ANALYSIS-1: on a Class 12 paper the
               same panel reads ONLY Class 12 records of its product (`c12`); Class 10 unchanged. */}
           {(
-          <Suspense fallback={null}>
+          <ChunkQuietBoundary><Suspense fallback={null}>
             <TestAnalysisPanel
               c12={pc}
               surface="full-mock"
@@ -3506,7 +3511,7 @@ export default function FullMockPage() {
               secondsPerMark={pc ? (180 * 60) / pc.fullMarks : FULL_MOCK_SECONDS_PER_MARK}
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, activeMock.code) : location.pathname}
             />
-          </Suspense>
+          </Suspense></ChunkQuietBoundary>
           )}
 
           {scorecardOpen && resultsPhase === "partial" && (
