@@ -233,3 +233,14 @@ test('visit metrics: /class-12 paths are their own rows (not /other), the second
   assert.equal(canonicalPath('/class-12/maths/standard/exam-trends', seen), '/class-12/maths');
   assert.equal(canonicalPath('/class-120', seen), '/other');
 });
+
+test('trialEmailGate: no trial emails for a Class 12 sign-up even after a switch; Class 10 / no record ok; unreadable skips', async () => {
+  const w = makeWorld();
+  w.docs.set('studentClasses/sw', { studentClass: '10', signupClass: '12', setBy: 'switch' });
+  w.docs.set('studentClasses/ten', { studentClass: '10', signupClass: '10' });
+  assert.equal(await store.trialEmailGate(w.adminFirestore, 'sw'), 'class-12');
+  assert.equal(await store.trialEmailGate(w.adminFirestore, 'ten'), 'ok');
+  assert.equal(await store.trialEmailGate(w.adminFirestore, 'none'), 'ok');
+  const broken = { collection: () => ({ doc: () => ({ get: async () => { throw new Error('x'); } }) }) };
+  assert.equal(await store.trialEmailGate(broken, 'sw'), 'class-unreadable');
+});

@@ -13,6 +13,7 @@ import {
   type SubscriptionTier,
 } from "../services/subscriptionService";
 import { checkPayStatus, readPayPending, statusChecksLeft } from "../services/checkout";
+import { readCachedClass } from "../services/studentClass"; // C12-SIGNUP-FLOW-1
 
 /* ── PAY-RECOVER-1 · refresh on return ─────────────────────────────────────────
  * A student who pays in a UPI app comes BACK to this tab; nothing remounts, so the hook
@@ -113,7 +114,7 @@ export function useSubscription(): UseSubscriptionResult {
   const uid = user?.uid || "";
 
   const localStatus = useMemo(() => loadSubscription(uid), [uid]);
-  const [status, setStatus] = useState<SubscriptionStatus>(localStatus);
+  const [rawStatus, setStatus] = useState<SubscriptionStatus>(localStatus);
   const [hydratedUid, setHydratedUid] = useState<string>("");
   const [confirmedUid, setConfirmedUid] = useState<string>("");
 
@@ -165,6 +166,12 @@ export function useSubscription(): UseSubscriptionResult {
     };
   }, [uid]);
 
+  // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): Class 12 gets NO trial. A trial record on a Class 12 account (as
+  // this device knows it) is shown as plain free - no trial / premium UI and no "trial ended" either - matching the
+  // server, which already serves it as free (entitlement.cjs). VIEW ONLY: nothing is written; a paid pass is untouched.
+  const status = uid && rawStatus.tier === "trial" && readCachedClass(uid) === "12"
+    ? { ...rawStatus, tier: "free" as const, plan: "none" as const, trialStartDate: null }
+    : rawStatus;
   const daysLeft = getDaysLeftInTrial(status);
   const isTrialActive = status.tier === "trial" && daysLeft > 0;
   const isTrialExpired = !!status.trialStartDate && status.tier === "free";

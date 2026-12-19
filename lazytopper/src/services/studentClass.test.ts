@@ -172,6 +172,29 @@ describe("server calls", () => {
     expect(await lookupStudentClass("u3", async () => "tok", async () => ({ status: 500 }))).toBeNull();
     expect(readCachedClass("u3")).toBe("12");
   });
+  it("★ the background lookup never caches 10 over a sign-up still posting 12 (waits for the write; no record keeps the sign-up class)", async () => {
+    let release: () => void = () => undefined;
+    const order: string[] = [];
+    const fetchImpl = vi.fn(async (_url: string, init: RequestInit) => {
+      if (init.method === "POST") {
+        order.push("post-start");
+        await new Promise<void>((r) => (release = r));
+        order.push("post-end");
+        return { status: 204 };
+      }
+      order.push("get");
+      return { status: 200, json: async () => ({ ok: true, studentClass: null }) };
+    });
+    const write = recordSignupClass("new12", "12", async () => "tok", fetchImpl, 0);
+    const look = lookupStudentClass("new12", async () => "tok", fetchImpl);
+    await Promise.resolve();
+    expect(order).toEqual(["post-start"]);
+    release();
+    await write;
+    expect(await look).toBe("12");
+    expect(order).toEqual(["post-start", "post-end", "get"]);
+    expect(readCachedClass("new12")).toBe("12");
+  });
   it("recordPostSignupLanding: a path only (query dropped); a 404 (source not yet written) is retried once", async () => {
     const bodies: unknown[] = [];
     let n = 0;

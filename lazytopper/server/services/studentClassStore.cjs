@@ -73,6 +73,18 @@ async function readNoTrial(adminFirestore, uid) {
   return !!(snap && snap.exists && isNoTrialRecord(snap.data()));
 }
 
+/**
+ * Trial-email guard (owner ruling: no trial emails for Class 12): 'ok', 'class-12' (signed up as 12 or is 12 now — a
+ * switch never clears it), or 'class-unreadable' (skip this run).
+ */
+async function trialEmailGate(adminFirestore, uid) {
+  try {
+    return (await readNoTrial(adminFirestore, uid)) ? 'class-12' : 'ok';
+  } catch {
+    return 'class-unreadable';
+  }
+}
+
 /** Many uids at once (admin): { uid: "10" | "12" | null } — null = no document OR a failed read. */
 async function readStudentClasses(adminFirestore, uids) {
   const out = Object.create(null);
@@ -102,4 +114,5 @@ module.exports = {
   classTenEmailGate,
   isNoTrialRecord,
   readNoTrial,
+  trialEmailGate,
 };

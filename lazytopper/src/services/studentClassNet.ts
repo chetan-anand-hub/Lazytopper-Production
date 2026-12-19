@@ -4,7 +4,10 @@
 // in the entry chunk (PERF-3 budget): recording the class at sign-up, the class switcher, the "/" lookup, and the first
 // page after sign-up. Every call is fire-and-forget and never blocks or fails a sign-in.
 
-import { cacheClass, type StudentClass } from "./studentClass";
+import { cacheClass, readCachedClass, type StudentClass } from "./studentClass";
+
+/** Sign-up class writes still in flight, by uid: the "/" lookup waits for them so it never reads before the write lands. */
+const pendingSignupWrites = new Map<string, Promise<void>>();
 
 export const STUDENT_CLASS_ENDPOINT = "/api/student-class";
 export const SIGNUP_LANDING_ENDPOINT = "/api/signup-landing";
@@ -47,7 +50,7 @@ export function recordSignupClass(
   } catch {
     /* ditto */
   }
-  return (async () => {
+  const run = (async () => {
     try {
       const token = await getIdToken();
       if (!token) return;
@@ -60,6 +63,11 @@ export function recordSignupClass(
       /* a class is never worth a failed sign-up */
     }
   })();
+  pendingSignupWrites.set(uid, run);
+  void run.finally(() => {
+    if (pendingSignupWrites.get(uid) === run) pendingSignupWrites.delete(uid);
+  });
+  return run;
 }
 
 /** The class switcher: an EXPLICIT change by the student. Resolves true when the server took it. */
@@ -87,12 +95,19 @@ export function lookupStudentClass(uid: string, getIdToken: () => Promise<string
   if (running) return running;
   const run = (async (): Promise<StudentClass | null> => {
     try {
+      // A sign-up write for this uid still in flight: wait for it, so the read cannot answer "no record" (-> "10") over a
+      // "12" that is still being posted.
+      const pending = pendingSignupWrites.get(uid);
+      if (pending) await pending.catch(() => undefined);
       const token = await getIdToken();
       if (!token) return null;
       const res = await fetchImpl(STUDENT_CLASS_ENDPOINT, { method: "GET", headers: { Authorization: `Bearer ${token}` } });
       if (res.status !== 200 || typeof res.json !== "function") return null;
       const body = (await res.json()) as { studentClass?: unknown } | null;
-      const c: StudentClass = body && body.studentClass === "12" ? "12" : "10";
+      const stored = body && (body.studentClass === "12" || body.studentClass === "10") ? (body.studentClass as StudentClass) : null;
+      // No record on the server: a class this device cached for THIS uid (its sign-up, whose write may have failed) is
+      // kept; only a uid this device knows nothing about defaults to "10" (an account from before).
+      const c: StudentClass = stored ?? readCachedClass(uid) ?? "10";
       cacheClass(uid, c);
       return c;
     } catch {

@@ -539,7 +539,7 @@ function buildNudgeEmail(kind, { counts, appUrl, unsubscribeUrl, chapter, nowMs 
 
 // ── The job ─────────────────────────────────────────────────────────────────────────────
 
-const { classTenEmailGate } = require('./studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
+const { classTenEmailGate, trialEmailGate } = require('./studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
 
 function createNudgeEmailer(deps = {}) {
   const config = deps.config || resolveNudgeConfig(deps.env || process.env);
@@ -790,6 +790,15 @@ function createNudgeEmailer(deps = {}) {
       if (kind === 'founder_checkin' && !isServerPinnedStart(sub.trialStartDate)) {
         skip('start-not-server-pinned');
         continue;
+      }
+      // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): the founder check-in follows a trial sign-up - no trial emails
+      // for a Class 12 student; an unreadable class skips this run.
+      if (kind === 'founder_checkin') {
+        const checkinClassGate = await trialEmailGate(adminFirestore, uid);
+        if (checkinClassGate !== 'ok') {
+          skip(checkinClassGate);
+          continue;
+        }
       }
       if (!sub) {
         try {
@@ -2419,6 +2428,13 @@ function createNudgeEmailer(deps = {}) {
         const { tier } = deriveEffectiveTier(sub, nowMs);
         if (tier === 'premium') {
           skip('premium');
+          continue;
+        }
+        // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13: no trial emails for Class 12): the d1 / d3 / founding trial
+        // nudges never go to a Class 12 student; an unreadable class skips this run.
+        const trialClassGate = await trialEmailGate(adminFirestore, uid);
+        if (trialClassGate !== 'ok') {
+          skip(trialClassGate);
           continue;
         }
         let kinds = kindsInWindow(ageMs, nowMs).filter((k) => k !== 'founding' || allowFounding);
