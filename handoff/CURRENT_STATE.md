@@ -6,7 +6,7 @@
 
 **Stage.** **Class 12 Chemistry (043) Test Series is LIVE**: Rs 1,499 + GST, its own product, 30 chapter tests + 50 full 70-mark papers, `VITE_C12_CHEM=1` on Vercel and as a GitHub Actions variable. The owner bought it; live E2E CT-01 24.5/31, FM-01 59.5/70 [coordinator]. One Class 12 Test Series page with subject tabs. Answer key downloadable from every Test Series start screen. A deploy no longer interrupts a sitting or an upload.
 
-**PR state at writing.** OPEN: `#2187` NA-INCOMPLETE-1 (Not attempted = wholly blank questions; skipped parts = "Left incomplete"), CI fixes in progress. OPEN, draft: `#2179` TS-OR-CHOICE-1 (internal OR choices in Class 12 papers).
+**PR state at writing.** MERGED 23:16 IST: `#2187` NA-INCOMPLETE-1 `14d5655` (Not attempted = wholly blank questions; skipped parts = "Left incomplete"; saved records unchanged plus optional `marksLostIncomplete`; PERF-3 entry gz 172084 / 172200 in CI). Trunk tip after it: `14d5655`. OPEN, draft: `#2179` TS-OR-CHOICE-1 (internal OR choices in Class 12 papers).
 
 | PR | merge SHA | what it changed |
 |---|---|---|

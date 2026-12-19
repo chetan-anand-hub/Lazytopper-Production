@@ -2,7 +2,7 @@
 
 **PROVENANCE.** Merge SHAs [git: REST `pulls?state=closed`]; live checks, incident and ads [coordinator]; rulings [owner].
 
-- Merged: `#2165` to `#2175`, `#2177`, `#2178`, `#2180` to `#2186`, `#2188` (22 PRs, 08:47 to 22:01 IST). Open: `#2187` (CI fixes), `#2179` (draft).
+- Merged: `#2165` to `#2175`, `#2177`, `#2178`, `#2180` to `#2186`, `#2188`, `#2187` (23 PRs, 08:47 to 23:16 IST). Open: `#2179` (draft).
 - **Class 12 Chemistry (043) Test Series launched**: grader block, bank infra, bank, product, 30 CT + 50 FM papers, chips, SEO; flag `VITE_C12_CHEM=1` on Vercel and in GitHub Actions variables. Owner bought it; live E2E CT-01 24.5/31, FM-01 59.5/70.
 - Grading: `#2165` adds Chemistry conventions on Class 12 Chemistry questions only; no Class 10 mark rule changed.
 - Incident: `#2181` deployed during the owner's upload; a renamed lazy chunk made the error boundary ask for a reload. `#2185` fixes it; new quiet-window merge rule (NEXT_ACTION).

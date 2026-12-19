@@ -14,7 +14,7 @@
 - [owner] No Class 12 trial; after sign-up Class 12 goes to Exam Trends and Test Series (`#2177`). Reason: Class 12 is sold as the Test Series.
 - [owner] Science ads campaign with one ad group per subject, Rs 500/day. Reason: one campaign, budget split by subject.
 - [owner] The hero stays X/80 like real CBSE. Reason: matches the real paper total.
-- [owner] 19:26 / 19:30: Not attempted = wholly blank questions; skipped steps = "Left incomplete" (`#2187`, open). Reason: a part-answered question was attempted.
+- [owner] 19:26 / 19:30: Not attempted = wholly blank questions; skipped steps = "Left incomplete" (`#2187`, merged `14d5655`; saved records keep the merged figure and add optional `marksLostIncomplete`, so the parent report and board estimate keep one meaning). Reason: a part-answered question was attempted.
 - [owner] 19:47: answer key downloadable from the start screen (`#2188`). Reason: students who write offline need it to check.
 - [owner] 19:54: check real patterns for section labels. [coordinator] Verified: Chemistry 043 D = case-based 2 x 4, E = long 3 x 5 (2023 to 2026 papers + 2026-27 SQP); Maths and Class 10 D long, E case. Labels follow contents (`#2180`, `#2188`). Reason: a fixed D/E label was wrong for Chemistry.
 - [coordinator] Merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open. Reason: `#2181` deployed during the owner's upload and forced a reload; `#2185` guards, the rule avoids the risk.

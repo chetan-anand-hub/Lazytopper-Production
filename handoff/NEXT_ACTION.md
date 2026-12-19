@@ -2,7 +2,7 @@
 
 *(The owner items of every block below stand.)* Trunk at writing: **`49abe221`** (`#2188`).
 
-1. **`#2187` NA-INCOMPLETE-1:** finish CI, review, merge in a quiet window (rule below); then `[FU-PARENT-LEFT-INCOMPLETE]` and a ruling on `[FU-ME-LEFT-BLANK]`.
+1. **`#2187` NA-INCOMPLETE-1 merged (`14d5655`, 23:16 IST):** live-check Akash's paper FM-C12S-02-S1 (Not attempted 5, Left incomplete 6.5, 38.5/80) on two surfaces; then `[FU-PARENT-LEFT-INCOMPLETE]` and a ruling on `[FU-ME-LEFT-BLANK]`. PERF-3 entry headroom is ~116 bytes in CI: plan a code split before any entry-chunk growth.
 2. **`#2179` TS-OR-CHOICE-1** (draft): internal OR choices in Class 12 papers.
 3. `[FU-SHEET-Q33-LENIENT]`, `[FU-C12-TRIAL-UI]`, `[FU-PERF3-HEADROOM-200B]` (plan a code split before the next entry import).
 4. **Ads:** first day of the Chemistry ad group (Rs 500/day); `[FU-SCIENCE-ADS-NEGATIVES]` when Physics / Biology ad groups come.

@@ -4,7 +4,7 @@
 - DONE, Class 12 shell: `#2174` picker parity + taken colours, `#2177` sign-up flow, `#2181` results panel, `#2182` subject tabs, `#2183` sidebar, `#2184` resume scope, `#2186` reopened sheet.
 - DONE, Test Series: `#2188` start-screen answer key; `#2185` deploy-safe sittings.
 - DONE, tutor: `#2167`, `#2169`, `#2173`, `#2178`.
-- OPEN: `#2187` NA-INCOMPLETE-1, `#2179` TS-OR-CHOICE-1 (draft); see OPEN_QUESTIONS 2026-12-19.
+- MERGED late: `#2187` NA-INCOMPLETE-1 (`14d5655`). OPEN: `#2179` TS-OR-CHOICE-1 (draft); see OPEN_QUESTIONS 2026-12-19.
 
 ## 2026-12-18 (daily; covers 18 Dec merges, written 19 Dec IST) - trunk #2162 (trunk `d9b7aeeb`) - MERGED
 
