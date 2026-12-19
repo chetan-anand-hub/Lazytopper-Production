@@ -3065,21 +3065,21 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2024-COMPTT-56S1-18.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2024-COMPTT-56S1-18.svg",
-      "sha256": "d65f0927eff54c69109efdbf69ee4517ce5df43636d4d43c92624a2ff116d319"
+      "sha256": "ec2e1dc20d0030890f61d19e5027ceca123ffbd547a1349e93aeec089c2846a0"
     },
     {
       "rowId": "C12C-PYQ-2025-56-1-1-26A",
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2025-56-1-1-26A.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2025-56-1-1-26A.svg",
-      "sha256": "7082cfec3823f9b27edbd3ed67db20af552889545767d0b47f6206cfea64763e"
+      "sha256": "2f7fb90d869bc001c6a3ad0c480f9064a227eb7d934133a21e3f45af1b3b88c6"
     },
     {
       "rowId": "C12C-PYQ-2025-56-2-1-31B",
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2025-56-2-1-31B.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2025-56-2-1-31B.svg",
-      "sha256": "7edc85b24259b29416cd6421ebf63b79e95e52176a6912191176fc83cd0a3333"
+      "sha256": "1d7cc7b979313c95131ceef69ae64c521305365fa781b9072a1f12ce1a06b438"
     },
     {
       "rowId": "C12C-PYQ-2025-56-4-1-04",
@@ -3198,7 +3198,7 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-1-20.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2025-56-6-1-20.svg",
-      "sha256": "a1334978d4e96a32f7facbe07d055f34add89d29c90497cca4ed59d2ad8c4c2f"
+      "sha256": "a7dc3be95c04ee450321b4def4df86201677a3605bc68a5cce06966ecb25f6b4"
     },
     {
       "rowId": "C12C-PYQ-2025-56-6-1-26",
@@ -3219,7 +3219,7 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-3-19.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2025-56-6-3-19.svg",
-      "sha256": "59eb74ff02817236ff0b086b7ade0c8bfabade83d57ea883811a424d395f9f8c"
+      "sha256": "8999c9e1ca94fb992e92b832101e9be5f2083fc6107f46340541cda5ba7cdc3b"
     },
     {
       "rowId": "C12C-PYQ-2025-COMPTT-56S1-25A",
@@ -3247,7 +3247,7 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-1-30A.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2026-56-2-1-30A.svg",
-      "sha256": "88ca318483ed31a343de1a3603d2ee1754cbf0c8cdff92357a6377c2f686e9e5"
+      "sha256": "ce8572bbfb4a125a36655d7e98cb4ffd2af4c5df92d7a1a5b82abceda5a700e2"
     },
     {
       "rowId": "C12C-PYQ-2026-56-2-1-30B",
@@ -3268,14 +3268,14 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-21.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2026-56-4-1-21.svg",
-      "sha256": "d2a4ba882c9271523c805831c33e0c4623301a78653b8af7017c097499ac4d46"
+      "sha256": "f83561ab4862e5d0f288cb80a1b2ce42ae4a243d861d0daced031efb67880365"
     },
     {
       "rowId": "C12C-PYQ-2026-56-4-1-22",
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-22.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2026-56-4-1-22.svg",
-      "sha256": "2c8541480bfb4a00fbf48d80c8e9f1d5423fc726cb2dc1f4ff731680156057f1"
+      "sha256": "c547e67a18593d4261b0321553c36a65c134d790f9968a0884d18ed4e5e70841"
     },
     {
       "rowId": "C12C-PYQ-2026-56-4-1-28",
@@ -3296,7 +3296,7 @@
       "kind": "svg",
       "file": "/figures/c12-chem/C12C-PYQ-2026-56-5-1-33B.svg",
       "sourceSvg": "content2/figs/C12C-PYQ-2026-56-5-1-33B.svg",
-      "sha256": "6f4359f27e40b4fafee8e86c9b87aec48952f810e1a89d02fab54155c5984194"
+      "sha256": "ff5073672a3c9a0d4c937c8a179ba09c8d9cb8e42eb48dd2fef12417fca28c97"
     },
     {
       "rowId": "C12C-SQP-2022-23-5",
