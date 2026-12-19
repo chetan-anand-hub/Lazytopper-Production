@@ -25,7 +25,7 @@ final value of a numerical in every year (e.g. 2024 56/4/1 p.8, 2025 56/6/1 p.6,
 | # | Convention (prompt) | Source: what the scheme shows |
 |---|---|---|
 | K1 | Class XII competency clause; the student's own correct expression earns the marks | K26 p.1 General Instruction 4: "In Class-XII, while evaluating two competency-based questions, please try to understand given answer and even if reply is not from marking scheme but correct competency is enumerated by the candidate, due marks should be awarded." K26 p.1 General Instruction 5: "The students can have their own expression and if the expression is correct, the due marks should be awarded accordingly." |
-| K2 | "Or any other" alternatives earn the point; "any two" pays the required number of points | K26 p.3 Q19(b): "For example: [Co(en)3]3+ (or any other correct example)". K25 p.5 Q26: "(or any other suitable method of conversion)". K25d p.5: "(or any other suitable chemical test)". K26c p.4 Q20(b)(ii): "(Or any other )". K26c p.7: "Acidified KMnO4 (or any other suitable reagent)". K26 p.3 Q18: four reasons listed, "(Any two)", marked 1 + 1. K24 p.4 Q21: three differences listed, "(Any two)", 1 x2. K26c p.4 Q20(b)(i): "Ex. CN-1, SCN-1,NO2- (any one)" ½. |
+| K2 | "Or any other" alternatives earn the point; "any two" pays the required number of points; with more points than asked, only the first N written are marked (**our convention**, see below) | K26 p.3 Q19(b): "For example: [Co(en)3]3+ (or any other correct example)". K25 p.5 Q26: "(or any other suitable method of conversion)". K25d p.5: "(or any other suitable chemical test)". K26c p.4 Q20(b)(ii): "(Or any other )". K26c p.7: "Acidified KMnO4 (or any other suitable reagent)". K26 p.3 Q18: four reasons listed, "(Any two)", marked 1 + 1. K24 p.4 Q21: three differences listed, "(Any two)", 1 x2. K26c p.4 Q20(b)(i): "Ex. CN-1, SCN-1,NO2- (any one)" ½. |
 | K3 | Name OR structure identifies a compound, unless the question asks for one of them; a complex's IUPAC name is one point | K24 p.4 Q22: products A to F, "½ x6", "(Either structure or name of A to F)". K26 p.5 Q29(b): "CH3–CH2–NH–CH3 / N – Methylethanamine" 1. K25 p.8 Q33(A)(b): "A = (CH3)2CH=CHCH3 / 2-Methylbut-2-ene" 1. K25 p.7 Q32(A)(e): "Pentaamminecarbonatocobalt(III) chloride" 1 (no split). K26 p.3 Q19(a): "(i) Diamminesilver(I) dicyanidoargentate(I)" 1. |
 | K4 | A named reaction / conversion is marked on reactant, reagent or conditions, and product; where the scheme pays the reagent as its own ½, that ½ is lost if it is missing or wrong; words or an equation, unless the equation is asked for | K26 p.5 Q27(a): Reimer–Tiemann with "(i) CHCl3 + aq NaOH (ii) H+" over the arrow, 1 (rendered page; the equation is an image). Q27 p.5 Q24: "Aldol condensation, dil NaOH", "Etard Reaction, CrO2Cl2", marked "½ + ½" each. Q27 p.6 Q26(I): each conversion with its reagents over the arrows, 1. K26c p.4 Q21: "Glucose on reaction with HI forms n-hexane which confirms the presence of a straight chain (or chemical equation)." 1. |
 | K5 | Electrode reactions ½ each and the overall reaction its own point; Nernst: equation ½, substitution 1, E ½ (equal rounded values); Kohlrausch expression ½, value 1, α ½ | Q27 p.4 Q21(II): "Cathode: Mg2+ + 2e- → Mg (l)" ½, "Anode: 2Cl- → Cl2 (g) + 2e-" ½. K25 p.7 Q31(B)(a): "At anode" ½, "At cathode" ½, "Overall reaction" 1. K24 p.4 Q20: Nernst equation ½, substitution 1, "= – 0·509 V" ½. K25e p.6 Q31(a)(ii): Nernst with n = 2 ½, substitution 1, "= 3.0225 V or 3.02 V" ½. K25e p.6 Q31(b)(ii): "Λ°mNH4OH = Λ°mNH4Cl + Λ°mNaOH − Λ°mNaCl" ½, "= 238.3 Scm²mol⁻¹" 1, "α = Λmᶜ/Λ°m" ½ (rendered page). |
@@ -44,14 +44,28 @@ marking-scheme convention. It is rendered because `postprocess.cjs` already enfo
 (`examClass 12`, the `c12Question` / set-up dependency code of C12-GRADER-RULES-1), so a Chemistry prompt without it would
 contradict the server.
 
+**K2, extra points: "first N" is LazyTopper's convention, not a scheme instruction.** No staged Chemistry scheme says what happens
+when a student writes more points than "any two" asks. A text search of all 48 English schemes for "first" finds no instruction.
+The General Instructions only cover an extra QUESTION (2024 and 2025, e.g. K24 p.1: "If a student has attempted an extra question,
+answer of the question deserving more marks should be retained and the other answer scored out with a note “Extra Question”."). We
+mark the first N written so that a list of guesses cannot collect the marks.
+
+## State symbols — owner ruling, 19 Dec 2026: Class 12 Chemistry follows CBSE
+
+No staged Chemistry scheme pays a separate mark for state symbols. K26 p.4 Q23(a)(iii) prints them inside a 1-mark equation, and the
+organic equations (K26 p.5 Q27) carry none. So on a Class 12 Chemistry paper, missing state symbols cost **nothing unless the question
+itself asks for them**:
+- **Prompt.** `rules.cjs` `C12_CHEM_STATESYM_TEXT` swaps the R2 (9 Dec 2026) sentences in MISTAKE TAXONOMY, PRESENTATION and the
+  Science checklist. `prompt.cjs` uses the swapped sentences only for examClass 12 + examSubject 'chemistry'.
+- **Server.** `postprocess.cjs` gives back (up to ½) a loss whose sole fault is missing state symbols, on such a question, unless its
+  text names state symbols.
+
+Class 10 Science and Class 12 Maths are unchanged.
+
 ## Read but deliberately left out
 
 - **Both alternatives of an OR question attempted: keep the higher score** (K26 p.2 ¶17: "The system will take the higher of two
   scores and disregard the other response"). As for Maths: a grader result is the sum of its steps, so this needs a server rule.
-- **State symbols.** No staged Chemistry scheme pays a separate mark for state symbols: K26 p.4 Q23(a)(iii) prints them inside a
-  1-mark equation, and the organic equations (K26 p.5 Q27) carry none. The rulebook's state-symbol ½ (owner ruling R2, 9 Dec 2026:
-  Science, 2+ marks, "an asked-for chemical equation") still renders for a Chemistry paper, because changing it would relax an owner
-  ruling. **Open for an owner ruling:** on a Class 12 paper this charges ½ on most organic-equation answers that CBSE would not.
 - **Balancing.** K25-B (2025 56/B, visually impaired) p.6 prints "(Balancing may be ignored)" for the KMnO₄ / K₂Cr₂O₇
   preparations. That is one paper and one reaction, and the rulebook's balancing rule is an owner ruling ("a little STRICTER than
   a CBSE examiner"), so it is not generalised.

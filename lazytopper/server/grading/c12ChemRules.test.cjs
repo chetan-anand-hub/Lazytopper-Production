@@ -39,8 +39,10 @@ test('a Class 12 Chemistry paper carries the Chemistry block INSTEAD of the Math
       assert.ok(chem.endsWith('\n\n' + CHEM), name + '/' + subject + ': the block ends the rulebook');
       assert.ok(!chem.includes(MATHS_HEAD), name + '/' + subject + ': no Maths conventions on a Chemistry paper');
       assert.doesNotMatch(chem, /Class 10/, name + '/' + subject + ': no Class 10 wording');
-      // The ONLY difference from a Class 12 (Maths-family) rulebook is the conventions block itself.
-      assert.equal(chem.replace('\n\n' + CHEM, ''), maths12.replace('\n\n' + MATHS, ''), name + '/' + subject + ': only the block differs');
+      // The ONLY differences from a Class 12 (Maths-family) rulebook: the conventions block, and the three state-symbol texts
+      // of the 19 Dec 2026 owner ruling (Class 12 Chemistry follows CBSE).
+      const back = Object.keys(R.C12_CHEM_STATESYM_TEXT).reduce((t, k) => t.split(R.C12_CHEM_STATESYM_TEXT[k]).join(R.stateSymbolsText(k, 'science')), chem);
+      assert.equal(back.replace('\n\n' + CHEM, ''), maths12.replace('\n\n' + MATHS, ''), name + '/' + subject + ': only the block and the state-symbol texts differ');
     }
   }
 });
@@ -197,4 +199,57 @@ test('replay: a wrong rate law (set-up) zeroes the steps that depend on it — t
   const out = norm(q, raw);
   assert.equal(out.marksAwarded, 0, 'steps built on the wrong rate law earn nothing (got ' + out.marksAwarded + ')');
   assert.equal(out.annotatedSteps[0].mistakeType, 'conceptual');
+});
+
+/* ── OWNER RULING 19 Dec 2026: Class 12 Chemistry follows CBSE — no ½ for missing state symbols unless the question asks ──────── */
+
+const STATESYM_PROMPT_R2 = 'an asked-for chemical equation written without state symbols loses ½ ONCE per question';
+const STATESYM_PROMPT_CHEM = 'STATE SYMBOLS (s/l/g/aq), CLASS 12 CHEMISTRY: the CBSE 043 schemes pay no mark for them';
+
+test('state symbols, prompt: a Class 12 Chemistry paper gets the CBSE (no-deduction-unless-asked) text on every transport; Class 10 and Class 12 Maths keep theirs', () => {
+  for (const [name, extra] of Object.entries(TRANSPORTS)) {
+    for (const subject of ['Chemistry', '']) {
+      const chem = build(C12_CHEM, subject, extra).rulebook;
+      assert.ok(chem.includes(STATESYM_PROMPT_CHEM), name + '/' + subject);
+      assert.ok(!chem.includes(STATESYM_PROMPT_R2), name + '/' + subject + ': the Class 10 R2 sentence is gone');
+      assert.match(chem, /MISSING STATE SYMBOLS only where the question itself asks for them/);
+      assert.match(chem, /state symbols only where the question asks for them \(½ once\)/);
+      assert.doesNotMatch(chem, /state symbols on 2\+ mark answers/);
+      const c10 = build({}, subject, extra).rulebook;
+      assert.ok(c10.includes(STATESYM_PROMPT_R2) && !c10.includes(STATESYM_PROMPT_CHEM), name + '/' + subject + ': Class 10 unchanged');
+      const m12 = build({ examClass: 12 }, subject, extra).rulebook;
+      assert.ok(m12.includes(STATESYM_PROMPT_R2) && !m12.includes(STATESYM_PROMPT_CHEM), name + '/' + subject + ': Class 12 Maths unchanged');
+    }
+  }
+});
+
+const SS_Q = { ...QCHEM, marks: 2, questionText: 'Write the cell reaction of the lead storage battery during discharge.', finalAnswer: null,
+  solutionSteps: ['[1 mark] Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O', '[½ mark] balanced', '[½ mark] state symbols'] };
+const ssRaw = () => ({ qNumber: 1, couldNotRead: false, addressesQuestion: 'yes', studentFinalAnswer: null, finalAnswerCorrect: true, annotatedSteps: [
+  { stepNumber: 1, description: 'species', studentWork: 'Pb + PbO2 + 2H2SO4 → 2PbSO4 + 2H2O', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓ correct species', mistakeType: null, correctedWorking: null },
+  { stepNumber: 2, description: 'balanced', studentWork: 'Pb + PbO2 + 2H2SO4 → 2PbSO4 + 2H2O', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓ balanced', mistakeType: null, correctedWorking: null },
+  { stepNumber: 3, description: 'state symbols', studentWork: 'Pb + PbO2 + 2H2SO4 → 2PbSO4 + 2H2O', status: 'partial', marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, teacherAnnotation: R.STATE_SYMBOLS_COMMENT, mistakeType: 'presentation', correctedWorking: 'Pb(s) + PbO₂(s) + 2H₂SO₄(aq) → 2PbSO₄(s) + 2H₂O(l)' },
+], mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 1 }, teacherNote: 'Good.' });
+
+test('state symbols, server: a Class 12 Chemistry answer missing only state symbols gets the ½ back (full 2/2, no mistake type)', () => {
+  const out = norm(SS_Q, ssRaw());
+  assert.equal(out.marksAwarded, 2);
+  assert.equal(out.annotatedSteps[2].mistakeType, null);
+  assert.equal(out.annotatedSteps[2].status, 'correct');
+  assert.match(out.annotatedSteps[2].teacherAnnotation, /not marked in Class 12 Chemistry/);
+  // the same, typed otherwise by the model (the sole fault is still state symbols)
+  const raw = ssRaw(); raw.annotatedSteps[2].mistakeType = 'conceptual';
+  assert.equal(norm(SS_Q, raw).marksAwarded, 2);
+});
+
+test('state symbols, server: the ½ stands where the Chemistry question itself asks for state symbols', () => {
+  const q = { ...SS_Q, questionText: 'Write the cell reaction of the lead storage battery during discharge, with state symbols.' };
+  assert.equal(norm(q, ssRaw()).marksAwarded, 1.5);
+});
+
+test('state symbols, server: Class 10 Science keeps the R2 ½; Class 12 Maths-family questions are not given it back', () => {
+  const c10 = { ...SS_Q, subject: 'Science' }; delete c10.examClass; delete c10.examSubject;
+  assert.equal(norm(c10, ssRaw()).marksAwarded, 1.5, 'Class 10 unchanged');
+  const m12 = { ...SS_Q }; delete m12.examSubject;
+  assert.equal(norm(m12, ssRaw()).marksAwarded, 1.5, 'Class 12 without the chemistry stamp unchanged');
 });
