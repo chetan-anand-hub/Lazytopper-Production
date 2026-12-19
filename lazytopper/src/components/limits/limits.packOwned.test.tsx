@@ -87,7 +87,7 @@ describe("★ call sites pass coverage", () => {
   const src = (rel: string) => readFileSync(path.join(here, "..", "..", rel), "utf8");
   it("worksheet, chapter test (x2), full mock (x2)", () => {
     expect(src("components/worksheet/WorksheetGenerator.tsx")).toMatch(/guardDownload\("worksheet", generated\.worksheetId, worksheetCover\(generated\.questions\)\)/);
-    expect(src("pages/ChapterTestPage.tsx").match(/guardDownload\("chapter-test", paper\.worksheetId, chapterCover\(topicKey\)\)/g)?.length).toBe(2);
+    expect(src("pages/ChapterTestPage.tsx").match(/guardDownload\("chapter-test", paper\.worksheetId, chapterCover\(topicKey\)\)/g)?.length).toBe(3); // + the reopened-result key/sheet download (C12-STORED-SHEET-1)
     expect(src("pages/FullMockPage.tsx").match(/guardDownload\("full-mock", paperForExport\.worksheetId, \{ subject: c10SessionSubject \}\)/g)?.length).toBe(2);
   });
 });
