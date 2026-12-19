@@ -9,32 +9,32 @@
 // /class-12 subject picker.
 //
 // ── THE CLASS ────────────────────────────────────────────────────────────────────────
-// Set ONCE, at first sign-up, from where the sign-up happened (`signupClassFromContext`): a /class-12 page, a
-// `?redirect=` (or a Google-redirect sign-in intent) into /class-12, the Class 12 /login framing, or a tab whose first
-// landing was a /class-12 page (a Class 12 ad). Stored by OUR server (POST /api/student-class, create-only, account
+// Set ONCE, at first sign-up, ONLY from the sign-up's own entry (`signupClassFromContext`): a /class-12 page, or the
+// explicit Class 12 /login framing — a `?redirect=` (or a Google-redirect sign-in intent) into /class-12. NEVER from the
+// device (coordinator ruling on #2177: a shared device must not make a new account Class 12). Stored by OUR server (POST /api/student-class, create-only, account
 // <= 15 minutes old) in studentClasses/{uid}, which no browser can write; a later login never rewrites it. The class
 // switcher changes it explicitly (`switchStudentClass`). No record = Class 10 (every account from before).
 //
 // ── ON THE DEVICE ────────────────────────────────────────────────────────────────────
 // localStorage `lazytopper.studentClass` = { u: uid, c: "10" | "12" } — the LAST signed-in student's class on this
-// device, a routing hint only (which home "/" opens, the /login framing). It is NOT an entitlement and never decides
+// device, a routing hint only (which home "/" opens for THAT uid; it may pre-select the /login framing, but is never
+// written to a new account). It is NOT an entitlement and never decides
 // premium or trial state; the server copy is the record. Never sent anywhere; no PII.
 //
-// This module is in the entry chunk (AuthContext / App read it): keep it small and free of heavy imports.
+// This module is in the entry chunk (AuthContext / App read it): keep it small and free of heavy imports; the network
+// calls live in studentClassNet.ts, loaded on demand.
 
 import { useEffect, useState } from "react";
 import { isClass12Route } from "../lib/nav/class12Route";
 
+/** The server half (network calls) is a separate, lazily imported module: services/studentClassNet.ts. */
+const loadNet = () => import("./studentClassNet");
+
 export type StudentClass = "10" | "12";
 
-export const STUDENT_CLASS_ENDPOINT = "/api/student-class";
-export const SIGNUP_LANDING_ENDPOINT = "/api/signup-landing";
 export const DEVICE_CLASS_KEY = "lazytopper.studentClass";
 /** Same key visitSource.ts writes (GUIDE_INTENT_KEY): the tab's first landing path, kept past sign-up. */
 const TAB_LANDING_KEY = "lazytopper.guideIntent";
-const RETRY_DELAY_MS = 2500;
-/** "/" waits at most this long for the class of a student this device has never seen, then opens the Class 10 home. */
-export const CLASS_LOOKUP_WAIT_MS = 1200;
 
 export const CLASS12_HOME = "/class-12";
 /** The Class 12 subject slugs (classes/registry.ts CLASS_SUBJECTS["12"]; a parity test pins them). Not imported from the
@@ -76,29 +76,29 @@ export interface SignupContext {
   pathname: string;
   /** The safe `?redirect=` target, if any (the caller has already rejected unsafe ones). */
   redirect?: string | null;
-  /** A Google-redirect sign-in intent's target, if any. */
+  /** A Google-redirect sign-in intent's target, if any (the `?redirect=` that the Google round-trip carried). */
   intentTarget?: string | null;
-  /** This tab's first landing path (a Class 12 ad lands on /class-12/...). */
-  tabLanding?: string | null;
-  /** The last class seen on this device (the /login framing for a signed-out visitor). */
-  deviceClass?: StudentClass | null;
 }
 
 /**
- * PURE. The class of a sign-up (and the /login framing), from where it happens:
- *   1. on a /class-12 page, or heading into one (redirect / intent)          -> "12"
- *   2. heading to a SPECIFIC non-Class-12 page (a Class 10 chapter, a paper)   -> "10"
- *   3. the tab landed on /class-12 (a Class 12 ad), or this device's last class is 12 -> "12"
- *   4. otherwise                                                                -> "10"
+ * PURE. The class a NEW account records: "12" only when the sign-up's own entry is Class 12 — it happens on a /class-12
+ * page, or the sign-in page was opened for a /class-12 target (redirect / intent). Everything else -> "10", exactly as
+ * before this lane. The device's last class is NEVER used here (a shared device must not make a new account Class 12).
  */
 export function signupClassFromContext(ctx: SignupContext): StudentClass {
   if (isClass12Route(pathOnly(ctx.pathname))) return "12";
   for (const t of [ctx.redirect, ctx.intentTarget]) if (t && isClass12Route(pathOnly(t))) return "12";
-  for (const t of [ctx.redirect, ctx.intentTarget]) if (t && !isGeneralTarget(t)) return "10";
-  if (!isClass12Route(pathOnly(ctx.pathname)) && !isGeneralTarget(ctx.pathname)) return "10";
-  if (ctx.tabLanding && isClass12Route(pathOnly(ctx.tabLanding))) return "12";
-  if (ctx.deviceClass === "12") return "12";
   return "10";
+}
+
+/**
+ * PURE. The /login FRAMING (copy only, never saved): the sign-up's own class, or — when nothing points at a specific
+ * page — this device's last class, so a returning Class 12 student opening plain /login sees Class 12 copy.
+ */
+export function loginFramingClass(ctx: SignupContext & { deviceClass?: StudentClass | null }): StudentClass {
+  if (signupClassFromContext(ctx) === "12") return "12";
+  for (const t of [ctx.redirect, ctx.intentTarget]) if (t && !isGeneralTarget(t)) return "10";
+  return ctx.deviceClass === "12" ? "12" : "10";
 }
 
 /**
@@ -180,18 +180,47 @@ function safeRedirect(search: string): string | null {
   }
 }
 
+function liveContext(intentTarget?: string | null): SignupContext {
+  return { pathname: window.location.pathname, redirect: safeRedirect(window.location.search), intentTarget: intentTarget ?? null };
+}
+
 /** The class of a sign-up happening NOW on this page (synchronous: AuthContext calls it before any await). */
 export function currentSignupClass(intentTarget?: string | null): StudentClass {
   try {
-    return signupClassFromContext({
-      pathname: window.location.pathname,
-      redirect: safeRedirect(window.location.search),
-      intentTarget: intentTarget ?? null,
-      tabLanding: readTabLanding(),
-      deviceClass: readDeviceClass(),
-    });
+    return signupClassFromContext(liveContext(intentTarget));
   } catch {
     return "10";
+  }
+}
+
+/** The /login framing on this page (copy only). */
+export function currentLoginFraming(intentTarget?: string | null): StudentClass {
+  try {
+    return loginFramingClass({ ...liveContext(intentTarget), deviceClass: readDeviceClass() });
+  } catch {
+    return "10";
+  }
+}
+
+/**
+ * At sign-up (AuthContext, synchronous): cache the class for this uid on the device at once (Login's redirect reads it),
+ * then record it on our server through the lazily loaded network module. Never throws, never blocks.
+ */
+export function recordSignupClassLater(uid: string, studentClass: StudentClass, getIdToken: () => Promise<string>): void {
+  try {
+    cacheClass(uid, studentClass);
+    void loadNet().then((m) => m.recordSignupClass(uid, studentClass, getIdToken), () => undefined);
+  } catch {
+    /* a class is never worth a failed sign-up */
+  }
+}
+
+/** The first page after sign-up -> our server (lazy). Never throws. */
+export function recordPostSignupLandingLater(path: string): void {
+  try {
+    void loadNet().then((m) => m.recordPostSignupLanding(path), () => undefined);
+  } catch {
+    /* analytics never blocks */
   }
 }
 
@@ -204,169 +233,26 @@ export function class12HomeHints(): string[] {
   }
 }
 
-// ── Server round-trips (fire-and-forget; never block or fail a sign-in) ────────────────
-
-type FetchImpl = (url: string, init: RequestInit) => Promise<{ status: number; ok?: boolean; json?: () => Promise<unknown> }>;
-const defaultFetch: FetchImpl = (url, init) => fetch(url, init);
-
-async function postOnce(url: string, token: string, body: unknown, fetchImpl: FetchImpl): Promise<number> {
-  try {
-    const res = await fetchImpl(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify(body),
-      keepalive: true,
-    });
-    return res.status;
-  } catch {
-    return 0;
-  }
-}
-
 /**
- * At sign-up: cache the class on the device and record it once on our server (create-only there). One retry on a
- * network failure / 5xx. Never throws, never blocks.
+ * "/" for a signed-in student (App.tsx RootEntry): the Class 12 home when THIS uid's class is known to be 12, else null.
+ * NEVER delays anyone (coordinator ruling on #2177: bounce rate): a class cached on this device answers at once; a
+ * student this device has never seen gets today's home immediately, while the server is asked in the background (lazy
+ * module) — only if it answers "12" does the page then move to the Class 12 home.
  */
-export function recordSignupClass(
-  uid: string,
-  studentClass: StudentClass,
-  getIdToken: () => Promise<string>,
-  fetchImpl: FetchImpl = defaultFetch,
-  retryDelayMs: number = RETRY_DELAY_MS,
-): Promise<void> {
-  try {
-    cacheClass(uid, studentClass);
-  } catch {
-    /* ditto */
-  }
-  return (async () => {
-    try {
-      const token = await getIdToken();
-      if (!token) return;
-      const body = { studentClass, mode: "signup" };
-      const status = await postOnce(STUDENT_CLASS_ENDPOINT, token, body, fetchImpl);
-      if (status !== 0 && status < 500) return;
-      await new Promise((r) => setTimeout(r, retryDelayMs));
-      await postOnce(STUDENT_CLASS_ENDPOINT, token, body, fetchImpl);
-    } catch {
-      /* a class is never worth a failed sign-up */
-    }
-  })();
-}
-
-/** The class switcher: an EXPLICIT change by the student. Resolves true when the server took it. */
-export async function switchStudentClass(uid: string, studentClass: StudentClass, getIdToken: () => Promise<string>, fetchImpl: FetchImpl = defaultFetch): Promise<boolean> {
-  try {
-    const token = await getIdToken();
-    if (!token) return false;
-    const status = await postOnce(STUDENT_CLASS_ENDPOINT, token, { studentClass, mode: "switch" }, fetchImpl);
-    if (status !== 204) return false;
-    cacheClass(uid, studentClass);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-const lookups = new Map<string, Promise<StudentClass | null>>();
-
-/**
- * The server's class for this uid (once per page session per uid), cached on the device. No record -> "10" (an account
- * from before). null = could not tell (signed out, network); the cache is left as it was.
- */
-export function lookupStudentClass(uid: string, getIdToken: () => Promise<string>, fetchImpl: FetchImpl = defaultFetch): Promise<StudentClass | null> {
-  const running = lookups.get(uid);
-  if (running) return running;
-  const run = (async (): Promise<StudentClass | null> => {
-    try {
-      const token = await getIdToken();
-      if (!token) return null;
-      const res = await fetchImpl(STUDENT_CLASS_ENDPOINT, { method: "GET", headers: { Authorization: `Bearer ${token}` } });
-      if (res.status !== 200 || typeof res.json !== "function") return null;
-      const body = (await res.json()) as { studentClass?: unknown } | null;
-      const c: StudentClass = body && body.studentClass === "12" ? "12" : "10";
-      cacheClass(uid, c);
-      return c;
-    } catch {
-      return null;
-    }
-  })();
-  lookups.set(uid, run);
-  return run;
-}
-
-/** Test seam. */
-export function resetStudentClassLookupsForTests(): void {
-  lookups.clear();
-}
-
-/** The signed-in Firebase user's token (lazy: firebaseClient is already loaded once anyone is signed in). */
-export async function currentIdToken(): Promise<string> {
-  const { authClient } = await import("./firebaseClient");
-  const current = authClient?.currentUser ?? null;
-  return current ? current.getIdToken() : "";
-}
-
-/**
- * The first page a NEW account was sent to after sign-up: added once to its signupSources doc on our server (a path
- * only — no query, no hash). A 404 (the sign-up source POST is still in flight) is retried once.
- */
-export function recordPostSignupLanding(
-  path: string,
-  getIdToken: () => Promise<string> = currentIdToken,
-  fetchImpl: FetchImpl = defaultFetch,
-  retryDelayMs: number = RETRY_DELAY_MS,
-): Promise<void> {
-  const clean = pathOnly(path);
-  return (async () => {
-    try {
-      if (!/^\/[A-Za-z0-9_\-./:]*$/.test(clean) || clean.length > 200) return;
-      const token = await getIdToken();
-      if (!token) return;
-      const status = await postOnce(SIGNUP_LANDING_ENDPOINT, token, { path: clean }, fetchImpl);
-      if (status !== 404 && status !== 0 && status < 500) return;
-      await new Promise((r) => setTimeout(r, retryDelayMs));
-      await postOnce(SIGNUP_LANDING_ENDPOINT, token, { path: clean }, fetchImpl);
-    } catch {
-      /* analytics never blocks */
-    }
-  })();
-}
-
-/**
- * "/" for a signed-in student (App.tsx RootEntry): where a Class 12 student's home is, or null for Class 10.
- *   - class cached for this uid -> answered at once (and refreshed from the server once per page session);
- *   - never seen on this device -> `pending` while the server is asked, for at most CLASS_LOOKUP_WAIT_MS; then Class 10.
- * Never an entitlement: it only picks which home page opens.
- */
-export function useClass12Home(
-  uid: string | null | undefined,
-  getIdToken: () => Promise<string> = currentIdToken,
-): { pending: boolean; home: string | null } {
+export function useClass12Home(uid: string | null | undefined): string | null {
   const [cls, setCls] = useState<StudentClass | null>(() => readCachedClass(uid));
-  const [waited, setWaited] = useState(false);
   useEffect(() => {
     if (!uid) return;
     setCls(readCachedClass(uid));
-    setWaited(false);
     let live = true;
     const off = subscribeStudentClass(() => {
       if (live) setCls(readCachedClass(uid));
     });
-    const timer = setTimeout(() => {
-      if (live) setWaited(true);
-    }, CLASS_LOOKUP_WAIT_MS);
-    void lookupStudentClass(uid, getIdToken).then(() => {
-      if (live) setCls(readCachedClass(uid));
-    });
+    void loadNet().then((m) => m.lookupStudentClass(uid, m.currentIdToken), () => null);
     return () => {
       live = false;
       off();
-      clearTimeout(timer);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uid]);
-  if (!uid) return { pending: false, home: null };
-  if (cls === "12") return { pending: false, home: class12HomeFor(...class12HomeHints()) };
-  return { pending: cls === null && !waited, home: null };
+  return uid && cls === "12" ? class12HomeFor(...class12HomeHints()) : null;
 }

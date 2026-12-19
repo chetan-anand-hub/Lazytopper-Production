@@ -42,7 +42,7 @@ import { OTP_NOT_REQUESTED_CODE, RECAPTCHA_NOT_READY_CODE } from "../utils/authS
 import { markNewAccountLanding, markNewAccountLandingIfNew } from "../services/newAccountLanding";
 import { sendVisitSourceIfNewUser, sendVisitSourceOnSignUp } from "../analytics/visitSource";
 import { startTrialForNewAccount, startTrialIfNewAccount } from "../services/newAccountTrial";
-import { currentSignupClass, recordSignupClass, type StudentClass } from "../services/studentClass";
+import { currentSignupClass, recordSignupClassLater, type StudentClass } from "../services/studentClass";
 import { startOutboxSync } from "../services/sessionRecordsOutbox";
 import SaveStatusToast from "../components/common/SaveStatusToast";
 import SecondLoginPromptHost from "../components/signinLink/SecondLoginPromptHost";
@@ -63,7 +63,7 @@ import { isCheckoutWhoClientEnabled } from "../services/checkoutWhoFlag";
 function recordClassIfNewAccount(credential: UserCredential, studentClass: StudentClass): void {
   try {
     if (!getAdditionalUserInfo(credential)?.isNewUser || !credential.user) return;
-    void recordSignupClass(credential.user.uid, studentClass, () => credential.user.getIdToken());
+    recordSignupClassLater(credential.user.uid, studentClass, () => credential.user.getIdToken());
   } catch {
     /* a class is never worth a failed sign-in */
   }
@@ -545,7 +545,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // C12-SIGNUP-FLOW-1 — a Class 12 sign-up gets no trial; its class is recorded once (this call created the account).
       const emailClass = currentSignupClass();
       startTrialForNewAccount(credential?.user?.uid, emailClass);
-      if (credential?.user) recordSignupClass(credential.user.uid, emailClass, () => credential.user.getIdToken());
+      if (credential?.user) recordSignupClassLater(credential.user.uid, emailClass, () => credential.user.getIdToken());
       markNewAccountLanding(); // LOGIN-HOME-1 (was ACTIVATION-2 C) — this call created the account
       const trimmedName = (displayName || "").trim();
       if (trimmedName && credential.user) {

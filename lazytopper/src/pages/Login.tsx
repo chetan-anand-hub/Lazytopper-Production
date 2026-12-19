@@ -36,7 +36,7 @@ import { trackUxEvent } from "../services/uxTelemetry";
 import { creditPendingReferral } from "../services/referralService";
 import { prewarmPopupRedirectResolver } from "../services/firebaseClient";
 import { NEW_ACCOUNT_LANDING_PATH, newAccountGoesHome, takeNewAccountLanding } from "../services/newAccountLanding";
-import { class12HomeHints, currentSignupClass, postAuthTargetFor, readCachedClass, recordPostSignupLanding } from "../services/studentClass"; // C12-SIGNUP-FLOW-1
+import { class12HomeHints, currentLoginFraming, postAuthTargetFor, readCachedClass, recordPostSignupLandingLater } from "../services/studentClass"; // C12-SIGNUP-FLOW-1
 import { BRAND_MARK_SRC } from "../config/brandMark";
 import { inAppSigninNote } from "../components/auth/inAppSigninCopy";
 import "../components/auth/inAppSigninBanner.css";
@@ -1749,14 +1749,13 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
   // C12-SIGNIN-1 - the phone code never came (30 s) or reCAPTCHA failed: offer the email route.
   const [phoneStalled, setPhoneStalled] = useState(false);
   // C12-SIGNIN-1 - Class 12 framing from the safe ?redirect= param pointing under /class-12.
-  // C12-SIGNUP-FLOW-1 (G) - ... and, when nothing points elsewhere, from the class this device last saw (a Class 12
-  // student signing in again from "/" or plain /login), a /class-12 page this door sits on, or a tab that landed on
-  // /class-12. The SAME rule decides the class a sign-up here records (services/studentClass.ts signupClassFromContext),
-  // so the framing a student sees is the class they get.
+  // C12-SIGNUP-FLOW-1 (G) - ... or a /class-12 page this door sits on, and, when nothing points elsewhere, the class this
+  // device last saw (a Class 12 student signing in again from plain /login). COPY ONLY: the device class is never written
+  // to a new account (services/studentClass.ts signupClassFromContext uses the sign-up's own entry alone).
   const isClass12Login = useMemo(() => {
     const raw = searchParams.get("redirect");
     if (isUsableSigninTarget(raw) && isClass12Route(raw.split(/[?#]/)[0])) return true;
-    return currentSignupClass(returnIntent?.target ?? null) === "12";
+    return currentLoginFraming(returnIntent?.target ?? null) === "12";
   }, [searchParams, returnIntent]);
 
   /**
@@ -1943,7 +1942,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     if (isNewAccount) {
       const landedClass = studentClass === "12" ? "12" : "10";
       trackPostSignupLanding(finalTarget, landedClass);
-      void recordPostSignupLanding(finalTarget);
+      recordPostSignupLandingLater(finalTarget);
     }
     navigate(finalTarget, { replace: true });
     // `subscription` is read when the effect runs; `awaitingTrialHydration` flipping

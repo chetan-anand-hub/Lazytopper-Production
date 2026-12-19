@@ -19,16 +19,20 @@ import {
   readCachedClass,
   readDeviceClass,
   cacheClass,
+  currentSignupClass,
+  currentLoginFraming,
+  loginFramingClass,
+  DEVICE_CLASS_KEY,
+} from "./studentClass";
+import {
   recordSignupClass,
   switchStudentClass,
   lookupStudentClass,
   recordPostSignupLanding,
   resetStudentClassLookupsForTests,
-  currentSignupClass,
-  DEVICE_CLASS_KEY,
   STUDENT_CLASS_ENDPOINT,
   SIGNUP_LANDING_ENDPOINT,
-} from "./studentClass";
+} from "./studentClassNet";
 
 const sub = vi.hoisted(() => ({ activateTrial: vi.fn(), loadSubscription: vi.fn() }));
 vi.mock("./subscriptionService", () => ({
@@ -46,36 +50,38 @@ beforeEach(() => {
   sub.activateTrial.mockReturnValue({ tier: "trial", trialStartDate: "2026-12-19T06:00:00.000Z" });
 });
 
-describe("signupClassFromContext — where the sign-up happens decides the class", () => {
+describe("signupClassFromContext — ONLY the sign-up's own entry decides the class", () => {
   it("on a /class-12 page -> 12", () => {
     expect(signupClassFromContext({ pathname: "/class-12/chemistry/test-series" })).toBe("12");
   });
-  it("redirect into /class-12 (the C12 login framing) -> 12; a Google-redirect intent too", () => {
+  it("redirect into /class-12 (the explicit C12 login framing) -> 12; a Google-redirect intent too", () => {
     expect(signupClassFromContext({ pathname: "/login", redirect: "/class-12/maths/standard/test-series" })).toBe("12");
     expect(signupClassFromContext({ pathname: "/login", intentTarget: "/class-12/chemistry" })).toBe("12");
   });
-  it("a specific Class 10 target wins over a Class 12 tab landing / device class -> 10", () => {
-    expect(signupClassFromContext({ pathname: "/login", redirect: "/practice/10/Maths", tabLanding: "/class-12", deviceClass: "12" })).toBe("10");
-    expect(signupClassFromContext({ pathname: "/check-improve", tabLanding: "/class-12" })).toBe("10");
-  });
-  it("a general target with a Class 12 ad landing in this tab -> 12; or this device's last class 12", () => {
-    expect(signupClassFromContext({ pathname: "/login", redirect: "/", tabLanding: "/class-12/chemistry/test-series" })).toBe("12");
-    expect(signupClassFromContext({ pathname: "/pricing", tabLanding: "/class-12/pricing" })).toBe("12");
-    expect(signupClassFromContext({ pathname: "/login", deviceClass: "12" })).toBe("12");
-  });
-  it("nothing about Class 12 -> 10 (every Class 10 sign-up unchanged)", () => {
+  it("everything else -> 10 (every Class 10 sign-up unchanged)", () => {
     expect(signupClassFromContext({ pathname: "/login" })).toBe("10");
-    expect(signupClassFromContext({ pathname: "/", tabLanding: "/cbq-class-10" })).toBe("10");
+    expect(signupClassFromContext({ pathname: "/login", redirect: "/" })).toBe("10");
+    expect(signupClassFromContext({ pathname: "/check-improve" })).toBe("10");
     expect(signupClassFromContext({ pathname: "/class-120" })).toBe("10");
   });
-  it("currentSignupClass reads the live page: ?redirect= and the tab's first landing; an external redirect is ignored", () => {
+  it("★ SHARED DEVICE: plain /login on a device whose last student was Class 12 saves Class 10 (framing may say 12)", () => {
+    cacheClass("older-sibling", "12");
+    window.sessionStorage.setItem("lazytopper.guideIntent", JSON.stringify({ landing: "/class-12/maths" }));
+    window.history.replaceState(null, "", "/login");
+    expect(currentSignupClass()).toBe("10");
+    expect(currentLoginFraming()).toBe("12");
+    window.history.replaceState(null, "", "/");
+  });
+  it("login framing: a specific Class 10 target keeps Class 10 copy even on a Class 12 device", () => {
+    expect(loginFramingClass({ pathname: "/login", redirect: "/practice/10/Maths", deviceClass: "12" })).toBe("10");
+    expect(loginFramingClass({ pathname: "/login", deviceClass: "12" })).toBe("12");
+    expect(loginFramingClass({ pathname: "/login", deviceClass: null })).toBe("10");
+  });
+  it("currentSignupClass reads the live page's ?redirect=; an external redirect is ignored", () => {
     window.history.replaceState(null, "", "/login?redirect=%2Fclass-12%2Fchemistry");
     expect(currentSignupClass()).toBe("12");
     window.history.replaceState(null, "", "/login?redirect=https%3A%2F%2Fevil.example%2Fclass-12");
     expect(currentSignupClass()).toBe("10");
-    window.sessionStorage.setItem("lazytopper.guideIntent", JSON.stringify({ landing: "/class-12/maths" }));
-    window.history.replaceState(null, "", "/login");
-    expect(currentSignupClass()).toBe("12");
     window.history.replaceState(null, "", "/");
   });
 });
@@ -189,5 +195,23 @@ describe("no trial for a Class 12 sign-up (owner ruling 19 Dec 2026 12:13)", () 
     expect(m.startTrialForNewAccount("c10-user", "10")).toBe(true);
     expect(m.startTrialForNewAccount("c10-default")).toBe(true);
     expect(sub.activateTrial).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("useClass12Home — never delays \"/\" (coordinator ruling on #2177)", () => {
+  it("a device that never saw this student renders today's home at once (null on the FIRST render, no pending state)", async () => {
+    const { renderHook } = await import("@testing-library/react");
+    const { useClass12Home } = await import("./studentClass");
+    const { result } = renderHook(() => useClass12Home("never-seen"));
+    expect(result.current).toBeNull();
+  });
+  it("a cached Class 12 student is sent to the Class 12 home on the first render; Class 10 and signed-out are not", async () => {
+    const { renderHook } = await import("@testing-library/react");
+    const { useClass12Home } = await import("./studentClass");
+    cacheClass("c12", "12");
+    expect(renderHook(() => useClass12Home("c12")).result.current).toBe("/class-12");
+    cacheClass("c10", "10");
+    expect(renderHook(() => useClass12Home("c10")).result.current).toBeNull();
+    expect(renderHook(() => useClass12Home(null)).result.current).toBeNull();
   });
 });

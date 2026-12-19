@@ -128,7 +128,7 @@ const DesktopCheckImprovePage = lazy(() => import("./pages/desktop/DesktopCheckI
 // one photo of their written answer, and it lands in the desktop session. No login
 // on the phone by design — the one-time token is the capability.
 const QrAnswerUploadPage = lazy(() => import("./pages/QrAnswerUploadPage"));
-import { readDeviceClass, useClass12Home } from "./services/studentClass"; // C12-SIGNUP-FLOW-1
+import { useClass12Home } from "./services/studentClass"; // C12-SIGNUP-FLOW-1
 const Class12App = lazy(() => import("./classes/class12/Class12App")); import { isClass12Route } from "./lib/nav/class12Route"; import { class12BottomTabs } from "./lib/nav/class12Nav"; // C12-SURFACE S1: every /class-12 page
 // PR-E2a — ONE responsive worksheet generator (replaces the desktop + mobile
 // twins DesktopWorksheetsPage + app/Worksheets). Renders at every width; App
@@ -296,13 +296,12 @@ function HomeRedirect() {
 function RootEntry() {
   const { user, loading } = useAuth();
   const isDesktop = useIsDesktop();
-  const c12 = useClass12Home(!loading && user ? user.uid : null); // C12-SIGNUP-FLOW-1
+  const c12Home = useClass12Home(!loading && user ? user.uid : null); // C12-SIGNUP-FLOW-1
 
   // Signed-in (auth resolved): the student's home, exactly as before.
   if (!loading && user) {
     // C12-SIGNUP-FLOW-1 (owner, 19 Dec 2026) - a Class 12 student's home is Class 12 (Test Series + Exam Trends), never Class 10's.
-    if (c12.home) return <Navigate to={c12.home} replace />;
-    if (c12.pending) return null;
+    if (c12Home) return <Navigate to={c12Home} replace />;
     // SEVER PR: mobile "/" for a signed-in student is the live MobileHome at
     // /browse — NOT the retired old Dashboard. (Was the two-contradictory-homes
     // bug: this landed on /dashboard while the BottomNav Home tab went to /browse.)
@@ -895,7 +894,6 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
         const parsed = JSON.parse(profileRaw);
         if (parsed?.studentClass === "12") studentClass = "12";
       }
-      if (readDeviceClass() === "12") studentClass = "12"; // C12-SIGNUP-FLOW-1: the class saved at sign-up
     } catch {}
     void initPaceProfileFromExamDate(studentClass).then(() => {
       try { localStorage.setItem(DAILY_CHECK_KEY, today); } catch {}
