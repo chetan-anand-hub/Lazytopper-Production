@@ -10,9 +10,9 @@
  */
 import type { C12Family, C12Product } from "./c12Catalogue";
 import { formatInr } from "../../config/pricing";
-import { c12ChemEnabled, c12TestSeriesEnabled } from "./c12Flag";
-
-export { c12ChemEnabled, c12TestSeriesEnabled };
+// CHEM-PRODUCT-1: re-exported, never called here - a call would make this chunk depend on c12Flag's and add an entry to the ENTRY
+// chunk's preload map (PERF-3). c12ProductEnabled lives in c12Flag for the same reason.
+export { c12ChemEnabled, c12ProductEnabled, c12TestSeriesEnabled } from "./c12Flag";
 
 export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem";
 
@@ -81,10 +81,6 @@ export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
   },
 };
 
-/** CHEM-PRODUCT-1: is this product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM. */
-export function c12ProductEnabled(product: C12Product): boolean {
-  return product === "chemistry" ? c12ChemEnabled() : c12TestSeriesEnabled();
-}
 
 /** CHEM-PRODUCT-1: the product of a Class 12 route (`/class-12/maths/<paper>/...` or `/class-12/chemistry/...`), or null. */
 export function c12ProductOfRoute(subject: string | undefined | null, paper?: string | null): C12Product | null {

@@ -12,7 +12,20 @@
  * This slice carries NO question bank, grading, trial or pricing data (those are later slices).
  */
 
-import { c12ChemEnabled } from "../lib/testSeriesC12/c12Flag";
+/**
+ * CHEM-PRODUCT-1: Chemistry's launch flags, read here as the literal expressions Vite rewrites (the same reading as
+ * lib/testSeriesC12/c12Flag c12ChemEnabled; registry.test pins the two together). Not imported from c12Flag: that module is its own
+ * chunk, and a new dependency of this lazy Class 12 chunk would add an entry to the ENTRY chunk's preload map (PERF-3).
+ */
+function c12ChemEnabled(): boolean {
+  try {
+    const ts: unknown = import.meta.env.VITE_TS_C12_ENABLED;
+    const chem: unknown = import.meta.env.VITE_C12_CHEM;
+    return typeof ts === "string" && ts.trim() === "1" && typeof chem === "string" && chem.trim() === "1";
+  } catch {
+    return false;
+  }
+}
 
 export type OtherClassLevel = "12";
 export type Class12SubjectKey = "maths" | "physics" | "chemistry" | "biology";

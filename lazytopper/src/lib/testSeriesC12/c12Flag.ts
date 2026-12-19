@@ -27,3 +27,8 @@ export function c12ChemEnabled(): boolean {
     return false;
   }
 }
+
+/** CHEM-PRODUCT-1: is this Class 12 product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM. */
+export function c12ProductEnabled(product: "standard" | "applied" | "chemistry"): boolean {
+  return product === "chemistry" ? c12ChemEnabled() : c12TestSeriesEnabled();
+}
