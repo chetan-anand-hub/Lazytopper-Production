@@ -27,7 +27,8 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] Cu²⁺ oxidises I⁻ to I₂ and is reduced to Cu⁺ (giving Cu₂I₂), so CuI₂ does not exist; R explains A."
     ],
     "finalAnswer": "Both Assertion and Reason are true, and Reason is the correct explanation of Assertion.",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-4-ar-59"
   },
   {
     "id": "C12C-EXEMP-4-ar-61",
@@ -434,7 +435,8 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] +3 is the characteristic and common oxidation state of all lanthanoids."
     ],
     "finalAnswer": "+3",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-4-mcq-7"
   },
   {
     "id": "C12C-EXEMP-4-mcq-8",
@@ -659,7 +661,8 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] In alkaline medium: 2MnO₄⁻ + H₂O + I⁻ → 2MnO₂ + 2OH⁻ + IO₃⁻."
     ],
     "finalAnswer": "IO₃⁻",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-4-mcq-16"
   },
   {
     "id": "C12C-EXEMP-4-mcq-17",
@@ -847,7 +850,7 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "In the form of dichromate, Cr(VI) is a strong oxidising agent in acidic medium but Mo(VI) in MoO₃ and W(VI) in WO₃ are not because .\n(i) Cr(VI) is more stable than Mo(VI) and W(VI).\n(ii) Mo(VI) and W(VI) are more stable than Cr(VI).\n(iii) Higher oxidation states of heavier members of group 6 of the transition series are more stable.\n(iv) Lower oxidation states of heavier members of group 6 of the transition series are more stable.\nWhich of the following combinations is correct?",
+    "questionText": "In the form of dichromate, Cr(VI) is a strong oxidising agent in acidic medium but Mo(VI) in MoO₃ and W(VI) in WO₃ are not because ………\n(i) Cr(VI) is more stable than Mo(VI) and W(VI).\n(ii) Mo(VI) and W(VI) are more stable than Cr(VI).\n(iii) Higher oxidation states of heavier members of group 6 of the transition series are more stable.\n(iv) Lower oxidation states of heavier members of group 6 of the transition series are more stable.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (ii)",
       "(ii) and (iii)",
@@ -997,7 +1000,7 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Although +3 is the characteristic oxidation state for lanthanoids, cerium also shows +4 because .\n(i) it has variable ionisation enthalpy.\n(ii) it has a tendency to attain noble gas configuration.\n(iii) it has a tendency to attain f⁰ configuration.\n(iv) it resembles Pb⁴⁺.\nWhich of the following combinations is correct?",
+    "questionText": "Although +3 is the characteristic oxidation state for lanthanoids, cerium also shows +4 because ………\n(i) it has variable ionisation enthalpy.\n(ii) it has a tendency to attain noble gas configuration.\n(iii) it has a tendency to attain f⁰ configuration.\n(iv) it resembles Pb⁴⁺.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iii)",
       "(ii) and (iv)",

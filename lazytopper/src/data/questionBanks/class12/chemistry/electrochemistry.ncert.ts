@@ -84,7 +84,8 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] c = 0.02 mol L⁻¹ = 20 mol m⁻³; Λm = κ / c = 0.248 / 20 = 124 × 10⁻⁴ S m² mol⁻¹."
     ],
     "finalAnswer": "κ = 0.248 S m⁻¹; Λm = 124 × 10⁻⁴ S m² mol⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-2-eg-4"
   },
   {
     "id": "C12C-NCERT-2-eg-5",
@@ -105,7 +106,8 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] Λm = κ × 1000 / c = 0.01148 × 1000 / 0.05 = 229.6 S cm² mol⁻¹."
     ],
     "finalAnswer": "ρ = 87.135 Ω cm; κ = 0.01148 S cm⁻¹; Λm = 229.6 S cm² mol⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-2-eg-5"
   },
   {
     "id": "C12C-NCERT-2-eg-6",
@@ -187,7 +189,8 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] Ka = c α² / (1 − α) = 0.001028 × (0.1233)² / (1 − 0.1233) = 1.78 × 10⁻⁵ mol L⁻¹."
     ],
     "finalAnswer": "Ka = 1.78 × 10⁻⁵ mol L⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-2-eg-9"
   },
   {
     "id": "C12C-NCERT-2-eg-10",
@@ -207,7 +210,8 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] Mass = 63 × 900 / (2 × 96 487) = 0.2938 g."
     ],
     "finalAnswer": "0.2938 g",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-CBQ-V2-68"
   },
   {
     "id": "C12C-NCERT-2-ex-1",
@@ -400,7 +404,9 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] Ka = 1.85 × 10⁻⁵ mol L⁻¹."
     ],
     "finalAnswer": "Λm = 32.76 S cm² mol⁻¹; Ka = 1.85 × 10⁻⁵",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-2-ex-12",
@@ -647,7 +653,8 @@ export const C12C_ELECTROCHEMISTRY_NCERT: C12CRow[] = [
       "[1 mark] log (4 × 10⁴) = 4.602, so E = 1.05 − 0.136 = 0.91 V."
     ],
     "finalAnswer": "0.91 V",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-2-in-5"
   },
   {
     "id": "C12C-NCERT-2-in-6",

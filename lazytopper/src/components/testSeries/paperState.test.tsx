@@ -104,7 +104,8 @@ describe("C12 tiles picker - colour + words from the student's records", () => {
   it("signed out: no state classes, no status words (never invented progress)", () => {
     mountChem(null);
     for (const el of screen.getAllByTestId(/^ts-pick-(paper|chapter)-/)) expect(el.className).not.toMatch(/--(done|prog)/);
-    expect(screen.getByTestId("ts-pick-paper-1").textContent).toBe("1");
+    // CHEM-PAPERS-1: with the Chemistry pins the tile also carries its difficulty label (c12PaperDifficulty), never a status word.
+    expect(screen.getByTestId("ts-pick-paper-1").textContent).toMatch(/^1(Easier|Standard|Harder)?$/);
     expect(screen.getByTestId("ts-start").textContent).toBe(`Start ${c12SeriesItems("chemistry").chapters[0].label} · Paper 1 →`);
   });
 });

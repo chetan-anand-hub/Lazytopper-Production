@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="580" height="146" viewBox="0 0 580 146"><svg x="0" y="0.0" version='1.1' baseProfile='full'
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="580" height="146" viewBox="0 0 580 146"><svg x="0" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='140px' height='140px' viewBox='0 0 140 140'>
 
@@ -52,6 +53,7 @@ L 66.0 42.8
 </svg>
 <line x1="152" y1="70.0" x2="242" y2="70.0" stroke="#15233a" stroke-width="1.6"/><polygon points="244,70.0 235,65.5 235,74.5" fill="#15233a"/><text x="198.0" y="62.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">alc. KOH</text><text x="198.0" y="88.0" text-anchor="middle" font-size="12" font-family="DejaVu Sans, Arial" fill="#15233a">heat</text><svg x="256" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='140px' height='140px' viewBox='0 0 140 140'>
 
@@ -83,6 +85,7 @@ L 69.6 125.8
 </svg>
 <text x="414" y="77.0" text-anchor="middle" font-size="20" font-family="DejaVu Sans, Arial" fill="#15233a">+</text><svg x="432" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='140px' height='140px' viewBox='0 0 140 140'>
 

@@ -24,7 +24,12 @@ vi.mock("../../lib/testSeriesC12/c12Checkout", async (orig) => ({
 }));
 vi.mock("../../lib/testSeriesC12/c12Paper", async (orig) => {
   const real = await orig<typeof import("../../lib/testSeriesC12/c12Paper")>();
-  return { ...real, c12ReadyCount: (p: string) => (p === "chemistry" ? ready.chemistry : real.c12ReadyCount(p as "standard")) };
+  // CHEM-PAPERS-1: the Chemistry pins now exist, so "not ready yet" is simulated for the runner's per-paper check too.
+  return {
+    ...real,
+    c12ReadyCount: (p: string) => (p === "chemistry" ? ready.chemistry : real.c12ReadyCount(p as "standard")),
+    c12PaperReady: (def: { key: string; family: string }) => (def.family === "c12-chem" && ready.chemistry === 0 ? false : real.c12PaperReady(def)),
+  };
 });
 
 import Class12App from "./Class12App";

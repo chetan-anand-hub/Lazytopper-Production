@@ -123,7 +123,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] [Co(CN)₆]³⁻: Co³⁺ d⁶, strong field, t₂g⁶eg⁰, 0 unpaired, μ = 0 (diamagnetic)."
     ],
     "finalAnswer": "[CoF₆]³⁻: t₂g⁴eg², 4.90 BM; [Co(H₂O)₆]²⁺: t₂g⁵eg², 3.87 BM; [Co(CN)₆]³⁻: t₂g⁶, 0",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-5-la-46"
   },
   {
     "id": "C12C-EXEMP-5-la-47",
@@ -144,7 +145,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] [Fe(CN)₆]⁴⁻: Fe²⁺ d⁶, strong field, all electrons paired, t₂g⁶, μ = 0 (diamagnetic)."
     ],
     "finalAnswer": "[FeF₆]³⁻: t₂g³eg², 5.92 BM; [Fe(H₂O)₆]²⁺: t₂g⁴eg², 4.90 BM; [Fe(CN)₆]⁴⁻: t₂g⁶, 0",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-EXEMP-5-la-46"
   },
   {
     "id": "C12C-EXEMP-5-la-48",
@@ -288,7 +290,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Ligands are named alphabetically (ammine before chlorido); oxidation state of Pt = +2 (2 × 0 + 2 × −1 + x = 0)."
     ],
     "finalAnswer": "Diamminedichloridoplatinum(II)",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-5-mcq-5"
   },
   {
     "id": "C12C-EXEMP-5-mcq-6",
@@ -388,7 +391,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] The two compounds differ in the counter-ion (Br⁻ versus Cl⁻), which is a different atom and not an exchange of a ligand and a counter-ion, so they are two different compounds and not isomers."
     ],
     "finalAnswer": "no isomerism",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-5-mcq-10"
   },
   {
     "id": "C12C-EXEMP-5-mcq-11",
@@ -438,7 +442,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] NH₄⁺ has no lone pair of electrons to donate, so it cannot act as a ligand."
     ],
     "finalAnswer": "NH₄⁺",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-5-mcq-12"
   },
   {
     "id": "C12C-EXEMP-5-mcq-13",
@@ -576,7 +581,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "An aqueous pink solution of cobalt(II) chloride changes to deep blue on addition of excess HCl. This is because .\n(i) [Co(H₂O)₆]²⁺ is transformed into [CoCl₆]⁴⁻.\n(ii) [Co(H₂O)₆]²⁺ is transformed into [CoCl₄]²⁻.\n(iii) tetrahedral complexes have smaller crystal field splitting than octahedral complexes.\n(iv) tetrahedral complexes have larger crystal field splitting than octahedral complexes.\nWhich of the following combinations is correct?",
+    "questionText": "An aqueous pink solution of cobalt(II) chloride changes to deep blue on addition of excess HCl. This is because ………\n(i) [Co(H₂O)₆]²⁺ is transformed into [CoCl₆]⁴⁻.\n(ii) [Co(H₂O)₆]²⁺ is transformed into [CoCl₄]²⁻.\n(iii) tetrahedral complexes have smaller crystal field splitting than octahedral complexes.\n(iv) tetrahedral complexes have larger crystal field splitting than octahedral complexes.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iii)",
       "(ii) and (iv)",
@@ -613,7 +618,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] A homoleptic complex has only one kind of ligand: [Co(NH₃)₆]³⁺ and [Ni(CN)₄]²⁻."
     ],
     "finalAnswer": "(i) and (iii)",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-5-mcq-19"
   },
   {
     "id": "C12C-EXEMP-5-mcq-20",
@@ -638,7 +644,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Heteroleptic complexes have more than one kind of ligand: [Fe(NH₃)₄Cl₂]⁺ and [Co(NH₃)₄Cl₂] (NH₃ and Cl⁻)."
     ],
     "finalAnswer": "(ii) and (iv)",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-5-mcq-19"
   },
   {
     "id": "C12C-EXEMP-5-mcq-21",
@@ -947,7 +954,8 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Hence Δo: [CrCl₆]³⁻ < [Cr(NH₃)₆]³⁺ < [Cr(CN)₆]³⁻."
     ],
     "finalAnswer": "[CrCl₆]³⁻ < [Cr(NH₃)₆]³⁺ < [Cr(CN)₆]³⁻",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-5-sa-32"
   },
   {
     "id": "C12C-EXEMP-5-sa-33",

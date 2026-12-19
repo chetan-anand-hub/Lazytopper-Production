@@ -194,7 +194,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_SQP: C12CRow[] = [
       "[0 mark] (c) Stephen reaction; product CH₃CH₂CHO, propanal (alternative part; any two parts earn 1½ marks each)."
     ],
     "finalAnswer": "(a) 2-hydroxybenzaldehyde; (b) 2-ethoxy-3-methylpentane; (c) propanal",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-SQP-2024-25-26",
@@ -309,7 +311,9 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_SQP: C12CRow[] = [
       "[0 mark] (IV) Chloroethane + sodium ethoxide (Williamson synthesis) → ethoxyethane (alternative part; any three parts earn 1 mark each)"
     ],
     "finalAnswer": "(I) Grignard + ketone; (II) Friedel–Crafts methylation; (III) Zn dust distillation; (IV) Williamson synthesis",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-SQP-2026-27-8",

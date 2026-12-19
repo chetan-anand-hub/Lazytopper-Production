@@ -945,7 +945,8 @@ export const C12C_COORDINATION_COMPOUNDS_NCERT: C12CRow[] = [
       "[1 mark] Ni²⁺ is 3d⁸; pairing of the electrons cannot free two 3d orbitals, so the 4s, 4p and 4d orbitals are used (sp³d²): outer orbital complex."
     ],
     "finalAnswer": "Co³⁺ (d⁶) pairs its electrons in the presence of NH₃ (d²sp³); Ni²⁺ (d⁸) has no two vacant inner d orbitals available (sp³d²).",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-5-in-8"
   },
   {
     "id": "C12C-NCERT-5-in-9",

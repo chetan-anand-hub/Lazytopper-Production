@@ -96,7 +96,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
     ],
     "answer": "Interaction between unlike molecules is stronger than that between like molecules in the mixture.",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) Interaction between unlike molecules is stronger than that between like molecules in the mixture.. A maximum boiling azeotrope shows negative deviation from Raoult's law: ΔmixV and ΔmixH are negative and unlike molecules attract more strongly. An azeotrope has the same composition in liquid and vapour."
+      "[1 mark] Correct option: (C) Interaction between unlike molecules is stronger than that between like molecules in the mixture.. A maximum boiling azeotrope shows negative deviation from Raoult's law: ΔₘᵢₓV and ΔₘᵢₓH are negative and unlike molecules attract more strongly. An azeotrope has the same composition in liquid and vapour."
     ],
     "finalAnswer": "(C) Interaction between unlike molecules is stronger than that between like molecules in the mixture.",
     "isCompetencyBased": true
@@ -137,7 +137,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "As per Henry's law, KH = p/x, where p is the partial pressure and x is the mole fraction of the gas. If the concentration of N₂ gas in water at constant pressure increases quadratically, how will the value of KH change?",
+    "questionText": "As per Henry's law, Kₕ = p/x, where p is the partial pressure and x is the mole fraction of the gas. If the concentration of N₂ gas in water at constant pressure increases quadratically, how will the value of Kₕ change?",
     "options": [
       "Increases linearly",
       "Decreases quadratically",
@@ -146,7 +146,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
     ],
     "answer": "Remains the same",
     "solutionSteps": [
-      "[1 mark] Correct option: (D) Remains the same. KH is a constant for a given gas, solvent and temperature; it changes only with temperature, not with concentration."
+      "[1 mark] Correct option: (D) Remains the same. Kₕ is a constant for a given gas, solvent and temperature; it changes only with temperature, not with concentration."
     ],
     "finalAnswer": "(D) Remains the same",
     "isCompetencyBased": true
@@ -400,11 +400,11 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the partial pressure of oxygen against its mole fraction (solubility) in water at two temperatures T1 and T2; the line for T1 makes an angle of 60° and that for T2 an angle of 30° with the x-axis. (i) Based on the graph, what is the ratio of KH at T1 and T2? (ii) Which is greater, T1 or T2?",
+    "questionText": "The graph shows the partial pressure of oxygen against its mole fraction (solubility) in water at two temperatures T1 and T2; the line for T1 makes an angle of 60° and that for T2 an angle of 30° with the x-axis. (i) Based on the graph, what is the ratio of Kₕ at T1 and T2? (ii) Which is greater, T1 or T2?",
     "answer": "(i) 3 : 1; (ii) T1 > T2",
     "solutionSteps": [
-      "[1½ mark] (i) p = KH x, so the slope of the p–x line is KH: KH(T1) : KH(T2) = tan 60° : tan 30° = √3 : (1/√3) = 3 : 1.",
-      "[½ mark] (ii) KH increases with temperature (solubility falls), so T1 > T2."
+      "[1½ mark] (i) p = Kₕ x, so the slope of the p–x line is Kₕ: Kₕ(T1) : Kₕ(T2) = tan 60° : tan 30° = √3 : (1/√3) = 3 : 1.",
+      "[½ mark] (ii) Kₕ increases with temperature (solubility falls), so T1 > T2."
     ],
     "finalAnswer": "(i) 3 : 1; (ii) T1 > T2",
     "isCompetencyBased": true,

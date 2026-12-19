@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 122" width="716" height="122" role="img" aria-label="Table: Test | X | Y | Z">
+<title>Table: Test | X | Y | Z</title>
+<rect x="0" y="0" width="716" height="122" fill="#ffffff"/>
+<rect x="1" y="1" width="714" height="30" fill="#e8edf5"/>
+<text x="145.4" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Test</text>
+<text x="358.4" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">X</text>
+<text x="511.6" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Y</text>
+<text x="655.7" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Z</text>
+<text x="145.4" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CHCl₃ + alcoholic KOH, warm</text>
+<text x="358.4" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">foul smell</text>
+<text x="511.6" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">no smell</text>
+<text x="655.7" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">no smell</text>
+<text x="145.4" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">C₆H₅SO₂Cl, then aqueous NaOH</text>
+<text x="358.4" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">clear solution</text>
+<text x="511.6" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">insoluble product</text>
+<text x="655.7" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">no reaction</text>
+<text x="145.4" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">NaNO₂/HCl, 273 K</text>
+<text x="358.4" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">N₂ evolved</text>
+<text x="511.6" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">no N₂</text>
+<text x="655.7" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">no N₂</text>
+<line x1="1" y1="1.0" x2="715" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="715" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="715" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="715" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="715" y2="121.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="121" stroke="#15233a" stroke-width="1.4"/>
+<line x1="289.7" y1="1" x2="289.7" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="427.0" y1="1" x2="427.0" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="596.3" y1="1" x2="596.3" y2="121" stroke="#15233a" stroke-width="0.6"/>
+<line x1="715.1" y1="1" x2="715.1" y2="121" stroke="#15233a" stroke-width="1.4"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 577 152" width="577" height="152" role="img" aria-label="Table: Compound | Formula | Time for 50% conversion">
+<title>Table: Compound | Formula | Time for 50% conversion</title>
+<rect x="0" y="0" width="577" height="152" fill="#ffffff"/>
+<rect x="1" y="1" width="575" height="30" fill="#e8edf5"/>
+<text x="63.4" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Compound</text>
+<text x="212.6" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Formula</text>
+<text x="437.8" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Time for 50% conversion</text>
+<text x="63.4" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">W</text>
+<text x="212.6" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CH₃CH₂COCH₂CH₃</text>
+<text x="437.8" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">450 min</text>
+<text x="63.4" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">X</text>
+<text x="212.6" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CH₃COCH₂CH₃</text>
+<text x="437.8" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">200 min</text>
+<text x="63.4" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">Y</text>
+<text x="212.6" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">CH₃CH₂CHO</text>
+<text x="437.8" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">10 min</text>
+<text x="63.4" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">Z</text>
+<text x="212.6" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">C₆H₅COC₆H₅</text>
+<text x="437.8" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">no detectable reaction in 24 h</text>
+<line x1="1" y1="1.0" x2="576" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="576" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="576" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="576" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="576" y2="121.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="151.0" x2="576" y2="151.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="151" stroke="#15233a" stroke-width="1.4"/>
+<line x1="125.9" y1="1" x2="125.9" y2="151" stroke="#15233a" stroke-width="0.6"/>
+<line x1="299.2" y1="1" x2="299.2" y2="151" stroke="#15233a" stroke-width="0.6"/>
+<line x1="576.5" y1="1" x2="576.5" y2="151" stroke="#15233a" stroke-width="1.4"/>
+</svg>

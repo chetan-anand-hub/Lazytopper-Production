@@ -248,7 +248,9 @@ export const C12C_HALOALKANES_AND_HALOARENES_SQP: C12CRow[] = [
       "[0 mark] (c) (CH₃)₂C=CHCH₃ (major), (CH₃)₂CHCH=CH₂ (minor) (alternative part; any two parts earn 1 mark each)"
     ],
     "finalAnswer": "(a) propanenitrile; (b) 2-bromobutane; (c) 2-methylbut-2-ene",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-SQP-2024-25-27",

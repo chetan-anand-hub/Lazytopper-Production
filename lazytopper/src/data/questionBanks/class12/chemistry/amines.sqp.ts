@@ -99,7 +99,9 @@ export const C12C_AMINES_SQP: C12CRow[] = [
       "[0 mark] (d) Aniline is a Lewis base and forms a salt with the Lewis acid AlCl₃, so Friedel–Crafts alkylation fails (alternative part; any three parts earn 1 mark each)."
     ],
     "finalAnswer": "(a) protection; (b) –NO₂ withdraws electrons; (c) acidic N–H; (d) salt formation with AlCl₃",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-SQP-2023-24-8",
@@ -233,7 +235,7 @@ export const C12C_AMINES_SQP: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Amines are basic; the lower the pKb, the more basic the amine. The effect of substituent X on basic strength was studied by replacing the –CH₂– group in piperidine (compound 1) and in propylamine CH₃CH₂CH₂NH₂ (compound 2, general form HXCH₂CH₂NH₂). Data:\nSubstituent X | Electronegativity of X | Substituted piperidine pKa | Substituted propylamine | pKa\nCH₂ | 2.55 | 11.13 | CH₃CH₂CH₂NH₂ | 10.67\nNH | 3.12 | 9.81 | NH₂CH₂CH₂NH₂ | 10.08\nO | 3.44 | 8.36 | HOCH₂CH₂NH₂ | 9.45\nCH₃CON | 3.6 | 7.94 | CH₃CONHCH₂CH₂NH₂ | 9.28\nC₆H₅CON | 3.7 | 7.78 | C₆H₅CONHCH₂CH₂NH₂ | –\n(a) Plot electronegativity of the substituent against pKb of the substituted propylamine (pKa + pKb = 14). Is there a relation between electronegativity and basic strength?\n(b) Electronegativity of C₆H₅CON is 3.7. The expected pKa of C₆H₅CONHCH₂CH₂NH₂ is: (i) 9.9 (ii) 9.5 (iii) 9.3 (iv) 9.1\n(c) The pKa of the substituted piperidine with substituent X is 8.28. The expected electronegativity of X is: (i) 3.5 (ii) 3.4 (iii) 3.8 (iv) 3.1",
+    "questionText": "Amines are basic; the lower the pKb, the more basic the amine. The effect of substituent X on basic strength was studied by replacing the –CH₂– group in piperidine (compound 1) and in propylamine CH₃CH₂CH₂NH₂ (compound 2, general form HXCH₂CH₂NH₂). Data:\n(a) Plot electronegativity of the substituent against pKb of the substituted propylamine (pKa + pKb = 14). Is there a relation between electronegativity and basic strength?\n(b) Electronegativity of C₆H₅CON is 3.7. The expected pKa of C₆H₅CONHCH₂CH₂NH₂ is: (i) 9.9 (ii) 9.5 (iii) 9.3 (iv) 9.1\n(c) The pKa of the substituted piperidine with substituent X is 8.28. The expected electronegativity of X is: (i) 3.5 (ii) 3.4 (iii) 3.8 (iv) 3.1",
     "answer": "(a) basic strength falls as electronegativity rises; (b) 9.1; (c) 3.5",
     "solutionSteps": [
       "[1 mark] (a) pKb = 14 − pKa gives 3.33, 3.92, 4.55 and 4.72 for increasing electronegativity (2.55 to 3.6); the plot rises almost linearly.",
@@ -242,7 +244,9 @@ export const C12C_AMINES_SQP: C12CRow[] = [
       "[1 mark] (c) (i) 3.5 (between O at 3.44, pKa 8.36, and CH₃CON at 3.6, pKa 7.94)."
     ],
     "finalAnswer": "(a) basic strength falls as electronegativity rises; (b) 9.1; (c) 3.5",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Substituent X | Electronegativity of X | Substituted piperidine pKa | Substituted propylamine | Propylamine pKa"
   },
   {
     "id": "C12C-SQP-2024-25-30B",
@@ -255,7 +259,7 @@ export const C12C_AMINES_SQP: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Amines are basic; the lower the pKb, the more basic the amine. The effect of substituent X on basic strength was studied by replacing the –CH₂– group in piperidine (compound 1) and in propylamine CH₃CH₂CH₂NH₂ (compound 2, general form HXCH₂CH₂NH₂). Data:\nSubstituent X | Electronegativity of X | Substituted piperidine pKa | Substituted propylamine | pKa\nCH₂ | 2.55 | 11.13 | CH₃CH₂CH₂NH₂ | 10.67\nNH | 3.12 | 9.81 | NH₂CH₂CH₂NH₂ | 10.08\nO | 3.44 | 8.36 | HOCH₂CH₂NH₂ | 9.45\nCH₃CON | 3.6 | 7.94 | CH₃CONHCH₂CH₂NH₂ | 9.28\nC₆H₅CON | 3.7 | 7.78 | C₆H₅CONHCH₂CH₂NH₂ | –\n(a) Plot electronegativity of the substituent against pKb of the substituted propylamine (pKa + pKb = 14). Is there a relation between electronegativity and basic strength?\n(b) Electronegativity of C₆H₅CON is 3.7. The expected pKa of C₆H₅CONHCH₂CH₂NH₂ is: (i) 9.9 (ii) 9.5 (iii) 9.3 (iv) 9.1\n(c) What is the most suitable pKa of the substituted propylamine with a substituent X of electronegativity 3.0? (i) 10.67 (ii) 10.08 (iii) 10.15 (iv) 11.10",
+    "questionText": "Amines are basic; the lower the pKb, the more basic the amine. The effect of substituent X on basic strength was studied by replacing the –CH₂– group in piperidine (compound 1) and in propylamine CH₃CH₂CH₂NH₂ (compound 2, general form HXCH₂CH₂NH₂). Data:\n(a) Plot electronegativity of the substituent against pKb of the substituted propylamine (pKa + pKb = 14). Is there a relation between electronegativity and basic strength?\n(b) Electronegativity of C₆H₅CON is 3.7. The expected pKa of C₆H₅CONHCH₂CH₂NH₂ is: (i) 9.9 (ii) 9.5 (iii) 9.3 (iv) 9.1\n(c) What is the most suitable pKa of the substituted propylamine with a substituent X of electronegativity 3.0? (i) 10.67 (ii) 10.08 (iii) 10.15 (iv) 11.10",
     "answer": "(a) basic strength falls as electronegativity rises; (b) 9.1; (c) 10.15",
     "solutionSteps": [
       "[1 mark] (a) pKb = 14 − pKa gives 3.33, 3.92, 4.55 and 4.72 for increasing electronegativity (2.55 to 3.6); the plot rises almost linearly.",
@@ -264,7 +268,9 @@ export const C12C_AMINES_SQP: C12CRow[] = [
       "[1 mark] (c) (iii) 10.15 (3.0 lies between 2.55, pKa 10.67, and 3.12, pKa 10.08, close to the latter)."
     ],
     "finalAnswer": "(a) basic strength falls as electronegativity rises; (b) 9.1; (c) 10.15",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Substituent X | Electronegativity of X | Substituted piperidine pKa | Substituted propylamine | pKa"
   },
   {
     "id": "C12C-SQP-2025-26-4",
@@ -347,7 +353,7 @@ export const C12C_AMINES_SQP: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The boiling points and pKb values of isomeric amines P, Q and R (all C₄H₁₁N) are given below.\n\nAmine | Boiling point/K | pKb (approx.)\nP | 329.3 | 3.00\nQ | 310.5 | 9.83\nR | 350.8 | 3.22\n\nWhich one of the following statements is correct?",
+    "questionText": "The boiling points and pKb values of isomeric amines P, Q and R (all C₄H₁₁N) are given below.\nWhich one of the following statements is correct?",
     "options": [
       "Amine P is more volatile than amine R, but less basic.",
       "Amine R will give a white precipitate with Hinsberg reagent, which is soluble in NaOH.",
@@ -359,7 +365,9 @@ export const C12C_AMINES_SQP: C12CRow[] = [
       "[1 mark] Correct option: (B) Amine R will give a white precipitate with Hinsberg reagent, which is soluble in NaOH.. Lowest boiling point means least hydrogen bonding, so Q is tertiary, P is secondary and R is primary. A primary amine gives a Hinsberg product with an acidic N–H that dissolves in NaOH."
     ],
     "finalAnswer": "(B) Amine R will give a white precipitate with Hinsberg reagent, which is soluble in NaOH.",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Amine | Boiling point/K | pKb (approx.)"
   },
   {
     "id": "C12C-SQP-2026-27-4",

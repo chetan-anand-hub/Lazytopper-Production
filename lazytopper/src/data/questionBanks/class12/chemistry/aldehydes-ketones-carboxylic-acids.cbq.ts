@@ -408,6 +408,6 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ: C12CRow[] = [
     "finalAnswer": "2-(1-hydroxycyclohexyl)cyclohexanone → 2-cyclohexylidenecyclohexanone",
     "isCompetencyBased": true,
     "requiresDiagram": true,
-    "diagramDescription": "Final product, 2-cyclohexylidenecyclohexanone"
+    "diagramDescription": "Cyclohexanone"
   }
 ];

@@ -125,7 +125,8 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] k = (2.303 / t) log (p₀ / p) = (2.303 / 100) log (0.5 / 0.476) ≈ 4.9 × 10⁻⁴ s⁻¹ (NCERT quotes 4.98 × 10⁻⁴ s⁻¹ using rounded logarithms)."
     ],
     "finalAnswer": "k ≈ 4.9 × 10⁻⁴ s⁻¹",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "variantFamily": "NEAR-NCERT-3-eg-6"
   },
   {
     "id": "C12C-NCERT-3-eg-7",
@@ -449,7 +450,7 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The decomposition of N₂O₅ (2N₂O₅ → 4NO₂ + O₂) in gas phase at 318 K gave: t/s = 0, 400, 800, 1200, 1600, 2000, 2400, 2800, 3200; 10² × [N₂O₅]/mol L⁻¹ = 1.63, 1.36, 1.14, 0.93, 0.78, 0.64, 0.53, 0.43, 0.35. (Graphs not required.) (a) Show that the reaction is first order by calculating k at two time intervals. (b) Find the average rate constant k. (c) Calculate the half-life from k.",
+    "questionText": "The decomposition of N₂O₅ (2N₂O₅ → 4NO₂ + O₂) in gas phase at 318 K gave: t/s = 0, 400, 800, 1200, 1600, 2000, 2400, 2800, 3200; 10² × [N₂O₅]/mol L⁻¹ = 1.63, 1.36, 1.14, 0.93, 0.78, 0.64, 0.53, 0.43, 0.35. (Graphs not required. Given: log 2.09 = 0.320, log 4.66 = 0.668) (a) Show that the reaction is first order by calculating k at two time intervals. (b) Find the average rate constant k. (c) Calculate the half-life from k.",
     "answer": "First order; k ≈ 4.8 × 10⁻⁴ s⁻¹ (between 4.7 and 4.9 × 10⁻⁴); t½ ≈ 1.44 × 10³ s",
     "solutionSteps": [
       "[1 mark] First order test: k = (2.303 / t) log ([R]₀ / [R]).",
@@ -751,7 +752,9 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] = 4 × 10¹⁰ × exp(−29.01) = 1.0 × 10⁻² s⁻¹."
     ],
     "finalAnswer": "Ea ≈ 76.7 kJ mol⁻¹ (NCERT 76.75); k(318 K) ≈ 1.0 × 10⁻² s⁻¹",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-3-ex-30",
@@ -771,7 +774,8 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] Ea = 0.6021 × 2.303 × 8.314 × (293 × 313 / 20) = 5.286 × 10⁴ J mol⁻¹ = 52.86 kJ mol⁻¹."
     ],
     "finalAnswer": "52.86 kJ mol⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-3-ex-30"
   },
   {
     "id": "C12C-NCERT-3-in-1",
@@ -871,7 +875,8 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] t = (2.303 / 1.15 × 10⁻³) log (5/3) = 2002.6 × 0.2218 = 444 s."
     ],
     "finalAnswer": "444 s",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-3-in-5"
   },
   {
     "id": "C12C-NCERT-3-in-6",

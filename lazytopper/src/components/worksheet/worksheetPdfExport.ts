@@ -188,7 +188,7 @@ export function collectPrintAtoms(host: HTMLElement): Span[] {
 /** PDF-LIGHT-1 - the longest tail (CSS px of padding / border under the last ink) that is kept with the last line. */
 export const TAIL_GLUE_MAX_CSS = 48;
 
-export function measureInkEnd(host: HTMLElement): { end: number; lastTop: number } | null {
+export function measureInkEnd(host: HTMLElement, notInk?: string): { end: number; lastTop: number } | null {
   const top0 = host.getBoundingClientRect().top;
   let end = -1;
   let lastTop = 0;
@@ -201,6 +201,7 @@ export function measureInkEnd(host: HTMLElement): { end: number; lastTop: number
   };
   host.querySelectorAll("*").forEach((el) => {
     if (el.tagName === "STYLE" || el.tagName === "SCRIPT" || el.childElementCount > 0) return;
+    if (notInk && el.closest(notInk)) return; // CHEM-PAPERS-1: e.g. writing lines, which are not content
     take(el.getBoundingClientRect());
   });
   if (typeof document.createRange === "function") {
@@ -292,6 +293,12 @@ interface CoreOptions extends WorksheetPdfOptions {
    * and (safety net) a trailing page that starts below the last ink is not emitted. Graded sheets only.
    */
   trimTail?: boolean;
+  /**
+   * CHEM-PAPERS-1 - a question paper never ends on a page that holds only the last question's writing lines (the near-blank last
+   * page of a Chemistry full paper): the PDF-LIGHT-1 safety net runs with the ruled lines (.lt-wsp__rule) and the tiled watermark (.lt-wsp__wm) not counted as ink, so a
+   * trailing page that starts below the last text or figure is not emitted. Class 12 Chemistry papers only; absent -> as before.
+   */
+  dropRulesOnlyTail?: boolean;
   /**
    * PDF-TEXT-1 - draw the body as real text and vector shapes (pdfTextSheet.ts), falling back to the raster for a sheet the text path
    * declines or fails at. Graded sheets only; never with a cover, bridge pages, a sample, a template or a licensee.
@@ -962,7 +969,7 @@ export async function renderElementToPdf(element: ReactElement, filename: string
     // PDF-LIGHT-1: the sheet's closing padding / border (a short tail under its last line of ink) stays with that line, so it never
     // starts a page alone. A longer tail is not glued (it would push the last line onto a page of its own): the safety net below
     // simply leaves it off.
-    const ink = opts.trimTail ? measureInkEnd(host) : null;
+    const ink = opts.trimTail ? measureInkEnd(host) : opts.dropRulesOnlyTail ? measureInkEnd(host, ".lt-wsp__rule, .lt-wsp__wm") : null;
     if (ink && hostH - ink.end > 0.5 && hostH - ink.end <= TAIL_GLUE_MAX_CSS) atomsCss.push({ top: ink.lastTop, bottom: hostH });
 
     const bodyTune = rasterTuning(Boolean(opts.template), 2, 0.95);
@@ -1301,6 +1308,8 @@ export async function exportWorksheetPdf(
       ...(code && !opts?.sample ? { paperCode: code, paperQr: kind === "questions" } : {}),
       // C12-TS-RUNNER-1: a Class 12 paper's matrices are drawn as browser-made images (katexPrintImages).
       ...(ws.grade === "12" ? { mathImages: true } : {}),
+      // CHEM-PAPERS-1: a Chemistry paper never prints a page holding only a question's writing lines.
+      ...(ws.subject === "Chemistry" ? { dropRulesOnlyTail: true } : {}),
     },
   );
 }

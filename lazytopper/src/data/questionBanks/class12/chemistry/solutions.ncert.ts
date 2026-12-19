@@ -78,7 +78,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "questionText": "If N₂ gas is bubbled through water at 293 K, how many millimoles of N₂ gas would dissolve in 1 litre of water? Assume that N₂ exerts a partial pressure of 0.987 bar. Given that Henry's law constant for N₂ at 293 K is 76.48 kbar.",
     "answer": "0.716 millimoles",
     "solutionSteps": [
-      "[1 mark] By Henry's law, x(N₂) = p(N₂) / KH = 0.987 bar / 76 480 bar = 1.29 × 10⁻⁵.",
+      "[1 mark] By Henry's law, x(N₂) = p(N₂) / Kₕ = 0.987 bar / 76 480 bar = 1.29 × 10⁻⁵.",
       "[1 mark] 1 L of water = 55.5 mol, so x(N₂) ≈ n / 55.5 (n neglected in the denominator); n = 1.29 × 10⁻⁵ × 55.5 = 7.16 × 10⁻⁴ mol = 0.716 millimol."
     ],
     "finalAnswer": "0.716 millimoles",
@@ -163,7 +163,8 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] M₂ = Kb × w₂ × 1000 / (ΔTb × w₁) = 2.53 × 1.8 × 1000 / (0.88 × 90) = 58 g mol⁻¹."
     ],
     "finalAnswer": "58 g mol⁻¹",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-1-eg-8"
   },
   {
     "id": "C12C-NCERT-1-eg-9",
@@ -246,7 +247,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Percentage association = 99.2 %."
     ],
     "finalAnswer": "99.2 %",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-eg-13",
@@ -269,7 +272,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Ka = [CH₃COO⁻][H⁺] / [CH₃COOH] = (0.0106 × 0.041)² / [0.0106 (1 − 0.041)] = 1.86 × 10⁻⁵."
     ],
     "finalAnswer": "i = 1.041; Ka = 1.86 × 10⁻⁵",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-1",
@@ -472,7 +477,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "answer": "Alcohol–water interactions are weaker than alcohol–alcohol and water–water hydrogen bonding, giving a positive deviation from Raoult's law.",
     "solutionSteps": [
       "[1 mark] In pure alcohol and in pure water the molecules are held by strong hydrogen bonds; in the mixture the alcohol–water hydrogen bonds are weaker, because the alkyl group hinders hydrogen bonding.",
-      "[1 mark] Hence the mixture shows positive deviation from Raoult's law: vapour pressure is higher than expected, and ΔmixH > 0 and ΔmixV > 0."
+      "[1 mark] Hence the mixture shows positive deviation from Raoult's law: vapour pressure is higher than expected, and ΔₘᵢₓH > 0 and ΔₘᵢₓV > 0."
     ],
     "finalAnswer": "Alcohol–water interactions are weaker than alcohol–alcohol and water–water hydrogen bonding, giving a positive deviation from Raoult's law.",
     "isCompetencyBased": false
@@ -509,12 +514,12 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
     "questionText": "State Henry's law and mention some important applications.",
-    "answer": "The partial pressure of a gas in the vapour phase is proportional to its mole fraction in solution: p = KH x.",
+    "answer": "The partial pressure of a gas in the vapour phase is proportional to its mole fraction in solution: p = Kₕ x.",
     "solutionSteps": [
-      "[1 mark] Henry's law: the partial pressure of a gas in the vapour phase is directly proportional to the mole fraction of the gas in the solution, p = KH x (a higher KH means lower solubility at a given pressure).",
+      "[1 mark] Henry's law: the partial pressure of a gas in the vapour phase is directly proportional to the mole fraction of the gas in the solution, p = Kₕ x (a higher Kₕ means lower solubility at a given pressure).",
       "[2 mark] Applications: (i) soft drinks and soda water are bottled under high pressure of CO₂ to increase its solubility; (ii) scuba divers breathe air diluted with helium (11.7 % He, 56.2 % N₂, 32.1 % O₂) to avoid 'bends' caused by dissolved nitrogen; (iii) at high altitude the low partial pressure of O₂ in the blood causes anoxia (weakness, poor thinking)."
     ],
-    "finalAnswer": "The partial pressure of a gas in the vapour phase is proportional to its mole fraction in solution: p = KH x.",
+    "finalAnswer": "The partial pressure of a gas in the vapour phase is proportional to its mole fraction in solution: p = Kₕ x.",
     "isCompetencyBased": false
   },
   {
@@ -548,14 +553,14 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "What is meant by positive and negative deviations from Raoult's law and how is the sign of ΔmixH related to positive and negative deviations from Raoult's law?",
-    "answer": "Positive: observed vapour pressure higher than Raoult's value, ΔmixH > 0; negative: lower, ΔmixH < 0.",
+    "questionText": "What is meant by positive and negative deviations from Raoult's law and how is the sign of ΔₘᵢₓH related to positive and negative deviations from Raoult's law?",
+    "answer": "Positive: observed vapour pressure higher than Raoult's value, ΔₘᵢₓH > 0; negative: lower, ΔₘᵢₓH < 0.",
     "solutionSteps": [
       "[1 mark] Positive deviation: A–B interactions are weaker than A–A and B–B, so the vapour pressure is higher than that given by Raoult's law.",
       "[1 mark] Negative deviation: A–B interactions are stronger than A–A and B–B, so the vapour pressure is lower than that given by Raoult's law.",
-      "[1 mark] Positive deviation has ΔmixH > 0 (endothermic); negative deviation has ΔmixH < 0 (exothermic)."
+      "[1 mark] Positive deviation has ΔₘᵢₓH > 0 (endothermic); negative deviation has ΔₘᵢₓH < 0 (exothermic)."
     ],
-    "finalAnswer": "Positive: observed vapour pressure higher than Raoult's value, ΔmixH > 0; negative: lower, ΔmixH < 0.",
+    "finalAnswer": "Positive: observed vapour pressure higher than Raoult's value, ΔₘᵢₓH > 0; negative: lower, ΔₘᵢₓH < 0.",
     "isCompetencyBased": false
   },
   {
@@ -704,7 +709,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] A = 110.87 − 2 × 42.64 = 25.58 u."
     ],
     "finalAnswer": "A = 25.58 u, B = 42.64 u",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-22",
@@ -724,7 +731,8 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] C₂ = 0.2 × (1.52 / 4.98) = 0.061 M."
     ],
     "finalAnswer": "0.061 M",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-1-ex-22"
   },
   {
     "id": "C12C-NCERT-1-ex-23",
@@ -931,7 +939,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] ΔTf = i Kf m = 1.0634 × 1.86 × 0.3265 = 0.65 K."
     ],
     "finalAnswer": "≈ 0.65 K",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-33",
@@ -954,7 +964,9 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Hence van't Hoff factor = 1.0753 and Ka = 3.07 × 10⁻³."
     ],
     "finalAnswer": "i = 1.0753; Ka = 3.07 × 10⁻³",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-NCERT-1-ex-34",
@@ -991,7 +1003,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "questionText": "Henry's law constant for the molality of methane in benzene at 298 K is 4.27 × 10⁵ mm Hg. Calculate the solubility of methane in benzene at 298 K under 760 mm Hg.",
     "answer": "1.78 × 10⁻³ (mole fraction)",
     "solutionSteps": [
-      "[1 mark] p = KH x, so x = p / KH.",
+      "[1 mark] p = Kₕ x, so x = p / Kₕ.",
       "[1 mark] x = 760 / 4.27 × 10⁵ = 1.78 × 10⁻³."
     ],
     "finalAnswer": "1.78 × 10⁻³ (mole fraction)",
@@ -1236,12 +1248,12 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "H₂S, a toxic gas with rotten-egg smell, is used for qualitative analysis. If the solubility of H₂S in water at STP is 0.195 m, calculate Henry's law constant.",
-    "answer": "KH ≈ 285 bar (≈ 2.9 × 10⁷ Pa)",
+    "answer": "Kₕ ≈ 285 bar (≈ 2.9 × 10⁷ Pa)",
     "solutionSteps": [
       "[1 mark] 0.195 m means 0.195 mol H₂S in 1 kg (55.5 mol) of water: x(H₂S) = 0.195 / (0.195 + 55.5) = 3.5 × 10⁻³.",
-      "[1 mark] p = KH x, with p = 1 bar (≈ 1 atm at STP): KH = 1 / 3.5 × 10⁻³ ≈ 285 bar ≈ 2.9 × 10⁷ Pa."
+      "[1 mark] p = Kₕ x, with p = 1 bar (≈ 1 atm at STP): Kₕ = 1 / 3.5 × 10⁻³ ≈ 285 bar ≈ 2.9 × 10⁷ Pa."
     ],
-    "finalAnswer": "KH ≈ 285 bar (≈ 2.9 × 10⁷ Pa)",
+    "finalAnswer": "Kₕ ≈ 285 bar (≈ 2.9 × 10⁷ Pa)",
     "isCompetencyBased": false
   },
   {
@@ -1258,7 +1270,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
     "questionText": "Henry's law constant for CO₂ in water is 1.67 × 10⁸ Pa at 298 K. Calculate the quantity of CO₂ in 500 mL of soda water when packed under 2.5 atm CO₂ pressure at 298 K.",
     "answer": "≈ 1.85 g (0.042 mol) of CO₂",
     "solutionSteps": [
-      "[1 mark] p(CO₂) = 2.5 × 1.013 × 10⁵ Pa = 2.53 × 10⁵ Pa; x(CO₂) = p / KH = 2.53 × 10⁵ / 1.67 × 10⁸ = 1.52 × 10⁻³.",
+      "[1 mark] p(CO₂) = 2.5 × 1.013 × 10⁵ Pa = 2.53 × 10⁵ Pa; x(CO₂) = p / Kₕ = 2.53 × 10⁵ / 1.67 × 10⁸ = 1.52 × 10⁻³.",
       "[1 mark] 500 mL of water ≈ 500 g = 27.8 mol; n(CO₂) = x × 27.8 = 1.52 × 10⁻³ × 27.8 = 0.042 mol (x is small, so n₁ + n₂ ≈ n₁).",
       "[1 mark] Mass of CO₂ = 0.042 × 44 = 1.85 g."
     ],
@@ -1347,7 +1359,8 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] w₂ = 1.5 × 176 × 75 / (3.9 × 1000) = 5.08 g."
     ],
     "finalAnswer": "≈ 5.08 g",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-1-in-11"
   },
   {
     "id": "C12C-NCERT-1-in-12",

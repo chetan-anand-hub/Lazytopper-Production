@@ -1027,7 +1027,7 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Three isomeric amines X, Y and Z have the molecular formula C₅H₁₃N. X is a primary amine with a tertiary alkyl group (the carbon bonded to N carries no hydrogen). Y is a secondary amine with an ethyl group on nitrogen and an unbranched second group. Z is a tertiary amine with two methyl groups on nitrogen and an unbranched chain. The following observations were made:\nTest | X | Y | Z\nCHCl₃ + alcoholic KOH, warm | foul smell | no smell | no smell\nC₆H₅SO₂Cl, then aqueous NaOH | clear solution | insoluble product | no reaction\nNaNO₂/HCl, 273 K | N₂ evolved | no N₂ | no N₂\n(i) Identify X, Y and Z. (3)\n(ii) Explain why the product from Y does not dissolve in NaOH while that from X does. (1)\n(iii) Write the equation for the reaction of X with CHCl₃ and alcoholic KOH. (1)",
+    "questionText": "Three isomeric amines X, Y and Z have the molecular formula C₅H₁₃N. X is a primary amine with a tertiary alkyl group (the carbon bonded to N carries no hydrogen). Y is a secondary amine with an ethyl group on nitrogen and an unbranched second group. Z is a tertiary amine with two methyl groups on nitrogen and an unbranched chain. The following observations were made:\n(i) Identify X, Y and Z. (3)\n(ii) Explain why the product from Y does not dissolve in NaOH while that from X does. (1)\n(iii) Write the equation for the reaction of X with CHCl₃ and alcoholic KOH. (1)",
     "answer": "X = 2-methylbutan-2-amine; Y = N-ethylpropan-1-amine; Z = N,N-dimethylpropan-1-amine.",
     "solutionSteps": [
       "[1 mark] X: primary (carbylamine +, N₂ with HNO₂, sulphonamide soluble in alkali) with a tertiary alkyl group: 2-methylbutan-2-amine, CH₃CH₂C(CH₃)₂NH₂.",
@@ -1038,6 +1038,8 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "X = 2-methylbutan-2-amine; Y = N-ethylpropan-1-amine; Z = N,N-dimethylpropan-1-amine.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Test | X | Y | Z",
     "variantFamily": "AMN-classify-tests"
   },
   {
@@ -1051,7 +1053,7 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The approximate pKb values (aqueous solution, 298 K) of some substituted anilines (X–C₆H₄–NH₂) are given:\nSubstituent X | Position | pKb\nH (aniline) | – | 9.38\nCH₃ | 4 | 8.92\nOCH₃ | 4 | 8.66\nCl | 4 | 10.02\nNO₂ | 3 | 11.53\nNO₂ | 4 | 12.98\n(Use: antilog 0.72 = 5.25.)\n(i) Arrange the six amines in decreasing order of basic strength. (1)\n(ii) How many times is the base-dissociation constant of 4-methoxyaniline greater than that of aniline? (1)\n(iii) Explain why 4-nitroaniline is a weaker base than 3-nitroaniline. (2)",
+    "questionText": "The approximate pKb values (aqueous solution, 298 K) of some substituted anilines (X–C₆H₄–NH₂) are given:\n(Use: antilog 0.72 = 5.25.)\n(i) Arrange the six amines in decreasing order of basic strength. (1)\n(ii) How many times is the base-dissociation constant of 4-methoxyaniline greater than that of aniline? (1)\n(iii) Explain why 4-nitroaniline is a weaker base than 3-nitroaniline. (2)",
     "answer": "(i) 4-OCH₃ > 4-CH₃ > H > 4-Cl > 3-NO₂ > 4-NO₂. (ii) About 5.25 times. (iii) –M effect operates only at para.",
     "solutionSteps": [
       "[1 mark] (i) Lower pKb means stronger base: 4-methoxy (8.66) > 4-methyl (8.92) > aniline (9.38) > 4-chloro (10.02) > 3-nitro (11.53) > 4-nitro (12.98).",
@@ -1061,6 +1063,8 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) 4-OCH₃ > 4-CH₃ > H > 4-Cl > 3-NO₂ > 4-NO₂. (ii) About 5.25 times. (iii) –M effect operates only at para.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Substituent X | Position | pKb",
     "variantFamily": "AMN-basicity-order"
   },
   {
@@ -1074,7 +1078,7 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The approximate pKb values (aqueous solution, 298 K) of some substituted anilines (X–C₆H₄–NH₂) are given:\nSubstituent X | Position | pKb\nH (aniline) | – | 9.38\nCH₃ | 4 | 8.92\nOCH₃ | 4 | 8.66\nCl | 4 | 10.02\nNO₂ | 3 | 11.53\nNO₂ | 4 | 12.98\n(Use: antilog 0.72 = 5.25.)\n(i) Arrange the six amines in decreasing order of basic strength. (1)\n(ii) How many times is the base-dissociation constant of 4-methoxyaniline greater than that of aniline? (1)\n(iii) Explain, using the data, why 4-methoxyaniline is a stronger base but 4-chloroaniline is a weaker base than aniline. (2)",
+    "questionText": "The approximate pKb values (aqueous solution, 298 K) of some substituted anilines (X–C₆H₄–NH₂) are given:\n(Use: antilog 0.72 = 5.25.)\n(i) Arrange the six amines in decreasing order of basic strength. (1)\n(ii) How many times is the base-dissociation constant of 4-methoxyaniline greater than that of aniline? (1)\n(iii) Explain, using the data, why 4-methoxyaniline is a stronger base but 4-chloroaniline is a weaker base than aniline. (2)",
     "answer": "(i) 4-OCH₃ > 4-CH₃ > H > 4-Cl > 3-NO₂ > 4-NO₂. (ii) About 5.25 times. (iii) +M of –OCH₃; –I of –Cl.",
     "solutionSteps": [
       "[1 mark] (i) Lower pKb means stronger base: 4-methoxy (8.66) > 4-methyl (8.92) > aniline (9.38) > 4-chloro (10.02) > 3-nitro (11.53) > 4-nitro (12.98).",
@@ -1084,6 +1088,8 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) 4-OCH₃ > 4-CH₃ > H > 4-Cl > 3-NO₂ > 4-NO₂. (ii) About 5.25 times. (iii) +M of –OCH₃; –I of –Cl.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Substituent X | Position | pKb",
     "variantFamily": "AMN-basicity-order"
   },
   {
@@ -1143,7 +1149,7 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a laboratory study (illustrative data), phenylchloromethane (benzyl chloride) was heated with ethanolic ammonia in a sealed tube at 373 K using different mole ratios of NH₃ to benzyl chloride. The product mixtures contained (mole per cent):\nNH₃ : C₆H₅CH₂Cl | Primary amine | Secondary amine | Tertiary amine | Quaternary salt\n1 : 1 | 18 | 30 | 31 | 21\n10 : 1 | 72 | 20 | 7 | 1\n40 : 1 | 94 | 5 | 1 | 0\n(i) State the trend in the yield of the primary amine and explain it. (1)\n(ii) Write the structure and IUPAC name of the secondary amine formed. (1)\n(iii) Name a method that gives only the primary amine from benzyl chloride and write the equation for the final step. (2)",
+    "questionText": "In a laboratory study (illustrative data), phenylchloromethane (benzyl chloride) was heated with ethanolic ammonia in a sealed tube at 373 K using different mole ratios of NH₃ to benzyl chloride. The product mixtures contained (mole per cent):\n(i) State the trend in the yield of the primary amine and explain it. (1)\n(ii) Write the structure and IUPAC name of the secondary amine formed. (1)\n(iii) Name a method that gives only the primary amine from benzyl chloride and write the equation for the final step. (2)",
     "answer": "(i) Excess NH₃ favours the primary amine. (ii) N-Benzyl-1-phenylmethanamine. (iii) Gabriel synthesis.",
     "solutionSteps": [
       "[1 mark] (i) The yield of primary amine rises as NH₃ is increased. The primary amine is itself a nucleophile and attacks more benzyl chloride; with a large excess of NH₃, NH₃ competes successfully and the primary amine is the main product.",
@@ -1153,6 +1159,8 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) Excess NH₃ favours the primary amine. (ii) N-Benzyl-1-phenylmethanamine. (iii) Gabriel synthesis.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: NH₃ : C₆H₅CH₂Cl | Primary amine | Secondary amine | Tertiary amine | Quaternary salt",
     "variantFamily": "AMN-ammonolysis"
   },
   {
@@ -1166,7 +1174,7 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a laboratory study (illustrative data), phenylchloromethane (benzyl chloride) was heated with ethanolic ammonia in a sealed tube at 373 K using different mole ratios of NH₃ to benzyl chloride. The product mixtures contained (mole per cent):\nNH₃ : C₆H₅CH₂Cl | Primary amine | Secondary amine | Tertiary amine | Quaternary salt\n1 : 1 | 18 | 30 | 31 | 21\n10 : 1 | 72 | 20 | 7 | 1\n40 : 1 | 94 | 5 | 1 | 0\n(i) State the trend in the yield of the primary amine and explain it. (1)\n(ii) Write the structure and IUPAC name of the secondary amine formed. (1)\n(iii) A chemist needs at least 90% phenylmethanamine in the crude product. Which mole ratio in the table should be used, and why does the 1 : 1 ratio give only 18% primary amine? (2)",
+    "questionText": "In a laboratory study (illustrative data), phenylchloromethane (benzyl chloride) was heated with ethanolic ammonia in a sealed tube at 373 K using different mole ratios of NH₃ to benzyl chloride. The product mixtures contained (mole per cent):\n(i) State the trend in the yield of the primary amine and explain it. (1)\n(ii) Write the structure and IUPAC name of the secondary amine formed. (1)\n(iii) A chemist needs at least 90% phenylmethanamine in the crude product. Which mole ratio in the table should be used, and why does the 1 : 1 ratio give only 18% primary amine? (2)",
     "answer": "(i) Excess NH₃ favours the primary amine. (ii) N-Benzyl-1-phenylmethanamine. (iii) 40 : 1; the primary amine is alkylated further at 1 : 1.",
     "solutionSteps": [
       "[1 mark] (i) The yield of primary amine rises as NH₃ is increased. The primary amine is itself a nucleophile and attacks more benzyl chloride; with a large excess of NH₃, NH₃ competes successfully and the primary amine is the main product.",
@@ -1176,6 +1184,8 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
     ],
     "finalAnswer": "(i) Excess NH₃ favours the primary amine. (ii) N-Benzyl-1-phenylmethanamine. (iii) 40 : 1; the primary amine is alkylated further at 1 : 1.",
     "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: NH₃ : C₆H₅CH₂Cl | Primary amine | Secondary amine | Tertiary amine | Quaternary salt",
     "variantFamily": "AMN-ammonolysis"
   },
   {

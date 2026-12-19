@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191 152" width="191" height="152" role="img" aria-label="Table: Solution | ΔTf / K">
+<title>Table: Solution | ΔTf / K</title>
+<rect x="0" y="0" width="191" height="152" fill="#ffffff"/>
+<rect x="1" y="1" width="189" height="30" fill="#e8edf5"/>
+<text x="52.3" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Solution</text>
+<text x="147.0" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">ΔTf / K</text>
+<text x="52.3" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">A</text>
+<text x="147.0" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.186</text>
+<text x="52.3" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">B</text>
+<text x="147.0" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.349</text>
+<text x="52.3" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">C</text>
+<text x="147.0" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.520</text>
+<text x="52.3" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">D</text>
+<text x="147.0" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.197</text>
+<line x1="1" y1="1.0" x2="190" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="190" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="190" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="190" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="190" y2="121.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="151.0" x2="190" y2="151.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="151" stroke="#15233a" stroke-width="1.4"/>
+<line x1="103.6" y1="1" x2="103.6" y2="151" stroke="#15233a" stroke-width="0.6"/>
+<line x1="190.3" y1="1" x2="190.3" y2="151" stroke="#15233a" stroke-width="1.4"/>
+</svg>

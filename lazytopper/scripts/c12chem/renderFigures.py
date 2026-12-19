@@ -5,7 +5,10 @@ stdin: {"outDir": ..., "jobs": [{"rowId", "kind": "structure", "smiles", "out"} 
   structure  -> <outDir>/<rowId>.svg   RDKit 2D depiction of the exact SMILES: black-and-white atom palette, every dark colour
                                        rewritten to one navy (#14213D), white background, viewBox kept, numbers rounded to 1 dp.
   page-crop  -> <outDir>/<rowId>.webp  PyMuPDF render of `bbox` (PDF points, top-left origin) on 1-based `page` of `file`
-                                       (an absolute path; rowsToTs.mjs resolves it), 200 dpi, WebP quality 80.
+                                       (an absolute path; rowsToTs.mjs resolves it), 200 dpi, WebP quality 80. A publisher
+                                       watermark stamp (an Acrobat "/Private /Watermark" form XObject, e.g. NCERT's diagonal
+                                       "(c) NCERT not to be republished") is blanked in memory first (CHEM-CONTENT-2); the file on
+                                       disk is never changed.
 Requires: pip install rdkit --break-system-packages (and pymupdf + pillow for page crops). Fails loudly on a bad SMILES.
 """
 import io
@@ -54,11 +57,47 @@ def structure_svg(smiles: str) -> str:
     return svg
 
 
+_WM_OPS = re.compile(rb"[A-Za-z]+")
+_WM_ALLOWED = {b"q", b"Q", b"re", b"W", b"n", b"cm", b"gs", b"Do"}
+
+
+def _is_watermark_form(doc, xref: int) -> bool:
+    """An Acrobat watermark stamp: a form XObject tagged /PieceInfo ... /Private /Watermark, or (the same stamp after the tag was
+    stripped, as in the NCERT Exemplar PDFs) a page-sized form whose stream only clips and places two or more nested XObjects
+    (operators q Q re W n cm gs Do and nothing that paints text or paths itself)."""
+    if doc.xref_get_key(xref, "Subtype") != ("name", "/Form"):
+        return False
+    obj = doc.xref_object(xref, compressed=True)
+    if "/Private/Watermark" in obj.replace(" ", ""):
+        return True
+    m = re.search(r"/BBox\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s*\]", obj)
+    if not m or float(m.group(3)) - float(m.group(1)) < 500 or float(m.group(4)) - float(m.group(2)) < 700:
+        return False
+    stream = doc.xref_stream(xref) or b""
+    ops = set(_WM_OPS.findall(re.sub(rb"/[A-Za-z0-9_.]+", b"", stream)))
+    return ops <= _WM_ALLOWED and stream.count(b"Do") >= 2
+
+
+def strip_watermarks(doc) -> int:
+    """Blank every watermark stamp (_is_watermark_form) in an in-memory PDF; the file on disk is never changed. Returns the count."""
+    n = 0
+    for xref in range(1, doc.xref_length()):
+        try:
+            hit = _is_watermark_form(doc, xref)
+        except Exception:  # noqa: BLE001 - a free or broken xref is simply not a watermark
+            continue
+        if hit:
+            doc.update_stream(xref, b"")
+            n += 1
+    return n
+
+
 def page_crop_webp(path: str, page: int, bbox) -> bytes:
     import pymupdf
     from PIL import Image
 
     doc = pymupdf.open(path)
+    strip_watermarks(doc)
     pix = doc[page - 1].get_pixmap(clip=pymupdf.Rect(*bbox), dpi=200)
     img = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
     buf = io.BytesIO()

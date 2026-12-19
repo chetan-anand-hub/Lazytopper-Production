@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="478" height="232" viewBox="0 0 478 232"><text x="35.0" y="61.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="DejaVu Sans, Arial" fill="#15233a">Route 1</text><svg x="78" y="0.0" version='1.1' baseProfile='full'
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="478" height="232" viewBox="0 0 478 232"><text x="35.0" y="61.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="DejaVu Sans, Arial" fill="#15233a">Route 1</text><svg x="78" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='150px' height='110px' viewBox='0 0 150 110'>
 
@@ -104,6 +105,7 @@ L 29.0 56.0
 </svg>
 <text x="246" y="62.0" text-anchor="middle" font-size="20" font-family="DejaVu Sans, Arial" fill="#15233a">+</text><svg x="264" y="0.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='90px' height='110px' viewBox='0 0 90 110'>
 
@@ -153,6 +155,7 @@ L 39.5 20.2
 </svg>
 <line x1="366" y1="55.0" x2="416" y2="55.0" stroke="#15233a" stroke-width="1.6"/><polygon points="418,55.0 409,50.5 409,59.5" fill="#15233a"/><text x="445.0" y="61.0" text-anchor="middle" font-size="18" font-weight="bold" font-family="DejaVu Sans, Arial" fill="#15233a">?</text><text x="35.0" y="177.0" text-anchor="middle" font-size="13" font-weight="bold" font-family="DejaVu Sans, Arial" fill="#15233a">Route 2</text><svg x="78" y="116.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='130px' height='110px' viewBox='0 0 130 110'>
 
@@ -212,6 +215,7 @@ L 20.1 55.9
 </svg>
 <text x="226" y="178.0" text-anchor="middle" font-size="20" font-family="DejaVu Sans, Arial" fill="#15233a">+</text><svg x="244" y="116.0" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
                   xml:space='preserve'
 width='120px' height='110px' viewBox='0 0 120 110'>
 

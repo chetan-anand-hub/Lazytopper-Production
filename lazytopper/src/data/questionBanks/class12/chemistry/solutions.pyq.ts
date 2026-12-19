@@ -91,12 +91,12 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
     "questionText": "Write two differences between an ideal solution and a non-ideal solution.",
-    "answer": "Ideal: obeys Raoult's law, ΔmixH = ΔmixV = 0; non-ideal: deviates, ΔmixH and ΔmixV not zero",
+    "answer": "Ideal: obeys Raoult's law, ΔₘᵢₓH = ΔₘᵢₓV = 0; non-ideal: deviates, ΔₘᵢₓH and ΔₘᵢₓV not zero",
     "solutionSteps": [
       "[1 mark] Ideal solution obeys Raoult's law at all concentrations and temperatures; a non-ideal solution does not obey Raoult's law over the whole range.",
-      "[1 mark] Ideal solution: ΔmixH = 0 and ΔmixV = 0; non-ideal solution: ΔmixH ≠ 0 and ΔmixV ≠ 0. (Any other correct difference, e.g. solute–solvent interactions equal to solute–solute/solvent–solvent interactions in an ideal solution.)"
+      "[1 mark] Ideal solution: ΔₘᵢₓH = 0 and ΔₘᵢₓV = 0; non-ideal solution: ΔₘᵢₓH ≠ 0 and ΔₘᵢₓV ≠ 0. (Any other correct difference, e.g. solute–solvent interactions equal to solute–solute/solvent–solvent interactions in an ideal solution.)"
     ],
-    "finalAnswer": "Ideal: obeys Raoult's law, ΔmixH = ΔmixV = 0; non-ideal: deviates, ΔmixH and ΔmixV not zero",
+    "finalAnswer": "Ideal: obeys Raoult's law, ΔₘᵢₓH = ΔₘᵢₓV = 0; non-ideal: deviates, ΔₘᵢₓH and ΔₘᵢₓV not zero",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "56/1/2"
@@ -113,13 +113,13 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
     "questionText": "State Henry's law and write its two applications.",
-    "answer": "p = KH·x; applications: soft drinks, scuba diving/high altitude",
+    "answer": "p = Kₕ·x; applications: soft drinks, scuba diving/high altitude",
     "solutionSteps": [
-      "[1 mark] Henry's law: the partial pressure of the gas in the vapour phase (p) is proportional to the mole fraction of the gas (x) in the solution, p = KH·x.",
+      "[1 mark] Henry's law: the partial pressure of the gas in the vapour phase (p) is proportional to the mole fraction of the gas (x) in the solution, p = Kₕ·x.",
       "[½ mark] Application 1: to increase the solubility of CO₂ in soft drinks and soda water, the bottle is sealed under high pressure.",
       "[½ mark] Application 2: at high altitudes the partial pressure of oxygen is low, so blood and tissue oxygen is low (climbers suffer anoxia); scuba divers face increased dissolved gases in blood at high pressure. (Any two applications.)"
     ],
-    "finalAnswer": "p = KH·x; applications: soft drinks, scuba diving/high altitude",
+    "finalAnswer": "p = Kₕ·x; applications: soft drinks, scuba diving/high altitude",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "56/1/3"
@@ -184,7 +184,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Give reasons :\n(a) A decrease in temperature is observed on mixing ethanol and acetone.\n(b) Potassium chloride solution freezes at a lower temperature than water.",
     "answer": "Weaker solute–solvent interactions (endothermic mixing); depression of freezing point",
     "solutionSteps": [
-      "[1 mark] (a) Ethanol–acetone interactions are weaker than the ethanol–ethanol and acetone–acetone interactions, so mixing absorbs heat (ΔmixH > 0, positive deviation) and the temperature falls.",
+      "[1 mark] (a) Ethanol–acetone interactions are weaker than the ethanol–ethanol and acetone–acetone interactions, so mixing absorbs heat (ΔₘᵢₓH > 0, positive deviation) and the temperature falls.",
       "[1 mark] (b) On adding KCl (non-volatile solute) the vapour pressure of the solution decreases, so its freezing point is depressed below that of pure water."
     ],
     "finalAnswer": "Weaker solute–solvent interactions (endothermic mixing); depression of freezing point",
@@ -206,8 +206,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Give reasons :\n(a) An increase in temperature is observed on mixing chloroform and acetone.\n(b) Aquatic animals are more comfortable in cold water than in warm water.",
     "answer": "Stronger solute–solvent interactions; oxygen is more soluble in cold water",
     "solutionSteps": [
-      "[1 mark] (a) Chloroform–acetone interaction (hydrogen bonding) is stronger than the interactions in pure chloroform or pure acetone, so mixing is exothermic (negative deviation, ΔmixH < 0).",
-      "[1 mark] (b) Solubility of oxygen is higher in cold water (KH is lower at low temperature), so cold water holds more dissolved oxygen."
+      "[1 mark] (a) Chloroform–acetone interaction (hydrogen bonding) is stronger than the interactions in pure chloroform or pure acetone, so mixing is exothermic (negative deviation, ΔₘᵢₓH < 0).",
+      "[1 mark] (b) Solubility of oxygen is higher in cold water (Kₕ is lower at low temperature), so cold water holds more dissolved oxygen."
     ],
     "finalAnswer": "Stronger solute–solvent interactions; oxygen is more soluble in cold water",
     "isCompetencyBased": false,
@@ -275,7 +275,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Give reasons for the following :\n(a) Aquatic species are more comfortable in cold water than warm water.\n(b) At higher altitudes people suffer from anoxia, resulting in inability to think.",
     "answer": "(a) oxygen is more soluble in cold water; (b) low partial pressure of oxygen at altitude",
     "solutionSteps": [
-      "[1 mark] (a) Solubility of gases such as O₂ increases as temperature decreases (KH decreases), so cold water holds more dissolved oxygen.",
+      "[1 mark] (a) Solubility of gases such as O₂ increases as temperature decreases (Kₕ decreases), so cold water holds more dissolved oxygen.",
       "[1 mark] (b) At high altitudes the partial pressure of oxygen is lower, so the concentration of oxygen in the blood and tissues is low."
     ],
     "finalAnswer": "(a) oxygen is more soluble in cold water; (b) low partial pressure of oxygen at altitude",
@@ -304,7 +304,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "≈ 0.051 mol L⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2019",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-NCERT-1-ex-22"
   },
   {
     "id": "C12C-PYQ-2020-56-1-1-06",
@@ -392,7 +393,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "5.08 g",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-NCERT-1-in-11"
   },
   {
     "id": "C12C-PYQ-2020-56-2-1-11",
@@ -465,7 +467,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Tf ≈ −1.55 °C",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-34"
   },
   {
     "id": "C12C-PYQ-2020-56-3-1-37A",
@@ -784,7 +787,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "60 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-01",
@@ -811,7 +815,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Osmotic pressure",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-02",
@@ -838,7 +843,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) low atmospheric pressure",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-02"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-19",
@@ -906,7 +912,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Mᵇ ≈ 180 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2023-56-1-2-26",
@@ -969,7 +976,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Value of Henry's constant KH :",
+    "questionText": "Value of Henry's constant Kₕ :",
     "options": [
       "increases with decrease in temperature.",
       "decreases with increase in temperature.",
@@ -978,7 +985,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "increases with increase in temperature.",
     "solutionSteps": [
-      "[1 mark] Correct option is (c) increases with increase in temperature.: Solubility of a gas falls as temperature rises, so KH increases with temperature."
+      "[1 mark] Correct option is (c) increases with increase in temperature.: Solubility of a gas falls as temperature rises, so Kₕ increases with temperature."
     ],
     "finalAnswer": "(c) increases with increase in temperature.",
     "isCompetencyBased": false,
@@ -1033,7 +1040,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "140 mm Hg",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-19"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-29",
@@ -1085,7 +1093,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) shows a positive deviation from Raoult's law",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-07",
@@ -1112,7 +1121,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Temperature",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-07"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-15",
@@ -1125,7 +1135,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): The enthalpy of mixing ΔmixH is equal to zero for an ideal solution.\nReason (R): For an ideal solution the interaction between solute and solvent molecules is stronger than the interactions between solute-solute or solvent-solvent molecules.",
+    "questionText": "Assertion (A): The enthalpy of mixing ΔₘᵢₓH is equal to zero for an ideal solution.\nReason (R): For an ideal solution the interaction between solute and solvent molecules is stronger than the interactions between solute-solute or solvent-solvent molecules.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -1166,7 +1176,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) shows large negative deviation from Raoult's law.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-25",
@@ -1237,7 +1248,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "negative deviation; temperature rises",
     "isCompetencyBased": true,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-23"
   },
   {
     "id": "C12C-PYQ-2023-56-3-3-10",
@@ -1313,7 +1325,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 0·25",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-4-1-29",
@@ -1364,7 +1377,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 0·5",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2023-56-4-1-01"
   },
   {
     "id": "C12C-PYQ-2023-56-4-2-15",
@@ -1418,7 +1432,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2023-56-4-3-15"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-07",
@@ -1445,7 +1460,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) shows positive deviation.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-07"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-09",
@@ -1696,7 +1712,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Case: Raoult's law states that the partial vapour pressure of each component of a solution is directly proportional to its mole fraction; for a non-volatile solute the vapour pressure of the solution is that of the pure solvent multiplied by its mole fraction. Solutions that obey Raoult's law over the whole range of concentration are ideal; others show positive or negative deviation depending on whether A–B interactions are weaker or stronger than A–A and B–B interactions.\n(a) 20 mL of liquid A was mixed with 20 mL of liquid B and the volume of the solution was less than 40 mL. What do you conclude?\n(b) Which of the following show positive deviation from Raoult's law: carbon disulphide and acetone; phenol and aniline; ethanol and acetone?\n(c) The vapour pressure of a solution of glucose in water is 750 mm Hg at 100 °C. Calculate the mole fraction of the solute. (Vapour pressure of water at 373 K = 760 mm Hg)",
     "answer": "(a) negative deviation; (b) CS₂ + acetone, ethanol + acetone; (c) 0.0132",
     "solutionSteps": [
-      "[1 mark] (a) Negative deviation from Raoult's law: A–B interactions are stronger than A–A and B–B interactions (ΔmixV < 0).",
+      "[1 mark] (a) Negative deviation from Raoult's law: A–B interactions are stronger than A–A and B–B interactions (ΔₘᵢₓV < 0).",
       "[1 mark] (b) Carbon disulphide and acetone; ethanol and acetone (phenol and aniline show negative deviation).",
       "[2 mark] (c) (p° − p)/p° = x(solute): (760 − 750)/760 = 0.0132 (about 1.3 × 10⁻²)."
     ],
@@ -1813,11 +1829,11 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(i) At the same temperature, CO₂ gas is more soluble in water than O₂ gas. Which one of them will have higher value of KH and why ?\n(ii) How does the size of blood cells change when placed in an aqueous solution containing more than 0·9% (mass/volume) sodium chloride ?\n(iii) 1 molal aqueous solution of an electrolyte A₂B₃ is 60% ionized. Calculate the boiling point of the solution.\n(Given : Kb for H₂O = 0·52 K kg mol⁻¹)",
+    "questionText": "(i) At the same temperature, CO₂ gas is more soluble in water than O₂ gas. Which one of them will have higher value of Kₕ and why ?\n(ii) How does the size of blood cells change when placed in an aqueous solution containing more than 0·9% (mass/volume) sodium chloride ?\n(iii) 1 molal aqueous solution of an electrolyte A₂B₃ is 60% ionized. Calculate the boiling point of the solution.\n(Given : Kb for H₂O = 0·52 K kg mol⁻¹)",
     "answer": "(i) O₂; (ii) shrink; (iii) Tb ≈ 374·77 K",
     "solutionSteps": [
-      "[½ mark] (i) KH ∝ 1/solubility of the gas.",
-      "[½ mark] So O₂ has the higher KH, because a higher KH means lower solubility.",
+      "[½ mark] (i) Kₕ ∝ 1/solubility of the gas.",
+      "[½ mark] So O₂ has the higher Kₕ, because a higher Kₕ means lower solubility.",
       "[1 mark] (ii) Blood cells shrink (hypertonic solution, water leaves the cells).",
       "[½ mark] (iii) ΔTb = i Kb m.",
       "[½ mark] α = (i − 1)/(n − 1), with n = 5 for A₂B₃ (2A³⁺ + 3B²⁻).",
@@ -1949,7 +1965,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): ΔmixH for an ideal solution is not equal to zero.\nReason (R): A–B interactions in an ideal solution are same as between A–A and B–B interactions.",
+    "questionText": "Assertion (A): ΔₘᵢₓH for an ideal solution is not equal to zero.\nReason (R): A–B interactions in an ideal solution are same as between A–A and B–B interactions.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -1958,7 +1974,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "Assertion (A) is false, but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Correct option is (d): A is false (ΔmixH = 0 for an ideal solution); R is true."
+      "[1 mark] Correct option is (d): A is false (ΔₘᵢₓH = 0 for an ideal solution); R is true."
     ],
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
@@ -1990,7 +2006,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) shows positive deviation from Raoult's law",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-09",
@@ -2040,7 +2057,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "75 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-26",
@@ -2087,7 +2105,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "78·0 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2024-56-2-3-08",
@@ -2114,7 +2133,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) < 60 mL",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-08"
   },
   {
     "id": "C12C-PYQ-2024-56-2-3-21",
@@ -2137,7 +2157,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "150 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-1-17"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-11",
@@ -2259,7 +2280,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "90 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2024-56-3-2-13",
@@ -2272,7 +2294,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): ΔmixH and ΔmixV are zero for non-ideal solutions.\nReason (R): Solute-solvent interactions are not same as pure solute-solute and pure solvent-solvent interactions in non-ideal solutions.",
+    "questionText": "Assertion (A): ΔₘᵢₓH and ΔₘᵢₓV are zero for non-ideal solutions.\nReason (R): Solute-solvent interactions are not same as pure solute-solute and pure solvent-solvent interactions in non-ideal solutions.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -2281,7 +2303,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "Assertion (A) is false, but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Correct option is (d): A is false (ΔmixH and ΔmixV are zero for ideal solutions); R is true."
+      "[1 mark] Correct option is (d): A is false (ΔₘᵢₓH and ΔₘᵢₓV are zero for ideal solutions); R is true."
     ],
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
@@ -2299,7 +2321,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): ΔmixH and ΔmixV are zero for an ideal solution.\nReason (R): The solution which obeys Raoult's law over the entire range of concentration is called an ideal solution.",
+    "questionText": "Assertion (A): ΔₘᵢₓH and ΔₘᵢₓV are zero for an ideal solution.\nReason (R): The solution which obeys Raoult's law over the entire range of concentration is called an ideal solution.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -2336,7 +2358,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "155 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-18"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-32A",
@@ -2432,7 +2455,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "180 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2024-56-4-1-18"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-06",
@@ -2486,7 +2510,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 3",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-32A",
@@ -2563,7 +2588,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 2",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-5-3-01",
@@ -2590,7 +2616,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 3",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-B-01",
@@ -2617,7 +2644,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Low atmospheric pressure",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-02"
   },
   {
     "id": "C12C-PYQ-2024-56-B-15",
@@ -2644,7 +2672,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-4-3-15"
   },
   {
     "id": "C12C-PYQ-2024-56-B-17",
@@ -2690,7 +2719,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Tb ≈ 100·347°C",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-24",
@@ -2713,7 +2743,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "ΔTb ≈ 0.35 K",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-30A",
@@ -2782,7 +2813,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "ΔTb ≈ 0.17 K",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/2"
+    "pyqSet": "56/S/2",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-01",
@@ -2859,7 +2891,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-23"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-17B",
@@ -2946,7 +2979,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Henry’s law constant for CO₂ in water is 1.67 × 10⁸ Pa at 298 K. Calculate the number of moles of CO₂ in 500 mL of soda water when packed under 2.53 × 10⁵ Pa at the same temperature.",
     "answer": "0.042 mol",
     "solutionSteps": [
-      "[½ mark] pCO₂ = KH xCO₂.",
+      "[½ mark] pCO₂ = Kₕ xCO₂.",
       "[1 mark] xCO₂ = 2.53 × 10⁵ / 1.67 × 10⁸ = 1.51 × 10⁻³.",
       "[½ mark] nH₂O = 500/18 = 27.78 mol.",
       "[1 mark] nCO₂ = 27.78 × 1.51 × 10⁻³ = 0.042 mol."
@@ -2954,7 +2987,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "0.042 mol",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2025-56-1-3-22"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-22",
@@ -3041,14 +3075,15 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Henry’s law constant for CO₂ in water is 1.67 × 10⁸ Pa at 298 K. Calculate the number of moles of CO₂ in 540 g of soda water when packed under 3.34 × 10⁵ Pa at the same temperature.",
     "answer": "n(CO₂) = 6 × 10⁻² mol (0.06 mol)",
     "solutionSteps": [
-      "[1 mark] Mole fraction of CO₂: x = p/KH = 3.34 × 10⁵ / 1.67 × 10⁸ = 2 × 10⁻³.",
+      "[1 mark] Mole fraction of CO₂: x = p/Kₕ = 3.34 × 10⁵ / 1.67 × 10⁸ = 2 × 10⁻³.",
       "[1 mark] Moles of water = 540/18 = 30 mol; for a dilute solution x ≈ n/(30).",
       "[1 mark] n(CO₂) = 2 × 10⁻³ × 30 = 6 × 10⁻² mol."
     ],
     "finalAnswer": "n(CO₂) = 6 × 10⁻² mol (0.06 mol)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2025-56-1-3-22"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-05",
@@ -3061,7 +3096,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "The value of Henry’s constant KH is :",
+    "questionText": "The value of Henry’s constant Kₕ is :",
     "options": [
       "greater for gases with higher solubility",
       "greater for gases with lower solubility",
@@ -3070,7 +3105,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "greater for gases with lower solubility",
     "solutionSteps": [
-      "[1 mark] KH is inversely related to solubility: p = KH x, so a gas with lower solubility has a larger KH."
+      "[1 mark] Kₕ is inversely related to solubility: p = Kₕ x, so a gas with lower solubility has a larger Kₕ."
     ],
     "finalAnswer": "(B) greater for gases with lower solubility",
     "isCompetencyBased": false,
@@ -3118,8 +3153,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] (a) Example: chloroform and acetone.",
       "[1 mark] (a) Reason: A–B interactions are stronger than A–A and B–B interactions.",
       "[1 mark] (b)(i) For a solution of volatile components, the partial vapour pressure of each component is directly proportional to its mole fraction.",
-      "[½ mark] (c) Ideal solution: ΔmixH = 0.",
-      "[½ mark] (c) Ideal solution: ΔmixV = 0."
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓH = 0.",
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓV = 0."
     ],
     "finalAnswer": "See steps",
     "isCompetencyBased": true,
@@ -3142,9 +3177,9 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Example: chloroform and acetone.",
       "[1 mark] (a) Reason: A–B interactions are stronger than A–A and B–B interactions.",
-      "[1 mark] (b)(ii) Raoult's law: p = x p°. Henry's law: p = KH x. When KH = p°, Henry's law reduces to Raoult's law, so Raoult's law is a special case of Henry's law (p ∝ x in both).",
-      "[½ mark] (c) Ideal solution: ΔmixH = 0.",
-      "[½ mark] (c) Ideal solution: ΔmixV = 0."
+      "[1 mark] (b)(ii) Raoult's law: p = x p°. Henry's law: p = Kₕ x. When Kₕ = p°, Henry's law reduces to Raoult's law, so Raoult's law is a special case of Henry's law (p ∝ x in both).",
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓH = 0.",
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓV = 0."
     ],
     "finalAnswer": "See steps",
     "isCompetencyBased": true,
@@ -3189,7 +3224,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Henry’s law constant (KH) decreases with increase in temperature. Reason (R) : As the temperature increases, solubility of gases in liquids decreases.",
+    "questionText": "Assertion (A) : Henry’s law constant (Kₕ) decreases with increase in temperature. Reason (R) : As the temperature increases, solubility of gases in liquids decreases.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -3198,7 +3233,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "(A) is false, but (R) is true.",
     "solutionSteps": [
-      "[1 mark] (A) is false: KH increases with temperature. (R) is true: gas solubility decreases as temperature rises."
+      "[1 mark] (A) is false: Kₕ increases with temperature. (R) is true: gas solubility decreases as temperature rises."
     ],
     "finalAnswer": "(D) (A) is false, but (R) is true.",
     "isCompetencyBased": false,
@@ -3226,7 +3261,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "ΔTb = 0.162 K",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-B-22"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-17B",
@@ -3249,7 +3285,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "140 mm Hg",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-19"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-22A",
@@ -3363,10 +3400,10 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "State Henry’s law. Why are aquatic species more comfortable in cold water as compared to warm water ? 2",
+    "questionText": "State Henry’s law. Why are aquatic species more comfortable in cold water as compared to warm water ?",
     "answer": "As above",
     "solutionSteps": [
-      "[1 mark] Henry's law: at constant temperature the solubility of a gas in a liquid is directly proportional to the partial pressure of the gas above the liquid (p = KH x).",
+      "[1 mark] Henry's law: at constant temperature the solubility of a gas in a liquid is directly proportional to the partial pressure of the gas above the liquid (p = Kₕ x).",
       "[1 mark] Aquatic species are more comfortable in cold water because the solubility of oxygen increases with decrease in temperature (it is lower in warm water)."
     ],
     "finalAnswer": "As above",
@@ -3447,7 +3484,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) less than 50 mL",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/3"
+    "pyqSet": "56/6/3",
+    "variantFamily": "NEAR-PYQ-2024-56-2-3-08"
   },
   {
     "id": "C12C-PYQ-2025-56-6-3-17",
@@ -3460,7 +3498,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Define osmotic pressure. Why is measurement of osmotic pressure method preferred for the determination of molar masses of macromolecules such as proteins and polymers ? 2",
+    "questionText": "Define osmotic pressure. Why is measurement of osmotic pressure method preferred for the determination of molar masses of macromolecules such as proteins and polymers ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Osmotic pressure is the excess pressure that must be applied on the solution side to just stop osmosis.",
@@ -3496,7 +3534,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) 1% CaCl₂",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-02"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-14",
@@ -3536,7 +3575,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "What is meant by positive deviation from Raoult’s law ? Give an example. What type of azeotrope is formed by positive deviation ? 2",
+    "questionText": "What is meant by positive deviation from Raoult’s law ? Give an example. What type of azeotrope is formed by positive deviation ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Positive deviation: the vapour pressure of the solution is higher than expected from Raoult's law (A–B interactions weaker than A–A and B–B).",
@@ -3648,7 +3687,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) shows negative deviation from Raoult’s law.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-2-2-07"
   },
   {
     "id": "C12C-PYQ-2025-56B-11",
@@ -3675,7 +3715,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(D) temperature",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-2-3-07"
   },
   {
     "id": "C12C-PYQ-2025-56B-33A",
@@ -3695,7 +3736,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] ΔTb = i Kb wB × 1000/(MB × wA) = 2 × 0.52 × 6 × 1000/(120 × 200) = 0.26 K.",
       "[1½ mark] Tb = 373.15 + 0.26 = 373.41 K (100.26 °C).",
       "[1 mark] (b) Raoult's law: the partial vapour pressure of each volatile component is directly proportional to its mole fraction.",
-      "[1 mark] Raoult's law is a special case of Henry's law: when p° = KH, p ∝ x for both."
+      "[1 mark] Raoult's law is a special case of Henry's law: when p° = Kₕ, p ∝ x for both."
     ],
     "finalAnswer": "Tb = 373.41 K (100.26 °C)",
     "isCompetencyBased": false,
@@ -3738,7 +3779,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The values of KH at 298 K for Ar(g), CO₂(g), HCHO(g) and CH₄(g) are 40.32, 1.67, 1.83 × 10⁻⁵ and 0.413 kbar respectively. When these gases are arranged in increasing order of solubility, the correct order is:",
+    "questionText": "The values of Kₕ at 298 K for Ar(g), CO₂(g), HCHO(g) and CH₄(g) are 40.32, 1.67, 1.83 × 10⁻⁵ and 0.413 kbar respectively. When these gases are arranged in increasing order of solubility, the correct order is:",
     "options": [
       "HCHO < CH₄ < CO₂ < Ar",
       "HCHO < CO₂ < CH₄ < Ar",
@@ -3747,12 +3788,13 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "Ar < CO₂ < CH₄ < HCHO",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) Ar < CO₂ < CH₄ < HCHO. A higher KH means a lower solubility. KH order: Ar (40.32) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵ kbar), so solubility increases Ar < CO₂ < CH₄ < HCHO."
+      "[1 mark] Correct option: (C) Ar < CO₂ < CH₄ < HCHO. A higher Kₕ means a lower solubility. Kₕ order: Ar (40.32) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵ kbar), so solubility increases Ar < CO₂ < CH₄ < HCHO."
     ],
     "finalAnswer": "(C) Ar < CO₂ < CH₄ < HCHO",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-EXEMP-1-mcq-26"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-8",
@@ -3821,7 +3863,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "answer": "(i) negative deviation; volume decreases, ΔH negative; (ii) 171 g",
     "solutionSteps": [
       "[1 mark] (i) Negative deviation.",
-      "[1 mark] Volume decreases and ΔmixH is negative.",
+      "[1 mark] Volume decreases and ΔₘᵢₓH is negative.",
       "[1 mark] (ii) ΔTb = 100 − 99.48 = 0.52 K.",
       "[1 mark] ΔTb = Kb × (WB/MB) × (1000/WA): 0.52 = 0.52 × (WB/342) × (1000/500).",
       "[1 mark] WB = 342/2 = 171 g."
@@ -3856,7 +3898,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) 0.1 M CaCl₂",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-02"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-13",
@@ -3869,7 +3912,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. 1 Reason (R) : Components of an azeotrope have the same composition in liquid and vapour phase and boil at a constant temperature.",
+    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. Reason (R) : Components of an azeotrope have the same composition in liquid and vapour phase and boil at a constant temperature.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -3906,7 +3949,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Negative deviation; boiling point increases",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2026-56-1-1-17"
   },
   {
     "id": "C12C-PYQ-2026-56-1-1-24",
@@ -3957,7 +4001,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) 0.1 M CaCl₂",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2025-56-7-1-02"
   },
   {
     "id": "C12C-PYQ-2026-56-1-2-15",
@@ -3970,7 +4015,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Components of azeotropes are easily separated by fractional distillation. 1 Reason (R) : Components of an azeotrope have same composition in liquid and vapour phase.",
+    "questionText": "Assertion (A) : Components of azeotropes are easily separated by fractional distillation. Reason (R) : Components of an azeotrope have same composition in liquid and vapour phase.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4024,7 +4069,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. 1 Reason (R) : Minimum boiling azeotrope is formed by the solutions showing large positive deviation from Raoult’s law.",
+    "questionText": "Assertion (A) : It is not possible to separate the components of an azeotrope by fractional distillation. Reason (R) : Minimum boiling azeotrope is formed by the solutions showing large positive deviation from Raoult’s law.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -4061,7 +4106,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Negative deviation; boiling point increases",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2026-56-1-1-17"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-22",
@@ -4084,7 +4130,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "60 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-NCERT-1-eg-8"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-29A",
@@ -4097,7 +4144,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Osmosis is a process by which the molecules of a solvent pass from a solution of low solute concentration to a solution of high solute concentration through a semi-permeable membrane. Osmotic pressure is a colligative property. When the applied pressure on a solution exceeds its osmotic pressure, reverse osmosis occurs. When two solutions are separated by a semipermeable membrane and they have same osmotic pressure they are said to be isotonic. Of the two solutions separated by a semipermeable membrane, if one is a lower osmotic pressure, it is said to be hypotonic relative to the second solution. If it has a higher osmotic pressure, than the second solution, it is said to be hypertonic relative to the second solution. The osmotic pressure associated with the fluid inside the blood cell is equivalent to that of 0.9% (mass/volume) sodium chloride solution called normal saline solution and it is safe to inject intravenously. Osmotic pressure is vital in daily life and nature. It helps in explain, why IV fluids match blood’s osmotic pressure, its also the principle behind food preservation using salt or sugar. (a) Calculate the amount of CaCl₂ (i = 2.59) dissolved in 2.46 litre of water such that its osmotic pressure is 0.70 atm at 27°C. [Given : R = 0.082 L atm K⁻¹ mol⁻¹, molar mass of CaCl₂ = 111 g mol⁻¹] 2 (b) When raisins are kept in water, they get swollen. Name the phenomenon involved in this process. 1 OR (b) Why osmotic pressure is more advantageous than other colligative properties ? 1 (c) Which phenomenon is responsible for desalination of sea water ?",
+    "questionText": "Osmosis is a process by which the molecules of a solvent pass from a solution of low solute concentration to a solution of high solute concentration through a semi-permeable membrane. Osmotic pressure is a colligative property. When the applied pressure on a solution exceeds its osmotic pressure, reverse osmosis occurs. When two solutions are separated by a semipermeable membrane and they have same osmotic pressure they are said to be isotonic. Of the two solutions separated by a semipermeable membrane, if one is a lower osmotic pressure, it is said to be hypotonic relative to the second solution. If it has a higher osmotic pressure, than the second solution, it is said to be hypertonic relative to the second solution. The osmotic pressure associated with the fluid inside the blood cell is equivalent to that of 0.9% (mass/volume) sodium chloride solution called normal saline solution and it is safe to inject intravenously. Osmotic pressure is vital in daily life and nature. It helps in explain, why IV fluids match blood’s osmotic pressure, its also the principle behind food preservation using salt or sugar. (a) Calculate the amount of CaCl₂ (i = 2.59) dissolved in 2.46 litre of water such that its osmotic pressure is 0.70 atm at 27°C. [Given : R = 0.082 L atm K⁻¹ mol⁻¹, molar mass of CaCl₂ = 111 g mol⁻¹] (b) When raisins are kept in water, they get swollen. Name the phenomenon involved in this process. OR (b) Why osmotic pressure is more advantageous than other colligative properties ? (c) Which phenomenon is responsible for desalination of sea water ?",
     "answer": "(a) 3.0 g (b) Osmosis (c) Reverse osmosis",
     "solutionSteps": [
       "[1 mark] (a) π = iCRT, so C = 0.70 / (2.59 × 0.082 × 300) = 1.10 × 10⁻² mol L⁻¹.",
@@ -4278,7 +4325,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "271.6 K (−1.55 °C)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-2-1-34"
   },
   {
     "id": "C12C-PYQ-2026-56-3-3-12",
@@ -4305,7 +4353,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) is an ideal solution.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-07"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-07",
@@ -4403,7 +4452,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "Depression of freezing point",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-EXEMP-1-sa-44"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-26",
@@ -4439,11 +4489,11 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "State Henry’s law. Calculate the mole fraction of CO₂ in water at 298 K under 760 mm Hg. (Given : KH for CO₂ in H₂O at 298 K = 1.25 × 10⁶ mm Hg)",
+    "questionText": "State Henry’s law. Calculate the mole fraction of CO₂ in water at 298 K under 760 mm Hg. (Given : Kₕ for CO₂ in H₂O at 298 K = 1.25 × 10⁶ mm Hg)",
     "answer": "x = 6.08 × 10⁻⁴",
     "solutionSteps": [
-      "[1 mark] Henry's law: the partial pressure of a gas in the vapour phase is proportional to its mole fraction in the solution, p = KH x.",
-      "[1 mark] x = p / KH = 760 / (1.25 × 10⁶) = 6.08 × 10⁻⁴."
+      "[1 mark] Henry's law: the partial pressure of a gas in the vapour phase is proportional to its mole fraction in the solution, p = Kₕ x.",
+      "[1 mark] x = p / Kₕ = 760 / (1.25 × 10⁶) = 6.08 × 10⁻⁴."
     ],
     "finalAnswer": "x = 6.08 × 10⁻⁴",
     "isCompetencyBased": false,
@@ -4461,14 +4511,14 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate the freezing point of a solution when 10·5 g of MgBr₂ was dissolved in 250 g of water, assuming MgBr₂ undergoes complete dissociation. 3 (Given : Molar mass of MgBr₂ = 184 g mol⁻¹, Kf for water = 1·86 K kg mol⁻¹) (ii) Write two differences between ideal and non-ideal solutions. OR (b) (i) A solution is prepared by dissolving 0·025 g of potassium sulphate in 2 L of water at 27°C. Assuming potassium sulphate is completely dissociated, determine its osmotic pressure. 3 (Given : R = 0·082 L atm K⁻¹ mol⁻¹, Molar mass of K₂SO₄ = 174 g mol⁻¹) (ii) What type of azeotrope will be formed by a solution of acetone and chloroform ? Give reason.",
+    "questionText": "(i) Calculate the freezing point of a solution when 10·5 g of MgBr₂ was dissolved in 250 g of water, assuming MgBr₂ undergoes complete dissociation. (Given : Molar mass of MgBr₂ = 184 g mol⁻¹, Kf for water = 1·86 K kg mol⁻¹) (ii) Write two differences between ideal and non-ideal solutions.",
     "answer": "Tf = 271.88 K",
     "solutionSteps": [
       "[1 mark] (a)(i) MgBr₂ dissociates completely: i = 3.",
       "[1 mark] ΔTf = i Kf (wB/MB)(1000/wA) = 3 × 1.86 × (10.5 × 1000)/(184 × 250) = 1.27 K.",
       "[1 mark] Tf = 273.15 − 1.27 = 271.88 K (−1.27 °C).",
       "[1 mark] (ii) Ideal solutions obey Raoult's law over the whole range of concentration; non-ideal solutions do not.",
-      "[1 mark] For ideal solutions ΔmixH = 0 and ΔmixV = 0; for non-ideal solutions they are not zero."
+      "[1 mark] For ideal solutions ΔₘᵢₓH = 0 and ΔₘᵢₓV = 0; for non-ideal solutions they are not zero."
     ],
     "finalAnswer": "Tf = 271.88 K",
     "isCompetencyBased": false,
@@ -4486,7 +4536,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate the freezing point of a solution when 10·5 g of MgBr₂ was dissolved in 250 g of water, assuming MgBr₂ undergoes complete dissociation. 3 (Given : Molar mass of MgBr₂ = 184 g mol⁻¹, Kf for water = 1·86 K kg mol⁻¹) (ii) Write two differences between ideal and non-ideal solutions. OR (b) (i) A solution is prepared by dissolving 0·025 g of potassium sulphate in 2 L of water at 27°C. Assuming potassium sulphate is completely dissociated, determine its osmotic pressure. 3 (Given : R = 0·082 L atm K⁻¹ mol⁻¹, Molar mass of K₂SO₄ = 174 g mol⁻¹) (ii) What type of azeotrope will be formed by a solution of acetone and chloroform ? Give reason.",
+    "questionText": "(i) A solution is prepared by dissolving 0·025 g of potassium sulphate in 2 L of water at 27°C. Assuming potassium sulphate is completely dissociated, determine its osmotic pressure. (Given : R = 0·082 L atm K⁻¹ mol⁻¹, Molar mass of K₂SO₄ = 174 g mol⁻¹) (ii) What type of azeotrope will be formed by a solution of acetone and chloroform ? Give reason.",
     "answer": "π = 5.3 × 10⁻³ atm; maximum boiling azeotrope",
     "solutionSteps": [
       "[1 mark] (b)(i) K₂SO₄ → 2K⁺ + SO₄²⁻, so i = 3.",
@@ -4525,7 +4575,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Osmotic pressure",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-01"
   },
   {
     "id": "C12C-PYQ-2026-56B-02",
@@ -4540,16 +4591,16 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "For an electrolyte consisting of a monovalent cation and a monovalent anion undergoing dissociation in water, the van’t Hoff factor (i) is :",
     "options": [
-      "less than",
-      "equal to",
-      "greater than",
-      "greater than"
+      "less than 1",
+      "equal to 1",
+      "greater than 1",
+      "greater than 2"
     ],
-    "answer": "greater than",
+    "answer": "greater than 1",
     "solutionSteps": [
       "[1 mark] A dissociating 1:1 electrolyte produces two particles per formula unit, so i is greater than 1."
     ],
-    "finalAnswer": "(C) greater than",
+    "finalAnswer": "(C) greater than 1",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "56B"
@@ -4569,7 +4620,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Raoult's law: the partial vapour pressure of each volatile component is directly proportional to its mole fraction.",
-      "[1 mark] Any two characteristics of an ideal solution: solute-solvent interactions equal those in the pure components; ΔmixH = 0; ΔmixV = 0."
+      "[1 mark] Any two characteristics of an ideal solution: solute-solvent interactions equal those in the pure components; ΔₘᵢₓH = 0; ΔₘᵢₓV = 0."
     ],
     "finalAnswer": "As above",
     "isCompetencyBased": false,
@@ -4637,7 +4688,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): The volume of an ideal solution is equal to the sum of the volumes of the two components, i.e. ΔmixV = 0.\nReason (R): The intermolecular forces of attraction between the solute-solvent molecules are weaker than those between the solute-solute and solvent-solvent molecules.",
+    "questionText": "Assertion (A): The volume of an ideal solution is equal to the sum of the volumes of the two components, i.e. ΔₘᵢₓV = 0.\nReason (R): The intermolecular forces of attraction between the solute-solvent molecules are weaker than those between the solute-solute and solvent-solvent molecules.",
     "options": [
       "Both A and R are true, and R is the correct explanation of A.",
       "Both A and R are true, but R is not the correct explanation of A.",
@@ -4673,7 +4724,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "finalAnswer": "M₂ = 180 g mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2020-56-B-28B"
   },
   {
     "id": "C12C-PYQ-2026-COMPTT-5671-24",

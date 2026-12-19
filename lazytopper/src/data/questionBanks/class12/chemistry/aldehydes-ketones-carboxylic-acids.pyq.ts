@@ -1008,7 +1008,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-1-1-12B",
@@ -1033,7 +1035,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-2-1-01",
@@ -1055,7 +1059,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "Clemmensen reduction; aldol then dehydration; ammonium salt then heating",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-2-1-06A",
@@ -1171,7 +1177,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "1-phenylpropan-1-ol; propan-1-ol; 2-hydroxybutanenitrile",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-2-2-07A",
@@ -1241,7 +1249,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "propan-2-ol; ethane; acetate ion",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-2-3-04A",
@@ -1309,7 +1319,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "H₂/Pd–BaSO₄; dil. NaOH; Cl₂/red P",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-3-1-09A",
@@ -1423,7 +1435,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "3-hydroxy-3-phenylpropanal; benzaldehyde oxime; benzoate ion",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-4-1-01",
@@ -1445,7 +1459,10 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See orders",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2022-56-4-1-01",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-4-1-03",
@@ -1513,7 +1530,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See reasons",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-4-3-03",
@@ -1558,7 +1577,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See orders",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2022-56-4-1-01"
   },
   {
     "id": "C12C-PYQ-2022-56-5-1-02",
@@ -1764,7 +1784,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/B/5"
+    "pyqSet": "56/B/5",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-B-5-12B",
@@ -1789,7 +1811,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/B/5"
+    "pyqSet": "56/B/5",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-29A",
@@ -1860,7 +1884,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "A = 2-methylbut-2-ene, B = ethanal, C = propanone",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-35A"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-10",
@@ -2214,7 +2239,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "see steps",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-34A"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-34B",
@@ -2573,7 +2599,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-PYQ-2023-56-5-2-17"
   },
   {
     "id": "C12C-PYQ-2023-56-5-2-33B",
@@ -3314,7 +3341,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "any three conversions",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2024-56-3-1-32A",
@@ -3673,7 +3702,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-5-2-17"
   },
   {
     "id": "C12C-PYQ-2024-56-B-21",
@@ -3937,7 +3967,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "A = 2-methylbut-2-ene, B = ethanal, C = propanone",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-35A"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-27A",
@@ -4034,7 +4065,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "pyqYear": "2025",
     "pyqSet": "56/2/1",
     "requiresDiagram": true,
-    "diagramDescription": "Answers: (a) cyclopentanone oxime; (b) starting material bicyclohexylidene; (c) phthaloyl chloride; (d) 2-(cyano(hydroxy)methyl)benzoic acid"
+    "diagramDescription": "Compounds given in (a) to (d): (a) cyclopentanone; (b) product: cyclohexanone; (c) phthalic acid; (d) 2-formylbenzoic acid"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-27",
@@ -4047,7 +4078,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "An aromatic compound ‘A’ with molecular formula C₈H₈O gives positive 2,4-DNP test. It gives yellow precipitate. of compound ‘B’ on treatment with sodium hypoiodite. Compound ‘A’ does not react with Tollen’s or Fehling’s reagent; on drastic oxidation with KMnO₄ it forms a carboxylic acid ‘C’. Elucidate the structures of A, B and C. Also give their IUPAC names. 3",
+    "questionText": "An aromatic compound ‘A’ with molecular formula C₈H₈O gives positive 2,4-DNP test. It gives yellow precipitate. of compound ‘B’ on treatment with sodium hypoiodite. Compound ‘A’ does not react with Tollen’s or Fehling’s reagent; on drastic oxidation with KMnO₄ it forms a carboxylic acid ‘C’. Elucidate the structures of A, B and C. Also give their IUPAC names.",
     "answer": "A = acetophenone, B = iodoform, C = benzoic acid",
     "solutionSteps": [
       "[½ mark] A = C₆H₅COCH₃, acetophenone (IUPAC: 1-phenylethan-1-one).",
@@ -4206,7 +4237,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) How can acetaldehyde be prepared from acetyl chloride ? 1 (b) Propanal is more reactive than propanone towards nucleophilic addition reaction. Give reason.",
+    "questionText": "(a) How can acetaldehyde be prepared from acetyl chloride ? (b) Propanal is more reactive than propanone towards nucleophilic addition reaction. Give reason.",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] (a) Acetyl chloride is hydrogenated over Pd-BaSO₄ (Rosenmund reduction): CH₃COCl + H₂ → CH₃CHO + HCl.",
@@ -4228,7 +4259,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "An organic compound ‘A’ (molecular formula C₈H₈O) gives 2,4-DNP test. It does not give Tollen’s test, but gives a yellow precipitate ‘B’ with NaOH and I₂. On drastic oxidation, it gives a carboxylic acid ‘C’ with formula C₇H₆O₂. Identify ‘A’, ‘B’, ‘C’ and write the reactions involved. 3",
+    "questionText": "An organic compound ‘A’ (molecular formula C₈H₈O) gives 2,4-DNP test. It does not give Tollen’s test, but gives a yellow precipitate ‘B’ with NaOH and I₂. On drastic oxidation, it gives a carboxylic acid ‘C’ with formula C₇H₆O₂. Identify ‘A’, ‘B’, ‘C’ and write the reactions involved.",
     "answer": "A = acetophenone, B = iodoform, C = benzoic acid",
     "solutionSteps": [
       "[½ mark] A = C₆H₅COCH₃ (acetophenone): positive 2,4-DNP shows a carbonyl; no Tollens test; yellow ppt with I₂/NaOH shows a CH₃CO– group.",
@@ -4252,7 +4283,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Give a simple chemical test to distinguish between 3-pentanone and 2-pentanone. 1 (b) Write an equation for Clemmensen reduction.",
+    "questionText": "(a) Give a simple chemical test to distinguish between 3-pentanone and 2-pentanone. (b) Write an equation for Clemmensen reduction.",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] (a) Iodoform test: warm with NaOH and I₂; 2-pentanone (a methyl ketone) gives a yellow precipitate of CHI₃, 3-pentanone does not.",
@@ -4297,7 +4328,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Carboxylic acid is more acidic than phenol. Give reason. 1 (b) Give a chemical test to distinguish between benzaldehyde and acetophenone.",
+    "questionText": "(a) Carboxylic acid is more acidic than phenol. Give reason. (b) Give a chemical test to distinguish between benzaldehyde and acetophenone.",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] (a) The carboxylate ion has charge delocalised over two equivalent oxygens (two equivalent resonance structures), so it is more stable than phenoxide, making the carboxylic acid more acidic.",
@@ -4450,7 +4481,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-34A"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-32B",
@@ -4498,7 +4530,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2025-56B-26"
   },
   {
     "id": "C12C-PYQ-2025-56B-32A",
@@ -4594,7 +4627,9 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "P = 1-phenylethanol; Q = acetophenone; R = sodium benzoate; S = iodoform; (ii) benzyl alcohol + potassium benzoate",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-33B",
@@ -4688,7 +4723,8 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2025-56B-26"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-31A",
@@ -4812,9 +4848,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Answers: (i) acetone semicarbazone; (v) methylcyclohexane"
+    "pyqSet": "56/3/1"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-23",
@@ -4987,9 +5021,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Answer (iii): acetaldehyde hydrazone"
+    "pyqSet": "56/5/1"
   },
   {
     "id": "C12C-PYQ-2026-56-5-1-28B",
@@ -5013,8 +5045,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "56/5/1",
-    "requiresDiagram": true,
-    "diagramDescription": "Compound identified: 2-methylbenzaldehyde"
+    "variantFamily": "NEAR-NCERT-8-ex-10"
   },
   {
     "id": "C12C-PYQ-2026-56-5-2-23",

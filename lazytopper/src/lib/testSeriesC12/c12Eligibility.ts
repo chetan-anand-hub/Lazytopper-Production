@@ -13,6 +13,21 @@ export type C12Section = "A" | "B" | "C" | "D" | "E";
 /** The row's own section and marks, as the MATHS paper slots read them (CHEM-PRODUCT-1: per product, c12SectionMarks). */
 export const SECTION_MARKS: Readonly<Record<C12Section, number>> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
 
+/**
+ * CHEM-PAPERS-1: the Chemistry bank STORES the repo's slot letters (D = 5-mark long answer, E = 4-mark case-based; bank README
+ * "Sections: stored letters differ from the printed paper", the deploy-time validator's A1 B2 C3 D5 E4), while the 043 paper PRINTS
+ * D = 2 x 4-mark case-based and E = 3 x 5-mark long answer. This is the bank's own C12_CHEM_PRINTED_SECTION (chapters.ts; the guard
+ * pins the two equal), kept here so this pure module imports nothing from the bank.
+ */
+const CHEM_PRINTED_SECTION: Readonly<Record<string, C12Section>> = { A: "A", B: "B", C: "C", D: "E", E: "D" };
+export { CHEM_PRINTED_SECTION as C12_CHEM_PRINTED_SECTION_OF_STORED };
+
+/** The section a row takes on a product's PAPER: Maths = the stored letter; Chemistry = the printed 043 letter (D <-> E). PURE. */
+export function c12RowSection(q: CanonicalQuestion, product: C12Product = "standard"): C12Section {
+  const stored = String(q.section);
+  return (product === "chemistry" ? CHEM_PRINTED_SECTION[stored] : undefined) ?? (stored as C12Section);
+}
+
 /** A Challenge row (owner ruling 10-11 Dec: never on a board-pattern paper). Ids `C12M-CH-...` / any `-CH-` segment, or a flag. */
 export function isChallengeRow(q: CanonicalQuestion): boolean {
   const flagged = (q as CanonicalQuestion & { challenge?: unknown }).challenge === true;
@@ -32,16 +47,22 @@ function visibleText(q: CanonicalQuestion): string {
  *   figure-missing  - publishability Rule 5 (figureSafe.needsMissingFigure): the stem demands a supplied figure and none is bound.
  *   objective-key   - an MCQ / A-R row whose key does not resolve to one of its options (would score a right pick 0).
  *   shape           - section / marks / format do not match the product's 2026-27 slot (Maths: A 1 objective, B 2, C 3, D 5, E 4 case;
- *                     CHEM-PRODUCT-1 Chemistry: A 1 objective, B 2, C 3, D 4 case, E 5).
+ *                     CHEM-PRODUCT-1 Chemistry: A 1 objective, B 2, C 3, D 4 case, E 5 - read on the PRINTED letter,
+ *                     c12RowSection, since the bank stores D 5 / E 4 case).
  *   no-text         - empty stem.
+ *   internal-choice - (Chemistry) the stem prints an "OR" alternative; papers launch without internal choices (owner, 19 Dec).
+ *   pin-ineligible  - the bank vetoes the row for pinned papers (`pinEligible: false`, CHEM-CONTENT-2).
  */
 export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "standard"): string | null {
   const marksOf = c12SectionMarks(product);
   if (isChallengeRow(q)) return "challenge";
+  // CHEM-PAPERS-1: the bank's own pin veto (CHEM-CONTENT-2: "any N" internal choice inside one slot, 5-mark case studies with no
+  // 2026-27 slot). The row stays in the bank for practice; it never goes on a pinned paper.
+  if ((q as CanonicalQuestion & { pinEligible?: unknown }).pinEligible === false) return "pin-ineligible";
   if (!String(q.questionText ?? "").trim()) return "no-text";
   if (/\[Figure/i.test(visibleText(q))) return "figure-tag";
   if (needsMissingFigure(q)) return "figure-missing";
-  const sec = String(q.section) as C12Section;
+  const sec = c12RowSection(q, product);
   if (!(sec in marksOf) || Number(q.marks) !== marksOf[sec]) return "shape";
   if (sec === "A") {
     if (!isMcqShaped(q)) return "shape";
@@ -50,9 +71,18 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
   } else {
     if (isMcqShaped(q)) return "shape";
     if (sec === c12CaseSection(product) && q.format !== "Case-Based") return "shape";
+    // CHEM-PAPERS-1 (owner ruling 19 Dec 13:04: launch WITHOUT internal choices): a Chemistry stem that prints an "OR" alternative
+    // (e.g. a case study's part (iii) "... OR ...") is not pinned - its key marks one alternative only, so a student who answers
+    // the other would be graded against the wrong key. The row stays in the bank for practice.
+    if (product === "chemistry" && C12_CHEM_OR_CHOICE.test(String(q.questionText ?? ""))) return "internal-choice";
+    // CHEM-PAPERS-1: Chemistry E is the LONG-answer section; a case study never prints there (Maths E is its case section).
+    if (product === "chemistry" && sec === "E" && q.format === "Case-Based") return "shape";
   }
   return null;
 }
+
+/** CHEM-PAPERS-1: a standalone "OR" between two alternatives in a stem (an internal choice printed inside one question). */
+export const C12_CHEM_OR_CHOICE = /(^|\s)OR(\s|$)/;
 
 export const isAssertionReason = (q: CanonicalQuestion): boolean => q.format === "Assertion-Reasoning";
 export const isCbqRow = (q: CanonicalQuestion): boolean => q.isCompetencyBased === true;
@@ -113,5 +143,73 @@ export function familyIndex(rows: readonly CanonicalQuestion[]): Map<string, str
   }
   const out = new Map<string, string>();
   for (const q of rows) out.set(String(q.id), find(String(q.id)));
+  return out;
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// CHEM-PAPERS-1 - near-duplicate stems (the paper reviewer's test): two rows whose stems share >= 50% of their word tokens (Jaccard)
+// AND whose normalised stems match >= 60% by character (2 x LCS / (|a| + |b|), at least as strict as difflib's ratio) are one
+// question asked twice. CHEM-CONTENT-2 already clusters the near-duplicates it found into one variantFamily; this check is the
+// per-paper backstop the assembler avoids and the guard re-checks. Rows are compared on stem + options (A-R: stem).
+// ------------------------------------------------------------------------------------------------------------------------------
+
+export const NEAR_DUP_JACCARD = 0.5;
+export const NEAR_DUP_RATIO = 0.6;
+
+/** The stem AND its options (a short "Which of the following ...?" stem carries its content in the options); an A-R row's four
+ *  options are the same boilerplate everywhere, so it is compared on its Assertion + Reason stem alone. */
+const nearText = (q: CanonicalQuestion): string =>
+  [q.questionText ?? "", ...(Array.isArray(q.options) && !isAssertionReason(q) ? q.options : [])].join(" ").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const tokensOf = (t: string): Set<string> => new Set(t.split(" ").filter((w) => w.length > 1));
+
+function jaccard(a: Set<string>, b: Set<string>): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  let n = 0;
+  for (const w of a) if (b.has(w)) n += 1;
+  return n / (a.size + b.size - n);
+}
+
+/** 2 x LCS / (|a| + |b|) over at most the first 600 characters of each. PURE. */
+function lcsRatio(a: string, b: string): number {
+  const x = a.slice(0, 600);
+  const y = b.slice(0, 600);
+  if (!x.length || !y.length) return 0;
+  let prev = new Uint16Array(y.length + 1);
+  let cur = new Uint16Array(y.length + 1);
+  for (let i = 1; i <= x.length; i += 1) {
+    for (let j = 1; j <= y.length; j += 1) cur[j] = x[i - 1] === y[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+    [prev, cur] = [cur, prev];
+  }
+  return (2 * prev[y.length]) / (x.length + y.length);
+}
+
+export interface NearDupKey {
+  text: string;
+  tokens: Set<string>;
+}
+export const nearDupKey = (q: CanonicalQuestion): NearDupKey => {
+  const text = nearText(q);
+  return { text, tokens: tokensOf(text) };
+};
+export function isNearDup(a: NearDupKey, b: NearDupKey): boolean {
+  return jaccard(a.tokens, b.tokens) >= NEAR_DUP_JACCARD && lcsRatio(a.text, b.text) >= NEAR_DUP_RATIO;
+}
+
+/** row id -> the ids of the SAME chapter's rows it near-duplicates (rows of different chapters are never compared). PURE. */
+export function nearDupIndex(rows: readonly CanonicalQuestion[]): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  const byChapter = new Map<string, Array<{ id: string; k: NearDupKey }>>();
+  for (const q of rows) {
+    const list = byChapter.get(q.topicKey) ?? [];
+    list.push({ id: String(q.id), k: nearDupKey(q) });
+    byChapter.set(q.topicKey, list);
+  }
+  for (const list of byChapter.values())
+    for (let i = 0; i < list.length; i += 1)
+      for (let j = i + 1; j < list.length; j += 1)
+        if (isNearDup(list[i].k, list[j].k)) {
+          (out.get(list[i].id) ?? out.set(list[i].id, new Set()).get(list[i].id)!).add(list[j].id);
+          (out.get(list[j].id) ?? out.set(list[j].id, new Set()).get(list[j].id)!).add(list[i].id);
+        }
   return out;
 }

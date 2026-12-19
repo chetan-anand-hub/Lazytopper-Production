@@ -426,7 +426,7 @@ export const C12C_ELECTROCHEMISTRY_SQP: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(I) A student studies the effect of concentration on the cell potential of the Zn–Cu galvanic cell at 298 K: Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s). E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V, E°cell = 1.10 V. Data:\n\nExperiment | [Zn²⁺] (M) | [Cu²⁺] (M) | Measured EMF (V)\n1 | 1.00 | 1.00 | 1.10\n2 | 0.1 | 1.00 | 1.16\n3 | 1.00 | 0.10 | 1.04\n4 | 0.01 | 1.00 | 1.22\n5 | 1.00 | 0.01 | 0.98\n\n(a) Why does experiment 4 show the maximum EMF?\n(b) For experiment 3, calculate the theoretical EMF using the Nernst equation. Suggest one possible reason why the measured EMF differs slightly from the calculated value.\n(II) If k is expressed in S m⁻¹ and c in mol m⁻³, the unit of molar conductivity is S m² mol⁻¹; if k is in S cm⁻¹ and c in mol cm⁻³, it is S cm² mol⁻¹. Show how 1 S m² mol⁻¹ is related to 1 S cm² mol⁻¹.\n(III) What happens to the specific gravity of the electrolyte in a lead storage battery during charging and during discharging?",
+    "questionText": "(I) A student studies the effect of concentration on the cell potential of the Zn–Cu galvanic cell at 298 K: Zn(s) | Zn²⁺(aq) ‖ Cu²⁺(aq) | Cu(s). E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V, E°cell = 1.10 V. Data:\n(a) Why does experiment 4 show the maximum EMF?\n(b) For experiment 3, calculate the theoretical EMF using the Nernst equation. Suggest one possible reason why the measured EMF differs slightly from the calculated value.\n(II) If k is expressed in S m⁻¹ and c in mol m⁻³, the unit of molar conductivity is S m² mol⁻¹; if k is in S cm⁻¹ and c in mol cm⁻³, it is S cm² mol⁻¹. Show how 1 S m² mol⁻¹ is related to 1 S cm² mol⁻¹.\n(III) What happens to the specific gravity of the electrolyte in a lead storage battery during charging and during discharging?",
     "answer": "(b) 1.07 V; (II) 1 S m² mol⁻¹ = 10⁴ S cm² mol⁻¹; (III) increases on charging, decreases on discharging",
     "solutionSteps": [
       "[1 mark] (I)(a) E = E° − (0.059/2) log([Zn²⁺]/[Cu²⁺]). In experiment 4 [Zn²⁺] is lowest (0.01 M) and [Cu²⁺] highest (1.00 M), so Q is smallest, log Q is most negative and E is highest.",
@@ -436,7 +436,9 @@ export const C12C_ELECTROCHEMISTRY_SQP: C12CRow[] = [
       "[1 mark] (III) During charging the specific gravity of the electrolyte increases; during discharging it decreases."
     ],
     "finalAnswer": "(b) 1.07 V; (II) 1 S m² mol⁻¹ = 10⁴ S cm² mol⁻¹; (III) increases on charging, decreases on discharging",
-    "isCompetencyBased": true
+    "isCompetencyBased": true,
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Experiment | [Zn²⁺] (M) | [Cu²⁺] (M) | Measured EMF (V)"
   },
   {
     "id": "C12C-SQP-2026-27-33B",

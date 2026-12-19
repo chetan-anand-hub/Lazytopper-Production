@@ -50,7 +50,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 27·66 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2018",
-    "pyqSet": "56/1"
+    "pyqSet": "56/1",
+    "variantFamily": "NEAR-PYQ-2018-56-1-13"
   },
   {
     "id": "C12C-PYQ-2018-56-B-07",
@@ -509,7 +510,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) 1.25 × 10⁻⁴; (ii) 3.75 × 10⁻⁴ mol L⁻¹ s⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-21"
   },
   {
     "id": "C12C-PYQ-2020-56-3-1-29",
@@ -533,7 +535,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "k = 0.0064 min⁻¹; t = 360 min",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-29"
   },
   {
     "id": "C12C-PYQ-2020-56-3-3-13",
@@ -614,7 +617,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2020-56-4-1-19"
   },
   {
     "id": "C12C-PYQ-2020-56-4-1-29",
@@ -720,7 +724,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "k ≈ 0.0072 min⁻¹; t ≈ 224 min",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-29"
   },
   {
     "id": "C12C-PYQ-2020-56-5-1-37B",
@@ -747,7 +752,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 43.8 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2018-56-1-13"
   },
   {
     "id": "C12C-PYQ-2020-56-5-3-13",
@@ -911,7 +917,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) 1.8 × 10⁻⁴ mol L⁻¹ s⁻¹; (ii) 5.4 × 10⁻⁴ mol L⁻¹ s⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-21"
   },
   {
     "id": "C12C-PYQ-2022-56-2-1-07",
@@ -979,7 +986,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(i) 9 times; (ii) 8 times",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2022-56-2-3-03"
   },
   {
     "id": "C12C-PYQ-2022-56-3-1-12A",
@@ -1004,7 +1012,9 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) ≈ 549 s",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-3-1-12B",
@@ -1029,7 +1039,9 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) ≈ 2879 years",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-4-1-12A",
@@ -1054,7 +1066,9 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(iv) ≈ 40 min",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-4-1-12B",
@@ -1079,7 +1093,9 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(iv) ≈ 511 s",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-5-1-01",
@@ -1101,7 +1117,9 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) second order; (b) 9 times; (c) [R] = −kt + [R]₀",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
   },
   {
     "id": "C12C-PYQ-2022-56-5-1-04",
@@ -1250,7 +1268,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) −k",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-04"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-12",
@@ -1277,7 +1296,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) (−2/3) d[A]/dt",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-21",
@@ -1324,7 +1344,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 43·85 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2018-56-1-13"
   },
   {
     "id": "C12C-PYQ-2023-56-2-2-12",
@@ -1351,7 +1372,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) (+2/3) d[B]/dt",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/2"
+    "pyqSet": "56/2/2",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-04",
@@ -1378,7 +1400,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) +k/2·303",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-04"
   },
   {
     "id": "C12C-PYQ-2023-56-2-3-12",
@@ -1405,7 +1428,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) (+3/2) d[B]/dt",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/3"
+    "pyqSet": "56/2/3",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-07",
@@ -1432,7 +1456,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) zero order reaction",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-15",
@@ -1533,7 +1558,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) 1",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-07"
   },
   {
     "id": "C12C-PYQ-2023-56-3-2-24",
@@ -1709,7 +1735,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "k ≈ 6·9 × 10⁻³ s⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-NCERT-3-eg-6"
   },
   {
     "id": "C12C-PYQ-2023-56-4-2-02",
@@ -1803,7 +1830,7 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The following experimental rate data were obtained for a reaction carried out at 25 °C :\nA(g) + B(g) → C(g) + D(g)\nInitial [A]/mol dm⁻³ | Initial [B]/mol dm⁻³ | Initial rate/mol dm⁻³ s⁻¹\n3·0 × 10⁻² | 2·0 × 10⁻² | 1·89 × 10⁻⁴\n3·0 × 10⁻² | 4·0 × 10⁻² | 1·89 × 10⁻⁴\n6·0 × 10⁻² | 4·0 × 10⁻² | 7·56 × 10⁻⁴\nWhat are the orders with respect to A(g) and B(g) ?",
+    "questionText": "The following experimental rate data were obtained for a reaction carried out at 25 °C :\nA(g) + B(g) → C(g) + D(g) (see the table)\nWhat are the orders with respect to A(g) and B(g) ?",
     "options": [
       "Order in A: Zero; Order in B: Second",
       "Order in A: First; Order in B: Zero",
@@ -1817,7 +1844,9 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(c) Order in A: Second; Order in B: Zero",
     "isCompetencyBased": true,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "requiresDiagram": true,
+    "diagramDescription": "Table: Initial [A]/mol dm⁻³ | Initial [B]/mol dm⁻³ | Initial rate/mol dm⁻³ s⁻¹"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-20",
@@ -1921,7 +1950,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) (–3/2) d[B]/dt",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-B-05",
@@ -1948,7 +1978,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) zero order reaction",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2023-56-B-27",
@@ -2047,7 +2078,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 52.7 kJ/mol (scheme: 52.8 kJ/mol)",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/C/1"
+    "pyqSet": "56/C/1",
+    "variantFamily": "NEAR-NCERT-3-ex-30"
   },
   {
     "id": "C12C-PYQ-2023-COMPTT-56C1-24",
@@ -2424,7 +2456,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "t ≈ 554·5 s",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-NCERT-3-in-5"
   },
   {
     "id": "C12C-PYQ-2024-56-2-1-28",
@@ -2604,7 +2637,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "k = 0·0069 min⁻¹; t = 230·3 min",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-29"
   },
   {
     "id": "C12C-PYQ-2024-56-3-2-11",
@@ -2658,7 +2692,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-LT-KIN-041"
   },
   {
     "id": "C12C-PYQ-2024-56-3-3-10",
@@ -2712,7 +2747,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-LT-KIN-041"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-07",
@@ -2889,7 +2925,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(b) exp(–Ea/RT)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2024-56-4-3-07"
   },
   {
     "id": "C12C-PYQ-2024-56-4-3-17",
@@ -2985,7 +3022,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 55152 J mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-27"
   },
   {
     "id": "C12C-PYQ-2024-56-5-2-12",
@@ -3058,7 +3096,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 289548 J mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2024-56-5-1-27"
   },
   {
     "id": "C12C-PYQ-2024-56-B-24",
@@ -3081,7 +3120,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(a) rate = k[A][B]²; (b) 9 times; (c) 8 times",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "variantFamily": "NEAR-PYQ-2022-56-2-3-03"
   },
   {
     "id": "C12C-PYQ-2024-56-B-29A",
@@ -3542,7 +3582,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "First order; Rate = k[A]",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-17A"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-33A",
@@ -3637,7 +3678,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "First order; Rate = k[A]",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-17A"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-01",
@@ -3811,7 +3853,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Zero order reaction",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-07"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-14",
@@ -3838,7 +3881,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/1"
+    "pyqSet": "56/6/1",
+    "variantFamily": "NEAR-PYQ-2020-56-4-1-19"
   },
   {
     "id": "C12C-PYQ-2025-56-6-1-18",
@@ -3912,7 +3956,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) depends on the concentration of reactants present in large excess.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/6/2"
+    "pyqSet": "56/6/2",
+    "variantFamily": "NEAR-EXEMP-3-mcq-19"
   },
   {
     "id": "C12C-PYQ-2025-56-6-2-14",
@@ -4047,7 +4092,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) exp(−Ea/RT)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-PYQ-2024-56-4-3-07"
   },
   {
     "id": "C12C-PYQ-2025-56-7-1-18",
@@ -4093,7 +4139,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "k = 6.93 × 10⁻³ s⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-NCERT-3-eg-6"
   },
   {
     "id": "C12C-PYQ-2025-56-7-2-04",
@@ -4160,7 +4207,7 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Why is molecularity applicable only for elementary reactions and order is applicable for elementary as well as complex reactions ? 2",
+    "questionText": "Why is molecularity applicable only for elementary reactions and order is applicable for elementary as well as complex reactions ?",
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Molecularity of each elementary step of a complex reaction may differ, so it is meaningless for the overall complex reaction.",
@@ -4169,7 +4216,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "As above",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/3"
+    "pyqSet": "56/7/3",
+    "variantFamily": "NEAR-EXEMP-3-sa-51"
   },
   {
     "id": "C12C-PYQ-2025-56B-08",
@@ -4196,7 +4244,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) 1",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-3-2-07"
   },
   {
     "id": "C12C-PYQ-2025-56B-19",
@@ -4637,7 +4686,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) −(2/3) d[A]/dt",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-2-1-12"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-16",
@@ -4664,7 +4714,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-16"
   },
   {
     "id": "C12C-PYQ-2026-56-3-1-18",
@@ -4764,7 +4815,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2026-56-3-1-16"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-10",
@@ -4818,7 +4870,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2026-56-4-1-15"
   },
   {
     "id": "C12C-PYQ-2026-56-4-1-17",
@@ -4890,7 +4943,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2026-56-4-1-15"
   },
   {
     "id": "C12C-PYQ-2026-56-5-1-07",
@@ -4953,7 +5007,7 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The rate of the chemical reaction doubles when the temperature is raised from 298 K to 308 K. Calculate activation energy (Ea) for this reaction assuming that it does not change with temperature. 3 (Given : R = 8·314 J mol⁻¹ K⁻¹, log 2 = 0·30)",
+    "questionText": "The rate of the chemical reaction doubles when the temperature is raised from 298 K to 308 K. Calculate activation energy (Ea) for this reaction assuming that it does not change with temperature. (Given : R = 8·314 J mol⁻¹ K⁻¹, log 2 = 0·30)",
     "answer": "Ea ≈ 52.7 kJ mol⁻¹",
     "solutionSteps": [
       "[1 mark] log(k₂/k₁) = (Ea/2.303R)(1/T₁ − 1/T₂) with k₂/k₁ = 2.",
@@ -4963,7 +5017,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 52.7 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-NCERT-3-ex-30"
   },
   {
     "id": "C12C-PYQ-2026-56-5-2-24",
@@ -4976,7 +5031,7 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The rate of a particular reaction quadruples when the temperature increases from 293 K to 313 K. Calculate the energy of activation (Ea) of the reaction assuming that it does not change with temperature. 3 (Given : log 4 = 0·60, R = 8·314 JK–1 mol⁻¹)",
+    "questionText": "The rate of a particular reaction quadruples when the temperature increases from 293 K to 313 K. Calculate the energy of activation (Ea) of the reaction assuming that it does not change with temperature. (Given : log 4 = 0·60, R = 8·314 J K⁻¹ mol⁻¹)",
     "answer": "Ea ≈ 52.7 kJ mol⁻¹",
     "solutionSteps": [
       "[1 mark] log(k₂/k₁) = (Ea/2.303R)(T₂ − T₁)/(T₁T₂) with k₂ = 4k₁.",
@@ -4986,7 +5041,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "Ea ≈ 52.7 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/2"
+    "pyqSet": "56/5/2",
+    "variantFamily": "NEAR-NCERT-3-ex-30"
   },
   {
     "id": "C12C-PYQ-2026-56B-04",
@@ -5040,7 +5096,8 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
     "finalAnswer": "(C) (A) is true, but (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-LT-KIN-041"
   },
   {
     "id": "C12C-PYQ-2026-56B-18",

@@ -15,12 +15,12 @@ export const C12C_SOLUTIONS_SQP: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) State Henry's law and explain why scuba divers' tanks are filled with air diluted with helium (11.7% helium, 56.2% nitrogen, 32.1% oxygen).\n(b) Assume argon exerts a partial pressure of 6 bar. Calculate the solubility (mole fraction) of argon in water. (KH = 40 kbar)",
+    "questionText": "(a) State Henry's law and explain why scuba divers' tanks are filled with air diluted with helium (11.7% helium, 56.2% nitrogen, 32.1% oxygen).\n(b) Assume argon exerts a partial pressure of 6 bar. Calculate the solubility (mole fraction) of argon in water. (Kₕ = 40 kbar)",
     "answer": "(b) 1.5 × 10⁻⁴",
     "solutionSteps": [
-      "[1 mark] (a) Henry's law: the partial pressure of a gas in the vapour phase is proportional to its mole fraction in the solution (p = KH x).",
+      "[1 mark] (a) Henry's law: the partial pressure of a gas in the vapour phase is proportional to its mole fraction in the solution (p = Kₕ x).",
       "[1 mark] Under water the high pressure increases the solubility of nitrogen in blood; on surfacing, nitrogen comes out as bubbles. Diluting with helium (much less soluble) lowers the nitrogen partial pressure and avoids this.",
-      "[1 mark] (b) x = p/KH = 6/(40 × 10³) = 1.5 × 10⁻⁴"
+      "[1 mark] (b) x = p/Kₕ = 6/(40 × 10³) = 1.5 × 10⁻⁴"
     ],
     "finalAnswer": "(b) 1.5 × 10⁻⁴",
     "isCompetencyBased": false
@@ -126,7 +126,7 @@ export const C12C_SOLUTIONS_SQP: C12CRow[] = [
     "answer": "(a) negative deviation, volume decreases; (b) 20.17 mm Hg",
     "solutionSteps": [
       "[1 mark] (a) Negative deviation (phenol–aniline hydrogen bonding is stronger than in the pure liquids); the volume decreases (ΔV < 0).",
-      "[1 mark] Graph: the total vapour pressure curve lies below the straight line joining the pure-component vapour pressures (and ΔmixH < 0).",
+      "[1 mark] Graph: the total vapour pressure curve lies below the straight line joining the pure-component vapour pressures (and ΔₘᵢₓH < 0).",
       "[½ mark] (b) x₂ = n₂/(n₁ + n₂) = 1/(5.556 + 1) = 0.1525",
       "[1 mark] (P° − P)/P° = x₂, so P = 23.80 × (1 − 0.1525)",
       "[1½ mark] P = 20.17 mm Hg"
@@ -145,10 +145,10 @@ export const C12C_SOLUTIONS_SQP: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Nitrogen gas is soluble in water. At 293 K the value of KH is 76.48 kbar. How would the solubility of nitrogen change above 293 K if KH rises to 88.8 kbar?\n(b) Chloroform (b.p. 61.2 °C) and acetone (b.p. 56 °C) form an azeotrope in which the mole fraction of acetone is 0.339. Predict whether its boiling point will be (i) 60 °C, (ii) 64.5 °C or (iii) 54 °C. Defend your answer.",
+    "questionText": "(a) Nitrogen gas is soluble in water. At 293 K the value of Kₕ is 76.48 kbar. How would the solubility of nitrogen change above 293 K if Kₕ rises to 88.8 kbar?\n(b) Chloroform (b.p. 61.2 °C) and acetone (b.p. 56 °C) form an azeotrope in which the mole fraction of acetone is 0.339. Predict whether its boiling point will be (i) 60 °C, (ii) 64.5 °C or (iii) 54 °C. Defend your answer.",
     "answer": "(a) decreases; (b) 64.5 °C",
     "solutionSteps": [
-      "[1 mark] (a) Solubility decreases, because solubility is inversely proportional to KH.",
+      "[1 mark] (a) Solubility decreases, because solubility is inversely proportional to Kₕ.",
       "[1 mark] (b) (ii) 64.5 °C: the mixture shows negative deviation from Raoult's law and forms a maximum-boiling azeotrope, boiling above both components."
     ],
     "finalAnswer": "(a) decreases; (b) 64.5 °C",

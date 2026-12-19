@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 182" width="566" height="182" role="img" aria-label="Table: Experiment | [Zn²⁺] (M) | [Cu²⁺] (M) | Measured EMF (V)">
+<title>Table: Experiment | [Zn²⁺] (M) | [Cu²⁺] (M) | Measured EMF (V)</title>
+<rect x="0" y="0" width="566" height="182" fill="#ffffff"/>
+<rect x="1" y="1" width="564" height="30" fill="#e8edf5"/>
+<text x="67.3" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Experiment</text>
+<text x="192.5" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">[Zn²⁺] (M)</text>
+<text x="310.2" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">[Cu²⁺] (M)</text>
+<text x="467.5" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Measured EMF (V)</text>
+<text x="67.3" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1</text>
+<text x="192.5" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="310.2" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="467.5" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.10</text>
+<text x="67.3" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">2</text>
+<text x="192.5" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.1</text>
+<text x="310.2" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="467.5" y="81.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.16</text>
+<text x="67.3" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">3</text>
+<text x="192.5" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="310.2" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.10</text>
+<text x="467.5" y="111.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.04</text>
+<text x="67.3" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">4</text>
+<text x="192.5" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.01</text>
+<text x="310.2" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="467.5" y="141.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.22</text>
+<text x="67.3" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">5</text>
+<text x="192.5" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="310.2" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.01</text>
+<text x="467.5" y="171.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.98</text>
+<line x1="1" y1="1.0" x2="565" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="565" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="565" y2="61.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="91.0" x2="565" y2="91.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="121.0" x2="565" y2="121.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="151.0" x2="565" y2="151.0" stroke="#15233a" stroke-width="0.6"/>
+<line x1="1" y1="181.0" x2="565" y2="181.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="181" stroke="#15233a" stroke-width="1.4"/>
+<line x1="133.6" y1="1" x2="133.6" y2="181" stroke="#15233a" stroke-width="0.6"/>
+<line x1="251.3" y1="1" x2="251.3" y2="181" stroke="#15233a" stroke-width="0.6"/>
+<line x1="369.1" y1="1" x2="369.1" y2="181" stroke="#15233a" stroke-width="0.6"/>
+<line x1="565.9" y1="1" x2="565.9" y2="181" stroke="#15233a" stroke-width="1.4"/>
+</svg>

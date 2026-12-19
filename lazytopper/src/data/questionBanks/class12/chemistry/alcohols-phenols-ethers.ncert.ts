@@ -402,7 +402,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_NCERT: C12CRow[] = [
       "[1 mark] Step 3: loss of a proton: CH₃CH₂O⁺H₂ + H₂O → CH₃CH₂OH + H₃O⁺."
     ],
     "finalAnswer": "Protonation of ethene, nucleophilic attack of water, deprotonation",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-NCERT-7-ex-11"
   },
   {
     "id": "C12C-NCERT-7-ex-12",
@@ -779,7 +780,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_NCERT: C12CRow[] = [
       "[1 mark] Step 3: with excess HI, CH₃OH + HI → CH₃I + H₂O."
     ],
     "finalAnswer": "Protonation of ether, SN2 attack by I⁻, then CH₃OH + HI → CH₃I",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "variantFamily": "NEAR-EXEMP-7-la-71"
   },
   {
     "id": "C12C-NCERT-7-ex-31",
@@ -998,9 +1000,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_NCERT: C12CRow[] = [
       "[1 mark] More delocalisation (and the –M and –I effects of NO₂) stabilises the nitrophenoxide ion relative to phenoxide, so the o- and p-nitrophenols lose H⁺ more readily and are more acidic than phenol."
     ],
     "finalAnswer": "The negative charge of the o- and p-nitrophenoxide ions is delocalised onto the oxygen atoms of the –NO₂ group (extra resonance structures with the nitro group as =N(O⁻)O⁻), so these anions are more stable than phenoxide and the parent phenols are stronger acids.",
-    "isCompetencyBased": false,
-    "requiresDiagram": true,
-    "diagramDescription": "o-Nitrophenoxide and p-nitrophenoxide ions"
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-7-in-10",

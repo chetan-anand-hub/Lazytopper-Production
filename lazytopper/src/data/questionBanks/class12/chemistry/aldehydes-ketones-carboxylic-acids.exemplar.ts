@@ -150,9 +150,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] CH₃COCH₃ + 3I₂ + 4NaOH → CHI₃ ↓ + CH₃COONa + 3NaI + 3H₂O."
     ],
     "finalAnswer": "A = 2-methylbut-2-ene; B = ethanal; C = propanone",
-    "isCompetencyBased": true,
-    "requiresDiagram": true,
-    "diagramDescription": "2-Methylbut-2-ene (A)"
+    "isCompetencyBased": true
   },
   {
     "id": "C12C-EXEMP-8-la-48",
@@ -175,9 +173,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Drastic oxidation: C₆H₅COCH₃ → [KMnO₄, KOH, heat] → C₆H₅COOH (C₇H₆O₂)."
     ],
     "finalAnswer": "A = acetophenone; B = iodoform; C = benzoic acid",
-    "isCompetencyBased": true,
-    "requiresDiagram": true,
-    "diagramDescription": "Acetophenone (A)"
+    "isCompetencyBased": true
   },
   {
     "id": "C12C-EXEMP-8-la-49",
@@ -365,7 +361,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Cannizzaro's reaction is NOT given by . (i) 1-methylcyclohexane-1-carbaldehyde (ii) benzaldehyde (iii) HCHO (iv) CH₃CHO",
+    "questionText": "Cannizzaro's reaction is NOT given by ……… (i) 1-methylcyclohexane-1-carbaldehyde (ii) benzaldehyde (iii) HCHO (iv) CH₃CHO",
     "options": [
       "1-Methylcyclohexane-1-carbaldehyde",
       "Benzaldehyde",

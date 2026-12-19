@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 62" width="446" height="62" role="img" aria-label="Table: Time / min, [R] / mol L⁻¹">
+<title>Table: Time / min, [R] / mol L⁻¹</title>
+<rect x="0" y="0" width="446" height="62" fill="#ffffff"/>
+<rect x="1" y="1" width="137.7" height="60" fill="#e8edf5"/>
+<text x="69.9" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">Time / min</text>
+<text x="169.4" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0</text>
+<text x="230.8" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">10</text>
+<text x="292.3" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">20</text>
+<text x="353.7" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">30</text>
+<text x="415.1" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">40</text>
+<text x="69.9" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#15233a">[R] / mol L⁻¹</text>
+<text x="169.4" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">1.00</text>
+<text x="230.8" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.85</text>
+<text x="292.3" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.70</text>
+<text x="353.7" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.55</text>
+<text x="415.1" y="51.0" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" fill="#15233a">0.40</text>
+<line x1="1" y1="1.0" x2="445" y2="1.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="31.0" x2="445" y2="31.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1" y1="61.0" x2="445" y2="61.0" stroke="#15233a" stroke-width="1.4"/>
+<line x1="1.0" y1="1" x2="1.0" y2="61" stroke="#15233a" stroke-width="1.4"/>
+<line x1="138.7" y1="1" x2="138.7" y2="61" stroke="#15233a" stroke-width="0.6"/>
+<line x1="200.1" y1="1" x2="200.1" y2="61" stroke="#15233a" stroke-width="0.6"/>
+<line x1="261.5" y1="1" x2="261.5" y2="61" stroke="#15233a" stroke-width="0.6"/>
+<line x1="323.0" y1="1" x2="323.0" y2="61" stroke="#15233a" stroke-width="0.6"/>
+<line x1="384.4" y1="1" x2="384.4" y2="61" stroke="#15233a" stroke-width="0.6"/>
+<line x1="445.8" y1="1" x2="445.8" y2="61" stroke="#15233a" stroke-width="1.4"/>
+</svg>

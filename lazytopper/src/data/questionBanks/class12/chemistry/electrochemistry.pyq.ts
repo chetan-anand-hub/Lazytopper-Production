@@ -718,7 +718,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-16"
   },
   {
     "id": "C12C-PYQ-2020-56-3-2-08",
@@ -766,7 +767,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(D) 1.0 M",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/2"
+    "pyqSet": "56/3/2",
+    "variantFamily": "NEAR-PYQ-2020-56-3-2-11"
   },
   {
     "id": "C12C-PYQ-2020-56-3-3-11",
@@ -820,7 +822,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(C) Graphite rod",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-LT-ELC-006"
   },
   {
     "id": "C12C-PYQ-2020-56-4-1-12",
@@ -919,16 +922,16 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "An electrochemical cell behaves like an electrolytic cell when",
     "options": [
-      "Ecell = Eexternal",
+      "Ecell = Eₑₓₜₑᵣₙₐₗ",
       "Ecell = 0",
-      "Eexternal > Ecell",
-      "Eexternal < Ecell"
+      "Eₑₓₜₑᵣₙₐₗ > Ecell",
+      "Eₑₓₜₑᵣₙₐₗ < Ecell"
     ],
-    "answer": "Eexternal > Ecell",
+    "answer": "Eₑₓₜₑᵣₙₐₗ > Ecell",
     "solutionSteps": [
-      "[1 mark] Correct option is (C) Eexternal > Ecell: when the opposing external potential exceeds the cell potential, current is forced in the reverse direction."
+      "[1 mark] Correct option is (C) Eₑₓₜₑᵣₙₐₗ > Ecell: when the opposing external potential exceeds the cell potential, current is forced in the reverse direction."
     ],
-    "finalAnswer": "(C) Eexternal > Ecell",
+    "finalAnswer": "(C) Eₑₓₜₑᵣₙₐₗ > Ecell",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "56/4/2"
@@ -1027,7 +1030,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(D) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-1-16"
   },
   {
     "id": "C12C-PYQ-2020-56-5-1-29",
@@ -1174,7 +1178,9 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "E°cell = 2·651 V; ΔrG° = –511·6 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2020",
-    "pyqSet": "56/B"
+    "pyqSet": "56/B",
+    "pinEligible": false,
+    "pinNote": "thin-5-mark"
   },
   {
     "id": "C12C-PYQ-2020-56-B-35B",
@@ -1435,7 +1441,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Ecell ≈ 0.41 V",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2022-56-3-2-03",
@@ -1481,7 +1488,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "α = 0.2",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-NCERT-2-eg-9"
   },
   {
     "id": "C12C-PYQ-2022-56-4-1-02",
@@ -1526,7 +1534,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Ecell ≈ 0.26 V",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2022-56-4-2-10",
@@ -1550,7 +1559,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Ecell ≈ 0.73 V",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2022-56-4-3-10",
@@ -1574,7 +1584,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Ecell ≈ 0.33 V",
     "isCompetencyBased": false,
     "pyqYear": "2022",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2022-56-5-1-12A",
@@ -1599,7 +1610,9 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Case-based; see steps",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-5-1-12B",
@@ -1624,7 +1637,9 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "κ ≈ 0.208 S cm⁻¹",
     "isCompetencyBased": true,
     "pyqYear": "2022",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "pinEligible": false,
+    "pinNote": "case-5-mark"
   },
   {
     "id": "C12C-PYQ-2022-56-B-5-02",
@@ -1700,7 +1715,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(c) negative, positive",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-04"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-20A",
@@ -1745,7 +1761,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "κ ≈ 1·15 × 10⁻² S cm⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-NCERT-2-eg-5"
   },
   {
     "id": "C12C-PYQ-2023-56-1-1-33A",
@@ -1847,7 +1864,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "ΔrG° = −223·88 kJ mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2023-56-1-3-20A"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-08",
@@ -1874,7 +1892,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 0·01 M",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2020-56-3-2-11"
   },
   {
     "id": "C12C-PYQ-2023-56-2-1-16",
@@ -2056,7 +2075,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Λ = Λ₀ as C → 0",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/3/1"
+    "pyqSet": "56/3/1",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-08"
   },
   {
     "id": "C12C-PYQ-2023-56-3-1-16",
@@ -2396,7 +2416,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(c) H₂–O₂ Fuel cell",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-19A",
@@ -2442,7 +2463,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Ecell ≈ 0·499 V",
     "isCompetencyBased": false,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-32A",
@@ -2455,7 +2477,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Rahul set-up an experiment to find resistance of aqueous KCl solution for different concentrations at 298 K using a conductivity cell connected to a Wheatstone bridge. He fed the Wheatstone bridge with a.c. power in the audio frequency range 550 to 5000 cycles per second. Once the resistance was calculated from null point he also calculated the conductivity κ and molar conductivity Λm and recorded his readings in tabular form.\nS.No. | Conc. (M) | κ (S cm⁻¹) | Λm (S cm² mol⁻¹)\n1 | 1·00 | 111·3 × 10⁻³ | 111·3\n2 | 0·10 | 12·9 × 10⁻³ | 129·0\n3 | 0·01 | 1·41 × 10⁻³ | 141·0\nAnswer the following questions :\n(a) Why does conductivity decrease with dilution ?\n(b) If Λ°m of KCl is 150·0 S cm² mol⁻¹, calculate the degree of dissociation of 0·01 M KCl.\n(c) If Rahul had used HCl instead of KCl then would you expect the Λm values to be more or less than those of KCl for a given concentration ? Justify.",
+    "questionText": "Rahul set-up an experiment to find resistance of aqueous KCl solution for different concentrations at 298 K using a conductivity cell connected to a Wheatstone bridge. He fed the Wheatstone bridge with a.c. power in the audio frequency range 550 to 5000 cycles per second. Once the resistance was calculated from null point he also calculated the conductivity κ and molar conductivity Λm and recorded his readings in tabular form.\nAnswer the following questions :\n(a) Why does conductivity decrease with dilution ?\n(b) If Λ°m of KCl is 150·0 S cm² mol⁻¹, calculate the degree of dissociation of 0·01 M KCl.\n(c) If Rahul had used HCl instead of KCl then would you expect the Λm values to be more or less than those of KCl for a given concentration ? Justify.",
     "answer": "(a) fewer ions per unit volume; (b) α = 0·94; (c) more, H⁺ is more mobile",
     "solutionSteps": [
       "[1 mark] (a) On dilution the number of ions per unit volume decreases, so the conductivity falls.",
@@ -2466,7 +2488,9 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(a) fewer ions per unit volume; (b) α = 0·94; (c) more, H⁺ is more mobile",
     "isCompetencyBased": true,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "requiresDiagram": true,
+    "diagramDescription": "Table: S.No. | Conc. (M) | κ (S cm⁻¹) | Λm (S cm² mol⁻¹)"
   },
   {
     "id": "C12C-PYQ-2023-56-5-1-32B",
@@ -2479,7 +2503,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Rahul set-up an experiment to find resistance of aqueous KCl solution for different concentrations at 298 K using a conductivity cell connected to a Wheatstone bridge. He fed the Wheatstone bridge with a.c. power in the audio frequency range 550 to 5000 cycles per second. Once the resistance was calculated from null point he also calculated the conductivity κ and molar conductivity Λm and recorded his readings in tabular form.\nS.No. | Conc. (M) | κ (S cm⁻¹) | Λm (S cm² mol⁻¹)\n1 | 1·00 | 111·3 × 10⁻³ | 111·3\n2 | 0·10 | 12·9 × 10⁻³ | 129·0\n3 | 0·01 | 1·41 × 10⁻³ | 141·0\nAnswer the following questions :\n(a) Why does conductivity decrease with dilution ?\n(b) If Λ°m of KCl is 150·0 S cm² mol⁻¹, calculate the degree of dissociation of 0·01 M KCl.\n(c) Amit, a classmate of Rahul, repeated the same experiment with CH₃COOH solution instead of KCl solution. Give one point that would be similar and one that would be different in his observations as compared to Rahul.",
+    "questionText": "Rahul set-up an experiment to find resistance of aqueous KCl solution for different concentrations at 298 K using a conductivity cell connected to a Wheatstone bridge. He fed the Wheatstone bridge with a.c. power in the audio frequency range 550 to 5000 cycles per second. Once the resistance was calculated from null point he also calculated the conductivity κ and molar conductivity Λm and recorded his readings in tabular form.\nAnswer the following questions :\n(a) Why does conductivity decrease with dilution ?\n(b) If Λ°m of KCl is 150·0 S cm² mol⁻¹, calculate the degree of dissociation of 0·01 M KCl.\n(c) Amit, a classmate of Rahul, repeated the same experiment with CH₃COOH solution instead of KCl solution. Give one point that would be similar and one that would be different in his observations as compared to Rahul.",
     "answer": "(a) fewer ions per unit volume; (b) α = 0·94; (c) similarity: Λm rises on dilution; difference: steep rise for a weak electrolyte",
     "solutionSteps": [
       "[1 mark] (a) On dilution the number of ions per unit volume decreases, so the conductivity falls.",
@@ -2490,7 +2514,9 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(a) fewer ions per unit volume; (b) α = 0·94; (c) similarity: Λm rises on dilution; difference: steep rise for a weak electrolyte",
     "isCompetencyBased": true,
     "pyqYear": "2023",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "requiresDiagram": true,
+    "diagramDescription": "Table: S.No. | Conc. (M) | κ (S cm⁻¹) | Λm (S cm² mol⁻¹)"
   },
   {
     "id": "C12C-PYQ-2023-56-5-2-03",
@@ -3283,7 +3309,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(b) Mercury cell",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/3/3"
+    "pyqSet": "56/3/3",
+    "variantFamily": "NEAR-PYQ-2024-56-3-3-11"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-01",
@@ -3360,7 +3387,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "0·1105 V",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2024-56-4-1-30A",
@@ -3435,7 +3463,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(a) 266 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/2"
+    "pyqSet": "56/4/2",
+    "variantFamily": "NEAR-PYQ-2024-56-4-2-01"
   },
   {
     "id": "C12C-PYQ-2024-56-4-3-01",
@@ -3462,7 +3491,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(b) 858 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2024-56-4-2-01"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-07",
@@ -3489,7 +3519,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(b) H₂–O₂ fuel cell",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2023-56-5-1-12"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-11",
@@ -3562,7 +3593,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "κ = 0·008 S cm⁻¹; Λm = 160 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-NCERT-2-eg-4"
   },
   {
     "id": "C12C-PYQ-2024-56-5-1-25",
@@ -3585,7 +3617,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "0·9615 V",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-NCERT-2-in-5"
   },
   {
     "id": "C12C-PYQ-2024-56-5-2-10",
@@ -3661,7 +3694,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(a) Mercury cell",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/5/3"
+    "pyqSet": "56/5/3",
+    "variantFamily": "NEAR-PYQ-2024-56-3-3-11"
   },
   {
     "id": "C12C-PYQ-2024-56-5-3-18",
@@ -3814,7 +3848,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(A) +0.88 V",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2024-COMPTT-56S1-1"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-23",
@@ -3837,7 +3872,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "ρ = 90 Ω cm; κ ≈ 0.0111 S cm⁻¹; Λm ≈ 222 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2024",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-NCERT-2-eg-5"
   },
   {
     "id": "C12C-PYQ-2024-COMPTT-56S1-32A",
@@ -3913,7 +3949,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(B) +0.89 V",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/1"
+    "pyqSet": "56/1/1",
+    "variantFamily": "NEAR-PYQ-2024-COMPTT-56S1-1"
   },
   {
     "id": "C12C-PYQ-2025-56-1-1-23",
@@ -4010,7 +4047,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "ΔrG° = −2.895 kJ mol⁻¹; log Kc = 0.51",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/2"
+    "pyqSet": "56/1/2",
+    "variantFamily": "NEAR-PYQ-2025-56-1-2-23"
   },
   {
     "id": "C12C-PYQ-2025-56-1-3-23",
@@ -4034,7 +4072,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "ΔrG° = −196.86 kJ mol⁻¹; log Kc = 34.5",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/1/3"
+    "pyqSet": "56/1/3",
+    "variantFamily": "NEAR-PYQ-2025-56-1-2-23"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-01",
@@ -4111,7 +4150,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "ρ = 100 Ω cm; κ = 0.01 S cm⁻¹; Λm = 200 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-NCERT-2-eg-5"
   },
   {
     "id": "C12C-PYQ-2025-56-2-1-32A",
@@ -4303,7 +4343,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Define fuel cell. Give two advantages of fuel cell over ordinary cell. 2",
+    "questionText": "Define fuel cell. Give two advantages of fuel cell over ordinary cell.",
     "answer": "Definition and two advantages as above",
     "solutionSteps": [
       "[1 mark] A fuel cell is a galvanic cell that converts the energy of combustion of fuels directly into electrical energy.",
@@ -4313,7 +4353,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Definition and two advantages as above",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-19"
   },
   {
     "id": "C12C-PYQ-2025-56-4-1-23",
@@ -4337,7 +4378,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "1.44 V",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/1"
+    "pyqSet": "56/4/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-23"
   },
   {
     "id": "C12C-PYQ-2025-56-4-3-19",
@@ -4350,7 +4392,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Name and define the cell which was used for providing electric power in the Apollo space programme. Also write its one advantage. 2",
+    "questionText": "Name and define the cell which was used for providing electric power in the Apollo space programme. Also write its one advantage.",
     "answer": "H₂-O₂ fuel cell",
     "solutionSteps": [
       "[½ mark] The cell used in the Apollo space programme: hydrogen-oxygen fuel cell.",
@@ -4384,7 +4426,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "1.38 V",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/4/3"
+    "pyqSet": "56/4/3",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-23"
   },
   {
     "id": "C12C-PYQ-2025-56-5-1-11",
@@ -4791,7 +4834,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(B) Λm = Λ°m as C → 0",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/7/2"
+    "pyqSet": "56/7/2",
+    "variantFamily": "NEAR-PYQ-2023-56-3-1-08"
   },
   {
     "id": "C12C-PYQ-2025-56-7-3-03",
@@ -4845,7 +4889,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "(C) negative and positive",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-1-1-04"
   },
   {
     "id": "C12C-PYQ-2025-56B-17",
@@ -4913,7 +4958,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "ΔrG° = −69.5 kJ mol⁻¹; log Kc = 12.20",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56B"
+    "pyqSet": "56B",
+    "variantFamily": "NEAR-PYQ-2023-56-1-3-20A"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-1",
@@ -5011,7 +5057,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "direct conversion of fuel energy; efficient and pollution-free",
     "isCompetencyBased": false,
     "pyqYear": "2025",
-    "pyqSet": "56/S/1"
+    "pyqSet": "56/S/1",
+    "variantFamily": "NEAR-PYQ-2025-56-4-1-19"
   },
   {
     "id": "C12C-PYQ-2025-COMPTT-56S1-19B",
@@ -5250,7 +5297,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Calculate emf of the following cell at 298 K : 3 Sn | Sn²⁺ (0.001 M) || H⁺ (0.01 M) | H₂(g) (1 bar) | Pt(s) Given : Eo Sn²⁺/Sn = – 0.14 V, Eo H+/H₂ = 0.00 V [log 10 = 1]",
+    "questionText": "Calculate emf of the following cell at 298 K : Sn | Sn²⁺ (0.001 M) || H⁺ (0.01 M) | H₂(g) (1 bar) | Pt(s) Given : E°(Sn²⁺/Sn) = – 0.14 V, E°(H⁺/H₂) = 0.00 V [log 10 = 1]",
     "answer": "Ecell ≈ 0.11 V",
     "solutionSteps": [
       "[1 mark] Cell reaction: Sn(s) + 2H⁺(aq) → Sn²⁺(aq) + H₂(g); n = 2; E°cell = 0.00 − (−0.14) = 0.14 V.",
@@ -5260,7 +5307,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Ecell ≈ 0.11 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/2/1"
+    "pyqSet": "56/2/1",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2026-56-2-1-32A",
@@ -5373,7 +5421,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate the electrode potential of a half-cell for zinc electrode dipping in 0·01 M ZnSO₄ solution at 25°C. Given : E°(Zn²⁺/Zn) = − 0·76 V [log 10 = 1] (ii) Write anode, cathode and overall reaction involved in dry cell. (iii) Equilibrium constant (Kc) is related to E°cell, but not to Ecell. Why ? OR (b) (i) The conductivity of 0·001 M solution of acetic acid is 3·905 × 10⁻⁵ S cm⁻¹. Calculate its molar conductivity and degree of dissociation (α). Given : λ°(CH₃COO⁻) = 40·9 S cm² mol⁻¹, λ°(H⁺) = 349·6 S cm² mol⁻¹ (ii) Give reasons for the following : (I) Why does a mercury cell deliver a constant voltage for its entire life ? (II) Why is it necessary to use salt bridge in a galvanic cell ?",
+    "questionText": "(i) Calculate the electrode potential of a half-cell for zinc electrode dipping in 0·01 M ZnSO₄ solution at 25°C. Given : E°(Zn²⁺/Zn) = − 0·76 V [log 10 = 1] (ii) Write anode, cathode and overall reaction involved in dry cell. (iii) Equilibrium constant (Kc) is related to E°cell, but not to Ecell. Why ?",
     "answer": "E = −0.819 V",
     "solutionSteps": [
       "[1 mark] (a)(i) E = E° − (0.059/2) log(1/[Zn²⁺]) = −0.76 − 0.0295 log(1/0.01).",
@@ -5398,7 +5446,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate the electrode potential of a half-cell for zinc electrode dipping in 0·01 M ZnSO₄ solution at 25°C. Given : E°(Zn²⁺/Zn) = − 0·76 V [log 10 = 1] (ii) Write anode, cathode and overall reaction involved in dry cell. (iii) Equilibrium constant (Kc) is related to E°cell, but not to Ecell. Why ? OR (b) (i) The conductivity of 0·001 M solution of acetic acid is 3·905 × 10⁻⁵ S cm⁻¹. Calculate its molar conductivity and degree of dissociation (α). Given : λ°(CH₃COO⁻) = 40·9 S cm² mol⁻¹, λ°(H⁺) = 349·6 S cm² mol⁻¹ (ii) Give reasons for the following : (I) Why does a mercury cell deliver a constant voltage for its entire life ? (II) Why is it necessary to use salt bridge in a galvanic cell ?",
+    "questionText": "(i) The conductivity of 0·001 M solution of acetic acid is 3·905 × 10⁻⁵ S cm⁻¹. Calculate its molar conductivity and degree of dissociation (α). Given : λ°(CH₃COO⁻) = 40·9 S cm² mol⁻¹, λ°(H⁺) = 349·6 S cm² mol⁻¹ (ii) Give reasons for the following : (I) Why does a mercury cell deliver a constant voltage for its entire life ? (II) Why is it necessary to use salt bridge in a galvanic cell ?",
     "answer": "Λm = 39.05 S cm² mol⁻¹; α = 0.1",
     "solutionSteps": [
       "[1 mark] (b)(i) Λm = κ × 1000 / C = 3.905 × 10⁻⁵ × 1000 / 0.001 = 39.05 S cm² mol⁻¹.",
@@ -5473,7 +5521,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate E°cell for the following reaction which is at equilibrium : Cu (s) + 2Ag⁺ (aq) ⇌ Cu²⁺ (aq) + 2Ag (s) Equilibrium constant (Kc) for the cell is 10¹⁵. [Given : log 10 = 1] (ii) Write anode, cathode and overall reaction of lead storage battery when it is in use. (iii) How much electricity is required in coulombs for the oxidation of 1 mol of FeO to Fe₂O₃ ? OR (b) (i) Conductivity of 0·0024 M acetic acid is 7·2 × 10⁻⁵ S cm⁻¹. If Λ°m for acetic acid is 390·5 S cm² mol⁻¹, then calculate the degree of dissociation (α) of acetic acid. (ii) Calculate the cell potential for the following half cell reaction at 25ºC : Ag⁺ (aq) + 1 e⁻ ⟶ Ag (s) Given that : [Ag⁺] = 0·01 M and E°(Ag⁺/Ag) = + 0·80 V [log 10 = 1] (iii) Write the name of the electrolyte used in : (I) Dry cell (II) Fuel cell (H₂ – O₂)",
+    "questionText": "(i) Calculate E°cell for the following reaction which is at equilibrium : Cu (s) + 2Ag⁺ (aq) ⇌ Cu²⁺ (aq) + 2Ag (s) Equilibrium constant (Kc) for the cell is 10¹⁵. [Given : log 10 = 1] (ii) Write anode, cathode and overall reaction of lead storage battery when it is in use. (iii) How much electricity is required in coulombs for the oxidation of 1 mol of FeO to Fe₂O₃ ?",
     "answer": "E° = 0.4425 V; 96500 C",
     "solutionSteps": [
       "[1 mark] (a)(i) E°cell = (0.059/n) log Kc = (0.059/2) × 15.",
@@ -5498,7 +5546,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Calculate E°cell for the following reaction which is at equilibrium : Cu (s) + 2Ag⁺ (aq) ⇌ Cu²⁺ (aq) + 2Ag (s) Equilibrium constant (Kc) for the cell is 10¹⁵. [Given : log 10 = 1] (ii) Write anode, cathode and overall reaction of lead storage battery when it is in use. (iii) How much electricity is required in coulombs for the oxidation of 1 mol of FeO to Fe₂O₃ ? OR (b) (i) Conductivity of 0·0024 M acetic acid is 7·2 × 10⁻⁵ S cm⁻¹. If Λ°m for acetic acid is 390·5 S cm² mol⁻¹, then calculate the degree of dissociation (α) of acetic acid. (ii) Calculate the cell potential for the following half cell reaction at 25ºC : Ag⁺ (aq) + 1 e⁻ ⟶ Ag (s) Given that : [Ag⁺] = 0·01 M and E°(Ag⁺/Ag) = + 0·80 V [log 10 = 1] (iii) Write the name of the electrolyte used in : (I) Dry cell (II) Fuel cell (H₂ – O₂)",
+    "questionText": "(i) Conductivity of 0·0024 M acetic acid is 7·2 × 10⁻⁵ S cm⁻¹. If Λ°m for acetic acid is 390·5 S cm² mol⁻¹, then calculate the degree of dissociation (α) of acetic acid. (ii) Calculate the cell potential for the following half cell reaction at 25ºC : Ag⁺ (aq) + 1 e⁻ ⟶ Ag (s) Given that : [Ag⁺] = 0·01 M and E°(Ag⁺/Ag) = + 0·80 V [log 10 = 1] (iii) Write the name of the electrolyte used in : (I) Dry cell (II) Fuel cell (H₂ – O₂)",
     "answer": "α = 0.0768; E = 0.682 V",
     "solutionSteps": [
       "[1 mark] (b)(i) Λm = κ × 1000 / C = 7.2 × 10⁻⁵ × 1000 / 0.0024 = 30 S cm² mol⁻¹.",
@@ -5555,7 +5603,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "E ≈ 0.26 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/5/1"
+    "pyqSet": "56/5/1",
+    "variantFamily": "NEAR-PYQ-2022-56-3-1-05B"
   },
   {
     "id": "C12C-PYQ-2026-56-5-1-30A",
@@ -5946,7 +5995,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "κ = 2.48 × 10⁻³ S cm⁻¹; Λm = 124 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/7/1"
+    "pyqSet": "56/7/1",
+    "variantFamily": "NEAR-NCERT-2-eg-4"
   },
   {
     "id": "C12C-PYQ-2026-COMPTT-5672-27",
@@ -5969,7 +6019,8 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "finalAnswer": "Λm = 80 S cm² mol⁻¹",
     "isCompetencyBased": false,
     "pyqYear": "2026",
-    "pyqSet": "56/7/2"
+    "pyqSet": "56/7/2",
+    "variantFamily": "NEAR-NCERT-2-eg-5"
   },
   {
     "id": "C12C-PYQ-2026-COMPTT-5673-27",

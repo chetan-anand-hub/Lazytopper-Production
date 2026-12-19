@@ -25,7 +25,7 @@ import {
   type C12Product,
   type FmSlotKind,
 } from "./c12Catalogue";
-import { familyIndex, ineligibleReason, isAssertionReason, isCbqRow, type C12Section } from "./c12Eligibility";
+import { c12RowSection, familyIndex, ineligibleReason, isAssertionReason, isCbqRow, nearDupIndex, type C12Section } from "./c12Eligibility";
 
 /** FNV-1a 32-bit of a string -> mulberry32 stream in [0, 1). Deterministic; never Math.random. */
 export function seededRng(seed: string): () => number {
@@ -52,8 +52,11 @@ function shuffled<T>(xs: readonly T[], rng: () => number): T[] {
   return a;
 }
 
-export const kindOf = (q: CanonicalQuestion): FmSlotKind =>
-  q.section === "A" ? (isAssertionReason(q) ? "AR" : "MCQ") : (String(q.section) as FmSlotKind);
+/** A row's slot kind on a product's paper (CHEM-PAPERS-1: Chemistry reads the PRINTED section, c12RowSection). */
+export const kindOf = (q: CanonicalQuestion, product: C12Product = "standard"): FmSlotKind => {
+  const sec = c12RowSection(q, product);
+  return sec === "A" ? (isAssertionReason(q) ? "AR" : "MCQ") : (sec as FmSlotKind);
+};
 
 export interface C12Pool {
   product: C12Product;
@@ -65,6 +68,9 @@ export interface C12Pool {
   unitOf: (q: CanonicalQuestion) => string;
   /** reason -> excluded row ids. */
   excluded: Record<string, string[]>;
+  /** CHEM-PAPERS-1: row id -> eligible rows of its chapter it near-duplicates (Chemistry only; empty for Maths, whose pins stay
+   *  byte-identical). A paper never holds two rows of one near-duplicate pair. */
+  near: Map<string, Set<string>>;
 }
 
 export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[]): C12Pool {
@@ -84,6 +90,7 @@ export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[
     famOf,
     unitOf: (q) => units.get(q.topicKey) ?? "?",
     excluded,
+    near: product === "chemistry" ? nearDupIndex(rows) : new Map(),
   };
 }
 
@@ -136,7 +143,7 @@ function toDrawn(pool: C12Pool, q: CanonicalQuestion, section: C12Section): C12D
   return {
     id: String(q.id),
     section,
-    kind: kindOf(q),
+    kind: kindOf(q, pool.product),
     marks: Number(q.marks),
     unit: pool.unitOf(q),
     topicKey: q.topicKey,
@@ -256,7 +263,7 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
   const rowUse = new Map<string, number>();
   const byUnitKind = new Map<string, CanonicalQuestion[]>();
   for (const q of pool.rows) {
-    const k = `${pool.unitOf(q)}|${kindOf(q)}`;
+    const k = `${pool.unitOf(q)}|${kindOf(q, pool.product)}`;
     const list = byUnitKind.get(k) ?? [];
     list.push(q);
     byUnitKind.set(k, list);
@@ -282,12 +289,15 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       const order: FmSlotKind[] = ["E", "D", "C", "B", "AR", "MCQ"];
       const sorted = [...slots].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
       const fams = new Set<string>();
+      const nearBlocked = new Set<string>();
       const diffGot = new Map<string, number>();
       let cbqMarks = 0;
       const drawn: C12DrawnQuestion[] = [];
       let failed = false;
       for (const s of sorted) {
-        let cands = (byUnitKind.get(`${s.unit}|${s.kind}`) ?? []).filter((q) => open(q) && !fams.has(pool.famOf.get(String(q.id)) as string));
+        let cands = (byUnitKind.get(`${s.unit}|${s.kind}`) ?? []).filter(
+          (q) => open(q) && !fams.has(pool.famOf.get(String(q.id)) as string) && !nearBlocked.has(String(q.id)),
+        );
         if (cands.length === 0) {
           failed = true;
           break;
@@ -310,6 +320,7 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
         const q = best as CanonicalQuestion;
         const d = toDrawn(pool, q, FM_SECTION_OF[s.kind]);
         fams.add(d.family);
+        for (const x of pool.near.get(d.id) ?? []) nearBlocked.add(x);
         diffGot.set(d.difficulty, (diffGot.get(d.difficulty) ?? 0) + d.marks);
         if (d.cbq) cbqMarks += d.marks;
         drawn.push(d);
@@ -362,6 +373,7 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
     for (let attempt = 0; attempt < MAX_ATTEMPTS && !done; attempt += 1) {
       const rng = seededRng(attempt === 0 ? def.key : `${def.key}#${attempt}`);
       const fams = new Set<string>();
+      const nearBlocked = new Set<string>();
       const diffGot = new Map<string, number>();
       const drawn: C12DrawnQuestion[] = [];
       let failed = false;
@@ -369,8 +381,15 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
       for (const spec of [...C12_CT_BLUEPRINT].reverse()) {
         for (let i = 0; i < spec.count && !failed; i += 1) {
           let cands = chapterRows.filter(
-            (q) => spec.from.includes(String(q.section) as C12Section) && !fams.has(pool.famOf.get(String(q.id)) as string),
+            (q) =>
+              spec.from.includes(c12RowSection(q, pool.product)) &&
+              !fams.has(pool.famOf.get(String(q.id)) as string) &&
+              !nearBlocked.has(String(q.id)),
           );
+          // CHEM-PAPERS-1: a Chemistry chapter test's Section D is homogeneous (2 case studies x 4 OR 2 long answers x 5), so the
+          // printed "N marks each" is true. Maths keeps its mixed D (its pins are unchanged).
+          const firstD = spec.section === "D" && pool.product === "chemistry" ? drawn.find((d) => d.section === "D") : undefined;
+          if (firstD) cands = cands.filter((q) => kindOf(q, pool.product) === firstD.kind);
           if (spec.section === "A" && drawn.filter((d) => d.kind === "AR").length >= CT_MAX_AR) {
             const mcq = cands.filter((q) => !isAssertionReason(q));
             if (mcq.length > 0) cands = mcq;
@@ -396,6 +415,7 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
           }
           const d = toDrawn(pool, best as CanonicalQuestion, spec.section);
           fams.add(d.family);
+          for (const x of pool.near.get(d.id) ?? []) nearBlocked.add(x);
           diffGot.set(d.difficulty, (diffGot.get(d.difficulty) ?? 0) + d.marks);
           drawn.push(d);
         }
