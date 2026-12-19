@@ -1,0 +1,43 @@
+/* CHIPS-2027-1 - Class 12 exam-trend chips: small and calm (deep navy / soft white / green accent). */
+.lt-c12chips {
+  margin: 6px 0 8px;
+}
+.lt-c12chips__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lt-c12chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid #c9d3e6;
+  background: #f6f8fc;
+  color: #13233f;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.lt-c12chip--imp {
+  border-color: #2e9d5b;
+  background: #e8f7ee;
+  color: #0b5a2e;
+}
+.lt-c12chips__why {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #51607a;
+}
+.lt-c12chips--print {
+  margin: 4px 0 2px;
+}
+.lt-c12chips--print .lt-c12chip {
+  background: #ffffff;
+  font-size: 11px;
+  padding: 1px 7px;
+}
+.lt-c12chips--print .lt-c12chips__why {
+  font-size: 11px;
+}

@@ -15,6 +15,7 @@ import { missingPageSheetLines } from "../../lib/missingPage";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { PRINT_FIGURE_CSS, PrintQuestionFigures, type RenderSolutionFigure } from "./printFigures";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
+import { C12TrendChips } from "../testSeries/C12TrendChips";
 import { SECTION_LABEL as LENS_SECTION_LABEL, deriveSectionLens, stampFromPaper } from "../results/sectionTypeLens";
 import {
   GRADED_SHEET_CSS,
@@ -270,7 +271,15 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
                   pill={markPill(r, fullPaper && !graded)}
                   grade={r}
                   questionText={q?.questionText}
-                  figures={q ? <PrintQuestionFigures questionId={q.id} /> : null}
+                  figures={
+                    q ? (
+                      <>
+                        {/* CHIPS-2027-1: Class 12 ids only (renders nothing for a Class 10 id). */}
+                        <C12TrendChips questionId={q.id} variant="print" />
+                        <PrintQuestionFigures questionId={q.id} />
+                      </>
+                    ) : null
+                  }
                   options={q?.options}
                   answerKey={q?.answer}
                   binary={isBinaryScored(r, q)}
