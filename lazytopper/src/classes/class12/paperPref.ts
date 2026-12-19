@@ -23,3 +23,18 @@ export function rememberMathsPaper(paper: string): void {
     /* private mode: the choice simply is not remembered */
   }
 }
+
+/**
+ * C12-TS-SUBJECT-TABS-1: the subject of the Class 12 Test Series page the student last opened ("maths" | "chemistry"), so the sidebar /
+ * tab bar "Test Series" opens that subject's tab (Maths opens the remembered paper above). A UI preference only, like the paper: it
+ * grants nothing. lib/nav/class12Nav.tsx reads the same key WITHOUT importing this module (key pinned equal in C12SubjectTabs.test.tsx).
+ */
+export const TS_SUBJECT_KEY = "lt.c12.tsSubject";
+
+export function rememberTsSubject(subject: "maths" | "chemistry"): void {
+  try {
+    window.localStorage.setItem(TS_SUBJECT_KEY, subject);
+  } catch {
+    /* private mode: the choice simply is not remembered */
+  }
+}

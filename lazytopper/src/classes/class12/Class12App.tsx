@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
 
 import { findSubject } from "../registry";
+import { class12TestSeriesPath } from "../../lib/nav/class12Nav";
 import Class12ExamTrends from "./Class12ExamTrends";
 import Class12SubjectHome, { Class12SubjectSegment } from "./Class12SubjectHome";
 import Class12SubjectPicker from "./Class12SubjectPicker";
@@ -37,11 +38,18 @@ function ToSubjectHome() {
   return <Navigate to={entry ? `/class-12/${entry.slug}` : "/class-12"} replace />;
 }
 
+function ToTestSeries() {
+  return <Navigate to={class12TestSeriesPath()} replace />;
+}
+
 export default function Class12App() {
   return (
     <Routes>
       <Route index element={<Class12SubjectPicker />} />
       <Route path="pricing" element={<Suspense fallback={null}><Class12Pricing /></Suspense>} />
+      {/* C12-TS-SUBJECT-TABS-1: a short alias to the one Class 12 Test Series page - the last subject tab opened (Maths Standard by
+          default). Never in the sitemap; each subject tab keeps its own URL. */}
+      <Route path="test-series" element={<ToTestSeries />} />
       {/* CHEM-PRODUCT-1: Chemistry (043) has one paper, so its Test Series sits at /class-12/chemistry/test-series (the page itself
           sends a flag-off visit to the coming-soon subject page). */}
       <Route path="chemistry/test-series" element={<Suspense fallback={null}><Class12TestSeries /></Suspense>} />
