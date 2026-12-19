@@ -1,4 +1,3519 @@
 {
   "generator": "lazytopper/scripts/c12chem/rowsToTs.mjs + renderFigures.py (RDKit)",
-  "entries": []
+  "entries": [
+    {
+      "rowId": "C12C-CBQ-V2-31",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-31.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 21,
+      "bbox": [
+        120,
+        350,
+        490,
+        660
+      ],
+      "sha256": "ca68d27359e5661912b83557ddc8b96d3679d2559997efad0c0bdc6bf7699a4e"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-34",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-34.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 22,
+      "bbox": [
+        95,
+        462,
+        400,
+        578
+      ],
+      "sha256": "d251dcf138413a36f1122ed968398a338265af93c3a5ad03c941dd6ce0419f1e"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-37",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-37.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 24,
+      "bbox": [
+        205,
+        95,
+        400,
+        245
+      ],
+      "sha256": "1037cda2f5a9ffe5738f5f16bf7cd085b5b2e629f9a229864ab8a492e9e44838"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-59",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-59.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 37,
+      "bbox": [
+        125,
+        425,
+        400,
+        640
+      ],
+      "sha256": "227378671a1997ba3c5a9a9b70d6289cc501af251a1a07f59565da868b725018"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-82",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-82.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 52,
+      "bbox": [
+        100,
+        55,
+        500,
+        320
+      ],
+      "sha256": "09e892ce68eddc1bc85f667dc7ab254c59d378aae5e56bfcb0fe9e448270ad6d"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-84",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-84.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 53,
+      "bbox": [
+        90,
+        285,
+        450,
+        780
+      ],
+      "sha256": "3b78a44a229d4a1c0fc6d77bdb5b2d35d744e9c0ddecaf3a5bebe66cd159a050"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-85",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-85.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 54,
+      "bbox": [
+        150,
+        175,
+        450,
+        395
+      ],
+      "sha256": "6fa1de97c0167273573f4503fb2bb74946739530ac17a1e2bcb488ec0b32d301"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-87",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-87.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 55,
+      "bbox": [
+        150,
+        265,
+        480,
+        742
+      ],
+      "sha256": "cd509529eaf5aab3a5914703f16b8a8a82eee710f36f82243885a6c17d0607ab"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-97",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-97.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 60,
+      "bbox": [
+        125,
+        270,
+        440,
+        600
+      ],
+      "sha256": "9678ae092b518f7874c5441dc23f0763ca6a94901b25b8f80ca82e5517ca9877"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-99",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-99.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Chemistry_Vol2.pdf",
+      "page": 61,
+      "bbox": [
+        150,
+        280,
+        470,
+        445
+      ],
+      "sha256": "1afbc62c2b1b5d8aaffe032fd6e568dab2f1db43adaa823be264b9b18fd60488"
+    },
+    {
+      "rowId": "C12C-CBQ-V2-152",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-CBQ-V2-152.svg",
+      "smiles": "O=C1CCCCC1=C1CCCCC1",
+      "sha256": "16b09b0421f05401f7a3ba282b64e41c2b523b31d52be19c24264f5a76c95d52"
+    },
+    {
+      "rowId": "C12C-EXEMP-1-mcq-19",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-1-mcq-19.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep502.pdf",
+      "page": 4,
+      "bbox": [
+        355,
+        432,
+        523,
+        562
+      ],
+      "sha256": "77fd387cabfe45a311938a053dc2a03f5b78bab7bac8bc0a18922ed27d6e5874"
+    },
+    {
+      "rowId": "C12C-EXEMP-1-mcq-34",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-1-mcq-34.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep502.pdf",
+      "page": 8,
+      "bbox": [
+        130,
+        190,
+        520,
+        430
+      ],
+      "sha256": "3af4a18c39e98049453ea42a605d9c6de155fa2c997e7b5830489eff7cec2c85"
+    },
+    {
+      "rowId": "C12C-EXEMP-1-mcq-50",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-1-mcq-50.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep502.pdf",
+      "page": 10,
+      "bbox": [
+        100,
+        396,
+        520,
+        712
+      ],
+      "sha256": "e23bc1ef5c45cea7b4cc66b0288bdb11266e909c2c9b1691c4362583945ac652"
+    },
+    {
+      "rowId": "C12C-EXEMP-2-la-67",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-2-la-67.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep503.pdf",
+      "page": 11,
+      "bbox": [
+        70,
+        438,
+        545,
+        650
+      ],
+      "sha256": "1f3592796a260ec943263480c20a29c1135ab05376ab42d5dbaf1079cb8e3de6"
+    },
+    {
+      "rowId": "C12C-EXEMP-2-mcq-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-2-mcq-2.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep503.pdf",
+      "page": 1,
+      "bbox": [
+        75,
+        445,
+        520,
+        700
+      ],
+      "sha256": "38825b6a89c2a75de8c1cae619b936dcaca5a727404a84e6653fd2a05b7796d3"
+    },
+    {
+      "rowId": "C12C-EXEMP-2-sa-36",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-2-sa-36.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep503.pdf",
+      "page": 7,
+      "bbox": [
+        75,
+        268,
+        520,
+        525
+      ],
+      "sha256": "00f8776472e04268991c9cd0dd804461ea6d041acb46035d4185bfadcb96c14b"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-4.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 1,
+      "bbox": [
+        350,
+        592,
+        490,
+        725
+      ],
+      "sha256": "123beed7104a859c6993b288b4f65ae9d3aeb55e05023eb7c3ac7bd339689c1a"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-6.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 2,
+      "bbox": [
+        115,
+        480,
+        520,
+        700
+      ],
+      "sha256": "e6d4547c2b3d32a6a3dd7494f3596887e61b33995b57c9189639053d14484e35"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-8",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-8.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 3,
+      "bbox": [
+        355,
+        284,
+        500,
+        428
+      ],
+      "sha256": "ea29a6453d3eebe9ddccb32b42fa09b83e94391a39b8928f4d94d5689e2eb17f"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-10",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-10.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 3,
+      "bbox": [
+        355,
+        284,
+        500,
+        428
+      ],
+      "sha256": "ea29a6453d3eebe9ddccb32b42fa09b83e94391a39b8928f4d94d5689e2eb17f"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-13",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-13.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 4,
+      "bbox": [
+        130,
+        428,
+        535,
+        662
+      ],
+      "sha256": "8908439392abbf2c9c9f20e051a65e3508b765c23f7beb7bc851d9c5c4b8722a"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-20",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-20.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 6,
+      "bbox": [
+        128,
+        352,
+        530,
+        605
+      ],
+      "sha256": "9f0fcdc735ee6d6c6a96e38d53905b2bd35dded04da159dbe0fa332ca50ce3e1"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-31",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-31.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 8,
+      "bbox": [
+        128,
+        455,
+        530,
+        680
+      ],
+      "sha256": "b4618e6f3b3bce2a79473c1f9805003412a1ce60eddb2ae6401971f208f19c42"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-32",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-32.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 9,
+      "bbox": [
+        110,
+        98,
+        520,
+        365
+      ],
+      "sha256": "78f5061f8b5b20dd49438f42b12f99a01c251cc383fd3517972bd0bf07db7a79"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-mcq-53",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-mcq-53.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 11,
+      "bbox": [
+        95,
+        194,
+        440,
+        648
+      ],
+      "sha256": "9c79ede25c61ef08650e81150c01d119ecd4bc45a313b5a2c64779fb5216f83d"
+    },
+    {
+      "rowId": "C12C-EXEMP-3-sa-42",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-3-sa-42.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep504.pdf",
+      "page": 10,
+      "bbox": [
+        235,
+        218,
+        380,
+        320
+      ],
+      "sha256": "eef4951ff06b27ff46b469df1009f3a748af81dc142352b759a4c56590b134bb"
+    },
+    {
+      "rowId": "C12C-EXEMP-4-la-64",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-4-la-64.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep508.pdf",
+      "page": 10,
+      "bbox": [
+        95,
+        440,
+        520,
+        672
+      ],
+      "sha256": "4079368a333a031f46866ac078a2fec0a45bf0c5fd269f8eee64a79b623fbdfa"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-3",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-3.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 2,
+      "bbox": [
+        120,
+        110,
+        470,
+        335
+      ],
+      "sha256": "324126a926f467036b5e9b4bc1f192804d586dd79f325b67d699c0ba818862e7"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-5.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 2,
+      "bbox": [
+        125,
+        458,
+        470,
+        610
+      ],
+      "sha256": "69b1cc14ab3880bd284d034a8fd41b75ea7c757b11006ef447e0ca501a5833df"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-7",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-7.svg",
+      "smiles": "c1ccccc1.Clc1ccccc1.Clc1cccc(Cl)c1.Brc1cccc(Cl)c1",
+      "sha256": "48e3d8f9d9dacaaa9bf39c3ead2573603d812d9fc89aa9327d43134a139b045f"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-9",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-9.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 3,
+      "bbox": [
+        105,
+        447,
+        430,
+        535
+      ],
+      "sha256": "4730ed6777bb6d2b4311c3ec61d099f9c2c0e6e8e3e1bbc0e4876238313320ee"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-10",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-10.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 4,
+      "bbox": [
+        100,
+        95,
+        530,
+        222
+      ],
+      "sha256": "d57e2e401963a1e50f63d4b347aaf27ab6dd92c3d40db6dc7de6430e1028cb64"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-26",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-26.svg",
+      "smiles": "Clc1ccccc1.Clc1ccccc1[N+](=O)[O-].Clc1cccc([N+](=O)[O-])c1",
+      "sha256": "082956380ef2ac1142481d61be14ef5b7c77b7e9eb679976ef0c64db8442e826"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-81",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-81.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 14,
+      "bbox": [
+        95,
+        254,
+        540,
+        432
+      ],
+      "sha256": "10ff40f9a3c6c78043c2e2b619af53f8019cf9a89b1767344a439d1222624922"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-mcq-83",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-mcq-83.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 15,
+      "bbox": [
+        100,
+        300,
+        300,
+        472
+      ],
+      "sha256": "35aabf33dffebaec79caa428ecbe8f4cab516dcab6c831cdd62d96768c605b98"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-53",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-53.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 11,
+      "bbox": [
+        175,
+        385,
+        330,
+        450
+      ],
+      "sha256": "9680799d13a8d9c29362ad1677eeb31f55d75f0a8a8b5e1e7fa7507a694c74cf"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-58",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-58.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 12,
+      "bbox": [
+        90,
+        95,
+        520,
+        225
+      ],
+      "sha256": "e3d40a71f448df2f21a4f7d39a38601af349d4c2e58d20b3a33a29e3c1f8b0df"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-59",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-59.svg",
+      "smiles": "BrCC(C)(C)C",
+      "sha256": "b7e2f13d0541771d0eef0dd7097ad371d487cadce1db1687e686116178ca4ac5"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-60",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-60.svg",
+      "smiles": "CC(C)(C)C",
+      "sha256": "25edfc693a646590a2922e7af95cbe17ffca7720f3ea79f83de91bd9685a321b"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-61",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-61.svg",
+      "smiles": "CC1(Cl)CCCCC1",
+      "sha256": "e5e7fed5a5a003c6d3c98912707f92b6afd902a3a3fad1fd71620ee2f3e5a75a"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-64",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-64.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 12,
+      "bbox": [
+        95,
+        495,
+        520,
+        605
+      ],
+      "sha256": "2c9e9d0985efcbbca6c2d8d7871f269cf5d68e7731936b87bd745186e0b68612"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-73",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-73.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep510.pdf",
+      "page": 13,
+      "bbox": [
+        80,
+        185,
+        540,
+        362
+      ],
+      "sha256": "5908b4d7447b6ffaa20234cb5e234aaaa1cd19d9914ce24e32b3d7f9cb54923c"
+    },
+    {
+      "rowId": "C12C-EXEMP-6-sa-75",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-6-sa-75.svg",
+      "smiles": "CC(C)(C)Cl",
+      "sha256": "5e46e470cc341a2149eab08a40d429414433de9ac56aa7bd5d79e82f00d33a19"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-mcq-6",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-mcq-6.svg",
+      "smiles": "Oc1ccccc1.OCc1ccccc1.OCc1cccc(C)c1.Oc1cccc(C)c1",
+      "sha256": "05df7f205ecfab61d2fb80afd9efc6c45beb2840151f7caf643fb8ef189e2e72"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-mcq-7",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-mcq-7.svg",
+      "smiles": "CC(Cl)CCC(O)C",
+      "sha256": "185379e1a2347277beb2b210ab8b25677064170b29cf3195d80fdc38af556c72"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-mcq-15",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-mcq-15.svg",
+      "smiles": "OCc1ccccc1.OCc1ccc([N+](=O)[O-])cc1.OCc1ccc(Cl)cc1",
+      "sha256": "d0afe5a52abf190268a62e807f9e7d803613490b5564b6a6822f5e0b291cccb4"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-sa-23",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-sa-23.svg",
+      "smiles": "CC(C)C(O)C(CC)C(O)C.COC1CCCC(C1)[N+](=O)[O-]",
+      "sha256": "429d5136122243190756a428d65fa1131d7a8add08061c6d4542424ed22fc7bc"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-sa-24",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-sa-24.svg",
+      "smiles": "CCC(C)=C(O)CO",
+      "sha256": "4b226bf61a6cd7f17cf892d1552125e8e4bf1f8aafca29b550d9b191c33c54d1"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-sa-27",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-sa-27.svg",
+      "smiles": "CC=CC(C)O.CC=CC(C)=O",
+      "sha256": "a21bdcdfb2ac35bb31eeb544f9549c0449b6f8df047df67e85664efb01d7f244"
+    },
+    {
+      "rowId": "C12C-EXEMP-7-sa-33",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-7-sa-33.svg",
+      "smiles": "Oc1c(Br)cc(Br)cc1Br",
+      "sha256": "b63b5135a15b83b1a382b852468ffddd53c72fc1a8a81155ed75d786c7d28277"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-la-47",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-la-47.svg",
+      "smiles": "CC(C)=CC",
+      "sha256": "f1e4ba7d876e399db80ee820322821a1a215d472e25e4610968c6904a56f517e"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-la-48",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-la-48.svg",
+      "smiles": "CC(=O)c1ccccc1",
+      "sha256": "fc7a00776f5d3b9532ced258940e191de0baccb1b57d6f707230975779e1b4e5"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-1",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-1.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep512.pdf",
+      "page": 1,
+      "bbox": [
+        100,
+        404,
+        530,
+        532
+      ],
+      "sha256": "b0d64fc0cc4ff02400db4fb5e0ebbf86c95e15d018854f6a5f943d28a8ad7c91"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-2.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep512.pdf",
+      "page": 1,
+      "bbox": [
+        100,
+        530,
+        530,
+        655
+      ],
+      "sha256": "ee6c4fa00bcba29cde6ece5a1c56a1ce72506156c6744d47cd7a518f631997a8"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-4",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-4.svg",
+      "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+      "sha256": "54b379633ae144010d3eb5d6f7695ee41c042ced0b1259fb7deddb1421ad3230"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-6",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-6.svg",
+      "smiles": "O=CC1(C)CCCCC1.O=Cc1ccccc1.C=O.CC=O",
+      "sha256": "3b32b3252fd4d2a61c5559e6b0b25764b9054f90134190676f10ffea65423a46"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-13",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-13.svg",
+      "smiles": "CC=O.O=Cc1ccccc1.CC(C)=O.CC(C)(C)C=O",
+      "sha256": "7da546006576072428df3700e78e0b20830412efdb06ee3bd72c9f98d43c107c"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-14",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-14.svg",
+      "smiles": "O=C(Oc1ccccc1)c1ccccc1",
+      "sha256": "54b379633ae144010d3eb5d6f7695ee41c042ced0b1259fb7deddb1421ad3230"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-mcq-18",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-mcq-18.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep512.pdf",
+      "page": 5,
+      "bbox": [
+        98,
+        92,
+        530,
+        272
+      ],
+      "sha256": "3565334c5935ed2f445ebe163d15d52ea64a515aad81a6c7c7d69ff71797811e"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-sa-21",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-sa-21.svg",
+      "smiles": "O=CC=Cc1ccccc1.O=CC1CCCCC1.CCC(=O)CC=O.CC=CC=O",
+      "sha256": "b31fc9ca1562bd81db8e86a5d60fadbae28ec05f65a292844c55b3a141424a26"
+    },
+    {
+      "rowId": "C12C-EXEMP-8-sa-23",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-8-sa-23.svg",
+      "smiles": "O=CC=O.O=Cc1ccc(C=O)cc1.O=Cc1cccc(Br)c1",
+      "sha256": "f3e6ec1eb2261526a4cc58f128d7c9b441b513d05b8012a8cd55fc7088f9fd7c"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-la-77",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-la-77.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 14,
+      "bbox": [
+        80,
+        296,
+        540,
+        548
+      ],
+      "sha256": "bbbd2382ea974c11987f210a4996061c5b327ed0d4908df4475218e7e1883a9b"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-mcq-4",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-mcq-4.svg",
+      "smiles": "Nc1ccccc1.C1CCNCC1.NC1CCCCC1.CN",
+      "sha256": "861e074e4bd7b83e7e765ec2d6013210572122e630ff41cc4f815b5358202d1d"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-mcq-13",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-mcq-13.svg",
+      "smiles": "Nc1ccccc1.Nc1ccc([N+](=O)[O-])cc1.Nc1ccc(C)cc1",
+      "sha256": "97750d57ab0a20711a47bc645b9899cafbe84c2ddbfb3659c1a8b85ed2a2714f"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-mcq-18",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-mcq-18.svg",
+      "smiles": "CN.CNC.CN(C)C.Nc1ccccc1",
+      "sha256": "1281c8f2f961333ad62a03006f3d93a4f4da7c3437a263ff12f70acd0d4670dd"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-mcq-23",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-mcq-23.svg",
+      "smiles": "Nc1ccccc1.NC1CCCCC1.Oc1ccccc1.OC1CCCCC1",
+      "sha256": "7cb01e917e161cf0649d569fc2773a8c67a39b4a0b9a86d62ae8d083d592da49"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-mcq-24",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-mcq-24.svg",
+      "smiles": "Nc1ccccc1.N.c1cc[nH]c1.C1CCNC1",
+      "sha256": "6186865b234281ab980de17ccadc51db6620924d0efb2684fc0a6abe0b4733a5"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-mcq-52",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-mcq-52.svg",
+      "smiles": "CN(C)c1ccccc1",
+      "sha256": "c255cf2fbf833e948ccaa349a3c07ff6495d5028a6d1f00026ef65ca7ff879d6"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-42",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-42.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 10,
+      "bbox": [
+        90,
+        128,
+        400,
+        225
+      ],
+      "sha256": "e56ef8485a7e085e7fa888e8e1201949569716e8608418ef0eb5bb09d5830356"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-51",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-51.svg",
+      "smiles": "C=CCN",
+      "sha256": "d52d145434ebfa0a09e459d3874524ebb4987639393f16b5d2e1d120d9bcb7b3"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-55",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-55.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 10,
+      "bbox": [
+        80,
+        641,
+        520,
+        730
+      ],
+      "sha256": "0582d59f1d05d3bd45c1676aa26aecf077b0f571cd7184a1978aef6a0c7a1314"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-57",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-57.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 11,
+      "bbox": [
+        100,
+        118,
+        540,
+        221
+      ],
+      "sha256": "42ce8c1172da199ab2a4767269c314bd6c4cd586b39f13c4b5f7c5c61a142a7e"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-62",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-62.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 11,
+      "bbox": [
+        100,
+        458,
+        540,
+        594
+      ],
+      "sha256": "6715b5dfa6a766c1c7e35eef65da26b386bad35d7a3dd1a0f94b2d4bb83b47dc"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-63",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-63.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 11,
+      "bbox": [
+        100,
+        595,
+        540,
+        730
+      ],
+      "sha256": "19fb40388e92388f87a44f66fe432d296f28c038440d3fe643e762052a71109d"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-64",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-64.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 12,
+      "bbox": [
+        100,
+        90,
+        540,
+        195
+      ],
+      "sha256": "2f94bb81da66acd1099f9c954b7272cb2790bed4e91a5513244e41aeadaa4ddb"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-65a",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-65a.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 12,
+      "bbox": [
+        68,
+        197,
+        540,
+        310
+      ],
+      "sha256": "4c9307ce8dcd86593ee8a9063c93dce31a05df2d06f439f466bb36902e98b49f"
+    },
+    {
+      "rowId": "C12C-EXEMP-9-sa-65b",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-9-sa-65b.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep513.pdf",
+      "page": 12,
+      "bbox": [
+        68,
+        197,
+        540,
+        310
+      ],
+      "sha256": "4c9307ce8dcd86593ee8a9063c93dce31a05df2d06f439f466bb36902e98b49f"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-la-68",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-la-68.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep514.pdf",
+      "page": 12,
+      "bbox": [
+        195,
+        410,
+        340,
+        486
+      ],
+      "sha256": "e5844ab33ed7976bc0b1306df3b3ca7bb24438c8b2c4d3692b1bc0b6eeb7a670"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-mcq-4",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-mcq-4.svg",
+      "smiles": "OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O.OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "sha256": "de632e1b3162afa76c6866790eff9d1a05fce5001c28c7cc8e4979843118c766"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-mcq-15",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-mcq-15.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep514.pdf",
+      "page": 4,
+      "bbox": [
+        110,
+        505,
+        470,
+        655
+      ],
+      "sha256": "2208b5920d89941637e6d759be682fd27dc8df7dff65d428cd5d2ffa9488b5aa"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-mcq-17",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-mcq-17.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep514.pdf",
+      "page": 5,
+      "bbox": [
+        115,
+        235,
+        490,
+        395
+      ],
+      "sha256": "539afe93f2fbb16fae7c5abdf30abc5b0fe126dff6ebe2b50de25b2c1786825b"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-mcq-18",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-mcq-18.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep514.pdf",
+      "page": 5,
+      "bbox": [
+        140,
+        508,
+        470,
+        615
+      ],
+      "sha256": "ddc9b1adf53fd6e2e953d448273f3a9d579b8429dbf4f4c2a0b157e4ca29c67b"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-mcq-19",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-mcq-19.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep514.pdf",
+      "page": 6,
+      "bbox": [
+        70,
+        115,
+        480,
+        405
+      ],
+      "sha256": "0dfba92a0878c375486384e518cb92d99a5a674afe64acf038a0b22a5cf6a6ba"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-mcq-35",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-mcq-35.webp",
+      "sourcePdf": "3-ncert-exemplar/class-12/chemistry/leep514.pdf",
+      "page": 9,
+      "bbox": [
+        265,
+        95,
+        370,
+        205
+      ],
+      "sha256": "ecd5786f896acc9bd529a12273c30424827593f292b74d14632ed02b398aad25"
+    },
+    {
+      "rowId": "C12C-EXEMP-10-sa-47",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-EXEMP-10-sa-47.svg",
+      "smiles": "NCC(=O)O.NC(C)C(=O)O",
+      "sha256": "1a5b4d55bc472cb388ff1ddea8f25c4f3e32d77527b12a31ca387702c8360883"
+    },
+    {
+      "rowId": "C12C-LT-AKC-001",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-AKC-001.svg",
+      "smiles": "CC(C)CC(C)C=O",
+      "sha256": "e3c93400c79b4c5ab97e849368f9dcfff1582fadd8d0be569736c0f7712e49e1"
+    },
+    {
+      "rowId": "C12C-LT-AKC-052",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-AKC-052.svg",
+      "smiles": "CC(=O)C(C)CC(=O)O",
+      "sha256": "ed5880337af72f2ef6c0f4789b2936b8aa28467190c9255e869f7b012a717c6d"
+    },
+    {
+      "rowId": "C12C-LT-AMN-001",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-AMN-001.svg",
+      "smiles": "CCC(C)NC",
+      "sha256": "2aec5feece54ac6f041c99e04579a119f016d06409c011e21d591c036bbb2643"
+    },
+    {
+      "rowId": "C12C-LT-APE-001",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-APE-001.svg",
+      "smiles": "CCC(C)OC",
+      "sha256": "f18e25c0b23c85cbbacd8d3ab96c782ebff490115ce5ec20b99d93232ee05857"
+    },
+    {
+      "rowId": "C12C-LT-APE-009",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-APE-009.svg",
+      "smiles": "CCOC(C)C",
+      "sha256": "41c48ab4305f38fc19d47cf17b34c62588c173c88d312878339ac819f62d0709"
+    },
+    {
+      "rowId": "C12C-LT-APE-049",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-APE-049.svg",
+      "smiles": "Cc1ccc(Cl)c(O)c1",
+      "sha256": "fbb4a33def8430cd97b306233a7b5595f3198422b27f6f25876d4af38af1daea"
+    },
+    {
+      "rowId": "C12C-LT-APE-056",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-APE-056.svg",
+      "smiles": "Cc1ccc(O)cc1",
+      "sha256": "bc1daea32ec8ede887187c6ee1ba93b16566b8e73c4062ecb2bcc09f7cd0743c"
+    },
+    {
+      "rowId": "C12C-LT-APE-058",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-APE-058.svg",
+      "smiles": "CCOCC(C)C",
+      "sha256": "4b628333192bfbed06c7ad46dccbec70cd255af0b86c9adf2f51d316d21a5b05"
+    },
+    {
+      "rowId": "C12C-LT-BIO-046",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-BIO-046.svg",
+      "smiles": "NCC(=O)N[C@@H](C)C(=O)N[C@@H](CO)C(=O)O",
+      "sha256": "080ba13a645de42c02996ae6d7be2023026670f2d7f171f8792afe015350e38f"
+    },
+    {
+      "rowId": "C12C-LT-BIO-058",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-BIO-058.svg",
+      "smiles": "C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)O)O)O)O",
+      "sha256": "32194c2b3cccb1ba5804740e929c5a4da705fc4de0b6406cf554e2af2a1e44f5"
+    },
+    {
+      "rowId": "C12C-LT-BIO-060",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-BIO-060.svg",
+      "smiles": "C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O",
+      "sha256": "4a9d3024e44bfdddb62ab2c4d519d3b7f6d21d931dac93ab96c9f2c21d468d24"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-001.svg",
+      "sha256": "d501be800b348587452cfdf222c84553bf55dc1a9f8398929f468ee6e3ea4605"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-002.svg",
+      "sha256": "9abb1a6cfc50d9091a0b2aacfdeabab6baf48765937b7a58e0b54a8c23c3ae05"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-003.svg",
+      "sha256": "e14903e135f64adb59377e035e562a0d9aaae81f88197a159cfb76b8038743e1"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-004.svg",
+      "sha256": "345b408ca8112b6b81832f7c45deea41808b03d72a45abc82e67bdab0a2791ef"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-005.svg",
+      "sha256": "d675998dd541d09340feb8db6a016ecd1bdb9d74a27026aabce99962fcfb18ef"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-006.svg",
+      "sha256": "4988af034791ef14a319f27bd4c5dda88782d62721667defcf57cb8d20bfab58"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-007.svg",
+      "sha256": "1fe1e96b196ec734b9a7b2f4b06e9891ad2b63e0a23c5104552307f9be969893"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-008.svg",
+      "sha256": "0f5f847118f20fb806a6897e2c073e032051fd40efa76870c28733568d3c6fe1"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-009.svg",
+      "sha256": "5ba9ec269e31a08c2fe98a45b90f6ad8e9ce94a6454bd3a52cd9acf74c78afca"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-010A.svg",
+      "sha256": "847d9a4db8fac0927ef24557232e49f0a1afebeab19ce28a82dac74bc5619cd0"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AKC-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AKC-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AKC-010B.svg",
+      "sha256": "847d9a4db8fac0927ef24557232e49f0a1afebeab19ce28a82dac74bc5619cd0"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-001.svg",
+      "sha256": "e227f9c87460c4d7e49e865a6f5789cbd668e4b1d0342533c08b185bef106c35"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-002.svg",
+      "sha256": "8db7c05b7d9d997f83e75c854927073462399c65fcfd64a54cdb5fca1d5226aa"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-003.svg",
+      "sha256": "20f8e6017f06f12d9c008732543272e10cbd3818d07ccc180569e776f9934bac"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-004.svg",
+      "sha256": "4a4c0042ba49e340613efa81359574cfd1e2a1ad4dd7befaec82a3f79394ca16"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-005.svg",
+      "sha256": "8de3dba525e9f333a3b0372944bb43ce45bac4c2421c259b419720d5f035039c"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-006.svg",
+      "sha256": "1bd69af69ab51054fc4219b86a634c5f8a3ec900de07aba4d45016854dcd5101"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-007.svg",
+      "sha256": "5f5167800d9bf50a52970443b3f06177879338596c0489bbffcad2e5cbf44700"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-008.svg",
+      "sha256": "5acf1d4e9269e5e6a60e08e2be47215137efe715ee4b9d8dc5d94e5cc96ff10d"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-009.svg",
+      "sha256": "3e134a7ec7cb7237e451aaa4b8a299d4c308b295660326e37d232306451c9087"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-010A.svg",
+      "sha256": "2cee495b682567a2947a02b5dee429b809f719ac28badbb883bedfc70ecc3b14"
+    },
+    {
+      "rowId": "C12C-LT-DGM-AMN-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-AMN-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-AMN-010B.svg",
+      "sha256": "2cee495b682567a2947a02b5dee429b809f719ac28badbb883bedfc70ecc3b14"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-001.svg",
+      "sha256": "0b9c026026273ceba2ecbb67d335ed92d2f4fd7b87f9cf626224d17e1d61b89d"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-002.svg",
+      "sha256": "40bedbbfe60f6694ae85f1c376c0eaf847ea9fa795216a45381382dde5f54c19"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-003.svg",
+      "sha256": "66bba025bc6364ee5b056a848aca13324ae33d36fe61a7ce3e08d356c1db996e"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-004.svg",
+      "sha256": "14a284990428d944654430b4c6702ce864fee9017cc82b89f507502da7d6fa79"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-005.svg",
+      "sha256": "01b206fbc10849df3a3765c6a977bc611c4e1a5bc7af7fc596a146407fd72e7a"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-006.svg",
+      "sha256": "6f984b1204a9d72189ac0b46d2bc27582eaca15b8f3d14ef3860856b74ad0344"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-007.svg",
+      "sha256": "0299a0ecbf1a2c45feba4fd8515ea667ad0cae7421850b2cc230dc4f45cc2311"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-008.svg",
+      "sha256": "4d005d00a1028dbc689a314f0b53f77bb0e6caeeb3f2a2736d70235a89f0c880"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-009.svg",
+      "sha256": "6793e511a1c942b7252b5931c224bbe93a0f05c7d24d27e6f60e59a41fff21cd"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-010A.svg",
+      "sha256": "d8a9573b67fc5c6186738fe1356284437d0dbc6e0af8e230c2d9a9d60f85f1b0"
+    },
+    {
+      "rowId": "C12C-LT-DGM-APE-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-APE-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-APE-010B.svg",
+      "sha256": "d8a9573b67fc5c6186738fe1356284437d0dbc6e0af8e230c2d9a9d60f85f1b0"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-001.svg",
+      "sha256": "f0f4f26bc58979987c649d940d247a2bb58c27d2bc53a5395e89227a6d214eb4"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-002.svg",
+      "sha256": "3b260c15a4ddea5ceb88cf74a33b8d562403aa3744bf7ec304d1b1a30b0e049b"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-003.svg",
+      "sha256": "a08d1b8f76209821c92e7543395966b8714ba70bf0421675bc2a707d129145cc"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-004.svg",
+      "sha256": "adb77100f0ed086bffeaa08c07834e4aec2064967ef9a6aa1a8212494c701d54"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-005.svg",
+      "sha256": "7482f940130ba31c6ab963839b67cad821c56595e53c75ee1131c561c5bedf51"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-006.svg",
+      "sha256": "69ede67dcc1e425b1194a6ebada172cae5f2154bcb3ad0d3975e8bb3cda5f88c"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-007.svg",
+      "sha256": "f4ffbfa3bc5220a94b23d71df6d877a96efc3ecce03a74e5d07462e904cb4a7a"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-008.svg",
+      "sha256": "f5c4cf9955d2e2df485cb3187c35886d496818f323ef8f880c5c1d9c1a7b6e33"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-009.svg",
+      "sha256": "f65d1e2f5aa580acb9de109df0791324e551da332c9d3dbf18615b8968ec74d6"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-010A.svg",
+      "sha256": "bc5492c055c52c89758264e2f542494a98f7b59b39863a8eacfd585c18107dc2"
+    },
+    {
+      "rowId": "C12C-LT-DGM-BIO-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-BIO-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-BIO-010B.svg",
+      "sha256": "bc5492c055c52c89758264e2f542494a98f7b59b39863a8eacfd585c18107dc2"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-001.svg",
+      "sha256": "66555937ab52933c98420993c67a0381fdf63fb3ab266ff67decf46f5ef05cfd"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-002.svg",
+      "sha256": "e45f7495ea2614e837ceb3264b2e057e62a58a05f6c6700e7f289da28a8036d0"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-003.svg",
+      "sha256": "eb572492d884c8ec15acc3cf6a6a94a485edbcefc0c819671ca8c559cc6df435"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-004.svg",
+      "sha256": "21d143bf97bd9ecaa148e1d5eba5f64982696e82110dba87eb7d1231caf48d39"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-005.svg",
+      "sha256": "dd929a25a1030a4dc827e67d41028cc33af7d859f618c4eb7d3f1f193199afe4"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-006.svg",
+      "sha256": "6c96a9c45bb0e18ada4f8af7d8ae62d8d6eb251bebe129680bc7d76592883ce7"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-007.svg",
+      "sha256": "fc24141c09cab69c7e2e29d5234fa40ab41bfb0eaa5180421952186fcbf070c2"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-008.svg",
+      "sha256": "72cb5a0da13e0d6bff5112779ebe89bf736717a787ccd37d5cf69815dc34be08"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-009.svg",
+      "sha256": "ac55132d149b686b51b6465aca3a92f70e56d70a9a4b5d705b6001cbb1c3d5b7"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-010",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-010.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-010.svg",
+      "sha256": "11a4f6aa0cd8a04f2a0ad7dde05282a1c845de955ad32f5a95f59343762e7aa5"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-011A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-011A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-011A.svg",
+      "sha256": "ec32bbef8d4444fe6c6dac31ce9a545cb4ce376ce4e86a46f290c26465efe1fb"
+    },
+    {
+      "rowId": "C12C-LT-DGM-CORD-011B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-CORD-011B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-CORD-011B.svg",
+      "sha256": "ec32bbef8d4444fe6c6dac31ce9a545cb4ce376ce4e86a46f290c26465efe1fb"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-001.svg",
+      "sha256": "e5c3f097f956de655b95a73cc8a1650609744e563b512cf7220128183d2126b1"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-002.svg",
+      "sha256": "3931fbdfddd6981538fd695f9303d70580c134c53bddc2c9a387e4e7c6065b84"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-003.svg",
+      "sha256": "e100cba3dde3d6df5d20235aff0c5087ddf8db304390ab83b75512ad5c6e947e"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-004.svg",
+      "sha256": "5ee9eefec6239a763bada2d866ebfd3a0d89018e2afdd67447d9cf6ba9f35840"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-005.svg",
+      "sha256": "0d9afca16b0c441994442a246f820907e3c336b725bdd7a95c183526b5f85397"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-006.svg",
+      "sha256": "1172db1bf5f2b7cdfe9dbb2b55e404693c361e2fa7f50abf746701c56136ea90"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-007.svg",
+      "sha256": "957f7aa8f2c0e36feb06387ebf3ec606891fbbc3b1b63165a90ab888919f1b51"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-008.svg",
+      "sha256": "97144c8b4a5fcd0e52d324da01169cc7c076728a239e002261891f1d78268333"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-009.svg",
+      "sha256": "79feef6e33edb6385f3aae639a9248649fadc3f0db4b429fc3b7412a87bbb013"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-010A.svg",
+      "sha256": "903aae4ce4b3e47ee91fb35440af7774b05e1ddb829a76ee500a11f5afef9bb3"
+    },
+    {
+      "rowId": "C12C-LT-DGM-DFB-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-DFB-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-DFB-010B.svg",
+      "sha256": "903aae4ce4b3e47ee91fb35440af7774b05e1ddb829a76ee500a11f5afef9bb3"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-001.svg",
+      "sha256": "6190128fcb13f281dbbbb86c9bf83504609dc3f366630e1e3668da22a5b2e33a"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-002.svg",
+      "sha256": "125d03f5cac249f399303cb8c6b015c1169e42032c74f42566ade51ef12c2396"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-003.svg",
+      "sha256": "41e7d354809f37e14e9fc9e82f3d5ed74d3c67104253870869477c6539a039ec"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-004.svg",
+      "sha256": "39ea4b705a2bde26ea4adeb276f104c76f6756adb2d683dfc9622f1713af6d95"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-005.svg",
+      "sha256": "1c3786a5cbb21fab0738b3c93fec03d8ca7ac53b93560d9299bc1da3c93df9cf"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-006.svg",
+      "sha256": "cfa6e379ef9c43fc50354bb2ae368a804a54de98f7e5b0dce8410d6eccd4ca9e"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-007.svg",
+      "sha256": "a284cbdfa532f241ae2193fda1f2116539107b86904faf4a9ab69f7156752d84"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-008.svg",
+      "sha256": "ad2bf58e3f2006d27754f5c627c558fe91c4d82af5a0a72cd2a8a766243960c1"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-009.svg",
+      "sha256": "5fcba1c380768afe179fa0db35df1670ae91e0dfdc71079d60cc4b28ee3f280c"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-010A.svg",
+      "sha256": "24d41dd2d67c1748da6eadc510ec493a730d21103b9a4e90253ffe2d6feb9ded"
+    },
+    {
+      "rowId": "C12C-LT-DGM-ELC-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-ELC-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-ELC-010B.svg",
+      "sha256": "24d41dd2d67c1748da6eadc510ec493a730d21103b9a4e90253ffe2d6feb9ded"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-001.svg",
+      "sha256": "f90e240fee8541c7d4834c569077887874d6c0f52695f4ffe431e1b222306317"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-002.svg",
+      "sha256": "f64c9f21dacaffb4670ea70173a3acb63418cce50d62c1ba44db4e3f79e7fd48"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-003.svg",
+      "sha256": "62444f6c5860e9be80c9d4079c7c8b1394965f6807086ba34768168828ade451"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-004.svg",
+      "sha256": "d54ae88f525102a4c8ca2c621897eca0eee70f2b92f952a1aab7bfbf94780364"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-005.svg",
+      "sha256": "8b0e84d6506a7dfa342381482dec5d4329e5984a80e6e9d0630379fdd8e186cc"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-006.svg",
+      "sha256": "bada01007e7ea7bf1231908a7c3a4d7e4203ded3c58634de2ae3b93a267beb58"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-007.svg",
+      "sha256": "16bd273281cd409733dbf2c1b6a91ecb1a2d906040c24ed1eebc0d74b494e0f2"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-008.svg",
+      "sha256": "418180859d26cadb8e7cedd3adacd321f0375f9b65eae5a0db422b21e102850a"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-009.svg",
+      "sha256": "fd6db5b150f9a5532c3f9b954bcd286baa3ff24992961eb17aa8a7aabcdf9624"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-010A.svg",
+      "sha256": "e39129c2d669ea21df59f842f5e1052fdbb9ef81374448fb7e1d430364265172"
+    },
+    {
+      "rowId": "C12C-LT-DGM-HAL-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-HAL-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-HAL-010B.svg",
+      "sha256": "e39129c2d669ea21df59f842f5e1052fdbb9ef81374448fb7e1d430364265172"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-001.svg",
+      "sha256": "15b4bc486cf7b5cbbdb4cb3b91434ce6954fc65f39d1d5ff3a7f1ba4f0c7ce30"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-002.svg",
+      "sha256": "fd759af64a7ae27c4f5a3eb615e25fc4113978181b9f04850e10987391def7df"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-003.svg",
+      "sha256": "501bd6d8b5f68dc41a53974adef9eb37d75d94bc8402dcfca97febc54288d356"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-004.svg",
+      "sha256": "c895a9bd637d3856ccc83729591152dafd89405d5dc211627c3d7b364d76fccf"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-005.svg",
+      "sha256": "07d257bfa479c9c5f0e8e00825f22fca828c05da9750e03929c30bf33333582c"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-006.svg",
+      "sha256": "02f1667f3018aac189c7b5ae4300718fcc18a3588e93ac9cf932d4634ff37409"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-007.svg",
+      "sha256": "89aa0f3238030d11ca6f2681fd46b6e696687c9bc24d019b8b4d5ff09a4d7d89"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-008.svg",
+      "sha256": "304aed52615d2a2ef0bea44c4c751cf9aa0dbc4bf02f7c8764106aab82949751"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-009.svg",
+      "sha256": "a035df29c83cf83d15f7f4cadc75b330b21813299c637ac10d26847f66a75a16"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-010",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-010.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-010.svg",
+      "sha256": "a5a749ba08bcd46581c965702dd32fe148b999baaeb6f7dcb46ebd3d8a4faa4e"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-011A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-011A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-011A.svg",
+      "sha256": "ea173097f58efcd22a6f9d878bb601512bee865079f5295ce662e480a566fbe3"
+    },
+    {
+      "rowId": "C12C-LT-DGM-KIN-011B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-KIN-011B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-KIN-011B.svg",
+      "sha256": "ea173097f58efcd22a6f9d878bb601512bee865079f5295ce662e480a566fbe3"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-001",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-001.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-001.svg",
+      "sha256": "0e192b90133732b788a61d38addb153dc364d8f527e3b8cd8e103c47c55ab7dc"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-002",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-002.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-002.svg",
+      "sha256": "59f086243805a4ccedb6b0ef4242f30ff38bddff06a8dacf744fdafa6f2c95b8"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-003",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-003.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-003.svg",
+      "sha256": "99f46228f5632174ca4f2e56b3b1ad2e59137120e1085194562fd217b87f923e"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-004",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-004.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-004.svg",
+      "sha256": "f831699cd79325ba2b06a80dcd464ac9c0d4790dbbe3fe9662c02771f894b30d"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-005",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-005.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-005.svg",
+      "sha256": "1c40c15c7ded44289c1c1cdbd477eff01c2dc3ecddb708c79e99aced504278de"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-006",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-006.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-006.svg",
+      "sha256": "b0f1bb3049bb1548e0903168e52335ac9061e9d2e0982051cfcf88040bcc1596"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-007",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-007.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-007.svg",
+      "sha256": "6180efeace3de31b13a1f6bb98a0a3697be863a76dd02fd9295c22557afa3bc0"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-008",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-008.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-008.svg",
+      "sha256": "236be1dbf49d69682d17ba03b7c5d3bdc9d6ecf1b9264c6c667b8aaba1b56a99"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-009",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-009.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-009.svg",
+      "sha256": "818cfb61a37f3160de546678fa02316c9bf67f2e9460cb7a728b0f8e768bcc5b"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-010A",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-010A.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-010A.svg",
+      "sha256": "7ee982da1811fc72344399fceb55e51380f8503629ce7f6a825c3211ee492464"
+    },
+    {
+      "rowId": "C12C-LT-DGM-SOL-010B",
+      "kind": "svg",
+      "file": "/figures/c12-chem/C12C-LT-DGM-SOL-010B.svg",
+      "sourceSvg": "auth-dgm/figs/C12C-LT-DGM-SOL-010B.svg",
+      "sha256": "7ee982da1811fc72344399fceb55e51380f8503629ce7f6a825c3211ee492464"
+    },
+    {
+      "rowId": "C12C-LT-HAL-001",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-HAL-001.svg",
+      "smiles": "CCC(Cl)C(C)C",
+      "sha256": "aa4811c7d2de331c4a9aa9abb823f19315e748a7ebb8cb1924e46548705f1b85"
+    },
+    {
+      "rowId": "C12C-LT-HAL-007",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-HAL-007.svg",
+      "smiles": "CCC(C)(Br)CCC",
+      "sha256": "e3d34a6b3a2a007159855bddf23ab6ad32119b541cf65e0e2ca817837eed4771"
+    },
+    {
+      "rowId": "C12C-LT-HAL-049",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-HAL-049.svg",
+      "smiles": "Cc1cccc(C)c1Cl",
+      "sha256": "7117a62afc5175c7afd085046b776edda47a8224eccfc3cc698c22c20f38fe4e"
+    },
+    {
+      "rowId": "C12C-LT-HAL-068A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-HAL-068A.svg",
+      "smiles": "Nc1ccccc1",
+      "sha256": "63db6a891771a7b0495e3cc8bef3abdac742a8f9779173555cfaaff5b602415c"
+    },
+    {
+      "rowId": "C12C-LT-HAL-068B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-LT-HAL-068B.svg",
+      "smiles": "Nc1ccccc1",
+      "sha256": "63db6a891771a7b0495e3cc8bef3abdac742a8f9779173555cfaaff5b602415c"
+    },
+    {
+      "rowId": "C12C-NCERT-6-eg-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-eg-2.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 5,
+      "bbox": [
+        40,
+        135,
+        420,
+        272
+      ],
+      "sha256": "78e78b3fe0cf6d26468d1f99694303e160f9371b046d25fe50d3067e75ad9658"
+    },
+    {
+      "rowId": "C12C-NCERT-6-eg-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-eg-4.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 9,
+      "bbox": [
+        60,
+        70,
+        500,
+        190
+      ],
+      "sha256": "7f4ce6361090ce0ccbce1c098383255dc05fdef76546f638ef8efbaba00ea1af"
+    },
+    {
+      "rowId": "C12C-NCERT-6-eg-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-eg-6.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 16,
+      "bbox": [
+        60,
+        462,
+        420,
+        538
+      ],
+      "sha256": "88df7bd076bdc0ffa8e0a4f31f1ca2a170cec7126f9cfff50aabe6d18804d020"
+    },
+    {
+      "rowId": "C12C-NCERT-6-eg-8",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-eg-8.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 19,
+      "bbox": [
+        60,
+        548,
+        520,
+        700
+      ],
+      "sha256": "8b3569c638adc5595c18149a22a5eabc857125821d7a931b03a7f2b383f1bc23"
+    },
+    {
+      "rowId": "C12C-NCERT-6-ex-14b",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-ex-14b.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 32,
+      "bbox": [
+        100,
+        344,
+        520,
+        391
+      ],
+      "sha256": "6db751c0d2fdfe0e04cd2938ecbda45a916482a64d11dd7dc4e3bea204541028"
+    },
+    {
+      "rowId": "C12C-NCERT-6-in-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-in-5.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 9,
+      "bbox": [
+        55,
+        462,
+        520,
+        610
+      ],
+      "sha256": "79f24583c698c542534217c819d20dd5c3f968eaf4d0cf1ce753b0942e20262a"
+    },
+    {
+      "rowId": "C12C-NCERT-6-in-7",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-in-7.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 28,
+      "bbox": [
+        80,
+        352,
+        510,
+        445
+      ],
+      "sha256": "b3e28db9de9de379e781d4bd41c972c60eb92d3a4bba75010509e032989cc786"
+    },
+    {
+      "rowId": "C12C-NCERT-6-in-8",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-in-8.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 28,
+      "bbox": [
+        90,
+        455,
+        510,
+        512
+      ],
+      "sha256": "773c901ca797bc5c9b17f7a336322ad2743f9379ecc4f92ec7e9dbd7ecf205ad"
+    },
+    {
+      "rowId": "C12C-NCERT-6-in-9",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-6-in-9.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech201.pdf",
+      "page": 28,
+      "bbox": [
+        80,
+        540,
+        510,
+        672
+      ],
+      "sha256": "964fcf25959cf2c5366a711119c3288aa6cba4d1cd596302733147ba22514f9d"
+    },
+    {
+      "rowId": "C12C-NCERT-7-eg-1",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-NCERT-7-eg-1.svg",
+      "smiles": "CC(Cl)C(C)C(C)CO.CC(C)OCC.Cc1cccc(C)c1O.CCOC1CCCCC1[N+](=O)[O-]",
+      "sha256": "a0b4de03882233a19e9309daead6d6af1ddc9c8048a6d45aa8d0aa594e39e590"
+    },
+    {
+      "rowId": "C12C-NCERT-7-ex-1a",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-ex-1a.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 30,
+      "bbox": [
+        115,
+        98,
+        540,
+        204
+      ],
+      "sha256": "4444ea942345671e7cfed60d886aa7d7f9653dec2047706886a1ab5c53a2b6ab"
+    },
+    {
+      "rowId": "C12C-NCERT-7-ex-1b",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-ex-1b.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 30,
+      "bbox": [
+        115,
+        208,
+        540,
+        294
+      ],
+      "sha256": "74c16573e99dd03231bc735f3f891b7a7fc299d3de11b9a0464df63014e619de"
+    },
+    {
+      "rowId": "C12C-NCERT-7-ex-1c",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-ex-1c.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 30,
+      "bbox": [
+        115,
+        292,
+        540,
+        350
+      ],
+      "sha256": "940d421da8850899fde75c777183bb18710856c60c0aeb3eb4168199a12968c2"
+    },
+    {
+      "rowId": "C12C-NCERT-7-ex-23",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-ex-23.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 32,
+      "bbox": [
+        115,
+        60,
+        540,
+        184
+      ],
+      "sha256": "a38fec82b194a234ecb3f4f801e3ec84d84724620e5b92c82b8fc75510a31a31"
+    },
+    {
+      "rowId": "C12C-NCERT-7-ex-32",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-ex-32.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 32,
+      "bbox": [
+        115,
+        449,
+        540,
+        580
+      ],
+      "sha256": "a199fb965e8395b34abdf20372bee332d070fd253d1f0434454ec3fcbce1d640"
+    },
+    {
+      "rowId": "C12C-NCERT-7-in-1",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-in-1.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 3,
+      "bbox": [
+        50,
+        440,
+        450,
+        625
+      ],
+      "sha256": "11ed5aac6e7485892526512448080ea2065746633765f01a9e9d96d4d5aee24a"
+    },
+    {
+      "rowId": "C12C-NCERT-7-in-3",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-in-3.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 6,
+      "bbox": [
+        40,
+        380,
+        576,
+        510
+      ],
+      "sha256": "9b9359eaf86a3da3b78a9275fc23492d127c59375beeb7d854c3967da81d687d"
+    },
+    {
+      "rowId": "C12C-NCERT-7-in-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-in-4.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 11,
+      "bbox": [
+        46,
+        66,
+        490,
+        164
+      ],
+      "sha256": "8e8bca0020ca36146c61ce05f51a7ac7df946e8d17411a170ab6468e70647705"
+    },
+    {
+      "rowId": "C12C-NCERT-7-in-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-in-5.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 11,
+      "bbox": [
+        46,
+        165,
+        490,
+        315
+      ],
+      "sha256": "833d03ca080637e54f6c64f9cd367885f25b111168a5ddfceadab3ff6a1fe675"
+    },
+    {
+      "rowId": "C12C-NCERT-7-in-8",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-NCERT-7-in-8.svg",
+      "smiles": "[O-]c1ccccc1[N+](=O)[O-].[O-]c1ccc(cc1)[N+](=O)[O-]",
+      "sha256": "957d1e9ff05eaf8d8e1810388e74770e4159031190c565f43ae2ba77b27b88d2"
+    },
+    {
+      "rowId": "C12C-NCERT-7-in-11",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-7-in-11.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech202.pdf",
+      "page": 28,
+      "bbox": [
+        55,
+        556,
+        535,
+        668
+      ],
+      "sha256": "e181bd31cb9d40dc59184fb2510e8eef4907291ec61321a22294896da476a96c"
+    },
+    {
+      "rowId": "C12C-NCERT-8-ex-17a",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-8-ex-17a.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech203.pdf",
+      "page": 31,
+      "bbox": [
+        42,
+        65,
+        500,
+        187
+      ],
+      "sha256": "2f3b1c2c063a24679f849ffdf2a7fecb3a6b4607acb13cf9decd88ec2fe954f3"
+    },
+    {
+      "rowId": "C12C-NCERT-8-ex-17b",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-8-ex-17b.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech203.pdf",
+      "page": 31,
+      "bbox": [
+        42,
+        187,
+        500,
+        277
+      ],
+      "sha256": "5bdcf6f88fe647c201d2cbe4b5b7deeb5ec402aa2c08bddfaed4d944f4b4bd29"
+    },
+    {
+      "rowId": "C12C-NCERT-8-ex-17c",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-8-ex-17c.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech203.pdf",
+      "page": 31,
+      "bbox": [
+        42,
+        283,
+        500,
+        388
+      ],
+      "sha256": "55b0ca4fcf5247c1e9273bc22e7c4db8d740f3ad6f8e88b48bcd755737660e02"
+    },
+    {
+      "rowId": "C12C-NCERT-8-in-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-8-in-2.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech203.pdf",
+      "page": 8,
+      "bbox": [
+        85,
+        508,
+        530,
+        695
+      ],
+      "sha256": "f9547238d5d91fd4734080411052f1b0e99f8b3fa9958666f2ac4f171bcab08c"
+    },
+    {
+      "rowId": "C12C-NCERT-8-in-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-8-in-5.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech203.pdf",
+      "page": 17,
+      "bbox": [
+        95,
+        288,
+        495,
+        512
+      ],
+      "sha256": "e1230ab74db37000760438dd7fe7442ca19655afa2047b96f95d5b577cf8469b"
+    },
+    {
+      "rowId": "C12C-NCERT-8-in-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-NCERT-8-in-6.webp",
+      "sourcePdf": "2-ncert-textbooks/class-12/chemistry-part2/lech203.pdf",
+      "page": 19,
+      "bbox": [
+        45,
+        358,
+        520,
+        520
+      ],
+      "sha256": "67a4290014ef2a0607bc77dbe8e9c3dfcdbfef15f9ff298389449a0ab2b86675"
+    },
+    {
+      "rowId": "C12C-NCERT-8-in-9",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-NCERT-8-in-9.svg",
+      "smiles": "OC(=O)c1ccc(C(F)(F)F)cc1.OC(=O)c1ccc(C)cc1",
+      "sha256": "42c4df09f7f42d5671a348a67b5ad64fdd496cd38b72e1dd54afa12d9377b110"
+    },
+    {
+      "rowId": "C12C-NCERT-9-in-1",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-NCERT-9-in-1.svg",
+      "smiles": "Nc1cccc2ccccc12.CN(C)c1cccc2ccccc12.CCC(CC)N.CCNCC",
+      "sha256": "7dff37fb73fd8c4ed8a8361791885723154ae7cd6ed0fcd2bd97244e4b869332"
+    },
+    {
+      "rowId": "C12C-PYQ-2018-56-1-05",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2018-56-1-05.svg",
+      "smiles": "CC(O)C(C)(C)CC",
+      "sha256": "42aa744c5a0b27fa194af31e95204c89775157feecf634e7dd808a5aa3acbd10"
+    },
+    {
+      "rowId": "C12C-PYQ-2018-56-1-17",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2018-56-1-17.svg",
+      "smiles": "CC(C)C(C)O.CC(C)C(O)C(C)C",
+      "sha256": "27b2c90e8a1070916340b8658ad3a8402e7d4b4ed86e9f5fcf77e410b565a464"
+    },
+    {
+      "rowId": "C12C-PYQ-2018-56-1-19",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2018-56-1-19.svg",
+      "smiles": "O=C1CCCCC1CC(=O)OC",
+      "sha256": "3ef6cd0d6f5f375fda1ab278c5f5db14494100f6607b823ab4ed37ab5a9b6c8d"
+    },
+    {
+      "rowId": "C12C-PYQ-2018-56-B-18",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2018-56-B-18.svg",
+      "smiles": "Clc1cccc(Cl)c1[N+](=O)[O-]",
+      "sha256": "8884653a1f46f3712f9d4d2bc2faef0522bd670aea9f80f70d153b7a54c8de6d"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-1-2-05",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-1-2-05.svg",
+      "smiles": "OS(=O)(=O)c1ccc(Cl)cc1",
+      "sha256": "19c52ef39168c277300b707ce868cce5b6ad7d1de10104c758b5a5fb1cb0818a"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-2-1-08",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-2-1-08.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2019/question-papers/56-2-1 Chemistry.pdf",
+      "page": 4,
+      "bbox": [
+        40,
+        432,
+        523,
+        642
+      ],
+      "sha256": "f24a752d5645af20fd81a0f044fc45bb8abddac9c4cd06e903ada98236f9ce6b"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-2-1-22A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-2-1-22A.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2019/question-papers/56-2-1 Chemistry.pdf",
+      "page": 11,
+      "bbox": [
+        50,
+        348,
+        380,
+        552
+      ],
+      "sha256": "095a2185054a70ab04e6ef8feb9c135f9a5cccb0c24d71ad545180fd166e4636"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-3-1-01",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-3-1-01.svg",
+      "smiles": "C=CC(C)=O",
+      "sha256": "22ecad1b6aefeff5f7d1fe0b11ceea24be2950a0da0c71439b5943167bbff56f"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-3-1-21",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-3-1-21.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2019/question-papers/56-3-1 Chemistry.pdf",
+      "page": 10,
+      "bbox": [
+        40,
+        480,
+        523,
+        650
+      ],
+      "sha256": "0af4bb07011d45b2c6908303ec1edd58b8129e87dc307c7035733eae4fc3ea15"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-3-3-01",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-3-3-01.svg",
+      "smiles": "CCC(=O)Cc1ccccc1",
+      "sha256": "25677e0b4341e4ffe28971fa2b64c5545d06816f9ed0b04c4481a77ac6ba29bd"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-4-1-20B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-4-1-20B.svg",
+      "smiles": "CC=CC(C)(C)Br",
+      "sha256": "3d1ab392772c5ae306c8bfbf72cd01ac55e4e7033d6cfed17d9a732946497b0e"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-4-1-21",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-4-1-21.svg",
+      "smiles": "CC(C)(O)CC",
+      "sha256": "4527639556d35e8e68922f56c8f16edc9c0d84b37ac1df7bf015448e515a765f"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-4-1-25A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-4-1-25A.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2019/question-papers/56-4-1 Chemistry.pdf",
+      "page": 12,
+      "bbox": [
+        125,
+        300,
+        300,
+        400
+      ],
+      "sha256": "f56694dd6a9a1223ce244c050991eb661226c1823e4111461dae76c558470de9"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-4-3-04",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-4-3-04.svg",
+      "smiles": "ClCCc1ccccc1",
+      "sha256": "80a782142a42608b5e8aa1bbc7cdbacd220a75b6166659a36e7a346118c85561"
+    },
+    {
+      "rowId": "C12C-PYQ-2019-56-B-27A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2019-56-B-27A.svg",
+      "smiles": "Oc1cccc(C=O)c1",
+      "sha256": "a0cd711b1967b92cd3512fee7ad827e51046cdc0c59715c83cbaf771d30bdd7e"
+    },
+    {
+      "rowId": "C12C-PYQ-2020-56-1-1-15",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2020-56-1-1-15.svg",
+      "smiles": "CCC(C)(C)C(=O)O",
+      "sha256": "2d6869106b6b18c20a60f976d56895402f3de9adf664930c092396268629e2a7"
+    },
+    {
+      "rowId": "C12C-PYQ-2020-56-1-1-23",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2020-56-1-1-23.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2020/question-papers/56-1-1 Chemistry.pdf",
+      "page": 11,
+      "bbox": [
+        55,
+        235,
+        500,
+        460
+      ],
+      "sha256": "0fc05a3787b81adaf505543e468ab77daa7057f5d93bf56395096598af130c89"
+    },
+    {
+      "rowId": "C12C-PYQ-2020-56-2-1-15",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2020-56-2-1-15.svg",
+      "smiles": "CCC(C)(C)O",
+      "sha256": "f79836232fc8c21965e5f0e0b96029476ab160f1bde5f3769a2217be494b5192"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-1-1-23B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-1-1-23B.svg",
+      "smiles": "Oc1ccccc1C=O",
+      "sha256": "5d1c30645da1f23f7db3952212d0fe2fd182d2f95e1a7f30e82d7b617438eaf2"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-1-1-27",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-1-1-27.svg",
+      "smiles": "Oc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]",
+      "sha256": "812092c27ffebfd2cc85e18b2bad4faefef21ed74affae9713acbf65adf20c8a"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-1-3-24",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-1-3-24.svg",
+      "smiles": "CCN(C)c1ccccc1",
+      "sha256": "125b9a6fc7191fe3b5f7605c3fbc49bdf8813d7b20872966a992ff6c0cab72e1"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-2-1-27",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-2-1-27.svg",
+      "smiles": "BrC1CCC1",
+      "sha256": "0f06a4e41de1d89d9640e417f60ca8e0bce370952146ee0f0aed91361e64896e"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-2-1-31B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-2-1-31B.svg",
+      "smiles": "O=C1CCCC(C=O)C1",
+      "sha256": "168f03ee8959957cdf18be4faf929712ff3ac01a28598bc6f903946c3ef9a6f6"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-4-1-03",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-4-1-03.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2023/question-papers/CHEMISTRY/CHEMISTRY/56_4_1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        65,
+        100,
+        505,
+        345
+      ],
+      "sha256": "8aaf42634cd85ff1963719bc400613e9fdb870151a3f291857bed6fbd6ef9347"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-4-2-07",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-4-2-07.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2023/question-papers/CHEMISTRY/CHEMISTRY/56_4_2_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        27,
+        554,
+        547,
+        767
+      ],
+      "sha256": "f8b752260e52cfe39d60ab0c130845c0050d20a1fb78a3f5d275af18402a4abd"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-5-1-24A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-5-1-24A.svg",
+      "smiles": "[NH3+]c1ccc(cc1)S(=O)(=O)[O-]",
+      "sha256": "fc19f3ef4ade585b09f5541a415a301ec310d88c41905f3a70a41e3e446cdfda"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-56-5-1-35",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-56-5-1-35.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2023/question-papers/CHEMISTRY/CHEMISTRY/56_5_1_Chemistry.pdf",
+      "page": 23,
+      "bbox": [
+        176,
+        392,
+        400,
+        627
+      ],
+      "sha256": "fb9d53917b5790043bf9350d241022e144262c1f44439407ab08261a4dac402b"
+    },
+    {
+      "rowId": "C12C-PYQ-2023-COMPTT-56C1-21A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2023-COMPTT-56C1-21A.svg",
+      "smiles": "CCC1CCC(Cl)CC1",
+      "sha256": "efff3178e3edb1be521642bf63c3158c920bf0cdbf41ea06cd50bdca6eb122a2"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-1-06",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-1-06.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-1_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        50,
+        85,
+        340,
+        250
+      ],
+      "sha256": "262a31227e7b0b9b60c74f7a61de2546613df8acf37406ae1b5bce0cb42f75de"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-1-20A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-1-20A.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-1_Chemistry.pdf",
+      "page": 13,
+      "bbox": [
+        50,
+        95,
+        420,
+        250
+      ],
+      "sha256": "20dd7196c9a5b75522427bbe030e5711218b384ab6242091f80396ec995ee781"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-1-26",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-1-26.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-1_Chemistry.pdf",
+      "page": 17,
+      "bbox": [
+        50,
+        180,
+        420,
+        420
+      ],
+      "sha256": "601dea19c8b9fe0c2352e5b8daf4d1e4133b90c1ad5d14be0e40e499d1c641cf"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-1-32",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-1-32.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-1_Chemistry.pdf",
+      "page": 25,
+      "bbox": [
+        50,
+        80,
+        560,
+        415
+      ],
+      "sha256": "006eeff4625acfda3f86def9fa5c60a91d75ddd83e8c7aab4e41632eee71d2d0"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-3-07",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-3-07.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-3_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        55,
+        70,
+        560,
+        285
+      ],
+      "sha256": "cbd51765f82c6c17d650517a7e4cc95f9e66a44242555bf7add6621ec1ac97fb"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-3-08",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-3-08.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-3_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        55,
+        265,
+        560,
+        470
+      ],
+      "sha256": "98667c2f2ad568bffcc6f806eee21caaf79df8aa8c47f78e5e3de3585e0ece97"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-1-3-19",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-1-3-19.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-1-3_Chemistry.pdf",
+      "page": 13,
+      "bbox": [
+        55,
+        240,
+        420,
+        440
+      ],
+      "sha256": "99b2a967d9f14cf43f89ef163acb03eda5e9c3a3d0e2530af699b9549a1fd21f"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-1-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-1-04.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        50,
+        252,
+        570,
+        405
+      ],
+      "sha256": "52a41035833cba5a5176cbd7dc7cb85adc518c8c5665e324580ce26d4fd491b9"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-1-05",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-1-05.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        50,
+        415,
+        570,
+        565
+      ],
+      "sha256": "17a936c8988cb1848abd67e8ce706b8295cc7323668e1e3d6c66d688ec094b48"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-1-06",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-1-06.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        50,
+        562,
+        570,
+        772
+      ],
+      "sha256": "532a2cd18d061a42282c9af66d0895749f3b7046af85ffaa5d804aec364ecc76"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-1-20",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-1-20.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-1_Chemistry.pdf",
+      "page": 13,
+      "bbox": [
+        55,
+        225,
+        570,
+        410
+      ],
+      "sha256": "a009b37b122eaae24f74bae3106a6bbb2de7719cc9b662a451e0109baf219f8d"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-2-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-2-04.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-2_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        35,
+        240,
+        330,
+        495
+      ],
+      "sha256": "302134de98e0c6ee28cb9a9217072bf8336cf10b413f6a8beb4bc70b457a8aad"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-2-18",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-2-18.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-2_Chemistry.pdf",
+      "page": 11,
+      "bbox": [
+        30,
+        580,
+        560,
+        765
+      ],
+      "sha256": "e5ebaab7e68dda725e347950fd09c6dd8a48b1a6b6ae9e9eef1e11306b914c1b"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-2-3-17",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-2-3-17.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-2-3_Chemistry.pdf",
+      "page": 11,
+      "bbox": [
+        30,
+        500,
+        560,
+        640
+      ],
+      "sha256": "37e778246d8cfa5c007331139ac44d2ce324fcd3197f31c1c1f15e135b10ce01"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-3-1-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-3-1-04.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-3-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        25,
+        290,
+        330,
+        660
+      ],
+      "sha256": "1c23b462e939e7267c707b576109d246c6ba5dba6304a56fed11e70996e8c040"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-3-2-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-3-2-04.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-3-2_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        40,
+        85,
+        560,
+        460
+      ],
+      "sha256": "a5dac133c6c9685069569b087b52fa7e7263fb8036e994931ee3c3510f13de69"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-3-2-20",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-3-2-20.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-3-2_Chemistry.pdf",
+      "page": 13,
+      "bbox": [
+        40,
+        70,
+        560,
+        260
+      ],
+      "sha256": "701636805fd7258b26e201b2665d9d8b1465ff32a39371e707181d90fde61ed8"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-3-3-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-3-3-04.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-3-3_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        45,
+        70,
+        560,
+        440
+      ],
+      "sha256": "d3072b363232ca26da6d8e498b77538c8d0184c97c6a29d7be1d49eb6086337a"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-3-3-05",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-3-3-05.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-3-3_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        45,
+        455,
+        560,
+        625
+      ],
+      "sha256": "240403305ce3bcdb2546e70170ffced9b56b70d1366ae42335168aff6ee8ee5f"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-3-3-21",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-3-3-21.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-3-3_Chemistry.pdf",
+      "page": 13,
+      "bbox": [
+        55,
+        555,
+        560,
+        690
+      ],
+      "sha256": "f5327bba7226fa26c20e7107579fdee272a924376e2d807c8b76ab8af1fc21e5"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-4-1-02",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-4-1-02.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        65,
+        108,
+        425,
+        180
+      ],
+      "sha256": "ed3afc36c5a354eceda6edc2b97aac311a6560837790a7ce726048886bfb309f"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-4-1-08",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-4-1-08.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        65,
+        216,
+        445,
+        322
+      ],
+      "sha256": "6d64fab05409327c968f399c32e9b6555dacd67470d2179e9bcedd0190b641fd"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-4-1-10",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-4-1-10.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        85,
+        490,
+        275,
+        642
+      ],
+      "sha256": "e732c4aa0c73db086ab4cd877640254d18c2fa4df85c1d7af7d6d5e1ef9e6deb"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-4-1-27",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-4-1-27.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 15,
+      "bbox": [
+        225,
+        446,
+        335,
+        538
+      ],
+      "sha256": "1093eb7895897428a12926d08f711d11fdc252727112de438b45c39368a622db"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-4-2-27",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-4-2-27.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-4-2_Chemistry.pdf",
+      "page": 15,
+      "bbox": [
+        220,
+        400,
+        355,
+        470
+      ],
+      "sha256": "25300d9875aaba9ab90b55cdfd66a8aa8b96d244a6392267345fbd137aae3914"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-5-1-09",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-5-1-09.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-5-1_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        55,
+        518,
+        470,
+        684
+      ],
+      "sha256": "2687c96326775af874fb5e57995360183a6f2e61b39b9ee7192f6a0001b406a4"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-5-1-10",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-5-1-10.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-5-1_Chemistry.pdf",
+      "page": 9,
+      "bbox": [
+        98,
+        206,
+        215,
+        320
+      ],
+      "sha256": "f22f10d05e7bbdd4e3d996c014a14753e3f4b9dce6a3e8dca82d0a3edf4ced47"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-5-1-24",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-5-1-24.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-5-1_Chemistry.pdf",
+      "page": 15,
+      "bbox": [
+        60,
+        352,
+        330,
+        580
+      ],
+      "sha256": "129f2c481b12672b4748075bb3c121e39ab51b82bcd31526633aee5fd8a8a235"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-5-2-11",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-5-2-11.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56-5-2_Chemistry.pdf",
+      "page": 9,
+      "bbox": [
+        70,
+        270,
+        415,
+        442
+      ],
+      "sha256": "f582d004eedb8c28824e1dacd14fe85a11343e737d7f8a835f07b39ebb22854d"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-56-B-12",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-56-B-12.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2024/question-papers/CHEMISTRY/CHEMISTRY/56_B_Chemistry for VI candidates.pdf",
+      "page": 9,
+      "bbox": [
+        50,
+        80,
+        330,
+        338
+      ],
+      "sha256": "4c00429435f0f895817c75e6a1ec86126baef9056415c3dffbd28bdae8f3783b"
+    },
+    {
+      "rowId": "C12C-PYQ-2024-COMPTT-56S1-18",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2024-COMPTT-56S1-18.svg",
+      "smiles": "CC(Br)c1ccc(cc1)[N+](=O)[O-]",
+      "sha256": "3d604eb3ab4e51725b19a042c633dec8c560d67151677c45dab37dae4943077e"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-1-1-26A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-1-1-26A.svg",
+      "smiles": "CC(Br)c1ccc(Cl)cc1.CC1(Br)CCCCC1.Oc1ccc(CCl)cc1",
+      "sha256": "41b4a8db54bb0a2d42d2b5e3b2b197c20e6edd42bf31a8ef6bf634df00a5d523"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-2-1-31B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-2-1-31B.svg",
+      "smiles": "ON=C1CCCC1.C1CCC(CC1)=C1CCCCC1.O=C(Cl)c1ccccc1C(=O)Cl.N#CC(O)c1ccccc1C(=O)O",
+      "sha256": "42fa2a92ba4d8746c1773158ce245f1db159256e12fb5aaa9835ebbd4cb58cd3"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-4-1-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-4-1-04.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        20,
+        100,
+        500,
+        300
+      ],
+      "sha256": "978f981f8b49e16999f60f8ec42f95196822e5c6a63ee449e3e26d1aa5f86fb6"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-4-1-08",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-4-1-08.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        20,
+        160,
+        500,
+        355
+      ],
+      "sha256": "d59f61bd875d15188449f98fe5461c8939275c77098f24871e1219729ef75b9b"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-4-1-20",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-4-1-20.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 11,
+      "bbox": [
+        60,
+        440,
+        500,
+        640
+      ],
+      "sha256": "f5e4915560f241e8e7a8f35c47a8037f363010de6d77ac9a7b73d940e88ec29d"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-4-1-31A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-4-1-31A.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 19,
+      "bbox": [
+        60,
+        95,
+        500,
+        300
+      ],
+      "sha256": "78c42a1f042a46590b3a144ea99c7ba6e7b77a625cf46f8908b8822796c5d79d"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-4-1-31B",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-4-1-31B.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-4-1_Chemistry.pdf",
+      "page": 19,
+      "bbox": [
+        60,
+        320,
+        500,
+        560
+      ],
+      "sha256": "18b368067ee66cc36018ddeb9fdd98b977f6bf0ad8fd9630687d2e1fd945e7a9"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-5-1-05",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-5-1-05.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-5-1_Chemistry.pdf",
+      "page": 5,
+      "bbox": [
+        20,
+        170,
+        500,
+        405
+      ],
+      "sha256": "97018b1562f69c3dcd13e1ba79bda50ab5620e64410ea8c7fcb68d764c30f5dc"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-6-1-06",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-1-06.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-6-1_Chemistry.pdf",
+      "page": 7,
+      "bbox": [
+        40,
+        100,
+        500,
+        300
+      ],
+      "sha256": "cd540aaecb44e2d5618ad2f15dc10774d3bdb944d73f1ab3be208245ab685722"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-6-1-18",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-1-18.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-6-1_Chemistry.pdf",
+      "page": 11,
+      "bbox": [
+        40,
+        300,
+        500,
+        600
+      ],
+      "sha256": "4d4013eebc2c6de1054afa72f43f3774a679326a2394e513bb0819a2407f2262"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-6-1-20",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-1-20.svg",
+      "smiles": "CC1(I)CCCCC1.BrC1C=CCCC1",
+      "sha256": "f4fb6ba0ec40f5722ac0b5f894734809ad2d036252725a63634add8afff0412b"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-6-1-26",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-1-26.webp",
+      "sourcePdf": "5-cbse-board-papers-class-12/Chemistry/2025/question-papers/CHEMISTRY/CHEMISTRY/56-6-1_Chemistry.pdf",
+      "page": 15,
+      "bbox": [
+        20,
+        410,
+        500,
+        690
+      ],
+      "sha256": "fae73f4bcab27ec984da846416d0b1499f101ab3f23296c376f9eb454b84d70c"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-56-6-3-19",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-56-6-3-19.svg",
+      "smiles": "CC(Br)c1ccccc1[N+](=O)[O-].CC(=O)c1ccccc1Cl.CC(=O)c1ccc(Cl)cc1",
+      "sha256": "dbd77dc255420af81209dbb81498f7784e31aaf7b81115f77346b31b86e3dd3e"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-COMPTT-56S1-25A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-COMPTT-56S1-25A.svg",
+      "smiles": "CC(C)CBr",
+      "sha256": "d454781865778bfed7ab6db083e195186694b02c925ae3d4740ca10fe52b2d51"
+    },
+    {
+      "rowId": "C12C-PYQ-2025-COMPTT-56S3-26A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2025-COMPTT-56S3-26A.svg",
+      "smiles": "CC(C)CBr",
+      "sha256": "d454781865778bfed7ab6db083e195186694b02c925ae3d4740ca10fe52b2d51"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-2-1-21",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-1-21.svg",
+      "smiles": "CC=C(C)C(C)Br",
+      "sha256": "cd7f02bb2738dfa84964bce22d40419d11adb4fb4e24bd56a87dc58539214048"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-2-1-26",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-1-26.svg",
+      "smiles": "BrC1C=CCCC1",
+      "sha256": "7579397136f9df8263c969e7d5cfe8d0d6bc75a7b9e02de34c781ff6192d7872"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-2-1-30A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-1-30A.svg",
+      "smiles": "Cc1ccc(N)cc1.CN(C)c1ccc2ccccc2c1.Nc1ccc2ccccc2c1",
+      "sha256": "5f039a4bd311ef49218a67093e0542c11d9ee09471b60d6b82cf3976db28a01e"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-2-1-30B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-1-30B.svg",
+      "smiles": "Cc1ccc(N)cc1",
+      "sha256": "8c56f98b9c91860a37305b6661eaa43eb1fcfd791e3623cd39b24c4e709d17a8"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-2-2-26",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-2-26.svg",
+      "smiles": "CC(Br)c1cccc([N+](=O)[O-])c1",
+      "sha256": "b8d5bb5bd97d9d34b8d9bc1a1a8f19dd3c72aae4e0819971aae0bac3d2863d49"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-2-3-21",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-2-3-21.svg",
+      "smiles": "Cc1ccccc1",
+      "sha256": "d8270015be846b40c49812daccf2ce3266f276a1ea48576e366d56ac6cd0aa3e"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-3-1-01",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-3-1-01.svg",
+      "smiles": "Cc1ccc(Cl)cc1",
+      "sha256": "057041a8645816434602e6dc8b0b01f938293345ee4f0be4c6d6b675f9f7c25a"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-3-1-32B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-3-1-32B.svg",
+      "smiles": "CC(C)=NNC(N)=O.CC1CCCCC1",
+      "sha256": "9673ef5d74e697009ffa96fc8843c0e16fc4cf8a6aac089cc831c81ebf41e8e9"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-3-3-03",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-3-3-03.svg",
+      "smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "sha256": "1b20787e612e1f053de0dcc185ceaed6a952d57ff1027a9df80b8c7a76d80d07"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-4-1-21",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-21.svg",
+      "smiles": "Oc1ccc([N+](=O)[O-])cc1[N+](=O)[O-].CCC(C)(C)Br",
+      "sha256": "11d64fa9a16deaf6f1d26b0acc0811e79f68fbe24f6b337d130cec6812f29b86"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-4-1-22",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-22.svg",
+      "smiles": "CC(=O)Nc1ccccc1.CC(=O)Nc1ccc(Br)cc1.Nc1ccc(Br)cc1.Cc1ccc(N)cc1Br.Cc1ccc([N+]#N)cc1Br.Cc1ccccc1Br",
+      "sha256": "a349b062dbc3b248e0cc78d59a06a60819b4b92781ec2072cc86cc105aaccb5a"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-4-1-28",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-28.svg",
+      "smiles": "CC1=CCCCC1",
+      "sha256": "2d190eb5dbe3f2db5798667e0de8db1b4b75e8d6c8a73f1ef67ec20eeadf5ec5"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-4-1-29B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-29B.svg",
+      "smiles": "Cc1cc(O)c([N+](=O)[O-])cc1[N+](=O)[O-]",
+      "sha256": "965ab958ce2003f3104378d2127f32c8eea76b84d3df1ac12ba6ad2ebfd687ec"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-4-1-30B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-4-1-30B.svg",
+      "smiles": "OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "sha256": "dee811c5ab0fce7f54d533457034afdf97934d28e115dab04d01a273f8a7c9aa"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-5-1-19",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-5-1-19.svg",
+      "smiles": "Oc1ccc(N=Nc2ccccc2)cc1",
+      "sha256": "320cdecf81e37688bf681547184aeeeb197ea7f2232accfd4d2bf2ca7cf4abff"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-5-1-28A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-5-1-28A.svg",
+      "smiles": "CC=NN",
+      "sha256": "26959ed9d19d9ba14ed7f9afd31339312d243a41aa6565f4d6e942ec83c7ea3e"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-5-1-28B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-5-1-28B.svg",
+      "smiles": "Cc1ccccc1C=O",
+      "sha256": "bbca0f0de75047327bc2e1c552c05733233bb7d3e528ae052488f3191786cfc9"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-5-1-33B",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-5-1-33B.svg",
+      "smiles": "CC(C)(C)Br.CC1=CCCCC1.c1ccc(cc1)-c1ccccc1.CC(C)(Br)c1ccc([N+](=O)[O-])cc1",
+      "sha256": "6cc17a205e4d6ac6edb9e278a7b1c4e53caa46320c153cf9c36332ab56f05eed"
+    },
+    {
+      "rowId": "C12C-PYQ-2026-56-5-3-19",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-PYQ-2026-56-5-3-19.svg",
+      "smiles": "Nc1ccc(N=Nc2ccccc2)cc1.Nc1ccc(Cl)cc1",
+      "sha256": "94678d93cddd2256f9e650b17cc42b05d7d047073fa5c88b59cb9541dc1578cb"
+    },
+    {
+      "rowId": "C12C-SQP-2022-23-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2022-23-5.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Chemistry-SQP.pdf",
+      "page": 2,
+      "bbox": [
+        60,
+        205,
+        360,
+        405
+      ],
+      "sha256": "842b040e9f4c0ffc4ed242f18f3bbbc7247d923e89a3e23b1127807a1dfa31d9"
+    },
+    {
+      "rowId": "C12C-SQP-2022-23-12",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2022-23-12.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Chemistry-SQP.pdf",
+      "page": 4,
+      "bbox": [
+        100,
+        85,
+        320,
+        230
+      ],
+      "sha256": "16064af1e40240e39bbe8f5b1ab6d070650e543292faea6df77d830155607356"
+    },
+    {
+      "rowId": "C12C-SQP-2023-24-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2023-24-2.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Chemistry-SQP.pdf",
+      "page": 1,
+      "bbox": [
+        80,
+        405,
+        290,
+        455
+      ],
+      "sha256": "f730241f821b5a93b05808e6d1989881d60474360169c969e12fdbd620fb2bce"
+    },
+    {
+      "rowId": "C12C-SQP-2023-24-12",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2023-24-12.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Chemistry-SQP.pdf",
+      "page": 2,
+      "bbox": [
+        190,
+        545,
+        370,
+        670
+      ],
+      "sha256": "3d1141f5ec539ed0396b4dfdf11258f1c89a0c0500b02ab255d78e3f4c9d077b"
+    },
+    {
+      "rowId": "C12C-SQP-2024-25-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2024-25-4.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Chemistry-SQP.pdf",
+      "page": 2,
+      "bbox": [
+        95,
+        185,
+        470,
+        415
+      ],
+      "sha256": "a82b72bfc73e181fc34e1208efc5afcab695272a39ed2d1ce9408ae6361bd352"
+    },
+    {
+      "rowId": "C12C-SQP-2024-25-7",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2024-25-7.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Chemistry-SQP.pdf",
+      "page": 3,
+      "bbox": [
+        95,
+        300,
+        525,
+        450
+      ],
+      "sha256": "2ae1a4ddf16cdec2fafbaa4a75ebfa7fa27839829cb617fff00f17d6bbb0106a"
+    },
+    {
+      "rowId": "C12C-SQP-2024-25-19",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2024-25-19.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Chemistry-SQP.pdf",
+      "page": 6,
+      "bbox": [
+        95,
+        85,
+        400,
+        285
+      ],
+      "sha256": "978e00e19d684384614470b5a1bda357a3216951fbf2c5f8984f8e8b76a43eb1"
+    },
+    {
+      "rowId": "C12C-SQP-2024-25-31A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2024-25-31A.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Chemistry-SQP.pdf",
+      "page": 12,
+      "bbox": [
+        95,
+        95,
+        530,
+        300
+      ],
+      "sha256": "4b1028f2db45c2b308a7117d6c34f66f5c38638ca8452dbb273bb921f63b6c6e"
+    },
+    {
+      "rowId": "C12C-SQP-2024-25-31B",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2024-25-31B.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Chemistry-SQP.pdf",
+      "page": 12,
+      "bbox": [
+        95,
+        545,
+        530,
+        655
+      ],
+      "sha256": "2da159cd626fc3cc75bd1bb33289df91e89c148cbc91d7e99f382b5e4c151e92"
+    },
+    {
+      "rowId": "C12C-SQP-2024-25-33A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2024-25-33A.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Chemistry-SQP.pdf",
+      "page": 13,
+      "bbox": [
+        100,
+        455,
+        365,
+        640
+      ],
+      "sha256": "4f85f201190709c9f588946a776f11790e9357144165ff77aaab04c846e8a574"
+    },
+    {
+      "rowId": "C12C-SQP-2025-26-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2025-26-6.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Chemistry-SQP.pdf",
+      "page": 2,
+      "bbox": [
+        100,
+        435,
+        500,
+        670
+      ],
+      "sha256": "e4820c5af35f4c24656d1827f8642648ca0e2c030792299aa67937b8de516272"
+    },
+    {
+      "rowId": "C12C-SQP-2025-26-12",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2025-26-12.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Chemistry-SQP.pdf",
+      "page": 4,
+      "bbox": [
+        100,
+        95,
+        500,
+        280
+      ],
+      "sha256": "d989d14a2cbc189ce503580d2bf628197a748a796cdd126a096da0d817206f37"
+    },
+    {
+      "rowId": "C12C-SQP-2025-26-18",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2025-26-18.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Chemistry-SQP.pdf",
+      "page": 6,
+      "bbox": [
+        60,
+        95,
+        500,
+        250
+      ],
+      "sha256": "ca5e42815c133e515ca7cd0db23ece60bd4a0057f66fa05101736fe9ef411bd6"
+    },
+    {
+      "rowId": "C12C-SQP-2025-26-33A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2025-26-33A.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Chemistry-SQP.pdf",
+      "page": 15,
+      "bbox": [
+        320,
+        630,
+        480,
+        760
+      ],
+      "sha256": "272b4a7b4724192f8447c70a133f4c491e95bb87c63bd6cb5c9778d80b9ae6a2"
+    },
+    {
+      "rowId": "C12C-SQP-2026-27-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2026-27-5.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Chemistry-SQP.pdf",
+      "page": 2,
+      "bbox": [
+        310,
+        258,
+        499,
+        367
+      ],
+      "sha256": "c2ad27018e83720bc933c10fd09bddb20925efdaf32ecc44d0755359314c0f1e"
+    },
+    {
+      "rowId": "C12C-SQP-2026-27-19",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2026-27-19.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Chemistry-SQP.pdf",
+      "page": 5,
+      "bbox": [
+        372,
+        175,
+        500,
+        295
+      ],
+      "sha256": "1b2f9f529c9a3f1d503aaddd7255d46a0dc92af2373fbc01a602102389504002"
+    },
+    {
+      "rowId": "C12C-SQP-2026-27-23",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2026-27-23.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Chemistry-SQP.pdf",
+      "page": 6,
+      "bbox": [
+        110,
+        245,
+        500,
+        420
+      ],
+      "sha256": "b108f7878c1b020ec0d47424bf005e36dbbebbd36a4fc4216f30f0b17d8ee891"
+    },
+    {
+      "rowId": "C12C-SQP-2026-27-27A",
+      "kind": "structure",
+      "file": "/figures/c12-chem/C12C-SQP-2026-27-27A.svg",
+      "smiles": "CCC(C)c1ccccc1Br",
+      "sha256": "f1f55f8ddaa78cd518e3e882302cd4d1d9daee0a881cc466f091e42968a9fbc0"
+    },
+    {
+      "rowId": "C12C-SQP-2026-27-29A",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2026-27-29A.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Chemistry-SQP.pdf",
+      "page": 8,
+      "bbox": [
+        116,
+        288,
+        451,
+        558
+      ],
+      "sha256": "336530dab2afac2afe4bd9a37f328d12685c1c8bdd496a28e2d8f079ba3f62e6"
+    },
+    {
+      "rowId": "C12C-SQP-2026-27-29B",
+      "kind": "page-crop",
+      "file": "/figures/c12-chem/C12C-SQP-2026-27-29B.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Chemistry-SQP.pdf",
+      "page": 8,
+      "bbox": [
+        116,
+        288,
+        451,
+        558
+      ],
+      "sha256": "336530dab2afac2afe4bd9a37f328d12685c1c8bdd496a28e2d8f079ba3f62e6"
+    }
+  ]
 }

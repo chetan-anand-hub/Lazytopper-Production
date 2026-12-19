@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="146" viewBox="0 0 178 146"><svg x="0" y="0.0" version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                  xml:space='preserve'
+width='170px' height='140px' viewBox='0 0 170 140'>
+
+<path class='bond-0 atom-0 atom-1' d='M 83.8,42.6 L 103.9,77.2' style='fill:none;fill-rule:evenodd;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 103.9,77.2 L 123.8,42.6' style='fill:none;fill-rule:evenodd;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-1 atom-3' d='M 103.9,77.2 L 138.5,97.2' style='fill:none;fill-rule:evenodd;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-1 atom-4' d='M 103.9,77.2 L 69.2,97.2' style='fill:none;fill-rule:evenodd;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 69.2,97.2 L 44.3,82.9' style='fill:none;fill-rule:evenodd;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 69.2,90.3 L 47.3,77.7' style='fill:none;fill-rule:evenodd;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 71.0,96.2 L 69.2,97.2 L 68.0,96.5' style='fill:none;stroke:#15233a;stroke-width:1.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-5' d='M 30.9 74.7
+Q 30.9 72.0, 32.2 70.5
+Q 33.6 68.9, 36.1 68.9
+Q 38.6 68.9, 39.9 70.5
+Q 41.3 72.0, 41.3 74.7
+Q 41.3 77.5, 39.9 79.0
+Q 38.6 80.6, 36.1 80.6
+Q 33.6 80.6, 32.2 79.0
+Q 30.9 77.5, 30.9 74.7
+M 36.1 79.3
+Q 37.8 79.3, 38.7 78.1
+Q 39.7 77.0, 39.7 74.7
+Q 39.7 72.5, 38.7 71.4
+Q 37.8 70.2, 36.1 70.2
+Q 34.4 70.2, 33.4 71.3
+Q 32.5 72.5, 32.5 74.7
+Q 32.5 77.0, 33.4 78.1
+Q 34.4 79.3, 36.1 79.3
+' fill='#15233a'/>
+</svg>
+</svg>

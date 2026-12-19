@@ -1,0 +1,152 @@
+<svg width="209.52pt" height="150.243pt" viewBox="0 0 209.52 150.243" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 150.243
+L 209.52 150.243
+L 209.52 0
+L 0 0
+L 0 150.243
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 84.704 119.227
+Q 84.704 112.995 84.704 108.104
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 82.304 112.904
+L 84.704 108.104
+L 87.104 112.904
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 95.506 106.757
+Q 95.506 112.990 95.506 117.881
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 97.906 113.081
+L 95.506 117.881
+L 93.106 113.081
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 119.282 119.227
+Q 119.282 112.995 119.282 108.104
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 116.882 112.904
+L 119.282 108.104
+L 121.682 112.904
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 130.084 106.757
+Q 130.084 112.990 130.084 117.881
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 132.484 113.081
+L 130.084 117.881
+L 127.684 113.081
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 67.416 33.606
+Q 67.416 27.374 67.416 22.483
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 65.016 27.283
+L 67.416 22.483
+L 69.816 27.283
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 78.217 21.136
+Q 78.217 27.369 78.217 32.260
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 80.617 27.460
+L 78.217 32.260
+L 75.817 27.460
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 105.418 33.606
+Q 105.418 27.374 105.418 22.483
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 103.018 27.283
+L 105.418 22.483
+L 107.818 27.283
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 139.996 33.606
+Q 139.996 27.374 139.996 22.483
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 137.596 27.283
+L 139.996 22.483
+L 142.396 27.283
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 48.777 119.531
+Q 48.777 80.061 48.777 40.590
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 51.177 114.731
+L 48.777 119.531
+L 46.377 114.731
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 46.377 45.390
+L 48.777 40.590
+L 51.177 45.390
+z
+" clip-path="url(#pa95fc13f91)" style="fill: #15233a; stroke: #15233a; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 77.591 122.872
+L 103.936 122.872
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 112.169 122.872
+L 138.514 122.872
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 60.302 37.251
+L 86.647 37.251
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 94.880 37.251
+L 121.225 37.251
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 129.458 37.251
+L 155.803 37.251
+" clip-path="url(#pa95fc13f91)" style="fill: none; stroke: #15233a; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="148.393" y="122.436" transform="rotate(-0 148.393 122.436)">e</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #15233a" x="165.682" y="36.815" transform="rotate(-0 165.682 36.815)">t₂</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #15233a" x="44.825" y="82.919" transform="rotate(-0 44.825 82.919)">Δt</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa95fc13f91">
+   <rect x="4.32" y="4.32" width="200.88" height="141.603"/>
+  </clipPath>
+ </defs>
+</svg>

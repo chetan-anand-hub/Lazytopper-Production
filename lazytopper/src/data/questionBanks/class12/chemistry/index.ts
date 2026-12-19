@@ -4,5 +4,126 @@
  * c12-chem-*. NEVER spread this array into `canonicalQuestionBank`; served only through the Class 12 Test Series. See ./README.md.
  */
 import type { C12CRow } from "./chapters";
+import { C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ } from "./alcohols-phenols-ethers.pyq";
+import { C12C_ALCOHOLS_PHENOLS_ETHERS_SQP } from "./alcohols-phenols-ethers.sqp";
+import { C12C_ALCOHOLS_PHENOLS_ETHERS_CBQ } from "./alcohols-phenols-ethers.cbq";
+import { C12C_ALCOHOLS_PHENOLS_ETHERS_NCERT } from "./alcohols-phenols-ethers.ncert";
+import { C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR } from "./alcohols-phenols-ethers.exemplar";
+import { C12C_ALCOHOLS_PHENOLS_ETHERS_AUTHORED } from "./alcohols-phenols-ethers.authored";
+import { C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ } from "./aldehydes-ketones-carboxylic-acids.pyq";
+import { C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_SQP } from "./aldehydes-ketones-carboxylic-acids.sqp";
+import { C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ } from "./aldehydes-ketones-carboxylic-acids.cbq";
+import { C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_NCERT } from "./aldehydes-ketones-carboxylic-acids.ncert";
+import { C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR } from "./aldehydes-ketones-carboxylic-acids.exemplar";
+import { C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED } from "./aldehydes-ketones-carboxylic-acids.authored";
+import { C12C_AMINES_PYQ } from "./amines.pyq";
+import { C12C_AMINES_SQP } from "./amines.sqp";
+import { C12C_AMINES_CBQ } from "./amines.cbq";
+import { C12C_AMINES_NCERT } from "./amines.ncert";
+import { C12C_AMINES_EXEMPLAR } from "./amines.exemplar";
+import { C12C_AMINES_AUTHORED } from "./amines.authored";
+import { C12C_BIOMOLECULES_PYQ } from "./biomolecules.pyq";
+import { C12C_BIOMOLECULES_SQP } from "./biomolecules.sqp";
+import { C12C_BIOMOLECULES_CBQ } from "./biomolecules.cbq";
+import { C12C_BIOMOLECULES_NCERT } from "./biomolecules.ncert";
+import { C12C_BIOMOLECULES_EXEMPLAR } from "./biomolecules.exemplar";
+import { C12C_BIOMOLECULES_AUTHORED } from "./biomolecules.authored";
+import { C12C_CHEMICAL_KINETICS_PYQ } from "./chemical-kinetics.pyq";
+import { C12C_CHEMICAL_KINETICS_SQP } from "./chemical-kinetics.sqp";
+import { C12C_CHEMICAL_KINETICS_CBQ } from "./chemical-kinetics.cbq";
+import { C12C_CHEMICAL_KINETICS_NCERT } from "./chemical-kinetics.ncert";
+import { C12C_CHEMICAL_KINETICS_EXEMPLAR } from "./chemical-kinetics.exemplar";
+import { C12C_CHEMICAL_KINETICS_AUTHORED } from "./chemical-kinetics.authored";
+import { C12C_COORDINATION_COMPOUNDS_PYQ } from "./coordination-compounds.pyq";
+import { C12C_COORDINATION_COMPOUNDS_SQP } from "./coordination-compounds.sqp";
+import { C12C_COORDINATION_COMPOUNDS_CBQ } from "./coordination-compounds.cbq";
+import { C12C_COORDINATION_COMPOUNDS_NCERT } from "./coordination-compounds.ncert";
+import { C12C_COORDINATION_COMPOUNDS_EXEMPLAR } from "./coordination-compounds.exemplar";
+import { C12C_COORDINATION_COMPOUNDS_AUTHORED } from "./coordination-compounds.authored";
+import { C12C_D_AND_F_BLOCK_PYQ } from "./d-and-f-block.pyq";
+import { C12C_D_AND_F_BLOCK_SQP } from "./d-and-f-block.sqp";
+import { C12C_D_AND_F_BLOCK_CBQ } from "./d-and-f-block.cbq";
+import { C12C_D_AND_F_BLOCK_NCERT } from "./d-and-f-block.ncert";
+import { C12C_D_AND_F_BLOCK_EXEMPLAR } from "./d-and-f-block.exemplar";
+import { C12C_D_AND_F_BLOCK_AUTHORED } from "./d-and-f-block.authored";
+import { C12C_ELECTROCHEMISTRY_PYQ } from "./electrochemistry.pyq";
+import { C12C_ELECTROCHEMISTRY_SQP } from "./electrochemistry.sqp";
+import { C12C_ELECTROCHEMISTRY_CBQ } from "./electrochemistry.cbq";
+import { C12C_ELECTROCHEMISTRY_NCERT } from "./electrochemistry.ncert";
+import { C12C_ELECTROCHEMISTRY_EXEMPLAR } from "./electrochemistry.exemplar";
+import { C12C_ELECTROCHEMISTRY_AUTHORED } from "./electrochemistry.authored";
+import { C12C_HALOALKANES_AND_HALOARENES_PYQ } from "./haloalkanes-and-haloarenes.pyq";
+import { C12C_HALOALKANES_AND_HALOARENES_SQP } from "./haloalkanes-and-haloarenes.sqp";
+import { C12C_HALOALKANES_AND_HALOARENES_CBQ } from "./haloalkanes-and-haloarenes.cbq";
+import { C12C_HALOALKANES_AND_HALOARENES_NCERT } from "./haloalkanes-and-haloarenes.ncert";
+import { C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR } from "./haloalkanes-and-haloarenes.exemplar";
+import { C12C_HALOALKANES_AND_HALOARENES_AUTHORED } from "./haloalkanes-and-haloarenes.authored";
+import { C12C_SOLUTIONS_PYQ } from "./solutions.pyq";
+import { C12C_SOLUTIONS_SQP } from "./solutions.sqp";
+import { C12C_SOLUTIONS_CBQ } from "./solutions.cbq";
+import { C12C_SOLUTIONS_NCERT } from "./solutions.ncert";
+import { C12C_SOLUTIONS_EXEMPLAR } from "./solutions.exemplar";
+import { C12C_SOLUTIONS_AUTHORED } from "./solutions.authored";
 
-export const class12ChemistryBank: C12CRow[] = [];
+export const class12ChemistryBank: C12CRow[] = [
+  ...C12C_ALCOHOLS_PHENOLS_ETHERS_PYQ,
+  ...C12C_ALCOHOLS_PHENOLS_ETHERS_SQP,
+  ...C12C_ALCOHOLS_PHENOLS_ETHERS_CBQ,
+  ...C12C_ALCOHOLS_PHENOLS_ETHERS_NCERT,
+  ...C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR,
+  ...C12C_ALCOHOLS_PHENOLS_ETHERS_AUTHORED,
+  ...C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ,
+  ...C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_SQP,
+  ...C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ,
+  ...C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_NCERT,
+  ...C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR,
+  ...C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_AUTHORED,
+  ...C12C_AMINES_PYQ,
+  ...C12C_AMINES_SQP,
+  ...C12C_AMINES_CBQ,
+  ...C12C_AMINES_NCERT,
+  ...C12C_AMINES_EXEMPLAR,
+  ...C12C_AMINES_AUTHORED,
+  ...C12C_BIOMOLECULES_PYQ,
+  ...C12C_BIOMOLECULES_SQP,
+  ...C12C_BIOMOLECULES_CBQ,
+  ...C12C_BIOMOLECULES_NCERT,
+  ...C12C_BIOMOLECULES_EXEMPLAR,
+  ...C12C_BIOMOLECULES_AUTHORED,
+  ...C12C_CHEMICAL_KINETICS_PYQ,
+  ...C12C_CHEMICAL_KINETICS_SQP,
+  ...C12C_CHEMICAL_KINETICS_CBQ,
+  ...C12C_CHEMICAL_KINETICS_NCERT,
+  ...C12C_CHEMICAL_KINETICS_EXEMPLAR,
+  ...C12C_CHEMICAL_KINETICS_AUTHORED,
+  ...C12C_COORDINATION_COMPOUNDS_PYQ,
+  ...C12C_COORDINATION_COMPOUNDS_SQP,
+  ...C12C_COORDINATION_COMPOUNDS_CBQ,
+  ...C12C_COORDINATION_COMPOUNDS_NCERT,
+  ...C12C_COORDINATION_COMPOUNDS_EXEMPLAR,
+  ...C12C_COORDINATION_COMPOUNDS_AUTHORED,
+  ...C12C_D_AND_F_BLOCK_PYQ,
+  ...C12C_D_AND_F_BLOCK_SQP,
+  ...C12C_D_AND_F_BLOCK_CBQ,
+  ...C12C_D_AND_F_BLOCK_NCERT,
+  ...C12C_D_AND_F_BLOCK_EXEMPLAR,
+  ...C12C_D_AND_F_BLOCK_AUTHORED,
+  ...C12C_ELECTROCHEMISTRY_PYQ,
+  ...C12C_ELECTROCHEMISTRY_SQP,
+  ...C12C_ELECTROCHEMISTRY_CBQ,
+  ...C12C_ELECTROCHEMISTRY_NCERT,
+  ...C12C_ELECTROCHEMISTRY_EXEMPLAR,
+  ...C12C_ELECTROCHEMISTRY_AUTHORED,
+  ...C12C_HALOALKANES_AND_HALOARENES_PYQ,
+  ...C12C_HALOALKANES_AND_HALOARENES_SQP,
+  ...C12C_HALOALKANES_AND_HALOARENES_CBQ,
+  ...C12C_HALOALKANES_AND_HALOARENES_NCERT,
+  ...C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR,
+  ...C12C_HALOALKANES_AND_HALOARENES_AUTHORED,
+  ...C12C_SOLUTIONS_PYQ,
+  ...C12C_SOLUTIONS_SQP,
+  ...C12C_SOLUTIONS_CBQ,
+  ...C12C_SOLUTIONS_NCERT,
+  ...C12C_SOLUTIONS_EXEMPLAR,
+  ...C12C_SOLUTIONS_AUTHORED,
+];

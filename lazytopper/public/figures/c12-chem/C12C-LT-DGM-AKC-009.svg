@@ -1,0 +1,221 @@
+<svg width="383.565pt" height="208.224pt" viewBox="0 0 383.565 208.224" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.224
+L 383.565 208.224
+L 383.565 0
+L 0 0
+L 0 208.224
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 175.560 31.660
+L 254.847 31.660
+Q 256.214 31.660 256.214 30.293
+L 256.214 11.155
+Q 256.214 9.788 254.847 9.788
+L 175.560 9.788
+Q 174.193 9.788 174.193 11.155
+L 174.193 30.293
+Q 174.193 31.660 175.560 31.660
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 273.985 31.660
+L 353.272 31.660
+Q 354.639 31.660 354.639 30.293
+L 354.639 11.155
+Q 354.639 9.788 353.272 9.788
+L 273.985 9.788
+Q 272.618 9.788 272.618 11.155
+L 272.618 30.293
+Q 272.618 31.660 273.985 31.660
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 170.092 66.109
+L 260.315 66.109
+Q 261.682 66.109 261.682 64.742
+L 261.682 47.791
+Q 261.682 46.424 260.315 46.424
+L 170.092 46.424
+Q 168.725 46.424 168.725 47.791
+L 168.725 64.742
+Q 168.725 66.109 170.092 66.109
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 268.517 66.109
+L 358.740 66.109
+Q 360.107 66.109 360.107 64.742
+L 360.107 47.791
+Q 360.107 46.424 358.740 46.424
+L 268.517 46.424
+Q 267.150 46.424 267.150 47.791
+L 267.150 64.742
+Q 267.150 66.109 268.517 66.109
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 170.092 101.651
+L 260.315 101.651
+Q 261.682 101.651 261.682 100.284
+L 261.682 83.333
+Q 261.682 81.966 260.315 81.966
+L 170.092 81.966
+Q 168.725 81.966 168.725 83.333
+L 168.725 100.284
+Q 168.725 101.651 170.092 101.651
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 268.517 101.651
+L 358.740 101.651
+Q 360.107 101.651 360.107 100.284
+L 360.107 83.333
+Q 360.107 81.966 358.740 81.966
+L 268.517 81.966
+Q 267.150 81.966 267.150 83.333
+L 267.150 100.284
+Q 267.150 101.651 268.517 101.651
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 170.092 137.193
+L 260.315 137.193
+Q 261.682 137.193 261.682 135.826
+L 261.682 118.875
+Q 261.682 117.508 260.315 117.508
+L 170.092 117.508
+Q 168.725 117.508 168.725 118.875
+L 168.725 135.826
+Q 168.725 137.193 170.092 137.193
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 268.517 137.193
+L 358.740 137.193
+Q 360.107 137.193 360.107 135.826
+L 360.107 118.875
+Q 360.107 117.508 358.740 117.508
+L 268.517 117.508
+Q 267.150 117.508 267.150 118.875
+L 267.150 135.826
+Q 267.150 137.193 268.517 137.193
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 170.092 172.736
+L 260.315 172.736
+Q 261.682 172.736 261.682 171.369
+L 261.682 154.418
+Q 261.682 153.051 260.315 153.051
+L 170.092 153.051
+Q 168.725 153.051 168.725 154.418
+L 168.725 171.369
+Q 168.725 172.736 170.092 172.736
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 268.517 172.736
+L 358.740 172.736
+Q 360.107 172.736 360.107 171.369
+L 360.107 154.418
+Q 360.107 153.051 358.740 153.051
+L 268.517 153.051
+Q 267.150 153.051 267.150 154.418
+L 267.150 171.369
+Q 267.150 172.736 268.517 172.736
+z
+" clip-path="url(#pcf8f068837)" style="fill: #ffffff; stroke: #15233a; stroke-width: 1.3; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 29.290 38.495
+L 362.841 38.495
+" clip-path="url(#pcf8f068837)" style="fill: none; stroke: #15233a; stroke-opacity: 0.4; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 29.290 74.037
+L 362.841 74.037
+" clip-path="url(#pcf8f068837)" style="fill: none; stroke: #15233a; stroke-opacity: 0.4; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 29.290 109.580
+L 362.841 109.580
+" clip-path="url(#pcf8f068837)" style="fill: none; stroke: #15233a; stroke-opacity: 0.4; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 29.290 145.122
+L 362.841 145.122
+" clip-path="url(#pcf8f068837)" style="fill: none; stroke: #15233a; stroke-opacity: 0.4; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="215.204" y="23.451" transform="rotate(-0 215.204 23.451)">Isomer A</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="313.629" y="23.451" transform="rotate(-0 313.629 23.451)">Isomer B</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="83.970" y="23.192" transform="rotate(-0 83.970 23.192)">Test (fresh sample each time)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="83.970" y="58.864" transform="rotate(-0 83.970 58.864)">2,4-DNP reagent</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="215.204" y="58.734" transform="rotate(-0 215.204 58.734)">orange-red ppt</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="313.629" y="58.734" transform="rotate(-0 313.629 58.734)">orange-red ppt</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="83.970" y="94.406" transform="rotate(-0 83.970 94.406)">Tollens' reagent, warm</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="215.204" y="94.277" transform="rotate(-0 215.204 94.277)">no change</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="313.629" y="94.277" transform="rotate(-0 313.629 94.277)">silver mirror</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="83.970" y="129.948" transform="rotate(-0 83.970 129.948)">I₂ + NaOH, warm</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="215.204" y="129.819" transform="rotate(-0 215.204 129.819)">yellow ppt</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="313.629" y="129.819" transform="rotate(-0 313.629 129.819)">no ppt</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="83.970" y="165.491" transform="rotate(-0 83.970 165.491)">Zn-Hg, conc. HCl</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="215.204" y="165.361" transform="rotate(-0 215.204 165.361)">2-methylpentane</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="313.629" y="165.361" transform="rotate(-0 313.629 165.361)">hexane</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #15233a" x="201.533" y="195.701" transform="rotate(-0 201.533 195.701)">Both isomers have the formula C₆H₁₂O.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcf8f068837">
+   <rect x="23.822" y="4.32" width="355.423" height="199.584"/>
+  </clipPath>
+ </defs>
+</svg>
