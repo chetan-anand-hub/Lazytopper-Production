@@ -50,8 +50,8 @@ import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
-import { orShownQuestion, withOrAlternatives } from "../lib/orChoice";
-import { mergeOrResponse } from "../lib/orChoiceMerge";
+import { orRevealModel, orRevealQuestions, orShownQuestion, withOrAlternatives } from "../lib/orChoice";
+import { mergeOrResponse, orJobProgress } from "../lib/orChoiceMerge";
 import { mergeMissingPageReply } from "../lib/missingPage";
 import { missingPageJob, missingPageKey, priorMissingPage, missingPagePlanFor } from "./missingPagePlan";
 import type { MissingPageOutcome } from "./chapterTestGradeService";
@@ -261,6 +261,9 @@ export async function gradeFullMockUpload(args: {
   const intakeItems = (body: WorksheetGradeResponse | null) =>
     user?.uid && body ? finalizeRecordPlan(planBody, body, user.uid)?.mi ?? null : null;
   if (recordPlan && !isC12WorksheetId(paper.worksheetId)) noteGradeSent(user, { code, surface: "full-mock", title: paper.name ?? paper.title, subject });
+  // TS-OR-CHOICE-1: a background grade's progress counts the paper's questions, not each option of an internal choice.
+  const sentAlternatives = withOrAlternatives(subjectiveQuestions).length - subjectiveQuestions.length;
+  const orJob = (job: GradingJobOptions): GradingJobOptions => (sentAlternatives > 0 && job.onProgress ? { ...job, onProgress: orJobProgress(paper.questions, sentAlternatives, job.onProgress) } : job);
   let subjectiveResponse: WorksheetGradeResponse;
   try {
     subjectiveResponse = await gradeWorksheet({
@@ -273,7 +276,7 @@ export async function gradeFullMockUpload(args: {
     ...(recordPlan ? { recordPlan } : {}),
     // C12-GRADER-CONSENSUS-1: the Class 12 tray's flagged pages (absent on every Class 10 upload).
     ...(upload.pageQuality && upload.pageQuality.length > 0 ? { pageQuality: upload.pageQuality } : {}),
-  }, { surface: "full-mock", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
+  }, { surface: "full-mock", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: orJob(args.job) } : {}) });
     // TS-OR-CHOICE-1: ONE row per internal-choice question before anything reads the reply (identity on a paper without one).
     subjectiveResponse = mergeOrResponse(paper.questions, subjectiveResponse);
   } catch (err) {
@@ -406,25 +409,30 @@ export async function markFullMockQuestion(args: {
 }): Promise<BankMarkOutcome> {
   const { user, paper, subject, response, index, image, focus } = args;
   const row = response.results[index];
-  // TS-OR-CHOICE-1: an internal choice is marked as the option that was graded (the first option when none was); one question.
-  const q = orShownQuestion(row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined, row);
+  // TS-OR-CHOICE-1: an internal choice is marked as the option that was graded; when NEITHER was (the row was unread), the photo is
+  // sent against BOTH options (one mark: the server admits the pair only as its manifest names it, markPass.cjs) and merged to one row.
+  const rowQ = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+  const both = !!rowQ?.orAlternative && !row?.orChoice;
+  const q = both ? rowQ : orShownQuestion(rowQ, row);
   if (!row || !q) return { kind: "unread" };
-  const reply = await gradeWorksheet(
+  const sent = both ? withOrAlternatives([q]) : [q];
+  const rawReply = await gradeWorksheet(
     {
       worksheetId: paper.worksheetId,
       subject: paper.subject,
-      questions: [chapterTestQuestionInput(q)],
-      uploads: [{ qNumber: q.qNumber, imageBase64: image.imageBase64, imageMimeType: image.imageMimeType }],
+      questions: sent.map(chapterTestQuestionInput),
+      uploads: sent.map((x) => ({ qNumber: x.qNumber, imageBase64: image.imageBase64, imageMimeType: image.imageMimeType })),
     },
     { surface: "full-mock", paperKey: paper.worksheetId, markQ: q.qNumber },
   );
+  const reply = mergeOrResponse(paper.questions, rawReply);
   const adopted = adoptBankMark(response, index, reply);
   // TS-OR-CHOICE-1: the marked row keeps which option it is.
   const merged = adopted && row.orChoice ? { ...adopted, results: adopted.results.map((r, i) => (i === index ? { ...r, orChoice: row.orChoice } : r)) } : adopted;
   if (!merged) return { kind: "unread" };
   saveWorksheetGrade(paper.worksheetId, merged);
   try {
-    await recordFullMockQuestion(user, paper.worksheetId, q, merged.results[index]);
+    await recordFullMockQuestion(user, paper.worksheetId, orShownQuestion(rowQ, merged.results[index]) ?? q, merged.results[index]);
   } catch (e) {
     console.warn("[fullMockGradeService] MI record for a marked answer failed (grade preserved)", e);
   }
@@ -553,9 +561,10 @@ export async function revealFullMockQuestion(args: {
   const { user, paper, subject, response, focus } = args;
   const picked = revealPick(response, args.index, paper.questions);
   if (!picked) return { kind: "failed", message: REVEAL_FAILED_COPY };
-  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: picked.questions });
+  // TS-OR-CHOICE-1: an internal choice is revealed as BOTH options (neither is marked again); the answer shown is the chosen option's, or both when none was chosen.
+  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: orRevealQuestions(picked.questions, paper.questions) });
   if (!server.ok) return { kind: "failed", message: server.message };
-  const merged = applyReveal(response, picked.indexes, (r) => bankModelOf(paper.questions.find((x) => x.qNumber === r.qNumber)));
+  const merged = applyReveal(response, picked.indexes, (r) => orRevealModel(paper.questions.find((x) => x.qNumber === r.qNumber), r, bankModelOf));
   saveWorksheetGrade(paper.worksheetId, merged);
   let savedCode: string | undefined;
   let savedRecord: SessionRecord | undefined;

@@ -7,7 +7,8 @@
 // two rows back into one (src/lib/orChoiceMerge.ts — higher score when both were answered, CBSE 2026 General Instruction 17).
 //
 // What the SERVER does with the pairing — all of it only for a Class 12 series paper (`orOf` is kept by the route ONLY when the
-// manifest made the request Class 12), so a Class 10 request is byte-identical:
+// manifest made the request Class 12 AND the manifest's `orPairs` names that exact pair of ids — orOfAllowed), so a Class 10 request is
+// byte-identical:
 //   1. the PROMPT tells the grader the two are alternatives, either may carry the label "n", and an answer to one is NOT an answer to
 //      the other (prompt.cjs questionBlock);
 //   2. the SECOND LOOK is not spent on an option whose sibling was found (secondLook.cjs missedIndices);
@@ -20,6 +21,20 @@
 function orOfRequest(q) {
   const n = Number(q && q.orOf);
   return Number.isInteger(n) && n > 0 && n !== Number(q && q.qNumber) ? n : null;
+}
+
+/**
+ * TS-OR-CHOICE-1 server cross-check: is this raw request question's `orOf` a pair the paper's MANIFEST names? `orPairs` is the admitted
+ * paper's { questionId: alternative's questionId } (entitlement.cjs, from testSeriesChecks.cjs); the question it names (by qNumber in
+ * `rawQuestions`) must carry the primary's id and this question the alternative's. PURE.
+ */
+function orOfAllowed(rawQ, rawQuestions, orPairs) {
+  const of = orOfRequest(rawQ);
+  if (of === null || !orPairs || typeof orPairs !== 'object') return false;
+  const primary = (Array.isArray(rawQuestions) ? rawQuestions : []).find((x) => x && Number(x.qNumber) === of);
+  const pid = primary && typeof primary.questionId === 'string' ? primary.questionId : '';
+  const aid = rawQ && typeof rawQ.questionId === 'string' ? rawQ.questionId : '';
+  return !!pid && !!aid && Object.prototype.hasOwnProperty.call(orPairs, pid) && orPairs[pid] === aid;
 }
 
 /**
@@ -120,4 +135,4 @@ function orPromptLine(q) {
   return '';
 }
 
-module.exports = { stampOrPairs, siblingMap, orAccountedResults, siblingGraded, orPromptLine, orOfRequest };
+module.exports = { stampOrPairs, siblingMap, orAccountedResults, siblingGraded, orPromptLine, orOfRequest, orOfAllowed };

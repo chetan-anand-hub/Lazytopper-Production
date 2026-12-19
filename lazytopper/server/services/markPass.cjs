@@ -146,9 +146,14 @@ function markBodyMismatch(pass, { worksheetId, questions, uploads, imageBase64 }
     // MARK-ON-PHOTO-2: a bank mark grades under the paper's OWN id (so it rides the paper's fair-use pass and slot).
     if (String(worksheetId || '') !== pass.paperKey) return 'paper';
     if (imageBase64) return 'document';
-    if (!Array.isArray(questions) || questions.length !== 1) return 'questions';
-    if (!Array.isArray(uploads) || uploads.length !== 1) return 'uploads';
-    if (questions[0].qNumber !== pass.q || uploads[0].qNumber !== pass.q) return 'number';
+    // TS-OR-CHOICE-1: an internal-choice question whose answered option is not known yet is marked as ONE mark sent as its two options -
+    // the question and its OR alternative, each with the same photo - but only as the route stamped them (checkSolution.cjs: `orOf` kept
+    // ONLY on a Class 12 paper for a pair its MANIFEST names, then paired by orChoice.stampOrPairs). It is still one mark of pass.q.
+    const orPair = Array.isArray(questions) && questions.length === 2 && questions[0] && questions[1]
+      && questions[0].qNumber === pass.q && questions[1].orOf === pass.q && questions[0].orAlt === questions[1].qNumber;
+    if (!Array.isArray(questions) || (questions.length !== 1 && !orPair)) return 'questions';
+    if (!Array.isArray(uploads) || uploads.length !== questions.length) return 'uploads';
+    if (questions[0].qNumber !== pass.q || uploads.some((u, i) => u.qNumber !== questions[i].qNumber)) return 'number';
     return null;
   }
   // `ci:<code>:mark:<row>` — the suffix is the client's row index, informational only.

@@ -79,19 +79,47 @@ function route() {
   return { r, text: () => calls.map((c) => JSON.stringify(c)).join('') };
 }
 const ws = (extra) => ({ worksheetId: 'fm-c12c-01--t', imageBase64: 'BASE64', imageMimeType: 'application/pdf', subject: 'Chemistry',
-  questions: [{ ...P }, { ...A }], ...extra });
+  questions: [{ ...P, questionId: 'P-24' }, { ...A, questionId: 'ALT-24' }], ...extra });
+const C12 = (orPairs) => ({ lazytopperTestSeriesCheck: { paperKey: 'TS12C-FM-01', examClass: 12, examSubject: 'chemistry', ...(orPairs ? { orPairs } : {}) } });
 
-test('route: a Class 12 admission keeps orOf (the grader is told); a Class 10 admission or none drops it (byte-identical to a request without it)', async () => {
+test('route: a Class 12 admission whose manifest names the pair keeps orOf (the grader is told); any other pairing, a Class 10 admission or none drops it (byte-identical)', async () => {
   const c12 = route();
-  await c12.r.handleGradeWorksheet(ws({ lazytopperTestSeriesCheck: { paperKey: 'TS12C-FM-01', examClass: 12, examSubject: 'chemistry' } }), {});
+  await c12.r.handleGradeWorksheet(ws(C12({ 'P-24': 'ALT-24' })), {});
   assert.match(c12.text(), /INTERNAL CHOICE \(OR\)/);
-  for (const extra of [{ lazytopperTestSeriesCheck: { paperKey: 'TS-CT-M01', used: 1, left: 1, checksPerPaper: 2 } }, {}]) {
+  // SERVER CROSS-CHECK: a Class 12 paper whose manifest does not name THIS pair of ids (no pairs, another alternative, swapped) keeps no orOf.
+  for (const extra of [C12(null), C12({ 'P-24': 'ALT-99' }), C12({ 'ALT-24': 'P-24' }), { lazytopperTestSeriesCheck: { paperKey: 'TS-CT-M01', used: 1, left: 1, checksPerPaper: 2 } }, {}]) {
     const withOf = route();
     await withOf.r.handleGradeWorksheet(ws(extra), {});
     const without = route();
-    await without.r.handleGradeWorksheet({ ...ws(extra), questions: [{ ...P }, { ...A, orOf: undefined }] }, {});
+    await without.r.handleGradeWorksheet({ ...ws(extra), questions: [{ ...P, questionId: 'P-24' }, { ...A, questionId: 'ALT-24', orOf: undefined }] }, {});
     const norm = (t) => t.replace(/[0-9a-f]{12,}/g, 'NONCE');
     assert.ok(!withOf.text().includes('INTERNAL CHOICE'));
     assert.equal(norm(withOf.text()), norm(without.text()));
   }
+});
+
+test('manifest: indexManifest keeps a Class 12 paper\'s whole OR pairs (both ids written) and drops malformed ones, never the paper', () => {
+  const { indexManifest } = require('../services/testSeriesChecks.cjs');
+  const h = (c) => c.repeat(64);
+  const entry = (orPairs, family = 'c12-chem', key = 'TS12C-FM-01', prefix = 'fm-c12c-01--') => ({ key, worksheetIdPrefix: prefix, paperCode: 'C12C-FM-01', family,
+    questionIds: ['A1', 'B1', 'B2', 'ALT1'], sectionBEQuestionIds: ['B1', 'B2', 'ALT1'], textHashes: { B1: h('a'), B2: h('b'), ALT1: h('c') }, orPairs });
+  const ok = indexManifest([entry({ B1: 'ALT1', A1: 'B2', B2: 'NOPE' })]);
+  assert.equal(ok.count, 1);
+  assert.deepEqual([...ok.byKey.get('TS12C-FM-01').orPairs], [['B1', 'ALT1']], 'A1 is not written, NOPE is not on the paper');
+  const none = indexManifest([entry(undefined)]);
+  assert.equal(none.byKey.get('TS12C-FM-01').orPairs, undefined);
+});
+
+test('mark on the photo: a bank mark of an OR question may be sent as its two options ONLY as the route stamped them (manifest-checked)', () => {
+  const { markBodyMismatch } = require('../services/markPass.cjs');
+  const pass = { bank: true, paperKey: 'fm-c12c-01--t', slot: 's', q: 24, items: [] };
+  const body = (questions, uploads) => ({ worksheetId: 'fm-c12c-01--t', questions, uploads, imageBase64: '' });
+  const up = (...ns) => ns.map((qNumber) => ({ qNumber, imageBase64: 'I', imageMimeType: 'image/jpeg' }));
+  const stamped = OR.stampOrPairs([{ ...P }, { ...A }]);
+  assert.equal(markBodyMismatch(pass, body(stamped, up(24, 124))), null, 'the stamped pair is one mark');
+  assert.equal(markBodyMismatch(pass, body([{ ...P }], up(24))), null, 'one question: unchanged');
+  assert.equal(markBodyMismatch(pass, body([{ ...P }, { ...A, orOf: undefined }], up(24, 124))), 'questions', 'an unpaired second question is refused');
+  assert.equal(markBodyMismatch(pass, body([{ ...P }, { ...Z }], up(24, 25))), 'questions');
+  assert.equal(markBodyMismatch(pass, body(stamped, up(24))), 'uploads');
+  assert.equal(markBodyMismatch(pass, body(stamped, up(124, 24))), 'number');
 });

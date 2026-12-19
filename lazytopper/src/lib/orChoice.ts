@@ -22,7 +22,8 @@
  *   043_56_1_1_English.pdf, read with pymupdf): "If a candidate attempts both alternatives/options in a question where only one
  *   option/ alternative is required to be attempted, the Evaluator shall award marks in both the options. The system will take
  *   the higher of two scores and disregard the other response." (server/grading/c12ChemConventions.md and c12Conventions.md cite
- *   the same rule: K26 / A26 p.2 ¶17.) The repo's "first N" convention (c12ChemConventions.md K2) is about EXTRA POINTS inside one
+ *   the same rule: K26 / A26 p.2 ¶17.) OWNER RULING 19 Dec 2026, verified against the 2026 CBSE Chemistry (043) marking schemes
+ *   56/1/1, 56/2/1, 56/3/3, 56/4/2 and 56/5/3: both options attempted -> the HIGHER score counts; a tie -> the first option. The repo's "first N" convention (c12ChemConventions.md K2) is about EXTRA POINTS inside one
  *   answer ("any two" with three written), not about an internal choice. A grade carries no writing order either, so "first
  *   attempted" could not be decided from it. If the owner rules otherwise, change OR_BOTH_ATTEMPTED_RULE (and its test).
  */
@@ -89,4 +90,36 @@ export function orChoiceTag(row: Pick<WorksheetQuestionGrade, "orChoice"> | null
   if (!c) return null;
   if (c.bothAttempted) return "Both OR options answered · higher score kept";
   return c.graded === "alternative" ? "OR option graded" : "First option graded (internal choice)";
+}
+
+/**
+ * "Show the answer" on a paper with internal choices: the questions to record as revealed on the server - each picked question AND
+ * its OR alternative (under orAltQNumber(n), its own text), so neither option is marked on this paper again. The SAME array when no
+ * picked question has an alternative. PURE.
+ */
+export function orRevealQuestions<T extends { qNumber: number; questionText: string | null }>(picked: T[], paperQuestions: ReadonlyArray<Q> | null | undefined): T[] {
+  const byNumber = new Map((paperQuestions ?? []).map((q) => [q.qNumber, q]));
+  if (!picked.some((p) => byNumber.get(p.qNumber)?.orAlternative)) return picked;
+  return picked.flatMap((p) => {
+    const alt = byNumber.get(p.qNumber)?.orAlternative;
+    return alt ? [p, { ...p, qNumber: orAltQNumber(p.qNumber), questionText: alt.questionText }] : [p];
+  });
+}
+
+/**
+ * The answer "Show the answer" gives for an internal-choice question: the CHOSEN option's (the graded one); when no option was
+ * chosen yet (a revealable row was never graded), both - the first option's, then "OR" and the alternative's - so whichever the
+ * student meant is there. `modelOf` is lib/revealAnswer.bankModelOf. A question without a choice: modelOf(q). PURE.
+ */
+export function orRevealModel<M extends { steps: string[]; finalAnswer?: string | null }>(
+  q: Q | null | undefined,
+  row: Pick<WorksheetQuestionGrade, "orChoice"> | null | undefined,
+  modelOf: (q: Q | null | undefined) => M | null,
+): M | null {
+  if (!q?.orAlternative || row?.orChoice) return modelOf(orShownQuestion(q, row));
+  const a = modelOf(q);
+  const b = modelOf(orAlternativeQuestion(q));
+  if (!a || !b) return a ?? b;
+  const line = (m: M) => [...m.steps, ...(m.finalAnswer ? [`Answer: ${m.finalAnswer}`] : [])];
+  return { ...a, steps: ["First option:", ...line(a), "OR — the alternative:", ...line(b)], finalAnswer: null };
 }

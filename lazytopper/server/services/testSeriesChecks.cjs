@@ -233,6 +233,8 @@ const F = Object.freeze({
   version: 'version',
   /** C12-TS-SERVER-1: "c12-std" | "c12-app" on a Class 12 entry; absent = Class 10 (family "test_series"). */
   family: 'family',
+  /** TS-OR-CHOICE-1: a Class 12 entry's internal choices, { questionId: its OR alternative's questionId }. Absent = none. */
+  orPairs: 'orPairs',
 });
 /** The per-question id field the browser sends in each `questions[]` entry of a series grading request. */
 const REQUEST_ID_FIELD = 'questionId';
@@ -297,9 +299,24 @@ function indexManifest(raw) {
       dropped += 1;
       continue;
     }
+    // TS-OR-CHOICE-1: the internal-choice pairs, kept only where whole (both ids written questions of this paper, a Class 12 paper,
+    // one alternative per question, an alternative never itself a primary). A malformed pair is dropped, never the paper.
+    const orPairs = new Map();
+    const rawPairs = family !== DEFAULT_FAMILY && p[F.orPairs] && typeof p[F.orPairs] === 'object' && !Array.isArray(p[F.orPairs]) ? p[F.orPairs] : null;
+    if (rawPairs) {
+      const alts = new Set();
+      for (const [pid, aid] of Object.entries(rawPairs)) {
+        const a = str(aid);
+        if (!str(pid) || !a || pid === a || !writtenIds.includes(pid) || !writtenIds.includes(a) || alts.has(a)) continue;
+        orPairs.set(pid, a);
+        alts.add(a);
+      }
+      for (const [pid] of [...orPairs]) if (alts.has(pid)) orPairs.delete(pid);
+    }
     const paper = Object.freeze({
       key,
       family,
+      ...(orPairs.size > 0 ? { orPairs } : {}),
       paperCode: str(p[F.paperCode]) || null,
       prefix,
       written: new Map(writtenIds.map((id) => [id, hashes[id]])),
@@ -1092,7 +1109,7 @@ function createTestSeriesChecks(deps = {}) {
     settleOnEnd(res, uid, paper, r.holdId, env, r.remark || null);
     emit(r.remark ? 'test_series.remark_free_held' : 'test_series.check_held');
     if (r.freeTest && !r.remark) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, version: r.version, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}), ...(isC12Paper(paper) ? { examClass: 12, ...(examSubjectOfPaper(paper) ? { examSubject: examSubjectOfPaper(paper) } : {}) } : {}) };
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, version: r.version, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}), ...(isC12Paper(paper) ? { examClass: 12, ...(examSubjectOfPaper(paper) ? { examSubject: examSubjectOfPaper(paper) } : {}), ...(paper.orPairs ? { orPairs: Object.fromEntries(paper.orPairs) } : {}) } : {}) };
   }
 
   /**

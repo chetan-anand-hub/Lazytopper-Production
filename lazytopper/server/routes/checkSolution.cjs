@@ -1463,8 +1463,9 @@ function createCheckSolutionRoute(deps) {
         // gradeStructuredSet). Present only when true, so every other request is byte-identical.
         ...(q && q.outOfScope === true ? { outOfScope: true } : {}),
         // TS-OR-CHOICE-1: an internal choice's alternative names its question - kept ONLY on a Class 12 series paper (examClass12 is
-        // the manifest's, never the body's); paired up by orChoice.stampOrPairs below. Every other request: no field, byte-identical.
-        ...(examClass12 && q && q.orOf !== undefined ? { orOf: q.orOf } : {}),
+        // the manifest's, never the body's) and only for a pair of ids the manifest's orPairs names (orChoice.orOfAllowed); paired up by
+        // orChoice.stampOrPairs below. Every other request: no field, byte-identical.
+        ...(examClass12 && q && q.orOf !== undefined && orChoice.orOfAllowed(q, payload.questions, req.lazytopperTestSeriesCheck.orPairs) ? { orOf: q.orOf } : {}),
       }))
       .map((q) => (q.topic || q.topicLabel || !q.chapter ? q : { ...q, topicLabel: q.chapter }))
       // DETECT-OBJECTIVE-STABILITY-1 · a detect-read question that prints its options is objective (upgrade only).

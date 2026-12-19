@@ -95,3 +95,48 @@ export function mergeOrResponse<B extends WorksheetGradeResponse | null | undefi
   return merged as B;
 }
 
+
+/**
+ * A background grade's PROGRESS on a paper with internal choices: the job counts each option as a question, the student counts one
+ * question. Returns an onProgress that reports `total` and `done` in the paper's questions (`altCount` = the alternatives the request
+ * sent; a choice is done when both its options are) and the rows one per question (a choice's row once both options landed, merged
+ * exactly as the final reply will be; until then its first option's row, not final). Every choice's alternative is in the request
+ * (withOrAlternatives sends all of them). The SAME listener when there is no listener or
+ * the request sent no alternative. PURE wrapper.
+ */
+export function orJobProgress<P extends { total: number; done: number; rows: Array<WorksheetQuestionGrade & { index: number; final: boolean }> }>(
+  paperQuestions: ReadonlyArray<Q> | null | undefined,
+  altCount: number,
+  onProgress: ((p: P) => void) | undefined,
+): ((p: P) => void) | undefined {
+  if (!onProgress || altCount <= 0 || !hasOrChoices(paperQuestions)) return onProgress;
+  const primaryOfAlt = new Map<number, number>();
+  for (const q of paperQuestions ?? []) if (q?.orAlternative) primaryOfAlt.set(orAltQNumber(q.qNumber), q.qNumber);
+  const primaries = new Set(primaryOfAlt.values());
+  return (p: P) => {
+    const altRowOf = new Map<number, P["rows"][number]>();
+    for (const r of p.rows) {
+      const n = primaryOfAlt.get(r.qNumber);
+      if (n !== undefined) altRowOf.set(n, r);
+    }
+    const rows: P["rows"] = [];
+    let done = 0;
+    for (const r of p.rows) {
+      if (primaryOfAlt.has(r.qNumber)) continue;
+      const a = primaries.has(r.qNumber) ? altRowOf.get(r.qNumber) : undefined;
+      if (!primaries.has(r.qNumber)) {
+        // A plain question: as the job reports it.
+        rows.push(r);
+        if (r.final) done += 1;
+      } else if (a && r.final && a.final) {
+        const body = { ok: true, results: [r, a], totalQuestions: 2, gradedCount: 0, pendingCount: 0, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 } as WorksheetGradeResponse;
+        rows.push({ ...mergeOrResponse(paperQuestions, body).results[0], index: r.index, final: true });
+        done += 1;
+      } else {
+        rows.push({ ...r, final: false });
+      }
+    }
+    const total = Math.max(0, p.total - altCount);
+    onProgress({ ...p, total, done: Math.min(done, total), rows });
+  };
+}

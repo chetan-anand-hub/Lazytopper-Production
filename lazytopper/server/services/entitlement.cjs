@@ -899,6 +899,9 @@ function createEntitlementGate(deps = {}) {
         ...(verdict.examClass === 12 ? { examClass: 12 } : {}),
         // CHEM-GRADER-1: a Class 12 Chemistry paper (manifest family 'c12-chem') also carries its subject, for the grader's conventions block.
         ...(verdict.examClass === 12 && verdict.examSubject === 'chemistry' ? { examSubject: 'chemistry' } : {}),
+        // TS-OR-CHOICE-1: the paper's internal-choice pairs from the MANIFEST (questionId -> alternative's questionId); the route keeps a
+        // request's `orOf` only for a pair named here.
+        ...(verdict.examClass === 12 && verdict.orPairs && typeof verdict.orPairs === 'object' ? { orPairs: verdict.orPairs } : {}),
       };
       return 'admit';
     }
