@@ -127,7 +127,7 @@ const C12_LEVEL = 'Judge truth at the NCERT Class 12 level';
 const scienceFactCheckFor = (examClass) => (examClass === 12
   ? R.swapExact(R.SCIENCE_FACT_CHECK_PROMPT, C10_LEVEL, C12_LEVEL, 'SCIENCE_FACT_CHECK_PROMPT', () => {}) : R.SCIENCE_FACT_CHECK_PROMPT);
 
-function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docMime, examClass = 10 }) {
+function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docMime, examClass = 10, examSubject = null }) {
   const rule1 = transport === 'typedOnly'
     ? 'Grade each question against ITS OWN scheme using the student\'s TYPED answer given in that question\'s block. There are no images in this submission — nothing was photographed, so never ask for an image and never say an answer could not be read. A question with no image following it has no photographed answer — grade the typed answer given in its block. Award marks by the [bracket] weights in each scheme step, or distribute evenly if none.'
     : transport === 'perQuestionParts'
@@ -189,7 +189,12 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
   // C12-GRADER-RULES-1 (owner ruling 12 Dec 2026): the Class 12 conventions follow the numbered rules as their own block, ONLY on a
   // Class 12 paper (examClass 12, stamped server-side from the manifest family). The numbered rules themselves are untouched, so a
   // Class 10 request is byte-identical and a Class 12 one differs only by the class word(s) and this block.
-  const class12 = examClass === 12 && R.CLASS12_RULES_ENABLED ? '\n\n' + R.CLASS12_MATHS_RULES : '';
+  // CHEM-GRADER-1 (19 Dec 2026): a Class 12 CHEMISTRY paper (examSubject 'chemistry', stamped server-side from the manifest family
+  // 'c12-chem') carries the Chemistry conventions INSTEAD of the Maths ones. Every other Class 12 paper renders exactly as before.
+  const chem12 = examClass === 12 && examSubject === 'chemistry';
+  const class12 = chem12
+    ? (R.CLASS12_CHEM_RULES_ENABLED ? '\n\n' + R.CLASS12_CHEM_RULES : '')
+    : (examClass === 12 && R.CLASS12_RULES_ENABLED ? '\n\n' + R.CLASS12_MATHS_RULES : '');
   return 'GRADING RULES:\n' + rules.map((r, i) => (i + 1) + '. ' + r).join('\n') + class12;
 }
 
@@ -299,11 +304,13 @@ function buildGradingContents(input) {
   // fence declaration with its per-request nonce, the questions, the closing reminder.
   // C12-TS-SERVER-1 / C12-GRADER-RULES-1: examClass 12 only when the server stamped the paper's questions (checkSolution.cjs).
   const examClass = questions.some((q) => q && q.examClass === 12) ? 12 : 10;
+  // CHEM-GRADER-1: the Class 12 subject, ONLY from the server's stamp (checkSolution.cjs, manifest family 'c12-chem'); else null.
+  const examSubject = examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'chemistry') ? 'chemistry' : null;
   const rulebook =
     roleSentence(transport, docMime, Boolean(autoDetect), examClass) + '\n\n' +
     R.DERIVE_RUBRIC_FIRST_PROMPT + '\n\n' +
     jsonShape(transport, Boolean(autoDetect)) + '\n\n' +
-    rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, docMime, examClass });
+    rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, docMime, examClass, examSubject });
   const head =
     fencedNotInstructionsPrompt(nonce) + '\n\n' +
     'Grade this student\'s ' + (questions.length === 1 ? 'answer' : 'answers') + '. There ' + (questions.length === 1 ? 'is 1 question' : 'are ' + questions.length + ' questions') + '.\n\n' +
