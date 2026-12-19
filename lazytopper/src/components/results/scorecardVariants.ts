@@ -32,7 +32,7 @@ import type {
   SessionRecord,
   SessionTopicSource,
 } from "../../services/sessionRecords";
-import { deriveSectionLens, deriveTypeLens, stampFromPaper, type PaperLensQuestion, type TypeLensRow } from "./sectionTypeLens";
+import { deriveSectionLens, deriveTypeLens, paperSubjectOf, stampFromPaper, type PaperLensQuestion, type TypeLensRow } from "./sectionTypeLens";
 import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { resolveTopicDisplayName } from "../../utils/topicResolver";
 import { formatScoreNumber } from "./scoreNumber";
@@ -164,8 +164,10 @@ export type ScorecardTypeLensRow = TypeLensRow;
  *  data → empty object → nothing renders (honest-or-silent). Presentation only. */
 export function sectionTypeLensFields(
   response: WorksheetGradeResponse | null | undefined,
+  /** CHEM-SECTION-LABELS-1 - the paper's subject; only Chemistry renames D / E (sectionTypeLens.sectionNameOf). */
+  subject?: unknown,
 ): Pick<ScorecardVariant, "sectionLens" | "sectionLensNote" | "typeLens" | "typeLensNote"> {
-  const sec = deriveSectionLens(response);
+  const sec = deriveSectionLens(response, subject);
   const typ = deriveTypeLens(response);
   // Only the fields that have data: a variant with no lens is byte-identical to what it was before.
   return {
@@ -597,7 +599,7 @@ export function worksheetScorecardVariant(input: WorksheetVariantInput): Scoreca
     // hidden only in the all-pending case, exactly as the shipped card does.
     fourType: allPending ? null : aggregateFourType(response),
     marksLost: allPending ? null : aggregateMarksLost(response),
-    ...(allPending ? {} : sectionTypeLensFields(stampFromPaper(response, input.questions, { blueprintFallback: true }))),
+    ...(allPending ? {} : sectionTypeLensFields(stampFromPaper(response, input.questions, { blueprintFallback: true }), paperSubjectOf(input.questions))),
     pending: allPending ? null : pendingStrip(response),
     allPending: allPending ? allPendingMessage(response) : null,
     actions: [
@@ -1213,7 +1215,7 @@ export function storedWorksheetScorecardVariant(
     message: partial ? "Graded portion shown — some pages were pending on this session." : null,
     fourType: record.fourType,
     ...(input.response && input.response.ok
-      ? sectionTypeLensFields(stampFromPaper(input.response, input.questions, { blueprintFallback: true }))
+      ? sectionTypeLensFields(stampFromPaper(input.response, input.questions, { blueprintFallback: true }), paperSubjectOf(input.questions) ?? record.subject)
       : {}),
     pending: null,
     allPending: null,
@@ -1296,6 +1298,8 @@ export interface ConceptLensQuestion {
   /** SCORECARD-SECTION-TYPE-1 - the bank row's own section and format when the paper carries them. */
   bankSection?: string;
   format?: string;
+  /** CHEM-SECTION-LABELS-1 - the paper's subject, when the paper carries it (names Chemistry's D / E). */
+  subject?: string;
 }
 
 // BANK-LEAN-1 (C3): the bank-backed concept join — `subtopicForQuestionId`,
@@ -1412,6 +1416,8 @@ export interface FullMockLensQuestion {
   /** SCORECARD-SECTION-TYPE-1 — the bank row's own section and format (display only). */
   bankSection?: string;
   format?: string;
+  /** CHEM-SECTION-LABELS-1 - the paper's subject, when the paper carries it (names Chemistry's D / E). */
+  subject?: string;
   topicKey?: string;
   topicLabel?: string;
 }
@@ -1874,7 +1880,7 @@ export function fullMockScorecardVariant(input: FullMockVariantInput): Scorecard
     marksLost: aggregateMarksLost(response),
     // SCORECARD-SECTION-TYPE-1 - the bank row's real A-E section and the question type, from the paper's
     // questions (a response stamped at grading time keeps its own). Same lens as every other surface.
-    ...sectionTypeLensFields(stampFromPaper(response, input.questions, { blueprintFallback: true })),
+    ...sectionTypeLensFields(stampFromPaper(response, input.questions, { blueprintFallback: true }), paperSubjectOf(input.questions)),
     // GRADED-STEP-BLOCK - see the chapter-test twin above. Full Mock shipped the SAME
     // defect and ships the SAME fix in the same lane: fixing one and not the other would
     // have been the seventh one-path-fixed-one-not in this arc.

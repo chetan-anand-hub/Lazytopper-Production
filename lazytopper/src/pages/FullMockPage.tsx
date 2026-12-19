@@ -286,6 +286,11 @@ const SECTION_HEAD: Record<string, string> = {
   D: "Section D · Long answer · 5 marks",
   E: "Section E · Case-based · 4 marks",
 };
+/** CHEM-SECTION-LABELS-1: Chemistry (043) PRINTS D = case-based (4 marks) and E = long answer (5 marks), the reverse of Maths. */
+const SECTION_HEAD_CHEMISTRY: Record<string, string> = {
+  D: "Section D · Case-based · 4 marks",
+  E: "Section E · Long answer · 5 marks",
+};
 
 /** Bar segment grow class (lt-fm__g1..g20) for a unit: its marks scaled so the largest
  *  unit is g20 — proportional across the bar (presentation only). */
@@ -3123,7 +3128,7 @@ export default function FullMockPage() {
           <div className="lt-ct__fsbody">
             <div className="lt-ct__fsq">
               <div className="lt-ct__sechead">
-                {SECTION_HEAD[currentQuestion.section] ?? `Section ${currentQuestion.section}`}
+                {(pc?.product === "chemistry" ? SECTION_HEAD_CHEMISTRY[currentQuestion.section] : undefined) ?? SECTION_HEAD[currentQuestion.section] ?? `Section ${currentQuestion.section}`}
               </div>
               <div className="lt-ct__qhead">
                 <div className="lt-ct__qnum lt-ct__fr">Q{currentQNumber}.</div>

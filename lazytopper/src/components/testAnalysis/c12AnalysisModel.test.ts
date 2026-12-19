@@ -7,6 +7,7 @@ import {
   analyseC12History,
   analyseC12Test,
   c12ProductOfWorksheetId,
+  c12TakenNumbers,
   c12WeakestChapters,
   c12WeekPlan,
   knowledgeGapMarks,
@@ -81,5 +82,13 @@ describe("C12-ANALYSIS-1 model", () => {
     for (const t of plan) if (t.to) expect(t.to.startsWith("/class-12/")).toBe(true);
     expect(plan[2].to).toMatch(/\/fm\/2$/);
     expect(c12WeekPlan({ product: "standard", weakest: [], notebookCount: 0, takenWorksheetIds: [] })).toEqual([]);
+  });
+  it("CHEM-SECTION-LABELS-1: a sat Chemistry paper counts as taken (tag c, not Applied a), so the plan offers the next paper", () => {
+    expect([...c12TakenNumbers("chemistry", "mock", ["fm-c12c-01--x", "fm-c12a-02--x"])]).toEqual([1]);
+    expect([...c12TakenNumbers("applied", "mock", ["fm-c12c-01--x", "fm-c12a-02--x"])]).toEqual([2]);
+    expect([...c12TakenNumbers("chemistry", "chapter", ["ct-c12c-03--x"])]).toEqual([3]);
+    const plan = c12WeekPlan({ product: "chemistry", weakest: [], notebookCount: 9, takenWorksheetIds: ["fm-c12c-01--x"] });
+    const full = plan.find((t) => t.key === "full-paper");
+    expect(full?.to).toMatch(/\/class-12\/chemistry\/test-series\/fm\/2$/);
   });
 });
