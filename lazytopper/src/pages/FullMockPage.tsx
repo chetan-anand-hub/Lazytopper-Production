@@ -2571,6 +2571,7 @@ export default function FullMockPage() {
           records={listedMockRecords}
           loading={recordsLoading}
           defaultSubject={sessionSubject}
+          singleSubject={Boolean(pc)}
           pendingOnly={panelPendingOnly}
           latestWeakLine={latestWeakLine}
           latestNotAttemptedLine={latestNotAttemptedLine}

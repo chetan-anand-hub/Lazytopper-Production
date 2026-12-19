@@ -86,3 +86,23 @@ describe("DELTA-NA-1 R4b - Full Mock history delta chip", () => {
     expect(document.body.textContent).not.toContain("not attempted");
   });
 });
+
+// C12-RESULTS-PANEL-1 (19 Dec 2026, live test of the Chemistry Test Series): a Class 12 paper's "My results" showed the Class 10
+// "Maths · 0 / Science · 0" tabs. With singleSubject the tabs and the filter line are gone and every record is listed.
+describe("Full Mock My results — Class 12 (singleSubject)", () => {
+  const chem = rec({ id: "FM-C12C-01-S1", title: "Chemistry (043) Full-Length Paper 1", subject: "chemistry" as SessionRecord["subject"], worksheetId: "fm-c12c-01--x" });
+  it("no Maths / Science tabs, the Chemistry record is listed, neutral footer", () => {
+    render(<FullMockHistoryPanel records={[chem]} loading={false} defaultSubject={"chemistry" as never} singleSubject onOpen={noop} onClose={noop} />);
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(screen.queryByRole("tab", { name: /Science/ })).toBeNull();
+    const panel = screen.getByTestId("fm-history-panel");
+    expect(panel.textContent).toContain("Chemistry (043) Full-Length Paper 1");
+    expect(panel.textContent).toContain("Scrolls to as many papers as you sit.");
+    expect(panel.textContent).not.toContain("Filter by subject");
+  });
+  it("Class 10 (default) keeps its tabs and footer", () => {
+    render(<FullMockHistoryPanel records={[rec({})]} loading={false} defaultSubject="maths" onOpen={noop} onClose={noop} />);
+    expect(screen.getByRole("tab", { name: "Maths · 1" })).toBeTruthy();
+    expect(screen.getByTestId("fm-history-panel").textContent).toContain("Filter by subject above.");
+  });
+});

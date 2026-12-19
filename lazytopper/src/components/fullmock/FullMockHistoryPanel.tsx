@@ -87,6 +87,7 @@ export default function FullMockHistoryPanel({
   onOpen,
   onUpload,
   onClose,
+  singleSubject = false,
 }: {
   /** ALL full-mock records (both subjects), newest first. */
   records: SessionRecord[];
@@ -110,10 +111,13 @@ export default function FullMockHistoryPanel({
    *  honest cross-device case). */
   onUpload?: (record: SessionRecord) => void;
   onClose: () => void;
+  /** C12-RESULTS-PANEL-1: a Class 12 paper's list holds ONE product's records, so the Class 10 Maths / Science tabs and the
+   *  "filter by subject" line do not apply: no tabs, every record listed. Class 10 (default false) is unchanged. */
+  singleSubject?: boolean;
 }) {
   // STORED-NOT-FOUND-1: a paper saved before the not-found ruling reads as it would today (display only).
   const records = useMemo(() => recordsForDisplay(storedRecords), [storedRecords]);
-  const [tab, setTab] = useState<SubjectTab>(defaultSubject);
+  const [tab, setTab] = useState<SubjectTab>(singleSubject ? "all" : defaultSubject);
   const [showPendingOnly, setShowPendingOnly] = useState(pendingOnly);
 
   useEffect(() => {
@@ -191,6 +195,7 @@ export default function FullMockHistoryPanel({
           </button>
         </div>
 
+        {!singleSubject && (
         <div className="lt-fm__tabs" role="tablist">
           {tabs.map((t) => (
             <button
@@ -208,6 +213,7 @@ export default function FullMockHistoryPanel({
             </button>
           ))}
         </div>
+        )}
 
         <div className="lt-fm__panel-b">
           {inProgress && onResume && (
@@ -315,8 +321,9 @@ export default function FullMockHistoryPanel({
           <div className="lt-ct__honest">
             <span>·</span>
             <span>
-              Scrolls to as many mocks as you sit. Filter by subject above. Cross-subject trends
-              live on Progress & results.
+              {singleSubject
+                ? "Scrolls to as many papers as you sit."
+                : "Scrolls to as many mocks as you sit. Filter by subject above. Cross-subject trends live on Progress & results."}
             </span>
           </div>
         </div>
