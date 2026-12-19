@@ -144,7 +144,7 @@ describe("CHIPS-2027-1 · chips on a Chemistry paper (flag on)", () => {
     expect(typeof reason).toBe("string");
     renderAt("/class-12/chemistry/test-series/ct/1");
     fireEvent.click(await screen.findByRole("button", { name: /Start the test/ }, { timeout: 60000 }));
-    expect((await screen.findByTestId("c12-chip-asked", {}, { timeout: 20000 })).textContent).toBe(`Asked in ${years.join(" · ")}`);
+    expect((await screen.findByTestId("c12-chip-asked", {}, { timeout: 20000 })).textContent).toBe(`Asked in ${years.map((y) => (y === "2020" ? "2020 (Set 56/5/1)" : y)).join(" · ")}`);
     expect(screen.getByTestId("c12-chip-important").textContent).toBe("Important for 2027");
     expect(screen.getByTestId("c12-chip-reason").textContent).toBe(reason);
   }, 90000);

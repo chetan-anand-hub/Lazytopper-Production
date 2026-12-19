@@ -2550,7 +2550,7 @@ export default function ChapterTestPage() {
                   ? `Objective · ${currentQuestion.marks} mark · auto-graded`
                   : `${currentQuestion.marks}-mark · ${SECTION_MARK_HINT[currentQuestion.section] ?? "write on paper ✍️"}`}
               </span>
-              {pc && <C12TrendChips questionId={String(currentQuestion.id)} />}
+              {pc && <C12TrendChips questionId={String(currentQuestion.id)} own={{ year: (currentQuestion as { pyqYear?: string | number }).pyqYear, set: (currentQuestion as { pyqSet?: string | number }).pyqSet }} />}
               <div className="lt-ct__qtext">
                 <MathText text={currentQuestion.questionText} />
               </div>

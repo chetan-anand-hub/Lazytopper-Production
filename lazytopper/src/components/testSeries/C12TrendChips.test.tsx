@@ -44,6 +44,14 @@ describe("CHIPS-2027-1 · lookup", () => {
     expect(askedInLabel([])).toBe("");
   });
 
+  it("names the row's own paper set where the bank has it (board, else compartment of that year); never invents one", () => {
+    const ys = ["2019", "2023", "Comptt 2024", "SQP 2026-27"];
+    expect(askedInLabel(ys, { year: "2023", set: "56/1/1" })).toBe("Asked in 2019 · 2023 (Set 56/1/1) · Comptt 2024 · SQP 2026-27");
+    expect(askedInLabel(ys, { year: 2024, set: "56/S/1" })).toBe("Asked in 2019 · 2023 · Comptt 2024 (Set 56/S/1) · SQP 2026-27");
+    expect(askedInLabel(ys, { year: "2023" })).toBe("Asked in 2019 · 2023 · Comptt 2024 · SQP 2026-27");
+    expect(askedInLabel(ys, { year: "2025", set: "56/1/1" })).toBe("Asked in 2019 · 2023 · Comptt 2024 · SQP 2026-27");
+  });
+
   it("a Class 10 id preloads nothing", async () => {
     await preloadC12TrendTagsFor(["MATH-1", "SCI-2"]);
     expect(isC12TrendLoaded("maths")).toBe(false);
@@ -113,8 +121,9 @@ describe("CHIPS-2027-1 · print paper", () => {
   it("a tagged Class 12 question prints the chips in place of the plain source line", async () => {
     await loadC12TrendTags("maths");
     __setC12TrendRowsForTest("maths", ROWS);
-    const { container } = render(<WorksheetPrintDoc ws={ws("C12M-T-1", { pyqYear: 2023 })} kind="questions" />);
-    expect(container.querySelector("[data-testid=c12-chip-asked]")?.textContent).toBe("Asked in 2019 · 2023 · Comptt 2024 · SQP 2026-27");
+    const { container } = render(<WorksheetPrintDoc ws={ws("C12M-T-1", { pyqYear: 2023, pyqSet: "65/1/1" })} kind="questions" />);
+    // review #2171: the row's own set code is kept on print (it was on the old source line)
+    expect(container.querySelector("[data-testid=c12-chip-asked]")?.textContent).toBe("Asked in 2019 · 2023 (Set 65/1/1) · Comptt 2024 · SQP 2026-27");
     expect(container.querySelector("[data-testid=c12-chip-reason]")).not.toBeNull();
     expect(container.querySelector(".lt-wsp__src")).toBeNull();
   });

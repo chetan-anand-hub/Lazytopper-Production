@@ -15,7 +15,16 @@ import "./c12TrendChips.css";
  * Renders nothing for a Class 10 id (no data is loaded), an untagged id, or while the subject's data is loading.
  * `print` is the calm, ink-light form for the question paper and graded sheet PDFs (the reason is always a visible line there).
  */
-export function C12TrendChips({ questionId, variant = "screen" }: { questionId: string | number; variant?: "screen" | "print" }) {
+export function C12TrendChips({
+  questionId,
+  variant = "screen",
+  own,
+}: {
+  questionId: string | number;
+  variant?: "screen" | "print";
+  /** The row's own board paper (pyqYear + pyqSet), named in the Asked-in chip where the bank has a set. */
+  own?: { year?: string | number | null; set?: string | number | null };
+}) {
   const subject = trendSubjectOf(questionId);
   const [, setVersion] = useState(0);
   useEffect(() => {
@@ -30,7 +39,7 @@ export function C12TrendChips({ questionId, variant = "screen" }: { questionId: 
   }, [subject]);
   const tag = c12TrendTagFor(questionId);
   if (!tag) return null;
-  const asked = askedInLabel(tag.askedIn);
+  const asked = askedInLabel(tag.askedIn, own);
   return (
     <div className={`lt-c12chips lt-c12chips--${variant}`} data-testid="c12-trend-chips">
       <div className="lt-c12chips__row">

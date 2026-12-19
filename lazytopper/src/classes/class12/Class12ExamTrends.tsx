@@ -40,6 +40,8 @@ export function class12TrendsTargets(): Array<{ slug: string; label: string; to:
 export function Class12TrendsSubjectSwitch({ current }: { current: string }) {
   const navigate = useNavigate();
   const targets = class12TrendsTargets();
+  // Review #2171: one subject is no choice - no lone button (Chemistry off shows Maths alone).
+  if (targets.length < 2) return null;
   return (
     <div className="lt-et-filters" data-testid="c12-subject-switcher">
       <span className="lt-et-seg lt-c12-seg" role="group" aria-label="Exam Trends subject">

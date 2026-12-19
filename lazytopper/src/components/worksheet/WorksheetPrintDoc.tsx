@@ -331,7 +331,7 @@ function QuestionBlock({ q, chem = false }: { q: PersistedWorksheetQuestion; che
           </div>
         )}
         {source && <div className="lt-wsp__src">{source}</div>}
-        {trend && <C12TrendChips questionId={q.id} variant="print" />}
+        {trend && <C12TrendChips questionId={q.id} variant="print" own={{ year: (q as SourcedQuestion).pyqYear, set: (q as SourcedQuestion).pyqSet }} />}
       </div>
     </div>
   );

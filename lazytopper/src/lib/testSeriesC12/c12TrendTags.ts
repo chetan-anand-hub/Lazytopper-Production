@@ -89,9 +89,20 @@ export function c12TrendTagFor(id: string | number | null | undefined): C12Trend
   return { askedIn, important: reason };
 }
 
-/** "Asked in 2019 · 2023 · Comptt 2024 · SQP 2026-27", or "" when the question was not set in any paper. */
-export function askedInLabel(years: readonly string[]): string {
-  return years.length > 0 ? `Asked in ${years.join(" \u00b7 ")}` : "";
+/**
+ * "Asked in 2019 · 2023 · Comptt 2024 · SQP 2026-27", or "" when the question was not set in any paper. `own` is the row's own
+ * board paper (bank pyqYear + pyqSet): its entry carries the set code, "2023 (Set 56/1/1)" - only where the bank has a set.
+ */
+export function askedInLabel(years: readonly string[], own?: { year?: string | number | null; set?: string | number | null }): string {
+  if (years.length === 0) return "";
+  const y = String(own?.year ?? "").trim();
+  const set = String(own?.set ?? "").trim();
+  let at = -1;
+  if (y && set) {
+    at = years.indexOf(y);
+    if (at < 0) at = years.indexOf(`Comptt ${y}`);
+  }
+  return `Asked in ${years.map((l, i) => (i === at ? `${l} (Set ${set})` : l)).join(" \u00b7 ")}`;
 }
 
 /** Tests only: put rows in the cache for a subject (null clears it). */

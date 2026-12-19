@@ -275,7 +275,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
                     q ? (
                       <>
                         {/* CHIPS-2027-1: Class 12 ids only (renders nothing for a Class 10 id). */}
-                        <C12TrendChips questionId={q.id} variant="print" />
+                        <C12TrendChips questionId={q.id} variant="print" own={{ year: (q as { pyqYear?: string | number }).pyqYear, set: (q as { pyqSet?: string | number }).pyqSet }} />
                         <PrintQuestionFigures questionId={q.id} />
                       </>
                     ) : null

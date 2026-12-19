@@ -170,14 +170,15 @@ describe("C12 S1 · head tags", () => {
 });
 
 describe("C12 S2 · Maths Exam Trends per paper", () => {
-  it("Standard (041): the merged Class 12 Maths Exam Trends view, with the subject toggle and paper switch inside it", async () => {
+  it("Standard (041): the merged Class 12 Maths Exam Trends view, with the paper switch inside it", async () => {
     renderAt("/class-12/maths/standard/exam-trends");
     const wrap = screen.getByTestId("c12-exam-trends");
     expect(wrap.getAttribute("data-paper")).toBe("standard");
     expect(await screen.findByText(/Every chapter ranked into three priority bands/)).toBeTruthy();
     const view = wrap.querySelector('[data-exam-trends="class12-maths"]')!;
     expect(view.querySelectorAll("[data-band]").length).toBeGreaterThan(0);
-    expect(view.querySelector('[data-testid="c12-subject-switcher"]')).not.toBeNull();
+    // review #2171: one Exam Trends subject (Chemistry off) draws no switcher; the paper switch stays
+    expect(view.querySelector('[data-testid="c12-subject-switcher"]')).toBeNull();
     expect((view.querySelector('[data-testid="c12-paper-standard"]') as HTMLInputElement).checked).toBe(true);
     expect(document.title).toBe("Class 12 Standard Mathematics Exam Trends | LazyTopper");
   });
@@ -205,10 +206,11 @@ describe("C12 S2 · Maths Exam Trends per paper", () => {
   });
 
   // CHIPS-2027-1 (owner ruling 19 Dec 2026, 12:03): the Exam Trends switcher lists only subjects whose Exam Trends is served.
-  it("the Exam Trends subject switcher shows Maths only while Chemistry is off (Physics / Biology are not listed)", async () => {
+  it("Chemistry off: Maths is the only Exam Trends subject, so no switcher is drawn (no lone button)", async () => {
     renderAt("/class-12/maths/standard/exam-trends");
-    const seg = (await screen.findByTestId("c12-subject-switcher")).querySelector(".lt-et-seg")!;
-    expect([...seg.querySelectorAll("button")].map((b) => b.getAttribute("data-to"))).toEqual(["/class-12/maths/standard/exam-trends"]);
+    await screen.findByText(/Every chapter ranked/);
+    expect(screen.queryByTestId("c12-subject-switcher")).toBeNull();
+    expect(screen.getByTestId("c12-paper-switch")).toBeTruthy(); // the paper switch stays
   });
 
   it("with Chemistry on, the switcher is Maths | Chemistry, each to its own Exam Trends URL", async () => {

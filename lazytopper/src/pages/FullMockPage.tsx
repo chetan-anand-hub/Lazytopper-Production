@@ -3140,7 +3140,7 @@ export default function FullMockPage() {
                   ? `Objective · ${currentQuestion.marks} mark · auto-graded`
                   : `${currentQuestion.marks}-mark · write on paper ✍️`}
               </span>
-              {pc && <C12TrendChips questionId={String(currentQuestion.id)} />}
+              {pc && <C12TrendChips questionId={String(currentQuestion.id)} own={{ year: (currentQuestion as { pyqYear?: string | number }).pyqYear, set: (currentQuestion as { pyqSet?: string | number }).pyqSet }} />}
               <div className="lt-ct__qtext">
                 <MathText text={currentQuestion.questionText} />
               </div>
