@@ -16,6 +16,8 @@ export interface AdSourceFields {
   utm_content?: string | null;
   utm_term?: string | null;
   landing?: string | null;
+  /** C12-SIGNUP-FLOW-1: the first page after sign-up (Students page only). */
+  postSignupLanding?: string | null;
   gclid?: boolean;
   fbclid?: boolean;
   gbraid?: boolean;
@@ -153,6 +155,7 @@ export function adSourceLines(source: AdSourceFields | null | undefined): { main
   if (content && !group) detail.push(`content ${content}`);
   if (source.utm_term) detail.push(`“${source.utm_term}”`);
   if (source.landing && source.landing !== "/") detail.push(`landed ${source.landing}`);
+  if (source.postSignupLanding) detail.push(`after sign-up ${source.postSignupLanding}`); // C12-SIGNUP-FLOW-1
   return { main, detail: detail.join(" · ") };
 }
 

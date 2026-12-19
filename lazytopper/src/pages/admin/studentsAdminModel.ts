@@ -50,6 +50,14 @@ export interface StudentRow {
   buyerScore?: { points: number; tier: "hot" | "warm" | "cold" } | null;
   /** VISITOR-GEO-1: approximate city (first + latest seen), admin-only. null = none recorded / unreadable; absent = older server. */
   approxCity?: ApproxCity | null;
+  /** C12-SIGNUP-FLOW-1: the class set at sign-up (or by an explicit switch). null = none recorded (an account from before: Class 10) or unreadable; absent = older server. */
+  studentClass?: "10" | "12" | null;
+}
+
+/** C12-SIGNUP-FLOW-1 — the Class cell: "12" / "10", "10 (default)" when no class was recorded (every account from before), "—" on an older server. */
+export function studentClassText(c: "10" | "12" | null | undefined): string {
+  if (c === "12" || c === "10") return c;
+  return c === null ? "10 (default)" : "—";
 }
 
 /** VISITOR-GEO-1 — one approximate place from the hosting provider's connection geo (never the IP, never GPS). */

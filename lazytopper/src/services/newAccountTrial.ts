@@ -81,10 +81,14 @@ function readSignUpMarker(uid: string): boolean {
  * So a start is exactly: BEFORE not premium and no `trialStartDate`, AFTER tier "trial"
  * with a `trialStartDate`. `trial_start` fires on that and nothing else.
  */
-export function startTrialForNewAccount(uid: string | null | undefined): boolean {
+export function startTrialForNewAccount(uid: string | null | undefined, signupClass: "10" | "12" = "10"): boolean {
   try {
     if (!uid || attempted.has(uid)) return false;
     attempted.add(uid);
+    // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): a Class 12 sign-up gets NO trial at all. The only trial that
+    // exists is Class 10 Premium, and Class 12 must never get Class 10 products; there is no Class 12 trial (the Class 12
+    // product is not ready). So nothing is written, `trial_start` does not fire, and no trial email can follow.
+    if (signupClass === "12") return false;
     const before = loadSubscription(uid);
     const after = activateTrial(uid);
     const started =
@@ -104,10 +108,10 @@ export function startTrialForNewAccount(uid: string | null | undefined): boolean
 }
 
 /** Google / phone: the same call serves a new and a returning student — gate on isNewUser. */
-export function startTrialIfNewAccount(credential: UserCredential): boolean {
+export function startTrialIfNewAccount(credential: UserCredential, signupClass: "10" | "12" = "10"): boolean {
   try {
     if (!getAdditionalUserInfo(credential)?.isNewUser) return false;
-    return startTrialForNewAccount(credential.user?.uid);
+    return startTrialForNewAccount(credential.user?.uid, signupClass);
   } catch {
     return false;
   }

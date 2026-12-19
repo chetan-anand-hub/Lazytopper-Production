@@ -51,7 +51,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // classifies with vercel_ignore_build.mjs's own verdictForFiles; the file list uses its git args.
 import { listChangedPaths } from "../ops/vercel_ignore_build.mjs";
 import { SKIP_LINE, decideInertSkip } from "../ops/searchping_inert_skip.mjs";
-import { C12_SEO_ORIGIN, C12_SEO_PATHS, c12SeoOn, c12SeoUrl, withC12Sitemap } from "../../src/classes/class12/class12Seo";
+import { C12_CHEM_SEO_HEADS, C12_CHEM_SEO_OVERRIDES, C12_SEO_ORIGIN, C12_SEO_PATHS, c12SeoOn, c12SeoUrl, withC12Sitemap } from "../../src/classes/class12/class12Seo";
 
 const LAZYTOPPER_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -113,24 +113,45 @@ export function changedUrls(beforeXml: string | null, afterXml: string): string[
 /** Present in this file only from the release that announces Class 12; an older "before" never pinged Class 12 (see c12PingBefore). */
 export const C12_PING_MARKER = "FU-C12-INDEXING-SUBMIT";
 
-/** `path -> lastmod` for the Class 12 pages in a class12Seo.ts SOURCE (an older commit's file cannot be imported). */
-export function c12LastmodsFromSource(src: string): Map<string, string> {
+/** CHEM-SEO-1: present in a class12Seo.ts SOURCE only from the commit that made Chemistry (043) indexable (#2168). */
+const C12_CHEM_SRC_MARKER = "C12_CHEM_SEO_HEADS";
+
+/** `path -> lastmod` for the entries keyed `"<path>":` inside `block` (an entry's own object only: its lastmod comes before the next key). */
+function lastmodsInBlock(block: string, paths: readonly string[], series?: string): Map<string, string> {
   const out = new Map<string, string>();
-  const series = /function seriesHead[\s\S]*?lastmod:\s*"(\d{4}-\d{2}-\d{2})"/.exec(src)?.[1];
-  for (const path of C12_SEO_PATHS) {
-    const key = src.indexOf(`"${path}":`);
+  for (const path of paths) {
+    const key = block.indexOf(`"${path}":`);
     if (key === -1) continue;
-    const rest = src.slice(key + path.length + 3);
+    const rest = block.slice(key + path.length + 3);
     if (/^\s*seriesHead\(/.test(rest)) {
       if (series) out.set(path, series);
       continue;
     }
-    // This entry's own object only: its lastmod comes before the next entry key.
     const next = rest.search(/\n  "\/class-12[^"]*":/);
     const own = next === -1 ? rest : rest.slice(0, next);
     const lastmod = /lastmod:\s*"(\d{4}-\d{2}-\d{2})"/.exec(own)?.[1];
     if (lastmod) out.set(path, lastmod);
   }
+  return out;
+}
+
+/**
+ * `path -> lastmod` for the Class 12 pages in a class12Seo.ts SOURCE (an older commit's file cannot be imported).
+ * CHEM-SEO-1: with `chem`, the Chemistry pages and the Chemistry overrides of /class-12 and /class-12/pricing are read from their own
+ * blocks (a source without them, i.e. before #2168, yields the Maths dates only, so every Chemistry URL counts as new).
+ */
+export function c12LastmodsFromSource(src: string, chem = false): Map<string, string> {
+  const series = /function seriesHead[\s\S]*?lastmod:\s*"(\d{4}-\d{2}-\d{2})"/.exec(src)?.[1];
+  const mathsEnd = src.indexOf(C12_CHEM_SRC_MARKER);
+  const out = lastmodsInBlock(mathsEnd === -1 ? src : src.slice(0, mathsEnd), C12_SEO_PATHS, series);
+  if (!chem || mathsEnd === -1) return out;
+  const chemSrc = src.slice(mathsEnd);
+  const overridesAt = chemSrc.indexOf("C12_CHEM_SEO_OVERRIDES");
+  // C12_CHEM_SEO_HEADS is declared first, then C12_CHEM_SEO_OVERRIDES (the order the test pins).
+  const headsBlock = overridesAt === -1 ? chemSrc : chemSrc.slice(0, overridesAt);
+  const overridesBlock = overridesAt === -1 ? "" : chemSrc.slice(overridesAt);
+  for (const [path, lastmod] of lastmodsInBlock(overridesBlock, Object.keys(C12_CHEM_SEO_OVERRIDES))) out.set(path, lastmod);
+  for (const [path, lastmod] of lastmodsInBlock(headsBlock, Object.keys(C12_CHEM_SEO_HEADS))) out.set(path, lastmod);
   return out;
 }
 
@@ -148,9 +169,10 @@ export function sitemapWithC12(xml: string, lastmods: ReadonlyMap<string, string
  * The "after" sitemap: the committed one, plus the Class 12 pages exactly as the build adds them when Class 12 sales are on.
  * Flag off: unchanged (the Class 12 pages are not in the built sitemap either).
  */
-export function c12PingAfter(committedXml: string, flag: unknown): string {
+export function c12PingAfter(committedXml: string, flag: unknown, chemFlag?: unknown): string {
   if (!c12SeoOn(flag) || committedXml.includes(`${C12_SEO_ORIGIN}/class-12`)) return committedXml;
-  return withC12Sitemap(committedXml);
+  // CHEM-SEO-1: the Chemistry (043) pages join only with VITE_C12_CHEM=1 as well (flag off: byte-identical to before).
+  return withC12Sitemap(committedXml, c12SeoOn(chemFlag));
 }
 
 /**
@@ -163,10 +185,11 @@ export function c12PingBefore(
   flag: unknown,
   beforeSeoSrc: string | null,
   beforePingSrc: string | null,
+  chemFlag?: unknown,
 ): string | null {
   if (beforeXml === null || !c12SeoOn(flag)) return beforeXml;
   if (beforeSeoSrc === null || beforePingSrc === null || !beforePingSrc.includes(C12_PING_MARKER)) return beforeXml;
-  return sitemapWithC12(beforeXml, c12LastmodsFromSource(beforeSeoSrc));
+  return sitemapWithC12(beforeXml, c12LastmodsFromSource(beforeSeoSrc, c12SeoOn(chemFlag)));
 }
 
 export interface IndexNowBody {
@@ -505,9 +528,10 @@ async function main(): Promise<void> {
   }
 
   const c12Flag = process.env.VITE_TS_C12_ENABLED;
+  const c12ChemFlag = process.env.VITE_C12_CHEM;
   const committedAfter = gitShow(sha, SITEMAP_REPO_PATH);
   if (committedAfter === null) throw new Error(`searchPing: ${SITEMAP_REPO_PATH} does not exist at ${sha}`);
-  const after = c12PingAfter(committedAfter, c12Flag);
+  const after = c12PingAfter(committedAfter, c12Flag, c12ChemFlag);
   // ── S3: "before" = the last release that was pinged ─────────────────────────────
   const beforeRef = resolveBefore(sha, {
     successfulRuns: successfulPingRuns,
@@ -519,6 +543,7 @@ async function main(): Promise<void> {
     c12Flag,
     gitShow(beforeRef.ref, "lazytopper/src/classes/class12/class12Seo.ts"),
     gitShow(beforeRef.ref, "lazytopper/scripts/seo/searchPing.ts"),
+    c12ChemFlag,
   );
   const urls = changedUrls(before, after);
 

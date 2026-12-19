@@ -34,6 +34,7 @@ import { TutorText } from "./TutorText";
 import DailyFixCard from "../../components/tutorSticky/DailyFixCard";
 import TrialTutorSummary from "../../components/tutorSticky/TrialTutorSummary";
 import TutorCheckCard, { TutorCheckRecap, TutorNextFix } from "../../components/tutorSticky/TutorCheckCard";
+import { checkExcludeIds } from "./tutorQuickCheck";
 // LOW-END-1: maths on the first screen — KaTeX up front, never a plain-text stand-in.
 import "../../components/question/katexEager";
 import NcertPageModal, { type NcertPageRef } from "../../components/notes/NcertPageModal";
@@ -833,7 +834,7 @@ function TutorSession() {
                 subject={subject}
                 concept={concept}
                 anchorId={questionId}
-                excludeIds={offeredCheckIdsRef.current}
+                excludeIds={checkExcludeIds(offeredCheckIdsRef.current, messages)}
                 keepId={keptCheckId}
                 fixKey={fixKey || null}
                 uid={user && !user.isLocalSession ? user.uid : null}

@@ -76,7 +76,7 @@ describe("CHEM-PRODUCT-1 · Chemistry (043) goes live with its flags only", () =
       vi.stubEnv("VITE_C12_CHEM", chem);
       const entry = findSubject("12", "chemistry")!;
       expect(entry.status === "live", `${ts}/${chem}`).toBe(c12ChemEnabled());
-      expect([...entry.surfaces]).toEqual(c12ChemEnabled() ? ["test-series"] : []);
+      expect([...entry.surfaces]).toEqual(c12ChemEnabled() ? ["exam-trends", "test-series"] : []);
     }
   });
 });

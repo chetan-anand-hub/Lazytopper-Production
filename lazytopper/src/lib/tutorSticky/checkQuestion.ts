@@ -107,12 +107,17 @@ export function selectCheckQuestion(args: {
   excludeIds?: readonly string[];
 }): CheckQuestion | null {
   const exclude = new Set((args.excludeIds ?? []).map(String));
+  // TUTOR-PRACTICE-RETURN-1 (item 5) - the bank holds the same question under more than one id (a chapter row and
+  // its exemplar copy), so a check already shown is excluded by its TEXT too: live, 19 Dec 2026, the same
+  // "law of reflection" card came up twice in one chat.
+  const textKey = (v: unknown) => str(v).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const shownTexts = new Set(args.rows.filter((r) => exclude.has(str(r.id))).map((r) => textKey(r.questionText)).filter(Boolean));
   const usable: CheckQuestion[] = [];
   const want = norm(args.concept);
   for (const r of args.rows) {
     const id = str(r.id);
     const text = str(r.questionText);
-    if (!id || !text || exclude.has(id)) continue;
+    if (!id || !text || exclude.has(id) || shownTexts.has(textKey(text))) continue;
     if (r.format !== "MCQ" || r.requiresDiagram === true || NEEDS_FIGURE.test(text)) continue;
     const options = Array.isArray(r.options) ? r.options.map((o) => String(o ?? "").trim()) : [];
     if (options.length < 2 || options.length > LETTERS.length || options.some((o) => !o)) continue;

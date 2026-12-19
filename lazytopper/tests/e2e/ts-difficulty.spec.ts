@@ -77,14 +77,16 @@ test.describe("TS-DIFF-2 difficulty labels", () => {
     await expect(filter).toHaveCount(1, { timeout: 15_000 });
     await filter.scrollIntoViewIfNeeded();
     await expect(filter).toBeVisible();
-    const opts = await page.getByTestId("ts-pick-paper").locator("option").allTextContents();
-    expect(opts).toHaveLength(5);
-    for (const o of opts) expect(o).toMatch(/^Paper \d · (Easier|Standard|Harder)$/);
-    const label = opts[0].split(" · ")[1];
+    // C12-PICKER-PARITY-1: /test-series uses the chooser's paper tiles (number, state line, difficulty badge), not a select.
+    const tiles = page.locator("[data-testid^='ts-pick-paper-']");
+    await expect(tiles).toHaveCount(5);
+    const labels = await tiles.locator(".lt-tsc-tile__d").allTextContents();
+    expect(labels).toHaveLength(5);
+    for (const l of labels) expect(l).toMatch(/^(Easier|Standard|Harder)$/);
+    const label = labels[0];
     await page.getByTestId(`ts-pick-ch-diff-${label}`).click();
-    const narrowed = await page.getByTestId("ts-pick-paper").locator("option").allTextContents();
-    expect(narrowed.length).toBe(opts.filter((o) => o.endsWith(label)).length);
-    await expect(page.getByTestId("ts-pick-diff-chip")).toHaveText(label);
+    await expect(tiles).toHaveCount(labels.filter((l) => l === label).length);
+    for (const l of await tiles.locator(".lt-tsc-tile__d").allTextContents()) expect(l).toBe(label);
     const over = await page.evaluate(() => document.scrollingElement!.scrollWidth - window.innerWidth);
     expect(over).toBeLessThanOrEqual(0);
     expect(pageErrors.errors).toEqual([]);

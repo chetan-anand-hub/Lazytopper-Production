@@ -80,38 +80,8 @@
   }
 }
 
-/* ── Take a test: the Class 10 picker, roomier (nothing truncates, no cramped third column) ── */
-.lt-c12-ts .lt-ts-pick {
-  max-width: 760px;
-}
-/* Signed out the picker's count line repeats the line above it ("50 full-length papers · Maths" then "50 tests"): one is enough. */
-.lt-c12-ts .lt-ts-pick:not(:has(.lt-ts-mini__bar)) .lt-ts-mini {
-  display: none;
-}
-.lt-c12-ts .lt-ts-pick__go .lt-ts-pick__btn {
-  white-space: normal;
-  line-height: 1.25;
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-@media (min-width: 768px) {
-  .lt-c12-ts .lt-ts-pick__go {
-    flex-wrap: wrap;
-  }
-  .lt-c12-ts .lt-ts-pick__go .lt-ts-diff__note {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .lt-c12-ts .lt-ts-pick__state {
-    flex: 1 1 160px;
-  }
-  .lt-c12-ts .lt-ts-pick__row {
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.6fr);
-  }
-  .lt-c12-ts .lt-ts-pick__row .lt-ts-pick__seg--4 {
-    align-self: end;
-  }
-}
+/* ── Take a test (C12-PICKER-PARITY-1): the shared in-page chooser card lives in seriesChooser.css (.lt-tsc-inline), the same
+   rules as Class 10 /test-series. ── */
 
 /* ── How your tests are marked: three numbered steps ── */
 .lt-c12-ts-how {

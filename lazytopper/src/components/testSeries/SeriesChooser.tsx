@@ -56,6 +56,7 @@ import {
   type PaperDifficultyLabel,
   type PaperDifficultyMap,
 } from "../../lib/testSeries/paperDifficulty";
+import { paperStateOf, rowStateOf, rowStateWords, stateClass, stateWords, tileStatusText } from "./paperState";
 import "./seriesChooser.css";
 
 export interface SeriesChooserProps {
@@ -99,11 +100,6 @@ function TileLabel({ label }: { label: PaperDifficultyLabel | undefined }) {
       {label}
     </span>
   ) : null;
-}
-
-function statusWords(status: string, score: { awarded: number; total: number } | null): string {
-  if (status === "graded" && score) return `graded ${score.awarded} of ${score.total}`;
-  return status === "attempted" ? "attempted" : "not started";
 }
 
 export default function SeriesChooser({
@@ -327,26 +323,30 @@ export default function SeriesChooser({
                     <button
                       key={t.k}
                       type="button"
-                      className="lt-tsc-tile"
+                      className={`lt-tsc-tile${progress ? stateClass("lt-tsc-tile", paperStateOf(t.status)) : ""}`}
                       aria-pressed={t.k === paperK}
-                      aria-label={`Paper ${t.k}, ${chLabel(t.k) ? `${chLabel(t.k)}, ` : ""}${statusWords(t.status, t.score)}`}
+                      aria-label={`Paper ${t.k}, ${chLabel(t.k) ? `${chLabel(t.k)}, ` : ""}${stateWords(t.status, t.score)}`}
                       data-testid={`ts-paper-${t.k}`}
                       onClick={() => setPickedPaper(t.k)}
                     >
                       <span className="lt-tsc-tile__n">{t.k}</span>
-                      <span className="lt-tsc-tile__s">{t.status === "graded" && t.score ? `${t.score.awarded}/${t.score.total}` : t.status === "attempted" ? "Done" : progress ? "New" : ""}</span>
+                      <span className="lt-tsc-tile__s">{tileStatusText(t.status, t.score, progress ? "New" : "")}</span>
                       <TileLabel label={chLabel(t.k)} />
                     </button>
                   ))}
                 </div>
               ) : null}
               <ul className="lt-tsc-list" aria-label={`${subject} chapters`} data-testid="ts-chapters">
-                {rows.map((r) => (
+                {rows.map((r) => {
+                  // TS-STATE-COLOUR-1: the row's state from its own papers' records (signed out / loading -> no state, no colour).
+                  const rs = progress ? rowStateOf(Array.from({ length: r.total }, (_, i) => paperProg(r.test, i + 1)?.status)) : "new";
+                  return (
                   <li key={r.test.code}>
                     <button
                       type="button"
-                      className="lt-tsc-row"
+                      className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
                       aria-pressed={r.test.code === chapterKey}
+                      aria-label={`${String(r.test.index).padStart(2, "0")} ${r.test.label}${r.label ? `, ${rowStateWords(rs)}, ${r.label}` : ""}`}
                       data-testid={`ts-chapter-${r.test.topicKey}`}
                       onClick={() => {
                         setPickedChapter(r.test.code);
@@ -360,7 +360,8 @@ export default function SeriesChooser({
                       </span>
                     </button>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </>
           ) : (
@@ -378,15 +379,15 @@ export default function SeriesChooser({
                         <button
                           key={t.n}
                           type="button"
-                          className="lt-tsc-tile"
+                          className={`lt-tsc-tile${progress ? stateClass("lt-tsc-tile", paperStateOf(t.status)) : ""}`}
                           aria-pressed={t.n === mockN}
-                          aria-label={`Full-Length Test ${t.n}, ${subject}, ${mockLabel(t.code) ? `${mockLabel(t.code)}, ` : ""}${t.next ? "next, " : ""}${statusWords(t.status, t.score)}`}
+                          aria-label={`Full-Length Test ${t.n}, ${subject}, ${mockLabel(t.code) ? `${mockLabel(t.code)}, ` : ""}${t.next ? "next, " : ""}${stateWords(t.status, t.score)}`}
                           data-testid={`ts-mock-${t.n}`}
                           data-status={t.status}
                           onClick={() => setPickedMock(t.n)}
                         >
                           <span className="lt-tsc-tile__n">{t.n}</span>
-                          <span className="lt-tsc-tile__s">{t.status === "graded" && t.score ? `${t.score.awarded}/${t.score.total}` : t.status === "attempted" ? "Done" : t.next ? "Next" : ""}</span>
+                          <span className="lt-tsc-tile__s">{tileStatusText(t.status, t.score, t.next ? "Next" : "")}</span>
                           <TileLabel label={mockLabel(t.code)} />
                         </button>
                       ))}

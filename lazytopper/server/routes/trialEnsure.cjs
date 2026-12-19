@@ -44,6 +44,8 @@ const MAX_CALLS_PER_WINDOW = 5;
 const CALL_WINDOW_MS = 10 * 60 * 1000;
 const MAX_TRACKED_UIDS = 10000;
 
+const { readNoTrial } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
+
 function createTrialEnsureRoutes(deps = {}) {
   const { sendJson, verifiedCaller, firebaseAdmin, adminFirestore } = deps;
   const now = typeof deps.now === 'function' ? deps.now : () => Date.now();
@@ -99,6 +101,16 @@ function createTrialEnsureRoutes(deps = {}) {
       if (!Number.isFinite(age) || age > MAX_ACCOUNT_AGE_MS) {
         return sendJson(res, 409, { ok: false, error: 'account too old for a sign-up trial' });
       }
+
+      // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): a Class 12 sign-up gets NO trial - this restore never creates
+      // the (Class 10) sign-up trial for one. An unreadable class is transient (503): the client keeps what it has and retries.
+      let noTrial = false;
+      try {
+        noTrial = await readNoTrial(adminFirestore, uid);
+      } catch {
+        return sendJson(res, 503, { ok: false, error: 'class unavailable' });
+      }
+      if (noTrial) return sendJson(res, 409, { ok: false, error: 'no sign-up trial for a Class 12 account' });
 
       const Timestamp = firebaseAdmin.firestore && firebaseAdmin.firestore.Timestamp;
       if (!Timestamp || typeof Timestamp.fromMillis !== 'function') throw new Error('firestore Timestamp unavailable');

@@ -539,6 +539,8 @@ function buildNudgeEmail(kind, { counts, appUrl, unsubscribeUrl, chapter, nowMs 
 
 // ── The job ─────────────────────────────────────────────────────────────────────────────
 
+const { classTenEmailGate, trialEmailGate } = require('./studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
+
 function createNudgeEmailer(deps = {}) {
   const config = deps.config || resolveNudgeConfig(deps.env || process.env);
   const { adminFirestore, firebaseAdmin } = deps;
@@ -788,6 +790,15 @@ function createNudgeEmailer(deps = {}) {
       if (kind === 'founder_checkin' && !isServerPinnedStart(sub.trialStartDate)) {
         skip('start-not-server-pinned');
         continue;
+      }
+      // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): the founder check-in follows a trial sign-up - no trial emails
+      // for a Class 12 student; an unreadable class skips this run.
+      if (kind === 'founder_checkin') {
+        const checkinClassGate = await trialEmailGate(adminFirestore, uid);
+        if (checkinClassGate !== 'ok') {
+          skip(checkinClassGate);
+          continue;
+        }
       }
       if (!sub) {
         try {
@@ -1073,6 +1084,13 @@ function createNudgeEmailer(deps = {}) {
       }
       if (isInternalAccount(uid, who.email, config.adminUids)) {
         skip('internal');
+        continue;
+      }
+      // C12-SIGNUP-FLOW-1: Class 10 only - comeback (a /practice/10 link). A Class 12 student is skipped (no Class 12 version);
+      // an unreadable class skips this run rather than risk a Class 10 link to a Class 12 student.
+      const classGate = await classTenEmailGate(adminFirestore, uid);
+      if (classGate !== 'ok') {
+        skip(classGate);
         continue;
       }
 
@@ -1480,6 +1498,13 @@ function createNudgeEmailer(deps = {}) {
         skip('internal');
         continue;
       }
+      // C12-SIGNUP-FLOW-1: Class 10 only - pack nudge (Class 10 PDF packs). A Class 12 student is skipped (no Class 12 version);
+      // an unreadable class skips this run rather than risk a Class 10 link to a Class 12 student.
+      const classGate = await classTenEmailGate(adminFirestore, uid);
+      if (classGate !== 'ok') {
+        skip(classGate);
+        continue;
+      }
 
       if (config.mode !== 'send') {
         summary.wouldSend += 1;
@@ -1657,6 +1682,13 @@ function createNudgeEmailer(deps = {}) {
         }
         if (isInternalAccount(uid, who.email, config.adminUids)) {
           skip('internal');
+          continue;
+        }
+        // C12-SIGNUP-FLOW-1: Class 10 only - sample follow-up (Class 10 sample packs). A Class 12 student is skipped (no Class 12 version);
+        // an unreadable class skips this run rather than risk a Class 10 link to a Class 12 student.
+        const classGate = await classTenEmailGate(adminFirestore, uid);
+        if (classGate !== 'ok') {
+          skip(classGate);
           continue;
         }
 
@@ -1850,6 +1882,13 @@ function createNudgeEmailer(deps = {}) {
         }
         if (isInternalAccount(uid, who.email, config.adminUids)) {
           skip('internal');
+          continue;
+        }
+        // C12-SIGNUP-FLOW-1: Class 10 only - pass start (the Class 10 Board Pass). A Class 12 student is skipped (no Class 12 version);
+        // an unreadable class skips this run rather than risk a Class 10 link to a Class 12 student.
+        const classGate = await classTenEmailGate(adminFirestore, uid);
+        if (classGate !== 'ok') {
+          skip(classGate);
           continue;
         }
 
@@ -2389,6 +2428,13 @@ function createNudgeEmailer(deps = {}) {
         const { tier } = deriveEffectiveTier(sub, nowMs);
         if (tier === 'premium') {
           skip('premium');
+          continue;
+        }
+        // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13: no trial emails for Class 12): the d1 / d3 / founding trial
+        // nudges never go to a Class 12 student; an unreadable class skips this run.
+        const trialClassGate = await trialEmailGate(adminFirestore, uid);
+        if (trialClassGate !== 'ok') {
+          skip(trialClassGate);
           continue;
         }
         let kinds = kindsInWindow(ageMs, nowMs).filter((k) => k !== 'founding' || allowFounding);

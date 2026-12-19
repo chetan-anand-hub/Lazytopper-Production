@@ -741,6 +741,7 @@ import { useActiveTime } from "../components/meProgress/useActiveTime";
 import { quickPracticeActiveKey } from "../services/activeTime";
 import { signedOutTutorPath, stashSignedOutAsk } from "./tutor/signedOutScorecardAsk";
 import { stashPracticeTutorAsk } from "./tutor/practiceTutorAsk";
+import { buildPracticeHandback, type PracticeHandback } from "./tutor/practiceHandback";
 import {
   clearPracticeReturn,
   hasPracticeReturn,
@@ -917,6 +918,10 @@ export interface PracticeOverlayProps {
    *  tutor reads the graded record back over storage, not over this channel (v1 — see
    *  [FU-QP-OVERLAY-INMEMORY-HANDBACK]). */
   onClose: () => void;
+  /** TUTOR-PRACTICE-RETURN-1 — the host's slot for a getter of what the student did in the panel (their
+   *  picks, their typed working, the grade if the set was finished). The host calls it ONCE on close and hands
+   *  the result to the tutor in memory — never a URL, never storage. Absent: nothing is handed back. */
+  handback?: { current: (() => PracticeHandback | null) | null };
 }
 
 const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: string }> = ({ overlay, arrivalKey }) => {
@@ -3357,6 +3362,43 @@ const packTopicKey = useMemo(() => {
       };
     });
   }, [committedPoolSelection.displayed, savedAnswers, mcqSelections, mcqResults, topicLabel, canonicalTopicKey, topicParam, reviewMcqIds, reviewSavedIds, workingAtFinish]);
+
+  // TUTOR-PRACTICE-RETURN-1 — in the tutor's panel only: keep the host's handback getter current, so whichever
+  // way the panel closes the tutor reads the student's picks, typed working (saved, else the unsaved draft) and
+  // the grader's result for the questions that were marked. Reads state + refs at CLOSE time; computes nothing
+  // until then.
+  const handbackSlot = overlay?.handback;
+  useEffect(() => {
+    if (!handbackSlot) return;
+    handbackSlot.current = () =>
+      buildPracticeHandback(
+        committedPoolSelection.displayed.map((q, index) => {
+          const qId = String(q.id);
+          const opts = Array.isArray(q.options) ? q.options.map(String) : null;
+          const pickedIdx = mcqSelections[qId];
+          const verdict = mcqResults[qId];
+          const typed = (w: SolutionCheckerSavedWorking | null | undefined) =>
+            w && w.kind === "typed" && typeof w.textAnswer === "string" && w.textAnswer.trim() ? w.textAnswer : null;
+          const graded = batchResult?.entries[index]?.graded ?? gradedResults[qId] ?? null;
+          return {
+            qNumber: index + 1,
+            questionId: qId,
+            questionText: String(q.questionText || ""),
+            options: opts,
+            pickIndex: typeof pickedIdx === "number" && pickedIdx >= 0 ? pickedIdx : null,
+            keyIndex: opts ? resolveCorrectOptionIndex(undefined, q.answer ? String(q.answer) : undefined, opts) : null,
+            pickCorrect: verdict === "correct" ? true : verdict === "wrong" ? false : null,
+            typedWorking: typed(savedAnswers[qId]) ?? typed(draftAnswersRef.current[qId]),
+            // TUTOR-PRACTICE-PHOTO-1 - only the fact of an upload; the image never leaves this page.
+            uploadedWorking: [savedAnswers[qId], draftAnswersRef.current[qId]].some((w) => !!w && (w.kind === "photo" || w.kind === "pdf")),
+            graded,
+          };
+        }),
+      );
+    return () => {
+      handbackSlot.current = null;
+    };
+  }, [handbackSlot, committedPoolSelection.displayed, mcqSelections, mcqResults, savedAnswers, batchResult, gradedResults]);
 
   /** \u2605\u2605 INCLUSION IS BY WORKING, NEVER BY TYPE \u2014 and the decision is the SERVICE's, not
    *  this page's. `selectQuickPracticeBatch` inspects only what the student produced. */

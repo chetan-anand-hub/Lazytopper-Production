@@ -331,6 +331,27 @@ export interface TutorReturnedWork {
   restored?: true;
   pick?: string;
   pickCorrect?: boolean;
+  /** TUTOR-PRACTICE-RETURN-1 - the Quick Practice set the student just closed in the tutor's own panel:
+   *  per question, their pick (and the key), their TYPED working and whether that working was marked. */
+  practice?: TutorPracticeItem[];
+}
+
+/** TUTOR-PRACTICE-RETURN-1 - one question of a Quick Practice set handed back to the tutor (in memory only).
+ *  `pick`/`key` are option texts ("(c) ..."), `correct` the card's verdict on the pick (only with a pick),
+ *  `work` the student's typed working (bounded), `workMarked` true ONLY when that working was graded in the
+ *  session, and then `marks` are the grader's marks for the question. */
+export interface TutorPracticeItem {
+  q: number;
+  question?: string;
+  pick?: string;
+  key?: string;
+  correct?: boolean;
+  work?: string;
+  workMarked?: boolean;
+  /** TUTOR-PRACTICE-PHOTO-1 - the student UPLOADED a photo / PDF of their working for this question. The image is
+   *  never sent to the tutor: when it was marked (`workMarked`), what the grader read rides the step digest. */
+  uploaded?: true;
+  marks?: { awarded: number; total: number };
 }
 
 /** TUTOR-VISUAL-1 V6 — a validated drawing spec (`kind` + its fields); see server/services/tutorDrawSpec.cjs. */

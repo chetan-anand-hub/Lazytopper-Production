@@ -70,6 +70,7 @@ const {
 } = require('../services/usageLedger.cjs');
 const { AI_TRIAL_COUNTER_FIELDS } = require('../services/fairUse.cjs');
 const { SIGNUP_SOURCES_COLLECTION } = require('./signupSource.cjs');
+const { readStudentClasses } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
 const { APPROX_CITIES_COLLECTION } = require('./visitorGeo.cjs'); // VISITOR-GEO-1
 
 /** VISITOR-GEO-1 — PURE. approxCities/{uid} -> { first, last } of { city, region, country, atMs }; anything malformed is null. */
@@ -530,6 +531,8 @@ function createAdminStudentsRoutes(deps = {}) {
       // ATTRIB-1: iOS / app-campaign click ids; present (true) only when stored, so older rows keep their shape.
       ...(d.gbraid === true ? { gbraid: true } : {}),
       ...(d.wbraid === true ? { wbraid: true } : {}),
+      // C12-SIGNUP-FLOW-1: the first page after sign-up; present only when stored (older rows keep their shape).
+      ...(str(d.postSignupLanding) ? { postSignupLanding: str(d.postSignupLanding) } : {}),
     };
   }
 
@@ -692,6 +695,8 @@ function createAdminStudentsRoutes(deps = {}) {
 
     const sources = await readSignupSources(pageRows.map((r) => r.uid));
     const cities = await readApproxCities(pageRows.map((r) => r.uid)); // VISITOR-GEO-1
+    // C12-SIGNUP-FLOW-1: the student's class (studentClasses/{uid}); null = none recorded (a Class 10 account from before) or a failed read.
+    const classes = await readStudentClasses(db(), pageRows.map((r) => r.uid));
 
     // COST-1: each row's AI cost over the last ROW_COST_DAYS IST days, by day key.
     const todayKey = istDayKey(nowMs);
@@ -708,6 +713,7 @@ function createAdminStudentsRoutes(deps = {}) {
           plan: planOf(subs[r.uid], nowMs),
           source: sources[r.uid] || null,
           approxCity: cities[r.uid] || null, // VISITOR-GEO-1
+          studentClass: classes[r.uid] || null, // C12-SIGNUP-FLOW-1
           // BUYER-SCORE-1: omitted entirely when BUYER_SCORE_ADMIN_DISABLED=1; null = no source recorded.
           ...(buyerScore.isDisabled() ? {} : { buyerScore: buyerScore.buyerScoreForRow(sources[r.uid], r.createdMs) }),
           ...(await rowActivity(r)),

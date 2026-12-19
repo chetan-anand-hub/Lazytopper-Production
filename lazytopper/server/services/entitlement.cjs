@@ -82,6 +82,7 @@
 // Reused rather than re-implemented: the bearer-token shape must not drift between
 // the module that verifies it and the module that reports why verification produced
 // nothing. Same header, one definition.
+const { readNoTrial } = require('./studentClassStore.cjs'); // C12-SIGNUP-FLOW-1: no trial for Class 12
 const { extractBearerToken, REASON_INVALID, REASON_UNAVAILABLE, REASON_VERIFIED, REASON_NO_TOKEN } = require('./verifiedCaller.cjs');
 // Reused for the same reason: whether a request carries a uid header is already
 // decided by the rate limiter's trust order (verified uid -> X-Lazytopper-Uid ->
@@ -743,7 +744,23 @@ function createEntitlementGate(deps = {}) {
       return failOpen(FAIL_OPEN_READ_ERROR, `snapshot.data() threw: ${(e && e.message) || e}`);
     }
 
-    const { tier, trialEndsAtMs, passEndsAtMs } = deriveEffectiveTier(raw, nowMs);
+    let { tier, trialEndsAtMs, passEndsAtMs } = deriveEffectiveTier(raw, nowMs);
+    // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): Class 12 gets NO trial. SERVER-SIDE, whatever a device wrote: a
+    // `trial` on an account whose stored class record says Class 12 (signed up as 12, or is 12 now - a switch never clears
+    // it) is served as FREE. Read only for a trial (premium / free unchanged). A failed class read keeps today's behaviour
+    // (fail-open, like every other read in this gate) - the trial was never startable from a Class 12 sign-up anyway.
+    if (tier === 'trial') {
+      let noTrial = false;
+      try {
+        noTrial = await readNoTrial(adminFirestore, id);
+      } catch {
+        noTrial = false;
+      }
+      if (noTrial) {
+        tier = 'free';
+        trialEndsAtMs = null;
+      }
+    }
     const entitled = isEntitled(tier);
 
     if (entitled) {

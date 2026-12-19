@@ -35,6 +35,7 @@ import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
 import type { PrintCoverProps } from "./PrintCover";
 import type { BridgePagesData } from "../../lib/packs/packBridge";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
+import { preloadC12TrendTagsFor } from "../../lib/testSeriesC12/c12TrendTags";
 import {
   measureStamps,
   LICENCE_FIT_RULE,
@@ -1292,6 +1293,8 @@ export async function exportWorksheetPdf(
   const suffix = kind === "answers" ? "answer-key" : "questions";
   const filename = opts?.filename || `lazytopper-${slug(ws.title)}-${codeToken(code)}${suffix}.pdf`;
   const renderSolutionFigure = kind === "answers" ? await loadSolutionFigureRenderer() : undefined;
+  // CHIPS-2027-1: a Class 12 paper's trend chips read their data synchronously while the PDF renders (Class 10: nothing loads).
+  if (ws.grade === "12") await preloadC12TrendTagsFor(ws.questions.map((q) => q.id));
   return renderElementToPdf(
     createElement(WorksheetPrintDoc, { ws, kind, code, renderSolutionFigure, watermark: true /* WM-LIGHT-1: paid pack copies carry it too (owner, 12 Dec 2026) */, packFile: Boolean(opts?.licensee) && !opts?.sample, ...(opts?.template ? { templateMode: true } : {}), ...(opts?.sample?.full ? { noEndCta: true } : {}) }),
     filename,
@@ -1541,6 +1544,7 @@ export async function exportGradedWorksheetPdf(args: {
   const { ws, response, name, code, kindLabel, gradedAt, onProgress } = args;
   const coaching = ws.grade === "12" ? class12CoachingLine(args.coaching) : args.coaching;
   const filename = `lazytopper-${slug(name || ws.title)}-${codeToken(code)}graded.pdf`;
+  if (ws.grade === "12") await preloadC12TrendTagsFor(ws.questions.map((q) => q.id));
   return renderElementToPdf(
     createElement(WorksheetGradedPrintDoc, {
       ws, response, name, code, coaching, renderSolutionFigure: await loadSolutionFigureRenderer(),

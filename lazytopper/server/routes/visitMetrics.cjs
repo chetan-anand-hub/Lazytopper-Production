@@ -49,14 +49,16 @@ function istDayKey(nowMs) {
  * |ROUTE_PREFIXES| + 1 + MAX_SLUG_PATHS distinct paths x 7 sources x 4 flag keys, far below the document cap.
  */
 const ROUTE_PREFIXES = Object.freeze([
-  'admin', 'ai-mentor', 'board-pass', 'browse', 'cbq-class-10', 'cbq-packs', 'cbse', 'cbse-marking-scheme-class-10', 'chapter-test',
+  'admin', 'ai-mentor', 'board-pass', 'browse', 'cbq-class-10', 'class-12', 'cbq-packs', 'cbse', 'cbse-marking-scheme-class-10', 'chapter-test',
   'check-improve', 'check-your-answer', 'contact', 'exam-simulation', 'exam-trends', 'for-parents', 'free-mcq-class-10', 'full-mock',
   'highly-probable', 'important-question-of-the-day', 'intent', 'invoice-details', 'legal', 'login', 'me', 'mentor', 'mock-builder',
   'mock-paper', 'mock-test-class-10', 'ncert-class-10', 'ncert-exemplar', 'ncert-solutions', 'notes', 'onboarding', 'packs', 'practice',
   'practice-hub', 'pricing', 'profile', 'question-bank-class-10', 'sample-paper-class-10', 'sign-up', 'teacher', 'test-series', 'topic-hub', 'topic-mock', 'tutor',
   'u', 'weak-area-practice', 'welcome',
 ]);
-const SLUG_PREFIXES = Object.freeze(['cbq-class-10', 'free-mcq-class-10', 'important-question-of-the-day', 'legal', 'mock-paper', 'ncert-exemplar', 'ncert-solutions', 'notes']);
+// C12-SIGNUP-FLOW-1: /class-12/<subject-or-page> keeps its second segment (maths, chemistry, pricing...), so Class 12 ad
+// landings are told apart in the Visit Quality card instead of all filing as "/other"; deeper segments drop to that.
+const SLUG_PREFIXES = Object.freeze(['cbq-class-10', 'class-12', 'free-mcq-class-10', 'important-question-of-the-day', 'legal', 'mock-paper', 'ncert-exemplar', 'ncert-solutions', 'notes']);
 const SLUG = /^[a-z0-9-]{1,60}$/;
 const MAX_SLUG_PATHS = 200;
 const OTHER_PATH = '/other';

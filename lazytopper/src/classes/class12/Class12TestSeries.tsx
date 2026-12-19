@@ -57,6 +57,7 @@ import { rememberMathsPaper } from "./paperPref";
 import "../../components/salesPages/salesPages.css";
 import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
+import "../../components/testSeries/seriesChooser.css";
 import "./class12TestSeries.css";
 
 /**
@@ -655,6 +656,8 @@ function Class12Footer({ paperSlug, maths = true }: { paperSlug: string; maths?:
       <span>{`© 2026 ${LEGAL_ENTITY_NAME}`}</span>
       <Link to="/class-12">Class 12 home</Link>
       {maths && <Link to={class12SurfacePath("maths", "exam-trends", paperSlug)}>Class 12 Maths exam trends</Link>}
+      {/* CHIPS-2027-1: Chemistry's footer names its own Exam Trends (the Chemistry page is on only with VITE_C12_CHEM=1). */}
+      {!maths && <Link to={class12SurfacePath("chemistry", "exam-trends")}>Class 12 Chemistry exam trends</Link>}
       <Link to="/legal/privacy">Privacy</Link>
       <Link to="/legal/terms">Terms</Link>
       <Link to="/legal/refund">Cancellation Policy</Link>
@@ -775,12 +778,11 @@ function SeriesBody({ product }: { product: C12Product }) {
   ];
 
   const paperSeg = !isMaths ? undefined : (
-    <div className="lt-ts-pick__seg" role="group" aria-label="Maths paper" data-testid="c12-ts-paper-seg">
+    <div className="lt-tsc-seg" role="group" aria-label="Maths paper" data-testid="c12-ts-paper-seg">
       {(["standard", "applied"] as const).map((p) => (
         <button
           key={p}
           type="button"
-          className="lt-ts-pick__segbtn"
           aria-pressed={p === product}
           onClick={() => {
             if (p === product) return;
@@ -923,6 +925,8 @@ function SeriesBody({ product }: { product: C12Product }) {
             roundLabel={(r) => `Full-length papers ${r.from}–${r.to}`}
             lead={paperSeg}
             fullPaperMarks={fullMarks}
+            layout="tiles"
+            howHref="#c12-ts-how-h"
           />
           </>
           )}

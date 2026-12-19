@@ -6,6 +6,8 @@ import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { STAMP_ATTR } from "./pdfTemplateMarks";
 import { WM_GLYPH_ASCENT, WM_GLYPH_DESCENT, WM_GLYPH_PATH, WM_GLYPH_UPM, WM_GLYPH_WIDTH } from "./watermarkGlyphs";
 import { isObjectiveSteps, stripStepMarks } from "../../lib/marks/objectiveSteps";
+import { C12TrendChips } from "../testSeries/C12TrendChips";
+import { c12TrendTagFor } from "../../lib/testSeriesC12/c12TrendTags";
 
 const BRAND_WORDMARK_SRC = BRAND_MARK_SRC.replace(/[^/]+$/, "lazytopper-wordmark.png"); // public/brand/ - the owner's script wordmark
 
@@ -304,7 +306,10 @@ function QuestionBlock({ q, chem = false, sectionMarksSame = false }: { q: Persi
   const hasOptions = Array.isArray(q.options) && q.options.length > 0;
   const rules = hasOptions ? 0 : Math.max(2, Math.min(6, marks));
   const optionTexts = hasOptions ? stripOptionLabels(q.options!) : [];
-  const source = sourceTagFor(q);
+  // CHIPS-2027-1: a Class 12 question's "Asked in" chip names its papers (Comptt / SQP included), so it replaces the plain source line;
+  // a Class 10 id has no trend tag and prints exactly as before.
+  const trend = c12TrendTagFor(q.id);
+  const source = trend && trend.askedIn.length > 0 ? "" : sourceTagFor(q);
   const sec = String(q.section || "").toUpperCase();
   // CHEM-PAPERS-1: on a Chemistry paper the header already states the marks when its section is uniform, so no "[5]" per question.
   const oddMarks = !sectionMarksSame && SECTION_MARKS_OF[sec] !== undefined && SECTION_MARKS_OF[sec] !== marks;
@@ -334,6 +339,7 @@ function QuestionBlock({ q, chem = false, sectionMarksSame = false }: { q: Persi
           </div>
         )}
         {source && <div className="lt-wsp__src">{source}</div>}
+        {trend && <C12TrendChips questionId={q.id} variant="print" own={{ year: (q as SourcedQuestion).pyqYear, set: (q as SourcedQuestion).pyqSet }} />}
       </div>
     </div>
   );

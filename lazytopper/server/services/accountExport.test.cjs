@@ -237,6 +237,8 @@ function realSeed(uid = UID) {
       ref: 'www.youtube.com', utm_source: 'youtube', utm_medium: 'paid', utm_campaign: 'test',
       utm_content: null, landing: '/', gclid: false, fbclid: false,
     },
+    // C12-SIGNUP-FLOW-1 — the student's class (server-only, set once at sign-up or by an explicit switch).
+    [`studentClasses/${uid}`]: { studentClass: '12', setBy: 'signup' },
     // VISITOR-GEO-1 — the student's approximate city (server-only, first + latest seen).
     [`approxCities/${uid}`]: { first: { city: 'Pune', region: 'MH', country: 'IN', at: 1790000000000 }, last: { city: 'Pune', region: 'MH', country: 'IN', at: 1790000000000 } },
     // TRIAL-END-1 — the one trial-ending email's ledger (server-only).
@@ -1456,4 +1458,21 @@ test('★ VISITOR-GEO-1: approxCities/{uid} is exported, and only this one', asy
   assert.equal(row.status, EXPORT_STATUS.EXPORTED);
   assert.equal(row.records[0].data.last.city, 'Mumbai');
   assert.ok(!JSON.stringify(result).includes('Elsewhereville'), "another student's city leaked into this export");
+});
+
+/* C12-SIGNUP-FLOW-1 — studentClasses/{uid} is the student's own record, so it is IN the export (and only theirs).
+   MUTATION: drop the `studentClasses` entry from studentDataMap.ts => RED. */
+test('★ C12-SIGNUP-FLOW-1: studentClasses/{uid} is exported, and only this one', async () => {
+  const seed = {
+    [`studentClasses/${UID}`]: { studentClass: '12', setBy: 'signup' },
+    [`studentClasses/${OTHER}`]: { studentClass: '10', setBy: 'switch' },
+  };
+  const { service } = makeService({ seed, files: [], users: {} });
+  const result = await service.exportAccount(UID);
+  const row = byId(result, 'studentClasses');
+  assert.ok(row, 'studentClasses is missing from the export entirely');
+  assert.equal(row.status, EXPORT_STATUS.EXPORTED);
+  assert.equal(row.records[0].data.studentClass, '12');
+  assert.equal(row.records.length, 1, "another student's class leaked into this export");
+  assert.equal(row.records[0].data.setBy, 'signup');
 });

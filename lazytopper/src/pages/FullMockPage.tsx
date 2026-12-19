@@ -264,6 +264,8 @@ import SeriesDifficultyChip from "../components/testSeries/SeriesDifficultyChip"
 // C12-TS-RUNNER-1: a Class 12 Test Series full paper runs on THIS page through the class context (Class12App provides it). With no
 // provider (every Class 10 route) `pc` is null and every line below behaves exactly as before.
 import { usePaperClass } from "../components/testSeries/paperClassContext";
+// CHIPS-2027-1: "Asked in" + "Important for 2027" on a Class 12 question (pc only; never on a Class 10 route).
+import { C12TrendChips } from "../components/testSeries/C12TrendChips";
 import { useC12SeriesAccess } from "../components/testSeries/c12SeriesAccess";
 import { c12FreeWritten } from "../lib/testSeriesC12/c12Access";
 import { c12ScorecardContent } from "../lib/testSeriesC12/c12PaperView";
@@ -3138,6 +3140,7 @@ export default function FullMockPage() {
                   ? `Objective · ${currentQuestion.marks} mark · auto-graded`
                   : `${currentQuestion.marks}-mark · write on paper ✍️`}
               </span>
+              {pc && <C12TrendChips questionId={String(currentQuestion.id)} own={{ year: (currentQuestion as { pyqYear?: string | number }).pyqYear, set: (currentQuestion as { pyqSet?: string | number }).pyqSet }} />}
               <div className="lt-ct__qtext">
                 <MathText text={currentQuestion.questionText} />
               </div>

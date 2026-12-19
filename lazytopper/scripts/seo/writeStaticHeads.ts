@@ -75,7 +75,7 @@ import { faqJsonLdForPath } from "../../src/components/seo/faqContent";
 import { packsAnswerJsonLd } from "../../src/components/seo/packsProductLd";
 import { testimonialVideoJsonLdFor } from "./testimonialVideoJsonLd";
 import { C12_SEO_OG_IMAGE, c12SeoHeads, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
-import { class12NoscriptBody } from "./class12StaticBody";
+import { class12ChemJsonLd, class12NoscriptBody } from "./class12StaticBody";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const LAZYTOPPER_ROOT = resolve(here, "..", "..");
@@ -916,7 +916,8 @@ async function resolveBasename(): Promise<string> {
  * rewrite to the noindex `__shell.html`. With it on, for each page in class12Seo.ts this writes both file shapes (as the Class 10
  * heads above; Vercel serves a file before a rewrite) stamped from the indexable template, and adds the Class 12 URLs to the BUILT
  * sitemap.xml and llms.txt. The committed public/ files stay Class 10 only, so every Class 10 guard reads exactly what it read.
- * No JSON-LD: the Class 10 Test Series page carries none either. Returns the files written.
+ * JSON-LD: none on the Maths pages (the Class 10 Test Series page carries none either); with Chemistry on, the Chemistry Test Series
+ * page carries a Course + BreadcrumbList (CHEM-SEO-1). Returns the files written.
  */
 export function writeClass12Seo(outDir: string, template: string, flag: string | undefined, chemFlag?: string | undefined): string[] {
   if (!c12SeoOn(flag)) {
@@ -934,6 +935,9 @@ export function writeClass12Seo(outDir: string, template: string, flag: string |
     html = replaceExactlyOnce(html, TWITTER_IMAGE_TAG, `<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta name=twitter:image>", path);
     // FREE-CHANNELS-1: readable text for crawlers that run no scripts (the page body is client-rendered).
     html = replaceExactlyOnce(html, /<\/body>/, `${class12NoscriptBody(path, chem)}\n  </body>`, "</body>", path);
+    // CHEM-SEO-1: the Chemistry Test Series page's Course + BreadcrumbList (Chemistry on only; the Maths pages carry none).
+    const ld = chem ? class12ChemJsonLd(path) : null;
+    if (ld) html = applyJsonLd(html, ld, path);
     const relative = path.replace(/^\//, "");
     for (const target of [`${relative}.html`, join(relative, "index.html")]) {
       const file = join(outDir, target);

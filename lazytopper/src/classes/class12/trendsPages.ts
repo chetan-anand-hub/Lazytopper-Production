@@ -11,6 +11,8 @@ import type { ExamTrendsClass12MathsProps } from "../../pages/ExamTrendsClass12M
  */
 export const CLASS12_TRENDS_PAGES: Readonly<Record<string, LazyExoticComponent<ComponentType<ExamTrendsClass12MathsProps>>>> = {
   "maths/standard": lazy(() => import("../../pages/ExamTrendsClass12Maths")),
+  // CHIPS-2027-1: Chemistry (043) has one paper: /class-12/chemistry/exam-trends (Class12SubjectExamTrends). Physics / Biology: add here.
+  chemistry: lazy(() => import("../../pages/ExamTrendsClass12Chemistry")),
 };
 
 export function trendsKey(subject: string, paper?: string | null): string {

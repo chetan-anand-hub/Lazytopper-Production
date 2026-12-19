@@ -1,0 +1,503 @@
+{
+ "source": "c12chem/trends/trends.json (CHEM-TRENDS-1) + official.json forms, papers=24",
+ "examYears": [
+  "2018",
+  "2019",
+  "2020",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "topics": {
+  "solutions": {
+   "topicKey": "c12-chem-solutions",
+   "name": "Solutions",
+   "cbseMarks": 7,
+   "weightagePercent": 10.0,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.46 × 1-mark MCQ, 0.71 × 3-mark SA, 0.67 × 2-mark SA, 0.25 × 5-mark LA, 0.12 × 4-mark case study.",
+   "description": "Most marks come from Osmosis and osmotic pressure; Elevation of boiling point; Depression of freezing point.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Osmosis and osmotic pressure": 17,
+    "Elevation of boiling point": 15,
+    "Depression of freezing point": 14,
+    "Abnormal molar mass and van't Hoff factor": 13,
+    "Solubility of solids and gases (Henry's law)": 9,
+    "Ideal and non-ideal solutions": 9,
+    "Vapour pressure and Raoult's law": 8,
+    "Relative lowering of vapour pressure": 8,
+    "Expressing concentration of solutions": 4,
+    "Colligative properties": 3
+   },
+   "evidence": {
+    "avgMarks10y": 7.08,
+    "perYear": {
+     "2018": 4.27,
+     "2019": 5.8,
+     "2020": 8.52,
+     "2022": null,
+     "2023": 7.36,
+     "2024": 6.92,
+     "2025": 7.13,
+     "2026": 7.12
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 97,
+    "singlePaperRange": [
+     6.9,
+     7.4
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.46,
+     "3-mark SA": 0.71,
+     "2-mark SA": 0.67,
+     "5-mark LA": 0.25,
+     "4-mark case study": 0.12
+    },
+    "confidence": "high"
+   }
+  },
+  "electrochemistry": {
+   "topicKey": "c12-chem-electrochemistry",
+   "name": "Electrochemistry",
+   "cbseMarks": 9,
+   "weightagePercent": 12.86,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.46 × 1-mark MCQ, 0.71 × 5-mark LA, 0.71 × 3-mark SA, 0.58 × 2-mark SA, 0.17 × 4-mark case study.",
+   "description": "Most marks come from Nernst equation; Conductance of electrolytic solutions; Equilibrium constant and Gibbs energy from EMF.",
+   "subPattern": "1-mk MCQ + 5-mk LA",
+   "conceptWeightage": {
+    "Nernst equation": 24,
+    "Conductance of electrolytic solutions": 21,
+    "Equilibrium constant and Gibbs energy from EMF": 10,
+    "Molar conductivity and its variation with concentration": 8,
+    "Kohlrausch's law and its applications": 6,
+    "Electrolytic cells and electrolysis": 6,
+    "Batteries": 6,
+    "Electrochemical (galvanic) cells": 5,
+    "Fuel cells": 5,
+    "Laws of electrolysis and products of electrolysis": 4,
+    "Corrosion": 3,
+    "Electrode potential and standard electrode potential": 2
+   },
+   "evidence": {
+    "avgMarks10y": 8.95,
+    "perYear": {
+     "2018": 8.54,
+     "2019": 7.73,
+     "2020": 8.78,
+     "2022": null,
+     "2023": 9.24,
+     "2024": 9.11,
+     "2025": 8.84,
+     "2026": 9.16
+    },
+    "term2_2022_of35": 4.5,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     8.8,
+     9.2
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.46,
+     "5-mark LA": 0.71,
+     "3-mark SA": 0.71,
+     "2-mark SA": 0.58,
+     "4-mark case study": 0.17
+    },
+    "confidence": "high"
+   }
+  },
+  "chemical-kinetics": {
+   "topicKey": "c12-chem-chemical-kinetics",
+   "name": "Chemical Kinetics",
+   "cbseMarks": 7,
+   "weightagePercent": 10.0,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.58 × 1-mark MCQ, 0.88 × 2-mark SA, 0.88 × 3-mark SA, 0.12 × 4-mark case study.",
+   "description": "Most marks come from Order and molecularity of a reaction; Temperature dependence and the Arrhenius equation; Integrated rate equations (zero and first order).",
+   "subPattern": "1-mk MCQ + 2-mk SA",
+   "conceptWeightage": {
+    "Order and molecularity of a reaction": 32,
+    "Temperature dependence and the Arrhenius equation": 20,
+    "Integrated rate equations (zero and first order)": 19,
+    "Rate of a chemical reaction": 9,
+    "Half-life of a reaction": 8,
+    "Rate law and rate constant": 6,
+    "Pseudo first order reactions": 3,
+    "Factors influencing rate of a reaction": 2,
+    "Effect of catalyst": 1
+   },
+   "evidence": {
+    "avgMarks10y": 7.28,
+    "perYear": {
+     "2018": 8.54,
+     "2019": 7.73,
+     "2020": 8.78,
+     "2022": null,
+     "2023": 6.85,
+     "2024": 6.75,
+     "2025": 7.27,
+     "2026": 7.12
+    },
+    "term2_2022_of35": 5.0,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     6.8,
+     7.3
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.58,
+     "2-mark SA": 0.88,
+     "3-mark SA": 0.88,
+     "4-mark case study": 0.12
+    },
+    "confidence": "high"
+   }
+  },
+  "d-and-f-block": {
+   "topicKey": "c12-chem-d-and-f-block",
+   "name": "The d- and f-Block Elements",
+   "cbseMarks": 7,
+   "weightagePercent": 10.0,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.71 × 1-mark MCQ, 0.75 × 5-mark LA, 0.25 × 2-mark SA, 0.17 × 3-mark SA, 0.08 × 4-mark case study.",
+   "description": "Most marks come from General properties of transition elements; Potassium dichromate and potassium permanganate; Lanthanoids and lanthanoid contraction.",
+   "subPattern": "1-mk MCQ + 5-mk LA",
+   "conceptWeightage": {
+    "General properties of transition elements": 26,
+    "Potassium dichromate and potassium permanganate": 25,
+    "Lanthanoids and lanthanoid contraction": 21,
+    "Ionisation enthalpies and oxidation states": 8,
+    "Standard electrode potentials of transition metals": 6,
+    "Magnetic properties and colour": 6,
+    "Actinoids": 4,
+    "Position and electronic configuration of d-block elements": 2,
+    "Catalytic properties, interstitial compounds and alloys": 2
+   },
+   "evidence": {
+    "avgMarks10y": 7.16,
+    "perYear": {
+     "2018": 8.54,
+     "2019": 7.73,
+     "2020": 7.49,
+     "2022": null,
+     "2023": 7.36,
+     "2024": 7.08,
+     "2025": 6.84,
+     "2026": 6.92
+    },
+    "term2_2022_of35": 6.0,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     6.8,
+     7.4
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.71,
+     "5-mark LA": 0.75,
+     "2-mark SA": 0.25,
+     "3-mark SA": 0.17,
+     "4-mark case study": 0.08
+    },
+    "confidence": "high"
+   }
+  },
+  "coordination-compounds": {
+   "topicKey": "c12-chem-coordination-compounds",
+   "name": "Coordination Compounds",
+   "cbseMarks": 7,
+   "weightagePercent": 10.0,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.29 × 1-mark MCQ, 0.75 × 3-mark SA, 0.54 × 2-mark SA, 0.33 × 4-mark case study, 0.17 × 5-mark LA.",
+   "description": "Most marks come from IUPAC nomenclature of coordination compounds; Crystal field theory; Definitions of terms (ligands, coordination number, denticity).",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "IUPAC nomenclature of coordination compounds": 21,
+    "Crystal field theory": 19,
+    "Definitions of terms (ligands, coordination number, denticity)": 16,
+    "Werner's theory of coordination compounds": 14,
+    "Isomerism in coordination compounds": 14,
+    "Valence bond theory": 11,
+    "Magnetic properties of coordination compounds": 2,
+    "Importance and applications of coordination compounds": 2,
+    "Colour in coordination compounds": 1
+   },
+   "evidence": {
+    "avgMarks10y": 6.68,
+    "perYear": {
+     "2018": 6.83,
+     "2019": 6.19,
+     "2020": 5.17,
+     "2022": null,
+     "2023": 6.67,
+     "2024": 6.92,
+     "2025": 6.99,
+     "2026": 6.92
+    },
+    "term2_2022_of35": 3.0,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     6.7,
+     7.0
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.29,
+     "3-mark SA": 0.75,
+     "2-mark SA": 0.54,
+     "4-mark case study": 0.33,
+     "5-mark LA": 0.17
+    },
+    "confidence": "high"
+   }
+  },
+  "haloalkanes-and-haloarenes": {
+   "topicKey": "c12-chem-haloalkanes-and-haloarenes",
+   "name": "Haloalkanes and Haloarenes",
+   "cbseMarks": 6,
+   "weightagePercent": 8.57,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.42 × 1-mark MCQ, 0.88 × 3-mark SA, 0.67 × 2-mark SA, 0.08 × 4-mark case study.",
+   "description": "Most marks come from Nucleophilic substitution (SN1 and SN2); Reactions of haloarenes; Classification and nomenclature of halogen compounds.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Nucleophilic substitution (SN1 and SN2)": 46,
+    "Reactions of haloarenes": 17,
+    "Classification and nomenclature of halogen compounds": 12,
+    "Stereochemistry and optical activity": 12,
+    "Methods of preparation of haloalkanes and haloarenes": 4,
+    "Polyhalogen compounds": 4,
+    "Elimination reactions": 3,
+    "Physical properties of haloalkanes and haloarenes": 2
+   },
+   "evidence": {
+    "avgMarks10y": 5.89,
+    "perYear": {
+     "2018": 6.83,
+     "2019": 5.8,
+     "2020": 4.0,
+     "2022": null,
+     "2023": 6.16,
+     "2024": 6.07,
+     "2025": 5.99,
+     "2026": 6.1
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 91,
+    "singlePaperRange": [
+     6.0,
+     6.2
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.42,
+     "3-mark SA": 0.88,
+     "2-mark SA": 0.67,
+     "4-mark case study": 0.08
+    },
+    "confidence": "high"
+   }
+  },
+  "alcohols-phenols-ethers": {
+   "topicKey": "c12-chem-alcohols-phenols-ethers",
+   "name": "Alcohols, Phenols and Ethers",
+   "cbseMarks": 6,
+   "weightagePercent": 8.57,
+   "tier": "good-to-do",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.71 × 1-mark MCQ, 0.62 × 3-mark SA, 0.33 × 2-mark SA, 0.25 × 4-mark case study, 0.1 × 5-mark LA.",
+   "description": "Most marks come from Chemical reactions of phenols; Chemical reactions of alcohols; Acidity of alcohols and phenols.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Chemical reactions of phenols": 21,
+    "Chemical reactions of alcohols": 20,
+    "Acidity of alcohols and phenols": 17,
+    "Physical and chemical properties of ethers": 10,
+    "Preparation of alcohols": 9,
+    "Dehydration of alcohols and its mechanism": 9,
+    "Preparation of ethers": 4,
+    "Preparation of phenols": 3,
+    "Physical properties of alcohols and phenols": 3,
+    "Classification, nomenclature and structure": 2,
+    "Distinguishing primary, secondary and tertiary alcohols": 2
+   },
+   "evidence": {
+    "avgMarks10y": 6.11,
+    "perYear": {
+     "2018": 5.98,
+     "2019": 7.35,
+     "2020": 7.62,
+     "2022": null,
+     "2023": 5.82,
+     "2024": 5.23,
+     "2025": 6.34,
+     "2026": 5.9
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     5.2,
+     6.3
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.71,
+     "3-mark SA": 0.62,
+     "2-mark SA": 0.33,
+     "4-mark case study": 0.25,
+     "5-mark LA": 0.1
+    },
+    "confidence": "high"
+   }
+  },
+  "aldehydes-ketones-carboxylic-acids": {
+   "topicKey": "c12-chem-aldehydes-ketones-carboxylic-acids",
+   "name": "Aldehydes, Ketones and Carboxylic Acids",
+   "cbseMarks": 8,
+   "weightagePercent": 11.43,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.88 × 1-mark MCQ, 0.79 × 3-mark SA, 0.73 × 5-mark LA, 0.42 × 2-mark SA, 0.08 × 4-mark case study.",
+   "description": "Most marks come from Tests to distinguish aldehydes and ketones; Chemical reactions of carboxylic acids; Nucleophilic addition reactions.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Tests to distinguish aldehydes and ketones": 30,
+    "Chemical reactions of carboxylic acids": 20,
+    "Nucleophilic addition reactions": 14,
+    "Reduction and oxidation of aldehydes and ketones": 12,
+    "Reactions due to α-hydrogen": 11,
+    "Acidity of carboxylic acids": 6,
+    "Nomenclature and structure of the carbonyl group": 4,
+    "Preparation of carboxylic acids": 2,
+    "Preparation of aldehydes and ketones": 1
+   },
+   "evidence": {
+    "avgMarks10y": 8.24,
+    "perYear": {
+     "2018": 11.1,
+     "2019": 8.51,
+     "2020": 7.49,
+     "2022": null,
+     "2023": 8.39,
+     "2024": 8.77,
+     "2025": 7.63,
+     "2026": 8.14
+    },
+    "term2_2022_of35": 7.67,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     7.6,
+     8.8
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.88,
+     "3-mark SA": 0.79,
+     "5-mark LA": 0.73,
+     "2-mark SA": 0.42,
+     "4-mark case study": 0.08
+    },
+    "confidence": "high"
+   }
+  },
+  "amines": {
+   "topicKey": "c12-chem-amines",
+   "name": "Amines",
+   "cbseMarks": 6,
+   "weightagePercent": 8.57,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.83 × 1-mark MCQ, 0.54 × 3-mark SA, 0.25 × 2-mark SA, 0.21 × 4-mark case study, 0.17 × 5-mark LA.",
+   "description": "Most marks come from Chemical reactions of amines; Basic character of amines; Preparation of amines.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Chemical reactions of amines": 42,
+    "Basic character of amines": 16,
+    "Preparation of amines": 15,
+    "Distinguishing primary, secondary and tertiary amines": 10,
+    "Diazonium salts: preparation and reactions": 10,
+    "Physical properties of amines": 6,
+    "Structure, classification and nomenclature of amines": 1
+   },
+   "evidence": {
+    "avgMarks10y": 6.09,
+    "perYear": {
+     "2018": 6.83,
+     "2019": 7.35,
+     "2020": 6.46,
+     "2022": null,
+     "2023": 5.48,
+     "2024": 6.07,
+     "2025": 6.13,
+     "2026": 5.9
+    },
+    "term2_2022_of35": 5.33,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     5.5,
+     6.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.83,
+     "3-mark SA": 0.54,
+     "2-mark SA": 0.25,
+     "4-mark case study": 0.21,
+     "5-mark LA": 0.17
+    },
+    "confidence": "high"
+   }
+  },
+  "biomolecules": {
+   "topicKey": "c12-chem-biomolecules",
+   "name": "Biomolecules",
+   "cbseMarks": 7,
+   "weightagePercent": 10.0,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.42 × 1-mark MCQ, 0.79 × 2-mark SA, 0.54 × 4-mark case study, 0.42 × 3-mark SA.",
+   "description": "Most marks come from Classification of carbohydrates; Glucose and fructose; Structure of proteins and denaturation.",
+   "subPattern": "1-mk MCQ + 2-mk SA",
+   "conceptWeightage": {
+    "Classification of carbohydrates": 21,
+    "Glucose and fructose": 20,
+    "Structure of proteins and denaturation": 19,
+    "Nucleic acids": 12,
+    "Disaccharides and polysaccharides": 11,
+    "Vitamins": 9,
+    "Amino acids and peptide bond": 8
+   },
+   "evidence": {
+    "avgMarks10y": 6.52,
+    "perYear": {
+     "2018": 2.56,
+     "2019": 5.8,
+     "2020": 5.68,
+     "2022": null,
+     "2023": 6.67,
+     "2024": 7.08,
+     "2025": 6.84,
+     "2026": 6.72
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 97,
+    "singlePaperRange": [
+     6.7,
+     7.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.42,
+     "2-mark SA": 0.79,
+     "4-mark case study": 0.54,
+     "3-mark SA": 0.42
+    },
+    "confidence": "high"
+   }
+  }
+ }
+}
