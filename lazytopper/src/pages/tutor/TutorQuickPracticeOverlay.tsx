@@ -35,7 +35,7 @@
 // their non-overlay behaviour is byte-identical by construction. createHref/encodeLocation are
 // passed through, so hrefs still render; only the act of navigating is contained.
 
-import { useContext, useEffect, useMemo } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef } from "react";
 import {
   Route,
   Routes,
@@ -43,13 +43,14 @@ import {
   UNSAFE_RouteContext,
 } from "react-router-dom";
 import PracticePage from "../PracticePage";
+import type { PracticeHandback } from "./practiceHandback";
 import "./tutorOverlay.css";
 
 export interface TutorQuickPracticeOverlayProps {
   open: boolean;
   /** Close the panel and return to the tutor. Called by the pinned ✕, by Esc, and by the
    *  contained navigator when anything inside the panel tries to navigate. */
-  onClose: () => void;
+  onClose: (handback?: PracticeHandback | null) => void;
   /** The seed location — `buildQuickPracticeRoundTripHref(...)`, the SAME string the retired
    *  navigate leg used, so the hosted page sees a real tutor→QP visit. */
   seedUrl: string;
@@ -62,7 +63,15 @@ export interface TutorQuickPracticeOverlayProps {
  *                         invariant passes under the tutor's own matched route;
  *   · Routes location   → matches + supplies the seed to useParams / useLocation / useSearchParams.
  */
-function SeededPracticeRoute({ seedUrl, onClose }: { seedUrl: string; onClose: () => void }) {
+function SeededPracticeRoute({
+  seedUrl,
+  onClose,
+  handback,
+}: {
+  seedUrl: string;
+  onClose: () => void;
+  handback: { current: (() => PracticeHandback | null) | null };
+}) {
   const parentNavigation = useContext(UNSAFE_NavigationContext);
 
   // Contained navigator: keep href generation (so links still render normally) but turn any
@@ -92,7 +101,7 @@ function SeededPracticeRoute({ seedUrl, onClose }: { seedUrl: string; onClose: (
         <Routes location={seedUrl}>
           <Route
             path="/practice/:grade/:subject"
-            element={<PracticePage overlay={{ onClose }} />}
+            element={<PracticePage overlay={{ onClose, handback }} />}
           />
         </Routes>
       </UNSAFE_RouteContext.Provider>
@@ -105,12 +114,25 @@ export default function TutorQuickPracticeOverlay({
   onClose,
   seedUrl,
 }: TutorQuickPracticeOverlayProps) {
+  // TUTOR-PRACTICE-RETURN-1 — the hosted page keeps a getter here for what the student did (picks, typed
+  // working, any grade); EVERY close path (✕, Esc, "Back to your tutor", a contained navigation) reads it once
+  // and hands the result to the tutor in memory.
+  const handbackRef = useRef<(() => PracticeHandback | null) | null>(null);
+  const close = useCallback(() => {
+    let handback: PracticeHandback | null = null;
+    try {
+      handback = handbackRef.current ? handbackRef.current() : null;
+    } catch {
+      handback = null; // a handback is a nicety: closing must never fail on it
+    }
+    onClose(handback);
+  }, [onClose]);
   // Esc returns to the tutor. Body scroll-lock while open. Backdrop click deliberately does NOT
   // close (mirrors the C&I host): a set in progress is too easy to lose on a stray tap.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
@@ -119,7 +141,7 @@ export default function TutorQuickPracticeOverlay({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [open, onClose]);
+  }, [open, close]);
 
   if (!open) return null;
 
@@ -131,7 +153,7 @@ export default function TutorQuickPracticeOverlay({
         aria-modal="true"
         aria-label="Quick Practice"
       >
-        <SeededPracticeRoute seedUrl={seedUrl} onClose={onClose} />
+        <SeededPracticeRoute seedUrl={seedUrl} onClose={close} handback={handbackRef} />
       </div>
     </div>
   );

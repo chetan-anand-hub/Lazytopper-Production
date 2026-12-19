@@ -11,7 +11,7 @@ import type { SessionRecord, SessionPerQuestionPayload } from "../../services/se
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import type { PracticeAttempt } from "../../services/practiceInsights";
 import type { TutorPendingMarker } from "../../services/tutorSessionStore";
-import type { TutorMistakeGroup, TutorReturnedStep, TutorReturnedWork } from "../../ai/tutorClient";
+import type { TutorMistakeGroup, TutorPracticeItem, TutorReturnedStep, TutorReturnedWork } from "../../ai/tutorClient";
 import { mistakeGroupOf as displayGroupOf } from "../../lib/mistakeDisplay";
 // SCORECARD-MI-1 PR-2 (H6/H8) — the openers name the owner's groups through the ONE display
 // module (a pure module: this file stays free of runtime dependencies beyond it).
@@ -625,9 +625,22 @@ function trimStepWork(steps: TutorReturnedStep[]): TutorReturnedStep[] {
 export function composePracticeReturnOpener(
   attempts: PracticeAttempt[],
   topicLabel: string,
+  handback?: { items: TutorPracticeItem[] } | null,
 ): ReturnOpener {
   const n = attempts.length;
+  // TUTOR-PRACTICE-RETURN-1 — what the student did in the panel (in memory): the wrong picks are NAMED
+  // ("You chose C"), as the scorecard opener does, and typed working that nobody marked is said to be unmarked.
+  const items = handback?.items || [];
+  const picks = practicePickLine(items);
+  const unmarked = unmarkedWorkLine(items);
+  const extra = `${picks}${unmarked}`;
   if (n === 0) {
+    if (extra) {
+      return {
+        text: `You're back from practising ${topicLabel}.${extra} Want to go through ${unmarked ? "your working" : "it"} together?`,
+        follow: { label: "Go through them", send: "Yes, let's go through what I did on that set." },
+      };
+    }
     return {
       text: `You're back from practising ${topicLabel}. How did it go — want to work through any that tripped you?`,
       follow: { label: "Go through one", send: "Yes, let's go through one I got stuck on." },
@@ -636,15 +649,53 @@ export function composePracticeReturnOpener(
   const correct = attempts.filter((a) => a.correct).length;
   if (correct >= n) {
     return {
-      text: `${correct} out of ${n} — clean, every one. That's landing now. Want a harder one to stretch on, or leave it here?`,
+      text: `${correct} out of ${n} — clean, every one. That's landing now.${unmarked} Want a harder one to stretch on, or leave it here?`,
       follow: { label: "A harder one", send: "Give me a harder one to try." },
     };
   }
   const missed = n - correct;
   return {
-    text: `You got ${correct} of ${n} on that set — ${missed} slipped. Want to go through the ${missed === 1 ? "one" : "ones"} that got away, together?`,
+    text: `You got ${correct} of ${n} on that set — ${missed} slipped.${extra} Want to go through the ${missed === 1 ? "one" : "ones"} that got away, together?`,
     follow: { label: "Go through them", send: "Yes, let's go through the ones I missed." },
   };
+}
+
+/** TUTOR-PRACTICE-RETURN-1 — a graded-record opener, with the wrong picks and any unmarked working named just
+ *  before its closing question (or at the end). Unchanged when there is nothing to add, or the opener already
+ *  names a pick. */
+export function withPracticePicks(opener: ReturnOpener, items: readonly TutorPracticeItem[]): ReturnOpener {
+  const extra = `${/you chose/i.test(opener.text) ? "" : practicePickLine(items)}${unmarkedWorkLine(items)}`.trim();
+  if (!extra) return opener;
+  const at = opener.text.lastIndexOf(" Want ");
+  const text = at > 0 ? `${opener.text.slice(0, at)} ${extra}${opener.text.slice(at)}` : `${opener.text} ${extra}`;
+  return { ...opener, text };
+}
+
+/** " On Q1 you chose C — the key is A." (at most two named; the rest are counted). "" when no wrong pick. */
+export function practicePickLine(items: readonly TutorPracticeItem[]): string {
+  const wrong = items.filter((i) => i.pick && i.correct === false);
+  if (wrong.length === 0) return "";
+  const letter = (label?: string) => {
+    const m = /^\(([a-z])\)/.exec(label || "");
+    return m ? m[1].toUpperCase() : "";
+  };
+  const named = wrong.slice(0, 2).map((i) => {
+    const p = letter(i.pick) || `"${i.pick}"`;
+    const k = letter(i.key);
+    return `on Q${i.q} you chose ${p}${k ? ` — the key is ${k}` : ""}`;
+  });
+  const more = wrong.length > 2 ? `, and ${wrong.length - 2} more` : "";
+  const line = named.join("; ");
+  return ` ${line.charAt(0).toUpperCase()}${line.slice(1)}${more}.`;
+}
+
+/** " Your working on Q1 hasn't been marked yet — I can go through it with you, or Answer Checker can mark it."
+ *  "" when every piece of typed working was marked (or there was none). Never a grade of our own. */
+export function unmarkedWorkLine(items: readonly TutorPracticeItem[]): string {
+  const qs = items.filter((i) => i.work && i.workMarked !== true).map((i) => `Q${i.q}`);
+  if (qs.length === 0) return "";
+  const which = qs.length === 1 ? qs[0] : `${qs.slice(0, -1).join(", ")} and ${qs[qs.length - 1]}`;
+  return ` I can see the working you typed on ${which} — it hasn't been marked yet. I can go through it with you, or Answer Checker can mark it.`;
 }
 
 export function composeReturnOpener(

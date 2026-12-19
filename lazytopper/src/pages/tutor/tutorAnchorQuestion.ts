@@ -134,6 +134,9 @@ export function returnedWorkForAnchor(
 ): TutorReturnedWork | null {
   if (!rw) return null;
   if (!anchor) return rw;
+  // TUTOR-PRACTICE-RETURN-1: a Quick Practice handback has no single question to match and is this visit's own
+  // work - it rides whatever question the chat was opened about (the server keeps the same rule).
+  if (rw.practice?.length) return { practice: rw.practice, ...(rw.steps?.length && !rw.question ? { steps: rw.steps } : {}) };
   const a = squash(anchor.questionText);
   const r = squash(rw.question);
   if (!r) return null; // an image-only / step-only return cannot be shown to be the anchored question

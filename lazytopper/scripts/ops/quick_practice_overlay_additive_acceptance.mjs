@@ -216,7 +216,8 @@ check(
   "HOST: renders the REAL PracticePage at the seed location via <Routes location> (no new Router)",
   /import PracticePage from "\.\.\/PracticePage";/.test(host) &&
     /<Routes location=\{seedUrl\}>/.test(host) &&
-    /<PracticePage overlay=\{\{ onClose \}\} \/>/.test(host),
+    // TUTOR-PRACTICE-RETURN-1: the page also gets the handback slot (what the student did rides the close, in memory).
+    /<PracticePage overlay=\{\{ onClose, handback \}\} \/>/.test(host),
 );
 check(
   "HOST: the route matches the round-trip path (/practice/:grade/:subject)",
@@ -258,7 +259,8 @@ check(
 );
 check(
   "CLOSE: closeQuickPractice resolves the graded round-trip on close (storage read-back)",
-  /const closeQuickPractice = useCallback\(\(\) => \{\s*setQuickPracticeOverlayOpen\(false\);[\s\S]*?resolvePendingRoundTrip\(marker\);/.test(hook),
+  // TUTOR-PRACTICE-RETURN-1: the close now takes the panel's in-memory handback; the storage read-back is unchanged.
+  /const closeQuickPractice = useCallback\(\(handback\?: PracticeHandback \| null\) => \{\s*setQuickPracticeOverlayOpen\(false\);[\s\S]*?resolvePendingRoundTrip\(marker\);/.test(hook),
 );
 check(
   "SEED: quickPracticeHref is the buildQuickPracticeRoundTripHref URL (byte-identical to the navigate leg)",

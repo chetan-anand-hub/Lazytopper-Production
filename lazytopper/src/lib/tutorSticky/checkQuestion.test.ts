@@ -91,3 +91,18 @@ describe("TUTOR-FIX-1219 checkHintOf (one hint before the answer)", () => {
     expect(checkHintOf([step, "x"], opts, key)).toBeNull();
   });
 });
+
+describe("TUTOR-PRACTICE-RETURN-1 (item 5) — a check already shown is never shown again", () => {
+  const LAW = "State the laws of reflection: which statement is correct?";
+  it("excludes the same question under another bank id (text match, case/punctuation-blind)", () => {
+    const rows = [mcq("law-1", "Reflection", { questionText: LAW }), mcq("law-2", "Reflection", { questionText: `${LAW.toUpperCase()}  ` }), mcq("other", "Reflection")];
+    for (let i = 0; i < 4; i += 1) {
+      const q = selectCheckQuestion({ rows, concept: "Reflection", excludeIds: ["law-1", ...Array.from({ length: i }, (_, k) => `pad${k}`)] });
+      expect(q?.id).toBe("other");
+    }
+  });
+  it("nothing left once the only text was shown -> no check (never a repeat)", () => {
+    const rows = [mcq("law-1", "Reflection", { questionText: LAW }), mcq("law-2", "Reflection", { questionText: LAW })];
+    expect(selectCheckQuestion({ rows, excludeIds: ["law-1"] })).toBeNull();
+  });
+});

@@ -113,3 +113,15 @@ export function quickCheckTargets(messages: readonly TutorTurn[]): QuickCheckTar
     now.asked = /\b(hint|clue|quick check)\b/i.test(latest.m.content) || TYPED_GUESS.test(latest.m.content.trim());
   return [earlier, now].filter((c): c is QuickCheckTarget => c !== null);
 }
+
+/** TUTOR-PRACTICE-RETURN-1 (item 5) - the bank ids the next quick check must not repeat: every card offered on
+ *  this visit PLUS every card the thread itself records (a student turn carries the check it was sent with), so
+ *  a restored chat never re-offers a check the student already answered in it. */
+export function checkExcludeIds(offered: readonly string[], messages: readonly Pick<TutorTurn, "check">[]): string[] {
+  const out = [...offered];
+  for (const m of messages) {
+    const q = m.check?.q;
+    if (q && !out.includes(q)) out.push(q);
+  }
+  return out;
+}
