@@ -54,8 +54,9 @@ export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-cbq
  *    internal-choice - "Do/Answer any N of …" inside one question: the paper's choice is printed inside one slot.
  *    case-5-mark     - a 5-mark case study (2022 Term 2): the 2026-27 paper has no 5-mark case slot (D is 4-mark case, E is long answer).
  *    thin-5-mark     - a 5-mark long answer too thin for a 5-mark Section E slot (CHEM-PAPERS-1 review): a single numerical, a single
- *                      short ask, or fewer than 4 marking steps. */
-export const PIN_NOTES = ["internal-choice", "case-5-mark", "thin-5-mark"];
+ *                      short ask, or fewer than 4 marking steps.
+ *    two-correct-options - an MCQ with two defensible options (CHEM-PAPERS-1 examiner review): kept off a pinned paper. */
+export const PIN_NOTES = ["internal-choice", "case-5-mark", "thin-5-mark", "two-correct-options"];
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const GROUP_ORDER = GROUPS;
 const GROUP_NOTE = {

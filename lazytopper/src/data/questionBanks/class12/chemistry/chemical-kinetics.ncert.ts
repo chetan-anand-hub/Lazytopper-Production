@@ -450,7 +450,7 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The decomposition of N₂O₅ (2N₂O₅ → 4NO₂ + O₂) in gas phase at 318 K gave: t/s = 0, 400, 800, 1200, 1600, 2000, 2400, 2800, 3200; 10² × [N₂O₅]/mol L⁻¹ = 1.63, 1.36, 1.14, 0.93, 0.78, 0.64, 0.53, 0.43, 0.35. (Graphs not required.) (a) Show that the reaction is first order by calculating k at two time intervals. (b) Find the average rate constant k. (c) Calculate the half-life from k.",
+    "questionText": "The decomposition of N₂O₅ (2N₂O₅ → 4NO₂ + O₂) in gas phase at 318 K gave: t/s = 0, 400, 800, 1200, 1600, 2000, 2400, 2800, 3200; 10² × [N₂O₅]/mol L⁻¹ = 1.63, 1.36, 1.14, 0.93, 0.78, 0.64, 0.53, 0.43, 0.35. (Graphs not required. Given: log 2.09 = 0.320, log 4.66 = 0.668) (a) Show that the reaction is first order by calculating k at two time intervals. (b) Find the average rate constant k. (c) Calculate the half-life from k.",
     "answer": "First order; k ≈ 4.8 × 10⁻⁴ s⁻¹ (between 4.7 and 4.9 × 10⁻⁴); t½ ≈ 1.44 × 10³ s",
     "solutionSteps": [
       "[1 mark] First order test: k = (2.303 / t) log ([R]₀ / [R]).",

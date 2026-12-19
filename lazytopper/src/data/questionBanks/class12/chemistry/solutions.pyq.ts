@@ -91,12 +91,12 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
     "questionText": "Write two differences between an ideal solution and a non-ideal solution.",
-    "answer": "Ideal: obeys Raoult's law, ΔmixH = ΔmixV = 0; non-ideal: deviates, ΔmixH and ΔmixV not zero",
+    "answer": "Ideal: obeys Raoult's law, ΔₘᵢₓH = ΔₘᵢₓV = 0; non-ideal: deviates, ΔₘᵢₓH and ΔₘᵢₓV not zero",
     "solutionSteps": [
       "[1 mark] Ideal solution obeys Raoult's law at all concentrations and temperatures; a non-ideal solution does not obey Raoult's law over the whole range.",
-      "[1 mark] Ideal solution: ΔmixH = 0 and ΔmixV = 0; non-ideal solution: ΔmixH ≠ 0 and ΔmixV ≠ 0. (Any other correct difference, e.g. solute–solvent interactions equal to solute–solute/solvent–solvent interactions in an ideal solution.)"
+      "[1 mark] Ideal solution: ΔₘᵢₓH = 0 and ΔₘᵢₓV = 0; non-ideal solution: ΔₘᵢₓH ≠ 0 and ΔₘᵢₓV ≠ 0. (Any other correct difference, e.g. solute–solvent interactions equal to solute–solute/solvent–solvent interactions in an ideal solution.)"
     ],
-    "finalAnswer": "Ideal: obeys Raoult's law, ΔmixH = ΔmixV = 0; non-ideal: deviates, ΔmixH and ΔmixV not zero",
+    "finalAnswer": "Ideal: obeys Raoult's law, ΔₘᵢₓH = ΔₘᵢₓV = 0; non-ideal: deviates, ΔₘᵢₓH and ΔₘᵢₓV not zero",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "56/1/2"
@@ -113,13 +113,13 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
     "questionText": "State Henry's law and write its two applications.",
-    "answer": "p = KH·x; applications: soft drinks, scuba diving/high altitude",
+    "answer": "p = Kₕ·x; applications: soft drinks, scuba diving/high altitude",
     "solutionSteps": [
-      "[1 mark] Henry's law: the partial pressure of the gas in the vapour phase (p) is proportional to the mole fraction of the gas (x) in the solution, p = KH·x.",
+      "[1 mark] Henry's law: the partial pressure of the gas in the vapour phase (p) is proportional to the mole fraction of the gas (x) in the solution, p = Kₕ·x.",
       "[½ mark] Application 1: to increase the solubility of CO₂ in soft drinks and soda water, the bottle is sealed under high pressure.",
       "[½ mark] Application 2: at high altitudes the partial pressure of oxygen is low, so blood and tissue oxygen is low (climbers suffer anoxia); scuba divers face increased dissolved gases in blood at high pressure. (Any two applications.)"
     ],
-    "finalAnswer": "p = KH·x; applications: soft drinks, scuba diving/high altitude",
+    "finalAnswer": "p = Kₕ·x; applications: soft drinks, scuba diving/high altitude",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "56/1/3"
@@ -184,7 +184,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Give reasons :\n(a) A decrease in temperature is observed on mixing ethanol and acetone.\n(b) Potassium chloride solution freezes at a lower temperature than water.",
     "answer": "Weaker solute–solvent interactions (endothermic mixing); depression of freezing point",
     "solutionSteps": [
-      "[1 mark] (a) Ethanol–acetone interactions are weaker than the ethanol–ethanol and acetone–acetone interactions, so mixing absorbs heat (ΔmixH > 0, positive deviation) and the temperature falls.",
+      "[1 mark] (a) Ethanol–acetone interactions are weaker than the ethanol–ethanol and acetone–acetone interactions, so mixing absorbs heat (ΔₘᵢₓH > 0, positive deviation) and the temperature falls.",
       "[1 mark] (b) On adding KCl (non-volatile solute) the vapour pressure of the solution decreases, so its freezing point is depressed below that of pure water."
     ],
     "finalAnswer": "Weaker solute–solvent interactions (endothermic mixing); depression of freezing point",
@@ -206,8 +206,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Give reasons :\n(a) An increase in temperature is observed on mixing chloroform and acetone.\n(b) Aquatic animals are more comfortable in cold water than in warm water.",
     "answer": "Stronger solute–solvent interactions; oxygen is more soluble in cold water",
     "solutionSteps": [
-      "[1 mark] (a) Chloroform–acetone interaction (hydrogen bonding) is stronger than the interactions in pure chloroform or pure acetone, so mixing is exothermic (negative deviation, ΔmixH < 0).",
-      "[1 mark] (b) Solubility of oxygen is higher in cold water (KH is lower at low temperature), so cold water holds more dissolved oxygen."
+      "[1 mark] (a) Chloroform–acetone interaction (hydrogen bonding) is stronger than the interactions in pure chloroform or pure acetone, so mixing is exothermic (negative deviation, ΔₘᵢₓH < 0).",
+      "[1 mark] (b) Solubility of oxygen is higher in cold water (Kₕ is lower at low temperature), so cold water holds more dissolved oxygen."
     ],
     "finalAnswer": "Stronger solute–solvent interactions; oxygen is more soluble in cold water",
     "isCompetencyBased": false,
@@ -275,7 +275,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Give reasons for the following :\n(a) Aquatic species are more comfortable in cold water than warm water.\n(b) At higher altitudes people suffer from anoxia, resulting in inability to think.",
     "answer": "(a) oxygen is more soluble in cold water; (b) low partial pressure of oxygen at altitude",
     "solutionSteps": [
-      "[1 mark] (a) Solubility of gases such as O₂ increases as temperature decreases (KH decreases), so cold water holds more dissolved oxygen.",
+      "[1 mark] (a) Solubility of gases such as O₂ increases as temperature decreases (Kₕ decreases), so cold water holds more dissolved oxygen.",
       "[1 mark] (b) At high altitudes the partial pressure of oxygen is lower, so the concentration of oxygen in the blood and tissues is low."
     ],
     "finalAnswer": "(a) oxygen is more soluble in cold water; (b) low partial pressure of oxygen at altitude",
@@ -976,7 +976,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Value of Henry's constant KH :",
+    "questionText": "Value of Henry's constant Kₕ :",
     "options": [
       "increases with decrease in temperature.",
       "decreases with increase in temperature.",
@@ -985,7 +985,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "increases with increase in temperature.",
     "solutionSteps": [
-      "[1 mark] Correct option is (c) increases with increase in temperature.: Solubility of a gas falls as temperature rises, so KH increases with temperature."
+      "[1 mark] Correct option is (c) increases with increase in temperature.: Solubility of a gas falls as temperature rises, so Kₕ increases with temperature."
     ],
     "finalAnswer": "(c) increases with increase in temperature.",
     "isCompetencyBased": false,
@@ -1135,7 +1135,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): The enthalpy of mixing ΔmixH is equal to zero for an ideal solution.\nReason (R): For an ideal solution the interaction between solute and solvent molecules is stronger than the interactions between solute-solute or solvent-solvent molecules.",
+    "questionText": "Assertion (A): The enthalpy of mixing ΔₘᵢₓH is equal to zero for an ideal solution.\nReason (R): For an ideal solution the interaction between solute and solvent molecules is stronger than the interactions between solute-solute or solvent-solvent molecules.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -1712,7 +1712,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Case: Raoult's law states that the partial vapour pressure of each component of a solution is directly proportional to its mole fraction; for a non-volatile solute the vapour pressure of the solution is that of the pure solvent multiplied by its mole fraction. Solutions that obey Raoult's law over the whole range of concentration are ideal; others show positive or negative deviation depending on whether A–B interactions are weaker or stronger than A–A and B–B interactions.\n(a) 20 mL of liquid A was mixed with 20 mL of liquid B and the volume of the solution was less than 40 mL. What do you conclude?\n(b) Which of the following show positive deviation from Raoult's law: carbon disulphide and acetone; phenol and aniline; ethanol and acetone?\n(c) The vapour pressure of a solution of glucose in water is 750 mm Hg at 100 °C. Calculate the mole fraction of the solute. (Vapour pressure of water at 373 K = 760 mm Hg)",
     "answer": "(a) negative deviation; (b) CS₂ + acetone, ethanol + acetone; (c) 0.0132",
     "solutionSteps": [
-      "[1 mark] (a) Negative deviation from Raoult's law: A–B interactions are stronger than A–A and B–B interactions (ΔmixV < 0).",
+      "[1 mark] (a) Negative deviation from Raoult's law: A–B interactions are stronger than A–A and B–B interactions (ΔₘᵢₓV < 0).",
       "[1 mark] (b) Carbon disulphide and acetone; ethanol and acetone (phenol and aniline show negative deviation).",
       "[2 mark] (c) (p° − p)/p° = x(solute): (760 − 750)/760 = 0.0132 (about 1.3 × 10⁻²)."
     ],
@@ -1829,11 +1829,11 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(i) At the same temperature, CO₂ gas is more soluble in water than O₂ gas. Which one of them will have higher value of KH and why ?\n(ii) How does the size of blood cells change when placed in an aqueous solution containing more than 0·9% (mass/volume) sodium chloride ?\n(iii) 1 molal aqueous solution of an electrolyte A₂B₃ is 60% ionized. Calculate the boiling point of the solution.\n(Given : Kb for H₂O = 0·52 K kg mol⁻¹)",
+    "questionText": "(i) At the same temperature, CO₂ gas is more soluble in water than O₂ gas. Which one of them will have higher value of Kₕ and why ?\n(ii) How does the size of blood cells change when placed in an aqueous solution containing more than 0·9% (mass/volume) sodium chloride ?\n(iii) 1 molal aqueous solution of an electrolyte A₂B₃ is 60% ionized. Calculate the boiling point of the solution.\n(Given : Kb for H₂O = 0·52 K kg mol⁻¹)",
     "answer": "(i) O₂; (ii) shrink; (iii) Tb ≈ 374·77 K",
     "solutionSteps": [
-      "[½ mark] (i) KH ∝ 1/solubility of the gas.",
-      "[½ mark] So O₂ has the higher KH, because a higher KH means lower solubility.",
+      "[½ mark] (i) Kₕ ∝ 1/solubility of the gas.",
+      "[½ mark] So O₂ has the higher Kₕ, because a higher Kₕ means lower solubility.",
       "[1 mark] (ii) Blood cells shrink (hypertonic solution, water leaves the cells).",
       "[½ mark] (iii) ΔTb = i Kb m.",
       "[½ mark] α = (i − 1)/(n − 1), with n = 5 for A₂B₃ (2A³⁺ + 3B²⁻).",
@@ -1965,7 +1965,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): ΔmixH for an ideal solution is not equal to zero.\nReason (R): A–B interactions in an ideal solution are same as between A–A and B–B interactions.",
+    "questionText": "Assertion (A): ΔₘᵢₓH for an ideal solution is not equal to zero.\nReason (R): A–B interactions in an ideal solution are same as between A–A and B–B interactions.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -1974,7 +1974,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "Assertion (A) is false, but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Correct option is (d): A is false (ΔmixH = 0 for an ideal solution); R is true."
+      "[1 mark] Correct option is (d): A is false (ΔₘᵢₓH = 0 for an ideal solution); R is true."
     ],
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
@@ -2294,7 +2294,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): ΔmixH and ΔmixV are zero for non-ideal solutions.\nReason (R): Solute-solvent interactions are not same as pure solute-solute and pure solvent-solvent interactions in non-ideal solutions.",
+    "questionText": "Assertion (A): ΔₘᵢₓH and ΔₘᵢₓV are zero for non-ideal solutions.\nReason (R): Solute-solvent interactions are not same as pure solute-solute and pure solvent-solvent interactions in non-ideal solutions.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -2303,7 +2303,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "Assertion (A) is false, but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Correct option is (d): A is false (ΔmixH and ΔmixV are zero for ideal solutions); R is true."
+      "[1 mark] Correct option is (d): A is false (ΔₘᵢₓH and ΔₘᵢₓV are zero for ideal solutions); R is true."
     ],
     "finalAnswer": "(d) Assertion (A) is false, but Reason (R) is true.",
     "isCompetencyBased": false,
@@ -2321,7 +2321,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): ΔmixH and ΔmixV are zero for an ideal solution.\nReason (R): The solution which obeys Raoult's law over the entire range of concentration is called an ideal solution.",
+    "questionText": "Assertion (A): ΔₘᵢₓH and ΔₘᵢₓV are zero for an ideal solution.\nReason (R): The solution which obeys Raoult's law over the entire range of concentration is called an ideal solution.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
@@ -2979,7 +2979,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Henry’s law constant for CO₂ in water is 1.67 × 10⁸ Pa at 298 K. Calculate the number of moles of CO₂ in 500 mL of soda water when packed under 2.53 × 10⁵ Pa at the same temperature.",
     "answer": "0.042 mol",
     "solutionSteps": [
-      "[½ mark] pCO₂ = KH xCO₂.",
+      "[½ mark] pCO₂ = Kₕ xCO₂.",
       "[1 mark] xCO₂ = 2.53 × 10⁵ / 1.67 × 10⁸ = 1.51 × 10⁻³.",
       "[½ mark] nH₂O = 500/18 = 27.78 mol.",
       "[1 mark] nCO₂ = 27.78 × 1.51 × 10⁻³ = 0.042 mol."
@@ -3075,7 +3075,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "Henry’s law constant for CO₂ in water is 1.67 × 10⁸ Pa at 298 K. Calculate the number of moles of CO₂ in 540 g of soda water when packed under 3.34 × 10⁵ Pa at the same temperature.",
     "answer": "n(CO₂) = 6 × 10⁻² mol (0.06 mol)",
     "solutionSteps": [
-      "[1 mark] Mole fraction of CO₂: x = p/KH = 3.34 × 10⁵ / 1.67 × 10⁸ = 2 × 10⁻³.",
+      "[1 mark] Mole fraction of CO₂: x = p/Kₕ = 3.34 × 10⁵ / 1.67 × 10⁸ = 2 × 10⁻³.",
       "[1 mark] Moles of water = 540/18 = 30 mol; for a dilute solution x ≈ n/(30).",
       "[1 mark] n(CO₂) = 2 × 10⁻³ × 30 = 6 × 10⁻² mol."
     ],
@@ -3096,7 +3096,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "The value of Henry’s constant KH is :",
+    "questionText": "The value of Henry’s constant Kₕ is :",
     "options": [
       "greater for gases with higher solubility",
       "greater for gases with lower solubility",
@@ -3105,7 +3105,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "greater for gases with lower solubility",
     "solutionSteps": [
-      "[1 mark] KH is inversely related to solubility: p = KH x, so a gas with lower solubility has a larger KH."
+      "[1 mark] Kₕ is inversely related to solubility: p = Kₕ x, so a gas with lower solubility has a larger Kₕ."
     ],
     "finalAnswer": "(B) greater for gases with lower solubility",
     "isCompetencyBased": false,
@@ -3153,8 +3153,8 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] (a) Example: chloroform and acetone.",
       "[1 mark] (a) Reason: A–B interactions are stronger than A–A and B–B interactions.",
       "[1 mark] (b)(i) For a solution of volatile components, the partial vapour pressure of each component is directly proportional to its mole fraction.",
-      "[½ mark] (c) Ideal solution: ΔmixH = 0.",
-      "[½ mark] (c) Ideal solution: ΔmixV = 0."
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓH = 0.",
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓV = 0."
     ],
     "finalAnswer": "See steps",
     "isCompetencyBased": true,
@@ -3177,9 +3177,9 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Example: chloroform and acetone.",
       "[1 mark] (a) Reason: A–B interactions are stronger than A–A and B–B interactions.",
-      "[1 mark] (b)(ii) Raoult's law: p = x p°. Henry's law: p = KH x. When KH = p°, Henry's law reduces to Raoult's law, so Raoult's law is a special case of Henry's law (p ∝ x in both).",
-      "[½ mark] (c) Ideal solution: ΔmixH = 0.",
-      "[½ mark] (c) Ideal solution: ΔmixV = 0."
+      "[1 mark] (b)(ii) Raoult's law: p = x p°. Henry's law: p = Kₕ x. When Kₕ = p°, Henry's law reduces to Raoult's law, so Raoult's law is a special case of Henry's law (p ∝ x in both).",
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓH = 0.",
+      "[½ mark] (c) Ideal solution: ΔₘᵢₓV = 0."
     ],
     "finalAnswer": "See steps",
     "isCompetencyBased": true,
@@ -3224,7 +3224,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Henry’s law constant (KH) decreases with increase in temperature. Reason (R) : As the temperature increases, solubility of gases in liquids decreases.",
+    "questionText": "Assertion (A) : Henry’s law constant (Kₕ) decreases with increase in temperature. Reason (R) : As the temperature increases, solubility of gases in liquids decreases.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation of (A).",
       "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
@@ -3233,7 +3233,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "(A) is false, but (R) is true.",
     "solutionSteps": [
-      "[1 mark] (A) is false: KH increases with temperature. (R) is true: gas solubility decreases as temperature rises."
+      "[1 mark] (A) is false: Kₕ increases with temperature. (R) is true: gas solubility decreases as temperature rises."
     ],
     "finalAnswer": "(D) (A) is false, but (R) is true.",
     "isCompetencyBased": false,
@@ -3403,7 +3403,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "questionText": "State Henry’s law. Why are aquatic species more comfortable in cold water as compared to warm water ?",
     "answer": "As above",
     "solutionSteps": [
-      "[1 mark] Henry's law: at constant temperature the solubility of a gas in a liquid is directly proportional to the partial pressure of the gas above the liquid (p = KH x).",
+      "[1 mark] Henry's law: at constant temperature the solubility of a gas in a liquid is directly proportional to the partial pressure of the gas above the liquid (p = Kₕ x).",
       "[1 mark] Aquatic species are more comfortable in cold water because the solubility of oxygen increases with decrease in temperature (it is lower in warm water)."
     ],
     "finalAnswer": "As above",
@@ -3736,7 +3736,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] ΔTb = i Kb wB × 1000/(MB × wA) = 2 × 0.52 × 6 × 1000/(120 × 200) = 0.26 K.",
       "[1½ mark] Tb = 373.15 + 0.26 = 373.41 K (100.26 °C).",
       "[1 mark] (b) Raoult's law: the partial vapour pressure of each volatile component is directly proportional to its mole fraction.",
-      "[1 mark] Raoult's law is a special case of Henry's law: when p° = KH, p ∝ x for both."
+      "[1 mark] Raoult's law is a special case of Henry's law: when p° = Kₕ, p ∝ x for both."
     ],
     "finalAnswer": "Tb = 373.41 K (100.26 °C)",
     "isCompetencyBased": false,
@@ -3779,7 +3779,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The values of KH at 298 K for Ar(g), CO₂(g), HCHO(g) and CH₄(g) are 40.32, 1.67, 1.83 × 10⁻⁵ and 0.413 kbar respectively. When these gases are arranged in increasing order of solubility, the correct order is:",
+    "questionText": "The values of Kₕ at 298 K for Ar(g), CO₂(g), HCHO(g) and CH₄(g) are 40.32, 1.67, 1.83 × 10⁻⁵ and 0.413 kbar respectively. When these gases are arranged in increasing order of solubility, the correct order is:",
     "options": [
       "HCHO < CH₄ < CO₂ < Ar",
       "HCHO < CO₂ < CH₄ < Ar",
@@ -3788,7 +3788,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     ],
     "answer": "Ar < CO₂ < CH₄ < HCHO",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) Ar < CO₂ < CH₄ < HCHO. A higher KH means a lower solubility. KH order: Ar (40.32) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵ kbar), so solubility increases Ar < CO₂ < CH₄ < HCHO."
+      "[1 mark] Correct option: (C) Ar < CO₂ < CH₄ < HCHO. A higher Kₕ means a lower solubility. Kₕ order: Ar (40.32) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵ kbar), so solubility increases Ar < CO₂ < CH₄ < HCHO."
     ],
     "finalAnswer": "(C) Ar < CO₂ < CH₄ < HCHO",
     "isCompetencyBased": false,
@@ -3863,7 +3863,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "answer": "(i) negative deviation; volume decreases, ΔH negative; (ii) 171 g",
     "solutionSteps": [
       "[1 mark] (i) Negative deviation.",
-      "[1 mark] Volume decreases and ΔmixH is negative.",
+      "[1 mark] Volume decreases and ΔₘᵢₓH is negative.",
       "[1 mark] (ii) ΔTb = 100 − 99.48 = 0.52 K.",
       "[1 mark] ΔTb = Kb × (WB/MB) × (1000/WA): 0.52 = 0.52 × (WB/342) × (1000/500).",
       "[1 mark] WB = 342/2 = 171 g."
@@ -4489,11 +4489,11 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "State Henry’s law. Calculate the mole fraction of CO₂ in water at 298 K under 760 mm Hg. (Given : KH for CO₂ in H₂O at 298 K = 1.25 × 10⁶ mm Hg)",
+    "questionText": "State Henry’s law. Calculate the mole fraction of CO₂ in water at 298 K under 760 mm Hg. (Given : Kₕ for CO₂ in H₂O at 298 K = 1.25 × 10⁶ mm Hg)",
     "answer": "x = 6.08 × 10⁻⁴",
     "solutionSteps": [
-      "[1 mark] Henry's law: the partial pressure of a gas in the vapour phase is proportional to its mole fraction in the solution, p = KH x.",
-      "[1 mark] x = p / KH = 760 / (1.25 × 10⁶) = 6.08 × 10⁻⁴."
+      "[1 mark] Henry's law: the partial pressure of a gas in the vapour phase is proportional to its mole fraction in the solution, p = Kₕ x.",
+      "[1 mark] x = p / Kₕ = 760 / (1.25 × 10⁶) = 6.08 × 10⁻⁴."
     ],
     "finalAnswer": "x = 6.08 × 10⁻⁴",
     "isCompetencyBased": false,
@@ -4518,7 +4518,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] ΔTf = i Kf (wB/MB)(1000/wA) = 3 × 1.86 × (10.5 × 1000)/(184 × 250) = 1.27 K.",
       "[1 mark] Tf = 273.15 − 1.27 = 271.88 K (−1.27 °C).",
       "[1 mark] (ii) Ideal solutions obey Raoult's law over the whole range of concentration; non-ideal solutions do not.",
-      "[1 mark] For ideal solutions ΔmixH = 0 and ΔmixV = 0; for non-ideal solutions they are not zero."
+      "[1 mark] For ideal solutions ΔₘᵢₓH = 0 and ΔₘᵢₓV = 0; for non-ideal solutions they are not zero."
     ],
     "finalAnswer": "Tf = 271.88 K",
     "isCompetencyBased": false,
@@ -4620,7 +4620,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "answer": "As above",
     "solutionSteps": [
       "[1 mark] Raoult's law: the partial vapour pressure of each volatile component is directly proportional to its mole fraction.",
-      "[1 mark] Any two characteristics of an ideal solution: solute-solvent interactions equal those in the pure components; ΔmixH = 0; ΔmixV = 0."
+      "[1 mark] Any two characteristics of an ideal solution: solute-solvent interactions equal those in the pure components; ΔₘᵢₓH = 0; ΔₘᵢₓV = 0."
     ],
     "finalAnswer": "As above",
     "isCompetencyBased": false,
@@ -4688,7 +4688,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): The volume of an ideal solution is equal to the sum of the volumes of the two components, i.e. ΔmixV = 0.\nReason (R): The intermolecular forces of attraction between the solute-solvent molecules are weaker than those between the solute-solute and solvent-solvent molecules.",
+    "questionText": "Assertion (A): The volume of an ideal solution is equal to the sum of the volumes of the two components, i.e. ΔₘᵢₓV = 0.\nReason (R): The intermolecular forces of attraction between the solute-solvent molecules are weaker than those between the solute-solute and solvent-solvent molecules.",
     "options": [
       "Both A and R are true, and R is the correct explanation of A.",
       "Both A and R are true, but R is not the correct explanation of A.",

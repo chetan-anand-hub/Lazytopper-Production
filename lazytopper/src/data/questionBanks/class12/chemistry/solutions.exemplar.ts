@@ -115,10 +115,10 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "questionText": "Explain the terms ideal and non-ideal solutions in the light of the forces of interaction between molecules in liquid solutions. Name the two types of non-ideal behaviour and the type of azeotrope formed in each.",
     "answer": "See steps.",
     "solutionSteps": [
-      "[1 mark] Ideal solution: obeys Raoult's law at all concentrations and temperatures; A-A and B-B interactions are nearly equal to A-B interactions, with ΔmixH = 0 and ΔmixV = 0 (e.g. n-hexane and n-heptane).",
+      "[1 mark] Ideal solution: obeys Raoult's law at all concentrations and temperatures; A-A and B-B interactions are nearly equal to A-B interactions, with ΔₘᵢₓH = 0 and ΔₘᵢₓV = 0 (e.g. n-hexane and n-heptane).",
       "[1 mark] Non-ideal solution: does not obey Raoult's law because A-B interactions differ from A-A and B-B interactions.",
-      "[1 mark] Positive deviation: A-B interactions are weaker than A-A and B-B; vapour pressure is higher than expected, ΔmixH > 0, ΔmixV > 0 (e.g. ethanol and acetone). They form minimum boiling azeotropes.",
-      "[1 mark] Negative deviation: A-B interactions are stronger than A-A and B-B; vapour pressure is lower than expected, ΔmixH < 0, ΔmixV < 0 (e.g. chloroform and acetone). They form maximum boiling azeotropes.",
+      "[1 mark] Positive deviation: A-B interactions are weaker than A-A and B-B; vapour pressure is higher than expected, ΔₘᵢₓH > 0, ΔₘᵢₓV > 0 (e.g. ethanol and acetone). They form minimum boiling azeotropes.",
+      "[1 mark] Negative deviation: A-B interactions are stronger than A-A and B-B; vapour pressure is lower than expected, ΔₘᵢₓH < 0, ΔₘᵢₓV < 0 (e.g. chloroform and acetone). They form maximum boiling azeotropes.",
       "[1 mark] Azeotropes are constant-boiling mixtures with equal liquid and vapour composition, so they cannot be separated by fractional distillation."
     ],
     "finalAnswer": "See steps.",
@@ -590,7 +590,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "The value of Henry's law constant KH",
+    "questionText": "The value of Henry's law constant Kₕ",
     "options": [
       "increases with increase in temperature",
       "decreases with increase in temperature",
@@ -599,7 +599,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     ],
     "answer": "increases with increase in temperature",
     "solutionSteps": [
-      "[1 mark] Solubility of gases falls with rising temperature, so KH increases with temperature."
+      "[1 mark] Solubility of gases falls with rising temperature, so Kₕ increases with temperature."
     ],
     "finalAnswer": "increases with increase in temperature",
     "isCompetencyBased": false
@@ -767,7 +767,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "KH values for Ar(g), CO₂(g), HCHO(g) and CH₄(g) are 40.39, 1.67, 1.83 × 10⁻⁵ and 0.413 (kbar) respectively. Arrange these gases in the order of increasing solubility.",
+    "questionText": "Kₕ values for Ar(g), CO₂(g), HCHO(g) and CH₄(g) are 40.39, 1.67, 1.83 × 10⁻⁵ and 0.413 (kbar) respectively. Arrange these gases in the order of increasing solubility.",
     "options": [
       "HCHO < CH₄ < CO₂ < Ar",
       "HCHO < CO₂ < CH₄ < Ar",
@@ -776,7 +776,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     ],
     "answer": "Ar < CO₂ < CH₄ < HCHO",
     "solutionSteps": [
-      "[1 mark] Solubility is inversely related to KH. KH order: Ar (40.39) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵), so solubility increases as Ar < CO₂ < CH₄ < HCHO."
+      "[1 mark] Solubility is inversely related to Kₕ. Kₕ order: Ar (40.39) > CO₂ (1.67) > CH₄ (0.413) > HCHO (1.83 × 10⁻⁵), so solubility increases as Ar < CO₂ < CH₄ < HCHO."
     ],
     "finalAnswer": "Ar < CO₂ < CH₄ < HCHO",
     "isCompetencyBased": false,
@@ -793,7 +793,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Intermolecular forces between two benzene molecules are nearly of the same strength as those between two toluene molecules. For a mixture of benzene and toluene, which of the following statements are NOT true?\n(i) ΔmixH = zero\n(ii) ΔmixV = zero\n(iii) These will form a minimum boiling azeotrope.\n(iv) These will not form an ideal solution.\nWhich of the following combinations is correct?",
+    "questionText": "Intermolecular forces between two benzene molecules are nearly of the same strength as those between two toluene molecules. For a mixture of benzene and toluene, which of the following statements are NOT true?\n(i) ΔₘᵢₓH = zero\n(ii) ΔₘᵢₓV = zero\n(iii) These will form a minimum boiling azeotrope.\n(iv) These will not form an ideal solution.\nWhich of the following combinations is correct?",
     "options": [
       "(i) and (iii)",
       "(ii) and (iii)",
@@ -802,7 +802,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     ],
     "answer": "(iii) and (iv)",
     "solutionSteps": [
-      "[1 mark] Benzene and toluene have similar intermolecular forces, so they form an ideal solution (ΔmixH = 0, ΔmixV = 0); the statements about a minimum boiling azeotrope and about non-ideality are untrue."
+      "[1 mark] Benzene and toluene have similar intermolecular forces, so they form an ideal solution (ΔₘᵢₓH = 0, ΔₘᵢₓV = 0); the statements about a minimum boiling azeotrope and about non-ideality are untrue."
     ],
     "finalAnswer": "(iii) and (iv)",
     "isCompetencyBased": false
@@ -1020,7 +1020,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Match the laws given in Column I with the expressions given in Column II.\nColumn I:\n(i) Raoult's law\n(ii) Henry's law\n(iii) Elevation of boiling point\n(iv) Depression in freezing point\n(v) Osmotic pressure\nColumn II:\n(a) ΔTf = Kf m\n(b) Π = CRT\n(c) p = x₁p₁° + x₂p₂°\n(d) ΔTb = Kb m\n(e) p = KH x",
+    "questionText": "Match the laws given in Column I with the expressions given in Column II.\nColumn I:\n(i) Raoult's law\n(ii) Henry's law\n(iii) Elevation of boiling point\n(iv) Depression in freezing point\n(v) Osmotic pressure\nColumn II:\n(a) ΔTf = Kf m\n(b) Π = CRT\n(c) p = x₁p₁° + x₂p₂°\n(d) ΔTb = Kb m\n(e) p = Kₕ x",
     "options": [
       "(i)-(c), (ii)-(e), (iii)-(d), (iv)-(b), (v)-(a)",
       "(i)-(e), (ii)-(c), (iii)-(d), (iv)-(a), (v)-(b)",
@@ -1029,7 +1029,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     ],
     "answer": "(i)-(c), (ii)-(e), (iii)-(d), (iv)-(a), (v)-(b)",
     "solutionSteps": [
-      "[1 mark] Raoult's law: p = x₁p₁° + x₂p₂° (c); Henry's law: p = KH x (e); elevation of boiling point: ΔTb = Kb m (d); depression of freezing point: ΔTf = Kf m (a); osmotic pressure: Π = CRT (b)."
+      "[1 mark] Raoult's law: p = x₁p₁° + x₂p₂° (c); Henry's law: p = Kₕ x (e); elevation of boiling point: ΔTb = Kb m (d); depression of freezing point: ΔTf = Kf m (a); osmotic pressure: Π = CRT (b)."
     ],
     "finalAnswer": "(i)-(c), (ii)-(e), (iii)-(d), (iv)-(a), (v)-(b)",
     "isCompetencyBased": false
@@ -1152,13 +1152,13 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "What is the significance of Henry's law constant KH?",
-    "answer": "A higher KH means lower solubility of the gas.",
+    "questionText": "What is the significance of Henry's law constant Kₕ?",
+    "answer": "A higher Kₕ means lower solubility of the gas.",
     "solutionSteps": [
-      "[1 mark] In p = KH x, KH is a characteristic constant for a gas-solvent pair that depends on temperature.",
-      "[1 mark] At a given pressure, the higher the value of KH, the lower is the solubility of the gas in the liquid."
+      "[1 mark] In p = Kₕ x, Kₕ is a characteristic constant for a gas-solvent pair that depends on temperature.",
+      "[1 mark] At a given pressure, the higher the value of Kₕ, the lower is the solubility of the gas in the liquid."
     ],
-    "finalAnswer": "A higher KH means lower solubility of the gas.",
+    "finalAnswer": "A higher Kₕ means lower solubility of the gas.",
     "isCompetencyBased": false
   },
   {
@@ -1175,7 +1175,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
     "questionText": "Why are aquatic species more comfortable in cold water than in warm water?",
     "answer": "Oxygen is more soluble in cold water.",
     "solutionSteps": [
-      "[1 mark] The solubility of gases in liquids decreases with a rise in temperature (KH increases).",
+      "[1 mark] The solubility of gases in liquids decreases with a rise in temperature (Kₕ increases).",
       "[1 mark] Cold water therefore contains more dissolved oxygen, which makes aquatic species more comfortable."
     ],
     "finalAnswer": "Oxygen is more soluble in cold water.",

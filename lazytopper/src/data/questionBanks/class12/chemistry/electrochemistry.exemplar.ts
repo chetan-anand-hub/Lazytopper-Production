@@ -680,7 +680,9 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
       "[1 mark] By Kohlrausch's law, Λ°m(H₂O) = λ°(H⁺) + λ°(OH⁻); combinations (i) and (iv) give exactly λ°(H⁺) + λ°(OH⁻) after cancellation of the other ions."
     ],
     "finalAnswer": "(i) and (iv)",
-    "isCompetencyBased": false
+    "isCompetencyBased": false,
+    "pinEligible": false,
+    "pinNote": "two-correct-options"
   },
   {
     "id": "C12C-EXEMP-2-mcq-23",

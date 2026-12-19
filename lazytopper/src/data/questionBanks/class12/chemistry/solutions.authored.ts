@@ -46,13 +46,13 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "questionText": "The figure shows the measured total vapour pressure of mixtures of two liquids X and Y at a fixed temperature, compared with the line expected from Raoult's law. Which statement about this pair is correct?",
     "options": [
       "The mixture with x(X) ≈ 0.6 boils at a higher temperature than either pure liquid.",
-      "Mixing X and Y releases heat (ΔmixH < 0) and the volume decreases on mixing.",
+      "Mixing X and Y releases heat (ΔₘᵢₓH < 0) and the volume decreases on mixing.",
       "X–Y attractions are stronger than X–X and Y–Y attractions.",
       "The mixture with x(X) ≈ 0.6 boils at a lower temperature than either pure liquid and distils without change in composition."
     ],
     "answer": "The mixture with x(X) ≈ 0.6 boils at a lower temperature than either pure liquid and distils without change in composition.",
     "solutionSteps": [
-      "[1 mark] Correct option: (D) The mixture with x(X) ≈ 0.6 boils at a lower temperature than either pure liquid and distils without change in composition.. The curve lies above the Raoult line (positive deviation; X–Y attractions weaker, ΔmixH > 0). Its maximum at x(X) ≈ 0.6 means the highest vapour pressure, i.e. the lowest boiling point: a minimum-boiling azeotrope."
+      "[1 mark] Correct option: (D) The mixture with x(X) ≈ 0.6 boils at a lower temperature than either pure liquid and distils without change in composition.. The curve lies above the Raoult line (positive deviation; X–Y attractions weaker, ΔₘᵢₓH > 0). Its maximum at x(X) ≈ 0.6 means the highest vapour pressure, i.e. the lowest boiling point: a minimum-boiling azeotrope."
     ],
     "finalAnswer": "(D) The mixture with x(X) ≈ 0.6 boils at a lower temperature than either pure liquid and distils without change in composition.",
     "isCompetencyBased": true,
@@ -127,14 +127,14 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The figure shows the partial pressure of two gases A and B above water against their mole fraction in water at 298 K.\n(a) Which gas is more soluble in water at the same partial pressure? Give a reason based on the graph.\n(b) Using the graph, find the Henry's law constant of gas A in kbar and the mole fraction of A dissolved when its partial pressure is 1.2 bar.",
-    "answer": "(a) B (smaller KH); (b) KH(A) = 40 kbar; x(A) = 3.0 × 10⁻⁵",
+    "answer": "(a) B (smaller Kₕ); (b) Kₕ(A) = 40 kbar; x(A) = 3.0 × 10⁻⁵",
     "solutionSteps": [
       "[½ mark] (a) Gas B: at the same partial pressure its mole fraction in water is larger (smaller slope).",
-      "[½ mark] Slope = KH; smaller KH means higher solubility, so KH(B) < KH(A).",
-      "[½ mark] (b) KH(A) = p/x = 2.0 bar/(5.0 × 10⁻⁵) = 4.0 × 10⁴ bar = 40 kbar",
+      "[½ mark] Slope = Kₕ; smaller Kₕ means higher solubility, so Kₕ(B) < Kₕ(A).",
+      "[½ mark] (b) Kₕ(A) = p/x = 2.0 bar/(5.0 × 10⁻⁵) = 4.0 × 10⁴ bar = 40 kbar",
       "[½ mark] x(A) = 1.2/(4.0 × 10⁴) = 3.0 × 10⁻⁵"
     ],
-    "finalAnswer": "(a) B (smaller KH); (b) KH(A) = 40 kbar; x(A) = 3.0 × 10⁻⁵",
+    "finalAnswer": "(a) B (smaller Kₕ); (b) Kₕ(A) = 40 kbar; x(A) = 3.0 × 10⁻⁵",
     "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Partial pressure against mole fraction in water at 298 K for gases A (solid) and B (dashed).",
@@ -230,8 +230,8 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The figure shows the vapour pressure diagram for an ideal solution of two volatile liquids A and B at 350 K.\n(a) From the graph, write the vapour pressures of pure A and pure B. Which liquid has the lower boiling point?\n(b) For the liquid with x(A) = 0.25, calculate the total vapour pressure and the mole fraction of A in the vapour.\n(c) The vapour in (b) is completely condensed and the liquid is brought to equilibrium again at 350 K. Calculate the mole fraction of A in the new vapour. What does this show about separating A and B?\n(d) For a real A′–B′ pair, the total pressure at x = 0.25 is measured as 50.0 kPa although Raoult's law (same pure-liquid pressures) predicts the value in (b). Name the deviation and give the sign of ΔmixH.",
-    "answer": "(a) 95 kPa, 40 kPa; A boils lower; (b) 53.75 kPa, y(A) = 0.44; (c) y(A) = 0.65, vapour enriched in A (fractional distillation); (d) negative deviation, ΔmixH < 0",
+    "questionText": "The figure shows the vapour pressure diagram for an ideal solution of two volatile liquids A and B at 350 K.\n(a) From the graph, write the vapour pressures of pure A and pure B. Which liquid has the lower boiling point?\n(b) For the liquid with x(A) = 0.25, calculate the total vapour pressure and the mole fraction of A in the vapour.\n(c) The vapour in (b) is completely condensed and the liquid is brought to equilibrium again at 350 K. Calculate the mole fraction of A in the new vapour. What does this show about separating A and B?\n(d) For a real A′–B′ pair, the total pressure at x = 0.25 is measured as 50.0 kPa although Raoult's law (same pure-liquid pressures) predicts the value in (b). Name the deviation and give the sign of ΔₘᵢₓH.",
+    "answer": "(a) 95 kPa, 40 kPa; A boils lower; (b) 53.75 kPa, y(A) = 0.44; (c) y(A) = 0.65, vapour enriched in A (fractional distillation); (d) negative deviation, ΔₘᵢₓH < 0",
     "solutionSteps": [
       "[½ mark] (a) p°(A) = 95 kPa; p°(B) = 40 kPa (intercepts at x(A) = 1 and 0)",
       "[½ mark] A has the higher vapour pressure, so A has the lower boiling point.",
@@ -242,9 +242,9 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
       "[½ mark] y(A) = 42.0/64.3 = 0.65",
       "[½ mark] Each condensation–evaporation enriches the vapour in the more volatile A, which is the basis of fractional distillation.",
       "[½ mark] (d) 50.0 kPa < 53.75 kPa: negative deviation from Raoult's law",
-      "[½ mark] A′–B′ attractions are stronger, so ΔmixH is negative (heat is released)."
+      "[½ mark] A′–B′ attractions are stronger, so ΔₘᵢₓH is negative (heat is released)."
     ],
-    "finalAnswer": "(a) 95 kPa, 40 kPa; A boils lower; (b) 53.75 kPa, y(A) = 0.44; (c) y(A) = 0.65, vapour enriched in A (fractional distillation); (d) negative deviation, ΔmixH < 0",
+    "finalAnswer": "(a) 95 kPa, 40 kPa; A boils lower; (b) 53.75 kPa, y(A) = 0.44; (c) y(A) = 0.65, vapour enriched in A (fractional distillation); (d) negative deviation, ΔₘᵢₓH < 0",
     "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Partial and total vapour pressures against x(A) for an ideal A–B solution at 350 K.",
@@ -401,7 +401,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     ],
     "answer": "positive deviation from Raoult's law; X–Y interactions are weaker than X–X and Y–Y interactions",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) positive deviation from Raoult's law; X–Y interactions are weaker than X–X and Y–Y interactions. ΔmixH > 0 and ΔmixV > 0 mean the unlike (X–Y) attractions are weaker, so molecules escape more easily and the vapour pressure is higher than the Raoult value: positive deviation."
+      "[1 mark] Correct option: (C) positive deviation from Raoult's law; X–Y interactions are weaker than X–X and Y–Y interactions. ΔₘᵢₓH > 0 and ΔₘᵢₓV > 0 mean the unlike (X–Y) attractions are weaker, so molecules escape more easily and the vapour pressure is higher than the Raoult value: positive deviation."
     ],
     "finalAnswer": "(C) positive deviation from Raoult's law; X–Y interactions are weaker than X–X and Y–Y interactions",
     "isCompetencyBased": false
@@ -445,16 +445,16 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "The dissolution of a gas in water is exothermic. When the temperature of the system is raised at constant partial pressure of the gas:",
     "options": [
-      "KH decreases and the solubility of the gas increases",
-      "KH increases and the solubility of the gas increases",
-      "KH increases and the solubility of the gas decreases",
-      "KH decreases and the solubility of the gas decreases"
+      "Kₕ decreases and the solubility of the gas increases",
+      "Kₕ increases and the solubility of the gas increases",
+      "Kₕ increases and the solubility of the gas decreases",
+      "Kₕ decreases and the solubility of the gas decreases"
     ],
-    "answer": "KH increases and the solubility of the gas decreases",
+    "answer": "Kₕ increases and the solubility of the gas decreases",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) KH increases and the solubility of the gas decreases. Heating shifts the equilibrium gas + solvent ⇌ solution to the left (Le Chatelier). x = p/KH, so a smaller x means a larger KH."
+      "[1 mark] Correct option: (C) Kₕ increases and the solubility of the gas decreases. Heating shifts the equilibrium gas + solvent ⇌ solution to the left (Le Chatelier). x = p/Kₕ, so a smaller x means a larger Kₕ."
     ],
-    "finalAnswer": "(C) KH increases and the solubility of the gas decreases",
+    "finalAnswer": "(C) Kₕ increases and the solubility of the gas decreases",
     "isCompetencyBased": false
   },
   {
@@ -468,7 +468,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two gases X and Y have Henry's law constants KH = 0.5 kbar and 2.0 kbar respectively in water at 298 K. If both are at the same partial pressure over water, the ratio of their mole fractions in solution, x(X) : x(Y), is:",
+    "questionText": "Two gases X and Y have Henry's law constants Kₕ = 0.5 kbar and 2.0 kbar respectively in water at 298 K. If both are at the same partial pressure over water, the ratio of their mole fractions in solution, x(X) : x(Y), is:",
     "options": [
       "4 : 1",
       "1 : 4",
@@ -477,7 +477,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     ],
     "answer": "4 : 1",
     "solutionSteps": [
-      "[1 mark] Correct option: (A) 4 : 1. p = KH·x, so x = p/KH. At equal p, x(X)/x(Y) = KH(Y)/KH(X) = 2.0/0.5 = 4, i.e. 4 : 1."
+      "[1 mark] Correct option: (A) 4 : 1. p = Kₕ·x, so x = p/Kₕ. At equal p, x(X)/x(Y) = Kₕ(Y)/Kₕ(X) = 2.0/0.5 = 4, i.e. 4 : 1."
     ],
     "finalAnswer": "(A) 4 : 1",
     "isCompetencyBased": false
@@ -493,7 +493,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "For a volatile liquid component dissolved in a solution, Henry's law p = KH·x reduces to Raoult's law when KH becomes equal to:",
+    "questionText": "For a volatile liquid component dissolved in a solution, Henry's law p = Kₕ·x reduces to Raoult's law when Kₕ becomes equal to:",
     "options": [
       "the total vapour pressure of the solution",
       "the vapour pressure of the solvent in the solution",
@@ -502,7 +502,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     ],
     "answer": "the vapour pressure p° of the pure component at that temperature",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) the vapour pressure p° of the pure component at that temperature. Raoult's law is p = p°·x. Comparing with p = KH·x, the two laws coincide when KH = p°; Raoult's law is thus a special case of Henry's law."
+      "[1 mark] Correct option: (C) the vapour pressure p° of the pure component at that temperature. Raoult's law is p = p°·x. Comparing with p = Kₕ·x, the two laws coincide when Kₕ = p°; Raoult's law is thus a special case of Henry's law."
     ],
     "finalAnswer": "(C) the vapour pressure p° of the pure component at that temperature",
     "isCompetencyBased": false
@@ -695,7 +695,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): At the same temperature and the same partial pressure, a gas with a larger KH value dissolves less in a given liquid.\nReason (R): According to Henry's law, the partial pressure of a gas is directly proportional to its mole fraction in the solution, p = KH·x.",
+    "questionText": "Assertion (A): At the same temperature and the same partial pressure, a gas with a larger Kₕ value dissolves less in a given liquid.\nReason (R): According to Henry's law, the partial pressure of a gas is directly proportional to its mole fraction in the solution, p = Kₕ·x.",
     "options": [
       "Both A and R are true, and R is the correct explanation of A.",
       "Both A and R are true, but R is not the correct explanation of A.",
@@ -704,7 +704,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     ],
     "answer": "Both A and R are true, and R is the correct explanation of A.",
     "solutionSteps": [
-      "[1 mark] Correct option: (A) Both A and R are true, and R is the correct explanation of A. x = p/KH, so at the same p a larger KH gives a smaller mole fraction in solution."
+      "[1 mark] Correct option: (A) Both A and R are true, and R is the correct explanation of A. x = p/Kₕ, so at the same p a larger Kₕ gives a smaller mole fraction in solution."
     ],
     "finalAnswer": "(A) Both A and R are true, and R is the correct explanation of A.",
     "isCompetencyBased": false
@@ -1172,7 +1172,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): A solution showing negative deviation from Raoult's law has ΔmixV > 0.\nReason (R): In a solution showing negative deviation, the A–B interactions are stronger than the A–A and B–B interactions.",
+    "questionText": "Assertion (A): A solution showing negative deviation from Raoult's law has ΔₘᵢₓV > 0.\nReason (R): In a solution showing negative deviation, the A–B interactions are stronger than the A–A and B–B interactions.",
     "options": [
       "Both A and R are true, and R is the correct explanation of A.",
       "Both A and R are true, but R is not the correct explanation of A.",
@@ -1181,7 +1181,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     ],
     "answer": "A is false but R is true.",
     "solutionSteps": [
-      "[1 mark] Correct option: (D) A is false but R is true. A is false: stronger A–B interactions pull the molecules closer, so ΔmixV < 0 and ΔmixH < 0. R is true."
+      "[1 mark] Correct option: (D) A is false but R is true. A is false: stronger A–B interactions pull the molecules closer, so ΔₘᵢₓV < 0 and ΔₘᵢₓH < 0. R is true."
     ],
     "finalAnswer": "(D) A is false but R is true.",
     "isCompetencyBased": false
@@ -1297,7 +1297,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A): At a given temperature, different gases kept at the same partial pressure over a liquid dissolve to different extents.\nReason (R): Henry's law constant KH has the same value for all gases in a given solvent at a given temperature.",
+    "questionText": "Assertion (A): At a given temperature, different gases kept at the same partial pressure over a liquid dissolve to different extents.\nReason (R): Henry's law constant Kₕ has the same value for all gases in a given solvent at a given temperature.",
     "options": [
       "Both A and R are true, and R is the correct explanation of A.",
       "Both A and R are true, but R is not the correct explanation of A.",
@@ -1306,7 +1306,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     ],
     "answer": "A is true but R is false.",
     "solutionSteps": [
-      "[1 mark] Correct option: (C) A is true but R is false. A is true because the solubility depends on the nature of the gas. R is false: KH depends on the nature of the gas and on the temperature."
+      "[1 mark] Correct option: (C) A is true but R is false. A is true because the solubility depends on the nature of the gas. R is false: Kₕ depends on the nature of the gas and on the temperature."
     ],
     "finalAnswer": "(C) A is true but R is false.",
     "isCompetencyBased": false
@@ -1372,10 +1372,10 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A gas G has Henry's law constant KH = 2.5 kbar in water at 298 K. At what partial pressure of G will its mole fraction in the saturated aqueous solution be 6.4 × 10⁻⁴?",
+    "questionText": "A gas G has Henry's law constant Kₕ = 2.5 kbar in water at 298 K. At what partial pressure of G will its mole fraction in the saturated aqueous solution be 6.4 × 10⁻⁴?",
     "answer": "p = 1.6 bar",
     "solutionSteps": [
-      "[½ mark] Henry's law: p = KH·x, with KH = 2.5 kbar",
+      "[½ mark] Henry's law: p = Kₕ·x, with Kₕ = 2.5 kbar",
       "[½ mark] Answer with unit: 2500 bar",
       "[½ mark] p = 2500 bar × 6.4 × 10⁻⁴",
       "[½ mark] Answer with unit: 1.6 bar"
@@ -1532,7 +1532,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "questionText": "Two liquids X and Y are mixed. Heat is evolved and the volume of the mixture is less than the sum of the volumes of X and Y.\n(a) What type of deviation from Raoult's law does the mixture show?\n(b) How do the X–Y interactions compare with the X–X and Y–Y interactions?",
     "answer": "(a) Negative deviation; (b) X–Y interactions are stronger",
     "solutionSteps": [
-      "[1 mark] (a) Negative deviation from Raoult's law (ΔmixH < 0, ΔmixV < 0); the vapour pressure is lower than the ideal value.",
+      "[1 mark] (a) Negative deviation from Raoult's law (ΔₘᵢₓH < 0, ΔₘᵢₓV < 0); the vapour pressure is lower than the ideal value.",
       "[1 mark] (b) The X–Y interactions are stronger than the X–X and Y–Y interactions."
     ],
     "finalAnswer": "(a) Negative deviation; (b) X–Y interactions are stronger",
@@ -1670,16 +1670,16 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Liquids A and B form a solution at 300 K. The vapour pressures of pure A and pure B are 100 torr and 50 torr. The measured partial pressures over three solutions are:\n(a) For x(A) = 0.50, compare the observed partial pressures with the values expected from Raoult's law. What type of deviation is shown?\n(b) State the sign of ΔmixH and of ΔmixV.\n(c) What kind of azeotrope can this system form?",
-    "answer": "(a) Positive deviation; (b) ΔmixH > 0, ΔmixV > 0; (c) minimum-boiling azeotrope",
+    "questionText": "Liquids A and B form a solution at 300 K. The vapour pressures of pure A and pure B are 100 torr and 50 torr. The measured partial pressures over three solutions are:\n(a) For x(A) = 0.50, compare the observed partial pressures with the values expected from Raoult's law. What type of deviation is shown?\n(b) State the sign of ΔₘᵢₓH and of ΔₘᵢₓV.\n(c) What kind of azeotrope can this system form?",
+    "answer": "(a) Positive deviation; (b) ΔₘᵢₓH > 0, ΔₘᵢₓV > 0; (c) minimum-boiling azeotrope",
     "solutionSteps": [
       "[½ mark] (a) Raoult values at x(A) = 0.50: p(A) = 50 torr and p(B)",
       "[½ mark] Answer with unit: 25 torr. Observed 61 and 31 torr are both higher: positive deviation.",
-      "[1 mark] (b) ΔmixH > 0 and ΔmixV > 0 (A–B interactions are weaker than A–A and B–B).",
+      "[1 mark] (b) ΔₘᵢₓH > 0 and ΔₘᵢₓV > 0 (A–B interactions are weaker than A–A and B–B).",
       "[½ mark] (c) At x(A) = 0.75 the total vapour pressure is 84 + 19",
       "[½ mark] Answer with unit: 103 torr, which is greater than the vapour pressure of pure A (100 torr); the total vapour pressure curve therefore passes through a maximum, so a minimum-boiling azeotrope can form."
     ],
-    "finalAnswer": "(a) Positive deviation; (b) ΔmixH > 0, ΔmixV > 0; (c) minimum-boiling azeotrope",
+    "finalAnswer": "(a) Positive deviation; (b) ΔₘᵢₓH > 0, ΔₘᵢₓV > 0; (c) minimum-boiling azeotrope",
     "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Table: x(A) | p(A) / torr | p(B) / torr"
@@ -1700,7 +1700,7 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Diagram: p(A) and p(B) curves lie below the straight ideal lines joining p° to zero; the total pressure curve lies below the ideal line and passes through a minimum; axes labelled (vapour pressure against mole fraction).",
       "[1 mark] (b) Chloroform and acetone (or nitric acid and water).",
-      "[1 mark] (c) The A–B interactions are stronger than the A–A and B–B interactions (for example hydrogen bonding in chloroform–acetone), so the escaping tendency of each component falls and ΔmixH < 0."
+      "[1 mark] (c) The A–B interactions are stronger than the A–A and B–B interactions (for example hydrogen bonding in chloroform–acetone), so the escaping tendency of each component falls and ΔₘᵢₓH < 0."
     ],
     "finalAnswer": "Negative deviation: curves below ideal; example chloroform–acetone; A–B interactions stronger",
     "isCompetencyBased": false
@@ -1848,12 +1848,12 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A scuba diver breathes compressed air. At depth, the pressure of the water adds about 1 bar for every 10 m, so at 30 m the total pressure on the diver is 4.0 bar. Air contains 79% nitrogen by volume (mole fraction 0.79). The Henry's law constants (KH) at 293 K are 76.48 kbar for nitrogen and 144.97 kbar for helium. When a diver rises too quickly, nitrogen dissolved in the blood forms bubbles.\n(i) Calculate the partial pressure of nitrogen at 30 m.\n(ii) Calculate the mole fraction of nitrogen dissolved in the blood (treated as water; use KH at 293 K) at 30 m.\n(iii) The diver's blood at 30 m is saturated with nitrogen. Taking 1 L of blood as 1 L of water (55.5 mol), calculate the amount of nitrogen that can come out of solution when the diver surfaces to 1.0 bar.",
+    "questionText": "A scuba diver breathes compressed air. At depth, the pressure of the water adds about 1 bar for every 10 m, so at 30 m the total pressure on the diver is 4.0 bar. Air contains 79% nitrogen by volume (mole fraction 0.79). The Henry's law constants (Kₕ) at 293 K are 76.48 kbar for nitrogen and 144.97 kbar for helium. When a diver rises too quickly, nitrogen dissolved in the blood forms bubbles.\n(i) Calculate the partial pressure of nitrogen at 30 m.\n(ii) Calculate the mole fraction of nitrogen dissolved in the blood (treated as water; use Kₕ at 293 K) at 30 m.\n(iii) The diver's blood at 30 m is saturated with nitrogen. Taking 1 L of blood as 1 L of water (55.5 mol), calculate the amount of nitrogen that can come out of solution when the diver surfaces to 1.0 bar.",
     "answer": "(i) 3.16 bar; (ii) 4.1 × 10⁻⁵; (iii) about 1.7 × 10⁻³ mol per litre",
     "solutionSteps": [
       "[½ mark] (i) p(N₂) = 0.79 × 4.0 bar",
       "[½ mark] = 3.16 bar",
-      "[½ mark] (ii) x(N₂) = p/KH = 3.16/76480",
+      "[½ mark] (ii) x(N₂) = p/Kₕ = 3.16/76480",
       "[½ mark] = 4.13 × 10⁻⁵ (about 4.1 × 10⁻⁵)",
       "[½ mark] (iii) N₂ dissolved per litre at 30 m = 4.13 × 10⁻⁵ × 55.5 = 2.29 × 10⁻³ mol",
       "[½ mark] N₂ dissolved per litre at 1.0 bar = (0.79/76480) × 55.5 = 5.73 × 10⁻⁴ mol",
@@ -1873,12 +1873,12 @@ export const C12C_SOLUTIONS_AUTHORED: C12CRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A scuba diver breathes compressed air. At depth, the pressure of the water adds about 1 bar for every 10 m, so at 30 m the total pressure on the diver is 4.0 bar. Air contains 79% nitrogen by volume (mole fraction 0.79). The Henry's law constants (KH) at 293 K are 76.48 kbar for nitrogen and 144.97 kbar for helium. When a diver rises too quickly, nitrogen dissolved in the blood forms bubbles.\n(i) Calculate the partial pressure of nitrogen at 30 m.\n(ii) Calculate the mole fraction of nitrogen dissolved in the blood (treated as water; use KH at 293 K) at 30 m.\n(iii) By what factor is the dissolved nitrogen at 30 m greater than at the surface (1 bar)? Why must a diver ascend slowly?",
+    "questionText": "A scuba diver breathes compressed air. At depth, the pressure of the water adds about 1 bar for every 10 m, so at 30 m the total pressure on the diver is 4.0 bar. Air contains 79% nitrogen by volume (mole fraction 0.79). The Henry's law constants (Kₕ) at 293 K are 76.48 kbar for nitrogen and 144.97 kbar for helium. When a diver rises too quickly, nitrogen dissolved in the blood forms bubbles.\n(i) Calculate the partial pressure of nitrogen at 30 m.\n(ii) Calculate the mole fraction of nitrogen dissolved in the blood (treated as water; use Kₕ at 293 K) at 30 m.\n(iii) By what factor is the dissolved nitrogen at 30 m greater than at the surface (1 bar)? Why must a diver ascend slowly?",
     "answer": "(i) 3.16 bar; (ii) 4.1 × 10⁻⁵; (iii) 4 times; slow ascent avoids bubble formation",
     "solutionSteps": [
       "[½ mark] (i) p(N₂) = 0.79 × 4.0 bar",
       "[½ mark] Answer with unit: 3.16 bar",
-      "[½ mark] (ii) x(N₂) = p/KH = 3.16/76480",
+      "[½ mark] (ii) x(N₂) = p/Kₕ = 3.16/76480",
       "[½ mark] Answer with unit: 4.13 × 10⁻⁵ (about 4.1 × 10⁻⁵)",
       "[½ mark] (iii) At the surface x = 0.79/76480",
       "[½ mark] Answer with unit: 1.03 × 10⁻⁵; the ratio is 4.0 (x ∝ p)",
