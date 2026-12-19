@@ -456,7 +456,10 @@ function autoHeightsSpec(text) {
   if (/^\s*(?:high\s+|tall\s+|long\s+)?wall\b/i.test(after)) return null;
   // A length that directly modifies the structure ("a 12 m tower", "a tower 12 m high") is its HEIGHT, before any
   // shadow / distance binding ("the shadow of a 12 m tower").
-  if (struct && (new RegExp(`^\\s*(?:high\\s+|tall\\s+)?${struct}\\b`, 'i').test(after) || (new RegExp(`\\b${struct}\\s+(?:is\\s+|of\\s+height\\s+)?$`, 'i').test(before) && /^\s*(high|tall)\b/i.test(after)))) role = 'height';
+  // A length directly followed by "shadow" ("a 12 m shadow", "a 30 m long shadow") is the ground distance, first of all;
+  // so is "a point 30 m from a tower".
+  if (/^\s*(?:long\s+)?shadow\b/i.test(after) || /^\s*(?:away\s+)?from\s+(?:a|the)\s+\S+/i.test(after) && /\bpoint\s+$/i.test(before)) role = 'distance';
+  else if (struct && (new RegExp(`^\\s*(?:high\\s+|tall\\s+)?${struct}\\b`, 'i').test(after) || (new RegExp(`\\b${struct}\\s+(?:is\\s+|of\\s+height\\s+)?$`, 'i').test(before) && /^\s*(high|tall)\b/i.test(after)))) role = 'height';
   else if (/\bat\s+a\s+height\s+of\s*$/i.test(before)) role = flyer ? 'height' : null;
   else if (/^\s*(away|from\s+the\s+(?:foot|base|bottom|wall))\b/i.test(after) || /\b(?:shadow|distance)\b[^.,;]{0,20}$/i.test(before) || (/\bshadow\b/i.test(before) && /^\s*long\b/i.test(after))) role = 'distance';
   else if (/^\s*(high|tall|in\s+height)\b/i.test(after) || (struct && new RegExp(`\\b${struct}\\b[^.,;]{0,25}$`, 'i').test(before)) || (struct && new RegExp(`^\\s*(?:high\\s+|tall\\s+)?${struct}\\b`, 'i').test(after))) role = struct ? 'height' : null;
