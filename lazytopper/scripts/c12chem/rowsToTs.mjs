@@ -10,7 +10,8 @@
  *   <bankDir>/solveTime/<same stem>.minutes.ts         SOLVE_MINUTES (+ SOLVE_MINUTES_OVERRIDES)
  *   <bankDir>/figures.ts                               id-keyed figure bindings (same VisualConcept shape as Class 12 Maths)
  *   <bankDir>/index.ts                                 class12ChemistryBank
- *   <publicDir>/figures/c12-chem/<rowId>.svg|.webp     structure figures (RDKit, from SMILES) and page crops, via renderFigures.py
+ *   <publicDir>/figures/c12-chem/<rowId>.svg|.webp     structure figures (RDKit, from SMILES) and page crops, via renderFigures.py;
+ *                                                      app-drawn SVGs (figure.kind "svg", e.g. matplotlib) copied after sanitiseSvg()
  *   <publicDir>/figures/c12-chem/manifest.json         source + sha256 per asset
  * Pass EVERY lane's rows.json in one run: files this script generated earlier and no longer produces are deleted.
  * Rows with `duplicateOf` are dropped. The printed section letter is converted to the stored slot letter (D <-> E; see README.md).
@@ -21,7 +22,7 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -96,7 +97,7 @@ export function toStored(r) {
   if (present(r.pyqSet)) out.pyqSet = String(r.pyqSet);
   if (present(r.figure)) {
     out.requiresDiagram = true;
-    out.diagramDescription = r.figure.caption || (r.figure.kind === "structure" ? "Structure" : "Source figure");
+    out.diagramDescription = r.figure.caption || (r.figure.kind === "structure" ? "Structure" : r.figure.kind === "svg" ? "Figure" : "Source figure");
   }
   if (present(r.variantFamily) && r.variantFamily !== "") out.variantFamily = r.variantFamily;
   return out;
@@ -128,7 +129,10 @@ export function structuralErrors(rows) {
       } else if (f.kind === "page-crop") {
         if (typeof f.file !== "string" || !Number.isInteger(f.page) || !Array.isArray(f.bbox) || f.bbox.length !== 4)
           errs.push(`${at}: page-crop figure needs file, integer page and bbox [x0,y0,x1,y1]`);
-      } else errs.push(`${at}: figure.kind must be "structure" or "page-crop"`);
+      } else if (f.kind === "svg") {
+        if (typeof f.file !== "string" || !/\.svg$/i.test(f.file) || !/(^|[\\/])figs[\\/]/.test(f.file))
+          errs.push(`${at}: svg figure needs file = an .svg under a figs/ folder (absolute, or relative to its rows.json)`);
+      } else errs.push(`${at}: figure.kind must be "structure", "page-crop" or "svg"`);
     }
     if (present(r.minutes) && (!Number.isInteger(r.minutes) || r.minutes <= 0)) errs.push(`${at}: minutes must be a positive whole number`);
   }
@@ -204,11 +208,42 @@ export function plan(rows) {
   return { files, figures: fig, warnings, rowCount: kept.length, dropped: rows.length - kept.length };
 }
 
-export const assetName = (f) => `${f.rowId}.${f.kind === "structure" ? "svg" : "webp"}`;
+export const assetName = (f) => `${f.rowId}.${f.kind === "page-crop" ? "webp" : "svg"}`;
+
+export const SVG_MAX_BYTES = 60_000;
+/**
+ * An app-drawn SVG (matplotlib etc.) made safe to serve: no XML prolog/DOCTYPE/metadata/comments, no <script> or
+ * <foreignObject>, no on* handlers, no href/xlink:href or url() that is not a same-document "#id", a viewBox (derived from
+ * width/height when missing). Throws (never ships) when the root is not <svg>, no viewBox can be set, or the result is over 60 KB.
+ */
+export function sanitiseSvg(text, where = "svg") {
+  let s = String(text).replace(/^\uFEFF/, "");
+  s = s.replace(/<\?xml[\s\S]*?\?>/g, "").replace(/<!DOCTYPE[\s\S]*?>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  s = s.replace(/<metadata[\s\S]*?<\/metadata>/gi, "");
+  s = s.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<script[^>]*\/>/gi, "");
+  s = s.replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, "");
+  s = s.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*')/gi, "");
+  s = s.replace(/\s+(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*')/gi, "");
+  s = s.replace(/url\(\s*(?!['"]?#)[^)]*\)/gi, "none");
+  s = s.replace(/@import[^;]*;/gi, "");
+  s = s.trim();
+  if (!/^<svg[\s>]/.test(s)) throw new Error(`${where}: not an <svg> document`);
+  const open = s.match(/^<svg[^>]*>/)[0];
+  if (!/\sviewBox\s*=/.test(open)) {
+    const w = open.match(/\swidth\s*=\s*["']([\d.]+)(?:pt|px)?["']/), h = open.match(/\sheight\s*=\s*["']([\d.]+)(?:pt|px)?["']/);
+    if (!w || !h) throw new Error(`${where}: no viewBox and no numeric width/height to derive one`);
+    s = s.replace(/^<svg/, `<svg viewBox="0 0 ${w[1]} ${h[1]}"`);
+  }
+  if (/<script|javascript:|\son[a-z]+\s*=/i.test(s)) throw new Error(`${where}: active content left after sanitising`);
+  s = `${s}\n`;
+  const bytes = Buffer.byteLength(s, "utf8");
+  if (bytes > SVG_MAX_BYTES) throw new Error(`${where}: ${bytes} bytes after sanitising, over the ${SVG_MAX_BYTES}-byte cap (simplify the plot)`);
+  return s;
+}
 
 export function figuresTs(figs) {
   const entries = figs.map((f) =>
-    `  { id: ${JSON.stringify(`chem-c12-${f.rowId.toLowerCase()}`)}, title: ${JSON.stringify(f.kind === "structure" ? "Structure" : "Source figure")}, ` +
+    `  { id: ${JSON.stringify(`chem-c12-${f.rowId.toLowerCase()}`)}, title: ${JSON.stringify(f.kind === "structure" ? "Structure" : f.kind === "svg" ? "Figure" : "Source figure")}, ` +
     `chapter: ${JSON.stringify(f.topicKey)}, subject: "science", filePath: ${JSON.stringify(`/figures/c12-chem/${assetName(f)}`)}, keywords: [], ` +
     `isInteractive: false, questionId: ${JSON.stringify(f.rowId)} },`,
   );
@@ -246,7 +281,12 @@ export function run(argv) {
   for (const f of a.inputs) {
     const data = JSON.parse(readFileSync(f, "utf8"));
     if (!Array.isArray(data)) throw new Error(`${f}: expected a JSON array of rows`);
-    for (const r of data) rows.push({ ...r, __file: f });
+    for (const r of data) {
+      const row = { ...r, __file: f };
+      if (row.figure?.kind === "svg" && typeof row.figure.file === "string" && !isAbsolute(row.figure.file))
+        row.figure = { ...row.figure, file: resolve(dirname(f), row.figure.file) };
+      rows.push(row);
+    }
   }
   const errs = structuralErrors(rows);
   if (errs.length) {
@@ -266,10 +306,15 @@ export function run(argv) {
   const figDir = join(a.pub, "figures/c12-chem");
   mkdirSync(figDir, { recursive: true });
   const wanted = new Set(p.figures.map(assetName));
+  // App-drawn SVGs are copied (sanitised) on every run, --no-figures included: nothing is rendered.
+  for (const f of p.figures.filter((x) => x.kind === "svg")) {
+    if (!existsSync(f.file)) throw new Error(`${f.rowId}: svg figure file not found: ${f.file}`);
+    writeFileSync(join(figDir, assetName(f)), sanitiseSvg(readFileSync(f.file, "utf8"), `${f.rowId} (${f.file})`));
+  }
   if (a.figures) {
     for (const n of readdirSync(figDir)) if (/^C12C-.*\.(?:svg|webp)$/.test(n) && !wanted.has(n)) rmSync(join(figDir, n));
-    if (p.figures.length) {
-      const job = { outDir: figDir, srcRoot: a.srcRoot, jobs: p.figures.map((f) => ({ ...f, out: assetName(f) })) };
+    if (p.figures.some((f) => f.kind !== "svg")) {
+      const job = { outDir: figDir, srcRoot: a.srcRoot, jobs: p.figures.filter((f) => f.kind !== "svg").map((f) => ({ ...f, out: assetName(f) })) };
       const res = spawnSync(process.env.PYTHON ?? "python3", ["-I", join(HERE, "renderFigures.py")], { input: JSON.stringify(job), encoding: "utf8" });
       if (res.status !== 0) throw new Error(`renderFigures.py failed:\n${res.stderr || res.stdout}`);
     }
@@ -279,7 +324,7 @@ export function run(argv) {
     entries: p.figures.map((f) => {
       const file = `/figures/c12-chem/${assetName(f)}`;
       const abs = join(figDir, assetName(f));
-      const src = f.kind === "structure" ? { smiles: f.smiles } : { sourcePdf: f.file, page: f.page, bbox: f.bbox };
+      const src = f.kind === "structure" ? { smiles: f.smiles } : f.kind === "svg" ? { sourceSvg: f.file.replace(/\\/g, "/").replace(/^.*?([^/]+\/figs\/)/, "$1") } : { sourcePdf: f.file, page: f.page, bbox: f.bbox };
       return { rowId: f.rowId, kind: f.kind, file, ...src, sha256: existsSync(abs) ? sha(abs) : null };
     }),
   };

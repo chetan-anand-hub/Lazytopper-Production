@@ -1,12 +1,12 @@
 // @vitest-environment node
-// CHEM-INFRA-1: the JSON -> TS pipeline, proven on three hand-made rows (scripts/c12chem/fixtures/rows.fixture.json: an MCQ, a
-// Nernst numerical, a phenol row with a SMILES structure) plus one duplicateOf row, before any content lane delivers.
+// CHEM-INFRA-1: the JSON -> TS pipeline, proven on four hand-made rows (scripts/c12chem/fixtures/rows.fixture.json: an MCQ, a
+// Nernst numerical, a phenol row with a SMILES structure, a kinetics row with an app-drawn SVG graph) plus one duplicateOf row.
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { run, structuralErrors } from "../../../../../scripts/c12chem/rowsToTs.mjs";
+import { run, sanitiseSvg, structuralErrors } from "../../../../../scripts/c12chem/rowsToTs.mjs";
 import { estimateSolveMinutes } from "../../../../lib/solveTime/estimate";
 import type { C12CRow } from "./chapters";
 import { checkC12CRows, rowNotationErrors } from "./guards";
@@ -22,18 +22,18 @@ describe("CHEM-INFRA-1 generator", () => {
   const p = run([FIXTURE, "--out", out, "--public", pub, "--no-figures"]);
 
   it("writes one file per chapter + source, a minutes map each, index and figures; drops the duplicate", () => {
-    expect(p.rowCount).toBe(3);
+    expect(p.rowCount).toBe(4);
     expect(p.dropped).toBe(1);
     expect(readdirSync(out).sort()).toEqual([
-      "alcohols-phenols-ethers.authored.ts", "electrochemistry.authored.ts", "figures.ts", "index.ts", "solutions.authored.ts", "solveTime",
+      "alcohols-phenols-ethers.authored.ts", "chemical-kinetics.authored.ts", "electrochemistry.authored.ts", "figures.ts", "index.ts", "solutions.authored.ts", "solveTime",
     ]);
     expect(readdirSync(join(out, "solveTime")).sort()).toEqual([
-      "alcohols-phenols-ethers.authored.minutes.ts", "electrochemistry.authored.minutes.ts", "solutions.authored.minutes.ts",
+      "alcohols-phenols-ethers.authored.minutes.ts", "chemical-kinetics.authored.minutes.ts", "electrochemistry.authored.minutes.ts", "solutions.authored.minutes.ts",
     ]);
   });
   it("the generated rows pass the bank and notation guards, and the minutes follow the rule or carry a reason", async () => {
     const { class12ChemistryBank: rows } = (await import(join(out, "index.ts"))) as { class12ChemistryBank: C12CRow[] };
-    expect(rows.map((q) => q.id)).toEqual(["C12C-LT-ALC-001", "C12C-LT-ELC-001", "C12C-LT-SOL-001"]);
+    expect(rows.map((q) => q.id)).toEqual(["C12C-LT-ALC-001", "C12C-LT-KIN-001", "C12C-LT-ELC-001", "C12C-LT-SOL-001"]);
     expect(checkC12CRows(rows)).toEqual([]);
     expect(rows.flatMap(rowNotationErrors)).toEqual([]);
     expect(rows.every((q) => q.subject === "Chemistry" && q.classLevel === "12")).toBe(true);
@@ -41,12 +41,33 @@ describe("CHEM-INFRA-1 generator", () => {
     expect(alc.requiresDiagram).toBe(true);
     expect(alc.diagramDescription).toBe("Phenol");
     const sol = (await import(join(out, "solveTime/solutions.authored.minutes.ts"))) as { SOLVE_MINUTES: Record<string, number> };
-    expect(sol.SOLVE_MINUTES["C12C-LT-SOL-001"]).toBe(estimateSolveMinutes(rows[2]));
+    expect(sol.SOLVE_MINUTES["C12C-LT-SOL-001"]).toBe(estimateSolveMinutes(rows[3]));
     const a = (await import(join(out, "solveTime/alcohols-phenols-ethers.authored.minutes.ts"))) as { SOLVE_MINUTES: Record<string, number>; SOLVE_MINUTES_OVERRIDES: Record<string, string> };
     expect(a.SOLVE_MINUTES["C12C-LT-ALC-001"]).toBe(7);
     expect(a.SOLVE_MINUTES_OVERRIDES["C12C-LT-ALC-001"]).toMatch(/fixture/);
     const fig = (await import(join(out, "figures.ts"))) as { CLASS12_CHEM_FIGURE_VISUALS: { questionId: string; filePath: string }[] };
-    expect(fig.CLASS12_CHEM_FIGURE_VISUALS.map((f) => [f.questionId, f.filePath])).toEqual([["C12C-LT-ALC-001", "/figures/c12-chem/C12C-LT-ALC-001.svg"]]);
+    expect(fig.CLASS12_CHEM_FIGURE_VISUALS.map((f) => [f.questionId, f.filePath])).toEqual([
+      ["C12C-LT-ALC-001", "/figures/c12-chem/C12C-LT-ALC-001.svg"],
+      ["C12C-LT-KIN-001", "/figures/c12-chem/C12C-LT-KIN-001.svg"],
+    ]);
+    expect(rows[1]).toMatchObject({ requiresDiagram: true, diagramDescription: "Plot of ln[R] against t" });
+  });
+  it("app-drawn SVG (figure.kind \"svg\") is copied sanitised even with --no-figures, and pinned in the manifest", () => {
+    const svg = readFileSync(join(pub, "figures/c12-chem/C12C-LT-KIN-001.svg"), "utf8");
+    expect(svg.startsWith("<svg ")).toBe(true);
+    expect(svg).toMatch(/viewBox="0 0 240 160"/);
+    expect(svg).not.toMatch(/<script|onload|DOCTYPE|<\?xml|<metadata|example\.invalid|<!--/i);
+    expect(svg).toMatch(/clip-path="url\(#p1\)"/); // same-document references survive
+    const m = JSON.parse(readFileSync(join(pub, "figures/c12-chem/manifest.json"), "utf8"));
+    const e = m.entries.find((x: { rowId: string }) => x.rowId === "C12C-LT-KIN-001");
+    expect(e).toMatchObject({ kind: "svg", file: "/figures/c12-chem/C12C-LT-KIN-001.svg", sourceSvg: "fixtures/figs/fixture-graph.svg" });
+    expect(e.sha256).toMatch(/^[0-9a-f]{64}$/);
+  });
+  it("sanitiseSvg fails loudly: not an svg, no size to derive a viewBox, over 60 KB", () => {
+    expect(() => sanitiseSvg("<html></html>")).toThrow(/not an <svg>/);
+    expect(() => sanitiseSvg("<svg><path d='M0 0'/></svg>")).toThrow(/no viewBox/);
+    expect(() => sanitiseSvg(`<svg viewBox="0 0 1 1">${"<path d='M0 0 L1 1'/>".repeat(4000)}</svg>`)).toThrow(/60000-byte cap/);
+    expect(sanitiseSvg('<svg viewBox="0 0 1 1"><a href="javascript:x()">t</a></svg>')).not.toMatch(/javascript/);
   });
   it("printed section letters are converted: printed D (4-mark case) -> stored E, printed E (5-mark long) -> stored D", () => {
     const rows = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, unknown>[];
@@ -69,6 +90,8 @@ describe("CHEM-INFRA-1 generator", () => {
     expect(errs.join("\n")).toMatch(/printed section D carries 4/);
     expect(errs.join("\n")).toMatch(/source web/);
     expect(errs.join("\n")).toMatch(/duplicateOf C12C-NOPE/);
+    const bad = structuralErrors([{ ...r, topicKey: "c12-chem-solutions", section: "C", marks: 3, format: "Short", source: "authored", figure: { kind: "svg", file: "/tmp/plot.png" } }]);
+    expect(bad.join("\n")).toMatch(/svg figure needs file/);
   });
   it.skipIf(!hasRdkit)("renders the SMILES with RDKit: navy on white, viewBox set, small, deterministic", () => {
     const pubR = join(tmp, "pubR");

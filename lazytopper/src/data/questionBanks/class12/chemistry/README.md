@@ -40,7 +40,10 @@ case-study bank → cbq; authored), `solveTime/<same>.minutes.ts`, `figures.ts`,
 - Figures: `figure.kind = "structure"` → RDKit draws the exact SMILES to `<rowId>.svg` (navy #14213D on white, viewBox set;
   `scripts/c12chem/renderFigures.py`, needs `pip install rdkit --break-system-packages`). `figure.kind = "page-crop"` →
   `<rowId>.webp` cropped from the source PDF (`file` relative to `/home/claude/c12chem/src` or absolute; `page` 1-based;
-  `bbox` in PDF points, top-left origin). The row gets `requiresDiagram: true` and the caption as `diagramDescription`.
+  `bbox` in PDF points, top-left origin). `figure.kind = "svg"` (`{ file, caption }`, an app-drawn graph or diagram, e.g.
+  matplotlib, `file` an .svg under a `figs/` folder, absolute or relative to its rows.json) → copied to `<rowId>.svg` after
+  `sanitiseSvg()`: prolog/DOCTYPE/metadata/comments, scripts, foreignObject, on* handlers and every non-"#" href/url() removed,
+  viewBox ensured; over 60 KB, not an <svg>, or no derivable viewBox fails the run. The row gets `requiresDiagram: true` and the caption as `diagramDescription`.
   Bindings (`figures.ts`) have the Class 12 Maths shape; they are not yet spread into `getFiguresForQuestion()`
   (`src/data/visualConceptRegistry.ts`), which is outside this lane.
 

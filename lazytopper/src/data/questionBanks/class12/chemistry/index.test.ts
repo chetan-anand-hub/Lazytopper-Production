@@ -64,7 +64,7 @@ describe("Class 12 Chemistry (043) bank guards", () => {
     const ids = new Set(class12ChemistryBank.map((q) => q.id));
     expect(class12ChemistryBank.filter((q) => q.requiresDiagram && getClass12ChemFiguresForQuestion(q.id).length === 0).map((q) => q.id)).toEqual([]);
     expect(CLASS12_CHEM_FIGURE_VISUALS.filter((f) => !ids.has(String(f.questionId))).map((f) => f.questionId)).toEqual([]);
-    const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-chem/manifest.json"), "utf8")) as { entries: { rowId: string; file: string; sha256: string | null }[] };
+    const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-chem/manifest.json"), "utf8")) as { entries: { rowId: string; kind: string; file: string; sha256: string | null }[] };
     expect(manifest.entries.map((e) => `${e.rowId} ${e.file}`).sort()).toEqual(CLASS12_CHEM_FIGURE_VISUALS.map((f) => `${f.questionId} ${f.filePath}`).sort());
     for (const e of manifest.entries) {
       const abs = join(PUBLIC, e.file);
@@ -74,8 +74,10 @@ describe("Class 12 Chemistry (043) bank guards", () => {
       if (e.file.endsWith(".svg")) {
         const svg = buf.toString("utf8");
         expect(svg, e.file).toMatch(/viewBox=/);
-        expect(new Set((svg.match(/#[0-9A-Fa-f]{6}\b/g) ?? []).map((c) => c.toUpperCase())), e.file).toEqual(new Set(["#14213D", "#FFFFFF"]));
-        expect(buf.length, e.file).toBeLessThan(40_000);
+        expect(svg, e.file).not.toMatch(/<script|\son[a-z]+\s*=|javascript:|(?:xlink:)?href\s*=\s*["'](?!#)/i);
+        expect(buf.length, e.file).toBeLessThanOrEqual(60_000);
+        if (e.kind === "structure")
+          expect(new Set((svg.match(/#[0-9A-Fa-f]{6}\b/g) ?? []).map((c) => c.toUpperCase())), e.file).toEqual(new Set(["#14213D", "#FFFFFF"]));
       }
     }
     expect(getClass12ChemFiguresForQuestion(undefined)).toEqual([]);
