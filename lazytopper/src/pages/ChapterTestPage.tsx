@@ -20,6 +20,9 @@ import { withPaperSubjects } from "../lib/paperSubject";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+// DEPLOY-MIDTEST-1: a deploy mid-sitting never reloads the page (guard + chunk warm-up; optional lazy parts fail quietly).
+import ChunkQuietBoundary from "../components/ChunkQuietBoundary";
+import { useSittingGuard } from "../lib/sittingWarm";
 import { Link, useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
 import { resolveTopicDisplayName, normalizeTopicKey } from "../utils/topicResolver";
 import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
@@ -707,6 +710,8 @@ export default function ChapterTestPage() {
   const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
   usePdfPreload(fullResponse !== null);
+  // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
+  useSittingGuard(phase !== "setup" || grading);
   // CT-RESUME-2: a daily-paper-limit refusal, shown right under the button that was tapped.
   const [limitNotice, setLimitNotice] = useState<string | null>(null);
   // `openStored` is declared further down; the picks guard reaches it through this ref.
@@ -2750,7 +2755,7 @@ export default function ChapterTestPage() {
                 {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
                     "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
                 {user?.uid && fullResponse && (
-                  <Suspense fallback={null}>
+                  <ChunkQuietBoundary><Suspense fallback={null}>
                     <PaperCheckExtras
                       worksheetId={paper.worksheetId}
                       paperCode={nomen.code}
@@ -2759,7 +2764,7 @@ export default function ChapterTestPage() {
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}
                     />
-                  </Suspense>
+                  </Suspense></ChunkQuietBoundary>
                 )}
                 <NotFoundAddPageLine
                   response={fullResponse}
@@ -2874,7 +2879,7 @@ export default function ChapterTestPage() {
           {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. C12-ANALYSIS-1: on a Class 12 paper the
               same panel reads ONLY Class 12 records of its product (`c12`); Class 10 unchanged. */}
           {(
-          <Suspense fallback={null}>
+          <ChunkQuietBoundary><Suspense fallback={null}>
             <TestAnalysisPanel
               c12={pc}
               surface="chapter-test"
@@ -2896,7 +2901,7 @@ export default function ChapterTestPage() {
               secondsPerMark={chapterTestSecondsPerMark(paper.totalMarks ?? 0)}
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, nomen.code) : location.pathname}
             />
-          </Suspense>
+          </Suspense></ChunkQuietBoundary>
           )}
 
           {scorecardOpen && resultsPhase === "partial" && (

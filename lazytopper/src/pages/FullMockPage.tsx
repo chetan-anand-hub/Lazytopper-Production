@@ -27,6 +27,9 @@ import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { paperSessionSubject, repairRecordSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+// DEPLOY-MIDTEST-1: a deploy mid-sitting never reloads the page (guard + chunk warm-up; optional lazy parts fail quietly).
+import ChunkQuietBoundary from "../components/ChunkQuietBoundary";
+import { useSittingGuard } from "../lib/sittingWarm";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { trackUxEvent } from "../services/uxTelemetry";
@@ -365,6 +368,8 @@ export default function FullMockPage() {
   const pc = usePaperClass();
   /** C12-TS-RUNNER-1: the record space this page reads ("c10" = today's everywhere). */
   const recNs = pc ? ("c12" as const) : ("c10" as const);
+  /** C12-RESUME-SCOPE-1: a Class 12 page resumes / offers / grades ONLY its own paper's device sitting (undefined on Class 10 = as before). */
+  const ownPaperPrefix = pc ? pc.worksheetIdPrefix : undefined;
   /** C12-TS-RUNNER-1: the student's records for THIS page: Class 10 as before; a Class 12 page only its own product's Class 12 records. */
   const readPageRecords = (uid: string | null | undefined) =>
     pc ? getSessionRecordsFromCloudIn(uid, "c12").then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
@@ -509,7 +514,7 @@ export default function FullMockPage() {
       // MISSING-PAGE-1 (live finding FM-M-07): a sitting the account holds as SUBMITTED is never "in progress" on this device.
       setInProgress((cur) =>
         cur && submittedSittingCodes(user?.uid, all, recNs).has(cur.code)
-          ? findInProgressSession(user?.uid, submittedSittingCodes(user?.uid, all, recNs), recNs)
+          ? findInProgressSession(user?.uid, submittedSittingCodes(user?.uid, all, recNs), recNs, ownPaperPrefix)
           : cur,
       );
       // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
@@ -874,8 +879,8 @@ export default function FullMockPage() {
   // ── In-progress resume (§8a) ─────────────────────────────────────────────────
   const [inProgress, setInProgress] = useState<FullMockSessionState | null>(null);
   useEffect(() => {
-    if (phase === "setup") setInProgress(findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records, recNs), recNs));
-  }, [phase, sessionUid, records, recNs]);
+    if (phase === "setup") setInProgress(findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records, recNs), recNs, ownPaperPrefix));
+  }, [phase, sessionUid, records, recNs, ownPaperPrefix]);
 
   // ── Results state (two-phase) ────────────────────────────────────────────────
   const [objective, setObjective] = useState<ObjectiveScore | null>(null);
@@ -925,6 +930,8 @@ export default function FullMockPage() {
   const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
   usePdfPreload(fullResponse !== null);
+  // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
+  useSittingGuard(phase !== "setup" || grading);
   const downloadedRef = useRef(false);
   const [reopen, setReopen] = useState<{
     record: SessionRecord;
@@ -1381,7 +1388,7 @@ export default function FullMockPage() {
 
   const resumeMock = useCallback(() => {
     // MISSING-PAGE-1 (FM-M-07): a sitting the account holds as submitted is never resumed.
-    const s = inProgress ?? findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records, recNs), recNs);
+    const s = inProgress ?? findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records, recNs), recNs, ownPaperPrefix);
     if (!s) return;
     signedOutLatch.current = false;
     noAutoSubmitRef.current = false;
@@ -1414,7 +1421,7 @@ export default function FullMockPage() {
       setPhase("taking");
       trackUxEvent("full_mock_resume", "FullMockPage", { subject, code: s.code });
     }
-  }, [inProgress, sessionUid, doSubmit, subject, records]);
+  }, [inProgress, sessionUid, doSubmit, subject, records, recNs, ownPaperPrefix]);
 
   const pickOption = useCallback((qNumber: number, optionText: string) => {
     // review nit 1: past time on a kept attempt, the answers are locked (belt and braces - the paper is not rendered then).
@@ -1550,7 +1557,7 @@ export default function FullMockPage() {
   useEffect(() => {
     if (resumeCheckedRef.current || !sessionUid) return;
     resumeCheckedRef.current = true;
-    const s = listFullMockSessions(sessionUid, recNs).find(
+    const s = listFullMockSessions(sessionUid, recNs, ownPaperPrefix).find(
       (x) => x.phase === "awaiting-upload" && !!x.objective && !!resumableJob(fullMockJobStore(sessionUid, x.code), x.paper.worksheetId),
     );
     if (!s || !s.objective) return;
@@ -2040,7 +2047,7 @@ export default function FullMockPage() {
         const all = await readPageRecords(reviewUid);
         // MISSING-PAGE-1 (live finding FM-M-07): "See results" from Home opens THIS paper's result — and a sitting it closed is
         // kept off the resume card first, so no stale "in progress" card stands in front of it.
-        setInProgress((cur) => (cur && submittedSittingCodes(reviewUid, all, recNs).has(cur.code) ? findInProgressSession(reviewUid, submittedSittingCodes(reviewUid, all, recNs), recNs) : cur));
+        setInProgress((cur) => (cur && submittedSittingCodes(reviewUid, all, recNs).has(cur.code) ? findInProgressSession(reviewUid, submittedSittingCodes(reviewUid, all, recNs), recNs, ownPaperPrefix) : cur));
         const record = all.find((r) => r.id === reviewParam && r.surface === "full-mock" && recordBelongsToUid(r, reviewUid));
         if (record) {
           await openStored(record);
@@ -3414,7 +3421,7 @@ export default function FullMockPage() {
                 {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
                     "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
                 {user?.uid && fullResponse && (
-                  <Suspense fallback={null}>
+                  <ChunkQuietBoundary><Suspense fallback={null}>
                     <PaperCheckExtras
                       worksheetId={activeMock.paper.worksheetId}
                       paperCode={activeMock.code}
@@ -3423,7 +3430,7 @@ export default function FullMockPage() {
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}
                     />
-                  </Suspense>
+                  </Suspense></ChunkQuietBoundary>
                 )}
                 <NotFoundAddPageLine
                   response={fullResponse}
@@ -3509,7 +3516,7 @@ export default function FullMockPage() {
           {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. C12-ANALYSIS-1: on a Class 12 paper the
               same panel reads ONLY Class 12 records of its product (`c12`); Class 10 unchanged. */}
           {(
-          <Suspense fallback={null}>
+          <ChunkQuietBoundary><Suspense fallback={null}>
             <TestAnalysisPanel
               c12={pc}
               surface="full-mock"
@@ -3535,7 +3542,7 @@ export default function FullMockPage() {
               secondsPerMark={pc ? (180 * 60) / pc.fullMarks : FULL_MOCK_SECONDS_PER_MARK}
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, activeMock.code) : location.pathname}
             />
-          </Suspense>
+          </Suspense></ChunkQuietBoundary>
           )}
 
           {scorecardOpen && resultsPhase === "partial" && (
