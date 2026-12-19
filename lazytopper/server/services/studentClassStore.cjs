@@ -1,7 +1,9 @@
 /**
  * studentClassStore.cjs — C12-SIGNUP-FLOW-1: which CBSE class a student belongs to ("10" or "12").
  *
- *   studentClasses/{uid}  { studentClass: "10" | "12", setBy: "signup" | "switch", setAt: <server timestamp> }
+ *   studentClasses/{uid}  { studentClass: "10" | "12", signupClass: "10" | "12", setBy: "signup" | "switch", setAt: <server timestamp> }
+ *
+ *   `signupClass` is written ONCE, at sign-up, and a switch never changes it; `studentClass` is the current class.
  *
  * Owner rulings: one account serves Class 10 and Class 12 (13 Dec 2026); Class 12 must never get Class 10 products
  * and vice versa; 19 Dec 2026 12:13 — a Class 12 sign-up gets NO trial (neither class) and no trial emails.
@@ -57,6 +59,20 @@ async function classTenEmailGate(adminFirestore, uid) {
   }
 }
 
+/**
+ * NO TRIAL FOR CLASS 12 (owner ruling 19 Dec 2026 12:13). PURE. True when the account signed up as Class 12 OR is Class 12
+ * now: such an account never gets (or keeps the benefit of) a trial, whatever a device wrote and after any switch.
+ */
+function isNoTrialRecord(data) {
+  return !!data && (data.signupClass === '12' || data.studentClass === '12');
+}
+
+/** The stored record's no-trial verdict for one uid. THROWS on a failed read (the caller decides fail-open / closed). */
+async function readNoTrial(adminFirestore, uid) {
+  const snap = await adminFirestore.collection(STUDENT_CLASSES_COLLECTION).doc(String(uid)).get();
+  return !!(snap && snap.exists && isNoTrialRecord(snap.data()));
+}
+
 /** Many uids at once (admin): { uid: "10" | "12" | null } — null = no document OR a failed read. */
 async function readStudentClasses(adminFirestore, uids) {
   const out = Object.create(null);
@@ -84,4 +100,6 @@ module.exports = {
   readStudentClass,
   readStudentClasses,
   classTenEmailGate,
+  isNoTrialRecord,
+  readNoTrial,
 };

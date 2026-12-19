@@ -45,7 +45,7 @@ function sendJson(res, status, body) {
   res.body = body;
 }
 
-function makeWorld({ accounts = { new: NOW - 60 * 1000, old: NOW - 2 * 60 * 60 * 1000 } } = {}) {
+function makeWorld({ accounts = { new: NOW - 60 * 1000, old: NOW - 2 * 60 * 60 * 1000 }, env = {} } = {}) {
   const docs = new Map();
   const tokens = { 'tok-new': 'new', 'tok-old': 'old' };
   const verifiedCaller = {
@@ -86,8 +86,8 @@ function makeWorld({ accounts = { new: NOW - 60 * 1000, old: NOW - 2 * 60 * 60 *
               }
               docs.set(path, { ...data });
             },
-            async set(data) {
-              docs.set(path, { ...data });
+            async set(data, opts) {
+              docs.set(path, opts && opts.merge ? { ...(docs.get(path) || {}), ...data } : { ...data });
             },
             async update(data) {
               if (!docs.has(path)) throw new Error('NOT_FOUND');
@@ -104,7 +104,7 @@ function makeWorld({ accounts = { new: NOW - 60 * 1000, old: NOW - 2 * 60 * 60 *
       return Promise.all(refs.map((r) => r.get()));
     },
   };
-  const deps = { sendJson, verifiedCaller, firebaseAdmin, adminFirestore, now: () => NOW };
+  const deps = { sendJson, verifiedCaller, firebaseAdmin, adminFirestore, now: () => NOW, env };
   return { docs, adminFirestore, cls: createStudentClassRoutes(deps), src: createSignupSourceRoutes(deps) };
 }
 
@@ -126,7 +126,7 @@ test('sign-up: a NEW account records its class once (204), keyed on the verified
   const w = makeWorld();
   const r = await call(w.cls.handleStudentClass, 'POST', { studentClass: '12', mode: 'signup' });
   assert.equal(r.statusCode, 204);
-  assert.deepEqual(w.docs.get('studentClasses/new'), { studentClass: '12', setBy: 'signup', setAt: 'SERVER_TS' });
+  assert.deepEqual(w.docs.get('studentClasses/new'), { studentClass: '12', signupClass: '12', setBy: 'signup', setAt: 'SERVER_TS' });
   const g = await call(w.cls.handleStudentClass, 'GET');
   assert.deepEqual(g.body, { ok: true, studentClass: '12' });
 });
@@ -147,13 +147,35 @@ test('an old account cannot set its class at sign-up (a login is not a sign-up) 
   assert.equal(MAX_ACCOUNT_AGE_MS, 15 * 60 * 1000);
 });
 
-test('an explicit switch changes the class, for any account age', async () => {
+test('the switch is LOCKED (403) until STUDENT_CLASS_SWITCH_ENABLED=1 - no switcher UI exists yet', async () => {
   const w = makeWorld();
-  w.docs.set('studentClasses/old', { studentClass: '10', setBy: 'signup' });
-  const r = await call(w.cls.handleStudentClass, 'POST', { studentClass: '12', mode: 'switch' }, 'tok-old');
-  assert.equal(r.statusCode, 204);
+  w.docs.set('studentClasses/old', { studentClass: '12', signupClass: '12', setBy: 'signup' });
+  const r = await call(w.cls.handleStudentClass, 'POST', { studentClass: '10', mode: 'switch' }, 'tok-old');
+  assert.equal(r.statusCode, 403);
   assert.equal(w.docs.get('studentClasses/old').studentClass, '12');
-  assert.equal(w.docs.get('studentClasses/old').setBy, 'switch');
+});
+
+test('when enabled, a switch changes studentClass only - signupClass is permanent, so Class 12 -> 10 stays no-trial', async () => {
+  const w = makeWorld({ env: { STUDENT_CLASS_SWITCH_ENABLED: '1' } });
+  w.docs.set('studentClasses/old', { studentClass: '12', signupClass: '12', setBy: 'signup' });
+  const r = await call(w.cls.handleStudentClass, 'POST', { studentClass: '10', mode: 'switch' }, 'tok-old');
+  assert.equal(r.statusCode, 204);
+  const d = w.docs.get('studentClasses/old');
+  assert.equal(d.studentClass, '10');
+  assert.equal(d.signupClass, '12');
+  assert.equal(d.setBy, 'switch');
+  assert.equal(store.isNoTrialRecord(d), true, 'a switched Class 12 sign-up still gets no trial');
+  // a switch needs a recorded class to switch from (it never creates one)
+  assert.equal((await call(w.cls.handleStudentClass, 'POST', { studentClass: '12', mode: 'switch' })).statusCode, 409);
+});
+
+test('isNoTrialRecord: Class 12 at sign-up or now -> no trial; Class 10 / no record -> trial rules unchanged', () => {
+  assert.equal(store.isNoTrialRecord({ studentClass: '12', signupClass: '12' }), true);
+  assert.equal(store.isNoTrialRecord({ studentClass: '10', signupClass: '12' }), true);
+  assert.equal(store.isNoTrialRecord({ studentClass: '12', signupClass: '10' }), true);
+  assert.equal(store.isNoTrialRecord({ studentClass: '12' }), true);
+  assert.equal(store.isNoTrialRecord({ studentClass: '10', signupClass: '10' }), false);
+  assert.equal(store.isNoTrialRecord(null), false);
 });
 
 test('no token -> 401; no record -> GET null; a bad body -> 400', async () => {

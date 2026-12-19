@@ -102,6 +102,10 @@ function firestoreStub(doc, opts = {}) {
   return {
     calls,
     collection(name) {
+      // C12-SIGNUP-FLOW-1: a TRIAL also reads studentClasses/{uid} (no trial for Class 12); absent unless opts.classDoc.
+      if (name === 'studentClasses') {
+        return { doc: () => ({ async get() { return opts.classDoc ? { exists: true, data: () => opts.classDoc } : { exists: false, data: () => null }; } }) };
+      }
       assert.equal(name, 'subscriptions', 'the gate must read the subscriptions collection');
       return {
         doc() {
@@ -135,10 +139,10 @@ function reqStub(withToken = true) {
   return { method: 'POST', headers: withToken ? { authorization: 'Bearer tok' } : {} };
 }
 
-function gateFor(doc, { throwOn, uid = 'u1', cacheTtlMs = 0, admin, firebaseAdmin = null } = {}) {
+function gateFor(doc, { throwOn, uid = 'u1', cacheTtlMs = 0, admin, firebaseAdmin = null, classDoc } = {}) {
   const telemetry = telemetryStub();
   const logger = loggerStub();
-  const store = admin === null ? null : firestoreStub(doc, { throwOn });
+  const store = admin === null ? null : firestoreStub(doc, { throwOn, classDoc });
   const gate = createEntitlementGate({
     adminFirestore: store,
     firebaseAdmin,
@@ -235,6 +239,21 @@ test('A2 · a TRIAL caller is entitled — trial == premium', async () => {
   const d = await gate.resolve('u1', reqStub());
   assert.equal(d.entitled, true, 'a trial student is a premium student');
   assert.equal(d.tier, 'trial');
+});
+
+test('C12-SIGNUP-FLOW-1 · a TRIAL on a Class 12 account (signed up as 12, or switched) is served as FREE - server-side', async () => {
+  const trial = { tier: 'trial', plan: 'trial_7day', trialStartDate: stamp(NOW - 1000) };
+  for (const classDoc of [{ studentClass: '12', signupClass: '12' }, { studentClass: '10', signupClass: '12' }, { studentClass: '12' }]) {
+    const { gate } = gateFor(trial, { classDoc });
+    const d = await gate.resolve('u1', reqStub());
+    assert.equal(d.entitled, false, JSON.stringify(classDoc));
+    assert.equal(d.tier, 'free');
+  }
+  // Class 10 (recorded, or no record at all) keeps its trial exactly as before.
+  assert.equal((await gateFor(trial, { classDoc: { studentClass: '10', signupClass: '10' } }).gate.resolve('u1', reqStub())).entitled, true);
+  assert.equal((await gateFor(trial).gate.resolve('u1', reqStub())).entitled, true);
+  // A paid pass is never touched by the class record.
+  assert.equal((await gateFor({ tier: 'premium' }, { classDoc: { studentClass: '12', signupClass: '12' } }).gate.resolve('u1', reqStub())).entitled, true);
 });
 
 test('A3 · a free caller is NOT entitled', async () => {

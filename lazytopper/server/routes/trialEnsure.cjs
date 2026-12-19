@@ -44,7 +44,7 @@ const MAX_CALLS_PER_WINDOW = 5;
 const CALL_WINDOW_MS = 10 * 60 * 1000;
 const MAX_TRACKED_UIDS = 10000;
 
-const { readStudentClass } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
+const { readNoTrial } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
 
 function createTrialEnsureRoutes(deps = {}) {
   const { sendJson, verifiedCaller, firebaseAdmin, adminFirestore } = deps;
@@ -104,13 +104,13 @@ function createTrialEnsureRoutes(deps = {}) {
 
       // C12-SIGNUP-FLOW-1 (owner ruling 19 Dec 2026 12:13): a Class 12 sign-up gets NO trial - this restore never creates
       // the (Class 10) sign-up trial for one. An unreadable class is transient (503): the client keeps what it has and retries.
-      let storedClass = null;
+      let noTrial = false;
       try {
-        storedClass = await readStudentClass(adminFirestore, uid);
+        noTrial = await readNoTrial(adminFirestore, uid);
       } catch {
         return sendJson(res, 503, { ok: false, error: 'class unavailable' });
       }
-      if (storedClass === '12') return sendJson(res, 409, { ok: false, error: 'no sign-up trial for a Class 12 account' });
+      if (noTrial) return sendJson(res, 409, { ok: false, error: 'no sign-up trial for a Class 12 account' });
 
       const Timestamp = firebaseAdmin.firestore && firebaseAdmin.firestore.Timestamp;
       if (!Timestamp || typeof Timestamp.fromMillis !== 'function') throw new Error('firestore Timestamp unavailable');

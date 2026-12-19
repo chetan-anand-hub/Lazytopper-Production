@@ -244,3 +244,11 @@ test('C12-SIGNUP-FLOW-1: a Class 10 class doc changes nothing - the restore stil
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.created, true);
 });
+
+test('C12-SIGNUP-FLOW-1: an account that SIGNED UP as Class 12 and later switched to 10 is still refused (signupClass is permanent)', async () => {
+  const w = makeWorld();
+  w.store.set('studentClasses/u1', { studentClass: '10', signupClass: '12', setBy: 'switch' });
+  const res = await call(w);
+  assert.equal(res.statusCode, 409);
+  assert.equal(w.store.has(`${SUBSCRIPTIONS_COLLECTION}/u1`), false);
+});

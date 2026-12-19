@@ -7,8 +7,9 @@
  *   POST { studentClass: "10" | "12", mode: "signup" }  — ONCE, at first sign-up:
  *          only for an Auth account created <= 15 minutes ago (Auth metadata creationTime) and CREATE-ONLY, so a later
  *          login can never rewrite it. 204 written (or already there), 409 account too old.
- *   POST { studentClass: "10" | "12", mode: "switch" }  — an EXPLICIT class switch by the student (the class switcher):
- *          overwrites. Never called on login, reload or mount.
+ *   POST { studentClass: "10" | "12", mode: "switch" }  — an EXPLICIT class switch by the student (the class switcher).
+ *          LOCKED (403) until STUDENT_CLASS_SWITCH_ENABLED=1 — no switcher UI exists yet. Changes `studentClass` only;
+ *          `signupClass` is permanent, so a switch can never unlock a trial for an account that signed up as Class 12.
  *
  * Strict body (unknown key / bad value -> 400), the uid is ALWAYS the verified token's (never a body field), per-uid
  * rate cap. No trial is started, granted or recorded here: owner ruling 19 Dec 2026 12:13 — a Class 12 sign-up gets
@@ -66,6 +67,11 @@ function readBoundedJson(req, maxBytes) {
   });
 }
 
+/** The class switch is LOCKED unless STUDENT_CLASS_SWITCH_ENABLED=1 (no switcher UI exists yet). */
+function switchEnabled(env) {
+  return /^(1|true|on|yes)$/i.test(String((env && env.STUDENT_CLASS_SWITCH_ENABLED) || '').trim());
+}
+
 function isAlreadyExists(e) {
   if (!e) return false;
   return e.code === 6 || e.code === 'already-exists' || /already exists/i.test(String(e.message || ''));
@@ -73,6 +79,7 @@ function isAlreadyExists(e) {
 
 function createStudentClassRoutes(deps = {}) {
   const { sendJson, verifiedCaller, firebaseAdmin, adminFirestore } = deps;
+  const env = deps.env || process.env;
   const now = typeof deps.now === 'function' ? deps.now : () => Date.now();
   const callsByUid = new Map();
 
@@ -116,7 +123,13 @@ function createStudentClassRoutes(deps = {}) {
       const doc = { studentClass, setBy: mode, setAt: FieldValue.serverTimestamp() };
 
       if (mode === 'switch') {
-        await ref.set(doc);
+        // LOCKED until a real class-switcher UI ships (coordinator ruling on #2177): STUDENT_CLASS_SWITCH_ENABLED=1 opens it.
+        // Even then a switch only changes `studentClass`; `signupClass` is never touched, so an account that signed up as
+        // Class 12 can never unlock a trial by switching to "10" (studentClassStore.isNoTrialRecord).
+        if (!switchEnabled(env)) return sendJson(res, 403, { ok: false, error: 'class switching is not available yet' });
+        const snap = await ref.get();
+        if (!snap || !snap.exists) return sendJson(res, 409, { ok: false, error: 'no class recorded to switch from' });
+        await ref.set(doc, { merge: true });
         res.statusCode = 204;
         return res.end();
       }
@@ -134,7 +147,7 @@ function createStudentClassRoutes(deps = {}) {
         return sendJson(res, 409, { ok: false, error: 'account too old to set its class at sign-up' });
       }
       try {
-        await ref.create(doc); // ★ CREATE-ONLY: a stored class is never overwritten by a sign-up call.
+        await ref.create({ ...doc, signupClass: studentClass }); // ★ CREATE-ONLY: a stored class is never overwritten by a sign-up call.
       } catch (e) {
         if (!isAlreadyExists(e)) throw e;
       }

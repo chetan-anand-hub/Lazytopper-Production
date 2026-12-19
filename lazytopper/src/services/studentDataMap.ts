@@ -844,8 +844,8 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     kind: "firestore-collection",
     path: "studentClasses/{uid}",
     holds:
-      "Which CBSE class the student is preparing for (Class 10 or Class 12), whether it was set at sign-up or " +
-      "changed by the student, and when.",
+      "Which CBSE class the student is preparing for (Class 10 or Class 12), the class they signed up in, whether it " +
+      "was set at sign-up or changed by the student, and when.",
     mechanism: "admin-sdk-required",
     exportable: true,
     notes:
