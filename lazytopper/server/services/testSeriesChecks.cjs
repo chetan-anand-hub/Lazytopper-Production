@@ -218,8 +218,17 @@ const C12_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC1
 const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH]);
 /** CHEM-PRODUCT-1: the Class 12 Chemistry manifest (lane CHEM-PAPERS, family "c12-chem"). ABSENT = no Chemistry papers (skipped quietly). */
 const C12_CHEM_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12Chem.json');
-const OPTIONAL_MANIFEST_FILES = Object.freeze([C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH]);
-const ALL_MANIFEST_FILES = Object.freeze([...MANIFEST_FILES, C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH]);
+/**
+ * C12-PAPER-VERSION-1: the Class 12 RETIRED paper versions. A Class 12 paper is re-pinned by regenerating its manifest in place (same
+ * key, same prefix, no version marker in the worksheet id), so a sitting minted on the OLD pins would submit ids the new entry no
+ * longer lists. Each re-pin appends the replaced entry here ({ key, worksheetIdPrefix, family, retiredVersion, questionIds,
+ * sectionBEQuestionIds, textHashes }, written by c12Manifest.c12RetiredVersions). A sitting is admitted when ALL its questions fit
+ * the current version OR one retired version of the SAME paper, each text checked against that version's canonical hash. It changes
+ * WHICH ids are admitted, never how they are graded. ABSENT = no retired versions.
+ */
+const C12_HISTORY_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12History.json');
+const OPTIONAL_MANIFEST_FILES = Object.freeze([C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH, C12_HISTORY_MANIFEST_PATH]);
+const ALL_MANIFEST_FILES = Object.freeze([...MANIFEST_FILES, C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH, C12_HISTORY_MANIFEST_PATH]);
 
 /** ★ THE MANIFEST FIELD NAMES - in ONE place. */
 const F = Object.freeze({
@@ -233,6 +242,8 @@ const F = Object.freeze({
   version: 'version',
   /** C12-TS-SERVER-1: "c12-std" | "c12-app" on a Class 12 entry; absent = Class 10 (family "test_series"). */
   family: 'family',
+  /** C12-PAPER-VERSION-1: present (an integer 1..99) only on a Class 12 RETIRED version entry (testSeriesPapersC12History.json). */
+  retiredVersion: 'retiredVersion',
 });
 /** The per-question id field the browser sends in each `questions[]` entry of a series grading request. */
 const REQUEST_ID_FIELD = 'questionId';
@@ -266,8 +277,11 @@ function indexManifest(raw) {
   const all = Array.isArray(raw) ? raw : [];
   // TS-VERSION-1: version entries (`version` ≥ 2) are attached to their paper AFTER every paper is indexed; they are never papers.
   const isVersionEntry = (p) => !!p && typeof p === 'object' && Object.prototype.hasOwnProperty.call(p, F.version);
-  const list = all.filter((p) => !isVersionEntry(p));
-  const versionEntries = all.filter(isVersionEntry);
+  // C12-PAPER-VERSION-1: retired Class 12 versions are never papers either; attached to their paper's `retired` list below.
+  const isRetiredEntry = (p) => !!p && typeof p === 'object' && Object.prototype.hasOwnProperty.call(p, F.retiredVersion);
+  const list = all.filter((p) => !isVersionEntry(p) && !isRetiredEntry(p));
+  const versionEntries = all.filter((p) => isVersionEntry(p) && !isRetiredEntry(p));
+  const retiredEntries = all.filter(isRetiredEntry);
   const papers = [];
   const byKey = new Map();
   const prefixes = new Set();
@@ -305,6 +319,8 @@ function indexManifest(raw) {
       written: new Map(writtenIds.map((id) => [id, hashes[id]])),
       // TS-VERSION-1: version n (≥ 2) -> its written ids' hashes. Filled below; frozen paper, mutable map (server-only, built once).
       versions: new Map(),
+      // C12-PAPER-VERSION-1: retired version n -> its written ids' hashes (Class 12 only; filled below).
+      retired: new Map(),
     });
     papers.push(paper);
     byKey.set(key, paper);
@@ -317,6 +333,19 @@ function indexManifest(raw) {
       continue;
     }
     byKey.get(str(p[F.key])).versions.set(Number(p[F.version]), written);
+  }
+  for (const p of retiredEntries) {
+    const key = str(p && p[F.key]);
+    const paper = key ? byKey.get(key) : null;
+    const n = p && p[F.retiredVersion];
+    // Fail closed for THAT entry only: a Class 12 paper of the SAME family, a fresh integer version, a version-shaped body.
+    const ok = paper && isC12Paper(paper) && str(p[F.family]) === paper.family && Number.isInteger(n) && n >= 1 && n <= 99 && !paper.retired.has(n);
+    const written = ok ? writtenOfEntry(p, paper) : null;
+    if (!written) {
+      dropped += 1;
+      continue;
+    }
+    paper.retired.set(n, written);
   }
   return { papers, byKey, count: papers.length, dropped };
 }
@@ -332,6 +361,11 @@ function versionWrittenOf(p, byKey) {
   const paper = key ? byKey.get(key) : null;
   const v = p && p[F.version];
   if (!paper || !Number.isInteger(v) || v < 2 || v > 99 || paper.versions.has(v)) return null;
+  return writtenOfEntry(p, paper);
+}
+
+/** A version-shaped entry's written ids -> hashes, or null: it names `paper`'s exact prefix and meets the paper rules. PURE. */
+function writtenOfEntry(p, paper) {
   if (str(p[F.prefix]) !== paper.prefix) return null;
   const questionIds = Array.isArray(p[F.questionIds]) ? p[F.questionIds].map(str) : null;
   const writtenIds = Array.isArray(p[F.writtenIds]) ? p[F.writtenIds].map(str) : null;
@@ -443,6 +477,15 @@ function verifySubmission(body, paper) {
   // TS-VERSION-1: checked against THIS sitting's version (no marker = version 1, exactly as before).
   const written = writtenFor(body, paper);
   if (!written) return { ok: false, reason: 'unknown_paper_version' };
+  const verdict = verifyAgainst(qs, written);
+  if (verdict.ok || !paper.retired || paper.retired.size === 0) return verdict;
+  // C12-PAPER-VERSION-1: a Class 12 sitting minted on a RETIRED version of this paper - ALL its questions must fit ONE such version.
+  for (const old of paper.retired.values()) if (verifyAgainst(qs, old).ok) return { ok: true };
+  return verdict;
+}
+
+/** The written-list check of verifySubmission against one version's written ids -> hashes. PURE. */
+function verifyAgainst(qs, written) {
   if (qs.length > written.size) return { ok: false, reason: 'too_many_questions' };
   const seen = new Set();
   for (const q of qs) {
@@ -1529,6 +1572,7 @@ module.exports = {
   C12_CHEM_FAMILY,
   C12_MANIFEST_PATH,
   C12_CHEM_MANIFEST_PATH,
+  C12_HISTORY_MANIFEST_PATH,
   CHECKS_PER_PAPER,
   CHECKS_FIELD,
   HOLDS_FIELD,
