@@ -8,9 +8,10 @@ import { useEffect, useState } from "react";
 import { getAllSessionPerQuestionFromCloud, getSessionRecordsFromCloud } from "../../services/sessionRecords";
 import { analyseHistory, tsAnalysisDisabled, type AnalysedQuestion } from "./testAnalysisModel";
 import MistakeNotebook from "./MistakeNotebook";
+import { CLASS10_NOTEBOOK_LABEL, notebookGradeIndex, type NotebookGradeIndex } from "./notebookPdfSource";
 import "./testAnalysis.css";
 
-type Load = { status: "loading" } | { status: "error" } | { status: "ready"; rows: AnalysedQuestion[] };
+type Load = { status: "loading" } | { status: "error" } | { status: "ready"; rows: AnalysedQuestion[]; grades: NotebookGradeIndex };
 
 export default function MistakeNotebookSection({ uid, returnTo }: { uid: string; returnTo: string }) {
   const disabled = tsAnalysisDisabled(import.meta.env.VITE_TS_ANALYSIS_DISABLED);
@@ -20,7 +21,7 @@ export default function MistakeNotebookSection({ uid, returnTo }: { uid: string;
     let live = true;
     setLoad({ status: "loading" });
     Promise.all([getSessionRecordsFromCloud(uid), getAllSessionPerQuestionFromCloud(uid)])
-      .then(([records, payloads]) => live && setLoad({ status: "ready", rows: analyseHistory(records, payloads) }))
+      .then(([records, payloads]) => live && setLoad({ status: "ready", rows: analyseHistory(records, payloads), grades: notebookGradeIndex(records, payloads) }))
       .catch(() => live && setLoad({ status: "error" }));
     return () => {
       live = false;
@@ -42,7 +43,7 @@ export default function MistakeNotebookSection({ uid, returnTo }: { uid: string;
             <p className="lt-tsa__p">Your past tests could not be read right now. Try again later.</p>
           </>
         ) : (
-          <MistakeNotebook rows={load.rows} returnTo={returnTo} startOpen />
+          <MistakeNotebook rows={load.rows} returnTo={returnTo} startOpen pdf={{ classLevel: "10", productLabel: CLASS10_NOTEBOOK_LABEL, grades: load.grades }} />
         )}
       </div>
     </div>

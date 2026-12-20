@@ -30,6 +30,7 @@ import {
   type DisplaySubject,
 } from "./testAnalysisModel";
 import { loadQuestionTimes } from "./questionTimes";
+import { CLASS10_NOTEBOOK_LABEL, notebookGradeIndex, type NotebookGradeIndex } from "./notebookPdfSource";
 import MistakeNotebook, { formatMarks } from "./MistakeNotebook";
 import { currentIstDate, seriesCalendarRows } from "./seriesCalendar";
 import "./testAnalysis.css";
@@ -59,7 +60,7 @@ const C12TestAnalysisPanel = lazy(() => import("./C12TestAnalysisPanel"));
 
 const RETRY_ANCHOR = "lt-tsa-retry";
 
-type HistoryState = { status: "idle" | "loading" | "ready" | "error"; rows: AnalysedQuestion[]; worksheetIds: string[] };
+type HistoryState = { status: "idle" | "loading" | "ready" | "error"; rows: AnalysedQuestion[]; worksheetIds: string[]; grades?: NotebookGradeIndex };
 
 const EMPTY_RESPONSE: WorksheetGradeResponse = {
   ok: true,
@@ -141,6 +142,7 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
             status: "ready",
             rows: analyseHistory(withPaperSubjects(records), payloads, current.worksheetId), // REVEAL-SUBJECT-1
             worksheetIds: records.map((r) => String(r.worksheetId ?? "")),
+            grades: notebookGradeIndex(records, payloads),
           });
       })
       .catch(() => {
@@ -152,6 +154,12 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
   }, [uid, current.worksheetId, disabled]);
 
   const allRows = useMemo(() => [...currentRows, ...history.rows], [currentRows, history.rows]);
+  // MISTAKE-NOTEBOOK-PDF-1: each notebook row's stored grade (history) + the paper on screen, for the PDF report.
+  const pdfSource = useMemo(() => {
+    const grades = new Map(history.grades ?? []);
+    for (const [k, v] of notebookGradeIndex([], [], { worksheetId: current.worksheetId, response: current.response })) grades.set(k, v);
+    return { classLevel: "10" as const, productLabel: CLASS10_NOTEBOOK_LABEL, grades };
+  }, [history.grades, current.worksheetId, current.response]);
   const weakest = useMemo(() => (history.status === "ready" ? weakestChapters(allRows) : []), [allRows, history.status]);
   // NOT-ATTEMPTED-1: chapters met only as not-attempted questions — named honestly, never as weak.
   const notYet = useMemo(() => (history.status === "ready" ? notAttemptedChapters(allRows) : []), [allRows, history.status]);
@@ -323,7 +331,7 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
       {/* 4 — mistake notebook */}
       {uid && history.status === "ready" && (
         <div className="lt-tsa__card">
-          <MistakeNotebook rows={allRows} returnTo={returnTo} />
+          <MistakeNotebook rows={allRows} returnTo={returnTo} pdf={pdfSource} />
         </div>
       )}
     </section>
