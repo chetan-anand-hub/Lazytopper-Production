@@ -6,3 +6,9 @@ names the other paper(s); the copy is listed here.
 
 | Id | Source | Reason |
 |---|---|---|
+| C12P-APQ-2022-23-15 | CBSE Additional Practice Questions 2022-23 · Q15 | out of the 2026-27 syllabus: Heisenberg's uncertainty principle is not in the CBSE Class 12 Physics 2026-27 syllabus. |
+| C12P-APQ-2022-23-24B | CBSE Additional Practice Questions 2022-23 · Q24 | out of the 2026-27 syllabus: Nuclear reactor (reproduction factor K and moderators) is deleted from the CBSE Class 12 Physics 2026-27 syllabus. |
+| C12P-CFPQ1-078 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q78 | out of the 2026-27 syllabus: Earth's magnetic field is deleted in the CBSE 2026-27 Physics syllabus, though the axial magnetic dipole field formula remains in syllabus. |
+| C12P-CFPQ1-175 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q175 | out of the 2026-27 syllabus: Radioactivity (alpha/beta decay) is deleted from the CBSE 2026-27 syllabus. |
+| C12P-CFPQ1-177 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q177 | out of the 2026-27 syllabus: Alpha decay is deleted from the CBSE 2026-27 syllabus. |
+| C12P-CFPQ1-180 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q180 | out of the 2026-27 syllabus: Radioactivity (alpha/beta decay) is deleted from the CBSE 2026-27 syllabus. |

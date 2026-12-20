@@ -1,4 +1,2756 @@
 {
+ "C12P-APQ-2022-23-01": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     427,
+     319.9,
+     529
+    ],
+    "page": 1
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-07": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     139,
+     484.2,
+     234.6
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-11": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     166.5,
+     232.6,
+     308.7
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-18": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     249.5,
+     190.1,
+     401.8
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-19": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     588.6,
+     283.9,
+     669.3
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-20": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     73.9,
+     443.6,
+     214.5
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 0.96 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-25A": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     73.9,
+     401.6,
+     214.5
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-25B": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     330.5,
+     396.4,
+     501.2
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-26": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     555.2,
+     392.7,
+     679.4
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-28A": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     306.6,
+     279.4,
+     431.1
+    ],
+    "page": 9
+   },
+   {
+    "bbox": [
+     103.6,
+     521.7,
+     283.9,
+     655.2
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-28B": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     178.5,
+     297.4,
+     292.5
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-30": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     316.3,
+     206.6,
+     556
+    ],
+    "page": 11
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-31A": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     623.8,
+     271.1,
+     763
+    ],
+    "page": 11
+   },
+   {
+    "bbox": [
+     103.6,
+     164.1,
+     285.4,
+     331.3
+    ],
+    "page": 12
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-32A": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     73.9,
+     433.1,
+     215.2
+    ],
+    "page": 13
+   },
+   {
+    "bbox": [
+     103.6,
+     356,
+     284.6,
+     463.2
+    ],
+    "page": 13
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-32B": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     563,
+     350.6,
+     743
+    ],
+    "page": 13
+   },
+   {
+    "bbox": [
+     103.6,
+     108.9,
+     334.1,
+     231.9
+    ],
+    "page": 14
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-33A": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     373.9,
+     262.4,
+     524.5
+    ],
+    "page": 14
+   },
+   {
+    "bbox": [
+     103.6,
+     609.3,
+     314.8,
+     730.6
+    ],
+    "page": 14
+   },
+   {
+    "bbox": [
+     104.7,
+     150.7,
+     483,
+     280.2
+    ],
+    "page": 15
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): #3 is the typeset refractive-index table (text, in the stem)"
+ },
+ "C12P-APQ-2022-23-33B": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     589.1,
+     208.1,
+     701.3
+    ],
+    "page": 15
+   },
+   {
+    "bbox": [
+     103.6,
+     101.3,
+     273.4,
+     204
+    ],
+    "page": 16
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2022-23-34": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     423.7,
+     362.8,
+     553.3
+    ],
+    "page": 16
+   },
+   {
+    "bbox": [
+     103.6,
+     73.9,
+     259.5,
+     221.4
+    ],
+    "page": 17
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): #0 is the typeset refraction formula (text)"
+ },
+ "C12P-APQ-2022-23-35": {
+  "pdf": "C12_Physics_APQ_2022-23.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.6,
+     599,
+     451.7,
+     726.6
+    ],
+    "page": 17
+   },
+   {
+    "bbox": [
+     103.6,
+     73.9,
+     445.1,
+     192.9
+    ],
+    "page": 18
+   },
+   {
+    "bbox": [
+     103.6,
+     221.1,
+     445.1,
+     346.3
+    ],
+    "page": 18
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-03": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     127.6,
+     272.5,
+     292.5
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-05": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     80.6,
+     326.5,
+     255.3
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-06": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     451.6,
+     281.2,
+     564.1
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-07": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): a typeset text table with stem and options, no figure",
+  "noFigure": true
+ },
+ "C12P-APQ-2023-24-S1-08": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     431,
+     247.6,
+     542.2
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-09": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     636,
+     249.1,
+     711.3
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-11": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     341.7,
+     306.9,
+     562.2
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-12": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     80.6,
+     345.6,
+     286.4
+    ],
+    "page": 6
+   },
+   {
+    "bbox": [
+     109.8,
+     329.6,
+     298.7,
+     568.2
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-17": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     372.3,
+     353.7,
+     575.4
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-19": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     107.8,
+     212.4,
+     304.3
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-21A": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     417.5,
+     399.4,
+     635.4
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-21B": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     80.6,
+     332.2,
+     314.5
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-23": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     88,
+     372.1,
+     255.4
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-25": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     459.7,
+     376.9,
+     611.7
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-26": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     111.3,
+     80.6,
+     350.7,
+     222
+    ],
+    "page": 11
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-28B": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [],
+  "reviewed": true,
+  "note": "booklet stem-match 0.80 ; reviewed by eye (PHYS-INGEST-2): a typeset text table (solenoid data), no figure",
+  "noFigure": true
+ },
+ "C12P-APQ-2023-24-S1-29": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     170.8,
+     389.9,
+     270.9
+    ],
+    "page": 12
+   },
+   {
+    "bbox": [
+     109.8,
+     334.3,
+     246.4,
+     453.3
+    ],
+    "page": 12
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 0.91 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-30": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     80.6,
+     276.5,
+     340.9
+    ],
+    "page": 13
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-31A": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     424.7,
+     293.5,
+     546.6
+    ],
+    "page": 14
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-32A": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     421.9,
+     275.4,
+     568.3
+    ],
+    "page": 15
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-32B": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     80.6,
+     247.8,
+     244.1
+    ],
+    "page": 16
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 0.96 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S1-33A": {
+  "pdf": "C12_Physics_APQ_2023-24_Set1.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.8,
+     323.1,
+     305.1,
+     493.5
+    ],
+    "page": 16
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S2-10": {
+  "pdf": "C12_Physics_APQ_2023-24_Set2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     115.9,
+     385.9,
+     390.1,
+     427.4
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S2-21": {
+  "pdf": "C12_Physics_APQ_2023-24_Set2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.7,
+     149.8,
+     438.7,
+     269.6
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S2-22": {
+  "pdf": "C12_Physics_APQ_2023-24_Set2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     275.6,
+     397.5,
+     442.2,
+     474.5
+    ],
+    "page": 4
+   },
+   {
+    "bbox": [
+     105.9,
+     409.5,
+     225.2,
+     474.5
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): #2 is Q23's circuit"
+ },
+ "C12P-APQ-2023-24-S2-23": {
+  "pdf": "C12_Physics_APQ_2023-24_Set2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     56.3,
+     532.1,
+     225,
+     657.2
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-APQ-2023-24-S2-29": {
+  "pdf": "C12_Physics_APQ_2023-24_Set2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     190.9,
+     521.5,
+     351.3,
+     644.8
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-001": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     97.3,
+     227.4,
+     491.9,
+     453
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-002": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     196.7,
+     606.7,
+     392.5,
+     755.8
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-004": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     219.1,
+     453.2,
+     370.8,
+     604.8
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-008": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     112.7,
+     121.8,
+     476.5,
+     203.1
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-009": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     112.7,
+     121.8,
+     476.5,
+     203.1
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-010": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     112.7,
+     121.8,
+     476.5,
+     203.1
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-011": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     170.4,
+     58.4,
+     419.5,
+     262.1
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-012": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     146.9,
+     369.1,
+     443,
+     451.6
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-013": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     228.7,
+     572.7,
+     361.1,
+     769.5
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-015": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.1,
+     317.3,
+     412.7,
+     486.7
+    ],
+    "page": 9
+   },
+   {
+    "bbox": [
+     192.7,
+     516.1,
+     397.1,
+     720.5
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-016": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     188.4,
+     107.1,
+     401,
+     325
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-018": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     180.9,
+     481.9,
+     408.4,
+     619.1
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-019": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     107.1,
+     58.4,
+     482.7,
+     295.3
+    ],
+    "page": 11
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-020": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     198.2,
+     229.7,
+     391.6,
+     371.3
+    ],
+    "page": 19
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-021": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     161.4,
+     58.4,
+     428.3,
+     279.9
+    ],
+    "page": 20
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 0.91 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-022": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     117.8,
+     58.4,
+     472,
+     252.5
+    ],
+    "page": 21
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-023": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     174.7,
+     430.9,
+     415.1,
+     644.9
+    ],
+    "page": 21
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-025": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     183.9,
+     489.1,
+     405.6,
+     609.6
+    ],
+    "page": 22
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-030": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     113.7,
+     163.4,
+     475.8,
+     207.1
+    ],
+    "page": 24
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-031": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     193.7,
+     296.8,
+     395.7,
+     409.1
+    ],
+    "page": 24
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-032": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     174.7,
+     575,
+     415.1,
+     665.7
+    ],
+    "page": 24
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-034": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     193.6,
+     264.2,
+     396.2,
+     431.2
+    ],
+    "page": 25
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-035": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     247.6,
+     555.6,
+     342.2,
+     594.9
+    ],
+    "page": 25
+   },
+   {
+    "bbox": [
+     237.8,
+     644.9,
+     352,
+     750.7
+    ],
+    "page": 25
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-036": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     184.7,
+     113.1,
+     405,
+     260
+    ],
+    "page": 26
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-037": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     101.3,
+     316.6,
+     488.5,
+     441.9
+    ],
+    "page": 26
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-038": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     233.4,
+     58.4,
+     355.8,
+     218.5
+    ],
+    "page": 27
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-040": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     100.7,
+     422.7,
+     488.5,
+     740
+    ],
+    "page": 33
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-045": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     167.4,
+     264.7,
+     421.8,
+     416.3
+    ],
+    "page": 35
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-049": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     148.5,
+     503,
+     441.3,
+     670.2
+    ],
+    "page": 36
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-051": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     200.1,
+     92.5,
+     389.7,
+     295.7
+    ],
+    "page": 37
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-053": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     149.2,
+     412.5,
+     440.6,
+     716.3
+    ],
+    "page": 37
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-054": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     138,
+     92.5,
+     451.9,
+     218.2
+    ],
+    "page": 38
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-056": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     189.9,
+     432.6,
+     399.6,
+     640.2
+    ],
+    "page": 38
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-057": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     223.7,
+     58.4,
+     365.7,
+     162.2
+    ],
+    "page": 39
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-058": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     179.4,
+     220.6,
+     410.3,
+     419.6
+    ],
+    "page": 39
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-060": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     243.1,
+     58.4,
+     346.8,
+     156.8
+    ],
+    "page": 40
+   },
+   {
+    "bbox": [
+     256.7,
+     187.5,
+     332.5,
+     300.7
+    ],
+    "page": 40
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-067": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     150,
+     58.4,
+     439.9,
+     316.4
+    ],
+    "page": 50
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-068": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     145.6,
+     491.7,
+     444.2,
+     661.6
+    ],
+    "page": 50
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-071": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     97.4,
+     175.6,
+     492.1,
+     348.8
+    ],
+    "page": 51
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-072": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     168.9,
+     466,
+     420.4,
+     651.2
+    ],
+    "page": 51
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-075": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     211.7,
+     447.4,
+     377.8,
+     636.5
+    ],
+    "page": 58
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-079": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     191.4,
+     225.7,
+     397.8,
+     381.2
+    ],
+    "page": 62
+   },
+   {
+    "bbox": [
+     200.4,
+     441.7,
+     389,
+     581.8
+    ],
+    "page": 62
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-082": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     192.7,
+     507.1,
+     397.1,
+     670.8
+    ],
+    "page": 63
+   },
+   {
+    "bbox": [
+     189.9,
+     58.4,
+     418.1,
+     677.9
+    ],
+    "page": 64
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-083": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     141.9,
+     58.4,
+     447.6,
+     171.9
+    ],
+    "page": 65
+   },
+   {
+    "bbox": [
+     156.9,
+     213.2,
+     432.9,
+     493.5
+    ],
+    "page": 65
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-085": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     102.8,
+     134.3,
+     487,
+     253
+    ],
+    "page": 66
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-086": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     181.7,
+     355.4,
+     407.7,
+     465.8
+    ],
+    "page": 66
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-087": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     202.5,
+     599.5,
+     387.3,
+     711.3
+    ],
+    "page": 66
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-088": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     237.9,
+     266.8,
+     351.7,
+     474.6
+    ],
+    "page": 67
+   },
+   {
+    "bbox": [
+     237.8,
+     496,
+     352,
+     703.7
+    ],
+    "page": 67
+   },
+   {
+    "bbox": [
+     237.9,
+     58.4,
+     351.7,
+     259
+    ],
+    "page": 68
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-090": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     144.9,
+     416.5,
+     444.9,
+     597
+    ],
+    "page": 68
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-091": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     106.6,
+     58.4,
+     483.2,
+     191.8
+    ],
+    "page": 69
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-092": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     222.9,
+     328.6,
+     366.4,
+     477.4
+    ],
+    "page": 69
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-093": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     198.9,
+     567.1,
+     390.4,
+     679.9
+    ],
+    "page": 69
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-094": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     238.7,
+     196.2,
+     350.5,
+     284
+    ],
+    "page": 70
+   },
+   {
+    "bbox": [
+     238.7,
+     334,
+     350.5,
+     421.8
+    ],
+    "page": 70
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-095": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     171.1,
+     497.6,
+     418.8,
+     680
+    ],
+    "page": 70
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-096": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     175.2,
+     215.1,
+     417.6,
+     402.7
+    ],
+    "page": 78
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-097": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     196.6,
+     581.1,
+     396.8,
+     756.3
+    ],
+    "page": 78
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-099": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     184.1,
+     406.5,
+     409.2,
+     616
+    ],
+    "page": 79
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-100": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     184.1,
+     406.5,
+     409.2,
+     616
+    ],
+    "page": 79
+   }
+  ],
+  "reviewed": true,
+  "note": "no figure in the question region (page 2, y 749-761) ; reviewed by eye (PHYS-INGEST-2): refers to the autotransformer figure printed with Q99"
+ },
+ "C12P-CFPQ1-101": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     184.1,
+     406.5,
+     409.2,
+     616
+    ],
+    "page": 79
+   }
+  ],
+  "reviewed": true,
+  "note": "no figure in the question region (page 3, y 197-348) ; reviewed by eye (PHYS-INGEST-2): refers to the autotransformer figure printed with Q99"
+ },
+ "C12P-CFPQ1-102": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     191.6,
+     375.2,
+     401.8,
+     555.7
+    ],
+    "page": 80
+   },
+   {
+    "bbox": [
+     127.9,
+     59.2,
+     464.7,
+     388.6
+    ],
+    "page": 81
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-107": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     127.9,
+     58.4,
+     464.9,
+     355.2
+    ],
+    "page": 83
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-108": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     153.4,
+     516.9,
+     439.5,
+     737.2
+    ],
+    "page": 83
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-109": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [],
+  "reviewed": true,
+  "note": "no figure in the question region (page 7, y 103-197) ; reviewed by eye (PHYS-INGEST-2): no figure: 'the following circuit elements' is a list (FIGURE_REF false positive); kept figure-missing, practice-only"
+ },
+ "C12P-CFPQ1-110": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     190.9,
+     210.7,
+     402.1,
+     308.6
+    ],
+    "page": 84
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-112": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     149.7,
+     478.7,
+     443.5,
+     748.4
+    ],
+    "page": 89
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-113": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     232.1,
+     210.9,
+     361.2,
+     397.1
+    ],
+    "page": 90
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-114": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     206.5,
+     573.4,
+     386.9,
+     739.5
+    ],
+    "page": 90
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-115": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     179.6,
+     294.6,
+     413.8,
+     475.1
+    ],
+    "page": 91
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-116": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.4,
+     58.4,
+     415.5,
+     324.5
+    ],
+    "page": 92
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-118": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.2,
+     631.2,
+     416.2,
+     750.7
+    ],
+    "page": 92
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-119": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.4,
+     136.9,
+     415.5,
+     330.3
+    ],
+    "page": 93
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-120": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     132.4,
+     442.8,
+     460.2,
+     560.9
+    ],
+    "page": 93
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-121": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     141.2,
+     94.5,
+     452.2,
+     400.2
+    ],
+    "page": 94
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-122": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     204.3,
+     58.4,
+     389.1,
+     201.6
+    ],
+    "page": 95
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-124": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     178.6,
+     469.6,
+     414.8,
+     617
+    ],
+    "page": 95
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-125": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     183.4,
+     58.4,
+     410,
+     307.6
+    ],
+    "page": 96
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-126": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     184.6,
+     484,
+     408.8,
+     604
+    ],
+    "page": 96
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-129": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     262.1,
+     134.3,
+     331.2,
+     269.6
+    ],
+    "page": 97
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-130": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     190.6,
+     328.1,
+     402.7,
+     458.1
+    ],
+    "page": 97
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-133": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.2,
+     543.1,
+     416.2,
+     666
+    ],
+    "page": 110
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-136": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     105.4,
+     423.2,
+     488,
+     545.7
+    ],
+    "page": 111
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-137": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     152.5,
+     113.1,
+     440.9,
+     321.9
+    ],
+    "page": 112
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-143": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     220.1,
+     113.2,
+     373.2,
+     249
+    ],
+    "page": 118
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-146": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     201.4,
+     200.9,
+     391.5,
+     333.3
+    ],
+    "page": 119
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-148": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     149.7,
+     58.4,
+     443.7,
+     261.9
+    ],
+    "page": 120
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-161": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     119.3,
+     58.4,
+     474,
+     176.1
+    ],
+    "page": 126
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-164": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     171.1,
+     584.5,
+     422.2,
+     782.8
+    ],
+    "page": 126
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-174": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     132.4,
+     215.1,
+     460.2,
+     415.7
+    ],
+    "page": 138
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-181": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     119.3,
+     432.4,
+     474.1,
+     639.7
+    ],
+    "page": 140
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-191": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     161.6,
+     92.5,
+     431.8,
+     199
+    ],
+    "page": 147
+   },
+   {
+    "bbox": [
+     111.2,
+     228.3,
+     482.2,
+     444.4
+    ],
+    "page": 147
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-192": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     146.7,
+     562.8,
+     446.7,
+     720.7
+    ],
+    "page": 147
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): #1 is the case passage figure of Q193-195 (next page, unnumbered passage row)"
+ },
+ "C12P-CFPQ1-193": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     160.1,
+     128.3,
+     433.2,
+     350
+    ],
+    "page": 148
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-194": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     160.1,
+     128.3,
+     433.2,
+     350
+    ],
+    "page": 148
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-195": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     160.1,
+     128.3,
+     433.2,
+     350
+    ],
+    "page": 148
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-196": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     125.7,
+     58.4,
+     467.5,
+     177.2
+    ],
+    "page": 149
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 0.80 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-198": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     118.9,
+     497.1,
+     474.2,
+     694.9
+    ],
+    "page": 149
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-200": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     208.9,
+     270,
+     384.1,
+     440.4
+    ],
+    "page": 150
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-201": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     223.9,
+     526.7,
+     368.9,
+     680.3
+    ],
+    "page": 150
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-204": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     160.2,
+     255.3,
+     432.8,
+     437.2
+    ],
+    "page": 151
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-206": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     134.7,
+     58.4,
+     458.2,
+     219.4
+    ],
+    "page": 152
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-207": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     134.7,
+     58.4,
+     458.2,
+     219.4
+    ],
+    "page": 152
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-208": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     134.7,
+     58.4,
+     458.2,
+     219.4
+    ],
+    "page": 152
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-209": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     146.5,
+     411.2,
+     446.9,
+     615.6
+    ],
+    "page": 152
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-210": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     212.7,
+     145.1,
+     380.2,
+     243
+    ],
+    "page": 153
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-211": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     177.4,
+     58.4,
+     416,
+     247.8
+    ],
+    "page": 154
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-212": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     109.9,
+     330.8,
+     483.3,
+     439.2
+    ],
+    "page": 154
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-217": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.8,
+     520.4,
+     489.5,
+     684.2
+    ],
+    "page": 155
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-218": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.8,
+     520.4,
+     489.5,
+     684.2
+    ],
+    "page": 155
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-219": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     103.8,
+     520.4,
+     489.5,
+     684.2
+    ],
+    "page": 155
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-220": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     220.2,
+     246.2,
+     372.8,
+     407.9
+    ],
+    "page": 156
+   },
+   {
+    "bbox": [
+     153.2,
+     449.5,
+     440.2,
+     759.1
+    ],
+    "page": 156
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-222": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     100.9,
+     547.9,
+     339.8,
+     635.4
+    ],
+    "page": 167
+   },
+   {
+    "bbox": [
+     100.9,
+     629.6,
+     293.9,
+     716.1
+    ],
+    "page": 167
+   },
+   {
+    "bbox": [
+     100.9,
+     58.4,
+     370.8,
+     144.6
+    ],
+    "page": 168
+   },
+   {
+    "bbox": [
+     100.9,
+     138.9,
+     337.5,
+     226.3
+    ],
+    "page": 168
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ1-223": {
+  "pdf": "C12_Physics_CFPQ_Vol1_2023.pdf",
+  "figures": [
+   {
+    "bbox": [
+     193.2,
+     394.9,
+     399.6,
+     536
+    ],
+    "page": 168
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
  "C12P-PYQ-2023-55-1-1-02": {
   "pdf": "QP_2023_55-1-1.pdf",
   "figures": [
@@ -932,5 +3684,283 @@
   ],
   "reviewed": true,
   "note": "stem-match 1.05"
+ },
+ "C12P-SQP-2025-26-03": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     79.8,
+     213.1,
+     215.4,
+     341.4
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2025-26-05": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 2,
+    "bbox": [
+     79.8,
+     615.0,
+     396.0,
+     764.9
+    ]
+   },
+   {
+    "page": 3,
+    "bbox": [
+     79.8,
+     48.0,
+     424.5,
+     211.2
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): option diagrams with their (A)(B)/(C)(D) label lines; the finder ran into the VI-candidates alternative - set by hand"
+ },
+ "C12P-SQP-2025-26-06": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 3,
+    "bbox": [
+     79.8,
+     418.2,
+     236.3,
+     545.5
+    ]
+   },
+   {
+    "page": 3,
+    "bbox": [
+     79.8,
+     593.0,
+     432.8,
+     761.0
+    ]
+   },
+   {
+    "page": 4,
+    "bbox": [
+     79.8,
+     65.0,
+     446.8,
+     216.3
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): option graphs with their label lines - set by hand"
+ },
+ "C12P-SQP-2025-26-07": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     79.8,
+     371.9,
+     246,
+     533.3
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): #1 is the typeset transition table of the alternative question for VI candidates"
+ },
+ "C12P-SQP-2025-26-12": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     79.8,
+     576,
+     325.3,
+     746.9
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2025-26-18": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 7,
+    "bbox": [
+     80.0,
+     47.0,
+     287.0,
+     194.0
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2): the V-I graph only; the finder's box ran into the sub-parts text"
+ },
+ "C12P-SQP-2025-26-27A": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     79.8,
+     107.1,
+     216.7,
+     236.8
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2025-26-29": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     95.5,
+     103.3,
+     238.4,
+     187.5
+    ],
+    "page": 10
+   },
+   {
+    "bbox": [
+     111.6,
+     270.8,
+     296.4,
+     326
+    ],
+    "page": 10
+   },
+   {
+    "bbox": [
+     95.5,
+     446,
+     220.8,
+     544.4
+    ],
+    "page": 10
+   },
+   {
+    "bbox": [
+     95.5,
+     628.7,
+     251.2,
+     720
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2025-26-30": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "page": 11,
+    "bbox": [
+     330.0,
+     52.0,
+     520.0,
+     264.0
+    ]
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): the photocell figure only; the finder's other box was nested-cell text"
+ },
+ "C12P-SQP-2025-26-31B": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     79.8,
+     291,
+     245.3,
+     415.5
+    ],
+    "page": 12
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2025-26-33B": {
+  "pdf": "SQP_2025-26.pdf",
+  "figures": [
+   {
+    "bbox": [
+     79.8,
+     242.5,
+     366.7,
+     355.8
+    ],
+    "page": 13
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 0.97 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2026-27-09": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "bbox": [
+     64,
+     356,
+     241,
+     502
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2026-27-10": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "bbox": [
+     63.5,
+     61,
+     199.4,
+     163.2
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-SQP-2026-27-12": {
+  "pdf": "SQP_2026-27.pdf",
+  "figures": [
+   {
+    "bbox": [
+     169.1,
+     534.2,
+     413.9,
+     605.8
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
  }
 }

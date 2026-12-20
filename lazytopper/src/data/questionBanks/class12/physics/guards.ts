@@ -29,7 +29,7 @@ export function stepMark(step: string): number | null {
 export const PYQ_ID = /^C12P-PYQ-(20[12]\d)(-COMPTT)?-(\d+(?:-[0-9A-Z]+)+)-(\d{2})[AB]?$/;
 export const SQP_ID = /^C12P-SQP-20\d\d-\d\d-\d{2}[AB]?$/;
 /** CBSE booklets: CFPQ, APQ, question bank, case-study bank. */
-export const BOOKLET_ID = /^C12P-(?:CFPQ|APQ|CBQ|CASE|PQ)-[0-9A-Za-z-]*\d[AB]?$/;
+export const BOOKLET_ID = /^C12P-(?:CFPQ\d*|APQ|CBQ|CASE|PQ)-[0-9A-Za-z-]*\d[AB]?$/;
 export const NCERT_ID = /^C12P-(?:NCERT-\d{1,2}-(?:in|ex|eg)-\d{1,3}|EXEMP-\d{1,2}-[a-z]+-\d{1,3})[a-z]?[AB]?$/;
 export const AUTHORED_ID = /^C12P-LT-(?:DGM-)?([A-Z]{3})-\d{3}[AB]?$/;
 
@@ -88,11 +88,17 @@ export function checkC12PRows(rows: readonly C12PRow[], figureCount: (id: string
     const want = C12_PHYS_SECTION_MARKS[q.section];
     if (want === undefined) errs.push(`${at}: section ${q.section} not A-E`);
     else if (q.marks !== want) errs.push(`${at}: stored section ${q.section} expects ${want} mark(s), has ${q.marks}`);
-    if (q.section === "A" && !["MCQ", "Assertion-Reasoning"].includes(q.format)) errs.push(`${at}: section A must be MCQ / A-R`);
-    if (q.section === "B" && q.format !== "VSA") errs.push(`${at}: section B must be VSA`);
-    if (q.section === "C" && q.format !== "Short") errs.push(`${at}: section C must be Short`);
-    if (q.section === "E" && q.format !== "Case-Based") errs.push(`${at}: stored section E (4-mark case) must be Case-Based`);
-    if (q.section === "D" && q.format !== "Long") errs.push(`${at}: stored section D (5-mark) must be Long`);
+    // A practice-only booklet row off the slot pattern (pinNote non-standard-pattern) keeps its marks' section with its own format.
+    const offPattern = q.pinNote === "non-standard-pattern";
+    if (!offPattern) {
+      if (q.section === "A" && !["MCQ", "Assertion-Reasoning"].includes(q.format)) errs.push(`${at}: section A must be MCQ / A-R`);
+      if (q.section === "B" && q.format !== "VSA") errs.push(`${at}: section B must be VSA`);
+      if (q.section === "C" && q.format !== "Short") errs.push(`${at}: section C must be Short`);
+      if (q.section === "E" && q.format !== "Case-Based") errs.push(`${at}: stored section E (4-mark case) must be Case-Based`);
+      if (q.section === "D" && q.format !== "Long") errs.push(`${at}: stored section D (5-mark) must be Long`);
+    } else if (pyq || SQP_ID.test(q.id)) errs.push(`${at}: only a booklet row may be non-standard-pattern (a board / SQP paper is the pattern)`);
+    if (q.printedMarks !== undefined && (q.pinNote !== "non-standard-pattern" || !Number.isInteger(q.printedMarks) || q.printedMarks === q.marks))
+      errs.push(`${at}: printedMarks (marks printed outside 1-5) needs pinNote non-standard-pattern and differs from marks`);
     if (q.format === "MCQ" || q.format === "Assertion-Reasoning") {
       if (q.options?.length !== 4) errs.push(`${at}: needs 4 options`);
       else if (!q.options.includes(q.answer ?? "")) errs.push(`${at}: answer not among options`);

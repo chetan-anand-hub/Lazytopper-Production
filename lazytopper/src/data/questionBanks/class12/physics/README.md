@@ -14,14 +14,19 @@ VII-VIII 12, IX 7). `class12PhysicsBanned.ts` lists topics of the old syllabus t
 - `classLevel: "12"`, `subject: "Physics"` (a Class 11/12 subject, `C12SubjectKey`), id prefix `C12P-`, topicKey `c12-phys-*`.
 - `isCompetencyBased`: the extraction rubric's call, kept exactly as delivered (never relabelled to reach a target).
 - Provenance: `sourcePaper` ("CBSE Board 2025 · 55/6/1 · Q17"), board rows also `pyqYear` / `pyqSet` (slash form). A question printed
-  in two papers is ONE row; `alsoIn` names the other papers. Booklet rows (`source: "cbse-practice"`, CFPQ / APQ) need `sourceDoc`.
+  in two papers is ONE row; `alsoIn` names the other papers (the board paper's copy is kept, then the SQP's, then a booklet's).
+  Booklet rows (`source: "cbse-practice"`, CFPQ / APQ) need `sourceDoc`; the generator derives it from the id when the extraction
+  left it out ("CBSE Additional Practice Questions 2023-24 · Set 1", "CBSE Competency Focused Practice Questions Vol 1 (2023)"), and an
+  SQP row's session from its id ("CBSE Sample Question Paper 2026-27 · Q7").
 - `requiresDiagram` + `diagramDescription`: the QUESTION shows a figure. Its image is the board's own figure cropped from the official
   QP (R4a), bound id-keyed in `src/data/figures/class12PhysicsFigureVisuals.ts` (a case study may have several, in order).
 - `solutionFigureSpec`: the text spec of the diagram the MODEL ANSWER needs (R4a: an exact SVG drawn from a spec, never an AI image).
   Lane SOLUTION-DIAGRAMS-1 binds the drawings; nothing renders this field yet.
 - `pinEligible: false` + `pinNote` keeps a row off a pinned paper (it stays for practice): `internal-choice`, `two-correct-options`,
   `figure-missing` (R5: the stem refers to a figure and none is bound) and `diagram-step-missing` (R3: the stem asks to draw and no
-  `"[N mark] Diagram: ..."` step is stored). The generator sets the last two; the guard re-checks them.
+  `"[N mark] Diagram: ..."` step is stored) and `non-standard-pattern` (PHYS-INGEST-2: a booklet question off the 2024-26 slot pattern:
+  a 4-mark long answer, a 1-mark written answer, or printed marks outside 1-5, when the row carries the marking scheme's marks and
+  `printedMarks`; it keeps its own format). The generator sets the last three; the guard re-checks them.
 
 ## Sections: stored letters differ from the printed paper
 
@@ -49,6 +54,10 @@ reach the 39-mark floor), the figure bindings, `public/figures/c12-phys/*.webp` 
   entry gets one from `scripts/c12phys/findFigures.py` (stem located on the English page, the question's images / drawings clustered,
   options drawn as graphs kept with their labels), written back with `reviewed: false`; LOOK at each crop, fix the box if needed and set
   `reviewed: true` (`index.test.ts` refuses an unreviewed box). Crops are rendered by `scripts/c12chem/renderFigures.py` (200 dpi WebP).
+  Booklet and SQP rows (PHYS-INGEST-2) are found by `figureSource()` from their rows file (APQ, SQP and CFPQ Vol 1 PDFs, all in one
+  `--src-root` folder) and located with findFigures.py's `booklet` layout (one question per table row); CFPQ Vol 1 was extracted in
+  per-chapter chunks, so a box found on chunk page p is stored against the whole booklet at page `CFPQ1_CHUNK_START[chunk] + p`. A
+  reviewed box with `noFigure: true` says the extraction's `figure` is a typeset table the stem already carries.
 - **C12-CHEM-SAFEGUARD-1**: once committed, the bank `.ts` files are the source of truth. A run that would change or drop a row the
   bank holds writes nothing and lists the rows; `--force` only when the inputs are known to be newer. Hand edits are allowed.
 

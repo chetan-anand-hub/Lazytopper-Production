@@ -93,7 +93,8 @@ describe("Class 12 Physics (042) bank guards", () => {
   it("question figures (R4a/R5): bindings are rows, manifest == bindings, sha256 matches, every box reviewed", () => {
     const ids = new Set(class12PhysicsBank.map((q) => q.id));
     expect(CLASS12_PHYS_FIGURE_VISUALS.filter((f) => !ids.has(String(f.questionId))).map((f) => f.questionId)).toEqual([]);
-    expect(class12PhysicsBank.filter((q) => q.requiresDiagram && figs(q.id) === 0 && q.pinNote !== "figure-missing").map((q) => q.id)).toEqual([]);
+    // never pinned (pinNote figure-missing, or an earlier reason such as non-standard-pattern, which the generator lists first)
+    expect(class12PhysicsBank.filter((q) => q.requiresDiagram && figs(q.id) === 0 && q.pinEligible !== false).map((q) => q.id)).toEqual([]);
     const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-phys/manifest.json"), "utf8")) as { entries: { rowId: string; file: string; sourcePdf: string; sha256: string | null }[] };
     expect(manifest.entries.map((e) => `${e.rowId} ${e.file}`).sort()).toEqual(CLASS12_PHYS_FIGURE_VISUALS.map((f) => `${f.questionId} ${f.filePath}`).sort());
     for (const e of manifest.entries) {
@@ -183,5 +184,14 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(checkC12PRows([good({ authoredStepIdx: [] })])).toHaveLength(1);
     expect(checkC12PRows([good({ alsoIn: [] })])).toHaveLength(1);
     expect(checkC12PRows([good({ alsoIn: ["CBSE Board 2025 · 55/5/1 · Q21"] })])).toEqual([]);
+    // PHYS-INGEST-2: CFPQ Vol 1 ids; a booklet row off the slot pattern is practice-only and keeps its own format
+    const booklet = { id: "C12P-CFPQ1-012", pyqYear: undefined, pyqSet: undefined, sourcePaper: "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q12" };
+    expect(checkC12PRows([good(booklet)])).toEqual([]);
+    const la4 = { ...booklet, section: "E", marks: 4, format: "Long" as const, solutionSteps: ["[4 marks] a"] };
+    expect(checkC12PRows([good(la4)])).toHaveLength(1);
+    expect(checkC12PRows([good({ ...la4, pinEligible: false, pinNote: "non-standard-pattern" })])).toEqual([]);
+    expect(checkC12PRows([good({ ...la4, id: "C12P-PYQ-2025-55-6-1-22", pyqYear: "2025", pyqSet: "55/6/1", pinEligible: false, pinNote: "non-standard-pattern" })])).toHaveLength(1);
+    expect(checkC12PRows([good({ ...booklet, section: "D", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"], printedMarks: 6, pinEligible: false, pinNote: "non-standard-pattern" })])).toEqual([]);
+    expect(checkC12PRows([good({ ...booklet, section: "D", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"], printedMarks: 6 })])).toHaveLength(1);
   });
 });

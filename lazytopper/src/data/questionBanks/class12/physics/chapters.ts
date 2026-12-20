@@ -10,8 +10,11 @@ import { CLASS12_PHYSICS } from "../../../../curriculum/class12Physics";
  *    two-correct-options  - an MCQ with two defensible options (examiner review).
  *    figure-missing       - R5: the stem refers to a figure and no question figure is bound (set by the generator).
  *    diagram-step-missing - R3: the stem asks to draw / sketch / plot and no "[N mark] Diagram: ..." step is stored (set by the
- *                           generator; a content lane adds the step, then the generator lifts the pin). */
-export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing"] as const;
+ *                           generator; a content lane adds the step, then the generator lifts the pin).
+ *    non-standard-pattern - PHYS-INGEST-2: a booklet question off the 2024-26 slot pattern (A 1-mark objective, B 2, C 3, D 4-mark
+ *                           case, E 5-mark long): a 4-mark long answer, a 1-mark written answer, or printed marks outside 1-5 (the
+ *                           row then carries the marking scheme's marks and `printedMarks`). Set by the generator; practice only. */
+export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern"] as const;
 export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
 
 /**
@@ -23,6 +26,8 @@ export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
  *                       only: never shown to a student;
  *   solutionFigureSpec  the extraction's text spec of the diagram the MODEL ANSWER needs (R4a: solution diagrams are exact SVG drawn
  *                       from a spec, never AI images). Lane SOLUTION-DIAGRAMS-1 binds the drawing; nothing renders it yet;
+ *   printedMarks        PHYS-INGEST-2: the marks the booklet PRINTS when they are outside 1-5 and its marking scheme's steps sum to a
+ *                       standard value (CFPQ Vol 1 Q33 prints 6, its scheme awards 5): `marks` is the scheme's; the row is never pinned;
  *   variantFamily, pinEligible / pinNote as Chemistry (C12CRow).
  */
 export type C12PRow = CanonicalQuestion & {
@@ -30,6 +35,7 @@ export type C12PRow = CanonicalQuestion & {
   alsoIn?: string[];
   authoredStepIdx?: number[];
   solutionFigureSpec?: string;
+  printedMarks?: number;
   variantFamily?: string;
   pinEligible?: false;
   pinNote?: C12PhysPinNote;
