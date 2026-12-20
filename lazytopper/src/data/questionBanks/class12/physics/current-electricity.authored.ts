@@ -979,8 +979,8 @@ export const C12P_CURRENT_ELECTRICITY_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A high-resistance voltmeter connected across a cell reads 1.50 V. An ammeter of negligible resistance, connected directly across the cell for a moment, reads 5.0 A. (a) Find the internal resistance of the cell. (b) The cell then lights a bulb of resistance 0.90 Ω. Find the current, and the fraction of the energy drawn from the cell that is wasted inside it.",
     "solutionSteps": [
-      "[½ mark] (a) The open-circuit reading is the emf, and the short-circuit current is \\(I_{s}\\)c = ε/r",
-      "[½ mark] (a) r = ε/\\(I_{s}\\)c = 1.50/5.0 = 0.30 Ω",
+      "[½ mark] (a) The open-circuit reading is the emf, and the short-circuit current is I_sc = ε/r",
+      "[½ mark] (a) r = ε/\\(I_{\\mathrm{sc}}\\) = 1.50/5.0 = 0.30 Ω",
       "[1 mark] (b) I = ε/(R + r) = 1.50/(0.90 + 0.30) = 1.25 A",
       "[1 mark] (b) Fraction wasted = I²r/[I²(R + r)] = r/(R + r) = 0.30/1.20 = 0.25, i.e. 25%"
     ],
@@ -1195,7 +1195,7 @@ export const C12P_CURRENT_ELECTRICITY_AUTHORED: C12PRow[] = [
       "[½ mark] (i) V = ε − Ir",
       "[½ mark] (i) V = 12.6 − 150 × 0.020 = 9.6 V",
       "[1 mark] (ii) P = I²r = (150)² × 0.020 = 450 W",
-      "[1 mark] (iii) \\(I_{s}\\)c = ε/r = 12.6/0.020 = 630 A",
+      "[1 mark] (iii) I_sc = ε/r = 12.6/0.020 = 630 A",
       "[1 mark] (iv) When charging, V = ε + Ir, so I = (12.8 − 12.6)/0.020 = 10 A"
     ],
     "finalAnswer": "(i) 9.6 V (ii) 450 W (iii) 630 A (iv) 10 A",
@@ -1584,7 +1584,7 @@ export const C12P_CURRENT_ELECTRICITY_AUTHORED: C12PRow[] = [
     ],
     "answer": "8 : 1",
     "solutionSteps": [
-      "[1 mark] The changes cancel: R_c \\(α_{c}\\) + \\(R_{c}\\)u \\(α_{c}\\)u = 0, so R_c × 5.0 × 10⁻⁴ = \\(R_{c}\\)u × 4.0 × 10⁻³ and R_c/\\(R_{c}\\)u = 8. Correct option: (C)"
+      "[1 mark] The changes cancel: R_c \\(α_{c}\\) + R_cu \\(α_{\\mathrm{cu}}\\) = 0, so R_c × 5.0 × 10⁻⁴ = R_cu × 4.0 × 10⁻³ and R_c/\\(R_{\\mathrm{cu}}\\) = 8. Correct option: (C)"
     ],
     "finalAnswer": "8 : 1",
     "isCompetencyBased": true,
@@ -2053,8 +2053,8 @@ export const C12P_CURRENT_ELECTRICITY_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] A row of n cells has emf nε; m equal rows in parallel have emf nε and internal resistance nr/m",
       "[1 mark] nε = 8.0 V gives n = 8.0/2.0 = 4 cells per row; m = 12/4 = 3 rows",
-      "[½ mark] \\(I_{s}\\)c = nε/(nr/m)",
-      "[1 mark] nr/m = 4 × 0.30/3 = 0.40 Ω, so \\(I_{s}\\)c = 8.0/0.40 = 20 A, as measured"
+      "[½ mark] I_sc = nε/(nr/m)",
+      "[1 mark] nr/m = 4 × 0.30/3 = 0.40 Ω, so I_sc = 8.0/0.40 = 20 A, as measured"
     ],
     "finalAnswer": "4 cells in series per row; 3 rows in parallel",
     "isCompetencyBased": true,
@@ -2571,9 +2571,9 @@ export const C12P_CURRENT_ELECTRICITY_AUTHORED: C12PRow[] = [
       "[1 mark] (b) P = I²r = 25r: 1.0, 1.5, 2.5 and 5.0 W",
       "[1 mark] (c) V/ε × 100: 98.4%, 97.6%, 95.9% and 91.4%",
       "[1 mark] (d) r rises five-fold (0.04 Ω to 0.20 Ω) as the battery runs down; a battery with a high r loses much of its emf inside itself, so its terminal voltage sags under load and energy is wasted as heat.",
-      "[1 mark] (e) \\(I_{s}\\)c = ε/r: 12.6/0.04 = 315 A at t = 0 and 11.6/0.20 = 58 A at t = 6 h"
+      "[1 mark] (e) I_sc = ε/r: 12.6/0.04 = 315 A at t = 0 and 11.6/0.20 = 58 A at t = 6 h"
     ],
-    "finalAnswer": "r = 0.04, 0.06, 0.10, 0.20 Ω; wasted 1.0–5.0 W; 98.4% to 91.4%; \\(I_{s}\\)c ≈ 315 A and 58 A",
+    "finalAnswer": "r = 0.04, 0.06, 0.10, 0.20 Ω; wasted 1.0–5.0 W; 98.4% to 91.4%; I_sc ≈ 315 A and 58 A",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "CUR-battery-ageing"
@@ -3110,7 +3110,7 @@ export const C12P_CURRENT_ELECTRICITY_AUTHORED: C12PRow[] = [
     ],
     "answer": "0.6 A",
     "solutionSteps": [
-      "[1 mark] r = ε/\\(I_{s}\\)c = 1.5/6.0 = 0.25 Ω, so I = ε/(R + r) = 1.5/(2.25 + 0.25) = 0.6 A. Correct option: (A)"
+      "[1 mark] r = ε/\\(I_{\\mathrm{sc}}\\) = 1.5/6.0 = 0.25 Ω, so I = ε/(R + r) = 1.5/(2.25 + 0.25) = 0.6 A. Correct option: (A)"
     ],
     "finalAnswer": "0.6 A",
     "isCompetencyBased": false,
