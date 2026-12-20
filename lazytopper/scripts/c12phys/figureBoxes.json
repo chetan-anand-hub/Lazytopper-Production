@@ -4794,8 +4794,8 @@
     "page": 18
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-3-eg-6": {
   "pdf": "leph103.pdf",
@@ -4810,8 +4810,8 @@
     "page": 19
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-3-eg-7": {
   "pdf": "leph103.pdf",
@@ -4826,24 +4826,24 @@
     "page": 21
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-3-ex-7": {
   "pdf": "leph103.pdf",
   "figures": [
    {
     "bbox": [
-     72,
-     0,
-     437,
-     444
+     288,
+     262,
+     452,
+     447
     ],
     "page": 26
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-4-eg-1": {
   "pdf": "leph104.pdf",
@@ -5059,8 +5059,8 @@
     "page": 10
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-7-ex-8": {
   "pdf": "leph107.pdf",
@@ -5075,8 +5075,8 @@
     "page": 24
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-8-ex-1": {
   "pdf": "leph108.pdf",
@@ -5091,8 +5091,8 @@
     "page": 13
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-8-ex-2": {
   "pdf": "leph108.pdf",
@@ -5107,14 +5107,24 @@
     "page": 14
    }
   ],
-  "reviewed": false,
-  "note": "book caption"
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-9-eg-1": {
   "pdf": "leph201.pdf",
-  "figures": [],
-  "reviewed": false,
-  "note": "caption Fig. 9.6 not found"
+  "figures": [
+   {
+    "bbox": [
+     95,
+     273,
+     346,
+     372
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
  },
  "C12P-NCERT-9-eg-2": {
   "pdf": "leph201.pdf",

@@ -33,7 +33,7 @@
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
 | A (1 mark) | 532 | 218 | 218 | 74 |
-| B (2 marks) | 381 | 138 | 276 | 3 |
+| B (2 marks) | 381 | 138 | 276 | 2 |
 | C (3 marks) | 350 | 147 | 441 | 6 |
 | D (4 marks) | 51 | 49 | 196 | 17 |
 | E (5 marks) | 174 | 68 | 340 | 3 |
@@ -62,12 +62,12 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
 | A (1 mark) | 16 | 458 | 213 | 213 |
-| B (2 marks) | 5 | 360 | 132 | 264 |
+| B (2 marks) | 5 | 361 | 132 | 264 |
 | C (3 marks) | 7 | 327 | 139 | 417 |
 | D (4 marks) | 2 | 34 | 34 | 136 |
 | E (5 marks) | 3 | 129 | 59 | 295 |
 
-Pinnable families (an OR pair is one): 1308; CBQ families: 577 (1325 marks).
+Pinnable families (an OR pair is one): 1309; CBQ families: 577 (1325 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
 The same conditions hold up to 204 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).

@@ -24,9 +24,7 @@ export const C12P_RAY_OPTICS_NCERT: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 2, Ch 9, Example 9.1",
     "requiresDiagram": true,
-    "diagramDescription": "A concave mirror forming the image of an object, with rays from the object reflected by the whole mirror.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "A concave mirror forming the image of an object, with rays from the object reflected by the whole mirror."
   },
   {
     "id": "C12P-NCERT-9-eg-2",

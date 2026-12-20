@@ -4390,12 +4390,12 @@
       "sourcePdf": "leph103.pdf",
       "page": 26,
       "bbox": [
-        72,
-        0,
-        437,
-        444
+        288,
+        262,
+        452,
+        447
       ],
-      "sha256": "2b1acb60363cbb15019ce26e9a2df87880321ae8698521f9a207914de6460b35"
+      "sha256": "e96e13ee752e8e32319f98ee8ac84f91c3405445e1b488ac67e12778f4306eb1"
     },
     {
       "rowId": "C12P-NCERT-4-eg-1",
@@ -4634,6 +4634,20 @@
         237.6
       ],
       "sha256": "07b5a1ecc88e270772f52d9fa1d2e5f7037689799cd24a6d2af21aa57f1f8075"
+    },
+    {
+      "rowId": "C12P-NCERT-9-eg-1",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-9-eg-1.webp",
+      "sourcePdf": "leph201.pdf",
+      "page": 6,
+      "bbox": [
+        95,
+        273,
+        346,
+        372
+      ],
+      "sha256": "77629e15601cdc5d99c30d47e9fe803bb26483d73265493a34411ae9e62ea198"
     },
     {
       "rowId": "C12P-NCERT-9-eg-2",
