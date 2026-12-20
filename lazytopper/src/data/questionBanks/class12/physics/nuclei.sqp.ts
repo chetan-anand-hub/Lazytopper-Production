@@ -162,6 +162,78 @@ export const C12P_NUCLEI_SQP: C12PRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q21"
   },
   {
+    "id": "C12P-SQP-2023-24-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A given coin has a mass of 3.0 g. Calculate the nuclear energy that would be required to separate all the neutrons and protons from each other. For simplicity assume that the coin is entirely made of ⁶³₂₉Cu atoms (of mass 62.92960 u).\nGiven mₚ = 1.007825 u and mₙ = 1.008665 u.",
+    "solutionSteps": [
+      "[½ mark] Number of atoms in 3 g of Cu coin = (6.023×10²³ × 3) / 63 = 2.86×10²².",
+      "[1 mark] Each atom has 29 protons and 34 neutrons; mass defect Δm = 29 × 1.00783 + 34 × 1.00867 − 62.92960 u = 0.59225 u.",
+      "[½ mark] Nuclear energy required for one atom = 0.59225 × 931.5 MeV.",
+      "[1 mark] Nuclear energy required for 3 g of Cu = 0.59225 × 931.5 × 2.86×10²² MeV = 1.58×10²⁵ MeV."
+    ],
+    "finalAnswer": "1.58×10²⁵ MeV",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q22"
+  },
+  {
+    "id": "C12P-SQP-2024-25-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): Nuclei having mass number about 60 are least stable..\nReason (R): When two or more light nuclei are combined into a heavier nucleus then the binding energy per nucleon will decrease.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If both Assertion and Reason are false.",
+    "solutionSteps": [
+      "[1 mark] Option D: Both Assertion and Reason are false (nuclei around A ≈ 60 are most stable, and fusion of light nuclei increases binding energy per nucleon)."
+    ],
+    "finalAnswer": "D",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q15"
+  },
+  {
+    "id": "C12P-SQP-2024-25-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Analysing",
+    "questionText": "Binding energy per nucleon vs mass number curve for nuclei is shown in the figure. W, X, Y and Z are four nuclei indicated on the curve. Identify which of the following nuclei is most likely to undergo\n(i) Nuclear Fission\n(ii) Nuclear Fusion.\nJustify your answer.",
+    "solutionSteps": [
+      "[½ mark] (i) Nuclear fission - W",
+      "[½ mark] Reason: As W has binding energy per nucleon less than Y and X and nucleus is larger in size.",
+      "[½ mark] (ii) Nuclear fusion - Z",
+      "[½ mark] Reason: As Z has binding energy per nucleon less than Y and X and nucleus is smaller in size."
+    ],
+    "finalAnswer": "(i) W; (ii) Z",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q20",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of B.E./A (MeV) vs mass number A showing points Z (A=30, 5.0 MeV), Y (A=60, 8.5 MeV), X (A=90, 8.0 MeV), and W (A=190, 7.5 MeV)."
+  },
+  {
     "id": "C12P-SQP-2025-26-11",
     "classLevel": "12",
     "subject": "Physics",

@@ -598,6 +598,48 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "sourcePaper": "NCERT Physics Part 1, Ch 1, Exercise 1.16"
   },
   {
+    "id": "C12P-NCERT-1-ex-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A point charge +10 μC is a distance 5 cm directly above the centre of a square of side 10 cm, as shown in Fig. 1.31. What is the magnitude of the electric flux through the square? (Hint: Think of the square as one face of a cube with edge 10 cm.)",
+    "solutionSteps": [
+      "[1 mark] The charge is at the centre of a cube of edge 10 cm of which the square is one face; by symmetry each of the six faces carries one sixth of the total flux q/ε₀.",
+      "[1 mark] Φ = q/(6ε₀) = 10 × 10⁻⁶/(6 × 8.854 × 10⁻¹²) ≈ 1.88 × 10⁵ N m² C⁻¹"
+    ],
+    "finalAnswer": "1.88 × 10⁵ N m² C⁻¹",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Physics Part 1, Ch 1, Exercise 1.17",
+    "requiresDiagram": true,
+    "diagramDescription": "Figure printed on the question paper"
+  },
+  {
+    "id": "C12P-NCERT-1-ex-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A point charge of 2.0 μC is at the centre of a cubic Gaussian surface 9.0 cm on edge. What is the net electric flux through the surface?",
+    "solutionSteps": [
+      "[1 mark] By Gauss's law the net flux through any closed surface is q/ε₀, whatever the size of the cube.",
+      "[1 mark] Φ = 2.0 × 10⁻⁶/8.854 × 10⁻¹² ≈ 2.26 × 10⁵ N m² C⁻¹"
+    ],
+    "finalAnswer": "2.26 × 10⁵ N m² C⁻¹",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Physics Part 1, Ch 1, Exercise 1.18"
+  },
+  {
     "id": "C12P-NCERT-1-ex-19",
     "classLevel": "12",
     "subject": "Physics",
@@ -656,6 +698,26 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "finalAnswer": "(a) 1.45 × 10⁻³ C (b) 1.6 × 10⁸ N m²/C",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 1, Exercise 1.21"
+  },
+  {
+    "id": "C12P-NCERT-1-ex-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An infinite line charge produces a field of 9 × 10⁴ N/C at a distance of 2 cm. Calculate the linear charge density.",
+    "solutionSteps": [
+      "[1 mark] For an infinite line charge E = λ/(2πε₀r), so λ = 2πε₀rE.",
+      "[1 mark] λ = 2πε₀ × 0.02 × 9 × 10⁴ = (0.02 × 9 × 10⁴)/(2 × 9 × 10⁹) = 1.0 × 10⁻⁷ C/m"
+    ],
+    "finalAnswer": "1.0 × 10⁻⁷ C/m (0.1 μC/m)",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Physics Part 1, Ch 1, Exercise 1.22"
   },
   {
     "id": "C12P-NCERT-1-ex-23",

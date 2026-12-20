@@ -143,6 +143,31 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 2, Q2.29 (LA)"
   },
   {
+    "id": "C12P-EXEMP-2-la-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Combination of capacitors in series and in parallel",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "In the circuit shown in Fig. 2.7, initially K₁ is closed and K₂ is open. What are the charges on each capacitors.\nThen K₁ was opened and K₂ was closed (order is important), What will be the charge on each capacitor now? [C = 1 μF]",
+    "solutionSteps": [
+      "[1 mark] With K₁ closed and K₂ open, C₁ = 6 μF and C₂ = 3 μF are in series across 9 V and C₃ is not connected: C_s = (6 × 3)/(6 + 3) = 2 μF.",
+      "[1 mark] Q = C_s V = 2 μF × 9 V = 18 μC on each of C₁ and C₂ (series capacitors carry the same charge); Q₃ = 0.",
+      "[1 mark] Opening K₁ isolates C₁, so it keeps 18 μC.",
+      "[1 mark] Closing K₂ joins C₂ (18 μC) in parallel with the uncharged C₃ = 3 μF; charge is shared at a common potential V′ = 18 μC/(3 + 3) μF = 3 V.",
+      "[1 mark] Q₂ = Q₃ = 3 μF × 3 V = 9 μC; Q₁ stays 18 μC."
+    ],
+    "finalAnswer": "Initially Q₁ = Q₂ = 18 μC, Q₃ = 0; finally Q₁ = 18 μC, Q₂ = Q₃ = 9 μC",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 2, Q2.30 (LA)",
+    "requiresDiagram": true,
+    "diagramDescription": "Figure printed on the question paper"
+  },
+  {
     "id": "C12P-EXEMP-2-la-31",
     "classLevel": "12",
     "subject": "Physics",

@@ -305,6 +305,104 @@ export const C12P_WAVE_OPTICS_SQP: C12PRow[] = [
     "diagramDescription": "Equilateral prism ABC drawn without ray (for part (b))."
   },
   {
+    "id": "C12P-SQP-2023-24-31B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Reflection and refraction of a plane wave using wavefronts",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "i. Define a wavefront. How is it different from a ray?\nii. Using Huygens's construction of secondary wavelets draw a diagram showing the passage of a plane wavefront from a denser to a rarer medium. Using it verify Snell's law.\niii. In a double slit experiment using light of wavelength 600 nm and the angular width of the fringe formed on a distant screen is 0.1°. Find the spacing between the two slits.\niv. Write two differences between interference pattern and diffraction pattern.",
+    "solutionSteps": [
+      "[1 mark] (i) A wavefront is a surface of constant phase. A ray indicates the direction of propagation of the wave and is normal to the wavefront at every point.",
+      "[1 mark] Diagram: Plane wavefront AB incident at angle i from Medium I (denser) onto interface PP', refracted plane wavefront CE at angle r in Medium II (rarer) with AE > BC (since v₂ > v₁).",
+      "[1 mark] (ii) From triangles ABC and AEC: sin i = BC / AC and sin r = AE / AC; therefore sin i / sin r = BC / AE = v₁ / v₂ = constant (Snell's law).",
+      "[1 mark] (iii) θ = λ / a ⇒ a = λ / θ = (6×10⁻⁷) / (0.1 × π/180) = 3.4×10⁻⁴ m.",
+      "[1 mark] (iv) Any two differences between interference and diffraction patterns (e.g., all bright fringes have equal intensity in interference vs decreasing intensity in diffraction; fringe width is uniform in interference vs central maximum twice as wide in diffraction)."
+    ],
+    "finalAnswer": "(iii) 3.4×10⁻⁴ m",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q31",
+    "solutionFigureSpec": "Horizontal interface PP' separating Medium I (Denser, top) and Medium II (Rarer, bottom). Incident plane wavefront AB perpendicular to incident ray at A, making angle i with PP'; right angle at B. Refracted plane wavefront CE perpendicular to refracted ray AE (bending away from normal, r > i), making angle r with PP'; right angle at E."
+  },
+  {
+    "id": "C12P-SQP-2024-25-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The diffraction effect can be observed in",
+    "options": [
+      "sound waves only",
+      "light waves only",
+      "ultrasonic waves only",
+      "sound waves as well as light waves"
+    ],
+    "answer": "sound waves as well as light waves",
+    "solutionSteps": [
+      "[1 mark] Option D: Diffraction is a general wave property observed in sound waves as well as light waves."
+    ],
+    "finalAnswer": "D",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2024-25-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Colours observed on a CD (Compact Disk) is due to",
+    "options": [
+      "Reflection",
+      "Diffraction",
+      "Dispersion",
+      "Absorption"
+    ],
+    "answer": "Diffraction",
+    "solutionSteps": [
+      "[1 mark] Option B: Colours observed on a CD are due to diffraction of light from the closely spaced tracks."
+    ],
+    "finalAnswer": "B",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q10"
+  },
+  {
+    "id": "C12P-SQP-2024-25-18B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "(II) In Young's double-slit experiment using monochromatic light of wavelength λ, the intensities of two sources are I. What is the intensity of light at a point where path difference between wavefronts is λ/4?",
+    "solutionSteps": [
+      "[½ mark] Net I = I₁ + I₂ + 2√(I₁I₂) cos φ; since I₁ = I₂ = I, Net I = 2I(1 + cos φ) = 4I cos²(φ/2)",
+      "[½ mark] For path difference λ/4, phase difference φ = π/2",
+      "[½ mark] Net I = 4I cos²(π/4)",
+      "[½ mark] Net I = 2I"
+    ],
+    "finalAnswer": "2I",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q18"
+  },
+  {
     "id": "C12P-SQP-2025-26-06",
     "classLevel": "12",
     "subject": "Physics",

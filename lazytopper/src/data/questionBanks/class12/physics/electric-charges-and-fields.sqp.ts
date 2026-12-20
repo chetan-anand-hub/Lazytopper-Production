@@ -394,6 +394,80 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP: C12PRow[] = [
     "solutionFigureSpec": "Graph of E versus r: E = 0 from r = 0 to r = R, vertical rise at r = R to E = q/4πε₀R², then decreasing curve ∝ 1/r² for r > R."
   },
   {
+    "id": "C12P-SQP-2023-24-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Torque on a dipole in a uniform electric field",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An electric dipole placed in an electric field of intensity 2×10⁵ N/C at an angle of 30° experiences a torque equal to 4 Nm. The charge on the dipole of dipole length 2 cm is",
+    "options": [
+      "7 μC",
+      "8 mC",
+      "2 mC",
+      "5 mC"
+    ],
+    "answer": "2 mC",
+    "solutionSteps": [
+      "[1 mark] Option C: q = τ / [(2a) E sin θ] = 4 / (2×10⁻² × 2×10⁵ × sin 30°) = 2×10⁻³ C = 2 mC."
+    ],
+    "finalAnswer": "(c) 2 mC",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q2"
+  },
+  {
+    "id": "C12P-SQP-2024-25-28A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(I) State Gauss's theorem in electrostatics. Using this theorem, derive an expression for the electric field due to an infinitely long straight wire of linear charge density λ.",
+    "solutionSteps": [
+      "[1 mark] Gauss's theorem: The surface integral of electric field over a closed surface is equal to 1/ε₀ times the total charge enclosed by the surface: φ = ∮ E·ds = q/ε₀.",
+      "[½ mark] Diagram: Coaxial cylindrical Gaussian surface of radius r and length l around an infinitely long positive line charge XX', showing E and ds vectors on curved surface and flat end faces.",
+      "[½ mark] Net flux φ = ∫_LCF E·ds + ∫_CS E·ds + ∫_RCF E·ds",
+      "[½ mark] φ = ∫_LCF E ds cos 90° + ∫_CS E ds cos 0° + ∫_RCF E ds cos 90° = E(2πrl)",
+      "[½ mark] Charge enclosed q = λl; by Gauss's theorem E(2πrl) = λl/ε₀ ⇒ E = λ / (2πε₀r)"
+    ],
+    "finalAnswer": "E = λ / (2πε₀r)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q28",
+    "solutionFigureSpec": "Horizontal positively charged line XX' surrounded by a coaxial cylinder of radius r and length l. At point P on the curved surface, both E and ds point radially outward; on the left and right flat circular faces, E points radially outward while ds points axially outward (perpendicular to E)."
+  },
+  {
+    "id": "C12P-SQP-2024-25-28B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(II) (a) Define electric flux and write its SI unit.\n(b) Use Gauss's law to obtain the expression for the electric field due to a uniformly charged infinite plane sheet of charge.",
+    "solutionSteps": [
+      "[1 mark] (a) Electric flux through a surface is the dot product of electric field and area vector (φ = ∮ E·dA); SI unit is N m² C⁻¹ (or V m).",
+      "[½ mark] (b) Diagram: Infinite thin positively charged plane sheet (surface charge density σ) pierced perpendicularly by a cylindrical Gaussian surface of cross-sectional area A and length 2r, showing E and dA vectors.",
+      "[½ mark] φ = ∫_RCF E·dA + ∫_LCF E·dA + ∫_CS E·dA",
+      "[½ mark] φ = EA cos 0° + EA cos 0° + ∫_CS E dA cos 90° = 2EA",
+      "[½ mark] Charge enclosed = σA; by Gauss's theorem 2EA = σA/ε₀ ⇒ E = σ / (2ε₀)"
+    ],
+    "finalAnswer": "(a) N m² C⁻¹; (b) E = σ / (2ε₀)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q28",
+    "solutionFigureSpec": "Vertical positively charged sheet labelled σ pierced perpendicularly by a horizontal Gaussian cylinder extending distance r on each side. On both circular end caps, E and dA point outward parallel to each other; on the curved surface, dA points perpendicular to E."
+  },
+  {
     "id": "C12P-SQP-2025-26-16",
     "classLevel": "12",
     "subject": "Physics",

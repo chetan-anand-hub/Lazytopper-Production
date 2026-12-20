@@ -8,6 +8,7 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12P-EXEMP-2-la-27": 10,
   "C12P-EXEMP-2-la-28": 10,
   "C12P-EXEMP-2-la-29": 8,
+  "C12P-EXEMP-2-la-30": 8,
   "C12P-EXEMP-2-la-31": 10,
   "C12P-EXEMP-2-la-32": 10,
   "C12P-EXEMP-2-la-33": 10,

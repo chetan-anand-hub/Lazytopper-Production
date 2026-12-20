@@ -251,6 +251,27 @@ export const C12P_DUAL_NATURE_NCERT: C12PRow[] = [
     "sourcePaper": "NCERT Physics Part 2, Ch 11, Exercise 11.9"
   },
   {
+    "id": "C12P-NCERT-11-ex-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "What is the de Broglie wavelength of\n(a) a bullet of mass 0.040 kg travelling at the speed of 1.0 km/s,\n(b) a ball of mass 0.060 kg moving at a speed of 1.0 m/s, and\n(c) a dust particle of mass 1.0 × 10⁻⁹ kg drifting with a speed of 2.2 m/s ?",
+    "solutionSteps": [
+      "[1 mark] (a) λ = h/mv = 6.63 × 10⁻³⁴/(0.040 × 1.0 × 10³) ≈ 1.66 × 10⁻³⁵ m",
+      "[1 mark] (b) λ = 6.63 × 10⁻³⁴/(0.060 × 1.0) ≈ 1.1 × 10⁻³² m",
+      "[1 mark] (c) λ = 6.63 × 10⁻³⁴/(1.0 × 10⁻⁹ × 2.2) ≈ 3.0 × 10⁻²⁵ m"
+    ],
+    "finalAnswer": "(a) 1.66 × 10⁻³⁵ m (b) 1.1 × 10⁻³² m (c) 3.0 × 10⁻²⁵ m",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Physics Part 2, Ch 11, Exercise 11.10"
+  },
+  {
     "id": "C12P-NCERT-11-ex-11",
     "classLevel": "12",
     "subject": "Physics",

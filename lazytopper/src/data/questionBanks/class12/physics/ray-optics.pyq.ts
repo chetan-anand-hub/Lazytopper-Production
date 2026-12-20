@@ -310,7 +310,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "State, with the help of a ray diagram, the working principle of optical fibres. Write one important use of optical fibres.",
     "solutionSteps": [
-      "[1 mark] Principle: total internal reflection; diagram of a ray repeatedly totally reflected inside the core, at angles larger than the critical angle",
+      "[½ mark] Principle: total internal reflection – light entering one end meets the core–cladding boundary at angles greater than the critical angle and is totally reflected again and again",
+      "[½ mark] Diagram: a ray zig-zagging along the core of the fibre by repeated total internal reflection at the core–cladding boundary",
       "[1 mark] Use: transmission of light signals in communication (or endoscopy)"
     ],
     "finalAnswer": "Total internal reflection; used in optical communication.",
@@ -318,9 +319,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2019",
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2019 · 55/2/3 · Q6",
-    "solutionFigureSpec": "Core–cladding fibre with a ray zig-zagging by total internal reflection.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Longitudinal section of an optical fibre: inner core (higher refractive index n₁) inside cladding (lower n₂). An incident ray (arrow) enters the left end, meets the core–cladding boundary at angle i > critical angle, and is totally reflected; the ray zig-zags along the core with each reflection labelled TIR and emerges at the right end (arrow). Label core, cladding, n₁ > n₂."
   },
   {
     "id": "C12P-PYQ-2019-55-2-3-21",
@@ -570,10 +569,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
     "solutionSteps": [
-      "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = −15 cm",
+      "[½ mark] For a mirror m = −v/u; the image is real (inverted), so m = −3 and v = 3u; f = −15 cm",
       "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-      "[½ mark] 1/(−15) = 1/(3u) + 1/u",
-      "[½ mark] u = −20 cm (object 20 cm from the mirror)"
+      "[½ mark] 1/(−15) = 1/(3u) + 1/u = 4/(3u)",
+      "[½ mark] u = −20 cm (object 20 cm in front of the mirror; image at v = −60 cm)"
     ],
     "finalAnswer": "Object distance = 20 cm in front of the mirror",
     "isCompetencyBased": false,
@@ -628,11 +627,11 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Using the ray diagram for a system of two lenses of focal lengths f₁ and f₂ in contact with each other, show that the two lens system can be regarded as equivalent to a single lens of focal length f, where 1/f = 1/f1 + 1/f2. Also write the relation for the equivalent power of the lens combination.\n(b) Determine the position of the image formed by the lens combination given in the figure.",
     "solutionSteps": [
-      "[½ mark] (a) Ray diagram for two thin lenses A (f₁) and B (f₂) in contact: object O, intermediate image I at v₁, final image I₁ at v",
+      "[½ mark] (a) Diagram: two thin lenses A (f₁) and B (f₂) in contact: object O, intermediate image I₁ at v₁ by A, final image I at v",
       "[½ mark] Lens A: 1/f₁ = 1/v₁ − 1/u (i)",
       "[½ mark] Lens B: 1/f₂ = 1/v – 1/v₁ (ii)",
       "[½ mark] Adding (i) and (ii): 1/f₁ + 1/f₂ = 1/v – 1/u",
-      "[½ mark] 1/f₁ + 1/f₂ = 1/F (equivalent focal length)",
+      "[½ mark] 1/f₁ + 1/f₂ = 1/f (equivalent focal length)",
       "[½ mark] Equivalent power P = P₁ + P₂",
       "[½ mark] (b) Lens 1 (f = +10 cm, u₁ = −30 cm): 1/v₁ − 1/(−30) = 1/10, so v₁ = 15 cm",
       "[½ mark] Image I₁ acts as object for the concave lens: u₂ = 15 − 5 = 10 cm; 1/(−10) = 1/v₂ − 1/10, so v₂ = ∞ (rays emerge parallel)",
@@ -649,7 +648,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/4/3 · Q26A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Three coaxial lenses (f = +10, −10, +30 cm), object 30 cm from the first, separations 5 cm and 10 cm."
+    "diagramDescription": "Three coaxial lenses (f = +10, −10, +30 cm), object 30 cm from the first, separations 5 cm and 10 cm.",
+    "solutionFigureSpec": "Two thin convex lenses A and B in contact on a common principal axis. Object O on the axis to the left. Ray 1 (arrow) from O to lens A, refracted by A towards I₁ (dashed continuation, the image A alone would form at distance v₁); lens B refracts it further to meet the axis at the final image I at distance v. Mark u, v₁ and v from the lens pair."
   },
   {
     "id": "C12P-PYQ-2019-55-4-2-07",
@@ -688,11 +688,11 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A convex lens of focal length 20 cm and a concave lens of focal length 15 cm are kept 30 cm apart with their principal axes coincident. When an object is placed 30 cm in front of the convex lens, calculate the position of the final image formed by the combination. Would this result change if the object were placed 30 cm in front of the concave lens ? Give reason.",
     "solutionSteps": [
-      "[1 mark] Convex lens: 1/v1 = 1/20 − 1/30 ⇒ v₁ = 60 cm",
-      "[1 mark] Concave lens: u₂ = −(60 − 30) = −30 cm (real object); 1/v2 = 1/f + 1/u2 = −1/15 − 1/30 ⇒ v₂ = −10 cm (virtual image 10 cm in front of the concave lens)",
-      "[1 mark] The result would change: the sequence of the lenses matters, since the first image formed and the object for the second lens differ"
+      "[1 mark] Convex lens: 1/v₁ = 1/f₁ + 1/u₁ = 1/20 − 1/30 ⇒ v₁ = +60 cm",
+      "[1 mark] This image lies 60 − 30 = 30 cm beyond the concave lens, so it is a virtual object for it: u₂ = +30 cm; 1/v₂ = 1/f₂ + 1/u₂ = −1/15 + 1/30 = −1/30 ⇒ v₂ = −30 cm (virtual image 30 cm in front of the concave lens, i.e. at the convex lens)",
+      "[1 mark] Yes, it changes. With the object 30 cm in front of the concave lens: 1/v = −1/15 − 1/30 ⇒ v = −10 cm; this image is 40 cm from the convex lens (u = −40 cm): 1/v = 1/20 − 1/40 ⇒ v = +40 cm, a real image 40 cm beyond the convex lens. The first image, and so the object for the second lens, depend on the order of the lenses."
     ],
-    "finalAnswer": "Final image 10 cm in front of the concave lens (virtual); yes, the result changes if the order of the lenses is reversed.",
+    "finalAnswer": "Final image 30 cm in front of the concave lens (virtual, at the position of the convex lens); yes, the result changes: with the object in front of the concave lens the final image is real, 40 cm beyond the convex lens.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -1133,7 +1133,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Using the necessary ray diagram, derive the mirror formula for a concave mirror.\n(b) In the magnified image of a measuring scale (with equidistant markings) lying along the principal axis of a concave mirror, the markings are not equidistant. Explain.",
     "solutionSteps": [
-      "[½ mark] (a) Ray diagram of image formation by a concave mirror.",
+      "[½ mark] (a) Diagram: image formation by a concave mirror: object AB beyond C, real inverted image A′B′, rays through F and P",
       "[½ mark] Triangles A′B′F and MPF are similar: B′A′/PM = B′F/FP, with PM = AB",
       "[½ mark] Triangles A′B′P and ABP are similar: B′A′/BA = B′P/BP",
       "[½ mark] Comparing: B′P/BP = (B′P − FP)/FP; with B′P = −v, FP = −f, BP = −u this gives v/u = (v − f)/f",
@@ -1145,7 +1145,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2020",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q30",
-    "solutionFigureSpec": "Concave mirror with object AB beyond C and real inverted image A′B′; principal focus F, pole P; the construction triangles A′B′F ~ MPF and A′B′P ~ ABP marked."
+    "solutionFigureSpec": "Concave mirror with pole P, focus F, centre C on the principal axis; object AB beyond C. Ray 1 from A parallel to the axis, reflected at M through F (arrows). Ray 2 from A to the pole P, reflected making equal angles with the axis (arrows). The reflected rays meet at A′, giving the real inverted image A′B′ between C and F. Mark u = PB, v = PB′, f = PF; triangles A′B′F ~ MPF and A′B′P ~ ABP shaded."
   },
   {
     "id": "C12P-PYQ-2020-55-4-1-19",
@@ -1816,7 +1816,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) The light must travel from an optically denser medium to a rarer medium.",
       "[1 mark] The angle of incidence must be greater than the critical angle.",
-      "[1 mark] (b) Ray enters face AB normally, undergoes total internal reflection at AC (i = 45° > 41.1°), crosses BC normally into prism DBC, undergoes total internal reflection at BD (i = 60° > 45°) and emerges normally through face CD."
+      "[1 mark] (b) Diagram: the ray enters face AB normally, is totally reflected at AC (i = 45° > 41.1°), crosses BC normally into prism DBC, is totally reflected at BD (i = 60° > 45°) and emerges normally through face CD"
     ],
     "finalAnswer": "(a) denser to rarer, i > i_c; (b) TIR at AC and BD, ray exits normally through CD.",
     "isCompetencyBased": true,
@@ -1825,9 +1825,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q8A",
     "requiresDiagram": true,
     "diagramDescription": "Prism ABC (45° at A, right angle at B) joined along BC with equilateral prism DBC (60° angles); ray enters AB normally from the left.",
-    "solutionFigureSpec": "Right prism ABC and equilateral prism DBC with ray: horizontal entry, 90° TIR at AC downwards, straight through BC, TIR at BD, emerges perpendicular to CD.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Right-angled prism ABC (45° at A, 90° at B) joined along BC to equilateral prism DBC. Incident ray (arrow) horizontal, normal to AB, undeviated into ABC; at AC (dotted normal, i = 45°) it is totally reflected (label TIR) and turns through 90° towards BC; it crosses BC normally, undeviated, into DBC; at BD (dotted normal, i = 60°) it is totally reflected (label TIR) and travels normal to CD; it emerges through CD undeviated (arrow)."
   },
   {
     "id": "C12P-PYQ-2022-55-3-1-08B",
@@ -3224,7 +3222,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "(a) Two converging lenses of focal lengths f₁ and f₂ are placed coaxially in contact. Derive the expression for the focal length of the combination using the ray diagram for the formation of the image of an object by the combination.\n(b) The figure shows the variation of image distance v with object distance u for a lens.\n(i) What is the nature of the lens ?\n(ii) Using the graph, find the focal length of the lens.",
     "solutionSteps": [
-      "[1 mark] Ray diagram for the image formed by the two lenses in contact",
+      "[½ mark] Diagram: object O before two thin converging lenses A and B in contact; lens A alone would image O at I₁ (distance v₁); lens B refracts the rays to the final image I at distance v",
+      "[½ mark] Labels: u, v₁ and v measured from the lens pair; I₁ acts as a virtual object for B",
       "[½ mark] Image by lens A: 1/v₁ − 1/u = 1/f₁",
       "[½ mark] Image by lens B: 1/v − 1/v₁ = 1/f₂",
       "[½ mark] Adding, 1/v − 1/u = 1/f₁ + 1/f₂; equating with 1/v − 1/u = 1/f gives 1/f = 1/f₁ + 1/f₂",
@@ -3241,7 +3240,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Compartment 2023 · 55/C/2 · Q31B",
     "requiresDiagram": true,
     "diagramDescription": "Graph of image distance v (cm) versus object distance u (cm): a falling curve; at u = 20 cm the image distance is 40/3 cm (marked on the axes) and the curve flattens near u = 25 cm.",
-    "solutionFigureSpec": "Two thin converging lenses A and B in contact with the intermediate and final images marked."
+    "solutionFigureSpec": "Two thin converging lenses A and B in contact on a common axis; object O to the left. A ray (arrow) from O refracted by A towards I₁ (dashed, image by A alone at v₁) and refracted again by B to meet the axis at the final image I at v. Mark u, v₁, v."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-3-33A",
@@ -6252,14 +6251,16 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[1 mark] (ii) At minimum deviation r₁ = r₂ = r = A/2 and i = (A + δₘ)/2 (ray diagram of a prism with the ray passing symmetrically)",
       "[1 mark] Snell’s law: μ = sin i/sin r",
       "[1 mark] μ = sin[(A + δₘ)/2] / sin(A/2)",
-      "[1 mark] (iii) The ray enters BC undeviated and meets AC at 60° (> critical angle sin⁻¹(1/1.5) ≈ 42°), so it is totally reflected, falls normally on AB and emerges undeviated; diagram of the path"
+      "[½ mark] (iii) The ray enters BC normally, undeviated, and meets AC at 60°, more than the critical angle sin⁻¹(1/1.5) ≈ 42°, so it is totally reflected and then falls normally on AB and emerges undeviated",
+      "[½ mark] Diagram: ray QP enters BC normally, is totally reflected at AC (i = 60°) and leaves through AB normally"
     ],
     "authoredStepIdx": [
       0,
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
     "finalAnswer": "μ = sin[(A+δₘ)/2]/sin(A/2); ray is totally reflected at AC and emerges normally from AB",
     "isCompetencyBased": false,
@@ -6268,9 +6269,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q31(a)",
     "requiresDiagram": true,
     "diagramDescription": "Equilateral triangle ABC with BC horizontal as the base and A at the apex; the face AC is labelled with air outside; a ray QP is incident normally from below at point P on BC.",
-    "solutionFigureSpec": "Triangular prism with the vertical ray entering BC undeviated, total internal reflection at AC (i = 60°), the reflected ray striking AB normally and emerging undeviated.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Equilateral prism ABC (BC horizontal base, A at the apex). Ray QP (arrow) vertical, incident normally at P on BC, undeviated inside the prism; at face AC a dotted normal, angle of incidence 60° marked, totally reflected (label TIR); the reflected ray travels perpendicular to AB and emerges through AB undeviated (arrow)."
   },
   {
     "id": "C12P-PYQ-2026-55-4-2-19",
@@ -6449,12 +6448,16 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A ray of light MN is incident normally on the face corresponding with side AB of a prism with an isosceles right-angled triangular base ABC. Trace the path of the ray as it passes through the prism when the refractive index of the prism material is (i) √2, and (ii) √3.",
     "solutionSteps": [
-      "[1 mark] The ray enters AB undeviated and meets the hypotenuse AC at an angle of incidence 45°; (i) μ = √2: critical angle C = sin⁻¹(1/√2) = 45° = i, so the ray just grazes along the face AC (emerges at 90°) – diagram",
-      "[1 mark] (ii) μ = √3: C = sin⁻¹(1/√3) ≈ 35° < 45°, so the ray undergoes total internal reflection at AC, turns through 90° and emerges normally through BC – diagram"
+      "[½ mark] The ray enters AB undeviated and meets the hypotenuse AC at an angle of incidence 45°; (i) μ = √2: critical angle C = sin⁻¹(1/√2) = 45° = i, so the ray just grazes along the face AC (emerges at 90°)",
+      "[½ mark] (i) Diagram: ray MN enters AB normally and, at AC, the refracted ray grazes along the face AC",
+      "[½ mark] (ii) μ = √3: C = sin⁻¹(1/√3) ≈ 35° < 45°, so the ray is totally reflected at AC, turns through 90° and emerges normally through BC",
+      "[½ mark] (ii) Diagram: ray MN enters AB normally, is totally reflected at AC and leaves through BC normally"
     ],
     "authoredStepIdx": [
       0,
-      1
+      1,
+      2,
+      3
     ],
     "finalAnswer": "(i) the ray grazes the face AC; (ii) total reflection at AC, emerging normally from BC",
     "isCompetencyBased": false,
@@ -6463,9 +6466,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2026 · 55/5/3 · Q18",
     "requiresDiagram": true,
     "diagramDescription": "Right-angled isosceles triangle ABC with the right angle at B, A at the top (45° marked), BC horizontal at the bottom; a horizontal ray MN falls normally on side AB.",
-    "solutionFigureSpec": "Two diagrams of the prism: (i) the ray reaching AC and grazing along it; (ii) the ray totally reflected at AC and moving vertically down to emerge normally from BC.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Two diagrams of prism ABC (right angle at B, 45° at A and C, AB vertical, BC horizontal). (i) Ray MN (arrow) horizontal, normal to AB, undeviated to AC; dotted normal at AC with i = 45° = C marked; emergent ray along the face AC (grazing, arrow). (ii) Same incident ray MN; at AC, i = 45° > C ≈ 35°, totally reflected (label TIR), travelling vertically down to BC and emerging normally (arrow)."
   },
   {
     "id": "C12P-PYQ-2026-COMPTT-55-7-1-09",

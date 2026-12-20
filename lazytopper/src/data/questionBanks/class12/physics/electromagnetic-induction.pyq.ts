@@ -2227,9 +2227,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2025 · 55/4/3 · Q24",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of |ε| (vertical) versus dI/dt (horizontal) with two straight lines through the origin labelled 1 (steeper) and 2.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "diagramDescription": "Graph of |ε| (vertical) versus dI/dt (horizontal) with two straight lines through the origin labelled 1 (steeper) and 2."
   },
   {
     "id": "C12P-PYQ-2025-55-5-1-06",
@@ -3060,8 +3058,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) While leaving the field the flux (into the page) decreases, so by Lenz’s law the induced current produces field into the page: clockwise (M→N→O→P)",
       "[½ mark] Time for the loop to leave the field = side/speed = 0.25 m / 0.25 m s⁻¹ = 1 s; the current persists for 1 s (similarly for 1 s while entering)",
-      "[1 mark] (b) Flux: rises linearly from 0 to Bl² in 0–1 s (entering), stays constant at Bl² from 1 s to 4 s, falls linearly to 0 in 4–5 s",
-      "[½ mark] emf magnitude: constant Blv during 0–1 s and 4–5 s, and zero from 1 s to 4 s"
+      "[1 mark] (b) Diagram: flux Φ against t: rises linearly from 0 to Bl² in 0–1 s (entering), stays constant at Bl² from 1 s to 4 s, falls linearly to 0 in 4–5 s",
+      "[½ mark] Diagram: |emf| against t: constant Blv during 0–1 s and 4–5 s, zero from 1 s to 4 s"
     ],
     "authoredStepIdx": [
       0,
@@ -3076,9 +3074,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q24",
     "requiresDiagram": true,
     "diagramDescription": "A square loop MNOP (side 25 cm) shown just outside the left edge of a region of × marks (B into the page, region 1 m wide); an arrow shows the loop moving right at 25 cm/s.",
-    "solutionFigureSpec": "Two graphs against t (0 to 5 s): flux Φ – trapezium rising 0–1 s, flat to 4 s, falling to 0 at 5 s; |emf| – two rectangular pulses of equal height Blv for 0–1 s and 4–5 s, zero in between.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Two graphs against t (0 to 5 s): flux Φ – trapezium rising 0–1 s, flat to 4 s, falling to 0 at 5 s; |emf| – two rectangular pulses of equal height Blv for 0–1 s and 4–5 s, zero in between."
   },
   {
     "id": "C12P-PYQ-2026-55-4-2-02",
@@ -3277,8 +3273,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A plane circular coil is rotated about its vertical diameter with a constant angular speed ω in a uniform horizontal magnetic field. Initially the plane of the coil is parallel to the magnetic field. Draw plots showing the variation of the following physical quantities as the function of ωt, where t represents time elapsed :\n(a) Magnetic flux φ linked with the coil, and\n(b) emf induced in the coil.",
     "solutionSteps": [
-      "[1 mark] (a) Initially the plane is parallel to B, so φ = 0; φ = BA sin ωt – a sine curve starting from zero with amplitude BA",
-      "[1 mark] (b) ε = −dφ/dt = −BAω cos ωt – a (negative) cosine curve of amplitude BAω, maximum when the flux is zero, zero when the flux is maximum (90° out of phase with φ)"
+      "[1 mark] (a) Diagram: φ against ωt: initially the plane is parallel to B, so φ = 0; φ = BA sin ωt – a sine curve starting from zero with amplitude BA",
+      "[1 mark] (b) Diagram: ε against ωt: ε = −dφ/dt = −BAω cos ωt – a (negative) cosine curve of amplitude BAω, maximum when the flux is zero and zero when the flux is maximum (90° out of phase with φ)"
     ],
     "authoredStepIdx": [
       0,
@@ -3289,9 +3285,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q18",
-    "solutionFigureSpec": "Two graphs against ωt (0 to 2π): φ vs ωt – a sine curve from 0 to +BA at π/2, back to 0 at π, −BA at 3π/2; ε vs ωt – a negative cosine curve starting at −BAω, crossing zero at π/2, maximum at π.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Two graphs against ωt (0 to 2π): φ vs ωt – a sine curve from 0 to +BA at π/2, back to 0 at π, −BA at 3π/2; ε vs ωt – a negative cosine curve starting at −BAω, crossing zero at π/2, maximum at π."
   },
   {
     "id": "C12P-PYQ-2026-55-5-1-24",

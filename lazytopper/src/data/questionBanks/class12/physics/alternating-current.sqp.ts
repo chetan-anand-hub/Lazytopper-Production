@@ -506,6 +506,130 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "solutionFigureSpec": "Two sinusoidal curves on common axes (ωt): V = V₀ sin ωt and i = i₀ sin(ωt − π/2); i reaches its peak a quarter-cycle after V."
   },
   {
+    "id": "C12P-SQP-2023-24-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The large scale transmission of electrical energy over long distances is done with the use of transformers. The voltage output of the generator is stepped-up because of",
+    "options": [
+      "reduction of current",
+      "reduction of current and voltage both",
+      "power loss is cut down",
+      "(a) and (c) both"
+    ],
+    "answer": "(a) and (c) both",
+    "solutionSteps": [
+      "[1 mark] Option D: Stepping up voltage reduces current (I = P/V) and therefore cuts down I²R transmission power loss."
+    ],
+    "finalAnswer": "(d) (a) and (c) both",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q9"
+  },
+  {
+    "id": "C12P-SQP-2023-24-33A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "a. Draw graphs showing the variations of inductive reactance and capacitive reactance with frequency of applied ac source.\nb. Draw the phasor diagram for a series LRC circuit connected to an AC source.\nc. When an alternating voltage of 220 V is applied across a device X, a current of 0.25 A flows which lags behind the applied voltage in phase by π/2 radian. If the same voltage is applied across another device Y, the same current flows but now it is in phase with the applied voltage.\n(i) Name the devices X and Y.\n(ii) Calculate the current flowing in the circuit when the same voltage is applied across the series combination of X and Y.",
+    "solutionSteps": [
+      "[1 mark] Diagram: (a) Two graphs: \\(X_{L}\\) vs f (straight line passing through origin, ½ mark) and \\(X_{C}\\) vs f (rectangular hyperbola decreasing with f, ½ mark).",
+      "[1 mark] Diagram: (b) Phasor diagram of series LCR circuit showing current I and \\(V_{R}\\) along +x axis, \\(V_{L}\\) along +y axis, \\(V_{C}\\) along −y axis, net reactive voltage (\\(V_{L}\\) − \\(V_{C}\\)) along +y axis, and resultant emf E at phase angle φ above I.",
+      "[1 mark] (c)(i) In device X, current lags voltage by π/2, so X is an inductor (½ mark); in device Y, current is in phase with voltage, so Y is a resistor (½ mark).",
+      "[1 mark] (c)(ii) \\(X_{L}\\) = 220 / 0.25 = 880 Ω and R = 220 / 0.25 = 880 Ω; for series combination Z = √(R² + \\(X_{L}\\)²) = 880√2 Ω.",
+      "[1 mark] Current I = V / Z = 220 / (880√2) = 0.177 A."
+    ],
+    "finalAnswer": "(c)(i) X is inductor, Y is resistor; (c)(ii) 0.177 A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q33",
+    "solutionFigureSpec": "(a) Two separate first-quadrant graphs: left plot \\(X_{L}\\) vs f as a straight line from origin with positive slope; right plot \\(X_{C}\\) vs f as a downward-sloping hyperbola approaching both axes. (b) Phasor diagram with origin O: horizontal axis rightward for I and \\(V_{R}\\), vertical upward for \\(V_{L}\\) and (\\(V_{L}\\) − \\(V_{C}\\)), vertical downward for \\(V_{C}\\), resultant vector E from O to (\\(V_{R}\\), \\(V_{L}\\) − \\(V_{C}\\)) making angle φ with I."
+  },
+  {
+    "id": "C12P-SQP-2023-24-33B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Resonance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "a. A series LCR circuit is connected to an ac source. Using the phasor diagram, derive the expression for the impedance of the circuit.\nb. Plot a graph to show the variation of current with frequency of the ac source, explaining the nature of its variation for two different resistances R₁ and R₂ (R₁ < R₂) at resonance.",
+    "solutionSteps": [
+      "[1 mark] Diagram: (a) Series LCR circuit and its phasor diagram showing I and \\(V_{R}\\) along +x axis, \\(V_{L}\\) along +y axis, \\(V_{C}\\) along −y axis, (\\(V_{L}\\) − \\(V_{C}\\)) along +y axis, and resultant E at angle φ.",
+      "[3 marks] (a) With E = E₀ sin ωt, \\(V_{R}\\) = IR (in phase with I), \\(V_{L}\\) = I\\(X_{L}\\) (leads I by 90°), \\(V_{C}\\) = I\\(X_{C}\\) (lags I by 90°). Assuming \\(V_{L}\\) > \\(V_{C}\\), E² = \\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))² = I²[R² + (\\(X_{L}\\) − \\(X_{C}\\))²], so I = E / √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] = E / Z, where impedance Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] and tan φ = (\\(X_{L}\\) − \\(X_{C}\\)) / R.",
+      "[1 mark] Diagram: (b) Resonance curve of Current vs Frequency showing two bell-shaped curves peaking at the same resonant frequency ω₀: sharper and taller curve (i) for R₁ and broader, lower curve (ii) for R₂ (since R₁ < R₂, peak current I_max = E/R is higher for R₁)."
+    ],
+    "finalAnswer": "(a) Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]; (b) Curve (i) for R₁ has higher and sharper peak at ω₀ than curve (ii) for R₂.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q33",
+    "solutionFigureSpec": "(a) Series LCR circuit with R, L, C and AC source, alongside phasor diagram with I and \\(V_{R}\\) along +x, \\(V_{L}\\) and (\\(V_{L}\\) − \\(V_{C}\\)) along +y, \\(V_{C}\\) along −y, resultant E at angle φ. (b) Current (y-axis) vs Frequency (x-axis) graph with vertical line at resonant frequency ω₀, showing two symmetric resonance peaks: taller sharper curve labelled (i) for R₁ and shorter broader curve labelled (ii) for R₂."
+  },
+  {
+    "id": "C12P-SQP-2024-25-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Series LCR circuit (phasors)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "In a series LCR circuit, the voltage across the resistance, capacitance and inductance is 10 V each. If the capacitance is short circuited the voltage across the inductance will be",
+    "options": [
+      "10 V",
+      "10√2 V",
+      "10/√2 V",
+      "20 V"
+    ],
+    "answer": "10/√2 V",
+    "solutionSteps": [
+      "[1 mark] Option C: Initially \\(X_{C}\\) = \\(X_{L}\\) = R so V_s = IR = 10 V; when C is short-circuited, Z = √(R² + R²) = R√2, so \\(V_{L}\\) = I'\\(X_{L}\\) = (10 / (√2 R)) × R = 10/√2 V = 5√2 V."
+    ],
+    "finalAnswer": "C",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q6"
+  },
+  {
+    "id": "C12P-SQP-2024-25-32B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(II) a) With the help of a diagram, explain the principle of a device which changes a low ac voltage into a high voltage. Deduce the expression for the ratio of secondary voltage to the primary voltage in terms of the ratio of the number of turns of primary and secondary winding. For an ideal transformer, obtain the ratio of primary and secondary currents in terms of the ratio of the voltages in the secondary and primary coils.\nb) Write any two sources of the energy losses which occur in actual transformers.\nc) A step-up transformer converts a low input voltage into a high output voltage. Does it violate law of conservation of energy? Explain.",
+    "solutionSteps": [
+      "[1 mark] (a) Principle of transformer (mutual induction): Alternating current in primary coil P produces changing magnetic flux in the laminated soft-iron core, inducing an alternating emf in secondary coil S.",
+      "[½ mark] Diagram: Laminated soft-iron rectangular core with primary coil P (\\(N_{P}\\) turns) on one limb and secondary coil S (\\(N_{S}\\) turns) on the other.",
+      "[½ mark] \\(φ_{P}\\) = \\(N_{P}\\) BA, \\(φ_{S}\\) = \\(N_{S}\\) BA ⇒ \\(e_{S}\\) = \\(N_{S}\\) A(dB/dt) and \\(e_{P}\\) = \\(N_{P}\\) A(dB/dt).",
+      "[½ mark] Dividing gives \\(e_{S}\\)/\\(e_{P}\\) = \\(N_{S}\\)/\\(N_{P}\\).",
+      "[½ mark] For an ideal transformer, \\(e_{S}\\) \\(i_{S}\\) = \\(e_{P}\\) \\(i_{P}\\) ⇒ \\(i_{P}\\)/\\(i_{S}\\) = \\(e_{S}\\)/\\(e_{P}\\) = \\(N_{S}\\)/\\(N_{P}\\).",
+      "[1 mark] (b) Any two sources of energy loss: eddy current losses and flux leakage losses (or hysteresis loss / copper loss).",
+      "[1 mark] (c) No, it does not violate conservation of energy; when output voltage increases, output current decreases automatically keeping power (P = VI) the same."
+    ],
+    "finalAnswer": "(a) \\(e_{S}\\)/\\(e_{P}\\) = \\(N_{S}\\)/\\(N_{P}\\) = \\(i_{P}\\)/\\(i_{S}\\); (b) Eddy current and flux leakage losses; (c) No, current decreases as voltage increases",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q32",
+    "solutionFigureSpec": "Rectangular laminated soft-iron core with primary winding P (fewer turns) on the left arm and secondary winding S (more turns) on the right arm."
+  },
+  {
     "id": "C12P-SQP-2025-26-03",
     "classLevel": "12",
     "subject": "Physics",

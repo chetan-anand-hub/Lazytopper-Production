@@ -2564,7 +2564,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "questionText": "Describe briefly Geiger-Marsden scattering experiment. Depict the graph showing the variation of number of scattered particles detected with the scattering angle. How did this graph lead to the discovery of the nucleus ?",
     "solutionSteps": [
       "[1 mark] Experiment: a beam of α-particles from a radioactive source is directed at a thin gold foil, and the scattered particles are counted at different angles with a detector",
-      "[1 mark] Graph: the number of scattered particles is very large at small angles and falls steeply as the scattering angle increases, with a very small number at large angles",
+      "[1 mark] Diagram: number of scattered particles against scattering angle: very large at small angles, falling steeply as the angle increases, very small at large angles",
       "[1 mark] Conclusion: only a tiny fraction of α-particles rebounded back, so head-on collisions are rare; the positive charge and mass are concentrated in a very small volume, the nucleus"
     ],
     "finalAnswer": "Large-angle scattering is rare, so the positive charge is concentrated in a tiny nucleus",

@@ -607,15 +607,15 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "questionText": "In a series LCR circuit, the plot of I_max vs ω is shown in Fig 7.3. Find the bandwidth and mark in the figure.",
     "solutionSteps": [
       "[1 mark] The bandwidth is between the frequencies at which I_m = I_max/√2 ≈ 0.7 I_max.",
-      "[1 mark] From the curve these are 0.8 rad/s and 1.2 rad/s: Δω = 1.2 − 0.8 = 0.4 rad/s (marked between the two points on the curve)."
+      "[½ mark] From the curve these are ω₁ = 0.8 rad/s and ω₂ = 1.2 rad/s: Δω = 1.2 − 0.8 = 0.4 rad/s.",
+      "[½ mark] Diagram: on the given resonance curve, a horizontal line at I = I_max/√2 ≈ 0.7 A cuts the curve at ω₁ = 0.8 rad/s and ω₂ = 1.2 rad/s; the bandwidth Δω = ω₂ − ω₁ is marked by a double-headed arrow between them"
     ],
     "finalAnswer": "Δω = 1.2 − 0.8 = 0.4 rad/s",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 7, Q7.18 (VSA)",
     "requiresDiagram": true,
     "diagramDescription": "Resonance curve of a series LCR circuit: current amplitude I (A) against ω (rad/s), peaking at about 1 A near ω = 1 rad/s.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "The given resonance curve (I against ω, peak about 1 A at ω = 1 rad/s) with a dashed horizontal line at I ≈ 0.7 A; dashed verticals from its two intersections down to ω₁ = 0.8 rad/s and ω₂ = 1.2 rad/s; a double-headed arrow between them labelled Δω = 0.4 rad/s."
   },
   {
     "id": "C12P-EXEMP-7-vsa-19",

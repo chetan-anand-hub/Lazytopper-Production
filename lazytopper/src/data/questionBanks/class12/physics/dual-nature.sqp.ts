@@ -382,6 +382,152 @@ export const C12P_DUAL_NATURE_SQP: C12PRow[] = [
     "solutionFigureSpec": "(b) Three photocurrent–potential curves with the same saturation level, with stopping-potential intercepts −V₃ < −V₂ < −V₁ increasing in magnitude with frequency; (c) three curves with the same intercept −V₀ and saturation currents increasing with intensity (I₃ highest)."
   },
   {
+    "id": "C12P-SQP-2023-24-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A metallic plate exposed to white light emits electrons. For which of the following colours of light, the stopping potential will be maximum?",
+    "options": [
+      "Blue",
+      "Yellow",
+      "Red",
+      "Violet"
+    ],
+    "answer": "Violet",
+    "solutionSteps": [
+      "[1 mark] Option D: Higher the frequency, greater is the stopping potential; violet has the highest frequency among the given colours."
+    ],
+    "finalAnswer": "(d) Violet",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q3"
+  },
+  {
+    "id": "C12P-SQP-2023-24-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): For the radiation of a frequency greater than the threshold frequency, photoelectric current is proportional to the intensity of the radiation.\nReason (R): Greater the number of energy quanta available, greater is the number of electrons absorbing the energy quanta and greater is number of electrons coming out of the metal.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If both Assertion and Reason are true and Reason is correct explanation of Assertion.",
+    "solutionSteps": [
+      "[1 mark] Option A: Both Assertion and Reason are true and Reason is the correct explanation of Assertion."
+    ],
+    "finalAnswer": "(a) Both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q13"
+  },
+  {
+    "id": "C12P-SQP-2023-24-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The wavelength λ of a photon and the de Broglie wavelength of an electron of mass m have the same value. Show that the energy of the photon is 2λmc/h times the kinetic energy of the electron, where c and h have their usual meanings.",
+    "solutionSteps": [
+      "[½ mark] As λ = h / mv, v = h / mλ ...(i)",
+      "[½ mark] Energy of photon E = hc / λ",
+      "[½ mark] Kinetic energy of electron K = (1/2) mv² = (1/2) m (h² / m²λ²) ...(ii)",
+      "[½ mark] Simplifying equations (i) and (ii), E / K = 2λmc / h."
+    ],
+    "finalAnswer": "E / K = 2λmc / h",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q18"
+  },
+  {
+    "id": "C12P-SQP-2024-25-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): de Broglie's wavelength of a freely falling body keeps decreasing with time.\nReason (R): The momentum of the freely falling body increases with time.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+    "solutionSteps": [
+      "[1 mark] Option A: Both Assertion and Reason are true and Reason is the correct explanation of Assertion, since λ = h/p and p = mgt increases with time."
+    ],
+    "finalAnswer": "A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q16"
+  },
+  {
+    "id": "C12P-SQP-2024-25-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A platinum surface having work function 5.63 eV is illuminated by a monochromatic source of 1.6 × 10¹⁵ Hz. What will be the minimum wavelength associated with the ejected electron.",
+    "solutionSteps": [
+      "[½ mark] K_max = hν − φ₀ = (6.63 × 10⁻³⁴ × 1.6 × 10¹⁵ J) − 5.63 eV = 6.63 eV − 5.63 eV = 1.0 eV = 1.6 × 10⁻¹⁹ J",
+      "[½ mark] The minimum de Broglie wavelength belongs to the fastest electron: \\(λ_{\\mathrm{min}}\\) = h/√(2m\\(K_{\\mathrm{max}}\\))",
+      "[½ mark] \\(λ_{\\mathrm{min}}\\) = 6.63 × 10⁻³⁴ / √(2 × 9.1 × 10⁻³¹ × 1.6 × 10⁻¹⁹)",
+      "[½ mark] \\(λ_{\\mathrm{min}}\\) ≈ 1.23 × 10⁻⁹ m (1.23 nm)"
+    ],
+    "finalAnswer": "\\(λ_{\\mathrm{min}}\\) ≈ 1.23 × 10⁻⁹ m",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q17"
+  },
+  {
+    "id": "C12P-SQP-2024-25-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Case Study Based Question: Photoelectric effect\nIt is the phenomenon of emission of electrons from a metallic surface when light of a suitable frequency is incident on it. The emitted electrons are called photoelectrons. Nearly all metals exhibit this effect with ultraviolet light but alkali metals like lithium, sodium, potassium, cesium etc. show this effect even with visible light. It is an instantaneous process i.e. photoelectrons are emitted as soon as the light is incident on the metal surface. The number of photoelectrons emitted per second is directly proportional to the intensity of the incident radiation. The maximum kinetic energy of the photoelectrons emitted from a given metal surface is independent of the intensity of the incident light and depends only on the frequency of the incident light. For a given metal surface there is a certain minimum value of the frequency of the incident light below which emission of photoelectrons does not occur.\n(I) In a photoelectric experiment plate current is plotted against anode potential.\n(A) A and B will have same intensities while B and C will have different frequencies\n(B) B and C will have different intensities while A and B will have different frequencies\n(C) A and B will have different intensities while B and C will have equal frequencies\n(D) B and C will have equal intensities while A and B will have same frequencies.\n(II) Photoelectrons are emitted when a zinc plate is\n(A) Heated (B) hammered (C) Irradiated by ultraviolet light (D) subjected to a high pressure\n(III) The threshold frequency for photoelectric effect on sodium corresponds to a wavelength of 500 nm. Its work function is about\n(A) 4 × 10⁻¹⁹ J (B) 1 J (C) 2 × 10⁻¹⁹ J (D) 3 × 10⁻¹⁹ J\n(IV)(a) The maximum kinetic energy of photoelectrons emitted from a surface when photons of energy 6 eV fall on it is 4 eV. The stopping potential is\n(A) 2 V (B) 4 V (C) 6 V (D) 10 V\nOR\n(IV)(b) The minimum energy required to remove an electron from a substance is called its\n(A) work function (B) kinetic energy (C) stopping potential (D) potential energy",
+    "solutionSteps": [
+      "[1 mark] (I) Option D: B and C have the same saturation current (equal intensities), while A and B have the same stopping potential (same frequencies).",
+      "[1 mark] (II) Option C: Irradiated by ultraviolet light.",
+      "[1 mark] (III) Option A: φ₀ = hc/λ₀ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (500 × 10⁻⁹) ≈ 4 × 10⁻¹⁹ J.",
+      "[1 mark] (IV)(a) Option B (4 V, since eV₀ = K_max = 4 eV) OR (IV)(b) Option A (work function)."
+    ],
+    "finalAnswer": "(I) D; (II) C; (III) A; (IV)(a) B OR (IV)(b) A",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of plate current I vs anode potential V showing three curves A, B, and C: A and B share the same stopping potential, while B and C share the same saturation current."
+  },
+  {
     "id": "C12P-SQP-2025-26-21B",
     "classLevel": "12",
     "subject": "Physics",

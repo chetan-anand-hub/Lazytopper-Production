@@ -915,7 +915,8 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) A plane wavefront of light of wavelength 'λ' is incident normally on a narrow slit of width 'a' and a diffraction pattern is observed on a screen at a distance 'D' from the slit.\n(i) Depict the intensity distribution in the pattern observed.\n(ii) Obtain the expression for the first maximum from the central maximum.",
     "solutionSteps": [
-      "[1½ marks] (i) Intensity distribution curve: tall central maximum with much weaker secondary maxima on both sides, minima at a sinθ = ±λ, ±2λ.",
+      "[1 mark] (i) Diagram: intensity against position (or angle) on the screen: tall central maximum with much weaker secondary maxima on both sides",
+      "[½ mark] Labels: minima at a sinθ = ±λ, ±2λ (θ = ±λ/a, ±2λ/a)",
       "[½ mark] (ii) For secondary maxima, a sin θ = (n + ½)λ",
       "[½ mark] For the first maximum n = 1: a sin θ = 3λ/2; for small θ, θ = 3λ/2a",
       "[½ mark] x/D = θ = 3λ/2a ⇒ x = 3λD/2a"
@@ -2522,7 +2523,8 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Draw the shape of intensity distribution curve of the fringes due to diffraction at a single slit.\n(b) Derive the relation for the power of combination of two lenses placed in contact co-axially.",
     "solutionSteps": [
-      "[1 mark] (a) Intensity distribution curve with a central maximum and weaker secondary maxima on both sides",
+      "[½ mark] (a) Diagram: intensity I (vertical) against angular position θ (or position on the screen): a broad, tall central maximum at θ = 0 with much weaker secondary maxima on both sides, falling in intensity away from the centre",
+      "[½ mark] Labels: minima marked at θ = ±λ/a, ±2λ/a; secondary maxima near ±3λ/2a, ±5λ/2a; axes I and θ",
       "[½ mark] (b) For the first lens A: 1/v₁ − 1/u = 1/f₁",
       "[½ mark] For the second lens B: 1/v − 1/v₁ = 1/f₂; adding gives 1/v − 1/u = 1/f₁ + 1/f₂",
       "[½ mark] For the equivalent single lens 1/v − 1/u = 1/f, so 1/f = 1/f₁ + 1/f₂",
@@ -2533,9 +2535,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/S/3",
     "sourcePaper": "CBSE Compartment 2024 · 55/S/3 · Q28",
-    "solutionFigureSpec": "Intensity versus position on the screen: a tall central maximum and much weaker secondary maxima on both sides.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Graph of intensity I (vertical) against angle θ (horizontal): tall central peak at θ = 0, minima at θ = ±λ/a and ±2λ/a, small secondary maxima near ±3λ/2a and ±5λ/2a."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-18A",
@@ -3745,7 +3745,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) In a single-slit diffraction experiment, light of wavelength λ illuminates the slit of width ‘a’. The diffraction pattern is observed on a screen kept at a distance D from the slits.\n(i) Depict variation of intensity in the fringe pattern with the angular position of the fringes.\n(ii) How is the linear width of central maximum affected when separation between the slit and the screen is decreased ?",
     "solutionSteps": [
-      "[1 mark] (i) Graph: intensity versus angle θ – a broad central maximum at θ = 0 and much weaker, narrower secondary maxima on both sides, with minima at θ = ±λ/a, ±2λ/a …",
+      "[1 mark] (i) Diagram: intensity against angle θ – a broad central maximum at θ = 0 and much weaker, narrower secondary maxima on both sides, with minima at θ = ±λ/a, ±2λ/a …",
       "[1 mark] (ii) Linear width of central maximum = 2λD/a ∝ D, so it decreases when D is decreased"
     ],
     "authoredStepIdx": [

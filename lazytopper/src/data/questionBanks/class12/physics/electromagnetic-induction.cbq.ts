@@ -334,20 +334,18 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "questionText": "A uniform magnetic field B exists in a direction perpendicular to the plane of motion of a conductor of length l translating at a velocity v as shown in the figures below.\nWrite an expression for induced emf in each case. Draw a figure representing the induced emf by an equivalent battery in each case.",
     "solutionSteps": [
       "[½ mark] For Fig a: ε = v_⊥ l B = v l B sin θ",
-      "[½ mark] Diagram (Fig a): Equivalent battery between P and Q with positive terminal at P and negative terminal at Q.",
+      "[½ mark] (Fig a) Diagram: equivalent battery between P and Q with positive terminal at P and negative terminal at Q.",
       "[½ mark] For Fig b: ε = v_⊥ l B = v l B cos θ",
-      "[½ mark] Diagram (Fig b): Equivalent battery between P and Q with positive terminal at P and negative terminal at Q.",
+      "[½ mark] (Fig b) Diagram: equivalent battery between P and Q with positive terminal at P and negative terminal at Q.",
       "[½ mark] For Fig c: ε = 0",
-      "[½ mark] Diagram (Fig c): Straight conducting segment between A and B with no equivalent battery (zero emf)."
+      "[½ mark] (Fig c) Diagram: straight conducting segment between A and B with no equivalent battery (zero emf)."
     ],
     "finalAnswer": "Fig a: ε = vlB sin θ; Fig b: ε = vlB cos θ; Fig c: ε = 0",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q85",
     "requiresDiagram": true,
     "diagramDescription": "Three figures (Fig a, Fig b, Fig c) showing a rod of length l moving at velocity v at different angles in a uniform magnetic field B into the page",
-    "solutionFigureSpec": "Three separate diagrams: (Fig a) Rod PQ replaced by a cell with positive terminal toward P and negative toward Q; (Fig b) Rod PQ replaced by a cell with positive terminal toward P and negative toward Q; (Fig c) Plain wire segment AB with no cell.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Three separate diagrams: (Fig a) Rod PQ replaced by a cell with positive terminal toward P and negative toward Q; (Fig b) Rod PQ replaced by a cell with positive terminal toward P and negative toward Q; (Fig c) Plain wire segment AB with no cell."
   },
   {
     "id": "C12P-CFPQ1-086",
@@ -362,8 +360,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "ADC is a semi-circular loop of conducting wire of radius r and centred at O. The initial position of the loop with respect to the magnetic field is shown in fig 1. The loop is then pulled into the magnetic field (fig 2.) and makes two complete rotations about point O.\n(a) Plot a graph between the induced current I and the angle of rotation θ for two complete periods of rotations.\n(b) Depict the above graph in case the loop ADC revolves with angular frequency ω' > ω. Keep all other conditions fixed as earlier. Give a reason for the change depicted in the graph.",
     "solutionSteps": [
-      "[1 mark] Diagram (a): Square-wave graph of induced current I versus angle of rotation θ from 0 to 4π (constant positive value for 0 to π, equal negative value for π to 2π, positive for 2π to 3π, negative for 3π to 4π).",
-      "[1 mark] Diagram (b): Square-wave graph of induced current I versus θ from 0 to 4π with the same angular intervals (0, π, 2π, 3π, 4π) but a larger amplitude than in part (a).",
+      "[1 mark] (a) Diagram: square-wave graph of induced current I versus angle of rotation θ from 0 to 4π (constant positive value for 0 to π, equal negative value for π to 2π, positive for 2π to 3π, negative for 3π to 4π).",
+      "[1 mark] (b) Diagram: square-wave graph of induced current I versus θ from 0 to 4π with the same angular intervals (0, π, 2π, 3π, 4π) but a larger amplitude than in part (a).",
       "[1 mark] Reason: As angular frequency increases, the rate of change in the flux linked with the loop increases. This increases the induced emf and hence the corresponding value of the induced current also increases."
     ],
     "finalAnswer": "Square-wave I vs θ graphs over 0 to 4π; higher ω' increases the amplitude of I while keeping the angular period 2π unchanged.",
@@ -371,9 +369,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q86",
     "requiresDiagram": true,
     "diagramDescription": "Fig 1 and Fig 2 showing semi-circular conducting loop ADC centred at O rotating with angular velocity ω across the boundary of a uniform magnetic field B into the page",
-    "solutionFigureSpec": "Two I vs θ graphs with θ-axis marked at 0, π, 2π, 3π, 4π: (a) alternating constant rectangular pulses of height +I₀ (0–π, 2π–3π) and −I₀ (π–2π, 3π–4π); (b) identical angular intervals with taller rectangular pulses of height +I'₀ and −I'₀ (I'₀ > I₀).",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Two I vs θ graphs with θ-axis marked at 0, π, 2π, 3π, 4π: (a) alternating constant rectangular pulses of height +I₀ (0–π, 2π–3π) and −I₀ (π–2π, 3π–4π); (b) identical angular intervals with taller rectangular pulses of height +I'₀ and −I'₀ (I'₀ > I₀)."
   },
   {
     "id": "C12P-CFPQ1-087",

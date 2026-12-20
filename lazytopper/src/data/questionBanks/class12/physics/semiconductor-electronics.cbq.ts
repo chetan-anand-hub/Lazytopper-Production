@@ -221,7 +221,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "questionText": "Read the following paragraph and answer the questions that follow.\nFor most mobile devices, the voltage to recharge the battery is typically 5 volts of direct current. In India, the current supplied to our homes is alternating current at 220 V and at a frequency of 50 Hz. Fatima designed a simplified version of a mobile phone charger. She made a circuit using a centre tap transformer and two similar silicon diodes D₁ and D₂ as shown below. Study the diagram below and answer the questions that follow.\n(a) Can Fatima also charge the battery of a phone by connecting the battery directly to the ac power supply? Give reason.\n(b) The graph of the potential barrier (V) vs width of the depletion region (x), when D₁ is unbiased at room temperature, is shown below. Plot a comparative graph of the potential barrier (V) vs width of the depletion region (x) of D₁ at room temperature when the voltage at A is negative with respect to voltage at centre tap. Give reason. OR If the battery of the phone is directly connected to the output terminals of the secondary coil of the transformer, will it get charged? Justify your answer.\n(c) What will be the output frequency across the phone's battery when the orientation of D₂ is reversed in fig. 1 and the centre-tapped three-output transformer is replaced by a two-output step-down transformer? Justify your answer.",
     "solutionSteps": [
       "[1 mark] (a) No (½ mark); mobile devices require 5 V DC, and connecting directly to 220 V AC causes excess current producing large heat that can destroy the phone (½ mark).",
-      "[1 mark] (b) D₁ is reverse biased, so both depletion-region width and potential barrier increase (½ mark). Diagram: Comparative V(x) vs x graph showing a higher potential barrier (> 0.7 V) and wider depletion region than the unbiased curve (½ mark). OR (b) Secondary coil supplies AC, so the battery charges in one half-cycle and discharges in the next half-cycle (½ mark); hence charging will not take place (½ mark).",
+      "[½ mark] (b) D₁ is reverse biased, so both depletion-region width and potential barrier increase. OR (b) The secondary coil supplies AC, so the battery charges in one half-cycle and discharges in the next half-cycle.",
+      "[½ mark] (b) Diagram: comparative V(x) against x graph: the reverse-biased curve has a higher potential barrier (> 0.7 V) and a wider depletion region than the unbiased curve. OR (b) Hence charging will not take place.",
       "[2 marks] (c) Both D₁ and D₂ are forward-biased in one half-cycle and reverse-biased in the next, so the combination behaves as a half-wave rectifier (1 mark); only one half of the AC voltage is rectified per cycle (½ mark), so output frequency is 50 Hz (½ mark)."
     ],
     "finalAnswer": "(a) No; (b) Barrier height and depletion width both increase (OR: No charging); (c) 50 Hz",
@@ -229,9 +230,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q29",
     "requiresDiagram": true,
     "diagramDescription": "circuit: centre-tap transformer with 220 V 50 Hz AC input, two diodes D₁ and D₂, and phone battery; plus unbiased V(x) vs x graph showing 0.7 V barrier",
-    "solutionFigureSpec": "Comparative graph of V(x) on y-axis vs depletion width x on x-axis: show original unbiased curve with barrier height 0.7 V and width x₀, and a second curve for reverse-biased D₁ with greater barrier height (> 0.7 V) and greater depletion width (> x₀).",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Comparative graph of V(x) on y-axis vs depletion width x on x-axis: show original unbiased curve with barrier height 0.7 V and width x₀, and a second curve for reverse-biased D₁ with greater barrier height (> 0.7 V) and greater depletion width (> x₀)."
   },
   {
     "id": "C12P-APQ-2023-24-S2-09",

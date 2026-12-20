@@ -456,7 +456,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "[½ mark] (ii) Momentum p = h/λ",
       "[½ mark] Since \\(λ_{\\mathrm{electron}}\\) > \\(λ_{\\mathrm{proton}}\\), the momentum of the electron is lesser",
       "[½ mark] (b) λ = h/p (momentum is inversely proportional to the de Broglie wavelength)",
-      "[½ mark] Graph of λ against p: a rectangular hyperbola"
+      "[½ mark] Diagram: graph of λ against p: a rectangular hyperbola (or p against 1/λ: a straight line through the origin of slope h)"
     ],
     "finalAnswer": "(i) Electron; (ii) electron; λ = h/p",
     "isCompetencyBased": false,
@@ -467,7 +467,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/4/2 · Q22B",
       "CBSE Board 2019 · 55/4/3 · Q22B"
     ],
-    "solutionFigureSpec": "p (y) against 1/λ (x): straight line through the origin with slope h."
+    "solutionFigureSpec": "Graph of de Broglie wavelength λ (vertical) against momentum p (horizontal): a rectangular hyperbola λ = h/p falling towards the p-axis."
   },
   {
     "id": "C12P-PYQ-2019-55-4-2-05",
@@ -566,9 +566,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q20",
     "requiresDiagram": true,
-    "diagramDescription": "Straight-line plot of \\(v_{\\mathrm{max}}\\)² against ν with intercepts labelled l and n.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "diagramDescription": "Straight-line plot of \\(v_{\\mathrm{max}}\\)² against ν with intercepts labelled l and n."
   },
   {
     "id": "C12P-PYQ-2019-55-5-2-05",
@@ -759,16 +757,14 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Observation 1: a threshold frequency exists below which no photoelectrons are emitted.",
       "[½ mark] Observation 2: the kinetic energy of photoelectrons depends linearly on frequency and is independent of intensity.",
-      "[1 mark] (b) Photocurrent versus anode potential graph (current rises with positive potential and saturates; falls to zero at the stopping potential on the negative side)."
+      "[1 mark] (b) Diagram: photocurrent against anode potential: zero at the stopping potential −V₀, rising as the potential increases and saturating at positive potential"
     ],
     "finalAnswer": "Threshold frequency; K_max independent of intensity.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q26B",
-    "solutionFigureSpec": "Photocurrent (y) versus anode potential V (x): curve starts at zero at −V₀, rises through the origin and saturates at positive potential.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Photocurrent (y) versus anode potential V (x): curve starts at zero at −V₀, rises through the origin and saturates at positive potential."
   },
   {
     "id": "C12P-PYQ-2020-55-2-1-19",
@@ -1662,7 +1658,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Use Einstein's photoelectric equation to depict the variation of the maximum kinetic energy (E_k) of electrons emitted, with the frequency (ν) of the incident radiation.\n(b) A photosensitive surface is illuminated with a beam of (i) yellow light, and (ii) red light, both of the same intensity.\nIn which case will\n(I) photoelectrons have more E_k ?\n(II) more numbers of electrons be emitted ?\nJustify your answer in each case.",
     "solutionSteps": [
-      "[1 mark] (a) Graph of E_k = hν − φ₀: straight line with positive slope h, intercept on the ν-axis at ν₀ and negative intercept −φ₀ on the E_k axis.",
+      "[1 mark] (a) Diagram: E_k = hν − φ₀ against ν: straight line with positive slope h, intercept ν₀ on the ν-axis (E_k = 0 below ν₀) and extrapolated intercept −φ₀ on the E_k axis",
       "[½ mark] (b)(I) E_k = hν − φ₀ and \\(ν_{\\mathrm{yellow}}\\) > \\(ν_{\\mathrm{red}}\\)",
       "[½ mark] So photoelectrons have more E_k for yellow light.",
       "[1 mark] (II) For the same intensity, the number of photons per unit area per unit time is more for red light (\\(N_{R}\\) > \\(N_{Y}\\)), so more photoelectrons are emitted with red light."
@@ -2527,9 +2523,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/2",
     "sourcePaper": "CBSE Board 2023 · 55/5/2 · Q11",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of V₀ (vertical) versus 1/λ (horizontal): a straight line AB rising steeply from an intercept B on the 1/λ axis.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "diagramDescription": "Graph of V₀ (vertical) versus 1/λ (horizontal): a straight line AB rising steeply from an intercept B on the 1/λ axis."
   },
   {
     "id": "C12P-PYQ-2023-55-5-2-30B",
@@ -3473,9 +3467,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "In photoelectric effect experiment, show the variation of\n(a) photocurrent with collector plate potential for a given surface for different intensities of incident radiation. Do the curves meet at any point ? If so, why ?\n(b) photocurrent with intensity of radiation incident on a surface keeping the frequency and plate potential fixed.",
     "solutionSteps": [
-      "[1 mark] (a) Graph of photocurrent versus collector plate potential for different intensities",
+      "[1 mark] (a) Diagram: photocurrent against collector plate potential for intensities I₃ > I₂ > I₁: different saturation currents, all curves reaching zero at the same stopping potential −V₀",
       "[1 mark] Yes, the curves meet at the stopping potential, since the energy of photons (and hence photoelectrons) does not depend on intensity and at the stopping potential the current reduces to zero",
-      "[1 mark] (b) Graph of photocurrent versus intensity: a straight line through the origin"
+      "[1 mark] (b) Diagram: photocurrent against intensity: a straight line through the origin"
     ],
     "finalAnswer": "Curves meet at the stopping potential; photocurrent is proportional to intensity",
     "isCompetencyBased": false,
@@ -3754,9 +3748,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/3",
-    "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q26",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q26"
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-20",

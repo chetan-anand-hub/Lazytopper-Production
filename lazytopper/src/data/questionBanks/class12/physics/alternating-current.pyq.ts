@@ -198,7 +198,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) An ac circuit as shown in the figure has an inductor of inductance L and a resistor of resistance R connected in series. Using the phasor diagram, explain why the voltage in the circuit will lead the current in phase.\n(b) The potential difference across the resistor is 160 V and that across the inductor is 120 V. Find the effective value of the applied voltage. If the effective current in the circuit be 1·0 A, calculate the total impedance of the circuit.\n(c) What will be the potential difference in the circuit when direct current is passed through the circuit ?",
     "solutionSteps": [
-      "[1 mark] (a) Phasor diagram: \\(V_{R}\\) is in phase with I and \\(V_{L}\\) is ahead of I by π/2; hence the resultant voltage (voltage in the circuit) leads \\(V_{R}\\) and therefore the current",
+      "[1 mark] (a) Diagram: phasor diagram with I and \\(V_{R}\\) along the same line, \\(V_{L}\\) ahead of I by π/2 and the resultant V; V leads \\(V_{R}\\), and therefore the current",
       "[½ mark] (b) V = √(\\(V_{R}\\)² + \\(V_{L}\\)²) = √(160² + 120²)",
       "[½ mark] = 200 V",
       "[½ mark] Impedance Z = V/I = 200/1 = 200 Ω",
@@ -214,7 +214,8 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/3/3 · Q13A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Series circuit of an inductor L and a resistor R across a source ε = ε₀ sin ωt."
+    "diagramDescription": "Series circuit of an inductor L and a resistor R across a source ε = ε₀ sin ωt.",
+    "solutionFigureSpec": "Phasor diagram: I and \\(V_{R}\\) drawn along the horizontal axis (arrows), \\(V_{L}\\) drawn vertically upward (90° ahead of I), resultant V as the diagonal of the rectangle on \\(V_{R}\\) and \\(V_{L}\\), with the phase angle φ between V and I marked (tan φ = \\(V_{L}\\)/\\(V_{R}\\))."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-18B",
@@ -3687,22 +3688,22 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "(a) Differentiate between inductive reactance, capacitive reactance and impedance of an ac circuit.\n(b) An ideal inductor and an ideal capacitor are connected in series across an ac voltage. Plot a graph showing variation of net reactance of the circuit with frequency of the applied ac voltage.",
     "solutionSteps": [
       "[1 mark] (a) Inductive reactance \\(X_{L}\\) = ωL (opposition of an inductor, increases with frequency); capacitive reactance \\(X_{C}\\) = 1/ωC (opposition of a capacitor, decreases with frequency)",
-      "[1 mark] Impedance Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] is the total opposition of the circuit (resistance and reactances combined)",
-      "[1 mark] (b) Net reactance X = ωL – 1/ωC: large negative (capacitive) at low f, zero at the resonant frequency f₀ = 1/(2π√LC) and positive (inductive) at higher f – graph of X against f"
+      "[1 mark] Impedance Z = √[R² + (\\(X_{L}\\) – \\(X_{C}\\))²] is the total opposition of the circuit (resistance and reactances combined)",
+      "[½ mark] (b) Net reactance X = ωL – 1/ωC: negative (capacitive) and large at low f, zero at the resonant frequency f₀ = 1/(2π√LC), positive (inductive) and rising at higher f",
+      "[½ mark] Diagram: graph of net reactance X (vertical) against frequency f (horizontal), rising from large negative values, crossing the f-axis at f₀ and increasing almost linearly beyond it"
     ],
     "authoredStepIdx": [
       0,
       1,
-      2
+      2,
+      3
     ],
     "finalAnswer": "X = ωL – 1/ωC, zero at f₀",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/2",
     "sourcePaper": "CBSE Board 2026 · 55/5/2 · Q22",
-    "solutionFigureSpec": "Graph of net reactance X (vertical) against frequency f (horizontal): a curve rising from large negative values at small f, crossing the f-axis at the resonant frequency f₀ and continuing upward as a straight-like line.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Graph of net reactance X (vertical) against frequency f (horizontal): a curve rising from large negative values at small f, crossing the f-axis at the resonant frequency f₀ and continuing upward as a straight-like line."
   },
   {
     "id": "C12P-PYQ-2026-55-5-3-23",

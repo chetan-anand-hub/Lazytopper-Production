@@ -943,9 +943,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "(a) 0.2 A; (b) 1100 Ω",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q39",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q39"
   },
   {
     "id": "C12P-CFPQ2-040",

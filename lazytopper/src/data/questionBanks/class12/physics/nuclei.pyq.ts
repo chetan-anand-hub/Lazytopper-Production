@@ -431,8 +431,8 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Depict the variation of the potential energy of a pair of nucleons with the separation between them.\n(b) Imagine the fission of a ⁵⁶₂₆Fe into two equal fragments of ²⁸₁₃Al nucleus. Is the fission energetically possible ? Justify your answer by working out Q value of the process.\nGiven : m(⁵⁶₂₆Fe) = 55·93494 u, m(²⁸₁₃Al) = 27·98191 u.",
     "solutionSteps": [
-      "[1½ marks] (a) Graph of potential energy vs separation: minimum of about −40 MeV at about 0.8 fm, steeply rising (repulsive) below, tending to zero at large separation.",
-      "[1 mark] (b) Mass difference = 55.93494 − 2 × 27.98191 = −0.02442 u",
+      "[1½ marks] (a) Diagram: potential energy against separation r: a minimum (most negative) at about r₀ ≈ 0.8 fm, rising steeply (repulsive) below r₀ and tending to zero at large separation",
+      "[1 mark] (b) Mass difference = 55.93494 − 2 × 27.98191 = −0.02888 u",
       "[½ mark] Q is negative, so the fission is not energetically possible."
     ],
     "finalAnswer": "Δm = −0.02442 u, Q < 0, so the fission of Fe-56 into two Al-28 nuclei is not energetically possible.",
