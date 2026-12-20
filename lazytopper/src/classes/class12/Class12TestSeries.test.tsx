@@ -116,8 +116,9 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       expect(picker.querySelectorAll(".lt-tsc-tiles .lt-tsc-tile").length).toBe(50);
       expect(screen.getByTestId("ts-start").textContent).toBe("Start Maths · Full-Length Test 1 →");
       expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/1`);
-      fireEvent.click(screen.getByTestId("ts-pick-mock-7"));
-      expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/7`);
+      // TS-TILE-OPEN-1: a full-length tile opens its test (a link, same href Start would use).
+      expect(screen.getByTestId("ts-pick-mock-7").tagName).toBe("A");
+      expect(screen.getByTestId("ts-pick-mock-7").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/7`);
       expect(picker.textContent).toMatch(/Easier|Standard|Harder/);
       // never a Class 10 product or the Board Pass on this page
       // C12-PRICE-1499: ₹1,499 is now the Class 12 price itself, so the leak check names Class 10's figures instead (Test Series
