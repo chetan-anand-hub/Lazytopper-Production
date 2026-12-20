@@ -29,6 +29,7 @@ import { formatDuration, questionTimeRows, tsAnalysisDisabled, WEAK_EMPTY_LINE, 
 import type { TestAnalysisPanelProps } from "./TestAnalysisPanel";
 import { loadQuestionTimes } from "./questionTimes";
 import MistakeNotebook, { formatMarks } from "./MistakeNotebook";
+import { notebookGradeIndex, notebookRowKey, type NotebookGradeIndex, type NotebookPdfSource } from "./notebookPdfSource";
 import "./testAnalysis.css";
 
 const NOTEBOOK_ANCHOR = "lt-tsa-notebook";
@@ -36,7 +37,7 @@ const NOTEBOOK_ANCHOR = "lt-tsa-notebook";
 const SolutionFigure = lazyWithRetry(() => import("../../diagrams/SolutionFigure"));
 const TIME_ROWS_WHEN_NONE_OVER = 3;
 
-type Hist = { status: "idle" | "loading" | "ready" | "error"; rows: C12AnalysedQuestion[]; worksheetIds: string[]; bank: ReadonlyMap<string, CanonicalQuestion> | null };
+type Hist = { status: "idle" | "loading" | "ready" | "error"; rows: C12AnalysedQuestion[]; worksheetIds: string[]; bank: ReadonlyMap<string, CanonicalQuestion> | null; grades?: NotebookGradeIndex };
 
 /** The notebook row's "Open question": the question and its model answer (server solution, else the bank's own steps). */
 export function C12QuestionOpen({ row }: { row: C12AnalysedQuestion }) {
@@ -116,6 +117,7 @@ export default function C12TestAnalysisPanel(props: TestAnalysisPanelProps & { c
           bank,
           rows: analyseC12History(product, records, payloads, bank, worksheetId),
           worksheetIds: records.map((r) => String(r.worksheetId ?? "")),
+          grades: notebookGradeIndex(records, payloads),
         });
       })
       .catch(() => live && setHist({ status: "error", rows: [], worksheetIds: [], bank: null }));
@@ -142,12 +144,19 @@ export default function C12TestAnalysisPanel(props: TestAnalysisPanelProps & { c
     () => (hist.status === "ready" && uid ? c12WeekPlan({ product, weakest, notebookCount, takenWorksheetIds: taken }) : []),
     [hist.status, uid, product, weakest, notebookCount, taken],
   );
-  const byKey = useMemo(() => new Map(allRows.map((r) => [`${r.worksheetId}-${r.qNumber}`, r])), [allRows]);
+  const byKey = useMemo(() => new Map(allRows.map((r) => [notebookRowKey(r), r])), [allRows]);
+  // MISTAKE-NOTEBOOK-PDF-1: each notebook row's stored grade (this product's history) + the paper on screen, for the PDF report.
+  const pdfSource = useMemo<NotebookPdfSource>(() => {
+    const grades = new Map(hist.grades ?? []);
+    for (const [k, v] of notebookGradeIndex([], [], { worksheetId, response })) grades.set(k, v);
+    return { classLevel: "12", productLabel: c12.seriesName, c12Product: product, grades };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the page rebuilds `response` each render; its graded content is keyed by resultsKey
+  }, [hist.grades, worksheetId, resultsKey, c12.seriesName, product]);
 
   if (disabled || !response || !Array.isArray(response.results)) return null;
   const scrollToNotebook = () => document.getElementById(NOTEBOOK_ANCHOR)?.scrollIntoView({ behavior: "smooth", block: "start" });
   const openAction = (r: AnalysedQuestion) => {
-    const row = byKey.get(`${r.worksheetId}-${r.qNumber}`);
+    const row = byKey.get(notebookRowKey(r));
     return row ? <C12QuestionOpen row={row} /> : null;
   };
 
@@ -267,6 +276,7 @@ export default function C12TestAnalysisPanel(props: TestAnalysisPanelProps & { c
             subjectFilter={false}
             emptyLine={`No lost-marks questions in your ${c12.productLabel} chapter tests and full papers yet.`}
             renderEntryAction={openAction}
+            pdf={pdfSource}
           />
         </div>
       )}

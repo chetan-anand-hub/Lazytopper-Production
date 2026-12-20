@@ -136,7 +136,7 @@ export function analyseC12History(
           questionIds: Array.isArray(rec.questionIds) ? rec.questionIds : [],
         },
         bank,
-      ),
+      ).map((r) => ({ ...r, recordId: rec.id })),
     );
   }
   return out;

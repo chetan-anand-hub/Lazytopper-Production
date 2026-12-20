@@ -9,13 +9,18 @@
 //   • a download started long after the tap (a 22-page PDF takes up to a minute to build) can be blocked as "not user-initiated";
 //   • old iOS Safari (no `download` attribute) opens the blob over the app.
 // So the helper (1) tries the normal save where it works, and (2) ALWAYS leaves an honest, tappable "Your PDF is ready" bar with a
-// real link — a fresh tap is a fresh user gesture, so it works where the programmatic save did not. In a download-hostile browser
+// real link ("Download again" on a desktop) — a fresh tap is a fresh user gesture, so it works where the programmatic save did not. In a download-hostile browser
 // the bar is the primary path ("Open PDF" in a new tab, where the browser's own viewer can save / share it). Never a silent no-op.
 //
-// STABLE API (adopted by MISTAKE-NOTEBOOK-PDF-1 and later lanes):
-//   saveFile(blob, filename, opts?)  -> SaveOutcome            the one call
-//   isDownloadHostile(userAgent)     -> boolean                 PURE, exported for tests
-//   dismissDownloadReady()           -> void                    removes the bar (tests, page changes)
+// STABLE API (MISTAKE-NOTEBOOK-PDF-1's components/testAnalysis/pdfDelivery.ts is folded in here — ONE download helper):
+//   saveFile(blob, filename, opts?)  -> SaveOutcome            the one call (the helper shows its own "ready" bar)
+//   savePdfDoc(jsPdf, filename)      -> SaveOutcome            a jsPDF document through saveFile
+//   deliverPdfBlob(blob, filename)   -> PdfDelivery            for a host that shows its OWN "ready" link and owns the URL
+//   releasePdfUrl(url)               -> void                   releases a URL deliverPdfBlob made
+//   needsTapToDownload(ua, touch)    -> boolean                PURE: iOS (every browser) + in-app WebViews
+//   isDownloadHostile(userAgent)     -> boolean                PURE: in-app browsers / WebViews (no download manager)
+//   openElsewhereHint(userAgent)     -> string | null          PURE: "If it doesn't open, tap ⋮ → Open in Chrome" (in-app only)
+//   dismissDownloadReady()           -> void                   removes the bar (tests, page changes)
 // Plain DOM + one class-based stylesheet (no React, no inline style objects): it works on every surface, including ones that unmount.
 
 export type SaveOutcome =
@@ -33,6 +38,8 @@ export interface SaveFileOptions {
   userAgent?: string;
   doc?: Document;
   urlApi?: Pick<typeof URL, "createObjectURL" | "revokeObjectURL">;
+  /** Test seam for the bar's "Share" button (navigator by default). */
+  nav?: { canShare?: (d: { files?: File[] }) => boolean; share?: (d: { files?: File[] }) => Promise<void> };
   /** How long the bar (and its object URL) lives. Default 2 minutes in a download-hostile browser, 30 s elsewhere. */
   keepMs?: number;
 }
@@ -51,6 +58,70 @@ export function isDownloadHostile(userAgent: string | null | undefined): boolean
     if (m && Number(m[1]) < 13) return true;
   }
   return false;
+}
+
+/**
+ * DOWNLOAD-ROBUST-1 (review): an in-app browser often refuses to open a `blob:` URL (Android WebView especially). The bar says how
+ * to get out to a real browser, where the file opens and saves. Null outside in-app browsers. PURE.
+ */
+export function openElsewhereHint(userAgent: string | null | undefined): string | null {
+  const ua = String(userAgent || "");
+  if (!isDownloadHostile(ua)) return null;
+  if (/\b(iPhone|iPad|iPod)\b/i.test(ua)) return "If it doesn't open, tap ··· (or the share icon) → Open in Safari.";
+  return "If it doesn't open, tap ⋮ → Open in Chrome (or Open in browser).";
+}
+
+/** openElsewhereHint for THIS browser (a host shows it beside its own tap link without reading the user agent itself). */
+export function openElsewhereHintHere(): string | null {
+  return openElsewhereHint(typeof navigator !== "undefined" ? navigator.userAgent : "");
+}
+
+/* ── MISTAKE-NOTEBOOK-PDF-1's delivery (folded in, same behaviour): the HOST shows the link and owns the URL ───────────────── */
+
+export type PdfDelivery = { status: "saved" | "tap"; url: string; filename: string };
+
+const IN_APP_UA = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Line\/|MicroMessenger|; wv\)/i;
+const IOS_UA = /iPad|iPhone|iPod/i;
+
+/** True where a delayed (not-on-tap) download is not reliable: iOS (Safari and every iOS browser) and in-app WebViews. PURE. */
+export function needsTapToDownload(userAgent: string | null | undefined, maxTouchPoints = 0): boolean {
+  const ua = String(userAgent ?? "");
+  if (IN_APP_UA.test(ua) || isDownloadHostile(ua)) return true;
+  if (IOS_UA.test(ua)) return true;
+  // iPadOS reports itself as a Mac; a touch Mac is an iPad.
+  return /Macintosh/i.test(ua) && maxTouchPoints > 1;
+}
+
+/** Hands a finished PDF to the browser; the CALLER owns the returned URL (releasePdfUrl) and shows a link on "tap". Never throws
+ *  for a blocked download: it returns "tap" so the page can show the link. */
+export function deliverPdfBlob(blob: Blob, filename: string, env: { userAgent?: string; maxTouchPoints?: number } = {}): PdfDelivery {
+  const ua = env.userAgent ?? (typeof navigator !== "undefined" ? navigator.userAgent : "");
+  const touch = env.maxTouchPoints ?? (typeof navigator !== "undefined" ? navigator.maxTouchPoints || 0 : 0);
+  const url = URL.createObjectURL(blob);
+  if (needsTapToDownload(ua, touch)) return { status: "tap", url, filename };
+  try {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return { status: "saved", url, filename };
+  } catch {
+    return { status: "tap", url, filename };
+  }
+}
+
+/** Releases a URL deliverPdfBlob made (safe on null / an already released URL). */
+export function releasePdfUrl(url: string | null | undefined): void {
+  if (!url) return;
+  try {
+    URL.revokeObjectURL(url);
+  } catch {
+    /* already released */
+  }
 }
 
 const BAR_ID = "lt-dlready";
@@ -121,7 +192,8 @@ export function saveFile(blob: Blob, filename: string, opts: SaveFileOptions = {
     }
   }
 
-  // 2. The ready bar — always, with a real link the student can tap (a fresh gesture).
+  // 2. The ready bar — always, with a real link the student can tap (a fresh gesture). No browser API confirms that a download
+  //    started, so on a desktop the bar is worded as a quiet "Download again" (never "Didn't download?"), and leaves after 30 s.
   dismissDownloadReady();
   ensureCss(doc);
   const bar = doc.createElement("div");
@@ -133,7 +205,7 @@ export function saveFile(blob: Blob, filename: string, opts: SaveFileOptions = {
   lead.className = "lt-dlready__lead";
   lead.textContent = hostile
     ? `${opts.readyLabel ?? (pdf ? "Your PDF is ready" : "Your file is ready")} — tap to open it, then save or share from there.`
-    : `${opts.readyLabel ?? (pdf ? "Your PDF is ready" : "Your file is ready")}. Didn't download?`;
+    : `${opts.readyLabel ?? (pdf ? "Your PDF is ready" : "Your file is ready")}.`;
   const link = doc.createElement("a");
   link.className = "lt-dlready__btn";
   link.href = url;
@@ -144,7 +216,7 @@ export function saveFile(blob: Blob, filename: string, opts: SaveFileOptions = {
     link.textContent = pdf ? "Open PDF" : "Open file";
   } else {
     link.download = filename;
-    link.textContent = pdf ? "Download PDF" : "Download";
+    link.textContent = "Download again";
   }
   const close = doc.createElement("button");
   close.type = "button";
@@ -152,7 +224,40 @@ export function saveFile(blob: Blob, filename: string, opts: SaveFileOptions = {
   close.setAttribute("aria-label", "Close");
   close.textContent = "✕";
   close.addEventListener("click", () => dismissDownloadReady());
-  bar.append(lead, link, close);
+  const parts: HTMLElement[] = [lead, link];
+  // An in-app browser: the file can also go out through the OS share sheet (WhatsApp, Drive, Files) where it can share files.
+  const nav = opts.nav ?? (typeof navigator !== "undefined" ? (navigator as unknown as SaveFileOptions["nav"]) : undefined);
+  if (hostile && nav && typeof nav.share === "function" && typeof nav.canShare === "function" && typeof File !== "undefined") {
+    let file: File | null = null;
+    try {
+      file = new File([blob], filename, { type: blob.type || (pdf ? "application/pdf" : "application/octet-stream") });
+      if (!nav.canShare({ files: [file] })) file = null;
+    } catch {
+      file = null;
+    }
+    if (file) {
+      const share = doc.createElement("button");
+      share.type = "button";
+      share.className = "lt-dlready__btn lt-dlready__btn--ghost";
+      share.setAttribute("data-testid", "download-ready-share");
+      share.textContent = "Share";
+      const f = file;
+      share.addEventListener("click", () => {
+        void nav.share?.({ files: [f] }).catch(() => {});
+      });
+      parts.push(share);
+    }
+  }
+  parts.push(close);
+  const hint = hostile ? openElsewhereHint(ua) : null;
+  if (hint) {
+    const h = doc.createElement("span");
+    h.className = "lt-dlready__hint";
+    h.setAttribute("data-testid", "download-ready-hint");
+    h.textContent = hint;
+    parts.push(h);
+  }
+  bar.append(...parts);
   doc.body.appendChild(bar);
   const keepMs = opts.keepMs ?? (hostile ? 120_000 : 30_000);
   current = { el: bar, url, urlApi, timer: keepMs > 0 ? setTimeout(() => dismissDownloadReady(), keepMs) : null };
@@ -189,5 +294,8 @@ const DLREADY_CSS = `
   flex: none; padding: 8px 14px; border-radius: 999px; background: var(--lt-green-fill, #257e55); color: #fff; font-weight: 700;
   text-decoration: none; white-space: nowrap;
 }
+.lt-dlready { flex-wrap: wrap; }
+.lt-dlready__btn--ghost { background: transparent; border: 1.5px solid var(--lt-green-fill, #257e55); color: #f6f8fb; cursor: pointer; font: inherit; font-weight: 700; }
+.lt-dlready__hint { flex-basis: 100%; font-size: 12.5px; color: #cfd7e2; }
 .lt-dlready__x { flex: none; background: none; border: 0; color: #9fb0c6; font-size: 16px; cursor: pointer; padding: 4px 6px; }
 `;

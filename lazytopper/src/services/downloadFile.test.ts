@@ -4,7 +4,7 @@
 //   pnpm exec vitest run --maxWorkers=1 src/services/downloadFile.test.ts
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { dismissDownloadReady, isDownloadHostile, saveFile, savePdfDoc } from "./downloadFile";
+import { dismissDownloadReady, isDownloadHostile, needsTapToDownload, openElsewhereHint, saveFile, savePdfDoc } from "./downloadFile";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const ANDROID_CHROME = "Mozilla/5.0 (Linux; Android 14; SM-A145F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36";
@@ -49,8 +49,10 @@ describe("saveFile", () => {
     const link = document.querySelector('[data-testid="download-ready-link"]') as HTMLAnchorElement;
     expect(link.getAttribute("href")).toBe("blob:x/0");
     expect(link.download).toBe("FM-C12C-02-S1-graded.pdf");
-    expect(link.textContent).toBe("Download PDF");
-    expect(document.querySelector('[data-testid="download-ready"]')?.textContent).toMatch(/Your PDF is ready\. Didn't download\?/);
+    expect(link.textContent).toBe("Download again");
+    expect(document.querySelector('[data-testid="download-ready"]')?.textContent).toMatch(/Your PDF is ready\./);
+    expect(document.querySelector('[data-testid="download-ready"]')?.textContent).not.toMatch(/Didn't download/);
+    expect(document.querySelector('[data-testid="download-ready-hint"]')).toBeNull();
   });
 
   it("an in-app browser (WhatsApp): no silent anchor click - an 'Open PDF' link in a new tab is the path", () => {
@@ -64,6 +66,26 @@ describe("saveFile", () => {
     expect(link.target).toBe("_blank");
     expect(link.textContent).toBe("Open PDF");
     expect(document.querySelector('[data-testid="download-ready"]')?.textContent).toMatch(/tap to open it/);
+    // review: Android WebViews often refuse a blob: link - the bar says how to get to Chrome
+    expect(document.querySelector('[data-testid="download-ready-hint"]')?.textContent).toMatch(/Open in Chrome/);
+  });
+
+  it("iOS in-app: the hint says Safari; a browser that can share files gets a Share button on the bar", async () => {
+    const u = urlApi();
+    const shared: unknown[] = [];
+    const nav = { canShare: () => true, share: async (d: unknown) => { shared.push(d); } };
+    saveFile(pdfBlob(), "answer-key.pdf", { userAgent: INSTAGRAM_IOS, urlApi: u.api, nav });
+    expect(document.querySelector('[data-testid="download-ready-hint"]')?.textContent).toMatch(/Open in Safari/);
+    (document.querySelector('[data-testid="download-ready-share"]') as HTMLButtonElement).click();
+    await Promise.resolve();
+    expect(shared).toHaveLength(1);
+  });
+
+  it("the folded-in notebook delivery: tap on iOS / in-app, saved on desktop; openElsewhereHint only in-app", () => {
+    expect(needsTapToDownload(IOS_SAFARI)).toBe(true);
+    expect(needsTapToDownload(CHROME)).toBe(false);
+    expect(openElsewhereHint(CHROME)).toBeNull();
+    expect(openElsewhereHint(ANDROID_WV)).toMatch(/Chrome/);
   });
 
   it("no object URLs (or no document): 'unsupported' - the caller shows its own failure line; nothing half-done", () => {

@@ -58,3 +58,8 @@ export function satKeyLabel(code: string): string {
   return `⤓ Answer key for the paper you sat (${code})`;
 }
 export const CURRENT_KEY_LABEL = "⤓ Answer key — current version (PDF)";
+
+/** DOWNLOAD-ROBUST-1 (review): the sat version's key could not be rebuilt (a question the bank no longer serves) - said plainly,
+ *  never the generic "couldn't make the PDF". */
+export const SAT_KEY_REBUILD_FAILED_LINE =
+  "We couldn't rebuild the paper you sat to make its answer key. Its worked solutions are on that result in My results.";

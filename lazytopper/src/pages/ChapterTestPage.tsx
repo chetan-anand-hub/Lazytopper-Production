@@ -122,7 +122,7 @@ import {
 import ResultsScorecard, { revealGradedSheet } from "../components/results/ResultsScorecard";
 import { useDetailLock } from "../components/results/useDetailLock";
 import { downloadStoredPaperGradedSheet, hasStoredPaperSheet, storedPaperForSolutionKey } from "../services/storedPaperGradedSheet";
-import { CURRENT_KEY_LABEL, satEarlierVersion, satKeyLabel } from "../lib/satPaperVersion";
+import { CURRENT_KEY_LABEL, SAT_KEY_REBUILD_FAILED_LINE, satEarlierVersion, satKeyLabel } from "../lib/satPaperVersion";
 // FOLLOWUPS-1 B — the scorecard's tutor hop + the tutor's return to THIS saved scorecard.
 import {
   chapterTestDeltaLine,
@@ -1630,23 +1630,29 @@ export default function ChapterTestPage() {
     () => (paper && draw?.paper && paper === draw.paper ? satEarlierVersion(records, draw.paper) : null),
     [paper, draw, records],
   );
+  const [satKeyBusy, setSatKeyBusy] = useState(false);
   const downloadSatKey = useCallback(async () => {
     if (!satRecord || downloading || !seriesDownloadAccess) return;
-    setStartKeyBusy(true);
+    setSatKeyBusy(true);
     setDownloading(true);
     setPdfError(null);
     try {
       if (!(await guardDownload("chapter-test", String(satRecord.worksheetId ?? satRecord.id), chapterCover(topicKey)))) return;
       const sat = await storedPaperForSolutionKey(satRecord);
-      if (!sat) throw new Error("the paper you sat could not be rebuilt");
-      await exportWorksheetPdf(sat, "answers", satRecord.id);
+      if (!sat) {
+        setPdfError(SAT_KEY_REBUILD_FAILED_LINE); // review: say WHAT failed - the paper he sat could not be rebuilt
+        return;
+      }
+      setPdfProgress(PDF_MAKING_LINE);
+      await exportWorksheetPdf(sat, "answers", satRecord.id, { onProgress: onPdfProgress });
     } catch {
       setPdfError(PDF_EXPORT_FAILED_LINE); // honest, never a silent no-op
     } finally {
       setDownloading(false);
-      setStartKeyBusy(false);
+      setSatKeyBusy(false);
+      setPdfProgress(null);
     }
-  }, [satRecord, downloading, seriesDownloadAccess, guardDownload, topicKey]);
+  }, [satRecord, downloading, seriesDownloadAccess, guardDownload, topicKey, onPdfProgress]);
   // LIMITS-1 PR-2 — the graded sheet is the per-answer detail: the SAME server lock as the scorecard
   // (same kind + key) decides whether this page may print it. "open" when the flag is off.
   const gradedSheetOpen =
@@ -2469,7 +2475,7 @@ export default function ChapterTestPage() {
                           disabled={downloading}
                           data-testid="start-sat-answer-key"
                         >
-                          {satKeyLabel(satRecord.id)}
+                          {satKeyBusy ? pdfProgress || PDF_MAKING_LINE : satKeyLabel(satRecord.id)}
                         </button>
                       ) : null}
                       {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}

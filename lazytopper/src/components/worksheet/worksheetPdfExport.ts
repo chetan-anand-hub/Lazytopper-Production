@@ -310,6 +310,18 @@ interface CoreOptions extends WorksheetPdfOptions {
    * (katexPrintImages.ts) before the capture: html2canvas breaks them. Class 12 papers only; absent -> byte-for-byte as before.
    */
   mathImages?: boolean;
+  /**
+   * MISTAKE-NOTEBOOK-PDF-1 - hand the finished file to the caller (a Blob) instead of jsPDF's own save, so the caller's download
+   * helper can fall back on iOS Safari / in-app WebViews. Absent -> the shared download helper (savePdfDoc).
+   */
+  deliver?: (blob: Blob, filename: string) => void | Promise<void>;
+}
+
+/** Saves the finished document: the caller's `deliver` when given, else the ONE download helper (DOWNLOAD-ROBUST-1,
+ *  services/downloadFile.ts - jsPDF's own save only where a Blob cannot be offered). */
+async function finishPdf(pdf: Doc, filename: string, opts: CoreOptions): Promise<void> {
+  if (opts.deliver) await opts.deliver(pdf.output("blob") as Blob, filename);
+  else savePdfDoc(pdf, filename);
 }
 
 /**
@@ -1059,7 +1071,7 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       pdf.addImage(coverJpeg2, "JPEG", 0, 0, PAGE_W, PAGE_H);
     }
     lastPageEncodings = encodings;
-    savePdfDoc(pdf, filename); // DOWNLOAD-ROBUST-1: the one download path (services/downloadFile.ts)
+    await finishPdf(pdf, filename, opts);
     return filename;
   }
 }
@@ -1200,7 +1212,7 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
     }
     lastPageEncodings = Array.from({ length: bodyPages }, () => "text" as const);
     lastRender = { mode: "text", reason: null, stats: { ...list.stats, hostHeight: hostH, pageHeightsPx: edges.slice(1).map((e, i) => e - edges[i]), faces: [...fonts.faces, ...fonts.fallbacks].map((f) => f.pdfName), fontBytes: [...fonts.faces, ...fonts.fallbacks].reduce((s, f) => s + f.bytes.length, 0) } };
-    savePdfDoc(pdf, filename); // DOWNLOAD-ROBUST-1: the one download path (services/downloadFile.ts)
+    await finishPdf(pdf, filename, opts);
     return filename;
   } finally {
     await fonts.restore();
