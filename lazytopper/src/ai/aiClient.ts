@@ -368,7 +368,7 @@ export function isDailyLimitError(err: unknown): err is DailyLimitError {
  * tsconfig.app.json targets ES2022, so `instanceof` already works.)
  */
 /** PAPER-UPLOAD-24-1 - the words when the server's 409 check_in_progress carries none. */
-export const CHECK_IN_PROGRESS_FALLBACK = "Your last upload of this paper is still being checked. Wait for its result, then try again.";
+export const CHECK_IN_PROGRESS_FALLBACK = "Your last upload of this paper is still being checked. Your result will appear on this paper's page — you don't need to upload again.";
 
 /** REVEAL-ANSWER-1 - the server refused to mark a question the student revealed on this paper (409 `answer_revealed`). */
 export class AnswerRevealedError extends Error {

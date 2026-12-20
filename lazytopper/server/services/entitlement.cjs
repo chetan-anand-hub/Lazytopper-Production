@@ -285,7 +285,7 @@ const TEST_SERIES_GRADE_PATH = '/api/grade-worksheet';
 const TEST_SERIES_CHECKS_PER_PAPER = require('./testSeriesChecks.cjs').CHECKS_PER_PAPER;
 /** PAPER-UPLOAD-24-1: a paper whose only "used" check is this student's own upload still being finished (testSeriesChecks 'settling'). */
 const CHECK_IN_PROGRESS_CODE = 'check_in_progress';
-const CHECK_IN_PROGRESS_MESSAGE = "Your last upload of this paper is still being checked. Wait for its result (about a minute), then add any missing pages from the result — pages we couldn't find or read are re-checked without using a check.";
+const CHECK_IN_PROGRESS_MESSAGE = "Your last upload of this paper is still being checked. Your result will appear on this paper's page — you don't need to upload again.";
 const TEST_SERIES_ADMIT_EVENT = 'entitlement.test_series.admitted';
 const TEST_SERIES_REFUSE_EVENT_PREFIX = 'entitlement.test_series.refused.';
 const TEST_SERIES_FEATURE = Object.freeze({

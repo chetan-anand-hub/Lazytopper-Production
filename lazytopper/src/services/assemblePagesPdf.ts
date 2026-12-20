@@ -43,7 +43,7 @@ export interface EncodedPage {
 }
 
 /** Re-encode a page at (long edge, quality). Injected so tests can run without a canvas. */
-export type PageReencoder = (page: PdfPageInput, longEdge: number, quality: number) => Promise<EncodedPage>;
+export type PageReencoder = (page: PdfPageInput, longEdge: number, quality: number, opts?: { grey?: boolean }) => Promise<EncodedPage>;
 
 /** The rungs, tried in order, applied to EVERY page at once. Quality steps down at the
  *  full long edge first, then the edge drops to the 1,600 px floor — and never below. */
@@ -58,13 +58,28 @@ export const PDF_RUNGS: ReadonlyArray<readonly [number, number]> = [
   [PHOTO_MIN_LONG_EDGE, 0.4],
 ];
 
+/** PAPER-UPLOAD-24-1 (review): a FULL paper's tray (more than 8 pages) has these extra rungs AFTER the floor above, before giving
+ *  up - real phone photos of a 24-page paper can still be over the 6.5 MiB target at 1,600 px / q0.4. Handwriting stays legible at
+ *  1,400 px; the last rung drops colour (a JPEG in greyscale is markedly smaller). An 8-page tray never reaches these. */
+export const LONG_PAPER_EXTRA_RUNGS: ReadonlyArray<readonly [number, number, "grey"?]> = [
+  [1400, 0.35],
+  [1400, 0.3],
+  [1400, 0.35, "grey"],
+  [1200, 0.3, "grey"],
+];
+
 /** What a student reads when even the floor cannot fit. */
 export const PAGES_TOO_LARGE_MESSAGE =
   "These pages are too much to send in one go. Try fewer pages, or a closer photo of each answer.";
 
+/** PAPER-UPLOAD-24-1 (review): a full paper's tray never says "try fewer pages" (the whole paper is one check) - it says how to
+ *  finish: send what fits now; pages the check could not find are re-checked free from the scorecard. */
+export const PAPER_PAGES_TOO_LARGE_MESSAGE =
+  "These pages are too much for one upload. Send the first part now, then add the missing pages free from your scorecard.";
+
 export class PagesTooLargeError extends Error {
-  constructor() {
-    super(PAGES_TOO_LARGE_MESSAGE);
+  constructor(message: string = PAGES_TOO_LARGE_MESSAGE) {
+    super(message);
     this.name = "PagesTooLargeError";
   }
 }
@@ -88,7 +103,7 @@ function longEdgeOf(p: { width: number; height: number }): number {
 
 /** The default re-encoder: decode the prepared page (small — ≤ 2,000 px) and draw it
  *  at the rung's long edge and quality. */
-export const canvasReencoder: PageReencoder = async (page, longEdge, quality) => {
+export const canvasReencoder: PageReencoder = async (page, longEdge, quality, opts) => {
   const img = await new Promise<HTMLImageElement>((resolve, reject) => {
     const el = new Image();
     el.onload = () => resolve(el);
@@ -103,6 +118,8 @@ export const canvasReencoder: PageReencoder = async (page, longEdge, quality) =>
   if (!ctx) throw new Error("We couldn't prepare your pages on this device.");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // PAPER-UPLOAD-24-1: the long paper's last rungs are greyscale (a browser without canvas filters just keeps colour).
+  if (opts?.grey) ctx.filter = "grayscale(1)";
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   return {
     base64: canvas.toDataURL("image/jpeg", quality).split(",")[1] || "",
@@ -149,12 +166,14 @@ export async function assemblePagesPdf(
       quality: null,
     }));
   }
-  for (const [edge, quality] of opts.rungs ?? PDF_RUNGS) {
+  const longPaper = pages.length > MAX_UPLOAD_PAGES;
+  const ladder: ReadonlyArray<readonly [number, number, "grey"?]> = opts.rungs ?? (longPaper ? [...PDF_RUNGS, ...LONG_PAPER_EXTRA_RUNGS] : PDF_RUNGS);
+  for (const [edge, quality, grey] of ladder) {
     candidates.push(async () => {
       const encoded: EncodedPage[] = [];
       // One page at a time: never more than one decoded page in memory.
       for (const p of pages) {
-        encoded.push(await reencode(p, Math.min(edge, longEdgeOf(p)), quality));
+        encoded.push(await (grey ? reencode(p, Math.min(edge, longEdgeOf(p)), quality, { grey: true }) : reencode(p, Math.min(edge, longEdgeOf(p)), quality)));
       }
       return { encoded, quality };
     });
@@ -176,7 +195,7 @@ export async function assemblePagesPdf(
       pages: encoded.map((e) => ({ width: e.width, height: e.height, quality })),
     };
   }
-  throw new PagesTooLargeError();
+  throw new PagesTooLargeError(longPaper && !opts.rungs ? PAPER_PAGES_TOO_LARGE_MESSAGE : PAGES_TOO_LARGE_MESSAGE);
 }
 
 function buildPdf(mod: JsPdfModule, encoded: EncodedPage[]): Uint8Array {
