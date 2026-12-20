@@ -23,7 +23,6 @@ import {
 } from "../utils/authSignal";
 import OfferStrip from "../components/auth/OfferStrip";
 import SigningInScreen from "../components/auth/SigningInScreen";
-import VerifyEmailGate from "../components/auth/VerifyEmailGate";
 import { isSafeInternalPath } from "../utils/safeInternalPath";
 import { isClass12Route } from "../lib/nav/class12Route";
 import { safeSigninRedirect, withSigninRedirect } from "../services/freeCheckClient";
@@ -56,6 +55,9 @@ import {
   type GoogleFlow,
   type SigninIntent,
 } from "../services/signinIntent";
+// PAPER-UPLOAD-24-1 (PERF-3 headroom, entry chunk): the verify-your-email gate shows only after an email sign-up, so it loads then,
+// in its own chunk (as EmailLinkFinish does) - off the first load of every page.
+const VerifyEmailGate = lazy(() => import("../components/auth/VerifyEmailGate"));
 
 /** GOOGLE-REDIRECT-1 — how long the page waits for the redirect result before giving the buttons back. */
 export const REDIRECT_RESULT_WAIT_MS = 20_000;
@@ -2617,12 +2619,14 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
                 <EmailLinkFinish onCancel={() => setFinishLink(false)} />
               </Suspense>
             ) : step === "verify" ? (
-              <VerifyEmailGate
-                email={user?.email ?? trimmedEmail}
-                knownPassword={password || undefined}
-                onVerified={() => setVerificationCleared(true)}
-                onStartOver={handleStartOver}
-              />
+              <Suspense fallback={null}>
+                <VerifyEmailGate
+                  email={user?.email ?? trimmedEmail}
+                  knownPassword={password || undefined}
+                  onVerified={() => setVerificationCleared(true)}
+                  onStartOver={handleStartOver}
+                />
+              </Suspense>
             ) : step === "choose" ? (
               <>
                 {/* ── STEP 1 · THE DOOR ────────────────────────────────────

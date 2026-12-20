@@ -724,3 +724,29 @@ test('C12-CHECKS-2 · 402 bodies: owner exhausted on a Class 12 FULL paper (once
   assert.deepEqual(free.refusal.body.testSeries, { reason: 'exhausted', paperKey: 'TS12S-FM-01', checksPerPaper: 1, left: 0, policy: 'v2', freeTest: true });
   assert.equal(free.refusal.body.message, "You've had this paper checked once. Pages we couldn't read are re-uploaded free.");
 });
+
+/* ── PAPER-UPLOAD-24-1 · one sitting = one check, on EVERY Class 12 product (041 Standard, 241 Applied, 043 Chemistry) ──────── */
+
+test('PAPER-UPLOAD-24-1: on each Class 12 product, a second upload while the paper\'s own check is in flight is a 409 "still being checked" - never the 402 "checks used up" - and takes nothing', async () => {
+  const CHEM_TEXT = 'Calculate the molality of a solution of 2.5 g ethanoic acid in 75 g benzene.';
+  const manifest = indexManifest([
+    ...RAW,
+    entry('TS12C-FM-02', 'fm-c12c-02--', 'chem-b1', CHEM_TEXT, { family: 'c12-chem' }),
+  ]);
+  const cases = [
+    ['041 Standard', 'test_series_c12_std', BODY.std, 'TS-C12S-FM1'],
+    ['241 Applied', 'test_series_c12_app', BODY.app, 'TS-C12A-FM1'],
+    ['043 Chemistry', 'test_series_c12_chem', { worksheetId: 'fm-c12c-02--abc', questions: [q('chem-b1', 1, CHEM_TEXT)] }, 'TS12C-FM-02'],
+  ];
+  for (const [label, sku, body, paperKey] of cases) {
+    // one check used already; the second is in flight (a background job, not settled)
+    const s = setup({ sub: 'premium', packs: [pack(sku)], manifest, env: { TS_FREE_WRITTEN_CHECK_DISABLED: '1' }, seedUser: { testSeriesChecks: { [paperKey]: 1 } } });
+    const first = await ask(s, body);
+    assert.equal(first.refused, false, `${label}: the sitting's upload is admitted`);
+    const again = await ask(s, body);
+    assert.equal(again.refused, true, `${label}`);
+    assert.equal(again.sent[0].status, 409, `${label}: in flight is not "used up"`);
+    assert.equal(again.sent[0].body.code, 'check_in_progress', label);
+    assert.equal((freeFieldOf(s.db, 'testSeriesChecks') || {})[paperKey], 1, `${label}: nothing counted by the refused upload`);
+  }
+});

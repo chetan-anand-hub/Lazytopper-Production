@@ -17,7 +17,7 @@ const API_BASE = "/api"; // same origin; Vercel rewrites /api/* to the Railway b
 // The single source of truth for what a student may send — shared with every upload
 // affordance so the enforced number and the promised number can never diverge.
 // See uploadLimits.ts for the base64 arithmetic that makes "5 MB" impossible.
-import { MAX_UPLOAD_PDF_BYTES, formatUploadLimit } from "./uploadLimits";
+import { MAX_PAPER_UPLOAD_PAGES, MAX_UPLOAD_PAGES, MAX_UPLOAD_PDF_BYTES, formatUploadLimit } from "./uploadLimits";
 
 // The crop geometry and the compressor moved to the ONE shared photo step
 // (preparePhoto.ts, UPLOAD-2 R1). Re-exported here so every existing import of the
@@ -57,6 +57,14 @@ export interface QrSlot {
   pickupToken: string;
   expiresAt: number;
   variant: QrHandoffMode;
+  /** PAPER-UPLOAD-24-1: how many pages the phone's tray takes (server-validated: 8, or 24 on a paper slot). */
+  maxPages: number;
+}
+
+/** PAPER-UPLOAD-24-1: a slot's page cap as the server sent it - 24 only when it says exactly 24, else 8 (an older server, a
+ *  missing field). Mirrors the server allowlist (qrUploadChannel.cjs slotPagesFor). PURE. */
+export function slotPagesOf(raw: unknown): number {
+  return raw === MAX_PAPER_UPLOAD_PAGES ? MAX_PAPER_UPLOAD_PAGES : MAX_UPLOAD_PAGES;
 }
 
 export interface QrImagePayload {
@@ -87,7 +95,7 @@ export function buildQrUploadUrl(uploadToken: string): string {
  * Mint a slot. Requires a signed-in desktop student: every slot is tied to a real
  * uid so caps are per-UID (an IP cap would throttle a whole school behind one NAT).
  */
-export async function mintQrSlot(idToken: string, mode: QrHandoffMode): Promise<QrSlot | null> {
+export async function mintQrSlot(idToken: string, mode: QrHandoffMode, maxPages?: number): Promise<QrSlot | null> {
   try {
     const res = await fetch(`${API_BASE}/qr-upload/new`, {
       method: "POST",
@@ -97,7 +105,8 @@ export async function mintQrSlot(idToken: string, mode: QrHandoffMode): Promise<
       },
       // The host's shape travels with the slot, so the phone can lead with the right
       // words — it is reached by token alone and cannot otherwise know.
-      body: JSON.stringify({ variant: mode }),
+      // PAPER-UPLOAD-24-1: the host tray's page cap travels too (the server keeps only 8, or 24 on a "document" slot).
+      body: JSON.stringify(maxPages !== undefined ? { variant: mode, maxPages } : { variant: mode }),
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -108,6 +117,7 @@ export async function mintQrSlot(idToken: string, mode: QrHandoffMode): Promise<
       expiresAt: Number(data.expiresAt) || 0,
       variant:
         data.variant === "photo" ? "photo" : data.variant === "question" ? "question" : "document",
+      maxPages: slotPagesOf(data.maxPages),
     };
   } catch {
     return null;
@@ -119,7 +129,7 @@ export async function mintQrSlot(idToken: string, mode: QrHandoffMode): Promise<
  *  words to lead with. */
 export async function peekQrSlot(
   uploadToken: string,
-): Promise<{ state: QrSlotState; mode: QrHandoffMode }> {
+): Promise<{ state: QrSlotState; mode: QrHandoffMode; maxPages: number }> {
   try {
     const res = await fetch(`${API_BASE}/qr-upload/${encodeURIComponent(uploadToken)}/status`);
     const data = await res.json().catch(() => null);
@@ -128,11 +138,12 @@ export async function peekQrSlot(
     // the server persists it, so it must survive the read-back or the phone shows answer copy.
     const mode: QrHandoffMode =
       data?.variant === "photo" ? "photo" : data?.variant === "question" ? "question" : "document";
-    if (res.status === 503) return { state: "unavailable", mode };
-    if (!res.ok) return { state: data?.reason === "used" ? "used" : "expired", mode };
-    return { state: data?.state === "pending" ? "pending" : "used", mode };
+    const maxPages = slotPagesOf(data?.maxPages);
+    if (res.status === 503) return { state: "unavailable", mode, maxPages };
+    if (!res.ok) return { state: data?.reason === "used" ? "used" : "expired", mode, maxPages };
+    return { state: data?.state === "pending" ? "pending" : "used", mode, maxPages };
   } catch {
-    return { state: "expired", mode: "document" };
+    return { state: "expired", mode: "document", maxPages: MAX_UPLOAD_PAGES };
   }
 }
 

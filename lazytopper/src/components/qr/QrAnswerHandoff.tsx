@@ -69,6 +69,7 @@ export default function QrAnswerHandoff({
   onImageReceived,
   disabled = false,
   label = "Solved it on paper?",
+  maxPages,
 }: {
   /** What the HOST needs — "document" (CT / Full Mock / Worksheet: one multi-page PDF)
    *  or "photo" (a single handwritten answer). REQUIRED ON PURPOSE: no default, so a
@@ -79,6 +80,9 @@ export default function QrAnswerHandoff({
   onImageReceived: (payload: QrImagePayload) => void;
   disabled?: boolean;
   label?: string;
+  /** PAPER-UPLOAD-24-1: the host tray's page cap, carried on the slot to the phone (a full paper's 24). The server accepts only 8,
+   *  or 24 on a "document" slot; absent = 8, as before. */
+  maxPages?: number;
 }) {
   const isDesktop = useIsDesktop();
   const { user, getToken } = useAuth();
@@ -162,7 +166,7 @@ export default function QrAnswerHandoff({
       return;
     }
 
-    const slot = await mintQrSlot(idToken, mode);
+    const slot = await mintQrSlot(idToken, mode, maxPages);
     if (cancelledRef.current) return;
     if (!slot) {
       setError("Couldn't create a phone link just now. Please upload from this device.");
@@ -184,7 +188,7 @@ export default function QrAnswerHandoff({
     setQrDataUrl(dataUrl);
     setPhase("waiting");
     timerRef.current = window.setTimeout(poll, POLL_INTERVAL_MS);
-  }, [getToken, mode, poll, stopPolling]);
+  }, [getToken, mode, maxPages, poll, stopPolling]);
 
   const cancel = useCallback(() => {
     stopPolling();
