@@ -328,5 +328,392 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q137",
     "requiresDiagram": true,
     "diagramDescription": "Single-slit diffraction intensity distribution diagram on a viewing screen with minima labeled at y₂ (sin θ_dark = 2λ/a), y₁ (sin θ_dark = λ/a), −y₁ (sin θ_dark = −λ/a), and −y₂ (sin θ_dark = −2λ/a)."
+  },
+  {
+    "id": "C12P-CFPQ2-151",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Interference, coherent sources and sustained interference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Two superimposing waves are of amplitudes a₁ and a₂ and intensities are I₁ and I₂ respectively. If the ratio I₁ : I₂ is 1 : 16, what will be the ratio of their maximum to minimum intensities upon super-imposition?",
+    "options": [
+      "1/4",
+      "4/1",
+      "25/9",
+      "9/25"
+    ],
+    "answer": "25/9",
+    "solutionSteps": [
+      "[1 mark] Option C: Since I₁/I₂ = 1/16, a₁/a₂ = 1/4, so I_max/I_min = (a₁ + a₂)²/(a₁ − a₂)² = (1 + 4)²/(1 − 4)² = 25/9."
+    ],
+    "finalAnswer": "C. 25/9",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q151"
+  },
+  {
+    "id": "C12P-CFPQ2-152",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Interference, coherent sources and sustained interference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Two waves from a pair of coherent sources strike the screen at a point. For which of the following cases will the intensity of superimposed waves be maximum and hence resulting in constructive interference at the given point of observation?\nPath difference: 4λ/2, 3λ/2, 3λ\nPhase difference: 0, +5π, −2π",
+    "options": [
+      "Path difference = 3λ/2; 4λ/2 & Phase difference = 5π",
+      "Path difference = 4λ/2 & Phase difference = 0; +5π",
+      "Path difference = 3λ; 3λ/2 & Phase difference = −2π; 5π",
+      "Path difference = 3λ; 4λ/2 & Phase difference = 0, −2π"
+    ],
+    "answer": "Path difference = 3λ; 4λ/2 & Phase difference = 0, −2π",
+    "solutionSteps": [
+      "[1 mark] Option D: Constructive interference requires path difference = nλ (3λ and 4λ/2 = 2λ) and phase difference = 2nπ (0 and −2π)."
+    ],
+    "finalAnswer": "D. Path difference = 3λ; 4λ/2 & Phase difference = 0, −2π",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q152"
+  },
+  {
+    "id": "C12P-CFPQ2-154",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Wavefront and Huygens' principle",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following statements DOES NOT correctly comply with Huygens' Principle of constructing a secondary wavefront from a primary wavefront?",
+    "options": [
+      "After some time interval, the new position of the wave front is the surface tangent to the secondary wavelets.",
+      "Secondary wavelets propagate outward through a medium with speeds characteristic of waves in that medium.",
+      "A secondary wavefront is always a plane wavefront irrespective of whether the primary wavefront is planar or spherical.",
+      "All points on a given primary wave front are taken as point sources for the production of spherical secondary waves, called wavelets."
+    ],
+    "answer": "A secondary wavefront is always a plane wavefront irrespective of whether the primary wavefront is planar or spherical.",
+    "solutionSteps": [
+      "[1 mark] Option C: A spherical primary wavefront produces a spherical secondary wavefront, not always a plane wavefront."
+    ],
+    "finalAnswer": "C. A secondary wavefront is always a plane wavefront irrespective of whether the primary wavefront is planar or spherical.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q154"
+  },
+  {
+    "id": "C12P-CFPQ2-155",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Interference, coherent sources and sustained interference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following statements related to forming of interference patterns are correct?\nI. The light-wave interference pattern exists in three dimensions.\nII. There is a net energy flow from the slits to the screen in an interference pattern.\nIII. The light waves from the two slits overlap as they spread out and produce interference fringes on a screen placed opposite to the slits.\nIV. Two different but identical powered white light bulbs placed side by side would fail to produce an interference pattern on the screen.",
+    "options": [
+      "All are correct",
+      "Only I and II are correct",
+      "Only I, II and III are correct",
+      "Only II, III and IV are correct"
+    ],
+    "answer": "All are correct",
+    "solutionSteps": [
+      "[1 mark] Option A: Interference occurs throughout 3D space with net energy flow to the screen, overlapping waves from two slits form fringes, and independent bulbs are incoherent so they do not form a sustained interference pattern."
+    ],
+    "finalAnswer": "A. All are correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q155"
+  },
+  {
+    "id": "C12P-CFPQ2-156",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Interference, coherent sources and sustained interference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "When coherent light waves interfere to produce alternate bands of dark and bright interference bands, which of the following statement/s correctly identify the energy and intensity distribution across the interference bands?\n(I) Energy conservation is violated because energy disappears in the dark bands.\n(II) Intensity at the bright bands is four times the square of the amplitude of the individual waves.\n(III) The total energy leaving the slits is distributed among bright and dark bands and energy is conserved.\n(IV) Energy transferred by the light sources at the bright bands is same as carried by each of the individual waves.",
+    "options": [
+      "Statement I and II only",
+      "Statement I and IV only",
+      "Statement II and III only",
+      "Statement II and IV only"
+    ],
+    "answer": "Statement II and III only",
+    "solutionSteps": [
+      "[1 mark] Option C: In interference, energy is redistributed from dark to bright bands (conserved), and at bright bands I_max ∝ (2a)² = 4a²."
+    ],
+    "finalAnswer": "C. Statement II and III only",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q156"
+  },
+  {
+    "id": "C12P-CFPQ2-157",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Loud music being played on the TV in the adjacent room can be heard through the slightly open door of your study room. But you cannot see what is happening outside your room. Why is it that you can hear the sounds but unable to see through the narrow opening of the door?",
+    "options": [
+      "Sound waves can pass right through the walls, but light waves cannot.",
+      "The open door is a small slit for sound waves, but a large slit for light waves.",
+      "Light waves diffract efficiently through the single slit of the open doorway, but sound waves cannot.",
+      "Light waves can travel only along straight lines whereas sound waves can travel along curved paths."
+    ],
+    "answer": "The open door is a small slit for sound waves, but a large slit for light waves.",
+    "solutionSteps": [
+      "[1 mark] Option B: The doorway width is comparable to sound wavelengths (causing noticeable diffraction) but much larger than light wavelengths (negligible diffraction)."
+    ],
+    "finalAnswer": "B. The open door is a small slit for sound waves, but a large slit for light waves.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q157"
+  },
+  {
+    "id": "C12P-CFPQ2-168",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "In a Young's double slit experiment arrangement, each slit is illuminated with a light containing two wavelengths, 5890 Å and 5895 Å. Due to the dual wavelengths, the fringe patterns due to individual wavelengths overlap on the screen. Determine up to what order the fringes can be seen on the screen. (Note: Here the order of the fringes implies the nth fringe of each wavelength beyond which the interference patterns appear as continuous).",
+    "solutionSteps": [
+      "[½ mark] The fringes appear until the point where a maximum of one wavelength coincides with a minimum of the other.",
+      "[½ mark] 5895 × n = 5890 × (n + 1/2) (or equivalently 5890 × n = 5895 × (n + 1/2)).",
+      "[1 mark] Solving gives n = 589 (or 589.5 in the alternative equation), so fringes will be visible up to order 589 of 5895 Å (or 5890 Å)."
+    ],
+    "finalAnswer": "589",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q168"
+  },
+  {
+    "id": "C12P-CFPQ2-169",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A monochromatic light produces a fringe pattern on the screen in a double slit experimental set up. As the screen is moved towards the slits through a distance of 0.05 m, the fringe width on the screen changes by 3 × 10⁻⁵ m.\na. Does this change represent an increase or decrease in the fringe width of the pattern?\nb. Keeping the wavelength and separation between the slit's constant, determine the change in fringe width produced in case the screen is moved through a distance of 0.02 m from its initial position.",
+    "solutionSteps": [
+      "[½ mark] a. Decrease in fringe width.",
+      "[½ mark] b. As β = (D/d)λ, the change in fringe width as a function of D is Δβ = (ΔD/d)λ, so Δβ ∝ ΔD.",
+      "[1 mark] Δβ₂ = (ΔD₂/ΔD₁) × Δβ₁ = (0.02 / 0.05) × 3 × 10⁻⁵ = 1.2 × 10⁻⁵ m."
+    ],
+    "finalAnswer": "a. Decrease in fringe width; b. 1.2 × 10⁻⁵ m",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q169"
+  },
+  {
+    "id": "C12P-CFPQ2-170",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Fringe width of the interference pattern on the screen in a double slit experiment is β. Determine the fringe width if the whole apparatus is immersed in a liquid of refractive index n = 6/5.",
+    "solutionSteps": [
+      "[1 mark] As β = (D/d)λ, when immersed in a liquid, D and d remain constant while frequency f remains constant, so speed of light v and wavelength λ' change in the liquid.",
+      "[1 mark] Since λ' = v/f and λ = c/f, β'/β = λ'/λ = v/c = 1/n; hence β' = β/n = 5β/6."
+    ],
+    "finalAnswer": "5β/6",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q170"
+  },
+  {
+    "id": "C12P-CFPQ2-171",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A visible light source constituted of two wavelengths: λ = 520 nm and λ' = 420 nm is used in a double-slit interference experiment. Also given are distance between slits and the screen, D = 1.50 m and the slit width d = 0.025 mm. Find the order n of maxima of light of λ that will overlap with n' of light of λ' on the screen.",
+    "solutionSteps": [
+      "[1 mark] Condition for nth bright fringe of λ to overlap with n'th bright fringe of λ': nλD/d = n'λ'D/d.",
+      "[1 mark] n'/n = λ/λ' = 520/420 = 26/21; so the 26th bright fringe of 420 nm overlaps with the 21st bright fringe of 520 nm."
+    ],
+    "finalAnswer": "n = 21 (for 520 nm) and n' = 26 (for 420 nm)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q171"
+  },
+  {
+    "id": "C12P-CFPQ2-172",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A light of wavelength 500 nm is used to illuminate a double slit experiment. For a double slit with a separation of 0.4 mm, determine how far the screen should be placed from the slits in order that a dark fringe appears directly opposite to both the slits and only one bright fringe in between them.",
+    "solutionSteps": [
+      "[1 mark] For the first dark fringe to appear directly opposite each slit: y = (n + 1/2)(λD/d), with n = 0, y = d/2 = 0.2 × 10⁻³ m, d = 0.4 × 10⁻³ m, and λ = 500 × 10⁻⁹ m.",
+      "[1 mark] D = 2yd/λ = (2 × 0.2 × 10⁻³ × 0.4 × 10⁻³) / (500 × 10⁻⁹) = 0.32 m = 32 cm."
+    ],
+    "finalAnswer": "0.32 m (or 32 cm)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q172"
+  },
+  {
+    "id": "C12P-CFPQ2-173",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A coherent light beam of 500 nm wavelength strikes two slits, producing an interference pattern. The two slits are separated by 0.3 mm and the distance between the slits and the screen is 0.3 m. Determine the number of maxima observed across the perpendicular distance of y = −1 mm to y = +1 mm on the screen.",
+    "solutionSteps": [
+      "[1 mark] Given D = 0.3 m, d = 0.3 × 10⁻³ m, λ = 500 × 10⁻⁹ m. Using y = nλD/d at y = 1 × 10⁻³ m: n = yd/(Dλ) = (1 × 10⁻³ × 0.3 × 10⁻³) / (0.3 × 500 × 10⁻⁹) = 2.",
+      "[1 mark] Thus 2 maxima are formed on either side of the central maximum, giving a total count of 2 + 1 + 2 = 5 maxima across y = −1 mm to y = +1 mm."
+    ],
+    "finalAnswer": "5",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q173"
+  },
+  {
+    "id": "C12P-CFPQ2-174",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "In the double slit experiment, given that, d = 0.140 mm, D = 140 cm, λ = 600 nm, and y = 1.80 cm.\n(a) Determine the path difference δ for the rays from the two slits arriving at P.\n(b) Express this path difference in terms of wavelength λ.\n(c) Does the position P correspond to maxima, minima, or an intermediate condition?",
+    "solutionSteps": [
+      "[1 mark] (a) Path difference δ = yd/D = (1.8 × 10⁻² × 0.14 × 10⁻³) / 1.4 = 1.8 μm.",
+      "[1 mark] (b) δ/λ = n = (1.8 × 10⁻⁶) / (600 × 10⁻⁹) = 3, so δ = 3λ.",
+      "[1 mark] (c) Since n is an integer, the position P corresponds to a maximum."
+    ],
+    "finalAnswer": "(a) 1.8 μm; (b) 3λ; (c) Maxima",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q174",
+    "requiresDiagram": true,
+    "diagramDescription": "Double-slit setup showing slits S₁ and S₂ separated by d, screen at distance D, and rays from S₁ and S₂ meeting at point P on the screen."
+  },
+  {
+    "id": "C12P-CFPQ2-175",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two cars following each other enter a short tunnel. Car 1 plays music on FM station at frequency 100 MHz whereas Car 2 plays music on AM station at frequency 1000 kHz. Which radio station will continue to play the music while the car passes through the short tunnel? Explain your answer.",
+    "solutionSteps": [
+      "[½ mark] Wavelength of FM waves: λ = (3 × 10⁸) / (100 × 10⁶) = 3 m.",
+      "[½ mark] Wavelength of AM waves: λ = (3 × 10⁸) / (1 × 10⁶) = 300 m.",
+      "[½ mark] The width of the tunnel is of the order of the wavelength of FM waves, so FM waves can diffract and enter the tunnel; therefore Car 1 continues to play the music.",
+      "[½ mark] AM waves have a wavelength much larger than the average width of the tunnel and fail to diffract into the tunnel opening, so the AM signal fades away in Car 2."
+    ],
+    "finalAnswer": "FM station (Car 1)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q175"
+  },
+  {
+    "id": "C12P-CFPQ2-176",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A blue coloured alternate bands of diffraction pattern appears on a screen due to the blue light of wavelength λ passing through a single slit of width w. If the blue light is replaced with a green light of wavelength 1.5 λ, to what width should you change the slit in order to get the original pattern back?",
+    "solutionSteps": [
+      "[½ mark] The angle of diffraction depends on the ratio of wavelength to slit width: sin θ = ±nλ/a.",
+      "[½ mark] To keep the angle and fringe widths the same when wavelength increases by a factor of 1.5, the slit width must also be increased by a factor of 1.5, i.e., to 1.5 w."
+    ],
+    "finalAnswer": "1.5 w",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q176",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-CFPQ2-177",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Sea waves of wavelengths 25 m keep splashing at a 60 m wide opening in the wall barrier near the shore. The racing boats are parked on the other side of the wall barrier.\na. Determine two consecutive angles to the incident direction at which the boats can be parked, so that they experience minimum rocking motion.\nb. Which of these two angles will receive least disturbance?",
+    "solutionSteps": [
+      "[½ mark] a. The sea waves undergo diffraction at the 60 m wide opening; for minimum rocking, boats should be parked along the angles of the first and second diffraction minima.",
+      "[½ mark] Using sin θ = nλ/a for n = 1: sin θ₁ = 25/60 = 0.416 ⇒ θ₁ = sin⁻¹(0.416).",
+      "[½ mark] For n = 2: sin θ₂ = (2 × 25)/60 = 0.83 ⇒ θ₂ = sin⁻¹(0.83).",
+      "[½ mark] b. At the second minimum (θ₂ = sin⁻¹(0.83)), the disturbance on the boats will be negligible/least."
+    ],
+    "finalAnswer": "a. sin⁻¹(0.416) and sin⁻¹(0.83); b. Second minimum, sin⁻¹(0.83)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q177"
+  },
+  {
+    "id": "C12P-CFPQ2-178",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Monochromatic light produces a diffraction pattern through slit of width 1 mm on a screen that is 2 m away from the slits. If the width of central maxima in the diffraction pattern is 2 cm, determine the wavelength of the incident monochromatic light.",
+    "solutionSteps": [
+      "[1 mark] For small diffraction angles, θ = (Width of central maximum / 2) / D = (1 × 10⁻²) / 2 = 0.5 × 10⁻² rad.",
+      "[1 mark] Using λ = d × θ = 1 × 10⁻³ × 0.5 × 10⁻² = 0.5 × 10⁻⁵ m = 5000 nm."
+    ],
+    "finalAnswer": "5000 nm (or 5 × 10⁻⁶ m)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q178"
   }
 ];

@@ -29,6 +29,9 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     "finalAnswer": "D. For I: μᵣ < 1, χ < 0, For II: μᵣ > 1, χ > 0",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q7",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q57"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "Two rectangular blocks (I) and (II) in a uniform magnetic field B: in (I) field lines bend away from the block; in (II) field lines crowd into the block"
   },
@@ -280,5 +283,57 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     "finalAnswer": "(a) Opposite induced moment due to change in orbital speeds causes repulsion; (b) Attracted, paramagnetic materials; (c) Magnetisation increases until magnetic saturation; (d) Complete expulsion of field lines (B = 0), χ = −1, perfectly diamagnetic materials / superconductors.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q77"
+  },
+  {
+    "id": "C12P-CFPQ2-056",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Which of the following statements is INCORRECT for a magnetic dipole?",
+    "options": [
+      "A freely suspended magnetic dipole in a uniform magnetic field always turns to align parallel to the external magnetic field.",
+      "A magnetic dipole that is free to move in a non-uniform magnetic field can slide as well as rotate.",
+      "The torque required to hold a freely suspended magnetic dipole is maximum when the dipole is perpendicular to the direction of the external magnetic field.",
+      "A small angular displacement given to a magnetic dipole result in a simple harmonic motion about its original position, irrespective of its orientation in a uniform magnetic field."
+    ],
+    "answer": "A small angular displacement given to a magnetic dipole result in a simple harmonic motion about its original position, irrespective of its orientation in a uniform magnetic field.",
+    "solutionSteps": [
+      "[1 mark] Option D: A magnetic dipole executes SHM only for small angular displacements about its stable equilibrium position (aligned parallel to B), not for any arbitrary orientation."
+    ],
+    "finalAnswer": "D",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q56"
+  },
+  {
+    "id": "C12P-CFPQ2-060",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Consider the standard values of magnetic properties of three unknown metals.\nMetal P: μᵣ = 1.0003, χ = 3×10⁻⁴ SI units\nMetal Q: μᵣ = 0.99, χ = −9.63 SI units\nMetal R: μᵣ = 5000, χ = 4.9×10³ SI units\nIdentify which of the following does NOT suggest the expected behaviour of these metals.",
+    "options": [
+      "With the rise in temperature, the μᵣ value of R changes whereas for Q, it remains constant.",
+      "When placed in an identical external magnetizing field, the lines of magnetic field through metal R become denser as compared to metal P.",
+      "When placed in identical external magnetizing field B, the net magnetic field inside Q is more than B whereas the net magnetic field inside P is less than B.",
+      "If the applied external magnetizing field B is non-uniform and the metals are free to move, Q moves from stronger to weaker field points whereas R moves from weaker to stronger field points."
+    ],
+    "answer": "When placed in identical external magnetizing field B, the net magnetic field inside Q is more than B whereas the net magnetic field inside P is less than B.",
+    "solutionSteps": [
+      "[1 mark] Option C: Q is diamagnetic (μᵣ < 1, so net field inside Q is less than B) and P is paramagnetic (μᵣ > 1, so net field inside P is more than B); hence statement C is incorrect."
+    ],
+    "finalAnswer": "C",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q60"
   }
 ];

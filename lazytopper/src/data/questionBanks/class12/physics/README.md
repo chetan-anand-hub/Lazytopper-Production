@@ -55,8 +55,8 @@ reach the 39-mark floor), the figure bindings, `public/figures/c12-phys/*.webp` 
   options drawn as graphs kept with their labels), written back with `reviewed: false`; LOOK at each crop, fix the box if needed and set
   `reviewed: true` (`index.test.ts` refuses an unreviewed box). Crops are rendered by `scripts/c12chem/renderFigures.py` (200 dpi WebP).
   Booklet and SQP rows (PHYS-INGEST-2) are found by `figureSource()` from their rows file (APQ, SQP and CFPQ Vol 1 PDFs, all in one
-  `--src-root` folder) and located with findFigures.py's `booklet` layout (one question per table row); CFPQ Vol 1 was extracted in
-  per-chapter chunks, so a box found on chunk page p is stored against the whole booklet at page `CFPQ1_CHUNK_START[chunk] + p`. A
+  `--src-root` folder) and located with findFigures.py's `booklet` layout (one question per table row); CFPQ Vol 1 and Vol 2 were
+  extracted in chunks, so a box found on chunk page p is stored against the whole booklet at page `CFPQ<n>_CHUNK_START[chunk] + p`. A
   reviewed box with `noFigure: true` says the extraction's `figure` is a typeset table the stem already carries.
 - **C12-CHEM-SAFEGUARD-1**: once committed, the bank `.ts` files are the source of truth. A run that would change or drop a row the
   bank holds writes nothing and lists the rows; `--force` only when the inputs are known to be newer. Hand edits are allowed.

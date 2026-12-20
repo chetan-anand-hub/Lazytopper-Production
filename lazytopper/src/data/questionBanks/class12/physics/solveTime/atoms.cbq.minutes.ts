@@ -32,6 +32,11 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12P-CFPQ1-173": 5,
   "C12P-CFPQ1-176": 1,
   "C12P-CFPQ1-178": 1,
+  "C12P-CFPQ2-116": 1,
+  "C12P-CFPQ2-117": 1,
+  "C12P-CFPQ2-118": 1,
+  "C12P-CFPQ2-123": 6,
+  "C12P-CFPQ2-124": 2,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

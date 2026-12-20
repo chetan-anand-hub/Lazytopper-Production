@@ -28,7 +28,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "A. one",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q5"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q5",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q55"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-06",
@@ -54,7 +57,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "B. √2",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q6"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q6",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q50"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-26",
@@ -77,6 +83,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "finalAnswer": "(a) Downwards in the plane of the paper; (b)(i) No deviation; (b)(ii) Deviates upwards.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q26",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q83"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "alpha particle moving horizontally to the right with velocity v entering a uniform magnetic field B directed into the plane of the paper (marked with crosses)"
   },
@@ -437,7 +446,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "Square loop; 0.0250 N·m",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q66"
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q66",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q66"
+    ]
   },
   {
     "id": "C12P-CFPQ1-067",
@@ -459,6 +471,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "finalAnswer": "0.1 T",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q67",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q67"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "Ion beam entering a uniform magnetic field B (directed out of paper) and splitting into two curved paths labelled m₁ (reaching a Detector) and m₂ (smaller radius, missing the detector)."
   },
@@ -482,6 +497,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "finalAnswer": "(a) Perpendicular and into the page; (b) 0.04 T",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q68",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q75"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "x-y coordinate plane showing positive charge Q on the negative x-axis moving along +x, and positive charge P in the first quadrant at vertical distance 1 m above the x-axis moving along −x, both equidistant from the y-axis."
   },
@@ -503,7 +521,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "√3/4 N·m",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q69"
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q69",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q77"
+    ]
   },
   {
     "id": "C12P-CFPQ1-070",
@@ -548,5 +569,316 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "requiresDiagram": true,
     "diagramDescription": "Left: 3D axes with v along +x, E along +y, B along +z. Right: Region I between two horizontal plates containing uniform B directed out of the page (circled dots) and uniform E directed upward (+y), with +q entering horizontally from the left at velocity v.",
     "solutionFigureSpec": "Three separate diagrams of Region I (between two horizontal plates, B out of page as circled dots, upward arrow E on right): (1) Case 1 (F_E > F_B): trajectory entering horizontally from left and curving smoothly upward to the upper right; (2) Case 2 (F_E < F_B): trajectory entering horizontally from left and curving smoothly downward to the lower right; (3) Case 3 (F_E = F_B): straight horizontal arrow passing undeflected from left to right."
+  },
+  {
+    "id": "C12P-CFPQ2-049",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Biot-Savart law and the circular current loop",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Read the following points of comparison between electric and magnetic fields carefully.\ni. Both Coulomb's law and Biot-Savart's laws follow inverse square law.\nii. Both electric and magnetic field values depend upon the angle between the displacement vector and the field source.\niii. Electric field is produced by a scalar source whereas magnetic field is produced by a vector source.\niv. The direction of the magnetic field is along the displacement vector joining the field source and field point. On the other hand, the electric field is perpendicular to the plane containing the displacement vector joining the field source and the field point.\nIdentify the correct statements.",
+    "options": [
+      "only i and ii",
+      "only iii and iv",
+      "only ii and iv",
+      "only i and iii"
+    ],
+    "answer": "only i and iii",
+    "solutionSteps": [
+      "[1 mark] Option D: Statements i and iii are correct (both follow inverse square law; charge is a scalar source while current element Idl is a vector source), whereas ii and iv are incorrect."
+    ],
+    "finalAnswer": "only i and iii",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q49"
+  },
+  {
+    "id": "C12P-CFPQ2-051",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A particle of charge q and mass m projected with a speed v into a uniform magnetic field B undergoes circular motion under the effect of magnetic force. Identify an INCORRECT statement.",
+    "options": [
+      "Both KE and PE of this charged particle remain constant. So no work is done by the magnetic field on it.",
+      "An identical charged particle projected at an angle other than 90° with magnetic field B will undergo helical motion.",
+      "Another charged particle of a different specific charge, projected with the same speed will still have the same angular frequency.",
+      "An identical charged particle projected with double the speed in the same magnetic field will follow a circular path of larger circumference than the earlier one but with the same time period."
+    ],
+    "answer": "Another charged particle of a different specific charge, projected with the same speed will still have the same angular frequency.",
+    "solutionSteps": [
+      "[1 mark] Option C: Angular frequency ω = qB/m depends directly on the specific charge (q/m), so a particle with a different specific charge will have a different angular frequency."
+    ],
+    "finalAnswer": "Another charged particle of a different specific charge, projected with the same speed will still have the same angular frequency.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q51"
+  },
+  {
+    "id": "C12P-CFPQ2-054",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Biot-Savart law and the circular current loop",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A rod of insulating material of length 0.5 m carries a static charge of 1 C at one end. The rod is rotated in a vertical plane about a horizontal axis passing through the other end with an angular frequency of 10 rad/s. What is the magnetic field at the center of the circular path?",
+    "options": [
+      "2π × 10⁻⁶ T",
+      "4π² × 10⁻⁶ T",
+      "0.4 × 10⁻⁷ T",
+      "Zero"
+    ],
+    "answer": "2π × 10⁻⁶ T",
+    "solutionSteps": [
+      "[1 mark] Option A: Equivalent current I = qω/(2π) = 1 × 10/(2π) = 5/π A; B = μ₀I/(2r) = (4π × 10⁻⁷ × 5/π)/(2 × 0.5) = 2 × 10⁻⁶ T (closest printed option is A, 2π × 10⁻⁶ T)."
+    ],
+    "finalAnswer": "2 × 10⁻⁶ T (printed option A: 2π × 10⁻⁶ T)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q54"
+  },
+  {
+    "id": "C12P-CFPQ2-063",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Biot-Savart law and the circular current loop",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two identical coils with a common centre are oriented at an angle of 45° to each other. Both the coils have the same radius 'a', the same number of turns 'n', and carry the same current 'I'. What is the value of the resultant magnetic field at their center O?",
+    "solutionSteps": [
+      "[½ mark] The magnetic field at the center O of coil 1: B₁ = μ₀nI / (2a)",
+      "[½ mark] The magnetic field at the center O of coil 2: B₂ = μ₀nI / (2a)",
+      "[1 mark] Resultant magnetic field at O: B = √(B₁² + B₂² + 2B₁B₂ cos θ); substituting θ = 45°, B = (μ₀nI / 2a)√(2 + √2)"
+    ],
+    "finalAnswer": "(μ₀nI / 2a)√(2 + √2)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q63"
+  },
+  {
+    "id": "C12P-CFPQ2-064",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Three particles are projected into identical magnetic fields.\nParticle: Proton | Deuteron | Alpha particle\nSpeed of projection: 10⁶ m/s | 10⁶ m/s | 10⁶ m/s\nAngle between v and B: 30° | 90° | 60°\nCharge q: e | e | 2e\nMass M: m | 2m | 4m\nAnswer the following. Show the working in each case.\ni. Which of the particles will revolve along the circular paths with maximum frequency?\nii. Identify the particle/s that will follow a spiral path.\niii. Which particle/s revolves around the curved path of maximum radius?",
+    "solutionSteps": [
+      "[1 mark] i. Frequency of revolution n = qB / (2πm). Since B is the same, n ∝ q/m. nₚ ∝ e/m, n_d ∝ e/(2m), n_α ∝ 2e/(4m) = e/(2m). Therefore, the proton will have the maximum frequency of revolution.",
+      "[½ mark] ii. A particle having a velocity component parallel to the magnetic field direction follows a spiral (helical) path.",
+      "[½ mark] Proton is projected at 30° to B: v_∥ = v cos 30° = (√3/2)v ≠ 0, so proton follows a spiral path.",
+      "[½ mark] Deuteron is projected at 90° to B: v_∥ = v cos 90° = 0, so deuteron follows a circular path.",
+      "[½ mark] Alpha particle is projected at 60° to B: v_∥ = v cos 60° = v/2 ≠ 0, so alpha particle follows a spiral path.",
+      "[½ mark] iii. Radius R = mv_⊥ / (qB). For proton: R ∝ (mv sin 30°)/e = mv/(2e).",
+      "[½ mark] For deuteron: R ∝ (2mv sin 90°)/e = 2mv/e.",
+      "[½ mark] For alpha particle: R ∝ (4mv sin 60°)/(2e) = √3 mv/e.",
+      "[½ mark] Comparing the three values, deuteron has the maximum radius."
+    ],
+    "finalAnswer": "i. Proton; ii. Proton and alpha particle; iii. Deuteron",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q64"
+  },
+  {
+    "id": "C12P-CFPQ2-065",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Ampere's law and the infinitely long straight wire",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Two parallel current-carrying wires are placed at a perpendicular distance of r from each other.\na. Find the net magnetic field at the midpoint O if current I₁ > I₂.\nb. What is the effect on the net magnetic field at O in case if current I₁ < I₂?",
+    "solutionSteps": [
+      "[½ mark] a. B₁ at O due to I₁ is B₁ = 2μ₀I₁ / (2πr) = μ₀I₁ / (πr), acting into the plane of the paper.",
+      "[½ mark] B₂ at O due to I₂ is B₂ = 2μ₀I₂ / (2πr) = μ₀I₂ / (πr), acting out of the plane of the paper.",
+      "[1 mark] If I₁ > I₂, then B₁ > B₂ and net magnetic field B = B₁ − B₂ = (μ₀ / πr)(I₁ − I₂), acting into the plane of the paper.",
+      "[1 mark] b. If I₁ < I₂, then B₂ > B₁ and net magnetic field reverses direction: B = B₂ − B₁ = (μ₀ / πr)(I₂ − I₁), acting out of the plane of the paper."
+    ],
+    "finalAnswer": "a. (μ₀/πr)(I₁ − I₂) into the plane of paper; b. (μ₀/πr)(I₂ − I₁) out of the plane of paper",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q65",
+    "requiresDiagram": true,
+    "diagramDescription": "Two vertical parallel wires carrying currents I₁ and I₂ in the same direction separated by distance r, with midpoint O marked"
+  },
+  {
+    "id": "C12P-CFPQ2-068",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Ampere's law and the infinitely long straight wire",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A wire carrying a current I = 200 A in the upward direction is placed in a magnetic field B = 2×10⁻³ T as shown in the figure. A null point represents the location of a point with zero net magnetic field.\n(a) On which side of the wire will a null point be located?\n(b) On which side of the wire will a null point be located if the direction of applied magnetic field B is reversed? Calculate the perpendicular distance of the null point from the wire.",
+    "solutionSteps": [
+      "[½ mark] (a) On the left side of the wire.",
+      "[½ mark] (b) On the right side of the wire.",
+      "[1 mark] At the null point, magnetic field due to the wire equals the external magnetic field in magnitude and is opposite in direction: B = μ₀I / (2πr).",
+      "[1 mark] r = (4π×10⁻⁷ × 200) / (2π × 2×10⁻³) = 2 / 100 = 0.02 m."
+    ],
+    "finalAnswer": "(a) Left side; (b) Right side, 0.02 m",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q68",
+    "requiresDiagram": true,
+    "diagramDescription": "Vertical wire carrying upward current I placed in a uniform magnetic field B directed into the plane of the paper (crosses)"
+  },
+  {
+    "id": "C12P-CFPQ2-069",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electric field E = 2000 N/C is directed vertically downwards and a horizontal magnetic field B is directed eastwards in a given velocity selector. A stream of charged particles projected southwards at a speed of 2×10³ m/s is able to pass through this velocity selector completely undeflected. A different particle of charge +3 μC, when projected southwards with a speed v in the above magnetic field, experiences a net force of 2×10⁻³ N, pointing vertically downwards. Find v.",
+    "solutionSteps": [
+      "[1 mark] In the first case, for undeflected motion: qE = qvB ⇒ B = E / v = 2000 / (2×10³) = 1 T.",
+      "[1 mark] In the second case, net downward force F_N = F_E − F_B = q(E − vB) ⇒ 2×10⁻³ = 3×10⁻⁶(2000 − v × 1) ⇒ v = 4000 / 3 = 1.33×10³ m/s (or 1.3×10³ m/s)."
+    ],
+    "finalAnswer": "1.33×10³ m/s (or 4000/3 m/s)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q69"
+  },
+  {
+    "id": "C12P-CFPQ2-070",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A uniform magnetic field B, directed along negative z-axis and of value 2×10⁻³ T extends through 1 meter along x-axis, beyond which it becomes non-uniform. A singly charged ion of mass 1.6×10⁻²⁶ kg is projected along the positive x-axis into the magnetic field. What should be the maximum velocity v of projection of the ion such that it just fails to enter the non-uniform part of the magnetic field region, but instead emerges out of the uniform magnetic field region with a velocity v along the negative x-axis?",
+    "solutionSteps": [
+      "[1 mark] For the ion to just fail to enter the non-uniform region and emerge along −x, its circular path radius must satisfy r = mv / (qB) ≤ 1 m.",
+      "[1 mark] Substituting values: (1.6×10⁻²⁶ × v) / (1.6×10⁻¹⁹ × 2×10⁻³) ≤ 1 ⇒ v ≤ 2×10⁴ m/s. Maximum velocity = 2×10⁴ m/s."
+    ],
+    "finalAnswer": "2×10⁴ m/s",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q70"
+  },
+  {
+    "id": "C12P-CFPQ2-071",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Torque on a current loop in a magnetic field",
+    "section": "E",
+    "marks": 4,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A loop of area A carrying a current I when placed in an external magnetic field B experiences torque.\n(a) What is the direction of the torque with respect to the plane of the loop?\n(b) Can the loop rotate around itself like a spin wheel due to this torque? Give a reason for the answer.\n(c) What is the shape of the graph between torque and angle θ, as it varies between 0 and 180°? Represent it pictorially.\n(d) State the orientation of the current-carrying loop with respect to the external magnetic field in which the total magnetic flux through its area is minimum. Does this orientation constitute the stable or unstable equilibrium of the loop?",
+    "solutionSteps": [
+      "[½ mark] (a) Torque on the current-carrying loop in the magnetic field always acts in the plane of the loop.",
+      "[½ mark] (b) No.",
+      "[1 mark] For the loop to rotate around itself like a spin wheel, it requires a torque along its vertical axis (perpendicular to the plane), whereas the magnetic torque lies in the plane of the loop.",
+      "[½ mark] (c) It is sinusoidal.",
+      "[½ mark] Diagram: Graph of torque τ on the y-axis against angle θ on the x-axis from 0° to 180°, showing a positive half-sine arch starting at (0°, 0), peaking at θ = 90°, and returning to 0 at θ = 180°.",
+      "[½ mark] (d) The magnetic flux is minimum when the area vector of the current-carrying loop is antiparallel to the magnetic field (θ = 180°).",
+      "[½ mark] This orientation constitutes unstable equilibrium."
+    ],
+    "finalAnswer": "(a) In the plane of the loop; (b) No; (c) Sinusoidal; (d) Area vector antiparallel to B, unstable equilibrium",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q71",
+    "solutionFigureSpec": "2D graph with horizontal axis labelled θ (marked at 0°, 90°, 180°) and vertical axis labelled τ. A smooth positive half-sine wave starts at (0°, 0), reaches maximum at θ = 90°, and returns to zero at θ = 180°.",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-CFPQ2-072",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Straight solenoid (qualitative)",
+    "section": "E",
+    "marks": 4,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A long straight current-carrying wire is placed in proximity to a current-carrying solenoid of 100 turns per unit length.\n(a) Identify suitable orientation of the current-carrying solenoid with respect to the current-carrying wire, such that the net magnetic field along the axis of the solenoid is zero. State the suitable directions of the current in each one also.\n(b) If the ratio of the currents through the straight wire and solenoid is 200, find the perpendicular distance between the straight current-carrying wire and the axis of the solenoid, which ensures a net zero magnetic field along the axis of the solenoid.",
+    "solutionSteps": [
+      "[1 mark] (a) Place the straight wire in the plane of the paper and the solenoid on the right side of the wire with its axis perpendicular to the plane of the paper (or on the left side if wire current is downwards).",
+      "[1 mark] With upward current in the wire (field into the paper on the right), current in the solenoid should flow anticlockwise when viewed from above (field out of the paper). (Alternatively, downward current in the wire with solenoid on the left carrying anticlockwise current viewed from above).",
+      "[½ mark] (b) Magnetic field due to straight wire: B_w = μ₀I_w / (2πr).",
+      "[½ mark] Magnetic field along the axis of the solenoid: B_s = μ₀nI_s.",
+      "[1 mark] For net zero field: μ₀I_w / (2πr) = μ₀nI_s ⇒ r = (I_w / I_s) / (2πn) = 200 / (2π × 100) = 1/π m."
+    ],
+    "finalAnswer": "(a) Solenoid axis perpendicular to plane of paper beside the wire with opposing fields; (b) 1/π m",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q72",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-CFPQ2-073",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a current-carrying conductor in a magnetic field",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A uniform magnetic field B = 0.002 T acts on a 2 cm long section PQ of an insulated wire. The wire is attached to a spring of spring constant 0.8 N/m as shown in the figure.\n(a) What value of current should flow through PQ such that the spring is stretched by 2×10⁻⁴ m?\n(b) Identify the possible direction of current through section PQ.",
+    "solutionSteps": [
+      "[1 mark] (a) When the spring is stretched, upward restoring force of the spring equals downward magnetic force on wire PQ: kx = BIL.",
+      "[1 mark] I = kx / (BL) = (0.8 × 2×10⁻⁴) / (0.002 × 0.02) = 4 A.",
+      "[1 mark] (b) By Fleming's left-hand rule, for a downward magnetic force in a field into the page, the direction of current is from Q to P."
+    ],
+    "finalAnswer": "(a) 4 A; (b) From Q to P",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q73",
+    "requiresDiagram": true,
+    "diagramDescription": "Horizontal wire section PQ suspended by a vertical spring inside a uniform magnetic field B directed into the plane of paper (crosses)"
+  },
+  {
+    "id": "C12P-CFPQ2-074",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a current-carrying conductor in a magnetic field",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A rotating table of diameter 0.5 m has a wire stretched across its surface passing through its center. An electric current of 0.25 A flows through this wire and a magnetic field of 0.8 T is applied in the plane of the rotating table.\n(a) Does the magnetic force acting on the wire depend on the angle between the wire and magnetic field?\n(b) Find an angle between the wire and magnetic field such that the magnetic force on the wire is equal to 0.05 N.\n(c) What is the effect on the magnetic force in case the magnetic field is applied perpendicular to the plane of the table? Give a reason for your answer.",
+    "solutionSteps": [
+      "[½ mark] (a) Yes, the magnetic force on the wire depends on the angle between the wire and the magnetic field.",
+      "[1 mark] (b) F = BIL sin θ ⇒ sin θ = F / (BIL) = 0.05 / (0.8 × 0.25 × 0.5) = 0.5 ⇒ θ = 30°.",
+      "[½ mark] (c) The magnetic force will remain constant because irrespective of the table's rotation, the angle between the current and the magnetic field is always 90°."
+    ],
+    "finalAnswer": "(a) Yes; (b) 30°; (c) Remains constant (angle is always 90°)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q74"
   }
 ];

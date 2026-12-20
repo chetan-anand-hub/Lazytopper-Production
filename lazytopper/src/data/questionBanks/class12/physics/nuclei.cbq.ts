@@ -301,5 +301,133 @@ export const C12P_NUCLEI_CBQ: C12PRow[] = [
     "finalAnswer": "1.0032 u",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q187"
+  },
+  {
+    "id": "C12P-CFPQ2-119",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Choose the only correct statement.",
+    "options": [
+      "In a stable nucleus, the number of neutrons ≥ number of protons.",
+      "Nuclei with atomic number greater than 82 show a tendency to fuse.",
+      "A stable nucleus in general has even number of protons and odd number of neutrons.",
+      "The proton-proton nuclear force > proton-neutron nuclear force > neutron-neutron nuclear force."
+    ],
+    "answer": "In a stable nucleus, the number of neutrons ≥ number of protons.",
+    "solutionSteps": [
+      "[1 mark] Option A: In a stable nucleus, the number of neutrons is greater than or equal to the number of protons to counter Coulomb repulsion."
+    ],
+    "finalAnswer": "A. In a stable nucleus, the number of neutrons ≥ number of protons.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q119"
+  },
+  {
+    "id": "C12P-CFPQ2-120",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Binding energy values of a few nuclei are given in the table below.\nDeuterium - 2: 2.2 MeV\nLithium - 7: 40.1 MeV\nIron - 56: 492.2 MeV\nLead - 206: 1622 MeV\nThe least and the most stable nuclei respectively are:",
+    "options": [
+      "Lead and Lithium",
+      "Lithium and Deuterium",
+      "Deuterium and Iron",
+      "Iron and Lead"
+    ],
+    "answer": "Deuterium and Iron",
+    "solutionSteps": [
+      "[1 mark] Option C: Stability depends on binding energy per nucleon (BE/A); Deuterium has the lowest (2.2/2 = 1.1 MeV) and Iron-56 has the highest (492.2/56 ≈ 8.79 MeV)."
+    ],
+    "finalAnswer": "C. Deuterium and Iron",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q120"
+  },
+  {
+    "id": "C12P-CFPQ2-121",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the following statements carefully and identify the correct statement/s.\nI. The nuclear pairs, ₇N¹⁴ and ₆C¹³ & ₁₅P³⁰ and ₁₄Si³⁰ both constitute isobars.\nII. ₇N¹⁴ can absorb a neutron and transform into ₃Li⁷ after emitting 2 alpha particles and a proton.\nIII. If 5.6 MeV is required to remove 1 neutron from ₃Li⁷ and transform it to ₃Li⁶ then it is also the BE per nucleon of ₃Li⁷.\nIV. If M is the mass of the nucleus ₁₃Al²⁷ and mₚ & mₙ are the masses of protons and neutrons respectively, the binding energy of the nucleus is [|M − 13mₚ − 14mₙ|c²].",
+    "options": [
+      "Only statement III",
+      "Only statements I and III",
+      "Only statements II and IV",
+      "Only statements III and IV"
+    ],
+    "answer": "Only statements III and IV",
+    "solutionSteps": [
+      "[1 mark] Option D: Only statements III and IV are correct as per the official answer key."
+    ],
+    "finalAnswer": "D. Only statements III and IV",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q121"
+  },
+  {
+    "id": "C12P-CFPQ2-122",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following statements are INCORRECT for atomic nuclei?",
+    "options": [
+      "As mass number A increases, the density of the nucleus does not change.",
+      "Heavier nuclei tend to have larger Z/N ratio as Coulomb forces have longer range compared to nuclear forces.",
+      "For nuclei with A > 100, the binding energy per nucleon of the nucleus decreases on an average as A increases.",
+      "Two Lithium nuclei do not combine to form carbon nuclei at room temperature because Coulomb repulsions do not allow them to come very close."
+    ],
+    "answer": "Heavier nuclei tend to have larger Z/N ratio as Coulomb forces have longer range compared to nuclear forces.",
+    "solutionSteps": [
+      "[1 mark] Option B: Heavier nuclei have a smaller Z/N ratio (more neutrons than protons) to overcome long-range Coulomb repulsion between protons."
+    ],
+    "finalAnswer": "B. Heavier nuclei tend to have larger Z/N ratio as Coulomb forces have longer range compared to nuclear forces.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q122"
+  },
+  {
+    "id": "C12P-CFPQ2-125",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(a) Show that it takes more energy, in general, to remove a neutron from a nucleus than a proton. Use the example of ᴢᴬX and the below data for the purpose of explanation.\nMass of ᴢᴬX = 63.546 u\nMass_proton = 1.0073 u\nMass_neutron = 1.0087 u\nMass of ᴢᴬ⁻¹X = 62.5493 u\nMass of ᴢ₋₁ᴬ⁻¹Y = 62.5467 u\n(b) Give reason: Why does it take more energy to separate a neutron from the nucleus than a proton?",
+    "solutionSteps": [
+      "[½ mark] (a) Removing a neutron from ᴢᴬX: ᴢᴬX → ᴢᴬ⁻¹X + ₀¹n. Mass defect = [Mass of ᴢᴬ⁻¹X + Mass_neutron] − Mass of ᴢᴬX = 62.5493 u + 1.0087 u − 63.546 u = 0.012 u.",
+      "[½ mark] Binding energy of the missing neutron = mass defect × 931 MeV = 0.012 × 931 = 11.172 MeV.",
+      "[½ mark] Removing a proton from ᴢᴬX: ᴢᴬX → ᴢ₋₁ᴬ⁻¹Y + ₁¹p. Mass defect = [Mass of ᴢ₋₁ᴬ⁻¹Y + Mass_proton] − Mass of ᴢᴬX = 62.5467 u + 1.0073 u − 63.546 u = 0.008 u.",
+      "[½ mark] Binding energy of the missing proton = 0.008 × 931 = 7.448 MeV (printed as 7.48 MeV in scheme). Hence BE to remove a neutron is more than that of the proton.",
+      "[½ mark] (b) Protons are bound by attractive nuclear forces and also experience repulsion due to electrostatic forces.",
+      "[½ mark] Neutrons are bound by attractive nuclear forces only. Hence they require greater energy to get separated from the nucleus."
+    ],
+    "finalAnswer": "(a) Neutron separation energy = 11.172 MeV > Proton separation energy = 7.448 MeV (7.48 MeV in scheme); (b) Protons experience electrostatic repulsion in addition to attractive nuclear force, whereas neutrons experience only attractive nuclear force.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q125"
   }
 ];

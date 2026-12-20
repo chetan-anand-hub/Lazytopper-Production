@@ -174,6 +174,7 @@ export function bookletDocOf(id) {
   const apq = /^C12P-APQ-(20\d\d-\d\d)(?:-S(\d))?-/.exec(String(id));
   if (apq) return `CBSE Additional Practice Questions ${apq[1]}${apq[2] ? ` · Set ${apq[2]}` : ""}`;
   if (/^C12P-CFPQ1-/.test(String(id))) return "CBSE Competency Focused Practice Questions Vol 1 (2023)";
+  if (/^C12P-CFPQ2-/.test(String(id))) return "CBSE Competency Focused Practice Questions Vol 2";
   return null;
 }
 /** The session an SQP row id names ("C12P-SQP-2026-27-07" -> "2026-27"). */
@@ -720,6 +721,10 @@ export function qpFile(srcRoot, r) {
  */
 export const CFPQ1_BOOKLET = "C12_Physics_CFPQ_Vol1_2023.pdf";
 export const CFPQ1_CHUNK_START = { c01: 3, c02: 18, c03: 32, c04: 47, c05: 61, c06: 77, c07: 88, c08: 109, c09: 123, c10: 137, c11: 145, c12: 166 };
+/** CFPQ Vol 2, extracted the same way (CFPQ2_cNN.pdf; each chunk carries one overlap page at its end): chunk page p = booklet page
+ *  CFPQ2_CHUNK_START[cNN] + p (checked page by page). */
+export const CFPQ2_BOOKLET = "CBSE_Competency_XII_Physics_Vol2.pdf";
+export const CFPQ2_CHUNK_START = { c01: 3, c02: 28, c03: 46, c04: 72, c05: 95, c06: 113 };
 /**
  * The official PDF a row's question figure is cropped from, under --src-root: { find, store, offset, layout } (findFigures.py reads
  * `find`; the box is stored against `store`, its page + `offset`), or null. Board rows: the QP named with the year and set. Booklet
@@ -747,6 +752,10 @@ export function figureSource(srcRoot, r) {
   if ((m = /_cfpq1_(c\d\d)_rows/.exec(file)) && CFPQ1_CHUNK_START[m[1]] !== undefined) {
     const f = names.find((n) => n.startsWith(`CFPQ1_${m[1]}_`));
     return f && has(CFPQ1_BOOKLET) ? { find: f, store: CFPQ1_BOOKLET, offset: CFPQ1_CHUNK_START[m[1]], layout: "booklet" } : null;
+  }
+  if ((m = /_cfpq2_(c\d\d)_rows/.exec(file)) && CFPQ2_CHUNK_START[m[1]] !== undefined) {
+    const f = has(`CFPQ2_${m[1]}.pdf`);
+    return f && has(CFPQ2_BOOKLET) ? { find: f, store: CFPQ2_BOOKLET, offset: CFPQ2_CHUNK_START[m[1]], layout: "booklet" } : null;
   }
   return null;
 }
@@ -778,7 +787,10 @@ export function run(argv) {
   }
 
   // Question figures: reviewed boxes first; findFigures.py proposes the rest (recorded unreviewed).
-  const need = rows.filter((r) => r.inSyllabus2026_27 !== false && (r.figure || FIGURE_REF.test(r.questionText)) && !boxes[r.id] && figureSource(a.srcRoot, r));
+  // Only rows that will be bank rows: a merged duplicate's copy gets no box (the kept row carries the figure).
+  const inSyl = rows.filter((r) => r.inSyllabus2026_27 !== false);
+  const dropped = new Set([...findDuplicates(inSyl.filter((r) => !present(r.duplicateOf))).map((d) => d.drop), ...inSyl.filter((r) => present(r.duplicateOf)).map((r) => r.id)]);
+  const need = inSyl.filter((r) => !dropped.has(r.id) && (r.figure || FIGURE_REF.test(r.questionText)) && !boxes[r.id] && figureSource(a.srcRoot, r));
   const found = {};
   if (need.length) {
     const src = new Map(need.map((r) => [r.id, figureSource(a.srcRoot, r)]));

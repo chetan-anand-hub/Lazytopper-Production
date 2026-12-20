@@ -28,7 +28,10 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "C. 2",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q9"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q9",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q94"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-10",
@@ -54,7 +57,10 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "A. Input voltage V₀ = 2 volt, I₀ = 4 ampere and phase angle Φ = π/4.",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q10"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q10",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q95"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-28A",
@@ -628,5 +634,381 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q110",
     "requiresDiagram": true,
     "diagramDescription": "two ac circuits: (i) series RC circuit and (ii) series RL circuit, each connected to an identical ac power supply"
+  },
+  {
+    "id": "C12P-CFPQ2-091",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Peak and rms values",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "If P_av represents average power dissipated and i_av is the average current through a resistor over one cycle of the input sinusoidal voltage, which of the following statements is correct for an ac circuit with resistor only?",
+    "options": [
+      "P_av = 0 & i_av > 0",
+      "P_av > 0 & i_av = 0",
+      "P_av > 0 & i_av > 0",
+      "P_av = 0 & i_av = 0"
+    ],
+    "answer": "P_av > 0 & i_av = 0",
+    "solutionSteps": [
+      "[1 mark] Option B: Over a full cycle, average sinusoidal current i_av = 0, whereas average power P_av = I_rms²R > 0."
+    ],
+    "finalAnswer": "P_av > 0 & i_av = 0",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q91"
+  },
+  {
+    "id": "C12P-CFPQ2-092",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Series LCR circuit (phasors)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "An LCR series circuit is connected to an ac supply of ω = 100 rad/s. Given the values as R = 100-ohm, L = 500 mH, C = 5 μF study the following statements carefully.\nI. The given circuit (LCR) is dominantly capacitive\nII. The instantaneous current in the circuit leads V_max.\nIII. If ω greater than 200√10 rad/s, the circuit becomes dominantly inductive\nIV. The LCR circuit can be made capacitive or inductive by simply changing the angular frequency of the input ac supply, keeping the voltage V_max constant.\nIdentify the correct option.",
+    "options": [
+      "Only statement IV is correct",
+      "Only statements I and II are correct",
+      "Only statements I and III are correct",
+      "All statements are correct"
+    ],
+    "answer": "All statements are correct",
+    "solutionSteps": [
+      "[1 mark] Option D: At ω = 100 rad/s, X_L = 50 Ω and X_C = 2000 Ω (X_C > X_L, so capacitive and current leads voltage); resonant frequency ω₀ = 1/√(LC) = 200√10 rad/s, above which it is inductive; thus all four statements are correct."
+    ],
+    "finalAnswer": "All statements are correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q92",
+    "requiresDiagram": true,
+    "diagramDescription": "Figure printed on the question paper",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-CFPQ2-093",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Power in ac circuits, power factor and wattless current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "In an ac circuit containing a resistor R, the power dissipated is P₁. If a capacitor C is added to the above circuit, the power dissipated through the resistor changes to P₂. If an inductor L replaces the capacitor C, the power dissipated through the resistor changes to P₃. If the capacitive reactance offered by the capacitor equals the inductive reactance offered by the inductor, then which of the following represents the correct relation between P₁, P₂ and P₃?",
+    "options": [
+      "P₁ = P₂ = P₃",
+      "P₃ > P₁ > P₂",
+      "P₁ < [P₂ = P₃]",
+      "P₁ > [P₂ = P₃]"
+    ],
+    "answer": "P₁ > [P₂ = P₃]",
+    "solutionSteps": [
+      "[1 mark] Option D: Adding C or L increases impedance from R to √(R² + X²), reducing current and power equally since X_C = X_L; hence P₁ > P₂ = P₃."
+    ],
+    "finalAnswer": "P₁ > [P₂ = P₃]",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q93"
+  },
+  {
+    "id": "C12P-CFPQ2-096",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Power in ac circuits, power factor and wattless current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The four graphs below represent instantaneous power dissipated across various circuit elements such as resistor, capacitor & inductor connected either individually or in a combination to an ac supply. Study the following statements carefully and select the correct option.\nI. Average power dissipated in (2) & (3) is zero.\nII. Average power dissipated in (1) is that in a resistor and is given as P_av = I_rms·V_rms\nIII. Average power dissipated in (4) is that in an LCR combination circuit and is always positive.\nIV. Graphs (1), (2) & (3) represent power dissipation in resistor, capacitor, and inductor in an ac circuit respectively",
+    "options": [
+      "Only I & II are correct",
+      "Only III & IV are correct",
+      "Only I, III & IV are correct",
+      "Only I, II & IV are correct"
+    ],
+    "answer": "Only I, II & IV are correct",
+    "solutionSteps": [
+      "[1 mark] Option D: Graph (1) is always non-negative (pure resistor, P_av = I_rms·V_rms); (2) and (3) are symmetric about zero (pure C and L, P_av = 0); (4) has negative portions, so statements I, II, and IV are correct."
+    ],
+    "finalAnswer": "Only I, II & IV are correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q96",
+    "requiresDiagram": true,
+    "diagramDescription": "Four graphs labeled 1, 2, 3, and 4 plotting instantaneous power P against time/angle."
+  },
+  {
+    "id": "C12P-CFPQ2-097",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "In a circuit, a resistor of 1 kilo-ohm is connected to an element X as shown. An ac input voltage of V_i = 10 mV is applied at variable frequencies. Given below is the data observed for output voltage V_o and total impedance Z of the circuit as a function of input voltage frequency ν.\n[Table: ν = 10 kHz, Z = 3 × 10³ ohm, V_o = 16.1 mV; ν = 100 kHz, Z = 1.04 × 10³ ohm, V_o = 1.6 mV; ν = 1 MHz, Z = 1.003 × 10³ ohm, V_o = 0.16 mV; ν = 10 MHz, Z = 10³ ohm, V_o = 16 μV]\nStudy the following statements carefully and select the correct option given below.\nI. The output current is expected to increase with the increase in input frequency.\nII. The reactance offered by X increases with the increase in input frequency.\nIII. If the ac input is replaced by dc input of the same voltage, the output voltage V_o becomes zero.\nIV. The circuit element X could be either a capacitor or an inductor.",
+    "options": [
+      "Only statements I & II are correct",
+      "Only statements III & IV are correct",
+      "Only statements I & III are correct",
+      "Only statements II & IV are correct"
+    ],
+    "answer": "Only statements I & III are correct",
+    "solutionSteps": [
+      "[1 mark] Option C: As frequency increases, Z decreases toward R = 1 kΩ, so X is a capacitor (X_C decreases with ν); thus current increases with ν (I) and for DC (ν = 0) no current flows through R so output voltage across R/circuit behavior matches III."
+    ],
+    "finalAnswer": "Only statements I & III are correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q97",
+    "requiresDiagram": true,
+    "diagramDescription": "Series circuit with a 1 kΩ resistor and unknown element X connected to AC input V_i, with output V_o measured across X; accompanied by a data table of ν, Z, and V_o."
+  },
+  {
+    "id": "C12P-CFPQ2-105",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Series LCR circuit (phasors)",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "In a given LCR series ac circuit, the inductive and capacitive reactance are given as 400 ohm and 600 ohm respectively. If resistance R in the circuit is 100 ohm and the maximum input voltage of the ac supply is 100 V, then determine the following:\n(a) net impedance of the circuit.\n(b) the maximum current in the circuit.\n(c) the maximum voltages across each of the elements.\n(d) the sum of the maximum voltages across the three elements.\n(e) Is it possible to attain the value as obtained in part (d) in the given circuit? Give a reason for your answer.",
+    "solutionSteps": [
+      "[1 mark] (a) Impedance Z = √(R² + (X_L − X_C)²) = √(100² + (400 − 600)²) = 100√5 Ω.",
+      "[1 mark] (b) i_max = V_max / Z = 100 / (100√5) = 1/√5 A.",
+      "[1½ marks] (c) [½ mark each] V_R,max = i_max × R = 100/√5 V; V_L,max = i_max × X_L = 400/√5 V; V_C,max = i_max × X_C = 600/√5 V.",
+      "[½ mark] (d) Sum = V_R,max + V_L,max + V_C,max = 100/√5 + 400/√5 + 600/√5 = 1100/√5 ≈ 493 V.",
+      "[½ mark] (e) No, this is physically impossible since the sum (493 V) exceeds the maximum input voltage (100 V).",
+      "[½ mark] The voltages across each element must be added considering their phase angles; the maximum values across L, C, and R are attained at different instants of time, so 493 V is never achievable at any instant."
+    ],
+    "finalAnswer": "(a) 100√5 Ω; (b) 1/√5 A; (c) 100/√5 V, 400/√5 V, 600/√5 V; (d) 493 V; (e) No, voltages are out of phase and do not peak simultaneously.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q105",
+    "requiresDiagram": true,
+    "diagramDescription": "Figure printed on the question paper",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-CFPQ2-106",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Power in ac circuits, power factor and wattless current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A series LCR circuit is capacitive if the ac supply is at angular frequency ω₁ with the phase angle φ = −30°. The circuit becomes inductive if the ac supply is changed to angular frequency ω₂ while keeping the maximum value of source voltage constant and the corresponding phase angle becomes φ = 30°. What is the change in power delivered in the circuit due to a change in angular frequency from ω₁ to ω₂? Explain your answer.",
+    "solutionSteps": [
+      "[½ mark] Power dissipated in the circuit remains unchanged (change in power = 0).",
+      "[1 mark] As P_av = I_rms·V_rms·cos φ, when φ changes from −30° to +30°, cos(−φ) = cos φ, so the power factor remains unchanged.",
+      "[½ mark] V_rms remains unchanged as the source voltage is constant.",
+      "[1 mark] When φ = ±30°, tan(±30°) = (X_L − X_C)/R ⇒ X_L − X_C = ±R/√3. Thus impedance Z = √(R² + (X_L − X_C)²) = 2R/√3 in both cases, so I_rms = V_rms/Z remains unchanged. Hence P_av remains unchanged."
+    ],
+    "finalAnswer": "Zero (power delivered remains unchanged)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q106"
+  },
+  {
+    "id": "C12P-CFPQ2-107",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Series LCR circuit (phasors)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "An LCR circuit is connected to an ac voltage of fixed V_max and angular frequency. Current through the circuit is I_max and the resistance R equals the inductive reactance X_L in the circuit. Now if the distance of separation between the capacitor plates is doubled, the current I_max in the circuit is reduced to half. Determine the initial relation between resistance R and capacitive reactance X_C.",
+    "solutionSteps": [
+      "[1 mark] When plate separation is doubled, C' = C/2, so capacitive reactance X'_C = 2X_C.",
+      "[1 mark] For I_max to halve, Z' = 2Z ⇒ R² + (X_L − 2X_C)² = 4[R² + (X_L − X_C)²]. Substituting R = X_L and solving gives X_C = 3R/2."
+    ],
+    "finalAnswer": "X_C = 3R/2",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q107"
+  },
+  {
+    "id": "C12P-CFPQ2-108",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An ac source with V_max = 100 V and frequency 50 Hz is connected across a 1 μF capacitor. Assuming that at time t = 0, the energy stored in the capacitor is zero, determine the following:\n(a) the current in the capacitor at time t = 1/100 s.\n(b) maximum current in the circuit.",
+    "solutionSteps": [
+      "[½ mark] (a) X_C = 1/(ωC) = 1/(2π × 50 × 10⁻⁶) = 10⁴/π Ω; i_c = [V_max sin(ωt + π/2)] / X_C.",
+      "[1 mark] i_c = [100 sin(2π × 50 × 1/100 + π/2)] / (10⁴/π) = (π/100) sin(π + π/2) = −π/100 A.",
+      "[½ mark] (b) i_max = V_max / X_C = V_max·ωC = 100 × 2π × 50 × 10⁻⁶ = π/100 A."
+    ],
+    "finalAnswer": "(a) −π/100 A; (b) π/100 A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q108"
+  },
+  {
+    "id": "C12P-CFPQ2-109",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The ratio of the turns in the primary and the secondary coil in a given transformer is 1:10. If the load resistor draws a current of 1.2 A from the secondary coil, determine the current in the primary coil, assuming that the transformer has an efficiency of only 90%.",
+    "solutionSteps": [
+      "[1 mark] Efficiency = Output power / Input power ⇒ 0.90 = (V_s I_s)/(V_p I_p).",
+      "[1 mark] I_p = (100/90) × (V_s/V_p) × I_s = (10/9) × 10 × 1.2 = 13.3 A."
+    ],
+    "finalAnswer": "13.3 A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q109"
+  },
+  {
+    "id": "C12P-CFPQ2-110",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Power in ac circuits, power factor and wattless current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A given ac power supply has a voltage rating of 80 V. An LCR series circuit draws a current of 5 A when connected to this ac power supply. Determine the range of values of the average power that can be delivered by the ac power source to the circuit.",
+    "solutionSteps": [
+      "[1 mark] Average power drawn by LCR circuit: P_av = V_rms·I_rms·cos φ = 80 × 5 cos φ = 400 cos φ.",
+      "[½ mark] In a series LCR circuit, the power factor cos φ varies from 0 (when φ → ±90°) to 1 (at resonance when φ = 0°).",
+      "[½ mark] Therefore, P_av ranges between 0 W and 400 W: 0 ≤ P_av ≤ 400 W."
+    ],
+    "finalAnswer": "0 W to 400 W (0 ≤ P_av ≤ 400 W)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q110"
+  },
+  {
+    "id": "C12P-CFPQ2-111",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Peak and rms values",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The household power supply is at 200 V and 60 Hz. Find the time required for:\na. the value of current to change from 0 to its rms value\nb. the value of voltage to change from its rms value to 0.",
+    "solutionSteps": [
+      "[½ mark] a. Current i = i₀ sin(2πνt). At t = 0, i = 0; at time t, i = i_rms = i₀/√2 ⇒ sin(2πνt) = 1/√2 ⇒ 2πνt = π/4.",
+      "[½ mark] Solving for t: t = 1/(8ν) = 1/480 ≈ 2 × 10⁻³ s.",
+      "[½ mark] b. By symmetry of the sinusoidal wave, time taken by voltage to change from rms value to 0 equals time taken to change from 0 to rms value.",
+      "[½ mark] Therefore, t = 2 × 10⁻³ s (or 1/480 s)."
+    ],
+    "finalAnswer": "a. 2 × 10⁻³ s (1/480 s); b. 2 × 10⁻³ s (1/480 s)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q111"
+  },
+  {
+    "id": "C12P-CFPQ2-112",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Resonance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An alternating current is sent through a 100 km long telephone wire of capacitance 0.01 μF/km at a frequency of 8 kHz. Find out what value of an inductor that must be connected in series to this wire, so that the current through the wire is maximum.",
+    "solutionSteps": [
+      "[½ mark] In an LC circuit, current is maximum when impedance Z is minimum, i.e., at resonance X_L = X_C ⇒ ωL = 1/(ωC) ⇒ L = 1/(Cω²).",
+      "[½ mark] Here C = 100 × 0.01 × 10⁻⁶ F = 10⁻⁶ F and ω = 2π × 8000 rad/s.",
+      "[1 mark] L = 1 / [10⁻⁶ × (2π × 8000)²] = 125/(32π²) mH."
+    ],
+    "finalAnswer": "125/(32π²) mH (≈ 0.396 mH)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q112"
+  },
+  {
+    "id": "C12P-CFPQ2-113",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Given is a coil of resistance R and inductance L connected to a power supply. If the power supply is 50 V dc, a current of 0.5 A flows through the coil. If the power supply is 50 V ac of frequency 50 Hz, a current of 0.2 A flows through the coil. Determine the resistance R and inductance L of the coil.",
+    "solutionSteps": [
+      "[½ mark] When dc is applied (ω = 0, Z = R): R = V/I = 50/0.5 = 100 Ω.",
+      "[½ mark] When ac is applied: Z = V/I = 50/0.2 = 250 Ω.",
+      "[1 mark] Since Z² = R² + ω²L², ω²L² = 250² − 100² = 150 × 350. Solving with ω = 2π × 50 = 100π rad/s gives L = √21/(2π) H."
+    ],
+    "finalAnswer": "R = 100 Ω, L = √21/(2π) H",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q113"
+  },
+  {
+    "id": "C12P-CFPQ2-114",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "An inductor L is connected to an ac power source of frequency 'ν' Hz. The inductor L undergoes alternate cycles of magnetization and demagnetization due to sinusoidal variation of current through L. If the time taken for a successive magnetization and demagnetization of the inductor is 8 ms, determine the frequency 'ν' of the input ac power source.",
+    "solutionSteps": [
+      "[½ mark] The time taken for half a cycle of sinusoidal variation of current corresponds to a pair of successive magnetization and demagnetization of the inductor.",
+      "[1 mark] T/2 = 8 × 10⁻³ s ⇒ T = 16 × 10⁻³ s.",
+      "[½ mark] Frequency ν = 1/T = 10³ / 16 = 62.5 Hz."
+    ],
+    "finalAnswer": "62.5 Hz",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q114"
+  },
+  {
+    "id": "C12P-CFPQ2-115",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The rating of a filament bulb is given as 50 W, 100 V. This bulb is to be used in a house where the power supply is at 200 V, 50 Hz. Determine the inductance of the coil that must be connected in series to the bulb, so that it glows to its maximum power rating, but doesn't fuse.",
+    "solutionSteps": [
+      "[½ mark] Resistance of the bulb: R = V²/P = (100 × 100)/50 = 200 Ω.",
+      "[½ mark] With choke coil in series, current I = E/Z = 200 / √(200² + (100πL)²).",
+      "[1 mark] Voltage drop across bulb must be 100 V ⇒ 100 = IR = (200 × 200) / √(200² + (100πL)²) ⇒ √(200² + (100πL)²) = 400 ⇒ L² = 12/π² ⇒ L = √12/π H ≈ 1.10 H."
+    ],
+    "finalAnswer": "√12/π H (≈ 1.10 H)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q115"
   }
 ];

@@ -2751,6 +2751,587 @@
   "reviewed": true,
   "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
  },
+ "C12P-CFPQ2-004": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     219.6,
+     265.3,
+     375.6,
+     381.4
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-007": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     122.8,
+     271.7,
+     472.4,
+     410.5
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-008": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     212.4,
+     554.1,
+     382.8,
+     701.3
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-012": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     182.4,
+     106.1,
+     472.4,
+     278.5
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-015": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     228.4,
+     106.1,
+     366.8,
+     244.9
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-017": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     196.4,
+     471.3,
+     402.8,
+     637
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-018": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     146.8,
+     123.7,
+     448,
+     260.2
+    ],
+    "page": 10
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-023": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     237.2,
+     559.7,
+     362,
+     745.7
+    ],
+    "page": 11
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-025": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     230,
+     218.1,
+     364.4,
+     349
+    ],
+    "page": 12
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-026": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     226.8,
+     493.3,
+     368.4,
+     655.3
+    ],
+    "page": 12
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-028": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     230.4,
+     223.7,
+     368.8,
+     437.7
+    ],
+    "page": 13
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-029": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     196,
+     500.5,
+     399.2,
+     673.7
+    ],
+    "page": 13
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-030": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     188.8,
+     123.7,
+     406.4,
+     341.3
+    ],
+    "page": 14
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-032": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     199.6,
+     228.1,
+     467.6,
+     511.3
+    ],
+    "page": 29
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-033": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     150.8,
+     100.1,
+     453.1,
+     367.3
+    ],
+    "page": 30
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-034": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     232.8,
+     497.3,
+     366.4,
+     706.6
+    ],
+    "page": 30
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-045": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     172.8,
+     57.9,
+     426,
+     185.3
+    ],
+    "page": 34
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-046": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     157.2,
+     275.7,
+     448,
+     429.9
+    ],
+    "page": 34
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-047": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     246,
+     497.7,
+     353.2,
+     645.4
+    ],
+    "page": 34
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-048": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     207.6,
+     111.7,
+     387.6,
+     300.1
+    ],
+    "page": 35
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-065": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     236.4,
+     57.7,
+     403.2,
+     396.5
+    ],
+    "page": 52
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-068": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     227.2,
+     467.3,
+     370.4,
+     648.5
+    ],
+    "page": 53
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-073": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     175.6,
+     122.5,
+     417.6,
+     322.9
+    ],
+    "page": 55
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-085": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     165.2,
+     482.9,
+     428.4,
+     710.5
+    ],
+    "page": 73
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-088": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     100.4,
+     63.7,
+     319.6,
+     432.8
+    ],
+    "page": 75
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2): #1 is a sub-box inside #0 (the four option graphs)"
+ },
+ "C12P-CFPQ2-089": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     154.8,
+     493.7,
+     440.4,
+     644.5
+    ],
+    "page": 75
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-092": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [],
+  "reviewed": true,
+  "note": "no figure in the question region (page 5, y 192-500) ; reviewed by eye (PHYS-INGEST-2): no figure: 'the given circuit' refers to the stated LCR values (FIGURE_REF false positive); kept figure-missing, practice-only"
+ },
+ "C12P-CFPQ2-096": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     118,
+     502.5,
+     475.2,
+     661.7
+    ],
+    "page": 78
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-097": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     216.4,
+     262.1,
+     386,
+     410.2
+    ],
+    "page": 79
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2): #1 is the typeset data table, which the stem carries"
+ },
+ "C12P-CFPQ2-099": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     220.4,
+     390.1,
+     373.2,
+     541
+    ],
+    "page": 80
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-103": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     170,
+     422.1,
+     420.8,
+     550.1
+    ],
+    "page": 81
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-104": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     199.2,
+     141.3,
+     394.4,
+     285.4
+    ],
+    "page": 82
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-105": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [],
+  "reviewed": true,
+  "note": "no figure in the question region (page 10, y 367-597) ; reviewed by eye (PHYS-INGEST-2): no figure: 'the given circuit' refers to the stated values (FIGURE_REF false positive); kept figure-missing, practice-only"
+ },
+ "C12P-CFPQ2-136": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     175.4,
+     130.5,
+     418.4,
+     337
+    ],
+    "page": 108
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-164": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     164.4,
+     58.9,
+     429.6,
+     239.8
+    ],
+    "page": 120
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.00 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-165": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     188.8,
+     371.3,
+     405.2,
+     558.1
+    ],
+    "page": 120
+   },
+   {
+    "bbox": [
+     188.8,
+     58.9,
+     404.8,
+     245.8
+    ],
+    "page": 121
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
+ "C12P-CFPQ2-174": {
+  "pdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+  "figures": [
+   {
+    "bbox": [
+     191.6,
+     619.3,
+     402,
+     728.2
+    ],
+    "page": 122
+   }
+  ],
+  "reviewed": true,
+  "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
+ },
  "C12P-PYQ-2023-55-1-1-02": {
   "pdf": "QP_2023_55-1-1.pdf",
   "figures": [

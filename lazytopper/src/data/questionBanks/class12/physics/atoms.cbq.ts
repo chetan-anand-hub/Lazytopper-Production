@@ -715,5 +715,126 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "finalAnswer": "B. √2v",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q178"
+  },
+  {
+    "id": "C12P-CFPQ2-116",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "If an electron in a hydrogen atom undergoes transition from 1st to 3rd energy level, by what factor does the time period of revolution undergo a change?",
+    "options": [
+      "remains the same",
+      "becomes 3 times the initial value",
+      "becomes 9 times the initial value",
+      "becomes 27 times the initial value"
+    ],
+    "answer": "becomes 27 times the initial value",
+    "solutionSteps": [
+      "[1 mark] Option D: Time period T ∝ n³; for transition from n = 1 to n = 3, T₃/T₁ = 3³/1³ = 27."
+    ],
+    "finalAnswer": "D. becomes 27 times the initial value",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q116"
+  },
+  {
+    "id": "C12P-CFPQ2-117",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Hydrogen atom at its ground state is excited by incident photons of energy 12.75 eV. What is the expected count of the distinct spectral lines emitted by this hydrogen atom?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": "6",
+    "solutionSteps": [
+      "[1 mark] Option C: Absorption of 12.75 eV excites the electron from n = 1 (−13.6 eV) to n = 4 (−0.85 eV); number of distinct spectral lines = n(n − 1)/2 = 4×3/2 = 6."
+    ],
+    "finalAnswer": "C. 6",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q117"
+  },
+  {
+    "id": "C12P-CFPQ2-118",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "An electron in the Bohr model atom is in the nth orbit of radius r and has kinetic energy KE. Which of the following statements does not comply with the postulate of Bohr's model of atom?",
+    "options": [
+      "Radius of the orbit in terms of de Broglie wavelength is given as nλ/2π",
+      "In going from lower to higher orbit, both PE and TE increases but KE decreases.",
+      "If KE = 3.4 eV, the corresponding potential energy PE is 6.8 eV and Total energy TE is 10.2 eV",
+      "If the ionization potential of the given Bohr model atom is 13.6 V, the energy required to remove the electron from its second orbit is 3.4 eV."
+    ],
+    "answer": "If KE = 3.4 eV, the corresponding potential energy PE is 6.8 eV and Total energy TE is 10.2 eV",
+    "solutionSteps": [
+      "[1 mark] Option C: In Bohr's model, PE = −2KE = −6.8 eV and TE = −KE = −3.4 eV, not +6.8 eV and +10.2 eV."
+    ],
+    "finalAnswer": "C. If KE = 3.4 eV, the corresponding potential energy PE is 6.8 eV and Total energy TE is 10.2 eV",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q118"
+  },
+  {
+    "id": "C12P-CFPQ2-123",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Particles like electron, protons and alpha particles can be used to ionize hydrogen atom. If the ionization energy of hydrogen atom is Eᵢ and all these striking particles carry same kinetic energies, then determine which of these particles will be most effective in ionizing the hydrogen atom?\nAssume that the collisions are perfectly inelastic and it's the excess KE that is used for ionisation.",
+    "solutionSteps": [
+      "[½ mark] Momentum conservation during the collision: mu = (m + m_H)v, where m is the mass of the ionizing particle and m_H is mass of hydrogen atom. Initial KE, Kᵢ = (1/2)mu².",
+      "[½ mark] Final KE, K_f = (1/2)(m + m_H)v².",
+      "[1 mark] The decrease in KE is used for ionization of the H atom: (1/2)mu² − (1/2)(m + m_H)v² = Eᵢ. Substituting v = mu/(m + m_H) and transposing gives Eᵢ = [m_H/(m + m_H)]Kᵢ.",
+      "[1 mark] Since Kᵢ is the same for all types of striking particles, the particle with minimum mass will be most effective in ionizing the hydrogen atom. Amongst the given list, electrons having minimum mass will be most effective."
+    ],
+    "finalAnswer": "Electrons will be most effective in ionizing the hydrogen atom.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q123"
+  },
+  {
+    "id": "C12P-CFPQ2-124",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An ultraviolet radiation falls on a H atom.\n(a) If the H atom is in the ground state when the incident photon of wavelength 80 nm falls on it, will the H atom get excited to the higher energy levels? OR will the H atom get ionized? Justify your answer.\n(b) Post your answer of part (a), Determine EITHER the quantum number of the energy level to which the H atom gets excited OR determine the KE of the electron emitted out of the H atom.\nUse value of hc = 1240 eV-nm",
+    "solutionSteps": [
+      "[½ mark] (a) Energy of the incident 80 nm photon: E = hc/λ = 1240/80 = 15.5 eV.",
+      "[½ mark] As the ionization energy of the H atom is +13.6 eV, which is less than the energy 15.5 eV absorbed from the incident photon, the H atom gets ionized.",
+      "[1 mark] (b) KE of the emitted electron = Energy of the incident 80 nm photon − Ionization energy = 15.5 − 13.6 = 1.9 eV."
+    ],
+    "finalAnswer": "(a) The H atom gets ionized; (b) KE = 1.9 eV",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q124"
   }
 ];

@@ -810,5 +810,459 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "finalAnswer": "A. Both assertion and reason are true and reason is the correct explanation for assertion.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q131"
+  },
+  {
+    "id": "C12P-CFPQ2-143",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Reflection by spherical mirrors and the mirror formula",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "An object is moved towards a concave mirror at a constant speed, from infinity to its focus. Which of the following statements correctly describe the corresponding motion in the image formed by the concave mirror?",
+    "options": [
+      "The image moves slower initially and faster later on, away from the mirror.",
+      "The image moves faster initially and slower later on, towards the mirror.",
+      "The image moves at a constant speed, faster than the object, away from the mirror.",
+      "The image moves at a constant speed, slower than the object, towards the mirror."
+    ],
+    "answer": "The image moves slower initially and faster later on, away from the mirror.",
+    "solutionSteps": [
+      "[1 mark] Option A: As the object moves from ∞ to F, the image moves from F to ∞ (away from the mirror); image speed |dv/dt| = (v/u)²|du/dt| increases as u decreases, so it moves slower initially and faster later on."
+    ],
+    "finalAnswer": "A. The image moves slower initially and faster later on, away from the mirror.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q143"
+  },
+  {
+    "id": "C12P-CFPQ2-144",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Reflection by spherical mirrors and the mirror formula",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the statements given here carefully. Each statement is in reference to spherical mirrors. Here u, v and f denote the object distance, the image distance and the focal length of the spherical mirror respectively.\nI. A graph plotted between u and v is a hyperbola and when u = f, v = Infinity.\nII. A graph plotted between u and v is a straight line and when u = Infinity, v = f.\nIII. A graph plotted between (1/u) and (1/v) is a straight line with an intercept of each axis as (1/f).\nIV. A graph plotted between (1/u) and (1/v) is a hyperbola with an intercept of each axis as f.\nSelect the correct option.",
+    "options": [
+      "Statements I and III are correct",
+      "Statements II and IV are correct",
+      "Statements I and II are correct",
+      "Statements III and IV are correct"
+    ],
+    "answer": "Statements I and III are correct",
+    "solutionSteps": [
+      "[1 mark] Option A: From 1/v + 1/u = 1/f, the u–v graph is a rectangular hyperbola (v → ∞ as u → f), and the (1/u)–(1/v) graph is a straight line with intercepts 1/f on both axes."
+    ],
+    "finalAnswer": "A. Statements I and III are correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q144"
+  },
+  {
+    "id": "C12P-CFPQ2-145",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following statements carefully:\nI. A drop of an oil in water or in a glass, both behave as convergent lens.\nII. A water drop in air and a glass sphere in water, both behave as convergent lens.\nIII. An air bubble in water and a water bubble in glass, both behave as a divergent lens.\nIV. A frozen ice crystal inside a glass sphere and a bromine liquid drop inside a glass sphere, behave as divergent lens.\n[Reference values of refractive indices of common substances: Air = 1.001; Water = 1.33; Ice = 1.31; Glass = 1.51; Oil = 1.4; Bromine = 1.66]\nSelect the correct option.",
+    "options": [
+      "Statements I and II are correct.",
+      "Statements I and III are correct.",
+      "Statements II and III are correct.",
+      "Statements II and IV are correct."
+    ],
+    "answer": "Statements II and III are correct.",
+    "solutionSteps": [
+      "[1 mark] Option C: A spherical inclusion behaves as a converging lens if n_inside > n_outside (II: water in air, glass in water) and as a diverging lens if n_inside < n_outside (III: air in water, water in glass)."
+    ],
+    "finalAnswer": "C. Statements II and III are correct.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q145"
+  },
+  {
+    "id": "C12P-CFPQ2-146",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Refraction through a prism",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "An incident light ray falls on a glass prism at an angle of 60° and emerges with an angle of 30° with its initial incident direction. If the angle of the prism is 30°, then which of the following is an INCORRECT statement?",
+    "options": [
+      "Refractive index of the prism is √3.",
+      "The light undergoes minimum deviation through the prism (i.e., r₁ = r₂).",
+      "The emergent ray is perpendicular to the face from which it emerges.",
+      "Angle of refraction r₁ at the incident face is same as angle of the prism."
+    ],
+    "answer": "The light undergoes minimum deviation through the prism (i.e., r₁ = r₂).",
+    "solutionSteps": [
+      "[1 mark] Option B: Using δ = i + e − A, 30° = 60° + e − 30° gives e = 0° (so r₂ = 0° and r₁ = A = 30°); thus r₁ ≠ r₂ and the ray does not undergo minimum deviation."
+    ],
+    "finalAnswer": "B. The light undergoes minimum deviation through the prism (i.e., r₁ = r₂).",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q146"
+  },
+  {
+    "id": "C12P-CFPQ2-147",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Astronomical telescopes (refracting and reflecting)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following actions will lead to an increase in the magnifying power of an astronomical telescope?",
+    "options": [
+      "Increase in the length of the telescope tube.",
+      "Interchange the objective and the eyepiece of the telescope.",
+      "A small piece of paper on the objective of the telescope pointed towards the moon.",
+      "Increase in the focal length of the objective and decrease in the focal length of the eye piece."
+    ],
+    "answer": "Increase in the focal length of the objective and decrease in the focal length of the eye piece.",
+    "solutionSteps": [
+      "[1 mark] Option D: Magnifying power of an astronomical telescope is M = fₒ/fₑ, so increasing fₒ and decreasing fₑ increases M."
+    ],
+    "finalAnswer": "D. Increase in the focal length of the objective and decrease in the focal length of the eye piece.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q147"
+  },
+  {
+    "id": "C12P-CFPQ2-148",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Refraction through a prism",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "In a glass prism of refractive index n, identify the condition for which an incident light emerges out of the prism with a non-zero deviation.",
+    "options": [
+      "Angle of prism is zero",
+      "Angle of incidence is equal to angle of emergence",
+      "The n of the material of the prism is same as its surroundings",
+      "Sum of angle of incidence and angle of emergence is equal to angle of prism"
+    ],
+    "answer": "Angle of incidence is equal to angle of emergence",
+    "solutionSteps": [
+      "[1 mark] Option B: When i = e, the prism produces minimum deviation (which is non-zero for n ≠ n_surrounding and A ≠ 0), whereas options A, C, and D give δ = 0."
+    ],
+    "finalAnswer": "B. Angle of incidence is equal to angle of emergence",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q148"
+  },
+  {
+    "id": "C12P-CFPQ2-149",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Total internal reflection and optical fibres",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the data related to refractive index and critical angle as given here.\nGlass-water: Refractive index, nGW = 1.125; Critical angle, θc = sin⁻¹[1/1.125] = 63°\nWater-air: Refractive index, nWA = 1.33; Critical angle, θc = sin⁻¹[1/1.33] = 49°\nGlass-air: Refractive index, nGA = 1.5; Critical angle, θc = sin⁻¹[1/1.5] = 42°\nDiamond-air: Refractive index, nDA = 2.5; Critical angle, θc = sin⁻¹[1/2.5] = 24°\nIdentify an INCORRECT conclusion.",
+    "options": [
+      "Lesser is the value of n, greater is the critical angle.",
+      "Greater is the wavelength of the incident light, greater is the corresponding critical angle in a given pair of media.",
+      "For given beam of incident light containing all angles of incidences, maximum total internal reflection is observed at glass-water interface.",
+      "Incident light with angle of incidence equal to 50° in the denser medium will be total internally reflected in all the above media except on glass-water interface."
+    ],
+    "answer": "For given beam of incident light containing all angles of incidences, maximum total internal reflection is observed at glass-water interface.",
+    "solutionSteps": [
+      "[1 mark] Option C: Glass-water has the largest critical angle (63°), so the smallest range of incidence angles undergoes TIR; maximum TIR occurs at the diamond-air interface (θc = 24°)."
+    ],
+    "finalAnswer": "C. For given beam of incident light containing all angles of incidences, maximum total internal reflection is observed at glass-water interface.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q149"
+  },
+  {
+    "id": "C12P-CFPQ2-150",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Reflection by spherical mirrors and the mirror formula",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A real image of size p times the size of an object is formed by a concave mirror of focal length f. What is the object distance from the mirror?",
+    "options": [
+      "(p+1)f/p",
+      "(p-1)f/p",
+      "pf/(p+1)",
+      "pf/(p-1)"
+    ],
+    "answer": "(p+1)f/p",
+    "solutionSteps": [
+      "[1 mark] Option A: For a real image m = −p = f/(f − u), giving u = (p + 1)f/p in magnitude."
+    ],
+    "finalAnswer": "A. (p+1)*f/p",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q150"
+  },
+  {
+    "id": "C12P-CFPQ2-158",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Refraction of light",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A yellow light of wavelength 6000 Å enters from air into water. Refractive index for water is n = 4/3.\n(a) Which of the following quantities for the yellow light change/s? velocity, wavelength & frequency.\n(b) What colour does the yellow light change into upon entering water? Explain your choice of the colour.\n(c) Study each of the characteristics of incident and refracted yellow ray carefully. Identify if the individual combination of values (ν, λ, v and the colour) are possible for the yellow light in air undergoing refraction as it enters optically denser media.\n(i) Incident Light in air: Speed v = 3 × 10⁸ m/s, Wavelength λ = 6000 Å, Frequency ν = ~5 × 10¹⁴ Hz, Colour = Yellow\n(ii) Refracted light in media 1: Speed v = 2.25 × 10⁸ m/s, Wavelength λ = 4500 Å, Frequency ν = ~5 × 10¹⁴ Hz, Colour = Yellow\n(iii) Refracted light in media 2: Speed v = 2 × 10⁸ m/s, Wavelength λ = 7000 Å, Frequency ν = ~5 × 10¹⁴ Hz, Colour = Red\nExplain your answer in each of the cases.",
+    "solutionSteps": [
+      "[1 mark] (a) Velocity and wavelength change.",
+      "[½ mark] (b) The yellow light remains yellow in water as well.",
+      "[½ mark] The colour of light is a function of its frequency and not its wavelength; frequency of light does not change with the change in medium.",
+      "[½ mark] (c)(i) Possible.",
+      "[½ mark] c = νλ = 6000 × 10⁻¹⁰ × 5 × 10¹⁴ = 3 × 10⁸ m/s, which is correct.",
+      "[½ mark] (c)(ii) Possible.",
+      "[½ mark] Speed decreases to 2.25 × 10⁸ m/s in a denser medium; λ = λ₀(v/c) = 6000 × (2.25 × 10⁸ / 3 × 10⁸) = 4500 Å, and since frequency does not change, the colour remains yellow.",
+      "[½ mark] (c)(iii) Not possible.",
+      "[½ mark] Since speed decreases to 2 × 10⁸ m/s and λ/λ₀ = v/c, wavelength cannot increase to 7000 Å, and the colour of light does not change with the change in medium."
+    ],
+    "finalAnswer": "(a) Velocity and wavelength; (b) Remains yellow; (c) (i) Possible, (ii) Possible, (iii) Not possible.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q158"
+  },
+  {
+    "id": "C12P-CFPQ2-159",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Reflection by spherical mirrors and the mirror formula",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An object is placed on the optical bench at a distance of 40 cm from the convex mirror of focal length 10 cm. A plane mirror is placed in between the object and the convex mirror such that it covers the lower half of the convex mirror. Find the distance from the object where the plane mirror be placed, so that no parallax is observed between the two images formed by the two mirrors.",
+    "solutionSteps": [
+      "[½ mark] Using mirror formula for the convex mirror: 1/f = 1/v + 1/u ⇒ 1/10 = 1/v + 1/(−40), solving gives v = 8 cm.",
+      "[½ mark] For no parallax, the position of the image formed by the plane mirror should coincide with the position of the image formed by the convex mirror.",
+      "[1 mark] Total distance between object and image formed by convex mirror = 40 + 8 = 48 cm; hence the plane mirror must be placed at 48/2 = 24 cm from the object."
+    ],
+    "finalAnswer": "24 cm",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q159"
+  },
+  {
+    "id": "C12P-CFPQ2-160",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Total internal reflection and optical fibres",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A beam of yellow light falls with a certain angle of incidence at the interface of the two media and experiences an angle of refraction of 90°. Red and blue light beams then replace the yellow light successively, keeping all other conditions same. One of the two colours, red or blue, undergoes total internal reflection. (a) Identify the colour of light that undergoes TIR. Give reason for your choice. (b) Also give reason why the other colour doesn't undergo TIR.",
+    "solutionSteps": [
+      "[½ mark] (a) Blue colour undergoes TIR.",
+      "[1 mark] Since n ∝ 1/λ and sin C = 1/n, as λ_b < λ_y, n_b > n_y and therefore critical angle C_b < C_y. At the given angle of incidence i (= C_y), i > C_b, so blue light undergoes total internal reflection.",
+      "[½ mark] (b) Red colour does not undergo TIR; it passes through the interface with an angle of refraction < 90°.",
+      "[1 mark] Since λ_r > λ_y, n_r < n_y and critical angle C_r > C_y. At the same angle of incidence i (= C_y), i < C_r, so red light refracts into the rarer medium at an angle of refraction < 90°."
+    ],
+    "finalAnswer": "(a) Blue light undergoes TIR; (b) Red light refracts into the rarer medium because its critical angle is greater than that of yellow light.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q160"
+  },
+  {
+    "id": "C12P-CFPQ2-161",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A thin convex and a thin concave lens are placed along the same axis on an optical bench. A parallel beam of light falls on the convex lens. The distance d between the two lens is adjusted by moving the concave lens so that the light emerging out of the concave lens is parallel.\n(a) Draw a suitable ray diagram to represent the flow of light through the lens system.\n(b) State the condition that ensures that the emergent beam is parallel. If the focal length (convex) = 20 cm and focal length (concave) = 8 cm, find d.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram & (b) Condition: Draw a convex lens and a concave lens coaxially separated by distance d, with parallel rays incident on the convex lens converging towards its focus (dashed extensions meeting at the common focus F behind the concave lens) and emerging parallel from the concave lens; for the emergent beam to be parallel, the rays coming from the convex lens must virtually meet at the focus of the concave lens.",
+      "[1 mark] Distance d = f_convex − f_concave = 20 − 8 = 12 cm."
+    ],
+    "finalAnswer": "12 cm",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q161",
+    "solutionFigureSpec": "Horizontal principal axis with a thin convex lens on the left and a thin concave lens on the right separated by distance d. Two rays parallel to the principal axis enter the convex lens from the left, refract towards the axis, strike the concave lens, and emerge parallel to the principal axis on the right. Dashed extensions of the converging rays between the lenses meet at a point F on the principal axis to the right of the concave lens. Label distance from convex lens to F as f_convex, distance from concave lens to F as f_concave, and distance between the two lenses as d.",
+    "pinEligible": false,
+    "pinNote": "diagram-step-missing"
+  },
+  {
+    "id": "C12P-CFPQ2-162",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Combination of thin lenses in contact",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Lens Q when placed in contact with a converging lens P of focal length = 20 cm makes a combination that behaves as a converging lens system of focal length 30 cm. Lens Q when placed in contact with another lens R makes a combination that behaves as a diverging lens system of focal length 10 cm. Identify the nature of lens Q and R and determine their focal lengths.",
+    "solutionSteps": [
+      "[1 mark] For P & Q combination: 1/f = 1/f₁ + 1/f₂ ⇒ 1/30 = 1/20 + 1/f_Q ⇒ f_Q = −60 cm.",
+      "[½ mark] Lens Q is a diverging lens.",
+      "[1 mark] For Q & R combination: 1/f = 1/f₁ + 1/f₂ ⇒ 1/(−10) = 1/(−60) + 1/f_R ⇒ f_R = −12 cm.",
+      "[½ mark] Lens R is also a diverging lens."
+    ],
+    "finalAnswer": "Lens Q: diverging, f = −60 cm; Lens R: diverging, f = −12 cm.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q162"
+  },
+  {
+    "id": "C12P-CFPQ2-163",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An object placed at a distance of x from the first focus of a convex lens forms a real image at a distance of y from its second focus. Show that the product xy is equal to the square of the focal length f of the lens.",
+    "solutionSteps": [
+      "[1 mark] Using the lens formula 1/f = 1/v − 1/u with u = −(x + f) and v = +(y + f): 1/f = 1/(y + f) − 1/(−(x + f)) = (x + f + y + f) / [(y + f)(x + f)].",
+      "[1 mark] Cross-multiplying: f(x + 2f + y) = xy + fy + fx + f², which simplifies to xy = f²."
+    ],
+    "finalAnswer": "xy = f² (proved)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q163"
+  },
+  {
+    "id": "C12P-CFPQ2-164",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Total internal reflection and optical fibres",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A beam of light consisting of violet (V), green (G) and orange (O) colours is incident on a right-angled prism as shown. If the refractive indices of the material of the prism with respect to these three colours are 1.55, 1.45 and 1.35 respectively, which of these colours are able pass through the face AC?",
+    "solutionSteps": [
+      "[½ mark] Angle of incidence at face AB is 0°, so each colour passes undeviated through AB and strikes face AC at an angle of incidence i = 45°.",
+      "[½ mark] A ray passes through AC if i < θc and undergoes total internal reflection if i ≥ θc.",
+      "[½ mark] For TIR: sin i ≥ sin θc ⇒ sin 45° ≥ 1/n ⇒ 1/√2 ≥ 1/n ⇒ n ≥ √2 = 1.41.",
+      "[½ mark] Violet (n = 1.55) and green (n = 1.45) have n > 1.41 so they undergo TIR at AC; orange (n = 1.35 < 1.41) passes through face AC."
+    ],
+    "finalAnswer": "Orange (O)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q164",
+    "requiresDiagram": true,
+    "diagramDescription": "Right-angled prism ABC with right angle at B and angle C = 45°; three horizontal parallel rays labelled V, G, and O incident normally on face AB."
+  },
+  {
+    "id": "C12P-CFPQ2-165",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Total internal reflection and optical fibres",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "A light ray entering a right-angled prism undergoes refraction at the face AC as shown. (Fig I)\n(a) What is the refractive index of the prism in Fig I?\n(b) i. If the side AC of the above prism is now bounded by a liquid of refractive index 2/√3, (Fig II), determine if the light ray continues to graze along the interface AC OR undergoes total internal reflection OR undergoes refraction into the liquid.\nii. Draw the ray diagram to represent the path followed by the incident ray with the corresponding angle values.\nGiven sin⁻¹(√2/√3) = 54.6°",
+    "solutionSteps": [
+      "[½ mark] (a) The ray enters face AB normally and strikes face AC at i = 45°; since it grazes along AC, θc = 45°, so sin 45° = 1/n ⇒ n = √2.",
+      "[1 mark] (b)(i) With liquid (n_l = 2/√3) bounding AC, relative refractive index n = n_g/n_l = √2 / (2/√3) = √3/√2, so sin θc = 1/n = √2/√3 ⇒ θc = 54.6°. Since i = 45° < θc (54.6°), the ray neither grazes along AC nor undergoes TIR.",
+      "[1 mark] The ray passes through AC and undergoes refraction into the liquid; by Snell's law, n₁ sin i = n₂ sin r ⇒ √2 sin 45° = (2/√3) sin r ⇒ sin r = √3/2 ⇒ r = 60°.",
+      "[½ mark] (b)(ii) Diagram: Draw prism ABC (right angle at B, angle C = 45°) with liquid of n = 2/√3 on face AC; horizontal ray enters AB normally, strikes AC at 45° to the normal, and refracts into the liquid away from the normal at angle r = 60°."
+    ],
+    "finalAnswer": "(a) n = √2; (b) Ray undergoes refraction into the liquid at angle of refraction r = 60°.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q165",
+    "requiresDiagram": true,
+    "diagramDescription": "Fig I (page 7): Right-angled prism ABC (∠B = 90°, ∠C = 45°) with horizontal ray entering AB normally and grazing along hypotenuse AC. Fig II (page 8): Same prism with hypotenuse AC bounded by a liquid of n = 2/√3.",
+    "solutionFigureSpec": "Right-angled prism ABC with ∠B = 90° and ∠C = 45°, with a shaded/labelled region 'Liquid n = 2/√3' adjacent to hypotenuse AC. A horizontal incident ray with arrow enters face AB perpendicularly, travels straight to hypotenuse AC, meets a dashed normal to AC at angle of incidence 45°, and refracts into the liquid away from the normal at angle of refraction 60° with an arrow indicating direction."
+  },
+  {
+    "id": "C12P-CFPQ2-166",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A lens made of glass (nG) is placed in a medium of refractive index (nM).\n(a) Show that for nM < nG, the nature of the lens remains unchanged but its focal length increases.\n(b) Show that for nM > nG, the nature of the lens changes (i.e., convergent lens behaves as divergent and vice versa).",
+    "solutionSteps": [
+      "[1 mark] (a) From lens maker's formula, 1/f = (n − 1)(1/R₁ − 1/R₂) = (n − 1)K, where n = nG/nM. For nM < nG, n = nG/nM > 1 (but less than nG/1 in air), so (n − 1) remains positive but decreases; hence 1/f decreases, focal length f increases, and the nature of the lens remains unchanged.",
+      "[1 mark] (b) For nM > nG, n = nG/nM < 1, so (n − 1) becomes negative and f changes sign. Thus the nature of the lens changes: a convergent lens behaves as divergent and a divergent lens behaves as convergent."
+    ],
+    "finalAnswer": "(a) nG/nM > 1 so f increases with same sign; (b) nG/nM < 1 so f reverses sign and lens nature reverses.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q166"
+  },
+  {
+    "id": "C12P-CFPQ2-167",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An object is placed at a distance of 10 cm from first focus of a biconvex lens of focal length f. It forms an image at a distance of 10 cm from its second focus on the other side of the lens. Determine the focal length f of the given biconvex lens.",
+    "solutionSteps": [
+      "[1 mark] Given u = −(10 + f) and v = +(10 + f). Using the lens formula: 1/f = 1/v − 1/u = 1/(10 + f) − 1/(−(10 + f)).",
+      "[1 mark] 1/f = 2/(10 + f) ⇒ 10 + f = 2f ⇒ f = 10 cm."
+    ],
+    "finalAnswer": "10 cm",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q167"
+  },
+  {
+    "id": "C12P-CFPQ2-179",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Combination of thin lenses in contact",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A combination of multiple convex lens kept in contact with each other has an equivalent focal length of 0.02 m. An object is placed at a distance of 0.03 m from the combination lens system. If one of the component lens of focal length 0.1 m is removed from the combination, by what distance is the image of the object shifted from its initial position?",
+    "solutionSteps": [
+      "[1 mark] Initially, 1/v₁ − 1/u = 1/F ⇒ 1/v₁ − 1/(−3) = 1/2 ⇒ v₁ = +6 cm.",
+      "[1 mark] For the combination, 1/F = 1/f₁ + 1/F', where f₁ = 10 cm is removed: 1/F' = 1/F − 1/f₁ = 1/2 − 1/10 ⇒ F' = 2.5 cm.",
+      "[½ mark] New image position: 1/v₂ − 1/u = 1/F' ⇒ 1/v₂ − 1/(−3) = 1/2.5 ⇒ v₂ = +15 cm.",
+      "[½ mark] Shift in image position = 15 − 6 = 9 cm away from the lens system."
+    ],
+    "finalAnswer": "9 cm (or 0.09 m) away from the lens system",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q179"
   }
 ];

@@ -29,6 +29,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
     "finalAnswer": "C. The electric field in I is the same everywhere but the electric field in II becomes stronger as we move from left to right.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q1",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q2"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "Two panels I and II showing electric field lines: I has equally spaced parallel horizontal arrows pointing right; II has arrows pointing right that converge closer together from left to right"
   },
@@ -449,5 +452,172 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
     "requiresDiagram": true,
     "diagramDescription": "Two parallel horizontal charged sheets, upper with surface charge density −σ and lower with +2σ",
     "solutionFigureSpec": "Two parallel horizontal sheets (−σ at top, +2σ at bottom) with a positively charged particle between them; upward arrow F_E and downward arrow W = mg acting on the particle."
+  },
+  {
+    "id": "C12P-CFPQ2-005",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "In a given region of an electric field, there is no charge present. A closed container is placed in this region of the electric field. What is the requirement for the total flux through the closed container to be zero?",
+    "options": [
+      "The field must be uniform.",
+      "The container must be symmetric.",
+      "The container must be oriented in a particular direction.",
+      "There is no such requirement. The total flux through the container is zero no matter what."
+    ],
+    "answer": "There is no such requirement. The total flux through the container is zero no matter what.",
+    "solutionSteps": [
+      "[1 mark] Option D: By Gauss's law, Φ = q_enclosed / ε₀ = 0 whenever no net charge is enclosed, regardless of field uniformity, shape, or orientation of the closed surface."
+    ],
+    "finalAnswer": "D. There is no such requirement. The total flux through the container is zero no matter what.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q5"
+  },
+  {
+    "id": "C12P-CFPQ2-007",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "E",
+    "marks": 4,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given are three different square arrangements of charges. (a) Draw relevant vector diagrams to represent the resultant electric field E_R at the center of the square in each case. (b) Identify the arrangement in which the resultant electric field is the smallest at the center of the square.",
+    "solutionSteps": [
+      "[1 mark] Diagram: Correct vector representation of the resultant electric field E_R at center O for square X (E_R = E₁ directed along the diagonal towards the top-right −q charge).",
+      "[1 mark] Diagram: Correct vector representation of the resultant electric field E_R at center O for square Y (two diagonal vectors E₁ pointing up-right and E₂ pointing up-left, with parallelogram resultant E_R pointing vertically upwards).",
+      "[1 mark] Diagram: Correct vector representation of the resultant electric field E_R at center O for square Z (two diagonal vectors E₁ pointing up-left and E₂ pointing down-left, with parallelogram resultant E_R pointing horizontally to the left).",
+      "[1 mark] (b) E_R vector in X is the smallest in length."
+    ],
+    "finalAnswer": "Arrangement X has the smallest resultant electric field at the center of the square.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q7",
+    "requiresDiagram": true,
+    "diagramDescription": "Three square charge arrangements labeled X, Y, and Z with charges ±q at the four corners.",
+    "solutionFigureSpec": "Three squares with diagonals intersecting at center O: (X) top-left +q, top-right −q, bottom-left +q, bottom-right +q; single resultant vector E_R (= E₁) drawn from O toward top-right corner −q. (Y) vectors E₁ from O toward top-right and E₂ from O toward top-left, completed with dashed parallelogram lines to give resultant E_R pointing straight up. (Z) top-left −q, top-right +q, bottom-left −q, bottom-right +q; vectors E₁ from O toward top-left and E₂ from O toward bottom-left, completed with dashed parallelogram lines to give resultant E_R pointing straight left.",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-CFPQ2-008",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field lines",
+    "section": "E",
+    "marks": 4,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "The figure below shows an arrangement of four charges along with some electric field lines drawn between the charges. (a) Identify three things that are incorrect in this figure. (b) Draw a correct diagram representing the electric field lines for this system of charges.",
+    "solutionSteps": [
+      "[1 mark] (a) Electric field lines cross each other as shown at point P.",
+      "[1 mark] (a) Number of field lines that end on the negative charges is not proportional to their charges.",
+      "[1 mark] (a) The field lines drawn between +4q and −q are shown as parallel and equidistant.",
+      "[1 mark] (b) Diagram: Correct representation of electric field lines originating from +4q and terminating on −2q, −q, and −q without crossing, with line counts proportional to charge magnitudes."
+    ],
+    "finalAnswer": "Three errors: crossing at P, line counts not proportional to charge magnitudes, and parallel equidistant lines between +4q and −q; plus corrected field-line diagram.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q8",
+    "requiresDiagram": true,
+    "diagramDescription": "Four point charges (+4q at center, −2q at top-right, −q at left, −q at bottom-right) with erroneous electric field lines intersecting at point P.",
+    "solutionFigureSpec": "Point charge +4q in the center surrounded by −q on the left, −2q at top-right, and −q at bottom-right. Eight smooth, non-intersecting curved field lines with arrows originate from +4q: 4 lines curve into −2q, 2 lines curve into the left −q, and 2 lines curve into the bottom-right −q.",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-CFPQ2-019",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Coulomb's law and forces between multiple charges",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two small balls, each with a charge Q, hang from the same point by insulating strings of length L from a fixed support. Consider the setup in a region of zero gravity and in equilibrium. (a) What will be the angle between the two strings? (b) What will be the tension in each of the strings?",
+    "solutionSteps": [
+      "[1 mark] (a) The angle between the two strings will be 180°.",
+      "[1 mark] (b) Tension in each string will be equal to the electrostatic force of repulsion between the two charged balls: F = Q² / [4πε₀(2L)²]."
+    ],
+    "finalAnswer": "(a) 180°; (b) Q² / (16πε₀L²)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q19"
+  },
+  {
+    "id": "C12P-CFPQ2-026",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A thin rod of length L of the uniform mass density of μ kg/m and linear charge density λ C/m is initially at rest. A uniform electric field E is applied in the direction perpendicular to the length of the rod. The rod begins to move in the direction of the applied electric field. Determine the speed of the rod after it travels through 1 m of distance. Ignore all external forces except the electrostatic forces.",
+    "solutionSteps": [
+      "[1 mark] Take potential V = 0 at initial point. After distance d, potential V = −Ed.",
+      "[1 mark] The electrostatic potential energy of the rod after traveling through a distance d: U_f = charge × potential difference = −λLEd.",
+      "[1 mark] Comparing initial and final energies: (KE + U)_i = (KE + U)_f ⇒ 0 + 0 = ½μLv² − λLEd ⇒ v = √(2λEd/μ) = √(2λE/μ) for d = 1 m. (Alternatively: F = qE = ma with q = λL, m = μL ⇒ a = Eλ/μ; using v = √(2aS) gives v = √(2λE/μ).)"
+    ],
+    "finalAnswer": "v = √(2λE / μ)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q26",
+    "requiresDiagram": true,
+    "diagramDescription": "Vertical thin rod of length L with linear charge density λ and linear mass density μ in a horizontal uniform electric field E pointing right."
+  },
+  {
+    "id": "C12P-CFPQ2-027",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A thundercloud carries a charge of +50 C at a height of 4000 m and a charge of −50 C at a height of 2000 m from the ground. An airplane crosses through the charged thundercloud at a height of 3000 m from the ground. Find the magnitude and the direction of the electric field acting on the airplane as its crosses through the charged-up thundercloud.",
+    "solutionSteps": [
+      "[½ mark] Electric field due to +50 C above the airplane: E₁ = kq/r² = 9 × 10⁹ × (50 / 1000²) = 4.5 × 10⁵ N/C, acting downwards.",
+      "[½ mark] Electric field due to −50 C below the airplane: E₂ = kq/r² = 9 × 10⁹ × (50 / 1000²) = 4.5 × 10⁵ N/C, acting downwards.",
+      "[1 mark] So, the total electric field acting on the airplane = 4.5 × 10⁵ N/C + 4.5 × 10⁵ N/C = 9 × 10⁵ N/C, acting downwards."
+    ],
+    "finalAnswer": "9 × 10⁵ N/C, acting downwards",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q27"
+  },
+  {
+    "id": "C12P-CFPQ2-029",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Coulomb's law and forces between multiple charges",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two identical small metal blocks each of mass m are held to each other by a metallic spring of force constant k. The block-spring system is placed on a frictionless surface and the spring has an unstretched length L₁ as in Fig (i). A total charge Q is slowly given to the block-spring system resulting in the spring getting stretched to an equilibrium length L₂ as in Fig (ii). Assume that the entire charge gets distributed only on the two blocks and consider the two blocks as point charges. Determine the charge Q.",
+    "solutionSteps": [
+      "[½ mark] Force of electrostatic repulsion between the two blocks: F_e = k_e · (Q/2) · (Q/2) / L₂².",
+      "[½ mark] Restoring force due to spring: F_r = k(L₂ − L₁).",
+      "[1 mark] At equilibrium, F_e = F_r; solving for Q gives Q = √[4kL₂²(L₂ − L₁) / k_e]."
+    ],
+    "finalAnswer": "Q = √[4kL₂²(L₂ − L₁) / k_e]",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "Fig (i): Two metal blocks of mass m connected by a spring of force constant k and unstretched length L₁ on a frictionless surface. Fig (ii): The same blocks stretched to equilibrium separation L₂ after charging."
   }
 ];

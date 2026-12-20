@@ -17,6 +17,8 @@ import {
   collectInputs,
   CFPQ1_BOOKLET,
   CFPQ1_CHUNK_START,
+  CFPQ2_BOOKLET,
+  CFPQ2_CHUNK_START,
   bookletDocOf,
   figureSource,
   findDuplicates,
@@ -131,6 +133,7 @@ describe("PHYS-INFRA-1 generator", () => {
     expect(bookletDocOf("C12P-APQ-2023-24-S1-07")).toBe("CBSE Additional Practice Questions 2023-24 · Set 1");
     expect(bookletDocOf("C12P-APQ-2022-23-26")).toBe("CBSE Additional Practice Questions 2022-23");
     expect(bookletDocOf("C12P-CFPQ1-033")).toBe("CBSE Competency Focused Practice Questions Vol 1 (2023)");
+    expect(bookletDocOf("C12P-CFPQ2-097")).toBe("CBSE Competency Focused Practice Questions Vol 2");
     expect(bookletDocOf("C12P-PYQ-2025-55-6-1-01")).toBeNull();
     const base = { ...parseRowsText(readFileSync(ROWS, "utf8"))[1], subtopic: "Wheatstone bridge" }; // a 3-mark SA
     const apq = normaliseRow({ ...base, id: "C12P-APQ-2023-24-S2-07", qNo: "7", sourceDoc: undefined, pyqSet: "APQ 2023-24 Set 2" });
@@ -162,7 +165,7 @@ describe("PHYS-INFRA-1 generator", () => {
   it("PHYS-INGEST-2: figure sources for booklet rows; CFPQ chunk pages map to the whole booklet; noFigure", () => {
     const root = join(tmp, "src");
     mkdirSync(root, { recursive: true });
-    for (const n of ["QP_2025_55-6-1.pdf", "MS_2025_55-6.pdf", "C12_Physics_APQ_2023-24_Set1.pdf", "C12_Physics_APQ_2023-24_Set1_MS.pdf", "C12_Physics_APQ_2022-23.pdf", "SQP_2026-27.pdf", "MS_SQP_2026-27.pdf", "CFPQ1_c03_ch3.pdf", CFPQ1_BOOKLET]) writeFileSync(join(root, n), "");
+    for (const n of ["QP_2025_55-6-1.pdf", "MS_2025_55-6.pdf", "C12_Physics_APQ_2023-24_Set1.pdf", "C12_Physics_APQ_2023-24_Set1_MS.pdf", "C12_Physics_APQ_2022-23.pdf", "SQP_2026-27.pdf", "MS_SQP_2026-27.pdf", "CFPQ1_c03_ch3.pdf", CFPQ1_BOOKLET, "CFPQ2_c05.pdf", CFPQ2_BOOKLET]) writeFileSync(join(root, n), "");
     const at = (file: string, o: Record<string, unknown> = {}) => figureSource(root, { source: "cbse-practice", __file: file, ...o });
     expect(figureSource(root, { source: "board", pyqYear: "2025", pyqSet: "55/6/1" })).toEqual({ find: "QP_2025_55-6-1.pdf", store: "QP_2025_55-6-1.pdf", offset: 0, layout: "board" });
     expect(at("gemini_physics_apq_2023-24_s1_rows.txt")).toEqual({ find: "C12_Physics_APQ_2023-24_Set1.pdf", store: "C12_Physics_APQ_2023-24_Set1.pdf", offset: 0, layout: "booklet" });
@@ -170,6 +173,7 @@ describe("PHYS-INFRA-1 generator", () => {
     expect(at("gemini_physics_sqp_2026-27_rows.txt", { source: "sqp" })?.find).toBe("SQP_2026-27.pdf");
     expect(at("gemini_physics_cfpq1_c03_rows.txt")).toEqual({ find: "CFPQ1_c03_ch3.pdf", store: CFPQ1_BOOKLET, offset: CFPQ1_CHUNK_START.c03, layout: "booklet" });
     expect(at("gemini_physics_cfpq1_c04_rows.txt")).toBeNull(); // chunk PDF not under the root
+    expect(at("gemini_physics_cfpq2_c05_rows.txt")).toEqual({ find: "CFPQ2_c05.pdf", store: CFPQ2_BOOKLET, offset: CFPQ2_CHUNK_START.c05, layout: "booklet" });
     expect(at("gemini_physics_apq_2023-24_s2_rows.txt")).toBeNull();
     expect(Object.keys(CFPQ1_CHUNK_START)).toHaveLength(12);
     // noFigure: the extraction's "figure" is a typeset table the stem carries -> no figure, no figure-missing pin

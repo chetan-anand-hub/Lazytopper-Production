@@ -28,7 +28,10 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "D. R₁",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q8"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q8",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q87"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-27",
@@ -49,7 +52,10 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "(a) 3 : 1; (b) 1 : 3; (c) 1 : 3",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q27"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q27",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q100"
+    ]
   },
   {
     "id": "C12P-APQ-2023-24-S1-11",
@@ -584,5 +590,300 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q95",
     "requiresDiagram": true,
     "diagramDescription": "Rectangular loop PQRS in uniform magnetic field B into the page, with a semicircular bend of radius r on side PQ connected to a rotating crank"
+  },
+  {
+    "id": "C12P-CFPQ2-084",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A current-carrying coil C₁ is paired with another coil. An emf e is induced in coil C₂ when the current through C₁ drops to zero from a non-zero value within 1 s. If the coil C₁ is paired with C₃, an emf 0.7e is induced in it, for the same rate of drop in the current through C₁ as earlier. What is the ratio of mutual inductance M₁₂ (for the pair of coils C₁ and C₂) to that of mutual inductance M₁₃ (for the pair of coils C₁ and C₃)?",
+    "options": [
+      "0.7",
+      "1",
+      "1.42",
+      "7"
+    ],
+    "answer": "1.42",
+    "solutionSteps": [
+      "[1 mark] Option C: Since e = M(dI/dt) and dI/dt is the same, M₁₂/M₁₃ = e / (0.7e) = 1/0.7 ≈ 1.42."
+    ],
+    "finalAnswer": "1.42",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q84"
+  },
+  {
+    "id": "C12P-CFPQ2-085",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Coil C carries a steady current. A second coil is placed in close proximity to coil C in different configurations as shown. Which of the following options represents the correct order of the mutual inductance values for the pair of coils in given configurations?",
+    "options": [
+      "(i) > (iii) > (iv) > (ii)",
+      "(iv) > (iii) > (i) > (ii)",
+      "(ii) > (iv) > (iii) > (i)",
+      "(iii) > (i) > (ii) > (iv)"
+    ],
+    "answer": "(i) > (iii) > (iv) > (ii)",
+    "solutionSteps": [
+      "[1 mark] Option A: Mutual inductance depends on flux linkage, which is maximum when coils are coaxial and close (i), decreases with orientation/separation in (iii) and (iv), and is minimum when planes are perpendicular (ii)."
+    ],
+    "finalAnswer": "(i) > (iii) > (iv) > (ii)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q85",
+    "requiresDiagram": true,
+    "diagramDescription": "Four configurations (i), (ii), (iii), and (iv) showing coil C paired with a second coil in different relative orientations and positions."
+  },
+  {
+    "id": "C12P-CFPQ2-086",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A long solenoid S has length l₁, area of cross-section A and number of turns N₁. A coil C of shorter length l₂, number of turns N₂ but same area of cross-section is wound over solenoid S. If a current I flows through the coil C, then which of the following represents the flux linked with the solenoid S?",
+    "options": [
+      "(μ₀N₁N₂AI/l₂) l₁",
+      "(μ₀N₁N₂AI/l₁) l₂",
+      "μ₀N₁N₂AI/l₁",
+      "μ₀N₁N₂AI/l₂"
+    ],
+    "answer": "μ₀N₁N₂AI/l₁",
+    "solutionSteps": [
+      "[1 mark] Option C: By reciprocity of mutual inductance (M₁₂ = M₂₁ = μ₀N₁N₂A/l₁), the flux linked with solenoid S due to current I in coil C is Φ = MI = μ₀N₁N₂AI/l₁."
+    ],
+    "finalAnswer": "μ₀N₁N₂AI/l₁",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q86"
+  },
+  {
+    "id": "C12P-CFPQ2-088",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Lenz's law",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A small conducting metal ring falls vertically down with its plane parallel to y-z plane. During the fall, the ring crosses a small region of the uniform magnetic field directed along the x-axis between the times t = 0 and t = τ seconds. Which of the following graphs represent the variation of current induced in the ring during the fall?",
+    "options": [
+      "Graph showing a positive half-pulse while entering, zero while fully inside, and a negative half-pulse while exiting the field between t = 0 and t = τ.",
+      "Graph showing two positive half-pulses separated by a zero-current interval between t = 0 and t = τ.",
+      "Graph showing a continuous positive flat-topped pulse from t = 0 to t = τ.",
+      "Graph showing zero induced current throughout from t = 0 to t = τ."
+    ],
+    "answer": "Graph showing a positive half-pulse while entering, zero while fully inside, and a negative half-pulse while exiting the field between t = 0 and t = τ.",
+    "solutionSteps": [
+      "[1 mark] Option A: Current is induced in one direction as flux increases on entry, drops to zero when fully inside the uniform field, and reverses direction as flux decreases on exit."
+    ],
+    "finalAnswer": "Option A (positive pulse on entry, zero inside, negative pulse on exit)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q88",
+    "requiresDiagram": true,
+    "diagramDescription": "Four graphs of induced current I versus time t from 0 to τ."
+  },
+  {
+    "id": "C12P-CFPQ2-089",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Lenz's law",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "A capacitor is short-circuited as shown. Match the possible motions listed in [A] of the bar magnet relative to the loop with the suitable responses listed in [B] due to the induced current, if any.\n[A]\nI. Magnet with N facing the loop moves towards the coil\nII. Magnet with N facing the loop moves away from the coil\nIII. Magnet NS is stationary\nIV. Magnet with S facing the loop moves towards the coil\nV. Magnet with S facing the loop moves away from the coil\n[B]\ni. Excess electrons accumulate on plate a\nii. Excess electrons accumulate on plate b\niii. The plates a and b stay neutral",
+    "options": [
+      "[I-i], [II-ii], [III-iii], [IV-i], [V-ii]",
+      "[I-iii], [II-ii], [III-i], [IV-ii], [V-i]",
+      "[I-ii], [II-i], [III-iii], [IV-i], [V-ii]",
+      "[I-i], [II-ii], [III-iii], [IV-ii], [V-i]"
+    ],
+    "answer": "[I-ii], [II-i], [III-iii], [IV-i], [V-ii]",
+    "solutionSteps": [
+      "[1 mark] Option C: By Lenz's law, moving N towards or S away induces current driving electrons to plate b (I-ii, V-ii); moving N away or S towards drives electrons to plate a (II-i, IV-i); stationary magnet induces no current (III-iii)."
+    ],
+    "finalAnswer": "[I-ii], [II-i], [III-iii], [IV-i], [V-ii]",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q89",
+    "requiresDiagram": true,
+    "diagramDescription": "A circular conducting loop broken by a capacitor with plates labeled a (left) and b (right), with a bar magnet (N-S) along its axis to the right."
+  },
+  {
+    "id": "C12P-CFPQ2-090",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Magnetic flux",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A square loop of a single turn is placed with its plane perpendicular to a uniform magnetic field. The magnetic flux through the square loop is 0.002 Wb. The square loop is now reshaped into a circular loop. What is the flux (in Wb) through the circular loop?",
+    "options": [
+      "π/4",
+      "0.002",
+      "0.008/π",
+      "0.0005π"
+    ],
+    "answer": "0.008/π",
+    "solutionSteps": [
+      "[1 mark] Option C: For constant perimeter 4a = 2πr, area changes from a² to πr² = 4a²/π, so Φ_circle = (4/π)Φ_square = (4/π)(0.002) = 0.008/π Wb."
+    ],
+    "finalAnswer": "0.008/π Wb",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q90"
+  },
+  {
+    "id": "C12P-CFPQ2-098",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A constant magnetic field B = 1 T acts perpendicularly on a static square copper coil of 100 turns with each side of 10 cm. The coil is removed from the magnetic field within 0.5 s and then replaced in another 0.5 s.\na. Calculate an average emf that develops in the coil during the entire motion lasting for 1 s.\nb. Find the net thermal energy dissipated in the coil during the entire motion. Take resistance of the coil as 1 ohm.",
+    "solutionSteps": [
+      "[1 mark] a. During removal: Φ₁ = nBA = 100 × 1 × 0.1 × 0.1 = 1 Wb, Φ₂ = 0, Δt = 0.5 s, |ε| = ΔΦ/Δt = 1/0.5 = 2 V. During return: Φ₁ = 0, Φ₂ = 1 Wb, Δt = 0.5 s, |ε| = 2 V (opposite sign). Alternatively, net change in flux over 1 s is 0, so average induced emf = 0.",
+      "[1 mark] b. Thermal energy dissipated = i²rt = ε²t/r. Energy during withdrawal = 2² × 0.5 / 1 = 2 J; energy during return = 2² × 0.5 / 1 = 2 J. Total energy dissipated = 4 J."
+    ],
+    "finalAnswer": "a. 0 V; b. 4 J",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q98"
+  },
+  {
+    "id": "C12P-CFPQ2-099",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Given two coplanar and concentric loops 1 and 2 as shown. A time-varying voltage (3 + 2t) is applied to the larger loop 1. If the resistance of the loops is R₁ = 10 ohm and R₂ = 1 ohm, then determine the current induced in the smaller loop.",
+    "solutionSteps": [
+      "[½ mark] Current in loop 1: I₁ = V/R₁ = (3 + 2t)/10. Magnetic field at the center of loop 1: B₁ = μ₀I₁/(2p) = μ₀(3 + 2t)/20.",
+      "[½ mark] Flux linked with loop 2: φ₂ = B₁A₂ = [μ₀(3 + 2t)/20] × π(0.1)².",
+      "[½ mark] Emf induced in loop 2: e₂ = dφ₂/dt = (μ₀π/2000) × d(3 + 2t)/dt = μ₀π/1000 V.",
+      "[½ mark] Induced current in loop 2: I₂ = e₂/R₂ = μ₀π/1000 A."
+    ],
+    "finalAnswer": "μ₀π/1000 A",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q99",
+    "requiresDiagram": true,
+    "diagramDescription": "Two coplanar concentric circular loops 1 and 2 with radii p = 1 m and q = 0.1 m respectively."
+  },
+  {
+    "id": "C12P-CFPQ2-101",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Motional emf",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Sam wants to generate 10 mV of EMF by moving a wire at 5 m/s through a steady magnetic field region of 0.06 T.\na. What should be the angle between the magnetic field and direction of motion so that the wire can be of the shortest length?\nb. What should this shortest length of the wire be?",
+    "solutionSteps": [
+      "[½ mark] a. The wire can be of the shortest length if it is moved perpendicular (90°) to the magnetic field.",
+      "[½ mark] b. EMF = Blv ⇒ l = EMF/(Bv) = (10 × 10⁻³)/(0.06 × 5) = 1/30 m = 3.3 cm."
+    ],
+    "finalAnswer": "a. 90° (perpendicular); b. 3.3 cm (or 1/30 m)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q101",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-CFPQ2-102",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Motional emf",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The Earth's magnetic field in the northern hemisphere has a downward component that can be assumed to be uniform. Consider an airplane flying through this magnetic field from India towards Russia in the north. A motional emf develops across the tips of its two wings.\n(a) Identify the polarities developed on the left-wing and the right-wing. Explain the answer.\n(b) An insulated wire along with a light bulb connects the tips of the right and the left-wing of the airplane. Will the bulb glow due to the induced emf? Explain the answer.",
+    "solutionSteps": [
+      "[1 mark] (a) As the plane flies northwards, the right-hand rule indicates that positive charges experience a force directed toward the west. Thus, the left wingtip becomes positively charged and the right wingtip becomes negatively charged.",
+      "[½ mark] (b) The light bulb will not glow.",
+      "[½ mark] The wings with the connecting insulated wire and the bulb constitute a single-loop circuit. As the plane flies through a uniform Earth's magnetic field, the magnetic flux through this loop is constant and net emf generated is zero."
+    ],
+    "finalAnswer": "(a) Left wingtip positive, right wingtip negative; (b) No, the bulb will not glow because net flux change through the closed loop is zero.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q102"
+  },
+  {
+    "id": "C12P-CFPQ2-103",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Lenz's law",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A projectile with an enclosed tiny magnet is projected with a speed v through a pair of identical coaxial coils C₁ and C₂ as shown.\n(a) Plot a graph of induced emf E versus time t for the period of passage of the projectile through two successive coils. Take the counter-clockwise direction of the induced current in a coil as seen from the starting point of the incoming projectile as positive.\n(b) If the time interval between two emf pulses observed in C₁ and C₂ respectively is 3 ms, determine the speed of the projectile.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: Plot ε on the y-axis against t on the x-axis showing two identical full-cycle sinusoidal-like bipolar pulses separated by a zero-emf interval (each pulse starting with a negative lobe followed by a positive lobe, or vice versa depending on pole entry, matching the two coils C₁ and C₂).",
+      "[1 mark] (b) Speed of the projectile = d/t = 1 / (3 × 10⁻³) = 333.3 m/s."
+    ],
+    "finalAnswer": "(a) Two identical bipolar emf pulses separated by a flat zero region; (b) 333.3 m/s",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q103",
+    "requiresDiagram": true,
+    "diagramDescription": "A projectile containing a bar magnet (S-N) moving rightward toward two identical coaxial coils C₁ and C₂ separated by distance d = 1 m.",
+    "solutionFigureSpec": "Graph with horizontal axis labeled t and vertical axis labeled ε. Draw two identical bipolar pulses separated by a flat segment on the t-axis: the first pulse (for coil C₁) goes negative then immediately positive and returns to zero; after a flat zero segment, the second identical pulse (for coil C₂) goes negative then positive and returns to zero."
+  },
+  {
+    "id": "C12P-CFPQ2-104",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A solenoid S of radius 50 cm with 100 turns per unit length is aligned along the x-axis carrying a current of 10 A. A coil C of radius 10 cm is coaxially placed inside the solenoid such that it can rotate about its diameter directed along the y-axis. Refer to the diagram below. If the coil C of 50 turns revolves with a constant angular speed of π rad/s, determine the emf generated in coil C. (Note: The final answer may be written in terms of constants μ₀ and π)",
+    "solutionSteps": [
+      "[½ mark] Magnetic field along axis of solenoid: B = μ₀nI = μ₀ × 100 × 10 = 1000μ₀.",
+      "[½ mark] Magnetic flux through coil C: Φ = NB·A = NBA cos ωt.",
+      "[1 mark] Emf induced in the coil due to its rotation: E = −dΦ/dt = NBAω sin ωt. Substituting N = 50, B = 1000μ₀, A = π(0.1)², ω = π gives E = 500μ₀π² sin πt."
+    ],
+    "finalAnswer": "500μ₀π² sin πt V",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q104",
+    "requiresDiagram": true,
+    "diagramDescription": "A solenoid S aligned along the x-axis with a smaller circular coil C placed coaxially inside it, rotatable about its vertical y-axis diameter."
   }
 ];

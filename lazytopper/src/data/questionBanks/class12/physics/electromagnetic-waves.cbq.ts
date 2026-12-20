@@ -319,5 +319,211 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
     "finalAnswer": "4.42 × 10⁻²⁹ kg",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q226"
+  },
+  {
+    "id": "C12P-CFPQ2-134",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Study the following statements carefully.\nA. Electric and magnetic fields have zero average value in a plane em wave.\nB. For an em wave, the ratio k/ω is independent of wavelength.\nC. In an em wave, the E and B fields vary with the same frequency and are in opposite phase.\nD. Since E = cB, the energy associated with the electric field is much greater than that associated with the magnetic field.\nIdentify the correct option.",
+    "options": [
+      "only A and B are correct",
+      "only C and D are correct",
+      "only A and C are correct",
+      "only B and D are correct"
+    ],
+    "answer": "only A and B are correct",
+    "solutionSteps": [
+      "[1 mark] Option A: Statements A and B are correct (average of sinusoidal fields over a cycle is zero; k/ω = 1/c is independent of λ). C is false (E and B are in same phase) and D is false (electric and magnetic energy densities are equal)."
+    ],
+    "finalAnswer": "A. only A and B are correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q134"
+  },
+  {
+    "id": "C12P-CFPQ2-135",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Which of the following statement/s are incorrect?\nA. The displacement current flows in a dielectric of the capacitor when the potential difference across its plates is decreasing with time.\nB. The direction of propagation of electromagnetic waves is given by E⃗ × B⃗.\nC. The dimensions of ε₀ (dΦ_E/dt) are the same as that of electric voltage.\nD. Instantaneous energy flow rate is a constant for an electromagnetic wave.\nE. Light of uniform intensity shines perpendicularly on a totally absorbing surface. On decreasing the area of the surface, the intensity remains the same.",
+    "options": [
+      "Only statements A & B",
+      "Only statements C & D",
+      "Only statements D & E",
+      "Only statements A, C & D"
+    ],
+    "answer": "Only statements C & D",
+    "solutionSteps": [
+      "[1 mark] Option B: Statements C and D are incorrect because ε₀(dΦ_E/dt) has dimensions of electric current (not voltage), and instantaneous energy flow rate (Poynting vector magnitude) oscillates sinusoidally with time rather than remaining constant."
+    ],
+    "finalAnswer": "B. Only statements C & D",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q135"
+  },
+  {
+    "id": "C12P-CFPQ2-136",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The diagrams below show the electric and magnetic field components of an electromagnetic wave at a certain time and location.\nWhich of these electromagnetic waves are travelling towards you?",
+    "options": [
+      "only the em wave in Fig I",
+      "only the em wave in Fig I and II",
+      "only the em wave in Fig II and III",
+      "only the em wave in Fig II, III and IV"
+    ],
+    "answer": "only the em wave in Fig II, III and IV",
+    "solutionSteps": [
+      "[1 mark] Option D: Using the right-hand rule for E⃗ × B⃗, Figs II, III, and IV give a propagation direction pointing out of the page (towards the viewer)."
+    ],
+    "finalAnswer": "D. only the em wave in Fig II, III and IV",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q136",
+    "requiresDiagram": true,
+    "diagramDescription": "Four diagrams (Fig I, Fig II, Fig III, Fig IV) showing mutually perpendicular electric field (E) and magnetic field (B) vector orientations in the plane of the page."
+  },
+  {
+    "id": "C12P-CFPQ2-137",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electromagnetic wave of frequency 1 GHz travels through an empty space along the z-direction. At a specific point in space, the electric field E attains a maximum value of 50 V/m. If the electric wave is polarized along x-axis, then,\n(a) explain and identify the plane in which the magnetic field B will lie.\n(b) express the electric and magnetic fields as a function of z and t.",
+    "solutionSteps": [
+      "[1 mark] (a) Since the E wave is polarized along the x-direction and the em wave propagates along the z-direction, the magnetic field vector has to be perpendicular to both the E wave and the direction of propagation of the wave. So, the B vector is aligned along the y-axis and lies in the y-z plane.",
+      "[1 mark] (b) Standard waveform: E = E₀ sin(kz − ωt), with k = 2π/λ = 2πν/c = 2π × 10⁹/c and ω = 2π × 10⁹ rad/s. Thus, E = 50 sin[2π × 10⁹ (z/c − t)] V/m.",
+      "[1 mark] Since B₀ = E₀/c = 50/c T, B = (50/c) sin[2π × 10⁹ (z/c − t)] T."
+    ],
+    "finalAnswer": "(a) y-z plane (aligned along y-axis); (b) E = 50 sin[2π×10⁹(z/c − t)] V/m, B = (50/c) sin[2π×10⁹(z/c − t)] T",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q137"
+  },
+  {
+    "id": "C12P-CFPQ2-138",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "In a spaceship orbiting around the Earth, two astronauts stationed 2 m apart are speaking to each other. The conversation is transmitted to Earth via electromagnetic waves.\nGiven that the sound waves travel through the air between the two astronauts in exactly the same time as the em waves take to reach the Earth ground station.\nCalculate the distance of the spaceship from the ground station. Take speed of sound in the air between the two astronauts as 340 m/s.",
+    "solutionSteps": [
+      "[½ mark] For the travel of sound waves between the two astronauts: 2/340 = t ... (1).",
+      "[½ mark] For the travel of em waves from the spaceship to the Earth station: d/(3 × 10⁸) = t ... (2).",
+      "[1 mark] Equating (1) and (2) and solving for d: d = (2 × 3 × 10⁸)/340 ≈ 1765 km."
+    ],
+    "finalAnswer": "1765 km",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q138"
+  },
+  {
+    "id": "C12P-CFPQ2-139",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An unfortunate nuclear explosion leaves behind the residual gamma radiations in the vicinity of the explosion site with an average energy density of 4 × 10⁻¹⁴ J/m³.\n(a) What is the rms value of the electric field of the radiation?\n(b) Compare the electric field strength with the magnetic field strength in this residual radiation.",
+    "solutionSteps": [
+      "[1 mark] (a) As average energy density u = ε₀ E_rms², E_rms = √(u/ε₀) = √(4 × 10⁻¹⁴ / 8.85 × 10⁻¹²) = 0.067 N/C.",
+      "[1 mark] (b) In any em radiation, the ratio E/B = c (3 × 10⁸ m/s) is always constant."
+    ],
+    "finalAnswer": "(a) 0.067 N/C; (b) E/B = c = 3 × 10⁸ m/s",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q139"
+  },
+  {
+    "id": "C12P-CFPQ2-140",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A dish antenna with a circular aperture of a radius 20 cm, receives digital TV signals from a satellite. The average intensity of the em waves that carry a particular TV program is 5 × 10⁻¹⁴ W/m².\nDetermine the following:\n(a) electromagnetic energy delivered to the dish during the telecast of 30 minutes of a programme.\n(b) average energy density of the em wave.",
+    "solutionSteps": [
+      "[½ mark] (a) Average intensity I = P/A ⇒ Average power P = I·A = I·πr². Average energy delivered during the telecast, E = I·πr²·t.",
+      "[½ mark] E = 5 × 10⁻¹⁴ × π × (0.2)² × 1800 = 11.3 × 10⁻¹² J.",
+      "[1 mark] (b) Energy density u = I/c = (5 × 10⁻¹⁴)/(3 × 10⁸) = 1.66 × 10⁻²² J/m³."
+    ],
+    "finalAnswer": "(a) 11.3 × 10⁻¹² J; (b) 1.66 × 10⁻²² J/m³",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q140"
+  },
+  {
+    "id": "C12P-CFPQ2-141",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A laser emits a sinusoidal em wave of wavelength 10 μm along the x-axis. The E field of the wave is parallel to the -ve z-axis with a maximum value of 1 MV/m.\nExpress the wave equation for E and B for this wave with all appropriate values and directions.",
+    "solutionSteps": [
+      "[1 mark] Standard wave equations: E_z = E₀ sin(kx − ωt) along −z-axis and B_y = B₀ sin(kx − ωt) along +y-axis. B₀ = E₀/c = 10⁶/(3 × 10⁸) = 3.3 × 10⁻³ T; k = 2π/λ = 2π/(10 × 10⁻⁶) = 2π × 10⁵ m⁻¹; ω = ck = 3 × 10⁸ × 2π × 10⁵ = 6π × 10¹³ rad/s.",
+      "[1 mark] Equation for E: E⃗ = −k̂ (10⁶ V/m) sin(2π × 10⁵ x − 6π × 10¹³ t).",
+      "[1 mark] Equation for B: B⃗ = ĵ (3.3 × 10⁻³ T) sin(2π × 10⁵ x − 6π × 10¹³ t)."
+    ],
+    "finalAnswer": "E⃗ = −k̂ (10⁶ V/m) sin(2π×10⁵ x − 6π×10¹³ t); B⃗ = ĵ (3.3×10⁻³ T) sin(2π×10⁵ x − 6π×10¹³ t)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q141"
+  },
+  {
+    "id": "C12P-CFPQ2-142",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A satellite at a height of 100 km from the Earth's surface detects a radio signal emitted by a radio station on the ground. If the average power of the signal received is 100 kW, find the amplitudes E₀ and B₀ of the incoming signal.",
+    "solutionSteps": [
+      "[½ mark] Surface area of the hemisphere on the ground through which the signal is emitted by the radio station: A = 2πR² = 2π(100 × 1000)² = 2π × 10¹⁰ m².",
+      "[1 mark] Intensity of the signal received by the satellite, I = Average power / Area = (100 × 1000)/(2π × 10¹⁰) = 10⁻⁵/(2π) W/m².",
+      "[1 mark] As I = ε₀ E_rms² c, E_rms = √(I / ε₀ c) and E₀ = √(2I / ε₀ c) = √[(2 × 10⁻⁵) / (2π × 8.85 × 10⁻¹² × 3 × 10⁸)] = 0.034 V/m.",
+      "[½ mark] B₀ = E₀/c = 0.0115 × 10⁻⁸ T."
+    ],
+    "finalAnswer": "E₀ = 0.034 V/m, B₀ = 0.0115 × 10⁻⁸ T (or 1.15 × 10⁻¹⁰ T)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q142"
   }
 ];

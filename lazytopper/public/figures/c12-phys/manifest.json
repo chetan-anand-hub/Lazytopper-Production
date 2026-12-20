@@ -2564,6 +2564,510 @@
       "sha256": "d165cf141b986e4cff01cf0c9802c0b4a7442bcc756e0d1876c0ca3bd11edf46"
     },
     {
+      "rowId": "C12P-CFPQ2-004",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-004.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 5,
+      "bbox": [
+        219.6,
+        265.3,
+        375.6,
+        381.4
+      ],
+      "sha256": "1cb0a94ba4b8b0eb932dec4f0c8beb6bad64a5282dd2f45c3fa9779a139f05d4"
+    },
+    {
+      "rowId": "C12P-CFPQ2-007",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-007.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 6,
+      "bbox": [
+        122.8,
+        271.7,
+        472.4,
+        410.5
+      ],
+      "sha256": "ed5c90728151f5c5dfbce05a29cef210d26c951c1db8a9efcf80e41fa0c0698d"
+    },
+    {
+      "rowId": "C12P-CFPQ2-008",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-008.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 6,
+      "bbox": [
+        212.4,
+        554.1,
+        382.8,
+        701.3
+      ],
+      "sha256": "03aa641bb310557e107e58b9749f809bc4a6b253ae3a4ce685940dadba59a083"
+    },
+    {
+      "rowId": "C12P-CFPQ2-012",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-012.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 8,
+      "bbox": [
+        182.4,
+        106.1,
+        472.4,
+        278.5
+      ],
+      "sha256": "48480b69a98aa00370dcb8b7cb3e270ae8ee5c34a904d516485e52027bb9103b"
+    },
+    {
+      "rowId": "C12P-CFPQ2-015",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-015.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 9,
+      "bbox": [
+        228.4,
+        106.1,
+        366.8,
+        244.9
+      ],
+      "sha256": "e069f9a2410880c48297d66b9f0ecace70879f87b93dd106229c01a5f7d72fdb"
+    },
+    {
+      "rowId": "C12P-CFPQ2-017",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-017.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 9,
+      "bbox": [
+        196.4,
+        471.3,
+        402.8,
+        637
+      ],
+      "sha256": "1dedaf12bfd8108e470f2fc206490235f708ea315c9e8a1bf9dfae0787a1f740"
+    },
+    {
+      "rowId": "C12P-CFPQ2-018",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-018.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 10,
+      "bbox": [
+        146.8,
+        123.7,
+        448,
+        260.2
+      ],
+      "sha256": "e44fffa84ea76a01ffb927c79f3fd4d38a2fb8357e5d1bcfe858a923a837ab17"
+    },
+    {
+      "rowId": "C12P-CFPQ2-023",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-023.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 11,
+      "bbox": [
+        237.2,
+        559.7,
+        362,
+        745.7
+      ],
+      "sha256": "a2cef931713386e18bda0db3b3f8102d00b5292e8d3ef5c210a40ef06999a087"
+    },
+    {
+      "rowId": "C12P-CFPQ2-025",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-025.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 12,
+      "bbox": [
+        230,
+        218.1,
+        364.4,
+        349
+      ],
+      "sha256": "eed32f2a244f1baf73d7ea2ad2af6aaa65ba77f4a5ac0bf9ac92b42ef2b439bd"
+    },
+    {
+      "rowId": "C12P-CFPQ2-026",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-026.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 12,
+      "bbox": [
+        226.8,
+        493.3,
+        368.4,
+        655.3
+      ],
+      "sha256": "36d16e6ba769f7b8dd708b79640b381b671cfef92d23f61461785dae29410261"
+    },
+    {
+      "rowId": "C12P-CFPQ2-028",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-028.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 13,
+      "bbox": [
+        230.4,
+        223.7,
+        368.8,
+        437.7
+      ],
+      "sha256": "d2e5311a02c58eb56b1a4a5085e25ccede624b79411c9fe22845dc35f3d85791"
+    },
+    {
+      "rowId": "C12P-CFPQ2-029",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-029.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 13,
+      "bbox": [
+        196,
+        500.5,
+        399.2,
+        673.7
+      ],
+      "sha256": "a358c999f153ef46acd7930cced3825faf6579a98b97f61bf3980f6e30f033b4"
+    },
+    {
+      "rowId": "C12P-CFPQ2-030",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-030.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 14,
+      "bbox": [
+        188.8,
+        123.7,
+        406.4,
+        341.3
+      ],
+      "sha256": "9aaf55853c74a2fefee7a316d5a3b0b0f471519adda06fedd408facefdb51c80"
+    },
+    {
+      "rowId": "C12P-CFPQ2-032",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-032.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 29,
+      "bbox": [
+        199.6,
+        228.1,
+        467.6,
+        511.3
+      ],
+      "sha256": "f152be247aa73d533155d8deda1db523ab54abbe5e24eb553f5db0e93fbaab9a"
+    },
+    {
+      "rowId": "C12P-CFPQ2-033",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-033.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 30,
+      "bbox": [
+        150.8,
+        100.1,
+        453.1,
+        367.3
+      ],
+      "sha256": "27310bffc1946534c6a96bf8096424145fe90b8ffa7431d667852aecbfce141d"
+    },
+    {
+      "rowId": "C12P-CFPQ2-034",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-034.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 30,
+      "bbox": [
+        232.8,
+        497.3,
+        366.4,
+        706.6
+      ],
+      "sha256": "1d29cabeb70fccc945dc2cc29b7489d533c012e3a564ae10413d89ef103f1c59"
+    },
+    {
+      "rowId": "C12P-CFPQ2-045",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-045.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 34,
+      "bbox": [
+        172.8,
+        57.9,
+        426,
+        185.3
+      ],
+      "sha256": "9c8c709e8ae7c13d58571226a91733cbde0246b028e6af491e8f927bc1d8f439"
+    },
+    {
+      "rowId": "C12P-CFPQ2-046",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-046.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 34,
+      "bbox": [
+        157.2,
+        275.7,
+        448,
+        429.9
+      ],
+      "sha256": "a4b1bf20d73af39f28aaaf21f906240c7d764c704a0b11f63661cbf485d4d6e3"
+    },
+    {
+      "rowId": "C12P-CFPQ2-047",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-047.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 34,
+      "bbox": [
+        246,
+        497.7,
+        353.2,
+        645.4
+      ],
+      "sha256": "d98f93dc77c499c941bbcef0bb1c8b398ff10236dc51970150cbf63d4c6b1df7"
+    },
+    {
+      "rowId": "C12P-CFPQ2-048",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-048.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 35,
+      "bbox": [
+        207.6,
+        111.7,
+        387.6,
+        300.1
+      ],
+      "sha256": "2a8b3e576cf429044c83765af2faa6fea573406918572cb06fe0505163cd0b60"
+    },
+    {
+      "rowId": "C12P-CFPQ2-065",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-065.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 52,
+      "bbox": [
+        236.4,
+        57.7,
+        403.2,
+        396.5
+      ],
+      "sha256": "de1cf05233145ff6c1a7a2433b1ffe68379bf0cc2bccdf0baf55102f42a5e09d"
+    },
+    {
+      "rowId": "C12P-CFPQ2-068",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-068.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 53,
+      "bbox": [
+        227.2,
+        467.3,
+        370.4,
+        648.5
+      ],
+      "sha256": "5fb706af0c83d6dc2e7becebd5f17dbaf146fddd5f130e1285088c2c3b81d913"
+    },
+    {
+      "rowId": "C12P-CFPQ2-073",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-073.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 55,
+      "bbox": [
+        175.6,
+        122.5,
+        417.6,
+        322.9
+      ],
+      "sha256": "6b62fdb438e3d4981312205f5574290622a881f251b961ed9c6da363477ec399"
+    },
+    {
+      "rowId": "C12P-CFPQ2-085",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-085.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 73,
+      "bbox": [
+        165.2,
+        482.9,
+        428.4,
+        710.5
+      ],
+      "sha256": "f39bf54b7decf06e3bb88deab8e9f4799f907942f79549ded5aa9429aa740abb"
+    },
+    {
+      "rowId": "C12P-CFPQ2-088",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-088.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 75,
+      "bbox": [
+        100.4,
+        63.7,
+        319.6,
+        432.8
+      ],
+      "sha256": "1a0293b71a4d135b6a23d68e72c66cc5b716d9df3c9a9eafa635762f080c2006"
+    },
+    {
+      "rowId": "C12P-CFPQ2-089",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-089.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 75,
+      "bbox": [
+        154.8,
+        493.7,
+        440.4,
+        644.5
+      ],
+      "sha256": "ffa9d675449282f62abec5ae4b3aaca4a613199b483420da78efba5f772dbd5f"
+    },
+    {
+      "rowId": "C12P-CFPQ2-096",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-096.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 78,
+      "bbox": [
+        118,
+        502.5,
+        475.2,
+        661.7
+      ],
+      "sha256": "969bd25c4d3e00e65dd3ad1558978c3606fa52347b12d50aad832e6cea9fc19f"
+    },
+    {
+      "rowId": "C12P-CFPQ2-097",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-097.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 79,
+      "bbox": [
+        216.4,
+        262.1,
+        386,
+        410.2
+      ],
+      "sha256": "4892408739dd5efc0495e15d3ca38b52bf150ba24c7a09f29bccc5bc8fc1a29b"
+    },
+    {
+      "rowId": "C12P-CFPQ2-099",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-099.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 80,
+      "bbox": [
+        220.4,
+        390.1,
+        373.2,
+        541
+      ],
+      "sha256": "c63f5848e6aaf6bb064d722e9d61d7ac7cd80ac6bf594e767ee31a0581f20312"
+    },
+    {
+      "rowId": "C12P-CFPQ2-103",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-103.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 81,
+      "bbox": [
+        170,
+        422.1,
+        420.8,
+        550.1
+      ],
+      "sha256": "b7f6ea05f165faff5068a93b907fd0ac71c733516ac4ac10d90c8cb5baae0254"
+    },
+    {
+      "rowId": "C12P-CFPQ2-104",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-104.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 82,
+      "bbox": [
+        199.2,
+        141.3,
+        394.4,
+        285.4
+      ],
+      "sha256": "6041c02d037bf3d756c2dee633f1df13ff9647e49aa15b6b2923883259ae58a1"
+    },
+    {
+      "rowId": "C12P-CFPQ2-136",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-136.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 108,
+      "bbox": [
+        175.4,
+        130.5,
+        418.4,
+        337
+      ],
+      "sha256": "804c8576d544b36fde21258aa14dd74c9d15ca429b66482709f58d24acd7095a"
+    },
+    {
+      "rowId": "C12P-CFPQ2-164",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-164.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 120,
+      "bbox": [
+        164.4,
+        58.9,
+        429.6,
+        239.8
+      ],
+      "sha256": "eac6d9703352b21c1745b1630f7cd962544868420baf4712aec73d6ba6b0f6ea"
+    },
+    {
+      "rowId": "C12P-CFPQ2-165",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-165.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 120,
+      "bbox": [
+        188.8,
+        371.3,
+        405.2,
+        558.1
+      ],
+      "sha256": "c7e7921418fb6f952dd180d02bf362a765e40ea24c8bc318c043f96cfe1fcae7"
+    },
+    {
+      "rowId": "C12P-CFPQ2-165",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-165-2.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 121,
+      "bbox": [
+        188.8,
+        58.9,
+        404.8,
+        245.8
+      ],
+      "sha256": "ee4aaf23365fecaf0edd8ea1d20465985c003a1b649fa6fc689cc0217e3a3ce3"
+    },
+    {
+      "rowId": "C12P-CFPQ2-174",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-CFPQ2-174.webp",
+      "sourcePdf": "CBSE_Competency_XII_Physics_Vol2.pdf",
+      "page": 122,
+      "bbox": [
+        191.6,
+        619.3,
+        402,
+        728.2
+      ],
+      "sha256": "3cef5ee98dc8ba1ba3a5abf1640838b14cca372ae294f93217a38d843a44fa54"
+    },
+    {
       "rowId": "C12P-PYQ-2023-55-1-1-02",
       "kind": "page-crop",
       "file": "/figures/c12-phys/C12P-PYQ-2023-55-1-1-02.webp",

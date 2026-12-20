@@ -625,5 +625,191 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "finalAnswer": "7.8×10⁵ m/s",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q153"
+  },
+  {
+    "id": "C12P-CFPQ2-126",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Select the correct statement regarding photoelectric emission.",
+    "options": [
+      "The number of photoelectrons is proportional to the frequency of the light.",
+      "The work function of the metal varies as a function of the depth from the surface.",
+      "Photoelectrons are ejected from the metals only if the incident radiation has a certain minimum wavelength.",
+      "The photoelectrons produced by a monochromatic incident light incident on the metal surface have a spread of kinetic energies."
+    ],
+    "answer": "The photoelectrons produced by a monochromatic incident light incident on the metal surface have a spread of kinetic energies.",
+    "solutionSteps": [
+      "[1 mark] Option D: Electrons ejected from different depths lose varying amounts of energy before escaping, resulting in a spread of kinetic energies from 0 to KE_max."
+    ],
+    "finalAnswer": "D. The photoelectrons produced by a monochromatic incident light incident on the metal surface have a spread of kinetic energies.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q126"
+  },
+  {
+    "id": "C12P-CFPQ2-127",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "ASSERTION: A photon is different from a normal particle.\nREASON 1: Energy of the photon in motion is purely kinetic as it has no rest energy.\nREASON 2: A photon travels with the speed of light in vacuum.\nREASON 3: Energy of the photon at rest becomes purely potential as its rest mass is zero.\nSelect the correct option.",
+    "options": [
+      "Assertion is correct. Only reason 3 is correct.",
+      "Assertion is incorrect. Only Reason 2 is correct.",
+      "Assertion is correct. Only reasons 1 and 2 are correct.",
+      "Assertion is incorrect. Only Reasons 1 & 3 are correct."
+    ],
+    "answer": "Assertion is correct. Only reasons 1 and 2 are correct.",
+    "solutionSteps": [
+      "[1 mark] Option C: A photon has zero rest mass (never at rest), so its energy in motion is purely kinetic and it travels at speed c in vacuum; Reason 3 is incorrect."
+    ],
+    "finalAnswer": "C. Assertion is correct. Only reasons 1 and 2 are correct.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q127"
+  },
+  {
+    "id": "C12P-CFPQ2-128",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Light from a source of frequency f > f₀ (threshold frequency) is incident on a metal surface. If the intensity of incident radiations from the light source is increased keeping the frequency f of light constant, which of the following quantities associated with emitted photoelectrons DOES NOT remain the same?",
+    "options": [
+      "only photoelectric current",
+      "only de Broglie wavelength",
+      "both momentum and maximum KE",
+      "both de Broglie wavelength and the photo current"
+    ],
+    "answer": "only photoelectric current",
+    "solutionSteps": [
+      "[1 mark] Option A: Increasing intensity at constant frequency increases the number of emitted photoelectrons (photoelectric current) while KE_max, momentum, and de Broglie wavelength remain unchanged."
+    ],
+    "finalAnswer": "A. only photoelectric current",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q128"
+  },
+  {
+    "id": "C12P-CFPQ2-129",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given are the maximum speeds of the photoelectrons corresponding to a wavelength of incident light on a certain metal surface.\nWavelength | Maximum speed of the emitted electrons\nλ₁ | v₁\nλ₂ | v₂\nIf v₂ < v₁ then, which of the following is/are CORRECT?\nI. Wavelength λ₁ > Wavelength λ₂\nII. Frequency f₁ < Frequency f₂\nIII. Maximum KE due to wavelength λ₁ > Maximum KE due to wavelength λ₂",
+    "options": [
+      "All are correct",
+      "Only III is correct",
+      "Only I and II are correct",
+      "Only II and III are correct"
+    ],
+    "answer": "Only III is correct",
+    "solutionSteps": [
+      "[1 mark] Option B: Since v₁ > v₂, KE_max1 > KE_max2 (III is correct), which implies f₁ > f₂ and λ₁ < λ₂ (I and II are incorrect)."
+    ],
+    "finalAnswer": "B. Only III is correct",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q129"
+  },
+  {
+    "id": "C12P-CFPQ2-130",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Given are the work functions of two materials.\nMaterial | Work function (eV)\nSodium | 2.4\nZinc | 4.3\nA radiation of wavelength 400 nm is made to fall on each of the above materials. In which of the two materials is the photoelectric emission observed?\nTake h = 4.1 × 10⁻¹⁵ eV-s",
+    "solutionSteps": [
+      "[1 mark] Threshold wavelength, λ = hc/Φ₀ = (4.1 × 10⁻¹⁵ × 3 × 10⁸)/Φ₀ = (12.3 × 10⁻⁷)/Φ₀ m.",
+      "[1 mark] For sodium, λ = (12.3 × 10⁻⁷)/2.4 = 5.12 × 10⁻⁷ m = 512 nm. Since λ_incident < λ_threshold, photoelectric emission is observed in sodium.",
+      "[1 mark] For zinc, λ = (12.3 × 10⁻⁷)/4.3 = 286 nm. Since λ_incident > λ_threshold, no photoelectric emission is observed in zinc."
+    ],
+    "finalAnswer": "Photoelectric emission is observed in Sodium only (not in Zinc).",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q130"
+  },
+  {
+    "id": "C12P-CFPQ2-131",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A light of wavelength 330 nm causes photoelectric emission from a metal of work function 1 eV. What value of collector potential would stop the photoemission? Take hc = 1240 eV-nm",
+    "solutionSteps": [
+      "[1 mark] Equation: Φ₀ = hν − KE_max = (hc/λ) − KE_max. Here KE_max = eV₀ where V₀ is the stopping potential applied to the collector plate, so Φ₀ = (hc/λ) − eV₀.",
+      "[1 mark] V₀ = (hc/eλ) − (Φ₀/e) = (1240 eV-nm)/(330 nm × e) − (1 eV)/e = 3.75 − 1 = 2.75 volt."
+    ],
+    "finalAnswer": "2.75 V",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q131"
+  },
+  {
+    "id": "C12P-CFPQ2-132",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A light of wavelength 3000 Angstrom emits photoelectrons of maximum KE of 0.5 eV. What will be the maximum KE of photoelectrons if the wavelength is changed to 2000 Angstrom? Take hc = 12400 eV-Å",
+    "solutionSteps": [
+      "[½ mark] Using Φ₀ = (hc/λ) − K_max; in the first case, Φ₀ = (12400/3000) − 0.5.",
+      "[½ mark] In the second case, Φ₀ = (12400/2000) − K.",
+      "[1 mark] Equating and solving for K: (12400/3000) − 0.5 = (12400/2000) − K ⇒ K = 2.57 eV for wavelength 2000 Å."
+    ],
+    "finalAnswer": "2.57 eV",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q132"
+  },
+  {
+    "id": "C12P-CFPQ2-133",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A powerful UV laser emits radiation of wavelength 300 nm with a power of 5 mW. Determine the number of photons of this beam that strikes a metal surface every second. Take hc ≈ 2 × 10⁻¹⁶ J-nm",
+    "solutionSteps": [
+      "[1 mark] Energy of each photon = hν; Power of the beam = n hν = n hc/λ.",
+      "[1 mark] 5 × 10⁻³ = (n × 2 × 10⁻¹⁶)/300 ⇒ n = 7.5 × 10¹⁵ photons per second."
+    ],
+    "finalAnswer": "7.5 × 10¹⁵ photons per second",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q133"
   }
 ];

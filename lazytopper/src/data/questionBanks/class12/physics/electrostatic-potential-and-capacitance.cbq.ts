@@ -28,7 +28,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "C. The total charge on the capacitor increases.",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q2"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q2",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q1"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-03",
@@ -54,7 +57,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "D. The electric field in the given region is non-uniform along x - axis.",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q3"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q3",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q3"
+    ]
   },
   {
     "id": "C12P-APQ-2022-23-19",
@@ -76,6 +82,9 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "finalAnswer": "(a) V = 0 or constant; (b) Fig I: E = 0, V ≠ 0; Fig II: E ≠ 0, V = 0",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q19",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q14"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "Two figures: I shows two +q charges with midpoint P; II shows +q and −q charges with midpoint Q"
   },
@@ -127,7 +136,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "(a) Decreases; (b) Decreases; (c) Remains the same; (d) Decreases; (e) Decreases.",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q31"
+    "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q31",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q21"
+    ]
   },
   {
     "id": "C12P-APQ-2023-24-S1-01",
@@ -799,6 +811,9 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "finalAnswer": "E₁/E₂ = r₂/r₁",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q32",
+    "alsoIn": [
+      "CBSE Competency Focused Practice Questions Vol 2 · Q20"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "two conducting spheres of radii r₁ and r₂ carrying charges q₁ and q₂ connected by a long conducting wire"
   },
@@ -958,5 +973,396 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "requiresDiagram": true,
     "diagramDescription": "vertical parallel plate capacitor with plate separation d (left plate +, right plate −) and a small ball of mass m and charge q suspended by a thread at angle θ to the vertical",
     "solutionFigureSpec": "Free-body diagram of the charged ball (m, q) showing tension T along the thread at angle θ to the vertical (resolved into T cosθ upward and T sinθ leftward), weight mg downward, and electrostatic force qE horizontally to the right."
+  },
+  {
+    "id": "C12P-CFPQ2-004",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A parallel plate capacitor is charged to a potential difference V. Two protons P and Q are placed at the two locations inside the capacitor as shown. Which one of the statements is correct?",
+    "options": [
+      "The forces on the two protons are identical.",
+      "The force on proton P near the positive plate is more than the force on proton Q.",
+      "The force on proton Q near the negative plate is more than the force on proton P.",
+      "The forces on both the protons are zero."
+    ],
+    "answer": "The forces on the two protons are identical.",
+    "solutionSteps": [
+      "[1 mark] Option A: The electric field between the plates of a parallel plate capacitor is uniform, so both protons experience the same electrostatic force F = eE."
+    ],
+    "finalAnswer": "A. The forces on the two protons are identical.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q4",
+    "requiresDiagram": true,
+    "diagramDescription": "Parallel plate capacitor connected to potential difference V, with proton P near the positive plate and proton Q near the negative plate."
+  },
+  {
+    "id": "C12P-CFPQ2-006",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Energy stored in a capacitor",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A uniform electric field of 5000 V/m exists in a certain region. What volume of this space will contain energy equal to 10⁻⁶ J? (Take ε₀ = 8.8 × 10⁻¹² SI units)",
+    "options": [
+      "9 m³",
+      "9 × 10⁻³ m³",
+      "9 × 10⁻⁶ m³",
+      "9 × 10³ m³"
+    ],
+    "answer": "9 × 10⁻³ m³",
+    "solutionSteps": [
+      "[1 mark] Option B: Using U = (½)ε₀E² × Volume, Volume = 2U / (ε₀E²) = (2 × 10⁻⁶) / (8.8 × 10⁻¹² × 5000²) ≈ 9 × 10⁻³ m³."
+    ],
+    "finalAnswer": "B. 9 × 10⁻³ m³",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q6"
+  },
+  {
+    "id": "C12P-CFPQ2-009",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "In the case of a spherical charged conductor of radius R, hollow or solid, the electric potential is constant and maximum inside and on the surface. On the outside, the electric potential varies as, V ∝ 1/r where r is the distance from the center of the sphere. (a) Represent the variation of electric potential due to a charged sphere with distance graphically. (b) How does the electric field intensity due to a charged sphere vary with distance r from the center in the above case? (c) Represent the variation of electric field intensity due to a charged sphere with distance graphically.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: Graph of V versus r showing a constant horizontal line from r = 0 to r = R, followed by a hyperbolic 1/r decay curve for r > R.",
+      "[1 mark] (b) Electric field intensity is zero inside the charged sphere. Maximum at the surface. On the outside of the sphere, it falls as E proportional to 1/r².",
+      "[1 mark] (c) Diagram: Graph of E versus r showing E = 0 for r < R, a vertical jump to maximum at r = R, and a 1/r² decay curve for r > R."
+    ],
+    "finalAnswer": "V is constant up to r = R then falls as 1/r; E = 0 for r < R, maximum at r = R, and falls as 1/r² for r > R.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q9",
+    "solutionFigureSpec": "Two separate graphs with horizontal axis r (marking radius R) and vertical axes V and E respectively. Graph (a): V is a constant positive horizontal segment from r = 0 to a dashed vertical line at r = R, then curves downward hyperbolically (∝ 1/r) for r > R. Graph (c): E = 0 along the r-axis from 0 to R, jumps vertically to a peak at r = R, then curves downward steeply (∝ 1/r²) for r > R."
+  },
+  {
+    "id": "C12P-CFPQ2-010",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "For a given charge distribution, an equipotential surface is the locus of all points having the same potential. Draw two equipotential surfaces for each of the following: (a) a uniform electric field (b) a point charge (c) an infinite straight line of charge",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: Two parallel plane equipotential surfaces drawn perpendicular to uniform parallel electric field lines.",
+      "[1 mark] (b) Diagram: Two concentric spherical (circular in 2D) equipotential surfaces centered on the point charge, perpendicular to radial field lines.",
+      "[1 mark] (c) Diagram: Two coaxial cylindrical equipotential surfaces centered on the infinite straight line of charge, perpendicular to radially outward field lines."
+    ],
+    "finalAnswer": "Parallel planes for uniform field, concentric spheres for a point charge, and coaxial cylinders for an infinite line of charge.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q10",
+    "solutionFigureSpec": "Three diagrams: (a) Three horizontal parallel right-pointing electric field arrows passing perpendicularly through two shaded parallel planes. (b) A point charge at the center with radial outward arrows and two concentric dashed circles around it. (c) A horizontal straight line of positive charges (+) surrounded by two coaxial cylinders with radial outward electric field arrows perpendicular to the axis."
+  },
+  {
+    "id": "C12P-CFPQ2-012",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Dielectrics and electric polarisation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given is a pair of parallel charged metal plates in the arrangement as shown. (a) Sketch the electric field lines between the plates in I and II. (b) Mention whether net electric field intensity is zero or non-zero in each case.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: Correct representation of electric field inside metal (parallel field lines from +Q plate ending on the metal slab, no field lines inside the metal, and resuming from the other face of the metal to the −Q plate).",
+      "[1 mark] (a) Diagram: Correct representation of electric field inside dielectric (parallel field lines from +Q plate to −Q plate, with fewer/weaker field lines passing through the dielectric slab).",
+      "[½ mark] (b) The net electric field intensity inside a metal is zero.",
+      "[½ mark] (b) The net electric field intensity inside a dielectric is non-zero."
+    ],
+    "finalAnswer": "Inside metal: net electric field is zero; inside dielectric: net electric field is non-zero.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q12",
+    "requiresDiagram": true,
+    "diagramDescription": "Two setups I and II, each showing parallel charged plates (+Q on left, −Q on right), with a metal slab between the plates in I and a dielectric slab between the plates in II.",
+    "solutionFigureSpec": "Two diagrams between +Q (left) and −Q (right) plates: (I) Metal slab in center—horizontal right-pointing field lines go from +Q to the left face of the metal and from the right face of the metal to −Q, with completely empty interior (E = 0). (II) Dielectric slab in center—horizontal right-pointing field lines go from +Q to −Q, with a reduced density of field lines continuing inside the dielectric (E_net ≠ 0)."
+  },
+  {
+    "id": "C12P-CFPQ2-013",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Dielectrics and electric polarisation",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "The dielectric strength of a medium is the minimum electric field required to cause ionization of the medium. For air, this value is taken as 3 million V/m. With this information, find out if a metal sphere of radius 1 cm, surrounded by air, can hold a charge of 1 coulomb.",
+    "solutionSteps": [
+      "[1 mark] Electric field on the surface of a metal sphere: E = Q / (4πε₀R²) = 9 × 10⁹ × 1 / (1 × 10⁻²)² = 9 × 10¹³ V/m.",
+      "[1 mark] As this field is much higher than the dielectric strength of the surrounding air (= 3 × 10⁶ V/m), a sphere of radius 1 cm CANNOT hold 1 C of charge in air."
+    ],
+    "finalAnswer": "No, a metal sphere of radius 1 cm cannot hold 1 C of charge in air (surface field 9 × 10¹³ V/m >> 3 × 10⁶ V/m).",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q13"
+  },
+  {
+    "id": "C12P-CFPQ2-015",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A metal sphere A of radius a is charged to a potential V. It is enclosed inside a hollow metal shell B of radius b. What will be the potential of A if it is connected to shell B by a conducting wire? Show the working.",
+    "solutionSteps": [
+      "[½ mark] Potential on the surface of sphere A: V_A = q / (4πε₀a) = V.",
+      "[½ mark] On connecting sphere A with shell B, the charge will now reside on the surface of the shell. Potential on the surface of shell B: V_B = q / (4πε₀b).",
+      "[1 mark] Comparing the two equations: V_B = (a/b)V. Since sphere A is inside the shell B, its potential now becomes the same as that of B, that is, V_A' = (a/b)V."
+    ],
+    "finalAnswer": "(a/b)V",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q15",
+    "requiresDiagram": true,
+    "diagramDescription": "Solid metal sphere A of radius a enclosed concentrically inside a hollow metal shell B of radius b."
+  },
+  {
+    "id": "C12P-CFPQ2-016",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Creating",
+    "questionText": "Two hollow spherical conductors of different sizes are charged positively. The smaller one is at 50 V and the larger one is at 100 V. Suggest a method in which the two conductors can be arranged so that the charge flows from the smaller to the bigger conductor when connected by a wire. Give a mathematical working to justify the arrangement.",
+    "solutionSteps": [
+      "[1 mark] The smaller conductor can be enclosed inside the larger conductor and the two are connected by a conducting wire.",
+      "[½ mark] Potential on the surface of the smaller conductor placed inside the bigger conductor will be V_i = 50 V + 100 V = 150 V.",
+      "[1 mark] Potential on the surface of the outer conductor will be V_o = 100 + [1/(4πε₀R)] × (charge on conductor inside) = 100 + [1/(4πε₀R)] × (4πε₀r × 50) = 100 + 50(r/R) < 150 V (since r < R).",
+      "[½ mark] Hence when the inner conductor is connected by a conducting wire to the outer conductor, the charge flows from the higher potential surface of the inner conductor to the lower potential surface of the outer conductor."
+    ],
+    "finalAnswer": "Enclose the smaller conductor inside the larger conductor and connect them with a conducting wire (then V_inner = 150 V > V_outer = 100 + 50r/R).",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q16"
+  },
+  {
+    "id": "C12P-CFPQ2-017",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Analysing",
+    "questionText": "The figure below shows lines of constant potentials in a region in which an electric field is present. Using the relation between potential difference and electric field intensity, find which of the three points, A, B or C will have the greatest electric field intensity.",
+    "solutionSteps": [
+      "[1 mark] Relation between E and V is E = −ΔV/Δr. Here ΔV between successive lines is constant, that is 10 V.",
+      "[1 mark] Therefore, E ∝ 1/Δr. The smaller the distance of separation between two successive lines, the more is the electric field. So point B has the greatest electric field intensity."
+    ],
+    "finalAnswer": "Point B",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q17",
+    "requiresDiagram": true,
+    "diagramDescription": "Curved equipotential lines labeled 10 V, 20 V, 30 V, 40 V, and 50 V with points A, B, and C marked (lines closest together at B)."
+  },
+  {
+    "id": "C12P-CFPQ2-018",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Combination of capacitors in series and in parallel",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The capacitance of an infinite parallel capacitor without any dielectric between the plates is C. It is then half-filled with a dielectric medium of K = 4 as in Fig (a) and then as in Fig (b). Show that capacitance in Fig (a) becomes 5C and in Fig (b) the capacitance becomes (4/5)C due to the introduction of the dielectric medium.",
+    "solutionSteps": [
+      "[½ mark] In Fig (a), the two capacitors are in parallel combination.",
+      "[1 mark] So the equivalent capacitance = C + KC = C[1 + K] = 5C.",
+      "[½ mark] In Fig (b), the two capacitors are in a series combination.",
+      "[1 mark] Equivalent capacitance = C(KC) / (C + KC) = KC² / [C(1 + K)] = KC / (1 + K) = 4C/5."
+    ],
+    "finalAnswer": "Fig (a): 5C; Fig (b): (4/5)C",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q18",
+    "requiresDiagram": true,
+    "diagramDescription": "Two parallel plate capacitors half-filled with dielectric K = 4: Fig (a) split vertically by area (parallel) and Fig (b) split horizontally by thickness (series)."
+  },
+  {
+    "id": "C12P-CFPQ2-022",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A parallel plate capacitor C with a dielectric in between the plates is charged to a potential V by connecting it to a battery. The capacitor is then isolated. If the dielectric is withdrawn from the capacitor, (a) Will the energy stored in the capacitor increase or decrease? What causes the change in energy? (b) Will the potential difference across the capacitor plates increase or decrease? Give an explanation.",
+    "solutionSteps": [
+      "[½ mark] (a) The energy of the capacitor will increase.",
+      "[1 mark] (a) The work done on the capacitor while removing the dielectric results in an increase in energy stored in the capacitor. (OR: Energy after dielectric is removed is E' = Q²/(2C'). The charge Q remains the same as the capacitor is isolated, and since capacitance decreases when the dielectric is removed, energy increases.)",
+      "[½ mark] (b) Potential difference will increase.",
+      "[1 mark] (b) Potential difference after the dielectric is removed is V' = Q/C', where C' is capacitance without the dielectric. Since C' < C and charge Q remains the same in an isolated capacitor, V' > V."
+    ],
+    "finalAnswer": "(a) Increases (due to external work done in withdrawing the dielectric); (b) Increases.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q22"
+  },
+  {
+    "id": "C12P-CFPQ2-023",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A small ball of mass 2 × 10⁻¹⁶ kg carrying a charge q = −2 μC is fired from the positive plate of the capacitor towards the negative plate with a speed of 3 × 10⁶ m/s. Will the ball strike the negative plate? Give mathematical working for the answer.",
+    "solutionSteps": [
+      "[1 mark] Kinetic energy of the ball: KE = ½mv² = 0.5 × 2 × 10⁻¹⁶ × (3 × 10⁶)² = 9 × 10⁻⁴ J.",
+      "[1 mark] For the ball to move through the electric field, work to be done against the electric field is W = U = qV = 2 × 10⁻⁶ × 50 = 10⁻⁴ J.",
+      "[1 mark] Since the KE of the ball > Energy required to move through the field between the plates of the capacitor, the ball will strike the negative plate."
+    ],
+    "finalAnswer": "Yes, the ball will strike the negative plate (KE = 9 × 10⁻⁴ J > U = 10⁻⁴ J).",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "Parallel plate capacitor (+Q on left, −Q on right) connected to a 50 V battery, with a negatively charged ball fired from the positive plate toward the negative plate."
+  },
+  {
+    "id": "C12P-CFPQ2-024",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Combination of capacitors in series and in parallel",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An isolated capacitor of unknown capacitance C is charged to a potential difference V. It is then connected in parallel to an uncharged capacitor of capacitance C₀ such that the potential difference across the combination becomes V/3. Determine the unknown capacitance C.",
+    "solutionSteps": [
+      "[1 mark] Charge on unknown capacitor = Charge on the combination.",
+      "[1 mark] CV = (C parallel C₀)_eqv · (V/3) ⇒ CV = (C + C₀)(V/3) ⇒ C = C₀/2."
+    ],
+    "finalAnswer": "C = C₀/2",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q24"
+  },
+  {
+    "id": "C12P-CFPQ2-025",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "P and Q are two concentric conducting hollow shells connected to each other by a conducting wire. If a total charge of 10 C is given to this system of two concentric shells, how much charge will settle on each shell? Explain.",
+    "solutionSteps": [
+      "[1 mark] There will be no charge on the inner sphere P. The entire charge of 10 C will be on the outer shell Q.",
+      "[1 mark] In case some charge does appear on the inner sphere P, it creates an electric field between the inner and the outer shell causing the charge to move to the outer shell, so only the outer sphere gathers all the charge. (OR: If some charge appears on P, the inner shell will be at a higher potential than Q, causing the entire charge to move from P to Q until potentials on both shells become the same.)"
+    ],
+    "finalAnswer": "0 C on inner shell P and 10 C on outer shell Q.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q25",
+    "requiresDiagram": true,
+    "diagramDescription": "Two concentric hollow conducting shells: inner shell P of radius a = 0.4 m and outer shell Q of radius b = 0.6 m, connected by a conducting wire."
+  },
+  {
+    "id": "C12P-CFPQ2-028",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Electric potential and potential difference",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Given below is the representation of equipotential lines in a given electric field region. Determine the strength and direction of electric field vectors at points 1 and 2.",
+    "solutionSteps": [
+      "[1 mark] At point 1: 40 V change over a distance of 2 cm, so E₁ = 40 / 0.02 = 2000 V/m.",
+      "[½ mark] The direction of E₁ will be along +x axis.",
+      "[1 mark] At point 2: 40 V change over a distance of 4 cm, so E₂ = 40 / 0.04 = 1000 V/m.",
+      "[½ mark] The direction of E₂ will be along +y axis."
+    ],
+    "finalAnswer": "E₁ = 2000 V/m along +x axis; E₂ = 1000 V/m along +y axis.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q28",
+    "requiresDiagram": true,
+    "diagramDescription": "Equipotential lines (40 V, 20 V, 0 V) on a 1 cm × 1 cm grid showing vertical lines around point 1 (decreasing along +x) and horizontal lines around point 2 (decreasing along +y)."
+  },
+  {
+    "id": "C12P-CFPQ2-030",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The diagram below shows an arrangement of a set of equipotential lines in a given region. Each line is marked with the potential it represents. The background gridlines are squares of each side equal to 1 cm. (a) Determine electric field at point P. (b) Draw 6 field lines to represent the electric field in this region.",
+    "solutionSteps": [
+      "[½ mark] (a) Electric field at P = −ΔV / Δx.",
+      "[½ mark] (a) E = −(6 − 2) / 0.04 = −100 N/C, directed downwards.",
+      "[1 mark] (b) Diagram: 6 equally spaced parallel straight electric field lines drawn perpendicular to the equipotential lines, with arrows pointing downwards from higher potential (6 V) to lower potential (0 V)."
+    ],
+    "finalAnswer": "(a) 100 N/C directed downwards; (b) 6 equally spaced vertical downward electric field lines.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q30",
+    "requiresDiagram": true,
+    "diagramDescription": "Horizontal equipotential lines labeled 6 V, 4 V, 2 V, and 0 V from top to bottom on a 1 cm × 1 cm square grid with point P marked.",
+    "solutionFigureSpec": "The same 1 cm × 1 cm grid with horizontal equipotential lines labeled 6, 4, 2, 0 from top to bottom, overlaid with 6 equally spaced vertical parallel straight lines with downward-pointing arrowheads perpendicular to the equipotential lines."
+  },
+  {
+    "id": "C12P-CFPQ2-031",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The area of each of the plates of a parallel plate air capacitor is 7 cm². (a) Determine the maximum charge this capacitor can store without breakdown. (b) A material of dielectric constant 2 and dielectric strength 15 × 10⁶ V/m is inserted into the capacitor. Find the percentage change in the maximum charge that can be stored in the capacitor with the dielectric material. (Take Dielectric strength of air = 3 × 10⁶ V/m, ε₀ = 8.8 × 10⁻¹² C²/Nm²)",
+    "solutionSteps": [
+      "[½ mark] (a) Q_max = C V_max = (Kε₀A / d)(E_max d) = Kε₀A E_max.",
+      "[1 mark] (a) Q_max = 1 × 8.8 × 10⁻¹² × 7 × 10⁻⁴ × 3 × 10⁶ = 184.8 × 10⁻¹⁰ = 18.48 × 10⁻⁹ C = 18.48 nC.",
+      "[1 mark] (b) Q_max' = 2 × 8.8 × 10⁻¹² × 7 × 10⁻⁴ × 15 × 10⁶ = 1848 × 10⁻¹⁰ = 184.8 × 10⁻⁹ C = 184.8 nC.",
+      "[½ mark] (b) Percentage change in maximum charge = (change in charge / original charge) × 100% = ((184.8 − 18.48) / 18.48) × 100% = 900%."
+    ],
+    "finalAnswer": "(a) 18.48 nC; (b) 900%",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q31"
   }
 ];
