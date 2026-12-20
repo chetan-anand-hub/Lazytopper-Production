@@ -249,7 +249,10 @@ export const C12P_NUCLEI_NCERT: C12PRow[] = [
     ],
     "finalAnswer": "About 4.9 × 10⁴ years",
     "isCompetencyBased": true,
-    "sourcePaper": "NCERT Physics Part 2, Ch 13, Exercise 13.8"
+    "sourcePaper": "NCERT Physics Part 2, Ch 13, Exercise 13.8",
+    "alsoIn": [
+      "CBSE Sample Question Paper 2021-22 Term 2 · Q6"
+    ]
   },
   {
     "id": "C12P-NCERT-13-ex-9",

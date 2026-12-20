@@ -5,6 +5,58 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) An electron of mass m and a photon carry the same energy E. What is the ratio of de Broglie wavelength associated with the electron to the wavelength of the photon?\n(b) Why do macroscopic objects in our daily life not show wave-like properties whereas in the sub-atomic domain the wave-like character is significant?",
+    "solutionSteps": [
+      "[1 mark] (a) λ_e = h/√(2mE) and λ_ph = hc/E, so λ_e/λ_ph = E/(c√(2mE)) = (1/c)√(E/2m)",
+      "[1 mark] (b) For macroscopic objects the mass is so large that λ = h/mv is extremely small (h is tiny) and unobservable; for sub-atomic particles λ is comparable to atomic dimensions, so wave-like behaviour is significant"
+    ],
+    "authoredStepIdx": [
+      0,
+      1
+    ],
+    "finalAnswer": "λ_e/λ_ph = (1/c)√(E/2m)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q2"
+  },
+  {
+    "id": "C12P-APQ-2021-22T2-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Radiations of different frequencies fall on two different metal surfaces. The graph below represents the kinetic energy of the emitted photoelectrons as a function of frequencies of incident radiations.\n(a) If the two metals along with their work functions are: Potassium (2.3 eV) and Aluminium (4.3 eV), identify which line represents each metal. Give a reason for your answer.\n(b) Write the photoelectric equation that represents each of the above graphs. Find the slope of the graph.\n(c) State one condition with respect to incident radiation for which the photoelectric current produced by it is proportional to its intensity.",
+    "solutionSteps": [
+      "[1 mark] (a) Line 1 (smaller threshold frequency ν₁) is potassium and line 2 (larger threshold frequency ν₂) is aluminium, since ν₀ = φ/h is smaller for the smaller work function",
+      "[1 mark] (b) K_max = hν − φ: line 1: K = hν − 2.3 eV; line 2: K = hν − 4.3 eV; slope = h (Planck's constant) = 6.63×10⁻³⁴ J s for both lines",
+      "[1 mark] (c) The frequency of the incident radiation must exceed the threshold frequency (and be kept fixed); then the photocurrent is proportional to the intensity"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "K1 = hν − 2.3 eV (K), K2 = hν − 4.3 eV (Al); slope = h",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q9",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of kinetic energy (J) versus frequency (Hz): two parallel straight lines labelled 1 and 2, cutting the frequency axis at ν₁ and ν₂ (ν₁ < ν₂)."
+  },
+  {
     "id": "C12P-APQ-2022-23-14",
     "classLevel": "12",
     "subject": "Physics",

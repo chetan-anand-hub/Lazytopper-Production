@@ -5,6 +5,185 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ATOMS_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A monochromatic radiation of wavelength 975 Å excites the hydrogen atom from its ground state to a higher state. How many different spectral lines are possible in the resulting spectrum? Which transition corresponds to the longest wavelength amongst them?",
+    "solutionSteps": [
+      "[1 mark] Photon energy E = 12400/975 = 12.71 eV",
+      "[½ mark] E_n − E₁ = 12.71 eV, i.e. −13.6/n² + 13.6 = 12.71",
+      "[½ mark] n ≈ 3.9 ≈ 4",
+      "[½ mark] Number of lines = n(n − 1)/2 = 6",
+      "[½ mark] Longest wavelength corresponds to the transition n = 4 to n = 3"
+    ],
+    "finalAnswer": "6 lines; longest wavelength for n = 4 → 3",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q22"
+  },
+  {
+    "id": "C12P-SQP-2019-20-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A photon beam of energy 12.1eV is incident on a hydrogen atom. The orbit to which electron of H-atom be excited is",
+    "options": [
+      "2nd",
+      "3rd",
+      "4th",
+      "5th"
+    ],
+    "answer": "3rd",
+    "solutionSteps": [
+      "[1 mark] Option (B): E_n − E₁ = 12.1 eV gives −13.6/n² = −1.5 eV, so n = 3 (third orbit)."
+    ],
+    "finalAnswer": "3rd",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q10"
+  },
+  {
+    "id": "C12P-SQP-2019-20-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Derive an expression for the radius of nth Bohr's orbit in Hydrogen atom.",
+    "solutionSteps": [
+      "[1 mark] Centripetal force = electrostatic attraction: mv²/r = e²/(4πε₀r²), with Bohr's condition mvr = nh/2π",
+      "[1 mark] Eliminating v: r_n = n²h²ε₀/(πme²) (= n²·0.529 Å)"
+    ],
+    "finalAnswer": "r_n = ε₀n²h²/(πme²)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q26"
+  },
+  {
+    "id": "C12P-SQP-2019-20-26B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Energy of electron in first excited state in Hydrogen atom is −3.4 eV. Find KE and PE of electron in the ground state.",
+    "solutionSteps": [
+      "[1 mark] E_n = −13.6/n² eV: for n = 2, −3.4 eV, so the ground-state energy is −13.6 eV",
+      "[½ mark] K = −E = +13.6 eV",
+      "[½ mark] U = 2E = −27.2 eV"
+    ],
+    "finalAnswer": "KE = 13.6 eV; PE = −27.2 eV",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q26"
+  },
+  {
+    "id": "C12P-SQP-2020-21-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "What is the value of angular momentum of electron in the second orbit of Bohr's model of hydrogen atom?",
+    "solutionSteps": [
+      "[1 mark] L = nh/2π = 2h/2π = h/π"
+    ],
+    "finalAnswer": "h/π (= 2 × h/2π)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q5",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Derive an expression for the frequency of radiation emitted when a hydrogen atom de-excites from level n to level (n − 1). Also show that for large values of n, this frequency equals to classical frequency of revolution of an electron.",
+    "solutionSteps": [
+      "[2 mark] f = (2π²mk²Z²e⁴/h³)(1/n₁² − 1/n₂²); with n₂ = n and n₁ = n − 1: f = (2π²mk²Z²e⁴/h³)·(2n − 1)/[(n − 1)²n²]",
+      "[1 mark] For large n, 2n − 1 ≈ 2n, (n − 1) ≈ n and Z = 1, so f ≈ 4π²mk²e⁴/(n³h³), which equals the orbital frequency f = v/2πr = 4π²mk²e⁴/(n³h³) of the electron in the nth orbit"
+    ],
+    "finalAnswer": "f = (2π²mk²e⁴/h³)(2n−1)/[n²(n−1)²] → 4π²mk²e⁴/(n³h³) for large n",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2022-23-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The radius of the innermost electron orbit of a hydrogen atom is 5.3×10⁻¹¹ m. The radius of the n =3 orbit is",
+    "options": [
+      "1.01 x 10⁻¹⁰ m",
+      "1.59 X 10⁻¹⁰ m",
+      "2.12 x 10⁻¹⁰ m",
+      "4.77 X 10⁻¹⁰ m"
+    ],
+    "answer": "4.77 X 10⁻¹⁰ m",
+    "solutionSteps": [
+      "[1 mark] Option (D): rₙ = n²r₁ = 9 × 5.3×10⁻¹¹ = 4.77×10⁻¹⁰ m."
+    ],
+    "finalAnswer": "4.77 X 10⁻¹⁰ m",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q12"
+  },
+  {
+    "id": "C12P-SQP-2022-23-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "The ground state energy of hydrogen atom is −13.6 eV. The photon emitted during the transition of electron from n=3 to n=1 state, is incident on a photosensitive material of unknown work function. The photoelectrons are emitted from the material with the maximum kinetic energy of 9 eV. Calculate the threshold wavelength of the material used.",
+    "solutionSteps": [
+      "[1 mark] hν = E₃ − E₁ = 13.6(1 − 1/9) eV = 12.1 eV",
+      "[½ mark] Einstein's equation: hν = K_max + W₀",
+      "[½ mark] W₀ = 12.1 − 9 = 3.1 eV",
+      "[1 mark] λ_th = hc/W₀ = 12400 eV·Å / 3.1 eV = 4 × 10⁻⁷ m"
+    ],
+    "finalAnswer": "4 × 10⁻⁷ m (4000 Å)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q30"
+  },
+  {
     "id": "C12P-SQP-2025-26-07",
     "classLevel": "12",
     "subject": "Physics",

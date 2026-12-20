@@ -5,6 +5,507 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Series LCR circuit (phasors)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The figure shows two sinusoidal curves representing oscillating supply voltage and current in an ac circuit. Draw a phasor diagram to represent the current and supply voltage appropriately as phasors. State the phase difference between the two quantities.",
+    "solutionSteps": [
+      "[½ mark] Diagram: phasors of equal length",
+      "[½ mark] The current phasor leads the voltage phasor (current peaks earlier)",
+      "[1 mark] Phase difference = π/4 (T/8 shift between the curves)"
+    ],
+    "finalAnswer": "Current leads voltage by π/4",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q8",
+    "requiresDiagram": true,
+    "diagramDescription": "Two sinusoidal curves i(t) and E(t) of equal amplitude; i(t) peaks at T/8 and E(t) at T/4.",
+    "solutionFigureSpec": "Phasor diagram: voltage phasor E and current phasor I of equal length, I drawn 45° ahead (anticlockwise) of E."
+  },
+  {
+    "id": "C12P-SQP-2018-19-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Resonance",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A sinusoidal voltage of peak value 10 V is applied to a series LCR circuit in which resistance, capacitance and inductance have values of 10 Ω, 1 μF and 1 H respectively. Find (i) the peak voltage across the inductor at resonance (ii) quality factor of the circuit.",
+    "solutionSteps": [
+      "[½ mark] I₀ = V₀/R = 10/10 = 1 A at resonance",
+      "[½ mark] ω_r = 1/√(LC) = 1/√(1 × 10⁻⁶) = 10³ rad/s",
+      "[1 mark] Peak voltage across the inductor = I₀ ω_r L = 1 × 10³ × 1 = 10³ V",
+      "[1 mark] Q = ω_r L/R = (10³ × 1)/10 = 100"
+    ],
+    "finalAnswer": "V_L = 10³ V; Q = 100",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q17"
+  },
+  {
+    "id": "C12P-SQP-2018-19-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) What is the principle of transformer?\n(b) Explain how laminating the core of a transformer helps to reduce eddy current losses in it\n(c) Why the primary and secondary coils of a transformer are preferably wound on the same core",
+    "solutionSteps": [
+      "[1 mark] (a) Principle: mutual induction; a changing current in the primary induces an emf in the secondary",
+      "[1 mark] (b) Laminations are thin and insulated, so their resistance is high and the eddy currents are confined within each thin lamination, reducing the net eddy current",
+      "[1 mark] (c) For maximum sharing of magnetic flux, so that the flux per turn is the same in both coils"
+    ],
+    "finalAnswer": "Mutual induction; laminations reduce eddy currents; common core ensures flux linkage",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q18"
+  },
+  {
+    "id": "C12P-SQP-2019-20-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Resonance",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Obtain the resonant frequency and Q-factor of a series LCR circuit with L = 3 H, C = 27 μF, R = 7.4 Ω. It is desired to improve the sharpness of resonance of circuit by reducing its full width at half maximum by a factor of 2. Suggest a suitable way.",
+    "solutionSteps": [
+      "[1 mark] ω₀ = 1/√(LC) = 1/√(3 × 27×10⁻⁶) ≈ 111 rad/s, i.e. f₀ = ω₀/2π ≈ 17.7 Hz",
+      "[1 mark] Q = ω₀L/R = 111 × 3/7.4 ≈ 45",
+      "[1 mark] The width is inversely proportional to Q; to halve it keep ω₀ fixed and reduce R to half, R = 3.7 Ω (Q doubles)"
+    ],
+    "finalAnswer": "f₀ ≈ 17.7 Hz (111 rad/s); Q ≈ 45; reduce R to 3.7 Ω",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q30"
+  },
+  {
+    "id": "C12P-SQP-2020-21-04B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Peak and rms values",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An alternating current from a source is given by i=10sin314t. What is the effective value of current and frequency of source?",
+    "solutionSteps": [
+      "[½ mark] Effective (rms) current = 10/√2 = 7.07 A",
+      "[½ mark] ω = 314 rad/s, so f = ω/2π = 50 Hz"
+    ],
+    "finalAnswer": "7.07 A, 50 Hz",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q4",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-32",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "a) Derive the expression for the current flowing in an ideal capacitor and its reactance when connected to an ac source of voltage V=V₀sinωt.\nb) Draw its phasor diagram.\nc) If resistance is added in series to capacitor what changes will occur in the current flowing in the circuit and phase angle between voltage and current.",
+    "solutionSteps": [
+      "[1 mark] (a) q = CV₀ sin ωt; i = dq/dt = ωCV₀ cos ωt = i₀ sin(ωt + π/2), i₀ = V₀/X_C",
+      "[1 mark] Capacitive reactance X_C = 1/ωC",
+      "[1 mark] (b) Diagram: phasor diagram with I leading V by π/2",
+      "[2 mark] (c) With a series R the circuit is an RC series circuit: impedance Z = √(R² + X_C²), current I = V/Z decreases, and the phase angle φ with tan φ = X_C/R lies between 0 and π/2 (current leads voltage by less than π/2)"
+    ],
+    "finalAnswer": "i = i₀ sin(ωt + π/2), X_C = 1/ωC; with R: Z = √(R²+X_C²), φ = tan⁻¹(X_C/R)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q32",
+    "solutionFigureSpec": "Phasor diagram: V phasor along the reference axis; I phasor drawn 90° ahead (anticlockwise) of V."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Which of the following graphs represent the variation of current (I) with frequency (f) in an AC circuit containing a pure capacitor?",
+    "options": [
+      "Graph (i): I decreasing with f (falling curve)",
+      "Graph (ii): I constant (horizontal line) with f",
+      "Graph (iii): I increasing linearly with f (straight line through the origin)",
+      "Graph (iv): I first decreasing and then increasing (U-shaped curve)"
+    ],
+    "answer": "Graph (iii): I increasing linearly with f (straight line through the origin)",
+    "solutionSteps": [
+      "[1 mark] Option (C): I = V/X_C = V·2πfC, so I is directly proportional to f: a straight line through the origin."
+    ],
+    "finalAnswer": "Graph (iii): I increasing linearly with f (straight line through the origin)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "Four graphs of current I versus frequency f: (i) decreasing curve, (ii) horizontal line, (iii) rising straight line through the origin, (iv) U-shaped curve."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A 20 volt AC is applied to a circuit consisting of a resistance and a coil with negligible resistance. If the voltage across the resistance is 12 volt, the voltage across the coil is-",
+    "options": [
+      "16 V",
+      "10 V",
+      "8 V",
+      "6 V"
+    ],
+    "answer": "16 V",
+    "solutionSteps": [
+      "[1 mark] Option (A): V² = V_R² + V_L² gives V_L = √(20² − 12²) = √256 = 16 V."
+    ],
+    "finalAnswer": "16 V",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q24"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The instantaneous values of emf and the current in a series ac circuit are E = E₀ sin ωt and I = I₀ sin(ωt + π/3) respectively, then it is",
+    "options": [
+      "Necessarily a RL circuit",
+      "Necessarily a RC circuit",
+      "Necessarily a LCR circuit",
+      "Can be RC or LCR circuit"
+    ],
+    "answer": "Can be RC or LCR circuit",
+    "solutionSteps": [
+      "[1 mark] Option (D): current leads the voltage by π/3, which occurs in an RC circuit and in an LCR circuit with X_C > X_L, so it can be RC or LCR."
+    ],
+    "finalAnswer": "Can be RC or LCR circuit",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q25"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-31",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which among the following, is not a cause for power loss in a transformer-",
+    "options": [
+      "Eddy currents are produced in the soft iron core of a transformer.",
+      "Electric Flux sharing is not properly done in primary and secondary coils.",
+      "Humming sound produced in the transformers due to magnetostriction.",
+      "Primary coil is made up of a very thick copper wire."
+    ],
+    "answer": "Primary coil is made up of a very thick copper wire.",
+    "solutionSteps": [
+      "[1 mark] Option (D): a thick copper primary has very low resistance and so reduces, rather than causes, power loss; the other options are causes of loss."
+    ],
+    "finalAnswer": "Primary coil is made up of a very thick copper wire.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q31"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-32",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An alternating voltage source of variable angular frequency 'w' and fixed amplitude 'V' is connected in series with a capacitance C and electric bulb of resistance R (inductance zero). When 'w' is increased-",
+    "options": [
+      "The bulb glows dimmer.",
+      "The bulb glows brighter.",
+      "Net impedance of the circuit remains unchanged.",
+      "Total impedance of the circuit increases."
+    ],
+    "answer": "The bulb glows brighter.",
+    "solutionSteps": [
+      "[1 mark] Option (B): X_C = 1/ωC decreases as ω increases, so the impedance falls, current rises and the bulb glows brighter."
+    ],
+    "finalAnswer": "The bulb glows brighter.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q32"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-42",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Resonance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A sinusoidal voltage of peak value 283 V and frequency 50 Hz is applied to a series LCR circuit in which R = 3 Ω, L = 25.48 mH, and C = 796 µF, then the power dissipated at the resonant condition will be-",
+    "options": [
+      "39.70 kW",
+      "26.70 kW",
+      "13.35 kW",
+      "Zero"
+    ],
+    "answer": "13.35 kW",
+    "solutionSteps": [
+      "[1 mark] Option (C): at resonance Z = R; I_rms = (283/√2)/3 ≈ 66.7 A; P = I²R = (66.7)² × 3 ≈ 13.35 kW."
+    ],
+    "finalAnswer": "13.35 kW",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q42"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-52",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Case study: Read the following paragraph and answer the questions. The large-scale transmission and distribution of electrical energy over long distances is done with the use of transformers. The voltage output of the generator is stepped-up. It is then transmitted over long distances to an area sub-station near the consumers. There the voltage is stepped down. It is further stepped down at distributing sub-stations and utility poles before a power supply of 240 V reaches our homes.\nWhich of the following statement is true?",
+    "options": [
+      "Energy is created when a transformer steps up the voltage",
+      "A transformer is designed to convert an AC voltage to DC voltage",
+      "Step-up transformer increases the power for transmission",
+      "Step-down transformer decreases the AC voltage"
+    ],
+    "answer": "Step-down transformer decreases the AC voltage",
+    "solutionSteps": [
+      "[1 mark] Option (D): a step-down transformer decreases the ac voltage; the others are false (no energy is created, ac is not converted to dc, power is not increased)."
+    ],
+    "finalAnswer": "Step-down transformer decreases the AC voltage",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q52",
+    "requiresDiagram": true,
+    "diagramDescription": "Block diagram of long-distance power transmission: power station, step-up transformer, transmission line, step-down transformer, city sub-station."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-53",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Case study: Read the following paragraph and answer the questions. The large-scale transmission and distribution of electrical energy over long distances is done with the use of transformers. The voltage output of the generator is stepped-up. It is then transmitted over long distances to an area sub-station near the consumers. There the voltage is stepped down. It is further stepped down at distributing sub-stations and utility poles before a power supply of 240 V reaches our homes.\nIf the secondary coil has a greater number of turns than the primary,",
+    "options": [
+      "the voltage is stepped-up (Vs > Vp) and arrangement is called a step-up transformer",
+      "the voltage is stepped-down (Vs < Vp) and arrangement is called a step-down transformer",
+      "the current is stepped-up (Is > Ip) and arrangement is called a step-up transformer",
+      "the current is stepped-down (Is < Ip) and arrangement is called a step-down transformer"
+    ],
+    "answer": "the voltage is stepped-up (Vs > Vp) and arrangement is called a step-up transformer",
+    "solutionSteps": [
+      "[1 mark] Option (A): V_s/V_p = N_s/N_p, so more turns in the secondary step the voltage up: a step-up transformer."
+    ],
+    "finalAnswer": "the voltage is stepped-up (Vs > Vp) and arrangement is called a step-up transformer",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q53",
+    "requiresDiagram": true,
+    "diagramDescription": "Block diagram of long-distance power transmission: power station, step-up transformer, transmission line, step-down transformer, city sub-station."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-54",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Case study: Read the following paragraph and answer the questions. The large-scale transmission and distribution of electrical energy over long distances is done with the use of transformers. The voltage output of the generator is stepped-up. It is then transmitted over long distances to an area sub-station near the consumers. There the voltage is stepped down. It is further stepped down at distributing sub-stations and utility poles before a power supply of 240 V reaches our homes.\nWe need to step-up the voltage for power transmission, so that",
+    "options": [
+      "the current is reduced and consequently, the I²R loss is cut down",
+      "the voltage is increased, the power losses are also increased",
+      "the power is increased before transmission is done",
+      "the voltage is decreased so V²/R losses are reduced"
+    ],
+    "answer": "the current is reduced and consequently, the I²R loss is cut down",
+    "solutionSteps": [
+      "[1 mark] Option (A): stepping up the voltage reduces the current for the same power, hence the I²R loss in the lines is cut down."
+    ],
+    "finalAnswer": "the current is reduced and consequently, the I²R loss is cut down",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q54",
+    "requiresDiagram": true,
+    "diagramDescription": "Block diagram of long-distance power transmission: power station, step-up transformer, transmission line, step-down transformer, city sub-station."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-55",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Transformer",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Case study: Read the following paragraph and answer the questions. The large-scale transmission and distribution of electrical energy over long distances is done with the use of transformers. The voltage output of the generator is stepped-up. It is then transmitted over long distances to an area sub-station near the consumers. There the voltage is stepped down. It is further stepped down at distributing sub-stations and utility poles before a power supply of 240 V reaches our homes.\nA power transmission line feeds input power at 2300 V to a step down transformer with its primary windings having 4000 turns. The number of turns in the secondary in order to get output power at 230 V are",
+    "options": [
+      "4",
+      "40",
+      "400",
+      "4000"
+    ],
+    "answer": "400",
+    "solutionSteps": [
+      "[1 mark] Option (C): E_i/E_o = N_p/N_s: 2300/230 = 4000/N_s, so N_s = 400."
+    ],
+    "finalAnswer": "400",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q55",
+    "requiresDiagram": true,
+    "diagramDescription": "Block diagram of long-distance power transmission: power station, step-up transformer, transmission line, step-down transformer, city sub-station."
+  },
+  {
+    "id": "C12P-SQP-2022-23-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An iron cored coil is connected in series with an electric bulb with an AC source as shown in figure. When iron piece is taken out of the coil, the brightness of the bulb will",
+    "options": [
+      "decrease",
+      "increase",
+      "remain unaffected",
+      "fluctuate"
+    ],
+    "answer": "increase",
+    "solutionSteps": [
+      "[1 mark] Option (B): removing the iron core reduces the inductance L and hence the reactance X_L, so the impedance falls, current rises and the bulb brightens."
+    ],
+    "finalAnswer": "increase",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q7",
+    "requiresDiagram": true,
+    "diagramDescription": "Circuit: an iron-cored coil, a bulb and an AC source connected in series."
+  },
+  {
+    "id": "C12P-SQP-2022-23-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Series LCR circuit (phasors)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "If the reading of the voltmeter V₁ is 40 V, then the reading of voltmeter V₂ is",
+    "options": [
+      "30 V",
+      "58 V",
+      "29 V",
+      "15 V"
+    ],
+    "answer": "30 V",
+    "solutionSteps": [
+      "[1 mark] Option (A): source rms voltage = 50 V; V₁ reads the L–C voltage = 40 V, so V₂ (across R) = √(50² − 40²) = 30 V."
+    ],
+    "finalAnswer": "30 V",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q14",
+    "requiresDiagram": true,
+    "diagramDescription": "Series circuit of a resistor, an inductor and a capacitor with an AC source 50√2 sin ωt; voltmeter V₂ is connected across the resistor and voltmeter V₁ across the inductor–capacitor combination."
+  },
+  {
+    "id": "C12P-SQP-2022-23-28",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "An a.c. source generating a voltage ε = ε₀ sin ωt is connected to a capacitor of capacitance C. Find the expression for the current I flowing through it. Plot a graph of ε and I versus t to show that the current is ahead of the voltage by π/2.",
+    "solutionSteps": [
+      "[2 mark] Derivation: q = Cε₀ sin ωt; I = dq/dt = ωCε₀ cos ωt = I₀ sin(ωt + π/2), with I₀ = ε₀/X_C and X_C = 1/ωC",
+      "[1 mark] Diagram: graphs of ε and I versus t showing I leads ε by π/2"
+    ],
+    "finalAnswer": "I = I₀ sin(ωt + π/2), I₀ = ωCε₀; current leads voltage by π/2",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q28",
+    "solutionFigureSpec": "Two sinusoidal curves on common axes (ωt): ε = ε₀ sin ωt and I = I₀ sin(ωt + π/2); I reaches its peak a quarter-cycle before ε."
+  },
+  {
+    "id": "C12P-SQP-2022-23-28B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-alternating-current",
+    "subtopic": "Reactance and impedance",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "An ac voltage V = V₀ sin ωt is applied across a pure inductor of inductance L. Find an expression for the current i, flowing in the circuit and show mathematically that the current flowing through it lags behind the applied voltage by a phase angle of π/2. Also draw graphs of V and i versus ωt for the circuit.",
+    "solutionSteps": [
+      "[2 mark] Derivation: V₀ sin ωt − L di/dt = 0 gives i = (V₀/ωL)∫ sin ωt dt = −(V₀/ωL) cos ωt = i₀ sin(ωt − π/2), i₀ = V₀/ωL = V₀/X_L",
+      "[1 mark] Diagram: graphs of V and i versus ωt showing i lags V by π/2"
+    ],
+    "finalAnswer": "i = i₀ sin(ωt − π/2); current lags voltage by π/2",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q28",
+    "solutionFigureSpec": "Two sinusoidal curves on common axes (ωt): V = V₀ sin ωt and i = i₀ sin(ωt − π/2); i reaches its peak a quarter-cycle after V."
+  },
+  {
     "id": "C12P-SQP-2025-26-03",
     "classLevel": "12",
     "subject": "Physics",

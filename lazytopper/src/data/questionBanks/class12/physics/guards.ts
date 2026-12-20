@@ -27,7 +27,17 @@ export function stepMark(step: string): number | null {
   return t.endsWith("½") ? (t.length > 1 ? Number(t.slice(0, -1)) : 0) + 0.5 : Number(t);
 }
 export const PYQ_ID = /^C12P-PYQ-(20[12]\d)(-COMPTT)?-(\d+(?:-[0-9A-Z]+)+)-(\d{2})[AB]?$/;
-export const SQP_ID = /^C12P-SQP-20\d\d-\d\d-\d{2}[AB]?$/;
+/** SQP ids; the two 2021-22 term papers carry T1 / T2 (PHYS-INGEST-3). */
+export const SQP_ID = /^C12P-SQP-20\d\d-\d\d(?:T[12])?-\d{2}[AB]?$/;
+/** PHYS-INGEST-3: a board paper printed before the 2023 pattern (2018-2022), or an SQP before 2022-23 (rowsToTs.mjs legacyPaper). */
+export const LEGACY_BEFORE = 2023;
+export function isLegacyPaper(id: string): boolean {
+  const pyq = PYQ_ID.exec(id);
+  if (pyq) return Number(pyq[1]) < LEGACY_BEFORE;
+  const sqp = /^C12P-SQP-(20\d\d)-/.exec(id);
+  return sqp ? Number(sqp[1]) < LEGACY_BEFORE - 1 : false;
+}
+export const KEY_NOTE_PREFIX = "Official CBSE key differs: ";
 /** CBSE booklets: CFPQ, APQ, question bank, case-study bank. */
 export const BOOKLET_ID = /^C12P-(?:CFPQ\d*|APQ|CBQ|CASE|PQ)-[0-9A-Za-z-]*\d[AB]?$/;
 /** NCERT (in-text, exercise, example) and Exemplar ids; an Exemplar kind may carry a digit ("mcq1", "mcq2": PHYS-NCERT-EXEMP-1). */
@@ -103,7 +113,10 @@ export function checkC12PRows(rows: readonly C12PRow[], figureCount: (id: string
       if (q.section === "C" && q.format !== "Short") errs.push(`${at}: section C must be Short`);
       if (q.section === "E" && q.format !== "Case-Based") errs.push(`${at}: stored section E (4-mark case) must be Case-Based`);
       if (q.section === "D" && q.format !== "Long") errs.push(`${at}: stored section D (5-mark) must be Long`);
-    } else if (pyq || SQP_ID.test(q.id)) errs.push(`${at}: only a booklet row may be non-standard-pattern (a board / SQP paper is the pattern)`);
+    } else if ((pyq || SQP_ID.test(q.id)) && !isLegacyPaper(q.id))
+      errs.push(`${at}: only a booklet row or a pre-2023 paper's row may be non-standard-pattern (a 2023+ board / SQP paper is the pattern)`);
+    if (q.keyNote !== undefined && (typeof q.keyNote !== "string" || !q.keyNote.startsWith(KEY_NOTE_PREFIX) || q.keyNote.length <= KEY_NOTE_PREFIX.length))
+      errs.push(`${at}: keyNote must read "${KEY_NOTE_PREFIX}<the official key>"`);
     if (q.printedMarks !== undefined && (q.pinNote !== "non-standard-pattern" || !Number.isInteger(q.printedMarks) || q.printedMarks === q.marks))
       errs.push(`${at}: printedMarks (marks printed outside 1-5) needs pinNote non-standard-pattern and differs from marks`);
     if (q.format === "MCQ" || q.format === "Assertion-Reasoning") {

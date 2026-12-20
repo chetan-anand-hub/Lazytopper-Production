@@ -5,6 +5,408 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
   {
+    "id": "C12P-PYQ-2018-55-1-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A bar magnet of magnetic moment 6 J/T is aligned at 60° with a uniform external magnetic field of 0·44 T. Calculate (a) the work done in turning the magnet to align its magnetic moment (i) normal to the magnetic field, (ii) opposite to the magnetic field, and (b) the torque on the magnet in the final orientation in case (ii).",
+    "solutionSteps": [
+      "[½ mark] W = mB(cos θ1 – cos θ2)",
+      "[½ mark] (i) W = mB(cos 60° – cos 90°) = ½ × 6 × 0.44 = 1.32 J",
+      "[1 mark] (ii) W = mB(cos 60° – cos 180°) = (3/2) × 6 × 0.44 = 3.96 J",
+      "[1 mark] (b) τ = mB sin 180° = 0"
+    ],
+    "finalAnswer": "(i) 1.32 J; (ii) 3.96 J; torque 0",
+    "isCompetencyBased": false,
+    "pyqYear": "2018",
+    "pyqSet": "55/1",
+    "sourcePaper": "CBSE Board 2018 · 55/1 · Q13",
+    "alsoIn": [
+      "CBSE Board 2018 · 55/2 · Q12",
+      "CBSE Board 2018 · 55/3 · Q20"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2018-55-1-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) An iron ring of relative permeability μr has windings of insulated copper wire of n turns per metre. When the current in the windings is I, find the expression for the magnetic field in the ring.\n(b) The susceptibility of a magnetic material is 0·9853. Identify the type of magnetic material. Draw the modification of the field pattern on keeping a piece of this material in a uniform magnetic field.",
+    "solutionSteps": [
+      "[½ mark] (a) Ampere's circuital law: ∮B·dl = μ0μr I(enclosed)",
+      "[1 mark] B·2πr = μ0μr (n·2πr) I, so B = μ0μr nI",
+      "[½ mark] (b) The material is paramagnetic",
+      "[1 mark] Field lines are drawn slightly crowded into (concentrated in) the material"
+    ],
+    "finalAnswer": "B = μ0μr nI; paramagnetic",
+    "isCompetencyBased": false,
+    "pyqYear": "2018",
+    "pyqSet": "55/1",
+    "sourcePaper": "CBSE Board 2018 · 55/1 · Q14",
+    "alsoIn": [
+      "CBSE Board 2018 · 55/2 · Q11",
+      "CBSE Board 2018 · 55/3 · Q19"
+    ],
+    "solutionFigureSpec": "Uniform field lines slightly crowding into the paramagnetic piece.",
+    "pinEligible": false,
+    "pinNote": "diagram-step-missing"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-1-1-20A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field lines",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) State Gauss’s law for magnetism. Explain its significance.\n(b) Write the four important properties of the magnetic field lines due to a bar magnet.",
+    "solutionSteps": [
+      "[½ mark] (a) Gauss's law for magnetism: net magnetic flux through any closed surface is zero (∮B·dS = 0)",
+      "[½ mark] Significance: isolated magnetic monopoles do not exist (field lines form closed loops)",
+      "[2 marks] (b) (i) Field lines form continuous closed loops; (ii) tangent at a point gives the direction of the net field; (iii) closer lines mean a stronger field; (iv) field lines never intersect (½ mark each)"
+    ],
+    "finalAnswer": "∮B·dS = 0; four properties of field lines as listed.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2019 · 55/1/1 · Q20A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/1/2 · Q22A",
+      "CBSE Board 2019 · 55/1/3 · Q23A"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-1-1-20B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Write three points of differences between para-, dia- and ferro- magnetic materials, giving one example for each.",
+    "solutionSteps": [
+      "[1½ marks] Three points of difference, e.g. susceptibility: diamagnetic –1 ≤ χ < 0, paramagnetic 0 < χ < ε, ferromagnetic χ ≫ 1; relative permeability μr < 1, slightly > 1, ≫ 1; behaviour in a non-uniform field: repelled, weakly attracted, strongly attracted (½ mark each)",
+      "[1½ marks] One example of each: diamagnetic – bismuth/copper/water; paramagnetic – aluminium/sodium/calcium; ferromagnetic – iron/nickel/cobalt (½ mark each)"
+    ],
+    "finalAnswer": "As tabulated: para (small +ve χ), dia (small –ve χ), ferro (large +ve χ).",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2019 · 55/1/1 · Q20B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/1/2 · Q22B",
+      "CBSE Board 2019 · 55/1/3 · Q23B"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-03A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetisation and the effect of temperature",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The magnetic susceptibility of magnesium at 300 K is 1·2 × 10⁻⁵. At what temperature will its magnetic susceptibility become 1·44 × 10⁻⁵ ?",
+    "solutionSteps": [
+      "[½ mark] Curie's law: χm ∝ 1/T",
+      "[½ mark] T2 = T1 χ1/χ2 = 300 × (1.2 × 10⁻⁵)/(1.44 × 10⁻⁵) = 250 K"
+    ],
+    "finalAnswer": "T = 250 K",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q3A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q2A",
+      "CBSE Board 2019 · 55/2/3 · Q1A"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-03B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The magnetic susceptibility χ of a given material is – 0·5. Identify the magnetic material.",
+    "solutionSteps": [
+      "[1 mark] Negative susceptibility: the material is diamagnetic."
+    ],
+    "finalAnswer": "Diamagnetic",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q3B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q2B",
+      "CBSE Board 2019 · 55/2/3 · Q1B"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-3-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Define the dipole moment of a magnetic dipole. Write its S.I. unit. Obtain the expression for the torque acting on a magnetic dipole placed in an external uniform magnetic field.",
+    "solutionSteps": [
+      "[½ mark] (a) Magnetic dipole moment is the product of the pole strength and the effective length of the magnet: m = (pole strength) × 2l",
+      "[½ mark] SI unit of magnetic dipole moment: A m²",
+      "[½ mark] (b) Diagram: bar magnet of pole strength m and length 2l in a uniform field B at angle θ, with forces mB on the two poles",
+      "[½ mark] Torque τ = one of the forces × perpendicular distance between them",
+      "[1 mark] τ = mB × 2l sinθ = (2ml)B sinθ = pₘB sinθ, i.e. τ = pₘ × B"
+    ],
+    "finalAnswer": "Dipole moment pₘ = pole strength × 2l, unit A m²; τ = pₘ × B, |τ| = pₘB sinθ",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2019 · 55/3/3 · Q24",
+    "solutionFigureSpec": "Bar magnet with poles N and S at angle θ to a uniform field B, equal and opposite forces qmB marked."
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-1-02A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Write one important property of a paramagnetic material.",
+    "solutionSteps": [
+      "[1 mark] A paramagnetic material is weakly attracted by a magnetic field and has small positive susceptibility (0 < χ < ε); its atoms have permanent magnetic moments."
+    ],
+    "finalAnswer": "Weakly attracted; small +ve susceptibility.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q2A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/5/2 · Q1A",
+      "CBSE Board 2019 · 55/5/3 · Q3A"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-1-02B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Do the diamagnetic substances have resultant magnetic moment in an atom in the absence of external magnetic field ?",
+    "solutionSteps": [
+      "[1 mark] No; in diamagnetic atoms the magnetic moments of the electrons cancel, so the net atomic moment is zero."
+    ],
+    "finalAnswer": "No",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q2B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/5/2 · Q1B",
+      "CBSE Board 2019 · 55/5/3 · Q3B"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-2-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The magnetic field lines are ___________ by a diamagnetic substance.",
+    "solutionSteps": [
+      "[1 mark] A diamagnetic substance expels the magnetic field lines."
+    ],
+    "finalAnswer": "Expelled (repelled)",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2020 · 55/1/2 · Q15",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-3-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The magnetic field lines are _________ by a paramagnetic substance.",
+    "solutionSteps": [
+      "[1 mark] A paramagnetic substance attracts/concentrates the magnetic field lines."
+    ],
+    "finalAnswer": "Attracted (concentrated)",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2020 · 55/1/3 · Q14",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Above Curie temperature, a",
+    "options": [
+      "ferromagnetic material becomes diamagnetic.",
+      "ferromagnetic material becomes paramagnetic.",
+      "paramagnetic material becomes ferromagnetic.",
+      "paramagnetic material becomes diamagnetic."
+    ],
+    "answer": "ferromagnetic material becomes paramagnetic.",
+    "solutionSteps": [
+      "[1 mark] Option (B): Above the Curie temperature a ferromagnet becomes paramagnetic."
+    ],
+    "finalAnswer": "B. ferromagnetic material becomes paramagnetic.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-2-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The material which is not suitable for making a permanent magnet is",
+    "options": [
+      "Steel",
+      "Ticonal",
+      "Lead",
+      "Alnico"
+    ],
+    "answer": "Lead",
+    "solutionSteps": [
+      "[1 mark] Option (C): Lead is not a ferromagnetic material (it is diamagnetic), so it cannot make a permanent magnet."
+    ],
+    "finalAnswer": "C. Lead",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2020 · 55/2/2 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Two identical bars, one of paramagnetic material and other of diamagnetic material are kept in a uniform external magnetic field parallel to it. Draw diagrammatically the modifications in the magnetic field pattern in each case.",
+    "solutionSteps": [
+      "[1 mark] Diagram: paramagnetic bar — field lines are drawn into (concentrated through) the bar.",
+      "[1 mark] Diagram: diamagnetic bar — field lines are expelled from the bar (field inside is reduced)."
+    ],
+    "finalAnswer": "Para: lines concentrate into the bar; dia: lines are repelled from the bar.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q22",
+    "solutionFigureSpec": "Two panels with uniform parallel field lines: (1) paramagnetic bar with the lines bending inward and passing through the bar (denser inside); (2) diamagnetic bar with the lines bending away and avoiding the bar (sparser inside)."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field lines",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A circular loop of radius r, carrying a current I lies in y-z plane with its centre at the origin. The net magnetic flux through the loop is :",
+    "options": [
+      "directly proportional to r",
+      "zero",
+      "inversely proportional to r",
+      "directly proportional to I"
+    ],
+    "answer": "zero",
+    "solutionSteps": [
+      "[1 mark] Option (B): The net magnetic flux through a closed surface is zero (Gauss's law for magnetism); the answer key states (b)."
+    ],
+    "finalAnswer": "B. zero",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2020 · 55/4/1 · Q4",
+    "pinEligible": false,
+    "pinNote": "key-doubtful"
+  },
+  {
     "id": "C12P-PYQ-2023-55-1-1-05",
     "classLevel": "12",
     "subject": "Physics",
@@ -61,6 +463,34 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q16"
   },
   {
+    "id": "C12P-PYQ-2023-55-2-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Diamagnetic substances exhibit magnetism.\nReason (R) : Diamagnetic materials do not have permanent magnetic dipole moment.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Option (B): Both statements are true; diamagnetic materials show (weak) magnetism through induced dipole moments, and the lack of a permanent dipole moment is not the explanation of why they exhibit magnetism (official key: B)."
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q16"
+  },
+  {
     "id": "C12P-PYQ-2023-55-4-1-03",
     "classLevel": "12",
     "subject": "Physics",
@@ -113,6 +543,279 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2023 · 55/4/1 · Q21"
   },
   {
+    "id": "C12P-PYQ-2023-55-4-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following has negative value of susceptibility ?",
+    "options": [
+      "Nickel",
+      "Aluminium",
+      "Lead",
+      "Iron"
+    ],
+    "answer": "Lead",
+    "solutionSteps": [
+      "[1 mark] Option (C): Lead is diamagnetic (χ < 0); nickel and iron are ferromagnetic and aluminium is paramagnetic."
+    ],
+    "finalAnswer": "Lead",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2023 · 55/4/2 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-4-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field lines",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Answer the following giving reasons :\n(a) Do the magnetic field lines also represent the 'lines of force' on a moving charged particle at every point ?\n(b) If magnetic monopoles existed, how would the Gauss's law of magnetism be modified ?",
+    "solutionSteps": [
+      "[½ mark] (a) No",
+      "[½ mark] Reason: the magnetic force is always normal to B, so it is not along the field line",
+      "[½ mark] (b) Gauss's law of magnetism states that the flux of B through any closed surface is always zero: ΣB·ΔS = 0",
+      "[½ mark] If monopoles existed, ΣB·ΔS ≠ 0 (it would be proportional to the magnetic charge enclosed)"
+    ],
+    "finalAnswer": "(a) No; force is perpendicular to B. (b) Net flux through a closed surface would be non-zero",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2023 · 55/4/2 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-4-3-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following has relative magnetic permeability between 0 and 1 ?",
+    "options": [
+      "Aluminium",
+      "Alnico",
+      "Water",
+      "Sodium"
+    ],
+    "answer": "Water",
+    "solutionSteps": [
+      "[1 mark] Option (C): Diamagnetic substances such as water have μ_r slightly less than 1; aluminium and sodium are paramagnetic and alnico is ferromagnetic."
+    ],
+    "finalAnswer": "Water",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2023 · 55/4/3 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following has its permeability less than that of free space ?",
+    "options": [
+      "Copper",
+      "Aluminium",
+      "Copper chloride",
+      "Nickel"
+    ],
+    "answer": "Copper",
+    "solutionSteps": [
+      "[1 mark] Option (A): Copper is diamagnetic (μ < μ₀); aluminium and copper chloride are paramagnetic and nickel is ferromagnetic."
+    ],
+    "finalAnswer": "Copper",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-3-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Which of the following cannot modify an external magnetic field as shown in the figure ?",
+    "options": [
+      "Nickel",
+      "Silicon",
+      "Sodium Chloride",
+      "Copper"
+    ],
+    "answer": "Nickel",
+    "solutionSteps": [
+      "[1 mark] Option (A) Nickel (official key)"
+    ],
+    "finalAnswer": "Nickel (official key; option A)",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q3",
+    "requiresDiagram": true,
+    "diagramDescription": "External magnetic field lines drawn bending around a rectangular sample and passing above and below it, i.e. the lines avoid the sample.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetisation and the effect of temperature",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A bar magnet is cut into two equal halves parallel to its magnetic axis. The physical quantity that remains unchanged is :",
+    "options": [
+      "pole strength",
+      "magnitude of magnetisation",
+      "moment of inertia",
+      "magnetic moment"
+    ],
+    "answer": "magnitude of magnetisation",
+    "solutionSteps": [
+      "[1 mark] Option (B): Cutting along the axis halves the pole strength, magnetic moment and volume (and moment of inertia), but the magnetic moment per unit volume (magnetisation) is unchanged."
+    ],
+    "finalAnswer": "magnitude of magnetisation",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Two identical bars, one of a paramagnetic material and another of a diamagnetic material, are kept in a uniform magnetic field. Show diagrammatically the modifications in the pattern of magnetic field in each case. How are the two materials affected by increase in temperature ?",
+    "solutionSteps": [
+      "[½ mark] Diagram for the paramagnetic bar: field lines are drawn into the bar (concentrated)",
+      "[½ mark] Diagram for the diamagnetic bar: field lines are expelled from the bar",
+      "[½ mark] Diamagnetic materials: no effect of temperature",
+      "[½ mark] Paramagnetic materials: the magnetisation (susceptibility) decreases with increase in temperature"
+    ],
+    "finalAnswer": "Paramagnetic: field lines concentrated, χ falls with T; diamagnetic: lines expelled, no effect",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q20",
+    "solutionFigureSpec": "Two uniform field patterns: for the paramagnetic bar the field lines converge into the bar; for the diamagnetic bar they bend away from it."
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-2-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A small bar, when placed near a magnet is repelled by it. This is because the bar is made of :",
+    "options": [
+      "Iron",
+      "Copper",
+      "Aluminium",
+      "Nickel"
+    ],
+    "answer": "Copper",
+    "solutionSteps": [
+      "[1 mark] Option (B): Only a diamagnetic material (copper) is repelled by a magnet; iron and nickel are ferromagnetic and aluminium is paramagnetic."
+    ],
+    "finalAnswer": "Copper",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/2",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/2 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-3-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field of a magnetic dipole (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A bar magnet of pole strength (m) and magnetic moment (M) is cut perpendicular to its axis in two equal halves. The new pole strength (m′) and magnetic moment (M′) of each part are respectively :",
+    "options": [
+      "m and M",
+      "m and M/2",
+      "m/2 and 2M",
+      "2m and M/2"
+    ],
+    "answer": "m and M/2",
+    "solutionSteps": [
+      "[1 mark] Option (B): The pole strength stays m, but the length is halved so M′ = m(l/2) = M/2."
+    ],
+    "finalAnswer": "m and M/2",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/3",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/3 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-1-2-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A bar magnet of magnetic moment 2·5 J T⁻¹ lies aligned with the direction of a uniform magnetic field of 0·32 T.\n(a) Find the amount of work done to turn the magnet so as to align its magnetic moment (i) normal to the field direction, and (ii) opposite to the field direction.\n(b) What is the torque on the magnet in above cases (i) and (ii) ?",
+    "solutionSteps": [
+      "[1 mark] (a)(i) W = −mB(cos 90° − cos 0°) = mB = 2·5 × 0·32 = 0·8 J",
+      "[1 mark] (a)(ii) W = −mB(cos 180° − cos 0°) = 2mB = 1·6 J",
+      "[½ mark] (b)(i) τ = mB sin 90° = 0·8 N m",
+      "[½ mark] (b)(ii) τ = mB sin 180° = 0"
+    ],
+    "finalAnswer": "(a) (i) 0·8 J, (ii) 1·6 J; (b) (i) 0·8 N m, (ii) zero",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2024 · 55/1/2 · Q24"
+  },
+  {
     "id": "C12P-PYQ-2024-55-3-1-05",
     "classLevel": "12",
     "subject": "Physics",
@@ -141,6 +844,500 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/3/1 · Q5"
   },
   {
+    "id": "C12P-PYQ-2024-55-3-3-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following is a diamagnetic substance ?",
+    "options": [
+      "Gadolinium",
+      "Sodium",
+      "Copper chloride",
+      "Sodium chloride"
+    ],
+    "answer": "Sodium chloride",
+    "solutionSteps": [
+      "[1 mark] Option (D): Sodium chloride has all electrons paired (no permanent dipole moment) and is diamagnetic; gadolinium is ferromagnetic, sodium and copper chloride are paramagnetic."
+    ],
+    "finalAnswer": "Sodium chloride",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2024 · 55/3/3 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The magnetic susceptibility for a diamagnetic material is",
+    "options": [
+      "small and negative",
+      "small and positive",
+      "large and negative",
+      "large and positive"
+    ],
+    "answer": "small and negative",
+    "solutionSteps": [
+      "[1 mark] Option (A): Diamagnetic materials have small negative susceptibility (−1 ≤ χ < 0)."
+    ],
+    "finalAnswer": "small and negative",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-28B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) What are ferromagnetic materials ? Explain ferromagnetism with the help of suitable diagrams, using the concept of magnetic domain.",
+    "solutionSteps": [
+      "[1 mark] Ferromagnetic materials are those which get strongly magnetised when placed in an external magnetic field",
+      "[½ mark] Diagram: Domains randomly oriented (no external field)",
+      "[½ mark] In the absence of an external field the domains are randomly oriented and net magnetisation is weak/zero",
+      "[½ mark] Diagram: Domains aligned along the applied field",
+      "[½ mark] In an external field the domains orient/grow along the field, giving strong magnetisation"
+    ],
+    "finalAnswer": "Ferromagnets are strongly magnetised via alignment of domains.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q28B",
+    "solutionFigureSpec": "Two sketches: (1) a block with many small arrows (domains) pointing in random directions, no field; (2) the same block with an applied field B and most domain arrows aligned along B."
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following pairs is that of paramagnetic materials ?",
+    "options": [
+      "Copper and Aluminium",
+      "Sodium and Calcium",
+      "Lead and Iron",
+      "Nickel and Cobalt"
+    ],
+    "answer": "Sodium and Calcium",
+    "solutionSteps": [
+      "[1 mark] Option (B): sodium and calcium are paramagnetic; copper and lead are diamagnetic, while iron, nickel and cobalt are ferromagnetic"
+    ],
+    "finalAnswer": "Sodium and Calcium",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-2-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "An iron needle is kept near a strong bar magnet. It will experience",
+    "options": [
+      "a force of attraction and no torque.",
+      "a force of attraction and a torque.",
+      "a torque and no force.",
+      "neither a force nor a torque."
+    ],
+    "answer": "a force of attraction and a torque.",
+    "solutionSteps": [
+      "[1 mark] Option (B): The iron needle gets magnetised; in the non-uniform field of the magnet it feels a net force of attraction and also a torque aligning it with the field."
+    ],
+    "finalAnswer": "a force of attraction and a torque.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2024 · 55/5/2 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-3-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following material has its magnetic susceptibility χ in the range 0 < χ < ε, where ε is positive and small ?",
+    "options": [
+      "Aluminium",
+      "Water",
+      "Gadolinium",
+      "Bismuth"
+    ],
+    "answer": "Aluminium",
+    "solutionSteps": [
+      "[1 mark] Option (A) Aluminium: a small positive susceptibility (0 < χ < ε) means a paramagnetic material; water and bismuth are diamagnetic (χ < 0) and gadolinium is ferromagnetic (large χ)"
+    ],
+    "finalAnswer": "Aluminium",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2024 · 55/5/3 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following substances has relative magnetic permeability μ_r >> 1 ?",
+    "options": [
+      "Aluminium",
+      "Copper chloride",
+      "Nickel",
+      "Sodium chloride"
+    ],
+    "answer": "Nickel",
+    "solutionSteps": [
+      "[1 mark] Option (C): Only a ferromagnetic material such as nickel has μ_r much greater than 1."
+    ],
+    "finalAnswer": "Nickel",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-2-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The relative magnetic permeability of a medium is 0.075. Its magnetic susceptibility will be :",
+    "options": [
+      "0.925",
+      "− 0.925",
+      "1.075",
+      "− 1.075"
+    ],
+    "answer": "− 0.925",
+    "solutionSteps": [
+      "[1 mark] Option (B): χ = μ_r − 1 = 0.075 − 1 = −0.925."
+    ],
+    "finalAnswer": "− 0.925",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/2 · Q1"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-2-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between magnetisation and the susceptibility of a material. What can you say about the susceptibility of paramagnetic and diamagnetic materials ?",
+    "solutionSteps": [
+      "[1 mark] Magnetisation M is the net magnetic moment per unit volume (M = m_net/V); susceptibility χ (M = χH) is a measure of how a magnetic material responds to an external field",
+      "[½ mark] For paramagnetic materials χ is small and positive (0 < χ < 1)",
+      "[½ mark] For diamagnetic materials χ is negative (−1 ≤ χ < 0)"
+    ],
+    "finalAnswer": "M = m_net/V and M = χH; χ small positive for paramagnetic and negative for diamagnetic",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/2 · Q18"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-3-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetisation and the effect of temperature",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "When a ferromagnetic substance is heated to a temperature above its Curie temperature, it will :",
+    "options": [
+      "behave like a diamagnetic material.",
+      "behave like a paramagnetic material.",
+      "permanently demagnetise.",
+      "remain a ferromagnetic."
+    ],
+    "answer": "behave like a paramagnetic material.",
+    "solutionSteps": [
+      "[1 mark] Option (B): Above the Curie temperature a ferromagnetic material becomes paramagnetic."
+    ],
+    "finalAnswer": "behave like a paramagnetic material.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/3",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/3 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field of a magnetic dipole (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The magnetic field due to a small magnetic dipole of dipole moment 'M' at a distance 'r' from the centre along the axis of the dipole is given by",
+    "options": [
+      "(μ₀/4π) × 2M/r³",
+      "(μ₀/4π) × M/r³",
+      "(μ₀/4π) × M/(2r³)",
+      "(μ₀/4π) × 2M/r²"
+    ],
+    "answer": "(μ₀/4π) × 2M/r³",
+    "solutionSteps": [
+      "[1 mark] Option (A): Axial field of a short magnetic dipole: B = (μ₀/4π)(2M/r³)."
+    ],
+    "finalAnswer": "(μ₀/4π) × 2M/r³",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-2-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A diamagnetic substance is brought, one by one, near the north pole and the south pole of a bar magnet. It is",
+    "options": [
+      "repelled by north pole and attracted by south pole.",
+      "attracted by north pole and repelled by south pole.",
+      "attracted by north pole as well as by south pole.",
+      "repelled by north pole as well as by south pole."
+    ],
+    "answer": "repelled by north pole as well as by south pole.",
+    "solutionSteps": [
+      "[1 mark] Option (D): A diamagnetic substance acquires a magnetisation opposite to the applied field, so it is repelled by both poles."
+    ],
+    "finalAnswer": "repelled by north pole as well as by south pole.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2025 · 55/2/2 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-3-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A material is pushed out when placed in a uniform magnetic field. The material is",
+    "options": [
+      "non-magnetic",
+      "diamagnetic",
+      "paramagnetic",
+      "ferromagnetic"
+    ],
+    "answer": "diamagnetic",
+    "solutionSteps": [
+      "[1 mark] Option (B): Only a diamagnetic material is repelled (moves from stronger to weaker field regions), so it is pushed out of a magnetic field."
+    ],
+    "finalAnswer": "diamagnetic",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A bar magnet is initially at right angles to a uniform magnetic field. The magnet is rotated till the torque acting on it becomes one-half of its initial value. The angle through which the bar magnet is rotated is :",
+    "options": [
+      "30°",
+      "45°",
+      "60°",
+      "75°"
+    ],
+    "answer": "60°",
+    "solutionSteps": [
+      "[1 mark] Option (C): Initially τ = MB sin 90° = MB; τ' = MB sin θ = MB/2 gives θ = 30° with the field, so the magnet is rotated through 90° – 30° = 60°."
+    ],
+    "finalAnswer": "60°",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-1-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one out of the following materials is not paramagnetic ?",
+    "options": [
+      "Aluminium",
+      "Sodium Chloride",
+      "Calcium",
+      "Copper Chloride"
+    ],
+    "answer": "Sodium Chloride",
+    "solutionSteps": [
+      "[1 mark] Option (B): Aluminium, calcium and copper chloride are paramagnetic; sodium chloride is diamagnetic."
+    ],
+    "finalAnswer": "Sodium Chloride",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The materials having negative magnetic susceptibility are :",
+    "options": [
+      "diamagnetic",
+      "paramagnetic",
+      "ferromagnetic",
+      "non-magnetic"
+    ],
+    "answer": "diamagnetic",
+    "solutionSteps": [
+      "[1 mark] Option (A): Diamagnetic materials have small negative susceptibility; paramagnetic and ferromagnetic materials have positive susceptibility."
+    ],
+    "finalAnswer": "diamagnetic",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2025 · 55/4/2 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-3-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following substances has magnetic permeability less than that of free space ?",
+    "options": [
+      "Sodium",
+      "Iron",
+      "Aluminium",
+      "Copper"
+    ],
+    "answer": "Copper",
+    "solutionSteps": [
+      "[1 mark] Option (D): Copper is diamagnetic (μ < μ₀); sodium and aluminium are paramagnetic and iron is ferromagnetic (μ > μ₀)."
+    ],
+    "finalAnswer": "Copper",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2025 · 55/4/3 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-5-3-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The magnetic moment (5 J/T) of a bar magnet points along a uniform magnetic field 0·4 T.\n(a) Calculate (i) the potential energy of the bar magnet, and (ii) the work done in turning the magnet by 180°.\n(b) In which case is the potential energy of the magnet minimum ?",
+    "solutionSteps": [
+      "[½ mark] (a)(i) U = –MB cos θ",
+      "[½ mark] U = –5 × 0.4 × cos 0° = –2 J",
+      "[½ mark] (ii) W = MB(cos θ₁ – cos θ₂)",
+      "[1 mark] W = 5 × 0.4 × (1 – (–1)) = 4 J",
+      "[½ mark] (b) The potential energy is minimum when the moment is aligned parallel to the field (θ = 0°), i.e. the initial orientation"
+    ],
+    "finalAnswer": "(i) –2 J; (ii) 4 J; (b) minimum when M is parallel to B",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2025 · 55/5/3 · Q24"
+  },
+  {
     "id": "C12P-PYQ-2025-55-6-1-04",
     "classLevel": "12",
     "subject": "Physics",
@@ -167,5 +1364,157 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/6/1",
     "sourcePaper": "CBSE Board 2025 · 55/6/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following materials has positive and small value of magnetic susceptibility ?",
+    "options": [
+      "Cu",
+      "Al",
+      "Bi",
+      "Ni"
+    ],
+    "answer": "Al",
+    "solutionSteps": [
+      "[1 mark] Option (B): Aluminium is paramagnetic (small positive χ); Cu and Bi are diamagnetic (negative χ); Ni is ferromagnetic (large positive χ)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Al",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following substance has relative magnetic permeability μ_r >> 1 ?",
+    "options": [
+      "Aluminium",
+      "Copper",
+      "Lead",
+      "Nickel"
+    ],
+    "answer": "Nickel",
+    "solutionSteps": [
+      "[1 mark] Option (D): Nickel is ferromagnetic (μ_r >> 1); aluminium is paramagnetic (μ_r slightly > 1); copper and lead are diamagnetic (μ_r slightly < 1)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Nickel",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-3-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following materials has magnetic susceptibility χ in the range –1 ≤ χ < 0 ?",
+    "options": [
+      "Aluminium",
+      "Copper chloride",
+      "Copper",
+      "Nickel"
+    ],
+    "answer": "Copper",
+    "solutionSteps": [
+      "[1 mark] Option (C): Diamagnetic substances have –1 ≤ χ < 0; copper is diamagnetic, whereas aluminium and copper chloride are paramagnetic and nickel is ferromagnetic."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Copper",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2026 · 55/2/3 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-1-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "For question numbers 13 to 16, two statements are given – one labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the options (A), (B), (C) and (D) as given below :\nAssertion (A) : When a ferromagnetic substance is heated to high temperature, it becomes paramagnetic in nature.\nReason (R) : The disappearance of magnetisation of a ferromagnet is abrupt and not gradual.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Option (C): Above the Curie temperature a ferromagnet becomes paramagnetic (A true); the magnetisation decreases gradually with temperature, not abruptly (R false)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q14"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field lines",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "For question numbers 13 to 16, two statements are given – one labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the options (A), (B), (C) and (D) as given below :\nAssertion (A) : If B be the magnetic field at a small patch of vector area dS, then the magnetic flux through the patch will be B·dS.\nReason (R) : The magnetic flux is a scalar quantity.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Option (B): Official key (B): both true; the scalar nature of flux does not itself explain why it equals B·dS."
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q13"
   }
 ];

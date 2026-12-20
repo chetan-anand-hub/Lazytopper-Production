@@ -2,6 +2,19 @@
 /** Solve-time minutes for every row of ../wave-optics.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2018-19-26": 10,
+  "C12P-SQP-2019-20-07": 1,
+  "C12P-SQP-2020-21-18": 2,
+  "C12P-SQP-2020-21-18B": 4,
+  "C12P-SQP-2020-21-22": 3,
+  "C12P-SQP-2020-21-33": 8,
+  "C12P-SQP-2021-22T2-07": 5,
+  "C12P-SQP-2021-22T2-11B": 5,
+  "C12P-SQP-2022-23-10": 2,
+  "C12P-SQP-2022-23-17": 2,
+  "C12P-SQP-2022-23-24": 3,
+  "C12P-SQP-2022-23-33": 10,
+  "C12P-SQP-2022-23-33B": 10,
   "C12P-SQP-2025-26-06": 1,
   "C12P-SQP-2025-26-15": 2,
   "C12P-SQP-2025-26-26": 5,

@@ -2,6 +2,13 @@
 /** Solve-time minutes for every row of ../nuclei.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2018-19-23": 6,
+  "C12P-SQP-2018-19-23B": 5,
+  "C12P-SQP-2019-20-16": 1,
+  "C12P-SQP-2019-20-33": 5,
+  "C12P-SQP-2020-21-30": 6,
+  "C12P-SQP-2022-23-13": 1,
+  "C12P-SQP-2022-23-21": 2,
   "C12P-SQP-2025-26-11": 1,
   "C12P-SQP-2025-26-24": 5,
   "C12P-SQP-2026-27-07": 1,

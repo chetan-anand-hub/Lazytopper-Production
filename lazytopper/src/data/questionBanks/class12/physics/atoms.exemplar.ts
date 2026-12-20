@@ -605,6 +605,9 @@ export const C12P_ATOMS_EXEMPLAR: C12PRow[] = [
     ],
     "finalAnswer": "No.",
     "isCompetencyBased": false,
-    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 12, Q12.18 (VSA)"
+    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 12, Q12.18 (VSA)",
+    "alsoIn": [
+      "CBSE Sample Question Paper 2021-22 Term 2 · Q2"
+    ]
   }
 ];

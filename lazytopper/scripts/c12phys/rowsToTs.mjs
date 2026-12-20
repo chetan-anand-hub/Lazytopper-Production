@@ -6,7 +6,7 @@
  *
  *   node lazytopper/scripts/c12phys/rowsToTs.mjs <rows folder | rows file> [...] --src-root <folder of the official QP PDFs>
  *        [--out <bankDir>] [--public <publicDir>] [--figures-ts <file>] [--boxes <figureBoxes.json>] [--aliases <subtopicAliases.json>]
- *        [--no-figures] [--force] [--cbq-overrides <cbqOverrides.json>]
+ *        [--no-figures] [--force] [--cbq-overrides <cbqOverrides.json>] [--reprints <reprints.json>]
  *
  * INPUTS. A folder is scanned for `*_rows[_vN].txt|json` (a later _vN of the same paper replaces the earlier file) and the sidecars
  * `*_figs.txt|json` ([{id, figurePage, figureBox, solutionFigure}]). A file may carry text before its JSON array (Gemini output); the
@@ -102,7 +102,18 @@ export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-pra
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const PAPER_SOURCES = new Set(["board", "comptt", "sqp"]);
 /** Why a row is kept off board-pattern papers. Pinned equal to chapters.ts by index.test.ts. The generator sets the last three. */
-export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct"];
+export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct", "key-doubtful"];
+/** PHYS-INGEST-3: a board paper printed before the 2023 pattern (2018-2022; SQPs before 2022-23). Its 1-mark written answers, 4-mark
+ *  long answers and 5-mark case studies are real official shapes that the 2026-27 slots cannot hold, so such a row is kept for practice
+ *  (pinNote non-standard-pattern); its standard-shaped rows (MCQ, 2-mark, 3-mark, 5-mark long) are pinnable. */
+export const LEGACY_BEFORE = 2023;
+export function legacyPaper(r) {
+  if (r.source === "board" || r.source === "comptt") return Number(r.pyqYear) < LEGACY_BEFORE;
+  if (r.source === "sqp") return Number(/^(20\d\d)-/.exec(String(r.session ?? sqpSessionOf(r.id) ?? ""))?.[1] ?? LEGACY_BEFORE) < LEGACY_BEFORE - 1;
+  return false;
+}
+/** PHYS-INGEST-3 ruling 1: a row whose official key is physically wrong stores the correct answer and says so in `keyNote`. */
+export const KEY_NOTE_PREFIX = "Official CBSE key differs: ";
 /** PHYS-NCERT-EXEMP-1: an Exemplar "MCQ II" (more than one correct option). Its key is every correct option's text joined by this
  *  separator; the row is practice-only (pinNote multiple-correct, kept even when another pin rule also applies). */
 export const MULTI_KEY_SEP = " | ";
@@ -193,7 +204,7 @@ export function bookletDocOf(id) {
   return null;
 }
 /** The session an SQP row id names ("C12P-SQP-2026-27-07" -> "2026-27"). */
-export const sqpSessionOf = (id) => /^C12P-SQP-(20\d\d-\d\d)-/.exec(String(id))?.[1] ?? null;
+export const sqpSessionOf = (id) => /^C12P-SQP-(20\d\d-\d\d)(?:T[12])?-/.exec(String(id))?.[1] ?? null;
 /** Written-answer formats are named by their marks (2 VSA, 3 Short, 5 Long); the printed label is only the booklet's. */
 const WRITTEN = new Set(["VSA", "Short", "Long"]);
 const WRITTEN_OF_MARKS = { 2: "VSA", 3: "Short", 5: "Long" };
@@ -342,7 +353,7 @@ export function structuralErrors(rows, chapters) {
     }
     const fm = FORMATS_OF_MARKS[r.marks];
     if (!fm) errs.push(`${at}: marks ${r.marks} not 1-5`);
-    else if (!fm.includes(r.format) && !(r.nonStandard && Object.values(FORMAT).includes(r.format) && r.source !== "board" && r.source !== "comptt" && r.source !== "sqp"))
+    else if (!fm.includes(r.format) && !(r.nonStandard && Object.values(FORMAT).includes(r.format) && (!PAPER_SOURCES.has(r.source) || legacyPaper(r))))
       errs.push(`${at}: a ${r.marks}-mark question must be ${fm.join("/")}, is ${r.format}`);
     if (!["Easy", "Medium", "Hard"].includes(r.difficulty)) errs.push(`${at}: difficulty ${r.difficulty}`);
     if (!Object.values(BLOOM).includes(r.bloomSkill)) errs.push(`${at}: bloomSkill ${r.bloomSkill}`);
@@ -363,6 +374,8 @@ export function structuralErrors(rows, chapters) {
       else if (r.pinNote === "multiple-correct" ? !multiKey(r.options, r.answer) : !r.options.includes(r.answer))
         errs.push(`${at}: the answer "${r.answer}" is not ${r.pinNote === "multiple-correct" ? `two or more options joined by "${MULTI_KEY_SEP}"` : "one of the options (give the letter or the option text)"}`);
     }
+    if (present(r.keyNote) && (typeof r.keyNote !== "string" || !r.keyNote.startsWith(KEY_NOTE_PREFIX) || r.keyNote.length <= KEY_NOTE_PREFIX.length))
+      errs.push(`${at}: keyNote must read "${KEY_NOTE_PREFIX}<the official key>"`);
     if (present(r.minutes) && (!Number.isInteger(r.minutes) || r.minutes <= 0)) errs.push(`${at}: minutes must be a positive whole number`);
     if (present(r.pinEligible) && r.pinEligible !== false) errs.push(`${at}: pinEligible, when present, must be false`);
     if (r.pinEligible === false && !PIN_NOTES.includes(r.pinNote)) errs.push(`${at}: pinEligible false needs pinNote, one of ${PIN_NOTES.join("|")}`);
@@ -375,16 +388,20 @@ export function structuralErrors(rows, chapters) {
   }
   // PHYS-AUTHORED-INFRA-1: the authored-row rules (C12P-LT ids, worked solution, no derivation ask, Diagram / Labels steps, SVG figures).
   errs.push(...authoredErrors(rows, CHAPTER_CODES, { DRAW_ASK, DIAGRAM_STEP, FIGURE_REF }));
-  // Paper pattern: a board / SQP rows file is the whole paper; its main questions by marks must be a known CBSE pattern.
+  // Paper pattern: a WHOLE board / SQP paper's main questions by marks must be a known CBSE pattern. PHYS-INGEST-3: the official-paper
+  // lanes transcribed set x/1 of each region in full and only the NEW questions of the other sets, so a set may be partial: its counts
+  // must fit inside a known pattern. Papers before the 2023 pattern (legacyPaper) are not checked.
   const papers = new Map();
-  for (const r of rows) if (PAPER_SOURCES.has(r.source) && !/B$/.test(r.id)) {
+  for (const r of rows) if (PAPER_SOURCES.has(r.source) && !/B$/.test(r.id) && !legacyPaper(r)) {
     const k = paperKey(r);
     if (!papers.has(k)) papers.set(k, []);
     papers.get(k).push(r);
   }
   for (const [k, list] of papers) {
     const got = Object.fromEntries([1, 2, 3, 4, 5].map((m) => [m, list.filter((r) => r.marks === m).length]));
-    const known = Object.values(PAPER_PATTERNS).some((p) => [1, 2, 3, 4, 5].every((m) => p[m] === got[m]));
+    // A whole paper must match a known pattern; a set the lane cut short (its reprints merged away) must fit inside one (a paper of
+    // the pattern's size that fits inside it IS the pattern).
+    const known = Object.values(PAPER_PATTERNS).some((p) => [1, 2, 3, 4, 5].every((m) => got[m] <= p[m]));
     if (!known) errs.push(`${k}: main questions by marks ${JSON.stringify(got)} match no known 042 pattern (${JSON.stringify(PAPER_PATTERNS)}); OR alternatives end in B`);
     // The printed letters must be the paper's own: one letter per mark value.
     const letters = new Map();
@@ -416,6 +433,9 @@ export function similarity(a, b) {
   return (2 * prev[y.length]) / (x.length + y.length);
 }
 export const DUP_SIMILARITY = 0.9;
+/** The numbers a row prints in its stem and options, as a sorted list (digits only; "1·5" and "1.5" read alike). */
+export const numbersOf = (r) =>
+  [...`${r.questionText ?? ""} ${(r.options ?? []).join(" ")}`.normalize("NFKC").replace(/[·⋅]/g, ".").matchAll(/\d+(?:\.\d+)?/g)].map((m) => String(Number(m[0]))).sort().join(",");
 /** Which copy of a reused question is kept: the board paper's, then the SQP's, then a booklet's (then the first by id). */
 const KEEP_RANK = { board: 0, comptt: 1, sqp: 2 };
 const keepRank = (r) => KEEP_RANK[r.source] ?? 3;
@@ -433,7 +453,9 @@ export function findDuplicates(rows) {
       if (dropped.has(b.id) || paperKey(a) === paperKey(b) || a.marks !== b.marks || a.format !== b.format) continue;
       if ((a.format === "MCQ" || a.format === "Assertion-Reasoning") && normText(a.answer) !== normText(b.answer)) continue;
       const s = similarity(sig.get(a.id), sig.get(b.id));
-      if (s >= DUP_SIMILARITY) {
+      // PHYS-INGEST-3 ruling 4: a changed number is a NEW question, however alike the words (55/4/1 and 55/4/3 print one stem with
+      // 2 L0 and 1.5 L0). Rows whose stems and options do not carry the same numbers are never merged.
+      if (s >= DUP_SIMILARITY && numbersOf(a) === numbersOf(b)) {
         out.push({ keep: a.id, drop: b.id, score: Math.round(s * 1000) / 1000 });
         dropped.add(b.id);
       }
@@ -474,6 +496,7 @@ export function toStored(r) {
   }
   if (present(r.solutionFigure)) out.solutionFigureSpec = squash(r.solutionFigure);
   if (present(r.variantFamily)) out.variantFamily = r.variantFamily;
+  if (present(r.keyNote)) out.keyNote = r.keyNote;
   if (r.pinEligible === false) {
     out.pinEligible = false;
     out.pinNote = r.pinNote;
@@ -582,6 +605,18 @@ export function plan(rows, ctx) {
     const k = byKeep.get(keep);
     const d = inRows.find((r) => r.id === drop);
     if (k && d) k.alsoIn.push(sourcePaperOf(d));
+  }
+  // PHYS-INGEST-3: reprints the transcription lanes merged themselves (a question printed again in another set was not re-transcribed),
+  // recorded in scripts/c12phys/reprints.json { rowId: ["CBSE Board 2019 · 55/1/3 · Q5", ...] }: named in the kept row's alsoIn too.
+  // A map that names no kept row is not this bank's (a fixture run) and is ignored, as cbqOverrides.json.
+  const reprints = Object.entries(ctx.reprints ?? {});
+  for (const [id, papers] of reprints.some(([id]) => byKeep.has(id)) ? reprints : []) {
+    const k = byKeep.get(id);
+    if (!k) {
+      warnings.push(`${id}: reprints.json names a row that is not a bank row; ignored`);
+      continue;
+    }
+    for (const x of papers) if (x !== sourcePaperOf(k) && !k.alsoIn.includes(x)) k.alsoIn.push(x);
   }
   for (const r of kept) r.alsoIn.sort();
   kept.sort((a, b) => byId(a.id, b.id));
@@ -746,7 +781,7 @@ export function readCurriculum(app = APP) {
 }
 
 function parseArgs(argv) {
-  const a = { inputs: [], out: join(APP, DEFAULT_BANK), pub: join(APP, "public"), figuresTs: null, srcRoot: null, figures: true, force: false, boxes: join(HERE, "figureBoxes.json"), aliases: join(HERE, "subtopicAliases.json"), cbqOverrides: join(HERE, "cbqOverrides.json") };
+  const a = { inputs: [], out: join(APP, DEFAULT_BANK), pub: join(APP, "public"), figuresTs: null, srcRoot: null, figures: true, force: false, boxes: join(HERE, "figureBoxes.json"), aliases: join(HERE, "subtopicAliases.json"), reprints: join(HERE, "reprints.json"), cbqOverrides: join(HERE, "cbqOverrides.json") };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i];
     if (x === "--out") a.out = resolve(argv[++i]);
@@ -757,6 +792,7 @@ function parseArgs(argv) {
     else if (x === "--aliases") a.aliases = resolve(argv[++i]);
     else if (x === "--no-figures") a.figures = false;
     else if (x === "--cbq-overrides") a.cbqOverrides = resolve(argv[++i]);
+    else if (x === "--reprints") a.reprints = resolve(argv[++i]);
     else if (x === "--force") a.force = true;
     else a.inputs.push(resolve(x));
   }
@@ -810,11 +846,11 @@ export function figureSource(srcRoot, r) {
   const file = String(r.__file ?? "");
   const has = (n) => (names.includes(n) ? n : null);
   let m;
-  if ((m = /_apq_(20\d\d-\d\d)(?:_s(\d))?_rows/.exec(file))) {
+  if ((m = /_apq_(20\d\d-\d\d(?:T2)?)(?:_s(\d))?_rows/.exec(file))) {
     const f = has(`C12_Physics_APQ_${m[1]}${m[2] ? `_Set${m[2]}` : ""}.pdf`);
     return f ? { find: f, store: f, offset: 0, layout: "booklet" } : null;
   }
-  if ((m = /_sqp_(20\d\d-\d\d)_rows/.exec(file))) {
+  if ((m = /_sqp_(20\d\d-\d\d(?:T[12])?)_rows/.exec(file))) {
     const f = has(`SQP_${m[1]}.pdf`);
     return f ? { find: f, store: f, offset: 0, layout: "booklet" } : null;
   }
@@ -890,7 +926,7 @@ export function run(argv) {
   for (const r of rows) if (r.source === "authored" && r.figureSvg) figMap.set(r.id, [{ kind: "svg", file: r.figureSvg }]);
 
   const noFigure = new Set(Object.entries(allBoxes).filter(([, b]) => b.noFigure === true).map(([id]) => id));
-  const p = plan(rows, { chapters, bands, figs: figMap, noFigure });
+  const p = plan(rows, { chapters, bands, figs: figMap, noFigure, reprints: readJson(a.reprints, {}).reprints ?? {} });
   const over = a.force ? [] : bankOverwrites(a.out, p.files);
   if (over.length) {
     const list = over.slice(0, 40).map((o) => `  ${o.id} (${o.file}): ${o.change}`);

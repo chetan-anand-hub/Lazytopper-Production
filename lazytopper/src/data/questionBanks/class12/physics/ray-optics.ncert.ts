@@ -579,7 +579,10 @@ export const C12P_RAY_OPTICS_NCERT: C12PRow[] = [
     ],
     "finalAnswer": "21.4 cm",
     "isCompetencyBased": false,
-    "sourcePaper": "NCERT Physics Part 2, Ch 9, Exercise 9.19"
+    "sourcePaper": "NCERT Physics Part 2, Ch 9, Exercise 9.19",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/5/1 · Q17A"
+    ]
   },
   {
     "id": "C12P-NCERT-9-ex-20",

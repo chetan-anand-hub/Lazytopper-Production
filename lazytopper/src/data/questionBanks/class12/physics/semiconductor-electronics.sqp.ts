@@ -5,6 +5,248 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2019-20-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Energy bands (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw energy band diagram of p & n type semiconductors. Also write two differences between p and n type semiconductors.",
+    "solutionSteps": [
+      "[1 mark] Diagram: energy band diagrams of p-type (acceptor level just above valence band) and n-type (donor level just below conduction band)",
+      "[1 mark] Differences: in p-type holes are majority carriers (n_h ≫ n_e) and it is formed by trivalent impurity; in n-type electrons are majority carriers (n_e ≫ n_h) and it is formed by pentavalent impurity"
+    ],
+    "finalAnswer": "p-type: holes majority, trivalent; n-type: electrons majority, pentavalent",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q27",
+    "solutionFigureSpec": "Two band diagrams: p-type with acceptor level E_A just above valence band edge E_V; n-type with donor level E_D just below conduction band edge E_C; band gap E_g labelled."
+  },
+  {
+    "id": "C12P-SQP-2019-20-34",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode as a rectifier",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Suggest an idea to convert a full wave bridge rectifier to a half wave rectifier by changing the connecting wire/s. Draw the diagram and explain your answer.",
+    "solutionSteps": [
+      "[1 mark] Diagram: bridge rectifier with the load resistor R reconnected (any correct diagram)",
+      "[2 mark] Explanation: for example, shift the connection of R from point C to point B; then in one half cycle no current flows through the diode D₂ (the load receives current only in one half cycle), so the output is half-wave rectified"
+    ],
+    "finalAnswer": "Reconnect the load so that only one half-cycle conducts",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q34",
+    "solutionFigureSpec": "Bridge rectifier of four diodes D₁–D₄ with the transformer on the left; load R shown reconnected from C to B so that only one diode path conducts in each half cycle; input sine wave and half-wave output below."
+  },
+  {
+    "id": "C12P-SQP-2020-21-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "p-n junction formation",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How does the width of a depletion region of a pn junction vary if doping concentration is increased?",
+    "solutionSteps": [
+      "[1 mark] The depletion region becomes narrower (more dopant ions give higher charge density, so a thinner layer is needed)"
+    ],
+    "finalAnswer": "Decreases",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q8",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-08B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode as a rectifier",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "In half wave rectification, what is the output frequency if input frequency is 25 Hz.",
+    "solutionSteps": [
+      "[1 mark] In half-wave rectification the output pulses occur once per input cycle, so output frequency = 25 Hz"
+    ],
+    "finalAnswer": "25 Hz",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q8",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode I-V characteristics in forward and reverse bias",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "When a voltage drop across a pn junction diode is increased from 0.70 V to 0.71V, the change in the diode current is 10 mA. What is the dynamic resistance of diode?",
+    "solutionSteps": [
+      "[1 mark] r_d = ΔV/ΔI = 0.01 V / 10×10⁻³ A = 1 Ω"
+    ],
+    "finalAnswer": "1 Ω",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q9",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Energy bands (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw the energy band diagram when intrinsic semiconductor (Ge) is doped with impurity atoms of Antimony (Sb). Name the extrinsic semiconductor so obtained and majority charge carriers in it.",
+    "solutionSteps": [
+      "[1 mark] Diagram: energy band diagram of n-type semiconductor with the donor level just below the conduction band",
+      "[½ mark] n-type semiconductor",
+      "[½ mark] Electrons are the majority charge carriers"
+    ],
+    "finalAnswer": "n-type; electrons are majority carriers",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q23",
+    "solutionFigureSpec": "Energy bands: conduction band edge E_C, valence band edge E_V with gap E_g, donor level E_D drawn dashed just below E_C."
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Energy bands (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "In a pure semiconductor crystal of Si, if antimony is added then what type of extrinsic semiconductor is obtained. Draw the energy band diagram of this extrinsic semiconductor so formed.",
+    "solutionSteps": [
+      "[1 mark] n-type extrinsic semiconductor is obtained, since antimony (Sb) is a pentavalent impurity",
+      "[1 mark] Diagram: energy band diagram of n-type semiconductor showing donor energy level just below the conduction band"
+    ],
+    "finalAnswer": "n-type semiconductor",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q1",
+    "solutionFigureSpec": "Energy band diagram: valence band at bottom, conduction band at top with forbidden gap E_g between; a donor energy level E_D drawn as a dashed line slightly below the conduction-band edge E_C; labels E_V, E_C, E_D."
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode as a rectifier",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain with a proper diagram how an ac signal can be converted into dc (pulsating) signal with output frequency as double than the input frequency using pn junction diode. Give its input and output waveforms.",
+    "solutionSteps": [
+      "[1 mark] A junction diode conducts only when forward biased, so in an alternating voltage current flows in only part of the cycle; this is used to rectify ac and the circuit is a rectifier (full-wave rectifier gives output frequency double the input)",
+      "[1 mark] Diagram: circuit diagram of the full-wave rectifier using two diodes and a centre-tap transformer",
+      "[1 mark] Diagram: input and output waveforms (output has twice the frequency of the input)"
+    ],
+    "finalAnswer": "Full-wave rectifier gives pulsating dc of twice the input frequency",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q5",
+    "solutionFigureSpec": "Centre-tapped transformer with diodes D₁ and D₂ feeding load R_L; below it, input sine wave and full-wave rectified output (all positive half-sine humps, twice as many per unit time)."
+  },
+  {
+    "id": "C12P-SQP-2022-23-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Energy bands (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "ASSERTION(A): The electrical conductivity of a semiconductor increases on doping. REASON: Doping always increases the number of electrons in the semiconductor.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "A is true but R is false",
+    "solutionSteps": [
+      "[1 mark] Option (C): A is true (doping increases charge carriers) but R is false, since p-type doping increases holes, not electrons."
+    ],
+    "finalAnswer": "A is true but R is false",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q16"
+  },
+  {
+    "id": "C12P-SQP-2022-23-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Energy bands (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The figure shows a piece of pure semiconductor S in series with a variable resistor R and a source of constant voltage V. Should the value of R be increased or decreased to keep the reading of the ammeter constant, when semiconductor S is heated? Justify your answer.",
+    "solutionSteps": [
+      "[1 mark] R should be increased",
+      "[1 mark] On heating, the resistance of a semiconductor decreases (more charge carriers), so the current tends to increase; increasing R keeps the total resistance and current constant"
+    ],
+    "finalAnswer": "R should be increased",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "Circuit: ammeter A, pure semiconductor S, constant-voltage source V and variable resistor R (rheostat) connected in series."
+  },
+  {
+    "id": "C12P-SQP-2022-23-23B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode I-V characteristics in forward and reverse bias",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph of potential barrier versus width of depletion region for an unbiased diode is shown in graph A. In comparison to A, graphs B and C are obtained after biasing the diode in different ways. Identify the type of biasing in B and C and justify your answer.",
+    "solutionSteps": [
+      "[½ mark] B – reverse biased",
+      "[½ mark] In reverse bias the battery raises the potential of the n side, so the potential barrier becomes higher (and the depletion region wider)",
+      "[½ mark] C – forward biased",
+      "[½ mark] In forward bias the potential of the p side is raised, so the potential barrier height decreases"
+    ],
+    "finalAnswer": "B reverse bias, C forward bias",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "Three graphs of potential barrier V(x) against width x: A (unbiased, reference barrier), B (barrier higher and wider than A), C (barrier lower and narrower than A)."
+  },
+  {
     "id": "C12P-SQP-2025-26-22",
     "classLevel": "12",
     "subject": "Physics",

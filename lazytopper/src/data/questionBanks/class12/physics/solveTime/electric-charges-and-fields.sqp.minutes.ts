@@ -2,6 +2,21 @@
 /** Solve-time minutes for every row of ../electric-charges-and-fields.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2019-20-01": 1,
+  "C12P-SQP-2019-20-35": 10,
+  "C12P-SQP-2020-21-11": 2,
+  "C12P-SQP-2020-21-15": 6,
+  "C12P-SQP-2020-21-31": 10,
+  "C12P-SQP-2020-21-31B": 10,
+  "C12P-SQP-2021-22T1-02": 1,
+  "C12P-SQP-2021-22T1-05": 1,
+  "C12P-SQP-2021-22T1-06": 1,
+  "C12P-SQP-2021-22T1-26": 1,
+  "C12P-SQP-2021-22T1-27": 1,
+  "C12P-SQP-2021-22T1-50": 2,
+  "C12P-SQP-2022-23-01": 1,
+  "C12P-SQP-2022-23-25": 3,
+  "C12P-SQP-2022-23-31B": 10,
   "C12P-SQP-2025-26-16": 2,
   "C12P-SQP-2025-26-19": 2,
   "C12P-SQP-2026-27-01": 1,

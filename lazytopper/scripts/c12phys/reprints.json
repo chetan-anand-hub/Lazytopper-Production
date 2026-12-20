@@ -1,0 +1,549 @@
+{
+ "_doc": "PHYS-INGEST-3: reprints the official-paper transcription lanes (PHYS-OFF-A..F) merged themselves - a question printed again in another set was transcribed once. rowsToTs.mjs adds each paper to the kept row's alsoIn.",
+ "reprints": {
+  "C12P-PYQ-2018-55-1-01": [
+   "CBSE Board 2018 · 55/2 · Q2",
+   "CBSE Board 2018 · 55/3 · Q5"
+  ],
+  "C12P-PYQ-2018-55-1-02": [
+   "CBSE Board 2018 · 55/2 · Q5",
+   "CBSE Board 2018 · 55/3 · Q3"
+  ],
+  "C12P-PYQ-2018-55-1-03": [
+   "CBSE Board 2018 · 55/2 · Q1",
+   "CBSE Board 2018 · 55/3 · Q4"
+  ],
+  "C12P-PYQ-2018-55-1-04": [
+   "CBSE Board 2018 · 55/2 · Q3",
+   "CBSE Board 2018 · 55/3 · Q2"
+  ],
+  "C12P-PYQ-2018-55-1-06": [
+   "CBSE Board 2018 · 55/2 · Q7",
+   "CBSE Board 2018 · 55/3 · Q10"
+  ],
+  "C12P-PYQ-2018-55-1-07A": [
+   "CBSE Board 2018 · 55/2 · Q10A",
+   "CBSE Board 2018 · 55/3 · Q8A"
+  ],
+  "C12P-PYQ-2018-55-1-08": [
+   "CBSE Board 2018 · 55/2 · Q6",
+   "CBSE Board 2018 · 55/3 · Q9"
+  ],
+  "C12P-PYQ-2018-55-1-09": [
+   "CBSE Board 2018 · 55/2 · Q8",
+   "CBSE Board 2018 · 55/3 · Q7"
+  ],
+  "C12P-PYQ-2018-55-1-11A": [
+   "CBSE Board 2018 · 55/2 · Q14A",
+   "CBSE Board 2018 · 55/3 · Q22A"
+  ],
+  "C12P-PYQ-2018-55-1-11B": [
+   "CBSE Board 2018 · 55/2 · Q14B",
+   "CBSE Board 2018 · 55/3 · Q22B"
+  ],
+  "C12P-PYQ-2018-55-1-12": [
+   "CBSE Board 2018 · 55/2 · Q13",
+   "CBSE Board 2018 · 55/3 · Q21"
+  ],
+  "C12P-PYQ-2018-55-1-13": [
+   "CBSE Board 2018 · 55/2 · Q12",
+   "CBSE Board 2018 · 55/3 · Q20"
+  ],
+  "C12P-PYQ-2018-55-1-14": [
+   "CBSE Board 2018 · 55/2 · Q11",
+   "CBSE Board 2018 · 55/3 · Q19"
+  ],
+  "C12P-PYQ-2018-55-1-16": [
+   "CBSE Board 2018 · 55/2 · Q18",
+   "CBSE Board 2018 · 55/3 · Q15"
+  ],
+  "C12P-PYQ-2018-55-1-17": [
+   "CBSE Board 2018 · 55/2 · Q15",
+   "CBSE Board 2018 · 55/3 · Q18"
+  ],
+  "C12P-PYQ-2018-55-1-18": [
+   "CBSE Board 2018 · 55/2 · Q17",
+   "CBSE Board 2018 · 55/3 · Q16"
+  ],
+  "C12P-PYQ-2018-55-1-23": [
+   "CBSE Board 2018 · 55/2 · Q23",
+   "CBSE Board 2018 · 55/3 · Q23"
+  ],
+  "C12P-PYQ-2018-55-1-24A": [
+   "CBSE Board 2018 · 55/2 · Q25A",
+   "CBSE Board 2018 · 55/3 · Q26A",
+   "CBSE Compartment 2025 · 55/S/1 · Q22"
+  ],
+  "C12P-PYQ-2018-55-1-24B": [
+   "CBSE Board 2018 · 55/2 · Q25B",
+   "CBSE Board 2018 · 55/3 · Q26B"
+  ],
+  "C12P-PYQ-2018-55-1-25B": [
+   "CBSE Board 2018 · 55/2 · Q26B",
+   "CBSE Board 2018 · 55/3 · Q24B"
+  ],
+  "C12P-PYQ-2018-55-1-26A": [
+   "CBSE Board 2018 · 55/2 · Q24A",
+   "CBSE Board 2018 · 55/3 · Q25A"
+  ],
+  "C12P-PYQ-2018-55-1-26B": [
+   "CBSE Board 2018 · 55/2 · Q24B",
+   "CBSE Board 2018 · 55/3 · Q25B"
+  ],
+  "C12P-PYQ-2019-55-1-1-01": [
+   "CBSE Board 2019 · 55/1/3 · Q5"
+  ],
+  "C12P-PYQ-2019-55-1-1-03A": [
+   "CBSE Board 2019 · 55/1/2 · Q1A",
+   "CBSE Board 2019 · 55/1/3 · Q2A"
+  ],
+  "C12P-PYQ-2019-55-1-1-03B": [
+   "CBSE Board 2019 · 55/1/2 · Q1B",
+   "CBSE Board 2019 · 55/1/3 · Q2B"
+  ],
+  "C12P-PYQ-2019-55-1-1-06": [
+   "CBSE Board 2019 · 55/1/2 · Q8",
+   "CBSE Board 2019 · 55/1/3 · Q10"
+  ],
+  "C12P-PYQ-2019-55-1-1-07A": [
+   "CBSE Board 2019 · 55/1/2 · Q9A"
+  ],
+  "C12P-PYQ-2019-55-1-1-07B": [
+   "CBSE Board 2019 · 55/1/2 · Q9B"
+  ],
+  "C12P-PYQ-2019-55-1-1-09B": [
+   "CBSE Board 2019 · 55/1/2 · Q10B",
+   "CBSE Board 2019 · 55/1/3 · Q8B"
+  ],
+  "C12P-PYQ-2019-55-1-1-11": [
+   "CBSE Board 2019 · 55/1/3 · Q9"
+  ],
+  "C12P-PYQ-2019-55-1-1-14A": [
+   "CBSE Board 2019 · 55/1/2 · Q16A",
+   "CBSE Board 2019 · 55/1/3 · Q17A"
+  ],
+  "C12P-PYQ-2019-55-1-1-15": [
+   "CBSE Board 2019 · 55/1/2 · Q23",
+   "CBSE Board 2019 · 55/1/3 · Q20"
+  ],
+  "C12P-PYQ-2019-55-1-1-16A": [
+   "CBSE Board 2019 · 55/1/2 · Q18A",
+   "CBSE Board 2019 · 55/1/3 · Q19A"
+  ],
+  "C12P-PYQ-2019-55-1-1-16B": [
+   "CBSE Board 2019 · 55/1/2 · Q18B",
+   "CBSE Board 2019 · 55/1/3 · Q19B"
+  ],
+  "C12P-PYQ-2019-55-1-1-17": [
+   "CBSE Board 2019 · 55/1/2 · Q14"
+  ],
+  "C12P-PYQ-2019-55-1-1-19": [
+   "CBSE Board 2019 · 55/1/3 · Q21"
+  ],
+  "C12P-PYQ-2019-55-1-1-20A": [
+   "CBSE Board 2019 · 55/1/2 · Q22A",
+   "CBSE Board 2019 · 55/1/3 · Q23A"
+  ],
+  "C12P-PYQ-2019-55-1-1-20B": [
+   "CBSE Board 2019 · 55/1/2 · Q22B",
+   "CBSE Board 2019 · 55/1/3 · Q23B"
+  ],
+  "C12P-PYQ-2019-55-1-1-23B": [
+   "CBSE Board 2019 · 55/1/2 · Q20B",
+   "CBSE Board 2019 · 55/1/3 · Q18B"
+  ],
+  "C12P-PYQ-2019-55-1-1-25A": [
+   "CBSE Board 2019 · 55/1/2 · Q27A",
+   "CBSE Board 2019 · 55/1/3 · Q26A"
+  ],
+  "C12P-PYQ-2019-55-1-1-25B": [
+   "CBSE Board 2019 · 55/1/2 · Q27B",
+   "CBSE Board 2019 · 55/1/3 · Q26B"
+  ],
+  "C12P-PYQ-2019-55-1-1-26A": [
+   "CBSE Board 2019 · 55/1/2 · Q25A",
+   "CBSE Board 2019 · 55/1/3 · Q27A"
+  ],
+  "C12P-PYQ-2019-55-1-1-26B": [
+   "CBSE Board 2019 · 55/1/2 · Q25B",
+   "CBSE Board 2019 · 55/1/3 · Q27B"
+  ],
+  "C12P-PYQ-2019-55-1-1-27A": [
+   "CBSE Board 2019 · 55/1/2 · Q26A",
+   "CBSE Board 2019 · 55/1/3 · Q25A"
+  ],
+  "C12P-PYQ-2019-55-1-1-27B": [
+   "CBSE Board 2019 · 55/1/2 · Q26B",
+   "CBSE Board 2019 · 55/1/3 · Q25B"
+  ],
+  "C12P-PYQ-2019-55-2-1-03A": [
+   "CBSE Board 2019 · 55/2/2 · Q2A",
+   "CBSE Board 2019 · 55/2/3 · Q1A"
+  ],
+  "C12P-PYQ-2019-55-2-1-03B": [
+   "CBSE Board 2019 · 55/2/2 · Q2B",
+   "CBSE Board 2019 · 55/2/3 · Q1B"
+  ],
+  "C12P-PYQ-2019-55-2-1-05A": [
+   "CBSE Board 2019 · 55/2/2 · Q4A",
+   "CBSE Board 2019 · 55/2/3 · Q3A"
+  ],
+  "C12P-PYQ-2019-55-2-1-05B": [
+   "CBSE Board 2019 · 55/2/2 · Q4B",
+   "CBSE Board 2019 · 55/2/3 · Q3B"
+  ],
+  "C12P-PYQ-2019-55-2-1-07": [
+   "CBSE Board 2019 · 55/2/2 · Q6"
+  ],
+  "C12P-PYQ-2019-55-2-1-08A": [
+   "CBSE Board 2019 · 55/2/2 · Q9A",
+   "CBSE Board 2019 · 55/2/3 · Q7A"
+  ],
+  "C12P-PYQ-2019-55-2-1-08B": [
+   "CBSE Board 2019 · 55/2/2 · Q9B",
+   "CBSE Board 2019 · 55/2/3 · Q7B"
+  ],
+  "C12P-PYQ-2019-55-2-1-09A": [
+   "CBSE Board 2019 · 55/2/2 · Q10A",
+   "CBSE Board 2019 · 55/2/3 · Q10A"
+  ],
+  "C12P-PYQ-2019-55-2-1-13A": [
+   "CBSE Board 2019 · 55/2/2 · Q15A",
+   "CBSE Board 2019 · 55/2/3 · Q14A"
+  ],
+  "C12P-PYQ-2019-55-2-1-13B": [
+   "CBSE Board 2019 · 55/2/2 · Q15B",
+   "CBSE Board 2019 · 55/2/3 · Q14B"
+  ],
+  "C12P-PYQ-2019-55-2-1-16": [
+   "CBSE Board 2019 · 55/2/2 · Q13",
+   "CBSE Board 2019 · 55/2/3 · Q19"
+  ],
+  "C12P-PYQ-2019-55-2-1-17A": [
+   "CBSE Board 2019 · 55/2/2 · Q19A",
+   "CBSE Board 2019 · 55/2/3 · Q18A"
+  ],
+  "C12P-PYQ-2019-55-2-1-17B": [
+   "CBSE Board 2019 · 55/2/2 · Q19B",
+   "CBSE Board 2019 · 55/2/3 · Q18B"
+  ],
+  "C12P-PYQ-2019-55-2-1-21B": [
+   "CBSE Board 2019 · 55/2/2 · Q23B",
+   "CBSE Board 2019 · 55/2/3 · Q22B"
+  ],
+  "C12P-PYQ-2019-55-2-1-24": [
+   "CBSE Board 2019 · 55/2/2 · Q21",
+   "CBSE Board 2019 · 55/2/3 · Q23"
+  ],
+  "C12P-PYQ-2019-55-2-1-25B": [
+   "CBSE Board 2019 · 55/2/2 · Q26B",
+   "CBSE Board 2019 · 55/2/3 · Q27B"
+  ],
+  "C12P-PYQ-2019-55-2-1-26B": [
+   "CBSE Board 2019 · 55/2/2 · Q27B",
+   "CBSE Board 2019 · 55/2/3 · Q25B"
+  ],
+  "C12P-PYQ-2019-55-3-1-01A": [
+   "CBSE Board 2019 · 55/3/2 · Q3A",
+   "CBSE Board 2019 · 55/3/3 · Q4A"
+  ],
+  "C12P-PYQ-2019-55-3-1-01B": [
+   "CBSE Board 2019 · 55/3/2 · Q3B",
+   "CBSE Board 2019 · 55/3/3 · Q4B"
+  ],
+  "C12P-PYQ-2019-55-3-1-03A": [
+   "CBSE Board 2019 · 55/3/2 · Q5A",
+   "CBSE Board 2019 · 55/3/3 · Q2A"
+  ],
+  "C12P-PYQ-2019-55-3-1-03B": [
+   "CBSE Board 2019 · 55/3/2 · Q5B",
+   "CBSE Board 2019 · 55/3/3 · Q2B"
+  ],
+  "C12P-PYQ-2019-55-3-1-06A": [
+   "CBSE Board 2019 · 55/3/2 · Q9A",
+   "CBSE Board 2019 · 55/3/3 · Q12A"
+  ],
+  "C12P-PYQ-2019-55-3-1-06B": [
+   "CBSE Board 2019 · 55/3/2 · Q9B",
+   "CBSE Board 2019 · 55/3/3 · Q12B"
+  ],
+  "C12P-PYQ-2019-55-3-1-07": [
+   "CBSE Board 2019 · 55/3/2 · Q12"
+  ],
+  "C12P-PYQ-2019-55-3-1-08A": [
+   "CBSE Board 2019 · 55/3/2 · Q11A",
+   "CBSE Board 2019 · 55/3/3 · Q10A"
+  ],
+  "C12P-PYQ-2019-55-3-1-08B": [
+   "CBSE Board 2019 · 55/3/2 · Q11B",
+   "CBSE Board 2019 · 55/3/3 · Q10B"
+  ],
+  "C12P-PYQ-2019-55-3-1-10": [
+   "CBSE Board 2019 · 55/3/3 · Q8"
+  ],
+  "C12P-PYQ-2019-55-3-1-13": [
+   "CBSE Board 2019 · 55/3/2 · Q16",
+   "CBSE Board 2019 · 55/3/3 · Q18"
+  ],
+  "C12P-PYQ-2019-55-3-1-18A": [
+   "CBSE Board 2019 · 55/3/2 · Q15A",
+   "CBSE Board 2019 · 55/3/3 · Q13A"
+  ],
+  "C12P-PYQ-2019-55-3-1-18B": [
+   "CBSE Board 2019 · 55/3/2 · Q15B",
+   "CBSE Board 2019 · 55/3/3 · Q13B"
+  ],
+  "C12P-PYQ-2019-55-3-1-20A": [
+   "CBSE Board 2019 · 55/3/2 · Q17A",
+   "CBSE Board 2019 · 55/3/3 · Q22A"
+  ],
+  "C12P-PYQ-2019-55-3-1-20B": [
+   "CBSE Board 2019 · 55/3/2 · Q17B",
+   "CBSE Board 2019 · 55/3/3 · Q22B"
+  ],
+  "C12P-PYQ-2019-55-3-1-22A": [
+   "CBSE Board 2019 · 55/3/2 · Q19A",
+   "CBSE Board 2019 · 55/3/3 · Q15A"
+  ],
+  "C12P-PYQ-2019-55-3-1-22B": [
+   "CBSE Board 2019 · 55/3/2 · Q19B",
+   "CBSE Board 2019 · 55/3/3 · Q15B"
+  ],
+  "C12P-PYQ-2019-55-3-1-23B": [
+   "CBSE Board 2019 · 55/3/2 · Q22B",
+   "CBSE Board 2019 · 55/3/3 · Q20B"
+  ],
+  "C12P-PYQ-2019-55-3-1-25A": [
+   "CBSE Board 2019 · 55/3/2 · Q27A",
+   "CBSE Board 2019 · 55/3/3 · Q26A"
+  ],
+  "C12P-PYQ-2019-55-3-1-25B": [
+   "CBSE Board 2019 · 55/3/2 · Q27B",
+   "CBSE Board 2019 · 55/3/3 · Q26B"
+  ],
+  "C12P-PYQ-2019-55-3-1-26A": [
+   "CBSE Board 2019 · 55/3/2 · Q25A",
+   "CBSE Board 2019 · 55/3/3 · Q27A"
+  ],
+  "C12P-PYQ-2019-55-3-1-26B": [
+   "CBSE Board 2019 · 55/3/2 · Q25B",
+   "CBSE Board 2019 · 55/3/3 · Q27B"
+  ],
+  "C12P-PYQ-2019-55-4-1-01A": [
+   "CBSE Board 2019 · 55/4/2 · Q3A",
+   "CBSE Board 2019 · 55/4/3 · Q4A"
+  ],
+  "C12P-PYQ-2019-55-4-1-01B": [
+   "CBSE Board 2019 · 55/4/2 · Q3B",
+   "CBSE Board 2019 · 55/4/3 · Q4B"
+  ],
+  "C12P-PYQ-2019-55-4-1-03A": [
+   "CBSE Board 2019 · 55/4/2 · Q1A",
+   "CBSE Board 2019 · 55/4/3 · Q5A"
+  ],
+  "C12P-PYQ-2019-55-4-1-03B": [
+   "CBSE Board 2019 · 55/4/2 · Q1B",
+   "CBSE Board 2019 · 55/4/3 · Q5B"
+  ],
+  "C12P-PYQ-2019-55-4-1-06A": [
+   "CBSE Board 2019 · 55/4/2 · Q9A",
+   "CBSE Board 2019 · 55/4/3 · Q8A"
+  ],
+  "C12P-PYQ-2019-55-4-1-06B": [
+   "CBSE Board 2019 · 55/4/2 · Q9B",
+   "CBSE Board 2019 · 55/4/3 · Q8B"
+  ],
+  "C12P-PYQ-2019-55-4-1-08": [
+   "CBSE Board 2019 · 55/4/2 · Q11",
+   "CBSE Board 2019 · 55/4/3 · Q7"
+  ],
+  "C12P-PYQ-2019-55-4-1-09A": [
+   "CBSE Board 2019 · 55/4/2 · Q6A",
+   "CBSE Board 2019 · 55/4/3 · Q10A"
+  ],
+  "C12P-PYQ-2019-55-4-1-09B": [
+   "CBSE Board 2019 · 55/4/2 · Q6B",
+   "CBSE Board 2019 · 55/4/3 · Q10B"
+  ],
+  "C12P-PYQ-2019-55-4-1-11": [
+   "CBSE Board 2019 · 55/4/2 · Q12",
+   "CBSE Board 2019 · 55/4/3 · Q12"
+  ],
+  "C12P-PYQ-2019-55-4-1-13": [
+   "CBSE Board 2019 · 55/4/2 · Q19",
+   "CBSE Board 2019 · 55/4/3 · Q17"
+  ],
+  "C12P-PYQ-2019-55-4-1-16A": [
+   "CBSE Board 2019 · 55/4/2 · Q20A",
+   "CBSE Board 2019 · 55/4/3 · Q18A"
+  ],
+  "C12P-PYQ-2019-55-4-1-16B": [
+   "CBSE Board 2019 · 55/4/2 · Q20B",
+   "CBSE Board 2019 · 55/4/3 · Q18B"
+  ],
+  "C12P-PYQ-2019-55-4-1-17": [
+   "CBSE Board 2019 · 55/4/2 · Q21",
+   "CBSE Board 2019 · 55/4/3 · Q19"
+  ],
+  "C12P-PYQ-2019-55-4-1-18B": [
+   "CBSE Board 2019 · 55/4/2 · Q14B",
+   "CBSE Board 2019 · 55/4/3 · Q20B"
+  ],
+  "C12P-PYQ-2019-55-4-1-19B": [
+   "CBSE Board 2019 · 55/4/2 · Q22B",
+   "CBSE Board 2019 · 55/4/3 · Q22B"
+  ],
+  "C12P-PYQ-2019-55-4-1-22": [
+   "CBSE Board 2019 · 55/4/2 · Q24",
+   "CBSE Board 2019 · 55/4/3 · Q21"
+  ],
+  "C12P-PYQ-2019-55-4-1-25A": [
+   "CBSE Board 2019 · 55/4/2 · Q26A",
+   "CBSE Board 2019 · 55/4/3 · Q27A"
+  ],
+  "C12P-PYQ-2019-55-4-1-25B": [
+   "CBSE Board 2019 · 55/4/2 · Q26B",
+   "CBSE Board 2019 · 55/4/3 · Q27B"
+  ],
+  "C12P-PYQ-2019-55-4-1-26A": [
+   "CBSE Board 2019 · 55/4/2 · Q27A",
+   "CBSE Board 2019 · 55/4/3 · Q25A"
+  ],
+  "C12P-PYQ-2019-55-4-1-26B": [
+   "CBSE Board 2019 · 55/4/2 · Q27B",
+   "CBSE Board 2019 · 55/4/3 · Q25B"
+  ],
+  "C12P-PYQ-2019-55-4-1-27A": [
+   "CBSE Board 2019 · 55/4/2 · Q25A",
+   "CBSE Board 2019 · 55/4/3 · Q26A"
+  ],
+  "C12P-PYQ-2019-55-4-2-18": [
+   "CBSE Board 2023 · 55/5/1 · Q19"
+  ],
+  "C12P-PYQ-2019-55-5-1-02A": [
+   "CBSE Board 2019 · 55/5/2 · Q1A",
+   "CBSE Board 2019 · 55/5/3 · Q3A"
+  ],
+  "C12P-PYQ-2019-55-5-1-02B": [
+   "CBSE Board 2019 · 55/5/2 · Q1B",
+   "CBSE Board 2019 · 55/5/3 · Q3B"
+  ],
+  "C12P-PYQ-2019-55-5-1-06A": [
+   "CBSE Board 2019 · 55/5/2 · Q8A",
+   "CBSE Board 2019 · 55/5/3 · Q10A"
+  ],
+  "C12P-PYQ-2019-55-5-1-06B": [
+   "CBSE Board 2019 · 55/5/2 · Q8B",
+   "CBSE Board 2019 · 55/5/3 · Q10B"
+  ],
+  "C12P-PYQ-2019-55-5-1-10": [
+   "CBSE Board 2019 · 55/5/2 · Q6",
+   "CBSE Board 2019 · 55/5/3 · Q7"
+  ],
+  "C12P-PYQ-2019-55-5-1-13A": [
+   "CBSE Board 2019 · 55/5/2 · Q15A",
+   "CBSE Board 2019 · 55/5/3 · Q18A"
+  ],
+  "C12P-PYQ-2019-55-5-1-13B": [
+   "CBSE Board 2019 · 55/5/2 · Q15B",
+   "CBSE Board 2019 · 55/5/3 · Q18B"
+  ],
+  "C12P-PYQ-2019-55-5-1-14A": [
+   "CBSE Board 2019 · 55/5/2 · Q17A",
+   "CBSE Board 2019 · 55/5/3 · Q15A"
+  ],
+  "C12P-PYQ-2019-55-5-1-14B": [
+   "CBSE Board 2019 · 55/5/2 · Q17B",
+   "CBSE Board 2019 · 55/5/3 · Q15B"
+  ],
+  "C12P-PYQ-2019-55-5-1-16": [
+   "CBSE Board 2019 · 55/5/2 · Q23",
+   "CBSE Board 2019 · 55/5/3 · Q22"
+  ],
+  "C12P-PYQ-2019-55-5-1-17B": [
+   "CBSE Board 2019 · 55/5/2 · Q22B",
+   "CBSE Board 2019 · 55/5/3 · Q13B"
+  ],
+  "C12P-PYQ-2019-55-5-1-22A": [
+   "CBSE Board 2019 · 55/5/2 · Q20A",
+   "CBSE Board 2019 · 55/5/3 · Q20A"
+  ],
+  "C12P-PYQ-2019-55-5-1-22B": [
+   "CBSE Board 2019 · 55/5/2 · Q20B",
+   "CBSE Board 2019 · 55/5/3 · Q20B"
+  ],
+  "C12P-PYQ-2019-55-5-1-25A": [
+   "CBSE Board 2019 · 55/5/2 · Q26A",
+   "CBSE Board 2019 · 55/5/3 · Q27A"
+  ],
+  "C12P-PYQ-2019-55-5-1-25B": [
+   "CBSE Board 2019 · 55/5/2 · Q26B",
+   "CBSE Board 2019 · 55/5/3 · Q27B"
+  ],
+  "C12P-PYQ-2019-55-5-1-26A": [
+   "CBSE Board 2019 · 55/5/2 · Q27A",
+   "CBSE Board 2019 · 55/5/3 · Q25A"
+  ],
+  "C12P-PYQ-2019-55-5-1-27A": [
+   "CBSE Board 2019 · 55/5/2 · Q25A",
+   "CBSE Board 2019 · 55/5/3 · Q26A"
+  ],
+  "C12P-PYQ-2019-55-5-1-27B": [
+   "CBSE Board 2019 · 55/5/2 · Q25B",
+   "CBSE Board 2019 · 55/5/3 · Q26B"
+  ],
+  "C12P-PYQ-2020-55-5-1-24": [
+   "CBSE Board 2023 · 55/5/3 · Q30B"
+  ],
+  "C12P-PYQ-2023-55-1-1-10": [
+   "CBSE Board 2023 · 55/5/1 · Q15"
+  ],
+  "C12P-PYQ-2024-55-1-1-09": [
+   "CBSE Board 2024 · 55/1/2 · Q12"
+  ],
+  "C12P-PYQ-2024-55-1-1-10": [
+   "CBSE Board 2024 · 55/1/2 · Q11"
+  ],
+  "C12P-PYQ-2024-55-1-1-26": [
+   "CBSE Board 2024 · 55/1/2 · Q27"
+  ],
+  "C12P-PYQ-2024-55-1-1-27": [
+   "CBSE Board 2024 · 55/1/2 · Q26"
+  ],
+  "C12P-PYQ-2024-55-2-1-28": [
+   "CBSE Board 2022 · 55/2/1 · Q11"
+  ],
+  "C12P-PYQ-2025-COMPTT-55-S-1-06": [
+   "CBSE Board 2023 · 55/3/1 · Q7"
+  ],
+  "C12P-PYQ-2026-55-1-2-21": [
+   "CBSE Board 2023 · 55/3/1 · Q23A"
+  ],
+  "C12P-PYQ-2026-55-2-1-17": [
+   "CBSE Board 2026 · 55/3/3 · Q17"
+  ],
+  "C12P-PYQ-2026-55-4-1-18A": [
+   "CBSE Board 2023 · 55/3/1 · Q21A"
+  ],
+  "C12P-PYQ-2026-55-4-1-20": [
+   "CBSE Board 2022 · 55/1/1 · Q2A"
+  ],
+  "C12P-PYQ-2026-55-4-1-28": [
+   "CBSE Board 2026 · 55/4/2 · Q23",
+   "CBSE Board 2026 · 55/5/1 · Q28",
+   "CBSE Board 2026 · 55/5/3 · Q24"
+  ],
+  "C12P-PYQ-2026-55-5-1-09": [
+   "CBSE Board 2026 · 55/5/3 · Q12"
+  ],
+  "C12P-PYQ-2026-55-5-1-23": [
+   "CBSE Board 2026 · 55/5/3 · Q28"
+  ],
+  "C12P-PYQ-2026-55-5-1-27": [
+   "CBSE Board 2026 · 55/5/3 · Q26"
+  ],
+  "C12P-PYQ-2026-COMPTT-55-7-1-20": [
+   "CBSE Board 2026 · 55/3/2 · Q28"
+  ]
+ }
+}

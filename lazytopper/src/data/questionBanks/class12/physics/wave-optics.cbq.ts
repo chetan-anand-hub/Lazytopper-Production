@@ -5,6 +5,60 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A student obtains an interference pattern formed in Young's double-slit experiment using a yellow light in the physics lab.\n(a) Suggest any two methods the student can use to increase the distance between the fringes.\n(b) What will happen if the student shifts the source such that it is slightly above the perpendicular bisector of the two slits?\n(c) Compare the distance between central and first maxima with that between second and third maxima obtained in the interference pattern.",
+    "solutionSteps": [
+      "[1 mark] (a) β = λD/d: use light of longer wavelength (e.g. red), increase the screen distance D, or decrease the slit separation d (any two)",
+      "[1 mark] (b) The whole fringe pattern shifts downwards (the central maximum moves below the centre of the screen)",
+      "[1 mark] (c) Fringes are equally spaced, so the two distances are equal (each equals β)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "β = λD/d; pattern shifts down; spacings are equal",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q8"
+  },
+  {
+    "id": "C12P-APQ-2021-22T2-11B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) A red light of wavelength λ passes through a single slit of width w and produces a diffraction pattern on the screen. If the red light is replaced by the green light of wavelength 0.75λ, find the slit width required so as to keep the diffraction pattern for green light the same as that of the red light.\n(b) Find the wavelength of the light that produces the first minimum at an angle of 30° through a narrow slit of width 0.8 μm.\n(c) State the formula for the width of the central maximum of the single slit diffraction pattern. What will be the impact on the width of the central maximum if the whole of the diffraction apparatus is immersed in a liquid of refractive index n? Explain.",
+    "solutionSteps": [
+      "[1 mark] (a) The pattern depends on λ/w; for the same pattern λ_g/w' = λ/w, so w' = 0.75w",
+      "[1 mark] (b) a sin θ = λ: λ = 0.8 μm × sin 30° = 0.4 μm",
+      "[½ mark] (c) Width of central maximum = 2λD/a",
+      "[½ mark] In a liquid the wavelength becomes λ/n, so the width decreases to 1/n of its value"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "(a) w' = 0.75w; (b) 0.4 μm; (c) 2λD/a, reduces by factor n",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q11"
+  },
+  {
     "id": "C12P-APQ-2022-23-12",
     "classLevel": "12",
     "subject": "Physics",

@@ -5,6 +5,374 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ELECTROMAGNETIC_INDUCTION_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2019-20-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Self-induction",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The magnetic flux linked with a coil changes by 2×10⁻² Wb when the current changes by 0.01 A. The self inductance of the coil is _______.",
+    "solutionSteps": [
+      "[1 mark] L = Δφ/ΔI = 2×10⁻²/0.01 = 2 H."
+    ],
+    "finalAnswer": "2 H",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q12",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2019-20-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "If the angular speed of the armature of a dynamo is doubled then the amplitude of the induced e.m.f will become _______.",
+    "solutionSteps": [
+      "[1 mark] ε₀ = NBAω ∝ ω, so doubling ω doubles the amplitude."
+    ],
+    "finalAnswer": "Double",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q13",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2019-20-36",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Motional emf",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "In the following diagram, the arm PQ of the rectangular conductor is moved from x = 0 outwards. The uniform magnetic field is perpendicular to the plane and extends from x = 0 to x = b and is zero for x > b. Only the arm PQ possesses substantial resistance 'r'. Consider the situation when the arm PQ is pulled outwards from x = 0 to x = 2b, and is then moved back to x = 0 with constant speed 'v'. Obtain expressions for the (i) electric flux, (ii) the induced emf, (iii) the force necessary to pull the arm and (iv) the power dissipated as Joule heat. Sketch the variation of these quantities with distance.",
+    "solutionSteps": [
+      "[1 mark] (i) Flux φ_B = Blx for 0 ≤ x < b and Blb for b ≤ x < 2b (and similarly on the return)",
+      "[1 mark] (ii) Induced emf e = −Blv for 0 ≤ x < b and 0 for b ≤ x < 2b; current I = Blv/r when emf is non-zero",
+      "[1 mark] (iii) Force F = IlB = B²l²v/r for 0 ≤ x < b, 0 for b ≤ x < 2b",
+      "[1 mark] (iv) Joule heating P_J = I²r = B²l²v²/r for 0 ≤ x < b, 0 for b ≤ x < 2b",
+      "[1 mark] Diagram: sketches of flux, emf, force and power versus x for the outward and return motion"
+    ],
+    "finalAnswer": "φ = Blx (0≤x<b); e = −Blv; F = B²l²v/r; P = B²l²v²/r; all zero for b ≤ x < 2b",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q36",
+    "requiresDiagram": true,
+    "diagramDescription": "Rectangular conductor with sliding arm PQ moved to the right from x = 0 through x = b to x = 2b; uniform magnetic field (dots) occupies 0 ≤ x ≤ b only.",
+    "solutionFigureSpec": "Four graphs versus x (0 to 2b): flux rises linearly up to b then flat; emf constant negative for 0–b then zero; force constant for 0–b then zero; power constant for 0–b then zero; mirrored with reversed sign of emf on the return trip."
+  },
+  {
+    "id": "C12P-SQP-2020-21-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Self-induction",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A solenoid with N loops of wire tightly wrapped around an iron-core is carrying an electric current I. If the current through this solenoid is reduced to half, then what change would you expect in inductance L of the solenoid.",
+    "solutionSteps": [
+      "[1 mark] No change: inductance depends on geometry (N, area, length) and core material, not on the current"
+    ],
+    "finalAnswer": "Remains the same",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q4",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A coil of wire enclosing an area 100 cm² is placed with its plane making an angle 60° with the magnetic field of strength 10⁻¹ T. What is the flux through the coil? If magnetic field is reduced to zero in 10⁻³ s, then find the induced emf?",
+    "solutionSteps": [
+      "[1 mark] Plane at 60° to B means normal at 30° to B: φ = BA cos 30° = 10⁻¹ × 10⁻² × (√3/2) ≈ 8.66×10⁻⁴ Wb",
+      "[1 mark] ε = Δφ/Δt = 8.66×10⁻⁴ / 10⁻³ ≈ 0.87 V"
+    ],
+    "finalAnswer": "φ ≈ 8.66×10⁻⁴ Wb; ε ≈ 0.87 V",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q21"
+  },
+  {
+    "id": "C12P-SQP-2020-21-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Motional emf",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "A rectangular loop which was initially inside the region of uniform and time-independent magnetic field, is pulled out with constant velocity v as shown in the figure.\na) Sketch the variation of magnetic flux, the induced current, and power dissipated as Joule heat as function of time.\nb) If instead of rectangular loop, circular loop is pulled out; do you expect the same value of induced current? Justify your answer. Sketch the variation of flux in this case with time.",
+    "solutionSteps": [
+      "[½ mark] (a) Graph of flux versus time: constant, then decreasing linearly to zero while the loop leaves the field",
+      "[½ mark] Graph of induced current versus time: zero, then a constant value during exit, then zero",
+      "[½ mark] Graph of power versus time: zero, constant P = I²R during exit, then zero",
+      "[1 mark] (b) No: for a circular loop the rate of change of area during exit is not constant, so the induced current varies with time",
+      "[½ mark] Diagram: flux versus time for the circular loop is a non-linear (curved) decrease to zero"
+    ],
+    "finalAnswer": "Rectangular: constant current during exit; circular: varying current",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q26",
+    "requiresDiagram": true,
+    "diagramDescription": "Rectangular loop inside a uniform magnetic field (crosses, into the page) being pulled to the right with velocity v out of the field region.",
+    "solutionFigureSpec": "Rectangular loop: flux flat then linear fall; current flat zero then constant plateau then zero; power flat zero then constant plateau then zero. Circular loop: flux with curved (non-linear) fall."
+  },
+  {
+    "id": "C12P-SQP-2020-21-32B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "a) State the principle of ac generator.\nb) Explain with the help of a well labelled diagram, its working and obtain the expression for the emf generated in the coil.\nc) Is it possible to generate emf without rotating the coil? Explain",
+    "solutionSteps": [
+      "[1 mark] (a) Principle: electromagnetic induction, an emf is induced in a coil rotating in a magnetic field",
+      "[1 mark] (b) Diagram: labelled ac generator (armature coil, field magnet, slip rings, brushes, output)",
+      "[2 mark] Working and expression: flux φ = NBA cos ωt, so ε = −dφ/dt = NBAω sin ωt = ε₀ sin ωt",
+      "[1 mark] (c) Yes: emf is produced whenever the flux through the coil changes, e.g. by rotating the magnet or varying the field/current instead of the coil"
+    ],
+    "finalAnswer": "ε = NBAω sin ωt",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q32",
+    "solutionFigureSpec": "ac generator: rectangular armature coil between N and S poles, connected to two slip rings with brushes and an external load; rotation axis shown."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Two coils are placed close to each other. The mutual inductance of the pair of coils depends upon the",
+    "options": [
+      "rate at which current change in the two coils",
+      "relative position and orientation of the coils",
+      "rate at which voltage induced across two coils",
+      "currents in the two coils"
+    ],
+    "answer": "relative position and orientation of the coils",
+    "solutionSteps": [
+      "[1 mark] Option (B): mutual inductance depends on the geometry, relative position and orientation of the two coils."
+    ],
+    "finalAnswer": "relative position and orientation of the coils",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q20"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Motional emf",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A conducting square loop of side 'L' and resistance 'R' moves in its plane with the uniform velocity 'v' perpendicular to one of its sides. A magnetic induction 'B' constant in time and space pointing perpendicular and into the plane of the loop exists everywhere as shown in the figure. The current induced in the loop is",
+    "options": [
+      "BLv/R Clockwise",
+      "BLv/R Anticlockwise",
+      "2BLv/R Anticlockwise",
+      "Zero"
+    ],
+    "answer": "Zero",
+    "solutionSteps": [
+      "[1 mark] Option (D): the flux through the loop does not change with time (B, A and orientation are constant), so no emf and no current is induced."
+    ],
+    "finalAnswer": "Zero",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q21",
+    "requiresDiagram": true,
+    "diagramDescription": "Square conducting loop ABCD moving with velocity v in a uniform magnetic field B (crosses) pointing into the plane everywhere."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The magnetic flux linked with the coil (in Weber) is given by the equation Φ = 5t² + 3t + 16. The induced EMF in the coil at time, t=4 will be-",
+    "options": [
+      "-27 V",
+      "-43 V",
+      "-108 V",
+      "210 V"
+    ],
+    "answer": "-43 V",
+    "solutionSteps": [
+      "[1 mark] Option (B): e = −dΦ/dt = −(10t + 3); at t = 4 s, e = −43 V."
+    ],
+    "finalAnswer": "-43 V",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q22"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-41",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Self-induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "An air-cored solenoid with length 30 cm, area of cross-section 25 cm² and number of turns 800, carries a current of 2.5 A. The current is suddenly switched off in a brief time of 10⁻³ s. Ignoring the variation in magnetic field near the ends of the solenoid, the average back emf induced across the ends of the open switch in the circuit would be",
+    "options": [
+      "zero",
+      "3.125 volts",
+      "6.54 volts",
+      "16.74 volts"
+    ],
+    "answer": "16.74 volts",
+    "solutionSteps": [
+      "[1 mark] Option (D): initial flux φ₁ = μ₀N²IA/l = 4π×10⁻⁷ × 800² × 2.5 × 25×10⁻⁴/0.30 = 16.74×10⁻³ Wb; final flux 0; |e| = Δφ/Δt = 16.74×10⁻³/10⁻³ = 16.74 V."
+    ],
+    "finalAnswer": "16.74 volts",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q41"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-43",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A circular loop of radius 0.3 cm lies parallel to much bigger circular of radius 20 cm. The centre of the small loop is on the axis of the bigger loop. The distance between their centres is 15 cm. If a current of 2.0 A flows through the smaller loop, then the flux linked with the bigger loop is",
+    "options": [
+      "3.3 × 10⁻¹¹ weber",
+      "6 × 10⁻¹¹ weber",
+      "6.6 × 10⁻⁹ weber",
+      "9.1 × 10⁻¹¹ weber"
+    ],
+    "answer": "9.1 × 10⁻¹¹ weber",
+    "solutionSteps": [
+      "[1 mark] Option (D): M = μ₀πR₂²R₁²/[2(R₂² + x²)^(3/2)] (field of the big loop on its axis over the small loop's area); flux = M I = 9.1×10⁻¹¹ Wb."
+    ],
+    "finalAnswer": "9.1 × 10⁻¹¹ weber",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q43"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-44",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Self-induction",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "If both the number of turns and core length of an inductor is doubled keeping other factors constant, then its self-inductance will be-",
+    "options": [
+      "Unaffected",
+      "doubled",
+      "halved",
+      "quadrupled"
+    ],
+    "answer": "doubled",
+    "solutionSteps": [
+      "[1 mark] Option (B): L = μ₀N²A/l; with N → 2N and l → 2l, L' = μ₀(2N)²A/(2l) = 2L."
+    ],
+    "finalAnswer": "doubled",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q44"
+  },
+  {
+    "id": "C12P-SQP-2022-23-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Motional emf",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "A rectangular, a square, a circular and an elliptical loop, all in the (x-y) plane, are moving out of a uniform magnetic field with a constant velocity v⃗ = v î. The magnetic field is directed along the negative z-axis direction. The induced emf, during the passage of these loops, out of the field region, will not remain constant for",
+    "options": [
+      "any of the four loops",
+      "the circular and elliptical loops",
+      "the rectangular, circular and elliptical loops",
+      "only the elliptical loops"
+    ],
+    "answer": "the circular and elliptical loops",
+    "solutionSteps": [
+      "[1 mark] Option (B): for the rectangular and square loops the length of the edge cutting the field is constant, so the emf is constant; for circular and elliptical loops the rate of change of area is not constant, so the emf varies."
+    ],
+    "finalAnswer": "the circular and elliptical loops",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q9"
+  },
+  {
+    "id": "C12P-SQP-2022-23-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "The magnetic field through a circular loop of wire, 12 cm in radius and 8.5 Ω resistance, changes with time as shown in the figure. The magnetic field is perpendicular to the plane of the loop. Calculate the current induced in the loop and plot a graph showing induced current as a function of time.",
+    "solutionSteps": [
+      "[½ mark] Area A = πr² = 3.14 × (0.12)² = 4.5×10⁻² m²; ε = −dΦ/dt = −A dB/dt",
+      "[½ mark] 0 < t < 2 s: ε₁ = −4.5×10⁻² × (1/2) = −2.25×10⁻² V; I₁ = ε₁/R = −2.6×10⁻³ A = −2.6 mA",
+      "[½ mark] 2 s < t < 4 s: dB/dt = 0, so ε₂ = 0 and I₂ = 0",
+      "[½ mark] 4 s < t < 6 s: I₃ = +2.6 mA",
+      "[1 mark] Diagram: graph of I versus t: −2.6 mA for 0–2 s, 0 for 2–4 s, +2.6 mA for 4–6 s"
+    ],
+    "finalAnswer": "I = −2.6 mA (0–2 s), 0 (2–4 s), +2.6 mA (4–6 s)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q27",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of B (tesla) versus t (s): B rises linearly from 0 at t=0 to 1 T at t=2 s, stays constant at 1 T till t=4 s, then falls linearly to 0 at t=6 s (dotted guides at 1 T and 2 T).",
+    "solutionFigureSpec": "Step graph of I (mA) versus t (s): horizontal segment at −2.6 mA from 0 to 2 s, at 0 from 2 to 4 s, and at +2.6 mA from 4 to 6 s; axes labelled and scaled."
+  },
+  {
     "id": "C12P-SQP-2025-26-09",
     "classLevel": "12",
     "subject": "Physics",

@@ -11,15 +11,131 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| CBSE 2018 55/1 | 23 | 64 | 12 | 19% |
+| CBSE 2019 55/1/1 | 24 | 64 | 10 | 16% |
+| CBSE 2019 55/1/2 | 10 | 21 | 0 | 0% |
+| CBSE 2019 55/1/3 | 9 | 20 | 0 | 0% |
+| CBSE 2019 55/2/1 | 25 | 65 | 12 | 18% |
+| CBSE 2019 55/2/2 | 10 | 21 | 6 | 29% |
+| CBSE 2019 55/2/3 | 10 | 21 | 3 | 14% |
+| CBSE 2019 55/3/1 | 25 | 66 | 6 | 9% |
+| CBSE 2019 55/3/2 | 9 | 20 | 3 | 15% |
+| CBSE 2019 55/3/3 | 9 | 20 | 5 | 25% |
+| CBSE 2019 55/4/1 | 25 | 66 | 18 | 27% |
+| CBSE 2019 55/4/2 | 9 | 20 | 2 | 10% |
+| CBSE 2019 55/4/3 | 9 | 20 | 0 | 0% |
+| CBSE 2019 55/5/1 | 25 | 66 | 10 | 15% |
+| CBSE 2019 55/5/2 | 10 | 21 | 6 | 29% |
+| CBSE 2019 55/5/3 | 10 | 21 | 5 | 24% |
+| CBSE 2020 55/1/1 | 37 | 70 | 12 | 17% |
+| CBSE 2020 55/1/2 | 11 | 19 | 0 | 0% |
+| CBSE 2020 55/1/3 | 10 | 17 | 3 | 18% |
+| CBSE 2020 55/2/1 | 37 | 70 | 6 | 9% |
+| CBSE 2020 55/2/2 | 14 | 21 | 3 | 14% |
+| CBSE 2020 55/2/3 | 14 | 21 | 1 | 5% |
+| CBSE 2020 55/3/1 | 37 | 70 | 2 | 3% |
+| CBSE 2020 55/3/2 | 15 | 24 | 3 | 13% |
+| CBSE 2020 55/3/3 | 14 | 21 | 5 | 24% |
+| CBSE 2020 55/4/1 | 37 | 70 | 12 | 17% |
+| CBSE 2020 55/4/2 | 12 | 20 | 8 | 40% |
+| CBSE 2020 55/4/3 | 12 | 20 | 7 | 35% |
+| CBSE 2020 55/5/1 | 37 | 70 | 23 | 33% |
+| CBSE 2020 55/5/2 | 11 | 21 | 9 | 43% |
+| CBSE 2020 55/5/3 | 8 | 21 | 14 | 67% |
+| CBSE 2022 55/1/1 | 11 | 33 | 5 | 15% |
+| CBSE 2022 55/1/2 | 4 | 11 | 3 | 27% |
+| CBSE 2022 55/1/3 | 4 | 11 | 0 | 0% |
+| CBSE 2022 55/2/1 | 11 | 32 | 8 | 25% |
+| CBSE 2022 55/2/2 | 4 | 11 | 6 | 55% |
+| CBSE 2022 55/2/3 | 4 | 11 | 8 | 73% |
+| CBSE 2022 55/3/1 | 12 | 35 | 11 | 31% |
+| CBSE 2022 55/3/2 | 5 | 14 | 3 | 21% |
+| CBSE 2022 55/3/3 | 5 | 14 | 6 | 43% |
+| CBSE 2022 55/4/1 | 12 | 35 | 14 | 40% |
+| CBSE 2022 55/4/2 | 4 | 11 | 6 | 55% |
+| CBSE 2022 55/4/3 | 4 | 11 | 3 | 27% |
+| CBSE 2022 55/5/1 | 12 | 35 | 10 | 29% |
+| CBSE 2022 55/5/2 | 4 | 11 | 3 | 27% |
+| CBSE 2022 55/5/3 | 4 | 11 | 0 | 0% |
+| CBSE 2022 55/6/1 | 12 | 35 | 11 | 31% |
+| CBSE 2022 55/6/2 | 4 | 11 | 3 | 27% |
+| CBSE 2022 55/6/3 | 4 | 11 | 3 | 27% |
 | CBSE 2023 55/1/1 | 35 | 70 | 17 | 24% |
+| CBSE 2023 55/1/2 | 10 | 19 | 1 | 5% |
+| CBSE 2023 55/1/3 | 12 | 21 | 0 | 0% |
+| CBSE 2023 55/2/1 | 35 | 70 | 21 | 30% |
+| CBSE 2023 55/2/2 | 13 | 21 | 10 | 48% |
+| CBSE 2023 55/2/3 | 14 | 23 | 10 | 43% |
+| CBSE 2023 55/3/1 | 32 | 65 | 30 | 46% |
+| CBSE 2023 55/3/2 | 12 | 20 | 11 | 55% |
+| CBSE 2023 55/3/3 | 12 | 20 | 8 | 40% |
 | CBSE 2023 55/4/1 | 35 | 70 | 30 | 43% |
+| CBSE 2023 55/4/2 | 10 | 20 | 8 | 40% |
+| CBSE 2023 55/4/3 | 11 | 21 | 8 | 38% |
+| CBSE 2023 55/5/1 | 32 | 66 | 33 | 50% |
+| CBSE 2023 55/5/2 | 11 | 20 | 9 | 45% |
+| CBSE 2023 55/5/3 | 13 | 22 | 14 | 64% |
+| CBSE 2023 55/C/1 | 34 | 69 | 46 | 67% |
+| CBSE 2023 55/C/2 | 11 | 20 | 10 | 50% |
+| CBSE 2023 55/C/3 | 11 | 21 | 13 | 62% |
 | CBSE 2024 55/1/1 | 33 | 70 | 19 | 27% |
+| CBSE 2024 55/1/2 | 11 | 21 | 4 | 19% |
+| CBSE 2024 55/1/3 | 11 | 21 | 4 | 19% |
 | CBSE 2024 55/2/1 | 33 | 70 | 20 | 29% |
+| CBSE 2024 55/2/2 | 10 | 18 | 6 | 33% |
+| CBSE 2024 55/2/3 | 10 | 18 | 2 | 11% |
 | CBSE 2024 55/3/1 | 33 | 70 | 22 | 31% |
+| CBSE 2024 55/3/2 | 11 | 21 | 2 | 10% |
+| CBSE 2024 55/3/3 | 11 | 21 | 1 | 5% |
+| CBSE 2024 55/4/1 | 32 | 69 | 15 | 22% |
+| CBSE 2024 55/4/2 | 10 | 20 | 6 | 30% |
+| CBSE 2024 55/4/3 | 9 | 19 | 6 | 32% |
+| CBSE 2024 55/5/1 | 33 | 70 | 15 | 21% |
+| CBSE 2024 55/5/2 | 12 | 21 | 1 | 5% |
+| CBSE 2024 55/5/3 | 12 | 21 | 2 | 10% |
+| CBSE 2024 55/S/1 | 33 | 70 | 43 | 61% |
+| CBSE 2024 55/S/2 | 13 | 21 | 9 | 43% |
+| CBSE 2024 55/S/3 | 13 | 21 | 6 | 29% |
+| CBSE 2025 55/1/1 | 33 | 70 | 18 | 26% |
+| CBSE 2025 55/1/2 | 12 | 21 | 1 | 5% |
+| CBSE 2025 55/1/3 | 12 | 21 | 5 | 24% |
+| CBSE 2025 55/2/1 | 33 | 70 | 24 | 34% |
+| CBSE 2025 55/2/2 | 12 | 21 | 4 | 19% |
+| CBSE 2025 55/2/3 | 12 | 21 | 5 | 24% |
+| CBSE 2025 55/4/1 | 33 | 70 | 25 | 36% |
+| CBSE 2025 55/4/2 | 12 | 21 | 4 | 19% |
+| CBSE 2025 55/4/3 | 12 | 21 | 7 | 33% |
 | CBSE 2025 55/5/1 | 33 | 70 | 29 | 41% |
+| CBSE 2025 55/5/2 | 10 | 21 | 7 | 33% |
+| CBSE 2025 55/5/3 | 10 | 21 | 9 | 43% |
 | CBSE 2025 55/6/1 | 33 | 70 | 24 | 34% |
+| CBSE 2025 55/6/2 | 9 | 19 | 3 | 16% |
+| CBSE 2025 55/6/3 | 10 | 21 | 6 | 29% |
 | CBSE 2025 55/7/1 | 33 | 70 | 18 | 26% |
+| CBSE 2025 55/7/2 | 10 | 21 | 9 | 43% |
+| CBSE 2025 55/7/3 | 10 | 21 | 6 | 29% |
+| CBSE 2025 55/S/1 | 32 | 67 | 15 | 22% |
+| CBSE 2025 55/S/2 | 11 | 21 | 4 | 19% |
+| CBSE 2025 55/S/3 | 11 | 21 | 4 | 19% |
 | CBSE 2026 55/1/1 | 33 | 70 | 34 | 49% |
+| CBSE 2026 55/1/2 | 13 | 21 | 0 | 0% |
+| CBSE 2026 55/1/3 | 13 | 21 | 9 | 43% |
+| CBSE 2026 55/2/1 | 33 | 70 | 11 | 16% |
+| CBSE 2026 55/2/2 | 13 | 21 | 4 | 19% |
+| CBSE 2026 55/2/3 | 13 | 21 | 3 | 14% |
+| CBSE 2026 55/3/1 | 32 | 69 | 27 | 39% |
+| CBSE 2026 55/3/2 | 11 | 18 | 3 | 17% |
+| CBSE 2026 55/3/3 | 11 | 19 | 7 | 37% |
+| CBSE 2026 55/4/1 | 33 | 70 | 12 | 17% |
+| CBSE 2026 55/4/2 | 10 | 20 | 0 | 0% |
+| CBSE 2026 55/4/3 | 9 | 17 | 4 | 24% |
+| CBSE 2026 55/5/1 | 32 | 67 | 17 | 25% |
+| CBSE 2026 55/5/2 | 12 | 21 | 0 | 0% |
+| CBSE 2026 55/5/3 | 11 | 20 | 2 | 10% |
+| CBSE 2026 55/7/1 | 33 | 70 | 24 | 34% |
+| CBSE 2026 55/7/2 | 10 | 21 | 3 | 14% |
+| CBSE 2026 55/7/3 | 10 | 21 | 9 | 43% |
+| CBSE Additional Practice Questions 2021-22 (Term 2) | 12 | 35 | 20 | 57% |
 | CBSE Additional Practice Questions 2022-23 | 35 | 69 | 48 | 70% |
 | CBSE Additional Practice Questions 2023-24 · Set 1 | 33 | 70 | 34 | 49% |
 | CBSE Additional Practice Questions 2023-24 · Set 2 | 33 | 70 | 19 | 27% |
@@ -27,6 +143,12 @@ delivered. No label is changed to reach a target. Owner ruling
 | CBSE Competency Focused Practice Questions Vol 2 | 177 | 346 | 198 | 57% |
 | NCERT Exemplar Physics Class 12 | 413 | 932 | 208 | 22% |
 | NCERT Physics | 246 | 654 | 122 | 19% |
+| SQP 2018-19 | 26 | 68 | 19 | 28% |
+| SQP 2019-20 | 37 | 70 | 14 | 20% |
+| SQP 2020-21 | 32 | 67 | 14 | 21% |
+| SQP 2021-22 Term 1 | 52 | 52 | 10 | 19% |
+| SQP 2021-22 Term 2 | 12 | 35 | 8 | 23% |
+| SQP 2022-23 | 34 | 69 | 32 | 46% |
 | SQP 2025-26 | 33 | 70 | 28 | 40% |
 | SQP 2026-27 | 33 | 70 | 20 | 29% |
 
@@ -34,28 +156,28 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 532 | 146 | 146 | 74 |
-| B (2 marks) | 381 | 116 | 232 | 2 |
-| C (3 marks) | 350 | 131 | 393 | 6 |
-| D (4 marks) | 51 | 43 | 172 | 17 |
-| E (5 marks) | 174 | 62 | 310 | 3 |
+| A (1 mark) | 1354 | 256 | 256 | 245 |
+| B (2 marks) | 793 | 209 | 418 | 20 |
+| C (3 marks) | 922 | 281 | 843 | 42 |
+| D (4 marks) | 88 | 79 | 316 | 29 |
+| E (5 marks) | 350 | 109 | 545 | 30 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Electric Charges and Fields | I-II | 105 | 42 | 107 |
-| Electrostatic Potential and Capacitance | I-II | 138 | 43 | 128 |
-| Current Electricity | I-II | 131 | 55 | 153 |
-| Moving Charges and Magnetism | III-IV | 133 | 44 | 105 |
-| Magnetism and Matter | III-IV | 54 | 16 | 41 |
-| Electromagnetic Induction | III-IV | 110 | 40 | 88 |
-| Alternating Current | III-IV | 108 | 37 | 68 |
-| Electromagnetic Waves | V-VI | 85 | 18 | 43 |
-| Ray Optics and Optical Instruments | V-VI | 165 | 58 | 164 |
-| Wave Optics | V-VI | 82 | 26 | 66 |
-| Dual Nature of Radiation and Matter | VII-VIII | 102 | 30 | 74 |
-| Atoms | VII-VIII | 101 | 31 | 74 |
-| Nuclei | VII-VIII | 65 | 18 | 45 |
-| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 109 | 40 | 97 |
+| Electric Charges and Fields | I-II | 232 | 71 | 170 |
+| Electrostatic Potential and Capacitance | I-II | 280 | 90 | 261 |
+| Current Electricity | I-II | 339 | 104 | 271 |
+| Moving Charges and Magnetism | III-IV | 326 | 98 | 221 |
+| Magnetism and Matter | III-IV | 106 | 18 | 44 |
+| Electromagnetic Induction | III-IV | 225 | 74 | 173 |
+| Alternating Current | III-IV | 245 | 69 | 147 |
+| Electromagnetic Waves | V-VI | 209 | 27 | 58 |
+| Ray Optics and Optical Instruments | V-VI | 401 | 140 | 419 |
+| Wave Optics | V-VI | 223 | 46 | 133 |
+| Dual Nature of Radiation and Matter | VII-VIII | 298 | 67 | 158 |
+| Atoms | VII-VIII | 224 | 48 | 117 |
+| Nuclei | VII-VIII | 155 | 29 | 72 |
+| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 244 | 53 | 134 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -63,13 +185,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 458 | 143 | 143 |
-| B (2 marks) | 5 | 361 | 111 | 222 |
-| C (3 marks) | 7 | 327 | 125 | 375 |
-| D (4 marks) | 2 | 34 | 34 | 136 |
-| E (5 marks) | 3 | 129 | 56 | 280 |
+| A (1 mark) | 16 | 1109 | 224 | 224 |
+| B (2 marks) | 5 | 716 | 188 | 376 |
+| C (3 marks) | 7 | 810 | 254 | 762 |
+| D (4 marks) | 2 | 58 | 57 | 228 |
+| E (5 marks) | 3 | 217 | 81 | 405 |
 
-Pinnable families (an OR pair is one): 1309; CBQ families: 469 (1156 marks).
+Pinnable families (an OR pair is one): 2910; CBQ families: 804 (1995 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
-The same conditions hold up to 204 papers (headroom).
+The same conditions hold up to 348 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).

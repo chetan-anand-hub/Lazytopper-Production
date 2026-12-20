@@ -5,6 +5,34 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Electromagnetic waves are believed to carry energy and momentum. Give one illustrative example that proves this characteristic of em waves.\n(b) What is one common function of each of these? Ozone layer, Glass windows, Special glass goggles used while welding metals\n(c) Write an equation that gives the speed of an electromagnetic wave in a material medium in terms of the electric and magnetic properties of the medium. Compare the speed of the em wave in a material medium and in vacuum.",
+    "solutionSteps": [
+      "[1 mark] (a) Example: the tail of a comet points away from the Sun because of radiation pressure (momentum carried by light); sunlight warming a surface shows energy transfer",
+      "[1 mark] (b) All three absorb (block) harmful ultraviolet radiation",
+      "[½ mark] (c) v = 1/√(με)",
+      "[½ mark] In a medium v = c/√(μ_rε_r) < c, so the speed in a medium is less than in vacuum"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "v = 1/√(με) < c",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q11"
+  },
+  {
     "id": "C12P-APQ-2022-23-11",
     "classLevel": "12",
     "subject": "Physics",

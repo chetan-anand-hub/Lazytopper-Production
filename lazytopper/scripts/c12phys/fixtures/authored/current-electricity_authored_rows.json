@@ -70,13 +70,13 @@
   "section": "B",
   "marks": 2,
   "format": "VSA",
-  "questionText": "A wire of cross-sectional area 2.0 mm² carries a steady current of 4.0 A. The number density of free electrons in the wire is 8.0 × 10²⁸ m⁻³. Find the drift speed of the electrons.",
+  "questionText": "A potential difference of 0.50 V is maintained across a metal wire 2.0 m long. The relaxation time of the free electrons in the metal is 2.5 × 10⁻¹⁴ s. Find the drift speed of the electrons (mass of an electron 9.1 × 10⁻³¹ kg).",
   "solutionSteps": [
-   "[1 mark] I = neAv_d, so v_d = I/(neA)",
-   "[1 mark] v_d = 4.0/(8.0 × 10²⁸ × 1.6 × 10⁻¹⁹ × 2.0 × 10⁻⁶) ≈ 1.6 × 10⁻⁴ m s⁻¹"
+   "[1 mark] E = V/l = 0.50/2.0 = 0.25 V m⁻¹; v_d = eEτ/m",
+   "[1 mark] v_d = (1.6 × 10⁻¹⁹ × 0.25 × 2.5 × 10⁻¹⁴)/(9.1 × 10⁻³¹) ≈ 1.1 × 10⁻³ m s⁻¹"
   ],
-  "finalAnswer": "1.6 × 10⁻⁴ m s⁻¹",
+  "finalAnswer": "1.1 × 10⁻³ m s⁻¹",
   "isCompetencyBased": false,
-  "competencyReason": "Standard numerical on I = neAv_d."
+  "competencyReason": "Standard numerical on v_d = eEτ/m."
  }
 ]

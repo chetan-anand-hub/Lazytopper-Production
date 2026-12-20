@@ -5,6 +5,383 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_DUAL_NATURE_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Two particles have equal momenta. What is the ratio of their de-Broglie wavelengths?",
+    "solutionSteps": [
+      "[1 mark] λ = h/p, so equal momenta give equal wavelengths: ratio 1 : 1."
+    ],
+    "finalAnswer": "1 : 1",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q5",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2018-19-05B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Monochromatic light of frequency 6.0×10¹⁴ Hz is produced by a laser. What is the energy of a photon in the light beam?",
+    "solutionSteps": [
+      "[1 mark] E = hν = 6.63×10⁻³⁴ × 6.0×10¹⁴ = 3.98×10⁻¹⁹ J."
+    ],
+    "finalAnswer": "3.98 × 10⁻¹⁹ J",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q5",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2018-19-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) In photoelectric effect, do all the electrons that absorb a photon come out as photoelectrons irrespective of their location? Explain.\n(b) A source of light, of frequency greater than the threshold frequency, is placed at a distance 'd' from the cathode of a photocell. The stopping potential is found to be V. If the distance of the light source is reduced to d/n (where n > 1), explain the changes that are likely to be observed in the (i) photoelectric current and (ii) stopping potential.",
+    "solutionSteps": [
+      "[1 mark] (a) No: an electron that absorbs a photon may lose energy through collisions with metal atoms before reaching the surface",
+      "[1 mark] Only electrons near the surface whose energy exceeds the work function come out",
+      "[½ mark] (b)(i) On reducing the distance the intensity increases, so the photoelectric current increases",
+      "[½ mark] (ii) Stopping potential is independent of intensity and remains unchanged"
+    ],
+    "finalAnswer": "(a) No; (b) current increases, stopping potential unchanged",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q21"
+  },
+  {
+    "id": "C12P-SQP-2019-20-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Photoelectric emission from a given surface of metal can take place when the value of a 'physical quantity' is less than the energy of incident photon. The physical quantity is :",
+    "options": [
+      "Threshold frequency",
+      "Work function of surface",
+      "Threshold wave length",
+      "Stopping Potential"
+    ],
+    "answer": "Work function of surface",
+    "solutionSteps": [
+      "[1 mark] Option (B): emission occurs when photon energy exceeds the work function of the surface."
+    ],
+    "finalAnswer": "Work function of surface",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q9"
+  },
+  {
+    "id": "C12P-SQP-2019-20-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electron is accelerated through a potential difference of 100 V, then de-Broglie wavelength associated with it is approximately ____________ Å",
+    "solutionSteps": [
+      "[1 mark] λ = 12.27/√V Å = 12.27/10 = 1.227 Å."
+    ],
+    "finalAnswer": "1.227 Å",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q14",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2019-20-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Work function of Sodium is 2.75 eV. What will be KE of emitted electron when photon of energy 3.54 eV is incident on the surface of sodium?",
+    "solutionSteps": [
+      "[1 mark] K = hν − φ = 3.54 − 2.75 = 0.79 eV."
+    ],
+    "finalAnswer": "0.79 eV",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q19",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2019-20-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An α-particle and a proton are accelerated through same potential difference. Find the ratio (v_α/v_p) of velocities acquired by two particles.",
+    "solutionSteps": [
+      "[1 mark] Gain in kinetic energy = qV: ½m_pv_p² = q_pV and ½m_αv_α² = q_αV",
+      "[1 mark] v_α/v_p = √[(q_α/q_p)(m_p/m_α)] = √[(2)(1/4)] = 1/√2, so v_α : v_p = 1 : √2"
+    ],
+    "finalAnswer": "1 : √2",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q23"
+  },
+  {
+    "id": "C12P-SQP-2019-20-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The work function of Cs is 2.14 eV. Find\n(a) threshold frequency for Cs\n(b) Wavelength of incident light if the photo current is brought to zero by stopping potential of 0.6 V.",
+    "solutionSteps": [
+      "[1 mark] (a) ν₀ = φ/h = 2.14 × 1.6×10⁻¹⁹ / 6.63×10⁻³⁴ = 5.17×10¹⁴ Hz",
+      "[1 mark] (b) Photon energy = K_max + φ = 0.6 + 2.14 = 2.74 eV; λ = hc/E = 12400/2.74 Å ≈ 4530 Å"
+    ],
+    "finalAnswer": "(a) 5.17×10¹⁴ Hz; (b) ≈ 4530 Å",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q25"
+  },
+  {
+    "id": "C12P-SQP-2020-21-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "In a photoelectric experiment, the potential required to stop the ejection of electrons from cathode is 4V. What is the value of maximum kinetic energy of emitted Photoelectrons?",
+    "solutionSteps": [
+      "[1 mark] K_max = eV₀ = 4 eV"
+    ],
+    "finalAnswer": "4 eV",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q6",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-28",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Matter waves and the de Broglie relation",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "a) Explain de-Broglie argument to propose his hypothesis. Show that de-Broglie wavelength of photon equals electromagnetic radiation.\nb) If, deuterons and alpha particle are accelerated through same potential, find the ratio of the associated de-Broglie wavelengths of two.",
+    "solutionSteps": [
+      "[1 mark] (a) De Broglie reasoned that nature is symmetrical: if radiation shows a dual (wave and particle) nature, matter should also do so",
+      "[1 mark] λ = h/p; for a photon p = E/c = hν/c = h/λ_EM, so h/p = c/ν = λ_EM, the wavelength of the electromagnetic radiation",
+      "[1 mark] (b) λ = h/√(2mqV): λ_d/λ_α = √(m_αq_α/m_dq_d) = √(8/2) = 2, i.e. 2 : 1 (alpha particle has the shorter wavelength)"
+    ],
+    "finalAnswer": "λ_d : λ_α = 2 : 1",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q28"
+  },
+  {
+    "id": "C12P-SQP-2020-21-28B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Photoelectric effect: Hertz's and Lenard's observations",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "State the main implications of observations obtained from various photoelectric experiments. Can these implications be explained by wave nature of light? Justify your answer.",
+    "solutionSteps": [
+      "[1 mark] Kinetic energy of emitted electrons depends on the frequency, not on the intensity, of radiation",
+      "[1 mark] There is a threshold frequency below which no photoemission occurs however high the intensity",
+      "[1 mark] Wave nature of light cannot explain these (it predicts dependence on intensity and no threshold), whereas Einstein's photon picture does"
+    ],
+    "finalAnswer": "Wave theory cannot explain the photoelectric effect",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q28"
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-02B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Explain how does (i) photoelectric current and (ii) kinetic energy of the photoelectrons emitted in a photocell vary if the frequency of incident radiation is doubled, but keeping the intensity same? Show the graphical variation in the above two cases.",
+    "solutionSteps": [
+      "[½ mark] (i) Photoelectric current is unaffected: a photon of increased energy cannot eject more than one electron from the metal",
+      "[½ mark] Diagram: graph of photocurrent versus anode potential for ν and 2ν with the same saturation current but a larger stopping potential for 2ν",
+      "[½ mark] (ii) Kinetic energy of photoelectrons becomes more than double: K = hν − φ with φ fixed, so K(2ν) = 2hν − φ",
+      "[½ mark] Diagram: graph of K_max versus frequency (straight line with intercept ν₀ and slope h)"
+    ],
+    "finalAnswer": "Photocurrent unchanged; kinetic energy increases (more than doubles)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q2",
+    "solutionFigureSpec": "(i) Photocurrent versus potential: two curves with equal saturation current; the 2ν curve cuts the negative axis at a larger stopping potential. (ii) K_max versus ν: straight line with positive slope h cutting the ν axis at ν₀, with K at 2ν marked."
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Light of wavelength 2000 Å falls on a metal surface of work function 4.2 eV.\n(a) What is the kinetic energy (in eV) of the fastest electrons emitted from the surface?\n(b) What will be the change in the energy of the emitted electrons if the intensity of light with same wavelength is doubled?\n(c) If the same light falls on another surface of work function 6.5 eV, what will be the energy of emitted electrons?",
+    "solutionSteps": [
+      "[1 mark] (a) Photon energy = hc/λ = 6.2 eV; K_max = 6.2 − 4.2 = 2.0 eV",
+      "[1 mark] (b) Energy of emitted electrons does not depend on intensity, so it remains unchanged",
+      "[1 mark] (c) Photon energy 6.2 eV is less than the work function 6.5 eV, so no electrons are emitted"
+    ],
+    "finalAnswer": "(a) 2.0 eV; (b) unchanged; (c) no emission",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q9"
+  },
+  {
+    "id": "C12P-SQP-2022-23-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The work function for a metal surface is 4.14 eV. The threshold wavelength for this metal surface is:",
+    "options": [
+      "4125 Å",
+      "2062.5 Å",
+      "3000 Å",
+      "6000 Å"
+    ],
+    "answer": "3000 Å",
+    "solutionSteps": [
+      "[1 mark] Option (C): λ₀ = hc/φ = 12375 eV·Å / 4.14 eV ≈ 3000 Å."
+    ],
+    "finalAnswer": "3000 Å",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q11"
+  },
+  {
+    "id": "C12P-SQP-2022-23-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "ASSERTION(A): The photoelectrons produced by a monochromatic light beam incident on a metal surface have a spread in their kinetic energies. REASON(R): The energy of electrons emitted from inside the metal surface, is lost in collision with the other atoms in the metal.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "Both A and R are true and R is the correct explanation of A",
+    "solutionSteps": [
+      "[1 mark] Option (A): electrons emitted from deeper inside lose energy in collisions, so emitted electrons have a spread in kinetic energy; R correctly explains A."
+    ],
+    "finalAnswer": "Both A and R are true and R is the correct explanation of A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q18"
+  },
+  {
+    "id": "C12P-SQP-2022-23-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Radiation of frequency 10¹⁵ Hz is incident on three photosensitive surfaces A, B and C. Following observations are recorded:\nSurface A: no photoemission occurs\nSurface B: photoemission occurs but the photoelectrons have zero kinetic energy.\nSurface C: photo emission occurs and photoelectrons have some kinetic energy.\nUsing Einstein's photo-electric equation, explain the three observations.",
+    "solutionSteps": [
+      "[1 mark] Surface A: threshold frequency ν₀ is greater than 10¹⁵ Hz, so hν < φ and no photoemission is possible",
+      "[1 mark] Surface B: ν₀ equals 10¹⁵ Hz, so hν = φ; photoemission occurs with K_max = hν − φ = 0",
+      "[1 mark] Surface C: ν₀ is less than 10¹⁵ Hz, so K_max = hν − φ > 0; photoelectrons have some kinetic energy"
+    ],
+    "finalAnswer": "A: ν₀ > ν; B: ν₀ = ν; C: ν₀ < ν",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q29"
+  },
+  {
+    "id": "C12P-SQP-2022-23-29B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Experimental study of the photoelectric effect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The graph shows the variation of photocurrent for a photosensitive metal.\n(a) What does X and A on the horizontal axis represent?\n(b) Draw this graph for three different values of frequencies of incident radiation ν₁, ν₂ and ν₃ (ν₃ > ν₂ > ν₁) for the same intensity.\n(c) Draw this graph for three different values of intensities of incident radiation I₁, I₂ and I₃ (I₃ > I₂ > I₁) having the same frequency.",
+    "solutionSteps": [
+      "[½ mark] A – cut-off (stopping) potential",
+      "[½ mark] X – anode potential",
+      "[1 mark] Diagram: three curves for ν₃ > ν₂ > ν₁ with same saturation current and stopping potentials increasing with frequency",
+      "[1 mark] Diagram: three curves for I₃ > I₂ > I₁ with the same stopping potential and saturation current increasing with intensity"
+    ],
+    "finalAnswer": "A = stopping potential; X = anode potential",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of photocurrent (vertical) versus potential on the horizontal axis: curve rises from zero current at a negative point A, passes through the origin O and saturates at a constant value for positive X.",
+    "solutionFigureSpec": "(b) Three photocurrent–potential curves with the same saturation level, with stopping-potential intercepts −V₃ < −V₂ < −V₁ increasing in magnitude with frequency; (c) three curves with the same intercept −V₀ and saturation currents increasing with intensity (I₃ highest)."
+  },
+  {
     "id": "C12P-SQP-2025-26-21B",
     "classLevel": "12",
     "subject": "Physics",

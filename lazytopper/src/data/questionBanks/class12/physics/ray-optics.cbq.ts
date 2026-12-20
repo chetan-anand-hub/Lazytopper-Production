@@ -5,6 +5,128 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Refraction through a prism",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) A ray of light of wavelength λ falls normally on a right-angled isosceles prism ABC of refractive index n. Find the minimum value of refractive index n of the prism required for the total internal reflection of the light to occur on the face BC of the prism.\n(b) For any given thin prism of small angle A, refractive index n, and an incident blue light, answer the following questions.\ni. Write the formula for angle of minimum deviation for a thin prism. If the whole arrangement is immersed in a liquid of refractive index n' < n, how will the angle of minimum deviation change?\nii. For some angle of incidence on the second face of the prism, the incident blue light undergoes total internal reflection. However, a red incident light for the same angle of incidence on the second face of the prism does not undergo total internal reflection. Give reason.",
+    "solutionSteps": [
+      "[1 mark] (a) The ray meets BC at 45°; TIR needs 45° ≥ critical angle C, sin C = 1/n ≤ sin 45°, so n_min = √2",
+      "[½ mark] (b)(i) δ_m = (n − 1)A; in a liquid of index n' it becomes δ_m = (n/n' − 1)A",
+      "[½ mark] The angle of minimum deviation decreases",
+      "[1 mark] (b)(ii) Blue light has a larger refractive index than red, hence a smaller critical angle; for the same angle of incidence blue exceeds its critical angle (TIR) while red does not"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "n_min = √2; δ_m = (n − 1)A decreases in a liquid; blue has smaller critical angle",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q4",
+    "requiresDiagram": true,
+    "diagramDescription": "Right-angled isosceles prism ABC (right angle at A, 45° at B and C); a ray enters face AB normally and meets face BC at 45°."
+  },
+  {
+    "id": "C12P-APQ-2021-22T2-04B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Astronomical telescopes (refracting and reflecting)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) A given glass slab WXYZ has a curved side on the left and a plane side on the right. On the left of the curved side, XPY is air and on the right side of the plane side, WZ is water. An object is present inside the glass slab at O beyond its center of curvature C. Copy the diagram and complete the ray diagram to represent an image I as viewed from the left side. Also state whether this image is real or virtual.\n(b) In a refracting type of telescope, what is the impact on its magnifying power if the objective and eyepiece lens are interchanged? Explain your answer.\n(c) Give one advantage of using an objective lens with a large aperture in a telescope.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: rays from O reach the curved surface and refract away from the normal into air, diverging; the backward extensions meet at the image I inside the glass on the same side as O",
+      "[½ mark] The image is virtual",
+      "[1 mark] (b) m = f_o/f_e; on interchanging, m' = f_e/f_o, which is far smaller than 1, so the instrument no longer magnifies and the magnifying power decreases greatly",
+      "[½ mark] (c) A large aperture collects more light, giving a brighter image (and better resolution)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "Virtual image; magnifying power falls to f_e/f_o; large aperture gives a brighter image",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q4",
+    "requiresDiagram": true,
+    "diagramDescription": "Glass slab WXYZ with a curved (convex) left face XPY in air and plane right face WZ adjoining water; principal axis with pole P, centre of curvature C and object O beyond C; one ray from O to the curved surface is drawn.",
+    "solutionFigureSpec": "Ray from O refracting at the curved surface away from the normal; refracted rays diverging in air and, extended backwards (dotted), meeting at I on the same side as O; labels P, C, O, I."
+  },
+  {
+    "id": "C12P-APQ-2021-22T2-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Combination of thin lenses in contact",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An object is placed at a distance of 4.5 cm to the left of a convex lens A of focal length 4 cm.\n(a) Find the distance from lens A where a screen should be placed to obtain the image.\n(b) The screen is removed and the image is used as an object for a diverging lens B of focal length 2 cm so that a real image is formed at a distance of 8 cm from lens B. Find the distance between lens A and lens B.",
+    "solutionSteps": [
+      "[1 mark] (a) 1/v = 1/f + 1/u = 1/4 − 1/4.5 = 1/36, so v = 36 cm from lens A",
+      "[1 mark] (b) For lens B: f = −2 cm, v = +8 cm: 1/u = 1/v − 1/f = 1/8 + 1/2 = 5/8, so u = +1.6 cm (a virtual object, 1.6 cm beyond B)",
+      "[1 mark] Separation of the lenses = 36 − 1.6 = 34.4 cm"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(a) 36 cm; (b) 34.4 cm",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q10"
+  },
+  {
+    "id": "C12P-APQ-2021-22T2-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Refraction of light",
+    "section": "D",
+    "marks": 5,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Ria is walking slowly with her head above the water surface in the swimming pool that is about 1.5 m deep. She spots a coin at the bottom of the pool directly below. The coin appears raised to a depth that is less than the actual depth of the pool. The refractive index of water in the pool can be taken as 1.3. Ria then gets under the water and begins looking up at the water surface. A friend of hers holds a coin directly above her eyes in the air. To Ria, the coin appears to be at a height more than the actual height. In both the above cases, the virtual image of the coin is formed due to the refraction of light at the water-air interface. The bending of the light towards or away from the normal determines the position of the image formed at a distance that is more or less than its real depth/height.\n(a) State the formula Ria can use to find the apparent depth of the coin placed at the bottom of the pool.\n(b) Find the apparent depth of the coin placed at the bottom of the pool as seen by Ria from the air above the water surface.\n(c) If the water in the pool gets polluted with an unknown liquid, thereby decreasing its refractive index, what will be the effect on the apparent depth of the coin placed in water as seen by Ria above the water surface?\n(d) Represent the ray diagram for the second case when Ria looks at the coin in the air from inside the water.\n(e) Find the apparent height of the coin from the water surface as seen by Ria underwater, when the coin is in the air at a height of 1.5 m from the water surface.",
+    "solutionSteps": [
+      "[1 mark] (a) Apparent depth = real depth/refractive index of water (d' = d/n)",
+      "[1 mark] (b) d' = 1.5/1.3 ≈ 1.15 m",
+      "[1 mark] (c) A lower refractive index makes the apparent depth larger (the coin appears closer to its real depth)",
+      "[1 mark] (d) Diagram: rays from the coin in air refract at the surface into water bending towards the normal; the backward extensions meet above the coin's true position, giving a higher apparent height",
+      "[1 mark] (e) Apparent height = real height × n = 1.5 × 1.3 = 1.95 m"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "finalAnswer": "(a) d' = d/n; (b) ≈ 1.15 m; (c) apparent depth increases; (e) 1.95 m",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q12",
+    "requiresDiagram": true,
+    "diagramDescription": "Picture of an eye above water looking at a coin at the bottom of a pool with refracted rays and apparent position of the coin shown.",
+    "solutionFigureSpec": "Water surface with eye below; a coin in air above; refracted rays bending towards the normal in water; backward extensions meeting at apparent position above the real coin.",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
     "id": "C12P-APQ-2022-23-22",
     "classLevel": "12",
     "subject": "Physics",
