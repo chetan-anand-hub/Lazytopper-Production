@@ -4,7 +4,7 @@
  * generator's (scripts/c12phys/rowsToTs.mjs); pipeline.test.ts pins each pair equal, so the generator and this guard never disagree.
  */
 import { CLASS12_PHYSICS_BANNED_SUBTOPICS } from "../../../../curriculum/class12PhysicsBanned";
-import { C12_PHYS_CHAPTERS, C12_PHYS_PIN_NOTES, C12_PHYS_SECTION_MARKS, type C12PRow } from "./chapters";
+import { C12_PHYS_CHAPTERS, C12_PHYS_MULTI_KEY_SEP, C12_PHYS_PIN_NOTES, C12_PHYS_SECTION_MARKS, type C12PRow } from "./chapters";
 
 /** A stem that points at a printed figure (R5). */
 export const FIGURE_REF = /\bfigures?\b|\bfig\s*\.|\bshown\s+(?:in|below|above|here|alongside)\b|\b(?:given|following|adjoining)\s+(?:graphs?|diagrams?|circuits?|networks?)\b|\bgraphs?\s+(?:shows?|below|given)\b/i;
@@ -30,7 +30,14 @@ export const PYQ_ID = /^C12P-PYQ-(20[12]\d)(-COMPTT)?-(\d+(?:-[0-9A-Z]+)+)-(\d{2
 export const SQP_ID = /^C12P-SQP-20\d\d-\d\d-\d{2}[AB]?$/;
 /** CBSE booklets: CFPQ, APQ, question bank, case-study bank. */
 export const BOOKLET_ID = /^C12P-(?:CFPQ\d*|APQ|CBQ|CASE|PQ)-[0-9A-Za-z-]*\d[AB]?$/;
-export const NCERT_ID = /^C12P-(?:NCERT-\d{1,2}-(?:in|ex|eg)-\d{1,3}|EXEMP-\d{1,2}-[a-z]+-\d{1,3})[a-z]?[AB]?$/;
+/** NCERT (in-text, exercise, example) and Exemplar ids; an Exemplar kind may carry a digit ("mcq1", "mcq2": PHYS-NCERT-EXEMP-1). */
+export const NCERT_ID = /^C12P-(?:NCERT-\d{1,2}-(?:in|ex|eg)-\d{1,3}|EXEMP-\d{1,2}-[a-z]+\d?-\d{1,3})[a-z]?[AB]?$/;
+/** The correct options of a multiple-correct key (pinNote "multiple-correct"): every part an option, at least two, none twice. */
+export function multiKey(options: readonly string[] | undefined, answer: string | undefined): string[] | null {
+  if (!options || typeof answer !== "string") return null;
+  const parts = answer.split(C12_PHYS_MULTI_KEY_SEP);
+  return parts.length >= 2 && parts.every((x) => options.includes(x)) && new Set(parts).size === parts.length ? parts : null;
+}
 export const AUTHORED_ID = /^C12P-LT-(?:DGM-)?([A-Z]{3})-\d{3}[AB]?$/;
 
 const BANNED = new Set(CLASS12_PHYSICS_BANNED_SUBTOPICS);
@@ -101,7 +108,8 @@ export function checkC12PRows(rows: readonly C12PRow[], figureCount: (id: string
       errs.push(`${at}: printedMarks (marks printed outside 1-5) needs pinNote non-standard-pattern and differs from marks`);
     if (q.format === "MCQ" || q.format === "Assertion-Reasoning") {
       if (q.options?.length !== 4) errs.push(`${at}: needs 4 options`);
-      else if (!q.options.includes(q.answer ?? "")) errs.push(`${at}: answer not among options`);
+      else if (q.pinNote === "multiple-correct" ? !multiKey(q.options, q.answer) : !q.options.includes(q.answer ?? ""))
+        errs.push(`${at}: answer not among options${q.pinNote === "multiple-correct" ? ` (multiple-correct: options joined by "${C12_PHYS_MULTI_KEY_SEP}")` : ""}`);
     }
     if (!q.solutionSteps?.length) errs.push(`${at}: no solutionSteps`);
     else {

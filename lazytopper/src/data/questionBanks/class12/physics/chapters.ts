@@ -13,8 +13,13 @@ import { CLASS12_PHYSICS } from "../../../../curriculum/class12Physics";
  *                           generator; a content lane adds the step, then the generator lifts the pin).
  *    non-standard-pattern - PHYS-INGEST-2: a booklet question off the 2024-26 slot pattern (A 1-mark objective, B 2, C 3, D 4-mark
  *                           case, E 5-mark long): a 4-mark long answer, a 1-mark written answer, or printed marks outside 1-5 (the
- *                           row then carries the marking scheme's marks and `printedMarks`). Set by the generator; practice only. */
-export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern"] as const;
+ *                           row then carries the marking scheme's marks and `printedMarks`). Set by the generator; practice only.
+ *    multiple-correct     - PHYS-NCERT-EXEMP-1: an NCERT Exemplar "MCQ II" with more than one correct option. The board paper has no
+ *                           such item, so it is practice only; its `answer` is every correct option's text joined by " | "
+ *                           (C12_PHYS_MULTI_KEY_SEP). */
+export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct"] as const;
+/** The separator of a multiple-correct key (pinNote "multiple-correct"). Pinned equal to MULTI_KEY_SEP in scripts/c12phys/rowsToTs.mjs. */
+export const C12_PHYS_MULTI_KEY_SEP = " | ";
 export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
 
 /**

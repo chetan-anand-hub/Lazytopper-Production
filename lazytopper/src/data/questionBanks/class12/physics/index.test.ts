@@ -15,6 +15,7 @@ import {
   CHAPTER_CODES,
   MAX_PAPERS_PER_ROW,
   PHYS_MIN_CBQ_MARKS,
+  MULTI_KEY_SEP,
   PIN_NOTES,
   bankFileRows,
   cbqCapacity,
@@ -23,6 +24,7 @@ import {
 import {
   C12_PHYS_CHAPTERS,
   C12_PHYS_MIN_CBQ_MARKS,
+  C12_PHYS_MULTI_KEY_SEP,
   C12_PHYS_PIN_NOTES,
   C12_PHYS_PRINTED_SECTION,
   C12_PHYS_STORED_SECTION,
@@ -76,6 +78,7 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(Object.keys(C12_PHYS_CHAPTERS)).toHaveLength(14);
     expect(Object.fromEntries(Object.values(C12_PHYS_CHAPTERS).map((c) => [c.key, [...c.codes]]))).toEqual(CHAPTER_CODES);
     expect([...C12_PHYS_PIN_NOTES]).toEqual(PIN_NOTES);
+    expect(C12_PHYS_MULTI_KEY_SEP).toBe(MULTI_KEY_SEP);
     for (const [printed, stored] of Object.entries(C12_PHYS_STORED_SECTION)) expect(C12_PHYS_PRINTED_SECTION[stored]).toBe(printed);
     // rowsToTs.mjs reads the TypeScript curriculum as text: its reading must be the module's.
     const { chapters, bands } = readCurriculum(resolve(__dirname, "../../../../.."));
@@ -194,6 +197,14 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(checkC12PRows([good({ ...la4, pinEligible: false, pinNote: "non-standard-pattern" })])).toEqual([]);
     expect(checkC12PRows([good({ ...la4, id: "C12P-PYQ-2025-55-6-1-22", pyqYear: "2025", pyqSet: "55/6/1", pinEligible: false, pinNote: "non-standard-pattern" })])).toHaveLength(1);
     expect(checkC12PRows([good({ ...booklet, section: "D", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"], printedMarks: 6, pinEligible: false, pinNote: "non-standard-pattern" })])).toEqual([]);
+    // PHYS-NCERT-EXEMP-1: NCERT / Exemplar ids (Exemplar kinds mcq1 / mcq2); an MCQ II keeps every correct option, practice only
+    const book = { pyqYear: undefined, pyqSet: undefined, sourcePaper: "NCERT Exemplar Physics Class 12, Ch 1, Q1.8 (MCQ II)" };
+    expect(checkC12PRows([good({ ...book, id: "C12P-EXEMP-1-mcq1-3" }), good({ ...book, id: "C12P-NCERT-1-ex-12a" })])).toEqual([]);
+    const multi = { ...book, ...mcq, id: "C12P-EXEMP-1-mcq2-8", answer: "1 | 3" };
+    expect(checkC12PRows([good({ ...multi, pinEligible: false, pinNote: "multiple-correct" })])).toEqual([]);
+    expect(checkC12PRows([good(multi)])).toHaveLength(1); // a joined key without the pin is not a key
+    expect(checkC12PRows([good({ ...multi, answer: "1 | 5", pinEligible: false, pinNote: "multiple-correct" })])).toHaveLength(1);
+    expect(checkC12PRows([good({ ...multi, answer: "1", pinEligible: false, pinNote: "multiple-correct" })])).toHaveLength(1);
     expect(checkC12PRows([good({ ...booklet, section: "D", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"], printedMarks: 6 })])).toHaveLength(1);
   });
 });

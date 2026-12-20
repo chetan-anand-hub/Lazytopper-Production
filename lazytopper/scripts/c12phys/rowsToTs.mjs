@@ -102,7 +102,16 @@ export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-pra
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const PAPER_SOURCES = new Set(["board", "comptt", "sqp"]);
 /** Why a row is kept off board-pattern papers. Pinned equal to chapters.ts by index.test.ts. The generator sets the last three. */
-export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern"];
+export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct"];
+/** PHYS-NCERT-EXEMP-1: an Exemplar "MCQ II" (more than one correct option). Its key is every correct option's text joined by this
+ *  separator; the row is practice-only (pinNote multiple-correct, kept even when another pin rule also applies). */
+export const MULTI_KEY_SEP = " | ";
+/** The correct options of a multiple-correct key, or null when `answer` is not one (each part an option, at least two). */
+export function multiKey(options, answer) {
+  if (!Array.isArray(options) || typeof answer !== "string") return null;
+  const parts = answer.split(MULTI_KEY_SEP);
+  return parts.length >= 2 && parts.every((x) => options.includes(x)) && new Set(parts).size === parts.length ? parts : null;
+}
 const BLOOM = { remember: "Remembering", remembering: "Remembering", understand: "Understanding", understanding: "Understanding", apply: "Applying", applying: "Applying", analyse: "Analysing", analyze: "Analysing", analysing: "Analysing", analyzing: "Analysing", evaluate: "Evaluating", evaluating: "Evaluating", create: "Creating", creating: "Creating" };
 const GROUP_NOTE = {
   pyq: "CBSE board papers (main and compartment). Steps follow the official marking scheme.",
@@ -238,7 +247,7 @@ export function normaliseRow(r, aliases = {}) {
   if (typeof q.bloomSkill === "string" && BLOOM[q.bloomSkill.trim().toLowerCase()]) q.bloomSkill = BLOOM[q.bloomSkill.trim().toLowerCase()];
   if (Array.isArray(q.options) && q.options.length === 4 && q.options.every((o, i) => OPT_PREFIX.exec(String(o))?.[1] === "ABCD"[i]))
     q.options = q.options.map((o) => String(o).replace(OPT_PREFIX, ""));
-  if (Array.isArray(q.options) && typeof q.answer === "string" && !q.options.includes(q.answer)) {
+  if (Array.isArray(q.options) && typeof q.answer === "string" && !q.options.includes(q.answer) && q.pinNote !== "multiple-correct") {
     const m = /^\s*\(?([A-Da-d])(?:\)|\.|$)\s*(.*)$/s.exec(q.answer);
     if (m) {
       const opt = q.options["ABCD".indexOf(m[1].toUpperCase())];
@@ -300,9 +309,18 @@ export function sourcePaperOf(q) {
   if (q.source === "sqp") return `CBSE Sample Question Paper ${q.session ?? q.sourceDoc ?? ""}`.trim() + qs;
   return `${q.sourceDoc ?? (q.source === "authored" ? "LazyTopper" : q.source)}${qs}`;
 }
+/**
+ * PHYS-NCERT-EXEMP-1: an NCERT / Exemplar row's sourceDoc names the question ("NCERT Physics Part 1, Ch 3, Exercise 3.7",
+ * "NCERT Exemplar Physics Class 12, Ch 6, Q6.30 (LA)"). Its chapter ("NCERT Physics Part 1, Ch 3") is the "paper" for
+ * de-duplication (two questions of one chapter are never one question), and its book ("NCERT Physics", "NCERT Exemplar Physics
+ * Class 12") the line of CBQ_REPORT.md's per-source table.
+ */
+const BOOK_SOURCES = new Set(["ncert", "ncert-exemplar"]);
+export const bookChapterOf = (r) => (BOOK_SOURCES.has(r.source) && typeof r.sourceDoc === "string" ? r.sourceDoc.replace(/,\s*(?:Example|Exercise|Q)[^,]*$/, "") : r.sourceDoc);
+export const bookOf = (r) => (BOOK_SOURCES.has(r.source) && typeof r.sourceDoc === "string" ? bookChapterOf(r).replace(/(?:\s+Part\s+\d)?,\s*Ch\s+\d+$/, "") : r.sourceDoc);
 /** The paper (or booklet) a row was printed in: two rows of one paper are never duplicates of each other. */
 export const paperKey = (r) =>
-  r.source === "board" || r.source === "comptt" ? `${r.pyqYear} ${r.pyqSet}` : r.source === "sqp" ? `SQP ${r.session ?? r.sourceDoc ?? r.__file}` : `${r.source}: ${r.sourceDoc ?? r.__file}`;
+  r.source === "board" || r.source === "comptt" ? `${r.pyqYear} ${r.pyqSet}` : r.source === "sqp" ? `SQP ${r.session ?? r.sourceDoc ?? r.__file}` : `${r.source}: ${bookChapterOf(r) ?? r.__file}`;
 
 // ── Validation ──
 export function structuralErrors(rows, chapters) {
@@ -342,7 +360,8 @@ export function structuralErrors(rows, chapters) {
     }
     if (r.format === "MCQ" || r.format === "Assertion-Reasoning") {
       if (!Array.isArray(r.options) || r.options.length !== 4) errs.push(`${at}: an MCQ / A-R needs four options`);
-      else if (!r.options.includes(r.answer)) errs.push(`${at}: the answer "${r.answer}" is not one of the options (give the letter or the option text)`);
+      else if (r.pinNote === "multiple-correct" ? !multiKey(r.options, r.answer) : !r.options.includes(r.answer))
+        errs.push(`${at}: the answer "${r.answer}" is not ${r.pinNote === "multiple-correct" ? `two or more options joined by "${MULTI_KEY_SEP}"` : "one of the options (give the letter or the option text)"}`);
     }
     if (present(r.minutes) && (!Number.isInteger(r.minutes) || r.minutes <= 0)) errs.push(`${at}: minutes must be a positive whole number`);
     if (present(r.pinEligible) && r.pinEligible !== false) errs.push(`${at}: pinEligible, when present, must be false`);
@@ -577,6 +596,7 @@ export function plan(rows, ctx) {
     if (r.figure && !(figs.get(r.id) ?? []).length) reasons.push("figure-missing");
     if (DRAW_ASK.test(r.questionText) && !r.solutionSteps.some((s) => DIAGRAM_STEP.test(s))) reasons.push("diagram-step-missing");
     if (INTERNAL_CHOICE.test(r.questionText)) reasons.push("internal-choice");
+    if (r.pinNote === "multiple-correct") reasons.unshift("multiple-correct");
     if (reasons.length) {
       r.pinEligible = false;
       r.pinNote = reasons[0];
@@ -653,7 +673,7 @@ export function plan(rows, ctx) {
   const perPaperMap = new Map();
   for (const r of rows) {
     if (/B$/.test(r.id)) continue;
-    const k = PAPER_SOURCES.has(r.source) ? `${r.source === "sqp" ? "" : "CBSE "}${paperKey(r)}` : r.sourceDoc ?? r.source;
+    const k = PAPER_SOURCES.has(r.source) ? `${r.source === "sqp" ? "" : "CBSE "}${paperKey(r)}` : bookOf(r) ?? r.source;
     if (!perPaperMap.has(k)) perPaperMap.set(k, [0, 0, 0]);
     const t = perPaperMap.get(k);
     t[0]++;
@@ -765,10 +785,20 @@ export const CFPQ1_CHUNK_START = { c01: 3, c02: 18, c03: 32, c04: 47, c05: 61, c
 export const CFPQ2_BOOKLET = "CBSE_Competency_XII_Physics_Vol2.pdf";
 export const CFPQ2_CHUNK_START = { c01: 3, c02: 28, c03: 46, c04: 72, c05: 95, c06: 113 };
 /**
+ * PHYS-NCERT-EXEMP-1: the NCERT book PDF of a 2026-27 chapter (1-14, the books' own order): NCERT Physics Part 1 chapters 1-8 are
+ * leph101-leph108, Part 2 chapters 9-14 are leph201-leph206; NCERT Exemplar Physics chapters are leep101-leep114 (leep115,
+ * Communication Systems, is out of the syllabus).
+ */
+export function bookPdf(book, ch) {
+  if (book === "exemplar") return `leep1${String(ch).padStart(2, "0")}.pdf`;
+  return ch <= 8 ? `leph10${ch}.pdf` : `leph20${ch - 8}.pdf`;
+}
+/**
  * The official PDF a row's question figure is cropped from, under --src-root: { find, store, offset, layout } (findFigures.py reads
  * `find`; the box is stored against `store`, its page + `offset`), or null. Board rows: the QP named with the year and set. Booklet
  * and SQP rows (by their rows file): APQ -> C12_Physics_APQ_<session>[_Set<n>].pdf, SQP -> SQP_<session>.pdf, CFPQ Vol 1 chunk cNN ->
  * CFPQ1_cNN_*.pdf, stored against the whole booklet. These print one question per table row ("booklet" layout), never bilingual.
+ * NCERT / Exemplar rows -> bookPdf() ("book" layout: the figure is found by the caption the stem names).
  */
 export function figureSource(srcRoot, r) {
   if (!srcRoot || !existsSync(srcRoot)) return null;
@@ -791,6 +821,11 @@ export function figureSource(srcRoot, r) {
   if ((m = /_cfpq1_(c\d\d)_rows/.exec(file)) && CFPQ1_CHUNK_START[m[1]] !== undefined) {
     const f = names.find((n) => n.startsWith(`CFPQ1_${m[1]}_`));
     return f && has(CFPQ1_BOOKLET) ? { find: f, store: CFPQ1_BOOKLET, offset: CFPQ1_CHUNK_START[m[1]], layout: "booklet" } : null;
+  }
+  // PHYS-NCERT-EXEMP-1: NCERT and Exemplar chapters (rows files ncert_cNN_rows / exemplar_cNN_rows, NN = 2026-27 chapter).
+  if ((m = /(?:^|_)(ncert|exemplar)_c(\d\d)_rows/.exec(file))) {
+    const f = has(bookPdf(m[1], Number(m[2])));
+    return f ? { find: f, store: f, offset: 0, layout: "book" } : null;
   }
   if ((m = /_cfpq2_(c\d\d)_rows/.exec(file)) && CFPQ2_CHUNK_START[m[1]] !== undefined) {
     const f = has(`CFPQ2_${m[1]}.pdf`);
