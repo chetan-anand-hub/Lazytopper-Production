@@ -106,6 +106,8 @@ export function applyReveal(
 
 /** A bank question's model answer (steps, final answer, options with the key ✓). Null when there is nothing to show. PURE. */
 export function bankModelOf(q: {
+  /** SOLUTION-DIAGRAMS-1 — carried onto the model so the reveal can show the row's reference diagram. */
+  id?: string | number | null;
   solutionSteps?: ReadonlyArray<string> | null;
   finalAnswer?: string | null;
   options?: ReadonlyArray<string> | null;
@@ -127,7 +129,8 @@ export function bankModelOf(q: {
     : null;
   const finalAnswer = String(q.finalAnswer ?? "").trim() || (options ? null : key || null);
   if (steps.length === 0 && !finalAnswer && !(options && options.some((o) => o.correct))) return null;
-  return { steps, finalAnswer, options };
+  const questionId = q.id !== undefined && q.id !== null && String(q.id).trim() ? String(q.id) : null;
+  return questionId ? { steps, finalAnswer, options, questionId } : { steps, finalAnswer, options };
 }
 
 /** The Answer Checker's stored worked solution of a row (AC-SOLUTION-1), as lines. Null when none was stored. PURE. */

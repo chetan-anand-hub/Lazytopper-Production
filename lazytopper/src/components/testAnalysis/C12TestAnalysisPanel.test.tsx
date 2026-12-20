@@ -103,3 +103,22 @@ describe("C12-ANALYSIS-1 panel on a Class 12 paper", () => {
     expect(store.calls).toEqual([]);
   });
 });
+
+// SOLUTION-DIAGRAMS-1 — the notebook's "Open question" shows the row's reference diagram under its model answer.
+describe("C12QuestionOpen — reference diagram", () => {
+  const base = {
+    worksheetId: "ct-c12s-01--x", testTitle: "T", surface: "chapter-test", subject: "Maths", gradedAt: 1, qNumber: 7,
+    chapter: null, chapterLabel: null, subtopic: null, awarded: 1, total: 3, miss: "conceptual", knowledgeMarks: 2,
+    questionText: "Solve graphically", modelSolution: null, bankSteps: ["Diagram: ..."], finalAnswer: "Maximum Z = 18 at (4, 3)",
+  };
+  it("a bound row shows its figure (lazy); CONTROL: an unbound row shows none", async () => {
+    const { C12QuestionOpen } = await import("./C12TestAnalysisPanel");
+    const bound = render(<C12QuestionOpen row={{ ...base, id: "C12M-NCERT-12-1-5" } as never} />);
+    const img = await screen.findByRole("img", { name: /corner points O\(0, 0\)/ });
+    expect(img.getAttribute("src")).toMatch(/C12M-NCERT-12-1-5\.svg$/);
+    bound.unmount();
+    const ctl = render(<C12QuestionOpen row={{ ...base, id: "C12M-NO-SUCH-ROW" } as never} />);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(ctl.container.querySelector("figure.lt-solfig")).toBeNull();
+  });
+});

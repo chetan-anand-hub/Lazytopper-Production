@@ -37,6 +37,15 @@ const TEST_DIR = resolve(SRC, "test");
 // that lane closed, by owner ruling. Every src file must now be reachable from a live root.
 // The reason-required rule below still applies to any entry a future lane adds.
 export const ALLOWED_ORPHANS: Record<string, string> = {
+  // SOLUTION-DIAGRAMS-1 (20 Dec 2026): the diagram kit draws reference-diagram SVGs that are COMMITTED under public/figures/solutions/;
+  // the app reads only those files (via registry/assetSolutionFigures.ts), never the kit. solutionFigureAssets.guard.test.ts runs the kit,
+  // re-checks each figure against its row and pins the files byte-for-byte; kit.test.ts tests the kit. The guard-rows helper loads every bank for the guards.
+  "src/diagrams/kit/authoredFigures.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/kit/lpp.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/kit/physics.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/kit/plot.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/kit/svgDoc.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/registry/solutionFigureGuardRows.ts": "SOLUTION-DIAGRAMS-1 guard-test helper: every bank row by id for solutionFigureAssets / solutionFigureCoverage guards (would pull every bank into the app)",
   // SESSIONS-PICKER-1 (9 Dec 2026): the CANONICAL "My results" key stylesheet. Each host carries a verbatim copy instead of
   // importing it (a module shared by five route chunks became its own chunk whose name cost the entry +46 B gz, PERF-3);
   // sessionsButtonStyle.test.tsx reads it and pins every host's copy to it byte-for-byte.

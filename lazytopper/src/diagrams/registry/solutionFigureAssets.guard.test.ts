@@ -1,0 +1,182 @@
+// @vitest-environment node
+/**
+ * SOLUTION-DIAGRAMS-1 GUARD — every reference-diagram FILE bound to a model solution (registry/assetSolutionFigures.ts):
+ *   1. its row exists (Class 10 or any Class 12 bank) and, when `step` is set, that step is a marked "Diagram:" step;
+ *   2. the file is under /figures/solutions/, .svg / .png / .webp, at most 80 KB, and really is that format; an SVG has
+ *      width, height and viewBox, a <title>, and no script, event handler or external reference;
+ *   3. alt text, caption and verifiedBy are written; a source figure names its source;
+ *   4. an AUTHORED figure has a generator entry (kit/authoredFigures.ts) that regenerates the committed file BYTE-FOR-BYTE,
+ *      and passes its kit's check against the row — for "lpp": every constraint is quoted from the question text, the
+ *      corner points computed from those constraints are exactly the corner points the row's Diagram step names, and every
+ *      "through (p, q)" point the step gives lies on its line.
+ * Regenerate the authored files: LT_WRITE_SOLUTION_FIGURES=1 npx vitest run src/diagrams/registry/solutionFigureAssets.guard.test.ts
+ */
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { ALL_ASSET_FIGURE_BINDINGS, ALL_SOLUTION_FIGURE_BINDINGS } from "./index";
+import type { AssetFigureBinding } from "./computedFigureTypes";
+import { guardRowsById, isDiagramStep } from "./solutionFigureGuardRows";
+import { AUTHORED_FIGURES, renderAuthored, type AuthoredFigure } from "../kit/authoredFigures";
+import { boundaryLabel, lppCorners, parseConstraint, parsePoints } from "../kit/lpp";
+
+const PUBLIC_DIR = join(process.cwd(), "public");
+const MAX_BYTES = 80 * 1024;
+const WRITE = process.env.LT_WRITE_SOLUTION_FIGURES === "1";
+
+/** Every reason an asset binding is not acceptable ([] = acceptable). Exported shape is tested on fixtures below. */
+function assetProblems(b: AssetFigureBinding, rows: Map<string, { solutionSteps?: string[] }>): string[] {
+  const out: string[] = [];
+  const row = rows.get(b.questionId);
+  if (!row) out.push("row not found in any bank");
+  if (b.step !== undefined) {
+    const s = row?.solutionSteps?.[b.step - 1];
+    if (s === undefined) out.push(`step ${b.step} does not exist`);
+    else if (!isDiagramStep(s)) out.push(`step ${b.step} is not a Diagram: step`);
+  }
+  if (!b.filePath.startsWith("/figures/solutions/")) out.push("not under /figures/solutions/");
+  const ext = /\.(svg|png|webp)$/i.exec(b.filePath)?.[1]?.toLowerCase();
+  if (!ext) out.push("not .svg / .png / .webp");
+  if (!b.alt.trim()) out.push("no alt text");
+  if (!b.caption.trim()) out.push("no caption");
+  if (!b.verifiedBy.trim()) out.push("no verifiedBy");
+  if ((b.source.kind === "ncert" || b.source.kind === "cbse-ms") && !b.source.ref.trim()) out.push("source figure without its reference");
+  if (b.source.kind === "authored" && ext !== "svg") out.push("authored figure is not an SVG");
+  const abs = join(PUBLIC_DIR, b.filePath);
+  if (!existsSync(abs)) {
+    out.push("file missing");
+    return out;
+  }
+  if (statSync(abs).size > MAX_BYTES) out.push("over 80 KB");
+  const buf = readFileSync(abs);
+  if (ext === "png" && buf.subarray(1, 4).toString("latin1") !== "PNG") out.push("not PNG content");
+  if (ext === "webp" && (buf.toString("latin1", 0, 4) !== "RIFF" || buf.toString("latin1", 8, 12) !== "WEBP")) out.push("not WebP content");
+  if (ext === "svg") {
+    const svg = buf.toString("utf8");
+    const open = /<svg\b[^>]*>/.exec(svg)?.[0] ?? "";
+    if (!open) out.push("not SVG content");
+    for (const attr of ["width", "height", "viewBox"]) if (!new RegExp(`\\s${attr}="[^"]+"`).test(open)) out.push(`svg has no ${attr}`);
+    if (!/<title>[^<]+<\/title>/.test(svg)) out.push("svg has no <title>");
+    if (/<script\b|\son[a-z]+\s*=|(?:href|src)\s*=\s*"(?:https?:|\/\/)/i.test(svg)) out.push("svg has script / handler / external reference");
+  }
+  return out;
+}
+
+describe("solution figure ASSETS — rows, files, provenance", () => {
+  const rows = guardRowsById();
+
+  it("the seed set is bound (the pipeline is exercised end to end)", () => {
+    expect(ALL_ASSET_FIGURE_BINDINGS.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("no (question, slot, part) is bound twice across computed, crop AND asset entries", () => {
+    const keys = ALL_SOLUTION_FIGURE_BINDINGS.map((b) => `${b.questionId}|${b.slot}|${b.part ?? ""}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  for (const b of ALL_ASSET_FIGURE_BINDINGS) {
+    it(`${b.questionId}: row + Diagram step, file rules, alt / caption / provenance`, () => {
+      expect(assetProblems(b, rows)).toEqual([]);
+    });
+  }
+
+  const base: AssetFigureBinding = {
+    kind: "asset",
+    questionId: "C12M-NCERT-12-1-5",
+    slot: "solution",
+    filePath: "/figures/solutions/none/MISSING.svg",
+    alt: "a figure",
+    caption: "c",
+    source: { kind: "authored", kit: "lpp" },
+    step: 1,
+    verifiedBy: "test",
+  };
+  it("the checker REJECTS a missing file, an unknown row, a non-Diagram step, a bad folder / format, an unreferenced source", () => {
+    expect(assetProblems(base, rows)).toContain("file missing");
+    expect(assetProblems({ ...base, questionId: "NO-SUCH-ROW" }, rows)).toContain("row not found in any bank");
+    expect(assetProblems({ ...base, step: 2 }, rows)).toContain("step 2 is not a Diagram: step");
+    expect(assetProblems({ ...base, step: 99 }, rows)).toContain("step 99 does not exist");
+    expect(assetProblems({ ...base, filePath: "/figures/c12-maths/x.gif" }, rows)).toEqual(
+      expect.arrayContaining(["not under /figures/solutions/", "not .svg / .png / .webp"]),
+    );
+    expect(assetProblems({ ...base, source: { kind: "ncert", ref: " " } }, rows)).toContain("source figure without its reference");
+    expect(assetProblems({ ...base, alt: "", caption: "" }, rows)).toEqual(expect.arrayContaining(["no alt text", "no caption"]));
+  });
+});
+
+// ───────────── authored figures: regenerate + check against the row ─────────────
+
+/** The kit "lpp" check. Returns every disagreement between the figure's spec and the row ([] = the figure is the row's). */
+function lppProblems(f: AuthoredFigure, row: { questionText?: string; solutionSteps?: string[] }, step: number | undefined): string[] {
+  const out: string[] = [];
+  const q = String(row.questionText ?? "");
+  const stepText = step ? String(row.solutionSteps?.[step - 1] ?? "") : "";
+  for (const c of f.spec.constraints) {
+    if (!q.includes(c)) out.push(`constraint not in the question text: ${c}`);
+    if (!parseConstraint(c)) out.push(`constraint does not parse: ${c}`);
+  }
+  // Corner points: the spec's labels are the step's own, and the computed region's vertices are exactly those points.
+  for (const c of f.spec.corners) if (!stepText.includes(c)) out.push(`corner not in the Diagram step: ${c}`);
+  const named = parsePoints(stepText.slice(stepText.indexOf("corner points"))).map((x) => x.p);
+  const computed = lppCorners(f.spec);
+  const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
+  const same = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.y - b.y) < 1e-9;
+  if (named.length === 0) out.push("the Diagram step names no corner points");
+  for (const p of computed) if (!named.some((x) => same(x, p))) out.push(`computed corner (${r6(p.x)}, ${r6(p.y)}) is not named by the row`);
+  for (const p of named) if (!computed.some((x) => same(x, p))) out.push(`row's corner (${p.x}, ${p.y}) is not a vertex of the computed region`);
+  // Every "line (through (p, q) and (r, s))" in the step lies on that line.
+  for (const m of stepText.matchAll(/([^,;]*?=\s*[−-]?[\d./]+)\s*\(through ([^)]*\)[^)]*\))\)/g)) {
+    const eq = m[1].replace(/^.*?(?:lines?|and)\s+/, "").trim();
+    const cons = parseConstraint(eq.replace("=", "≤"));
+    if (!cons || cons.length !== 1) continue;
+    const [c] = cons;
+    for (const pt of parsePoints(m[2])) if (Math.abs(c.a * pt.p.x + c.b * pt.p.y - c.c) > 1e-9) out.push(`(${pt.p.x}, ${pt.p.y}) is not on ${eq}`);
+  }
+  // Every boundary line the figure draws is one the step names.
+  for (const c of f.spec.constraints) {
+    const lab = boundaryLabel(c);
+    if (/^[xy]\s*=\s*0$/.test(lab) || /^x, y/.test(lab)) continue;
+    if (!stepText.includes(lab)) out.push(`drawn line not named in the Diagram step: ${lab}`);
+  }
+  return out;
+}
+
+describe("solution figure ASSETS — authored figures are generated and checked against the row", () => {
+  const rows = guardRowsById();
+  const byPath = new Map(AUTHORED_FIGURES.map((f) => [f.filePath, f]));
+
+  it("every authored binding has its generator entry, and every generator entry is bound", () => {
+    const authored = ALL_ASSET_FIGURE_BINDINGS.filter((b) => b.source.kind === "authored");
+    for (const b of authored) expect(byPath.get(b.filePath)?.questionId, `${b.filePath}: no generator entry`).toBe(b.questionId);
+    for (const f of AUTHORED_FIGURES) expect(authored.some((b) => b.filePath === f.filePath), `${f.filePath}: generated but not bound`).toBe(true);
+  });
+
+  for (const f of AUTHORED_FIGURES) {
+    const binding = ALL_ASSET_FIGURE_BINDINGS.find((b) => b.filePath === f.filePath);
+    it(`${f.questionId}: the ${f.kit} figure is the row's own (computed), and the committed file is byte-identical`, () => {
+      const row = rows.get(f.questionId);
+      expect(row, `${f.questionId} not found`).toBeDefined();
+      expect(lppProblems(f, row!, binding?.step)).toEqual([]);
+      const bytes = renderAuthored(f);
+      const abs = join(PUBLIC_DIR, f.filePath);
+      if (WRITE) {
+        mkdirSync(dirname(abs), { recursive: true });
+        writeFileSync(abs, bytes);
+      }
+      expect(existsSync(abs), `${f.filePath} missing - run with LT_WRITE_SOLUTION_FIGURES=1`).toBe(true);
+      expect(readFileSync(abs, "utf8")).toBe(bytes);
+    });
+  }
+
+  it("CONTROL: the lpp check rejects a wrong corner, a constraint the row does not state, and an off-line intercept", () => {
+    const f = AUTHORED_FIGURES.find((x) => x.questionId === "C12M-NCERT-12-1-5")!;
+    const row = rows.get(f.questionId)!;
+    expect(lppProblems(f, row, 1)).toEqual([]);
+    const wrongStep = { ...row, solutionSteps: [String(row.solutionSteps![0]).replace("(4, 3) and (0, 5) marked", "(4, 2) and (0, 5) marked")] };
+    expect(lppProblems(f, wrongStep, 1).join(" | ")).toMatch(/computed corner \(4, 3\) is not named/);
+    const wrongLine = { ...f, spec: { ...f.spec, constraints: ["x + 2y ≤ 12", "3x + y ≤ 15", "x, y ≥ 0"] } };
+    expect(lppProblems(wrongLine, row, 1).join(" | ")).toMatch(/constraint not in the question text: x \+ 2y ≤ 12/);
+    const offLine = { ...row, solutionSteps: [String(row.solutionSteps![0]).replace("(through (10, 0) and (0, 5))", "(through (10, 0) and (0, 6))")] };
+    expect(lppProblems(f, offLine, 1).join(" | ")).toMatch(/\(0, 6\) is not on x \+ 2y = 10/);
+  });
+});
