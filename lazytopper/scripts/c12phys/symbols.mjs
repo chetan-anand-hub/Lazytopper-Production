@@ -44,14 +44,13 @@ function mathTextPromotes(text, start, end, base, sub) {
   return false;
 }
 
-const WORD2 = new Set(["eq", "in", "av", "th", "ec", "em", "en", "ph", "cm", "ab", "ba", "pn", "pp", "nn", "dr", "br", "fb", "rb", "ga", "wa", "gw"]);
 /** The part of a flat run after "_" that IS the subscript. "V_pI_p" means V_p I_p (first letter only); "I_rmsR" means I_rms R; "R_AB",
  *  "V_Rm", "n_Cu", "d1", "max" are whole. The rest of the run is left as ordinary text after the span. */
 export function subscriptPart(sub) {
   if (/^[α-ωΑ-Ω]$/.test(sub)) return sub;
   if (/^[A-Za-z]+\d+$|^\d+[a-z]?$/.test(sub)) return sub;
   if (/^[A-Z]{2,}$/.test(sub) || /^(Cu|Al|Fe|Si|Ge|Au|Ag)$/.test(sub) || /^[A-Z]m$/.test(sub)) return sub;
-  if (/^[a-z]{3,}$/.test(sub) || WORD2.has(sub)) return sub;
+  if (/^[a-z]{2,}$/.test(sub)) return sub;
   const lead = /^([a-z]{3,})[A-Z]/.exec(sub);
   if (lead) return lead[1];
   return sub[0];
@@ -69,12 +68,13 @@ function fixGap(s) {
   t = t.replaceAll(MICRO_SIGN, "μ");
   // 5. rare glyphs
   t = t.replace(/nᵗʰ/g, "nth").replace(/2ⁿᵈ/g, "2nd").replace(/\u1e91/g, "z\u0302");
-  t = t.replace(/(?<=[A-Za-zα-ωΑ-Ω])([ᵢᵣᵧ])/g, (_, c) => `_${RARE_SUB[c]}`);
+  t = t.replace(/([A-Za-zα-ωΑ-Ω])([ᵢᵣᵧ])/g, (_, b, c) => `\\(${b}_{${RARE_SUB[c]}}\\)`);
   // 2. ASCII-digit subscripts on a physical symbol. Greek letters (mu0, eps0, Phi0) anywhere; Latin letters as a whole token only.
   t = t.replace(/([α-ωΦΩΘ])([0-3])(?![\d.π]|[A-Za-z]{2})/g, (_, g, d) => g + SUB_DIGIT[d]);
   t = t.replace(/(?<![A-Za-z0-9_.\\/'’{])((?:[A-Za-z][0-9]){1,4})(?![0-9π]|\.\d|_)/g, (m, run, off, str) => {
     const pairs = run.length / 2;
     if (pairs === 1 && /[a-z]/.test(str[off + m.length] ?? "")) return m;
+    if (/^Q\d/.test(run) && /\bin $/.test(str.slice(Math.max(0, off - 3), off))) return m; // quadrant label "in Q1"
     return run.replace(/[0-9]/g, (d) => SUB_DIGIT[d]);
   });
   // 6. words and a times sign
@@ -85,24 +85,25 @@ function fixGap(s) {
   t = t.replace(/(?<![\w)\]¹²³⁰-⁹₀-₉.°α-ωΑ-Ωℓ′])-(?=\d)/g, "−");
   t = t.replace(/(−\d[\d.]*)(V|mV|kV)(?=$|[\s.,;)])/g, "$1 $2");
   t = t.replace(/(?<![\w)\]¹²³\u2070-\u209f.°α-ωΑ-Ωℓ′])–(?=[\dA-Za-zα-ωΔμΦ(\[])/g, "−");
+  t = t.replace(/^–(?= (?:\d|[xyz]-axis))/, "−"); // a spaced leading minus ("– 8 V", "– z-axis")
   // 4. lost subscripts on AC symbols typed flat
   t = t.replace(/(?<![A-Za-z0-9_])X([LC])(?![A-Za-z0-9_])/g, "X_$1").replace(/(?<![A-Za-z0-9_])V([LCR])(?![A-Za-z0-9_])/g, "V_$1");
   t = t.replace(/(?<![A-Za-z_])([KICVRεrv])['′]?(max|min|rms|eq)(?![A-Za-z0-9_])/g, (m, b, w) => `${b}${m.includes("'") || m.includes("′") ? "′" : ""}_${w}`);
   // 8. LaTeX braces outside a span
   t = t.replace(/\^\{([^{}]+)\}/g, "^($1)");
   // 3. underscore shorthand MathText leaves literal -> an explicit span. A Greek base with braces is wrapped too.
-  t = t.replace(new RegExp(`([${GREEK}])_\\{([^{}]+)\\}`, "g"), (_, b, sub) => wrapSubscript(b, sub));
-  t = t.replace(new RegExp(`([${SYMBOL_LETTER}ℓ][\u20d7′]?)_([A-Za-z0-9]{1,9}(?!_)|[${GREEK}])`, "g"), (m, base, rawSub, off, str) => {
+  t = t.replace(new RegExp(`(?<!\\\\\\()([${GREEK}])_\\{([^{}]+)\\}`, "g"), (_, b, sub) => wrapSubscript(b, sub));
+  t = t.replace(new RegExp(`([${SYMBOL_LETTER}ℓ][\u20d7′]?)_([A-Za-z0-9]+(?!_)|[${GREEK}])`, "g"), (m, base, rawSub, off, str) => {
     const sub = subscriptPart(rawSub);
     const end = off + base.length + 1 + sub.length;
     if (!/[\u20d7′]$/.test(base) && mathTextPromotes(str, off, end, base, sub)) return m;
     return wrapSubscript(base, sub) + rawSub.slice(sub.length);
   });
-  t = t.replace(/(?<=[\d)\]₀-₉²³]) – (?=[\d(\[A-Za-zα-ωΔμΦ])(?![a-z]{3})/g, (m, off, str) => {
-    // a range or a sentence dash between words keeps its en dash: "1 – 2 s" is rare, "rays – cancer" has a word either side
-    const left = str.slice(0, off).match(/[A-Za-zα-ωΑ-Ω]*$/)?.[0] ?? "";
-    const right = str.slice(off + 3).match(/^[A-Za-zα-ωΑ-Ω]*/)?.[0] ?? "";
-    if (left.length >= 3 || right.length >= 3) return m;
+  t = t.replace(/(?<=[\d)\]₀-₉²³]) – (?=[\d(\[A-Za-zα-ωΔμΦ\\])/g, (m, off, str) => {
+    // a range or a sentence dash keeps its en dash: a meter range "(0 – 1 A)", "step 2 – compute" (a lowercase word that is not a function)
+    if (/\(0$/.test(str.slice(0, off))) return m;
+    const right = str.slice(off + 3).match(/^[a-z]{3,}/)?.[0];
+    if (right && !/^(cos|sin|tan|log|exp)$/.test(right)) return m;
     return " − ";
   });
   return t;
@@ -156,7 +157,7 @@ export function fixPhysicsRowText(text) {
 }
 
 /** The text fields of a row that carry symbols. `subtopic`, ids and provenance are curriculum / catalogue strings and are never edited. */
-export const TEXT_FIELDS = ["questionText", "finalAnswer", "notes", "keyNote", "diagramDescription", "solutionFigureSpec", "answer"];
+export const TEXT_FIELDS = ["questionText", "finalAnswer", "keyNote", "diagramDescription", "solutionFigureSpec", "answer"];
 export const LIST_FIELDS = ["options", "solutionSteps"];
 
 /** A copy of the row with every symbol-bearing text field fixed (same keys, same order). */

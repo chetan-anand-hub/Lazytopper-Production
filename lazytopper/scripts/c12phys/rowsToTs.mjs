@@ -60,7 +60,7 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ruleMinutes, sanitiseSvg, SOLVE_RULE } from "../c12chem/rowsToTs.mjs";
 import { authoredErrors } from "./authored.mjs";
-import { fixRowSymbols } from "./symbols.mjs";
+import { fixPhysicsRowText, fixRowSymbols } from "./symbols.mjs";
 
 export { SOLVE_RULE };
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -494,9 +494,9 @@ export function toStored(r) {
   if (r.alsoIn?.length) out.alsoIn = r.alsoIn;
   if (r.figure) {
     out.requiresDiagram = true;
-    out.diagramDescription = r.figure.description;
+    out.diagramDescription = fixPhysicsRowText(r.figure.description);
   }
-  if (present(r.solutionFigure)) out.solutionFigureSpec = squash(r.solutionFigure);
+  if (present(r.solutionFigure)) out.solutionFigureSpec = fixPhysicsRowText(squash(r.solutionFigure));
   if (present(r.variantFamily)) out.variantFamily = r.variantFamily;
   if (present(r.keyNote)) out.keyNote = r.keyNote;
   if (r.pinEligible === false) {

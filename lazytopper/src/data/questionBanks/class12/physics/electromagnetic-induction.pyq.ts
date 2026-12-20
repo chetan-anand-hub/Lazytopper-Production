@@ -135,7 +135,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A small flat search coil of area 5 cm² with 140 closely wound turns is placed between the poles of a powerful magnet producing magnetic field 0·09 T and then quickly removed out of the field region. Calculate (a) change of magnetic flux through the coil, and (b) emf induced in the coil.",
     "solutionSteps": [
-      "[½ mark] (i) Δφ = φ₂ − φ₁ = 0 – NBA cos0 (flux in the field with the coil plane perpendicular)",
+      "[½ mark] (i) Δφ = φ₂ − φ₁ = 0 − NBA cos0 (flux in the field with the coil plane perpendicular)",
       "[½ mark] = 140 × 0.09 × 5×10⁻⁴ × cos0 = 63 × 10⁻⁴ Wb (6.3×10⁻³ Wb in magnitude)",
       "[½ mark] (ii) e = −Δφ/Δt",
       "[½ mark] = −63×10⁻⁴/Δt V (time interval not given in the question; official note: award this mark if the student states emf cannot be fully calculated without Δt, or takes Δφ = 0 giving e = 0 for the coil initially parallel to the field)"

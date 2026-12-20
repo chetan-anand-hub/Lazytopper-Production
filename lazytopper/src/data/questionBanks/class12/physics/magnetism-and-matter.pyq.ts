@@ -17,7 +17,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A bar magnet of magnetic moment 6 J/T is aligned at 60° with a uniform external magnetic field of 0·44 T. Calculate (a) the work done in turning the magnet to align its magnetic moment (i) normal to the magnetic field, (ii) opposite to the magnetic field, and (b) the torque on the magnet in the final orientation in case (ii).",
     "solutionSteps": [
-      "[½ mark] W = mB(cos θ₁ – cos θ₂)",
+      "[½ mark] W = mB(cos θ₁ − cos θ₂)",
       "[½ mark] (i) W = mB(cos 60° – cos 90°) = ½ × 6 × 0.44 = 1.32 J",
       "[1 mark] (ii) W = mB(cos 60° – cos 180°) = (3/2) × 6 × 0.44 = 3.96 J",
       "[1 mark] (b) τ = mB sin 180° = 0"
@@ -1327,7 +1327,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a)(i) U = −MB cos θ",
       "[½ mark] U = −5 × 0.4 × cos 0° = −2 J",
-      "[½ mark] (ii) W = MB(cos θ₁ – cos θ₂)",
+      "[½ mark] (ii) W = MB(cos θ₁ − cos θ₂)",
       "[1 mark] W = 5 × 0.4 × (1 − (−1)) = 4 J",
       "[½ mark] (b) The potential energy is minimum when the moment is aligned parallel to the field (θ = 0°), i.e. the initial orientation"
     ],

@@ -856,12 +856,12 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Particles like electron, protons and alpha particles can be used to ionize hydrogen atom. If the ionization energy of hydrogen atom is E_i and all these striking particles carry same kinetic energies, then determine which of these particles will be most effective in ionizing the hydrogen atom?\nAssume that the collisions are perfectly inelastic and it's the excess KE that is used for ionisation.",
+    "questionText": "Particles like electron, protons and alpha particles can be used to ionize hydrogen atom. If the ionization energy of hydrogen atom is \\(E_{i}\\) and all these striking particles carry same kinetic energies, then determine which of these particles will be most effective in ionizing the hydrogen atom?\nAssume that the collisions are perfectly inelastic and it's the excess KE that is used for ionisation.",
     "solutionSteps": [
-      "[½ mark] Momentum conservation during the collision: mu = (m + \\(m_{H}\\))v, where m is the mass of the ionizing particle and \\(m_{H}\\) is mass of hydrogen atom. Initial KE, K_i = (1/2)mu².",
+      "[½ mark] Momentum conservation during the collision: mu = (m + \\(m_{H}\\))v, where m is the mass of the ionizing particle and \\(m_{H}\\) is mass of hydrogen atom. Initial KE, \\(K_{i}\\) = (1/2)mu².",
       "[½ mark] Final KE, K_f = (1/2)(m + \\(m_{H}\\))v².",
-      "[1 mark] The decrease in KE is used for ionization of the H atom: (1/2)mu² − (1/2)(m + \\(m_{H}\\))v² = E_i. Substituting v = mu/(m + \\(m_{H}\\)) and transposing gives E_i = [\\(m_{H}\\)/(m + \\(m_{H}\\))]K_i.",
-      "[1 mark] Since K_i is the same for all types of striking particles, the particle with minimum mass will be most effective in ionizing the hydrogen atom. Amongst the given list, electrons having minimum mass will be most effective."
+      "[1 mark] The decrease in KE is used for ionization of the H atom: (1/2)mu² − (1/2)(m + \\(m_{H}\\))v² = \\(E_{i}\\). Substituting v = mu/(m + \\(m_{H}\\)) and transposing gives \\(E_{i}\\) = [\\(m_{H}\\)/(m + \\(m_{H}\\))]\\(K_{i}\\).",
+      "[1 mark] Since \\(K_{i}\\) is the same for all types of striking particles, the particle with minimum mass will be most effective in ionizing the hydrogen atom. Amongst the given list, electrons having minimum mass will be most effective."
     ],
     "finalAnswer": "Electrons will be most effective in ionizing the hydrogen atom.",
     "isCompetencyBased": true,

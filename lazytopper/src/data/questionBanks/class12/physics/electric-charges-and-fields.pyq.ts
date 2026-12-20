@@ -324,7 +324,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "questionText": "A simple pendulum consists of a small sphere of mass m suspended by a thread of length l. The sphere carries a positive charge q. The pendulum is placed in a uniform electric field of strength E directed vertically downwards. Find the period of oscillation of the pendulum due to the electrostatic force acting on the sphere, neglecting the effect of the gravitational force.",
     "solutionSteps": [
       "[½ mark] Diagram",
-      "[½ mark] Restoring force F_r = −qE sinφ; ma = −qE sinφ; for small φ, ma = −qEφ",
+      "[½ mark] Restoring force \\(F_{r}\\) = −qE sinφ; ma = −qE sinφ; for small φ, ma = −qEφ",
       "[½ mark] m d²x/dt² = −qE x/l, i.e. d²x/dt² = −(qE/ml) x; comparing with d²x/dt² = −ω²x gives ω = √(qE/ml)",
       "[½ mark] T = 2π/ω = 2π√(ml/qE) (angular-SHM expression also accepted; full marks for the correct answer even without intermediate steps)"
     ],
@@ -2086,10 +2086,10 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] Using Gauss's law: ∮ E⃗·ds⃗ = Q/ε₀ ⇒ E × 4πr² = (σ 4πR²)/ε₀",
       "[½ mark] E = (σ/ε₀)(R²/r²) = Q/(4πε₀r²)",
       "[½ mark] (ii) For a conducting sheet, electric field E_c = σ/ε₀.",
-      "[½ mark] For a non-conducting sheet, electric field \\(E_{n}\\)c = σ/(2ε₀).",
-      "[1 mark] Since surface charge density σ is the same, E_c = 2\\(E_{n}\\)c."
+      "[½ mark] For a non-conducting sheet, electric field E_nc = σ/(2ε₀).",
+      "[1 mark] Since surface charge density σ is the same, E_c = 2\\(E_{\\mathrm{nc}}\\)."
     ],
-    "finalAnswer": "(i) Inside: E = 0, Outside: E = Q/(4πε₀r²); (ii) E_c = 2\\(E_{n}\\)c",
+    "finalAnswer": "(i) Inside: E = 0, Outside: E = Q/(4πε₀r²); (ii) E_c = 2\\(E_{\\mathrm{nc}}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/3/1",
@@ -2467,7 +2467,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "answer": "(i) B (ii) C (iii) A (iv) C / B",
     "solutionSteps": [
       "[1 mark] (i) (B) qd(î + ĵ), since each dipole moment points from −q to +q and the two moments add",
-      "[1 mark] (ii) (C) 2, since E_axis = 2kp/r³ and \\(E_{\\mathrm{equatoria}}\\)l = kp/r³",
+      "[1 mark] (ii) (C) 2, since E_axis = 2kp/r³ and \\(E_{\\mathrm{equatorial}}\\) = kp/r³",
       "[1 mark] (iii) (A) 2.5 × 10⁻⁵ Nm, since τ = pE sin 30° = 5 × 10⁻⁸ × 10³ × 0.5",
       "[1 mark] (iv) (a) (C) ½ evr, since μ = IA = (ev/2πr)(πr²); OR (b) (B) 5.0 × 10⁻³ Am², since μ = IA = 2 × 25 × 10⁻⁴"
     ],
@@ -2526,7 +2526,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[1 mark] (ii) \\(V_{C}\\) = k(−6 μC)/(5 cm) + k(+6 μC)/(5 cm) = 0",
       "[½ mark] \\(V_{A}\\) = k(−6 μC)/(5 cm) + k(6 μC)/(15 cm)",
       "[½ mark] \\(V_{A}\\) = −7.2 × 10⁵ V",
-      "[½ mark] W = q(\\(V_{A}\\) – \\(V_{C}\\))",
+      "[½ mark] W = q(\\(V_{A}\\) − \\(V_{C}\\))",
       "[½ mark] W = 5×10⁻⁶ × (−7.2×10⁵ – 0) = −3.6 J"
     ],
     "finalAnswer": "\\(E_{A}\\) : \\(E_{B}\\) : \\(E_{C}\\) = 1 : 1 : 1; W = −3.6 J",

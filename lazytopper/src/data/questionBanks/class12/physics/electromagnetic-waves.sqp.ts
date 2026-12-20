@@ -168,9 +168,9 @@ export const C12P_ELECTROMAGNETIC_WAVES_SQP: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Electromagnetic waves with wavelength\n(i) λ₁ is suitable for radar systems used in aircraft navigation.\n(ii) λ₂ is used to kill germs in water purifiers.\n(iii) λ₃ is used to improve visibility in runways during fog and mist conditions.\nIdentify and name the part of the electromagnetic spectrum to which these radiations belong. Also arrange these wavelengths in ascending order of their magnitude.",
     "solutionSteps": [
-      "[½ mark] λ₁ – Microwave",
-      "[½ mark] λ₂ – Ultraviolet",
-      "[½ mark] λ₃ – Infrared",
+      "[½ mark] λ₁ − Microwave",
+      "[½ mark] λ₂ − Ultraviolet",
+      "[½ mark] λ₃ − Infrared",
       "[½ mark] Ascending order: λ₂ < λ₃ < λ₁"
     ],
     "finalAnswer": "λ₁ microwave, λ₂ ultraviolet, λ₃ infrared; λ₂ < λ₃ < λ₁",

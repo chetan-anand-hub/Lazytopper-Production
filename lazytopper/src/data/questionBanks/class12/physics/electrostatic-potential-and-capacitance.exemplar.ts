@@ -112,7 +112,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
       "[1 mark] For three charges on an equilateral triangle of side r: U = (1/(4πε₀r))(q₁q₂ + q₂q₃ + q₃q₁).",
       "[1 mark] (a) Neutron (u d d): sum of products = (2/3)(−1/3) + (2/3)(−1/3) + (−1/3)(−1/3) = −4/9 + 1/9 = −1/3 (in units of e²).",
       "[1 mark] U = −9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(3 × 10⁻¹⁵) = −7.68 × 10⁻¹⁴ J.",
-      "[1 mark] = −4.8 × 10⁵ eV = −0.48 MeV, about 5.11 × 10⁻⁴ of the rest energy \\(m_{n}\\)c² = 939 MeV, a very small fraction.",
+      "[1 mark] = −4.8 × 10⁵ eV = −0.48 MeV, about 5.11 × 10⁻⁴ of the rest energy \\(m_{\\mathrm{nc}}\\)² = 939 MeV, a very small fraction.",
       "[1 mark] (b) Proton (u u d): (2/3)(2/3) + (2/3)(−1/3) + (2/3)(−1/3) = 4/9 − 4/9 = 0, so U = 0."
     ],
     "finalAnswer": "(a) U = −7.68 × 10⁻¹⁴ J = −0.48 MeV ≈ 5.11 × 10⁻⁴ of the neutron's rest energy (b) U = 0 for the proton",

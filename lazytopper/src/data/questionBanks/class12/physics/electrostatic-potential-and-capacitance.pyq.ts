@@ -462,7 +462,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] (a) Diagram: dipole of charges ±q, separation 2a, placed at angle θ to the uniform field E",
       "[½ mark] Torque τ = p × E, |τ| = pE sinθ",
       "[½ mark] Work done dW = τ dθ = pE sinθ dθ; W = pE ∫ sinθ dθ = pE[−cosθ] between θ₁ and θ₂",
-      "[½ mark] For θ₁ = 0, θ₂ = θ: W = pE(1 – cosθ), the potential energy (taking U = 0 at θ = 90°, U = −pE cosθ = −p·E)",
+      "[½ mark] For θ₁ = 0, θ₂ = θ: W = pE(1 − cosθ), the potential energy (taking U = 0 at θ = 90°, U = −pE cosθ = −p·E)",
       "[1 mark] Stable equilibrium: when the dipole is parallel to the electric field",
       "[1 mark] Unstable equilibrium: when the dipole is antiparallel to the electric field",
       "[½ mark] (b) No, the potential need not be zero where the electric field is zero",
@@ -691,7 +691,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "qLE",
       "zero",
       "– qLE",
-      "– 2 qEL"
+      "− 2 qEL"
     ],
     "answer": "– qLE",
     "solutionSteps": [
@@ -2553,11 +2553,11 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "In the circuit three ideal cells of e.m.f. V, V and 2V are connected to a resistor of resistance R, a capacitor of capacitance C and another resistor of resistance 2R as shown in figure. In the steady state find (i) the potential difference between P and Q and (ii) potential difference across capacitor C.",
     "solutionSteps": [
       "[½ mark] Steady state: no current through C; loop current i = (2V – V)/(R + 2R) = V/3R",
-      "[½ mark] (i) \\(V_{P}\\) – \\(V_{Q}\\) = −V – iR",
-      "[½ mark] \\(V_{P}\\) – \\(V_{Q}\\) = −4V/3",
-      "[½ mark] (ii) \\(V_{P}\\) – \\(V_{Q}\\) = −V + \\(V_{C}\\) gives \\(V_{C}\\) = −V/3 (magnitude V/3)"
+      "[½ mark] (i) \\(V_{P}\\) − \\(V_{Q}\\) = −V – iR",
+      "[½ mark] \\(V_{P}\\) − \\(V_{Q}\\) = −4V/3",
+      "[½ mark] (ii) \\(V_{P}\\) − \\(V_{Q}\\) = −V + \\(V_{C}\\) gives \\(V_{C}\\) = −V/3 (magnitude V/3)"
     ],
-    "finalAnswer": "\\(V_{P}\\) – \\(V_{Q}\\) = −4V/3; \\(V_{C}\\) = −V/3",
+    "finalAnswer": "\\(V_{P}\\) − \\(V_{Q}\\) = −4V/3; \\(V_{C}\\) = −V/3",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -3162,7 +3162,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "A point charge of 10 nC is fixed at the origin of x-y plane. A second point charge of – 20 nC is moved from point (5 cm, 0) to point (0, 5 cm). The change in the potential energy of the system of the two charges is :",
     "options": [
       "36 μJ",
-      "– 36 μJ",
+      "− 36 μJ",
       "72 μJ",
       "0"
     ],
@@ -3190,9 +3190,9 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "A point charge of 20 nC is fixed at the origin of x-y plane. The work done in taking a second point charge of – 50 nC from point (4 cm, 0) to point (0, 5 cm) is :",
     "options": [
       "45 μJ",
-      "– 45 μJ",
+      "− 45 μJ",
       "90 μJ",
-      "– 90 μJ"
+      "− 90 μJ"
     ],
     "answer": "45 μJ",
     "solutionSteps": [
@@ -3303,16 +3303,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a region electric field is given by E = 4x î N/C. The potential difference between points A (x = 1 m) and B (x = 3 m), (\\(V_{A}\\) – \\(V_{B}\\)) is",
+    "questionText": "In a region electric field is given by E = 4x î N/C. The potential difference between points A (x = 1 m) and B (x = 3 m), (\\(V_{A}\\) − \\(V_{B}\\)) is",
     "options": [
       "−16 V",
       "16 V",
-      "– 8 V",
+      "− 8 V",
       "8 V"
     ],
     "answer": "16 V",
     "solutionSteps": [
-      "[1 mark] Option (B): \\(V_{A}\\) – \\(V_{B}\\) = ∫ from x=1 to 3 of E dx = ∫ 4x dx = 2(3² − 1²) = 16 V."
+      "[1 mark] Option (B): \\(V_{A}\\) − \\(V_{B}\\) = ∫ from x=1 to 3 of E dx = ∫ 4x dx = 2(3² − 1²) = 16 V."
     ],
     "authoredStepIdx": [
       0
@@ -3869,7 +3869,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "Zero",
     "solutionSteps": [
-      "[1 mark] Option (A): R and S are at equal distances from each charge, so they are at equal potentials: \\(V_{R}\\) = \\(V_{S}\\) and W = q(\\(V_{S}\\) – \\(V_{R}\\)) = 0."
+      "[1 mark] Option (A): R and S are at equal distances from each charge, so they are at equal potentials: \\(V_{R}\\) = \\(V_{S}\\) and W = q(\\(V_{S}\\) − \\(V_{R}\\)) = 0."
     ],
     "authoredStepIdx": [
       0
@@ -3893,16 +3893,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Assume that the surface charge density of the Earth is 1 electron charge/m². The potential of the Earth’s surface (radius 6400 km) will be :",
     "options": [
-      "– 0·12 V",
-      "– 0·21 V",
+      "− 0·12 V",
+      "− 0·21 V",
       "+ 2·1 V",
       "+ 1·2 V"
     ],
-    "answer": "– 0·12 V",
+    "answer": "− 0·12 V",
     "solutionSteps": [
       "[1 mark] Option (A): V = σR/ε₀ = (−1.6×10⁻¹⁹ × 6.4×10⁶)/(8.85×10⁻¹²) ≈ −0.12 V (negative surface charge)."
     ],
-    "finalAnswer": "– 0·12 V",
+    "finalAnswer": "− 0·12 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",

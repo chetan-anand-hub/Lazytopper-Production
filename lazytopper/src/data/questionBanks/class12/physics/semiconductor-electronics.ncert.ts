@@ -35,10 +35,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of pentavalent As. Calculate the number of electrons and holes. Given that n_i = 1.5 × 10¹⁶ m⁻³.",
+    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of pentavalent As. Calculate the number of electrons and holes. Given that \\(n_{i}\\) = 1.5 × 10¹⁶ m⁻³.",
     "solutionSteps": [
       "[1 mark] Donor density \\(N_{D}\\) = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³; thermally generated electrons (~10¹⁶ m⁻³) are negligible, so n_e ≈ \\(N_{D}\\) = 5 × 10²² m⁻³.",
-      "[1 mark] Using n_e n_h = n_i²: n_h = (1.5 × 10¹⁶)²/(5 × 10²²).",
+      "[1 mark] Using n_e n_h = \\(n_{i}\\)²: n_h = (1.5 × 10¹⁶)²/(5 × 10²²).",
       "[1 mark] n_h = 2.25 × 10³²/5 × 10²² ≈ 4.5 × 10⁹ m⁻³."
     ],
     "finalAnswer": "n_e ≈ 5 × 10²² m⁻³, n_h ≈ 4.5 × 10⁹ m⁻³",

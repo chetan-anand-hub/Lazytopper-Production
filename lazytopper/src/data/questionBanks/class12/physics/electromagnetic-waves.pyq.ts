@@ -3495,9 +3495,9 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "questionText": "In an electromagnetic wave, the electric field (E) and the magnetic field (B) oscillate along x-axis and y-axis respectively. The wave is propagating along :",
     "options": [
       "z-axis",
-      "– z-axis",
+      "− z-axis",
       "x-axis",
-      "– y-axis"
+      "− y-axis"
     ],
     "answer": "z-axis",
     "solutionSteps": [

@@ -1083,7 +1083,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     ],
     "answer": "Angle of incidence is equal to angle of emergence",
     "solutionSteps": [
-      "[1 mark] Option B: When i = e, the prism produces minimum deviation (which is non-zero for n ≠ \\(n_{\\mathrm{surroundi}}\\)ng and A ≠ 0), whereas options A, C, and D give δ = 0."
+      "[1 mark] Option B: When i = e, the prism produces minimum deviation (which is non-zero for n ≠ \\(n_{\\mathrm{surrounding}}\\) and A ≠ 0), whereas options A, C, and D give δ = 0."
     ],
     "finalAnswer": "B. Angle of incidence is equal to angle of emergence",
     "isCompetencyBased": false,

@@ -1248,7 +1248,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q24B",
-    "solutionFigureSpec": "Two circuit diagrams: (1) Forward bias with variable battery, switch, milliammeter (mA) in series with p-n diode (p to +, n to −), and voltmeter (V) in parallel across diode. (2) Reverse bias with variable battery, switch, microammeter (μA) in series with p-n diode (n to +, p to −), and voltmeter (V) across diode. Third figure: V–I graph with +V (V) and +I (mA) in Q₁ showing flat current up to ~0.7 V then exponential rise, and −V (V) and −I (μA) in Q₃ showing tiny flat reverse current until sharp vertical drop at breakdown voltage V_br."
+    "solutionFigureSpec": "Two circuit diagrams: (1) Forward bias with variable battery, switch, milliammeter (mA) in series with p-n diode (p to +, n to −), and voltmeter (V) in parallel across diode. (2) Reverse bias with variable battery, switch, microammeter (μA) in series with p-n diode (n to +, p to −), and voltmeter (V) across diode. Third figure: V–I graph with +V (V) and +I (mA) in Q1 showing flat current up to ~0.7 V then exponential rise, and −V (V) and −I (μA) in Q3 showing tiny flat reverse current until sharp vertical drop at breakdown voltage V_br."
   },
   {
     "id": "C12P-PYQ-2023-55-1-1-25",
@@ -1500,7 +1500,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     ],
     "answer": "5 × 10⁹ m⁻³",
     "solutionSteps": [
-      "[1 mark] Option (C): nₑnₕ = n_i² ⇒ nₑ = (1.5 × 10¹⁶)²/(4.5 × 10²²) = 5 × 10⁹ m⁻³."
+      "[1 mark] Option (C): nₑnₕ = \\(n_{i}\\)² ⇒ nₑ = (1.5 × 10¹⁶)²/(4.5 × 10²²) = 5 × 10⁹ m⁻³."
     ],
     "finalAnswer": "5 × 10⁹ m⁻³",
     "isCompetencyBased": false,
@@ -2351,10 +2351,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of boron. Calculate the concentration of holes and electrons, given that n_i = 1.5 × 10¹⁶ m⁻³. Is the doped crystal n-type or p-type?",
+    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of boron. Calculate the concentration of holes and electrons, given that \\(n_{i}\\) = 1.5 × 10¹⁶ m⁻³. Is the doped crystal n-type or p-type?",
     "solutionSteps": [
-      "[½ mark] n_e n_h = n_i² and n_h ≈ 5 × 10²² m⁻³",
-      "[½ mark] n_e = n_i²/n_h = (1.5 × 10¹⁶)² / (5 × 10²²)",
+      "[½ mark] n_e n_h = \\(n_{i}\\)² and n_h ≈ 5 × 10²² m⁻³",
+      "[½ mark] n_e = \\(n_{i}\\)²/n_h = (1.5 × 10¹⁶)² / (5 × 10²²)",
       "[½ mark] n_e = 4.5 × 10⁹ m⁻³",
       "[½ mark] Since n_h > n_e, it is a p-type crystal."
     ],
@@ -3004,7 +3004,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a)(i) Trivalent dopant",
       "[½ mark] (ii) p-type semiconductor",
-      "[½ mark] (b) nₑnₕ = n_i², so nₑ = n_i²/nₕ",
+      "[½ mark] (b) nₑnₕ = \\(n_{i}\\)², so nₑ = \\(n_{i}\\)²/nₕ",
       "[½ mark] nₑ = (5×10⁸)²/(8×10¹²) = 3.125×10⁴ m⁻³"
     ],
     "finalAnswer": "Trivalent dopant, p-type; nₑ = 3.125 × 10⁴ m⁻³",
@@ -3466,7 +3466,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "A semiconductor has equal electron and hole concentration of 3 × 10⁸ m⁻³. On doping with a certain impurity, the hole concentration increases to 6 × 10¹⁰ m⁻³.\n(a) What type of semiconductor is obtained on doping ?\n(b) Calculate the new electron concentration of the semiconductor.\n(c) How does the energy gap of semiconductor change with doping ? Draw the energy band diagram for it.",
     "solutionSteps": [
       "[½ mark] (a) p-type (hole concentration exceeds electron concentration)",
-      "[1 mark] (b) n_i = 3×10⁸ m⁻³; nₑnₕ = n_i² ⇒ nₑ = (3×10⁸)²/(6×10¹⁰)",
+      "[1 mark] (b) \\(n_{i}\\) = 3×10⁸ m⁻³; nₑnₕ = \\(n_{i}\\)² ⇒ nₑ = (3×10⁸)²/(6×10¹⁰)",
       "[½ mark] nₑ = 1.5×10⁶ m⁻³",
       "[½ mark] (c) Energy gap remains (essentially) unchanged on doping; an acceptor level appears just above the valence band edge",
       "[½ mark] Diagram: energy band diagram showing \\(E_{C}\\), \\(E_{V}\\) and the acceptor level \\(E_{A}\\) slightly above \\(E_{V}\\)"
@@ -3560,7 +3560,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Write two points of difference between intrinsic and extrinsic semiconductors.",
     "solutionSteps": [
-      "[1 mark] Intrinsic: pure semiconductor with nₑ = nₕ = n_i (equal electron and hole concentrations); Extrinsic: doped semiconductor in which nₑ ≠ nₕ (majority and minority carriers).",
+      "[1 mark] Intrinsic: pure semiconductor with nₑ = nₕ = \\(n_{i}\\) (equal electron and hole concentrations); Extrinsic: doped semiconductor in which nₑ ≠ nₕ (majority and minority carriers).",
       "[1 mark] Intrinsic: conductivity is low and depends only on temperature; Extrinsic: conductivity is much higher and can be controlled by the doping concentration."
     ],
     "authoredStepIdx": [
@@ -3587,10 +3587,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A p-type or n-type semiconductor can be converted into a p-n junction by doping it with suitable impurity. The motion of majority charge carriers causes diffusion current across the junction while the barrier electric field causes motion of minority carriers for drift current. In case of unbiased diode, the diffusion and drift current are equal. This equilibrium is disturbed by the biasing batteries. Diodes, therefore, allow currents in one direction. This property of diode is used in making rectifiers.\n(i) Silicon is doped with which of the following to obtain p-type semiconductor ?\n(A) Phosphorus (B) Arsenic (C) Boron (D) Antimony\n(ii) A semiconductor has an electron concentration of 5 × 10²² m⁻³. The concentration of holes is (given n_i = 1.5 × 10¹⁶ m⁻³)\n(A) 5 × 10²² m⁻³ (B) 1.5 × 10⁶ m⁻³ (C) 9 × 10⁸ m⁻³ (D) 4.5 × 10⁹ m⁻³\n(iii) During forward biasing of a p-n junction diode, the\n(A) current is mainly due to drifting of majority carriers.\n(B) current is mainly due to drifting of minority carriers.\n(C) diffusion and drift currents are equal.\n(D) current is of the order of 1 A.\n(iv) The threshold voltage for silicon diode is about\n(A) 0.2 V (B) 0.5 V (C) 0.7 V (D) 1.5 V\nOR\n(iv) When we dope Ge with a pentavalent element, four of its electrons bond with four germanium neighbours but fifth electron remains weakly bound. The ionisation energy for this electron is about\n(A) 0.01 eV (B) 0.05 eV (C) 0.1 eV (D) 0.15 eV",
+    "questionText": "A p-type or n-type semiconductor can be converted into a p-n junction by doping it with suitable impurity. The motion of majority charge carriers causes diffusion current across the junction while the barrier electric field causes motion of minority carriers for drift current. In case of unbiased diode, the diffusion and drift current are equal. This equilibrium is disturbed by the biasing batteries. Diodes, therefore, allow currents in one direction. This property of diode is used in making rectifiers.\n(i) Silicon is doped with which of the following to obtain p-type semiconductor ?\n(A) Phosphorus (B) Arsenic (C) Boron (D) Antimony\n(ii) A semiconductor has an electron concentration of 5 × 10²² m⁻³. The concentration of holes is (given \\(n_{i}\\) = 1.5 × 10¹⁶ m⁻³)\n(A) 5 × 10²² m⁻³ (B) 1.5 × 10⁶ m⁻³ (C) 9 × 10⁸ m⁻³ (D) 4.5 × 10⁹ m⁻³\n(iii) During forward biasing of a p-n junction diode, the\n(A) current is mainly due to drifting of majority carriers.\n(B) current is mainly due to drifting of minority carriers.\n(C) diffusion and drift currents are equal.\n(D) current is of the order of 1 A.\n(iv) The threshold voltage for silicon diode is about\n(A) 0.2 V (B) 0.5 V (C) 0.7 V (D) 1.5 V\nOR\n(iv) When we dope Ge with a pentavalent element, four of its electrons bond with four germanium neighbours but fifth electron remains weakly bound. The ionisation energy for this electron is about\n(A) 0.01 eV (B) 0.05 eV (C) 0.1 eV (D) 0.15 eV",
     "solutionSteps": [
       "[1 mark] (i) (C) Boron (trivalent acceptor impurity gives p-type)",
-      "[1 mark] (ii) (D) 4.5 × 10⁹ m⁻³ [nₑnₕ = n_i² ⇒ nₕ = (1.5×10¹⁶)²/(5×10²²) = 4.5×10⁹ m⁻³]",
+      "[1 mark] (ii) (D) 4.5 × 10⁹ m⁻³ [nₑnₕ = \\(n_{i}\\)² ⇒ nₕ = (1.5×10¹⁶)²/(5×10²²) = 4.5×10⁹ m⁻³]",
       "[1 mark] (iii) (A) current is mainly due to drifting of majority carriers",
       "[1 mark] (iv) (C) 0.7 V OR (A) 0.01 eV"
     ],
@@ -3682,7 +3682,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "How are charge carriers created in an intrinsic semiconductor ? Explain.",
     "solutionSteps": [
       "[1 mark] At 0 K all valence electrons are in covalent bonds and there are no free carriers; at higher temperature thermal energy breaks some covalent bonds (electrons jump from the valence band to the conduction band across the energy gap)",
-      "[1 mark] Each broken bond gives a free electron and leaves a vacancy (hole): electron–hole pairs are created in equal numbers, nₑ = nₕ = n_i"
+      "[1 mark] Each broken bond gives a free electron and leaves a vacancy (hole): electron–hole pairs are created in equal numbers, nₑ = nₕ = \\(n_{i}\\)"
     ],
     "authoredStepIdx": [
       0,
@@ -3895,7 +3895,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The hole concentration in an intrinsic semiconductor is 5 × 10⁸ m⁻³. When it is doped with certain impurity, the electron concentration becomes 4 × 10¹² m⁻³. Find the new value of the hole concentration. Also identify the type of new semiconductor formed after doping.",
     "solutionSteps": [
-      "[1 mark] Intrinsic: n_i = 5×10⁸ m⁻³; nₑnₕ = n_i² ⇒ nₕ = (5×10⁸)²/(4×10¹²)",
+      "[1 mark] Intrinsic: \\(n_{i}\\) = 5×10⁸ m⁻³; nₑnₕ = \\(n_{i}\\)² ⇒ nₕ = (5×10⁸)²/(4×10¹²)",
       "[1 mark] nₕ = 6.25×10⁴ m⁻³; since nₑ >> nₕ the semiconductor is n-type"
     ],
     "authoredStepIdx": [
@@ -3984,10 +3984,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms per m³. It is doped with 5 × 10²² atoms per m³ of Arsenic. Calculate the majority and minority carrier concentration in the doped silicon. (Given : n_i = 1·5 × 10¹⁶ m⁻³)",
+    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms per m³. It is doped with 5 × 10²² atoms per m³ of Arsenic. Calculate the majority and minority carrier concentration in the doped silicon. (Given : \\(n_{i}\\) = 1·5 × 10¹⁶ m⁻³)",
     "solutionSteps": [
       "[1 mark] Arsenic is a donor: majority carriers (electrons) nₑ ≈ \\(N_{D}\\) = 5 × 10²² m⁻³",
-      "[1 mark] Minority (holes): nₕ = n_i²/nₑ = (1.5×10¹⁶)²/(5×10²²) = 4.5 × 10⁹ m⁻³"
+      "[1 mark] Minority (holes): nₕ = \\(n_{i}\\)²/nₑ = (1.5×10¹⁶)²/(5×10²²) = 4.5 × 10⁹ m⁻³"
     ],
     "authoredStepIdx": [
       0,

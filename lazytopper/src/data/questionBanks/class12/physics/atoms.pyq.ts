@@ -2174,9 +2174,9 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "The ionisation energy of the hydrogen atom, in Bohr model, is :",
     "options": [
-      "– 3·4 eV",
+      "− 3·4 eV",
       "3·4 eV",
-      "– 13·6 eV",
+      "− 13·6 eV",
       "13·6 eV"
     ],
     "answer": "13·6 eV",
@@ -2795,15 +2795,15 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "questionText": "In Bohr model of the hydrogen atom, the potential energy of electron in the ground state is :",
     "options": [
       "13·6 eV",
-      "– 13·6 eV",
+      "− 13·6 eV",
       "27·2 eV",
-      "– 27·2 eV"
+      "− 27·2 eV"
     ],
-    "answer": "– 27·2 eV",
+    "answer": "− 27·2 eV",
     "solutionSteps": [
       "[1 mark] Option (D): In the ground state total energy E = −13.6 eV, kinetic energy = +13.6 eV and potential energy = 2E = −27.2 eV."
     ],
-    "finalAnswer": "– 27·2 eV",
+    "finalAnswer": "− 27·2 eV",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/2",

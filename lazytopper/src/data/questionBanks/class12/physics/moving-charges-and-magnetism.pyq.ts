@@ -380,7 +380,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A proton, a deuteron and an alpha particle, are accelerated through the same potential difference and then subjected to a uniform magnetic field B, perpendicular to the direction of their motions. Compare (i) their kinetic energies, and (ii) if the radius of the circular path described by proton is 5 cm, determine the radii of the paths described by deuteron and alpha particle.",
     "solutionSteps": [
       "[½ mark] Relation between kinetic energy and accelerating potential: qV = ½mv²",
-      "[1 mark] Proton ½\\(m_{p}\\)v₁² = qV; deuteron ½\\(m_{d}\\)v₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
+      "[1 mark] Proton ½\\(m_{\\mathrm{pv}}\\)₁² = qV; deuteron ½\\(m_{\\mathrm{dv}}\\)₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
       "[½ mark] Radius of the path: Bqv = mv²/r, so r = mv/Bq (= 5 cm for the proton)",
       "[1 mark] r₁ : r₂ : r₃ = 5 : 5√2 : 5√2 (i.e. 1 : √2 : √2), so r_d = \\(r_{α}\\) ≈ 7.07 cm"
     ],
@@ -2986,7 +2986,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer of resistance 100 Ω is converted into an ammeter of range (0 − 1 A) using a resistance of 0·1 Ω. The ammeter will show full scale deflection for a current of about",
+    "questionText": "A galvanometer of resistance 100 Ω is converted into an ammeter of range (0 – 1 A) using a resistance of 0·1 Ω. The ammeter will show full scale deflection for a current of about",
     "options": [
       "0.1 mA",
       "1 mA",
@@ -3149,7 +3149,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer of resistance 50 Ω is converted into a voltmeter of range (0 − 2 V) using a resistor of 1.0 kΩ. If it is to be converted into a voltmeter of range (0 − 10 V), the resistance required will be",
+    "questionText": "A galvanometer of resistance 50 Ω is converted into a voltmeter of range (0 – 2 V) using a resistor of 1.0 kΩ. If it is to be converted into a voltmeter of range (0 – 10 V), the resistance required will be",
     "options": [
       "4.8 kΩ",
       "5.0 kΩ",
@@ -3281,7 +3281,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer shows full scale deflection for a current I_g. If a shunt of resistance S₁ is connected to the galvanometer, it gets converted into an ammeter of range (0 − I). When resistance of the shunt is made S₂, its range becomes (0 − 2I). Then (S₁/S₂) is",
+    "questionText": "A galvanometer shows full scale deflection for a current I_g. If a shunt of resistance S₁ is connected to the galvanometer, it gets converted into an ammeter of range (0 – I). When resistance of the shunt is made S₂, its range becomes (0 – 2I). Then (S₁/S₂) is",
     "options": [
       "(I + I_g)/(I − I_g)",
       "(I − I_g)/(I + I_g)",
@@ -3337,7 +3337,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer of resistance 100 Ω gives full scale deflection for a current of 1.0 mA. It is converted into an ammeter of range (0 − 1 A). The resistance of the ammeter will be close to",
+    "questionText": "A galvanometer of resistance 100 Ω gives full scale deflection for a current of 1.0 mA. It is converted into an ammeter of range (0 – 1 A). The resistance of the ammeter will be close to",
     "options": [
       "0.1 Ω",
       "0.8 Ω",
@@ -4153,7 +4153,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] (b) Force per length between parallel currents: F = (μ₀/4π)(2I₁I₂/r)L",
       "[½ mark] Force on the near side MN (distance l): \\(F_{\\mathrm{MN}}\\) = (μ₀/4π)(2I₁I₂/l)l, towards the wire",
       "[½ mark] Force on the far side KP (distance 2l): \\(F_{\\mathrm{KP}}\\) = (μ₀/4π)(2I₁I₂/2l)l, away from the wire; no net force from MK and NP",
-      "[½ mark] Net force F = \\(F_{\\mathrm{MN}}\\) – \\(F_{\\mathrm{KP}}\\) = μ₀I₁I₂/(4π) (attractive)"
+      "[½ mark] Net force F = \\(F_{\\mathrm{MN}}\\) − \\(F_{\\mathrm{KP}}\\) = μ₀I₁I₂/(4π) (attractive)"
     ],
     "finalAnswer": "(a) v = 0 or B ∥ v; (b) F = μ₀I₁I₂/4π towards the wire",
     "isCompetencyBased": true,
@@ -4715,7 +4715,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer having a coil resistance of 48 Ω shows full-scale deflection for a current of 2·0 A. It can be converted into an ammeter of range (0 − 10 A) by connecting :",
+    "questionText": "A galvanometer having a coil resistance of 48 Ω shows full-scale deflection for a current of 2·0 A. It can be converted into an ammeter of range (0 – 10 A) by connecting :",
     "options": [
       "in series a resistance of 8 Ω",
       "in parallel a resistance of 8 Ω",
@@ -5149,7 +5149,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer of resistance 27 Ω is converted into an ammeter of range (0 − 10 mA) using a resistance of 3 Ω. The galvanometer will show full scale deflection for a current of about –",
+    "questionText": "A galvanometer of resistance 27 Ω is converted into an ammeter of range (0 – 10 mA) using a resistance of 3 Ω. The galvanometer will show full scale deflection for a current of about –",
     "options": [
       "10 mA",
       "100 mA",
@@ -5521,7 +5521,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer of resistance G is converted into a voltmeter of range (0 − V) by connecting a resistor of 250 Ω with it. If resistor of 250 Ω is replaced by another resistor of 900 Ω, its range becomes (0 − 3 V). The resistance G of the galvanometer is :",
+    "questionText": "A galvanometer of resistance G is converted into a voltmeter of range (0 – V) by connecting a resistor of 250 Ω with it. If resistor of 250 Ω is replaced by another resistor of 900 Ω, its range becomes (0 – 3 V). The resistance G of the galvanometer is :",
     "options": [
       "150 Ω",
       "125 Ω",
@@ -5938,7 +5938,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) The field of the wire at the loop and the area vector of the loop are both normal to the plane of the loop (A ∥ B)",
       "[½ mark] τ = IA × B = 0",
-      "[½ mark] (ii) The forces on the sides MN and OP (perpendicular to the wire) are equal and opposite and cancel; the forces on the two sides parallel to the wire are attractive and repulsive: F_net = \\(F_{\\mathrm{MP}}\\) – \\(F_{\\mathrm{NO}}\\)",
+      "[½ mark] (ii) The forces on the sides MN and OP (perpendicular to the wire) are equal and opposite and cancel; the forces on the two sides parallel to the wire are attractive and repulsive: F_net = \\(F_{\\mathrm{MP}}\\) − \\(F_{\\mathrm{NO}}\\)",
       "[½ mark] F_net = (μ₀/2π) I₁I₂ l (1/d₁ − 1/d₂), with I₁ = 2 A, I₂ = 1 A, l = 10 cm, d₁ = 1 cm, d₂ = 6 cm",
       "[½ mark] F_net = 2×10⁻⁷ × 2 × 1 × 0.1 × (100 − 100/6)",
       "[½ mark] ≈ 3.34 × 10⁻⁶ N; the loop is attracted towards the wire (net force towards the wire, i.e. to the left)"

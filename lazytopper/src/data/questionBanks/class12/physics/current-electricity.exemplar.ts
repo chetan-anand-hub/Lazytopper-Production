@@ -335,7 +335,7 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
       "[1 mark] Series: \\(R_{S}\\) = R₁ + ... + Rₙ = R_max + (other positive terms) > R_max.",
       "[1 mark] Physically: in parallel, R_min alone offers one route and the other (n − 1) resistors add more routes, so more current flows than through R_min alone; in series every resistor adds to the opposition."
     ],
-    "finalAnswer": "1/\\(R_{P}\\) = Σ1/R_i > 1/\\(R_{\\mathrm{min}}\\), so \\(R_{P}\\) < R_min; \\(R_{S}\\) = ΣR_i > R_max. In parallel each extra resistor adds a path for current; in series each adds opposition.",
+    "finalAnswer": "1/\\(R_{P}\\) = Σ1/\\(R_{i}\\) > 1/\\(R_{\\mathrm{min}}\\), so \\(R_{P}\\) < R_min; \\(R_{S}\\) = Σ\\(R_{i}\\) > R_max. In parallel each extra resistor adds a path for current; in series each adds opposition.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 3, Q3.23 (SA)"
   },

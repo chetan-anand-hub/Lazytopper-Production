@@ -333,7 +333,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "In the circuit given below, find the voltmeter reading across a 4 Ω resistor.",
     "solutionSteps": [
       "[½ mark] Equivalent resistance of the loop branch with the 4 Ω resistor: R₁ = 2 + 4 + 2 = 8 Ω; in parallel with the 8 Ω resistor: 1/R₂ = 1/8 + 1/8, so R₂ = 4 Ω",
-      "[½ mark] R₂ in series with 2 Ω and 2 Ω: \\(R_{\\mathrm{equivalen}}\\)t = 2 + 4 + 2 = 8 Ω",
+      "[½ mark] R₂ in series with 2 Ω and 2 Ω: \\(R_{\\mathrm{equivalent}}\\) = 2 + 4 + 2 = 8 Ω",
       "[½ mark] Current from the battery I = V/R = 16/8 = 2 A",
       "[½ mark] Let I₁ be the current through the 8 Ω branch containing the 4 Ω resistor and I₂ the current through the other 8 Ω resistor: I₁ + I₂ = 2 A",
       "[½ mark] Equal potential across the two parallel branches: 8 × I₂ = 8 × I₁, so I₁ = I₂ = 1 A",
@@ -4889,9 +4889,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Define 'emf' of a cell. Derive expression for the equivalent emf and the equivalent internal resistance of two cells connected in series.",
     "solutionSteps": [
       "[½ mark] The emf of a cell is the potential difference between its two electrodes when no current is drawn from it",
-      "[½ mark] Diagram: cells (ε₁, r₁) and (ε₂, r₂) connected in series between A and C with B between them; \\(V_{A}\\) – \\(V_{B}\\) = ε₁ − Ir₁",
-      "[½ mark] \\(V_{B}\\) – \\(V_{C}\\) = ε₂ − Ir₂",
-      "[½ mark] \\(V_{A}\\) – \\(V_{C}\\) = (ε₁ + ε₂) − I(r₁ + r₂)",
+      "[½ mark] Diagram: cells (ε₁, r₁) and (ε₂, r₂) connected in series between A and C with B between them; \\(V_{A}\\) − \\(V_{B}\\) = ε₁ − Ir₁",
+      "[½ mark] \\(V_{B}\\) − \\(V_{C}\\) = ε₂ − Ir₂",
+      "[½ mark] \\(V_{A}\\) − \\(V_{C}\\) = (ε₁ + ε₂) − I(r₁ + r₂)",
       "[½ mark] For an equivalent cell \\(V_{\\mathrm{AC}}\\) = \\(ε_{\\mathrm{eq}}\\) − I \\(r_{\\mathrm{eq}}\\), so \\(ε_{\\mathrm{eq}}\\) = ε₁ + ε₂",
       "[½ mark] \\(r_{\\mathrm{eq}}\\) = r₁ + r₂"
     ],
@@ -5337,7 +5337,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] A and C joined: the cells E₁ (r = 1 Ω) and E₂ (r = 3 Ω) form a closed loop with the same current I",
       "[½ mark] I = (E₁ + E₂)/(r₁ + r₂) = (6 + 4)/(1 + 3) = 2.5 A",
-      "[½ mark] \\(V_{B}\\) – \\(V_{C}\\) = E₂ − I r₂ = 4 − 2.5 × 3",
+      "[½ mark] \\(V_{B}\\) − \\(V_{C}\\) = E₂ − I r₂ = 4 − 2.5 × 3",
       "[½ mark] = −3.5 V, i.e. the magnitude of potential difference between B and C is 3.5 V"
     ],
     "authoredStepIdx": [
@@ -5646,7 +5646,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) The two Kirchhoff’s rules are based on law of conservation of two physical quantities. Name the quantities.\n(b) Find magnitude and direction of current in 1 Ω resistor in the given circuit.",
     "solutionSteps": [
       "[1 mark] (a) Junction rule is based on conservation of charge; loop rule on conservation of energy",
-      "[1 mark] (b) Taking V = \\(V_{P}\\) – \\(V_{Q}\\) and the cell polarities from the figure, the currents from P to Q are (V + 6)/3 (left branch), V/1 (middle) and (V – 9)/5 (right branch)",
+      "[1 mark] (b) Taking V = \\(V_{P}\\) − \\(V_{Q}\\) and the cell polarities from the figure, the currents from P to Q are (V + 6)/3 (left branch), V/1 (middle) and (V – 9)/5 (right branch)",
       "[1 mark] Junction rule: (V + 6)/3 + V + (V – 9)/5 = 0 ⇒ 23V = −3 ⇒ V = −3/23 V; current in 1 Ω = 3/23 A ≈ 0.13 A, from Q to P"
     ],
     "authoredStepIdx": [

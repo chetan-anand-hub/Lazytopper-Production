@@ -41,12 +41,12 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a 'n'-type wafer is created by doping Si crystal having 5 × 10²⁸ atoms/m³ with 1 ppm concentration of As. On the surface 200 ppm Boron is added to create 'P' region in this wafer. Considering n_i = 1.5 × 10¹⁶ m⁻³, (i) Calculate the densities of the charge carriers in the n and p regions. (ii) Comment which charge carriers would contribute largely for the reverse saturation current when diode is reverse biased.",
+    "questionText": "Suppose a 'n'-type wafer is created by doping Si crystal having 5 × 10²⁸ atoms/m³ with 1 ppm concentration of As. On the surface 200 ppm Boron is added to create 'P' region in this wafer. Considering \\(n_{i}\\) = 1.5 × 10¹⁶ m⁻³, (i) Calculate the densities of the charge carriers in the n and p regions. (ii) Comment which charge carriers would contribute largely for the reverse saturation current when diode is reverse biased.",
     "solutionSteps": [
       "[1 mark] n region: n_e = \\(N_{D}\\) = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³.",
-      "[1 mark] Minority holes: n_h = n_i²/n_e = (1.5 × 10¹⁶)²/(5 × 10²²) = 4.5 × 10⁹ m⁻³.",
+      "[1 mark] Minority holes: n_h = \\(n_{i}\\)²/n_e = (1.5 × 10¹⁶)²/(5 × 10²²) = 4.5 × 10⁹ m⁻³.",
       "[1 mark] p region: n_h = \\(N_{A}\\) = 200 × 10⁻⁶ × 5 × 10²⁸ = 1 × 10²⁵ m⁻³ (far more than the electrons of the n-type wafer there).",
-      "[1 mark] Minority electrons: n_e = n_i²/n_h = 2.25 × 10³²/10²⁵ = 2.25 × 10⁷ m⁻³.",
+      "[1 mark] Minority electrons: n_e = \\(n_{i}\\)²/n_h = 2.25 × 10³²/10²⁵ = 2.25 × 10⁷ m⁻³.",
       "[1 mark] (ii) The reverse saturation current is carried by minority carriers: the holes of the n region (4.5 × 10⁹ m⁻³) contribute far more than the minority electrons of the p region."
     ],
     "finalAnswer": "(i) n region: n_e = 5 × 10²² m⁻³, n_h = 4.5 × 10⁹ m⁻³; p region: n_h = 1 × 10²⁵ m⁻³, n_e = 2.25 × 10⁷ m⁻³ (ii) the minority holes of the n region",
