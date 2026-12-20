@@ -204,7 +204,10 @@ test("a 38-question graded sheet as real text: every page has text, cut by the r
   expect(text.pages.length).toBeLessThanOrEqual(Math.ceil(planned * 1.35) + 1);
   for (const [i, p] of text.pages.entries()) expect(p.bodyItems, `page ${i + 1} has body text`).toBeGreaterThan(0);
   const expected = Array.from({ length: total }, (_, i) => `Making your PDF… page ${i + 1} of ${total}`);
-  expect(result.labels).toEqual([...expected, expected[total - 1]]);
+  // DOWNLOAD-ROBUST-1: the text path first counts its figures ("preparing figures X of N"), then the pages exactly as before.
+  const firstPage = result.labels.findIndex((l) => / page \d+ of \d+$/.test(l));
+  expect(result.labels.slice(0, firstPage).every((l) => /preparing figures \d+ of \d+$/.test(l))).toBe(true);
+  expect(result.labels.slice(firstPage)).toEqual([...expected, expected[total - 1]]);
 });
 
 test("40,000 CSS px marker document: each of 40 bars appears exactly once across all pages (no band-boundary duplication)", async ({ page }) => {

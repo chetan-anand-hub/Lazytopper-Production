@@ -118,7 +118,8 @@ window.__gs = {
       const t0 = performance.now();
       // the progress the download button would show: every (done, total) the export reports, in order
       const progress = [];
-      const onProgress = (done, total) => progress.push([done, total]);
+      // DOWNLOAD-ROBUST-1: the figures phase is its own count; the PAGE progress (the clean-progress rule) is recorded as before.
+      const onProgress = (done, total, phase) => { if (phase !== "figures") progress.push([done, total]); };
       const file = kind === "ws" ? await mod.exportGradedWorksheetPdf({ ...props, onProgress, ...(render ? { render } : {}) }) : await mod.exportGradedCheckImprovePdf(props, { onProgress, ...(render ? { render } : {}) });
       return { ok: true, file, ms: Math.round(performance.now() - t0), encodings: [...mod.lastPdfPageEncodings()], render: mod.lastPdfRender(), progress };
     } catch (e) {

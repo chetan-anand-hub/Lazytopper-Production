@@ -1,4 +1,5 @@
 import { stripStepMarks } from "../../lib/marks/objectiveSteps";
+import { pdfProgressFraction } from "../worksheet/pdfExportStatus";
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
 import { attemptedMarksLine, attemptedMarksOf, scorePercentLabel } from "../../lib/scorePercent";
 import { createPortal } from "react-dom";
@@ -1022,6 +1023,10 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
             ))}
           </div>
         )}
+        {/* DOWNLOAD-ROBUST-1: a bar under the busy download (figures, then pages) - a long sheet never looks frozen. */}
+        {pdfProgress && pdfProgressFraction(pdfProgress) !== null ? (
+          <progress className="lt-sc__pdfbar" max={1} value={pdfProgressFraction(pdfProgress) ?? 0} aria-label="PDF progress" data-testid="scorecard-pdf-progress" />
+        ) : null}
         {pdfError ? (
           <p className="lt-sc__pdferr" role="alert" data-testid="scorecard-pdf-error">
             {pdfError}
@@ -1374,6 +1379,7 @@ const SC_CSS = `
 .lt-sc__fbslot:empty { display: none; }
 .lt-sc__foot { font-size: 11.5px; color: #6b7a90; margin: 14px 0 0; line-height: 1.5; }
 .lt-sc__pdferr { font-size: 13px; color: #b42318; margin: 12px 0 0; line-height: 1.45; }
+.lt-sc__pdfbar { display: block; width: 100%; height: 6px; margin: 10px 0 0; accent-color: hsl(152, 55%, 45%); }
 
 /* ── Mobile: bottom sheet + stacked groups/buttons (reflow at 1024px) ── */
 @media (max-width: 1023px) {

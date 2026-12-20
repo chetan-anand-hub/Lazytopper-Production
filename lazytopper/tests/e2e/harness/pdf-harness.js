@@ -76,8 +76,9 @@ export function longSheet(n, tag = "") {
 }
 
 const labels = [];
-function onProgress(done, total) {
-  const l = pdfProgressLabel(done, total);
+function onProgress(done, total, phase) {
+  // DOWNLOAD-ROBUST-1: the figures phase ("preparing figures X of N") comes before the pages.
+  const l = pdfProgressLabel(done, total, phase);
   labels.push(l);
   document.getElementById("progress").textContent = l;
 }

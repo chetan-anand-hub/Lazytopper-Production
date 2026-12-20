@@ -52,6 +52,8 @@ export default function ShareSheet({ variant: liveVariant, onClose }: { variant:
   const [status, setStatus] = useState<Status>("drawing");
   const [hint, setHint] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // DOWNLOAD-ROBUST-1: the share text + link shown for manual copying when the clipboard refuses.
+  const [manualText, setManualText] = useState<string | null>(null);
   const gen = useRef(0);
 
   const nav = browserNavigator();
@@ -127,10 +129,32 @@ export default function ShareSheet({ variant: liveVariant, onClose }: { variant:
         if (outcome === "needs-tap") setHint(L.tapAgain);
         else if (outcome === "failed") setHint(L.failed);
         else if (channel === "instagram" && outcome === "downloaded") setHint(L.instagramHint);
+        // DOWNLOAD-ROBUST-1: a blocked wa.me window is said, with the way out (Copy link) - never a silent no-op.
+        else if (channel === "whatsapp" && outcome === "downloaded") setHint(L.whatsappBlocked);
         else if (channel === "whatsapp" && outcome !== "shared" && outcome !== "cancelled") setHint(L.whatsappHint);
       })
       .catch(() => setHint(L.failed))
       .finally(() => setBusy(false));
+  };
+
+  // DOWNLOAD-ROBUST-1: "Copy link" - the share sentence with its link, for a desktop with no OS share sheet.
+  const copyLink = () => {
+    const text = (current ?? images.story ?? images.square)?.text ?? shareLink(variant.surface);
+    setHint(null);
+    setManualText(null);
+    const clip = typeof navigator !== "undefined" ? navigator.clipboard : undefined;
+    if (clip && typeof clip.writeText === "function") {
+      clip.writeText(text).then(
+        () => setHint(L.copied),
+        () => {
+          setManualText(text);
+          setHint(L.copyFailed);
+        },
+      );
+    } else {
+      setManualText(text);
+      setHint(L.copyFailed);
+    }
   };
 
   return (
@@ -189,7 +213,7 @@ export default function ShareSheet({ variant: liveVariant, onClose }: { variant:
             </button>
           )}
           <button type="button" className="lt-shs__act" disabled={!current || busy} onClick={() => go("whatsapp")} data-testid="share-ch-whatsapp">
-            {L.whatsapp}
+            {canShareFiles ? L.whatsapp : L.whatsappWeb}
           </button>
           <button type="button" className="lt-shs__act" disabled={!images.story || busy} onClick={() => go("instagram")} data-testid="share-ch-instagram">
             {/* Desktop cannot hand a file to Instagram: say what the button really does. */}
@@ -198,11 +222,19 @@ export default function ShareSheet({ variant: liveVariant, onClose }: { variant:
           <button type="button" className="lt-shs__act" disabled={!current || busy} onClick={() => go("download")} data-testid="share-ch-download">
             {L.download}
           </button>
+          {!canShareFiles && (
+            <button type="button" className="lt-shs__act" onClick={copyLink} data-testid="share-ch-copy">
+              {L.copyLink}
+            </button>
+          )}
         </div>
         {hint && (
-          <p className="lt-shs__hint" role="status">
+          <p className="lt-shs__hint" role="status" data-testid="share-hint">
             {hint}
           </p>
+        )}
+        {manualText && (
+          <textarea className="lt-shs__manual" readOnly value={manualText} rows={3} data-testid="share-manual-text" onFocus={(e) => e.currentTarget.select()} />
         )}
       </div>
     </div>
@@ -247,4 +279,5 @@ const SHS_CSS = `
 .lt-shs__act--primary { grid-column: 1 / -1; background: hsl(152, 55%, 45%); }
 .lt-shs__act:disabled { opacity: 0.55; cursor: progress; }
 .lt-shs__hint { margin: 12px 0 0; font-size: 13px; color: #f0cf9a; }
+.lt-shs__manual { width: 100%; box-sizing: border-box; margin: 8px 0 0; border-radius: 10px; padding: 8px; font: 13px/1.4 "Inter", ui-sans-serif, system-ui, sans-serif; color: #0c1830; }
 `;

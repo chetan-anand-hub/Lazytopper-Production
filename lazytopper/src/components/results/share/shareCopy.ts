@@ -91,6 +91,12 @@ export const SHARE_PANEL_LABELS = {
   instagramHint: "Saved. Open Instagram, add to your Story and pick this image.",
   whatsappHint: "Image saved - attach it in WhatsApp.",
   tapAgain: "Tap again to share.",
+  // DOWNLOAD-ROBUST-1: a desktop (no file sharing) gets three honest ways out, never a silent no-op.
+  whatsappWeb: "Open WhatsApp Web",
+  copyLink: "Copy link",
+  copied: "Copied - paste it in WhatsApp or anywhere.",
+  copyFailed: "Couldn't copy - select the text below and copy it.",
+  whatsappBlocked: "WhatsApp didn't open (blocked by the browser). Image saved - use Copy link.",
   close: "Close",
 } as const;
 
