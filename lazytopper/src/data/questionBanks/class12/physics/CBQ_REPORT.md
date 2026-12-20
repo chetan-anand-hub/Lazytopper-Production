@@ -24,7 +24,7 @@
 | CBSE Competency Focused Practice Questions Vol 1 (2023) | 226 | 453 | 429 | 95% |
 | CBSE Competency Focused Practice Questions Vol 2 | 177 | 346 | 251 | 73% |
 | NCERT Exemplar Physics Class 12 | 413 | 932 | 208 | 22% |
-| NCERT Physics | 153 | 415 | 84 | 20% |
+| NCERT Physics | 246 | 654 | 122 | 19% |
 | SQP 2025-26 | 33 | 70 | 32 | 46% |
 | SQP 2026-27 | 33 | 70 | 28 | 40% |
 
@@ -32,11 +32,11 @@
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 525 | 218 | 218 | 72 |
-| B (2 marks) | 343 | 133 | 266 | 2 |
-| C (3 marks) | 311 | 141 | 423 | 6 |
+| A (1 mark) | 532 | 218 | 218 | 74 |
+| B (2 marks) | 381 | 138 | 276 | 3 |
+| C (3 marks) | 350 | 147 | 441 | 6 |
 | D (4 marks) | 51 | 49 | 196 | 17 |
-| E (5 marks) | 167 | 66 | 330 | 3 |
+| E (5 marks) | 174 | 68 | 340 | 3 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
@@ -48,12 +48,12 @@
 | Electromagnetic Induction | III-IV | 110 | 49 | 104 |
 | Alternating Current | III-IV | 108 | 44 | 89 |
 | Electromagnetic Waves | V-VI | 85 | 26 | 54 |
-| Ray Optics and Optical Instruments | V-VI | 129 | 61 | 160 |
-| Wave Optics | V-VI | 77 | 31 | 72 |
-| Dual Nature of Radiation and Matter | VII-VIII | 89 | 37 | 82 |
-| Atoms | VII-VIII | 88 | 39 | 82 |
-| Nuclei | VII-VIII | 51 | 18 | 40 |
-| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 99 | 46 | 107 |
+| Ray Optics and Optical Instruments | V-VI | 165 | 69 | 186 |
+| Wave Optics | V-VI | 82 | 31 | 72 |
+| Dual Nature of Radiation and Matter | VII-VIII | 102 | 37 | 82 |
+| Atoms | VII-VIII | 101 | 41 | 86 |
+| Nuclei | VII-VIII | 65 | 21 | 48 |
+| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 109 | 46 | 107 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -61,13 +61,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 453 | 213 | 213 |
-| B (2 marks) | 5 | 323 | 127 | 254 |
-| C (3 marks) | 7 | 288 | 133 | 399 |
+| A (1 mark) | 16 | 458 | 213 | 213 |
+| B (2 marks) | 5 | 360 | 132 | 264 |
+| C (3 marks) | 7 | 327 | 139 | 417 |
 | D (4 marks) | 2 | 34 | 34 | 136 |
-| E (5 marks) | 3 | 122 | 57 | 285 |
+| E (5 marks) | 3 | 129 | 59 | 295 |
 
-Pinnable families (an OR pair is one): 1220; CBQ families: 564 (1287 marks).
+Pinnable families (an OR pair is one): 1308; CBQ families: 577 (1325 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
 The same conditions hold up to 204 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).

@@ -169,7 +169,10 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "6000 Å (or 6×10⁻⁷ m)",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q18"
+    "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q18",
+    "alsoIn": [
+      "NCERT Physics Part 2, Ch 10, Exercise 10.4"
+    ]
   },
   {
     "id": "C12P-APQ-2023-24-S2-24",

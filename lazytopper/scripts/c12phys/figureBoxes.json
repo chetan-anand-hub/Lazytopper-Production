@@ -5110,6 +5110,140 @@
   "reviewed": false,
   "note": "book caption"
  },
+ "C12P-NCERT-9-eg-1": {
+  "pdf": "leph201.pdf",
+  "figures": [],
+  "reviewed": false,
+  "note": "caption Fig. 9.6 not found"
+ },
+ "C12P-NCERT-9-eg-2": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     217.9,
+     591.2,
+     465.1,
+     725.2
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-9-eg-8": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     239.5,
+     502.1,
+     444.3,
+     607.1
+    ],
+    "page": 18
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-9-ex-4": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     70,
+     338,
+     380,
+     462
+    ],
+    "page": 29
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-9-ex-17": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     235.3,
+     653,
+     461.5,
+     727.2
+    ],
+    "page": 30
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-9-ex-29": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     170,
+     78,
+     560,
+     292
+    ],
+    "page": 26
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-9-ex-30": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     124.8,
+     95,
+     525.5,
+     203.2
+    ],
+    "page": 33
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-9-ex-31": {
+  "pdf": "leph201.pdf",
+  "figures": [
+   {
+    "bbox": [
+     136.8,
+     319.5,
+     329.8,
+     484.7
+    ],
+    "page": 33
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-NCERT-14-eg-4": {
+  "pdf": "leph206.pdf",
+  "figures": [
+   {
+    "bbox": [
+     124.4,
+     427.9,
+     324.1,
+     605.9
+    ],
+    "page": 15
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
  "C12P-PYQ-2023-55-1-1-02": {
   "pdf": "QP_2023_55-1-1.pdf",
   "figures": [

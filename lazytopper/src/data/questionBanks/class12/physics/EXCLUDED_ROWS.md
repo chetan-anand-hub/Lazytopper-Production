@@ -124,3 +124,5 @@ names the other paper(s); the copy is listed here.
 | C12P-EXEMP-14-vsa-21 | NCERT Exemplar Physics Class 12, Ch 14, Q14.21 (VSA) | out of the 2026-27 syllabus: Transistor amplifiers are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor). |
 | C12P-EXEMP-14-vsa-22 | NCERT Exemplar Physics Class 12, Ch 14, Q14.22 (VSA) | out of the 2026-27 syllabus: Transistor amplifiers are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor). |
 | C12P-NCERT-7-ex-6 | NCERT Physics Part 1, Ch 7, Exercise 7.6 | out of the 2026-27 syllabus: Free oscillations of an LC circuit are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: LC oscillations). |
+| C12P-NCERT-10-eg-2 | NCERT Physics Part 2, Ch 10, Example 10.2 | out of the 2026-27 syllabus: Polaroids and polarisation are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation). |
+| C12P-NCERT-10-ex-4 | NCERT Physics Part 2, Ch 10, Exercise 10.4 | duplicate of C12P-APQ-2023-24-S2-18 (similarity 1) |
