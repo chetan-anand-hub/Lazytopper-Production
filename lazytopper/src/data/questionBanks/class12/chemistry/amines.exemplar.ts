@@ -1321,7 +1321,7 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] (ii) p-CH₃C₆H₄N₂⁺Cl⁻ + CuCN → p-CH₃C₆H₄CN (Sandmeyer), then H₃O⁺/heat hydrolysis gives p-toluic acid (p-CH₃C₆H₄COOH)."
     ],
     "finalAnswer": "See steps.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-9-sa-60",
@@ -1342,7 +1342,7 @@ export const C12C_AMINES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Hydrolyse p-nitroacetanilide with aqueous acid/alkali to obtain p-nitroaniline."
     ],
     "finalAnswer": "See steps.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-9-sa-61",

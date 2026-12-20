@@ -913,7 +913,7 @@ export const C12C_ELECTROCHEMISTRY_EXEMPLAR: C12CRow[] = [
       "[1 mark] Mass of Ag = (108 / 96500) × 600 = 0.671 g."
     ],
     "finalAnswer": "Different: Cu = 0.197 g, Ag = 0.671 g",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-2-sa-33",

@@ -665,7 +665,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] p° = 2.8 × (5 + 1.304) / 5 = 3.53 kPa."
     ],
     "finalAnswer": "(i) 23 g mol⁻¹; (ii) 3.53 kPa",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-ex-20",
@@ -815,7 +815,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Molarity = 4 / 0.8 = 5 M."
     ],
     "finalAnswer": "5 M",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-ex-27",
@@ -876,7 +876,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] For 1.5 mg: mass of solution = 1000.47 × 1.5 / 466.5 = 3.22 g ≈ 3.2 g."
     ],
     "finalAnswer": "≈ 3.2 g of solution",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-ex-30",
@@ -939,7 +939,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] ΔTf = i Kf m = 1.0634 × 1.86 × 0.3265 = 0.65 K."
     ],
     "finalAnswer": "≈ 0.65 K",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "pinEligible": false,
     "pinNote": "thin-5-mark"
   },
@@ -964,7 +964,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Hence van't Hoff factor = 1.0753 and Ka = 3.07 × 10⁻³."
     ],
     "finalAnswer": "i = 1.0753; Ka = 3.07 × 10⁻³",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "pinEligible": false,
     "pinNote": "thin-5-mark"
   },
@@ -1049,7 +1049,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] The observed partial pressures (and total vapour pressure, e.g. 562.1 against an ideal 672.0 mm Hg at x = 0.360) are lower than ideal, so the solution shows negative deviation (A–B interactions stronger than A–A and B–B)."
     ],
     "finalAnswer": "Negative deviation from Raoult's law",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-ex-38",
@@ -1091,7 +1091,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] x(N₂) = 6004 / 6.51 × 10⁷ = 9.22 × 10⁻⁵."
     ],
     "finalAnswer": "x(O₂) = 4.6 × 10⁻⁵; x(N₂) = 9.22 × 10⁻⁵",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-ex-40",
@@ -1234,7 +1234,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Mole fraction of KI = 0.1205 / (0.1205 + 4.444) = 0.0264."
     ],
     "finalAnswer": "(a) 1.506 mol kg⁻¹ (≈1.5); (b) 1.448 mol L⁻¹ (≈1.45); (c) 0.0264 (≈0.0263)",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-in-6",
@@ -1275,7 +1275,7 @@ export const C12C_SOLUTIONS_NCERT: C12CRow[] = [
       "[1 mark] Mass of CO₂ = 0.042 × 44 = 1.85 g."
     ],
     "finalAnswer": "≈ 1.85 g (0.042 mol) of CO₂",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-NCERT-1-in-8",

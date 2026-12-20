@@ -1567,7 +1567,7 @@ export const C12C_BIOMOLECULES_AUTHORED: C12CRow[] = [
       "[½ mark] the carbonyl group is an aldehyde (–CHO) group."
     ],
     "finalAnswer": "(a) C-1 and C-5, hemiacetal; (b) α; anomers differ only at C-1; (c) no Schiff's test / no NaHSO₃ adduct; pentaacetate does not react with NH₂OH; (d) n-hexane: straight chain; (e) gluconic acid: CHO group",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Fischer projection of D-glucose (I, carbons numbered 1–6) and the Haworth projection of a D-glucopyranose (II) with the C-1 OH below the ring.",
     "variantFamily": "BIO-DGM-haworth"

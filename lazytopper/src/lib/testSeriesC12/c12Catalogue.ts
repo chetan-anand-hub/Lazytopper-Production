@@ -74,8 +74,8 @@ export const C12_FM_BLUEPRINT_OF: Readonly<Record<C12Product, readonly FmSection
   applied: C12_FM_BLUEPRINT,
   chemistry: C12_CHEM_FM_BLUEPRINT,
 };
-/** Competency-based marks per full paper: Maths >= 40 of 80 (owner 12 Dec); Chemistry >= 35 of 70 (half, the plan's >= 50%). */
-export const C12_FM_MIN_CBQ_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 40, applied: 40, chemistry: 35 };
+/** Competency-based marks per full paper: Maths >= 40 of 80 (owner 12 Dec); Chemistry >= 39 of 70 (>= 55%, owner 20 Dec 2026). */
+export const C12_FM_MIN_CBQ_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 40, applied: 40, chemistry: 39 };
 /** The marks of a row in each section of a product's paper (Maths A1 B2 C3 D5 E4; Chemistry A1 B2 C3 D4 E5). PURE. */
 export function c12SectionMarks(product: C12Product): Readonly<Record<C12Section, number>> {
   const out = {} as Record<C12Section, number>;

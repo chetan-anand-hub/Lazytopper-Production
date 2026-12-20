@@ -196,7 +196,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] A strong acid lowers the concentration of CN⁻ (HCN is a weak acid, so CN⁻ is removed as HCN), which retards the reaction and lowers the cyanohydrin yield."
     ],
     "finalAnswer": "See steps.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-8-la-50",
@@ -871,7 +871,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Pentan-3-one has no CH₃CO⁻ group and gives no iodoform."
     ],
     "finalAnswer": "Iodoform test.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-8-sa-21",
@@ -996,7 +996,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Alcohols are much weaker than carboxylic acids. Order: FCH₂COOH > ClCH₂COOH > C₆H₅CH₂COOH > CH₃COOH > CH₃CH₂OH."
     ],
     "finalAnswer": "FCH₂COOH > ClCH₂COOH > C₆H₅CH₂COOH > CH₃COOH > CH₃CH₂OH",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-8-sa-28",
@@ -1017,7 +1017,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Cross-products: 3-hydroxy-2,4-dimethylpentanal (propanal enolate + 2-methylpropanal) and 3-hydroxy-2,2-dimethylpentanal (2-methylpropanal enolate + propanal), so a mixture of four aldols is obtained."
     ],
     "finalAnswer": "Cross aldol condensation gives four products.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-8-sa-29",

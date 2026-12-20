@@ -1973,7 +1973,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_AUTHORED: C12CRow[] = [
       "[½ mark] B (ketone) does not."
     ],
     "finalAnswer": "(a) A 2-methylpropene, B butan-2-one, C butanal, D butanoic acid; (b) tertiary, no α-H, dehydrated; (c) PCC mild; (d) Tollens' test",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Four reactions: 2-methylpropan-2-ol and butan-2-ol over Cu at 573 K (A, B); butan-1-ol with PCC (C) and with acidified KMnO₄ (D)."
   },

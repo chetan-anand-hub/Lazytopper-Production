@@ -1179,7 +1179,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Cold water therefore contains more dissolved oxygen, which makes aquatic species more comfortable."
     ],
     "finalAnswer": "Oxygen is more soluble in cold water.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-1-sa-42",
@@ -1200,7 +1200,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
       "[1 mark] (b) CO₂ is dissolved in soda water under high pressure. On opening, the pressure drops to atmospheric, the solubility falls and the excess CO₂ escapes as bubbles, so it fizzes."
     ],
     "finalAnswer": "See steps.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-1-sa-43",
@@ -1240,7 +1240,7 @@ export const C12C_SOLUTIONS_EXEMPLAR: C12CRow[] = [
       "[1 mark] So the snow melts even below 0 °C (depression of freezing point), and the road is cleared."
     ],
     "finalAnswer": "Depression of freezing point.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "variantFamily": "NEAR-EXEMP-1-sa-44"
   },
   {
