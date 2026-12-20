@@ -1,0 +1,82 @@
+[
+ {
+  "inSyllabus2026_27": true,
+  "source": "authored",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "options": [
+   "(A) 9 V",
+   "(B) 8 V",
+   "(C) 1 V",
+   "(D) 4.5 V"
+  ],
+  "answer": "B",
+  "figure": null,
+  "notes": "TEST-ONLY fixture row (PHYS-AUTHORED-INFRA-1); never a bank row.",
+  "id": "C12P-LT-CUR-001",
+  "chapter": "Chapter-3: Current Electricity",
+  "subtopic": "Internal resistance, potential difference and emf of a cell",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A cell of emf 9 V and internal resistance 0.5 Ω drives a current through an external resistor of 4 Ω. The potential difference across the terminals of the cell is",
+  "solutionSteps": [
+   "[1 mark] I = ε/(R + r) = 9/4.5 = 2 A, so V = IR = 2 × 4 = 8 V. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 8 V",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of V = ε − Ir.",
+  "variantFamily": "CUR-terminal-voltage"
+ },
+ {
+  "inSyllabus2026_27": true,
+  "source": "authored",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "options": null,
+  "answer": null,
+  "figure": "circuit: 12 V battery; 3 Ω in series with (6 Ω parallel 12 Ω)",
+  "notes": "TEST-ONLY fixture row (PHYS-AUTHORED-INFRA-1); never a bank row.",
+  "id": "C12P-LT-CUR-002",
+  "chapter": "Chapter-3: Current Electricity",
+  "subtopic": "Combination of resistors",
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "In the circuit shown in the figure, a 12 V battery of negligible internal resistance is connected to a 3 Ω resistor in series with a parallel pair of 6 Ω and 12 Ω resistors. Find (a) the current drawn from the battery and (b) the current through the 12 Ω resistor.",
+  "figureSvg": "figs/fixture-cur-002.svg",
+  "solutionSteps": [
+   "[1 mark] Parallel pair: R_p = (6 × 12)/(6 + 12) = 4 Ω; total R = 3 + 4 = 7 Ω",
+   "[1 mark] I = V/R = 12/7 A ≈ 1.71 A",
+   "[1 mark] The current divides inversely as the resistances: I₁₂ = I × 6/(6 + 12) = 4/7 A ≈ 0.57 A"
+  ],
+  "finalAnswer": "(a) 12/7 A ≈ 1.71 A (b) 4/7 A ≈ 0.57 A",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads the circuit from a figure and reasons about current division.",
+  "variantFamily": "CUR-series-parallel-pair"
+ },
+ {
+  "inSyllabus2026_27": true,
+  "source": "authored",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "options": null,
+  "answer": null,
+  "figure": null,
+  "notes": "TEST-ONLY fixture row (PHYS-AUTHORED-INFRA-1); never a bank row.",
+  "id": "C12P-LT-CUR-003",
+  "chapter": "Chapter-3: Current Electricity",
+  "subtopic": "Drift velocity, mobility and their relation with current",
+  "section": "B",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A wire of cross-sectional area 2.0 mm² carries a steady current of 4.0 A. The number density of free electrons in the wire is 8.0 × 10²⁸ m⁻³. Find the drift speed of the electrons.",
+  "solutionSteps": [
+   "[1 mark] I = neAv_d, so v_d = I/(neA)",
+   "[1 mark] v_d = 4.0/(8.0 × 10²⁸ × 1.6 × 10⁻¹⁹ × 2.0 × 10⁻⁶) ≈ 1.6 × 10⁻⁴ m s⁻¹"
+  ],
+  "finalAnswer": "1.6 × 10⁻⁴ m s⁻¹",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard numerical on I = neAv_d."
+ }
+]

@@ -95,13 +95,15 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(CLASS12_PHYS_FIGURE_VISUALS.filter((f) => !ids.has(String(f.questionId))).map((f) => f.questionId)).toEqual([]);
     // never pinned (pinNote figure-missing, or an earlier reason such as non-standard-pattern, which the generator lists first)
     expect(class12PhysicsBank.filter((q) => q.requiresDiagram && figs(q.id) === 0 && q.pinEligible !== false).map((q) => q.id)).toEqual([]);
-    const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-phys/manifest.json"), "utf8")) as { entries: { rowId: string; file: string; sourcePdf: string; sha256: string | null }[] };
+    const manifest = JSON.parse(readFileSync(join(PUBLIC, "figures/c12-phys/manifest.json"), "utf8")) as { entries: { rowId: string; kind?: string; file: string; sourcePdf?: string; sourceSvg?: string; sha256: string | null }[] };
     expect(manifest.entries.map((e) => `${e.rowId} ${e.file}`).sort()).toEqual(CLASS12_PHYS_FIGURE_VISUALS.map((f) => `${f.questionId} ${f.filePath}`).sort());
     for (const e of manifest.entries) {
       const abs = join(PUBLIC, e.file);
       expect(existsSync(abs), e.file).toBe(true);
       expect(createHash("sha256").update(readFileSync(abs)).digest("hex"), e.file).toBe(e.sha256);
-      expect(e.sourcePdf, e.file).toMatch(/QP.*\.pdf$|\.pdf$/);
+      // a page crop names its official PDF; an authored row's own figure (PHYS-AUTHORED-INFRA-1) names its SVG source
+      if (e.kind === "svg") expect(`${e.rowId} ${e.sourceSvg}`, e.file).toMatch(/^C12P-LT-\S+ figs\/[^/]+\.svg$/);
+      else expect(e.sourcePdf, e.file).toMatch(/QP.*\.pdf$|\.pdf$/);
     }
     const boxes = JSON.parse(readFileSync(BOXES, "utf8")) as Record<string, { reviewed: boolean; figures: unknown[] }>;
     expect(Object.entries(boxes).filter(([, b]) => b.reviewed !== true).map(([id]) => id)).toEqual([]);
