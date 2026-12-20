@@ -8,6 +8,7 @@
 // Renders the report model as it is (mistakeNotebookReport.ts): no number is computed here.
 
 import { BRAND_MARK_SRC } from "../../config/brandMark";
+import { MARKS_HEADING, mistakeGroupOf } from "../../lib/mistakeDisplay";
 import { GRADED_SHEET_CSS } from "../results/GradedSheetParts";
 import { MathText } from "../question/MathText";
 import { fmtMarks, type NotebookReport, type ReportEntry } from "./mistakeNotebookReport";
@@ -90,7 +91,7 @@ function EntryBlock({ e }: { e: ReportEntry }) {
 }
 
 function groupOfType(t: string): string {
-  return t === "conceptual" ? "knowledge" : t === "presentation" ? "technique" : "careless";
+  return mistakeGroupOf(t)?.key ?? "untyped";
 }
 
 export function MistakeNotebookPrintDoc({ report }: { report: NotebookReport }) {
@@ -153,7 +154,7 @@ export function MistakeNotebookPrintDoc({ report }: { report: NotebookReport }) 
           </table>
         )}
 
-        <div className="lt-nbp__h">Where your marks went</div>
+        <div className="lt-nbp__h">{MARKS_HEADING}</div>
         {r.entries.length === 0 ? (
           <div className="lt-nbp__empty lt-gp__note" data-testid="nb-pdf-empty">
             No lost-marks questions in your graded tests yet. Nothing to fix here: when a graded test costs you marks, the question

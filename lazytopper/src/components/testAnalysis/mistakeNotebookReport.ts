@@ -16,6 +16,9 @@ import {
   effectiveTypeCounts,
   isStoredMistakeType,
   MISTAKE_TYPE_LABEL,
+  mistakeGroupByKey,
+  mistakeGroupOf,
+  type MistakeGroupKey,
   marksLostToWork,
   questionMarksLost,
   roundMarks,
@@ -28,20 +31,23 @@ import { notebookGradeKey, type NotebookPdfSource } from "./notebookPdfSource";
 
 export type ReportGroupKey = "knowledge" | "careless" | "technique" | "untyped";
 
-/** The four lines of the MI summary, in display order (§13). */
+const NOTES: Record<ReportGroupKey, string> = {
+  knowledge: "Concept not yet understood: the only kind that makes a chapter weak",
+  careless: "Slips in work you know: you know the method",
+  technique: "CBSE format: units, labels, steps, state symbols",
+  untyped: "The examiner did not record why these marks were lost",
+};
+const groupDef = (key: MistakeGroupKey) => mistakeGroupByKey(key);
+
+/** The four lines of the MI summary, in display order (§13): the three Mistake Intelligence groups of lib/mistakeDisplay (the one
+ *  owner of the grouping), then the honest fourth line. */
 export const REPORT_GROUPS: ReadonlyArray<{ key: ReportGroupKey; label: string; note: string; types: readonly StoredMistakeType[] }> = [
-  { key: "knowledge", label: "Knowledge gap", note: "Concept not yet understood: the only kind that makes a chapter weak", types: ["conceptual"] },
-  { key: "careless", label: "Careless", note: "Calculation and silly slips: you know the method", types: ["calculation", "silly"] },
-  { key: "technique", label: "Exam technique", note: "CBSE format: units, labels, steps, state symbols", types: ["presentation"] },
-  { key: "untyped", label: "Reason not recorded", note: "The examiner did not record why these marks were lost", types: [] },
+  ...(["knowledge", "careless", "technique"] as const).map((k) => ({ key: k, label: groupDef(k).label, note: NOTES[k], types: groupDef(k).types })),
+  { key: "untyped", label: "Reason not recorded", note: NOTES.untyped, types: [] },
 ];
 
-const GROUP_OF: Record<StoredMistakeType, ReportGroupKey> = {
-  conceptual: "knowledge",
-  calculation: "careless",
-  silly: "careless",
-  presentation: "technique",
-};
+/** A stored type's report group: read off lib/mistakeDisplay's MISTAKE_GROUPS, never a second table. */
+const groupKeyOf = (t: StoredMistakeType): ReportGroupKey => (mistakeGroupOf(t)?.key ?? "untyped") as ReportGroupKey;
 
 /** Bank content of a Class 10 row (loaded on the tap): the question and its stored solution. */
 export interface BankContent {
@@ -167,7 +173,7 @@ export function entryLoss(row: AnalysedQuestion, grade: WorksheetQuestionGrade |
   if (m) {
     for (const t of STORED_MISTAKE_TYPES) {
       if (m[t] > 0) {
-        byGroup[GROUP_OF[t]] = roundMarks(byGroup[GROUP_OF[t]] + m[t]);
+        byGroup[groupKeyOf(t)] = roundMarks(byGroup[groupKeyOf(t)] + m[t]);
         types.push({ type: t, label: MISTAKE_TYPE_LABEL[t], marks: roundMarks(m[t]) });
       }
     }
@@ -181,7 +187,7 @@ export function entryLoss(row: AnalysedQuestion, grade: WorksheetQuestionGrade |
   const work = roundMarks(marksLostToWork(grade));
   const counts = effectiveTypeCounts(grade);
   const named = STORED_MISTAKE_TYPES.filter((t) => isStoredMistakeType(t) && counts[t] > 0);
-  const groups = new Set(named.map((t) => GROUP_OF[t]));
+  const groups = new Set(named.map((t) => groupKeyOf(t)));
   if (groups.size === 1) {
     const g = [...groups][0];
     byGroup[g] = work;
