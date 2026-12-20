@@ -8,7 +8,7 @@
 // so an exact-id re-attempt set cannot be served honestly — the card is omitted (never a dead button). The mistake notebook opens
 // each lost-marks question with its model answer instead.
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { C12PaperClass } from "../testSeries/paperClassContext";
@@ -16,6 +16,7 @@ import { getAllSessionPerQuestionFromCloud, getSessionRecordsFromCloudIn } from 
 import { loadC12Bank } from "../../lib/testSeriesC12/c12Paper";
 import { MathText } from "../question/MathText";
 import { ModelSolutionCard } from "../results/ModelSolutionCard";
+import { lazyWithRetry } from "../../lib/lazyWithRetry";
 import {
   analyseC12History,
   analyseC12Test,
@@ -31,6 +32,8 @@ import MistakeNotebook, { formatMarks } from "./MistakeNotebook";
 import "./testAnalysis.css";
 
 const NOTEBOOK_ANCHOR = "lt-tsa-notebook";
+/** SOLUTION-DIAGRAMS-1 — the question's reference diagram under its model answer (lazy; nothing when none is bound). */
+const SolutionFigure = lazyWithRetry(() => import("../../diagrams/SolutionFigure"));
 const TIME_ROWS_WHEN_NONE_OVER = 3;
 
 type Hist = { status: "idle" | "loading" | "ready" | "error"; rows: C12AnalysedQuestion[]; worksheetIds: string[]; bank: ReadonlyMap<string, CanonicalQuestion> | null };
@@ -65,6 +68,11 @@ export function C12QuestionOpen({ row }: { row: C12AnalysedQuestion }) {
         ) : (
           <p className="lt-tsa__p">No model answer is stored for this question yet.</p>
         )}
+        {row.id && (hasModel || row.bankSteps.length > 0 || row.finalAnswer) ? (
+          <Suspense fallback={null}>
+            <SolutionFigure questionId={row.id} />
+          </Suspense>
+        ) : null}
       </div>
     </details>
   );

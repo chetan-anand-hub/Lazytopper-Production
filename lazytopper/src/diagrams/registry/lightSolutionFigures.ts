@@ -21,6 +21,7 @@
 import type { ComputedFigureBinding } from "./computedFigureTypes";
 
 const CONFIRMED = "opus-5.5 builder: row read + rendered figure eye-checked 2026-10-07";
+const SD1_CONFIRMED = "SOLUTION-DIAGRAMS-1 builder: row read in full + rendered figure eye-checked 2026-12-20";
 
 export const LIGHT_SOLUTION_FIGURES: ComputedFigureBinding[] = [
   {
@@ -1962,6 +1963,84 @@ export const LIGHT_SOLUTION_FIGURES: ComputedFigureBinding[] = [
       {quantity: "size", value: 1, tolPct: 0, quote: "The image is formed between the principal focus F and the centre of curvature C; it is real, inverted and diminished (smaller than the object)."},
     ],
     confirmedBy: CONFIRMED,
+  },
+  // SOLUTION-DIAGRAMS-1 (20 Dec 2026) — Class 10 Science ray diagrams on Test Series papers whose model solution has a
+  // "Diagram:" step and had no figure. Hand-read (not generated); the existing optics builder draws them, and
+  // computedFigures.provenance.test.ts re-checks every quote and the builder's image against the row's own answer.
+  {
+    kind: "computed",
+    questionId: "PYQ-S-2025-LIGHT-014",
+    slot: "solution",
+    builder: "opticsCase",
+    params: {template: "case", device: "convex mirror", position: "infinity"},
+    part: "(i)",
+    caption: "Object at infinity",
+    provenance: [
+      {param: "device", field: "questionText", quote: "formed by a convex mirror"},
+      {param: "position", field: "questionText", quote: "(i) at infinity"},
+    ],
+    expect: [
+      {quantity: "real", value: -1, tolPct: 0, quote: "(i) At F behind the mirror; virtual, erect, highly diminished."},
+      {quantity: "erect", value: 1, tolPct: 0, quote: "(i) At F behind the mirror; virtual, erect, highly diminished."},
+      {quantity: "size", value: 0.5, tolPct: 0, quote: "(i) At F behind the mirror; virtual, erect, highly diminished."},
+      {quantity: "vOverF", value: 1, tolPct: 0.01, quote: "(i) At F behind the mirror; virtual, erect, highly diminished."},
+    ],
+    confirmedBy: SD1_CONFIRMED,
+  },
+  {
+    kind: "computed",
+    questionId: "PYQ-S-2025-LIGHT-014",
+    slot: "solution",
+    builder: "opticsCase",
+    params: {template: "case", device: "convex mirror", position: "finite"},
+    part: "(ii)",
+    caption: "Object between infinity and the pole P",
+    provenance: [
+      {param: "device", field: "questionText", quote: "formed by a convex mirror"},
+      {param: "position", field: "questionText", quote: "(ii) between infinity and pole P of the mirror", derived: "any finite object distance (\"between infinity and pole P\")"},
+    ],
+    expect: [
+      {quantity: "real", value: -1, tolPct: 0, quote: "(ii) Between P and F behind the mirror; virtual, erect, diminished."},
+      {quantity: "erect", value: 1, tolPct: 0, quote: "(ii) Between P and F behind the mirror; virtual, erect, diminished."},
+      {quantity: "size", value: 1, tolPct: 0, quote: "(ii) Between P and F behind the mirror; virtual, erect, diminished."},
+    ],
+    confirmedBy: SD1_CONFIRMED,
+  },
+  {
+    kind: "computed",
+    questionId: "PYQ-S-LIGHT-015",
+    slot: "solution",
+    builder: "opticsCase",
+    params: {template: "case", device: "convex lens", position: "between F and O"},
+    part: "(c)",
+    caption: "Object between O and F (f = 10 m, object at 20 cm)",
+    provenance: [
+      {param: "device", field: "questionText", quote: "formed by a convex lens of power + 0·1 D"},
+      {param: "position", field: "solutionSteps", quote: "the object at 20 cm lies between the optical centre O and the focus F", derived: "position as the row's own step states it (between O and F)"},
+    ],
+    expect: [
+      {quantity: "real", value: -1, tolPct: 0, quote: "(c) Virtual, erect, magnified image on the object's side"},
+      {quantity: "erect", value: 1, tolPct: 0, quote: "(c) Virtual, erect, magnified image on the object's side"},
+      {quantity: "size", value: 3, tolPct: 0, quote: "(c) Virtual, erect, magnified image on the object's side"},
+    ],
+    confirmedBy: SD1_CONFIRMED,
+  },
+  {
+    kind: "computed",
+    questionId: "PYQ-S-2025-LIGHT-012",
+    slot: "solution",
+    builder: "opticsCase",
+    params: {template: "case", device: "concave lens", position: "infinity"},
+    part: "(a)",
+    caption: "Parallel beam: the principal focus of a concave lens",
+    provenance: [
+      {param: "device", field: "solutionSteps", quote: "(a) The concave lens will diverge a parallel beam of light."},
+      {param: "position", field: "solutionSteps", quote: "rays parallel to the principal axis fall on a concave lens", derived: "a beam parallel to the axis = an object at infinity"},
+    ],
+    expect: [
+      {quantity: "vOverF", value: 1, tolPct: 0.01, quote: "(a) Concave lens; refracted rays appear to diverge from its principal focus."},
+    ],
+    confirmedBy: SD1_CONFIRMED,
   },
 ];
 
