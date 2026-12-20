@@ -176,20 +176,39 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   // No top-level await: rowsToTs.mjs imports this module, so it is loaded once this one has finished evaluating.
   import("./rowsToTs.mjs").then((gen) => cli(gen, process.argv.slice(2)));
 }
+/** `reference` arguments: every non-flag argument is an input path (the first included); `--out <file>` / `--out=<file>` is the only flag. */
+export function parseReferenceArgs(args) {
+  const inputs = [];
+  let out = null;
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--out") {
+      if (i + 1 >= args.length || args[i + 1].startsWith("--")) throw new Error("reference: --out needs a file path");
+      out = args[++i];
+    } else if (a.startsWith("--out=")) out = a.slice(6);
+    else if (a.startsWith("--")) throw new Error(`reference: unknown option ${a}`);
+    else inputs.push(a);
+  }
+  if (!inputs.length) throw new Error("reference: give at least one rows folder or file");
+  return { inputs, out };
+}
 function cli(gen, [cmd, ...rest]) {
   if (cmd === "quotas") {
     const total = Number(rest[0] ?? 1600);
     const { chapters, bands } = gen.readCurriculum();
     process.stdout.write(quotasMarkdown(authoredQuotas(chapters, bands, total), total));
   } else if (cmd === "reference") {
-    const o = rest.indexOf("--out");
-    const out = o >= 0 ? resolve(rest[o + 1]) : join(APP, REFERENCE_FIXTURE);
-    const inputs = rest.filter((_, i) => i !== o && i !== o + 1).map((p) => resolve(p));
+    let parsed;
+    try { parsed = parseReferenceArgs(rest); } catch (e) { process.stderr.write(`${e.message}\n`); process.exit(2); }
+    const { inputs: ins, out: outArg } = parsed;
+    const out = outArg ? resolve(outArg) : join(APP, REFERENCE_FIXTURE);
+    const inputs = ins.map((p) => resolve(p));
     const { chapters } = gen.readCurriculum();
     const rows = rowsOf(inputs, gen.parseRowsText).map((r) => gen.normaliseRow(r));
     const bad = rows.filter((r) => r.source in KIND && !chapters[r.topicKey]);
     if (bad.length) { process.stderr.write(`reference: ${bad.length} row(s) with no c12-phys chapter: ${bad.slice(0, 10).map((r) => r.id).join(", ")}\n`); process.exit(1); }
     const entries = referenceEntries(rows);
+    if (!entries.length) { process.stderr.write(`reference: 0 NCERT / Exemplar entries from ${inputs.join(", ")} - refusing to write an empty fixture (nothing written)\n`); process.exit(1); }
     writeFileSync(out, referenceFixtureTs(entries));
     process.stdout.write(`reference: ${entries.length} entr${entries.length === 1 ? "y" : "ies"} -> ${out}\n`);
   } else {
