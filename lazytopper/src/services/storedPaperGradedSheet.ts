@@ -117,7 +117,10 @@ async function c12StoredPaper(record: SessionRecord, ref: C12StoredPaperRef, res
       const { c12RowSection } = await import("../lib/testSeriesC12/c12Eligibility");
       for (const id of swapped) {
         const row = rows.get(id);
-        if (row) byId.set(id, c12.c12PaperQuestion(ref.product, row, c12RowSection(row, ref.product), 0));
+        // A Chapter Test has no E slot: its "D" slot holds the D and E rows (c12Assemble C12_CT_BLUEPRINT; c12Papers.guard).
+        if (!row) continue;
+        const sec = c12RowSection(row, ref.product);
+        byId.set(id, c12.c12PaperQuestion(ref.product, row, ref.kind === "chapter" && sec === "E" ? "D" : sec, 0));
       }
     }
     const questions: PersistedWorksheetQuestion[] = ids.map((id, i) => {

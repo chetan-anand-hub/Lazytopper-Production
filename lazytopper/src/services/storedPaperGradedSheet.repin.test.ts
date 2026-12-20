@@ -22,7 +22,8 @@ const PINS = { ...(pinnedMaths as unknown as Record<string, Spec>), ...(pinnedCh
 type SentQ = { id: string; questionText: string; section: string; solutionSteps?: string[]; finalAnswer?: string; options?: string[] };
 const sent = () => (exp.run.mock.calls.at(-1) as unknown as [{ ws: { grade: string; questions: SentQ[] } }])[0].ws;
 
-const CASES: Array<{ label: string; product: C12Product; key: string; id: string; ws: string }> = [
+const CASES: Array<{ label: string; product: C12Product; key: string; id: string; ws: string; kind?: "chapter"; slot?: string }> = [
+  { label: "Chemistry (043) chapter test, D-slot long answer", product: "chemistry", key: "TS12C-CT-02", id: "CT-C12C-02-S1", ws: "ct-c12c-02--abc", kind: "chapter", slot: "D" },
   { label: "Chemistry (043) full paper", product: "chemistry", key: "TS12C-FM-02", id: "FM-C12C-02-S1", ws: "fm-c12c-02--abc" },
   { label: "Maths (041) full paper", product: "standard", key: "TS12S-FM-02", id: "FM-C12S-02-S1", ws: "fm-c12s-02--abc" },
 ];
@@ -35,10 +36,15 @@ describe("C12-PAPER-VERSION-1 - a re-pinned Class 12 paper still reopens the ver
       const spec = PINS[c.key];
       const bank = await loadC12Bank(c.product);
       const byId = new Map(bank.map((q) => [String(q.id), q]));
-      const at = [...spec.sections].findIndex((s) => s !== "A");
+      // A chapter test's D slot: the pinned row whose own printed section is E (a 5-mark long answer filed in slot D).
+      const at = c.slot
+        ? [...spec.sections].findIndex((s, i) => s === c.slot && c12RowSection(byId.get(spec.ids[i])!, c.product) === "E")
+        : [...spec.sections].findIndex((s) => s !== "A");
+      expect(at, c.key).toBeGreaterThanOrEqual(0);
       const old = spec.ids[at];
       // The re-pin: a different row of the same printed section takes the slot (the old row stays in the bank).
-      const repl = bank.find((q) => !spec.ids.includes(String(q.id)) && c12RowSection(q, c.product) === spec.sections[at])!;
+      const want = c12RowSection(byId.get(old)!, c.product);
+      const repl = bank.find((q) => !spec.ids.includes(String(q.id)) && c12RowSection(q, c.product) === want)!;
       expect(repl, c.key).toBeTruthy();
       const oldIds = [...spec.ids];
       spec.ids[at] = String(repl.id);
@@ -52,7 +58,7 @@ describe("C12-PAPER-VERSION-1 - a re-pinned Class 12 paper still reopens the ver
   beforeEach(() => exp.run.mockClear());
 
   const recordOf = (c: (typeof CASES)[number], ids: string[]) =>
-    ({ id: c.id, worksheetId: c.ws, surface: "full-mock", title: "Paper", subject: "maths", questionIds: ids, marksTotal: 0, gradedAt: Date.UTC(2026, 11, 19) }) as unknown as SessionRecord;
+    ({ id: c.id, worksheetId: c.ws, surface: c.kind === "chapter" ? "chapter-test" : "full-mock", title: "Paper", subject: "maths", questionIds: ids, marksTotal: 0, gradedAt: Date.UTC(2026, 11, 19) }) as unknown as SessionRecord;
 
   for (const c of CASES) {
     it(`${c.label}: the reopened sheet shows every OLD question, in order, the swapped one with its own text, section and solution`, async () => {
@@ -89,7 +95,7 @@ describe("C12-PAPER-VERSION-1 - a re-pinned Class 12 paper still reopens the ver
   }
 
   it("never resolves from another product: a Maths id on a Chemistry record prints no key", async () => {
-    const chem = CASES[0];
+    const chem = CASES[1];
     const ids = [...swapped.get(chem.key)!.oldIds];
     ids[swapped.get(chem.key)!.at] = swapped.get("TS12S-FM-02")!.old;
     expect(await storedPaperForSolutionKey(recordOf(chem, ids), null)).toBeNull();
