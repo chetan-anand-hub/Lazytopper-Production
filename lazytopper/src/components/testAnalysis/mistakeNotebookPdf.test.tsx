@@ -15,7 +15,7 @@ import { buildNotebookReport, entryLoss, notebookPdfFilename, type BankContent, 
 import { MistakeNotebookPrintDoc } from "./MistakeNotebookPrintDoc";
 import MistakeNotebook from "./MistakeNotebook";
 import { NOTEBOOK_PDF_AGAIN, NOTEBOOK_PDF_LABEL } from "./NotebookPdfButton";
-import { deliverPdfBlob, needsTapToDownload } from "./pdfDelivery";
+import { deliverPdfBlob, needsTapToDownload } from "../../services/downloadFile";
 
 /* ── fixtures ─────────────────────────────────────────────────────────────────────────── */
 
@@ -270,7 +270,7 @@ describe("MISTAKE-NOTEBOOK-PDF-1 — the button on every notebook surface", () =
     const btn = SRC("./NotebookPdfButton.tsx");
     expect(btn).toMatch(/await import\("\.\/mistakeNotebookPdf"\)/);
     expect(btn).not.toMatch(/^import .*mistakeNotebookPdf|^import .*worksheetPdfExport|^import .*mistakeNotebookReport|^import .*MistakeNotebookPrintDoc/m);
-    for (const f of ["./MistakeNotebook.tsx", "./notebookPdfSource.ts", "./pdfDelivery.ts"]) {
+    for (const f of ["./MistakeNotebook.tsx", "./notebookPdfSource.ts", "../../services/downloadFile.ts"]) {
       expect(SRC(f), f).not.toMatch(/^import [^;]*(worksheetPdfExport|mistakeNotebookPdf|mistakeNotebookReport|MistakeNotebookPrintDoc|jspdf|html2canvas)/m);
     }
   });

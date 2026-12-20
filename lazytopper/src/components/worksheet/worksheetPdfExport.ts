@@ -15,6 +15,7 @@
 // so symbols are crisp and B&W-legible. A future server-side text PDF is logged as
 // [FU-WORKSHEET-PDF-SERVERSIDE].
 
+import { savePdfDoc } from "../../services/downloadFile";
 import { createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { WorksheetPrintDoc } from "./WorksheetPrintDoc";
@@ -311,15 +312,16 @@ interface CoreOptions extends WorksheetPdfOptions {
   mathImages?: boolean;
   /**
    * MISTAKE-NOTEBOOK-PDF-1 - hand the finished file to the caller (a Blob) instead of jsPDF's own save, so the caller's download
-   * helper can fall back on iOS Safari / in-app WebViews. Absent -> `pdf.save(filename)` exactly as before.
+   * helper can fall back on iOS Safari / in-app WebViews. Absent -> the shared download helper (savePdfDoc).
    */
   deliver?: (blob: Blob, filename: string) => void | Promise<void>;
 }
 
-/** Saves the finished document: the caller's `deliver` when given, else jsPDF's own save (every existing caller). */
+/** Saves the finished document: the caller's `deliver` when given, else the ONE download helper (DOWNLOAD-ROBUST-1,
+ *  services/downloadFile.ts - jsPDF's own save only where a Blob cannot be offered). */
 async function finishPdf(pdf: Doc, filename: string, opts: CoreOptions): Promise<void> {
   if (opts.deliver) await opts.deliver(pdf.output("blob") as Blob, filename);
-  else pdf.save(filename);
+  else savePdfDoc(pdf, filename);
 }
 
 /**
@@ -376,9 +378,10 @@ function yieldToPage(): Promise<void> {
 }
 
 /** PDF-FEEDBACK-1 - a progress listener never stops the PDF. */
-function reportProgress(fn: PdfProgressFn | undefined, done: number, total: number): void {
+function reportProgress(fn: PdfProgressFn | undefined, done: number, total: number, phase?: "figures"): void {
   try {
-    fn?.(done, total);
+    if (phase) fn?.(done, total, phase);
+    else fn?.(done, total);
   } catch {
     /* a progress listener never stops the PDF */
   }
@@ -1179,10 +1182,14 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
       edges.push(yPx + Math.max(1, Math.min(nextY, canvas.height) - yPx));
     }
 
-    reportProgress(opts.onProgress, 0, bodyPages);
+    // DOWNLOAD-ROBUST-1: the figures are prepared BEFORE page 1 is drawn - on a long Class 12 sheet that is most of the time, so it
+    // gets its own count ("preparing figures X of N") instead of a frozen "page 1 of N".
+    const onIsland = opts.onProgress ? (done: number, total: number) => reportProgress(opts.onProgress, done, total, "figures") : undefined;
     told.pages = true;
     if (opts.onProgress) await yieldToPage();
-    await t.rasterizeIslands(list, host, html2canvas, yieldToPage);
+    await t.rasterizeIslands(list, host, html2canvas, yieldToPage, onIsland);
+    reportProgress(opts.onProgress, 0, bodyPages);
+    if (opts.onProgress) await yieldToPage();
 
     registerIndexedImages(jsPDF as unknown as { API?: Record<string, unknown> });
     const pdf = new jsPDF({ ...pdfCtorOptions(false), compress: true });
@@ -1517,7 +1524,7 @@ export async function exportWorksheetSetsPdf(
     pdf.addPage();
     pdf.addImage(coverJpeg2, "JPEG", 0, 0, PAGE_W, PAGE_H);
   }
-  pdf.save(filename);
+  savePdfDoc(pdf, filename); // DOWNLOAD-ROBUST-1: the one download path (services/downloadFile.ts)
   return filename;
 }
 

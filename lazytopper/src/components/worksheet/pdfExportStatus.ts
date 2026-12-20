@@ -15,18 +15,41 @@ export const PDF_EXPORT_FAILED_LINE_DESKTOP = "Couldn't make the PDF on this dev
 /** Shown on the download button from the tap until the first page is ready (the page count is not known yet). */
 export const PDF_MAKING_LINE = "Making your PDF…";
 
-/** `done` pages of `total` are in the file. Called with (0, total) once the page count is known, then after every page. */
-export type PdfProgressFn = (done: number, total: number) => void;
+/** `done` pages of `total` are in the file. Called with (0, total) once the page count is known, then after every page.
+ *  DOWNLOAD-ROBUST-1: `phase` "figures" = `done` of `total` figures / diagrams prepared BEFORE the pages are drawn (a long Class 12
+ *  sheet spent ~60 s here showing a frozen "page 1 of 22"). */
+export type PdfProgressFn = (done: number, total: number, phase?: "figures") => void;
+
+/** DOWNLOAD-ROBUST-1: added to the label once a PDF has taken this long, so a slow device never looks frozen. */
+export const PDF_SLOW_AFTER_MS = 15_000;
+export const PDF_SLOW_SUFFIX = " · long papers take up to a minute — keep this tab open";
 
 /**
  * The button text while the PDF is made: "Making your PDF… page X of N", X being the page being made now (1-based, never past
  * N). Before the page count is known (total 0) it is the plain "Making your PDF…".
  */
-export function pdfProgressLabel(done: number, total: number): string {
+export function pdfProgressLabel(done: number, total: number, phase?: "figures"): string {
   const n = Math.floor(Number(total));
   if (!(n > 0)) return PDF_MAKING_LINE;
+  if (phase === "figures") {
+    const f = Math.min(n, Math.max(0, Math.floor(Number(done) || 0)));
+    return `${PDF_MAKING_LINE} preparing figures ${f} of ${n}`;
+  }
   const x = Math.min(n, Math.max(1, Math.floor(Number(done) || 0) + 1));
   return `${PDF_MAKING_LINE} page ${x} of ${n}`;
+}
+
+/**
+ * DOWNLOAD-ROBUST-1 - how far along a progress label is, 0..1, for the bar under a busy download button (figures are the first
+ * 30%, pages the rest); null when the label carries no count ("Making your PDF…"). Reads the label this file writes. PURE.
+ */
+export function pdfProgressFraction(label: string | null | undefined): number | null {
+  const t = String(label ?? "");
+  const fig = /preparing figures (\d+) of (\d+)/.exec(t);
+  if (fig) return Number(fig[2]) > 0 ? Math.min(1, Number(fig[1]) / Number(fig[2])) * 0.3 : null;
+  const pg = /page (\d+) of (\d+)/.exec(t);
+  if (pg && Number(pg[2]) > 0) return 0.3 + 0.7 * Math.min(1, Math.max(0, Number(pg[1]) - 1) / Number(pg[2]));
+  return null;
 }
 
 export interface PdfDownloadState {
@@ -55,13 +78,24 @@ export function usePdfDownload(failedLine: string = PDF_EXPORT_FAILED_LINE): Pdf
     setBusy(true);
     setError(null);
     setProgress(PDF_MAKING_LINE);
+    // DOWNLOAD-ROBUST-1: past PDF_SLOW_AFTER_MS the label says so (never a frozen-looking button on a slow device).
+    let slow = false;
+    let last = PDF_MAKING_LINE;
+    const slowTimer = setTimeout(() => {
+      slow = true;
+      setProgress(last + PDF_SLOW_SUFFIX);
+    }, PDF_SLOW_AFTER_MS);
     try {
-      await job((done, total) => setProgress(pdfProgressLabel(done, total)));
+      await job((done, total, phase) => {
+        last = pdfProgressLabel(done, total, phase);
+        setProgress(slow ? last + PDF_SLOW_SUFFIX : last);
+      });
       return true;
     } catch {
       setError(failedLine);
       return false;
     } finally {
+      clearTimeout(slowTimer);
       busyRef.current = false;
       setBusy(false);
       setProgress(null);

@@ -72,15 +72,18 @@ function createQrUploadRoutes(deps) {
     // The host surface tells us which shape it wants ('document' | 'photo') so the
     // PHONE can lead with the right words. The channel validates + defaults it.
     let variant;
+    let maxPages;
     try {
       const body = await readJson(req);
       variant = body && body.variant;
+      // PAPER-UPLOAD-24-1: the desktop tray's page cap - the channel accepts only 8, or 24 on a 'document' slot.
+      maxPages = body && body.maxPages;
     } catch (_e) {
       variant = undefined; // A bodyless/!json mint is fine — the channel defaults it.
     }
 
     try {
-      const slot = await qrUploadChannel.mintSlot(auth.uid, variant);
+      const slot = await qrUploadChannel.mintSlot(auth.uid, variant, maxPages);
       return sendJson(res, 200, { ok: true, ...slot });
     } catch (e) {
       console.warn('[qr-upload] mint failed:', e && e.message);
@@ -99,7 +102,7 @@ function createQrUploadRoutes(deps) {
       const result = await qrUploadChannel.peekSlot(uploadToken);
       if (!result.ok) return sendJson(res, 404, { ok: false, reason: result.reason });
       // `variant` = which words the phone should lead with. No student content.
-      return sendJson(res, 200, { ok: true, state: result.state, variant: result.variant });
+      return sendJson(res, 200, { ok: true, state: result.state, variant: result.variant, maxPages: result.maxPages });
     } catch (e) {
       console.warn('[qr-upload] status failed:', e && e.message);
       return unavailable(res);

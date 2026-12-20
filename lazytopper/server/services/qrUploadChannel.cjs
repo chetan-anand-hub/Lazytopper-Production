@@ -107,6 +107,20 @@ const VARIANT_PHOTO = 'photo';
 const VARIANT_QUESTION = 'question';
 const VARIANTS = new Set([VARIANT_DOCUMENT, VARIANT_PHOTO, VARIANT_QUESTION]);
 
+/**
+ * PAPER-UPLOAD-24-1 (incident 20 Dec 2026: a Class 12 Full Mock sent from a phone stopped at 8 pages) — how many photos the PHONE's
+ * tray may take, carried on the slot like `variant` because the phone is reached by token alone. The desktop asks for its own tray's
+ * cap; the server ACCEPTS ONLY the two caps the product has (8, and 24 for a full paper - lazytopper/src/services/uploadLimits.ts
+ * QR_SLOT_PAGE_CAPS) and ONLY 24 on a 'document' slot (a paper). Anything else - absent, a number it does not know, a 'photo' or
+ * 'question' slot - is 8, exactly as before. The cap is a TRAY size only: the stored file is still bounded by the hardened image/PDF
+ * gate (validateMentorImagePayload, 7 MB PDF), which a 24-page tray's PDF (6.5 MiB target) is assembled under.
+ */
+const DEFAULT_SLOT_PAGES = 8;
+const PAPER_SLOT_PAGES = 24;
+function slotPagesFor(variant, maxPages) {
+  return variant === VARIANT_DOCUMENT && maxPages === PAPER_SLOT_PAGES ? PAPER_SLOT_PAGES : DEFAULT_SLOT_PAGES;
+}
+
 function sha256(value) {
   return crypto.createHash('sha256').update(String(value)).digest('hex');
 }
@@ -217,7 +231,7 @@ function createQrUploadChannel(deps) {
    * mintSlot — the DESKTOP asks for a slot. Requires an authenticated uid.
    * Returns both tokens; ONLY uploadToken may be put in the QR.
    */
-  async function mintSlot(uid, variant) {
+  async function mintSlot(uid, variant, maxPages) {
     const now = Date.now();
     await sweepForUid(uid, now);
 
@@ -228,19 +242,21 @@ function createQrUploadChannel(deps) {
     // Worksheet) want a PDF, and over-promising "just photograph it" is precisely the
     // failure this variant exists to prevent — so the safer wording is the default.
     const slotVariant = VARIANTS.has(variant) ? variant : VARIANT_DOCUMENT;
+    const slotPages = slotPagesFor(slotVariant, maxPages);
 
     await collection().doc(sha256(uploadToken)).set({
       uid,
       pickupHash: sha256(pickupToken),
       status: STATUS_PENDING,
       variant: slotVariant,
+      maxPages: slotPages,
       storagePath: null,
       imageMimeType: null,
       createdAt: now,
       expiresAt,
     });
 
-    return { uploadToken, pickupToken, expiresAt, variant: slotVariant };
+    return { uploadToken, pickupToken, expiresAt, variant: slotVariant, maxPages: slotPages };
   }
 
   /**
@@ -263,7 +279,9 @@ function createQrUploadChannel(deps) {
     // `variant` is the ONLY thing this returns beyond liveness — which words to show,
     // never any student content. Legacy slots minted before the variant existed read
     // as 'document', the safer wording.
-    return { ok: true, state: STATUS_PENDING, variant: data.variant || VARIANT_DOCUMENT };
+    // PAPER-UPLOAD-24-1: the tray size, re-validated on the way OUT too (a slot written before this field reads 8).
+    const variant = data.variant || VARIANT_DOCUMENT;
+    return { ok: true, state: STATUS_PENDING, variant, maxPages: slotPagesFor(variant, data.maxPages) };
   }
 
   /**
@@ -354,6 +372,8 @@ module.exports = {
   VARIANT_PHOTO,
   VARIANT_QUESTION,
   VARIANTS,
+  DEFAULT_SLOT_PAGES,
+  PAPER_SLOT_PAGES,
   // Exported for tests only — production code never calls these directly.
-  __internals: { sha256, resolveBucketName, extensionFor },
+  __internals: { sha256, resolveBucketName, extensionFor, slotPagesFor },
 };

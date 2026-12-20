@@ -23,6 +23,7 @@ const {
   MANIFEST_PATH,
   FREE_FIELD,
   mostlyUnreadable,
+  testSeriesDeferredOf,
 } = require('./testSeriesChecks.cjs');
 const { setChargeableCount, setUnreadableSummary, unreadableSummary, isUnreadable } = require('../grading/charge.cjs');
 const { preReadGradingBody, cachedReadJson } = require('./fairUse.cjs');
@@ -370,7 +371,10 @@ test('CONCURRENCY: 1 check left, two uploads at once -> exactly one admitted, on
   ]);
   assert.deepEqual([a, b].sort(), [false, true], 'one admitted (false), one answered (true)');
   assert.equal(s.sent.length, 1);
-  assert.equal(s.sent[0].status, 402);
+  // PAPER-UPLOAD-24-1: the paper is full only because the OTHER upload is still in flight - an honest 409 "still being checked",
+  // never the "checks used up" paywall; nothing is admitted free.
+  assert.equal(s.sent[0].status, 409);
+  assert.equal(s.sent[0].body.code, 'check_in_progress');
   assert.equal(takenOn(s.db, s.uid, CT), 2);
   assert.ok(s.db.stats.retries > 0, 'the second transaction saw the first commit and re-ran');
   const admitted = a === false ? resA : resB;
@@ -739,7 +743,9 @@ test('CRASH: a hold that is never settled stops counting after HOLD_TTL_MS (no c
 
   const fresh = setup({ holds: { h1: { paper: CT, atMs: NOW - 1000 }, h2: { paper: CT, atMs: NOW - 2000 } } });
   assert.equal(await fresh.gate.applyToRequest(reqWith(seriesBody()), fakeRes(), GRADE, fresh.uid), true, 'two live holds = both checks in flight');
-  assert.equal(fresh.sent[0].status, 402);
+  // PAPER-UPLOAD-24-1: in flight, not used - an honest 409 "still being checked" (still refused: nothing free)
+  assert.equal(fresh.sent[0].status, 409);
+  assert.equal(fresh.sent[0].body.code, 'check_in_progress');
 
   // and the clock moving on frees them
   fresh.clock.now = NOW + HOLD_TTL_MS + 1;
@@ -1703,4 +1709,48 @@ test('GRADE-INTERRUPT-1 (b) BACKSTOP: a free hold that is answered synchronously
   assert.equal(usedOnPaper(s.db, s.uid, CT), 1, 'charged as an ordinary check');
   assert.equal(interruptedList(s.db, s.uid, CT), null, 'both ids cleared: nothing left to loop on');
   assert.equal(holdsOf(s.db, s.uid), 0);
+});
+
+/* ── PAPER-UPLOAD-24-1 · one sitting is never refused as "checks used up" ─────────────────────── */
+
+test('PAPER-UPLOAD-24-1: while the paper\'s own check is still in flight, a second upload is a 409 "still being checked" (not a 402), and nothing is spent', async () => {
+  const s = setup({ used: usedMap(CT, 1) });
+  const first = fakeRes();
+  assert.equal(await s.gate.applyToRequest(jobReq(seriesBody()), first, GRADE, s.uid), false, 'first upload admitted');
+  // the first check is a background job: its hold is live until the job settles
+  const second = fakeRes();
+  assert.equal(await s.gate.applyToRequest(jobReq(seriesBody({ questions: [q('m-ct-01-d1', 12)] })), second, GRADE, s.uid), true);
+  assert.equal(s.sent.at(-1).status, 409);
+  assert.equal(s.sent.at(-1).body.code, 'check_in_progress');
+  assert.doesNotMatch(String(s.sent.at(-1).body.error), /used|twice/i);
+  assert.equal(takenOn(s.db, s.uid, CT), 2, 'only the first hold counts; the refused upload took nothing');
+  assert.equal(usedOnPaper(s.db, s.uid, CT), 1);
+});
+
+test('PAPER-UPLOAD-24-1: no loophole - a paper whose checks are COMMITTED is still the 402, live hold or not', async () => {
+  const s = setup({ used: usedMap(CT, 2), holds: { h1: { paper: CT, atMs: NOW - 1000 } } });
+  assert.equal(await s.gate.applyToRequest(jobReq(seriesBody()), fakeRes(), GRADE, s.uid), true);
+  assert.equal(s.sent.at(-1).status, 402);
+  assert.equal(s.sent.at(-1).body.testSeries.reason, 'exhausted');
+});
+
+test('PAPER-UPLOAD-24-1: after the in-flight check settles with answers it could not find, re-sending those pages is free (same check); a whole new sitting is not', async () => {
+  // the checks policy is live (as in production since 13 Dec), cut off AFTER this pack was bought (a v1 owner: 2 checks a paper)
+  const s = setup({ used: usedMap(CT, 1), env: { CHECKS_POLICY_CUTOFF_MS: String(NOW - 30_000) } });
+  const res = fakeRes();
+  const body = seriesBody({ questions: [q('m-ct-01-b1', 6), q('m-ct-01-c1', 9), q('m-ct-01-d1', 12)] });
+  assert.equal(await s.gate.applyToRequest(jobReq(body), res, GRADE, s.uid), false);
+  // the job ends: graded, with Q12 (m-ct-01-d1) not found on the pages
+  const ref = testSeriesDeferredOf(res);
+  assert.ok(ref, 'the hold travels with the response');
+  s.checks.settleDeferred({ testSeries: ref }, 2, { questions: [12] });
+  await settle();
+  assert.equal(usedOnPaper(s.db, s.uid, CT), 2, 'the first upload is the one check');
+  // the rest of the pages, for exactly the question it could not find -> admitted, no check
+  const rest = fakeRes();
+  assert.equal(await s.gate.applyToRequest(jobReq(seriesBody({ questions: [q('m-ct-01-d1', 12)] })), rest, GRADE, s.uid), false, 'the missing page is admitted');
+  assert.equal(takenOn(s.db, s.uid, CT), 2, 'no new check');
+  // a whole new upload of the paper is a new sitting: the real count (402)
+  assert.equal(await s.gate.applyToRequest(jobReq(body), fakeRes(), GRADE, s.uid), true);
+  assert.equal(s.sent.at(-1).status, 402);
 });

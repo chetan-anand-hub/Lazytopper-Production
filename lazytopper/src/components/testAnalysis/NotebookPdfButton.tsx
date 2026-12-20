@@ -12,7 +12,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePdfDownload } from "../worksheet/pdfExportStatus";
 import type { AnalysedQuestion } from "./testAnalysisModel";
 import type { NotebookPdfSource } from "./notebookPdfSource";
-import { deliverPdfBlob, releasePdfUrl, type PdfDelivery } from "./pdfDelivery";
+import { deliverPdfBlob, openElsewhereHintHere, releasePdfUrl, type PdfDelivery } from "../../services/downloadFile";
 
 export const NOTEBOOK_PDF_LABEL = "Download my mistake notebook (PDF)";
 export const NOTEBOOK_PDF_READY = "Your PDF is ready — Download";
@@ -77,6 +77,12 @@ export default function NotebookPdfButton({ rows, source }: { rows: readonly Ana
         <a className="lt-ct__btn lt-ct__btn--primary lt-ct__btn--sm lt-tsa__btn" href={delivery.url} download={delivery.filename} target="_blank" rel="noopener" data-testid="nb-pdf-ready">
           {NOTEBOOK_PDF_READY}
         </a>
+      )}
+      {/* DOWNLOAD-ROBUST-1: an in-app browser may refuse the blob link - say how to open it in a real browser. */}
+      {delivery?.status === "tap" && openElsewhereHintHere() && (
+        <p className="lt-tsa__note" data-testid="nb-pdf-open-elsewhere">
+          {openElsewhereHintHere()}
+        </p>
       )}
       {delivery?.status === "saved" && (
         <p className="lt-tsa__note" role="status">

@@ -744,12 +744,12 @@ describe("SPEED-CI-3 — in-app browsers get the door; a web view without storag
       // INAPP-PAY-CHOICE-1: the up-front "Pay in Chrome / Safari" option. Rendered only by PacksShop, PassCheckout, /cbq-packs and
       // /for-parents (lazy) buy areas - none mounts on /check-improve's first frame, so its parity is unaffected.
       "components/payRescue/InAppPayChoice.tsx",
-      // MISTAKE-NOTEBOOK-PDF-1: read only when a finished Mistake notebook PDF is handed to the browser (after the student's tap on
-      // "Download my mistake notebook (PDF)"), to offer a tap-to-download link on iOS / in-app WebViews. Never on a first frame.
-      "components/testAnalysis/pdfDelivery.ts",
       // CHECKOUT-LEAK-1: read only when a Razorpay sheet reports an outcome (coarse browser family for the order record / GA4);
       // nothing renders from it, and no sheet opens on /check-improve's first frame.
       "services/checkoutLeak.ts",
+      // DOWNLOAD-ROBUST-1 (+ MISTAKE-NOTEBOOK-PDF-1's pdfDelivery.ts, folded in): read only when a file the student asked for is saved (in-app browsers get an "Open PDF" link instead of
+      // a download that does nothing); nothing renders from it on /check-improve's first frame.
+      "services/downloadFile.ts",
       "utils/authSignal.ts",
       "utils/inAppBrowserLinks.ts",
       // INAPP-PAY-1: read when a checkout starts (event flag) or after a closed pay sheet (rescue card). INAPP-PAY-CHOICE-1: also when a

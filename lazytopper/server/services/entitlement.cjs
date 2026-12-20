@@ -283,6 +283,9 @@ const AI_TIER_GATED_ROUTES = Object.freeze({
 /* ── TS-PACK-1 · the Test Series Pack on /api/grade-worksheet ─────────────────────────────────────────────── */
 const TEST_SERIES_GRADE_PATH = '/api/grade-worksheet';
 const TEST_SERIES_CHECKS_PER_PAPER = require('./testSeriesChecks.cjs').CHECKS_PER_PAPER;
+/** PAPER-UPLOAD-24-1: a paper whose only "used" check is this student's own upload still being finished (testSeriesChecks 'settling'). */
+const CHECK_IN_PROGRESS_CODE = 'check_in_progress';
+const CHECK_IN_PROGRESS_MESSAGE = "Your last upload of this paper is still being checked. Your result will appear on this paper's page — you don't need to upload again.";
 const TEST_SERIES_ADMIT_EVENT = 'entitlement.test_series.admitted';
 const TEST_SERIES_REFUSE_EVENT_PREFIX = 'entitlement.test_series.refused.';
 const TEST_SERIES_FEATURE = Object.freeze({
@@ -926,6 +929,9 @@ function createEntitlementGate(deps = {}) {
         sendJson(res, 409, { error: 'series_paper_mismatch', message: TEST_SERIES_MISMATCH_MESSAGE });
       } else if (verdict.reason === 'unavailable') {
         sendJson(res, 503, { error: 'test_series_unavailable', message: TEST_SERIES_UNAVAILABLE_MESSAGE });
+      } else if (verdict.reason === 'settling') {
+        // PAPER-UPLOAD-24-1: full only because this paper's own check is still in flight - never the "checks used up" paywall.
+        sendJson(res, 409, { error: CHECK_IN_PROGRESS_MESSAGE, code: CHECK_IN_PROGRESS_CODE, message: CHECK_IN_PROGRESS_MESSAGE, testSeries: { reason: 'settling', paperKey: verdict.paperKey } });
       } else {
         const exhausted = verdict.reason === 'exhausted';
         const freeUsed = verdict.reason === 'free_test_used';
@@ -976,6 +982,11 @@ function createEntitlementGate(deps = {}) {
     }
     if (!verdict || verdict.kind !== 'refused') return 'admit';
     emit('entitlement.board_pass_checks.refused');
+    if (typeof sendJson === 'function' && verdict.reason === 'settling') {
+      // PAPER-UPLOAD-24-1: the paper's own check is still being finished - a plain retry line, never "checks used".
+      sendJson(res, 409, { error: CHECK_IN_PROGRESS_MESSAGE, code: CHECK_IN_PROGRESS_CODE, paperChecks: { product: 'board_pass', paperKey: verdict.paperKey, settling: true } });
+      return 'responded';
+    }
     if (typeof sendJson === 'function') {
       // A 409 the client shows as plain words (never the upgrade sheet: this student already has the Board Pass).
       sendJson(res, 409, {
@@ -1115,6 +1126,8 @@ module.exports = {
   AI_TIER_GATED_ROUTES,
   premiumRequiredBody,
   testSeriesChecksDisabled,
+  CHECK_IN_PROGRESS_CODE,
+  CHECK_IN_PROGRESS_MESSAGE,
   TEST_SERIES_FEATURE,
   TEST_SERIES_EXHAUSTED_FEATURE,
   TEST_SERIES_CUSTOM_WEEK_CAP_FEATURE,
