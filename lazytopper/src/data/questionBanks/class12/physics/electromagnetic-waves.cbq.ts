@@ -27,7 +27,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] Option A: Propagation direction is along E × B, which by the right-hand rule is perpendicular to both E and B and out of the plane of the paper."
     ],
     "finalAnswer": "A. perpendicular to E and B and out of the plane of the paper",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q11",
     "requiresDiagram": true,
     "diagramDescription": "Perpendicular vectors E and B in the plane of the paper (E pointing downward, B pointing right)"
@@ -195,7 +195,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] Option A: Both assertion and reason are true and reason is the correct explanation for assertion, as an oscillating charge is accelerated and radiates energy in the form of electromagnetic waves."
     ],
     "finalAnswer": "Option A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q221"
   },
   {
@@ -294,7 +294,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] (b) E_y and B_x would generate an em wave along −z direction."
     ],
     "finalAnswer": "(a) Direction of E × B; (b) E_y and B_x",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q225"
   },
   {
@@ -343,7 +343,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] Option A: Statements A and B are correct (average of sinusoidal fields over a cycle is zero; k/ω = 1/c is independent of λ). C is false (E and B are in same phase) and D is false (electric and magnetic energy densities are equal)."
     ],
     "finalAnswer": "A. only A and B are correct",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q134"
   },
   {
@@ -369,7 +369,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] Option B: Statements C and D are incorrect because ε₀(dΦ_E/dt) has dimensions of electric current (not voltage), and instantaneous energy flow rate (Poynting vector magnitude) oscillates sinusoidally with time rather than remaining constant."
     ],
     "finalAnswer": "B. Only statements C & D",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q135"
   },
   {
@@ -395,7 +395,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] Option D: Using the right-hand rule for E⃗ × B⃗, Figs II, III, and IV give a propagation direction pointing out of the page (towards the viewer)."
     ],
     "finalAnswer": "D. only the em wave in Fig II, III and IV",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q136",
     "requiresDiagram": true,
     "diagramDescription": "Four diagrams (Fig I, Fig II, Fig III, Fig IV) showing mutually perpendicular electric field (E) and magnetic field (B) vector orientations in the plane of the page."
@@ -459,7 +459,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] (b) In any em radiation, the ratio E/B = c (3 × 10⁸ m/s) is always constant."
     ],
     "finalAnswer": "(a) 0.067 N/C; (b) E/B = c = 3 × 10⁸ m/s",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q139"
   },
   {
@@ -480,7 +480,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] (b) Energy density u = I/c = (5 × 10⁻¹⁴)/(3 × 10⁸) = 1.66 × 10⁻²² J/m³."
     ],
     "finalAnswer": "(a) 11.3 × 10⁻¹² J; (b) 1.66 × 10⁻²² J/m³",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q140"
   },
   {

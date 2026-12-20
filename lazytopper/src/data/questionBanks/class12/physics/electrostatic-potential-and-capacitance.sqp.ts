@@ -75,7 +75,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
       "[1 mark] (C) Since the electric field inside a conductor is zero, no work is needed in moving a unit positive test charge inside or on the surface of the conductor, so potential is constant throughout."
     ],
     "finalAnswer": "(A) 37.5 × 10⁻⁴ J (MS); (B) Same for both paths; (C) E = 0 inside conductor so W = 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q31(II)",
     "requiresDiagram": true,
     "diagramDescription": "two points A and B connected by two triangular paths A-C-B and A-D-B"

@@ -155,7 +155,7 @@ export const C12P_WAVE_OPTICS_SQP: C12PRow[] = [
       "[1 mark] Option C: Assertion is true (β = λD/d = 2.0 mm), but Reason is false because fringe width is inversely proportional to slit separation and directly proportional to wavelength."
     ],
     "finalAnswer": "C. Assertion is true but Reason is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q15"
   },
   {

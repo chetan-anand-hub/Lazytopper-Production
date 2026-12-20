@@ -82,7 +82,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
       "[1 mark] Electric flux entering the body = E × ½(2R × h) cos 0° = ERh."
     ],
     "finalAnswer": "(b) E = σ/(2ε₀); (c) ERh",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q31",
     "solutionFigureSpec": "Vertical positively charged infinite plane sheet (+) pierced symmetrically by a horizontal cylinder of length 2r (r on each side) and cross-sectional area A; outward normal dA⃗ and electric field E⃗ parallel at both circular end caps (point P on right cap), and E⃗ perpendicular to dA⃗ on the curved surface."
   },
@@ -191,7 +191,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
       "[1 mark] Option D: When p is antiparallel to E (θ = 180°), torque τ = pE sin 180° = 0 (Reason is true), but the equilibrium is unstable, not stable (Assertion is false)."
     ],
     "finalAnswer": "D. Assertion is false but reason is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q6"
   },
   {
@@ -348,7 +348,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
       "[½ mark] Both forces on the negative charge due to q₁ and q₂ reverse direction (become attractive) while remaining equal in magnitude and opposite in direction."
     ],
     "finalAnswer": "(a) 0.83 m from q₁ along the line joining q₁ and q₂; (b) Yes, both forces reverse direction and still cancel.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q12",
     "requiresDiagram": true,
     "diagramDescription": "Two positive charges q₁ = 2 C and q₂ = 4 C separated by 2 m on a straight line",
@@ -398,7 +398,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
       "[1 mark] (d) No change in the net flux as long as the new location of the charge remains inside the Gaussian surface."
     ],
     "finalAnswer": "(a) Tripled; (b) Remains the same; (c) No change; (d) No change.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q14",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
@@ -476,7 +476,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
       "[1 mark] Option D: By Gauss's law, Φ = q_enclosed / ε₀ = 0 whenever no net charge is enclosed, regardless of field uniformity, shape, or orientation of the closed surface."
     ],
     "finalAnswer": "D. There is no such requirement. The total flux through the container is zero no matter what.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q5"
   },
   {

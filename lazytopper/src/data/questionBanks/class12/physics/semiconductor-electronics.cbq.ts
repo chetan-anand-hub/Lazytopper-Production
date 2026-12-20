@@ -74,7 +74,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
       "[½ mark] (d) Reverse bias: P side is at lower (negative, −4 V) potential and the N side is at zero potential (higher)."
     ],
     "finalAnswer": "(a) Forward bias, (b) Reverse bias, (c) Forward bias, (d) Reverse bias",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q25",
     "requiresDiagram": true,
     "diagramDescription": "Four diode-resistor circuits: (a) P at +6 V, N at +4 V; (b) P grounded (0 V), N at +2 V; (c) P at −4 V, N at −10 V; (d) P at −4 V, N grounded (0 V)"
@@ -223,7 +223,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
       "[1 mark] (c) Rectifier"
     ],
     "finalAnswer": "(a) 1.0×10⁶ V m⁻¹ (MS) / 1.2×10⁶ V m⁻¹ (using 0.6 V); (b) Half-wave rectified square pulses (+5 V and 0 V); (c) Rectifier",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q22",
     "requiresDiagram": true,
     "diagramDescription": "square wave input alternating between +5 V and −5 V applied to a series circuit with an ideal p-n junction diode and load resistor R",
@@ -296,7 +296,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
       "[1 mark] Option A: Both assertion and reason are true and reason is the correct explanation for assertion; electrons are less tightly bound than holes, giving them higher mobility and hence higher conductivity in n-type Si than p-type Si for the same doping concentration."
     ],
     "finalAnswer": "A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q188"
   },
   {
@@ -322,7 +322,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
       "[1 mark] Option D: Assertion is false because n-type semiconductors are electrically neutral overall (the extra electron is balanced by the positive nuclear charge of the neutral pentavalent dopant atom), while Reason is true."
     ],
     "finalAnswer": "D",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q189"
   },
   {
@@ -660,7 +660,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
       "[1 mark] (b) Doped semiconductor is n-type, so one electron is provided by 1 donor atom Q. Concentration of Q atoms = 6 × 10²² m⁻³. Ratio of Q atoms to germanium atoms = (6 × 10²²) / (6 × 10³⁰) = 1 : 10⁸."
     ],
     "finalAnswer": "(a) Pentavalent; (b) 1 : 10⁸",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q202"
   },
   {
@@ -792,7 +792,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
       "[½ mark] Hence, the frequency fed to the phone's battery is 100 Hz."
     ],
     "finalAnswer": "100 Hz",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q208",
     "requiresDiagram": true,
     "diagramDescription": "simplified wireless charger circuit with primary coil, secondary coil, full-wave rectifier (D1, D2), and phone's battery",

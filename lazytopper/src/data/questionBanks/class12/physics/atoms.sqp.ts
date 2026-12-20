@@ -27,7 +27,7 @@ export const C12P_ATOMS_SQP: C12PRow[] = [
       "[1 mark] Option C: Transitions III, V, and VI correspond to absorption; among emission transitions, maximum emitted wavelength corresponds to minimum energy difference (ΔE_I > ΔE_II > ΔE_IV), which is transition IV (n = 3 to n = 2)."
     ],
     "finalAnswer": "IV",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q7",
     "requiresDiagram": true,
     "diagramDescription": "hydrogen atom energy-level diagram showing levels n = 1, 2, 3, 4, ∞ and six transitions labelled I to VI"
@@ -127,7 +127,7 @@ export const C12P_ATOMS_SQP: C12PRow[] = [
       "[1 mark] Option B: Both A and R are true, but A is explained by most of the atom being empty space with a tiny nucleus, not merely by light electrons."
     ],
     "finalAnswer": "B. both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q13"
   },
   {
