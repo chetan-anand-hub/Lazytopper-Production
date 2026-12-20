@@ -2273,9 +2273,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q7",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of energy (vertical) versus wavelength λ (horizontal): a decreasing curve with points P near the top left, R in the middle and Q at the lower right.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Graph of energy (vertical) versus wavelength λ (horizontal): a decreasing curve with points P near the top left, R in the middle and Q at the lower right."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-25",

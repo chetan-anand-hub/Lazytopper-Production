@@ -29,6 +29,33 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q2"
   },
   {
+    "id": "C12P-APQ-2021-22T2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) What is the ratio of minimum to maximum energy of the radiations emitted by transition of an electron to the ground state of a hydrogen atom?\n(b) As per de Broglie's explanation of Bohr's quantization condition of an orbiting electron, represent a schematic diagram of particle waves associated with the electron of the hydrogen atom in the two states, n=2 and n=3.\n(c) Express the de Broglie's wavelength of an electron in the second orbit of Bohr's hydrogen atom in terms of the radius of the orbit.",
+    "solutionSteps": [
+      "[1 mark] (a) Minimum energy: n = 2 → 1: 13.6 − 3.4 = 10.2 eV; maximum: n = ∞ → 1: 13.6 eV; ratio = 10.2/13.6 = 3/4",
+      "[1 mark] (b) Diagram: standing particle waves fitted around the circular orbit: 2 full wavelengths for n = 2 and 3 for n = 3",
+      "[1 mark] (c) 2πr = nλ with n = 2 gives λ = πr"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(a) 3 : 4; (c) λ = πr",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q5",
+    "solutionFigureSpec": "Two circular orbits: for n = 2 a wave drawn around the circumference with two complete wavelengths; for n = 3 three complete wavelengths; nodes/crests joining smoothly."
+  },
+  {
     "id": "C12P-APQ-2022-23-16",
     "classLevel": "12",
     "subject": "Physics",

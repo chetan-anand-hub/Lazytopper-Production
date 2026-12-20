@@ -7,9 +7,9 @@ import { CLASS12_PHYSICS_BANNED_SUBTOPICS } from "../../../../curriculum/class12
 import { C12_PHYS_CHAPTERS, C12_PHYS_MULTI_KEY_SEP, C12_PHYS_PIN_NOTES, C12_PHYS_SECTION_MARKS, type C12PRow } from "./chapters";
 
 /** A stem that points at a printed figure (R5). */
-export const FIGURE_REF = /\bfigures?\b|\bfig\s*\.|\bshown\s+(?:in|below|above|here|alongside)\b|\b(?:given|following|adjoining)\s+(?:graphs?|diagrams?|circuits?|networks?)\b|\bgraphs?\s+(?:shows?|below|given)\b/i;
+export const FIGURE_REF = /(?<!\b(?:draw(?:ing)?\s+a|show(?:\s+it)?\s+in(?:\s+a)?)\s+)\bfigures?\b|\bfig\s*\.|\bshown\s+(?:in|below|above|here|alongside)\b|(?<!\ba\s+)\b(?:given|following|adjoining)\s+(?:graphs?|diagrams?|circuits?|networks?)\b|\bgraphs?\s+(?:shows?|below|given)\b/i;
 /** A stem that asks the student to draw (R3). */
-export const DRAW_ASK = /\b(?:draw|sketch|plot|redraw|trace the path)\b|\bshow graphically\b|\b(?:with the help of|using|on the basis of)\s+(?:a\s+|an\s+)?(?:neat\s+|labell?ed\s+|circuit\s+|ray\s+|energy\s+band\s+|suitable\s+)*(?:diagrams?|graphs?)\b|\blabell?ed\s+(?:ray\s+)?diagram\b/i;
+export const DRAW_ASK = /\b(?:draw|sketch|plot|redraw|trace the path)\b|\bshow graphically\b|\b(?:with the help of|using|on the basis of)\s+(?:a\s+|an\s+)?(?:neat\s+|labell?ed\s+|circuit\s+|ray\s+|energy\s+band\s+|suitable\s+)*(?:diagrams?|graphs?)\b|\blabell?ed\s+(?:ray\s+)?diagram\b|\bdrawing\s+a\s+(?:figure|diagram)\b|\bshow(?:\s+it)?\s+in\s+(?:a\s+)?figure\b/i;
 /** A "[N mark] Diagram: ..." step; part labels may stand before "Diagram:". */
 export const DIAGRAM_STEP = /^\s*\[[^\]]+\]\s*(?:\([^)]*\)\s*)*Diagram\s*:/i;
 const N = String.raw`(?:one|two|three|four|five|six|\d)`;

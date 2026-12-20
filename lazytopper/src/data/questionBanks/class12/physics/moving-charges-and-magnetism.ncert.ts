@@ -176,7 +176,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_NCERT: C12PRow[] = [
     ],
     "finalAnswer": "6.28 × 10⁻³ T",
     "isCompetencyBased": false,
-    "sourcePaper": "NCERT Physics Part 1, Ch 4, Example 4.8"
+    "sourcePaper": "NCERT Physics Part 1, Ch 4, Example 4.8",
+    "pinEligible": false,
+    "pinNote": "syllabus-depth"
   },
   {
     "id": "C12P-NCERT-4-eg-9",
@@ -424,7 +426,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_NCERT: C12PRow[] = [
     ],
     "finalAnswer": "8π × 10⁻³ T ≈ 2.5 × 10⁻² T",
     "isCompetencyBased": false,
-    "sourcePaper": "NCERT Physics Part 1, Ch 4, Exercise 4.8"
+    "sourcePaper": "NCERT Physics Part 1, Ch 4, Exercise 4.8",
+    "pinEligible": false,
+    "pinNote": "syllabus-depth"
   },
   {
     "id": "C12P-NCERT-4-ex-9",

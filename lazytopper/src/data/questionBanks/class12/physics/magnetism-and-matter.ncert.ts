@@ -117,7 +117,9 @@ export const C12P_MAGNETISM_AND_MATTER_NCERT: C12PRow[] = [
     ],
     "finalAnswer": "(a) 2 × 10³ A/m (b) ≈ 8 × 10⁵ A/m (c) 1.0 T (d) 794 A",
     "isCompetencyBased": false,
-    "sourcePaper": "NCERT Physics Part 1, Ch 5, Example 5.5"
+    "sourcePaper": "NCERT Physics Part 1, Ch 5, Example 5.5",
+    "pinEligible": false,
+    "pinNote": "syllabus-depth"
   },
   {
     "id": "C12P-NCERT-5-ex-1",

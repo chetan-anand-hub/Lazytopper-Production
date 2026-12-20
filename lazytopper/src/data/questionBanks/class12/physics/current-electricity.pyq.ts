@@ -57,9 +57,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "CBSE Board 2018 · 55/3 · Q8A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Loop with a 200 V battery (38 Ω internal resistance) and a 10 V cell connected in opposition.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Loop with a 200 V battery (38 Ω internal resistance) and a 10 V cell connected in opposition."
   },
   {
     "id": "C12P-PYQ-2018-55-1-12",
@@ -347,9 +345,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/3/2",
     "sourcePaper": "CBSE Board 2019 · 55/3/2 · Q13",
     "requiresDiagram": true,
-    "diagramDescription": "16 V battery with 2 Ω, 2 Ω, 2 Ω, 2 Ω, an 8 Ω resistor and a 4 Ω resistor with a voltmeter across it.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "16 V battery with 2 Ω, 2 Ω, 2 Ω, 2 Ω, an 8 Ω resistor and a 4 Ω resistor with a voltmeter across it."
   },
   {
     "id": "C12P-PYQ-2019-55-3-2-18",
@@ -3308,9 +3304,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q25",
     "requiresDiagram": true,
-    "diagramDescription": "Network ABCDEF...NMHG: 10E battery in branch AN, resistors 3R (AB), 2R (CD), R (DE), 4R (BM, with 6E battery), 4R (CH), 4R (DG), 2R (EF), R (FG).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Network ABCDEF...NMHG: 10E battery in branch AN, resistors 3R (AB), 2R (CD), R (DE), 4R (BM, with 6E battery), 4R (CH), 4R (DG), 2R (EF), R (FG)."
   },
   {
     "id": "C12P-PYQ-2024-55-4-2-20",
@@ -3336,9 +3330,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q20",
     "requiresDiagram": true,
-    "diagramDescription": "I–V graph: two straight lines through the origin, A at 30° and B at 45° to the V-axis.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "I–V graph: two straight lines through the origin, A at 30° and B at 45° to the V-axis."
   },
   {
     "id": "C12P-PYQ-2024-55-4-2-27",
@@ -3364,9 +3356,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q27",
     "requiresDiagram": true,
-    "diagramDescription": "Network: A–5 Ω–B–5 Ω–C along the top; R₁ = 10 Ω from B to M; R₂ = 20 Ω from C to D; bottom wire N–M–D with a 5 V cell between N and M and a 10 V cell between M and D.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Network: A–5 Ω–B–5 Ω–C along the top; R₁ = 10 Ω from B to M; R₂ = 20 Ω from C to D; bottom wire N–M–D with a 5 V cell between N and M and a 10 V cell between M and D."
   },
   {
     "id": "C12P-PYQ-2024-55-4-3-20",
@@ -3417,9 +3407,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2024 · 55/4/3 · Q25",
     "requiresDiagram": true,
-    "diagramDescription": "Resistor network: bridge-like arrangement of 10 Ω, 10 Ω, 10 Ω, 10 Ω, 20 Ω, 20 Ω between A, B, C, D with a 30 Ω resistor from A to M and 10 Ω, 8 Ω resistors in the outer loop with a 6 V battery.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Resistor network: bridge-like arrangement of 10 Ω, 10 Ω, 10 Ω, 10 Ω, 20 Ω, 20 Ω between A, B, C, D with a 30 Ω resistor from A to M and 10 Ω, 8 Ω resistors in the outer loop with a 6 V battery."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-01",
@@ -4024,9 +4012,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q2",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit with terminals P, Q; an ammeter A in the top wire, an ideal voltmeter V in parallel with a 24 Ω resistor.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit with terminals P, Q; an ammeter A in the top wire, an ideal voltmeter V in parallel with a 24 Ω resistor."
   },
   {
     "id": "C12P-PYQ-2025-55-2-3-22",
@@ -5210,9 +5196,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q27",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit ABCDEF: wire AB along the top; 5 V cell in branch BC (positive terminal towards C); 2 Ω resistor in CD on the right; 3 V cell in AF on the left (positive terminal towards A); 4 Ω resistor in FE; 3 Ω resistor in BE in the middle; DE and ED joined along the bottom.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit ABCDEF: wire AB along the top; 5 V cell in branch BC (positive terminal towards C); 2 Ω resistor in CD on the right; 3 V cell in AF on the left (positive terminal towards A); 4 Ω resistor in FE; 3 Ω resistor in BE in the middle; DE and ED joined along the bottom."
   },
   {
     "id": "C12P-PYQ-2026-55-2-1-32B",
@@ -5615,9 +5599,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q33(b)",
     "requiresDiagram": true,
-    "diagramDescription": "Two branches in parallel between A and B: the top branch has a 12 V, 1 Ω cell and the bottom branch a 6 V, 0.5 Ω cell, both with the positive plate (long line) towards the A side.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two branches in parallel between A and B: the top branch has a 12 V, 1 Ω cell and the bottom branch a 6 V, 0.5 Ω cell, both with the positive plate (long line) towards the A side."
   },
   {
     "id": "C12P-PYQ-2026-55-4-2-01",

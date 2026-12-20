@@ -1578,9 +1578,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q11",
     "requiresDiagram": true,
-    "diagramDescription": "Four graphs of B.E./A versus A, labelled (A) to (D); (A) and (B) have a vertical dashed line at A = 56, (C) and (D) at A = 80.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four graphs of B.E./A versus A, labelled (A) to (D); (A) and (B) have a vertical dashed line at A = 56, (C) and (D) at A = 80."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-27",

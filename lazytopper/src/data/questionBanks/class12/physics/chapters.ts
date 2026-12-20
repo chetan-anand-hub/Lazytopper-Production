@@ -19,9 +19,13 @@ import { CLASS12_PHYSICS } from "../../../../curriculum/class12Physics";
  *                           (C12_PHYS_MULTI_KEY_SEP).
  *    key-doubtful         - PHYS-INGEST-3: an official board / SQP question whose key or printed data cannot be settled (a misprint,
  *                           a reading the paper leaves open); kept for practice, never pinned.
+ *    syllabus-depth       - PHYS-INGEST-3b: an official / NCERT / Exemplar question that computes what the 2026-27 list treats
+ *                           qualitatively only (the straight-solenoid field B = μ₀nI, H = nI; class12Physics.ts limit "Straight
+ *                           solenoid: qualitative treatment only"). Official content is kept for practice, never pinned on a paper.
+ *                           Solenoid inductance (L, M) stays in. Listed first when another pin rule also applies.
  *  PHYS-INGEST-3 also lets a board / SQP row of a paper printed before the 2023 pattern (2018-2022 boards, SQPs before 2022-23) carry
  *  non-standard-pattern: those papers printed 1-mark written answers, 4-mark long answers and 5-mark case studies. */
-export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct", "key-doubtful"] as const;
+export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct", "key-doubtful", "syllabus-depth"] as const;
 /** The separator of a multiple-correct key (pinNote "multiple-correct"). Pinned equal to MULTI_KEY_SEP in scripts/c12phys/rowsToTs.mjs. */
 export const C12_PHYS_MULTI_KEY_SEP = " | ";
 export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];

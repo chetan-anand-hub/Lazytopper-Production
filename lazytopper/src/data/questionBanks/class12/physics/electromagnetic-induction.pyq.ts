@@ -92,9 +92,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/2/3 · Q27B"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Square loop of side 5 cm at 10 cm from a long straight wire; clockwise current of 0.2 A in the loop and 1 A in the wire.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Square loop of side 5 cm at 10 cm from a long straight wire; clockwise current of 0.2 A in the loop and 1 A in the wire."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-08A",
@@ -779,9 +777,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q34",
     "requiresDiagram": true,
-    "diagramDescription": "Jumping ring set-up: a copper ring (free to move) placed over the vertical iron core of a coil connected to a battery through a switch.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Jumping ring set-up: a copper ring (free to move) placed over the vertical iron core of a coil connected to a battery through a switch."
   },
   {
     "id": "C12P-PYQ-2023-55-3-1-27",
@@ -1980,9 +1976,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q5",
     "requiresDiagram": true,
-    "diagramDescription": "A coil X wound over a hollow wooden pipe with terminals Y and Z joined through an ammeter A; a bar magnet (N end first) moving in with speed v from the right.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "A coil X wound over a hollow wooden pipe with terminals Y and Z joined through an ammeter A; a bar magnet (N end first) moving in with speed v from the right."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-24",
@@ -2010,9 +2004,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q24",
     "requiresDiagram": true,
-    "diagramDescription": "Schematic of an AC generator: a rotating armature coil R between the poles of a horseshoe magnet, with slip rings P and carbon brushes Q connected to external terminals.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Schematic of an AC generator: a rotating armature coil R between the poles of a horseshoe magnet, with slip rings P and carbon brushes Q connected to external terminals."
   },
   {
     "id": "C12P-PYQ-2025-55-2-2-05",
@@ -2070,9 +2062,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q5",
     "requiresDiagram": true,
-    "diagramDescription": "U-shaped permanent magnet with poles N (left) and S (right); a soft iron rod X above the poles about to fall on them; a coil wound around the right arm with terminals Y and Z.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "U-shaped permanent magnet with poles N (left) and S (right); a soft iron rod X above the poles about to fall on them; a coil wound around the right arm with terminals Y and Z."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-24",
@@ -2100,9 +2090,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q24",
     "requiresDiagram": true,
-    "diagramDescription": "Two co-axial coils: coil 2 (left) connected to a battery with a rheostat R₂ through terminals M and N; coil 1 (right) connected across a resistor R₁ through terminals O and P.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two co-axial coils: coil 2 (left) connected to a battery with a rheostat R₂ through terminals M and N; coil 1 (right) connected across a resistor R₁ through terminals O and P."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-32A",
