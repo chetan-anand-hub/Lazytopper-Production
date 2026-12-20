@@ -14,7 +14,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2025: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-1-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve the following linear programming problem graphically : Maximize Z = 8x + 9y subject to the constraints : 2x + 3y ≤ 6, 3x − 2y ≤ 6, y ≤ 1, x ≥ 0, y ≥ 0",
     answer: "Maximum Z = 294/13 at (30/13, 6/13)",
-    solutionSteps: ["[1.5 marks] Draw the lines 2x + 3y = 6, 3x − 2y = 6 and y = 1 and shade the feasible region with corner points O(0, 0), D(2, 0), C(30/13, 6/13), B(3/2, 1) and A(0, 1).", "[1 mark] Z = 8x + 9y: O = 0; D(2, 0) = 16; C(30/13, 6/13) = 294/13; B(3/2, 1) = 21; A(0, 1) = 9.", "[0.5 mark] Maximum Z = 294/13 at (30/13, 6/13)."],
+    solutionSteps: ["[1.5 marks] Diagram: on labelled x- and y-axes with a suitable scale, the lines 2x + 3y = 6 (through (3, 0) and (0, 2)), 3x − 2y = 6 (through (2, 0) and (0, −3)), y = 1 (parallel to the x-axis) are drawn; the bounded feasible region (x, y ≥ 0) is shaded, with corner points O(0, 0), D(2, 0), C(30/13, 6/13), B(3/2, 1) and A(0, 1) marked.", "[1 mark] Z = 8x + 9y: O = 0; D(2, 0) = 16; C(30/13, 6/13) = 294/13; B(3/2, 1) = 21; A(0, 1) = 9.", "[0.5 mark] Maximum Z = 294/13 at (30/13, 6/13)."],
     finalAnswer: "Maximum Z = 294/13 at (30/13, 6/13)",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/3",
   },

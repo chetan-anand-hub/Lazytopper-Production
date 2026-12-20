@@ -343,8 +343,8 @@ export const C12C_ELECTROCHEMISTRY_SQP: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (I) No. Both are strong electrolytes, so both LEDs glow in the same way (red very bright, green medium).",
       "[1 mark] (II) (a) (i) and (ii): strong acid (pH 1) or strong base (pH 13).",
-      "[1 mark] (III) Diagram - curve A (strong electrolyte): Λm on the y-axis against √c on the x-axis, a nearly straight line falling slowly as √c increases and extrapolating to Λ°m.",
-      "[1 mark] (III) Diagram - curve B (weak electrolyte): on the same axes, Λm is low at higher concentration and rises steeply as √c → 0 (no linear extrapolation)."
+      "[1 mark] (III) Diagram - curve A (strong electrolyte): Λm on the y-axis against √c on the x-axis, a nearly straight line falling slowly as √c increases and extrapolating to Λ°m (Λm against c or √c accepted).",
+      "[1 mark] (III) Diagram - curve B (weak electrolyte): on the same axes, Λm is low at higher concentration and rises steeply as √c → 0 (no linear extrapolation; Λm against c or √c accepted)."
     ],
     "finalAnswer": "(I) No; (II) (a); (III) A strong, B weak (curves as described)",
     "isCompetencyBased": true
@@ -365,8 +365,8 @@ export const C12C_ELECTROCHEMISTRY_SQP: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (I) No. Both are strong electrolytes, so both LEDs glow in the same way (red very bright, green medium).",
       "[1 mark] (II) Distilled water has almost no ions, so neither LED glows (scale 0).",
-      "[1 mark] (III) Diagram - curve A (strong electrolyte): Λm on the y-axis against √c on the x-axis, a nearly straight line falling slowly as √c increases and extrapolating to Λ°m.",
-      "[1 mark] (III) Diagram - curve B (weak electrolyte): on the same axes, Λm is low at higher concentration and rises steeply as √c → 0 (no linear extrapolation)."
+      "[1 mark] (III) Diagram - curve A (strong electrolyte): Λm on the y-axis against √c on the x-axis, a nearly straight line falling slowly as √c increases and extrapolating to Λ°m (Λm against c or √c accepted).",
+      "[1 mark] (III) Diagram - curve B (weak electrolyte): on the same axes, Λm is low at higher concentration and rises steeply as √c → 0 (no linear extrapolation; Λm against c or √c accepted)."
     ],
     "finalAnswer": "(I) No; (II) both LEDs off; (III) A strong, B weak",
     "isCompetencyBased": true

@@ -641,7 +641,7 @@
  },
  "carbon-and-its-compounds::rows": {
   "n": 365,
-  "sha256": "98af0d7bde6f27f1e91a5a9fe5cbfcbb3d0659f3f9bdb97c9dd83d9d567166ab"
+  "sha256": "04f26fd8443e17afed7d9b17a113519c31700b7a99ea6e94ddce9af10226c345"
  },
  "carbon-and-its-compounds::rank": {
   "n": 365,
@@ -681,7 +681,7 @@
  },
  "light-reflection-and-refraction::rows": {
   "n": 786,
-  "sha256": "84b995ba604bfc83d0609e2595213c0c56075d48f7af38ececc9ec6d1a7d5dec"
+  "sha256": "66b8ad618308397de6b6e9490c914c4a6f2b21e78ecdd5499c15d2cc84823851"
  },
  "light-reflection-and-refraction::rank": {
   "n": 786,
@@ -761,7 +761,7 @@
  },
  "electricity::rows": {
   "n": 384,
-  "sha256": "55136bf078009899aaa6fae2402af889dbcec5b094adc57661863f51c98f0f59"
+  "sha256": "19edff03bca1300a6c353c9aa61f344613c6de45c8f2a1b81cb4af7ce07b1b26"
  },
  "electricity::rank": {
   "n": 384,
@@ -1045,6 +1045,6 @@
  },
  "subject::Science": {
   "n": 5777,
-  "sha256": "cdcb00849c23f74569f74403e235b13f387d60a66c4238cfec974e10359eeff8"
+  "sha256": "9671528235e7ed81845989aace78b57de8febfaabb47a200c6bebde532828d35"
  }
 }

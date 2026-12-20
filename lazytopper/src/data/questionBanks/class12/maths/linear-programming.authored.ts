@@ -394,7 +394,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Solve the LPP graphically: Maximise Z = 7x + 5y subject to 2x + y ≤ 20, x + 2y ≤ 22, x + y ≥ 6, x ≥ 0, y ≥ 0.",
     "answer": "Maximum Z = 82 at (6, 8)",
     "solutionSteps": [
-      "[1 mark] Boundary intersections that are feasible give the corner points (6, 0), (10, 0), (6, 8) [2x + y = 20 and x + 2y = 22], (0, 11) and (0, 6).",
+      "[1 mark] Diagram: on labelled x- and y-axes with a suitable scale, the lines 2x + y = 20 (through (10, 0) and (0, 20)), x + 2y = 22 (through (22, 0) and (0, 11)) and x + y = 6 (through (6, 0) and (0, 6)) are drawn; the bounded feasible region is shaded, with corner points (6, 0), (10, 0), (6, 8) [2x + y = 20 and x + 2y = 22], (0, 11) and (0, 6) marked.",
       "[1 mark] Z = 42 at (6, 0), 70 at (10, 0), 82 at (6, 8), 55 at (0, 11) and 30 at (0, 6).",
       "[1 mark] The region is bounded, so the maximum value of Z is 82 at (6, 8)."
     ],
