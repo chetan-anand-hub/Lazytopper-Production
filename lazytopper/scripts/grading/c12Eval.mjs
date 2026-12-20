@@ -97,6 +97,8 @@ export function questionInput(it) {
     marks: q.marks, topic: label, topicLabel: label, questionText: q.questionText,
     section: q.section, answer: q.answer ?? null, options: q.options ?? null,
     solutionSteps: q.solutionSteps, finalAnswer: q.finalAnswer,
+    // PHYS-GRADER-1: a Physics row's model-answer figure spec, as the app sends it (chapterTestQuestionInput).
+    ...(typeof q.solutionFigureSpec === 'string' && q.solutionFigureSpec.trim() ? { solutionFigureSpec: q.solutionFigureSpec } : {}),
   };
 }
 
@@ -229,7 +231,9 @@ export function buildRequest(spec, items, doc, { pageQuality = null } = {}) {
     // C12-GRADER-CONSENSUS-1: the tray's flagged pages ([{ page, small, blurry }]), as the Class 12 runner sends them.
     ...(Array.isArray(pageQuality) && pageQuality.length ? { pageQuality } : {}),
   };
-  return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12 } };
+  // PHYS-GRADER-1: `examSubject` ('chemistry' | 'physics') stands for the subject the admission carries for that family's paper.
+  const examSubject = spec.examClass !== 10 && (spec.examSubject === 'chemistry' || spec.examSubject === 'physics') ? { examSubject: spec.examSubject } : {};
+  return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12, ...examSubject } };
 }
 
 let jobSeq = 0;
@@ -398,7 +402,7 @@ function printContents(i, contents, full) {
   const parts = (contents && contents[0] && contents[0].parts) || [];
   const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
   const kind = /Do NOT grade anything\. Only find the answers\./.test(text) ? 'LOCATE (finds each answer on the pages)' : 'GRADE';
-  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${text.includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS') ? 'yes' : 'NO'}` : ''));
+  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${/CLASS 12 (?:CHEMISTRY |PHYSICS )?PAPER — CBSE CLASS XII (?:CHEMISTRY \(043\) |PHYSICS \(042\) )?MARKING-SCHEME CONVENTIONS/.test(text) ? 'yes' : 'NO'}` : ''));
   for (const p of parts) {
     if (typeof p.text === 'string') console.log(full ? p.text : p.text.length > 4000 ? p.text.slice(0, 1500) + `\n   … [${p.text.length - 3000} chars omitted; --full prints all] …\n` + p.text.slice(-1500) : p.text);
     else if (p.inlineData || p.inline_data) { const d = p.inlineData || p.inline_data; console.log(`<inline image/document part ${d.mimeType || d.mime_type} · ${Buffer.from(String(d.data || ''), 'base64').length} bytes>`); }

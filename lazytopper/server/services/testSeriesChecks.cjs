@@ -193,7 +193,14 @@ const examClassOfPaper = (paper) => FAMILIES[familyOfPaper(paper)].examClass;
  * grader reads the subject ONLY from here (via the admission verdict), never from the request. PURE: 'chemistry' | null.
  */
 const C12_CHEM_FAMILY = 'c12-chem';
-const examSubjectOfPaper = (paper) => (isC12Paper(paper) && familyOfPaper(paper) === C12_CHEM_FAMILY ? 'chemistry' : null);
+/**
+ * PHYS-GRADER-1 (20 Dec 2026): the Class 12 Physics (042) family. Its product lane registers it in FAMILIES with its SKU; until then
+ * no paper is a Class 12 paper of this family, so nothing is stamped Physics. Same rule as Chemistry: the subject comes ONLY from here.
+ */
+const C12_PHYS_FAMILY = 'c12-phys';
+const SUBJECT_OF_C12_FAMILY = Object.freeze({ [C12_CHEM_FAMILY]: 'chemistry', [C12_PHYS_FAMILY]: 'physics' });
+const examSubjectOfPaper = (paper) => (isC12Paper(paper) && Object.prototype.hasOwnProperty.call(SUBJECT_OF_C12_FAMILY, familyOfPaper(paper))
+  ? SUBJECT_OF_C12_FAMILY[familyOfPaper(paper)] : null);
 
 /** Where TEST-SERIES-1 commits the manifest. */
 const MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapers.json');
@@ -1588,6 +1595,7 @@ module.exports = {
   examSubjectOfPaper,
   familyMatchesTag,
   C12_CHEM_FAMILY,
+  C12_PHYS_FAMILY,
   C12_MANIFEST_PATH,
   C12_CHEM_MANIFEST_PATH,
   C12_HISTORY_MANIFEST_PATH,

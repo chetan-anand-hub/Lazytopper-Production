@@ -30,6 +30,9 @@ export interface PersistedWorksheetQuestion {
   solutionSteps?: string[];
   finalAnswer?: string;
   answer?: string;
+  /** PHYS-GRADER-1 (additive, optional) - a Class 12 Physics bank row's `solutionFigureSpec`: the text spec of the model answer's
+   *  figure, sent to the grader beside the scheme (it renders it only on a paper the server stamps Class 12 Physics). */
+  solutionFigureSpec?: string;
   /** SCORECARD-SECTION-TYPE-1 (additive, optional) - the bank row's OWN `section` and `format`, kept
    *  beside the blueprint `section` above (a Chapter Test / Full Mock slots a row by its marks band, so
    *  that field is not always the bank's). Display only: the scorecard's section and type lenses read
