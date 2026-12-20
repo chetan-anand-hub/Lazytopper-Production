@@ -27,7 +27,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_PYQ: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve graphically the following linear programming problem : Maximise z = 6x + 3y, subject to the constraints 4x + y ≥ 80, 3x + 2y ≤ 150, x + 5y ≥ 115, x ≥ 0, y ≥ 0.",
     answer: "Maximum z = 285 at x = 40, y = 15",
-    solutionSteps: ["[2 marks] Graph the lines and shade the feasible region: a triangle with corner points (2, 72), (15, 20) and (40, 15).", "[1 mark] z(2, 72) = 12 + 216 = 228; z(15, 20) = 90 + 60 = 150; z(40, 15) = 240 + 45 = 285. Maximum z = 285 at (40, 15)."],
+    solutionSteps: ["[2 marks] Diagram: on labelled x- and y-axes with a suitable scale, the lines 4x + y = 80 (through (20, 0) and (0, 80)), 3x + 2y = 150 (through (50, 0) and (0, 75)), x + 5y = 115 (through (115, 0) and (0, 23)) are drawn; the bounded feasible region (a triangle) is shaded, with corner points (2, 72), (15, 20) and (40, 15) marked.", "[1 mark] z(2, 72) = 12 + 216 = 228; z(15, 20) = 90 + 60 = 150; z(40, 15) = 240 + 45 = 285. Maximum z = 285 at (40, 15)."],
     finalAnswer: "Maximum z = 285 at x = 40, y = 15",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1",
   },

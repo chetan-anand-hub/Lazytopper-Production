@@ -9,7 +9,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S13: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-65-1-2-27", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve the following linear programming problem graphically : Maximize P = 100x + 5y subject to the constraints x + y ≤ 300, 3x + y ≤ 600, y ≤ x + 200, x, y ≥ 0.",
     answer: "Maximum P = 20000 at (200, 0)",
-    solutionSteps: ["[2 marks] Draw the lines x + y = 300, 3x + y = 600 and y = x + 200 and shade the feasible region: a pentagon with corner points (0, 0), (200, 0), (150, 150), (50, 250) and (0, 200).", "[1 mark] P(0, 0) = 0; P(200, 0) = 20000; P(150, 150) = 15750; P(50, 250) = 6250; P(0, 200) = 1000. Maximum P = 20000 at (200, 0)."],
+    solutionSteps: ["[2 marks] Diagram: on labelled x- and y-axes with a suitable scale, the lines x + y = 300 (through (300, 0) and (0, 300)), 3x + y = 600 (through (200, 0) and (0, 600)), y = x + 200 (through (−200, 0) and (0, 200)) are drawn; the feasible region, a pentagon, is shaded, with corner points (0, 0), (200, 0), (150, 150), (50, 250) and (0, 200) marked.", "[1 mark] P(0, 0) = 0; P(200, 0) = 20000; P(150, 150) = 15750; P(50, 250) = 6250; P(0, 200) = 1000. Maximum P = 20000 at (200, 0)."],
     finalAnswer: "Maximum P = 20000 at (200, 0)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },

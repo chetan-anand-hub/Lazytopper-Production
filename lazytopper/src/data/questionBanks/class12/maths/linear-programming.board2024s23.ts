@@ -41,7 +41,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2024S23: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-3-1-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve the following linear programming problem graphically : Maximise z = 4x + 3y, subject to the constraints x + y ≤ 800, 2x + y ≤ 1000, x ≤ 400, x, y ≥ 0.",
     answer: "Maximum z = 2600 at (200, 600)",
-    solutionSteps: ["[1.5 marks] Draw the lines x + y = 800, 2x + y = 1000, x = 400 and shade the feasible region OABCD in the first quadrant.", "[1 mark] Corner points: O(0, 0) → z = 0; A(400, 0) → 1600; B(400, 200) → 2200; C(200, 600) → 2600; D(0, 800) → 2400.", "[0.5 marks] The maximum value of z is 2600, attained at x = 200, y = 600."],
+    solutionSteps: ["[1.5 marks] Diagram: on labelled x- and y-axes with a suitable scale, the lines x + y = 800 (through (800, 0) and (0, 800)), 2x + y = 1000 (through (500, 0) and (0, 1000)), x = 400 (parallel to the y-axis) are drawn; the feasible region OABCD in the first quadrant is shaded, with corner points O(0, 0), A(400, 0), B(400, 200), C(200, 600) and D(0, 800) marked.", "[1 mark] Corner points: O(0, 0) → z = 0; A(400, 0) → 1600; B(400, 200) → 2200; C(200, 600) → 2600; D(0, 800) → 2400.", "[0.5 marks] The maximum value of z is 2600, attained at x = 200, y = 600."],
     finalAnswer: "Maximum z = 2600 at (200, 600)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
