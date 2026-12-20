@@ -517,7 +517,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "5√2 V",
     "solutionSteps": [
-      "[1 mark] Initially V_R = V_L = V_C = 10 V ⇒ R = X_L = X_C and supply voltage V = V_R = 10 V; when C is shorted, Z' = √(R² + X_L²) = √2 R, so V_L' = (V/Z')X_L = 10/√2 = 5√2 V. (authored)"
+      "[1 mark] Initially V_R = V_L = V_C = 10 V ⇒ R = X_L = X_C and supply voltage V = V_R = 10 V; when C is shorted, Z' = √(R² + X_L²) = √2 R, so V_L' = (V/Z')X_L = 10/√2 = 5√2 V."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "5√2 V",
     "isCompetencyBased": true,

@@ -1012,7 +1012,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "μ₀I / (4πa)",
     "solutionSteps": [
-      "[1 mark] Inside a uniform current-carrying wire, B = (μ₀Ir)/(2πa²); substituting r = a/2 gives B = μ₀I/(4πa). (authored)"
+      "[1 mark] Inside a uniform current-carrying wire, B = (μ₀Ir)/(2πa²); substituting r = a/2 gives B = μ₀I/(4πa)."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "μ₀I / (4πa)",
     "isCompetencyBased": false,
@@ -1040,7 +1043,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are false.",
     "solutionSteps": [
-      "[1 mark] Diamagnetic atoms have zero net magnetic moment (A is false), and every planar current loop behaves as a magnetic dipole (R is false). (authored)"
+      "[1 mark] Diamagnetic atoms have zero net magnetic moment (A is false), and every planar current loop behaves as a magnetic dipole (R is false)."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are false.",
     "isCompetencyBased": false,
@@ -1087,8 +1093,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (I) (B) radial magnetic field",
       "[1 mark] (II) (A) increasing number of turns of the coil",
-      "[1 mark] (III) (D) 0.25 N m [τ = NIBA = 50 × 5 × 0.25 × 4.0 × 10⁻³ = 0.25 N m (authored)] OR (B) 3985 Ω [R = V/I_g − G = 12/(3 × 10⁻³) − 15 = 3985 Ω (authored)]",
-      "[1 mark] (IV) (C) 0.01 Ω should be connected in parallel with it [S = I_g G / (I − I_g) ≈ (5 × 10⁻³ × 20) / 10 = 0.01 Ω in parallel (authored)]"
+      "[1 mark] (III) (D) 0.25 N m [τ = NIBA = 50 × 5 × 0.25 × 4.0 × 10⁻³ = 0.25 N m] OR (B) 3985 Ω [R = V/I_g − G = 12/(3 × 10⁻³) − 15 = 3985 Ω]",
+      "[1 mark] (IV) (C) 0.01 Ω should be connected in parallel with it [S = I_g G / (I − I_g) ≈ (5 × 10⁻³ × 20) / 10 = 0.01 Ω in parallel]"
+    ],
+    "authoredStepIdx": [
+      2,
+      3
     ],
     "finalAnswer": "(I) (B); (II) (A); (III) (D) [OR (B)]; (IV) (C)",
     "isCompetencyBased": true,

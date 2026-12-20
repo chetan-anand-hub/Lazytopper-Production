@@ -18,6 +18,9 @@ export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
  * A physics row: a CanonicalQuestion plus
  *   sourcePaper         where it was printed, in words ("CBSE Board 2025 · 55/6/1 · Q17"; the id carries the same facts);
  *   alsoIn              the other papers that printed the same question (the generator merges cross-set duplicates into one row);
+ *   authoredStepIdx     indexes of solutionSteps the extraction wrote where the marking scheme printed only the key (it marked them
+ *                       "(authored)"; the generator removes the marker from the step text and records the index here). Provenance
+ *                       only: never shown to a student;
  *   solutionFigureSpec  the extraction's text spec of the diagram the MODEL ANSWER needs (R4a: solution diagrams are exact SVG drawn
  *                       from a spec, never AI images). Lane SOLUTION-DIAGRAMS-1 binds the drawing; nothing renders it yet;
  *   variantFamily, pinEligible / pinNote as Chemistry (C12CRow).
@@ -25,6 +28,7 @@ export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
 export type C12PRow = CanonicalQuestion & {
   sourcePaper?: string;
   alsoIn?: string[];
+  authoredStepIdx?: number[];
   solutionFigureSpec?: string;
   variantFamily?: string;
   pinEligible?: false;

@@ -413,7 +413,10 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     ],
     "answer": "Assertion (A) is true, but Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Mass defect means nuclear mass is less than the sum of constituent nucleon masses (A is true), because energy is released—not absorbed—when nucleons bind (R is false). (authored)"
+      "[1 mark] Mass defect means nuclear mass is less than the sum of constituent nucleon masses (A is true), because energy is released—not absorbed—when nucleons bind (R is false)."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
     "isCompetencyBased": false,

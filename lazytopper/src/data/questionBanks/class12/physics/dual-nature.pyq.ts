@@ -670,7 +670,10 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Accelerated electrons exhibit diffraction because of their wave nature (wave-particle duality); both A and R are true and R explains A. (authored)"
+      "[1 mark] Accelerated electrons exhibit diffraction because of their wave nature (wave-particle duality); both A and R are true and R explains A."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,
@@ -718,7 +721,10 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "[1 mark] (I) (C) hν₁ and hν₂",
       "[1 mark] (II) (A) greater for metal A because it has a smaller work function.",
       "[1 mark] (III) (D) the slope of the parallel lines will not change but more electrons will be emitted per second.",
-      "[1 mark] (IV) (C) 2/5 [E₁ = h(3ν₀ − ν₀) = 2hν₀, E₂ = h(6ν₀ − ν₀) = 5hν₀ ⇒ E₁/E₂ = 2/5 (authored)] OR (A) me [slope m = h/e ⇒ h = me (authored)]"
+      "[1 mark] (IV) (C) 2/5 [E₁ = h(3ν₀ − ν₀) = 2hν₀, E₂ = h(6ν₀ − ν₀) = 5hν₀ ⇒ E₁/E₂ = 2/5] OR (A) me [slope m = h/e ⇒ h = me]"
+    ],
+    "authoredStepIdx": [
+      3
     ],
     "finalAnswer": "(I) (C); (II) (A); (III) (D); (IV) (C) [OR (A)]",
     "isCompetencyBased": true,

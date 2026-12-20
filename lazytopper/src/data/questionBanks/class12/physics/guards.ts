@@ -62,6 +62,14 @@ export function checkC12PRows(rows: readonly C12PRow[], figureCount: (id: string
     if (q.competencyVerified !== undefined) errs.push(`${at}: competencyVerified is set only by a verification lane`);
     if (typeof q.isCompetencyBased !== "boolean") errs.push(`${at}: isCompetencyBased must be set (the rubric's call)`);
     if (typeof q.sourcePaper !== "string" || !q.sourcePaper.trim()) errs.push(`${at}: no sourcePaper (provenance)`);
+    // The extraction's "(authored)" provenance marker is never student-visible (it lives in authoredStepIdx).
+    for (const [f, v] of [["questionText", q.questionText], ["finalAnswer", q.finalAnswer], ["answer", q.answer], ...(q.solutionSteps ?? []).map((x, i) => [`solutionSteps[${i}]`, x]), ...(q.options ?? []).map((x, i) => [`options[${i}]`, x])] as [string, string | undefined][])
+      if (typeof v === "string" && /\(\s*authored\s*\)/i.test(v)) errs.push(`${at}: ${f} shows the "(authored)" marker (keep it in authoredStepIdx)`);
+    if (q.authoredStepIdx !== undefined) {
+      const n = q.solutionSteps?.length ?? 0;
+      const ok = Array.isArray(q.authoredStepIdx) && q.authoredStepIdx.length > 0 && q.authoredStepIdx.every((i, k, a) => Number.isInteger(i) && i >= 0 && i < n && (k === 0 || i > a[k - 1]));
+      if (!ok) errs.push(`${at}: authoredStepIdx must be ascending indexes of solutionSteps`);
+    }
     if (q.alsoIn !== undefined && (!Array.isArray(q.alsoIn) || !q.alsoIn.length || q.alsoIn.some((s) => typeof s !== "string" || !s.trim())))
       errs.push(`${at}: alsoIn, when present, is a non-empty list of papers`);
 

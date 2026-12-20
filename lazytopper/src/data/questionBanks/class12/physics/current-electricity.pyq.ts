@@ -889,7 +889,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "P₁P₂ / [4(P₁ + P₂)]",
     "solutionSteps": [
-      "[1 mark] R₁ = V²/P₁, R₂ = V²/P₂, so R_eq = V²(P₁ + P₂)/(P₁P₂); power consumed P = (V/2)²/R_eq = P₁P₂/[4(P₁ + P₂)]. (authored)"
+      "[1 mark] R₁ = V²/P₁, R₂ = V²/P₂, so R_eq = V²(P₁ + P₂)/(P₁P₂); power consumed P = (V/2)²/R_eq = P₁P₂/[4(P₁ + P₂)]."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "P₁P₂ / [4(P₁ + P₂)]",
     "isCompetencyBased": true,

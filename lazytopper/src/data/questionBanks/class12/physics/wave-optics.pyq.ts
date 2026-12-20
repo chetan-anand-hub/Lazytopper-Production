@@ -623,7 +623,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "straight",
     "solutionSteps": [
-      "[1 mark] For D ≫ d, the hyperbolic interference fringes on the screen are nearly straight lines. (authored)"
+      "[1 mark] For D ≫ d, the hyperbolic interference fringes on the screen are nearly straight lines."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "straight",
     "isCompetencyBased": false,
@@ -651,7 +654,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "(i), (iii) and (iv) only",
     "solutionSteps": [
-      "[1 mark] Sustained interference requires the same angular frequency ω and a constant phase difference, satisfied by waves (i), (iii) [cos ωt = sin(ωt + π/2)], and (iv). (authored)"
+      "[1 mark] Sustained interference requires the same angular frequency ω and a constant phase difference, satisfied by waves (i), (iii) [cos ωt = sin(ωt + π/2)], and (iv)."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "(i), (iii) and (iv) only",
     "isCompetencyBased": true,

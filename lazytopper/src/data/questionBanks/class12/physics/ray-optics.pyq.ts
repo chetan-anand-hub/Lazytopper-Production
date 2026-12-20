@@ -944,7 +944,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "20 cm",
     "solutionSteps": [
-      "[1 mark] Cutting an equiconcave lens vertically into two identical plano-concave lenses doubles the focal length: f' = 2f = 20 cm. (authored)"
+      "[1 mark] Cutting an equiconcave lens vertically into two identical plano-concave lenses doubles the focal length: f' = 2f = 20 cm."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "20 cm",
     "isCompetencyBased": false,

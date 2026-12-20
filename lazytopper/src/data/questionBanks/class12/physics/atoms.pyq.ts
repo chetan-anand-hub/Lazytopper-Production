@@ -532,7 +532,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "4d",
     "solutionSteps": [
-      "[1 mark] Distance of closest approach d ∝ 1/v² (from ½mv² = (1/4πε₀)(2Ze²/d)); halving v makes d' = 4d. (authored)"
+      "[1 mark] Distance of closest approach d ∝ 1/v² (from ½mv² = (1/4πε₀)(2Ze²/d)); halving v makes d' = 4d."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "4d",
     "isCompetencyBased": false,
@@ -560,7 +563,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both statements are true, but energy quantisation arises from angular momentum quantisation (L = nh/2π), not merely from the centripetal electrostatic force. (authored)"
+      "[1 mark] Both statements are true, but energy quantisation arises from angular momentum quantisation (L = nh/2π), not merely from the centripetal electrostatic force."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
     "isCompetencyBased": false,

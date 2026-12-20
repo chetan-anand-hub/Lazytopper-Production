@@ -169,6 +169,8 @@ export function collectInputs(paths) {
 
 // ── Normalisation (mechanical, never changes meaning) ──
 const OPT_PREFIX = /^\s*\(([A-D])\)\s*/;
+/** The extraction's provenance marker on a step it wrote itself (removed from the text; see normaliseRow). */
+export const AUTHORED_MARK = /\s*\(authored\)/i;
 export function normaliseRow(r, aliases = {}) {
   const q = { ...r };
   // C12P-PYQ-2026-55-1-1-1 -> ...-01: every paper the same width (sorting, the guard's id pattern).
@@ -180,6 +182,17 @@ export function normaliseRow(r, aliases = {}) {
   if (typeof q.subtopic === "string") {
     q.subtopicRaw = q.subtopic.trim();
     q.subtopic = aliases[q.topicKey]?.[q.subtopicRaw] ?? q.subtopicRaw;
+  }
+  // "(authored)" marks a step the extraction wrote where the marking scheme printed only the key. It is provenance, never
+  // student-visible text: it leaves the step and the step's index is kept in `authoredStepIdx` (coordinator ruling 20 Dec 2026).
+  if (Array.isArray(q.solutionSteps)) {
+    const idx = [];
+    q.solutionSteps = q.solutionSteps.map((st, i) => {
+      if (typeof st !== "string" || !AUTHORED_MARK.test(st)) return st;
+      idx.push(i);
+      return st.replace(new RegExp(AUTHORED_MARK.source, "gi"), "").replace(/\s+$/, "");
+    });
+    if (idx.length) q.authoredStepIdx = idx;
   }
   if (typeof q.format === "string" && FORMAT[q.format.trim()]) q.format = FORMAT[q.format.trim()];
   q.printedSection = q.section;
@@ -358,6 +371,7 @@ export function toStored(r) {
   if (present(r.options)) out.options = r.options;
   if (present(r.answer)) out.answer = r.answer;
   out.solutionSteps = r.solutionSteps;
+  if (r.authoredStepIdx?.length) out.authoredStepIdx = r.authoredStepIdx;
   if (present(r.finalAnswer)) out.finalAnswer = r.finalAnswer;
   out.isCompetencyBased = r.isCompetencyBased;
   if (present(r.pyqYear)) out.pyqYear = String(r.pyqYear);

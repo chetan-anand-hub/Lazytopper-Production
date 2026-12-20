@@ -39,6 +39,6 @@
   "inSyllabus2026_27": true, "section": "A", "marks": 1, "format": "MCQ", "difficulty": "Easy", "bloomSkill": "Applying",
   "questionText": "In a region the electric potential varies as V = 10 − 50x (V in volts, x in metres). The electric field in the region is :",
   "options": ["10 N/C along +x", "10 N/C along −x", "50 N/C along +x", "50 N/C along −x"], "answer": "C",
-  "solutionSteps": ["[1 mark] E = −dV/dx = +50 N/C along +x."], "finalAnswer": "50 N/C along +x", "isCompetencyBased": false,
+  "solutionSteps": ["[1 mark] E = −dV/dx = +50 N/C along +x. (authored)"], "finalAnswer": "50 N/C along +x", "isCompetencyBased": false,
   "figure": null, "source": "cbse-practice", "sourceDoc": "CBSE APQ fixture booklet 2", "notes": null}
 ]

@@ -65,7 +65,7 @@ describe("PHYS-INFRA-1 generator", () => {
     expect(checkC12PRows(rows, (id) => figs(id).length)).toEqual([]);
     const by = Object.fromEntries(rows.map((r) => [r.id, r]));
     // "(A) " prefixes stripped, letter key -> option text, the copy's booklet in alsoIn
-    expect(by["C12P-APQ-2-01"]).toMatchObject({ options: ["10 N/C along +x", "10 N/C along −x", "50 N/C along +x", "50 N/C along −x"], answer: "50 N/C along +x", sourcePaper: "CBSE APQ fixture booklet 2 · Q1", alsoIn: ["CBSE CFPQ fixture booklet 1 · Q1"] });
+    expect(by["C12P-APQ-2-01"]).toMatchObject({ options: ["10 N/C along +x", "10 N/C along −x", "50 N/C along +x", "50 N/C along −x"], answer: "50 N/C along +x", sourcePaper: "CBSE APQ fixture booklet 2 · Q1", alsoIn: ["CBSE CFPQ fixture booklet 1 · Q1"], solutionSteps: ["[1 mark] E = −dV/dx = +50 N/C along +x."], authoredStepIdx: [0] });
     // sub-topic alias, figure bound, solution-figure spec kept (squashed) for SOLUTION-DIAGRAMS-1, Bloom spelling
     expect(by["C12P-CFPQ-1-02"]).toMatchObject({ subtopic: "Wheatstone bridge", requiresDiagram: true, diagramDescription: "resistor network between A and B", solutionFigureSpec: "Simplified network: 2R, R, 3R in series.", bloomSkill: "Analysing", format: "Short" });
     expect(by["C12P-CFPQ-1-02"].pinEligible).toBeUndefined();
@@ -97,6 +97,9 @@ describe("PHYS-INFRA-1 generator", () => {
     const { chapters } = readCurriculum(APP);
     expect(normaliseRow({ id: "C12P-PYQ-2026-55-1-1-7", pyqYear: 2026 })).toMatchObject({ id: "C12P-PYQ-2026-55-1-1-07", pyqYear: "2026", pyqSet: "55/1/1" });
     expect(normaliseRow({ id: "C12P-PYQ-2026-55-1-1-22B" }).id).toBe("C12P-PYQ-2026-55-1-1-22B");
+    expect(normaliseRow({ id: "C12P-PYQ-2026-55-1-1-01", solutionSteps: ["[½ mark] a", "[½ mark] E = 50 N/C along +x. (authored)"] })).toMatchObject({
+      solutionSteps: ["[½ mark] a", "[½ mark] E = 50 N/C along +x."], authoredStepIdx: [1] });
+    expect("authoredStepIdx" in normaliseRow({ id: "C12P-PYQ-2026-55-1-1-01", solutionSteps: ["[1 mark] a"] })).toBe(false);
     expect(normaliseRow({ id: "C12P-PYQ-2025-55-6-1-03", figure: { needed: true, page: 5, description: "arc" } }).figure).toEqual({ description: "arc", page: 5 });
     expect(normaliseRow({ id: "C12P-PYQ-2023-55-1-1-03", figure: "loop", figurePage: 7 }).figure).toEqual({ description: "loop", page: 7 });
     expect(normaliseRow({ id: "C12P-PYQ-2023-55-1-1-30", section: "E", marks: 4, format: "CASE" })).toMatchObject({ section: "D", printedSection: "E", format: "Case-Based" });

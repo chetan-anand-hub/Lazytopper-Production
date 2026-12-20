@@ -493,7 +493,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     ],
     "answer": "wavelength is halved and frequency remains unchanged.",
     "solutionSteps": [
-      "[1 mark] Refractive index n = √(ε_r μ_r) = √((3/2) × (8/3)) = √4 = 2; frequency remains unchanged and wavelength becomes λ/n = λ/2. (authored)"
+      "[1 mark] Refractive index n = √(ε_r μ_r) = √((3/2) × (8/3)) = √4 = 2; frequency remains unchanged and wavelength becomes λ/n = λ/2."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "wavelength is halved and frequency remains unchanged.",
     "isCompetencyBased": true,
@@ -521,7 +524,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     ],
     "answer": "1 nm to 10⁻³ nm",
     "solutionSteps": [
-      "[1 mark] X-rays are used as a diagnostic tool in medicine and have a wavelength range of 1 nm to 10⁻³ nm. (authored)"
+      "[1 mark] X-rays are used as a diagnostic tool in medicine and have a wavelength range of 1 nm to 10⁻³ nm."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "1 nm to 10⁻³ nm",
     "isCompetencyBased": false,

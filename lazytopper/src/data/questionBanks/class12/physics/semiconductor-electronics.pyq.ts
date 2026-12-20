@@ -828,7 +828,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     ],
     "answer": "Diffusion and drift currents are equal and opposite.",
     "solutionSteps": [
-      "[1 mark] At equilibrium in an unbiased p-n junction, diffusion current and drift current are equal in magnitude and opposite in direction, giving zero net current. (authored)"
+      "[1 mark] At equilibrium in an unbiased p-n junction, diffusion current and drift current are equal in magnitude and opposite in direction, giving zero net current."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "Diffusion and drift currents are equal and opposite.",
     "isCompetencyBased": false,

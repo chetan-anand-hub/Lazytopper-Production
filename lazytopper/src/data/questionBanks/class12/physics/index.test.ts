@@ -119,6 +119,11 @@ describe("Class 12 Physics (042) bank guards", () => {
       expect(report, s).toMatch(new RegExp(`\\| ${s} \\([^)]*\\) \\| ${list.length} \\| ${cbq.length} \\| ${cbq.reduce((a, r) => a + r.marks, 0)} \\|`));
     }
   });
+  it('no student-visible text in the bank carries the "(authored)" marker; authoredStepIdx keeps the provenance', () => {
+    const shown = (q: C12PRow) => [q.questionText, q.answer, q.finalAnswer, ...(q.options ?? []), ...(q.solutionSteps ?? [])].filter((x): x is string => typeof x === "string");
+    expect(class12PhysicsBank.filter((q) => shown(q).some((t) => /authored/i.test(t))).map((q) => q.id)).toEqual([]);
+    expect(class12PhysicsBank.some((q) => (q.authoredStepIdx ?? []).length > 0)).toBe(true);
+  });
   it("C12-CHEM-SAFEGUARD-1 contract: every committed bank file parses, so the overwrite check sees every row", () => {
     const files = readdirSync(__dirname).filter((n) => /\.(?:pyq|sqp|cbq|ncert|exemplar|authored)\.ts$/.test(n));
     expect(files.length).toBeGreaterThan(0);
@@ -171,6 +176,11 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(checkC12PRows([good({ pinEligible: false })])).toHaveLength(1);
     expect(checkC12PRows([good({ pinNote: "internal-choice" })])).toHaveLength(1);
     expect(checkC12PRows([good({ questionText: "Attempt any two of the following : (a) x (b) y (c) z" })])).toHaveLength(1);
+    // the "(authored)" provenance marker never reaches student-visible text; its place is authoredStepIdx
+    expect(checkC12PRows([good({ solutionSteps: ["[1 mark] a (authored)", "[1½ marks] b", "[½ mark] c"] })])).toHaveLength(1);
+    expect(checkC12PRows([good({ authoredStepIdx: [0, 2] })])).toEqual([]);
+    expect(checkC12PRows([good({ authoredStepIdx: [3] })])).toHaveLength(1);
+    expect(checkC12PRows([good({ authoredStepIdx: [] })])).toHaveLength(1);
     expect(checkC12PRows([good({ alsoIn: [] })])).toHaveLength(1);
     expect(checkC12PRows([good({ alsoIn: ["CBSE Board 2025 · 55/5/1 · Q21"] })])).toEqual([]);
   });

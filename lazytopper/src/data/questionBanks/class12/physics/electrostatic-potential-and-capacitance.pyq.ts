@@ -608,7 +608,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "50 N/C along +x",
     "solutionSteps": [
-      "[1 mark] E = −dV/dx = −d(10 − 50x)/dx = +50 N/C along +x. (authored)"
+      "[1 mark] E = −dV/dx = −d(10 − 50x)/dx = +50 N/C along +x."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "50 N/C along +x",
     "isCompetencyBased": false,
@@ -636,7 +639,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "r₂/r₁",
     "solutionSteps": [
-      "[1 mark] Connected spheres have the same potential V = q₁/(4πε₀r₁) = q₂/(4πε₀r₂), so q₁/q₂ = r₁/r₂; since E = V/r, E_A/E_B = r₂/r₁. (authored)"
+      "[1 mark] Connected spheres have the same potential V = q₁/(4πε₀r₁) = q₂/(4πε₀r₂), so q₁/q₂ = r₁/r₂; since E = V/r, E_A/E_B = r₂/r₁."
+    ],
+    "authoredStepIdx": [
+      0
     ],
     "finalAnswer": "r₂/r₁",
     "isCompetencyBased": true,
