@@ -68,3 +68,14 @@ reach the 39-mark floor), the figure bindings, `public/figures/c12-phys/*.webp` 
 bindings = manifest, sha256, reviewed boxes; CBQ_REPORT.md current; the generator's code table, pin notes, curriculum reading and
 CBQ floor pinned to the app's), `pipeline.test.ts` (fixture `scripts/c12phys/fixtures/booklet_rows.json` through the generator, with
 `--no-figures`), `solveTime/solveTime.guard.test.ts`, `src/curriculum/registry.test.ts`.
+
+## Authored rows (PHYS-AUTHORED-INFRA-1)
+
+LazyTopper-authored rows (`C12P-LT-<CH>-NNN[A|B]`, `source: "authored"`, files `<chapter>.authored.ts`) follow
+`AUTHORING_RULES.md`; authoring lanes work to `scripts/c12phys/AUTHORING_LANE_SPEC.md` (input format, per-chapter quotas, local
+checks, definition of done). The generator adds the authored-row rules of `scripts/c12phys/authored.mjs` (worked solution, step
+minimum, no standard-derivation ask, Diagram / Labels steps, a solution-figure spec, the question figure as the row's own sanitised
+SVG `public/figures/c12-phys/<rowId>.svg`). Guards: `authoredRules.ts` with `authoredOriginality.guard.test.ts` (text and physics-data
+originality against every official row and `__fixtures__/ncertExemplarReference.ts`, built by `authored.mjs reference`) and
+`authoredKeyBalance.guard.test.ts`. As in Chemistry, authored rows carry no provenance fields (`src/data/ltGenerated.guard.test.ts`
+allows them only under Maths); they are told by their `C12P-LT-` id.
