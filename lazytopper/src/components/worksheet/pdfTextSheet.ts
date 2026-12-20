@@ -898,11 +898,29 @@ async function encodeCanvas(c: HTMLCanvasElement, alias: string, opaque: boolean
  * outside them); every other island is cut from a html2canvas capture of the host at ISLAND_SCALE, band by band (only the bands
  * that hold islands are captured). An <img> that cannot be read back (a tainted canvas) is cut from the capture instead.
  */
-export async function rasterizeIslands(list: DisplayList, host: HTMLElement, html2canvas: Capture, pause: () => Promise<void>): Promise<void> {
+export async function rasterizeIslands(
+  list: DisplayList,
+  host: HTMLElement,
+  html2canvas: Capture,
+  pause: () => Promise<void>,
+  /** DOWNLOAD-ROBUST-1: (done, total) after each figure - the download button's "preparing figures X of N". */
+  onIsland?: (done: number, total: number) => void,
+): Promise<void> {
   const islands = list.items.filter((i): i is Island => i.kind === "island");
   let n = 0;
+  let seen = 0;
+  const tick = () => {
+    seen += 1;
+    try {
+      onIsland?.(Math.min(seen, islands.length), islands.length);
+    } catch {
+      /* progress never stops the PDF */
+    }
+  };
+  if (islands.length > 0) onIsland?.(0, islands.length);
   for (const isl of islands) {
     if (isl.source !== "img") continue;
+    tick();
     try {
       const img = isl.el as HTMLImageElement;
       const scale = Math.max(0.5, Math.min(IMAGE_SCALE, 4000 / Math.max(1, isl.box.w), 4000 / Math.max(1, isl.box.h)));
@@ -933,6 +951,7 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
   const svgImages = new Map<string, NonNullable<Island["image"]>>();
   for (const isl of islands) {
     if (isl.source !== "svg") continue;
+    tick();
     try {
       const markup = standaloneSvg(isl.el as SVGSVGElement, isl.box);
       const under = isl.under ?? [255, 255, 255];
@@ -987,7 +1006,10 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
     });
   };
   try {
-    await cropIslands(crops, list, host, html2canvas, pause, onclone, () => (n += 1));
+    await cropIslands(crops, list, host, html2canvas, pause, onclone, () => {
+      tick();
+      return (n += 1);
+    });
   } finally {
     marked.forEach((prev, el) => (prev === null ? el.removeAttribute(ISLAND_ATTR) : el.setAttribute(ISLAND_ATTR, prev)));
   }

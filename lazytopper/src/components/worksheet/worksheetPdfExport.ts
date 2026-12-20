@@ -15,6 +15,7 @@
 // so symbols are crisp and B&W-legible. A future server-side text PDF is logged as
 // [FU-WORKSHEET-PDF-SERVERSIDE].
 
+import { savePdfDoc } from "../../services/downloadFile";
 import { createElement, type ReactElement } from "react";
 import { createRoot } from "react-dom/client";
 import { WorksheetPrintDoc } from "./WorksheetPrintDoc";
@@ -365,9 +366,10 @@ function yieldToPage(): Promise<void> {
 }
 
 /** PDF-FEEDBACK-1 - a progress listener never stops the PDF. */
-function reportProgress(fn: PdfProgressFn | undefined, done: number, total: number): void {
+function reportProgress(fn: PdfProgressFn | undefined, done: number, total: number, phase?: "figures"): void {
   try {
-    fn?.(done, total);
+    if (phase) fn?.(done, total, phase);
+    else fn?.(done, total);
   } catch {
     /* a progress listener never stops the PDF */
   }
@@ -1057,7 +1059,7 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       pdf.addImage(coverJpeg2, "JPEG", 0, 0, PAGE_W, PAGE_H);
     }
     lastPageEncodings = encodings;
-    pdf.save(filename);
+    savePdfDoc(pdf, filename); // DOWNLOAD-ROBUST-1: the one download path (services/downloadFile.ts)
     return filename;
   }
 }
@@ -1168,10 +1170,14 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
       edges.push(yPx + Math.max(1, Math.min(nextY, canvas.height) - yPx));
     }
 
-    reportProgress(opts.onProgress, 0, bodyPages);
+    // DOWNLOAD-ROBUST-1: the figures are prepared BEFORE page 1 is drawn - on a long Class 12 sheet that is most of the time, so it
+    // gets its own count ("preparing figures X of N") instead of a frozen "page 1 of N".
+    const onIsland = opts.onProgress ? (done: number, total: number) => reportProgress(opts.onProgress, done, total, "figures") : undefined;
     told.pages = true;
     if (opts.onProgress) await yieldToPage();
-    await t.rasterizeIslands(list, host, html2canvas, yieldToPage);
+    await t.rasterizeIslands(list, host, html2canvas, yieldToPage, onIsland);
+    reportProgress(opts.onProgress, 0, bodyPages);
+    if (opts.onProgress) await yieldToPage();
 
     registerIndexedImages(jsPDF as unknown as { API?: Record<string, unknown> });
     const pdf = new jsPDF({ ...pdfCtorOptions(false), compress: true });
@@ -1194,7 +1200,7 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
     }
     lastPageEncodings = Array.from({ length: bodyPages }, () => "text" as const);
     lastRender = { mode: "text", reason: null, stats: { ...list.stats, hostHeight: hostH, pageHeightsPx: edges.slice(1).map((e, i) => e - edges[i]), faces: [...fonts.faces, ...fonts.fallbacks].map((f) => f.pdfName), fontBytes: [...fonts.faces, ...fonts.fallbacks].reduce((s, f) => s + f.bytes.length, 0) } };
-    pdf.save(filename);
+    savePdfDoc(pdf, filename); // DOWNLOAD-ROBUST-1: the one download path (services/downloadFile.ts)
     return filename;
   } finally {
     await fonts.restore();
@@ -1506,7 +1512,7 @@ export async function exportWorksheetSetsPdf(
     pdf.addPage();
     pdf.addImage(coverJpeg2, "JPEG", 0, 0, PAGE_W, PAGE_H);
   }
-  pdf.save(filename);
+  savePdfDoc(pdf, filename); // DOWNLOAD-ROBUST-1: the one download path (services/downloadFile.ts)
   return filename;
 }
 

@@ -1,3 +1,4 @@
+import { saveFile } from "../../../services/downloadFile";
 import { whatsAppShareUrl } from "./shareCardModel";
 
 /**
@@ -81,16 +82,8 @@ export function openWhatsAppLink(text: string, open: OpenFn): boolean {
   return true;
 }
 
-/** Save the PNG on desktop (an object-URL anchor; revoked straight after). */
+/** Save the PNG. DOWNLOAD-ROBUST-1: through the ONE download helper (services/downloadFile.ts) - the normal save where it works,
+ *  and a tappable "ready" link where an in-app browser ignores `download` (never a silent no-op). */
 export function downloadBlob(blob: Blob, filename: string): void {
-  if (typeof document === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return;
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.rel = "noopener";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveFile(blob, filename);
 }

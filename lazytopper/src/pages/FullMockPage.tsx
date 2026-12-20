@@ -168,6 +168,7 @@ import {
 import ResultsScorecard, { revealGradedSheet } from "../components/results/ResultsScorecard";
 import { useDetailLock } from "../components/results/useDetailLock";
 import { downloadStoredPaperGradedSheet, hasStoredPaperSheet, storedPaperForSolutionKey } from "../services/storedPaperGradedSheet";
+import { CURRENT_KEY_LABEL, satEarlierVersion, satKeyLabel } from "../lib/satPaperVersion";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { sectionDisplayNameOf } from "../components/results/sectionTypeLens";
 import { uniformMarksOf } from "../components/chaptertest/chapterTestBlueprint";
@@ -946,7 +947,8 @@ export default function FullMockPage() {
   const [pdfError, setPdfError] = useState<string | null>(null);
   // PDF-FEEDBACK-1: "Making your PDF… page X of N" on the graded-sheet buttons while the sheet is made.
   const [pdfProgress, setPdfProgress] = useState<string | null>(null);
-  const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
+  // DOWNLOAD-ROBUST-1: the figures phase gets its own count (a long sheet's first minute), so the button never sits on "page 1 of N".
+  const onPdfProgress = useCallback((done: number, total: number, phase?: "figures") => setPdfProgress(pdfProgressLabel(done, total, phase)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
   usePdfPreload(fullResponse !== null);
   // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
@@ -2382,6 +2384,26 @@ export default function FullMockPage() {
       setStartKeyBusy(false);
     }
   }, [paperForExport, codeForExport, downloading, seriesDownloadAccess, activeMock, location.pathname, location.search, user, isPremium, seriesAccess.ownsSeries, onSeriesPaper, inProgress, guardDownload, c10SessionSubject, pc, servedOwnerId, sessionSubject]);
+  // DOWNLOAD-ROBUST-1 (incident 20 Dec 2026): the student's latest sitting of an EARLIER version of the paper on this page (a re-pin
+  // since) - its answer key is offered beside the current one, built from the record (the paper he sat), never the current draw.
+  const satRecord = useMemo(() => (activeMock ? null : satEarlierVersion(mockRecords, draw?.paper ?? null)), [activeMock, mockRecords, draw]);
+  const downloadSatKey = useCallback(async () => {
+    if (!satRecord || downloading || !seriesDownloadAccess) return;
+    setStartKeyBusy(true);
+    setDownloading(true);
+    setPdfError(null);
+    try {
+      if (!(await guardDownload("full-mock", String(satRecord.worksheetId ?? satRecord.id), { subject: c10SessionSubject }))) return;
+      const sat = await storedPaperForSolutionKey(satRecord);
+      if (!sat) throw new Error("the paper you sat could not be rebuilt");
+      await exportWorksheetPdf(sat, "answers", satRecord.id);
+    } catch {
+      setPdfError(PDF_EXPORT_FAILED_LINE); // honest, never a silent no-op
+    } finally {
+      setDownloading(false);
+      setStartKeyBusy(false);
+    }
+  }, [satRecord, downloading, seriesDownloadAccess, guardDownload, c10SessionSubject]);
   // LIMITS-1 PR-2 — the graded sheet is the per-answer detail: the SAME server lock as the scorecard
   // (same kind + key) decides whether this page may print it. "open" when the flag is off.
   const gradedSheetOpen =
@@ -3016,14 +3038,25 @@ export default function FullMockPage() {
                           disabled={downloading}
                           data-testid="start-answer-key"
                         >
-                          {startKeyBusy ? "Preparing…" : "⤓ Answer key (PDF)"}
+                          {startKeyBusy ? "Preparing…" : satRecord ? CURRENT_KEY_LABEL : "⤓ Answer key (PDF)"}
                         </button>
                       ) : dlPaywallOn ? (
                         <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm" onClick={openDlPaywall} data-testid="start-answer-key-paywall">
                           ⤓ Answer key (PDF)
                         </button>
                       ) : null}
-                      {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}
+{seriesDownloadAccess && satRecord ? (
+                        <button
+                          type="button"
+                          className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm"
+                          onClick={() => void downloadSatKey()}
+                          disabled={downloading}
+                          data-testid="start-sat-answer-key"
+                        >
+                          {satKeyLabel(satRecord.id)}
+                        </button>
+                      ) : null}
+                                            {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}
                     </div>
                     {pdfError && (
                       <div className="lt-ct__honest" role="alert" data-testid="pdf-error">

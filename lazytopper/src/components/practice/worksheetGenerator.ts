@@ -1,3 +1,4 @@
+import { savePdfDoc } from "../../services/downloadFile";
 import type { PracticeQuestion } from "../../data/predictionDataService";
 
 /**
@@ -355,7 +356,7 @@ export async function downloadWorksheetPdf(opts: WorksheetOptions): Promise<void
   }
 
   const slug = sanitizeText(topicLabel).replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase().slice(0, 40);
-  doc.save(`lazytopper-worksheet-${slug}.pdf`);
+  savePdfDoc(doc, `lazytopper-worksheet-${slug}.pdf`); // DOWNLOAD-ROBUST-1
 }
 
 export async function downloadWorksheet(opts: WorksheetOptions): Promise<void> {
