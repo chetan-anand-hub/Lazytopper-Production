@@ -175,7 +175,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] 1 = 2r₁ / (r₁ + r₂ + R) ⇒ R = r₁ − r₂"
     ],
     "finalAnswer": "R = r₁ − r₂",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q21",
     "requiresDiagram": true,
     "diagramDescription": "series circuit containing two cells of emf E with internal resistances r₁ and r₂ connected to an external resistor R, with current I marked"
@@ -198,7 +198,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Solving (i) and (ii): I = 5/8 A, hence V = IR = (5/8) × 2 = 1.25 Volt"
     ],
     "finalAnswer": "1.25 V",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q23",
     "requiresDiagram": true,
     "diagramDescription": "three parallel branches: top branch with resistor R = 2 Ω (current I), middle branch with 2 V cell and 5 Ω resistor (current I₂), bottom branch with 10 V cell and 10 Ω resistor (current I₁)"
@@ -222,7 +222,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] With another identical wire in parallel (resistance R/2): ((6 − 5.6)/6) R = ((6 − V)/V)(R/2) ⇒ V = 5.25 V"
     ],
     "finalAnswer": "(a) V = E when R → ∞; (b) 5.25 V",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q28",
     "solutionFigureSpec": "Axes with R on horizontal axis and V on vertical axis starting at origin O; a horizontal dashed line at V = E; a smooth concave-down curve starting from O and asymptotically approaching V = E as R increases."
   },
@@ -303,7 +303,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option B: P_s = V²/(nR) and P_p = V²/(R/n) = nV²/R, so P_p/P_s = n²."
     ],
     "finalAnswer": "B. n²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q41"
   },
   {
@@ -329,7 +329,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option C: Net current is zero in electrostatic equilibrium (A is true), but free electrons still undergo random thermal motion inside the conductor (R is false)."
     ],
     "finalAnswer": "C. Assertion is true but Reason is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q42"
   },
   {
@@ -355,7 +355,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option A: With rising temperature, collision frequency increases, reducing relaxation time τ and drift speed v_d, which increases resistivity ρ = m/(ne²τ)."
     ],
     "finalAnswer": "A. Both assertion and reason are true and reason is the correct explanation for assertion.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q43"
   },
   {
@@ -381,7 +381,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option B: Since V = E − Ir, as current I increases, the terminal voltage V decreases linearly."
     ],
     "finalAnswer": "B. The terminal voltage decreases linearly.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q44"
   },
   {
@@ -461,7 +461,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option A: Long-distance power transmission uses high voltage and low current so that ohmic power loss I²R in the transmission cables is minimized."
     ],
     "finalAnswer": "A. Both A and R are true and R is the correct explanation of A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q47"
   },
   {
@@ -487,7 +487,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option C: An isolated conductor has zero internal electric field whereas a conductor connected to an emf source maintains a steady internal electric field and current (A is true), so a current-carrying conductor is not in electrostatic equilibrium (R is false)."
     ],
     "finalAnswer": "C. A is true but R is false",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q48"
   },
   {
@@ -532,7 +532,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[½ mark] P₁ / P₂ = I₁² / I₂² = 11² / 12² = 121 / 144"
     ],
     "finalAnswer": "121 / 144",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q50"
   },
   {
@@ -575,7 +575,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Additional electrical energy drawn in normal mode compared to standby mode: E = E₁ − E₂ = 3600 × 220 × (8 − 2) = 4.752 × 10⁶ J"
     ],
     "finalAnswer": "4.752 × 10⁶ J",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q52"
   },
   {
@@ -596,7 +596,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] (b) Power consumed by the circuit = I²R = (12/11)² × (11/6) = 24/11 ≈ 2.2 W"
     ],
     "finalAnswer": "(a) 12/11 A (≈ 1.1 A); (b) 24/11 W (≈ 2.2 W)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q53",
     "requiresDiagram": true,
     "diagramDescription": "Circuit with a 2 V cell and 0.5 Ω internal resistance connected across a rectangular network of six 4 Ω resistors (top horizontal 4 Ω, bottom horizontal 4 Ω, and two crossed diagonals each containing two 4 Ω resistors in series).",
@@ -801,7 +801,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option C: The two 10 Ω resistors in parallel give 5 Ω, which in series with 55 Ω gives 60 Ω; since the 16 V supply splits equally (8 V across 60 Ω and 8 V across the parallel combination of 70 Ω and R_V), 70R_V/(70 + R_V) = 60 Ω, giving R_V = 420 Ω."
     ],
     "finalAnswer": "420 Ω",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q32",
     "requiresDiagram": true,
     "diagramDescription": "circuit: 16 V battery in series with 55 Ω resistor, a parallel pair of two 10 Ω resistors, and a 70 Ω resistor with a voltmeter V connected across the 70 Ω resistor"
@@ -857,7 +857,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Option C: Zero ammeter reading implies the potential difference across the 100 Ω resistor equals 4 V, so current through the main loop is 4/100 = 0.04 A, and R = (10 − 4)/0.04 = 150 Ω."
     ],
     "finalAnswer": "150 ohm",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q34",
     "requiresDiagram": true,
     "diagramDescription": "circuit ABCD with 10 V battery, resistance R, 100 Ω resistor, 4 V battery, and ammeter A"
@@ -987,7 +987,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] New power dissipated = I²R = (0.4)² × 10 = 1.6 W; difference = 1.60 − 1.52 = 0.08 W (accept 0.06 W to 0.08 W)."
     ],
     "finalAnswer": "(a) 4/10.2 A (0.39 A); (b) 1.52 W; (c) More, by 0.08 W",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q41",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
@@ -1097,7 +1097,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] 1/R_eq = 1/5 + 1/6 + 1/4 + 1/4 = 13/15 ⇒ R_eq = 15/13 Ω."
     ],
     "finalAnswer": "15/13 Ω",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q46",
     "requiresDiagram": true,
     "diagramDescription": "symmetric resistor network between terminals A and B with nodes C, D, E, F and resistors of 2 Ω, 3 Ω, and 5 Ω",
@@ -1144,7 +1144,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] Applying voltage rule along arm ADC: −5 − i'R = −8 ⇒ −5 − 2R/3 = −8 ⇒ R = 9/2 Ω."
     ],
     "finalAnswer": "i. R = 2 Ω; ii. R = 9/2 Ω (4.5 Ω)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q48",
     "requiresDiagram": true,
     "diagramDescription": "closed rectangular loop ABCD with 3 Ω resistor on AB, 10 V battery on BC, resistor R on CD, and 5 V battery on DA",

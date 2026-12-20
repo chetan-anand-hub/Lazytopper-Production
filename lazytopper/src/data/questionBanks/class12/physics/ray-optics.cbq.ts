@@ -225,7 +225,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option C: Rays from the centre of a sphere strike the spherical surface normally (i = 0°) and pass undeviated, so the image is formed at the centre itself, at 6 cm from the surface."
     ],
     "finalAnswer": "6 cm",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q7"
   },
   {
@@ -318,7 +318,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option D: Assertion is false because a ray incident normally (i = 0°) passes undeviated without changing its path, whereas Reason is true because the speed of light changes across different media."
     ],
     "finalAnswer": "D. Assertion is false but reason is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q111"
   },
   {
@@ -400,7 +400,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option C: Using refraction at a spherical surface (n₂/v − n₁/u = (n₂ − n₁)/R) from side Q with u = −9 cm and R = −5 cm (n₁ > n₂), the apparent distance |v| > 9 cm from surface Q."
     ],
     "finalAnswer": "C. The bubble appears at a position that is beyond 9 cm from the surface of the sphere when seen from side Q.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q114",
     "requiresDiagram": true,
     "diagramDescription": "Glass sphere of radius 5 cm with centre C, opposite surface points P and Q, and an air bubble at O located 1 cm inside surface P"
@@ -497,7 +497,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Lens IV (meniscus): R₁ is positive, R₂ is positive, f is negative (diverging) if |R₁| > |R₂| and positive (converging) if |R₁| < |R₂|."
     ],
     "finalAnswer": "I: R₁(+), R₂(−), f(+); II: R₁(−), R₂(−), f(+) if |R₁|>|R₂| else (−); III: R₁(−), R₂(+), f(−); IV: R₁(+), R₂(+), f(−) if |R₁|>|R₂| else (+)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q118",
     "requiresDiagram": true,
     "diagramDescription": "Four lens cross-sections labelled I (biconvex), II (concave-left meniscus), III (biconcave), and IV (convex-left meniscus)",
@@ -643,7 +643,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[½ mark] Final image I₂ is formed behind the convex mirror at a distance of 20/3 = 6.66 cm."
     ],
     "finalAnswer": "6.66 cm (20/3 cm) behind the convex mirror",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q124",
     "requiresDiagram": true,
     "diagramDescription": "Coaxial concave mirror (f = 10 cm) on the left and convex mirror (f = 20 cm) on the right separated by 40 cm, with object O placed 15 cm from the concave mirror"
@@ -713,7 +713,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Substituting and calculating: 1/v = −1/40 ⇒ v = −40 cm; the image is formed 20 cm behind the glass ball."
     ],
     "finalAnswer": "v = −40 cm (20 cm behind the glass ball)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q127",
     "solutionFigureSpec": "Glass sphere (n₁) surrounded by air (n₂) with horizontal principal axis passing through object O on the left surface, centre C, and pole P on the right surface, with an eye on the right. One ray goes straight along OCP; a second ray from O travels upward-right inside the sphere, meets the right surface, and bends away from the dotted normal from C towards the eye. Extending the refracted ray backward intersects the axis at virtual image I to the left of O. Mark object distance u (OP) and image distance v (IP).",
     "pinEligible": false,
@@ -808,7 +808,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option A: Since n_glass/n_water < n_glass/n_air, the lens power (1/f ∝ n_rel − 1) decreases in water, reducing its degree of convergence."
     ],
     "finalAnswer": "A. Both assertion and reason are true and reason is the correct explanation for assertion.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q131"
   },
   {
@@ -860,7 +860,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option A: From 1/v + 1/u = 1/f, the u–v graph is a rectangular hyperbola (v → ∞ as u → f), and the (1/u)–(1/v) graph is a straight line with intercepts 1/f on both axes."
     ],
     "finalAnswer": "A. Statements I and III are correct",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q144"
   },
   {
@@ -1262,7 +1262,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       "[½ mark] Shift in image position = 15 − 6 = 9 cm away from the lens system."
     ],
     "finalAnswer": "9 cm (or 0.09 m) away from the lens system",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q179"
   }
 ];

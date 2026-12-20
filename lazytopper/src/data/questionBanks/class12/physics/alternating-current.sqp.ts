@@ -52,7 +52,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
       "[1 mark] An AC transformer steps up the voltage at the power plant; since P = VI, increasing voltage decreases transmission current I, significantly reducing I²R power loss in long-distance transmission wires, before stepping the voltage down at cities."
     ],
     "finalAnswer": "(A)(i) 20 sin 100πt V; (ii) (5√2/2) sin(100πt − π/4) A; (iii) 25 W (MS: 50 W); (B) Mutual induction; steps up voltage to reduce I²R transmission loss",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q33(II)",
     "requiresDiagram": true,
     "diagramDescription": "ideal transformer with primary and secondary coils connected to a series R-L-C load circuit"

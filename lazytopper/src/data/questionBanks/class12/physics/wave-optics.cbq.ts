@@ -217,7 +217,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option C: Assertion is true because monochromatic light passing through a narrow opening produces a diffraction pattern of alternate bright and dark fringes, while Reason is false because all points of the wavefront in the opening—not just the edges—act as sources of secondary wavelets."
     ],
     "finalAnswer": "C. Assertion is true but the reason is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q132"
   },
   {
@@ -280,7 +280,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Distance between the two first secondary maxima of the two spectral lines: Δx = (3D/2d)(5900 − 5896)×10⁻¹⁰ = [3 × 2 / (2 × 2×10⁻⁶)] × 4×10⁻¹⁰ = 6×10⁻⁴ m."
     ],
     "finalAnswer": "6×10⁻⁴ m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q135"
   },
   {
@@ -381,7 +381,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
       "[1 mark] Option D: Constructive interference requires path difference = nλ (3λ and 4λ/2 = 2λ) and phase difference = 2nπ (0 and −2π)."
     ],
     "finalAnswer": "D. Path difference = 3λ; 4λ/2 & Phase difference = 0, −2π",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q152"
   },
   {
@@ -672,7 +672,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
       "[½ mark] To keep the angle and fringe widths the same when wavelength increases by a factor of 1.5, the slit width must also be increased by a factor of 1.5, i.e., to 1.5 w."
     ],
     "finalAnswer": "1.5 w",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q176",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
