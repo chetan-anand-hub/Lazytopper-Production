@@ -186,7 +186,7 @@ const DLREADY_CSS = `
 }
 .lt-dlready__lead { flex: 1; }
 .lt-dlready__btn {
-  flex: none; padding: 8px 14px; border-radius: 999px; background: hsl(152, 55%, 45%); color: #fff; font-weight: 700;
+  flex: none; padding: 8px 14px; border-radius: 999px; background: var(--lt-green-fill, #257e55); color: #fff; font-weight: 700;
   text-decoration: none; white-space: nowrap;
 }
 .lt-dlready__x { flex: none; background: none; border: 0; color: #9fb0c6; font-size: 16px; cursor: pointer; padding: 4px 6px; }

@@ -342,8 +342,8 @@ describe("★ every counted download site calls the guard (MOUNT != LIVE)", () =
   const src = (rel: string) => readFileSync(path.join(here, "..", "..", rel), "utf8");
   const sites: Array<[string, string, number]> = [
     ["components/worksheet/WorksheetGenerator.tsx", 'guardDownload("worksheet"', 1],
-    ["pages/ChapterTestPage.tsx", 'guardDownload("chapter-test"', 4], // + reopened-result download (C12-STORED-SHEET-1) + start-screen answer key (TS-ANSWER-KEY-1)
-    ["pages/FullMockPage.tsx", 'guardDownload("full-mock"', 4], // + reopened-result download (C12-STORED-SHEET-1) + start-screen answer key (TS-ANSWER-KEY-1)
+    ["pages/ChapterTestPage.tsx", 'guardDownload("chapter-test"', 5], // + reopened-result download (C12-STORED-SHEET-1) + start-screen answer key (TS-ANSWER-KEY-1) + the sat version's key (DOWNLOAD-ROBUST-1)
+    ["pages/FullMockPage.tsx", 'guardDownload("full-mock"', 5], // + reopened-result download (C12-STORED-SHEET-1) + start-screen answer key (TS-ANSWER-KEY-1) + the sat version's key (DOWNLOAD-ROBUST-1)
     ["pages/PracticePage.tsx", 'guardDownload("practice-set"', 1],
     ["pages/app/WorksheetReady.tsx", 'guardDownload("practice-set"', 1],
   ];

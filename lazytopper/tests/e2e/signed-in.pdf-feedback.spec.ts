@@ -73,7 +73,8 @@ test("signed in: Full Mock graded sheet - progress page X of N, every page has i
     await sheetButton.click();
     const file = readFileSync((await (await download).path())!);
     const labels = (await seenTexts(page)).filter((t) => t.startsWith("Making your PDF"));
-    const total = Number(/of (\d+)$/.exec(labels.find((l) => /of \d+$/.test(l)) ?? "")?.[1]);
+    // DOWNLOAD-ROBUST-1: a "preparing figures X of N" phase may come first - the page count is read from a PAGE label.
+    const total = Number(/page \d+ of (\d+)$/.exec(labels.find((l) => /page \d+ of \d+$/.test(l)) ?? "")?.[1]);
     expect(labels.length, "the button showed the progress").toBeGreaterThan(0);
     expect(labels).toContain(`Making your PDF… page 1 of ${total}`);
     expect(labels).toContain(`Making your PDF… page ${total} of ${total}`);
