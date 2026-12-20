@@ -14,7 +14,7 @@ import { getAllSessionPerQuestionFromCloud, getSessionRecordsFromCloudIn } from 
 import { analyseC12History, type C12AnalysedQuestion } from "./c12AnalysisModel";
 import { C12QuestionOpen } from "./C12TestAnalysisPanel";
 import MistakeNotebook from "./MistakeNotebook";
-import { notebookGradeIndex, type NotebookGradeIndex } from "./notebookPdfSource";
+import { notebookGradeIndex, notebookRowKey, type NotebookGradeIndex } from "./notebookPdfSource";
 import { tsAnalysisDisabled, type AnalysedQuestion } from "./testAnalysisModel";
 import "./testAnalysis.css";
 
@@ -57,13 +57,13 @@ export default function C12MistakeNotebookSection({
   }, [uid, product, disabled]);
 
   const byKey = useMemo(
-    () => new Map((load.status === "ready" ? load.rows : []).map((r) => [`${r.worksheetId}-${r.gradedAt}-${r.qNumber}`, r])),
+    () => new Map((load.status === "ready" ? load.rows : []).map((r) => [notebookRowKey(r), r])),
     [load],
   );
 
   if (disabled) return null;
   const openAction = (r: AnalysedQuestion) => {
-    const row = byKey.get(`${r.worksheetId}-${r.gradedAt}-${r.qNumber}`);
+    const row = byKey.get(notebookRowKey(r));
     return row ? <C12QuestionOpen row={row} /> : null;
   };
   return (

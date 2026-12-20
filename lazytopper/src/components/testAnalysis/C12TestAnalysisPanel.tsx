@@ -29,7 +29,7 @@ import { formatDuration, questionTimeRows, tsAnalysisDisabled, WEAK_EMPTY_LINE, 
 import type { TestAnalysisPanelProps } from "./TestAnalysisPanel";
 import { loadQuestionTimes } from "./questionTimes";
 import MistakeNotebook, { formatMarks } from "./MistakeNotebook";
-import { notebookGradeIndex, type NotebookGradeIndex, type NotebookPdfSource } from "./notebookPdfSource";
+import { notebookGradeIndex, notebookRowKey, type NotebookGradeIndex, type NotebookPdfSource } from "./notebookPdfSource";
 import "./testAnalysis.css";
 
 const NOTEBOOK_ANCHOR = "lt-tsa-notebook";
@@ -144,7 +144,7 @@ export default function C12TestAnalysisPanel(props: TestAnalysisPanelProps & { c
     () => (hist.status === "ready" && uid ? c12WeekPlan({ product, weakest, notebookCount, takenWorksheetIds: taken }) : []),
     [hist.status, uid, product, weakest, notebookCount, taken],
   );
-  const byKey = useMemo(() => new Map(allRows.map((r) => [`${r.worksheetId}-${r.gradedAt}-${r.qNumber}`, r])), [allRows]);
+  const byKey = useMemo(() => new Map(allRows.map((r) => [notebookRowKey(r), r])), [allRows]);
   // MISTAKE-NOTEBOOK-PDF-1: each notebook row's stored grade (this product's history) + the paper on screen, for the PDF report.
   const pdfSource = useMemo<NotebookPdfSource>(() => {
     const grades = new Map(hist.grades ?? []);
@@ -156,7 +156,7 @@ export default function C12TestAnalysisPanel(props: TestAnalysisPanelProps & { c
   if (disabled || !response || !Array.isArray(response.results)) return null;
   const scrollToNotebook = () => document.getElementById(NOTEBOOK_ANCHOR)?.scrollIntoView({ behavior: "smooth", block: "start" });
   const openAction = (r: AnalysedQuestion) => {
-    const row = byKey.get(`${r.worksheetId}-${r.gradedAt}-${r.qNumber}`);
+    const row = byKey.get(notebookRowKey(r));
     return row ? <C12QuestionOpen row={row} /> : null;
   };
 

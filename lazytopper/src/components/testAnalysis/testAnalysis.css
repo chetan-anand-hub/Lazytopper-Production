@@ -45,3 +45,4 @@ thead .lt-tsa__c { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; te
 .lt-tsa__pdf button[disabled] { cursor: progress; opacity: 0.85; }
 .lt-tsa__err { color: #b4233a; }
 .lt-tsa--section .lt-ct__btn--primary { background: hsl(152, 60%, 28%); color: #fff; border-color: hsl(152, 60%, 28%); }
+.lt-tsa__linkbtn { font: inherit; color: hsl(152, 60%, 28%); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }

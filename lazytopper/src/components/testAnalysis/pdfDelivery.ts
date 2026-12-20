@@ -6,12 +6,10 @@
 //   - where a download that starts seconds after the tap is commonly blocked or ignored (iOS Safari, in-app WebViews: Instagram,
 //     Facebook, WhatsApp, Android `; wv)`), no silent click: the caller shows a "Your PDF is ready — Download" link the student
 //     taps (a fresh tap is a user gesture, so the browser allows it);
-//   - the object URL is kept for READY_URL_MS so that link still works, then released.
+//   - the caller owns the object URL: it keeps it while its link is on screen and releases it (`releasePdfUrl`) when the student
+//     makes a new PDF or leaves the page, so a link on screen never points at a released URL.
 
 export type PdfDelivery = { status: "saved" | "tap"; url: string; filename: string };
-
-/** How long a ready-to-tap PDF link stays valid (ms). */
-export const READY_URL_MS = 10 * 60 * 1000;
 
 const IN_APP_UA = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Line\/|MicroMessenger|; wv\)/i;
 const IOS_UA = /iPad|iPhone|iPod/i;
@@ -30,7 +28,6 @@ export function deliverPdfBlob(blob: Blob, filename: string, env: { userAgent?: 
   const ua = env.userAgent ?? (typeof navigator !== "undefined" ? navigator.userAgent : "");
   const touch = env.maxTouchPoints ?? (typeof navigator !== "undefined" ? navigator.maxTouchPoints || 0 : 0);
   const url = URL.createObjectURL(blob);
-  window.setTimeout(() => URL.revokeObjectURL(url), READY_URL_MS);
   if (needsTapToDownload(ua, touch)) return { status: "tap", url, filename };
   try {
     const a = document.createElement("a");
@@ -44,5 +41,15 @@ export function deliverPdfBlob(blob: Blob, filename: string, env: { userAgent?: 
     return { status: "saved", url, filename };
   } catch {
     return { status: "tap", url, filename };
+  }
+}
+
+/** Releases a URL deliverPdfBlob made (safe on null / an already released URL). */
+export function releasePdfUrl(url: string | null | undefined): void {
+  if (!url) return;
+  try {
+    URL.revokeObjectURL(url);
+  } catch {
+    /* already released */
   }
 }

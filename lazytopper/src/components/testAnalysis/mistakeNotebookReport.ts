@@ -27,7 +27,7 @@ import {
 } from "../../lib/mistakeDisplay";
 import { c12WeakestChapters, type C12AnalysedQuestion } from "./c12AnalysisModel";
 import { missLabel, notebookEntries, weakestChapters, type AnalysedQuestion } from "./testAnalysisModel";
-import { notebookGradeKey, type NotebookPdfSource } from "./notebookPdfSource";
+import { notebookRowKey, type NotebookPdfSource } from "./notebookPdfSource";
 
 export type ReportGroupKey = "knowledge" | "careless" | "technique" | "untyped";
 
@@ -231,8 +231,8 @@ export function buildNotebookReport(args: {
 }): NotebookReport {
   const { rows, source, now } = args;
   const classLevel = source.classLevel;
-  const gradeOf = (r: AnalysedQuestion) => source.grades.get(notebookGradeKey(r.worksheetId, r.gradedAt, r.qNumber)) ?? null;
-  const paperKey = (r: AnalysedQuestion) => `${r.worksheetId}|${r.gradedAt}`;
+  const gradeOf = (r: AnalysedQuestion) => source.grades.get(notebookRowKey(r)) ?? null;
+  const paperKey = (r: AnalysedQuestion) => (r.recordId ? `rec:${r.recordId}` : `now:${r.worksheetId}`);
 
   const listed = notebookEntries(rows, { subject: "all", chapter: "all" });
   const entries: ReportEntry[] = listed.map((r) => {

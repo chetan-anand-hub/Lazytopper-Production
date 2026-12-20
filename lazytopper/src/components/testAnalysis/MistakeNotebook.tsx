@@ -17,7 +17,7 @@ import {
   type DisplaySubject,
 } from "./testAnalysisModel";
 import NotebookPdfButton from "./NotebookPdfButton";
-import type { NotebookPdfSource } from "./notebookPdfSource";
+import { notebookRowKey, type NotebookPdfSource } from "./notebookPdfSource";
 import "./testAnalysis.css";
 
 const NOTEBOOK_PAGE = 20;
@@ -110,7 +110,7 @@ export default function MistakeNotebook({
           ) : (
             <ul className="lt-tsa__list">
               {list.slice(0, shown).map((r) => (
-                <li key={`${r.worksheetId}-${r.qNumber}`} className="lt-tsa__row">
+                <li key={notebookRowKey(r)} className="lt-tsa__row">
                   <span className="lt-tsa__rowt">
                     <b>
                       Q{r.qNumber} · {r.testTitle}

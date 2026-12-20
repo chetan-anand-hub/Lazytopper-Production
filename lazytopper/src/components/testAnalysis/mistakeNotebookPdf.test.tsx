@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import type { CanonicalQuestion } from "../../data/predictionTypes";
@@ -10,11 +10,11 @@ import { bankIndexEntries } from "../../data/bankChapters/bankIdIndex";
 import { C12_CHAPTERS } from "../../lib/testSeriesC12/c12Catalogue";
 import { analyseHistory } from "./testAnalysisModel";
 import { analyseC12History } from "./c12AnalysisModel";
-import { notebookGradeIndex, type NotebookPdfSource } from "./notebookPdfSource";
+import { notebookGradeIndex, notebookRowKey, type NotebookPdfSource } from "./notebookPdfSource";
 import { buildNotebookReport, entryLoss, notebookPdfFilename, type BankContent, type NotebookReport } from "./mistakeNotebookReport";
 import { MistakeNotebookPrintDoc } from "./MistakeNotebookPrintDoc";
 import MistakeNotebook from "./MistakeNotebook";
-import { NOTEBOOK_PDF_LABEL } from "./NotebookPdfButton";
+import { NOTEBOOK_PDF_AGAIN, NOTEBOOK_PDF_LABEL } from "./NotebookPdfButton";
 import { deliverPdfBlob, needsTapToDownload } from "./pdfDelivery";
 
 /* ── fixtures ─────────────────────────────────────────────────────────────────────────── */
@@ -316,6 +316,58 @@ describe("MISTAKE-NOTEBOOK-PDF-1 — download delivery", () => {
     screen.getByRole("button", { name: NOTEBOOK_PDF_LABEL }).click();
     await waitFor(() => expect(screen.getByTestId("nb-pdf-ready").getAttribute("href")).toBe("blob:y"));
     expect(screen.getByTestId("nb-pdf-ready").textContent).toBe("Your PDF is ready — Download");
+    ua.mockRestore();
+    vi.doUnmock("./mistakeNotebookPdf");
+  });
+});
+
+describe("MISTAKE-NOTEBOOK-PDF-1 — review fixes", () => {
+  it("two sittings of one paper with NO graded time never collide: each row reads its own record's grade", () => {
+    const a = rec("CT-A", "ws-same", "chapter-test", "maths", 0, TRI.slice(0, 1), "triangles");
+    const b = rec("CT-B", "ws-same", "chapter-test", "maths", 0, TRI.slice(0, 1), "triangles");
+    const pl = [
+      payload(a, resp([g(1, 0, 2, { marksLostByType: lost({ conceptual: 2 }) })])),
+      payload(b, resp([g(1, 1, 2, { marksLostByType: lost({ silly: 1 }) })])),
+    ];
+    const rows = analyseHistory([a, b], pl);
+    const grades = notebookGradeIndex([a, b], pl);
+    expect(new Set(rows.map(notebookRowKey)).size).toBe(2);
+    const r = buildNotebookReport({ rows, source: { classLevel: "10", productLabel: "Class 10", grades }, now: NOW });
+    expect(Object.fromEntries(r.groups.map((x) => [x.key, x.marks]))).toEqual({ knowledge: 2, careless: 1, technique: 0, untyped: 0 });
+    expect(r.papers).toHaveLength(2);
+  });
+
+  it("object URLs: re-tap and unmount release the previous one; 'Download again' rebuilds a fresh one", async () => {
+    let n = 0;
+    const create = vi.fn(() => `blob:u${++n}`);
+    const revoke = vi.fn();
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const ua = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Windows Chrome");
+    vi.doMock("./mistakeNotebookPdf", () => ({
+      exportMistakeNotebookPdf: async (a: { deliver: (b: Blob, f: string) => void }) => {
+        a.deliver(new Blob(["%PDF"]), "n.pdf");
+        return "n.pdf";
+      },
+    }));
+    const rows = analyseHistory(c10Records, c10Payloads);
+    const view = render(
+      <MemoryRouter>
+        <MistakeNotebook rows={rows} returnTo="/" pdf={{ classLevel: "10", productLabel: "Class 10", grades: new Map() }} />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: NOTEBOOK_PDF_LABEL }));
+    await screen.findByTestId("nb-pdf-again");
+    expect(create).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByTestId("nb-pdf-again"));
+    expect(screen.getByTestId("nb-pdf-again").textContent).toBe(NOTEBOOK_PDF_AGAIN);
+    expect(create).toHaveBeenCalledTimes(2);
+    expect(revoke).toHaveBeenCalledWith("blob:u1");
+    fireEvent.click(screen.getByRole("button", { name: NOTEBOOK_PDF_LABEL }));
+    expect(revoke).toHaveBeenCalledWith("blob:u2");
+    await waitFor(() => expect(create).toHaveBeenCalledTimes(3));
+    view.unmount();
+    expect(revoke).toHaveBeenCalledWith("blob:u3");
     ua.mockRestore();
     vi.doUnmock("./mistakeNotebookPdf");
   });

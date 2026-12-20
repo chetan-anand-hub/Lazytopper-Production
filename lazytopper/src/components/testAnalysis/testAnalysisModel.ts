@@ -65,6 +65,9 @@ export interface AnalysedQuestion {
   total: number;
   /** null when full marks. */
   miss: MissKind | null;
+  /** MISTAKE-NOTEBOOK-PDF-1: the stored record (sitting) this row came from - set by the history readers, absent for the paper on
+   *  screen. Tells two sittings of one paper apart even when a record has no graded time. */
+  recordId?: string;
 }
 
 export interface TestSource {
@@ -262,7 +265,7 @@ export function analyseHistory(
         response: payload.response,
         questionIds: Array.isArray(rec.questionIds) ? rec.questionIds : [],
         chapterTopicKey: rec.surface === "chapter-test" ? rec.topicKeys?.[0] ?? null : null,
-      }),
+      }).map((r) => ({ ...r, recordId: rec.id })),
     );
   }
   return out;

@@ -4,45 +4,68 @@
 // <MistakeNotebook>). The report and the PDF engine load on the tap only (dynamic import): nothing here grows a page's first load.
 // Progress ("Making your PDF… page X of N"), an honest failure line, and — where a delayed download is blocked (iOS, in-app
 // WebViews) — a "Your PDF is ready — Download" link the student taps.
+//
+// Object URLs: ONE live URL at a time, owned here. It is released when a new PDF is made, when "Download again" rebuilds it from
+// the kept file, and when the notebook leaves the page — so the link on screen never points at a released URL.
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePdfDownload } from "../worksheet/pdfExportStatus";
 import type { AnalysedQuestion } from "./testAnalysisModel";
 import type { NotebookPdfSource } from "./notebookPdfSource";
-import { deliverPdfBlob, type PdfDelivery } from "./pdfDelivery";
+import { deliverPdfBlob, releasePdfUrl, type PdfDelivery } from "./pdfDelivery";
 
 export const NOTEBOOK_PDF_LABEL = "Download my mistake notebook (PDF)";
 export const NOTEBOOK_PDF_READY = "Your PDF is ready — Download";
+export const NOTEBOOK_PDF_AGAIN = "Didn’t start? Download again";
 
 export default function NotebookPdfButton({ rows, source }: { rows: readonly AnalysedQuestion[]; source: NotebookPdfSource }) {
   const dl = usePdfDownload();
-  const [ready, setReady] = useState<PdfDelivery | null>(null);
-  const [saved, setSaved] = useState<PdfDelivery | null>(null);
+  const [delivery, setDelivery] = useState<PdfDelivery | null>(null);
   const live = useRef(true);
-  useEffect(
-    () => () => {
+  const urlRef = useRef<string | null>(null);
+  const fileRef = useRef<{ blob: Blob; filename: string } | null>(null);
+
+  const release = useCallback(() => {
+    releasePdfUrl(urlRef.current);
+    urlRef.current = null;
+  }, []);
+  useEffect(() => {
+    live.current = true;
+    return () => {
       live.current = false;
+      releasePdfUrl(urlRef.current);
+      urlRef.current = null;
+    };
+  }, []);
+
+  /** Hands the kept file to the browser through a FRESH URL (the previous one is released first). */
+  const deliver = useCallback(
+    (blob: Blob, filename: string) => {
+      release();
+      fileRef.current = { blob, filename };
+      const d = deliverPdfBlob(blob, filename);
+      if (!live.current) {
+        releasePdfUrl(d.url);
+        return;
+      }
+      urlRef.current = d.url;
+      setDelivery(d);
     },
-    [],
+    [release],
   );
 
   const onClick = () => {
-    setReady(null);
-    setSaved(null);
+    release();
+    fileRef.current = null;
+    setDelivery(null);
     void dl.run(async (onProgress) => {
       const { exportMistakeNotebookPdf } = await import("./mistakeNotebookPdf");
-      await exportMistakeNotebookPdf({
-        rows,
-        source,
-        onProgress,
-        deliver: (blob, filename) => {
-          const d = deliverPdfBlob(blob, filename);
-          if (!live.current) return;
-          if (d.status === "tap") setReady(d);
-          else setSaved(d);
-        },
-      });
+      await exportMistakeNotebookPdf({ rows, source, onProgress, deliver });
     });
+  };
+  const again = () => {
+    const f = fileRef.current;
+    if (f) deliver(f.blob, f.filename);
   };
 
   return (
@@ -50,17 +73,17 @@ export default function NotebookPdfButton({ rows, source }: { rows: readonly Ana
       <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm lt-tsa__plainbtn" onClick={onClick} disabled={dl.busy} aria-busy={dl.busy}>
         {dl.busy ? dl.progress : NOTEBOOK_PDF_LABEL}
       </button>
-      {ready && (
-        <a className="lt-ct__btn lt-ct__btn--primary lt-ct__btn--sm lt-tsa__btn" href={ready.url} download={ready.filename} target="_blank" rel="noopener" data-testid="nb-pdf-ready">
+      {delivery?.status === "tap" && (
+        <a className="lt-ct__btn lt-ct__btn--primary lt-ct__btn--sm lt-tsa__btn" href={delivery.url} download={delivery.filename} target="_blank" rel="noopener" data-testid="nb-pdf-ready">
           {NOTEBOOK_PDF_READY}
         </a>
       )}
-      {saved && (
+      {delivery?.status === "saved" && (
         <p className="lt-tsa__note" role="status">
           Saved to your downloads.{" "}
-          <a href={saved.url} download={saved.filename} target="_blank" rel="noopener">
-            Didn’t start? Download again
-          </a>
+          <button type="button" className="lt-tsa__linkbtn" onClick={again} data-testid="nb-pdf-again">
+            {NOTEBOOK_PDF_AGAIN}
+          </button>
         </p>
       )}
       {dl.error && (

@@ -11,17 +11,18 @@ import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/ai
 import type { SessionPerQuestionPayload, SessionRecord } from "../../services/sessionRecords";
 import type { C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 
-/** One graded question's key: the same (paper, sitting, question) the notebook row carries. */
-export function notebookGradeKey(worksheetId: string, gradedAt: number, qNumber: number): string {
-  return `${worksheetId}|${gradedAt}|${qNumber}`;
+/**
+ * One graded question's key: the SITTING it came from + its question number. A history row carries its stored record's id (stable,
+ * unique per sitting, present even when a record has no graded time); the paper on screen has no record yet and is keyed by its
+ * worksheet id. Never the graded time: a record without one would read 0, and two such sittings of one paper would collide.
+ */
+export function notebookRowKey(row: { recordId?: string; worksheetId: string; qNumber: number }): string {
+  return row.recordId ? `rec:${row.recordId}|${row.qNumber}` : `now:${row.worksheetId}|${row.qNumber}`;
 }
 
 export type NotebookGradeIndex = ReadonlyMap<string, WorksheetQuestionGrade>;
 
-/**
- * The stored grade of every question of the student's graded records (`gradedAt` read exactly as analyseHistory /
- * analyseC12History read it), plus the paper on screen (`current`, keyed at Number.MAX_SAFE_INTEGER as the panels key it).
- */
+/** The stored grade of every question of the student's graded records (keyed by record id), plus the paper on screen (`current`). */
 export function notebookGradeIndex(
   records: readonly SessionRecord[],
   payloads: readonly SessionPerQuestionPayload[],
@@ -30,17 +31,17 @@ export function notebookGradeIndex(
   const byRef = new Map<string, SessionPerQuestionPayload>();
   for (const p of payloads) if (p && typeof p.ref === "string") byRef.set(p.ref, p);
   const out = new Map<string, WorksheetQuestionGrade>();
-  const add = (worksheetId: string, gradedAt: number, response: WorksheetGradeResponse | null | undefined) => {
+  const add = (key: (qNumber: number) => string, response: WorksheetGradeResponse | null | undefined) => {
     const results = Array.isArray(response?.results) ? response!.results : [];
     for (const r of results) {
-      const k = notebookGradeKey(worksheetId, gradedAt, r.qNumber);
+      const k = key(r.qNumber);
       if (!out.has(k)) out.set(k, r);
     }
   };
-  if (current?.worksheetId) add(current.worksheetId, Number.MAX_SAFE_INTEGER, current.response);
+  if (current?.worksheetId) add((q) => notebookRowKey({ worksheetId: current.worksheetId, qNumber: q }), current.response);
   for (const rec of records) {
     const payload = byRef.get(rec.perQuestionRef);
-    if (payload?.response) add(String(rec.worksheetId ?? ""), Number(rec.gradedAt) || 0, payload.response);
+    if (payload?.response && rec.id) add((q) => notebookRowKey({ recordId: rec.id, worksheetId: rec.worksheetId, qNumber: q }), payload.response);
   }
   return out;
 }
