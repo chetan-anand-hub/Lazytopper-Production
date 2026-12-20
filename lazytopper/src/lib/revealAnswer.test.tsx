@@ -118,10 +118,16 @@ describe("the revealed row", () => {
     const resp = paper([graded(1, 1, 1), unread(2, 3), unread(3, 3)]);
     const next = applyReveal(resp, [1], () => bankModelOf(PAPER.questions[1]));
     expect(next.results[1].revealedAnswer).toBe(true);
-    expect(next.results[1].revealedModel).toEqual({ steps: ["Factorise: (x-2)(x-3)=0", "Roots"], finalAnswer: "x = 2, 3", options: null });
+    expect(next.results[1].revealedModel).toEqual({ steps: ["Factorise: (x-2)(x-3)=0", "Roots"], finalAnswer: "x = 2, 3", options: null, questionId: "qe-c-4" });
     expect(next.results[2]).toBe(resp.results[2]);
     expect([next.gradedCount, next.pendingCount, next.gradedMarksAwarded, next.gradedMarksTotal, next.worksheetTotalMarks]).toEqual([2, 1, 1, 4, 7]);
     expect(applyReveal(resp, [0])).toBe(resp); // a graded row is never revealed
+  });
+
+  it("SOLUTION-DIAGRAMS-1: the model carries its bank row id (for the reference diagram); CONTROL: no id, no questionId key", () => {
+    expect(bankModelOf(PAPER.questions[1])?.questionId).toBe("qe-c-4");
+    const { id: _drop, ...noId } = PAPER.questions[1];
+    expect(bankModelOf(noId)).not.toHaveProperty("questionId");
   });
 
   it("an MCQ's answer is its options with the ✓ on the key", () => {
@@ -169,6 +175,21 @@ describe("the scorecard block", () => {
     expect(shown).toContain("Q3");
     expect(shown).toContain("Not attempted · 0 / 3 marks");
     expect(shown).toContain("k = 4");
+  });
+
+  it("SOLUTION-DIAGRAMS-1: a revealed bank answer shows its row's reference diagram (lazy); CONTROL: an unbound row shows none", async () => {
+    const lpp = { qNumber: 9, id: "C12M-NCERT-12-1-5", marks: 3, solutionSteps: ["Diagram: ..."], finalAnswer: "Maximum Z = 18 at (4, 3)" };
+    const row = asRevealedRow(unread(9, 3), bankModelOf(lpp));
+    const v = withRevealAnswer({ surface: "chapter-test" } as never, paper([row]), { onReveal: null }) as { revealAnswer?: Parameters<typeof RevealAnswerBlock>[0]["block"] };
+    const { container } = render(<RevealAnswerBlock block={v.revealAnswer!} />);
+    const img = await screen.findByRole("img", { name: /corner points O\(0, 0\)/ });
+    expect(img.getAttribute("src")).toMatch(/C12M-NCERT-12-1-5\.svg$/);
+    cleanup();
+    const plain = withRevealAnswer({ surface: "chapter-test" } as never, resp(), { onReveal: null }) as { revealAnswer?: Parameters<typeof RevealAnswerBlock>[0]["block"] };
+    const ctl = render(<RevealAnswerBlock block={plain.revealAnswer!} />);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(ctl.container.querySelector("figure.lt-solfig")).toBeNull();
+    expect(container).toBeDefined();
   });
 
   it("no handler (signed out / no paper copy) or the kill switch: no buttons, the revealed answers still shown", () => {

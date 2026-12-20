@@ -124,4 +124,40 @@ describe("SolutionFigure", () => {
     expect(dialogImg.getAttribute("src")).toBe(img.getAttribute("src"));
     expect(dialogImg.getAttribute("alt")).toBe("Labelled diagram of the human heart");
   });
+
+  // SOLUTION-DIAGRAMS-1 — a reference diagram FILE (asset): the real registry, a real seeded Class 12 LPP row.
+  it("an ASSET entry (kit-authored LPP graph) renders its file with alt text, an honest 'authored' caption and its step", async () => {
+    const { SolutionFigure, SOLUTION_AUTHORED_CAPTION } = await import("./SolutionFigure");
+    const { container } = render(<SolutionFigure questionId="C12M-NCERT-12-1-5" />);
+    const fig = container.querySelector("figure.lt-solfig[data-figure-kind='asset']")!;
+    expect(fig.getAttribute("data-figure-source")).toBe("authored");
+    const img = fig.querySelector("img")!;
+    expect(img.getAttribute("src")).toMatch(/\/figures\/solutions\/c12-maths\/linear-programming\/C12M-NCERT-12-1-5\.svg$/);
+    expect(img.getAttribute("loading")).toBe("lazy");
+    expect(img.getAttribute("alt")).toMatch(/corner points O\(0, 0\), \(5, 0\), \(4, 3\) and \(0, 5\)/);
+    const cap = fig.querySelector("figcaption")!.textContent!;
+    expect(cap).toContain(SOLUTION_AUTHORED_CAPTION);
+    expect(cap).toContain("(step 1)");
+    expect(cap).not.toMatch(/official|NCERT|CBSE/i);
+    fireEvent.click(screen.getByRole("button", { name: /Enlarge figure/ }));
+    expect(screen.getByRole("dialog").querySelector("img")!.getAttribute("src")).toBe(img.getAttribute("src"));
+  });
+
+  it("an ASSET source figure names its source in the caption (NCERT / CBSE marking scheme)", async () => {
+    const { assetFigureCaption } = await import("./SolutionFigure");
+    const base = { kind: "asset" as const, questionId: "X", slot: "solution" as const, filePath: "/figures/solutions/x.png", alt: "a", caption: "Ray diagram", verifiedBy: "t" };
+    expect(assetFigureCaption({ ...base, source: { kind: "ncert", ref: "NCERT Physics XII, Fig 9.16" } }).main).toBe("Source figure: NCERT Physics XII, Fig 9.16");
+    expect(assetFigureCaption({ ...base, source: { kind: "cbse-ms", ref: "MS 2024 55/1/1 Q27" } }).main).toBe("CBSE marking scheme figure: MS 2024 55/1/1 Q27");
+    expect(assetFigureCaption({ ...base, source: { kind: "authored", kit: "lpp" }, step: 2 }).extra).toBe("Ray diagram (step 2)");
+  });
+
+  it("the PRINT renderer (answer key + graded sheet PDFs) draws the asset as an eager <img>; CONTROL: an unbound id prints nothing", async () => {
+    const { renderPrintSolutionFigure } = await import("./printSolutionFigure");
+    const { container } = render(<>{renderPrintSolutionFigure("C12M-PYQ-2024-65-4-2-30")}</>);
+    const img = container.querySelector(".lt-pfig__fig[data-figure-kind='asset'] img")!;
+    expect(img.getAttribute("src")).toMatch(/C12M-PYQ-2024-65-4-2-30\.svg$/);
+    expect(img.getAttribute("loading")).toBeNull();
+    expect(container.querySelector(".lt-pfig__cap")!.textContent).toMatch(/Reference diagram.*Feasible region and corner points \(step 1\)/);
+    expect(renderPrintSolutionFigure(UNBOUND)).toBeNull();
+  });
 });
