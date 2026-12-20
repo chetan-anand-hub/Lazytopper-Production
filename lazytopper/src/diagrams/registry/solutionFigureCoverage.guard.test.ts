@@ -113,6 +113,10 @@ describe("Test Series model solutions — every Diagram step has its reference d
         else if (live.get(id)) stale.push(`${product}: ${id} (now bound — remove it)`);
       }
       expect(new Set(ids).size, `${product}: duplicate entries`).toBe(ids.length);
+      // Frozen ceiling: the list may only shrink. Lower a number when figures land; never raise it.
+      const CEILING: Record<string, number> = { class10: 16, "c12-maths": 84, "c12-chemistry": 2 };
+      expect(CEILING[product], `${product}: no frozen ceiling — new products may not be allow-listed`).toBeDefined();
+      expect(ids.length, `${product}: allow-list grew past its frozen ceiling`).toBeLessThanOrEqual(CEILING[product]);
     }
     expect(stale).toEqual([]);
   });
