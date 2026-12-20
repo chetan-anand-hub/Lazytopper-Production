@@ -142,7 +142,8 @@ const seedAwaiting = () => {
   fs.docs[SNAP_PATH] = { code: CODE, name: "Maths · Mock #2", subject: "Maths", grade: "10", paper, startedAt: 1, durationMs: 0, objective: OBJ, savedAt: 1 };
 };
 
-describe("GRADE-INTERRUPT-1 · Full Mock — a restart never leaves a student without a result", () => {
+// CI: each case mounts the whole Full Mock page and walks a job to its end; under a loaded shard one overran 30 s (passes locally).
+describe("GRADE-INTERRUPT-1 · Full Mock — a restart never leaves a student without a result", { timeout: 90_000 }, () => {
   it("★★ (1) FRESH, upload still in memory: the scorecard, the interrupted line with its upload offer, AND 'Grade the remaining 1 question'", async () => {
     seedAwaiting();
     svc.upload.mockRejectedValue(interruptedErr());

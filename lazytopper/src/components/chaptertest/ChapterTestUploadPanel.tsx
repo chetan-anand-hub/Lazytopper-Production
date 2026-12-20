@@ -9,7 +9,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
-import { UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
+import { MAX_UPLOAD_PAGES, UPLOAD_LIMIT_SENTENCE, allPagesBeforeSendLine, checkUploadFile } from "../../services/uploadLimits";
 import { paperUploadPages } from "../../services/paper24Flag";
 import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray, type PageTrayQualityOptions } from "../upload/PageTray";
 import { PHOTO_ORIGINAL_TIP } from "../../services/photoQuality";
@@ -79,7 +79,7 @@ export default function ChapterTestUploadPanel({
     },
     onError: setLocalError,
     // GRADE-INTERRUPT-1 §D: a full paper's answer sheet is 15-25 pages; this panel (Chapter Test + Full Mock) takes up to 24 photos
-    // WHEN the build turns that on (VITE_PAPER_24_PAGES=1, dark by default): else 8, exactly as before.
+    // (PAPER-UPLOAD-24-1: on by default; VITE_PAPER_24_PAGES=0 is the off-switch, 8 as before).
     maxPages: paperUploadPages(),
     ...(photoQuality ? { quality: photoQuality } : {}),
   });
@@ -171,6 +171,8 @@ export default function ChapterTestUploadPanel({
             // PDF. Camera-first copy here would have a student photograph page 1 of a
             // whole test and believe it was submitted.
             mode="document"
+            // PAPER-UPLOAD-24-1: the phone's tray takes this paper's page cap (24), carried on the server-validated slot.
+            maxPages={paperUploadPages()}
             disabled={grading}
             onImageReceived={({ imageBase64: b64, imageMimeType: mime }) => {
               setLocalError(null);
@@ -182,6 +184,10 @@ export default function ChapterTestUploadPanel({
           />
         )}
 
+        {/* PAPER-UPLOAD-24-1: the whole paper goes in ONE upload (one check) - say so before the send. */}
+        {imageBase64 && !grading && paperUploadPages() > MAX_UPLOAD_PAGES && (
+          <p className="lt-ct__tip" data-testid="ct-all-pages">{allPagesBeforeSendLine(paperUploadPages())}</p>
+        )}
         {imageBase64 && (
           <button
             type="button"

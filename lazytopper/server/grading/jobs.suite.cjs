@@ -1240,11 +1240,13 @@ test('TS-PACK-JOBFIX · a job that OUTLIVES the hold TTL still commits its check
   assert.equal(h.holds(), 0);
 });
 
-test('TS-PACK-JOBFIX · concurrency unchanged: 1 check left, two parallel job submits -> one 202, one 402', async () => {
+test('TS-PACK-JOBFIX · concurrency unchanged: 1 check left, two parallel job submits -> one 202, one refused (PAPER-UPLOAD-24-1: 409 "still being checked")', async () => {
   const h = seriesHarness({ n: 3, used: { 'TS-CT-M01': 1 } });
   h.model.holdWhen(() => true);
   const [a, b] = await Promise.all([h.submit({ key: KEY(907) }), h.submit({ key: KEY(908) })]);
-  assert.deepEqual([a.statusCode, b.statusCode].sort(), [202, 402]);
+  // PAPER-UPLOAD-24-1: the paper is full only because the other submit is in flight - refused as 409 check_in_progress, never the
+  // 402 "checks used up"; still exactly one admitted (no free check).
+  assert.deepEqual([a.statusCode, b.statusCode].sort(), [202, 409]);
   assert.equal(h.holds(), 1);
   h.model.releaseAll();
   await until(() => h.committed() === 2, 'the admitted one is committed');

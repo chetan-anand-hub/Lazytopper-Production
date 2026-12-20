@@ -597,6 +597,17 @@ function heldOn(holds, paperKey) {
   return Object.values(holds).filter((h) => h.paper === paperKey && h.remark !== true).length;
 }
 
+/**
+ * PAPER-UPLOAD-24-1 (incident 20 Dec 2026: three 402s "checks used up" while the student's OWN first upload of that paper was still
+ * being finished): the paper is full ONLY because of checks still in flight (live holds) - its committed count is below the
+ * allowance. That is not "you have used your checks": the request is refused as 'settling' (an honest 409, retry in a moment),
+ * NEVER admitted - nothing is free, no counter moves. Once the in-flight check settles, a re-upload of the pages it could not find /
+ * read is the free re-mark it always was (isFreeRemark), and anything else meets the real count. PURE.
+ */
+function settlingOnly(data, paperKey, holds, allowed) {
+  return usedOn(data, paperKey) < allowed && heldOn(holds, paperKey) > 0;
+}
+
 /** The question numbers a restart interrupted on this paper (server-written; see INTERRUPTED_FIELD). PURE. */
 function interruptedOn(data, paperKey) {
   const e = mapOf(data, INTERRUPTED_FIELD)[paperKey];
@@ -846,6 +857,7 @@ function createTestSeriesChecks(deps = {}) {
           tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
           return { kind: 'held', holdId, used: Math.min(taken, allowed), left: Math.max(0, allowed - taken), allowed, version, remark: idsOf(ids), ...(owner ? {} : { freeTest: true }) };
         }
+        if (taken >= allowed && settlingOnly(data, paper.key, holds, allowed)) return { kind: 'settling', allowed, version };
         if (taken >= allowed) return { kind: 'exhausted', used: allowed, left: 0, allowed, version, ...(owner ? {} : { freeTest: true }) };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         const write = { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) };
@@ -899,6 +911,7 @@ function createTestSeriesChecks(deps = {}) {
         }
         const holds = liveHolds(data, nowMs);
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
+        if (taken >= allowed && settlingOnly(data, paper.key, holds, allowed)) return { kind: 'settling', allowed, version };
         if (taken >= allowed) return { kind: 'exhausted', used: allowed, left: 0, allowed, version };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         if (!started) papers[paper.key] = nowMs;
@@ -1204,6 +1217,7 @@ function createTestSeriesChecks(deps = {}) {
           tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
           return { kind: 'held', holdId, used: Math.min(taken, allowed), left: Math.max(0, allowed - taken), allowed, remark: idsOf(ids) };
         }
+        if (taken >= allowed && settlingOnly(data, paper.key, holds, allowed)) return { kind: 'settling', allowed };
         if (taken >= allowed) return { kind: 'exhausted', used: allowed, left: 0, allowed };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
@@ -1231,6 +1245,10 @@ function createTestSeriesChecks(deps = {}) {
       if ((await buyerVersion(uid)) !== policy.VERSION_V2) return { kind: 'not_limited' };
       const bq = questionIdsOfBody(body);
       const r = await holdBoardPass(uid, paper, wantsJob(req, body) ? bq.ids : null);
+      if (r.kind === 'settling') {
+        emit('checks_policy.board_pass.settling');
+        return { kind: 'refused', reason: 'settling', paperKey: paper.key, allowed: r.allowed, cls: paper.cls };
+      }
       if (r.kind === 'exhausted') {
         emit('checks_policy.board_pass.exhausted');
         return { kind: 'refused', reason: 'exhausted', paperKey: paper.key, allowed: r.allowed, cls: paper.cls };
