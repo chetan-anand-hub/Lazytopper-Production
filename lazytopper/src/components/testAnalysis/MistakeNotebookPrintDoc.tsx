@@ -12,16 +12,17 @@ import { GRADED_SHEET_CSS } from "../results/GradedSheetParts";
 import { MathText } from "../question/MathText";
 import { fmtMarks, type NotebookReport, type ReportEntry } from "./mistakeNotebookReport";
 
-/** The report's own few rules, on top of the graded sheet's. Class names only (no inline style objects). */
+/** The report's own few rules, on top of the graded sheet's, in their own `lt-nbp` namespace (the `.lt-gp` rules belong to
+ *  GradedSheetParts alone: gradedSheetCssNamespace.test.ts). Class names only (no inline style objects). */
 export const NOTEBOOK_PDF_CSS = `
-.lt-gp__nbintro { font-size: 12.5px; color: var(--gp-muted); margin: 0 0 10px; }
-.lt-gp__nbh { font-family: var(--gp-fd); font-weight: 700; font-size: 16px; color: var(--gp-navy); margin: 18px 0 8px; }
-.lt-gp__nbgrp td:nth-child(2), .lt-gp__nbgrp th:nth-child(2) { text-align: left; }
-.lt-gp__nbgrp td:first-child { text-align: left; font-weight: 700; color: var(--gp-navy); }
-.lt-gp__nbnote { font-size: 11.5px; color: var(--gp-muted); margin: 6px 0 0; }
-.lt-gp__nbweak { margin: 0; padding-left: 18px; font-size: 12.5px; }
-.lt-gp__nbtypes { font-size: 11.5px; color: var(--gp-muted); margin: 0 0 6px; }
-.lt-gp__nbempty { background: var(--gp-green-bg); border-radius: 10px; padding: 12px 16px; color: var(--gp-green-d); font-weight: 600; }
+.lt-nbp__intro { font-size: 12.5px; color: var(--gp-muted); margin: 0 0 10px; }
+.lt-nbp__h { font-family: var(--gp-fd); font-weight: 700; font-size: 16px; color: var(--gp-navy); margin: 18px 0 8px; }
+.lt-nbp__grp td:nth-child(2), .lt-nbp__grp th:nth-child(2) { text-align: left; }
+.lt-nbp__grp td:first-child { text-align: left; font-weight: 700; color: var(--gp-navy); }
+.lt-nbp__note { font-size: 11.5px; color: var(--gp-muted); margin: 6px 0 0; }
+.lt-nbp__weak { margin: 0; padding-left: 18px; font-size: 12.5px; }
+.lt-nbp__types { font-size: 11.5px; color: var(--gp-muted); margin: 0 0 6px; }
+.lt-nbp__empty { background: var(--gp-green-bg); border-radius: 10px; padding: 12px 16px; color: var(--gp-green-d); font-weight: 600; }
 `;
 
 const GROUP_TAG: Record<string, string> = { knowledge: "con", careless: "care", technique: "tech", untyped: "na" };
@@ -40,7 +41,7 @@ function EntryBlock({ e }: { e: ReportEntry }) {
           {fmtMarks(e.awarded)} / {fmtMarks(e.total)}
         </span>
       </div>
-      <p className="lt-gp__nbtypes lt-gp__note">
+      <p className="lt-nbp__types lt-gp__note">
         <span className="lt-gp__notel">Marks lost: {fmtMarks(e.lost)}.</span>{" "}
         {e.types.length > 0 ? (
           <>
@@ -117,12 +118,12 @@ export function MistakeNotebookPrintDoc({ report }: { report: NotebookReport }) 
       </div>
 
       <div className="lt-gp__body">
-        <p className="lt-gp__nbintro">
+        <p className="lt-nbp__intro">
           Every question you lost marks on in your graded tests, with what cost you the marks and the model answer. Questions you
           left unanswered are not mistakes and are not listed.
         </p>
 
-        <div className="lt-gp__nbh">Papers you sat</div>
+        <div className="lt-nbp__h">Papers you sat</div>
         {r.papers.length === 0 ? (
           <p className="lt-gp__nosteps">No graded tests yet.</p>
         ) : (
@@ -152,15 +153,15 @@ export function MistakeNotebookPrintDoc({ report }: { report: NotebookReport }) 
           </table>
         )}
 
-        <div className="lt-gp__nbh">Where your marks went</div>
+        <div className="lt-nbp__h">Where your marks went</div>
         {r.entries.length === 0 ? (
-          <div className="lt-gp__nbempty lt-gp__note" data-testid="nb-pdf-empty">
+          <div className="lt-nbp__empty lt-gp__note" data-testid="nb-pdf-empty">
             No lost-marks questions in your graded tests yet. Nothing to fix here: when a graded test costs you marks, the question
             appears in this notebook.
           </div>
         ) : (
           <>
-            <table className="lt-gp__sectab lt-gp__nbgrp">
+            <table className="lt-gp__sectab lt-nbp__grp">
               <thead>
                 <tr className="lt-gp__secrow">
                   <th>Kind of mistake</th>
@@ -180,23 +181,23 @@ export function MistakeNotebookPrintDoc({ report }: { report: NotebookReport }) 
                 ))}
               </tbody>
             </table>
-            <p className="lt-gp__nbnote lt-gp__note">
+            <p className="lt-nbp__note lt-gp__note">
               {r.entries.length} question{r.entries.length === 1 ? "" : "s"} · {fmtMarks(r.totalLost)} marks lost in all.
               {r.leftBlankMarks > 0 ? ` ${fmtMarks(r.leftBlankMarks)} of them on parts left unanswered: not counted as mistakes.` : ""}
             </p>
           </>
         )}
         {r.notAttemptedQuestions > 0 ? (
-          <p className="lt-gp__nbnote lt-gp__note">
+          <p className="lt-nbp__note lt-gp__note">
             {r.notAttemptedQuestions} question{r.notAttemptedQuestions === 1 ? "" : "s"} not attempted: not counted as mistakes.
           </p>
         ) : null}
 
-        <div className="lt-gp__nbh">Your weakest chapters</div>
+        <div className="lt-nbp__h">Your weakest chapters</div>
         {r.weakest.length === 0 ? (
           <p className="lt-gp__nosteps">Not enough attempted yet to name a weak chapter.</p>
         ) : (
-          <ol className="lt-gp__nbweak">
+          <ol className="lt-nbp__weak">
             {r.weakest.map((w) => (
               <li key={w.label} className="lt-gp__note">
                 <b>{w.label}</b> · {w.line}
@@ -204,9 +205,9 @@ export function MistakeNotebookPrintDoc({ report }: { report: NotebookReport }) 
             ))}
           </ol>
         )}
-        <p className="lt-gp__nbnote lt-gp__note">{r.weakestRule}</p>
+        <p className="lt-nbp__note lt-gp__note">{r.weakestRule}</p>
 
-        {r.entries.length > 0 ? <div className="lt-gp__nbh">Your mistakes, question by question</div> : null}
+        {r.entries.length > 0 ? <div className="lt-nbp__h">Your mistakes, question by question</div> : null}
         {r.entries.map((e, i) => {
           const prev = r.entries[i - 1];
           const head = !prev || prev.paperKey !== e.paperKey;
