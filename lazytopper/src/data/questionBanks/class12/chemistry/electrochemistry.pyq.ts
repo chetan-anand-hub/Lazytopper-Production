@@ -5030,7 +5030,7 @@ export const C12C_ELECTROCHEMISTRY_PYQ: C12CRow[] = [
     "answer": "B is strong; Λm vs √c graph: gentle line for B, steep curve for A",
     "solutionSteps": [
       "[1 mark] B is the strong electrolyte; its Λm rises only slightly on dilution because the number of ions is already almost constant (ion-ion interactions decrease slightly).",
-      "[1 mark] Graph of Λm against √c: B gives a nearly straight line of small slope (extrapolable to Λ°m); A shows a steep rise at low concentration, because the degree of dissociation of a weak electrolyte increases greatly on dilution."
+      "[1 mark] Diagram: graph of Λm (y-axis) against √c (x-axis) - B (strong) a nearly straight line of small negative slope that extrapolates to Λ°m at √c = 0; A (weak) a curve that stays low at higher concentration and rises steeply as √c → 0 (cannot be extrapolated), because dilution greatly increases its degree of dissociation."
     ],
     "finalAnswer": "B is strong; Λm vs √c graph: gentle line for B, steep curve for A",
     "isCompetencyBased": false,

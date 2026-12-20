@@ -45,7 +45,7 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2023S25: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-65-5-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Graphs of inverse trigonometric functions", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Draw the graph of the principal branch of the function f(x) = cos⁻¹ x.",
     answer: "Graph of y = cos⁻¹ x on [−1, 1] with range [0, π]",
-    solutionSteps: ["[1 mark] Domain [−1, 1] and range [0, π]; the function is decreasing with cos⁻¹(−1) = π, cos⁻¹(0) = π/2, cos⁻¹(1) = 0.", "[1 mark] Correct graph: a decreasing curve from (−1, π) through (0, π/2) to (1, 0)."],
+    solutionSteps: ["[1 mark] Domain [−1, 1] and range [0, π]; the function is decreasing with cos⁻¹(−1) = π, cos⁻¹(0) = π/2, cos⁻¹(1) = 0.", "[1 mark] Diagram: on labelled axes, the principal branch of y = cos⁻¹ x: a decreasing curve from (−1, π) through (0, π/2) to (1, 0), drawn only for −1 ≤ x ≤ 1, with π and π/2 marked on the y-axis."],
     finalAnswer: "Graph of y = cos⁻¹ x on [−1, 1] with range [0, π]",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },

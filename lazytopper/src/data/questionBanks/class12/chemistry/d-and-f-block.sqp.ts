@@ -243,7 +243,7 @@ export const C12C_D_AND_F_BLOCK_SQP: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (a)(i) Test tube C (KI): 10I⁻ + 2MnO₄⁻ + 16H⁺ → 5I₂ + 2Mn²⁺ + 8H₂O",
       "[1 mark] (a)(ii) Test tube A (oxalic acid, CO₂ evolved): 5C₂O₄²⁻ + 2MnO₄⁻ + 16H⁺ → 10CO₂ + 2Mn²⁺ + 8H₂O",
-      "[1 mark] (b)(i) With Δ₀ < P the configuration is t₂g³ eg² (one electron in each of the five d orbitals; the t₂g set lies below the eg set).",
+      "[1 mark] (b)(i) Diagram: crystal-field energy-level diagram - the five degenerate 3d orbitals split into a lower t₂g set (three orbitals) and an upper eg set (two orbitals) separated by Δ₀; with Δ₀ < P the five electrons occupy them singly, t₂g³ eg² (one up-arrow in each of the five orbitals).",
       "[1 mark] (b)(ii) sp³d² (outer orbital complex): the weak field does not pair the electrons, so inner d orbitals are not vacated.",
       "[1 mark] (b)(iii) Optical isomerism ([M(AA)₃] is chiral)."
     ],

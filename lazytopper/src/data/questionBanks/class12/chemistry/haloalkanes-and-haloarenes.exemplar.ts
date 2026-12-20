@@ -1465,7 +1465,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
     "questionText": "Draw other resonance structures related to the structure shown in the figure (a halobenzene, C₆H₅–X, with X bearing lone pairs) and find out whether the functional group present in the molecule is ortho, para directing or meta directing.",
     "answer": "The halogen is ortho, para directing.",
     "solutionSteps": [
-      "[1 mark] The lone pair on X is delocalised into the ring, giving structures with a double bond between X and the ring carbon (X⁺=C) and the negative charge on the ortho carbon (two structures) and on the para carbon.",
+      "[1 mark] Structures: C₆H₅–X and three resonance forms in which a lone pair on X forms X⁺=C with the ring carbon and the negative charge sits on the two ortho carbons and on the para carbon (curved arrows from the X lone pair).",
       "[1 mark] These resonance structures show an increased electron density at the ortho and para positions relative to the meta positions.",
       "[1 mark] Hence the halogen group is ortho, para directing (although it is deactivating overall because of its −I effect)."
     ],
