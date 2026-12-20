@@ -1,16 +1,17 @@
 /**
  * studentClassStore.cjs — C12-SIGNUP-FLOW-1: which CBSE class a student belongs to ("10" or "12").
  *
- *   studentClasses/{uid}  { studentClass: "10" | "12", signupClass: "10" | "12", setBy: "signup" | "switch", setAt: <server timestamp> }
+ *   studentClasses/{uid}  { studentClass: "10" | "12", signupClass: "10" | "12", setBy: "signup" | "switch" | "admin", setAt: <server timestamp> }
  *
  *   `signupClass` is written ONCE, at sign-up, and a switch never changes it; `studentClass` is the current class.
  *
  * Owner rulings: one account serves Class 10 and Class 12 (13 Dec 2026); Class 12 must never get Class 10 products
  * and vice versa; 19 Dec 2026 12:13 — a Class 12 sign-up gets NO trial (neither class) and no trial emails.
  *
- *   - written ONLY by server/routes/studentClass.cjs through the Admin SDK, keyed on the VERIFIED uid;
+ *   - written ONLY by server/routes/studentClass.cjs and server/routes/adminSetStudentClass.cjs through the Admin SDK, keyed on the VERIFIED uid;
  *   - the class is set ONCE, at first sign-up ("signup": account <= 15 minutes old, create-only), and changed only by an
- *     explicit class switch ("switch"); a later login never rewrites it;
+ *     explicit class switch ("switch") or by an admin (ADMIN-SET-CLASS-1, "admin": server/routes/adminSetStudentClass.cjs,
+ *     audited in adminMoves); a later login never rewrites it;
  *   - NOT declared in firestore.rules: browsers fall through to the deny-all catch-all, so no client profile save can
  *     flip it (learnerProfiles is client-writable and its sanitiser defaults every profile to "10");
  *   - student data: mapped in src/services/studentDataMap.ts, so it is erased and exported with the account;
@@ -23,6 +24,12 @@
 const STUDENT_CLASSES_COLLECTION = 'studentClasses';
 const STUDENT_CLASSES = Object.freeze(['10', '12']);
 const GET_ALL_CHUNK = 100;
+/** Who wrote the current class: the sign-up, the student's own switch, or an admin (ADMIN-SET-CLASS-1). */
+const STUDENT_CLASS_SET_BY = Object.freeze(['signup', 'switch', 'admin']);
+
+function isStudentClassSetBy(v) {
+  return typeof v === 'string' && STUDENT_CLASS_SET_BY.includes(v);
+}
 
 function isStudentClass(v) {
   return typeof v === 'string' && STUDENT_CLASSES.includes(v);
@@ -106,7 +113,9 @@ async function readStudentClasses(adminFirestore, uids) {
 module.exports = {
   STUDENT_CLASSES_COLLECTION,
   STUDENT_CLASSES,
+  STUDENT_CLASS_SET_BY,
   isStudentClass,
+  isStudentClassSetBy,
   classOfDoc,
   classOrDefault,
   readStudentClass,

@@ -52,7 +52,16 @@ export interface StudentRow {
   approxCity?: ApproxCity | null;
   /** C12-SIGNUP-FLOW-1: the class set at sign-up (or by an explicit switch). null = none recorded (an account from before: Class 10) or unreadable; absent = older server. */
   studentClass?: "10" | "12" | null;
+  /** ADMIN-SET-CLASS-1: came from a Class 12 ad / page but has no class saved (so is treated as Class 10). Absent = older server. */
+  c12SourceNoClass?: boolean;
 }
+
+/** ADMIN-SET-CLASS-1 — the "Class 12 source, no class saved" list filter. */
+export type ClassCheck = "all" | "c12-no-class";
+export const CLASS_CHECK_OPTIONS: { value: ClassCheck; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "c12-no-class", label: "Class 12 source, no class saved" },
+];
 
 /** C12-SIGNUP-FLOW-1 — the Class cell: "12" / "10", "10 (default)" when no class was recorded (every account from before), "—" on an older server. */
 export function studentClassText(c: "10" | "12" | null | undefined): string {
@@ -295,8 +304,9 @@ export async function fetchAdmin<T>(url: string, getToken: () => Promise<string 
   }
 }
 
-export function listUrl(period: Period, plan: PlanFilter, page: number): string {
+export function listUrl(period: Period, plan: PlanFilter, page: number, classCheck: ClassCheck = "all"): string {
   const q = new URLSearchParams({ period, plan, page: String(page) });
+  if (classCheck !== "all") q.set("classCheck", classCheck); // ADMIN-SET-CLASS-1
   return `${STUDENTS_API}?${q.toString()}`;
 }
 export function summaryUrl(period: Period): string {

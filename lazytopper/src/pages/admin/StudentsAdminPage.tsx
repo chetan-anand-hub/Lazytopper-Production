@@ -27,6 +27,7 @@ import VisitorsByCityCard from "./VisitorsByCityCard";
 import BuyerAreasCard from "./BuyerAreasCard";
 import MergeAccountsCard from "./MergeAccountsCard";
 import GstInvoicesCard from "./GstInvoicesCard";
+import SetClassControl from "./SetClassControl";
 import AiCostSummaryCard, { useAiCostSummary } from "./AiCostSummaryCard";
 import {
   AI_COST_NOTE,
@@ -43,6 +44,8 @@ import {
   PLAN_OPTIONS,
   approxCityText,
   studentClassText,
+  CLASS_CHECK_OPTIONS,
+  type ClassCheck,
   rowCostCell,
   summaryUrl,
   type ListResponse,
@@ -288,6 +291,9 @@ export default function StudentsAdminPage() {
   const [period, setPeriod] = useState<Period>("all");
   const [plan, setPlan] = useState<PlanFilter>("all");
   const [page, setPage] = useState(1);
+  // ADMIN-SET-CLASS-1: the "Class 12 source, no class saved" filter, and a reload after a class is set.
+  const [classCheck, setClassCheck] = useState<ClassCheck>("all");
+  const [reloadKey, setReloadKey] = useState(0);
   const [list, setList] = useState<ListState>({ status: "loading" });
   const [summary, setSummary] = useState<SummaryState>({ status: "loading" });
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -306,14 +312,14 @@ export default function StudentsAdminPage() {
   useEffect(() => {
     let cancelled = false;
     setList({ status: "loading" });
-    void fetchAdmin<ListResponse>(listUrl(period, plan, page), stableGetToken).then((r) => {
+    void fetchAdmin<ListResponse>(listUrl(period, plan, page, classCheck), stableGetToken).then((r) => {
       if (cancelled) return;
       setList(r.ok ? { status: "ok", data: r.data } : { status: "refused", refusal: r.refusal });
     });
     return () => {
       cancelled = true;
     };
-  }, [period, plan, page, stableGetToken]);
+  }, [period, plan, page, classCheck, reloadKey, stableGetToken]);
 
   useEffect(() => {
     let cancelled = false;
@@ -378,6 +384,23 @@ export default function StudentsAdminPage() {
                 }}
               >
                 {PLAN_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="sa-filter">
+              <span>Class check</span>
+              <select
+                value={classCheck}
+                data-testid="sa-class-check"
+                onChange={(e) => {
+                  setClassCheck(e.target.value as ClassCheck);
+                  setPage(1);
+                }}
+              >
+                {CLASS_CHECK_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>
                     {o.label}
                   </option>
@@ -569,7 +592,24 @@ export default function StudentsAdminPage() {
                             <CostCell row={row} since={list.data.sources.usageLedger.since} />
                           </td>
                           <td data-label="City (approx.)" data-testid="sa-city">{approxCityText(row.approxCity)}</td>
-                          <td data-label="Class" data-testid="sa-class">{studentClassText(row.studentClass)}</td>
+                          <td data-label="Class" data-testid="sa-class">
+                            {studentClassText(row.studentClass)}
+                            {row.c12SourceNoClass ? (
+                              <span className="sa-plan sa-class-mismatch" data-testid="sa-class-mismatch" title="Came from a Class 12 ad or page, but no class is saved, so the account is treated as Class 10.">
+                                Class 12 source, no class saved
+                              </span>
+                            ) : null}
+                            {row.studentClass !== undefined ? (
+                              <SetClassControl
+                                uid={row.uid}
+                                studentLabel={`${row.email ? maskEmail(row.email) : maskPhone(row.phone)} (uid ${row.uid})`}
+                                currentClass={row.studentClass}
+                                source={(row as { source?: RowSource | null }).source}
+                                getToken={stableGetToken}
+                                onChanged={() => setReloadKey((k) => k + 1)}
+                              />
+                            ) : null}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
