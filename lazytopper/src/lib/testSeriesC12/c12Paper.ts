@@ -70,6 +70,43 @@ export interface C12ResolvedPaper {
 }
 
 /**
+ * C12-PAPER-VERSION-1 - ONE bank row as a question of a paper of `product`, filed in `section` (the pinned slot). Shared by the live
+ * build (resolveC12Paper) and the reopened sheet of a sitting whose id a later re-pin swapped out (storedPaperGradedSheet), so an
+ * old question prints exactly as the live runner printed it.
+ */
+export function c12PaperQuestion(
+  product: C12Product,
+  q: CanonicalQuestion,
+  section: string,
+  qNumber: number,
+  titles: ReadonlyMap<string, string> = new Map(C12_CHAPTERS[product].map((c) => [c.key, c.title])),
+): PersistedWorksheetQuestion {
+  return {
+    qNumber,
+    id: String(q.id),
+    subject: subjectOf(product),
+    topicKey: q.topicKey,
+    topicLabel: titles.get(q.topicKey) ?? q.topicKey,
+    section,
+    marks: Number(q.marks) || 0,
+    questionText: q.questionText,
+    ...(Array.isArray(q.options) && q.options.length > 0 ? { options: [...q.options] } : {}),
+    ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
+    ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
+    ...(q.answer !== undefined ? { answer: q.answer } : {}),
+    // CHIPS-2027-1: a board row's own paper (year + set code) travels with it, only where the bank has it, so the printed
+    // paper and the "Asked in" chip can name the set ("Asked in 2023 (Set 56/1/1) · 2024").
+    ...(q.pyqYear ? { pyqYear: q.pyqYear } : {}),
+    ...((q as { pyqSet?: string | number }).pyqSet ? { pyqSet: (q as { pyqSet?: string | number }).pyqSet } : {}),
+    // CHEM-SECTION-LABELS-1: the section the scorecard and graded sheet file this question under. Maths: the bank row's own
+    // letter (= its slot). Chemistry: the PRINTED 043 letter (the pinned slot; the bank stores D 5-mark long / E 4-mark case
+    // and c12Papers.guard pins c12RowSection(row) === slot), so the "By section" table agrees with the paper the student sat.
+    bankSection: product === "chemistry" ? section : String(q.section),
+    format: String(q.format),
+  };
+}
+
+/**
  * The paper for `def`, its worksheetId = the manifest prefix + `tail` (the caller mints the tail; tests pass a fixed one).
  * Returns null when the paper has no pinned entry or the entry's family does not match the product.
  */
@@ -86,29 +123,7 @@ export function resolveC12Paper(def: C12PaperDef, bank: readonly CanonicalQuesti
       missingIds.push(id);
       return;
     }
-    questions.push({
-      qNumber: questions.length + 1,
-      id,
-      subject: subjectOf(def.product),
-      topicKey: q.topicKey,
-      topicLabel: titles.get(q.topicKey) ?? q.topicKey,
-      section: spec.sections[i],
-      marks: Number(q.marks) || 0,
-      questionText: q.questionText,
-      ...(Array.isArray(q.options) && q.options.length > 0 ? { options: [...q.options] } : {}),
-      ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
-      ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
-      ...(q.answer !== undefined ? { answer: q.answer } : {}),
-      // CHIPS-2027-1: a board row's own paper (year + set code) travels with it, only where the bank has it, so the printed
-      // paper and the "Asked in" chip can name the set ("Asked in 2023 (Set 56/1/1) · 2024").
-      ...(q.pyqYear ? { pyqYear: q.pyqYear } : {}),
-      ...((q as { pyqSet?: string | number }).pyqSet ? { pyqSet: (q as { pyqSet?: string | number }).pyqSet } : {}),
-      // CHEM-SECTION-LABELS-1: the section the scorecard and graded sheet file this question under. Maths: the bank row's own
-      // letter (= its slot). Chemistry: the PRINTED 043 letter (the pinned slot; the bank stores D 5-mark long / E 4-mark case
-      // and c12Papers.guard pins c12RowSection(row) === slot), so the "By section" table agrees with the paper the student sat.
-      bankSection: def.product === "chemistry" ? spec.sections[i] : String(q.section),
-      format: String(q.format),
-    });
+    questions.push(c12PaperQuestion(def.product, q, spec.sections[i], questions.length + 1, titles));
   });
   const totalMarks = questions.reduce((s, q) => s + q.marks, 0);
   return {

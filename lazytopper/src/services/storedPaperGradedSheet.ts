@@ -91,8 +91,9 @@ export function c12StoredPaperRefOf(record: Pick<SessionRecord, "id" | "workshee
 /**
  * C12-STORED-SHEET-1 - a restored Class 12 sitting's paper, rebuilt EXACTLY as the live runner builds it (c12Paper.resolveC12Paper
  * over the product's own Class 12 bank - never the Class 10 loaders), in the record's own question order. So the sheet carries the
- * live sheet's question text, options, solutions, model answers, printed sections and grade "12". An id the bank no longer serves
- * keeps its stored result with no text (honest-or-absent, as Class 10). Lazy: the Class 12 bank loads on click, in its own chunk.
+ * live sheet's question text, options, solutions, model answers, printed sections and grade "12". An id a re-pin swapped out of
+ * the paper is read from the product's own bank (C12-PAPER-VERSION-1); an id the bank no longer serves at all keeps its stored
+ * result with no text (honest-or-absent, as Class 10). Lazy: the Class 12 bank loads on click, in its own chunk.
  */
 async function c12StoredPaper(record: SessionRecord, ref: C12StoredPaperRef, response: WorksheetGradeResponse): Promise<PersistedWorksheet | null> {
   try {
@@ -108,6 +109,17 @@ async function c12StoredPaper(record: SessionRecord, ref: C12StoredPaperRef, res
     const byId = new Map(paper.questions.map((q) => [q.id, q]));
     const totalByQ = new Map(response.results.map((r) => [r.qNumber, Number(r.totalMarks) || 0]));
     const ids = Array.isArray(record.questionIds) && record.questionIds.length > 0 ? record.questionIds.map(String) : paper.questions.map((q) => q.id);
+    // C12-PAPER-VERSION-1: an id a later re-pin swapped out of this paper is read from the SAME product's full Class 12 bank (never
+    // another product, never Class 10) and filed in its own printed section, exactly as the live runner built it on the old pins.
+    const swapped = ids.filter((id) => !byId.has(id));
+    if (swapped.length > 0) {
+      const rows = new Map(bank.map((q) => [String(q.id), q]));
+      const { c12RowSection } = await import("../lib/testSeriesC12/c12Eligibility");
+      for (const id of swapped) {
+        const row = rows.get(id);
+        if (row) byId.set(id, c12.c12PaperQuestion(ref.product, row, c12RowSection(row, ref.product), 0));
+      }
+    }
     const questions: PersistedWorksheetQuestion[] = ids.map((id, i) => {
       const q = byId.get(id);
       if (q) return { ...q, qNumber: i + 1 };
