@@ -3332,6 +3332,1247 @@
   "reviewed": true,
   "note": "booklet stem-match 1.05 ; reviewed by eye (PHYS-INGEST-2)"
  },
+ "C12P-EXEMP-1-la-28": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     76,
+     293,
+     182,
+     418
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-la-30": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     419,
+     338,
+     535,
+     392
+    ],
+    "page": 9
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq1-1": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     104,
+     548,
+     422,
+     711
+    ],
+    "page": 1
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq1-2": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     92.9,
+     226.9,
+     565,
+     404.7
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq1-3": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     178.3,
+     552.5,
+     564.4,
+     699.4
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq1-4": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     414.8,
+     144,
+     535.2,
+     268.3
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq1-5": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     368,
+     385,
+     535,
+     512
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq2-12": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     56.6,
+     600,
+     190,
+     703.4
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-mcq2-13": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     404.9,
+     159.9,
+     539.7,
+     298.7
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-sa-22": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     85,
+     520,
+     213,
+     642
+    ],
+    "page": 6
+   },
+   {
+    "bbox": [
+     88,
+     652,
+     165,
+     684
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-sa-24": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     130,
+     148,
+     340,
+     258
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-sa-25": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     425.6,
+     374.6,
+     558,
+     510.8
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-vsa-18": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     240,
+     616.6,
+     285.5,
+     702.8
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-1-vsa-19": {
+  "pdf": "leep101.pdf",
+  "figures": [
+   {
+    "bbox": [
+     70.8,
+     142.3,
+     190.8,
+     272.1
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-2-mcq1-1": {
+  "pdf": "leep102.pdf",
+  "figures": [
+   {
+    "bbox": [
+     437.4,
+     499.6,
+     557.3,
+     598.8
+    ],
+    "page": 1
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-2-mcq1-3": {
+  "pdf": "leep102.pdf",
+  "figures": [
+   {
+    "bbox": [
+     58,
+     146,
+     560,
+     368
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-2-mcq1-6": {
+  "pdf": "leep102.pdf",
+  "figures": [
+   {
+    "bbox": [
+     28.3,
+     144.1,
+     219.6,
+     209.4
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-2-mcq2-11": {
+  "pdf": "leep102.pdf",
+  "figures": [
+   {
+    "bbox": [
+     128.9,
+     170.6,
+     323.6,
+     283
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-2-mcq2-13": {
+  "pdf": "leep102.pdf",
+  "figures": [
+   {
+    "bbox": [
+     422,
+     488,
+     558,
+     612
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-2-vsa-18": {
+  "pdf": "leep102.pdf",
+  "figures": [
+   {
+    "bbox": [
+     65,
+     193,
+     188,
+     330
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-3-la-28": {
+  "pdf": "leep103.pdf",
+  "figures": [
+   {
+    "bbox": [
+     426.8,
+     248.3,
+     534.5,
+     364.1
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-3-la-31": {
+  "pdf": "leep103.pdf",
+  "figures": [
+   {
+    "bbox": [
+     427.7,
+     591.7,
+     527.9,
+     692.5
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-3-mcq1-2": {
+  "pdf": "leep103.pdf",
+  "figures": [
+   {
+    "bbox": [
+     397.6,
+     614.4,
+     562.2,
+     701.8
+    ],
+    "page": 1
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-3-mcq2-8": {
+  "pdf": "leep103.pdf",
+  "figures": [
+   {
+    "bbox": [
+     72.6,
+     277.4,
+     183.1,
+     364.4
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-3-sa-24": {
+  "pdf": "leep103.pdf",
+  "figures": [
+   {
+    "bbox": [
+     385.9,
+     493.3,
+     557,
+     571.8
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-3-sa-25": {
+  "pdf": "leep103.pdf",
+  "figures": [
+   {
+    "bbox": [
+     381.2,
+     609.3,
+     552.1,
+     707.4
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-4-la-23": {
+  "pdf": "leep104.pdf",
+  "figures": [
+   {
+    "bbox": [
+     73.7,
+     335,
+     181.9,
+     429.5
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-4-la-28": {
+  "pdf": "leep104.pdf",
+  "figures": [
+   {
+    "bbox": [
+     425.6,
+     267.8,
+     542.5,
+     373.3
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-4-la-29": {
+  "pdf": "leep104.pdf",
+  "figures": [
+   {
+    "bbox": [
+     419,
+     400.1,
+     554.8,
+     534
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-4-sa-21": {
+  "pdf": "leep104.pdf",
+  "figures": [
+   {
+    "bbox": [
+     70,
+     124,
+     192,
+     206
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-4-sa-22": {
+  "pdf": "leep104.pdf",
+  "figures": [
+   {
+    "bbox": [
+     65.2,
+     225.2,
+     191.2,
+     305.1
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-4-vsa-16": {
+  "pdf": "leep104.pdf",
+  "figures": [
+   {
+    "bbox": [
+     420,
+     285,
+     560,
+     470
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-5-sa-17": {
+  "pdf": "leep105.pdf",
+  "figures": [
+   {
+    "bbox": [
+     436.2,
+     250.2,
+     524,
+     371.7
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-22": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     423.4,
+     422.6,
+     525.3,
+     542.2
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-23": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     381.8,
+     578.5,
+     539.2,
+     673.9
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-24": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     49.2,
+     124.1,
+     188,
+     221.3
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-25": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     263.4,
+     295.3,
+     460.4,
+     414.2
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-26": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     287.8,
+     489.8,
+     446.7,
+     587.9
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-28": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     430,
+     118,
+     545,
+     203
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-29": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     410.7,
+     222.1,
+     535.5,
+     293.4
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-la-30": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     167.7,
+     329.4,
+     278,
+     420.4
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-mcq1-3": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     75.7,
+     120.9,
+     179.4,
+     244.7
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-mcq1-4": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     75,
+     285,
+     190,
+     335
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-mcq1-5": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     75,
+     438,
+     190,
+     492
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-sa-17": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     82,
+     412.9,
+     182.4,
+     505.8
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-sa-18": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     58.8,
+     531.6,
+     170,
+     601.8
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-sa-19": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     58.6,
+     613.7,
+     186,
+     705.5
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-sa-20": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     60.9,
+     181.1,
+     564.3,
+     318.2
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-vsa-11": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     99.1,
+     597.8,
+     396.3,
+     684.9
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-vsa-14": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     73.2,
+     138.9,
+     188.6,
+     310.3
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-6-vsa-15": {
+  "pdf": "leep106.pdf",
+  "figures": [
+   {
+    "bbox": [
+     73.2,
+     138.9,
+     188.6,
+     310.3
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-7-sa-21": {
+  "pdf": "leep107.pdf",
+  "figures": [
+   {
+    "bbox": [
+     291.9,
+     450.4,
+     447.3,
+     562.5
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-7-vsa-15": {
+  "pdf": "leep107.pdf",
+  "figures": [
+   {
+    "bbox": [
+     420.7,
+     299.9,
+     540.7,
+     392.5
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-7-vsa-16": {
+  "pdf": "leep107.pdf",
+  "figures": [
+   {
+    "bbox": [
+     90,
+     388,
+     375,
+     482
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-7-vsa-18": {
+  "pdf": "leep107.pdf",
+  "figures": [
+   {
+    "bbox": [
+     181.5,
+     604.3,
+     341.6,
+     710.1
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-7-vsa-19": {
+  "pdf": "leep107.pdf",
+  "figures": [
+   {
+    "bbox": [
+     304.4,
+     149.7,
+     443.2,
+     255.2
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-8-la-31": {
+  "pdf": "leep108.pdf",
+  "figures": [
+   {
+    "bbox": [
+     388,
+     130,
+     545,
+     282
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-la-31": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     72.4,
+     528.3,
+     196,
+     664
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-mcq1-8": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     59.1,
+     116.2,
+     215.2,
+     275.6
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-mcq1-9": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     277.2,
+     389.3,
+     452,
+     483.1
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-mcq1-11": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     80.4,
+     164.8,
+     429,
+     323.7
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-mcq2-13": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     430,
+     540,
+     530,
+     664
+    ],
+    "page": 4
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-sa-23": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     420.6,
+     199.5,
+     575.5,
+     283.4
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-9-sa-26": {
+  "pdf": "leep109.pdf",
+  "figures": [
+   {
+    "bbox": [
+     167.3,
+     498.4,
+     323.3,
+     673.5
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-10-la-21": {
+  "pdf": "leep110.pdf",
+  "figures": [
+   {
+    "bbox": [
+     270.6,
+     513.5,
+     456.3,
+     697.8
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-10-mcq1-5": {
+  "pdf": "leep110.pdf",
+  "figures": [
+   {
+    "bbox": [
+     348.5,
+     588.2,
+     560,
+     697.7
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-10-mcq2-6": {
+  "pdf": "leep110.pdf",
+  "figures": [
+   {
+    "bbox": [
+     58,
+     186,
+     145,
+     370
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-11-la-27": {
+  "pdf": "leep111.pdf",
+  "figures": [
+   {
+    "bbox": [
+     362.8,
+     530,
+     539.3,
+     660.1
+    ],
+    "page": 6
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-11-sa-19": {
+  "pdf": "leep111.pdf",
+  "figures": [
+   {
+    "bbox": [
+     80,
+     423.1,
+     185,
+     570.9
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "box set by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-la-35": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     255.3,
+     477.6,
+     457.8,
+     567.7
+    ],
+    "page": 8
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-mcq1-2": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     384,
+     576.6,
+     539.8,
+     686.2
+    ],
+    "page": 1
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-mcq1-3": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     339.3,
+     215,
+     563.6,
+     320.7
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-mcq1-4": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     83.8,
+     409.4,
+     180.5,
+     473.8
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-mcq1-6": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     63.4,
+     608.1,
+     271.2,
+     705.1
+    ],
+    "page": 2
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-mcq1-7": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     436.1,
+     117.3,
+     528.5,
+     276.5
+    ],
+    "page": 3
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-sa-31": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     414.4,
+     312.9,
+     542.7,
+     421.1
+    ],
+    "page": 7
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
+ "C12P-EXEMP-14-vsa-20": {
+  "pdf": "leep114.pdf",
+  "figures": [
+   {
+    "bbox": [
+     238.5,
+     436.1,
+     322.3,
+     523.3
+    ],
+    "page": 5
+   }
+  ],
+  "reviewed": true,
+  "note": "book caption ; reviewed by eye (PHYS-NCERT-EXEMP-1)"
+ },
  "C12P-PYQ-2023-55-1-1-02": {
   "pdf": "QP_2023_55-1-1.pdf",
   "figures": [

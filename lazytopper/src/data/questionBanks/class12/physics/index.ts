@@ -7,87 +7,115 @@ import type { C12PRow } from "./chapters";
 import { C12P_ALTERNATING_CURRENT_PYQ } from "./alternating-current.pyq";
 import { C12P_ALTERNATING_CURRENT_SQP } from "./alternating-current.sqp";
 import { C12P_ALTERNATING_CURRENT_CBQ } from "./alternating-current.cbq";
+import { C12P_ALTERNATING_CURRENT_EXEMPLAR } from "./alternating-current.exemplar";
 import { C12P_ATOMS_PYQ } from "./atoms.pyq";
 import { C12P_ATOMS_SQP } from "./atoms.sqp";
 import { C12P_ATOMS_CBQ } from "./atoms.cbq";
+import { C12P_ATOMS_EXEMPLAR } from "./atoms.exemplar";
 import { C12P_CURRENT_ELECTRICITY_PYQ } from "./current-electricity.pyq";
 import { C12P_CURRENT_ELECTRICITY_SQP } from "./current-electricity.sqp";
 import { C12P_CURRENT_ELECTRICITY_CBQ } from "./current-electricity.cbq";
+import { C12P_CURRENT_ELECTRICITY_EXEMPLAR } from "./current-electricity.exemplar";
 import { C12P_DUAL_NATURE_PYQ } from "./dual-nature.pyq";
 import { C12P_DUAL_NATURE_SQP } from "./dual-nature.sqp";
 import { C12P_DUAL_NATURE_CBQ } from "./dual-nature.cbq";
+import { C12P_DUAL_NATURE_EXEMPLAR } from "./dual-nature.exemplar";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ } from "./electric-charges-and-fields.pyq";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP } from "./electric-charges-and-fields.sqp";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ } from "./electric-charges-and-fields.cbq";
+import { C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR } from "./electric-charges-and-fields.exemplar";
 import { C12P_ELECTROMAGNETIC_INDUCTION_PYQ } from "./electromagnetic-induction.pyq";
 import { C12P_ELECTROMAGNETIC_INDUCTION_SQP } from "./electromagnetic-induction.sqp";
 import { C12P_ELECTROMAGNETIC_INDUCTION_CBQ } from "./electromagnetic-induction.cbq";
+import { C12P_ELECTROMAGNETIC_INDUCTION_EXEMPLAR } from "./electromagnetic-induction.exemplar";
 import { C12P_ELECTROMAGNETIC_WAVES_PYQ } from "./electromagnetic-waves.pyq";
 import { C12P_ELECTROMAGNETIC_WAVES_SQP } from "./electromagnetic-waves.sqp";
 import { C12P_ELECTROMAGNETIC_WAVES_CBQ } from "./electromagnetic-waves.cbq";
+import { C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR } from "./electromagnetic-waves.exemplar";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ } from "./electrostatic-potential-and-capacitance.pyq";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP } from "./electrostatic-potential-and-capacitance.sqp";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ } from "./electrostatic-potential-and-capacitance.cbq";
+import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR } from "./electrostatic-potential-and-capacitance.exemplar";
 import { C12P_MAGNETISM_AND_MATTER_PYQ } from "./magnetism-and-matter.pyq";
 import { C12P_MAGNETISM_AND_MATTER_SQP } from "./magnetism-and-matter.sqp";
 import { C12P_MAGNETISM_AND_MATTER_CBQ } from "./magnetism-and-matter.cbq";
+import { C12P_MAGNETISM_AND_MATTER_EXEMPLAR } from "./magnetism-and-matter.exemplar";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ } from "./moving-charges-and-magnetism.pyq";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_SQP } from "./moving-charges-and-magnetism.sqp";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ } from "./moving-charges-and-magnetism.cbq";
+import { C12P_MOVING_CHARGES_AND_MAGNETISM_EXEMPLAR } from "./moving-charges-and-magnetism.exemplar";
 import { C12P_NUCLEI_PYQ } from "./nuclei.pyq";
 import { C12P_NUCLEI_SQP } from "./nuclei.sqp";
 import { C12P_NUCLEI_CBQ } from "./nuclei.cbq";
+import { C12P_NUCLEI_EXEMPLAR } from "./nuclei.exemplar";
 import { C12P_RAY_OPTICS_PYQ } from "./ray-optics.pyq";
 import { C12P_RAY_OPTICS_SQP } from "./ray-optics.sqp";
 import { C12P_RAY_OPTICS_CBQ } from "./ray-optics.cbq";
+import { C12P_RAY_OPTICS_EXEMPLAR } from "./ray-optics.exemplar";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_PYQ } from "./semiconductor-electronics.pyq";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_SQP } from "./semiconductor-electronics.sqp";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_CBQ } from "./semiconductor-electronics.cbq";
+import { C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR } from "./semiconductor-electronics.exemplar";
 import { C12P_WAVE_OPTICS_PYQ } from "./wave-optics.pyq";
 import { C12P_WAVE_OPTICS_SQP } from "./wave-optics.sqp";
 import { C12P_WAVE_OPTICS_CBQ } from "./wave-optics.cbq";
+import { C12P_WAVE_OPTICS_EXEMPLAR } from "./wave-optics.exemplar";
 
 export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ALTERNATING_CURRENT_PYQ,
   ...C12P_ALTERNATING_CURRENT_SQP,
   ...C12P_ALTERNATING_CURRENT_CBQ,
+  ...C12P_ALTERNATING_CURRENT_EXEMPLAR,
   ...C12P_ATOMS_PYQ,
   ...C12P_ATOMS_SQP,
   ...C12P_ATOMS_CBQ,
+  ...C12P_ATOMS_EXEMPLAR,
   ...C12P_CURRENT_ELECTRICITY_PYQ,
   ...C12P_CURRENT_ELECTRICITY_SQP,
   ...C12P_CURRENT_ELECTRICITY_CBQ,
+  ...C12P_CURRENT_ELECTRICITY_EXEMPLAR,
   ...C12P_DUAL_NATURE_PYQ,
   ...C12P_DUAL_NATURE_SQP,
   ...C12P_DUAL_NATURE_CBQ,
+  ...C12P_DUAL_NATURE_EXEMPLAR,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ,
+  ...C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR,
   ...C12P_ELECTROMAGNETIC_INDUCTION_PYQ,
   ...C12P_ELECTROMAGNETIC_INDUCTION_SQP,
   ...C12P_ELECTROMAGNETIC_INDUCTION_CBQ,
+  ...C12P_ELECTROMAGNETIC_INDUCTION_EXEMPLAR,
   ...C12P_ELECTROMAGNETIC_WAVES_PYQ,
   ...C12P_ELECTROMAGNETIC_WAVES_SQP,
   ...C12P_ELECTROMAGNETIC_WAVES_CBQ,
+  ...C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ,
+  ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR,
   ...C12P_MAGNETISM_AND_MATTER_PYQ,
   ...C12P_MAGNETISM_AND_MATTER_SQP,
   ...C12P_MAGNETISM_AND_MATTER_CBQ,
+  ...C12P_MAGNETISM_AND_MATTER_EXEMPLAR,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_SQP,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ,
+  ...C12P_MOVING_CHARGES_AND_MAGNETISM_EXEMPLAR,
   ...C12P_NUCLEI_PYQ,
   ...C12P_NUCLEI_SQP,
   ...C12P_NUCLEI_CBQ,
+  ...C12P_NUCLEI_EXEMPLAR,
   ...C12P_RAY_OPTICS_PYQ,
   ...C12P_RAY_OPTICS_SQP,
   ...C12P_RAY_OPTICS_CBQ,
+  ...C12P_RAY_OPTICS_EXEMPLAR,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_PYQ,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_SQP,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_CBQ,
+  ...C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR,
   ...C12P_WAVE_OPTICS_PYQ,
   ...C12P_WAVE_OPTICS_SQP,
   ...C12P_WAVE_OPTICS_CBQ,
+  ...C12P_WAVE_OPTICS_EXEMPLAR,
 ];

@@ -21,6 +21,10 @@ placed on the page, a few are vector drawings):
 Marks). The question's region runs from the stem to the next question-number cell ("21", "21.", "Q.21") in the Q.No column, or the
 page footer, continuing on the NEXT page (not two on, as in a bilingual paper). Graphics are taken inside the Question column only,
 and the table's own rules (lines and cell fills that span the column) are never part of a figure. Options print as "A." or "(A)".
+"layout": "book" (PHYS-NCERT-EXEMP-1: NCERT Physics Part 1 / Part 2 chapters and NCERT Exemplar chapters) - questions name their
+figure ("Fig. 1.3", "Figure 1.25"), and the book prints that caption beside the drawing. The caption is found on the page
+(pageHint first), and the figure is the graphics cluster that caption labels: the nearest cluster above it (else below or beside
+it) overlapping it horizontally, grown by the short text labels that touch it. One figure per caption the stem names.
 """
 import difflib
 import json
@@ -379,8 +383,139 @@ def locate_booklet(doc, job, sc, pi, srect):
     return {"figures": found, "method": f"booklet stem-match {sc:.2f}"}
 
 
+FIG_REF = re.compile(r"\bFig(?:ure)?s?\.?\s*(\d{1,2})\s*\.\s*(\d{1,2})", re.I)
+
+
+def caption_rects(page, ch, n):
+    """Lines that ARE the caption "Fig. ch.n" / "FIGURE ch.n" (a short line starting with it, not a mention inside a sentence)."""
+    pat = re.compile(rf"^\s*(?:Fig(?:ure)?\.?|FIGURE)\s*{ch}\s*\.\s*{n}(?!\d)", re.I)
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        if b["type"] != 0:
+            continue
+        for l in b["lines"]:
+            t = "".join(s["text"] for s in l["spans"]).strip()
+            if pat.match(t) and len(t) < 80:
+                out.append(pymupdf.Rect(l["bbox"]))
+    return out
+
+
+def _strip_watermarks(doc):
+    """NCERT's diagonal "not to be republished" stamp is a form XObject drawn over every page; blank it in memory (the renderer's
+    own function, scripts/c12chem/renderFigures.py) so it is never taken for a figure."""
+    import importlib.util
+    import os
+    spec = importlib.util.spec_from_file_location("renderFigures", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../c12chem/renderFigures.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.strip_watermarks(doc)
+
+
+def _lines(page):
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        if b["type"] != 0:
+            continue
+        for l in b["lines"]:
+            t = "".join(s["text"] for s in l["spans"]).strip()
+            if t:
+                out.append((pymupdf.Rect(l["bbox"]), t))
+    return out
+
+
+def _cap_score(r, cap):
+    """How well caption `cap` labels graphic `r` (lower is better): the caption sits under (else over, else beside) the drawing."""
+    ov = min(r.x1, cap.x1 + 40) - max(r.x0, cap.x0 - 40)
+    if r.y1 <= cap.y0 + 4:
+        d = cap.y0 - r.y1
+    elif r.y0 >= cap.y1 - 4:
+        d = (r.y0 - cap.y1) * 1.5 + 10
+    else:
+        d = 5
+    return d + (0 if ov > 0 else 200)
+
+
+def locate_book(doc, job):
+    refs = []
+    for m in FIG_REF.finditer(job["stem"]):
+        k = (int(m.group(1)), int(m.group(2)))
+        if k not in refs:
+            refs.append(k)
+    if not refs:
+        return {"error": "the stem names no figure number"}
+    _strip_watermarks(doc)
+    hint = job.get("pageHint")
+    order = ([hint - 1] if hint and 0 < hint <= len(doc) else []) + [i for i in range(len(doc)) if not hint or i != hint - 1]
+    found = []
+    for ch, n in refs:
+        hit = None
+        for pi in order:
+            caps = caption_rects(doc[pi], ch, n)
+            if caps:
+                hit = (pi, caps[0])
+                break
+        if not hit:
+            return {"error": f"caption Fig. {ch}.{n} not found"}
+        pi, cap = hit
+        page = doc[pi]
+        g = [pymupdf.Rect(r) for _, r in graphics(page, 0, page.rect.height)]
+        # Every caption on the page; a graphic belongs to the caption that labels it best.
+        allcaps = []
+        for b in page.get_text("dict")["blocks"]:
+            if b["type"] != 0:
+                continue
+            for l in b["lines"]:
+                t = "".join(s["text"] for s in l["spans"]).strip()
+                if caption_rects_match(t) and len(t) < 80:
+                    allcaps.append(pymupdf.Rect(l["bbox"]))
+        mine = [r for r in g if _cap_score(r, cap) < 200 and min(allcaps, key=lambda c: _cap_score(r, c)) == cap]
+        if mine:
+            best = mine[0]
+            for r in mine[1:]:
+                best |= r
+        else:
+            # Sparse line drawings (a few field lines, a cylinder) fall below the cluster threshold: take every drawing between the
+            # caption and the nearest prose line above it (a line of 30+ characters overlapping the caption's column).
+            prose = [r.y1 for r, t in _lines(page) if len(t) >= 30 and r.y1 <= cap.y0 and min(r.x1, cap.x1 + 120) - max(r.x0, cap.x0 - 120) > 0]
+            top = max(prose + [HEADER_Y])
+            cx = (cap.x0 + cap.x1) / 2
+            dr = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()]
+            dr = [r for r in dr if r.y0 >= top - 1 and r.y1 <= cap.y0 + 1 and abs((r.x0 + r.x1) / 2 - cx) < 200 and r.width < 0.9 * page.rect.width]
+            if not dr:
+                return {"error": f"no graphics labelled by Fig. {ch}.{n} on page {pi + 1}"}
+            best = dr[0]
+            for r in dr[1:]:
+                best |= r
+        # Grow by short labels touching the drawing (never a caption).
+        lines = []
+        for b in page.get_text("dict")["blocks"]:
+            if b["type"] != 0:
+                continue
+            for l in b["lines"]:
+                t = "".join(s["text"] for s in l["spans"]).strip()
+                if t:
+                    lines.append((pymupdf.Rect(l["bbox"]), t))
+        grown = True
+        while grown:
+            grown = False
+            near = best + (-6, -6, 6, 6)
+            for r, t in lines:
+                if len(t) <= 10 and near.intersects(r) and not best.contains(r) and not caption_rects_match(t) and not re.match(r"^\d{1,2}\.\d{1,2}$", t):
+                    best |= r
+                    grown = True
+        best = (best + (-PAD, -PAD, PAD, PAD)) & page.rect
+        found.append({"page": pi + 1, "bbox": [round(v, 1) for v in best]})
+    return {"figures": found, "method": "book caption"}
+
+
+def caption_rects_match(t):
+    return bool(re.match(r"^\s*(?:Fig(?:ure)?\.?|FIGURE)\s*\d", t, re.I))
+
+
 def locate(job):
     doc = pymupdf.open(job["pdf"])
+    if job.get("layout") == "book":
+        return locate_book(doc, job)
     sc, pi, srect = find_stem(doc, job["stem"], job.get("pageHint"))
     if pi is None or sc < 0.6:
         return {"error": f"stem not found (best match {sc:.2f})"}
