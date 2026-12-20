@@ -1,6 +1,7 @@
 /**
  * Solution-figure registry (DIAGRAMS-1 PR-2): question id -> figures for that
- * question's solution. Two kinds: COMPUTED (drawn from the question's own numbers)
+ * question's solution. Three kinds (ASSET added by SOLUTION-DIAGRAMS-1: a reference diagram file, see
+ * assetSolutionFigures.ts). The first two: COMPUTED (drawn from the question's own numbers)
  * and CROP (an official raster crop of the question's own figure). Lookup is by exact
  * id; an unbound id returns [] (the honest empty state — no placeholder, no lookalike).
  */
@@ -11,7 +12,7 @@ import { buildCoordinatePlot } from "../builders/coordinatePlot";
 import { buildSector } from "../builders/circleSector";
 import type { FigureSpec } from "../figureSpec";
 import { buildOptics } from "../builders/optics";
-import type { ComputedFigureBinding, CropFigureBinding, FigureSlot, SolutionFigureBinding } from "./computedFigureTypes";
+import type { AssetFigureBinding, ComputedFigureBinding, CropFigureBinding, FigureSlot, SolutionFigureBinding } from "./computedFigureTypes";
 import { SOLUTION_FIGURE_CROPS } from "./solutionFigureCrops";
 import { LIGHT_SOLUTION_FIGURES } from "./lightSolutionFigures";
 import { TRIGONOMETRY_SOLUTION_FIGURES } from "./trigonometrySolutionFigures";
@@ -19,6 +20,7 @@ import { CIRCLES_SOLUTION_FIGURES } from "./circlesSolutionFigures";
 import { TRIANGLES_SOLUTION_FIGURES } from "./trianglesSolutionFigures";
 import { COORDINATE_GEOMETRY_SOLUTION_FIGURES } from "./coordinateGeometrySolutionFigures";
 import { AREAS_RELATED_TO_CIRCLES_SOLUTION_FIGURES } from "./areasRelatedToCirclesSolutionFigures";
+import { ASSET_SOLUTION_FIGURES } from "./assetSolutionFigures";
 
 export const ALL_COMPUTED_FIGURE_BINDINGS: readonly ComputedFigureBinding[] = [
   ...TRIGONOMETRY_SOLUTION_FIGURES,
@@ -29,9 +31,12 @@ export const ALL_COMPUTED_FIGURE_BINDINGS: readonly ComputedFigureBinding[] = [
   ...LIGHT_SOLUTION_FIGURES,
 ];
 export const ALL_CROP_FIGURE_BINDINGS: readonly CropFigureBinding[] = [...SOLUTION_FIGURE_CROPS];
+/** SOLUTION-DIAGRAMS-1 — reference diagram files (source figure or kit-authored SVG), any class / subject. */
+export const ALL_ASSET_FIGURE_BINDINGS: readonly AssetFigureBinding[] = [...ASSET_SOLUTION_FIGURES];
 export const ALL_SOLUTION_FIGURE_BINDINGS: readonly SolutionFigureBinding[] = [
   ...ALL_COMPUTED_FIGURE_BINDINGS,
   ...ALL_CROP_FIGURE_BINDINGS,
+  ...ALL_ASSET_FIGURE_BINDINGS,
 ];
 
 const BY_ID = new Map<string, SolutionFigureBinding[]>();
