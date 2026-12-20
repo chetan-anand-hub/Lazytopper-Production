@@ -64,12 +64,12 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "questionText": "A student performs an experiment on photoelectric effect, using two materials A and B. A plot of V_stop vs ν is given in Fig. 11.2. (i) Which material A or B has a higher work function? (ii) Given the electric charge of an electron = 1.6 × 10⁻¹⁹ C, find the value of h obtained from the experiment for both A and B. Comment on whether it is consistent with Einstein's theory.",
     "solutionSteps": [
       "[1 mark] (i) B has the higher threshold frequency (V_stop = 0 at a higher ν), so B has the higher work function.",
-      "[1 mark] (ii) eV_stop = hν − φ, so the slope of each line is h/e.",
+      "[1 mark] (ii) e\\(V_{\\mathrm{stop}}\\) = hν − φ, so the slope of each line is h/e.",
       "[1 mark] From the graph, for A: h/e = 2/((10 − 5) × 10¹⁴), so h = 1.6 × 10⁻¹⁹ × 2/(5 × 10¹⁴) = 6.4 × 10⁻³⁴ J s.",
       "[1 mark] For B: h/e = 2.5/((15 − 10) × 10¹⁴), so h = 1.6 × 10⁻¹⁹ × 2.5/(5 × 10¹⁴) = 8 × 10⁻³⁴ J s.",
       "[1 mark] Einstein's equation needs the same slope h/e for every material; the two values differ, so the experiment is not consistent with the theory."
     ],
-    "finalAnswer": "(i) B (ii) h_A ≈ 6.4 × 10⁻³⁴ J s, h_B = 8 × 10⁻³⁴ J s; since h comes out different, the experiment is not consistent with the theory.",
+    "finalAnswer": "(i) B (ii) \\(h_{A}\\) ≈ 6.4 × 10⁻³⁴ J s, \\(h_{B}\\) = 8 × 10⁻³⁴ J s; since h comes out different, the experiment is not consistent with the theory.",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.27 (LA)",
     "requiresDiagram": true,
@@ -88,15 +88,15 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A particle A with a mass m_A is moving with a velocity v and hits a particle B (mass m_B) at rest (one dimensional motion). Find the change in the de Broglie wavelength of the particle A. Treat the collision as elastic.",
+    "questionText": "A particle A with a mass \\(m_{A}\\) is moving with a velocity v and hits a particle B (mass \\(m_{B}\\)) at rest (one dimensional motion). Find the change in the de Broglie wavelength of the particle A. Treat the collision as elastic.",
     "solutionSteps": [
-      "[1 mark] Momentum: m_Av = m_Av₁ + m_Bv₂; kinetic energy: ½m_Av² = ½m_Av₁² + ½m_Bv₂².",
-      "[1 mark] For an elastic collision v + v₁ = v₂, which gives v₁ = ((m_A − m_B)/(m_A + m_B))v.",
-      "[1 mark] λ_initial = h/(m_Av) and λ_final = h(m_A + m_B)/(m_A(m_A − m_B)v).",
-      "[1 mark] Δλ = λ_final − λ_initial = (h/(m_Av))[(m_A + m_B)/(m_A − m_B) − 1].",
-      "[1 mark] Δλ = 2hm_B/(m_Av(m_A − m_B))."
+      "[1 mark] Momentum: \\(m_{A}\\)v = \\(m_{A}\\)v₁ + \\(m_{B}\\)v₂; kinetic energy: ½\\(m_{A}\\)v² = ½\\(m_{A}\\)v₁² + ½\\(m_{B}\\)v₂².",
+      "[1 mark] For an elastic collision v + v₁ = v₂, which gives v₁ = ((\\(m_{A}\\) − \\(m_{B}\\))/(\\(m_{A}\\) + \\(m_{B}\\)))v.",
+      "[1 mark] \\(λ_{\\mathrm{initial}}\\) = h/(\\(m_{A}\\)v) and \\(λ_{\\mathrm{final}}\\) = h(\\(m_{A}\\) + \\(m_{B}\\))/(\\(m_{A}\\)(\\(m_{A}\\) − \\(m_{B}\\))v).",
+      "[1 mark] Δλ = \\(λ_{\\mathrm{final}}\\) − \\(λ_{\\mathrm{initial}}\\) = (h/(\\(m_{A}\\)v))[(\\(m_{A}\\) + \\(m_{B}\\))/(\\(m_{A}\\) − \\(m_{B}\\)) − 1].",
+      "[1 mark] Δλ = 2h\\(m_{B}\\)/(\\(m_{A}\\)v(\\(m_{A}\\) − \\(m_{B}\\)))."
     ],
-    "finalAnswer": "Δλ = (h/(m_Av))[(m_A + m_B)/(m_A − m_B) − 1] = 2hm_B/(m_Av(m_A − m_B))",
+    "finalAnswer": "Δλ = (h/(\\(m_{A}\\)v))[(\\(m_{A}\\) + \\(m_{B}\\))/(\\(m_{A}\\) − \\(m_{B}\\)) − 1] = 2h\\(m_{B}\\)/(\\(m_{A}\\)v(\\(m_{A}\\) − \\(m_{B}\\)))",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.28 (LA)"
   },
@@ -327,14 +327,14 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "options": [
       "E_e/E_p = 10⁻⁴",
       "E_e/E_p = 10⁻²",
-      "p_e/(m_ec) = 10⁻²",
-      "p_e/(m_ec) = 10⁻⁴"
+      "p_e/(\\(m_{\\mathrm{ec}}\\)) = 10⁻²",
+      "p_e/(\\(m_{\\mathrm{ec}}\\)) = 10⁻⁴"
     ],
-    "answer": "E_e/E_p = 10⁻² | p_e/(m_ec) = 10⁻²",
+    "answer": "E_e/E_p = 10⁻² | p_e/(\\(m_{\\mathrm{ec}}\\)) = 10⁻²",
     "solutionSteps": [
-      "[1 mark] p_e = m_ec/100, so p_e/(m_ec) = 10⁻² (c); the photon's momentum is p_e/2, so E_p = p_ec/2 = m_ec²/200, while E_e = ½m_e(c/100)² = m_ec²/20000: E_e/E_p = 10⁻² (b)."
+      "[1 mark] p_e = \\(m_{\\mathrm{ec}}\\)/100, so p_e/(\\(m_{\\mathrm{ec}}\\)) = 10⁻² (c); the photon's momentum is p_e/2, so E_p = \\(p_{\\mathrm{ec}}\\)/2 = \\(m_{\\mathrm{ec}}\\)²/200, while E_e = ½m_e(c/100)² = \\(m_{\\mathrm{ec}}\\)²/20000: E_e/E_p = 10⁻² (b)."
     ],
-    "finalAnswer": "(b) E_e/E_p = 10⁻², (c) p_e/(m_ec) = 10⁻²",
+    "finalAnswer": "(b) E_e/E_p = 10⁻², (c) p_e/(\\(m_{\\mathrm{ec}}\\)) = 10⁻²",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.11 (MCQ II)",
     "pinEligible": false,
@@ -453,11 +453,11 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Two monochromatic beams A and B of equal intensity I hit a screen. The number of photons hitting the screen by beam A is twice that by beam B. Then what inference can you make about their frequencies?",
     "solutionSteps": [
-      "[1 mark] Intensity = (photons per unit area per second) × hν: I = n_Ahν_A = n_Bhν_B.",
-      "[1 mark] With n_A = 2n_B: ν_B/ν_A = n_A/n_B = 2.",
+      "[1 mark] Intensity = (photons per unit area per second) × hν: I = \\(n_{A}\\)h\\(ν_{A}\\) = \\(n_{B}\\)h\\(ν_{B}\\).",
+      "[1 mark] With \\(n_{A}\\) = 2\\(n_{B}\\): \\(ν_{B}\\)/\\(ν_{A}\\) = \\(n_{A}\\)/\\(n_{B}\\) = 2.",
       "[1 mark] The frequency of beam B is twice that of beam A."
     ],
-    "finalAnswer": "ν_B = 2ν_A",
+    "finalAnswer": "\\(ν_{B}\\) = 2\\(ν_{A}\\)",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.22 (SA)"
   },
@@ -474,11 +474,11 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Two particles A and B of de Broglie wavelengths λ₁ and λ₂ combine to form a particle C. The process conserves momentum. Find the de Broglie wavelength of the particle C. (The motion is one dimensional.)",
     "solutionSteps": [
-      "[1 mark] p_C = p_A + p_B with p = h/λ.",
-      "[1 mark] Same direction: h/λ_C = h/λ₁ + h/λ₂, so λ_C = λ₁λ₂/(λ₁ + λ₂).",
-      "[1 mark] Opposite directions: h/λ_C = |h/λ₁ − h/λ₂|, so λ_C = λ₁λ₂/|λ₂ − λ₁|."
+      "[1 mark] \\(p_{C}\\) = \\(p_{A}\\) + \\(p_{B}\\) with p = h/λ.",
+      "[1 mark] Same direction: h/\\(λ_{C}\\) = h/λ₁ + h/λ₂, so \\(λ_{C}\\) = λ₁λ₂/(λ₁ + λ₂).",
+      "[1 mark] Opposite directions: h/\\(λ_{C}\\) = |h/λ₁ − h/λ₂|, so \\(λ_{C}\\) = λ₁λ₂/|λ₂ − λ₁|."
     ],
-    "finalAnswer": "λ_C = λ₁λ₂/(λ₁ + λ₂) if the momenta are in the same direction; λ_C = λ₁λ₂/|λ₂ − λ₁| if they are opposite",
+    "finalAnswer": "\\(λ_{C}\\) = λ₁λ₂/(λ₁ + λ₂) if the momenta are in the same direction; \\(λ_{C}\\) = λ₁λ₂/|λ₂ − λ₁| if they are opposite",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.23 (SA)"
   },
@@ -514,12 +514,12 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A proton and an α-particle are accelerated, using the same potential difference. How are the de Broglie wavelengths λ_p and λ_α related to each other?",
+    "questionText": "A proton and an α-particle are accelerated, using the same potential difference. How are the de Broglie wavelengths \\(λ_{p}\\) and \\(λ_{α}\\) related to each other?",
     "solutionSteps": [
       "[1 mark] λ = h/√(2mqV) for a charge q accelerated through V.",
-      "[1 mark] λ_p/λ_α = √(m_αq_α/(m_pq_p)) = √(4 × 2) = 2√2, so λ_p : λ_α = 2√2 : 1."
+      "[1 mark] \\(λ_{p}\\)/\\(λ_{α}\\) = √(\\(m_{α}\\)\\(q_{α}\\)/(\\(m_{p}\\)\\(q_{p}\\))) = √(4 × 2) = 2√2, so \\(λ_{p}\\) : \\(λ_{α}\\) = 2√2 : 1."
     ],
-    "finalAnswer": "λ_p : λ_α = 2√2 : 1",
+    "finalAnswer": "\\(λ_{p}\\) : \\(λ_{α}\\) = 2√2 : 1",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.14 (VSA)"
   },

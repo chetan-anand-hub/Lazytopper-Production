@@ -23,7 +23,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "finalAnswer": "p-type: holes majority, trivalent; n-type: electrons majority, pentavalent",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q27",
-    "solutionFigureSpec": "Two band diagrams: p-type with acceptor level E_A just above valence band edge E_V; n-type with donor level E_D just below conduction band edge E_C; band gap E_g labelled."
+    "solutionFigureSpec": "Two band diagrams: p-type with acceptor level \\(E_{A}\\) just above valence band edge \\(E_{V}\\); n-type with donor level \\(E_{D}\\) just below conduction band edge \\(E_{C}\\); band gap E_g labelled."
   },
   {
     "id": "C12P-SQP-2019-20-34",
@@ -129,7 +129,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "finalAnswer": "n-type; electrons are majority carriers",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q23",
-    "solutionFigureSpec": "Energy bands: conduction band edge E_C, valence band edge E_V with gap E_g, donor level E_D drawn dashed just below E_C."
+    "solutionFigureSpec": "Energy bands: conduction band edge \\(E_{C}\\), valence band edge \\(E_{V}\\) with gap E_g, donor level \\(E_{D}\\) drawn dashed just below \\(E_{C}\\)."
   },
   {
     "id": "C12P-SQP-2021-22T2-01",
@@ -150,7 +150,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "finalAnswer": "n-type semiconductor",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q1",
-    "solutionFigureSpec": "Energy band diagram: valence band at bottom, conduction band at top with forbidden gap E_g between; a donor energy level E_D drawn as a dashed line slightly below the conduction-band edge E_C; labels E_V, E_C, E_D."
+    "solutionFigureSpec": "Energy band diagram: valence band at bottom, conduction band at top with forbidden gap E_g between; a donor energy level \\(E_{D}\\) drawn as a dashed line slightly below the conduction-band edge \\(E_{C}\\); labels \\(E_{V}\\), \\(E_{C}\\), \\(E_{D}\\)."
   },
   {
     "id": "C12P-SQP-2021-22T2-05",
@@ -172,7 +172,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "finalAnswer": "Full-wave rectifier gives pulsating dc of twice the input frequency",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q5",
-    "solutionFigureSpec": "Centre-tapped transformer with diodes D₁ and D₂ feeding load R_L; below it, input sine wave and full-wave rectified output (all positive half-sine humps, twice as many per unit time)."
+    "solutionFigureSpec": "Centre-tapped transformer with diodes D₁ and D₂ feeding load \\(R_{L}\\); below it, input sine wave and full-wave rectified output (all positive half-sine humps, twice as many per unit time)."
   },
   {
     "id": "C12P-SQP-2022-23-16",
@@ -259,14 +259,14 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "With the help of circuit diagram explain working of the full wave rectifier.",
     "solutionSteps": [
-      "[1 mark] Diagram: Centre-tapped transformer with primary and secondary coils (A, B, centre-tap C), two p-n junction diodes D₁ and D₂ connected to A and B respectively, load resistor R_L between common cathode junction and centre-tap C, plus input AC and output pulsating DC waveforms.",
-      "[1 mark] During the positive (odd) half cycle of AC input, diode D₁ is forward biased and conducts while D₂ is reverse biased and blocks current, producing output across R_L.",
-      "[1 mark] During the negative (even) half cycle of AC input, diode D₂ is forward biased and conducts while D₁ is reverse biased and blocks current; current flows through R_L in the same direction in both half cycles, giving unidirectional (DC) output."
+      "[1 mark] Diagram: Centre-tapped transformer with primary and secondary coils (A, B, centre-tap C), two p-n junction diodes D₁ and D₂ connected to A and B respectively, load resistor \\(R_{L}\\) between common cathode junction and centre-tap C, plus input AC and output pulsating DC waveforms.",
+      "[1 mark] During the positive (odd) half cycle of AC input, diode D₁ is forward biased and conducts while D₂ is reverse biased and blocks current, producing output across \\(R_{L}\\).",
+      "[1 mark] During the negative (even) half cycle of AC input, diode D₂ is forward biased and conducts while D₁ is reverse biased and blocks current; current flows through \\(R_{L}\\) in the same direction in both half cycles, giving unidirectional (DC) output."
     ],
-    "finalAnswer": "Full-wave rectifier uses two diodes with a centre-tapped transformer so each diode conducts during alternate half-cycles, producing unidirectional pulsating DC across R_L.",
+    "finalAnswer": "Full-wave rectifier uses two diodes with a centre-tapped transformer so each diode conducts during alternate half-cycles, producing unidirectional pulsating DC across \\(R_{L}\\).",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q22",
-    "solutionFigureSpec": "Full-wave rectifier circuit showing AC input across primary coil, centre-tapped secondary coil with ends A, B and centre tap C, diode D₁ from A to common node, diode D₂ from B to common node, load resistor R_L between common node and C; alongside sinusoidal input waveform and full-wave rectified output waveform labelled D₁, D₂, D₁, D₂."
+    "solutionFigureSpec": "Full-wave rectifier circuit showing AC input across primary coil, centre-tapped secondary coil with ends A, B and centre tap C, diode D₁ from A to common node, diode D₂ from B to common node, load resistor \\(R_{L}\\) between common node and C; alongside sinusoidal input waveform and full-wave rectified output waveform labelled D₁, D₂, D₁, D₂."
   },
   {
     "id": "C12P-SQP-2025-26-29",
@@ -282,9 +282,9 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "questionText": "When an external voltage is applied across a semiconductor diode such that p-side is connected to the positive terminal of the battery and n-side to the negative terminal it is said to be forward biased. The applied voltage mostly drops across the depletion region and the voltage drop across the p-side and n-side of the junction is negligible. When an external voltage is applied across the diode such that n-side is positive and p-side is negative, it is said to be reverse biased. The applied voltage mostly drops across the depletion region.\n\n(I) Ge and Si diodes start conducting at 0.3 V and 0.7 V respectively. In the following figure if Ge diode connection are reversed, the value of V₀ changes by (assume that the Ge diode has large breakdown voltage)\n(A) 0.2 V  (B) 0.4 V  (C) 0.6 V  (D) 0.8 V\n\n(II) The value of V₀ and I_d for the network are :\n(A) 13 V, 2.32 mA  (B) 11.7 V, 2.08 mA  (C) 11.3 V, 2.01 mA  (D) 11 V, 1.96 mA\n\n(III) The circuit shown below contains two ideal diodes, each with a forward resistance of 50 Ω. If the battery voltage is 6 V, the current through the 100 Ω resistance (in amperes) is\n(A) 0.036  (B) 0.020  (C) 0.030  (D) 0.027\n\n(IV) In the figure, potential difference between A and B is\n(A) Zero  (B) 5 V  (C) 10 V  (D) 15 V",
     "solutionSteps": [
       "[1 mark] (I) Option (B): Initially Ge diode conducts with 0.3 V drop; when reversed, Si diode conducts with 0.7 V drop, so V₀ changes by 0.7 − 0.3 = 0.4 V.",
-      "[1 mark] (II) Option (D): Both Si and Ge diodes are in series forward bias, so V₀ = E − V_Si − V_Ge = 12 − 0.7 − 0.3 = 11 V and I_d = V₀/R = 11/(5.6 × 10³) = 1.96 mA.",
+      "[1 mark] (II) Option (D): Both Si and Ge diodes are in series forward bias, so V₀ = E − \\(V_{\\mathrm{Si}}\\) − \\(V_{\\mathrm{Ge}}\\) = 12 − 0.7 − 0.3 = 11 V and I_d = V₀/R = 11/(5.6 × 10³) = 1.96 mA.",
       "[1 mark] (III) Option (B): Diode D₂ is reverse biased (open) and D₁ is forward biased (50 Ω), so total resistance = 50 + 150 + 100 = 300 Ω and I = 6/300 = 0.020 A.",
-      "[1 mark] (IV) Option (C): The diode is forward biased and acts as a connecting wire, placing two 10 kΩ resistors in parallel (5 kΩ) in series with 10 kΩ (total 15 kΩ); total current I = 30/15 = 2 mA, so V_A − V_B = (I/2) × 10 kΩ = 10 V."
+      "[1 mark] (IV) Option (C): The diode is forward biased and acts as a connecting wire, placing two 10 kΩ resistors in parallel (5 kΩ) in series with 10 kΩ (total 15 kΩ); total current I = 30/15 = 2 mA, so \\(V_{A}\\) − \\(V_{B}\\) = (I/2) × 10 kΩ = 10 V."
     ],
     "finalAnswer": "(I) (B) 0.4 V; (II) (D) 11 V, 1.96 mA; (III) (B) 0.020 A; (IV) (C) 10 V",
     "isCompetencyBased": true,

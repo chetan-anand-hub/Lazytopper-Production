@@ -471,7 +471,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A plane wavefront in air reaches a water surface with its edge A touching the water. By the time the other edge B of the wavefront has travelled a further 12 cm in air to reach the surface, the secondary wavelet from A has travelled 9.0 cm in the water. Find the refractive index of the water, and the angle of refraction if the angle of incidence is 53° (sin 53° = 0.80).",
     "solutionSteps": [
-      "[½ mark] n = sin i/sin r = v_air/v_water = BC/AD",
+      "[½ mark] n = sin i/sin r = \\(v_{\\mathrm{air}}\\)/\\(v_{\\mathrm{water}}\\) = BC/AD",
       "[½ mark] = 12/9.0 = 1.33.",
       "[½ mark] sin r = sin i/n",
       "[½ mark] = 0.80/1.33 = 0.60, so r = 37°."
@@ -518,7 +518,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "questionText": "In a double-slit experiment red light of wavelength 700 nm gives a fringe width of 2.1 mm. The red light is replaced by violet light of wavelength 420 nm with nothing else changed. Find the new fringe width, and the number of violet fringes that fit in the space occupied by 6 red fringes.",
     "solutionSteps": [
       "[½ mark] β = λD/d, so β ∝ λ",
-      "[½ mark] β_violet = 2.1 × 420/700 = 1.26 mm.",
+      "[½ mark] \\(β_{\\mathrm{violet}}\\) = 2.1 × 420/700 = 1.26 mm.",
       "[1 mark] 6 red fringes span 6 × 2.1 = 12.6 mm, which holds 12.6/1.26 = 10 violet fringes."
     ],
     "finalAnswer": "1.26 mm; 10 violet fringes",
@@ -582,7 +582,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "questionText": "A thin pulse of plane waves in air meets a flat glass plate of thickness 3.0 mm and refractive index 1.5, travelling normally to its faces. (a) Find the time the wave takes to cross the plate, and how much longer this is than the time to travel 3.0 mm in air. (b) Find the extra path in air that this delay corresponds to, in mm and in wavelengths of 500 nm light.",
     "solutionSteps": [
       "[½ mark] (a) The speed in glass is c/n, so t = nL/c",
-      "[1 mark] (a) t_glass = 1.5 × 3.0 × 10⁻³/3.0 × 10⁸ = 1.5 × 10⁻¹¹ s; t_air = 1.0 × 10⁻¹¹ s, so the delay is 5.0 × 10⁻¹² s.",
+      "[1 mark] (a) \\(t_{\\mathrm{glass}}\\) = 1.5 × 3.0 × 10⁻³/3.0 × 10⁸ = 1.5 × 10⁻¹¹ s; \\(t_{\\mathrm{air}}\\) = 1.0 × 10⁻¹¹ s, so the delay is 5.0 × 10⁻¹² s.",
       "[½ mark] (b) Extra path = c × delay = (n − 1)L",
       "[1 mark] (b) = 0.5 × 3.0 mm = 1.5 mm = 1.5 × 10⁻³/500 × 10⁻⁹ = 3000 wavelengths of 500 nm."
     ],
@@ -604,8 +604,8 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A plane wave of frequency 5.0 × 10¹⁴ Hz in air meets a glass surface (n = 1.5) with an angle of incidence of 30°. Find (a) its wavelength in air and in glass, and (b) the angle of refraction and the angle through which the direction of travel is turned.",
     "solutionSteps": [
-      "[½ mark] (a) λ = c/f and λ_glass = λ/n",
-      "[½ mark] (a) λ_air = 3.0 × 10⁸/5.0 × 10¹⁴ = 600 nm; λ_glass = 600/1.5 = 400 nm.",
+      "[½ mark] (a) λ = c/f and \\(λ_{\\mathrm{glass}}\\) = λ/n",
+      "[½ mark] (a) \\(λ_{\\mathrm{air}}\\) = 3.0 × 10⁸/5.0 × 10¹⁴ = 600 nm; \\(λ_{\\mathrm{glass}}\\) = 600/1.5 = 400 nm.",
       "[½ mark] (b) sin r = sin i/n",
       "[1 mark] (b) sin r = sin 30°/1.5 = 0.333, so r = 19.5°.",
       "[½ mark] (b) The direction is turned through i − r = 30° − 19.5° = 10.5°."
@@ -654,7 +654,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) amplitude ∝ √intensity",
       "[½ mark] (a) ratio = √25 : 1 = 5 : 1.",
-      "[½ mark] (a) I_max/I_min = (a₁ + a₂)²/(a₁ − a₂)²",
+      "[½ mark] (a) I_max/\\(I_{\\mathrm{min}}\\) = (a₁ + a₂)²/(a₁ − a₂)²",
       "[½ mark] (a) = (5 + 1)²/(5 − 1)² = 36/16 = 2.25.",
       "[½ mark] (b) I = I₁ + I₂ + 2√(I₁I₂) cos φ",
       "[½ mark] (b) = 25I₀ + I₀ + 2 × 5I₀ × 0.5 = 31I₀."
@@ -818,11 +818,11 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) λ = c/f",
       "[½ mark] (i) = 3.0 × 10⁸/6.0 × 10¹⁴ = 500 nm.",
-      "[½ mark] (ii) λ_glass = λ/n",
+      "[½ mark] (ii) \\(λ_{\\mathrm{glass}}\\) = λ/n",
       "[½ mark] (ii) = 500/1.5 = 333 nm.",
       "[½ mark] (iii) sin r = sin i/n",
       "[½ mark] (iii) = sin 45°/1.5 = 0.471, so r = 28.1°.",
-      "[½ mark] (iv) No, the frequency stays 6.0 × 10¹⁴ Hz; v = fλ_glass",
+      "[½ mark] (iv) No, the frequency stays 6.0 × 10¹⁴ Hz; v = f\\(λ_{\\mathrm{glass}}\\)",
       "[½ mark] (iv) = 6.0 × 10¹⁴ × 333 × 10⁻⁹ = 2.0 × 10⁸ m s⁻¹."
     ],
     "finalAnswer": "(i) 500 nm (ii) 333 nm (iii) 28.1° (iv) no; 2.0 × 10⁸ m s⁻¹",
@@ -977,7 +977,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A plane wavefront travelling in glass (n = 1.5) meets a flat glass-air surface. At the instant its edge A touches the surface, the other edge B is still 12 cm from the surface, measured along the direction of travel, and the angle of incidence i satisfies sin i = 0.60. (a) How far does the secondary wavelet from A travel into the air while B advances the 12 cm to reach the surface at C? (b) Find the distance AC along the surface. (c) Using the tangent from C to this wavelet, find the angle of refraction. (d) If instead sin i = 0.75, show that no tangent can be drawn from C to the wavelet, and say what happens to the light. (e) Find the angle of incidence at which the refracted wavefront would just run along the surface.",
     "solutionSteps": [
-      "[½ mark] (a) While B advances BC in glass, the wavelet from A travels AD = BC × (v_air/v_glass) = n × BC",
+      "[½ mark] (a) While B advances BC in glass, the wavelet from A travels AD = BC × (\\(v_{\\mathrm{air}}\\)/\\(v_{\\mathrm{glass}}\\)) = n × BC",
       "[½ mark] (a) AD = 1.5 × 12 = 18 cm.",
       "[½ mark] (b) In triangle ABC, sin i = BC/AC",
       "[½ mark] (b) AC = 12/0.60 = 20 cm.",
@@ -1377,7 +1377,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] (a) n₁ sin i = n₂ sin r",
       "[½ mark] (4/3) sin 40° = 1.5 sin r, so sin r = 0.571 and r = 34.8°.",
       "[½ mark] (b) λ ∝ 1/n at fixed frequency",
-      "[½ mark] λ_glass/λ_water = (4/3)/1.5 = 0.889."
+      "[½ mark] \\(λ_{\\mathrm{glass}}\\)/\\(λ_{\\mathrm{water}}\\) = (4/3)/1.5 = 0.889."
     ],
     "finalAnswer": "r = 34.8°; ratio = 0.889",
     "isCompetencyBased": false,
@@ -1397,7 +1397,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In an interference pattern the greatest intensity is 16 times the least. Find the ratio of the amplitudes of the two interfering waves and the ratio of their intensities.",
     "solutionSteps": [
-      "[½ mark] (a) I_max/I_min = ((a₁ + a₂)/(a₁ − a₂))²",
+      "[½ mark] (a) I_max/\\(I_{\\mathrm{min}}\\) = ((a₁ + a₂)/(a₁ − a₂))²",
       "[½ mark] so (a₁ + a₂)/(a₁ − a₂) = 4, giving a₁/a₂ = 5/3.",
       "[½ mark] (b) I ∝ a²",
       "[½ mark] I₁/I₂ = 25/9 = 2.78."
@@ -1578,7 +1578,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) n sin i = sin r",
       "[1 mark] sin r = 1.5 × sin 30° = 0.75, so r = 48.6°.",
-      "[½ mark] (b) λ_air = nλ_glass",
+      "[½ mark] (b) \\(λ_{\\mathrm{air}}\\) = n\\(λ_{\\mathrm{glass}}\\)",
       "[1 mark] = 1.5 × 400 = 600 nm."
     ],
     "finalAnswer": "(a) 48.6° (b) 600 nm",
@@ -1843,7 +1843,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] (iii) A = √(A₁² + A₂²) for φ = 90°",
       "[½ mark] (iii) = √(9 + 1) = 3.16.",
       "[½ mark] (iv) I ∝ A²",
-      "[½ mark] (iv) I_max/I_min = 16/4 = 4."
+      "[½ mark] (iv) I_max/\\(I_{\\mathrm{min}}\\) = 16/4 = 4."
     ],
     "finalAnswer": "(i) 4.0 at the maxima (ii) 2.0 (iii) 3.16 (iv) 4",
     "isCompetencyBased": true,
@@ -1998,7 +1998,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] = 1/1.6, so θc = 38.7°",
       "[½ mark] (b) n sin i = sin r",
       "[½ mark] = 1.6 × sin 35° = 0.918, so r = 66.6°",
-      "[½ mark] (c) λ_air = nλ_glass",
+      "[½ mark] (c) \\(λ_{\\mathrm{air}}\\) = n\\(λ_{\\mathrm{glass}}\\)",
       "[½ mark] = 1.6 × 375 = 600 nm",
       "[1 mark] (d) In air the wavelet from A grows 1.6 times as fast as the wavefront advances in glass; for 45° the tangent from B to the wavelet would need sin r = 1.6 sin 45° = 1.13 > 1, which is impossible, so no refracted wavefront exists and the wave is totally reflected.",
       "[½ mark] (e) v = c/n",
@@ -2738,7 +2738,7 @@ export const C12P_WAVE_OPTICS_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Moving the source sideways by s changes the path difference at the double slit by s d/L, and shifts the pattern by that fraction of λ.",
       "[½ mark] For the patterns from the two edges to stay less than half a fringe apart: s d/L ≤ λ/2.",
-      "[½ mark] s_max = λL/(2d) = 600 × 10⁻⁹ × 0.50/(2 × 1.0 × 10⁻³)",
+      "[½ mark] \\(s_{\\mathrm{max}}\\) = λL/(2d) = 600 × 10⁻⁹ × 0.50/(2 × 1.0 × 10⁻³)",
       "[½ mark] = 1.5 × 10⁻⁴ m = 0.15 mm: the source slit must be narrower than about 0.15 mm."
     ],
     "finalAnswer": "about 0.15 mm",

@@ -147,9 +147,9 @@ delivered. No label is changed to reach a target. Owner ruling
 | SQP 2018-19 | 26 | 68 | 19 | 28% |
 | SQP 2019-20 | 37 | 70 | 14 | 20% |
 | SQP 2020-21 | 32 | 67 | 14 | 21% |
-| SQP 2021-22 Term 1 | 52 | 52 | 10 | 19% |
+| SQP 2021-22 Term 1 | 54 | 54 | 10 | 19% |
 | SQP 2021-22 Term 2 | 12 | 35 | 8 | 23% |
-| SQP 2022-23 | 34 | 69 | 32 | 46% |
+| SQP 2022-23 | 35 | 70 | 32 | 46% |
 | SQP 2025-26 | 33 | 70 | 28 | 40% |
 | SQP 2026-27 | 33 | 70 | 20 | 29% |
 
@@ -157,18 +157,18 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 1539 | 320 | 320 | 245 |
-| B (2 marks) | 876 | 251 | 502 | 20 |
-| C (3 marks) | 1016 | 345 | 1035 | 42 |
-| D (4 marks) | 149 | 140 | 560 | 29 |
-| E (5 marks) | 396 | 138 | 690 | 30 |
+| A (1 mark) | 1541 | 320 | 320 | 225 |
+| B (2 marks) | 877 | 251 | 502 | 11 |
+| C (3 marks) | 1017 | 345 | 1035 | 26 |
+| D (4 marks) | 149 | 140 | 560 | 20 |
+| E (5 marks) | 396 | 138 | 690 | 18 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
 | Electric Charges and Fields | I-II | 232 | 71 | 170 |
-| Electrostatic Potential and Capacitance | I-II | 280 | 90 | 261 |
+| Electrostatic Potential and Capacitance | I-II | 281 | 90 | 261 |
 | Current Electricity | I-II | 339 | 104 | 271 |
-| Moving Charges and Magnetism | III-IV | 326 | 98 | 221 |
+| Moving Charges and Magnetism | III-IV | 328 | 98 | 221 |
 | Magnetism and Matter | III-IV | 106 | 18 | 44 |
 | Electromagnetic Induction | III-IV | 225 | 74 | 173 |
 | Alternating Current | III-IV | 245 | 69 | 147 |
@@ -176,8 +176,8 @@ delivered. No label is changed to reach a target. Owner ruling
 | Ray Optics and Optical Instruments | V-VI | 654 | 279 | 788 |
 | Wave Optics | V-VI | 348 | 120 | 341 |
 | Dual Nature of Radiation and Matter | VII-VIII | 298 | 67 | 158 |
-| Atoms | VII-VIII | 224 | 48 | 117 |
-| Nuclei | VII-VIII | 155 | 29 | 72 |
+| Atoms | VII-VIII | 226 | 48 | 117 |
+| Nuclei | VII-VIII | 154 | 29 | 72 |
 | Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 244 | 53 | 134 |
 
 ## Full papers that can reach the CBQ floor
@@ -186,13 +186,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 1294 | 288 | 288 |
-| B (2 marks) | 5 | 799 | 230 | 460 |
-| C (3 marks) | 7 | 904 | 318 | 954 |
-| D (4 marks) | 2 | 119 | 118 | 472 |
-| E (5 marks) | 3 | 263 | 110 | 550 |
+| A (1 mark) | 16 | 1316 | 302 | 302 |
+| B (2 marks) | 5 | 806 | 238 | 476 |
+| C (3 marks) | 7 | 917 | 325 | 975 |
+| D (4 marks) | 2 | 128 | 127 | 508 |
+| E (5 marks) | 3 | 265 | 114 | 570 |
 
-Pinnable families (an OR pair is one): 3379; CBQ families: 1064 (2724 marks).
+Pinnable families (an OR pair is one): 3432; CBQ families: 1106 (2831 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
 The same conditions hold up to 500 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).

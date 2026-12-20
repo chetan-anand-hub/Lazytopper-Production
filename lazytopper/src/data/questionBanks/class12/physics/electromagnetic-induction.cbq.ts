@@ -77,7 +77,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     ],
     "answer": "only P",
     "solutionSteps": [
-      "[1 mark] Option A: Induced emf ε = B l_eff v depends on the effective length perpendicular to velocity entering the field; at the instant of entry, loop P has the largest leading edge perpendicular to v."
+      "[1 mark] Option A: Induced emf ε = B \\(l_{\\mathrm{eff}}\\) v depends on the effective length perpendicular to velocity entering the field; at the instant of entry, loop P has the largest leading edge perpendicular to v."
     ],
     "finalAnswer": "only P",
     "isCompetencyBased": true,
@@ -98,10 +98,10 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A circular ring of diameter 0.2 m is placed in a uniform magnetic field of 0.4 T. The ring is rotated about its diameter at a frequency of 60 Hz.\n(a) If the ring has 50 turns, then what is the maximum induced emf in the ring?\n(b) State one condition under which the induced emf in the circular ring will be zero?",
     "solutionSteps": [
-      "[½ mark] (a) Maximum induced emf ε_max = N B A ω.",
+      "[½ mark] (a) Maximum induced emf \\(ε_{\\mathrm{max}}\\) = N B A ω.",
       "[½ mark] Area A = π r² = π × (0.1)² m² (with r = d/2 = 0.1 m, ω = 2πf = 2π × 60).",
-      "[½ mark] Substitution: ε_max = 50 × 0.4 × (3.14 × 0.1 × 0.1) × (2 × 3.14 × 60).",
-      "[½ mark] Final answer: ε_max = 236.63 V.",
+      "[½ mark] Substitution: \\(ε_{\\mathrm{max}}\\) = 50 × 0.4 × (3.14 × 0.1 × 0.1) × (2 × 3.14 × 60).",
+      "[½ mark] Final answer: \\(ε_{\\mathrm{max}}\\) = 236.63 V.",
       "[1 mark] (b) If the ring is rotated about its axis, OR the ring is translated in the uniform magnetic field (any one valid condition)."
     ],
     "finalAnswer": "(a) 236.63 V; (b) Ring rotated about its axis or translated in the uniform magnetic field",
@@ -121,7 +121,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Given below are a few characteristics of solenoids p and q.\nsolenoid p: length = l (m), number of turns (N) = 200, cross-sectional area = A (m²), relative permeability of core = 1, self-inductance = 2 (mH).\nsolenoid q: length = l (m), number of turns (N) = 50, cross-sectional area = A (m²), relative permeability of core = 500, self-inductance = ?\nWhat is the self-inductance of the solenoid q?",
     "solutionSteps": [
-      "[1 mark] Formula: L = μ₀ μ_r N² A / l.",
+      "[1 mark] Formula: L = μ₀ \\(μ_{r}\\) N² A / l.",
       "[½ mark] Substitution: L_p / L_q = (1 × 200²) / (500 × 50²).",
       "[½ mark] Calculation: L_p / L_q = 0.032 ⇒ L_q = L_p / 0.032 = 2 / 0.032.",
       "[1 mark] Final answer: L_q = 62.5 mH."
@@ -144,15 +144,15 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "questionText": "The network shown in figure is part of a complete circuit. If at a certain instant the current I is 5A and is decreasing at a rate of 10³ A/s, then what is the potential difference between the points A and B?",
     "options": [
       "15V",
-      "-15V",
-      "-5V",
+      "−15 V",
+      "−5 V",
       "+5V"
     ],
-    "answer": "-15V",
+    "answer": "−15 V",
     "solutionSteps": [
-      "[1 mark] Option B: Using V_B − V_A = −IR − 15 − L(dI/dt) = −(5)(1) − 15 − (5×10⁻³)(−10³) = −5 − 15 + 5 = −15 V."
+      "[1 mark] Option B: Using \\(V_{B}\\) − \\(V_{A}\\) = −IR − 15 − L(dI/dt) = −(5)(1) − 15 − (5×10⁻³)(−10³) = −5 − 15 + 5 = −15 V."
     ],
-    "finalAnswer": "-15V",
+    "finalAnswer": "−15 V",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q10",
     "requiresDiagram": true,
@@ -258,7 +258,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     ],
     "answer": "Graph B: parabolic U vs i curves opening upward with curve II above curve I",
     "solutionSteps": [
-      "[1 mark] Option B: Slope of E vs di/dt gives inductance L, so L_II > L_I; since energy stored U = ½Li², U vs i is an upward parabola with curve II above curve I."
+      "[1 mark] Option B: Slope of E vs di/dt gives inductance L, so \\(L_{\\mathrm{II}}\\) > \\(L_{I}\\); since energy stored U = ½Li², U vs i is an upward parabola with curve II above curve I."
     ],
     "finalAnswer": "B",
     "isCompetencyBased": true,
@@ -386,11 +386,11 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A current-carrying solenoid S of radius r with 100 turns per unit length is placed coaxially inside coil C of 100 turns and twice the radius of the solenoid as shown.\nCurrent I through the solenoid S changes from 2 A in one direction to 2 A in the opposite direction within an interval of 2 seconds.\n(a) What is the rate of change in current that occurs in the solenoid?\n(b) Calculate the rate of change in flux experienced by coil C due to a change in current in solenoid S in terms of radius r of solenoid S.\n(c) If the total resistance of the coil C is 5 ohm, what is the induced current through the coil C?\n(d) By what factor does the induced current in coil C in part (c) change if the radius of the solenoid is changed from r to 3r/2? Keep all other conditions the same as earlier.",
+    "questionText": "A current-carrying solenoid S of radius r with 100 turns per unit length is placed coaxially inside coil C of 100 turns and twice the radius of the solenoid as shown.\nCurrent I through the solenoid S changes from 2 A in one direction to 2 A in the opposite direction within an interval of 2 seconds.\n(a) What is the rate of change in current that occurs in the solenoid?\n(b) Calculate the rate of change in flux experienced by coil C due to a change in current in solenoid S in terms of radius r of solenoid S.\n(c) If the total resistance of the coil C is 5 Ω, what is the induced current through the coil C?\n(d) By what factor does the induced current in coil C in part (c) change if the radius of the solenoid is changed from r to 3r/2? Keep all other conditions the same as earlier.",
     "solutionSteps": [
       "[½ mark] (a) Rate of change in current, ΔI/Δt = 4/2 = 2 A/s.",
-      "[1 mark] (b) Flux through solenoid S: Φ_s = BA = (μ₀nI)(πr²). Rate of change in flux linked to coil C: ΔΦ_c/Δt = N(ΔΦ_s/Δt) = Nμ₀nπr²(ΔI/Δt) = 100 × 4π×10⁻⁷ × 100 × πr² × 2 = 8π²r² × 10⁻³ Wb/s.",
-      "[1 mark] (c) Induced emf ε = ΔΦ_c/Δt = 8π²r² × 10⁻³ V. Induced current I = ε/R = (8π²r² × 10⁻³)/5 A.",
+      "[1 mark] (b) Flux through solenoid S: \\(Φ_{s}\\) = BA = (μ₀nI)(πr²). Rate of change in flux linked to coil C: Δ\\(Φ_{c}\\)/Δt = N(Δ\\(Φ_{s}\\)/Δt) = Nμ₀nπr²(ΔI/Δt) = 100 × 4π×10⁻⁷ × 100 × πr² × 2 = 8π²r² × 10⁻³ Wb/s.",
+      "[1 mark] (c) Induced emf ε = Δ\\(Φ_{c}\\)/Δt = 8π²r² × 10⁻³ V. Induced current I = ε/R = (8π²r² × 10⁻³)/5 A.",
       "[½ mark] (d) I' = [8π²(3r/2)² × 10⁻³]/5 ⇒ I'/I = (3/2)² = 9/4 = 2.25; the induced current increases by a factor of 2.25."
     ],
     "finalAnswer": "(a) 2 A/s; (b) 8π²r² × 10⁻³ Wb/s; (c) (8π²r² × 10⁻³)/5 A; (d) Increases by a factor of 2.25",
@@ -412,9 +412,9 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A long and an ideal solenoid of length l, radius R and number of turns N carries a steady current I. Determine the flux linked with a circular surface C of radius r in each of the following cases:\nFig i: r > R, Plane of coil ⊥ axis of the solenoid\nFig ii: r < R, Plane of coil ⊥ axis of the solenoid\nFig iii: r > R, Normal to the plane of coil subtends an angle 30° with the axis of the solenoid",
     "solutionSteps": [
-      "[1 mark] Fig i: θ = 0°, Φ_in = B_in A cos 0° = (μ₀NI/l)πR² and Φ_out = 0 (field outside ideal solenoid is zero), so Φ_c = (μ₀NI/l)πR².",
-      "[1 mark] Fig ii: Φ_in = B_in A cos 0° = (μ₀NI/l)πr².",
-      "[1 mark] Fig iii: Φ_in = B_in A cos 30° = (μ₀NI/l)πR² cos 30° = (√3 μ₀NI / 2l)πR²."
+      "[1 mark] Fig i: θ = 0°, \\(Φ_{\\mathrm{in}}\\) = B_in A cos 0° = (μ₀NI/l)πR² and \\(Φ_{\\mathrm{out}}\\) = 0 (field outside ideal solenoid is zero), so \\(Φ_{c}\\) = (μ₀NI/l)πR².",
+      "[1 mark] Fig ii: \\(Φ_{\\mathrm{in}}\\) = B_in A cos 0° = (μ₀NI/l)πr².",
+      "[1 mark] Fig iii: \\(Φ_{\\mathrm{in}}\\) = B_in A cos 30° = (μ₀NI/l)πR² cos 30° = (√3 μ₀NI / 2l)πR²."
     ],
     "finalAnswer": "Fig i: (μ₀NI/l)πR²; Fig ii: (μ₀NI/l)πr²; Fig iii: (√3 μ₀NI / 2l)πR²",
     "isCompetencyBased": true,
@@ -433,7 +433,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A long straight wire carrying a current of 0.1 A is placed at a distance of 10 m from a small conducting square loop in the same plane. The side of the square is 11 mm and the resistance of the square is 3 ohms. An external agent gradually changes the shape of the square loop to nearly a circle in 2 seconds. What is the average induced current in the loop?",
+    "questionText": "A long straight wire carrying a current of 0.1 A is placed at a distance of 10 m from a small conducting square loop in the same plane. The side of the square is 11 mm and the resistance of the square is 3 Ω. An external agent gradually changes the shape of the square loop to nearly a circle in 2 seconds. What is the average induced current in the loop?",
     "solutionSteps": [
       "[½ mark] Average induced current I_avg = ΔΦ/(RΔt) where ΔΦ = BΔA.",
       "[½ mark] Magnetic field due to long straight wire B = μ₀I/(2πd) = (4π×10⁻⁷ × 0.1)/(2π × 10) = 2×10⁻⁹ T, so ΔΦ = 2×10⁻⁹ × ΔA.",
@@ -582,7 +582,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Part of the wire belonging to the loop PQRS is bent into a semicircle of radius r = 0.2 m as shown in the diagram. Initially, the plane of the loop is perpendicular to the magnetic field B = 0.5 T. Find the change in the flux linked with the loop PQRS, when the wire PQ is rotated from the starting position as shown in the figure to the final position attained after half a rotation.",
     "solutionSteps": [
-      "[1 mark] Change in area ΔA = (Area_Rectangle + πr²/2) − (Area_Rectangle − πr²/2) = πr².",
+      "[1 mark] Change in area ΔA = (Area of the rectangle + πr²/2) − (Area of the rectangle − πr²/2) = πr².",
       "[1 mark] Change in flux ΔΦ = B·ΔA = 0.5 × π(0.2)² = 0.2π Wb."
     ],
     "finalAnswer": "0.2π Wb (official scheme; exact value 0.02π Wb)",
@@ -747,7 +747,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     ],
     "answer": "0.008/π",
     "solutionSteps": [
-      "[1 mark] Option C: For constant perimeter 4a = 2πr, area changes from a² to πr² = 4a²/π, so Φ_circle = (4/π)Φ_square = (4/π)(0.002) = 0.008/π Wb."
+      "[1 mark] Option C: For constant perimeter 4a = 2πr, area changes from a² to πr² = 4a²/π, so \\(Φ_{\\mathrm{circle}}\\) = (4/π)\\(Φ_{\\mathrm{square}}\\) = (4/π)(0.002) = 0.008/π Wb."
     ],
     "finalAnswer": "0.008/π Wb",
     "isCompetencyBased": true,
@@ -764,7 +764,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A constant magnetic field B = 1 T acts perpendicularly on a static square copper coil of 100 turns with each side of 10 cm. The coil is removed from the magnetic field within 0.5 s and then replaced in another 0.5 s.\na. Calculate an average emf that develops in the coil during the entire motion lasting for 1 s.\nb. Find the net thermal energy dissipated in the coil during the entire motion. Take resistance of the coil as 1 ohm.",
+    "questionText": "A constant magnetic field B = 1 T acts perpendicularly on a static square copper coil of 100 turns with each side of 10 cm. The coil is removed from the magnetic field within 0.5 s and then replaced in another 0.5 s.\na. Calculate an average emf that develops in the coil during the entire motion lasting for 1 s.\nb. Find the net thermal energy dissipated in the coil during the entire motion. Take resistance of the coil as 1 Ω.",
     "solutionSteps": [
       "[1 mark] a. During removal: Φ₁ = nBA = 100 × 1 × 0.1 × 0.1 = 1 Wb, Φ₂ = 0, Δt = 0.5 s, |ε| = ΔΦ/Δt = 1/0.5 = 2 V. During return: Φ₁ = 0, Φ₂ = 1 Wb, Δt = 0.5 s, |ε| = 2 V (opposite sign). Alternatively, net change in flux over 1 s is 0, so average induced emf = 0.",
       "[1 mark] b. Thermal energy dissipated = i²rt = ε²t/r. Energy during withdrawal = 2² × 0.5 / 1 = 2 J; energy during return = 2² × 0.5 / 1 = 2 J. Total energy dissipated = 4 J."
@@ -784,7 +784,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Given two coplanar and concentric loops 1 and 2 as shown. A time-varying voltage (3 + 2t) is applied to the larger loop 1. If the resistance of the loops is R₁ = 10 ohm and R₂ = 1 ohm, then determine the current induced in the smaller loop.",
+    "questionText": "Given two coplanar and concentric loops 1 and 2 as shown. A time-varying voltage (3 + 2t) is applied to the larger loop 1. If the resistance of the loops is R₁ = 10 Ω and R₂ = 1 Ω, then determine the current induced in the smaller loop.",
     "solutionSteps": [
       "[½ mark] Current in loop 1: I₁ = V/R₁ = (3 + 2t)/10. Magnetic field at the center of loop 1: B₁ = μ₀I₁/(2p) = μ₀(3 + 2t)/20.",
       "[½ mark] Flux linked with loop 2: φ₂ = B₁A₂ = [μ₀(3 + 2t)/20] × π(0.1)².",

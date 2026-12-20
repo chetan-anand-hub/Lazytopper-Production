@@ -17,14 +17,14 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Four point charges Q, q, Q and q are placed at the corners of a square of side ‘a’ as shown in the figure. Find the (a) resultant electric force on a charge Q, and (b) potential energy of this system.",
     "solutionSteps": [
-      "[½ mark] (a) Force on Q from the other Q (diagonal, distance √2 a): F1 = Q²/(4πε0 · 2a²)",
-      "[½ mark] Forces from the two charges q: each qQ/(4πε0a²), at right angles",
-      "[½ mark] Resultant of the two: F23 = √2 qQ/(4πε0a²) along the same diagonal",
-      "[½ mark] Net force F = (1/4πε0)(Q/a²)(Q/2 + √2 q) along the diagonal",
-      "[½ mark] (b) Potential energy U = (1/4πε0a)[4qQ + q²/√2 + Q²/√2]",
-      "[½ mark] Simplified: U = (1/4πε0a)[4qQ + (q² + Q²)/√2]"
+      "[½ mark] (a) Force on Q from the other Q (diagonal, distance √2 a): F₁ = Q²/(4πε₀ · 2a²)",
+      "[½ mark] Forces from the two charges q: each qQ/(4πε₀a²), at right angles",
+      "[½ mark] Resultant of the two: F23 = √2 qQ/(4πε₀a²) along the same diagonal",
+      "[½ mark] Net force F = (1/4πε₀)(Q/a²)(Q/2 + √2 q) along the diagonal",
+      "[½ mark] (b) Potential energy U = (1/4πε₀a)[4qQ + q²/√2 + Q²/√2]",
+      "[½ mark] Simplified: U = (1/4πε₀a)[4qQ + (q² + Q²)/√2]"
     ],
-    "finalAnswer": "F = (Q/4πε0a²)(Q/2 + √2q); U = (1/4πε0a)[4qQ + (q²+Q²)/√2]",
+    "finalAnswer": "F = (Q/4πε₀a²)(Q/2 + √2q); U = (1/4πε₀a)[4qQ + (q²+Q²)/√2]",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -49,13 +49,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Three point charges q, – 4q and 2q are placed at the vertices of an equilateral triangle ABC of side ‘l’ as shown in the figure. Obtain the expression for the magnitude of the resultant electric force acting on the charge q.\n(b) Find out the amount of the work done to separate the charges at infinite distance.",
     "solutionSteps": [
-      "[½ mark] (a) F1 (from –4q) = 4q²/(4πε0l²) along AB; F2 (from 2q) = 2q²/(4πε0l²) along CA, inclined at 120°",
-      "[½ mark] Resultant F = √(F1² + F2² + 2F1F2 cos 120°) = √(F1² + F2² – F1F2)",
-      "[1 mark] F = (1/4πε0)(q²/l²)√(16 + 4 – 8) = (2√3 q²)/(4πε0 l²)",
-      "[½ mark] (b) Total P.E. = (q²/4πε0l)[–4 + 2 – 8] = –10q²/(4πε0l)",
-      "[½ mark] Work done to separate to infinity = 10q²/(4πε0l) = 5q²/(2πε0l)"
+      "[½ mark] (a) F₁ (from −4q) = 4q²/(4πε₀l²) along AB; F₂ (from 2q) = 2q²/(4πε₀l²) along CA, inclined at 120°",
+      "[½ mark] Resultant F = √(F₁² + F₂² + 2F1F2 cos 120°) = √(F₁² + F₂² − F₁F₂)",
+      "[1 mark] F = (1/4πε₀)(q²/l²)√(16 + 4 − 8) = (2√3 q²)/(4πε₀ l²)",
+      "[½ mark] (b) Total P.E. = (q²/4πε₀l)[−4 + 2 − 8] = −10q²/(4πε₀l)",
+      "[½ mark] Work done to separate to infinity = 10q²/(4πε₀l) = 5q²/(2πε₀l)"
     ],
-    "finalAnswer": "F = 2√3 q²/(4πε0l²); W = 5q²/(2πε0l)",
+    "finalAnswer": "F = 2√3 q²/(4πε₀l²); W = 5q²/(2πε₀l)",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -65,7 +65,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "CBSE Board 2018 · 55/3 · Q22B"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Equilateral triangle ABC with q, –4q and 2q at the vertices."
+    "diagramDescription": "Equilateral triangle ABC with q, −4q and 2q at the vertices."
   },
   {
     "id": "C12P-PYQ-2019-55-1-1-13",
@@ -81,12 +81,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "(a) Draw the equipotential surfaces corresponding to a uniform electric field in the z-direction.\n(b) Derive an expression for the electric potential at any point along the axial line of an electric dipole.",
     "solutionSteps": [
       "[1 mark] (a) Diagram: equidistant planes perpendicular to the z-axis (parallel to the x–y plane).",
-      "[½ mark] (b) Potential at P (distance r from the centre): V = V(–q) + V(+q)",
-      "[½ mark] V = (1/4πε0)[–q/(r + a) + q/(r – a)]",
-      "[½ mark] = (q/4πε0) · 2a/(r² – a²)",
-      "[½ mark] V = p/[4πε0(r² – a²)], with p = 2qa the dipole moment"
+      "[½ mark] (b) Potential at P (distance r from the centre): V = V(−q) + V(+q)",
+      "[½ mark] V = (1/4πε₀)[−q/(r + a) + q/(r – a)]",
+      "[½ mark] = (q/4πε₀) · 2a/(r² − a²)",
+      "[½ mark] V = p/[4πε₀(r² − a²)], with p = 2qa the dipole moment"
     ],
-    "finalAnswer": "(a) Planes perpendicular to z; (b) V = p/[4πε0(r² – a²)] (≈ p/4πε0r² for r ≫ a).",
+    "finalAnswer": "(a) Planes perpendicular to z; (b) V = p/[4πε₀(r² − a²)] (≈ p/4πε₀r² for r ≫ a).",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -157,13 +157,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Draw equipotential surfaces corresponding to the electric field that uniformly increases in magnitude along with the z-directions.\n(b) Two charges –q and +q are located at points (0, 0, –a) and (0, 0, a). What is the electrostatic potential at the points (0, 0, ±z) and (x, y, 0) ?",
+    "questionText": "(a) Draw equipotential surfaces corresponding to the electric field that uniformly increases in magnitude along with the z-directions.\n(b) Two charges −q and +q are located at points (0, 0, −a) and (0, 0, a). What is the electrostatic potential at the points (0, 0, ±z) and (x, y, 0) ?",
     "solutionSteps": [
       "[1 mark] (a) Diagram: planes perpendicular to the z-axis, with spacing decreasing as the field increases along +z",
-      "[1 mark] (b) At (0, 0, ±z): V = ±(1/4πε0) 2qa/(z² – a²)",
+      "[1 mark] (b) At (0, 0, ±z): V = ±(1/4πε₀) 2qa/(z² − a²)",
       "[1 mark] At (x, y, 0): V = 0 (the equatorial plane)"
     ],
-    "finalAnswer": "(a) Planes ⟂ z with decreasing spacing; (b) V = ±2qa/[4πε0(z² – a²)] on the axis, 0 on the equatorial plane.",
+    "finalAnswer": "(a) Planes ⟂ z with decreasing spacing; (b) V = ±2qa/[4πε₀(z² − a²)] on the axis, 0 on the equatorial plane.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/2",
@@ -190,7 +190,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q1",
-    "solutionFigureSpec": "Dipole (+q, –q) with curved equipotential lines around each charge and the straight V = 0 line midway.",
+    "solutionFigureSpec": "Dipole (+q, −q) with curved equipotential lines around each charge and the straight V = 0 line midway.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -205,14 +205,14 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A spherical conducting shell of inner radius r1 and outer radius r2 has a charge Q.\n(a) A charge q is placed at the centre of the shell. Find out the surface charge density on the inner and outer surfaces of the shell.\n(b) Is the electric field inside a cavity (with no charge) zero; independent of the fact whether the shell is spherical or not ? Explain.",
+    "questionText": "A spherical conducting shell of inner radius r₁ and outer radius r₂ has a charge Q.\n(a) A charge q is placed at the centre of the shell. Find out the surface charge density on the inner and outer surfaces of the shell.\n(b) Is the electric field inside a cavity (with no charge) zero; independent of the fact whether the shell is spherical or not ? Explain.",
     "solutionSteps": [
       "[½ mark] (a) Diagram of the shell with q at the centre",
-      "[1 mark] Inner surface charge = –q, so σ1 = –q/(4πr1²)",
-      "[½ mark] Outer surface charge = Q + q, so σ2 = (Q + q)/(4πr2²)",
+      "[1 mark] Inner surface charge = −q, so σ₁ = −q/(4πr₁²)",
+      "[½ mark] Outer surface charge = Q + q, so σ₂ = (Q + q)/(4πr₂²)",
       "[1 mark] (b) Take a Gaussian surface inside the conductor around the cavity; net flux is zero as the net charge enclosed is zero, so by Gauss's law the field in the cavity is zero whatever the shape of the shell"
     ],
-    "finalAnswer": "σ1 = –q/4πr1², σ2 = (Q + q)/4πr2²; field in a charge-free cavity is zero for any shape.",
+    "finalAnswer": "σ₁ = −q/4πr₁², σ₂ = (Q + q)/4πr₂²; field in a charge-free cavity is zero for any shape.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
@@ -238,7 +238,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] The 5 mm slab (K = 10) is equivalent to an air gap of 0.5 mm, so the effective separation = 5 mm + 0.5 mm = 5.5 mm",
       "[1 mark] (i) New capacitance C′ = 200 μF × 5/5.5 ≈ 182 μF (decreases)",
       "[½ mark] (ii) E′ = V/d′ = 100/(5.5 × 10⁻³) ≈ 1.8 × 10⁴ V/m (decreases from 2 × 10⁴ V/m)",
-      "[1 mark] (iii) Energy density u = ½ε0E²: new/old = (10/11)² = 100/121 of its original value (decreases)"
+      "[1 mark] (iii) Energy density u = ½ε₀E²: new/old = (10/11)² = 100/121 of its original value (decreases)"
     ],
     "finalAnswer": "(i) C′ ≈ 182 μF; (ii) E′ ≈ 1.8 × 10⁴ V/m; (iii) u′ = (100/121)u.",
     "isCompetencyBased": true,
@@ -284,10 +284,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "In a network, four capacitors C1, C2, C3 and C4 are connected as shown in the figure.\n(a) Calculate the net capacitance in the circuit.\n(b) If the charge on the capacitor C1 is 6 μC, (i) calculate the charge on the capacitors C3 and C4, and (ii) net energy stored in the capacitors C3 and C4 connected in series.",
+    "questionText": "In a network, four capacitors C₁, C₂, C₃ and C₄ are connected as shown in the figure.\n(a) Calculate the net capacitance in the circuit.\n(b) If the charge on the capacitor C₁ is 6 μC, (i) calculate the charge on the capacitors C₃ and C₄, and (ii) net energy stored in the capacitors C₃ and C₄ connected in series.",
     "solutionSteps": [
-      "[1 mark] (a) C1 ∥ C2 = 3 + 6 = 9 μF; 1/Ceq = 1/9 + 1/4 + 1/12 ⇒ Ceq = 2.25 μF",
-      "[1 mark] (b)(i) V across C1 = 6/3 = 2 V; charge on the parallel combination = 9 × 2 = 18 μC, the same charge on C3 and C4: 18 μC each",
+      "[1 mark] (a) C₁ ∥ C₂ = 3 + 6 = 9 μF; 1/\\(C_{\\mathrm{eq}}\\) = 1/9 + 1/4 + 1/12 ⇒ C_eq = 2.25 μF",
+      "[1 mark] (b)(i) V across C₁ = 6/3 = 2 V; charge on the parallel combination = 9 × 2 = 18 μC, the same charge on C₃ and C₄: 18 μC each",
       "[1 mark] (ii) Energy in the series pair = ½ Q²(1/C3 + 1/C4) = ½(18 × 10⁻⁶)²(1/4 + 1/12) × 10⁶ = 54 μJ"
     ],
     "finalAnswer": "(a) 2.25 μF; (b)(i) 18 μC each; (ii) 54 μJ",
@@ -296,7 +296,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2019 · 55/2/3 · Q15",
     "requiresDiagram": true,
-    "diagramDescription": "C4 = 12 μF and C3 = 4 μF in series with the parallel pair C2 = 6 μF, C1 = 3 μF, across an 8 V battery."
+    "diagramDescription": "C₄ = 12 μF and C₃ = 4 μF in series with the parallel pair C₂ = 6 μF, C₁ = 3 μF, across an 8 V battery."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-07",
@@ -314,7 +314,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] Two 3 μF capacitors in parallel: C₁ = 6 μF; 1 μF and 2 μF in parallel: C₂ = 3 μF",
       "[½ mark] C₁ and C₂ in series: C₁₂ = (6×3)/(6+3) = 2 μF",
       "[½ mark] Net capacitance C = 2 + 2 = 4 μF",
-      "[½ mark] Energy stored E = ½CV² = ½ × 4×10⁻⁶ × (100)² = 0.02 J (the part-(ii) mark is awarded if Ceq from part (i) is used correctly)"
+      "[½ mark] Energy stored E = ½CV² = ½ × 4×10⁻⁶ × (100)² = 0.02 J (the part-(ii) mark is awarded if C_eq from part (i) is used correctly)"
     ],
     "finalAnswer": "U = 2 × 10⁻² J",
     "isCompetencyBased": true,
@@ -382,9 +382,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/3/3",
     "sourcePaper": "CBSE Board 2019 · 55/3/3 · Q9",
     "requiresDiagram": true,
-    "diagramDescription": "Five-capacitor network (15, 5, 10, 10, 20 μF) across a 10 V battery.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Five-capacitor network (15, 5, 10, 10, 20 μF) across a 10 V battery."
   },
   {
     "id": "C12P-PYQ-2019-55-4-1-01B",
@@ -397,12 +395,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A metallic spherical shell has an inner radius R1 and outer radius R2. A charge Q is placed at the centre of the shell. What will be the surface charge density on the (i) inner surface, and (ii) outer surface of the shell ?",
+    "questionText": "A metallic spherical shell has an inner radius R₁ and outer radius R₂. A charge Q is placed at the centre of the shell. What will be the surface charge density on the (i) inner surface, and (ii) outer surface of the shell ?",
     "solutionSteps": [
-      "[½ mark] Surface charge density on the inner surface σ₁ = –Q/4πR₁²",
+      "[½ mark] Surface charge density on the inner surface σ₁ = −Q/4πR₁²",
       "[½ mark] Surface charge density on the outer surface σ₂ = +Q/4πR₂²"
     ],
-    "finalAnswer": "σ1 = –Q/4πR1², σ2 = Q/4πR2²",
+    "finalAnswer": "σ₁ = −Q/4πR₁², σ₂ = Q/4πR₂²",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/1",
@@ -434,7 +432,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] (ii) Energy stored U = Q²/2C = Q²d/2ε₀A",
       "[½ mark] U′ = Q²d₁/(2Kε₀A) with d₁ = 2d, i.e. U′ = (2/K)U",
       "[½ mark] Since 1 < K < 2, U′ > U: the energy stored increases",
-      "[1 mark] (c) Diagram: graph of E versus x (E = –dV/dx): constant negative value for 0 < x < 1, E = 0 for 1 < x < 2, constant positive value (equal in magnitude, since the slopes of V are equal and opposite) for 2 < x < 3"
+      "[1 mark] (c) Diagram: graph of E versus x (E = −dV/dx): constant negative value for 0 < x < 1, E = 0 for 1 < x < 2, constant positive value (equal in magnitude, since the slopes of V are equal and opposite) for 2 < x < 3"
     ],
     "finalAnswer": "(i) E decreases to E₀/K; (ii) U increases to (2/K)U; (c) E = negative constant (0–1), zero (1–2), positive constant (2–3)",
     "isCompetencyBased": true,
@@ -446,9 +444,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/4/3 · Q27A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Potential V versus distance x: straight line rising from 0 at x = 0 to a maximum at x = 1, horizontal from x = 1 to x = 2, straight line falling back to 0 at x = 3",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Potential V versus distance x: straight line rising from 0 at x = 0 to a maximum at x = 1, horizontal from x = 1 to x = 2, straight line falling back to 0 at x = 3"
   },
   {
     "id": "C12P-PYQ-2019-55-4-1-25B",
@@ -465,14 +461,14 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Diagram: dipole of charges ±q, separation 2a, placed at angle θ to the uniform field E",
       "[½ mark] Torque τ = p × E, |τ| = pE sinθ",
-      "[½ mark] Work done dW = τ dθ = pE sinθ dθ; W = pE ∫ sinθ dθ = pE[–cosθ] between θ₁ and θ₂",
-      "[½ mark] For θ₁ = 0, θ₂ = θ: W = pE(1 – cosθ), the potential energy (taking U = 0 at θ = 90°, U = –pE cosθ = –p·E)",
+      "[½ mark] Work done dW = τ dθ = pE sinθ dθ; W = pE ∫ sinθ dθ = pE[−cosθ] between θ₁ and θ₂",
+      "[½ mark] For θ₁ = 0, θ₂ = θ: W = pE(1 − cosθ), the potential energy (taking U = 0 at θ = 90°, U = −pE cosθ = −p·E)",
       "[1 mark] Stable equilibrium: when the dipole is parallel to the electric field",
       "[1 mark] Unstable equilibrium: when the dipole is antiparallel to the electric field",
       "[½ mark] (b) No, the potential need not be zero where the electric field is zero",
       "[½ mark] Example: inside an equipotential surface (e.g. inside a charged conducting shell or at the mid-point of two equal like charges) E = 0 but V ≠ 0"
     ],
-    "finalAnswer": "U = –p·E = –pE cosθ; stable when p ∥ E, unstable when p antiparallel to E; V need not be zero where E = 0",
+    "finalAnswer": "U = −p·E = −pE cosθ; stable when p ∥ E, unstable when p antiparallel to E; V need not be zero where E = 0",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/1",
@@ -541,11 +537,11 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A charge Q is distributed over the surfaces of two concentric hollow spheres of radii r and R (R ≫ r), such that their surface charge densities are equal. Derive the expression for the potential at the common centre.",
     "solutionSteps": [
-      "[1 mark] Equal σ: Q1 = σ4πr² and Q2 = σ4πR², so σ = Q/[4π(r² + R²)]",
-      "[1 mark] V = (1/4πε0)(Q1/r + Q2/R) = σ(r + R)/ε0",
-      "[1 mark] V = Q(r + R)/[4πε0(r² + R²)]"
+      "[1 mark] Equal σ: Q₁ = σ4πr² and Q₂ = σ4πR², so σ = Q/[4π(r² + R²)]",
+      "[1 mark] V = (1/4πε₀)(Q₁/r + Q₂/R) = σ(r + R)/ε₀",
+      "[1 mark] V = Q(r + R)/[4πε₀(r² + R²)]"
     ],
-    "finalAnswer": "V = Q(r + R)/[4πε0(r² + R²)]",
+    "finalAnswer": "V = Q(r + R)/[4πε₀(r² + R²)]",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -566,12 +562,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Three concentric metallic shells A, B and C of radii a, b and c (a < b < c) have surface charge densities +σ, –σ and +σ respectively as shown.\n(a) Obtain the expressions for the potential of three shells A, B and C.\n(b) If shells A and C are at the same potential, obtain the relation between a, b and c.",
+    "questionText": "Three concentric metallic shells A, B and C of radii a, b and c (a < b < c) have surface charge densities +σ, −σ and +σ respectively as shown.\n(a) Obtain the expressions for the potential of three shells A, B and C.\n(b) If shells A and C are at the same potential, obtain the relation between a, b and c.",
     "solutionSteps": [
-      "[1½ marks] (a) VA = (σ/ε0)(a – b + c)",
-      "[½ mark] VB = (σ/ε0)(a²/b – b + c)",
-      "[½ mark] VC = (σ/ε0)(a² – b² + c²)/c",
-      "[½ mark] (b) VA = VC ⇒ c(a – b) = a² – b² ⇒ c = a + b"
+      "[1½ marks] (a) VA = (σ/ε₀)(a – b + c)",
+      "[½ mark] VB = (σ/ε₀)(a²/b – b + c)",
+      "[½ mark] \\(V_{C}\\) = (σ/ε₀)(a² − b² + c²)/c",
+      "[½ mark] (b) VA = \\(V_{C}\\) ⇒ c(a – b) = a² − b² ⇒ c = a + b"
     ],
     "finalAnswer": "c = a + b",
     "isCompetencyBased": false,
@@ -583,7 +579,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/5/3 · Q18B"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Three concentric spherical shells A, B, C with charge densities +σ, –σ, +σ."
+    "diagramDescription": "Three concentric spherical shells A, B, C with charge densities +σ, −σ, +σ."
   },
   {
     "id": "C12P-PYQ-2019-55-5-2-04",
@@ -664,7 +660,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The figure shows a network of three capacitors C1 = 2 μF; C2 = 6 μF and C3 = 3 μF connected across a battery of 10 V. If a charge of 6 μC is acquired by the capacitor C3, calculate the charge acquired by C1.",
+    "questionText": "The figure shows a network of three capacitors C₁ = 2 μF; C₂ = 6 μF and C₃ = 3 μF connected across a battery of 10 V. If a charge of 6 μC is acquired by the capacitor C₃, calculate the charge acquired by C₁.",
     "solutionSteps": [
       "[½ mark] C₂ and C₃ are in parallel: C₂₃ = 6 + 3 = 9 μF, in series with C₁",
       "[½ mark] C₁ = q/V₁, so V₁ = q/2 μF; C₂₃ = q/V₂, so V₂ = q/9 μF",
@@ -677,7 +673,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/3",
     "sourcePaper": "CBSE Board 2019 · 55/5/3 · Q11",
     "requiresDiagram": true,
-    "diagramDescription": "C1 in series with the parallel pair C2, C3 across a 10 V battery."
+    "diagramDescription": "C₁ in series with the parallel pair C₂, C₃ across a 10 V battery."
   },
   {
     "id": "C12P-PYQ-2020-55-1-1-02",
@@ -695,7 +691,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "qLE",
       "zero",
       "– qLE",
-      "– 2 qEL"
+      "− 2 qEL"
     ],
     "answer": "– qLE",
     "solutionSteps": [
@@ -840,9 +836,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q35B",
     "requiresDiagram": true,
-    "diagramDescription": "Cube of side 20 cm with one corner at the origin O of the x, y, z axes, faces parallel to the coordinate planes.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Cube of side 20 cm with one corner at the origin O of the x, y, z axes, faces parallel to the coordinate planes."
   },
   {
     "id": "C12P-PYQ-2020-55-2-2-28B",
@@ -867,9 +861,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/2",
     "sourcePaper": "CBSE Board 2020 · 55/2/2 · Q28B",
     "requiresDiagram": true,
-    "diagramDescription": "Capacitors C₁, C₂ in series from A, shorted by a wire; C₃; then C₄, C₅ in series shorted by a wire, reaching B; 5 V battery across A and B.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Capacitors C₁, C₂ in series from A, shorted by a wire; C₃; then C₄, C₅ in series shorted by a wire, reaching B; 5 V battery across A and B."
   },
   {
     "id": "C12P-PYQ-2020-55-2-3-11",
@@ -991,7 +983,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Work done in adding charge dq: dW = V dq",
       "[½ mark] = (q/C) dq",
-      "[½ mark] W = ∫₀^Q (q/C) dq",
+      "[½ mark] W = \\(\\int_{0}^{Q}\\) (q/C) dq",
       "[½ mark] W = Q²/2C",
       "[½ mark] = ½CV²",
       "[½ mark] The energy is stored in the electric field between the plates (electrostatic potential energy).",
@@ -1177,7 +1169,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "Find the total charge stored in the network of capacitors connected between A and B as shown in figure :",
     "solutionSteps": [
       "[½ mark] The middle wire joins the two nodes: (4 μF ∥ 6 μF) = 10 μF in series with (2 μF ∥ 3 μF) = 5 μF",
-      "[½ mark] 1/C_net = 1/10 + 1/5, so C_net = 10/3 μF",
+      "[½ mark] 1/\\(C_{\\mathrm{net}}\\) = 1/10 + 1/5, so C_net = 10/3 μF",
       "[½ mark] q = C_net V = (10/3) × 3",
       "[½ mark] q = 10 μC"
     ],
@@ -1300,7 +1292,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "Obtain the expression for the energy stored in a capacitor connected across a dc battery. Hence define energy density of the capacitor.",
     "solutionSteps": [
       "[½ mark] Work to add charge dq when the charge is q: dW = V dq = (q/C) dq",
-      "[½ mark] W = ∫₀^Q (q/C) dq",
+      "[½ mark] W = \\(\\int_{0}^{Q}\\) (q/C) dq",
       "[½ mark] U = Q²/2C = ½CV² = ½QV",
       "[½ mark] Energy density: energy stored per unit volume, u = ½ε₀E²"
     ],
@@ -1398,13 +1390,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A 100 µF capacitor is charged by a 12 V battery.\n(a) How much electrostatic energy is stored by the capacitor ?\n(b) The capacitor is disconnected from the battery and connected in parallel to another uncharged 100 µF capacitor. What is the electrostatic energy stored by the system ?",
+    "questionText": "A 100 μF capacitor is charged by a 12 V battery.\n(a) How much electrostatic energy is stored by the capacitor ?\n(b) The capacitor is disconnected from the battery and connected in parallel to another uncharged 100 μF capacitor. What is the electrostatic energy stored by the system ?",
     "solutionSteps": [
       "[½ mark] (a) U = ½CV²",
       "[½ mark] U = ½ × 100×10⁻⁶ × (12)² = 7.2 × 10⁻³ J = 7.2 mJ",
-      "[½ mark] (b) C_eq = C₁ + C₂ = 200 µF (parallel)",
+      "[½ mark] (b) C_eq = C₁ + C₂ = 200 μF (parallel)",
       "[½ mark] Charge is conserved: Q = CV = 100×10⁻⁶ × 12 = 12 × 10⁻⁴ C",
-      "[½ mark] U′ = Q²/(2C_eq) = (12×10⁻⁴)²/(2 × 200×10⁻⁶)",
+      "[½ mark] U′ = Q²/(2\\(C_{\\mathrm{eq}}\\)) = (12×10⁻⁴)²/(2 × 200×10⁻⁶)",
       "[½ mark] U′ = 3.6 × 10⁻³ J = 3.6 mJ"
     ],
     "finalAnswer": "(a) 7.2 mJ; (b) 3.6 mJ",
@@ -1424,7 +1416,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Three point charges Q₁ (−15 µC), Q₂ (10 µC) and Q₃ (16 µC) are located at (0 cm, 0 cm), (0 cm, 3 cm) and (4 cm, 3 cm) respectively. Calculate the electrostatic potential energy of this system of charges.",
+    "questionText": "Three point charges Q₁ (−15 μC), Q₂ (10 μC) and Q₃ (16 μC) are located at (0 cm, 0 cm), (0 cm, 3 cm) and (4 cm, 3 cm) respectively. Calculate the electrostatic potential energy of this system of charges.",
     "solutionSteps": [
       "[½ mark] U₁₂ = (1/4πε₀)Q₁Q₂/r₁₂ with r₁₂ = 3 cm",
       "[½ mark] U₁₂ = 9×10⁹ × (−15×10⁻⁶)(10×10⁻⁶)/(3×10⁻²) = −45 J",
@@ -1508,13 +1500,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) A parallel plate capacitor (A) of capacitance C is charged by a battery to voltage V. The battery is disconnected and an uncharged capacitor (B) of capacitance 2C is connected across A. Find the ratio of\n(i) final charges on A and B.\n(ii) total electrostatic energy stored in A and B finally and that stored in A initially.",
     "solutionSteps": [
-      "[½ mark] Initially Q = CV; finally q_A = C_A V₁ and q_B = C_B V₁ (common potential V₁)",
-      "[½ mark] (i) q_A/q_B = C_A/C_B = 1/2",
-      "[½ mark] q_A + q_B = Q ⇒ q_A = Q/3 and q_B = 2Q/3",
-      "[1 mark] (ii) U_f/U_i = (q_A²/2C_A + q_B²/2C_B)/(Q²/2C_A) (alternatively U_f = ½(3C)(V/3)² and U_i = ½CV²)",
+      "[½ mark] Initially Q = CV; finally \\(q_{A}\\) = \\(C_{A}\\) V₁ and \\(q_{B}\\) = \\(C_{B}\\) V₁ (common potential V₁)",
+      "[½ mark] (i) \\(q_{A}\\)/\\(q_{B}\\) = \\(C_{A}\\)/\\(C_{B}\\) = 1/2",
+      "[½ mark] \\(q_{A}\\) + \\(q_{B}\\) = Q ⇒ \\(q_{A}\\) = Q/3 and \\(q_{B}\\) = 2Q/3",
+      "[1 mark] (ii) U_f/U_i = (\\(q_{A}\\)²/2\\(C_{A}\\) + \\(q_{B}\\)²/2\\(C_{B}\\))/(Q²/2\\(C_{A}\\)) (alternatively U_f = ½(3C)(V/3)² and U_i = ½CV²)",
       "[½ mark] U_f/U_i = 1/3"
     ],
-    "finalAnswer": "(i) q_A : q_B = 1 : 2; (ii) U_f/U_i = 1/3",
+    "finalAnswer": "(i) \\(q_{A}\\) : \\(q_{B}\\) = 1 : 2; (ii) U_f/U_i = 1/3",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/2/1",
@@ -1531,14 +1523,14 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(b) (i) Consider two identical point charges located at points (0, 0) and (a, 0).\n(1) Is there a point on the line joining them at which the electric field is zero ?\n(2) Is there a point on the line joining them at which the electric potential is zero ?\nJustify your answers for each case.\n(ii) State the significance of negative value of electrostatic potential energy of a system of charges.\nThree charges are placed at the corners of an equilateral triangle ABC of side 2.0 m as shown in figure (+4.0 µC at A, −4.0 µC at B, +2.0 µC at C). Calculate the electric potential energy of the system of three charges.",
+    "questionText": "(b) (i) Consider two identical point charges located at points (0, 0) and (a, 0).\n(1) Is there a point on the line joining them at which the electric field is zero ?\n(2) Is there a point on the line joining them at which the electric potential is zero ?\nJustify your answers for each case.\n(ii) State the significance of negative value of electrostatic potential energy of a system of charges.\nThree charges are placed at the corners of an equilateral triangle ABC of side 2.0 m as shown in figure (+4.0 μC at A, −4.0 μC at B, +2.0 μC at C). Calculate the electric potential energy of the system of three charges.",
     "solutionSteps": [
       "[½ mark] (i)(1) Yes, the electric field is zero at the midpoint",
       "[½ mark] Justification: the field is a vector and the two equal and opposite fields cancel there",
       "[½ mark] (2) No, the potential cannot be zero at any point on the line joining the charges",
       "[½ mark] Justification: potential is a scalar and the potentials of two identical charges add with the same sign, so the net potential cannot be zero",
       "[1 mark] (ii) A negative electrostatic potential energy signifies that the forces are attractive, i.e. the system is bound/stable",
-      "[½ mark] U = (1/4πε₀)(q_A q_B + q_B q_C + q_C q_A)/r",
+      "[½ mark] U = (1/4πε₀)(\\(q_{A}\\) \\(q_{B}\\) + \\(q_{B}\\) \\(q_{C}\\) + \\(q_{C}\\) \\(q_{A}\\))/r",
       "[½ mark] U = (9×10⁹/2)[(4)(−4) + (−4)(2) + (2)(4)] × 10⁻¹²",
       "[½ mark] U = (9×10⁹/2)[−16 − 8 + 8] × 10⁻¹²",
       "[½ mark] U = −7.2 × 10⁻² J"
@@ -1549,9 +1541,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q31B",
     "requiresDiagram": true,
-    "diagramDescription": "Equilateral triangle ABC of side 2.0 m with +4.0 µC at A (top), −4.0 µC at B (bottom left) and +2.0 µC at C (bottom right).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Equilateral triangle ABC of side 2.0 m with +4.0 μC at A (top), −4.0 μC at B (bottom left) and +2.0 μC at C (bottom right)."
   },
   {
     "id": "C12P-PYQ-2023-55-3-1-31B",
@@ -1570,13 +1560,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] SI unit: volt (J/C)",
       "[½ mark] (ii) Diagram: two capacitors C₁ and C₂ in series, each carrying the same charge Q",
       "[½ mark] V = V₁ + V₂ = Q/C₁ + Q/C₂",
-      "[½ mark] Q/C_eq = Q(1/C₁ + 1/C₂)",
-      "[½ mark] 1/C_eq = 1/C₁ + 1/C₂",
+      "[½ mark] Q/\\(C_{\\mathrm{eq}}\\) = Q(1/C₁ + 1/C₂)",
+      "[½ mark] 1/\\(C_{\\mathrm{eq}}\\) = 1/C₁ + 1/C₂",
       "[½ mark] (iii) U = K[Q(−q)/4a + Qq/3a − q²/5a]",
       "[½ mark] Setting U = 0: −Q/4 + Q/3 − q/5 = 0",
       "[1 mark] Q/12 = q/5, so Q = 12q/5"
     ],
-    "finalAnswer": "(ii) 1/C_eq = 1/C₁ + 1/C₂; (iii) Q = 12q/5",
+    "finalAnswer": "(ii) 1/\\(C_{\\mathrm{eq}}\\) = 1/C₁ + 1/C₂; (iii) Q = 12q/5",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/3/1",
@@ -1667,7 +1657,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The capacitors, each of 4 µF are to be connected in such a way that the effective capacitance of the combination is 6 µF. This can be achieved by connecting",
+    "questionText": "The capacitors, each of 4 μF are to be connected in such a way that the effective capacitance of the combination is 6 μF. This can be achieved by connecting",
     "options": [
       "All three in parallel",
       "All three in series",
@@ -1676,7 +1666,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "Two of them connected in series and the combination in parallel to the third.",
     "solutionSteps": [
-      "[1 mark] Option (C): Two 4 µF capacitors in series give 2 µF; in parallel with the third 4 µF this gives 6 µF."
+      "[1 mark] Option (C): Two 4 μF capacitors in series give 2 μF; in parallel with the third 4 μF this gives 6 μF."
     ],
     "finalAnswer": "Two of them connected in series and the combination in parallel to the third.",
     "isCompetencyBased": false,
@@ -1700,8 +1690,8 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] (i) Redrawing the network, two groups of capacitors are in parallel",
       "[½ mark] C_net = C + C = 2C",
       "[1 mark] (ii) Within the dielectric slab an induced electric field due to polarisation opposes the applied field, so the net field decreases (E = E₀ − E_p = E₀/K)",
-      "[½ mark] (iii)(a) V′ = Q_total/C_eq = Q/3C = V/3",
-      "[½ mark] (b) Charge on A finally Q_A′ = C × V/3 = Q/3",
+      "[½ mark] (iii)(a) V′ = Q_total/\\(C_{\\mathrm{eq}}\\) = Q/3C = V/3",
+      "[½ mark] (b) Charge on A finally \\(Q_{A}\\)′ = C × V/3 = Q/3",
       "[½ mark] Charge lost by A = Q − Q/3",
       "[½ mark] = 2Q/3"
     ],
@@ -1711,9 +1701,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q35",
     "requiresDiagram": true,
-    "diagramDescription": "Network of five capacitors C between points A and B (a bridge-like arrangement with a bottom capacitor); and for the OR part, a parallel plate capacitor with two dielectric slabs, 2K of thickness d/3 and K of thickness 2d/3, in series.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Network of five capacitors C between points A and B (a bridge-like arrangement with a bottom capacitor); and for the OR part, a parallel plate capacitor with two dielectric slabs, 2K of thickness d/3 and K of thickness 2d/3, in series."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-25A",
@@ -1728,12 +1716,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A uniform electric field E of 500 N/C is directed along +x axis. O, B and A are three points in the field having x and y coordinates (in cm) (0, 0), (4, 0) and (0, 3) respectively. Calculate the potential difference between the points (i) O and A, and (ii) O and B.",
     "solutionSteps": [
-      "[½ mark] (i) V_OA = E (x₂ − x₁)",
-      "[½ mark] V_OA = 500 × 0 = 0 V",
-      "[½ mark] (ii) V_OB = −E (x₂ − x₁)",
-      "[½ mark] V_OB = −500 × 4 × 10⁻² = −20 V"
+      "[½ mark] (i) \\(V_{\\mathrm{OA}}\\) = E (x₂ − x₁)",
+      "[½ mark] \\(V_{\\mathrm{OA}}\\) = 500 × 0 = 0 V",
+      "[½ mark] (ii) \\(V_{\\mathrm{OB}}\\) = −E (x₂ − x₁)",
+      "[½ mark] \\(V_{\\mathrm{OB}}\\) = −500 × 4 × 10⁻² = −20 V"
     ],
-    "finalAnswer": "V_OA = 0; V_OB = −20 V",
+    "finalAnswer": "\\(V_{\\mathrm{OA}}\\) = 0; \\(V_{\\mathrm{OB}}\\) = −20 V",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/C/1",
@@ -1750,7 +1738,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(b) Three point charges 1 µC, −1 µC and 2 µC are kept at the vertices A, B and C respectively of an equilateral triangle of side 1 m. A₁, B₁ and C₁ are the midpoints of the sides AB, BC and CA respectively. Calculate the net amount of work done in displacing the charge from A to A₁, from B to B₁ and from C to C₁.",
+    "questionText": "(b) Three point charges 1 μC, −1 μC and 2 μC are kept at the vertices A, B and C respectively of an equilateral triangle of side 1 m. A₁, B₁ and C₁ are the midpoints of the sides AB, BC and CA respectively. Calculate the net amount of work done in displacing the charge from A to A₁, from B to B₁ and from C to C₁.",
     "solutionSteps": [
       "[1 mark] Initial energy U_i = (k/r)[(1)(−1) + (−1)(2) + (2)(1)] × 10⁻¹² = −9 × 10⁻³ J",
       "[½ mark] Final energy (side 1/2 m): U_f = −18 × 10⁻³ J",
@@ -1773,9 +1761,9 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A parallel plate capacitor is an arrangement of two identical metal plates kept parallel, a small distance apart. The capacitance of a capacitor depends on the size and separation of the two plates and also on the dielectric constant of the medium between the plates. Like resistors, capacitors can also be arranged in series or parallel or a combination of both. By virtue of electric field between the plates, charged capacitors store energy.\n(a) The capacitance of a parallel plate capacitor increases from 10 µF to 80 µF on introducing a dielectric medium between the plates. Find the dielectric constant of the medium.\n(b) n capacitors, each of capacitance C, are connected in series. Find the equivalent capacitance of the combination.\n(c) A capacitor is charged to a potential (V) by connecting it to a battery. After some time, the battery is disconnected and a dielectric is introduced between the plates. How will the potential difference between the plates, and the energy stored in it be affected ? Justify your answer.\nOR\n(c) Find the equivalent capacitance between points A and B, if capacitance of each capacitor is C.",
+    "questionText": "A parallel plate capacitor is an arrangement of two identical metal plates kept parallel, a small distance apart. The capacitance of a capacitor depends on the size and separation of the two plates and also on the dielectric constant of the medium between the plates. Like resistors, capacitors can also be arranged in series or parallel or a combination of both. By virtue of electric field between the plates, charged capacitors store energy.\n(a) The capacitance of a parallel plate capacitor increases from 10 μF to 80 μF on introducing a dielectric medium between the plates. Find the dielectric constant of the medium.\n(b) n capacitors, each of capacitance C, are connected in series. Find the equivalent capacitance of the combination.\n(c) A capacitor is charged to a potential (V) by connecting it to a battery. After some time, the battery is disconnected and a dielectric is introduced between the plates. How will the potential difference between the plates, and the energy stored in it be affected ? Justify your answer.\nOR\n(c) Find the equivalent capacitance between points A and B, if capacitance of each capacitor is C.",
     "solutionSteps": [
-      "[1 mark] (a) K = C/C₀ = 80 µF/10 µF = 8",
+      "[1 mark] (a) K = C/C₀ = 80 μF/10 μF = 8",
       "[1 mark] (b) 1/C_s = 1/C + 1/C + … (n terms) = n/C, so C_s = C/n",
       "[1 mark] (c) The charge stays constant; C₂ = KC₁, so V₂ = Q/C₂ = V/K: the potential difference decreases by a factor 1/K",
       "[1 mark] U₂ = Q²/2C₂ = U₁/K: the energy stored decreases by a factor 1/K"
@@ -1829,7 +1817,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) Derive an expression for potential energy of an electric dipole p⃗ in an external uniform electric field E⃗. When is the potential energy of the dipole (1) maximum, and (2) minimum ?\n(ii) An electric dipole consists of point charges −1.0 pC and +1.0 pC located at (0, 0) and (3 mm, 4 mm) respectively in x – y plane. An electric field E⃗ = (1000 V/m) î is switched on in the region. Find the torque τ⃗ acting on the dipole.",
     "solutionSteps": [
-      "[½ mark] (i) Work done in rotating dipole from θ₀ to θ₁ by external torque: W = ∫(θ₀ to θ₁) τ_ext dθ",
+      "[½ mark] (i) Work done in rotating dipole from θ₀ to θ₁ by external torque: W = ∫(θ₀ to θ₁) \\(τ_{\\mathrm{ext}}\\) dθ",
       "[½ mark] W = ∫(θ₀ to θ₁) pE sin θ dθ",
       "[½ mark] W = pE (cos θ₀ − cos θ₁)",
       "[½ mark] Taking θ₀ = π/2 and θ₁ = θ: U(θ) = pE (cos(π/2) − cos θ) = −pE cos θ = −p⃗ · E⃗",
@@ -2077,10 +2065,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) Obtain the expression for the capacitance of a parallel plate capacitor with a dielectric medium between its plates.\n(ii) A charge of 6 μC is given to a hollow metallic sphere of radius 0.2 m. Find the potential at (i) the surface and (ii) the centre of the sphere.",
     "solutionSteps": [
-      "[½ mark] (i) When a dielectric slab is inserted between the plates of a capacitor, an induced charge density σ_p opposes the original charge density σ on the plates.",
-      "[½ mark] Electric field with dielectric medium: E = (σ − σ_p)/ε₀",
-      "[½ mark] Potential difference: V = E × d = [(σ − σ_p)/ε₀]d",
-      "[½ mark] Since (σ − σ_p) = σ/K",
+      "[½ mark] (i) When a dielectric slab is inserted between the plates of a capacitor, an induced charge density \\(σ_{p}\\) opposes the original charge density σ on the plates.",
+      "[½ mark] Electric field with dielectric medium: E = (σ − \\(σ_{p}\\))/ε₀",
+      "[½ mark] Potential difference: V = E × d = [(σ − \\(σ_{p}\\))/ε₀]d",
+      "[½ mark] Since (σ − \\(σ_{p}\\)) = σ/K",
       "[½ mark] V = σd/(ε₀K) = Qd/(Aε₀K)",
       "[½ mark] C = Q/V = Kε₀A/d",
       "[½ mark] (ii) Electric potential due to a point charge: V = (1/4πε₀)(q/r)",
@@ -2265,12 +2253,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two conducting spherical shells A and B of radii R and 2R are kept far apart and charged to the same charge density σ. They are connected by a wire. Obtain an expression for final potential of shell A.",
     "solutionSteps": [
-      "[½ mark] Charge on shell A: q_A = 4πR²σ",
-      "[½ mark] Charge on shell B: q_B = 4π(2R)²σ = 16πR²σ",
-      "[1 mark] After connection potentials are equal and total charge is conserved: q_A′ + q_B′ = 20πR²σ, with q_B′ = 2q_A′ ⇒ q_A′ = 20πR²σ/3",
-      "[1 mark] V_A′ = (1/4πε₀)(q_A′/R) = 5σR/(3ε₀)"
+      "[½ mark] Charge on shell A: \\(q_{A}\\) = 4πR²σ",
+      "[½ mark] Charge on shell B: \\(q_{B}\\) = 4π(2R)²σ = 16πR²σ",
+      "[1 mark] After connection potentials are equal and total charge is conserved: \\(q_{A}\\)′ + \\(q_{B}\\)′ = 20πR²σ, with \\(q_{B}\\)′ = 2\\(q_{A}\\)′ ⇒ \\(q_{A}\\)′ = 20πR²σ/3",
+      "[1 mark] \\(V_{A}\\)′ = (1/4πε₀)(\\(q_{A}\\)′/R) = 5σR/(3ε₀)"
     ],
-    "finalAnswer": "V_A = 5σR/(3ε₀)",
+    "finalAnswer": "\\(V_{A}\\) = 5σR/(3ε₀)",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/4/3",
@@ -2292,7 +2280,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[1 mark] (i) Option (D) HCl: it has a permanent dipole moment (polar molecule)",
       "[1 mark] (ii) Option (B): the net dipole moment of the induced dipoles is along the direction of the applied electric field",
       "[1 mark] (iii) Option (B): for an isolated capacitor Q is constant and C increases, so U = Q²/2C decreases; the field inside also decreases",
-      "[1 mark] (iv)(a) Option (C): C = ε₀A/[(d − d/5) + d/(5K)] = [5K/(4K+1)]C₀ [OR (b) Option (D) 3/16: U_series/U_parallel = (½ · 1.5C₀V²)/(½ · 8C₀V²) = 3/16]"
+      "[1 mark] (iv)(a) Option (C): C = ε₀A/[(d − d/5) + d/(5K)] = [5K/(4K+1)]C₀ [OR (b) Option (D) 3/16: U_series/\\(U_{\\mathrm{parallel}}\\) = (½ · 1.5C₀V²)/(½ · 8C₀V²) = 3/16]"
     ],
     "finalAnswer": "(i) D; (ii) B; (iii) B; (iv) (a) C / (b) D",
     "isCompetencyBased": true,
@@ -2340,7 +2328,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Two particles A and B of the same mass but having charges q and 4q respectively, are accelerated from rest through different potential differences V_A and V_B such that they attain same kinetic energies. The value of (V_A/V_B) is :",
+    "questionText": "Two particles A and B of the same mass but having charges q and 4q respectively, are accelerated from rest through different potential differences \\(V_{A}\\) and \\(V_{B}\\) such that they attain same kinetic energies. The value of (\\(V_{A}\\)/\\(V_{B}\\)) is :",
     "options": [
       "1/4",
       "1/2",
@@ -2349,7 +2337,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "4",
     "solutionSteps": [
-      "[1 mark] Option (D): K = qV, so q·V_A = 4q·V_B and V_A/V_B = 4."
+      "[1 mark] Option (D): K = qV, so q·\\(V_{A}\\) = 4q·\\(V_{B}\\) and \\(V_{A}\\)/\\(V_{B}\\) = 4."
     ],
     "finalAnswer": "4",
     "isCompetencyBased": false,
@@ -2396,7 +2384,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Two point charges of 10 µC and 20 µC are located at points (−4 cm, 0, 0) and (5 cm, 0, 0) respectively, in a region with electric field E = A/r², where A = 2 × 10⁶ N C⁻¹ m² and r is the position vector of the point under consideration. Calculate the electrostatic potential energy of the system.",
+    "questionText": "Two point charges of 10 μC and 20 μC are located at points (−4 cm, 0, 0) and (5 cm, 0, 0) respectively, in a region with electric field E = A/r², where A = 2 × 10⁶ N C⁻¹ m² and r is the position vector of the point under consideration. Calculate the electrostatic potential energy of the system.",
     "solutionSteps": [
       "[1 mark] U = kq₁q₂/r₁₂ + q₁V₁ + q₂V₂",
       "[½ mark] kq₁q₂/r₁₂ = 9 × 10⁹ × 10 × 10⁻⁶ × 20 × 10⁻⁶/(9 × 10⁻²) = 20 J",
@@ -2423,16 +2411,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "A conducting sphere of radius R is given a charge Q. Consider three points A, B and C — A at the centre, B at a distance R/2 from the centre and C on the surface of the sphere. The electric potentials at these points are such that :",
     "options": [
-      "V_A = V_B = V_C",
-      "V_A = V_B ≠ V_C",
-      "V_A ≠ V_B ≠ V_C",
-      "V_A ≠ V_B = V_C"
+      "\\(V_{A}\\) = \\(V_{B}\\) = \\(V_{C}\\)",
+      "\\(V_{A}\\) = \\(V_{B}\\) ≠ \\(V_{C}\\)",
+      "\\(V_{A}\\) ≠ \\(V_{B}\\) ≠ \\(V_{C}\\)",
+      "\\(V_{A}\\) ≠ \\(V_{B}\\) = \\(V_{C}\\)"
     ],
-    "answer": "V_A = V_B = V_C",
+    "answer": "\\(V_{A}\\) = \\(V_{B}\\) = \\(V_{C}\\)",
     "solutionSteps": [
       "[1 mark] Option (A): The potential is constant inside a conductor and equal to the surface value."
     ],
-    "finalAnswer": "V_A = V_B = V_C",
+    "finalAnswer": "\\(V_{A}\\) = \\(V_{B}\\) = \\(V_{C}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/S/2",
@@ -2449,18 +2437,18 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The capacitance of a parallel plate capacitor is 10 µF when the distance between its plates is 8 cm. If the distance between the plates is halved, the capacitance will become :",
+    "questionText": "The capacitance of a parallel plate capacitor is 10 μF when the distance between its plates is 8 cm. If the distance between the plates is halved, the capacitance will become :",
     "options": [
-      "10 µF",
-      "15 µF",
-      "20 µF",
-      "40 µF"
+      "10 μF",
+      "15 μF",
+      "20 μF",
+      "40 μF"
     ],
-    "answer": "20 µF",
+    "answer": "20 μF",
     "solutionSteps": [
-      "[1 mark] Option (C): C = ε₀A/d, so halving d doubles C to 20 µF."
+      "[1 mark] Option (C): C = ε₀A/d, so halving d doubles C to 20 μF."
     ],
-    "finalAnswer": "20 µF",
+    "finalAnswer": "20 μF",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/S/2",
@@ -2477,12 +2465,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A circuit consisting of a capacitor C, a resistor of resistance R and an ideal battery of emf V, as shown in figure is known as RC series circuit. As soon as the circuit is completed by closing key S₁ (keeping S₂ open) charges begin to flow between the capacitor plates and the battery terminals. The charge on the capacitor increases and consequently the potential difference V_c (= q/C) across the capacitor also increases with time. When this potential difference equals the potential difference across the battery, the capacitor is fully charged (Q = VC). During this process of charging, the charge q on the capacitor changes with time t as q = Q[1 – e^(–t/RC)]. The charging current can be obtained by differentiating it and using d/dx(e^(mx)) = me^(mx). Consider the case when R = 20 kΩ, C = 500 μF and V = 10 V.\n(i) The final charge on the capacitor, when key S₁ is closed and S₂ is open, is\n(A) 5 μC (B) 5 mC (C) 25 mC (D) 0.1 C\n(ii) For sufficient time the key S₁ is closed and S₂ is open. Now key S₂ is closed and S₁ is open. What is the final charge on the capacitor ?\n(A) Zero (B) 5 mC (C) 2.5 mC (D) 5 μC\n(iii) The dimensional formula for RC is\n(A) [ML²T⁻³A⁻²] (B) [M⁰L⁰T⁻¹A⁰] (C) [M⁻¹L⁻²T⁴A²] (D) [M⁰L⁰TA⁰]\n(iv) The key S₁ is closed and S₂ is open. The value of current in the resistor after 5 seconds, is\n(A) (1/2√e) mA (B) √e mA (C) (1/√e) mA (D) (1/2e) mA\nOR\n(iv) The key S₁ is closed and S₂ is open. The initial value of charging current in the resistor, is\n(A) 5 mA (B) 0.5 mA (C) 2 mA (D) 1 mA",
+    "questionText": "A circuit consisting of a capacitor C, a resistor of resistance R and an ideal battery of emf V, as shown in figure is known as RC series circuit. As soon as the circuit is completed by closing key S₁ (keeping S₂ open) charges begin to flow between the capacitor plates and the battery terminals. The charge on the capacitor increases and consequently the potential difference V_c (= q/C) across the capacitor also increases with time. When this potential difference equals the potential difference across the battery, the capacitor is fully charged (Q = \\(V_{C}\\)). During this process of charging, the charge q on the capacitor changes with time t as q = Q[1 − e^(−t/RC)]. The charging current can be obtained by differentiating it and using d/dx(e^(mx)) = me^(mx). Consider the case when R = 20 kΩ, C = 500 μF and V = 10 V.\n(i) The final charge on the capacitor, when key S₁ is closed and S₂ is open, is\n(A) 5 μC (B) 5 mC (C) 25 mC (D) 0.1 C\n(ii) For sufficient time the key S₁ is closed and S₂ is open. Now key S₂ is closed and S₁ is open. What is the final charge on the capacitor ?\n(A) Zero (B) 5 mC (C) 2.5 mC (D) 5 μC\n(iii) The dimensional formula for RC is\n(A) [ML²T⁻³A⁻²] (B) [M⁰L⁰T⁻¹A⁰] (C) [M⁻¹L⁻²T⁴A²] (D) [M⁰L⁰TA⁰]\n(iv) The key S₁ is closed and S₂ is open. The value of current in the resistor after 5 seconds, is\n(A) (1/2√e) mA (B) √e mA (C) (1/√e) mA (D) (1/2e) mA\nOR\n(iv) The key S₁ is closed and S₂ is open. The initial value of charging current in the resistor, is\n(A) 5 mA (B) 0.5 mA (C) 2 mA (D) 1 mA",
     "solutionSteps": [
       "[1 mark] (i) Option (B): Q = CV = 500 μF × 10 V = 5 mC",
       "[1 mark] (ii) Option (A): with S₂ closed and S₁ open the capacitor discharges through R, final charge is zero",
       "[1 mark] (iii) Option (D): RC is a time constant, dimension [M⁰L⁰T A⁰]",
-      "[1 mark] (iv) Option (A): RC = 10 s, I = (V/R)e^(–t/RC) = 0.5 mA × e^(–0.5) = (1/2√e) mA. OR (iv) Option (B): I₀ = V/R = 10/20×10³ = 0.5 mA"
+      "[1 mark] (iv) Option (A): RC = 10 s, I = (V/R)e^(−t/RC) = 0.5 mA × e^(−0.5) = (1/2√e) mA. OR (iv) Option (B): I₀ = V/R = 10/20×10³ = 0.5 mA"
     ],
     "finalAnswer": "(i) B, (ii) A, (iii) D, (iv) A  [OR (iv) B]",
     "isCompetencyBased": true,
@@ -2490,9 +2478,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q29",
     "requiresDiagram": true,
-    "diagramDescription": "RC series circuit: capacitor C and resistor R in series with a battery of emf V through two keys S₁ and S₂ (S₂ connects the capacitor branch for discharge).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "RC series circuit: capacitor C and resistor R in series with a battery of emf V through two keys S₁ and S₂ (S₂ connects the capacitor branch for discharge)."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-31A",
@@ -2505,11 +2491,11 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(i) Two point charges 5 μC and –1 μC are placed at points (–3 cm, 0, 0) and (3 cm, 0, 0) respectively. An external electric field E⃗ = (A/r²) r̂ where A = 3 × 10⁵ Vm is switched on in the region. Calculate the change in electrostatic energy of the system due to the electric field.\n(ii) A system of two conductors is placed in air and they have net charge of +80 μC and –80 μC which causes a potential difference of 16 V between them.\n(1) Find the capacitance of the system.\n(2) If the air between the capacitor is replaced by a dielectric medium of dielectric constant 3, what will be the potential difference between the two conductors ?\n(3) If the charges on two conductors are changed to +160 μC and –160 μC, will the capacitance of the system change ? Give reason for your answer.",
+    "questionText": "(i) Two point charges 5 μC and −1 μC are placed at points (−3 cm, 0, 0) and (3 cm, 0, 0) respectively. An external electric field E⃗ = (A/r²) r̂ where A = 3 × 10⁵ Vm is switched on in the region. Calculate the change in electrostatic energy of the system due to the electric field.\n(ii) A system of two conductors is placed in air and they have net charge of +80 μC and −80 μC which causes a potential difference of 16 V between them.\n(1) Find the capacitance of the system.\n(2) If the air between the capacitor is replaced by a dielectric medium of dielectric constant 3, what will be the potential difference between the two conductors ?\n(3) If the charges on two conductors are changed to +160 μC and −160 μC, will the capacitance of the system change ? Give reason for your answer.",
     "solutionSteps": [
       "[½ mark] (i) Potential due to the field V = 3×10⁵/r; initial energy U_i = kq₁q₂/r₁₂",
       "[½ mark] Final energy U_f = kq₁q₂/r₁₂ + q₁V(r₁) + q₂V(r₂)",
-      "[½ mark] ΔU = q₁V(r₁) + q₂V(r₂) = (5×10⁻⁶ × 3×10⁵)/(3×10⁻²) + (–1×10⁻⁶ × 3×10⁵)/(3×10⁻²)",
+      "[½ mark] ΔU = q₁V(r₁) + q₂V(r₂) = (5×10⁻⁶ × 3×10⁵)/(3×10⁻²) + (−1×10⁻⁶ × 3×10⁵)/(3×10⁻²)",
       "[½ mark] ΔU = 40 J",
       "[1 mark] (ii)(1) C = Q/V = 80 μC/16 V = 5 μF",
       "[½ mark] (2) C' = KC = 15 μF",
@@ -2551,9 +2537,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/1/2",
     "sourcePaper": "CBSE Board 2025 · 55/1/2 · Q1",
     "requiresDiagram": true,
-    "diagramDescription": "Four curved equipotential lines labelled 25 V, 20 V, 15 V, 10 V; a charge Q at the lower end with four straight paths A, B, C, D reaching different equipotentials.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four curved equipotential lines labelled 25 V, 20 V, 15 V, 10 V; a charge Q at the lower end with four straight paths A, B, C, D reaching different equipotentials."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-17B",
@@ -2569,19 +2553,17 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "In the circuit three ideal cells of e.m.f. V, V and 2V are connected to a resistor of resistance R, a capacitor of capacitance C and another resistor of resistance 2R as shown in figure. In the steady state find (i) the potential difference between P and Q and (ii) potential difference across capacitor C.",
     "solutionSteps": [
       "[½ mark] Steady state: no current through C; loop current i = (2V – V)/(R + 2R) = V/3R",
-      "[½ mark] (i) V_P – V_Q = –V – iR",
-      "[½ mark] V_P – V_Q = –4V/3",
-      "[½ mark] (ii) V_P – V_Q = –V + V_C gives V_C = –V/3 (magnitude V/3)"
+      "[½ mark] (i) \\(V_{P}\\) − \\(V_{Q}\\) = −V – iR",
+      "[½ mark] \\(V_{P}\\) − \\(V_{Q}\\) = −4V/3",
+      "[½ mark] (ii) \\(V_{P}\\) − \\(V_{Q}\\) = −V + \\(V_{C}\\) gives \\(V_{C}\\) = −V/3 (magnitude V/3)"
     ],
-    "finalAnswer": "V_P – V_Q = –4V/3; V_C = –V/3",
+    "finalAnswer": "\\(V_{P}\\) − \\(V_{Q}\\) = −4V/3; \\(V_{C}\\) = −V/3",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q17B",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit with three branches between P and Q: top branch cell V in series with R; middle branch cell V in series with capacitor C; bottom branch cell 2V in series with 2R.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit with three branches between P and Q: top branch cell V in series with R; middle branch cell V in series with capacitor C; bottom branch cell 2V in series with 2R."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-29",
@@ -2594,12 +2576,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A parallel plate capacitor has two parallel plates which are separated by an insulating medium like air, mica, etc. When the plates are connected to the terminals of a battery, they get equal and opposite charges and an electric field is set up in between them. This electric field between the two plates depends upon the potential difference applied, the separation of the plates and nature of the medium between the plates.\n(i) The electric field between the plates of a parallel plate capacitor is E. Now the separation between the plates is doubled and simultaneously the applied potential difference between the plates is reduced to half of its initial value. The new value of the electric field between the plates will be :\n(A) E (B) 2E (C) E/4 (D) E/2\n(ii) A constant electric field is to be maintained between the two plates of a capacitor whose separation d changes with time. Which of the graphs correctly depict the potential difference (V) to be applied between the plates as a function of separation between the plates (d) to maintain the constant electric field ? [graphs (A)-(D)]\n(iii) In the figure, P, Q are the two parallel plates of a capacitor. Plate Q is at positive potential with respect to plate P. MN is an imaginary line drawn perpendicular to the plates. Which of the graphs shows correctly the variations of the magnitude of electric field strength E along the line MN ? [graphs (A)-(D)]\n(iv) Three parallel plates are placed above each other with equal displacement d⃗ between neighbouring plates. The electric field between the first pair of the plates is E⃗₁ and the electric field between the second pair of the plates is E⃗₂. The potential difference between the third and the first plate is –\n(A) (E⃗₁ + E⃗₂)·d⃗ (B) (E⃗₁ – E⃗₂)·d⃗ (C) (E⃗₂ – E⃗₁)·d⃗ (D) d(E₁ + E₂)/2\nOR\n(iv) A material of dielectric constant K is filled in a parallel plate capacitor of capacitance C. The new value of its capacitance becomes\n(A) C (B) C/K (C) CK (D) C(1 + 1/K)",
+    "questionText": "A parallel plate capacitor has two parallel plates which are separated by an insulating medium like air, mica, etc. When the plates are connected to the terminals of a battery, they get equal and opposite charges and an electric field is set up in between them. This electric field between the two plates depends upon the potential difference applied, the separation of the plates and nature of the medium between the plates.\n(i) The electric field between the plates of a parallel plate capacitor is E. Now the separation between the plates is doubled and simultaneously the applied potential difference between the plates is reduced to half of its initial value. The new value of the electric field between the plates will be :\n(A) E (B) 2E (C) E/4 (D) E/2\n(ii) A constant electric field is to be maintained between the two plates of a capacitor whose separation d changes with time. Which of the graphs correctly depict the potential difference (V) to be applied between the plates as a function of separation between the plates (d) to maintain the constant electric field ? [graphs (A)-(D)]\n(iii) In the figure, P, Q are the two parallel plates of a capacitor. Plate Q is at positive potential with respect to plate P. MN is an imaginary line drawn perpendicular to the plates. Which of the graphs shows correctly the variations of the magnitude of electric field strength E along the line MN ? [graphs (A)-(D)]\n(iv) Three parallel plates are placed above each other with equal displacement d⃗ between neighbouring plates. The electric field between the first pair of the plates is E⃗₁ and the electric field between the second pair of the plates is E⃗₂. The potential difference between the third and the first plate is –\n(A) (E⃗₁ + E⃗₂)·d⃗ (B) (E⃗₁ − E⃗₂)·d⃗ (C) (E⃗₂ − E⃗₁)·d⃗ (D) d(E₁ + E₂)/2\nOR\n(iv) A material of dielectric constant K is filled in a parallel plate capacitor of capacitance C. The new value of its capacitance becomes\n(A) C (B) C/K (C) CK (D) C(1 + 1/K)",
     "solutionSteps": [
       "[1 mark] (i) Option (C): E = V/d; V → V/2 and d → 2d gives E' = E/4",
       "[1 mark] (ii) Option (D): V = Ed with E constant, so V is a straight line through the origin rising with d",
       "[1 mark] (iii) Option (C): E is uniform (constant) between the plates, along MN",
-      "[1 mark] (iv) Option (A): V₃ – V₁ = (E⃗₁ + E⃗₂)·d⃗. OR Option (C): C' = KC"
+      "[1 mark] (iv) Option (A): V₃ − V₁ = (E⃗₁ + E⃗₂)·d⃗. OR Option (C): C' = KC"
     ],
     "finalAnswer": "(i) C, (ii) D, (iii) C, (iv) A [OR (iv) C]",
     "isCompetencyBased": true,
@@ -2607,9 +2589,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q29",
     "requiresDiagram": true,
-    "diagramDescription": "(ii) Four V-d graphs: (A) concave rising curve, (B) falling straight line, (C) convex rising curve, (D) straight line through origin rising; (iii) parallel plates P (top) and Q (bottom) with line MN and four E-versus-position graphs (A)-(D).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "(ii) Four V-d graphs: (A) concave rising curve, (B) falling straight line, (C) convex rising curve, (D) straight line through origin rising; (iii) parallel plates P (top) and Q (bottom) with line MN and four E-versus-position graphs (A)-(D)."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-31A",
@@ -2625,15 +2605,15 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "(i) A small conducting sphere A of radius r charged to a potential V, is enclosed by a spherical conducting shell B of radius R. If A and B are connected by a thin wire, calculate the final potential on sphere A and shell B.\n(ii) Write two characteristics of equipotential surfaces. A uniform electric field of 50 NC⁻¹ is set up in a region along +x axis. If the potential at the origin (0, 0) is 220 V, find the potential at a point (4m, 3m).",
     "solutionSteps": [
       "[½ mark] (i) Charge on sphere A: Q = 4πε₀rV",
-      "[½ mark] On connecting, the charge moves to shell B: V_B = (1/4πε₀)(4πε₀rV)/R = rV/R",
+      "[½ mark] On connecting, the charge moves to shell B: \\(V_{B}\\) = (1/4πε₀)(4πε₀rV)/R = rV/R",
       "[1 mark] Final potential of A = final potential of B = rV/R",
       "[1 mark] (ii) Two characteristics, e.g. potential same at all points of the surface; surface normal to the electric field; zero work in moving a charge on it",
-      "[½ mark] V₀ – V = Ed = 50 × 4",
-      "[½ mark] V₀ – V = 200 V",
-      "[½ mark] V = 220 – 200",
+      "[½ mark] V₀ − V = Ed = 50 × 4",
+      "[½ mark] V₀ − V = 200 V",
+      "[½ mark] V = 220 − 200",
       "[½ mark] V = 20 V"
     ],
-    "finalAnswer": "V_A = V_B = rV/R; V = 20 V",
+    "finalAnswer": "\\(V_{A}\\) = \\(V_{B}\\) = rV/R; V = 20 V",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -2765,10 +2745,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[½ mark] Total charge: Q = q₁ + q₂ = 56πR²σ",
       "[½ mark] After connecting by a wire, potentials are equal: kq/R = k(Q - q)/(2R)",
       "[½ mark] Solving for final charges: 2q = Q - q ⇒ q = Q/3 = 56πR²σ/3, and Q - q = 112πR²σ/3",
-      "[½ mark] Final charge density on A: σ_A = (56πR²σ/3) / (4πR²) = (14/3)σ",
-      "[½ mark] Final charge density on B: σ_B = (112πR²σ/3) / (4π(2R)²) = (7/3)σ"
+      "[½ mark] Final charge density on A: \\(σ_{A}\\) = (56πR²σ/3) / (4πR²) = (14/3)σ",
+      "[½ mark] Final charge density on B: \\(σ_{B}\\) = (112πR²σ/3) / (4π(2R)²) = (7/3)σ"
     ],
-    "finalAnswer": "σ_A = (14/3)σ, σ_B = (7/3)σ",
+    "finalAnswer": "\\(σ_{A}\\) = (14/3)σ, \\(σ_{B}\\) = (7/3)σ",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/5/1",
@@ -2894,10 +2874,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A capacitor is a system of two conductors separated by an insulator. In practice, the two conductors have charges Q and −Q with potential difference V = V₁ − V₂ between them. The ratio Q/V is a constant, denoted by C and is called the capacitance of the capacitor. It is independent of Q or V. It depends only on the geometrical configuration (shape, size, separation) of the two conductors and the medium separating the conductors. When a parallel plate capacitor is charged, the electric field E₀ is localised between the plates and is uniform throughout. When a slab of a dielectric is inserted between the charged plates (charge density σ), the dielectric is polarised by the field. Consequently opposite charges appear on the faces of the slab, near the plates, with surface charge density of magnitude σ_p. For a linear dielectric σ_p is proportional to E₀. Introduction of a dielectric changes the electric field, and hence, the capacitance of a capacitor, and hence, the energy stored in the capacitor.\nLike resistors, capacitors can also be arranged in series or in parallel or in a combination of series and parallel.\n(i) Consider a capacitor of capacitance C, with plate area A and plate separation d, filled with air [Fig. (a)]. The distance between the plates is increased to 2d and one of the plates is shifted as shown in Fig. (b). The capacitance of the new system now is:\n(A) C/4  (B) C/2  (C) 2C  (D) 4C\n(ii) A slab (area A and thickness d₁) of a linear dielectric of dielectric constant K is inserted between charged plates (charge density σ) of a parallel plate capacitor [plate area A and plate separation d (> d₁)] and opposite charges with charge density of magnitude σ_p appear on the faces of the slab. The dielectric constant K is given by:\n(A) (σ + σ_p)/σ  (B) σ/(σ − σ_p)  (C) (σ + σ_p)/σ_p  (D) σ/σ_p\n(iii) An electric field E is established between the plates of an air filled parallel plate capacitor, with charges Q and −Q. V is the volume of the space enclosed between the plates. The energy stored in the capacitor is:\n(A) ½ ε₀E²  (B) ε₀Q²E  (C) ½ ε₀E²V  (D) ε₀EQV\n(iv)(a) Three capacitors A, B and M, each of capacitance C are connected to a capacitor N of capacitance 2C and a battery as shown in the figure. If the charges on A and N are Q and Q' respectively, then Q'/Q is:\n(A) 1/6  (B) 1/3  (C) 3  (D) 6\nOR\n(iv)(b) A slab (area A and thickness d/2) of dielectric constant K is inserted in a parallel plate capacitor of plate area A and plate separation d. If C and C₀ are the capacitances of the capacitors with and without the dielectric, then C/C₀ is:\n(A) (K + 1)/2K  (B) 2K/(K + 1)  (C) K/(K − 1)  (D) (K − 1)/K",
+    "questionText": "A capacitor is a system of two conductors separated by an insulator. In practice, the two conductors have charges Q and −Q with potential difference V = V₁ − V₂ between them. The ratio Q/V is a constant, denoted by C and is called the capacitance of the capacitor. It is independent of Q or V. It depends only on the geometrical configuration (shape, size, separation) of the two conductors and the medium separating the conductors. When a parallel plate capacitor is charged, the electric field E₀ is localised between the plates and is uniform throughout. When a slab of a dielectric is inserted between the charged plates (charge density σ), the dielectric is polarised by the field. Consequently opposite charges appear on the faces of the slab, near the plates, with surface charge density of magnitude \\(σ_{p}\\). For a linear dielectric \\(σ_{p}\\) is proportional to E₀. Introduction of a dielectric changes the electric field, and hence, the capacitance of a capacitor, and hence, the energy stored in the capacitor.\nLike resistors, capacitors can also be arranged in series or in parallel or in a combination of series and parallel.\n(i) Consider a capacitor of capacitance C, with plate area A and plate separation d, filled with air [Fig. (a)]. The distance between the plates is increased to 2d and one of the plates is shifted as shown in Fig. (b). The capacitance of the new system now is:\n(A) C/4  (B) C/2  (C) 2C  (D) 4C\n(ii) A slab (area A and thickness d₁) of a linear dielectric of dielectric constant K is inserted between charged plates (charge density σ) of a parallel plate capacitor [plate area A and plate separation d (> d₁)] and opposite charges with charge density of magnitude \\(σ_{p}\\) appear on the faces of the slab. The dielectric constant K is given by:\n(A) (σ + \\(σ_{p}\\))/σ  (B) σ/(σ − \\(σ_{p}\\))  (C) (σ + \\(σ_{p}\\))/\\(σ_{p}\\)  (D) σ/\\(σ_{p}\\)\n(iii) An electric field E is established between the plates of an air filled parallel plate capacitor, with charges Q and −Q. V is the volume of the space enclosed between the plates. The energy stored in the capacitor is:\n(A) ½ ε₀E²  (B) ε₀Q²E  (C) ½ ε₀E²V  (D) ε₀EQV\n(iv)(a) Three capacitors A, B and M, each of capacitance C are connected to a capacitor N of capacitance 2C and a battery as shown in the figure. If the charges on A and N are Q and Q' respectively, then Q'/Q is:\n(A) 1/6  (B) 1/3  (C) 3  (D) 6\nOR\n(iv)(b) A slab (area A and thickness d/2) of dielectric constant K is inserted in a parallel plate capacitor of plate area A and plate separation d. If C and C₀ are the capacitances of the capacitors with and without the dielectric, then C/C₀ is:\n(A) (K + 1)/2K  (B) 2K/(K + 1)  (C) K/(K − 1)  (D) (K − 1)/K",
     "solutionSteps": [
       "[1 mark] (i) Option (A) C/4: Overlapping area becomes A/2 and separation becomes 2d, so C' = ε₀(A/2)/(2d) = C/4.",
-      "[1 mark] (ii) Option (B) σ/(σ − σ_p): K = E₀/E = (σ/ε₀)/((σ − σ_p)/ε₀) = σ/(σ − σ_p).",
+      "[1 mark] (ii) Option (B) σ/(σ − \\(σ_{p}\\)): K = E₀/E = (σ/ε₀)/((σ − \\(σ_{p}\\))/ε₀) = σ/(σ − \\(σ_{p}\\)).",
       "[1 mark] (iii) Option (C) ½ ε₀E²V: Energy density u = ½ ε₀E², so total energy U = uV = ½ ε₀E²V.",
       "[1 mark] (iv)(a) Option (D) 6: A, B, M in series have C_s = C/3 so Q = CV/3, while N has Q' = 2CV, hence Q'/Q = 6. OR (iv)(b) Option (B) 2K/(K + 1): C = ε₀A / (d/2 + d/(2K)) = 2KC₀/(K + 1)."
     ],
@@ -2923,10 +2903,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "(a) (i) The electric field in a region is given by E⃗ = 40x î N/C. Find the amount of work done in taking a unit positive charge from a point (0, 3m) to the point (5m, 0).\n(ii) A charge Q is distributed over two concentric hollow spheres of radii r and R (> r) such that their surface charge densities are equal. Find :\n(I) the electric field, and\n(II) the potential\nat their common centre.",
     "solutionSteps": [
       "[½ mark] (i) V = −∫ E⃗ · dr⃗ = −∫ 40x dx = −20x²",
-      "[½ mark] Potential at A (0, 3m), V_A = 0; Potential at B (5m, 0), V_B = −500 V",
-      "[½ mark] Work done W = q(V_B − V_A) = 1(−500 − 0)",
+      "[½ mark] Potential at A (0, 3m), \\(V_{A}\\) = 0; Potential at B (5m, 0), \\(V_{B}\\) = −500 V",
+      "[½ mark] Work done W = q(\\(V_{B}\\) − \\(V_{A}\\)) = 1(−500 − 0)",
       "[½ mark] W = −500 J",
-      "[1 mark] (ii)(I) Electric field at the common centre will be zero as the charge enclosed by the inner sphere is zero. (Alternatively: q_en = 0 [½ mark] ⇒ φ_E = ∮ E⃗ · ds⃗ = 0 ⇒ E = 0 [½ mark])",
+      "[1 mark] (ii)(I) Electric field at the common centre will be zero as the charge enclosed by the inner sphere is zero. (Alternatively: \\(q_{\\mathrm{en}}\\) = 0 [½ mark] ⇒ \\(φ_{E}\\) = ∮ E⃗ · ds⃗ = 0 ⇒ E = 0 [½ mark])",
       "[½ mark] (ii)(II) Surface charge densities are equal: q/(4πr²) = (Q − q)/(4πR²)",
       "[½ mark] q = Qr²/(R² + r²)",
       "[½ mark] Potential at common centre: V = kq/r + k(Q − q)/R",
@@ -3065,16 +3045,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Two point charges of –5 μC and 2 μC are located in free space at (–4 cm, 0) and (6 cm, 0) respectively.\n(a) Calculate the amount of work done to separate the two charges at infinite distance.\n(b) If this system of charges was initially kept in an electric field E = A/r², where A = 8 × 10⁴ N C⁻¹ m², calculate the electrostatic potential energy of the system.",
+    "questionText": "Two point charges of −5 μC and 2 μC are located in free space at (−4 cm, 0) and (6 cm, 0) respectively.\n(a) Calculate the amount of work done to separate the two charges at infinite distance.\n(b) If this system of charges was initially kept in an electric field E = A/r², where A = 8 × 10⁴ N C⁻¹ m², calculate the electrostatic potential energy of the system.",
     "solutionSteps": [
       "[½ mark] (a) U = kq₁q₂/r with r = 10 cm",
-      "[½ mark] U = –(9×10⁹ × 5×10⁻⁶ × 2×10⁻⁶)/(10×10⁻²) = –0.9 J, so W = U(∞) – U(r) = 0.9 J",
-      "[½ mark] (b) E = –dV/dr with E = A/r² gives V = A/r",
+      "[½ mark] U = −(9×10⁹ × 5×10⁻⁶ × 2×10⁻⁶)/(10×10⁻²) = −0.9 J, so W = U(∞) − U(r) = 0.9 J",
+      "[½ mark] (b) E = −dV/dr with E = A/r² gives V = A/r",
       "[½ mark] V₁ = 8×10⁴/(4×10⁻²) = 2×10⁶ V; V₂ = 8×10⁴/(6×10⁻²) ≈ 1.33×10⁶ V",
-      "[½ mark] U = q₁V₁ + q₂V₂ + kq₁q₂/r = (–5×10⁻⁶)(2×10⁶) + (2×10⁻⁶)(1.33×10⁶) – 0.9",
-      "[½ mark] U = –10 + 2.67 – 0.9 ≈ –8.2 J (the scheme writes 8.24 J)"
+      "[½ mark] U = q₁V₁ + q₂V₂ + kq₁q₂/r = (−5×10⁻⁶)(2×10⁶) + (2×10⁻⁶)(1.33×10⁶) − 0.9",
+      "[½ mark] U = −10 + 2.67 − 0.9 ≈ −8.2 J (the scheme writes 8.24 J)"
     ],
-    "finalAnswer": "(a) 0.9 J; (b) U ≈ –8.2 J (official scheme: 8.24 J)",
+    "finalAnswer": "(a) 0.9 J; (b) U ≈ −8.2 J (official scheme: 8.24 J)",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/7/2",
@@ -3092,16 +3072,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "In the circuit shown, the charge on the left plate of 20 μF capacitor is –50 μC. The charge on the right plate of the 12 μF capacitor is :",
+    "questionText": "In the circuit shown, the charge on the left plate of 20 μF capacitor is −50 μC. The charge on the right plate of the 12 μF capacitor is :",
     "options": [
       "20 μC",
-      "–20 μC",
+      "−20 μC",
       "30 μC",
-      "–30 μC"
+      "−30 μC"
     ],
     "answer": "30 μC",
     "solutionSteps": [
-      "[1 mark] Option (C): The 20 μF capacitor carries 50 μC on its right plate, which is shared by the parallel 12 μF and 8 μF capacitors in the ratio of their capacitances (12 : 8), so the 12 μF capacitor holds 30 μC: its left plate is –30 μC and its right plate is +30 μC."
+      "[1 mark] Option (C): The 20 μF capacitor carries 50 μC on its right plate, which is shared by the parallel 12 μF and 8 μF capacitors in the ratio of their capacitances (12 : 8), so the 12 μF capacitor holds 30 μC: its left plate is −30 μC and its right plate is +30 μC."
     ],
     "finalAnswer": "30 μC",
     "isCompetencyBased": true,
@@ -3153,20 +3133,20 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "(a) (i) A parallel plate capacitor A of capacitance C is charged by a battery to a potential 'V'. The battery is disconnected and an uncharged identical capacitor B is connected across it. Calculate for the capacitor A the new value of the :\n(I) charge\n(II) potential difference\n(III) energy stored\nJustify your answers.\n(ii) Draw the pattern of electric field lines due to :\n(I) positively charged conducting sphere, and\n(II) an electric dipole.",
     "solutionSteps": [
       "[½ mark] (I) Charge on A becomes half: charge flows from A (higher potential) to B (lower potential) until potentials are equal",
-      "[½ mark] Justification: q_A' = C V_common = C(V/2) = CV/2 = q_A/2",
-      "[½ mark] (II) Potential difference becomes half: V_common = (q_A + q_B)/(C_A + C_B) = CV/2C",
+      "[½ mark] Justification: \\(q_{A}\\)' = C V_common = C(V/2) = CV/2 = \\(q_{A}\\)/2",
+      "[½ mark] (II) Potential difference becomes half: V_common = (\\(q_{A}\\) + \\(q_{B}\\))/(\\(C_{A}\\) + \\(C_{B}\\)) = CV/2C",
       "[½ mark] V_common = V/2",
-      "[½ mark] (III) Energy stored becomes one fourth: U_A = ½CV²",
-      "[½ mark] U_A' = ½C(V/2)² = U_A/4",
+      "[½ mark] (III) Energy stored becomes one fourth: \\(U_{A}\\) = ½CV²",
+      "[½ mark] \\(U_{A}\\)' = ½C(V/2)² = \\(U_{A}\\)/4",
       "[1 mark] (ii)(I) Diagram: field lines of a positively charged conducting sphere: radial, outward, normal to the surface, none inside",
-      "[1 mark] (II) Diagram: field lines of an electric dipole from +q to –q, curved and never crossing"
+      "[1 mark] (II) Diagram: field lines of an electric dipole from +q to −q, curved and never crossing"
     ],
     "finalAnswer": "(i) q/2, V/2, U/4; (ii) field line diagrams",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
     "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q32A",
-    "solutionFigureSpec": "(I) Radial lines leaving a positively charged sphere uniformly, perpendicular to the surface. (II) Curved lines from +q to –q of a dipole, symmetric about the axis."
+    "solutionFigureSpec": "(I) Radial lines leaving a positively charged sphere uniformly, perpendicular to the surface. (II) Curved lines from +q to −q of a dipole, symmetric about the axis."
   },
   {
     "id": "C12P-PYQ-2025-COMPTT-55-S-2-01",
@@ -3182,7 +3162,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "A point charge of 10 nC is fixed at the origin of x-y plane. A second point charge of – 20 nC is moved from point (5 cm, 0) to point (0, 5 cm). The change in the potential energy of the system of the two charges is :",
     "options": [
       "36 μJ",
-      "– 36 μJ",
+      "− 36 μJ",
       "72 μJ",
       "0"
     ],
@@ -3210,13 +3190,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "questionText": "A point charge of 20 nC is fixed at the origin of x-y plane. The work done in taking a second point charge of – 50 nC from point (4 cm, 0) to point (0, 5 cm) is :",
     "options": [
       "45 μJ",
-      "– 45 μJ",
+      "− 45 μJ",
       "90 μJ",
-      "– 90 μJ"
+      "− 90 μJ"
     ],
     "answer": "45 μJ",
     "solutionSteps": [
-      "[1 mark] Option (A): W = ΔU = kq₁q₂(1/r₂ – 1/r₁) = (9×10⁹ × 20×10⁻⁹ × (–50×10⁻⁹))(1/0.05 – 1/0.04) = (–9×10⁻⁶)(–5) = 45 × 10⁻⁶ J = 45 μJ."
+      "[1 mark] Option (A): W = ΔU = kq₁q₂(1/r₂ − 1/r₁) = (9×10⁹ × 20×10⁻⁹ × (−50×10⁻⁹))(1/0.05 − 1/0.04) = (−9×10⁻⁶)(−5) = 45 × 10⁻⁶ J = 45 μJ."
     ],
     "finalAnswer": "45 μJ",
     "isCompetencyBased": true,
@@ -3266,7 +3246,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A conducting wire connects two charged metallic spheres A and B of radii r₁ and r₂ respectively. The distance between the spheres is very large compared to their radii. The ratio of electric fields, (E_A/E_B) at the surfaces of spheres A and B will be",
+    "questionText": "A conducting wire connects two charged metallic spheres A and B of radii r₁ and r₂ respectively. The distance between the spheres is very large compared to their radii. The ratio of electric fields, (\\(E_{A}\\)/\\(E_{B}\\)) at the surfaces of spheres A and B will be",
     "options": [
       "r₁/r₂",
       "r₂/r₁",
@@ -3275,7 +3255,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "r₂/r₁",
     "solutionSteps": [
-      "[1 mark] Connected spheres have the same potential V = q₁/(4πε₀r₁) = q₂/(4πε₀r₂), so q₁/q₂ = r₁/r₂; since E = V/r, E_A/E_B = r₂/r₁."
+      "[1 mark] Connected spheres have the same potential V = q₁/(4πε₀r₁) = q₂/(4πε₀r₂), so q₁/q₂ = r₁/r₂; since E = V/r, \\(E_{A}\\)/\\(E_{B}\\) = r₂/r₁."
     ],
     "authoredStepIdx": [
       0
@@ -3323,16 +3303,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a region electric field is given by E = 4x î N/C. The potential difference between points A (x = 1 m) and B (x = 3 m), (V_A – V_B) is",
+    "questionText": "In a region electric field is given by E = 4x î N/C. The potential difference between points A (x = 1 m) and B (x = 3 m), (\\(V_{A}\\) − \\(V_{B}\\)) is",
     "options": [
-      "–16 V",
+      "−16 V",
       "16 V",
-      "– 8 V",
+      "− 8 V",
       "8 V"
     ],
     "answer": "16 V",
     "solutionSteps": [
-      "[1 mark] Option (B): V_A – V_B = ∫ from x=1 to 3 of E dx = ∫ 4x dx = 2(3² – 1²) = 16 V."
+      "[1 mark] Option (B): \\(V_{A}\\) − \\(V_{B}\\) = ∫ from x=1 to 3 of E dx = ∫ 4x dx = 2(3² − 1²) = 16 V."
     ],
     "authoredStepIdx": [
       0
@@ -3384,7 +3364,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The electric potential for various points in x-y plane is given by V = 1.0 x² – 2.0 y², where V is in volts and x, y are in metres. The angle that the electric field at point (2.0 m, 1.0 m) makes with the positive x-axis is –",
+    "questionText": "The electric potential for various points in x-y plane is given by V = 1.0 x² − 2.0 y², where V is in volts and x, y are in metres. The angle that the electric field at point (2.0 m, 1.0 m) makes with the positive x-axis is –",
     "options": [
       "45°",
       "90°",
@@ -3393,7 +3373,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "135°",
     "solutionSteps": [
-      "[1 mark] Option (C): Eₓ = –∂V/∂x = –2x = –4 V/m and E_y = –∂V/∂y = +4y = +4 V/m at (2, 1); E = (–4, +4) makes 135° with the +x axis."
+      "[1 mark] Option (C): Eₓ = –∂V/∂x = −2x = −4 V/m and E_y = –∂V/∂y = +4y = +4 V/m at (2, 1); E = (−4, +4) makes 135° with the +x axis."
     ],
     "authoredStepIdx": [
       0
@@ -3443,21 +3423,21 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three point charges 2q, –2q and q are kept at the vertices of an equilateral triangle of side l. The potential energy of the system is",
+    "questionText": "Three point charges 2q, −2q and q are kept at the vertices of an equilateral triangle of side l. The potential energy of the system is",
     "options": [
       "zero",
-      "–2q²/(πε₀l)",
+      "−2q²/(πε₀l)",
       "q²/(2πε₀l)",
-      "–q²/(πε₀l)"
+      "−q²/(πε₀l)"
     ],
-    "answer": "–q²/(πε₀l)",
+    "answer": "−q²/(πε₀l)",
     "solutionSteps": [
-      "[1 mark] Option (D): U = (1/4πε₀l)[(2q)(–2q) + (2q)(q) + (–2q)(q)] = (1/4πε₀l)(–4q²) = –q²/(πε₀l)."
+      "[1 mark] Option (D): U = (1/4πε₀l)[(2q)(−2q) + (2q)(q) + (−2q)(q)] = (1/4πε₀l)(−4q²) = −q²/(πε₀l)."
     ],
     "authoredStepIdx": [
       0
     ],
-    "finalAnswer": "–q²/(πε₀l)",
+    "finalAnswer": "−q²/(πε₀l)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/2/1",
@@ -3505,11 +3485,11 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) An electric field E = E₀ î exists in a region of space. Draw three equipotential surfaces in the region.\n(b) Two point charges –q and +q are located at points (–a, 0, 0) and (a, 0, 0) respectively. Find the electrostatic potential at point (x, 0, 0) where x >> a.",
+    "questionText": "(a) An electric field E = E₀ î exists in a region of space. Draw three equipotential surfaces in the region.\n(b) Two point charges −q and +q are located at points (−a, 0, 0) and (a, 0, 0) respectively. Find the electrostatic potential at point (x, 0, 0) where x >> a.",
     "solutionSteps": [
       "[1 mark] (a) Diagram: three parallel planes perpendicular to the x-axis (parallel to the y–z plane) at x₁ < x₂ < x₃, potentials decreasing along +x.",
-      "[½ mark] (b) V = (q/4πε₀)[1/(x – a) – 1/(x + a)]",
-      "[1 mark] = (q/4πε₀)·2a/(x² – a²)",
+      "[½ mark] (b) V = (q/4πε₀)[1/(x – a) − 1/(x + a)]",
+      "[1 mark] = (q/4πε₀)·2a/(x² − a²)",
       "[½ mark] For x >> a: V ≈ 2qa/(4πε₀x²) = qa/(2πε₀x²)"
     ],
     "authoredStepIdx": [
@@ -3568,21 +3548,21 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three point charges +q, –2q and +q are placed along x-axis at points x = –1 m, x = 0 m and x = 2 m respectively. The potential energy of the system is",
+    "questionText": "Three point charges +q, −2q and +q are placed along x-axis at points x = −1 m, x = 0 m and x = 2 m respectively. The potential energy of the system is",
     "options": [
-      "–q²/(πε₀)",
-      "–2q²/(3πε₀)",
+      "−q²/(πε₀)",
+      "−2q²/(3πε₀)",
       "q²/(4πε₀)",
-      "–5q²/(4πε₀)"
+      "−5q²/(4πε₀)"
     ],
-    "answer": "–2q²/(3πε₀)",
+    "answer": "−2q²/(3πε₀)",
     "solutionSteps": [
-      "[1 mark] Option (B): U = (q²/4πε₀)[(–2)/1 + (–2)/2 + 1/3] = (q²/4πε₀)(–8/3) = –2q²/(3πε₀)."
+      "[1 mark] Option (B): U = (q²/4πε₀)[(−2)/1 + (−2)/2 + 1/3] = (q²/4πε₀)(−8/3) = −2q²/(3πε₀)."
     ],
     "authoredStepIdx": [
       0
     ],
-    "finalAnswer": "–2q²/(3πε₀)",
+    "finalAnswer": "−2q²/(3πε₀)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/2/2",
@@ -3599,16 +3579,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A point charge of 5 μC is located at (1 cm, 1 cm) in x-y plane. A second charge of 6 μC is brought from infinity to point (–3 cm, 4 cm). The work done in the process is",
+    "questionText": "A point charge of 5 μC is located at (1 cm, 1 cm) in x-y plane. A second charge of 6 μC is brought from infinity to point (−3 cm, 4 cm). The work done in the process is",
     "options": [
       "0.54 J",
       "5.4 J",
-      "–0.54 J",
+      "−0.54 J",
       "10.8 J"
     ],
     "answer": "5.4 J",
     "solutionSteps": [
-      "[1 mark] Option (B): Separation r = √[(–3 – 1)² + (4 – 1)²] cm = 5 cm; W = kq₁q₂/r = 9×10⁹ × 5×10⁻⁶ × 6×10⁻⁶ / 0.05 = 5.4 J."
+      "[1 mark] Option (B): Separation r = √[(−3 − 1)² + (4 − 1)²] cm = 5 cm; W = kq₁q₂/r = 9×10⁹ × 5×10⁻⁶ × 6×10⁻⁶ / 0.05 = 5.4 J."
     ],
     "authoredStepIdx": [
       0
@@ -3665,8 +3645,8 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) (D) 2 μF [series: 3×6/(3+6)]",
       "[1 mark] (ii) (C) 0·2 A [steady state: no current through capacitors; I = 3/(5 + 10)]",
-      "[1 mark] (iii) (A) 2 V [V_AB = 0.2 × 10]",
-      "[1 mark] (iv) (B) 4 μC [Q = C_eq V_AB = 2 μF × 2 V] OR (C) remain the same"
+      "[1 mark] (iii) (A) 2 V [\\(V_{\\mathrm{AB}}\\) = 0.2 × 10]",
+      "[1 mark] (iv) (B) 4 μC [Q = C_eq \\(V_{\\mathrm{AB}}\\) = 2 μF × 2 V] OR (C) remain the same"
     ],
     "authoredStepIdx": [
       0,
@@ -3693,13 +3673,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "(a) (i) In the figure, OA and OB show the variation of electric potential V at a point due to two point charges Q₁ and Q₂ with 1/r respectively. Here r represents the distance of the point from the two point charges.\n(I) Identify the nature of the two charges Q₁ and Q₂.\n(II) What is the value of (Q₁/Q₂) ? Justify your answer.\n(ii) Two point charges –2 μC and 5 μC are placed at (–30 cm, 0) and (30 cm, 0) respectively in an external electric field E = (A/x²) î, where A = 9 × 10⁵ N m² C⁻¹. Find the electrostatic potential energy of this configuration.",
+    "questionText": "(a) (i) In the figure, OA and OB show the variation of electric potential V at a point due to two point charges Q₁ and Q₂ with 1/r respectively. Here r represents the distance of the point from the two point charges.\n(I) Identify the nature of the two charges Q₁ and Q₂.\n(II) What is the value of (Q₁/Q₂) ? Justify your answer.\n(ii) Two point charges −2 μC and 5 μC are placed at (−30 cm, 0) and (30 cm, 0) respectively in an external electric field E = (A/x²) î, where A = 9 × 10⁵ N m² C⁻¹. Find the electrostatic potential energy of this configuration.",
     "solutionSteps": [
       "[1 mark] (a)(i)(I) V = kQ/r is a straight line through the origin in V–(1/r) with slope kQ; OA has positive slope ⇒ Q₁ positive; OB has negative slope ⇒ Q₂ negative",
-      "[1 mark] (II) Slopes: kQ₁ = tan 60° = √3 and kQ₂ = –tan 30° = –1/√3 ⇒ Q₁/Q₂ = –3",
-      "[1 mark] (ii) External potential V(x) = A/x (since E = –dV/dx): V(–30 cm) = –3×10⁶ V, V(+30 cm) = +3×10⁶ V",
-      "[1 mark] U_external = (–2×10⁻⁶)(–3×10⁶) + (5×10⁻⁶)(3×10⁶) = 6 + 15 = 21 J",
-      "[1 mark] U_mutual = kq₁q₂/r = 9×10⁹ × (–2×10⁻⁶)(5×10⁻⁶)/0.6 = –0.15 J; total U = 21 – 0.15 = 20.85 J"
+      "[1 mark] (II) Slopes: kQ₁ = tan 60° = √3 and kQ₂ = −tan 30° = −1/√3 ⇒ Q₁/Q₂ = −3",
+      "[1 mark] (ii) External potential V(x) = A/x (since E = −dV/dx): V(−30 cm) = −3×10⁶ V, V(+30 cm) = +3×10⁶ V",
+      "[1 mark] U_external = (−2×10⁻⁶)(−3×10⁶) + (5×10⁻⁶)(3×10⁶) = 6 + 15 = 21 J",
+      "[1 mark] U_mutual = kq₁q₂/r = 9×10⁹ × (−2×10⁻⁶)(5×10⁻⁶)/0.6 = −0.15 J; total U = 21 − 0.15 = 20.85 J"
     ],
     "authoredStepIdx": [
       0,
@@ -3708,7 +3688,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       3,
       4
     ],
-    "finalAnswer": "(i) Q₁ positive, Q₂ negative; Q₁/Q₂ = –3; (ii) U ≈ 20.85 J",
+    "finalAnswer": "(i) Q₁ positive, Q₂ negative; Q₁/Q₂ = −3; (ii) U ≈ 20.85 J",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/3/1",
@@ -3727,10 +3707,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electric dipole consists of two point charges +1 μC and –1 μC, held 10 cm apart. It is subjected to a uniform electric field of 100 N/C. Calculate the amount of work done in turning the dipole from its position of stable equilibrium to the position of unstable equilibrium, in the field.",
+    "questionText": "An electric dipole consists of two point charges +1 μC and −1 μC, held 10 cm apart. It is subjected to a uniform electric field of 100 N/C. Calculate the amount of work done in turning the dipole from its position of stable equilibrium to the position of unstable equilibrium, in the field.",
     "solutionSteps": [
       "[½ mark] p = q × 2a = 1×10⁻⁶ × 0.10 = 1×10⁻⁷ C m",
-      "[½ mark] W = U(180°) – U(0°) = –pE cos 180° – (–pE cos 0°) = 2pE",
+      "[½ mark] W = U(180°) − U(0°) = −pE cos 180° – (−pE cos 0°) = 2pE",
       "[1 mark] W = 2 × 1×10⁻⁷ × 100 = 2×10⁻⁵ J"
     ],
     "authoredStepIdx": [
@@ -3755,13 +3735,13 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) (i) Explain the following statements giving reason :\n(I) An equipotential surface through a point is normal to the electric field at that point.\n(II) When a dielectric is placed in an external electric field, the electric field inside the dielectric is less than that outside it.\n(III) The potential difference between the plates of a charged parallel plate capacitor decreases when its plates are brought closer.\n(ii) Obtain an expression for the work done to dissociate the system of three charges q, –4q and 2q placed at the vertices A, B and C respectively of an equilateral triangle of side ‘a’.",
+    "questionText": "(a) (i) Explain the following statements giving reason :\n(I) An equipotential surface through a point is normal to the electric field at that point.\n(II) When a dielectric is placed in an external electric field, the electric field inside the dielectric is less than that outside it.\n(III) The potential difference between the plates of a charged parallel plate capacitor decreases when its plates are brought closer.\n(ii) Obtain an expression for the work done to dissociate the system of three charges q, −4q and 2q placed at the vertices A, B and C respectively of an equilateral triangle of side ‘a’.",
     "solutionSteps": [
       "[1 mark] (i)(I) Work done in moving a charge along an equipotential surface is zero, W = qE·dl cos θ = 0 ⇒ θ = 90°, so E is normal to the surface",
       "[1 mark] (II) The dielectric polarises; the induced surface charges produce a field opposite to the external field, so the net field inside is reduced",
       "[1 mark] (III) For a charged capacitor Q is constant and C = ε₀A/d increases as d decreases, so V = Q/C decreases (V = Ed with E = σ/ε₀ constant)",
-      "[1 mark] (ii) Potential energy U = (1/4πε₀)[q(–4q) + (–4q)(2q) + (2q)(q)]/a",
-      "[1 mark] U = –10q²/(4πε₀a); the work done to dissociate the system = –U = 10q²/(4πε₀a) = 5q²/(2πε₀a)"
+      "[1 mark] (ii) Potential energy U = (1/4πε₀)[q(−4q) + (−4q)(2q) + (2q)(q)]/a",
+      "[1 mark] U = −10q²/(4πε₀a); the work done to dissociate the system = −U = 10q²/(4πε₀a) = 5q²/(2πε₀a)"
     ],
     "authoredStepIdx": [
       0,
@@ -3796,7 +3776,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     ],
     "answer": "S",
     "solutionSteps": [
-      "[1 mark] Option (D): E = –dV/dx; the force is largest where the V–x graph is steepest, which is at S."
+      "[1 mark] Option (D): E = −dV/dx; the force is largest where the V–x graph is steepest, which is at S."
     ],
     "authoredStepIdx": [
       0
@@ -3822,16 +3802,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two parallel plate capacitors X and Y are connected in series to a 6 V battery. They have the same plate area and same plate separation but capacitor X has air between its plates, whereas capacitor Y contains a material of dielectric constant 4.\n(a) Calculate the capacitances of X and Y, if the equivalent capacitance of the combination of X and Y is 4 μF.\n(b) Calculate the potential difference across the plates of X and Y.",
     "solutionSteps": [
-      "[1 mark] (a) C_Y = 4C_X (dielectric constant 4); C_X C_Y/(C_X + C_Y) = 4C_X/5 = 4 μF",
-      "[1 mark] C_X = 5 μF and C_Y = 20 μF",
-      "[1 mark] (b) Charge Q = C_eq V = 4 × 6 = 24 μC on each; V_X = 24/5 = 4.8 V and V_Y = 24/20 = 1.2 V"
+      "[1 mark] (a) \\(C_{Y}\\) = 4\\(C_{X}\\) (dielectric constant 4); \\(C_{X}\\) \\(C_{Y}\\)/(\\(C_{X}\\) + \\(C_{Y}\\)) = 4\\(C_{X}\\)/5 = 4 μF",
+      "[1 mark] \\(C_{X}\\) = 5 μF and \\(C_{Y}\\) = 20 μF",
+      "[1 mark] (b) Charge Q = C_eq V = 4 × 6 = 24 μC on each; \\(V_{X}\\) = 24/5 = 4.8 V and \\(V_{Y}\\) = 24/20 = 1.2 V"
     ],
     "authoredStepIdx": [
       0,
       1,
       2
     ],
-    "finalAnswer": "(a) C_X = 5 μF, C_Y = 20 μF; (b) V_X = 4.8 V, V_Y = 1.2 V",
+    "finalAnswer": "(a) \\(C_{X}\\) = 5 μF, \\(C_{Y}\\) = 20 μF; (b) \\(V_{X}\\) = 4.8 V, \\(V_{Y}\\) = 1.2 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/1",
@@ -3848,9 +3828,9 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The electric potential (V) and electric field (E) are closely related concepts in electrostatics. The electric field is a vector quantity that represents the force per unit charge at a given point in space, whereas electric potential is a scalar quantity that represents the potential energy per unit charge at a given point in space. Electric field and electric potential are related by the equations E_r = –dV/dr and E = E_r r̂, i.e., electric field is the negative gradient of the electric potential. This means that electric field points in the direction of decreasing potential and its magnitude is the rate of change of potential with distance. The electric field is the force that drives a unit charge to move from higher potential region to lower potential region and electric potential difference between the two points determines the work done in moving a unit charge from one point to the other.\nA pair of square conducting plates having sides of length 0·05 m are arranged parallel to each other in x-y plane. They are 0·01 m apart along z-axis and are connected to a 200 V power supply as shown in the figure. An electron enters with a speed of 3 × 10⁷ ms⁻¹ horizontally and symmetrically in the space between the two plates. Neglect the effect of gravity on the electron.\n(i) The electric field E in the region between the plates is :\n(A) (2×10² V/m) k̂ (B) –(2×10² V/m) k̂ (C) (2×10⁴ V/m) k̂ (D) –(2×10⁴ V/m) k̂\n(ii) In the region between the plates, the electron moves with an acceleration a given by :\n(A) –(3·5×10¹⁵ ms⁻²) k̂ (B) (3·5×10¹⁵ ms⁻²) k̂ (C) (3·5×10¹³ ms⁻²) î (D) –(3·5×10¹³ ms⁻²) î\n(iii) (a) Time interval during which an electron moves through the region between the plates is :\n(A) 9·0×10⁻⁹ s (B) 1·67×10⁻⁸ s (C) 1·67×10⁻⁹ s (D) 2·17×10⁻⁹ s\nOR\n(b) The vertical displacement of the electron which travels through the region between the plates is :\n(A) 10 mm (B) 4·9 mm (C) 5·9 mm (D) 3·0 mm\n(iv) Which one of the following is the path traced by the electron in between the two plates ?\n(A) a (B) b (C) c (D) d",
+    "questionText": "The electric potential (V) and electric field (E) are closely related concepts in electrostatics. The electric field is a vector quantity that represents the force per unit charge at a given point in space, whereas electric potential is a scalar quantity that represents the potential energy per unit charge at a given point in space. Electric field and electric potential are related by the equations E_r = −dV/dr and E = E_r r̂, i.e., electric field is the negative gradient of the electric potential. This means that electric field points in the direction of decreasing potential and its magnitude is the rate of change of potential with distance. The electric field is the force that drives a unit charge to move from higher potential region to lower potential region and electric potential difference between the two points determines the work done in moving a unit charge from one point to the other.\nA pair of square conducting plates having sides of length 0·05 m are arranged parallel to each other in x-y plane. They are 0·01 m apart along z-axis and are connected to a 200 V power supply as shown in the figure. An electron enters with a speed of 3 × 10⁷ ms⁻¹ horizontally and symmetrically in the space between the two plates. Neglect the effect of gravity on the electron.\n(i) The electric field E in the region between the plates is :\n(A) (2×10² V/m) k̂ (B) −(2×10² V/m) k̂ (C) (2×10⁴ V/m) k̂ (D) −(2×10⁴ V/m) k̂\n(ii) In the region between the plates, the electron moves with an acceleration a given by :\n(A) −(3·5×10¹⁵ ms⁻²) k̂ (B) (3·5×10¹⁵ ms⁻²) k̂ (C) (3·5×10¹³ ms⁻²) î (D) −(3·5×10¹³ ms⁻²) î\n(iii) (a) Time interval during which an electron moves through the region between the plates is :\n(A) 9·0×10⁻⁹ s (B) 1·67×10⁻⁸ s (C) 1·67×10⁻⁹ s (D) 2·17×10⁻⁹ s\nOR\n(b) The vertical displacement of the electron which travels through the region between the plates is :\n(A) 10 mm (B) 4·9 mm (C) 5·9 mm (D) 3·0 mm\n(iv) Which one of the following is the path traced by the electron in between the two plates ?\n(A) a (B) b (C) c (D) d",
     "solutionSteps": [
-      "[1 mark] (i) (D) –(2×10⁴ V/m) k̂ [E = V/d = 200/0.01; field points from the positive (upper) plate to the lower plate]",
+      "[1 mark] (i) (D) −(2×10⁴ V/m) k̂ [E = V/d = 200/0.01; field points from the positive (upper) plate to the lower plate]",
       "[1 mark] (ii) (B) (3·5×10¹⁵ ms⁻²) k̂ [a = eE/m = 1.6×10⁻¹⁹ × 2×10⁴/9.1×10⁻³¹, electron force opposite to E]",
       "[1 mark] (iii)(a) (C) 1·67×10⁻⁹ s [t = 0.05/3×10⁷] OR (b) (B) 4·9 mm [y = ½at² = ½ × 3.5×10¹⁵ × (1.67×10⁻⁹)²]",
       "[1 mark] (iv) (B) b – the electron is deflected towards the positive plate along a parabolic path"
@@ -3880,16 +3860,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two points R and S are equidistant from two charges +Q and –2Q. The work done in moving a charge –Q from point R to S is :",
+    "questionText": "Two points R and S are equidistant from two charges +Q and −2Q. The work done in moving a charge −Q from point R to S is :",
     "options": [
       "Zero",
-      "–Q/(4πε₀d)",
+      "−Q/(4πε₀d)",
       "Q/(4πε₀d)",
       "3Q/(4πε₀d)"
     ],
     "answer": "Zero",
     "solutionSteps": [
-      "[1 mark] Option (A): R and S are at equal distances from each charge, so they are at equal potentials: V_R = V_S and W = q(V_S – V_R) = 0."
+      "[1 mark] Option (A): R and S are at equal distances from each charge, so they are at equal potentials: \\(V_{R}\\) = \\(V_{S}\\) and W = q(\\(V_{S}\\) − \\(V_{R}\\)) = 0."
     ],
     "authoredStepIdx": [
       0
@@ -3913,16 +3893,16 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Assume that the surface charge density of the Earth is 1 electron charge/m². The potential of the Earth’s surface (radius 6400 km) will be :",
     "options": [
-      "– 0·12 V",
-      "– 0·21 V",
+      "− 0·12 V",
+      "− 0·21 V",
       "+ 2·1 V",
       "+ 1·2 V"
     ],
-    "answer": "– 0·12 V",
+    "answer": "− 0·12 V",
     "solutionSteps": [
-      "[1 mark] Option (A): V = σR/ε₀ = (–1.6×10⁻¹⁹ × 6.4×10⁶)/(8.85×10⁻¹²) ≈ –0.12 V (negative surface charge)."
+      "[1 mark] Option (A): V = σR/ε₀ = (−1.6×10⁻¹⁹ × 6.4×10⁶)/(8.85×10⁻¹²) ≈ −0.12 V (negative surface charge)."
     ],
-    "finalAnswer": "– 0·12 V",
+    "finalAnswer": "− 0·12 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
@@ -3963,15 +3943,15 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(b) Two charges of 8 μC and –4 μC are located at points (–18 cm, 0, 0) and (18 cm, 0, 0) respectively.\n(i) Calculate the electrostatic potential energy of the system of the two charges.\n(ii) The same system of charges is placed in a region where electrostatic potential V(r) = A/r, where A = 9 × 10⁴ V.m. Calculate the potential energy of the system.",
+    "questionText": "(b) Two charges of 8 μC and −4 μC are located at points (−18 cm, 0, 0) and (18 cm, 0, 0) respectively.\n(i) Calculate the electrostatic potential energy of the system of the two charges.\n(ii) The same system of charges is placed in a region where electrostatic potential V(r) = A/r, where A = 9 × 10⁴ V.m. Calculate the potential energy of the system.",
     "solutionSteps": [
       "[½ mark] (i) U = (1/4πε₀) q₁q₂/r₁₂",
-      "[½ mark] U = 9×10⁹ × (8×10⁻⁶)(–4×10⁻⁶)/(36×10⁻²) = –0.8 J",
+      "[½ mark] U = 9×10⁹ × (8×10⁻⁶)(−4×10⁻⁶)/(36×10⁻²) = −0.8 J",
       "[1 mark] (ii) U = V₁q₁ + V₂q₂ + (1/4πε₀)q₁q₂/r₁₂",
-      "[½ mark] = (9×10⁴/18×10⁻²) × 8×10⁻⁶ + (9×10⁴/18×10⁻²) × (–4×10⁻⁶) + (–0.8) = 4 – 2 – 0.8",
+      "[½ mark] = (9×10⁴/18×10⁻²) × 8×10⁻⁶ + (9×10⁴/18×10⁻²) × (−4×10⁻⁶) + (−0.8) = 4 − 2 − 0.8",
       "[½ mark] U = 1.2 J"
     ],
-    "finalAnswer": "(i) –0.8 J; (ii) 1.2 J",
+    "finalAnswer": "(i) −0.8 J; (ii) 1.2 J",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
@@ -3990,12 +3970,12 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Find the expression for the induced charge on a surface of a linear dielectric slab (dielectric constant K) inserted between the parallel plates of a charged capacitor, fully occupying the intervening region.\n(b) Four capacitors each of capacitance 1 μF are to be connected to obtain a net capacitance of 0·75 μF. Draw a diagram to show the required combination.",
     "solutionSteps": [
-      "[½ mark] (a) E_induced = E₀ – E_reduced ⇒ σ_in/ε₀ = σ/ε₀ – σ/(ε₀K)",
-      "[½ mark] σ_in = σ(1 – 1/K) ⇒ q_in/A = (q/A)(1 – 1/K)",
-      "[1 mark] q_in = q(1 – 1/K)",
+      "[½ mark] (a) E_induced = E₀ − E_reduced ⇒ \\(σ_{\\mathrm{in}}\\)/ε₀ = σ/ε₀ − σ/(ε₀K)",
+      "[½ mark] \\(σ_{\\mathrm{in}}\\) = σ(1 − 1/K) ⇒ \\(q_{\\mathrm{in}}\\)/A = (q/A)(1 − 1/K)",
+      "[1 mark] \\(q_{\\mathrm{in}}\\) = q(1 − 1/K)",
       "[1 mark] (b) Diagram: three capacitors in parallel (3 μF) joined in series with the fourth capacitor (1 μF), giving 3×1/(3 + 1) = 0.75 μF"
     ],
-    "finalAnswer": "q_in = q(1 – 1/K)",
+    "finalAnswer": "\\(q_{\\mathrm{in}}\\) = q(1 − 1/K)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/2",
@@ -4013,14 +3993,14 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Four point charges q, –q, q and –q are to be arranged respectively at the four corners of a square ABCD of the sides l. Calculate the amount of (i) work done to obtain this arrangement. (ii) extra work done to bring a point charge q₀ at the centre of the square when the charges at the corners are kept fixed.",
+    "questionText": "Four point charges q, −q, q and −q are to be arranged respectively at the four corners of a square ABCD of the sides l. Calculate the amount of (i) work done to obtain this arrangement. (ii) extra work done to bring a point charge q₀ at the centre of the square when the charges at the corners are kept fixed.",
     "solutionSteps": [
-      "[½ mark] (i) Total work = W_A + W_B + W_C + W_D = sum of work to bring each charge in turn (W = charge × potential at that point)",
-      "[½ mark] = q V_A + (–q)V_B + qV_C + (–q)V_D, evaluated step by step with V_B = –q/(4πε₀l) etc.",
-      "[1 mark] W = (1/4πε₀)(–q²/l)(4 – √2)",
+      "[½ mark] (i) Total work = \\(W_{A}\\) + \\(W_{B}\\) + \\(W_{C}\\) + \\(W_{D}\\) = sum of work to bring each charge in turn (W = charge × potential at that point)",
+      "[½ mark] = q \\(V_{A}\\) + (−q)\\(V_{B}\\) + q\\(V_{C}\\) + (−q)\\(V_{D}\\), evaluated step by step with \\(V_{B}\\) = −q/(4πε₀l) etc.",
+      "[1 mark] W = (1/4πε₀)(−q²/l)(4 – √2)",
       "[1 mark] (ii) Extra work = q₀ × (potential at the centre); the potentials due to A and C cancel those due to B and D, so the potential at the centre is zero and no work is required"
     ],
-    "finalAnswer": "(i) W = –(q²/4πε₀l)(4 – √2); (ii) zero",
+    "finalAnswer": "(i) W = −(q²/4πε₀l)(4 – √2); (ii) zero",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/7/3",

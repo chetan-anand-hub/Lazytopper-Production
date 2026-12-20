@@ -15,15 +15,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Derive an expression for the velocity v_C of a positive ions passing undeflected through a region where crossed and uniform electric field E and magnetic field B are simultaneously present. Draw and justify the trajectory of identical positive ions whose velocity has a magnitude less than |v_C|.",
+    "questionText": "Derive an expression for the velocity \\(v_{C}\\) of a positive ions passing undeflected through a region where crossed and uniform electric field E and magnetic field B are simultaneously present. Draw and justify the trajectory of identical positive ions whose velocity has a magnitude less than |\\(v_{C}\\)|.",
     "solutionSteps": [
-      "[1 mark] Forces F_E = qE (along E) and F_B = q(v × B); undeflected motion needs F_E = −F_B",
-      "[½ mark] This gives qE = qv_C B, so v_C = E/B (direction perpendicular to both fields)",
+      "[1 mark] Forces \\(F_{E}\\) = qE (along E) and \\(F_{B}\\) = q(v × B); undeflected motion needs \\(F_{E}\\) = −\\(F_{B}\\)",
+      "[½ mark] This gives qE = q\\(v_{C}\\) B, so \\(v_{C}\\) = E/B (direction perpendicular to both fields)",
       "[½ mark] Diagram: trajectory of an undeflected ion",
-      "[½ mark] For v < v_C: F_B' = qvB < F_B while F_E' = qE is unchanged, so the forces are unbalanced and the ion accelerates along E",
+      "[½ mark] For v < \\(v_{C}\\): \\(F_{B}\\)' = qvB < \\(F_{B}\\) while \\(F_{E}\\)' = qE is unchanged, so the forces are unbalanced and the ion accelerates along E",
       "[½ mark] Initial velocity is perpendicular to E, so the trajectory is parabolic (curving in the direction of the electric force)"
     ],
-    "finalAnswer": "v_C = E/B; parabolic path for v < v_C",
+    "finalAnswer": "\\(v_{C}\\) = E/B; parabolic path for v < \\(v_{C}\\)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q16",
     "solutionFigureSpec": "Region of crossed E (along +y) and B (along +z); a straight line along +x for v = E/B; for v < E/B the ion path curves parabolically towards +y."
@@ -41,8 +41,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A particle of mass m and charge q is in motion at speed v parallel to a long straight conductor carrying current I as shown below. Find magnitude and direction of electric field required so that the particle goes undeflected.",
     "solutionSteps": [
-      "[½ mark] For undeflected motion the net force is zero: F_E + F_B = 0",
-      "[½ mark] |F_E| = |F_B|, i.e. qE = Bqv sin 90° = Bqv",
+      "[½ mark] For undeflected motion the net force is zero: \\(F_{E}\\) + \\(F_{B}\\) = 0",
+      "[½ mark] |\\(F_{E}\\)| = |\\(F_{B}\\)|, i.e. qE = Bqv sin 90° = Bqv",
       "[½ mark] So E = vB",
       "[1 mark] Field of the wire at distance r: B = μ₀I/2πr, hence E = μ₀Iv/2πr",
       "[½ mark] The magnetic force is towards the wire, so the electric force (and the electric field for a positive charge) must be directed away from the wire"
@@ -51,9 +51,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q16",
     "requiresDiagram": true,
-    "diagramDescription": "Long straight conductor carrying current I along +x with a particle at distance r moving with velocity v parallel to it; axes X, Y shown.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Long straight conductor carrying current I along +x with a particle at distance r moving with velocity v parallel to it; axes X, Y shown."
   },
   {
     "id": "C12P-SQP-2018-19-25",
@@ -74,9 +72,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
       "[½ mark] (b) For the loop μ = N(πr²)I(±k̂)",
       "[½ mark] Magnetic potential energy U = −μ·B",
       "[½ mark] = −N(πr²)I(±k̂)·(B_x î + B_y ĵ + B_z k̂)",
-      "[½ mark] = ∓πr²NIB_z"
+      "[½ mark] = ∓πr²NI\\(B_{z}\\)"
     ],
-    "finalAnswer": "μ = NiA; μ_e = evr/2 = (e/2m)L; U = −μ·B = ∓πr²NIB_z",
+    "finalAnswer": "μ = NiA; \\(μ_{e}\\) = evr/2 = (e/2m)L; U = −μ·B = ∓πr²NI\\(B_{z}\\)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q25"
   },
@@ -120,14 +118,14 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "questionText": "Using Biot-Savart's law, derive an expression for magnetic field at any point on axial line of a current carrying circular loop. Hence, find magnitude of magnetic field intensity at the centre of circular coil.",
     "solutionSteps": [
       "[1 mark] Biot–Savart law: dB = (μ₀/4π) I dl sin 90°/r², r² = x² + R²; direction ⊥ to the plane of dl and r",
-      "[½ mark] Resolve dB into components: dB_x = dB sin α along the axis and dB_y = dB cos α perpendicular (cancels by symmetry)",
+      "[½ mark] Resolve dB into components: d\\(B_{x}\\) = dB sin α along the axis and d\\(B_{y}\\) = dB cos α perpendicular (cancels by symmetry)",
       "[½ mark] B_x = ∮dB sin α = (μ₀I/4π)(R/r³)∮dl",
-      "[1 mark] B_P = μ₀IR²/[2(x² + R²)^(3/2)]; at the centre x = 0: B = μ₀I/2R"
+      "[1 mark] \\(B_{P}\\) = μ₀IR²/[2(x² + R²)^(3/2)]; at the centre x = 0: B = μ₀I/2R"
     ],
     "finalAnswer": "B = μ₀IR²/[2(R²+x²)^(3/2)]; at centre B = μ₀I/2R",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q29",
-    "solutionFigureSpec": "Circular loop of radius R in the y-z plane carrying current I; current element dl, position vector r to axial point P at distance x, dB perpendicular to r with components dB_x and dB_y."
+    "solutionFigureSpec": "Circular loop of radius R in the y-z plane carrying current I; current element dl, position vector r to axial point P at distance x, dB perpendicular to r with components d\\(B_{x}\\) and d\\(B_{y}\\)."
   },
   {
     "id": "C12P-SQP-2020-21-03",
@@ -357,6 +355,32 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q48"
   },
   {
+    "id": "C12P-SQP-2021-22T1-49",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): On increasing the current sensitivity of a galvanometer by increasing the number of turns, may not necessarily increase its voltage sensitivity. Reason (R): The resistance of the coil of the galvanometer increases on increasing the number of turns.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "Both A and R are true and R is the correct explanation of A",
+    "solutionSteps": [
+      "[1 mark] Option (A): increasing the turns raises the coil resistance as well, so V_g = I_g/R may not increase; R explains A."
+    ],
+    "finalAnswer": "Both A and R are true and R is the correct explanation of A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q49"
+  },
+  {
     "id": "C12P-SQP-2022-23-04",
     "classLevel": "12",
     "subject": "Physics",
@@ -376,11 +400,37 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     ],
     "answer": "6 A in the clockwise direction.",
     "solutionSteps": [
-      "[1 mark] Option (D): B = μ₀I/2r must cancel: I_P/2 = 9/3 gives I_P = 6 A, and in the direction opposite to Q (clockwise)."
+      "[1 mark] Option (D): B = μ₀I/2r must cancel: \\(I_{P}\\)/2 = 9/3 gives \\(I_{P}\\) = 6 A, and in the direction opposite to Q (clockwise)."
     ],
     "finalAnswer": "6 A in the clockwise direction.",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2022-23-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Ampere's law and the infinitely long straight wire",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A long straight wire of circular cross section of radius a carries a steady current I. The current is uniformly distributed across its cross section. The ratio of the magnitudes of magnetic field at a point distant a/2 above the surface of wire to that at a point distant a/2 below its surface is",
+    "options": [
+      "4 :1",
+      "1:1",
+      "4: 3",
+      "3 :4"
+    ],
+    "answer": "4: 3",
+    "solutionSteps": [
+      "[1 mark] Option (C): outside at r = 3a/2: B₁ = μ₀I/(2π·3a/2); inside at r = a/2: B₂ = μ₀I(a/2)/(2πa²); B₁/B₂ = 4/3."
+    ],
+    "finalAnswer": "4: 3",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q5"
   },
   {
     "id": "C12P-SQP-2022-23-26",

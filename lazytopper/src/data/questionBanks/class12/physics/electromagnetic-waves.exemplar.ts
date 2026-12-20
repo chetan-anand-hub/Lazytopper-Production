@@ -38,15 +38,15 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A long straight cable of length l is placed symmetrically along z-axis and has radius a (<< l). The cable consists of a thin wire and a co-axial conducting tube. An alternating current I(t) = I₀ sin(2πνt) flows down the central thin wire and returns along the co-axial conducting tube. The induced electric field at a distance s from the wire inside the cable is E(s, t) = μ₀I₀ν cos(2πνt) ln(s/a) k̂. (i) Calculate the displacement current density inside the cable. (ii) Integrate the displacement current density across the cross-section of the cable to find the total displacement current I_d. (iii) Compare the conduction current I₀ with the displacement current I₀ᵈ.",
+    "questionText": "A long straight cable of length l is placed symmetrically along z-axis and has radius a (<< l). The cable consists of a thin wire and a co-axial conducting tube. An alternating current I(t) = I₀ sin(2πνt) flows down the central thin wire and returns along the co-axial conducting tube. The induced electric field at a distance s from the wire inside the cable is E(s, t) = μ₀I₀ν cos(2πνt) ln(s/a) k̂. (i) Calculate the displacement current density inside the cable. (ii) Integrate the displacement current density across the cross-section of the cable to find the total displacement current I_d. (iii) Compare the conduction current I₀ with the displacement current \\(I_{0}^{d}\\).",
     "solutionSteps": [
       "[1 mark] (i) J_d = ε₀ ∂E/∂t = −ε₀μ₀I₀ν × 2πν sin(2πνt) ln(s/a) k̂.",
       "[1 mark] With ε₀μ₀ = 1/c² and c/ν = λ: J_d = (2πI₀/λ²) ln(a/s) sin(2πνt) k̂.",
-      "[1 mark] (ii) I_d = ∫₀ᵃ J_d 2πs ds = (4π²I₀/λ²) sin(2πνt) ∫₀ᵃ s ln(a/s) ds, and ∫₀ᵃ s ln(a/s) ds = a²/4.",
+      "[1 mark] (ii) I_d = \\(\\int_{0}^{a}\\) J_d 2πs ds = (4π²I₀/λ²) sin(2πνt) \\(\\int_{0}^{a}\\) s ln(a/s) ds, and \\(\\int_{0}^{a}\\) s ln(a/s) ds = a²/4.",
       "[1 mark] I_d = (πa/λ)² I₀ sin(2πνt).",
-      "[1 mark] (iii) I₀ᵈ/I₀ = (πa/λ)²: since a << λ the displacement current is negligible compared with the conduction current."
+      "[1 mark] (iii) \\(I_{0}^{d}\\)/I₀ = (πa/λ)²: since a << λ the displacement current is negligible compared with the conduction current."
     ],
-    "finalAnswer": "(i) J_d = (2πI₀/λ²) ln(a/s) sin(2πνt) k̂ (ii) I_d = (πa/λ)² I₀ sin(2πνt) (iii) I₀ᵈ/I₀ = (πa/λ)², very small since a << λ",
+    "finalAnswer": "(i) J_d = (2πI₀/λ²) ln(a/s) sin(2πνt) k̂ (ii) I_d = (πa/λ)² I₀ sin(2πνt) (iii) \\(I_{0}^{d}\\)/I₀ = (πa/λ)², very small since a << λ",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 8, Q8.30 (LA)"
   },
@@ -61,12 +61,12 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A plane EM wave travelling in vacuum along z direction is given by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. (i) Evaluate ∮ E · dl over the rectangular loop 1234 shown in Fig 8.2. (ii) Evaluate ∫ B · ds over the surface bounded by loop 1234. (iii) Use the equation ∮ E · dl = −dφ_B/dt to prove E₀/B₀ = c. (iv) By using a similar process and the equation ∮ B · dl = μ₀I + ε₀μ₀ dφ_E/dt, prove that c = 1/√(μ₀ε₀).",
+    "questionText": "A plane EM wave travelling in vacuum along z direction is given by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. (i) Evaluate ∮ E · dl over the rectangular loop 1234 shown in Fig 8.2. (ii) Evaluate ∫ B · ds over the surface bounded by loop 1234. (iii) Use the equation ∮ E · dl = −d\\(φ_{B}\\)/dt to prove E₀/B₀ = c. (iv) By using a similar process and the equation ∮ B · dl = μ₀I + ε₀μ₀ d\\(φ_{E}\\)/dt, prove that c = 1/√(μ₀ε₀).",
     "solutionSteps": [
       "[1 mark] (i) Only the sides parallel to x contribute: ∮ E · dl = E₀h[sin(kz₂ − ωt) − sin(kz₁ − ωt)].",
-      "[1 mark] (ii) With strips ds = h dz: φ_B = ∫ B₀ sin(kz − ωt) h dz from z₁ to z₂ = −(B₀h/k)[cos(kz₂ − ωt) − cos(kz₁ − ωt)].",
-      "[1 mark] (iii) −dφ_B/dt = (B₀hω/k)[sin(kz₂ − ωt) − sin(kz₁ − ωt)]; equating with (i): E₀ = B₀ω/k, i.e. E₀/B₀ = c.",
-      "[1 mark] (iv) For a loop in the y-z plane: ∮ B · dl = B₀h[sin(kz₁ − ωt) − sin(kz₂ − ωt)] and dφ_E/dt = (E₀hω/k)[sin(kz₁ − ωt) − sin(kz₂ − ωt)].",
+      "[1 mark] (ii) With strips ds = h dz: \\(φ_{B}\\) = ∫ B₀ sin(kz − ωt) h dz from z₁ to z₂ = −(B₀h/k)[cos(kz₂ − ωt) − cos(kz₁ − ωt)].",
+      "[1 mark] (iii) −d\\(φ_{B}\\)/dt = (B₀hω/k)[sin(kz₂ − ωt) − sin(kz₁ − ωt)]; equating with (i): E₀ = B₀ω/k, i.e. E₀/B₀ = c.",
+      "[1 mark] (iv) For a loop in the y-z plane: ∮ B · dl = B₀h[sin(kz₁ − ωt) − sin(kz₂ − ωt)] and d\\(φ_{E}\\)/dt = (E₀hω/k)[sin(kz₁ − ωt) − sin(kz₂ − ωt)].",
       "[1 mark] In vacuum I = 0: B₀ = μ₀ε₀E₀ω/k = μ₀ε₀E₀c, so with E₀/B₀ = c: c² = 1/(μ₀ε₀), c = 1/√(μ₀ε₀)."
     ],
     "finalAnswer": "(i) E₀h[sin(kz₂ − ωt) − sin(kz₁ − ωt)] (ii) −(B₀h/k)[cos(kz₂ − ωt) − cos(kz₁ − ωt)] (iii) E₀/B₀ = ω/k = c (iv) c = 1/√(μ₀ε₀)",
@@ -86,15 +86,15 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A plane EM wave travelling along z direction is described by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. Show that (i) the average energy density of the wave is given by u_av = ¼ε₀E₀² + (1/4)(B₀²/μ₀). (ii) The time averaged intensity of the wave is given by I_av = ½cε₀E₀².",
+    "questionText": "A plane EM wave travelling along z direction is described by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. Show that (i) the average energy density of the wave is given by \\(u_{\\mathrm{av}}\\) = ¼ε₀E₀² + (1/4)(B₀²/μ₀). (ii) The time averaged intensity of the wave is given by I_av = ½cε₀E₀².",
     "solutionSteps": [
       "[1 mark] (i) Energy density u = ½ε₀E² + B²/(2μ₀).",
       "[1 mark] The time averages of sin² over whole cycles are ½: (E²)_av = E₀²/2 and (B²)_av = B₀²/2.",
-      "[1 mark] u_av = ¼ε₀E₀² + B₀²/(4μ₀).",
-      "[1 mark] (ii) With B₀ = E₀/c and c² = 1/(μ₀ε₀): B₀²/(4μ₀) = E₀²/(4μ₀c²) = ¼ε₀E₀², so u_av = ½ε₀E₀².",
-      "[1 mark] Intensity I_av = u_av c = ½cε₀E₀²."
+      "[1 mark] \\(u_{\\mathrm{av}}\\) = ¼ε₀E₀² + B₀²/(4μ₀).",
+      "[1 mark] (ii) With B₀ = E₀/c and c² = 1/(μ₀ε₀): B₀²/(4μ₀) = E₀²/(4μ₀c²) = ¼ε₀E₀², so \\(u_{\\mathrm{av}}\\) = ½ε₀E₀².",
+      "[1 mark] Intensity I_av = \\(u_{\\mathrm{av}}\\) c = ½cε₀E₀²."
     ],
-    "finalAnswer": "(i) u_av = ¼ε₀E₀² + B₀²/(4μ₀) (ii) I_av = ½cε₀E₀²",
+    "finalAnswer": "(i) \\(u_{\\mathrm{av}}\\) = ¼ε₀E₀² + B₀²/(4μ₀) (ii) I_av = ½cε₀E₀²",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 8, Q8.32 (LA)"
   },
@@ -407,8 +407,8 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Show that the magnetic field B at a point in between the plates of a parallel-plate capacitor during charging is B = (μ₀ε₀r/2) dE/dt (symbols having usual meaning).",
     "solutionSteps": [
-      "[1 mark] Ampere-Maxwell law on a circle of radius r between the plates (no conduction current there): B × 2πr = μ₀i_D = μ₀ε₀ dφ_E/dt.",
-      "[1 mark] Flux through the circle φ_E = E × πr², so dφ_E/dt = πr² dE/dt.",
+      "[1 mark] Ampere-Maxwell law on a circle of radius r between the plates (no conduction current there): B × 2πr = μ₀\\(i_{D}\\) = μ₀ε₀ d\\(φ_{E}\\)/dt.",
+      "[1 mark] Flux through the circle \\(φ_{E}\\) = E × πr², so d\\(φ_{E}\\)/dt = πr² dE/dt.",
       "[1 mark] B × 2πr = μ₀ε₀πr² dE/dt, so B = (μ₀ε₀r/2) dE/dt."
     ],
     "finalAnswer": "B = (μ₀ε₀r/2) dE/dt",
@@ -449,8 +449,8 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "You are given a 2 μF parallel plate capacitor. How would you establish an instantaneous displacement current of 1 mA in the space between its plates?",
     "solutionSteps": [
-      "[1 mark] i_D = i_C = C dV/dt.",
-      "[1 mark] dV/dt = i_D/C = 1 × 10⁻³/(2 × 10⁻⁶) = 5 × 10² V/s.",
+      "[1 mark] \\(i_{D}\\) = \\(i_{C}\\) = C dV/dt.",
+      "[1 mark] dV/dt = \\(i_{D}\\)/C = 1 × 10⁻³/(2 × 10⁻⁶) = 5 × 10² V/s.",
       "[1 mark] So apply a potential difference that changes at the rate of 5 × 10² V/s across the capacitor."
     ],
     "finalAnswer": "Apply a varying potential difference changing at dV/dt = 5 × 10² V/s.",
@@ -573,10 +573,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The charge on a parallel plate capacitor varies as q = q₀ cos 2πνt. The plates are very large and close together (area = A, separation = d). Neglecting the edge effects, find the displacement current through the capacitor.",
     "solutionSteps": [
-      "[1 mark] The displacement current between the plates equals the conduction current in the leads: i_D = i_C = dq/dt.",
-      "[1 mark] i_D = d(q₀ cos 2πνt)/dt = −2πνq₀ sin 2πνt."
+      "[1 mark] The displacement current between the plates equals the conduction current in the leads: \\(i_{D}\\) = \\(i_{C}\\) = dq/dt.",
+      "[1 mark] \\(i_{D}\\) = d(q₀ cos 2πνt)/dt = −2πνq₀ sin 2πνt."
     ],
-    "finalAnswer": "i_D = −2πνq₀ sin 2πνt",
+    "finalAnswer": "\\(i_{D}\\) = −2πνq₀ sin 2πνt",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 8, Q8.16 (VSA)"
   },
@@ -593,8 +593,8 @@ export const C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A variable frequency a.c. source is connected to a capacitor. How will the displacement current change with decrease in frequency?",
     "solutionSteps": [
-      "[1 mark] On decreasing the frequency the reactance X_C = 1/(ωC) increases, so the conduction current decreases.",
-      "[1 mark] The displacement current equals the conduction current (i_D = i_C), so it also decreases."
+      "[1 mark] On decreasing the frequency the reactance \\(X_{C}\\) = 1/(ωC) increases, so the conduction current decreases.",
+      "[1 mark] The displacement current equals the conduction current (\\(i_{D}\\) = \\(i_{C}\\)), so it also decreases."
     ],
     "finalAnswer": "It will decrease.",
     "isCompetencyBased": false,

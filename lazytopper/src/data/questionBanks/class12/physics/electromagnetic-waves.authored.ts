@@ -78,7 +78,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Once the capacitor is full, E between the plates is constant, so dΦ_E/dt = 0 and I_d = ε₀dΦ_E/dt = 0; R is true and is the reason. Correct option: (A)"
+      "[1 mark] Once the capacitor is full, E between the plates is constant, so d\\(Φ_{E}\\)/dt = 0 and I_d = ε₀d\\(Φ_{E}\\)/dt = 0; R is true and is the reason. Correct option: (A)"
     ],
     "finalAnswer": "(A) A and R are true and R explains A",
     "isCompetencyBased": false,
@@ -95,7 +95,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In vacuum, the electric field of a plane electromagnetic wave is E⃗ = 36 sin(ky − ωt) ẑ V m⁻¹ with ω = 1.5 × 10⁹ rad s⁻¹. The magnetic field of this wave is",
+    "questionText": "In vacuum, the electric field of a plane electromagnetic wave is E⃗ = 36 sin(ky − ωt) ẑ V m⁻¹ with ω = 1.5 × 10⁹ rad s⁻¹. The magnetic field of this wave is",
     "options": [
       "B⃗ = 1.2 × 10⁻⁷ sin(ky − ωt) (−x̂) T",
       "B⃗ = 1.2 × 10⁻⁷ sin(ky − ωt) x̂ T",
@@ -104,7 +104,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "B⃗ = 1.2 × 10⁻⁷ sin(ky − ωt) x̂ T",
     "solutionSteps": [
-      "[1 mark] The wave travels along +y, and E⃗ × B⃗ must point along +y: ẑ × x̂ = ŷ, so B⃗ is along +x̂; B₀ = E₀/c = 1.2 × 10⁻⁷ T. Correct option: (B)"
+      "[1 mark] The wave travels along +y, and E⃗ × B⃗ must point along +y: ẑ × x̂ = ŷ, so B⃗ is along +x̂; B₀ = E₀/c = 1.2 × 10⁻⁷ T. Correct option: (B)"
     ],
     "finalAnswer": "B⃗ = 1.2 × 10⁻⁷ sin(ky − ωt) x̂ T",
     "isCompetencyBased": false,
@@ -131,7 +131,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "333 nm",
     "solutionSteps": [
-      "[1 mark] Frequency stays 6 × 10¹⁴ Hz; λ_vac = c/f = 500 nm, so λ_glass = λ_vac/n = 333 nm. Correct option: (A)"
+      "[1 mark] Frequency stays 6 × 10¹⁴ Hz; \\(λ_{\\mathrm{vac}}\\) = c/f = 500 nm, so \\(λ_{\\mathrm{glass}}\\) = \\(λ_{\\mathrm{vac}}\\)/n = 333 nm. Correct option: (A)"
     ],
     "finalAnswer": "333 nm",
     "isCompetencyBased": false,
@@ -357,10 +357,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] E₀ = cB₀",
       "[½ mark] = 3.0 × 10⁸ × 8.0 × 10⁻⁹ = 2.4 V m⁻¹.",
-      "[½ mark] u_avg = ½ε₀E₀²",
+      "[½ mark] \\(u_{\\mathrm{avg}}\\) = ½ε₀E₀²",
       "[½ mark] = ½ × 8.85 × 10⁻¹² × (2.4)² ≈ 2.5 × 10⁻¹¹ J m⁻³."
     ],
-    "finalAnswer": "E₀ = 2.4 V m⁻¹; u_avg ≈ 2.5 × 10⁻¹¹ J m⁻³",
+    "finalAnswer": "E₀ = 2.4 V m⁻¹; \\(u_{\\mathrm{avg}}\\) ≈ 2.5 × 10⁻¹¹ J m⁻³",
     "isCompetencyBased": false,
     "sourcePaper": "LazyTopper"
   },
@@ -708,7 +708,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "3 × 10⁻⁸ J m⁻³",
     "solutionSteps": [
-      "[1 mark] Total average energy density u = I/c = 6.0 × 10⁻⁸ J m⁻³, shared equally by E and B, so u_E = I/2c = 3 × 10⁻⁸ J m⁻³. Correct option: (B)"
+      "[1 mark] Total average energy density u = I/c = 6.0 × 10⁻⁸ J m⁻³, shared equally by E and B, so \\(u_{E}\\) = I/2c = 3 × 10⁻⁸ J m⁻³. Correct option: (B)"
     ],
     "finalAnswer": "3 × 10⁻⁸ J m⁻³",
     "isCompetencyBased": false,
@@ -826,7 +826,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A non-magnetic transparent plastic has relative permittivity 2.56 at the frequency of a beam of light passing through it. Find the speed of the light in the plastic and the ratio E₀/B₀ of the wave in it.",
     "solutionSteps": [
-      "[½ mark] (a) v = 1/√(μ₀ε₀ε_r) = c/√ε_r",
+      "[½ mark] (a) v = 1/√(μ₀ε₀\\(ε_{r}\\)) = c/√\\(ε_{r}\\)",
       "[½ mark] = 3.0 × 10⁸/1.6 = 1.88 × 10⁸ m s⁻¹.",
       "[½ mark] (b) In a medium E₀/B₀ = v",
       "[½ mark] so E₀/B₀ = 1.88 × 10⁸ m s⁻¹ (V m⁻¹ per tesla)."
@@ -870,9 +870,9 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A horn antenna sends a microwave beam in air. A probe in the beam measures an rms magnetic field of 2.0 μT. Find (a) the rms electric field and (b) the intensity of the beam.",
     "solutionSteps": [
-      "[½ mark] (a) E_rms = cB_rms",
+      "[½ mark] (a) E_rms = c\\(B_{\\mathrm{rms}}\\)",
       "[1 mark] = 3.0 × 10⁸ × 2.0 × 10⁻⁶ = 600 V m⁻¹.",
-      "[½ mark] (b) I = ε₀cE_rms²",
+      "[½ mark] (b) I = ε₀c\\(E_{\\mathrm{rms}}\\)²",
       "[1 mark] = 8.85 × 10⁻¹² × 3.0 × 10⁸ × 600² = 956 W m⁻²."
     ],
     "finalAnswer": "(a) 600 V m⁻¹ (b) 956 W m⁻²",
@@ -1121,7 +1121,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
       "[½ mark] (i) = 3.0 × 10⁸/2.45 × 10⁹ = 12.2 cm.",
       "[½ mark] (ii) Q = mcΔT",
       "[½ mark] (ii) = 0.25 × 4186 × 60 = 62790 J.",
-      "[½ mark] (iii) t = Q/P_absorbed, P_absorbed = 0.60 × 800 = 480 W",
+      "[½ mark] (iii) t = Q/\\(P_{\\mathrm{absorbed}}\\), P_absorbed = 0.60 × 800 = 480 W",
       "[½ mark] (iii) t = 62790/480 = 131 s.",
       "[½ mark] (iv) Power not absorbed = 0.40 × 800 = 320 W",
       "[½ mark] (iv) Energy = 320 × 131 = 4.2 × 10⁴ J."
@@ -1171,7 +1171,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In the gap of a capacitor the electric flux through a cross-section of the gap varies with time as Φ_E = 3.0 × 10⁹ t² (V m, with t in s). The displacement current in the gap at t = 2.0 ms is closest to",
+    "questionText": "In the gap of a capacitor the electric flux through a cross-section of the gap varies with time as \\(Φ_{E}\\) = 3.0 × 10⁹ t² (V m, with t in s). The displacement current in the gap at t = 2.0 ms is closest to",
     "options": [
       "0.21 mA",
       "0.053 mA",
@@ -1180,7 +1180,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "0.11 mA",
     "solutionSteps": [
-      "[1 mark] I_d = ε₀ dΦ_E/dt, with dΦ_E/dt = 6.0 × 10⁹ t = 6.0 × 10⁹ × 2.0 × 10⁻³ = 1.2 × 10⁷ V m s⁻¹, so I_d = 8.85 × 10⁻¹² × 1.2 × 10⁷ = 0.11 mA. Correct option: (D)"
+      "[1 mark] I_d = ε₀ d\\(Φ_{E}\\)/dt, with d\\(Φ_{E}\\)/dt = 6.0 × 10⁹ t = 6.0 × 10⁹ × 2.0 × 10⁻³ = 1.2 × 10⁷ V m s⁻¹, so I_d = 8.85 × 10⁻¹² × 1.2 × 10⁷ = 0.11 mA. Correct option: (D)"
     ],
     "finalAnswer": "0.11 mA",
     "isCompetencyBased": false,
@@ -1287,7 +1287,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "2.0 cm",
     "solutionSteps": [
-      "[1 mark] n = √(μᵣεᵣ) = 6, so v = c/6 = 5.0 × 10⁷ m s⁻¹ and λ = v/f = 5.0 × 10⁷/2.5 × 10⁹ = 2.0 cm. Correct option: (A)"
+      "[1 mark] n = √(\\(μ_{r}\\)\\(ε_{r}\\)) = 6, so v = c/6 = 5.0 × 10⁷ m s⁻¹ and λ = v/f = 5.0 × 10⁷/2.5 × 10⁹ = 2.0 cm. Correct option: (A)"
     ],
     "finalAnswer": "2.0 cm",
     "isCompetencyBased": false,
@@ -1357,7 +1357,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Microwaves of frequency 10 GHz have a wavelength of 1.5 cm inside a block of non-magnetic plastic (μᵣ = 1). The relative permittivity of the plastic is",
+    "questionText": "Microwaves of frequency 10 GHz have a wavelength of 1.5 cm inside a block of non-magnetic plastic (\\(μ_{r}\\) = 1). The relative permittivity of the plastic is",
     "options": [
       "2.0",
       "4.0",
@@ -1366,7 +1366,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "4.0",
     "solutionSteps": [
-      "[1 mark] v = fλ = 1.0 × 10¹⁰ × 0.015 = 1.5 × 10⁸ m s⁻¹, so n = c/v = 2.0 and εᵣ = n² = 4.0 (since n = √(μᵣεᵣ) with μᵣ = 1). Correct option: (B)"
+      "[1 mark] v = fλ = 1.0 × 10¹⁰ × 0.015 = 1.5 × 10⁸ m s⁻¹, so n = c/v = 2.0 and \\(ε_{r}\\) = n² = 4.0 (since n = √(\\(μ_{r}\\)\\(ε_{r}\\)) with \\(μ_{r}\\) = 1). Correct option: (B)"
     ],
     "finalAnswer": "4.0",
     "isCompetencyBased": false,
@@ -1620,7 +1620,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "questionText": "Radio signals travel between Earth and a rover on Mars. The distance between the planets varies from 5.5 × 10¹⁰ m to 4.0 × 10¹¹ m. (a) Find the shortest and longest one-way signal times. (b) What is the shortest time between sending a command and receiving the rover's reply, if the rover replies at once?",
     "solutionSteps": [
       "[½ mark] t = d/c",
-      "[1 mark] t_min = 5.5 × 10¹⁰/3.0 × 10⁸ = 183 s (3.1 min) and t_max = 4.0 × 10¹¹/3.0 × 10⁸ = 1333 s (22.2 min).",
+      "[1 mark] \\(t_{\\mathrm{min}}\\) = 5.5 × 10¹⁰/3.0 × 10⁸ = 183 s (3.1 min) and \\(t_{\\mathrm{max}}\\) = 4.0 × 10¹¹/3.0 × 10⁸ = 1333 s (22.2 min).",
       "[1 mark] The reply needs the signal to go out and come back, so the shortest time is twice the shortest one-way time.",
       "[½ mark] 2 × 183 s = 367 s (about 6.1 min)."
     ],
@@ -1642,7 +1642,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A 4.0 μF film capacitor, whose plates are 10 μm apart, is being charged from a 12 V battery through a 2.0 kΩ resistor. At the instant when the voltage across the capacitor is 8.0 V, find (a) the displacement current between the plates and (b) the rate at which the electric field between the plates is increasing.",
     "solutionSteps": [
-      "[½ mark] I = (V_battery − V_C)/R",
+      "[½ mark] I = (V_battery − \\(V_{C}\\))/R",
       "[1 mark] (a) I = (12 − 8.0)/2.0 × 10³ = 2.0 mA; the displacement current between the plates equals this conduction current, so I_d = 2.0 mA.",
       "[½ mark] E = V/d, so dE/dt = (dV/dt)/d with dV/dt = I/C",
       "[1 mark] (b) dV/dt = 2.0 × 10⁻³/4.0 × 10⁻⁶ = 500 V s⁻¹, so dE/dt = 500/1.0 × 10⁻⁵ = 5.0 × 10⁷ V m⁻¹ s⁻¹."
@@ -1755,11 +1755,11 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "An MRI scanner uses radio waves of frequency 63.9 MHz. (a) Find their wavelength in air. (b) In body tissue, which at this frequency has a relative permittivity of about 64 (μᵣ = 1), find the speed and the wavelength of the waves, and compare the wavelength with the size of the body.",
+    "questionText": "An MRI scanner uses radio waves of frequency 63.9 MHz. (a) Find their wavelength in air. (b) In body tissue, which at this frequency has a relative permittivity of about 64 (\\(μ_{r}\\) = 1), find the speed and the wavelength of the waves, and compare the wavelength with the size of the body.",
     "solutionSteps": [
       "[½ mark] λ = c/f",
       "[½ mark] (a) λ = 3.0 × 10⁸/6.39 × 10⁷ = 4.7 m.",
-      "[½ mark] v = c/√(μᵣεᵣ)",
+      "[½ mark] v = c/√(\\(μ_{r}\\)\\(ε_{r}\\))",
       "[1 mark] (b) v = 3.0 × 10⁸/8 = 3.75 × 10⁷ m s⁻¹ and λ = v/f = 3.75 × 10⁷/6.39 × 10⁷ = 0.59 m.",
       "[½ mark] In the tissue the wavelength (0.59 m) is about the size of the body, eight times shorter than in air, so the field is not uniform across the body."
     ],
@@ -1910,7 +1910,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A ground-penetrating radar sends pulses of 500 MHz radio waves down into dry sand, which has relative permittivity 4.0 and relative permeability 1. The echo from a buried pipe returns 20 ns after the pulse enters the sand. Find (a) the speed of the waves in the sand, (b) their wavelength in the sand, (c) the depth of the pipe and (d) the time the echo would take from the same pipe if the sand were wet, with relative permittivity 16. (e) Explain why the frequency of the waves does not change when they enter the sand, although their wavelength does.",
     "solutionSteps": [
-      "[½ mark] v = c/√(μᵣεᵣ)",
+      "[½ mark] v = c/√(\\(μ_{r}\\)\\(ε_{r}\\))",
       "[½ mark] (a) v = 3.0 × 10⁸/√4.0 = 1.5 × 10⁸ m s⁻¹.",
       "[½ mark] (b) λ = v/f = 1.5 × 10⁸/5.0 × 10⁸ = 0.30 m.",
       "[½ mark] (c) depth = vt/2, the pulse going down and back",
@@ -1944,7 +1944,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     ],
     "answer": "−z",
     "solutionSteps": [
-      "[1 mark] The direction of travel is that of E⃗ × B⃗. With ŷ × (−ẑ) = −x̂, the field B⃗ must point along −z for the wave to travel along −x. (+z would give +x̂.) Correct option: (D)"
+      "[1 mark] The direction of travel is that of E⃗ × B⃗. With ŷ × (−ẑ) = −x̂, the field B⃗ must point along −z for the wave to travel along −x. (+z would give +x̂.) Correct option: (D)"
     ],
     "finalAnswer": "−z",
     "isCompetencyBased": false,
@@ -2022,7 +2022,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] E = Q/(ε₀A)",
       "[½ mark] = 2.0 × 10⁻⁹/(8.85 × 10⁻¹² × 0.010) = 2.3 × 10⁴ V m⁻¹, the same at every separation (the potential difference rises from 45 V to 90 V).",
-      "[1 mark] The field does not change, so dΦ_E/dt = 0 and I_d = ε₀ dΦ_E/dt = 0: the voltage rises, but there is no displacement current because the electric flux through the gap is constant."
+      "[1 mark] The field does not change, so d\\(Φ_{E}\\)/dt = 0 and I_d = ε₀ d\\(Φ_{E}\\)/dt = 0: the voltage rises, but there is no displacement current because the electric flux through the gap is constant."
     ],
     "finalAnswer": "E = 2.3 × 10⁴ V m⁻¹, constant; I_d = 0",
     "isCompetencyBased": true,
@@ -2150,7 +2150,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
       "[½ mark] (a) E₀/B₀ = 30/1.0 × 10⁻⁶ = 3.0 × 10⁷ m s⁻¹ ≠ c, so B₀ is wrong: B₀ = E₀/c = 30/3.0 × 10⁸ = 1.0 × 10⁻⁷ T.",
       "[½ mark] (b) λ = 2π/k",
       "[½ mark] (b) = 2π/2.0 × 10⁷ = 3.1 × 10⁻⁷ m (314 nm, ultraviolet).",
-      "[½ mark] (b) The phase (kz − ωt) means travel along +z; E⃗ × B⃗ is along x̂ × ŷ = ẑ, so the directions agree."
+      "[½ mark] (b) The phase (kz − ωt) means travel along +z; E⃗ × B⃗ is along x̂ × ŷ = ẑ, so the directions agree."
     ],
     "finalAnswer": "(a) speed correct (3.0 × 10⁸ m s⁻¹); B₀ should be 1.0 × 10⁻⁷ T (b) 3.1 × 10⁻⁷ m; travels along +z, consistent with E⃗ × B⃗",
     "isCompetencyBased": true,
@@ -2216,7 +2216,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A family's Wi-Fi router can use the 2.4 GHz band or the 5.0 GHz band. (a) Find the wavelength in each band. (b) The router is 12 m from a laptop. How long does a signal take to reach it? (c) When the kitchen microwave oven (2.45 GHz) is running, the 2.4 GHz connection slows down but the 5.0 GHz connection does not. Explain. (d) Behind a concrete pillar 40 cm wide, the 2.4 GHz signal is received better than the 5.0 GHz signal. Use the wavelengths to explain. (e) Inside a brick wall of relative permittivity 6.25 (μᵣ = 1), find the speed and the wavelength of the 5.0 GHz signal.",
+    "questionText": "A family's Wi-Fi router can use the 2.4 GHz band or the 5.0 GHz band. (a) Find the wavelength in each band. (b) The router is 12 m from a laptop. How long does a signal take to reach it? (c) When the kitchen microwave oven (2.45 GHz) is running, the 2.4 GHz connection slows down but the 5.0 GHz connection does not. Explain. (d) Behind a concrete pillar 40 cm wide, the 2.4 GHz signal is received better than the 5.0 GHz signal. Use the wavelengths to explain. (e) Inside a brick wall of relative permittivity 6.25 (\\(μ_{r}\\) = 1), find the speed and the wavelength of the 5.0 GHz signal.",
     "solutionSteps": [
       "[½ mark] (a) λ = c/f",
       "[½ mark] (a) 3.0 × 10⁸/2.4 × 10⁹ = 0.125 m = 12.5 cm; 3.0 × 10⁸/5.0 × 10⁹ = 0.060 m = 6.0 cm.",
@@ -2224,7 +2224,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_AUTHORED: C12PRow[] = [
       "[½ mark] (b) = 12/3.0 × 10⁸ = 4.0 × 10⁻⁸ s = 40 ns.",
       "[1 mark] (c) The oven works at 2.45 GHz, inside the 2.4 GHz band, so microwaves leaking from it add to the Wi-Fi signal and disturb it; 5.0 GHz is far from 2.45 GHz and is not affected.",
       "[1 mark] (d) Waves bend round an obstacle more when their wavelength is closer to its size; 12.5 cm is nearer to 40 cm than 6.0 cm is, so the 2.4 GHz signal spreads more into the region behind the pillar.",
-      "[½ mark] (e) v = c/√(μᵣεᵣ) and λ = v/f",
+      "[½ mark] (e) v = c/√(\\(μ_{r}\\)\\(ε_{r}\\)) and λ = v/f",
       "[½ mark] (e) v = 3.0 × 10⁸/√6.25 = 1.2 × 10⁸ m s⁻¹; λ = 1.2 × 10⁸/5.0 × 10⁹ = 2.4 × 10⁻² m = 2.4 cm."
     ],
     "finalAnswer": "(a) 12.5 cm and 6.0 cm (b) 4.0 × 10⁻⁸ s (c) the oven frequency lies in the 2.4 GHz band (d) the longer wavelength bends more round the pillar (e) 1.2 × 10⁸ m s⁻¹; 2.4 cm",

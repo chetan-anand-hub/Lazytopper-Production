@@ -29,6 +29,33 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q2"
   },
   {
+    "id": "C12P-APQ-2021-22T2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) What is the ratio of minimum to maximum energy of the radiations emitted by transition of an electron to the ground state of a hydrogen atom?\n(b) As per de Broglie's explanation of Bohr's quantization condition of an orbiting electron, represent a schematic diagram of particle waves associated with the electron of the hydrogen atom in the two states, n=2 and n=3.\n(c) Express the de Broglie's wavelength of an electron in the second orbit of Bohr's hydrogen atom in terms of the radius of the orbit.",
+    "solutionSteps": [
+      "[1 mark] (a) Minimum energy: n = 2 → 1: 13.6 − 3.4 = 10.2 eV; maximum: n = ∞ → 1: 13.6 eV; ratio = 10.2/13.6 = 3/4",
+      "[1 mark] (b) Diagram: standing particle waves fitted around the circular orbit: 2 full wavelengths for n = 2 and 3 for n = 3",
+      "[1 mark] (c) 2πr = nλ with n = 2 gives λ = πr"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(a) 3 : 4; (c) λ = πr",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q5",
+    "solutionFigureSpec": "Two circular orbits: for n = 2 a wave drawn around the circumference with two complete wavelengths; for n = 3 three complete wavelengths; nodes/crests joining smoothly."
+  },
+  {
     "id": "C12P-APQ-2022-23-16",
     "classLevel": "12",
     "subject": "Physics",
@@ -187,16 +214,16 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The kinetic energy of an electron in ground state of hydrogen atom is 13.6 eV. What will be the potential energy of electron in this state?",
     "options": [
-      "-27.2 eV",
+      "−27.2 eV",
       "+27.2",
-      "-13.6 eV",
+      "−13.6 eV",
       "0 eV"
     ],
-    "answer": "-27.2 eV",
+    "answer": "−27.2 eV",
     "solutionSteps": [
       "[1 mark] Option A: In a Bohr orbit, potential energy U = −2 × (kinetic energy) = −2 × 13.6 eV = −27.2 eV."
     ],
-    "finalAnswer": "-27.2 eV",
+    "finalAnswer": "−27.2 eV",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q12"
   },
@@ -289,7 +316,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The potential energy of an electron in an excited state of the hydrogen atom is about -3 eV.\nHow many emission spectral lines are possible for this excited electron?",
+    "questionText": "The potential energy of an electron in an excited state of the hydrogen atom is about −3 eV.\nHow many emission spectral lines are possible for this excited electron?",
     "options": [
       "1",
       "2",
@@ -526,7 +553,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "The table below represents the energies corresponding to a few allowed energy levels of a doubly ionized hydrogen-like atom with Z = 3.\nEnergy level | Energy\nn = 1 | -122.4 eV\nn = 2 | -30.6 eV\nn = 3 | -13.6 eV\nn = 4 | -7.65 eV\nn = 5 | -4.9 eV\nn = ∞ | 0 eV\n(a) What is the ionisation energy of the hydrogen-like atom? The transition of electron between which two energy levels corresponds to ionisation energy?\n(b) What will be the energy of the photon absorbed when the electron in the n = 2 state jumps to the n = 4 state?\n(c) The energy of the electron in the excited state of this hydrogen-like atom drops from 13.6 eV to -122.4 eV. Specify the different ways in which this transition can occur.",
+    "questionText": "The table below represents the energies corresponding to a few allowed energy levels of a doubly ionized hydrogen-like atom with Z = 3.\nEnergy level | Energy\nn = 1 | −122.4 eV\nn = 2 | −30.6 eV\nn = 3 | −13.6 eV\nn = 4 | −7.65 eV\nn = 5 | −4.9 eV\nn = ∞ | 0 eV\n(a) What is the ionisation energy of the hydrogen-like atom? The transition of electron between which two energy levels corresponds to ionisation energy?\n(b) What will be the energy of the photon absorbed when the electron in the n = 2 state jumps to the n = 4 state?\n(c) The energy of the electron in the excited state of this hydrogen-like atom drops from 13.6 eV to −122.4 eV. Specify the different ways in which this transition can occur.",
     "solutionSteps": [
       "[½ mark] (a) The ionisation energy of this hydrogen-like atom is 122.4 eV.",
       "[½ mark] (a) Ionisation energy corresponds to the transition of the electron from the ground state (n = 1) to n = ∞.",
@@ -573,11 +600,11 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "questionText": "In a Bohr model of an atom, upon de-excitation of the electron, the wavelength of radiation emitted is given as:\nλ = n² / (R[n²/9 − 1])\nHere R is Rydberg constant and n represents the unknown energy level from which the electron falls to the energy level n = 3.\na. State the condition at which radiation of maximum wavelength is emitted. Determine this maximum wavelength.\nb. State the condition at which radiation of minimum wavelength is emitted. Determine this minimum wavelength.",
     "solutionSteps": [
       "[½ mark] a. Simplifying, 1/λ = R(1/3² − 1/n²); for maximum wavelength (least energetic photon), n_f = 3 and n_i = 4.",
-      "[½ mark] a. 1/λ_max = R(1/3² − 1/4²) = 7R/144 ⇒ λ_max = 144/(7R).",
+      "[½ mark] a. 1/\\(λ_{\\mathrm{max}}\\) = R(1/3² − 1/4²) = 7R/144 ⇒ \\(λ_{\\mathrm{max}}\\) = 144/(7R).",
       "[½ mark] b. For minimum wavelength (most energetic photon), n_f = 3 and n_i = ∞.",
-      "[½ mark] b. 1/λ_min = R(1/3² − 1/∞) = R/9 ⇒ λ_min = 9/R."
+      "[½ mark] b. 1/\\(λ_{\\mathrm{min}}\\) = R(1/3² − 1/∞) = R/9 ⇒ \\(λ_{\\mathrm{min}}\\) = 9/R."
     ],
-    "finalAnswer": "a. n_i = 4 to n_f = 3, λ_max = 144/(7R); b. n_i = ∞ to n_f = 3, λ_min = 9/R",
+    "finalAnswer": "a. n_i = 4 to n_f = 3, \\(λ_{\\mathrm{max}}\\) = 144/(7R); b. n_i = ∞ to n_f = 3, \\(λ_{\\mathrm{min}}\\) = 9/R",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q168"
   },
@@ -637,10 +664,10 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "questionText": "The emission spectra of a certain gas X indicates only three spectral lines of wavelengths 36 nm, 72 nm and 100 nm.\nAssuming that the energy of the highest energy level is zero, determine,\na. the energy level of the ground state.\nb. the energy level of the first excited state.\n[Consider that as in case of H atom, the difference between successive energy levels in the gas X atoms also keeps decreasing as the energy increases. Take value of hc = 1240 eV-nm]",
     "solutionSteps": [
       "[½ mark] a. Only three emission spectral lines imply only three possible energy states: ground, first excited, and second excited (n = 1, 2, 3).",
-      "[½ mark] a. Given E₃ = 0, λ_min = 36 nm is emitted for the transition from n = 3 to n = 1 (ground state).",
-      "[1 mark] a. E₁ = hc/λ_min = 1240/36 = 34.44 eV (or −34.44 eV relative to E₃ = 0).",
-      "[½ mark] b. λ_max = 100 nm is emitted for the transition between n = 3 (second excited state) and n = 2 (first excited state), since the gap between higher levels is smaller.",
-      "[½ mark] b. E₂ = hc/λ_max = 1240/100 = 12.4 eV (or −12.4 eV relative to E₃ = 0)."
+      "[½ mark] a. Given E₃ = 0, \\(λ_{\\mathrm{min}}\\) = 36 nm is emitted for the transition from n = 3 to n = 1 (ground state).",
+      "[1 mark] a. E₁ = hc/\\(λ_{\\mathrm{min}}\\) = 1240/36 = 34.44 eV (or −34.44 eV relative to E₃ = 0).",
+      "[½ mark] b. \\(λ_{\\mathrm{max}}\\) = 100 nm is emitted for the transition between n = 3 (second excited state) and n = 2 (first excited state), since the gap between higher levels is smaller.",
+      "[½ mark] b. E₂ = hc/\\(λ_{\\mathrm{max}}\\) = 1240/100 = 12.4 eV (or −12.4 eV relative to E₃ = 0)."
     ],
     "finalAnswer": "a. 34.44 eV (or −34.44 eV); b. 12.4 eV (or −12.4 eV)",
     "isCompetencyBased": true,
@@ -708,7 +735,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     ],
     "answer": "Impact parameter of P > Impact parameter of Q",
     "solutionSteps": [
-      "[1 mark] Option A: Smaller scattering angle corresponds to a larger impact parameter (b ∝ cot(θ/2)), so since θ_P = 10° < θ_Q = 120°, the impact parameter of P is greater than that of Q."
+      "[1 mark] Option A: Smaller scattering angle corresponds to a larger impact parameter (b ∝ cot(θ/2)), so since \\(θ_{P}\\) = 10° < \\(θ_{Q}\\) = 120°, the impact parameter of P is greater than that of Q."
     ],
     "finalAnswer": "A. Impact parameter of P > Impact parameter of Q",
     "isCompetencyBased": true,
@@ -829,12 +856,12 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Particles like electron, protons and alpha particles can be used to ionize hydrogen atom. If the ionization energy of hydrogen atom is Eᵢ and all these striking particles carry same kinetic energies, then determine which of these particles will be most effective in ionizing the hydrogen atom?\nAssume that the collisions are perfectly inelastic and it's the excess KE that is used for ionisation.",
+    "questionText": "Particles like electron, protons and alpha particles can be used to ionize hydrogen atom. If the ionization energy of hydrogen atom is \\(E_{i}\\) and all these striking particles carry same kinetic energies, then determine which of these particles will be most effective in ionizing the hydrogen atom?\nAssume that the collisions are perfectly inelastic and it's the excess KE that is used for ionisation.",
     "solutionSteps": [
-      "[½ mark] Momentum conservation during the collision: mu = (m + m_H)v, where m is the mass of the ionizing particle and m_H is mass of hydrogen atom. Initial KE, Kᵢ = (1/2)mu².",
-      "[½ mark] Final KE, K_f = (1/2)(m + m_H)v².",
-      "[1 mark] The decrease in KE is used for ionization of the H atom: (1/2)mu² − (1/2)(m + m_H)v² = Eᵢ. Substituting v = mu/(m + m_H) and transposing gives Eᵢ = [m_H/(m + m_H)]Kᵢ.",
-      "[1 mark] Since Kᵢ is the same for all types of striking particles, the particle with minimum mass will be most effective in ionizing the hydrogen atom. Amongst the given list, electrons having minimum mass will be most effective."
+      "[½ mark] Momentum conservation during the collision: mu = (m + \\(m_{H}\\))v, where m is the mass of the ionizing particle and \\(m_{H}\\) is mass of hydrogen atom. Initial KE, \\(K_{i}\\) = (1/2)mu².",
+      "[½ mark] Final KE, K_f = (1/2)(m + \\(m_{H}\\))v².",
+      "[1 mark] The decrease in KE is used for ionization of the H atom: (1/2)mu² − (1/2)(m + \\(m_{H}\\))v² = \\(E_{i}\\). Substituting v = mu/(m + \\(m_{H}\\)) and transposing gives \\(E_{i}\\) = [\\(m_{H}\\)/(m + \\(m_{H}\\))]\\(K_{i}\\).",
+      "[1 mark] Since \\(K_{i}\\) is the same for all types of striking particles, the particle with minimum mass will be most effective in ionizing the hydrogen atom. Amongst the given list, electrons having minimum mass will be most effective."
     ],
     "finalAnswer": "Electrons will be most effective in ionizing the hydrogen atom.",
     "isCompetencyBased": true,

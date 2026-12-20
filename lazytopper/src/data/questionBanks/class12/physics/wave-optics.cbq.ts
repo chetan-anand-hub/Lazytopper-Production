@@ -43,7 +43,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A red light of wavelength λ passes through a single slit of width w and produces a diffraction pattern on the screen. If the red light is replaced by the green light of wavelength 0.75λ, find the slit width required so as to keep the diffraction pattern for green light the same as that of the red light.\n(b) Find the wavelength of the light that produces the first minimum at an angle of 30° through a narrow slit of width 0.8 μm.\n(c) State the formula for the width of the central maximum of the single slit diffraction pattern. What will be the impact on the width of the central maximum if the whole of the diffraction apparatus is immersed in a liquid of refractive index n? Explain.",
     "solutionSteps": [
-      "[1 mark] (a) The pattern depends on λ/w; for the same pattern λ_g/w' = λ/w, so w' = 0.75w",
+      "[1 mark] (a) The pattern depends on λ/w; for the same pattern \\(λ_{g}\\)/w' = λ/w, so w' = 0.75w",
       "[1 mark] (b) a sin θ = λ: λ = 0.8 μm × sin 30° = 0.4 μm",
       "[½ mark] (c) Width of central maximum = 2λD/a",
       "[½ mark] In a liquid the wavelength becomes λ/n, so the width decreases to 1/n of its value"
@@ -142,19 +142,19 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) The interference pattern due to light shows bright and dark regions that appear similar to the antinodes and nodes of a standing-wave pattern on a string. While both the patterns are based on the superposition principle, give one major point of difference between the standing waves pattern and the interference pattern.\n(b) Given two sets of slits S1 and S2. Also given are two possible incident light wavelengths λ₁ and λ₂.\nState with reason for what combination of the slits and wavelengths will the interference pattern be:\ni. most spread out\nii. least spread out?\n(c) Determine the value of y at which the intensity of the fringe reduced to half the intensity of the central maxima formed at point O.",
+    "questionText": "(a) The interference pattern due to light shows bright and dark regions that appear similar to the antinodes and nodes of a standing-wave pattern on a string. While both the patterns are based on the superposition principle, give one major point of difference between the standing waves pattern and the interference pattern.\n(b) Given two sets of slits S₁ and S₂. Also given are two possible incident light wavelengths λ₁ and λ₂.\nState with reason for what combination of the slits and wavelengths will the interference pattern be:\ni. most spread out\nii. least spread out?\n(c) Determine the value of y at which the intensity of the fringe reduced to half the intensity of the central maxima formed at point O.",
     "solutionSteps": [
       "[1 mark] (a) Waves on a string propagate in one dimension whereas light interference exists in three dimensions. (OR: Standing waves represent no net energy flow, whereas there is net energy flow from slits to screen in an interference pattern.)",
-      "[1 mark] (b)(i) S1 and λ₂ (½ mark). Fringe width β = λD/d is maximum for larger λ and smaller d (½ mark).",
-      "[1 mark] (b)(ii) S2 and λ₁ (½ mark). Fringe width β = λD/d is minimum for smaller λ and larger d (½ mark).",
+      "[1 mark] (b)(i) S₁ and λ₂ (½ mark). Fringe width β = λD/d is maximum for larger λ and smaller d (½ mark).",
+      "[1 mark] (b)(ii) S₂ and λ₁ (½ mark). Fringe width β = λD/d is minimum for smaller λ and larger d (½ mark).",
       "[1 mark] (c) Intensity I = 4I₀ cos²(φ/2). At half of central maximum (2I₀): 2I₀ = 4I₀ cos²(φ/2) ⇒ cos²(φ/2) = 1/2 ⇒ φ = π/2.",
       "[1 mark] Path difference δ = (λ/2π)φ = λ/4. Since δ = dy/D, y = λD/(4d)."
     ],
-    "finalAnswer": "(b)(i) S1 and λ₂; (b)(ii) S2 and λ₁; (c) y = λD/(4d)",
+    "finalAnswer": "(b)(i) S₁ and λ₂; (b)(ii) S₂ and λ₁; (c) y = λD/(4d)",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q33",
     "requiresDiagram": true,
-    "diagramDescription": "two figures: (1) two double-slit setups S1 (separation d₁) and S2 (separation d₂ > d₁) (page 15); (2) two wave diagrams showing wavelengths λ₁ (shorter) and λ₂ (longer) (page 16)"
+    "diagramDescription": "two figures: (1) two double-slit setups S₁ (separation d₁) and S₂ (separation d₂ > d₁) (page 15); (2) two wave diagrams showing wavelengths λ₁ (shorter) and λ₂ (longer) (page 16)"
   },
   {
     "id": "C12P-APQ-2023-24-S1-30",
@@ -384,7 +384,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q137",
     "requiresDiagram": true,
-    "diagramDescription": "Single-slit diffraction intensity distribution diagram on a viewing screen with minima labeled at y₂ (sin θ_dark = 2λ/a), y₁ (sin θ_dark = λ/a), −y₁ (sin θ_dark = −λ/a), and −y₂ (sin θ_dark = −2λ/a)."
+    "diagramDescription": "Single-slit diffraction intensity distribution diagram on a viewing screen with minima labeled at y₂ (sin \\(θ_{\\mathrm{dark}}\\) = 2λ/a), y₁ (sin \\(θ_{\\mathrm{dark}}\\) = λ/a), −y₁ (sin \\(θ_{\\mathrm{dark}}\\) = −λ/a), and −y₂ (sin \\(θ_{\\mathrm{dark}}\\) = −2λ/a)."
   },
   {
     "id": "C12P-CFPQ2-151",
@@ -406,7 +406,7 @@ export const C12P_WAVE_OPTICS_CBQ: C12PRow[] = [
     ],
     "answer": "25/9",
     "solutionSteps": [
-      "[1 mark] Option C: Since I₁/I₂ = 1/16, a₁/a₂ = 1/4, so I_max/I_min = (a₁ + a₂)²/(a₁ − a₂)² = (1 + 4)²/(1 − 4)² = 25/9."
+      "[1 mark] Option C: Since I₁/I₂ = 1/16, a₁/a₂ = 1/4, so I_max/\\(I_{\\mathrm{min}}\\) = (a₁ + a₂)²/(a₁ − a₂)² = (1 + 4)²/(1 − 4)² = 25/9."
     ],
     "finalAnswer": "C. 25/9",
     "isCompetencyBased": false,

@@ -15,11 +15,11 @@ export const C12P_NUCLEI_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Nuclei with magic no. of proton Z = 2, 8, 20, 28, 50, 82 and magic no. of neutrons N = 2, 8, 20, 28, 50, 82 and 126 are found to be very stable. (i) Verify this by calculating the proton separation energy S_p for ¹²⁰Sn (Z = 50) and ¹²¹Sb (Z = 51). The proton separation energy for a nuclide is the minimum energy required to separate the least tightly bound proton from a nucleus of that nuclide. It is given by S_p = (M_(Z−1,N) + M_H − M_(Z,N))c². Given ¹¹⁹In = 118.9058 u, ¹²⁰Sn = 119.902199 u, ¹²¹Sb = 120.903824 u, ¹H = 1.0078252 u. (ii) What does the existence of magic number indicate?",
+    "questionText": "Nuclei with magic no. of proton Z = 2, 8, 20, 28, 50, 82 and magic no. of neutrons N = 2, 8, 20, 28, 50, 82 and 126 are found to be very stable. (i) Verify this by calculating the proton separation energy S_p for ¹²⁰Sn (Z = 50) and ¹²¹Sb (Z = 51). The proton separation energy for a nuclide is the minimum energy required to separate the least tightly bound proton from a nucleus of that nuclide. It is given by S_p = (M_(Z−1,N) + \\(M_{H}\\) − M_(Z,N))c². Given ¹¹⁹In = 118.9058 u, ¹²⁰Sn = 119.902199 u, ¹²¹Sb = 120.903824 u, ¹H = 1.0078252 u. (ii) What does the existence of magic number indicate?",
     "solutionSteps": [
-      "[1 mark] (i) S_p(¹²⁰Sn) = (M(¹¹⁹In) + M_H − M(¹²⁰Sn))c² = (118.9058 + 1.0078252 − 119.902199)c².",
+      "[1 mark] (i) S_p(¹²⁰Sn) = (M(¹¹⁹In) + \\(M_{H}\\) − M(¹²⁰Sn))c² = (118.9058 + 1.0078252 − 119.902199)c².",
       "[1 mark] = 0.0114362 uc² (about 10.7 MeV).",
-      "[1 mark] S_p(¹²¹Sb) = (M(¹²⁰Sn) + M_H − M(¹²¹Sb))c² = (119.902199 + 1.0078252 − 120.903824)c² = 0.0059912 uc².",
+      "[1 mark] S_p(¹²¹Sb) = (M(¹²⁰Sn) + \\(M_{H}\\) − M(¹²¹Sb))c² = (119.902199 + 1.0078252 − 120.903824)c² = 0.0059912 uc².",
       "[1 mark] S_p(Sn) > S_p(Sb): the magic-number nucleus Sn (Z = 50) holds its proton more tightly, so it is more stable.",
       "[1 mark] (ii) Magic numbers indicate a shell structure of the nucleus, like the shell structure of an atom (they also explain peaks in the BE/nucleon curve)."
     ],
@@ -40,16 +40,16 @@ export const C12P_NUCLEI_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "The gravitational force between a H-atom and another particle of mass m will be given by Newton's law: F = GMm/r², where r is in km and",
     "options": [
-      "M = m_proton + m_electron.",
-      "M = m_proton + m_electron − B/c² (B = 13.6 eV).",
+      "M = \\(m_{\\mathrm{proton}}\\) + \\(m_{\\mathrm{electron}}\\).",
+      "M = \\(m_{\\mathrm{proton}}\\) + \\(m_{\\mathrm{electron}}\\) − B/c² (B = 13.6 eV).",
       "M is not related to the mass of the hydrogen atom.",
-      "M = m_proton + m_electron − |V|/c² (|V| = magnitude of the potential energy of electron in the H-atom)."
+      "M = \\(m_{\\mathrm{proton}}\\) + \\(m_{\\mathrm{electron}}\\) − |V|/c² (|V| = magnitude of the potential energy of electron in the H-atom)."
     ],
-    "answer": "M = m_proton + m_electron − B/c² (B = 13.6 eV).",
+    "answer": "M = \\(m_{\\mathrm{proton}}\\) + \\(m_{\\mathrm{electron}}\\) − B/c² (B = 13.6 eV).",
     "solutionSteps": [
       "[1 mark] The mass of the bound atom is reduced by its binding energy: M = m_p + m_e − B/c² with B = 13.6 eV."
     ],
-    "finalAnswer": "(b) M = m_proton + m_electron − B/c² (B = 13.6 eV).",
+    "finalAnswer": "(b) M = \\(m_{\\mathrm{proton}}\\) + \\(m_{\\mathrm{electron}}\\) − B/c² (B = 13.6 eV).",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 13, Q13.2 (MCQ I)"
   },
@@ -78,32 +78,6 @@ export const C12P_NUCLEI_EXEMPLAR: C12PRow[] = [
     "finalAnswer": "(b) electrostatic force between protons are repulsive.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 13, Q13.6 (MCQ I)"
-  },
-  {
-    "id": "C12P-EXEMP-13-mcq1-7",
-    "classLevel": "12",
-    "subject": "Physics",
-    "topicKey": "c12-phys-nuclei",
-    "subtopic": "Nuclear fission",
-    "section": "A",
-    "marks": 1,
-    "format": "MCQ",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "In a nuclear reactor, moderators slow down the neutrons which come out in a fission process. The moderators used have light nuclei. Heavy nuclei will not serve the purpose because",
-    "options": [
-      "they will break up.",
-      "elastic collision of neutrons with heavy nuclei will not slow them down.",
-      "the net weight of the reactor would be unbearably high.",
-      "substances with heavy nuclei do not occur in liquid or gaseous state at room temperature."
-    ],
-    "answer": "elastic collision of neutrons with heavy nuclei will not slow them down.",
-    "solutionSteps": [
-      "[1 mark] In an elastic collision a neutron loses most energy to a nucleus of similar mass; it bounces off a heavy nucleus with nearly the same speed, so heavy nuclei do not slow it down."
-    ],
-    "finalAnswer": "(b) elastic collision of neutrons with heavy nuclei will not slow them down.",
-    "isCompetencyBased": false,
-    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 13, Q13.7 (MCQ I)"
   },
   {
     "id": "C12P-EXEMP-13-mcq2-8",

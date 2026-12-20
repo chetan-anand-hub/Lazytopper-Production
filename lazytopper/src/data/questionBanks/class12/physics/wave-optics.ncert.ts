@@ -82,7 +82,7 @@ export const C12P_WAVE_OPTICS_NCERT: C12PRow[] = [
       "[1 mark] (a) v = c/n = 3.0 × 10⁸/1.5 = 2.0 × 10⁸ m s⁻¹.",
       "[1 mark] (b) No: the refractive index depends on wavelength; violet deviates more (n_v > n_r), so violet travels slower than red."
     ],
-    "finalAnswer": "(a) 2.0 × 10⁸ m s⁻¹ (b) No; violet travels slower (n_violet > n_red)",
+    "finalAnswer": "(a) 2.0 × 10⁸ m s⁻¹ (b) No; violet travels slower (\\(n_{\\mathrm{violet}}\\) > \\(n_{\\mathrm{red}}\\))",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 2, Ch 10, Exercise 10.3"
   },

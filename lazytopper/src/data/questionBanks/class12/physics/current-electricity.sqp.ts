@@ -17,7 +17,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Define temperature coefficient of resistivity",
     "solutionSteps": [
-      "[1 mark] Temperature coefficient of resistivity α = (ρ_T − ρ₀)/[ρ₀(T − T₀)], the fractional change in resistivity per unit change in temperature."
+      "[1 mark] Temperature coefficient of resistivity α = (\\(ρ_{T}\\) − ρ₀)/[ρ₀(T − T₀)], the fractional change in resistivity per unit change in temperature."
     ],
     "finalAnswer": "Fractional change in resistivity per unit change in temperature",
     "isCompetencyBased": false,
@@ -83,11 +83,11 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "questionText": "Two material bars A and B of equal area of cross-section, are connected in series to a DC supply. A is made of usual resistance wire and B of an n-type semiconductor.\n(a) In which bar is drift speed of free electrons greater?\n(b) If the same constant current continues to flow for a long time, how will the voltage drop across A and B be affected?\nJustify each answer.",
     "solutionSteps": [
       "[½ mark] (a) Drift speed is greater in B (n-type semiconductor)",
-      "[½ mark] I = neAv_d is the same for both and n is much smaller in the semiconductor, so v_d is larger",
+      "[½ mark] I = neA\\(v_{d}\\) is the same for both and n is much smaller in the semiconductor, so v_d is larger",
       "[1 mark] (b) The voltage drop across A increases because the resistance of A increases with the temperature rise",
       "[1 mark] The voltage drop across B decreases because the resistance of the semiconductor decreases with increasing temperature"
     ],
-    "finalAnswer": "(a) B; (b) V_A increases, V_B decreases",
+    "finalAnswer": "(a) B; (b) \\(V_{A}\\) increases, \\(V_{B}\\) decreases",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q15"
   },
@@ -185,7 +185,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "finalAnswer": "V = ER/(R+r), maximum current at R = 0",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q27",
-    "solutionFigureSpec": "Circuit: cell with emf E and internal resistance r in series with rheostat R. Graph of V_R versus R: curve starting at the origin, rising concavely and approaching the horizontal line V = E."
+    "solutionFigureSpec": "Circuit: cell with emf E and internal resistance r in series with rheostat R. Graph of \\(V_{R}\\) versus R: curve starting at the origin, rising concavely and approaching the horizontal line V = E."
   },
   {
     "id": "C12P-SQP-2020-21-27B",
@@ -198,7 +198,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A storage battery is of emf 8V and internal resistance 0.5 ohm is being charged by d.c supply of 120 V using a resistor of 15.5 ohm\na) Draw the circuit diagram.\nb) Calculate the potential difference across the battery.\nc) What is the purpose of having series resistance in this circuit?",
+    "questionText": "A storage battery is of emf 8V and internal resistance 0.5 Ω is being charged by d.c supply of 120 V using a resistor of 15.5 Ω\na) Draw the circuit diagram.\nb) Calculate the potential difference across the battery.\nc) What is the purpose of having series resistance in this circuit?",
     "solutionSteps": [
       "[1 mark] (a) Diagram: 120 V d.c. supply in series with 15.5 Ω resistor and the battery (8 V, 0.5 Ω) with the positive terminals connected together",
       "[1 mark] (b) I = (120 − 8)/(15.5 + 0.5) = 7 A; V = E + Ir = 8 + 7×0.5 = 11.5 V",
@@ -353,22 +353,20 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The equivalent resistance between A and B is-",
     "options": [
-      "3 ohms",
-      "5.5 ohms",
-      "7.5 ohms",
-      "9.5 ohms"
+      "3 Ω",
+      "5.5 Ω",
+      "7.5 Ω",
+      "9.5 Ω"
     ],
-    "answer": "7.5 ohms",
+    "answer": "7.5 Ω",
     "solutionSteps": [
       "[1 mark] Option (C): 3 Ω and 6 Ω in parallel give 2 Ω; in series with 8 Ω gives 10 Ω; this in parallel with 30 Ω gives (10×30)/40 = 7.5 Ω."
     ],
-    "finalAnswer": "7.5 ohms",
+    "finalAnswer": "7.5 Ω",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q14",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit between terminals A and B containing resistors 3 Ω, 6 Ω, 8 Ω and 30 Ω arranged in series-parallel combination.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit between terminals A and B containing resistors 3 Ω, 6 Ω, 8 Ω and 30 Ω arranged in series-parallel combination."
   },
   {
     "id": "C12P-SQP-2021-22T1-34",
@@ -407,7 +405,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three resistors having values R₁, R₂, and R₃ are connected in series to a battery. Suppose R₁ carries a current of 2.0 A, R₂ has a resistance of 3.0 ohms, and R₃ dissipates 6.0 watts of power. Then the voltage across R₃ is-",
+    "questionText": "Three resistors having values R₁, R₂, and R₃ are connected in series to a battery. Suppose R₁ carries a current of 2.0 A, R₂ has a resistance of 3.0 Ω, and R₃ dissipates 6.0 watts of power. Then the voltage across R₃ is-",
     "options": [
       "1 V",
       "2 V",
@@ -435,16 +433,16 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A straight line plot showing the terminal potential difference (V) of a cell as a function of current (I) drawn from it, is shown in the figure. The internal resistance of the cell would be then-",
     "options": [
-      "2.8 ohms",
-      "1.4 ohms",
-      "1.2 ohms",
+      "2.8 Ω",
+      "1.4 Ω",
+      "1.2 Ω",
       "zero"
     ],
-    "answer": "2.8 ohms",
+    "answer": "2.8 Ω",
     "solutionSteps": [
       "[1 mark] Option (A): at I = 0, V = E = 5.6 V; at V = 0, I = 2.0 A; r = E/I = 5.6/2.0 = 2.8 Ω."
     ],
-    "finalAnswer": "2.8 ohms",
+    "finalAnswer": "2.8 Ω",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q36",
     "requiresDiagram": true,
@@ -494,10 +492,10 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "questionText": "(a) Explain the term drift velocity of electrons in a conductor. Hence obtain the expression for the current through a conductor in terms of drift velocity.\n(b) Two cells of emfs E₁ and E₂ and internal resistances r₁ and r₂ respectively are connected in parallel as shown in the figure. Deduce the expression for the\n(i) equivalent emf of the combination\n(ii) equivalent internal resistance of the combination\n(iii) potential difference between the points A and B.",
     "solutionSteps": [
       "[½ mark] Drift velocity: average velocity acquired by free electrons, superimposed on random motion, in the direction opposite to the electric field",
-      "[1½ mark] Derivation: I = neAv_d",
-      "[3 mark] (b) With I = I₁ + I₂, I₁ = (E₁ − V)/r₁, I₂ = (E₂ − V)/r₂, we get V = (E₁r₂ + E₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂); comparing with V = E_eq − I r_eq gives (i) E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), (ii) r_eq = r₁r₂/(r₁ + r₂), (iii) V_AB = E_eq − I r_eq"
+      "[1½ mark] Derivation: I = neA\\(v_{d}\\)",
+      "[3 mark] (b) With I = I₁ + I₂, I₁ = (E₁ − V)/r₁, I₂ = (E₂ − V)/r₂, we get V = (E₁r₂ + E₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂); comparing with V = E_eq − I \\(r_{\\mathrm{eq}}\\) gives (i) E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), (ii) \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂), (iii) \\(V_{\\mathrm{AB}}\\) = E_eq − I \\(r_{\\mathrm{eq}}\\)"
     ],
-    "finalAnswer": "I = neAv_d; E_eq = (E₁r₂ + E₂r₁)/(r₁+r₂); r_eq = r₁r₂/(r₁+r₂); V = E_eq − I r_eq",
+    "finalAnswer": "I = neA\\(v_{d}\\); E_eq = (E₁r₂ + E₂r₁)/(r₁+r₂); \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁+r₂); V = E_eq − I \\(r_{\\mathrm{eq}}\\)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q32",
     "requiresDiagram": true,

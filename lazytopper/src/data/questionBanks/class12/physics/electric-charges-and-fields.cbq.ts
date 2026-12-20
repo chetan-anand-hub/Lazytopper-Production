@@ -420,14 +420,14 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
       "[½ mark] The resultant electric field is due to the superposition of the y-components of E₁ and E₂.",
       "[½ mark] The direction of the net electric field at P is along the negative y-axis.",
       "[½ mark] This holds true for all pairs of equidistant points on either side of O. (Alternative accepted: show E₁ and E₂ are equal in magnitude and state that the resultant is along the angle bisector of the two vectors.)",
-      "[1 mark] Diagram: Vertical line of charge (+q from 0 to +a, −q from 0 to −a), point P on the +x-axis, dotted lines from a pair of equidistant elements to P, vectors E₁ (down-right) and E₂ (down-left) at P, their x-components E₁ₓ and E₂ₓ cancelling, and y-components E₁ᵧ and E₂ᵧ adding downward along −y."
+      "[1 mark] Diagram: Vertical line of charge (+q from 0 to +a, −q from 0 to −a), point P on the +x-axis, dotted lines from a pair of equidistant elements to P, vectors E₁ (down-right) and E₂ (down-left) at P, their x-components E₁ₓ and E₂ₓ cancelling, and y-components \\(E_{1y}\\) and \\(E_{2y}\\) adding downward along −y."
     ],
     "finalAnswer": "Along the negative y-axis.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q16",
     "requiresDiagram": true,
     "diagramDescription": "Vertical line of charge along y-axis with +q from y = 0 to +a, −q from y = 0 to −a, and point P on the x-axis",
-    "solutionFigureSpec": "Vertical rod along y-axis with '+' from 0 to +a and '−' from 0 to −a, origin O, point P on the positive x-axis; dotted lines from two equidistant points (+y and −y) to P; at P draw E₁ pointing down-right, E₂ pointing down-left, equal opposite horizontal components E₁ₓ and E₂ₓ, and downward vertical components E₁ᵧ and E₂ᵧ along −y."
+    "solutionFigureSpec": "Vertical rod along y-axis with '+' from 0 to +a and '−' from 0 to −a, origin O, point P on the positive x-axis; dotted lines from two equidistant points (+y and −y) to P; at P draw E₁ pointing down-right, E₂ pointing down-left, equal opposite horizontal components E₁ₓ and E₂ₓ, and downward vertical components \\(E_{1y}\\) and \\(E_{2y}\\) along −y."
   },
   {
     "id": "C12P-CFPQ1-018",
@@ -443,7 +443,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
     "questionText": "Two charged sheets having charge density 2σ and −σ are placed parallel and close to each other in a vertical plane as shown in the figure. A particle having positive charge q and mass m is placed between these sheets and released from rest under gravity. What is the acceleration of this particle?",
     "solutionSteps": [
       "[1 mark] Magnitude of electric field due to an infinite sheet is σ/(2ε₀). Between the sheets, fields due to both sheets point in the same (upward) direction, so E = 2σ/(2ε₀) + σ/(2ε₀) = 3σ/(2ε₀).",
-      "[1 mark] Electric force F_E = qE = 3qσ/(2ε₀) acts upward and gravitational force W = mg acts downward; since they act in opposite directions, F_net = 3qσ/(2ε₀) − mg.",
+      "[1 mark] Electric force \\(F_{E}\\) = qE = 3qσ/(2ε₀) acts upward and gravitational force W = mg acts downward; since they act in opposite directions, F_net = 3qσ/(2ε₀) − mg.",
       "[1 mark] Acceleration of the particle a = F_net/m = 3qσ/(2mε₀) − g."
     ],
     "finalAnswer": "a = 3qσ/(2mε₀) − g (upward)",
@@ -451,7 +451,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q18",
     "requiresDiagram": true,
     "diagramDescription": "Two parallel horizontal charged sheets, upper with surface charge density −σ and lower with +2σ",
-    "solutionFigureSpec": "Two parallel horizontal sheets (−σ at top, +2σ at bottom) with a positively charged particle between them; upward arrow F_E and downward arrow W = mg acting on the particle."
+    "solutionFigureSpec": "Two parallel horizontal sheets (−σ at top, +2σ at bottom) with a positively charged particle between them; upward arrow \\(F_{E}\\) and downward arrow W = mg acting on the particle."
   },
   {
     "id": "C12P-CFPQ2-005",
@@ -473,7 +473,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
     ],
     "answer": "There is no such requirement. The total flux through the container is zero no matter what.",
     "solutionSteps": [
-      "[1 mark] Option D: By Gauss's law, Φ = q_enclosed / ε₀ = 0 whenever no net charge is enclosed, regardless of field uniformity, shape, or orientation of the closed surface."
+      "[1 mark] Option D: By Gauss's law, Φ = \\(q_{\\mathrm{enclosed}}\\) / ε₀ = 0 whenever no net charge is enclosed, regardless of field uniformity, shape, or orientation of the closed surface."
     ],
     "finalAnswer": "D. There is no such requirement. The total flux through the container is zero no matter what.",
     "isCompetencyBased": false,
@@ -490,19 +490,19 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Given are three different square arrangements of charges. (a) Draw relevant vector diagrams to represent the resultant electric field E_R at the center of the square in each case. (b) Identify the arrangement in which the resultant electric field is the smallest at the center of the square.",
+    "questionText": "Given are three different square arrangements of charges. (a) Draw relevant vector diagrams to represent the resultant electric field \\(E_{R}\\) at the center of the square in each case. (b) Identify the arrangement in which the resultant electric field is the smallest at the center of the square.",
     "solutionSteps": [
-      "[1 mark] Diagram: Correct vector representation of the resultant electric field E_R at center O for square X (E_R = E₁ directed along the diagonal towards the top-right −q charge).",
-      "[1 mark] Diagram: Correct vector representation of the resultant electric field E_R at center O for square Y (two diagonal vectors E₁ pointing up-right and E₂ pointing up-left, with parallelogram resultant E_R pointing vertically upwards).",
-      "[1 mark] Diagram: Correct vector representation of the resultant electric field E_R at center O for square Z (two diagonal vectors E₁ pointing up-left and E₂ pointing down-left, with parallelogram resultant E_R pointing horizontally to the left).",
-      "[1 mark] (b) E_R vector in X is the smallest in length."
+      "[1 mark] Diagram: Correct vector representation of the resultant electric field \\(E_{R}\\) at center O for square X (\\(E_{R}\\) = E₁ directed along the diagonal towards the top-right −q charge).",
+      "[1 mark] Diagram: Correct vector representation of the resultant electric field \\(E_{R}\\) at center O for square Y (two diagonal vectors E₁ pointing up-right and E₂ pointing up-left, with parallelogram resultant \\(E_{R}\\) pointing vertically upwards).",
+      "[1 mark] Diagram: Correct vector representation of the resultant electric field \\(E_{R}\\) at center O for square Z (two diagonal vectors E₁ pointing up-left and E₂ pointing down-left, with parallelogram resultant \\(E_{R}\\) pointing horizontally to the left).",
+      "[1 mark] (b) \\(E_{R}\\) vector in X is the smallest in length."
     ],
     "finalAnswer": "Arrangement X has the smallest resultant electric field at the center of the square.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q7",
     "requiresDiagram": true,
     "diagramDescription": "Three square charge arrangements labeled X, Y, and Z with charges ±q at the four corners.",
-    "solutionFigureSpec": "Three squares with diagonals intersecting at center O: (X) top-left +q, top-right −q, bottom-left +q, bottom-right +q; single resultant vector E_R (= E₁) drawn from O toward top-right corner −q. (Y) vectors E₁ from O toward top-right and E₂ from O toward top-left, completed with dashed parallelogram lines to give resultant E_R pointing straight up. (Z) top-left −q, top-right +q, bottom-left −q, bottom-right +q; vectors E₁ from O toward top-left and E₂ from O toward bottom-left, completed with dashed parallelogram lines to give resultant E_R pointing straight left.",
+    "solutionFigureSpec": "Three squares with diagonals intersecting at center O: (X) top-left +q, top-right −q, bottom-left +q, bottom-right +q; single resultant vector \\(E_{R}\\) (= E₁) drawn from O toward top-right corner −q. (Y) vectors E₁ from O toward top-right and E₂ from O toward top-left, completed with dashed parallelogram lines to give resultant \\(E_{R}\\) pointing straight up. (Z) top-left −q, top-right +q, bottom-left −q, bottom-right +q; vectors E₁ from O toward top-left and E₂ from O toward bottom-left, completed with dashed parallelogram lines to give resultant \\(E_{R}\\) pointing straight left.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },

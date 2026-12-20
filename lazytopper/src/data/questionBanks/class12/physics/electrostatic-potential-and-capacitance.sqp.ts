@@ -205,7 +205,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Establish the relation between electric field and electric potential at a point. Draw the equipotential surface for an electric field pointing in +Z direction with its magnitude increasing at constant rate along –Z direction",
+    "questionText": "Establish the relation between electric field and electric potential at a point. Draw the equipotential surface for an electric field pointing in +Z direction with its magnitude increasing at constant rate along −Z direction",
     "solutionSteps": [
       "[1 mark] Work done in moving a unit test charge through dr against E: dV = −E·dr, so E = −dV/dr (field points in the direction of decreasing potential)",
       "[1 mark] Diagram: equipotential surfaces are planes perpendicular to z, spaced closer together as the field strength increases along −Z"
@@ -214,6 +214,32 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q19",
     "solutionFigureSpec": "Vertical Z axis with arrow +Z showing field direction; horizontal planes (equipotentials) drawn with progressively smaller spacing as one moves along −Z."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following is NOT the property of equipotential surface?",
+    "options": [
+      "They do not cross each other.",
+      "The rate of change of potential with distance on them is zero.",
+      "For a uniform electric field they are concentric spheres.",
+      "They can be imaginary spheres."
+    ],
+    "answer": "For a uniform electric field they are concentric spheres.",
+    "solutionSteps": [
+      "[1 mark] Option (C): all other statements are correct; in a uniform electric field the equipotential surfaces are planes perpendicular to the field lines, never concentric spheres."
+    ],
+    "finalAnswer": "For a uniform electric field they are concentric spheres.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q1"
   },
   {
     "id": "C12P-SQP-2021-22T1-03",
@@ -252,18 +278,18 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Three capacitors 2µF, 3µF and 6µF are joined in series with each other. The equivalent capacitance is-",
+    "questionText": "Three capacitors 2μF, 3μF and 6μF are joined in series with each other. The equivalent capacitance is-",
     "options": [
-      "1/2 µF",
-      "1 µF",
-      "2 µF",
-      "11 µF"
+      "1/2 μF",
+      "1 μF",
+      "2 μF",
+      "11 μF"
     ],
-    "answer": "1 µF",
+    "answer": "1 μF",
     "solutionSteps": [
-      "[1 mark] Option (B): 1/C = 1/2 + 1/3 + 1/6 = (3 + 2 + 1)/6 = 1, so C = 1 µF."
+      "[1 mark] Option (B): 1/C = 1/2 + 1/3 + 1/6 = (3 + 2 + 1)/6 = 1, so C = 1 μF."
     ],
-    "finalAnswer": "1 µF",
+    "finalAnswer": "1 μF",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q4"
   },
@@ -371,9 +397,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q33",
     "requiresDiagram": true,
-    "diagramDescription": "Solid sphere (radius R) at the centre, surrounded by a concentric thick shell (inner radius 2R, outer radius 3R); points A, B, C, D marked at the centre, the surface of the inner sphere, a point in the gap region and the outer surface; scale showing R, 2R, 3R.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Solid sphere (radius R) at the centre, surrounded by a concentric thick shell (inner radius 2R, outer radius 3R); points A, B, C, D marked at the centre, the surface of the inner sphere, a point in the gap region and the outer surface; scale showing R, 2R, 3R."
   },
   {
     "id": "C12P-SQP-2021-22T1-46",
@@ -649,7 +673,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
       "[½ mark] Since 4πε₀ is constant, increasing C requires increasing R.",
       "[½ mark] A very large capacitance would require an impractically huge conductor, so an isolated conductor always has small capacitance.",
       "[½ mark] II. (i) Connect the three capacitors in series for minimum capacitance.",
-      "[½ mark] 1/C_min = 1/6 + 1/9 + 1/18 = 6/18 = 1/3 ⇒ C_min = 3 μF",
+      "[½ mark] 1/\\(C_{\\mathrm{min}}\\) = 1/6 + 1/9 + 1/18 = 6/18 = 1/3 ⇒ C_min = 3 μF",
       "[½ mark] (ii) Connect the three capacitors in parallel for maximum capacitance.",
       "[½ mark] C_max = 6 + 9 + 18 = 33 μF",
       "[½ mark] III. Factor 1: Distance between the plates (C ∝ 1/d).",

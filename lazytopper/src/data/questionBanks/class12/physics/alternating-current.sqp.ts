@@ -42,11 +42,11 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "questionText": "A sinusoidal voltage of peak value 10 V is applied to a series LCR circuit in which resistance, capacitance and inductance have values of 10 Ω, 1 μF and 1 H respectively. Find (i) the peak voltage across the inductor at resonance (ii) quality factor of the circuit.",
     "solutionSteps": [
       "[½ mark] I₀ = V₀/R = 10/10 = 1 A at resonance",
-      "[½ mark] ω_r = 1/√(LC) = 1/√(1 × 10⁻⁶) = 10³ rad/s",
-      "[1 mark] Peak voltage across the inductor = I₀ ω_r L = 1 × 10³ × 1 = 10³ V",
-      "[1 mark] Q = ω_r L/R = (10³ × 1)/10 = 100"
+      "[½ mark] \\(ω_{r}\\) = 1/√(LC) = 1/√(1 × 10⁻⁶) = 10³ rad/s",
+      "[1 mark] Peak voltage across the inductor = I₀ \\(ω_{r}\\) L = 1 × 10³ × 1 = 10³ V",
+      "[1 mark] Q = \\(ω_{r}\\) L/R = (10³ × 1)/10 = 100"
     ],
-    "finalAnswer": "V_L = 10³ V; Q = 100",
+    "finalAnswer": "\\(V_{L}\\) = 10³ V; Q = 100",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q17"
   },
@@ -127,12 +127,12 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "a) Derive the expression for the current flowing in an ideal capacitor and its reactance when connected to an ac source of voltage V=V₀sinωt.\nb) Draw its phasor diagram.\nc) If resistance is added in series to capacitor what changes will occur in the current flowing in the circuit and phase angle between voltage and current.",
     "solutionSteps": [
-      "[1 mark] (a) q = CV₀ sin ωt; i = dq/dt = ωCV₀ cos ωt = i₀ sin(ωt + π/2), i₀ = V₀/X_C",
-      "[1 mark] Capacitive reactance X_C = 1/ωC",
+      "[1 mark] (a) q = CV₀ sin ωt; i = dq/dt = ωCV₀ cos ωt = i₀ sin(ωt + π/2), i₀ = V₀/\\(X_{C}\\)",
+      "[1 mark] Capacitive reactance \\(X_{C}\\) = 1/ωC",
       "[1 mark] (b) Diagram: phasor diagram with I leading V by π/2",
-      "[2 mark] (c) With a series R the circuit is an RC series circuit: impedance Z = √(R² + X_C²), current I = V/Z decreases, and the phase angle φ with tan φ = X_C/R lies between 0 and π/2 (current leads voltage by less than π/2)"
+      "[2 mark] (c) With a series R the circuit is an RC series circuit: impedance Z = √(R² + \\(X_{C}\\)²), current I = V/Z decreases, and the phase angle φ with tan φ = \\(X_{C}\\)/R lies between 0 and π/2 (current leads voltage by less than π/2)"
     ],
-    "finalAnswer": "i = i₀ sin(ωt + π/2), X_C = 1/ωC; with R: Z = √(R²+X_C²), φ = tan⁻¹(X_C/R)",
+    "finalAnswer": "i = i₀ sin(ωt + π/2), \\(X_{C}\\) = 1/ωC; with R: Z = √(R²+\\(X_{C}\\)²), φ = tan⁻¹(\\(X_{C}\\)/R)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q32",
     "solutionFigureSpec": "Phasor diagram: V phasor along the reference axis; I phasor drawn 90° ahead (anticlockwise) of V."
@@ -157,7 +157,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     ],
     "answer": "Graph (iii): I increasing linearly with f (straight line through the origin)",
     "solutionSteps": [
-      "[1 mark] Option (C): I = V/X_C = V·2πfC, so I is directly proportional to f: a straight line through the origin."
+      "[1 mark] Option (C): I = V/\\(X_{C}\\) = V·2πfC, so I is directly proportional to f: a straight line through the origin."
     ],
     "finalAnswer": "Graph (iii): I increasing linearly with f (straight line through the origin)",
     "isCompetencyBased": true,
@@ -185,7 +185,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     ],
     "answer": "16 V",
     "solutionSteps": [
-      "[1 mark] Option (A): V² = V_R² + V_L² gives V_L = √(20² − 12²) = √256 = 16 V."
+      "[1 mark] Option (A): V² = \\(V_{R}\\)² + \\(V_{L}\\)² gives \\(V_{L}\\) = √(20² − 12²) = √256 = 16 V."
     ],
     "finalAnswer": "16 V",
     "isCompetencyBased": false,
@@ -211,7 +211,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     ],
     "answer": "Can be RC or LCR circuit",
     "solutionSteps": [
-      "[1 mark] Option (D): current leads the voltage by π/3, which occurs in an RC circuit and in an LCR circuit with X_C > X_L, so it can be RC or LCR."
+      "[1 mark] Option (D): current leads the voltage by π/3, which occurs in an RC circuit and in an LCR circuit with \\(X_{C}\\) > \\(X_{L}\\), so it can be RC or LCR."
     ],
     "finalAnswer": "Can be RC or LCR circuit",
     "isCompetencyBased": false,
@@ -263,7 +263,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     ],
     "answer": "The bulb glows brighter.",
     "solutionSteps": [
-      "[1 mark] Option (B): X_C = 1/ωC decreases as ω increases, so the impedance falls, current rises and the bulb glows brighter."
+      "[1 mark] Option (B): \\(X_{C}\\) = 1/ωC decreases as ω increases, so the impedance falls, current rises and the bulb glows brighter."
     ],
     "finalAnswer": "The bulb glows brighter.",
     "isCompetencyBased": false,
@@ -280,7 +280,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A sinusoidal voltage of peak value 283 V and frequency 50 Hz is applied to a series LCR circuit in which R = 3 Ω, L = 25.48 mH, and C = 796 µF, then the power dissipated at the resonant condition will be-",
+    "questionText": "A sinusoidal voltage of peak value 283 V and frequency 50 Hz is applied to a series LCR circuit in which R = 3 Ω, L = 25.48 mH, and C = 796 μF, then the power dissipated at the resonant condition will be-",
     "options": [
       "39.70 kW",
       "26.70 kW",
@@ -427,7 +427,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     ],
     "answer": "increase",
     "solutionSteps": [
-      "[1 mark] Option (B): removing the iron core reduces the inductance L and hence the reactance X_L, so the impedance falls, current rises and the bulb brightens."
+      "[1 mark] Option (B): removing the iron core reduces the inductance L and hence the reactance \\(X_{L}\\), so the impedance falls, current rises and the bulb brightens."
     ],
     "finalAnswer": "increase",
     "isCompetencyBased": true,
@@ -476,7 +476,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "An a.c. source generating a voltage ε = ε₀ sin ωt is connected to a capacitor of capacitance C. Find the expression for the current I flowing through it. Plot a graph of ε and I versus t to show that the current is ahead of the voltage by π/2.",
     "solutionSteps": [
-      "[2 mark] Derivation: q = Cε₀ sin ωt; I = dq/dt = ωCε₀ cos ωt = I₀ sin(ωt + π/2), with I₀ = ε₀/X_C and X_C = 1/ωC",
+      "[2 mark] Derivation: q = Cε₀ sin ωt; I = dq/dt = ωCε₀ cos ωt = I₀ sin(ωt + π/2), with I₀ = ε₀/\\(X_{C}\\) and \\(X_{C}\\) = 1/ωC",
       "[1 mark] Diagram: graphs of ε and I versus t showing I leads ε by π/2"
     ],
     "finalAnswer": "I = I₀ sin(ωt + π/2), I₀ = ωCε₀; current leads voltage by π/2",
@@ -497,7 +497,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "An ac voltage V = V₀ sin ωt is applied across a pure inductor of inductance L. Find an expression for the current i, flowing in the circuit and show mathematically that the current flowing through it lags behind the applied voltage by a phase angle of π/2. Also draw graphs of V and i versus ωt for the circuit.",
     "solutionSteps": [
-      "[2 mark] Derivation: V₀ sin ωt − L di/dt = 0 gives i = (V₀/ωL)∫ sin ωt dt = −(V₀/ωL) cos ωt = i₀ sin(ωt − π/2), i₀ = V₀/ωL = V₀/X_L",
+      "[2 mark] Derivation: V₀ sin ωt − L di/dt = 0 gives i = (V₀/ωL)∫ sin ωt dt = −(V₀/ωL) cos ωt = i₀ sin(ωt − π/2), i₀ = V₀/ωL = V₀/\\(X_{L}\\)",
       "[1 mark] Diagram: graphs of V and i versus ωt showing i lags V by π/2"
     ],
     "finalAnswer": "i = i₀ sin(ωt − π/2); current lags voltage by π/2",
@@ -525,7 +525,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     ],
     "answer": "When the frequency of the AC source is increased than the impedance of the device decreases.",
     "solutionSteps": [
-      "[1 mark] Option A: In the phasor diagram current I leads voltage V by 90°, so the device is a capacitor; as frequency increases, capacitive reactance X_C = 1/(2πfC) decreases."
+      "[1 mark] Option A: In the phasor diagram current I leads voltage V by 90°, so the device is a capacitor; as frequency increases, capacitive reactance \\(X_{C}\\) = 1/(2πfC) decreases."
     ],
     "finalAnswer": "When the frequency of the AC source is increased than the impedance of the device decreases.",
     "isCompetencyBased": true,
@@ -547,7 +547,7 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "questionText": "(A) An input potential V_in = 200 sin 100πt V is provided to an ideal transformer having 1000 turns in primary coil and 100 turns in secondary coil as shown in figure. The load circuit has a resistance of 4 Ω, a capacitive reactance of 2 Ω and an inductive reactance of 6 Ω.\nFind:\n(i) the output voltage across the load circuit\n(ii) the current flowing through the load circuit\n(iii) the power supplied to the load circuit by the transformer [3 marks]\n(B) State the working principle of a transformer and explain how it is a key component in the transfer of electrical power over long distances. [2 marks]",
     "solutionSteps": [
       "[1 mark] (A)(i) V_out / V_in = N_s / N_p = 100/1000 = 0.1, so V_out = 0.1 × 200 sin 100πt = 20 sin 100πt V.",
-      "[1 mark] (A)(ii) Impedance Z = √[R² + (X_L − X_C)²] = √[4² + (6 − 2)²] = 4√2 Ω; I_m = V_m/Z = 20/(4√2) = (5√2)/2 A; phase angle φ = tan⁻¹[(X_C − X_L)/R] = −π/4 (MS writes +π/4), so I = (5√2/2) sin(100πt − π/4) A (MS: sin(100πt + π/4)).",
+      "[1 mark] (A)(ii) Impedance Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] = √[4² + (6 − 2)²] = 4√2 Ω; I_m = V_m/Z = 20/(4√2) = (5√2)/2 A; phase angle φ = tan⁻¹[(\\(X_{C}\\) − \\(X_{L}\\))/R] = −π/4 (MS writes +π/4), so I = (5√2/2) sin(100πt − π/4) A (MS: sin(100πt + π/4)).",
       "[1 mark] (A)(iii) Power P = (V_m I_m / 2) cos φ; with cos(π/4) = 1/√2, P = 25 W (MS computes 20 × (5√2/2) × (1/√2) = 50 W).",
       "[1 mark] (B) Working principle: An AC transformer works on the principle of mutual induction.",
       "[1 mark] An AC transformer steps up the voltage at the power plant; since P = VI, increasing voltage decreases transmission current I, significantly reducing I²R power loss in long-distance transmission wires, before stepping the voltage down at cities."
@@ -596,14 +596,14 @@ export const C12P_ALTERNATING_CURRENT_SQP: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "I. What do you mean by the resonance condition of a series LCR-circuit? Write an expression for the resonant frequency.\nII. Describe the use of a series resonant circuit in the tuning of a radio receiver.",
     "solutionSteps": [
-      "[1 mark] I. In a series LCR circuit, resonance occurs when inductive reactance equals capacitive reactance: X_L = X_C, so net reactance X = 0, impedance Z = R (minimum), and current is maximum.",
+      "[1 mark] I. In a series LCR circuit, resonance occurs when inductive reactance equals capacitive reactance: \\(X_{L}\\) = \\(X_{C}\\), so net reactance X = 0, impedance Z = R (minimum), and current is maximum.",
       "[½ mark] ωL = 1/(ωC)",
       "[½ mark] ω₀ = 1/√(LC)",
       "[1 mark] Resonant frequency f₀ = ω₀/(2π) = 1/(2π√(LC)).",
       "[1 mark] II. A radio receiver's input stage contains a tunable series LCR circuit with fixed L and variable capacitor C; adjusting C changes f₀ = 1/(2π√(LC)) to match the desired station's frequency.",
       "[1 mark] At resonance, impedance is minimum and current (signal voltage) is maximum for that station, while signals of other frequencies have much smaller currents and are rejected."
     ],
-    "finalAnswer": "I. X_L = X_C, f₀ = 1/(2π√(LC)); II. Varying C matches f₀ to the desired station's frequency for maximum current.",
+    "finalAnswer": "I. \\(X_{L}\\) = \\(X_{C}\\), f₀ = 1/(2π√(LC)); II. Varying C matches f₀ to the desired station's frequency for maximum current.",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q33(B)"
   }

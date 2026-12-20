@@ -19,7 +19,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Power P = I²R",
       "[½ mark] In series the current is the same in both bulbs",
-      "[1 mark] P1/P2 = R1/R2 = 1/2, i.e. 1 : 2"
+      "[1 mark] P₁/P2 = R₁/R2 = 1/2, i.e. 1 : 2"
     ],
     "finalAnswer": "1 : 2",
     "isCompetencyBased": false,
@@ -44,7 +44,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 10 V cell of negligible internal resistance is connected in parallel across a battery of emf 200 V and internal resistance 38 Ω as shown in the figure. Find the value of current in the circuit.",
     "solutionSteps": [
-      "[1 mark] The two sources are in opposition: Kirchhoff's loop rule gives +200 – 38i – 10 = 0 (net emf = 190 V)",
+      "[1 mark] The two sources are in opposition: Kirchhoff's loop rule gives +200 − 38i – 10 = 0 (net emf = 190 V)",
       "[1 mark] i = 190/38 = 5 A"
     ],
     "finalAnswer": "5 A",
@@ -57,9 +57,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "CBSE Board 2018 · 55/3 · Q8A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Loop with a 200 V battery (38 Ω internal resistance) and a 10 V cell connected in opposition.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Loop with a 200 V battery (38 Ω internal resistance) and a 10 V cell connected in opposition."
   },
   {
     "id": "C12P-PYQ-2018-55-1-12",
@@ -76,7 +74,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Conductivity σ = 1/ρ (reciprocal of resistivity)",
       "[½ mark] SI unit: Ω⁻¹ m⁻¹ (siemen per metre)",
-      "[½ mark] (b) Acceleration a = –eE/m; drift velocity vd = –eEτ/m (τ = relaxation time)",
+      "[½ mark] (b) Acceleration a = −eE/m; drift velocity vd = −eEτ/m (τ = relaxation time)",
       "[1 mark] I = neAvd = (ne²Aτ/m)E and I = jA, so j = (ne²τ/m)E",
       "[½ mark] σ = ne²τ/m and J = σE"
     ],
@@ -124,14 +122,14 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two bulbs are rated (P1, V) and (P2, V). If they are connected (i) in series and (ii) in parallel across a supply V, find the power dissipated in the two combinations in terms of P1 and P2.",
+    "questionText": "Two bulbs are rated (P₁, V) and (P₂, V). If they are connected (i) in series and (ii) in parallel across a supply V, find the power dissipated in the two combinations in terms of P₁ and P₂.",
     "solutionSteps": [
-      "[½ mark] R1 = V²/P1, R2 = V²/P2",
-      "[½ mark] Series: Rs = R1 + R2, so Ps = V²/Rs = P1P2/(P1 + P2)",
+      "[½ mark] R₁ = V²/P1, R₂ = V²/P2",
+      "[½ mark] Series: Rs = R₁ + R₂, so Ps = V²/Rs = P₁P₂/(P₁ + P₂)",
       "[½ mark] Parallel: 1/Rp = 1/R1 + 1/R2",
-      "[½ mark] Pp = V²/Rp = P1 + P2"
+      "[½ mark] Pp = V²/Rp = P₁ + P₂"
     ],
-    "finalAnswer": "Series: P1P2/(P1 + P2); parallel: P1 + P2.",
+    "finalAnswer": "Series: P₁P₂/(P₁ + P₂); parallel: P₁ + P₂.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -154,10 +152,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Using Kirchhoff’s rules, calculate the current through the 40 Ω and 20 Ω resistors in the following circuit :",
     "solutionSteps": [
-      "[1 mark] Loop ABCFA: +80 – 20I2 + 40I1 = 0 ⇒ 4 = I2 – 2I1",
-      "[1 mark] Loop FCDEA: –40I1 – 10(I1 + I2) + 40 = 0 ⇒ 5I1 + I2 = 4",
-      "[½ mark] I1 = 0 A (current through 40 Ω)",
-      "[½ mark] I2 = 4 A (current through 20 Ω)"
+      "[1 mark] Loop ABCFA: +80 − 20I2 + 40I1 = 0 ⇒ 4 = I₂ − 2I1",
+      "[1 mark] Loop FCDEA: −40I1 − 10(I₁ + I₂) + 40 = 0 ⇒ 5I1 + I₂ = 4",
+      "[½ mark] I₁ = 0 A (current through 40 Ω)",
+      "[½ mark] I₂ = 4 A (current through 20 Ω)"
     ],
     "finalAnswer": "Current through 40 Ω = 0 A; through 20 Ω = 4 A.",
     "isCompetencyBased": true,
@@ -291,7 +289,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] Current in edges AB, AA′, AD, D′C′, B′C′, CC′ = 4/3 A",
       "[½ mark] Current in the other six edges (DD′, A′B′, A′D′, DC, BC, BB′) = 2/3 A"
     ],
-    "finalAnswer": "Req = 2.5 Ω; 4/3 A in six edges and 2/3 A in the other six edges",
+    "finalAnswer": "R_eq = 2.5 Ω; 4/3 A in six edges and 2/3 A in the other six edges",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/1",
@@ -335,7 +333,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "In the circuit given below, find the voltmeter reading across a 4 Ω resistor.",
     "solutionSteps": [
       "[½ mark] Equivalent resistance of the loop branch with the 4 Ω resistor: R₁ = 2 + 4 + 2 = 8 Ω; in parallel with the 8 Ω resistor: 1/R₂ = 1/8 + 1/8, so R₂ = 4 Ω",
-      "[½ mark] R₂ in series with 2 Ω and 2 Ω: R_equivalent = 2 + 4 + 2 = 8 Ω",
+      "[½ mark] R₂ in series with 2 Ω and 2 Ω: \\(R_{\\mathrm{equivalent}}\\) = 2 + 4 + 2 = 8 Ω",
       "[½ mark] Current from the battery I = V/R = 16/8 = 2 A",
       "[½ mark] Let I₁ be the current through the 8 Ω branch containing the 4 Ω resistor and I₂ the current through the other 8 Ω resistor: I₁ + I₂ = 2 A",
       "[½ mark] Equal potential across the two parallel branches: 8 × I₂ = 8 × I₁, so I₁ = I₂ = 1 A",
@@ -347,9 +345,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/3/2",
     "sourcePaper": "CBSE Board 2019 · 55/3/2 · Q13",
     "requiresDiagram": true,
-    "diagramDescription": "16 V battery with 2 Ω, 2 Ω, 2 Ω, 2 Ω, an 8 Ω resistor and a 4 Ω resistor with a voltmeter across it.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "16 V battery with 2 Ω, 2 Ω, 2 Ω, 2 Ω, an 8 Ω resistor and a 4 Ω resistor with a voltmeter across it."
   },
   {
     "id": "C12P-PYQ-2019-55-3-2-18",
@@ -365,8 +361,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Use Kirchhoff’s rules to obtain the balance condition in Wheatstone bridge.\n(b) Give one practical application that is based on this principle.",
     "solutionSteps": [
       "[½ mark] (a) Wheatstone bridge circuit diagram with resistances R₁, R₂, R₃, R₄, galvanometer G between B and D and cell ε",
-      "[½ mark] Kirchhoff’s loop rule applied to ADBA: –I₁R₁ + 0 + I₂R₂ = 0",
-      "[½ mark] Loop CBDC: I₂R₄ + 0 – I₁R₃ = 0; since I_g = 0, I₃ = I₁ and I₄ = I₂",
+      "[½ mark] Kirchhoff’s loop rule applied to ADBA: −I₁R₁ + 0 + I₂R₂ = 0",
+      "[½ mark] Loop CBDC: I₂R₄ + 0 − I₁R₃ = 0; since I_g = 0, I₃ = I₁ and I₄ = I₂",
       "[½ mark] Hence I₁/I₂ = R₄/R₃ and I₁/I₂ = R₂/R₁",
       "[½ mark] R₄/R₃ = R₂/R₁ (balance condition)",
       "[½ mark] (b) Practical application based on the Wheatstone bridge: the meter bridge"
@@ -414,8 +410,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In the circuit shown in the figure, find the value of the current shown in the ammeter A.",
     "solutionSteps": [
-      "[½ mark] R_DB = (4 + 2) × 6/(6 + 6) = 3 Ω (the 4 Ω and 2 Ω in series, in parallel with the 6 Ω branch)",
-      "[1 mark] R_AB = (9 + 3) × 12/(12 + 12) = 6 Ω",
+      "[½ mark] \\(R_{\\mathrm{DB}}\\) = (4 + 2) × 6/(6 + 6) = 3 Ω (the 4 Ω and 2 Ω in series, in parallel with the 6 Ω branch)",
+      "[1 mark] \\(R_{\\mathrm{AB}}\\) = (9 + 3) × 12/(12 + 12) = 6 Ω",
       "[1 mark] Total resistance R = 6 + 3 = 9 Ω; current drawn from the battery I = 9/9 = 1 A",
       "[½ mark] Current through the 12 Ω and the (9 + 3) Ω branch is 0.5 A each; the ammeter current I₂ = I₁/2 = 0.25 A (Kirchhoff’s laws also accepted for full marks)"
     ],
@@ -440,12 +436,12 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Obtain the expression for the current flowing through a conductor having number density of the electrons n, area of cross-section A in terms of the drift velocity vd.\n(b) How does the resistivity of a semiconductor change with rise of temperature ? Explain.",
     "solutionSteps": [
-      "[1 mark] (a) Conductor of cross-section A with electrons drifting with v_d against the field E: drift velocity v_d = (v_i)_av = –(eE/m)τ, where τ is the relaxation time",
-      "[1 mark] Charge crossing a section in Δt: Δq = enA|v_d|Δt, so I = Δq/Δt = enAv_d",
+      "[1 mark] (a) Conductor of cross-section A with electrons drifting with v_d against the field E: drift velocity v_d = (v_i)_av = −(eE/m)τ, where τ is the relaxation time",
+      "[1 mark] Charge crossing a section in Δt: Δq = enA|v_d|Δt, so I = Δq/Δt = enA\\(v_{d}\\)",
       "[½ mark] (b) The resistivity of a semiconductor decreases with rise of temperature, as the temperature coefficient of resistivity of a semiconductor is negative (n increases)",
       "[½ mark] Graph of ρ versus T: decreasing curve (alternatively ρ = m/ne²τ used to explain the decrease; ½ + ½ for the explanation)"
     ],
-    "finalAnswer": "I = neAv_d; the resistivity of a semiconductor decreases with temperature",
+    "finalAnswer": "I = neA\\(v_{d}\\); the resistivity of a semiconductor decreases with temperature",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/3",
@@ -586,10 +582,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Derive a relation between the internal resistance, emf and terminal potential difference of a cell from which current I is drawn. Draw V vs I graph for a cell and explain its significance.\n(b) A voltmeter of resistance 998 Ω is connected across a cell of emf 2 V and internal resistance 2 Ω. Find the potential difference across the voltmeter and also across the terminals of the cell. Estimate the percentage error in the reading of the voltmeter.",
     "solutionSteps": [
       "[1 mark] (a) With external resistance R: I = ε/(R + r); V = IR = ε – Ir",
-      "[1 mark] Diagram: graph V versus I is a straight line with intercept ε on the V-axis and slope –r",
+      "[1 mark] Diagram: graph V versus I is a straight line with intercept ε on the V-axis and slope −r",
       "[1 mark] Significance: the intercept gives the emf and the slope gives the internal resistance",
       "[1 mark] (b) I = 2/(998 + 2) = 2 mA; V = IR = 2 × 10⁻³ × 998 = 1.996 V across the voltmeter and the terminals",
-      "[1 mark] Percentage error = (2 – 1.996)/2 × 100 = 0.2%"
+      "[1 mark] Percentage error = (2 − 1.996)/2 × 100 = 0.2%"
     ],
     "finalAnswer": "V = ε – Ir; voltmeter reads 1.996 V; error 0.2%.",
     "isCompetencyBased": false,
@@ -615,12 +611,12 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Two cells of different emfs and internal resistances are connected in parallel with one another. Derive the expression for the equivalent emf and equivalent internal resistance of the combination.\n(b) Two identical cells of emf 1·5 V and internal resistance r are each connected in parallel providing a supply to an external circuit consisting of two resistances of 17 Ω each joined in parallel. A very high resistance voltmeter reads the terminal voltage of the cell to be 1·4 V. Calculate the internal resistance of each cell.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: cells (ε1, r1), (ε2, r2) in parallel with the same terminal potential V",
-      "[2 marks] I1 = (ε1 – V)/r1, I2 = (ε2 – V)/r2; I = I1 + I2 ⇒ V = (ε1r2 + ε2r1)/(r1 + r2) – I·r1r2/(r1 + r2), so εeq = (ε1r2 + ε2r1)/(r1 + r2), req = r1r2/(r1 + r2)",
+      "[1 mark] (a) Diagram: cells (ε₁, r₁), (ε₂, r₂) in parallel with the same terminal potential V",
+      "[2 marks] I₁ = (ε₁ − V)/r1, I₂ = (ε₂ − V)/r2; I = I₁ + I₂ ⇒ V = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) − I·r₁r₂/(r₁ + r₂), so \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂), \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)",
       "[1 mark] (b) External resistance = 17/2 = 8.5 Ω; I = 1.4/8.5 ≈ 0.165 A",
-      "[1 mark] Equivalent: 1.5 – I(r/2) = 1.4 ⇒ r/2 = 0.1/0.165 ⇒ r ≈ 1.2 Ω"
+      "[1 mark] Equivalent: 1.5 − I(r/2) = 1.4 ⇒ r/2 = 0.1/0.165 ⇒ r ≈ 1.2 Ω"
     ],
-    "finalAnswer": "εeq = (ε1r2 + ε2r1)/(r1 + r2); req = r1r2/(r1 + r2); r ≈ 1.2 Ω",
+    "finalAnswer": "\\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂); \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂); r ≈ 1.2 Ω",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -717,13 +713,13 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Two cells of emf E₁ and E₂ have their internal resistances r₁ and r₂, respectively. Deduce an expression for the equivalent emf and internal resistance of their parallel combination when connected across an external resistance R. Assume that the two cells are supporting each other.\n(b) In case the two cells are identical, each of emf E = 5 V and internal resistance r = 2 Ω, calculate the voltage across the external resistance R = 10 Ω.",
     "solutionSteps": [
       "[½ mark] (a) Currents from the cells: I₁ = (E₁ − V)/r₁ and I₂ = (E₂ − V)/r₂, with I = I₁ + I₂.",
-      "[½ mark] Solving: V = (E₁r₂ + E₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂), i.e. V = E_eq − I r_eq with E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)",
-      "[½ mark] r_eq = r₁r₂/(r₁ + r₂)",
-      "[½ mark] (b) r_eff = 2×2/(2 + 2) = 1 Ω with E_eff = 5 V",
+      "[½ mark] Solving: V = (E₁r₂ + E₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂), i.e. V = E_eq − I \\(r_{\\mathrm{eq}}\\) with E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)",
+      "[½ mark] \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)",
+      "[½ mark] (b) \\(r_{\\mathrm{eff}}\\) = 2×2/(2 + 2) = 1 Ω with E_eff = 5 V",
       "[½ mark] Current I = 5/(10 + 1) = 5/11 A",
       "[½ mark] Voltage across R = (5/11) × 10 ≈ 4.54 V"
     ],
-    "finalAnswer": "E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), r_eq = r₁r₂/(r₁ + r₂); V ≈ 4.54 V",
+    "finalAnswer": "E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂); V ≈ 4.54 V",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
@@ -1155,7 +1151,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[1 mark] (a) Random velocity is acquired by free electrons in the absence of a field and its average is zero; drift velocity is the average velocity in an applied field and is non-zero (and much smaller).",
       "[½ mark] Order of magnitude of random velocity ~10² m/s",
       "[½ mark] Order of magnitude of drift velocity ~10⁻³ m/s",
-      "[1 mark] (b) Diagram: v_d against J is a straight line through the origin (J = nev_d)."
+      "[1 mark] (b) Diagram: v_d against J is a straight line through the origin (J = ne\\(v_{d}\\))."
     ],
     "finalAnswer": "Random ~10² m/s, drift ~10⁻³ m/s; v_d–J graph is a straight line through the origin",
     "isCompetencyBased": false,
@@ -1184,7 +1180,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "1 : n²",
     "solutionSteps": [
-      "[1 mark] Option (D): P = E²/R_eq: series R_eq = nR gives E²/nR; parallel R_eq = R/n gives nE²/R. Ratio = 1 : n²."
+      "[1 mark] Option (D): P = E²/\\(R_{\\mathrm{eq}}\\): series R_eq = nR gives E²/nR; parallel R_eq = R/n gives nE²/R. Ratio = 1 : n²."
     ],
     "finalAnswer": "D. 1 : n²",
     "isCompetencyBased": false,
@@ -1231,9 +1227,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) μ = v_d/E",
       "[1 mark] (b) v_d = eτE/m = eτV/(ml)",
-      "[1 mark] Same V across both wires: v_d1/v_d2 = l₂/l₁ = 3/2"
+      "[1 mark] Same V across both wires: \\(v_{\\mathrm{d1}}\\)/\\(v_{\\mathrm{d2}}\\) = l₂/l₁ = 3/2"
     ],
-    "finalAnswer": "μ = v_d/E; v_d1 : v_d2 = 3 : 2",
+    "finalAnswer": "μ = v_d/E; \\(v_{\\mathrm{d1}}\\) : \\(v_{\\mathrm{d2}}\\) = 3 : 2",
     "isCompetencyBased": true,
     "pyqYear": "2020",
     "pyqSet": "55/3/2",
@@ -1281,7 +1277,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "The number densities of free electrons in three conductors X, Y and Z are in the ratio 4 : 1 : 8, and their electrical conductivities are in the ratio 2 : 1 : 2. For which conductor will the relaxation time of free electrons be (a) maximum, and (b) minimum ?",
     "solutionSteps": [
       "[½ mark] σ = ne²τ/m, so τ ∝ σ/n",
-      "[½ mark] τ_X ∝ 2/4 = 1/2; τ_Y ∝ 1/1 = 1; τ_Z ∝ 2/8 = 1/4",
+      "[½ mark] \\(τ_{X}\\) ∝ 2/4 = 1/2; \\(τ_{Y}\\) ∝ 1/1 = 1; \\(τ_{Z}\\) ∝ 2/8 = 1/4",
       "[½ mark] (a) τ is maximum for conductor Y",
       "[½ mark] (b) τ is minimum for conductor Z"
     ],
@@ -1515,11 +1511,11 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Differentiate between electrical resistance and resistivity of a conductor.\n(b) Two metallic rods, each of length L, area of cross A₁ and A₂, having resistivities ρ₁ and ρ₂ are connected in parallel across a d.c. battery. Obtain the expression for the effective resistivity of this combination.",
     "solutionSteps": [
       "[1 mark] (a) Resistance R = V/I of a conductor (depends on its size and material); resistivity is the resistance of a wire of unit length and unit area of cross-section, R = ρl/A (a property of the material only).",
-      "[½ mark] (b) For the parallel combination 1/R = 1/R₁ + 1/R₂, so (A₁ + A₂)/(ρ_eq L) = A₁/(ρ₁L) + A₂/(ρ₂L)",
-      "[1 mark] (A₁ + A₂)/ρ_eq = (ρ₂A₁ + ρ₁A₂)/ρ₁ρ₂ (effective area A₁ + A₂, length L)",
-      "[½ mark] ρ_eq = ρ₁ρ₂(A₁ + A₂)/(ρ₂A₁ + ρ₁A₂)"
+      "[½ mark] (b) For the parallel combination 1/R = 1/R₁ + 1/R₂, so (A₁ + A₂)/(\\(ρ_{\\mathrm{eq}}\\) L) = A₁/(ρ₁L) + A₂/(ρ₂L)",
+      "[1 mark] (A₁ + A₂)/\\(ρ_{\\mathrm{eq}}\\) = (ρ₂A₁ + ρ₁A₂)/ρ₁ρ₂ (effective area A₁ + A₂, length L)",
+      "[½ mark] \\(ρ_{\\mathrm{eq}}\\) = ρ₁ρ₂(A₁ + A₂)/(ρ₂A₁ + ρ₁A₂)"
     ],
-    "finalAnswer": "ρ_eq = ρ₁ρ₂(A₁ + A₂)/(ρ₂A₁ + ρ₁A₂)",
+    "finalAnswer": "\\(ρ_{\\mathrm{eq}}\\) = ρ₁ρ₂(A₁ + A₂)/(ρ₂A₁ + ρ₁A₂)",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/5/1",
@@ -1654,7 +1650,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Points (a, b, c), (d, e), and (j, f, g, h) are at the same potential (full credit if any two points at the same potential from these sets are mentioned).",
       "[1 mark] (b) Applying Kirchhoff's loop rule: for loop abgha, −6 + 10 I₂ + I₁ = 0 ⇒ I₁ + 10 I₂ = 6 (½ mark); for loop acfha, −6 + 10(I₁ − I₂) + I₁ = 0 ⇒ 11 I₁ − 10 I₂ = 6. Adding gives 12 I₁ = 12 ⇒ I₁ = 1 A, so current through arm bg is I₂ = 0.5 A (½ mark; full credit for any other valid method).",
-      "[2 marks] (c)(i) V_R3 = (I₁ − I₂) × R₃ = 0.5 × 5 (1 mark) = 2.5 V (1 mark). OR (c)(ii) P = (I₁ − I₂)² × R₂ = (0.5)² × 5 (1 mark) = 1.25 W (1 mark)."
+      "[2 marks] (c)(i) \\(V_{\\mathrm{R3}}\\) = (I₁ − I₂) × R₃ = 0.5 × 5 (1 mark) = 2.5 V (1 mark). OR (c)(ii) P = (I₁ − I₂)² × R₂ = (0.5)² × 5 (1 mark) = 1.25 W (1 mark)."
     ],
     "finalAnswer": "(a) (a,b,c), (d,e), (j,f,g,h); (b) 0.5 A; (c)(i) 2.5 V OR (c)(ii) 1.25 W",
     "isCompetencyBased": true,
@@ -1907,7 +1903,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] I₁ = (E₁ − V)/r₁ and I₂ = (E₂ − V)/r₂",
       "[½ mark] I = (E₁/r₁ + E₂/r₂) − V(1/r₁ + 1/r₂)",
       "[½ mark] V = (E₁r₂ + E₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂)",
-      "[½ mark] Comparing with V = E_eq − I r_eq: E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)"
+      "[½ mark] Comparing with V = E_eq − I \\(r_{\\mathrm{eq}}\\): E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)"
     ],
     "finalAnswer": "E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)",
     "isCompetencyBased": false,
@@ -2239,7 +2235,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] I = neA(eτ/m)(V/l) = (ne²τ/m)A(V/l)",
       "[½ mark] V/I = (m/ne²τ)(l/A) = constant for a given conductor at constant temperature, hence V ∝ I (Ohm's law)"
     ],
-    "finalAnswer": "I = neAv_d; V/I = (m/ne²τ)(l/A) = R (constant), so V ∝ I",
+    "finalAnswer": "I = neA\\(v_{d}\\); V/I = (m/ne²τ)(l/A) = R (constant), so V ∝ I",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/3/3",
@@ -2366,8 +2362,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two identical cells, each of emf E and internal resistance r, are connected with a load resistance R, first in series and then in parallel. Obtain the condition under which the current through R is same in both cases.",
     "solutionSteps": [
-      "[½ mark] Series: ε_eq = 2E, I_s = 2E/(2r + R)",
-      "[½ mark] Parallel: ε_eq = E, r_eq = r/2, I_p = E/(r/2 + R)",
+      "[½ mark] Series: \\(ε_{\\mathrm{eq}}\\) = 2E, I_s = 2E/(2r + R)",
+      "[½ mark] Parallel: \\(ε_{\\mathrm{eq}}\\) = E, \\(r_{\\mathrm{eq}}\\) = r/2, I_p = E/(r/2 + R)",
       "[1 mark] Setting I_s = I_p: 2/(2r + R) = 1/(r/2 + R) ⇒ r + 2R = 2r + R ⇒ R = r"
     ],
     "finalAnswer": "R = r",
@@ -2474,10 +2470,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] Average over all electrons: (u_i)_avg = 0 due to randomness",
       "[½ mark] v_d = −eEτ/m",
       "[½ mark] (ii) v_d = I/(enA) ∝ 1/n for the same diameter and current",
-      "[½ mark] n_A = 1.5 n_B",
-      "[1 mark] v_dA/v_dB = n_B/n_A = 2/3"
+      "[½ mark] \\(n_{A}\\) = 1.5 \\(n_{B}\\)",
+      "[1 mark] \\(v_{d}\\)A/\\(v_{d}\\)B = \\(n_{B}\\)/\\(n_{A}\\) = 2/3"
     ],
-    "finalAnswer": "v_d = −eEτ/m; v_dA : v_dB = 2 : 3",
+    "finalAnswer": "v_d = −eEτ/m; \\(v_{d}\\)A : \\(v_{d}\\)B = 2 : 3",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/5/1",
@@ -2498,14 +2494,14 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Diagram: plot of V versus R: V rises from zero and approaches E as R increases",
       "[1 mark] Plot of V versus I: a straight line falling from E (at I = 0) to zero at I = E/r",
-      "[½ mark] 1/r_eq = 1/2r + 1/3r + 1/6r ⇒ r_eq = r",
-      "[½ mark] For equal emf cells in parallel: E_eq/r_eq = E/2r + E/3r + E/6r ⇒ E_eq = E",
-      "[½ mark] Current I = E_eq/(R + r_eq) = E/(R + r)",
-      "[½ mark] Terminal potential difference V = E_eq − Ir_eq",
+      "[½ mark] 1/\\(r_{\\mathrm{eq}}\\) = 1/2r + 1/3r + 1/6r ⇒ \\(r_{\\mathrm{eq}}\\) = r",
+      "[½ mark] For equal emf cells in parallel: E_eq/\\(r_{\\mathrm{eq}}\\) = E/2r + E/3r + E/6r ⇒ E_eq = E",
+      "[½ mark] Current I = E_eq/(R + \\(r_{\\mathrm{eq}}\\)) = E/(R + r)",
+      "[½ mark] Terminal potential difference V = E_eq − I\\(r_{\\mathrm{eq}}\\)",
       "[½ mark] V = E − (E/(R + r)) r",
       "[½ mark] V = ER/(R + r)"
     ],
-    "finalAnswer": "r_eq = r, E_eq = E; I = E/(R + r); V = ER/(R + r)",
+    "finalAnswer": "\\(r_{\\mathrm{eq}}\\) = r, E_eq = E; I = E/(R + r); V = ER/(R + r)",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/5/1",
@@ -2579,7 +2575,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Two conductors, made of the same material have equal lengths but different cross-sectional areas A₁ and A₂ (A₁ > A₂). They are connected in parallel across a cell. Show that the drift velocities of electrons in two conductors are equal.",
     "solutionSteps": [
-      "[½ mark] I = neAv_d",
+      "[½ mark] I = neA\\(v_{d}\\)",
       "[½ mark] v_d = I/(neA) = (V/R)/(neA) with R = ρℓ/A, so v_d = V/(neρℓ)",
       "[½ mark] Equivalently (scheme) v_d = V/(ℓne) in terms of the conductor properties",
       "[½ mark] In parallel both conductors have the same V and the same ℓ and material, so the drift velocity does not depend on the cross-section; the drift velocities are equal"
@@ -2677,16 +2673,16 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) Derive the relation between the current and the drift velocity of free electrons in a conductor. Briefly explain the variation of resistance of a conductor with rise in temperature.\n(ii) An ammeter, together with an unknown resistance in series is connected across two identical batteries, each of emf 1.5 V, connected (i) in series, and (ii) in parallel. If the current recorded in the two cases be (1/2) A and (1/3) A respectively, calculate the internal resistance of each battery.",
     "solutionSteps": [
-      "[½ mark] Charge crossing area A in time Δt: ΔQ = −neAv_dΔt",
+      "[½ mark] Charge crossing area A in time Δt: ΔQ = −neA\\(v_{d}\\)Δt",
       "[½ mark] ΔQ = IΔt",
-      "[½ mark] Comparing: I = neAv_d",
+      "[½ mark] Comparing: I = neA\\(v_{d}\\)",
       "[1 mark] With rise in temperature the average speed of electrons increases, collisions become more frequent and the relaxation time τ decreases; R = ml/(ne²τA), so the resistance increases",
       "[½ mark] (ii) Series: 1/2 = 3/(R + 2r), so R + 2r = 6",
       "[½ mark] Parallel: 1/3 = 1.5/(R + r/2), so 2R + r = 9",
       "[1 mark] Solving: r = 1 Ω (and R = 4 Ω)",
       "[½ mark] Internal resistance of each battery r = 1 Ω"
     ],
-    "finalAnswer": "I = neAv_d; r = 1 Ω",
+    "finalAnswer": "I = neA\\(v_{d}\\); r = 1 Ω",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/C/1",
@@ -2740,7 +2736,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "8 V",
     "solutionSteps": [
-      "[1 mark] Option B: Cells in parallel with same polarity give V_AB = (E₁/r₁ + E₂/r₂) / (1/r₁ + 1/r₂) = (12/1 + 6/0.5) / (1/1 + 1/0.5) = 24 / 3 = 8 V."
+      "[1 mark] Option B: Cells in parallel with same polarity give \\(V_{\\mathrm{AB}}\\) = (E₁/r₁ + E₂/r₂) / (1/r₁ + 1/r₂) = (12/1 + 6/0.5) / (1/1 + 1/0.5) = 24 / 3 = 8 V."
     ],
     "finalAnswer": "8 V",
     "isCompetencyBased": true,
@@ -2870,7 +2866,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "2E and 4r",
     "solutionSteps": [
-      "[1 mark] Option (D): Three cells aid and one opposes: emf = 3E − E = 2E; internal resistances always add: r_eq = 4r."
+      "[1 mark] Option (D): Three cells aid and one opposes: emf = 3E − E = 2E; internal resistances always add: \\(r_{\\mathrm{eq}}\\) = 4r."
     ],
     "finalAnswer": "2E and 4r",
     "isCompetencyBased": true,
@@ -3026,7 +3022,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] Substituting (4) in (3): I₁ = 1/4 A (from D to C), and from (4) I₂ = 1/4 A (from F to B).",
       "[½ mark] From (2): I₃ = 1/2 A (from A to G)."
     ],
-    "finalAnswer": "I_AG = 0.5 A (A to G), I_BF = 0.25 A (F to B), I_CD = 0.25 A (D to C)",
+    "finalAnswer": "\\(I_{\\mathrm{AG}}\\) = 0.5 A (A to G), \\(I_{\\mathrm{BF}}\\) = 0.25 A (F to B), \\(I_{\\mathrm{CD}}\\) = 0.25 A (D to C)",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/2/1",
@@ -3048,9 +3044,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "When the terminals of a cell are connected to a conductor of resistance R, an electric current flows through the circuit. The electrolyte of the cell also offers some resistance in the path of the current, like the conductor. This resistance offered by the electrolyte is called internal resistance of the cell (r). It depends upon the nature of the electrolyte, the area of the electrodes immersed in the electrolyte and the temperature. Due to internal resistance, a part of the energy supplied by the cell is wasted in the form of heat.\nWhen no current is drawn from the cell, the potential difference between the two electrodes is known as emf of the cell (ε). With a current drawn from the cell, the potential difference between the two electrodes is termed as terminal potential difference (V).\n(i) Choose the incorrect statement:\n(A) The potential difference (V) between the two terminals of a cell in a closed circuit is always less than its emf (ε), during discharge of the cell.\n(B) The internal resistance of a cell decreases with the decrease in temperature of the electrolyte.\n(C) When current is drawn from the cell then V = ε − Ir.\n(D) The graph between potential difference between the two terminals of the cell (V) and the current (I) through it is a straight line with a negative slope.\n(ii) Two cells of emfs 2.0 V and 6.0 V and internal resistances 0.1 Ω and 0.4 Ω respectively, are connected in parallel. The equivalent emf of the combination will be :\n(A) 2.0 V  (B) 2.8 V  (C) 6.0 V  (D) 8.0 V\n(iii) Dipped in the solution, the electrode exchanges charges with the electrolyte. The positive electrode develops a potential V₊ (V₊ > 0), and the negative electrode develops a potential −(V₋) (V₋ ≥ 0) relative to the electrolyte adjacent to it. When no current is drawn from the cell then :\n(A) ε = V₊ + V₋ > 0  (B) ε = V₊ − V₋ > 0  (C) ε = V₊ + V₋ < 0  (D) ε = V₊ + V₋ = 0\n(iv)(a) Five identical cells, each of emf 2 V and internal resistance 0.1 Ω are connected in parallel. This combination in turn is connected to an external resistor of 9.98 Ω. The current flowing through the resistor is:\n(A) 0.05 A  (B) 0.1 A  (C) 0.15 A  (D) 0.2 A\nOR\n(iv)(b) Potential difference across a cell in the open circuit is 6 V. It becomes 4 V when a current of 2 A is drawn from it. The internal resistance of the cell is:\n(A) 1.0 Ω  (B) 1.5 Ω  (C) 2.0 Ω  (D) 2.5 Ω",
     "solutionSteps": [
       "[1 mark] (i) Option B: Internal resistance of an electrolyte increases (not decreases) with a decrease in temperature.",
-      "[1 mark] (ii) Option B: ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) = (2.0×0.4 + 6.0×0.1)/(0.1 + 0.4) = 1.4/0.5 = 2.8 V.",
+      "[1 mark] (ii) Option B: \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) = (2.0×0.4 + 6.0×0.1)/(0.1 + 0.4) = 1.4/0.5 = 2.8 V.",
       "[1 mark] (iii) Option A: Open-circuit emf is the potential difference between positive and negative electrodes: ε = V₊ − (−V₋) = V₊ + V₋ > 0.",
-      "[1 mark] (iv)(a) Option D: ε_eq = 2 V, r_eq = 0.1/5 = 0.02 Ω; I = ε_eq / (R + r_eq) = 2 / (9.98 + 0.02) = 0.2 A. / (iv)(b) Option A: r = (ε − V)/I = (6 − 4)/2 = 1.0 Ω."
+      "[1 mark] (iv)(a) Option D: \\(ε_{\\mathrm{eq}}\\) = 2 V, \\(r_{\\mathrm{eq}}\\) = 0.1/5 = 0.02 Ω; I = \\(ε_{\\mathrm{eq}}\\) / (R + \\(r_{\\mathrm{eq}}\\)) = 2 / (9.98 + 0.02) = 0.2 A. / (iv)(b) Option A: r = (ε − V)/I = (6 − 4)/2 = 1.0 Ω."
     ],
     "finalAnswer": "(i) B, (ii) B (2.8 V), (iii) A (ε = V₊ + V₋ > 0), (iv)(a) D (0.2 A) / (iv)(b) A (1.0 Ω)",
     "isCompetencyBased": true,
@@ -3119,7 +3115,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Relaxation time is the average time between two successive collisions of an electron in the presence of an electric field.",
       "[½ mark] Drift velocity of an electron: v_d = (eE/m)τ ---(i)",
-      "[½ mark] Current flowing through a conductor of length l and area of cross-section A: I = neAv_d = (ne²AEτ)/m = (ne²AτV)/(ml)",
+      "[½ mark] Current flowing through a conductor of length l and area of cross-section A: I = neA\\(v_{d}\\) = (ne²AEτ)/m = (ne²AτV)/(ml)",
       "[½ mark] Therefore, R = V/I = ml/(ne²τA)"
     ],
     "finalAnswer": "R = ml/(ne²τA)",
@@ -3173,7 +3169,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] Current in branch AC = I₁ = 2.5 A",
       "[½ mark] Current in branch BC = I₂ + I₃ = 2.5 A"
     ],
-    "finalAnswer": "I_AB = 5/8 A, I_AC = 2.5 A, I_BC = 2.5 A",
+    "finalAnswer": "\\(I_{\\mathrm{AB}}\\) = 5/8 A, \\(I_{\\mathrm{AC}}\\) = 2.5 A, \\(I_{\\mathrm{BC}}\\) = 2.5 A",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/3/1",
@@ -3275,7 +3271,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Two electric heaters have power ratings P₁ and P₂, at voltage V. They are connected in series to a dc source of voltage V. Find the power consumed by the combination. Will they consume the same power if connected in parallel across the same source ?",
     "solutionSteps": [
       "[½ mark] R₁ = V²/P₁ and R₂ = V²/P₂",
-      "[1 mark] Series: R_series = R₁ + R₂ = V²(1/P₁ + 1/P₂); P_series = V²/R_series ⇒ 1/P = 1/P₁ + 1/P₂, i.e. P = P₁P₂/(P₁ + P₂)",
+      "[1 mark] Series: R_series = R₁ + R₂ = V²(1/P₁ + 1/P₂); P_series = V²/\\(R_{\\mathrm{series}}\\) ⇒ 1/P = 1/P₁ + 1/P₂, i.e. P = P₁P₂/(P₁ + P₂)",
       "[½ mark] No: in parallel the power consumed is P₁ + P₂, which differs from the series value"
     ],
     "finalAnswer": "P = P₁P₂/(P₁ + P₂) in series; no, parallel gives P₁ + P₂.",
@@ -3297,20 +3293,18 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Find the current in branch BM in the network shown :",
     "solutionSteps": [
-      "[½ mark] Equivalent resistance across CH: R_CH = 2R, giving a simplified two-loop circuit",
+      "[½ mark] Equivalent resistance across CH: \\(R_{\\mathrm{CH}}\\) = 2R, giving a simplified two-loop circuit",
       "[½ mark] Loop ABMNA: −3IR − 4I₁R + 16E = 0 (I₁ = current in BM)",
       "[1 mark] Loop BCHMB: −2R(I − I₁) − 6E + 4I₁R = 0",
       "[1 mark] Solving the two equations: I₁ = 25E/13R"
     ],
-    "finalAnswer": "I_BM = 25E/(13R)",
+    "finalAnswer": "\\(I_{\\mathrm{BM}}\\) = 25E/(13R)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q25",
     "requiresDiagram": true,
-    "diagramDescription": "Network ABCDEF...NMHG: 10E battery in branch AN, resistors 3R (AB), 2R (CD), R (DE), 4R (BM, with 6E battery), 4R (CH), 4R (DG), 2R (EF), R (FG).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Network ABCDEF...NMHG: 10E battery in branch AN, resistors 3R (AB), 2R (CD), R (DE), 4R (BM, with 6E battery), 4R (CH), 4R (DG), 2R (EF), R (FG)."
   },
   {
     "id": "C12P-PYQ-2024-55-4-2-20",
@@ -3323,12 +3317,12 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two wires A and B of different metals have their lengths in ratio 1 : 2 and their radii in ratio 2 : 1 respectively. I-V graphs for them is shown in the figure. Find the ratio of their\n(i) Resistances (R_A/R_B) and\n(ii) Resistivities (σ_A/σ_B)",
+    "questionText": "Two wires A and B of different metals have their lengths in ratio 1 : 2 and their radii in ratio 2 : 1 respectively. I-V graphs for them is shown in the figure. Find the ratio of their\n(i) Resistances (\\(R_{A}\\)/\\(R_{B}\\)) and\n(ii) Resistivities (\\(σ_{A}\\)/\\(σ_{B}\\))",
     "solutionSteps": [
       "[½ mark] Slope of I–V graph = I/V = 1/R",
-      "[½ mark] (i) R_A/R_B = (slope of B)/(slope of A) = tan 45°/tan 30° = √3",
-      "[½ mark] (ii) ρ = RA/l: ρ_A/ρ_B = (R_A/R_B)(A_A/A_B)(l_B/l_A) = √3 × 4 × 2",
-      "[½ mark] ρ_A/ρ_B (printed as σ_A/σ_B) = 8√3"
+      "[½ mark] (i) \\(R_{A}\\)/\\(R_{B}\\) = (slope of B)/(slope of A) = tan 45°/tan 30° = √3",
+      "[½ mark] (ii) ρ = RA/l: \\(ρ_{A}\\)/\\(ρ_{B}\\) = (\\(R_{A}\\)/\\(R_{B}\\))(\\(A_{A}\\)/\\(A_{B}\\))(\\(l_{B}\\)/\\(l_{A}\\)) = √3 × 4 × 2",
+      "[½ mark] \\(ρ_{A}\\)/\\(ρ_{B}\\) (printed as \\(σ_{A}\\)/\\(σ_{B}\\)) = 8√3"
     ],
     "finalAnswer": "(i) √3; (ii) 8√3",
     "isCompetencyBased": true,
@@ -3336,9 +3330,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q20",
     "requiresDiagram": true,
-    "diagramDescription": "I–V graph: two straight lines through the origin, A at 30° and B at 45° to the V-axis.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "I–V graph: two straight lines through the origin, A at 30° and B at 45° to the V-axis."
   },
   {
     "id": "C12P-PYQ-2024-55-4-2-27",
@@ -3358,15 +3350,13 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] Loop ACDNA: 5I₁ + 5I + 20I − 5 − 10 = 0 …(2)",
       "[1 mark] Solving (1) and (2): current in AB = 3/17 A and current in BC = 4/17 A"
     ],
-    "finalAnswer": "I_AB = 3/17 A; I_BC = 4/17 A",
+    "finalAnswer": "\\(I_{\\mathrm{AB}}\\) = 3/17 A; \\(I_{\\mathrm{BC}}\\) = 4/17 A",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q27",
     "requiresDiagram": true,
-    "diagramDescription": "Network: A–5 Ω–B–5 Ω–C along the top; R₁ = 10 Ω from B to M; R₂ = 20 Ω from C to D; bottom wire N–M–D with a 5 V cell between N and M and a 10 V cell between M and D.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Network: A–5 Ω–B–5 Ω–C along the top; R₁ = 10 Ω from B to M; R₂ = 20 Ω from C to D; bottom wire N–M–D with a 5 V cell between N and M and a 10 V cell between M and D."
   },
   {
     "id": "C12P-PYQ-2024-55-4-3-20",
@@ -3405,9 +3395,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In the given network, calculate :\n(i) effective resistance between points A and M, and\n(ii) power supplied by the battery.",
     "solutionSteps": [
-      "[½ mark] R_ABC = 10 + 10 = 20 Ω, in parallel with the 20 Ω branch: R_AC = 10 Ω",
-      "[½ mark] R_AD = 20 Ω in parallel arrangement as per the network (scheme gives the reduced value)",
-      "[1 mark] R_AM = (20 × 30)/(20 + 30) = 12 Ω",
+      "[½ mark] \\(R_{\\mathrm{ABC}}\\) = 10 + 10 = 20 Ω, in parallel with the 20 Ω branch: \\(R_{\\mathrm{AC}}\\) = 10 Ω",
+      "[½ mark] \\(R_{\\mathrm{AD}}\\) = 20 Ω in parallel arrangement as per the network (scheme gives the reduced value)",
+      "[1 mark] \\(R_{\\mathrm{AM}}\\) = (20 × 30)/(20 + 30) = 12 Ω",
       "[½ mark] (ii) Net resistance of circuit = 12 + 10 + 8 = 30 Ω",
       "[½ mark] P = V²/R = 6²/30 = 1·2 W"
     ],
@@ -3417,9 +3407,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2024 · 55/4/3 · Q25",
     "requiresDiagram": true,
-    "diagramDescription": "Resistor network: bridge-like arrangement of 10 Ω, 10 Ω, 10 Ω, 10 Ω, 20 Ω, 20 Ω between A, B, C, D with a 30 Ω resistor from A to M and 10 Ω, 8 Ω resistors in the outer loop with a 6 V battery.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Resistor network: bridge-like arrangement of 10 Ω, 10 Ω, 10 Ω, 10 Ω, 20 Ω, 20 Ω between A, B, C, D with a 30 Ω resistor from A to M and 10 Ω, 8 Ω resistors in the outer loop with a 6 V battery."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-01",
@@ -3654,7 +3642,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "7/3 V, 2/3 Ω",
     "solutionSteps": [
-      "[1 mark] Option (C): E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂) = (2×2 + 3×1)/3 = 7/3 V and r_eq = r₁r₂/(r₁ + r₂) = 2/3 Ω."
+      "[1 mark] Option (C): E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂) = (2×2 + 3×1)/3 = 7/3 V and \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂) = 2/3 Ω."
     ],
     "finalAnswer": "7/3 V, 2/3 Ω",
     "isCompetencyBased": false,
@@ -3682,7 +3670,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "R/8",
     "solutionSteps": [
-      "[1 mark] Option (C): R = ρl/A; for Q, l is halved and A becomes 4 times, so R_Q = R × (1/2)/4 = R/8."
+      "[1 mark] Option (C): R = ρl/A; for Q, l is halved and A becomes 4 times, so \\(R_{Q}\\) = R × (1/2)/4 = R/8."
     ],
     "finalAnswer": "R/8",
     "isCompetencyBased": false,
@@ -3728,10 +3716,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Two batteries of emfs 3V & 6V and internal resistances 0.2 Ω & 0.4 Ω are connected in parallel. This combination is connected to a 4 Ω resistor. Find :\n(i) the equivalent emf of the combination\n(ii) the equivalent internal resistance of the combination\n(iii) the current drawn from the combination",
     "solutionSteps": [
       "[1 mark] (i) E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂) = (3×0.4 + 6×0.2)/0.6 = 4 V",
-      "[1 mark] (ii) r_eq = r₁r₂/(r₁ + r₂) = (0.2 × 0.4)/0.6 ≈ 0.133 Ω",
-      "[1 mark] (iii) I = E_eq/(R + r_eq) = 4/4.13 ≈ 0.9 A"
+      "[1 mark] (ii) \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂) = (0.2 × 0.4)/0.6 ≈ 0.133 Ω",
+      "[1 mark] (iii) I = E_eq/(R + \\(r_{\\mathrm{eq}}\\)) = 4/4.13 ≈ 0.9 A"
     ],
-    "finalAnswer": "E_eq = 4 V, r_eq ≈ 0.133 Ω, I ≈ 0.9 A",
+    "finalAnswer": "E_eq = 4 V, \\(r_{\\mathrm{eq}}\\) ≈ 0.133 Ω, I ≈ 0.9 A",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/1",
@@ -3823,7 +3811,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two conductors A and B of the same material have their lengths in the ratio 1:2 and radii in the ratio 2:3. If they are connected in parallel across a battery, the ratio v_A/v_B of the drift velocities of electrons in them will be",
+    "questionText": "Two conductors A and B of the same material have their lengths in the ratio 1:2 and radii in the ratio 2:3. If they are connected in parallel across a battery, the ratio \\(v_{A}\\)/\\(v_{B}\\) of the drift velocities of electrons in them will be",
     "options": [
       "2",
       "1/2",
@@ -3832,7 +3820,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] Option (A): v_d = eEτ/m = eVτ/(ml); with the same V, v_d ∝ 1/l so v_A/v_B = l_B/l_A = 2."
+      "[1 mark] Option (A): v_d = eEτ/m = eVτ/(ml); with the same V, v_d ∝ 1/l so \\(v_{A}\\)/\\(v_{B}\\) = \\(l_{B}\\)/\\(l_{A}\\) = 2."
     ],
     "finalAnswer": "2",
     "isCompetencyBased": false,
@@ -3932,10 +3920,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] (a) Current I = E/(r + R)",
       "[½ mark] V = IR = ER/(r + R)",
       "[1 mark] (b) Diagram: straight line of V against I with negative slope, V-intercept = E",
-      "[½ mark] Slope of the graph = –r (internal resistance)",
+      "[½ mark] Slope of the graph = −r (internal resistance)",
       "[½ mark] The intercept on the V-axis gives the e.m.f."
     ],
-    "finalAnswer": "V = ER/(R + r); V-I line: intercept = E, slope = –r",
+    "finalAnswer": "V = ER/(R + r); V-I line: intercept = E, slope = −r",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -3962,7 +3950,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "1.05",
     "solutionSteps": [
-      "[1 mark] Option (A): Key open: V = E = 12 V. Key closed: I = 12/10 = 1.2 A and V = 12 – 1.2×0.5 = 11.4 V. Ratio = 12/11.4 ≈ 1.05."
+      "[1 mark] Option (A): Key open: V = E = 12 V. Key closed: I = 12/10 = 1.2 A and V = 12 − 1.2×0.5 = 11.4 V. Ratio = 12/11.4 ≈ 1.05."
     ],
     "finalAnswer": "1.05",
     "isCompetencyBased": false,
@@ -4024,9 +4012,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q2",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit with terminals P, Q; an ammeter A in the top wire, an ideal voltmeter V in parallel with a 24 Ω resistor.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit with terminals P, Q; an ammeter A in the top wire, an ideal voltmeter V in parallel with a 24 Ω resistor."
   },
   {
     "id": "C12P-PYQ-2025-55-2-3-22",
@@ -4042,7 +4028,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Define Electrical conductivity. Obtain the expression of electrical conductivity in terms of number density and relaxation time of free electrons.\n(b) Explain qualitative change in resistivity of a conductor with temperature using expression obtained in (a).",
     "solutionSteps": [
       "[1 mark] (a) Electrical conductivity is the reciprocal of resistivity (σ = 1/ρ)",
-      "[½ mark] I = neAv_d with v_d = (eE/m)τ, so current density j = (ne²τ/m)E",
+      "[½ mark] I = neA\\(v_{d}\\) with v_d = (eE/m)τ, so current density j = (ne²τ/m)E",
       "[½ mark] Comparing with j = σE: σ = ne²τ/m",
       "[1 mark] (b) On increasing temperature τ decreases, so conductivity decreases and resistivity ρ = m/(ne²τ) increases"
     ],
@@ -4120,7 +4106,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Two cells of emf 10 V each, two resistors of 20 Ω and 10 Ω and a bulb B of 10 Ω resistance are connected together as shown in the figure. Find the current that flows through the bulb.",
     "solutionSteps": [
       "[½ mark] Apply Kirchhoff's loop rule to the closed loops ABCFA and FCDEF",
-      "[½ mark] 2I₁ – 3I₂ = 1 ... (1)",
+      "[½ mark] 2I₁ − 3I₂ = 1 ... (1)",
       "[½ mark] I₁ + I₂ = 1 ... (2) (junction rule)",
       "[½ mark] Solving: current through the bulb I₂ = 1/5 A = 0.2 A"
     ],
@@ -4180,9 +4166,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] (II) Terminal voltage V = E – Ir",
       "[½ mark] Maximum V = E when I = 0 (open circuit)",
       "[½ mark] (ii) I₁R₁ + I₁r = I₂R₂ + I₂r (both equal E)",
-      "[½ mark] r = (I₂R₂ – I₁R₁)/(I₁ – I₂)"
+      "[½ mark] r = (I₂R₂ − I₁R₁)/(I₁ − I₂)"
     ],
-    "finalAnswer": "I = E/(R + r), I_max = E/r; V = E – Ir, V_max = E; r = (I₂R₂ – I₁R₁)/(I₁ – I₂)",
+    "finalAnswer": "I = E/(R + r), I_max = E/r; V = E – Ir, V_max = E; r = (I₂R₂ − I₁R₁)/(I₁ − I₂)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
@@ -4227,18 +4213,18 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three wires A, B and C of the same material have lengths and area of cross-sections as (2l, A/2), (l, A) and (l/2, 2A), respectively. If the resistances of these wires are R_A, R_B and R_C respectively, then :",
+    "questionText": "Three wires A, B and C of the same material have lengths and area of cross-sections as (2l, A/2), (l, A) and (l/2, 2A), respectively. If the resistances of these wires are \\(R_{A}\\), \\(R_{B}\\) and \\(R_{C}\\) respectively, then :",
     "options": [
-      "R_A > R_B > R_C",
-      "R_B > R_C > R_A",
-      "R_C > R_A > R_B",
-      "R_A > R_C > R_B"
+      "\\(R_{A}\\) > \\(R_{B}\\) > \\(R_{C}\\)",
+      "\\(R_{B}\\) > \\(R_{C}\\) > \\(R_{A}\\)",
+      "\\(R_{C}\\) > \\(R_{A}\\) > \\(R_{B}\\)",
+      "\\(R_{A}\\) > \\(R_{C}\\) > \\(R_{B}\\)"
     ],
-    "answer": "R_A > R_B > R_C",
+    "answer": "\\(R_{A}\\) > \\(R_{B}\\) > \\(R_{C}\\)",
     "solutionSteps": [
-      "[1 mark] Option (A): R = ρl/A: R_A = 4ρl/A, R_B = ρl/A, R_C = ρl/4A, so R_A > R_B > R_C."
+      "[1 mark] Option (A): R = ρl/A: \\(R_{A}\\) = 4ρl/A, \\(R_{B}\\) = ρl/A, \\(R_{C}\\) = ρl/4A, so \\(R_{A}\\) > \\(R_{B}\\) > \\(R_{C}\\)."
     ],
-    "finalAnswer": "R_A > R_B > R_C",
+    "finalAnswer": "\\(R_{A}\\) > \\(R_{B}\\) > \\(R_{C}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/3",
@@ -4317,9 +4303,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] Solving equations (1) and (2): I₂ = 1/5 A (through E₁)",
       "[½ mark] I₁ = 6/5 A (through E₃)",
       "[½ mark] I₁ + I₂ = 7/5 A (through E₂)",
-      "[½ mark] (ii) Identifying Wheatstone bridge: Resistances R_AC, R_CB, R_AD, and R_DB form a balanced Wheatstone bridge, so current through R_CD is zero and it does not contribute to equivalent resistance.",
-      "[½ mark] Bridge reduction: The equivalent resistance of the bridge is R (series combinations of R_AC & R_CB and R_AD & R_DB in parallel), which is in parallel with R_AB.",
-      "[½ mark] Parallel combination: 1/R_eq = 1/R + 1/R ⇒ R_eq = R/2",
+      "[½ mark] (ii) Identifying Wheatstone bridge: Resistances \\(R_{\\mathrm{AC}}\\), \\(R_{\\mathrm{CB}}\\), \\(R_{\\mathrm{AD}}\\), and \\(R_{\\mathrm{DB}}\\) form a balanced Wheatstone bridge, so current through \\(R_{\\mathrm{CD}}\\) is zero and it does not contribute to equivalent resistance.",
+      "[½ mark] Bridge reduction: The equivalent resistance of the bridge is R (series combinations of \\(R_{\\mathrm{AC}}\\) & \\(R_{\\mathrm{CB}}\\) and \\(R_{\\mathrm{AD}}\\) & \\(R_{\\mathrm{DB}}\\) in parallel), which is in parallel with \\(R_{\\mathrm{AB}}\\).",
+      "[½ mark] Parallel combination: 1/\\(R_{\\mathrm{eq}}\\) = 1/R + 1/R ⇒ R_eq = R/2",
       "[½ mark] Substituting R = 10 Ω: R_eq = 5 Ω"
     ],
     "finalAnswer": "(i) Through E₁: 1/5 A (0.2 A), through E₂: 7/5 A (1.4 A), through E₃: 6/5 A (1.2 A); (ii) 5 Ω",
@@ -4343,16 +4329,16 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(i) Current I (= 1 A) is passing through a copper rod (n = 8.5×10²⁸ m⁻³) of varying cross-sections as shown in the figure. The areas of cross-section at points A and B along its length are 1.0×10⁻⁷ m² and 2.0×10⁻⁷ m² respectively. Calculate:\n(I) the ratio of electric fields at points A and B.\n(II) the drift velocity of free electrons at point B.\n(ii) Two point charges q₁ (= 16 μC) and q₂ (= 1 μC) are placed at points r⃗₁ = (3 m) î and r⃗₂ = (4 m) ĵ. Find the net electric field E⃗ at point r⃗ = (3 m) î + (4 m) ĵ.",
     "solutionSteps": [
-      "[½ mark] (i)(I) Relation: j⃗ = σ E⃗, so j_A/j_B = E_A/E_B",
-      "[½ mark] Substituting j = I/A: E_A/E_B = (I/A_A) / (I/A_B) = A_B/A_A",
-      "[½ mark] Result: E_A/E_B = 2/1",
+      "[½ mark] (i)(I) Relation: j⃗ = σ E⃗, so \\(j_{A}\\)/\\(j_{B}\\) = \\(E_{A}\\)/\\(E_{B}\\)",
+      "[½ mark] Substituting j = I/A: \\(E_{A}\\)/\\(E_{B}\\) = (I/\\(A_{A}\\)) / (I/\\(A_{B}\\)) = \\(A_{B}\\)/\\(A_{A}\\)",
+      "[½ mark] Result: \\(E_{A}\\)/\\(E_{B}\\) = 2/1",
       "[½ mark] (i)(II) Drift velocity formula: v_d = I / (n e A)",
       "[½ mark] Substitution: v_d = 1 / (8.5×10²⁸ × 1.6×10⁻¹⁹ × 2×10⁻⁷)",
       "[½ mark] Result: v_d = 3.6×10⁻⁴ m/s",
       "[½ mark] (ii) Formula: E⃗ = (kq/r²) r̂",
       "[½ mark] Field due to q₁ at (3, 4): E⃗₁ = [9×10⁹ × 16×10⁻⁶ / 4²] ĵ = 9×10³ ĵ N/C",
       "[½ mark] Field due to q₂ at (3, 4): E⃗₂ = [9×10⁹ × 1×10⁻⁶ / 3²] î = 10³ î N/C",
-      "[½ mark] Net electric field: E⃗_net = (î + 9ĵ) × 10³ N/C (Note: full credit if magnitude and direction are found separately)."
+      "[½ mark] Net electric field: \\(\\vec{E}_{\\mathrm{net}}\\) = (î + 9ĵ) × 10³ N/C (Note: full credit if magnitude and direction are found separately)."
     ],
     "finalAnswer": "(i)(I) 2:1, (i)(II) 3.6×10⁻⁴ m/s; (ii) (î + 9ĵ) × 10³ N/C",
     "isCompetencyBased": true,
@@ -4398,12 +4384,12 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Find the effective resistance of the network of resistors between points A and F as shown in the figure.",
     "solutionSteps": [
-      "[½ mark] R_BCD = 2 + 4 = 6 Ω in parallel with 3 Ω: R_BD = (6×3)/(6+3) = 2 Ω",
-      "[½ mark] R_BDE = R_BD + 8 = 10 Ω",
-      "[½ mark] 10 Ω in parallel with 40 Ω: R_BE = (40×10)/(40+10) = 8 Ω",
-      "[½ mark] R_AF = 7 + 8 + 5 = 20 Ω"
+      "[½ mark] \\(R_{\\mathrm{BCD}}\\) = 2 + 4 = 6 Ω in parallel with 3 Ω: \\(R_{\\mathrm{BD}}\\) = (6×3)/(6+3) = 2 Ω",
+      "[½ mark] \\(R_{\\mathrm{BDE}}\\) = \\(R_{\\mathrm{BD}}\\) + 8 = 10 Ω",
+      "[½ mark] 10 Ω in parallel with 40 Ω: \\(R_{\\mathrm{BE}}\\) = (40×10)/(40+10) = 8 Ω",
+      "[½ mark] \\(R_{\\mathrm{AF}}\\) = 7 + 8 + 5 = 20 Ω"
     ],
-    "finalAnswer": "R_AF = 20 Ω",
+    "finalAnswer": "\\(R_{\\mathrm{AF}}\\) = 20 Ω",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/5/3",
@@ -4512,10 +4498,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[1 mark] Any one difference: (1) Potential difference between the terminals of a cell in open circuit is emf and in closed circuit it is terminal voltage; OR (2) An emf does not depend on the external resistance, while terminal voltage depends on external resistance; OR (3) emf is the cause and terminal voltage is the effect.",
       "[½ mark] Diagram: Two cells (E₁, r₁) and (E₂, r₂) connected in parallel carrying currents I₁ and I₂ combining to total current I.",
       "[½ mark] V = E₁ − I₁r₁ and V = E₂ − I₂r₂; I = I₁ + I₂ = (E₁ − V)/r₁ + (E₂ − V)/r₂",
-      "[½ mark] Comparing with I = (E_eq − V)/r_eq gives E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)",
-      "[½ mark] r_eq = r₁r₂/(r₁ + r₂)"
+      "[½ mark] Comparing with I = (E_eq − V)/\\(r_{\\mathrm{eq}}\\) gives E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)",
+      "[½ mark] \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)"
     ],
-    "finalAnswer": "E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), r_eq = r₁r₂/(r₁ + r₂)",
+    "finalAnswer": "E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/6/1",
@@ -4564,7 +4550,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Define the term 'drift velocity' of conduction electrons in a conductor.\n(b) A conductor of length l and area of cross-section A is connected across an ideal battery of emf V. Derive the formula for the current density in terms of relaxation time τ.",
     "solutionSteps": [
       "[1 mark] (a) Drift velocity is the average velocity with which free electrons move under the influence of an external electric field in a conductor",
-      "[½ mark] (b) Current density j = I/A with I = neAv_d, so j = nev_d",
+      "[½ mark] (b) Current density j = I/A with I = neA\\(v_{d}\\), so j = ne\\(v_{d}\\)",
       "[½ mark] Drift velocity v_d = eEτ/m (E = V/l)",
       "[1 mark] j = ne²τE/m = (ne²τ/m)(V/l)"
     ],
@@ -4594,7 +4580,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] Option (D): S closed: 3R is in parallel with (4R + 2R) = 6R, giving 2R; total = 2R + 2R = 4R, so V_AB = (2R/4R)V = V/2. S open: total = 2R + 6R = 8R, so V_AB = (2R/8R)V = V/4. Ratio = (V/2)/(V/4) = 2."
+      "[1 mark] Option (D): S closed: 3R is in parallel with (4R + 2R) = 6R, giving 2R; total = 2R + 2R = 4R, so \\(V_{\\mathrm{AB}}\\) = (2R/4R)V = V/2. S open: total = 2R + 6R = 8R, so \\(V_{\\mathrm{AB}}\\) = (2R/8R)V = V/4. Ratio = (V/2)/(V/4) = 2."
     ],
     "finalAnswer": "2",
     "isCompetencyBased": true,
@@ -4619,7 +4605,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Velocity is the rate of change of displacement with time",
       "[½ mark] Drift velocity is the average velocity of free electrons under the influence of an external electric field",
-      "[½ mark] (b) I = neAv_d, so A = I/(nev_d)",
+      "[½ mark] (b) I = neA\\(v_{d}\\), so A = I/(ne\\(v_{d}\\))",
       "[½ mark] A = 3.4/(8.5×10²⁸ × 1.6×10⁻¹⁹ × 0.2×10⁻³) = 1.25 × 10⁻⁶ m²"
     ],
     "finalAnswer": "A = 1.25 × 10⁻⁶ m²",
@@ -4643,8 +4629,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Junction rule: at any junction the sum of the currents entering equals the sum leaving",
       "[½ mark] Loop rule: the algebraic sum of the potential changes around any closed loop is zero",
-      "[½ mark] With I₁ in the 5 V arm, I₂ in the 10 V arm and (I₁ + I₂) in the 2 Ω arm: 2I₁ + 3I₂ = 10 and 4I₁ + 2I₂ = –5 (outer loop)",
-      "[½ mark] Solving: I₁ = –35/8 A (magnitude 35/8 A, opposite to the assumed direction) in the 5 V arm",
+      "[½ mark] With I₁ in the 5 V arm, I₂ in the 10 V arm and (I₁ + I₂) in the 2 Ω arm: 2I₁ + 3I₂ = 10 and 4I₁ + 2I₂ = −5 (outer loop)",
+      "[½ mark] Solving: I₁ = −35/8 A (magnitude 35/8 A, opposite to the assumed direction) in the 5 V arm",
       "[½ mark] I₂ = 25/4 A in the 10 V arm",
       "[½ mark] I₁ + I₂ = 15/8 A in the 2 Ω arm"
     ],
@@ -4748,7 +4734,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a metallic conductor, an electron, moving due to thermal motion, suffers collisions with the heavy fixed ions but after collision, it will emerge out with the same speed but in random directions. If we consider all the electrons, their average velocity will be zero. When an electric field is applied, electrons move with an average velocity, known as drift velocity (v_d). The average time between successive collisions is known as relaxation time (τ). The magnitude of drift velocity per unit electric field is called mobility (μ).\nAn expression for current through the conductor can be obtained in terms of drift velocity, number of electrons per unit volume (n), electronic charge (e), and the cross-sectional area (A) of the conductor. This expression leads to an expression between current density (j⃗) and the electric field (E⃗). Hence, an expression for resistivity (ρ) of a metal is obtained. This expression helps us to understand increase in resistivity of a metal with increase in its temperature, in terms of change in the relaxation time (τ) and change in the number density of electrons (n).\n\n(i) Consider two cylindrical conductors A and B, made of the same metal connected in series to a battery. The length and the radius of B are twice that of A. If μ_A and μ_B are the mobility of electrons in A and B respectively, then μ_A/μ_B is :\n(A) 1/2  (B) 1/4  (C) 2  (D) 1\n\n(ii) A wire of length 0.5 m and cross-sectional area 1.0 × 10⁻⁷ m² is connected to a battery of 2 V that maintains a current of 1.5 A in it. The conductivity of the material of the wire (in Ω⁻¹ m⁻¹) is :\n(A) 2.5 × 10⁴  (B) 3.0 × 10⁵  (C) 3.75 × 10⁶  (D) 5.0 × 10⁷\n\n(iii) The temperature coefficient of resistance of nichrome is 1.70 × 10⁻⁴ °C⁻¹. In order to increase resistance of a nichrome wire by 8.5%, the temperature of the wire should be increased by :\n(A) 250 °C  (B) 500 °C  (C) 850 °C  (D) 1000 °C\n\n(iv)(a) Consider the contribution of the following two factors I and II in resistivity of a metal :\nI. Relaxation time of electrons\nII. Number of electrons per unit volume\nThe resistivity of a metal increases with increase in its temperature because :\n(A) I decreases and II increases.\n(B) I increases and II is almost constant.\n(C) Both I and II increase.\n(D) I decreases and II is almost constant.\nOR\n(iv)(b) A steady current flows in a copper wire of non-uniform cross-section. Consider the following three physical quantities :\nI. Electric field\nII. Current density\nIII. Drift speed\nThen at the different points along the wire :\n(A) II and III change, but I is constant.\n(B) I and II change, but III is constant.\n(C) I and III change, but II is constant.\n(D) All I, II and III change.",
+    "questionText": "In a metallic conductor, an electron, moving due to thermal motion, suffers collisions with the heavy fixed ions but after collision, it will emerge out with the same speed but in random directions. If we consider all the electrons, their average velocity will be zero. When an electric field is applied, electrons move with an average velocity, known as drift velocity (v_d). The average time between successive collisions is known as relaxation time (τ). The magnitude of drift velocity per unit electric field is called mobility (μ).\nAn expression for current through the conductor can be obtained in terms of drift velocity, number of electrons per unit volume (n), electronic charge (e), and the cross-sectional area (A) of the conductor. This expression leads to an expression between current density (j⃗) and the electric field (E⃗). Hence, an expression for resistivity (ρ) of a metal is obtained. This expression helps us to understand increase in resistivity of a metal with increase in its temperature, in terms of change in the relaxation time (τ) and change in the number density of electrons (n).\n\n(i) Consider two cylindrical conductors A and B, made of the same metal connected in series to a battery. The length and the radius of B are twice that of A. If \\(μ_{A}\\) and \\(μ_{B}\\) are the mobility of electrons in A and B respectively, then \\(μ_{A}\\)/\\(μ_{B}\\) is :\n(A) 1/2  (B) 1/4  (C) 2  (D) 1\n\n(ii) A wire of length 0.5 m and cross-sectional area 1.0 × 10⁻⁷ m² is connected to a battery of 2 V that maintains a current of 1.5 A in it. The conductivity of the material of the wire (in Ω⁻¹ m⁻¹) is :\n(A) 2.5 × 10⁴  (B) 3.0 × 10⁵  (C) 3.75 × 10⁶  (D) 5.0 × 10⁷\n\n(iii) The temperature coefficient of resistance of nichrome is 1.70 × 10⁻⁴ °C⁻¹. In order to increase resistance of a nichrome wire by 8.5%, the temperature of the wire should be increased by :\n(A) 250 °C  (B) 500 °C  (C) 850 °C  (D) 1000 °C\n\n(iv)(a) Consider the contribution of the following two factors I and II in resistivity of a metal :\nI. Relaxation time of electrons\nII. Number of electrons per unit volume\nThe resistivity of a metal increases with increase in its temperature because :\n(A) I decreases and II increases.\n(B) I increases and II is almost constant.\n(C) Both I and II increase.\n(D) I decreases and II is almost constant.\nOR\n(iv)(b) A steady current flows in a copper wire of non-uniform cross-section. Consider the following three physical quantities :\nI. Electric field\nII. Current density\nIII. Drift speed\nThen at the different points along the wire :\n(A) II and III change, but I is constant.\n(B) I and II change, but III is constant.\n(C) I and III change, but II is constant.\n(D) All I, II and III change.",
     "solutionSteps": [
       "[1 mark] (i) Option D: 1 (mobility μ = eτ/m depends only on the material and temperature, not on dimensions).",
       "[1 mark] (ii) Option C: 3.75 × 10⁶ Ω⁻¹ m⁻¹ (σ = I l / (V A) = (1.5 × 0.5) / (2 × 1.0×10⁻⁷) = 3.75 × 10⁶ Ω⁻¹ m⁻¹).",
@@ -4774,10 +4760,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two wires made of the same material have the same length (l) but different cross-sectional areas A₁ and A₂. They are connected together with a cell of voltage V. Find the ratio of the drift velocities of free electrons in the two wires when they are joined in (i) series, and (ii) parallel.",
     "solutionSteps": [
-      "[½ mark] (i) Series: the same current flows; I = neAv_d",
-      "[½ mark] v_d1/v_d2 = A₂/A₁",
+      "[½ mark] (i) Series: the same current flows; I = neA\\(v_{d}\\)",
+      "[½ mark] \\(v_{\\mathrm{d1}}\\)/\\(v_{\\mathrm{d2}}\\) = A₂/A₁",
       "[½ mark] (ii) Parallel: the same voltage across each wire and the same length, so E = V/l is the same; v_d = eEτ/m",
-      "[½ mark] v_d1/v_d2 = 1 : 1"
+      "[½ mark] \\(v_{\\mathrm{d1}}\\)/\\(v_{\\mathrm{d2}}\\) = 1 : 1"
     ],
     "finalAnswer": "(i) A₂/A₁; (ii) 1 : 1",
     "isCompetencyBased": true,
@@ -4828,7 +4814,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] The circuit forms a balanced Wheatstone bridge, so no current flows through the 5 Ω resistor",
       "[½ mark] R_eq = (30 × 60)/(30 + 60) = 20 Ω",
-      "[½ mark] I = V/R_eq = 6/20",
+      "[½ mark] I = V/\\(R_{\\mathrm{eq}}\\) = 6/20",
       "[½ mark] I = 3/10 A = 0.3 A"
     ],
     "finalAnswer": "I = 0.3 A",
@@ -4852,7 +4838,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The figure shows a network of resistors connected across a battery. Find the current supplied by the battery of emf 5 V and internal resistance 2/3 Ω.",
     "solutionSteps": [
-      "[½ mark] R_AB/R_BC = R_AD/R_DC = 4 : 1 (the bridge is balanced, so no current in the 3 Ω resistor)",
+      "[½ mark] \\(R_{\\mathrm{AB}}\\)/\\(R_{\\mathrm{BC}}\\) = \\(R_{\\mathrm{AD}}\\)/\\(R_{\\mathrm{DC}}\\) = 4 : 1 (the bridge is balanced, so no current in the 3 Ω resistor)",
       "[½ mark] Resistance between A and C: 1/R = 1/(8 + 2) + 1/(4 + 1), so R = 10/3 Ω",
       "[½ mark] I = E/(R + r) = 5/(10/3 + 2/3)",
       "[½ mark] I = 1.25 A"
@@ -4881,9 +4867,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[1 mark] Drift velocity is the average velocity with which free electrons drift under the influence of the electric field applied across the conductor",
       "[½ mark] For a conductor of length L and cross-section A with electron density n: I = total charge/time",
       "[½ mark] Charge in the length L: Q = nALe; time to cross the length t = L/v_d",
-      "[1 mark] I = Q/t = nALe/(L/v_d) = neAv_d"
+      "[1 mark] I = Q/t = nALe/(L/v_d) = neA\\(v_{d}\\)"
     ],
-    "finalAnswer": "I = neAv_d",
+    "finalAnswer": "I = neA\\(v_{d}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
@@ -4903,13 +4889,13 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Define 'emf' of a cell. Derive expression for the equivalent emf and the equivalent internal resistance of two cells connected in series.",
     "solutionSteps": [
       "[½ mark] The emf of a cell is the potential difference between its two electrodes when no current is drawn from it",
-      "[½ mark] Diagram: cells (ε₁, r₁) and (ε₂, r₂) connected in series between A and C with B between them; V_A – V_B = ε₁ – Ir₁",
-      "[½ mark] V_B – V_C = ε₂ – Ir₂",
-      "[½ mark] V_A – V_C = (ε₁ + ε₂) – I(r₁ + r₂)",
-      "[½ mark] For an equivalent cell V_AC = ε_eq – I r_eq, so ε_eq = ε₁ + ε₂",
-      "[½ mark] r_eq = r₁ + r₂"
+      "[½ mark] Diagram: cells (ε₁, r₁) and (ε₂, r₂) connected in series between A and C with B between them; \\(V_{A}\\) − \\(V_{B}\\) = ε₁ − Ir₁",
+      "[½ mark] \\(V_{B}\\) − \\(V_{C}\\) = ε₂ − Ir₂",
+      "[½ mark] \\(V_{A}\\) − \\(V_{C}\\) = (ε₁ + ε₂) − I(r₁ + r₂)",
+      "[½ mark] For an equivalent cell \\(V_{\\mathrm{AC}}\\) = \\(ε_{\\mathrm{eq}}\\) − I \\(r_{\\mathrm{eq}}\\), so \\(ε_{\\mathrm{eq}}\\) = ε₁ + ε₂",
+      "[½ mark] \\(r_{\\mathrm{eq}}\\) = r₁ + r₂"
     ],
-    "finalAnswer": "ε_eq = ε₁ + ε₂; r_eq = r₁ + r₂",
+    "finalAnswer": "\\(ε_{\\mathrm{eq}}\\) = ε₁ + ε₂; \\(r_{\\mathrm{eq}}\\) = r₁ + r₂",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/2",
@@ -4930,13 +4916,13 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Two cells are connected in parallel by connecting their positive terminals together and connecting their negative terminals together. Derive expression for the equivalent emf and the equivalent internal resistance of the combination.",
     "solutionSteps": [
       "[½ mark] Diagram: cells (ε₁, r₁) and (ε₂, r₂) joined in parallel between B₁ and B₂; I = I₁ + I₂",
-      "[½ mark] For the first cell V = V(B₁) – V(B₂) = ε₁ – I₁r₁",
-      "[½ mark] For the second cell V = ε₂ – I₂r₂",
-      "[½ mark] I = (ε₁ – V)/r₁ + (ε₂ – V)/r₂, giving V = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) – I r₁r₂/(r₁ + r₂)",
-      "[½ mark] Comparing with V = ε_eq – I r_eq: ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂)",
-      "[½ mark] r_eq = r₁r₂/(r₁ + r₂)"
+      "[½ mark] For the first cell V = V(B₁) − V(B₂) = ε₁ − I₁r₁",
+      "[½ mark] For the second cell V = ε₂ − I₂r₂",
+      "[½ mark] I = (ε₁ − V)/r₁ + (ε₂ − V)/r₂, giving V = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂)",
+      "[½ mark] Comparing with V = \\(ε_{\\mathrm{eq}}\\) − I \\(r_{\\mathrm{eq}}\\): \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂)",
+      "[½ mark] \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)"
     ],
-    "finalAnswer": "ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂); r_eq = r₁r₂/(r₁ + r₂)",
+    "finalAnswer": "\\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂); \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/3",
@@ -4963,7 +4949,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "P₁P₂ / [4(P₁ + P₂)]",
     "solutionSteps": [
-      "[1 mark] R₁ = V²/P₁, R₂ = V²/P₂, so R_eq = V²(P₁ + P₂)/(P₁P₂); power consumed P = (V/2)²/R_eq = P₁P₂/[4(P₁ + P₂)]."
+      "[1 mark] R₁ = V²/P₁, R₂ = V²/P₂, so R_eq = V²(P₁ + P₂)/(P₁P₂); power consumed P = (V/2)²/\\(R_{\\mathrm{eq}}\\) = P₁P₂/[4(P₁ + P₂)]."
     ],
     "authoredStepIdx": [
       0
@@ -4988,11 +4974,11 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "What is the order of magnitude of drift velocity of electrons in a conductor? Deduce the relation between the current flowing through a conductor and drift velocity of electrons in it.",
     "solutionSteps": [
       "[½ mark] Magnitude of drift velocity in a conductor is of the order of a few mm/s (10⁻³ m/s).",
-      "[½ mark] For n free electrons per unit volume in a conductor of cross-section area A, the total charge transported across the area in time Δt is Q = −neAv_dΔt.",
-      "[½ mark] As electrons move in a direction opposite to that of the electric field, IΔt = neAv_dΔt.",
-      "[½ mark] I = neAv_d"
+      "[½ mark] For n free electrons per unit volume in a conductor of cross-section area A, the total charge transported across the area in time Δt is Q = −neA\\(v_{d}\\)Δt.",
+      "[½ mark] As electrons move in a direction opposite to that of the electric field, IΔt = neA\\(v_{d}\\)Δt.",
+      "[½ mark] I = neA\\(v_{d}\\)"
     ],
-    "finalAnswer": "Order of a few mm/s; I = neAv_d",
+    "finalAnswer": "Order of a few mm/s; I = neA\\(v_{d}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/1/1",
@@ -5011,12 +4997,12 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Obtain the condition of balance of a Wheatstone bridge.\n(b) Find net resistance of the network of resistors connected between A and B, as shown in figure.",
     "solutionSteps": [
-      "[½ mark] (a) Applying Kirchhoff's loop rule to closed loop ADBA with I_g = 0 (V_B = V_D): −I₁R₁ + 0 + I₂R₂ = 0 ... (1)",
+      "[½ mark] (a) Applying Kirchhoff's loop rule to closed loop ADBA with I_g = 0 (\\(V_{B}\\) = \\(V_{D}\\)): −I₁R₁ + 0 + I₂R₂ = 0 ... (1)",
       "[½ mark] Applying Kirchhoff's loop rule to closed loop CBDC: I₄R₄ + 0 − I₃R₃ = 0; since I_g = 0, I₁ = I₃ and I₂ = I₄, giving I₂R₄ − I₁R₃ = 0 ... (2)",
       "[½ mark] From equations (1) and (2), R₂/R₁ = R₄/R₃ (balanced condition).",
-      "[½ mark] (b) The central network between M and N is a balanced Wheatstone bridge of five resistors each of value R, so R_MN = R.",
-      "[½ mark] Total resistance across AB: R_AB = R_AM + R_MN + R_NB = 2R + R + 3R",
-      "[½ mark] R_AB = 6R Ω"
+      "[½ mark] (b) The central network between M and N is a balanced Wheatstone bridge of five resistors each of value R, so \\(R_{\\mathrm{MN}}\\) = R.",
+      "[½ mark] Total resistance across AB: \\(R_{\\mathrm{AB}}\\) = \\(R_{\\mathrm{AM}}\\) + \\(R_{\\mathrm{MN}}\\) + \\(R_{\\mathrm{NB}}\\) = 2R + R + 3R",
+      "[½ mark] \\(R_{\\mathrm{AB}}\\) = 6R Ω"
     ],
     "finalAnswer": "(a) R₂/R₁ = R₄/R₃; (b) 6R Ω",
     "isCompetencyBased": true,
@@ -5042,14 +5028,14 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] (a) Potential difference across terminals of cells ε₁ and ε₂: V = ε₁ − I₁r₁ and V = ε₂ − I₂r₂",
       "[½ mark] Total current I = I₁ + I₂ = (ε₁ − V)/r₁ + (ε₂ − V)/r₂ = (ε₁/r₁ + ε₂/r₂) − V(1/r₁ + 1/r₂)",
       "[½ mark] Rearranging: V = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) − I[r₁r₂/(r₁ + r₂)]",
-      "[½ mark] Comparing with V = ε_eq − Ir_eq: ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂)",
-      "[1 mark] r_eq = r₁r₂/(r₁ + r₂)",
+      "[½ mark] Comparing with V = \\(ε_{\\mathrm{eq}}\\) − I\\(r_{\\mathrm{eq}}\\): \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂)",
+      "[1 mark] \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂)",
       "[½ mark] (b) Equivalent emf: E_eq = (E·R + 3E·R)/(R + R) = 4ER/(2R) = 2E",
-      "[½ mark] Equivalent internal resistance: r_eq = (R·R)/(R + R) = R/2",
+      "[½ mark] Equivalent internal resistance: \\(r_{\\mathrm{eq}}\\) = (R·R)/(R + R) = R/2",
       "[½ mark] Current through 2R: I = E_eq / (2R + R/2)",
       "[½ mark] I = (4E)/(5R) A"
     ],
-    "finalAnswer": "(a) ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂), r_eq = r₁r₂/(r₁ + r₂); (b) I = 4E/(5R) A",
+    "finalAnswer": "(a) \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂), \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂); (b) I = 4E/(5R) A",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/1/1",
@@ -5070,7 +5056,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "options": [
       "1%",
       "4%",
-      "–4%",
+      "−4%",
       "2%"
     ],
     "answer": "2%",
@@ -5097,7 +5083,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A current of 1.5 A is maintained in a copper wire of length 1 m with area of cross-section 1.7 × 10⁻⁷ m². The magnitude of electric field in the wire is [ρ_Cu = 1.7 × 10⁻⁸ Ω m]",
+    "questionText": "A current of 1.5 A is maintained in a copper wire of length 1 m with area of cross-section 1.7 × 10⁻⁷ m². The magnitude of electric field in the wire is [\\(ρ_{\\mathrm{Cu}}\\) = 1.7 × 10⁻⁸ Ω m]",
     "options": [
       "0.15 V/m",
       "0.30 V/m",
@@ -5161,8 +5147,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A heating element using nichrome is connected to a 220 V supply. Initially it draws a current of 2.9 A. After some time, the current attains a steady value of 2.5 A. Find the steady temperature of the heating element if the room temperature is 27 °C. The temperature coefficient of resistance of nichrome is 1.7 × 10⁻⁴ °C⁻¹.",
     "solutionSteps": [
-      "[½ mark] R₂₇ = 220/2.9 Ω and R_T = 220/2.5 Ω",
-      "[½ mark] R_T = R₂₇[1 + α(T – 27)] ⇒ 2.9/2.5 = 1 + α(T – 27)",
+      "[½ mark] R₂₇ = 220/2.9 Ω and \\(R_{T}\\) = 220/2.5 Ω",
+      "[½ mark] \\(R_{T}\\) = R₂₇[1 + α(T – 27)] ⇒ 2.9/2.5 = 1 + α(T – 27)",
       "[½ mark] α(T – 27) = 0.16 ⇒ T – 27 = 0.16/(1.7×10⁻⁴) ≈ 941 °C",
       "[½ mark] T ≈ 968 °C"
     ],
@@ -5193,9 +5179,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Current does not obey the vector (parallelogram) law of addition; currents are added algebraically at a junction. The arrow only indicates the direction of flow of charge along the wire, not a direction in space.",
       "[½ mark] (b) Kirchhoff’s junction rule at B: I₁ = I₂ + I₃ (I₃ through 3 Ω from B to E)",
-      "[½ mark] Loop A-B-E-F-A: 3 – 3I₃ – 4(I₂ + I₃) = 0",
-      "[½ mark] Loop B-C-D-E-B: 5 – 2I₂ + 3I₃ = 0",
-      "[½ mark] Solving: I₃ = –7/13 A, i.e. 7/13 A ≈ 0.54 A flows through the 3 Ω resistor from E to B"
+      "[½ mark] Loop A-B-E-F-A: 3 − 3I₃ − 4(I₂ + I₃) = 0",
+      "[½ mark] Loop B-C-D-E-B: 5 − 2I₂ + 3I₃ = 0",
+      "[½ mark] Solving: I₃ = −7/13 A, i.e. 7/13 A ≈ 0.54 A flows through the 3 Ω resistor from E to B"
     ],
     "authoredStepIdx": [
       0,
@@ -5210,9 +5196,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q27",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit ABCDEF: wire AB along the top; 5 V cell in branch BC (positive terminal towards C); 2 Ω resistor in CD on the right; 3 V cell in AF on the left (positive terminal towards A); 4 Ω resistor in FE; 3 Ω resistor in BE in the middle; DE and ED joined along the bottom.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit ABCDEF: wire AB along the top; 5 V cell in branch BC (positive terminal towards C); 2 Ω resistor in CD on the right; 3 V cell in AF on the left (positive terminal towards A); 4 Ω resistor in FE; 3 Ω resistor in BE in the middle; DE and ED joined along the bottom."
   },
   {
     "id": "C12P-PYQ-2026-55-2-1-32B",
@@ -5227,9 +5211,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) An electric field E is established across the ends of a cylindrical conductor of length L and area of cross-section A. Discuss how electrons attain an average velocity, independent of time. Hence, obtain a relation between current in the conductor and this ‘average velocity’ of electrons.\n(b) (i) This ‘average velocity’ is found be few mm/s for currents in range of a few amperes. How then is current established almost the instant a circuit is closed ?\n(ii) Two copper wires having their radii in the ratio of 3 : 2 are connected in series across a battery. Find the ratio of the drift velocities of the electrons in the wires.",
     "solutionSteps": [
-      "[1 mark] (a) Electrons accelerate under force –eE between collisions, a = –eE/m; they lose their gained velocity at each collision with ions (relaxation time τ), so average velocity does not grow with time",
-      "[1 mark] Drift velocity v_d = –(eE/m)τ (average velocity independent of time)",
-      "[1 mark] Number of electrons crossing area A in time Δt are those in a volume Av_dΔt: I = neAv_d",
+      "[1 mark] (a) Electrons accelerate under force −eE between collisions, a = −eE/m; they lose their gained velocity at each collision with ions (relaxation time τ), so average velocity does not grow with time",
+      "[1 mark] Drift velocity v_d = −(eE/m)τ (average velocity independent of time)",
+      "[1 mark] Number of electrons crossing area A in time Δt are those in a volume A\\(v_{d}\\)Δt: I = neA\\(v_{d}\\)",
       "[1 mark] (b)(i) On closing the circuit the electric field is set up along the whole wire almost instantly (at speed of light), so all free electrons start drifting at once everywhere",
       "[1 mark] (ii) Same current in series: neA₁v₁ = neA₂v₂ ⇒ v₁/v₂ = A₂/A₁ = (r₂/r₁)² = (2/3)² = 4/9"
     ],
@@ -5240,7 +5224,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       3,
       4
     ],
-    "finalAnswer": "I = neAv_d; v₁ : v₂ = 4 : 9",
+    "finalAnswer": "I = neA\\(v_{d}\\); v₁ : v₂ = 4 : 9",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/2/1",
@@ -5259,7 +5243,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Calculate the temperature at which the resistance of a conductor becomes 20% more than its resistance at 27 °C. The value of the temperature coefficient of resistance of the material of conductor is 2.0 × 10⁻⁴ °C⁻¹.",
     "solutionSteps": [
-      "[½ mark] R_T = R₂₇[1 + α(T – 27)] with R_T = 1.2 R₂₇",
+      "[½ mark] \\(R_{T}\\) = R₂₇[1 + α(T – 27)] with \\(R_{T}\\) = 1.2 R₂₇",
       "[½ mark] 1.2 = 1 + 2.0×10⁻⁴ (T – 27)",
       "[½ mark] T – 27 = 0.2/(2.0×10⁻⁴) = 1000 °C",
       "[½ mark] T = 1027 °C"
@@ -5353,8 +5337,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] A and C joined: the cells E₁ (r = 1 Ω) and E₂ (r = 3 Ω) form a closed loop with the same current I",
       "[½ mark] I = (E₁ + E₂)/(r₁ + r₂) = (6 + 4)/(1 + 3) = 2.5 A",
-      "[½ mark] V_B – V_C = E₂ – I r₂ = 4 – 2.5 × 3",
-      "[½ mark] = –3.5 V, i.e. the magnitude of potential difference between B and C is 3.5 V"
+      "[½ mark] \\(V_{B}\\) − \\(V_{C}\\) = E₂ − I r₂ = 4 − 2.5 × 3",
+      "[½ mark] = −3.5 V, i.e. the magnitude of potential difference between B and C is 3.5 V"
     ],
     "authoredStepIdx": [
       0,
@@ -5362,7 +5346,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       2,
       3
     ],
-    "finalAnswer": "|V_BC| = 3.5 V",
+    "finalAnswer": "|\\(V_{\\mathrm{BC}}\\)| = 3.5 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/3/1",
@@ -5385,7 +5369,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] I = E/(R + r) ⇒ 3 = 21/(R + 3)",
       "[½ mark] R = 4 Ω",
-      "[½ mark] Terminal voltage V = E – Ir = 21 – 3 × 3",
+      "[½ mark] Terminal voltage V = E – Ir = 21 − 3 × 3",
       "[½ mark] V = 12 V"
     ],
     "authoredStepIdx": [
@@ -5413,8 +5397,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Establish the relation between drift velocity of electrons (v_d) and electric current (I) in a conductor.\n(b) How is v_d affected when the length of the conductor is doubled, keeping the voltage applied across the conductor constant ?",
     "solutionSteps": [
-      "[1 mark] (a) In time Δt all free electrons within a length v_dΔt of the conductor (volume Av_dΔt) cross the cross-section A",
-      "[1 mark] Charge crossing ΔQ = n e A v_d Δt ⇒ I = ΔQ/Δt = neAv_d",
+      "[1 mark] (a) In time Δt all free electrons within a length v_dΔt of the conductor (volume A\\(v_{d}\\)Δt) cross the cross-section A",
+      "[1 mark] Charge crossing ΔQ = n e A v_d Δt ⇒ I = ΔQ/Δt = neA\\(v_{d}\\)",
       "[1 mark] (b) v_d = eEτ/m with E = V/L; V constant and L doubled ⇒ E halves ⇒ drift velocity becomes half"
     ],
     "authoredStepIdx": [
@@ -5422,7 +5406,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       1,
       2
     ],
-    "finalAnswer": "I = neAv_d; v_d is halved",
+    "finalAnswer": "I = neA\\(v_{d}\\); v_d is halved",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/3/1",
@@ -5448,7 +5432,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     ],
     "answer": "½(ρ₁ + ρ₂)",
     "solutionSteps": [
-      "[1 mark] Option (A): R = ρ₁L/A + ρ₂L/A = ρ_eq (2L)/A ⇒ ρ_eq = (ρ₁ + ρ₂)/2."
+      "[1 mark] Option (A): R = ρ₁L/A + ρ₂L/A = \\(ρ_{\\mathrm{eq}}\\) (2L)/A ⇒ \\(ρ_{\\mathrm{eq}}\\) = (ρ₁ + ρ₂)/2."
     ],
     "authoredStepIdx": [
       0
@@ -5535,15 +5519,15 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "State Kirchhoff’s rules. Using these rules find the current flowing through branch FC in the given circuit.",
     "solutionSteps": [
       "[1 mark] Junction rule: the algebraic sum of currents at a junction is zero; loop rule: the algebraic sum of the changes in potential around any closed loop is zero",
-      "[1 mark] Net emf of branch AB (taking cell polarities from the figure) = 5 – 3 = 2 V, resistance 1 + 3 = 4 Ω; branch FC: 2 V, 1 Ω; branch ED: 4 Ω, with nodes at A–F–E and C–D; potential difference V between the nodes obeys (V – 2)/4 + (V – 2)/1 + V/4 = 0",
-      "[1 mark] V = 5/3 V ⇒ current in FC = (5/3 – 2)/1 = –1/3 A, i.e. 1/3 A (≈ 0.33 A) flows from C to F"
+      "[1 mark] Net emf of branch AB (taking cell polarities from the figure) = 5 − 3 = 2 V, resistance 1 + 3 = 4 Ω; branch FC: 2 V, 1 Ω; branch ED: 4 Ω, with nodes at A–F–E and C–D; potential difference V between the nodes obeys (V – 2)/4 + (V – 2)/1 + V/4 = 0",
+      "[1 mark] V = 5/3 V ⇒ current in FC = (5/3 − 2)/1 = −1/3 A, i.e. 1/3 A (≈ 0.33 A) flows from C to F"
     ],
     "authoredStepIdx": [
       0,
       1,
       2
     ],
-    "finalAnswer": "I_FC = 1/3 A, from C to F",
+    "finalAnswer": "\\(I_{\\mathrm{FC}}\\) = 1/3 A, from C to F",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/4/1",
@@ -5599,8 +5583,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[1 mark] (i)(I) On closing the circuit the electric field is established along the whole wire at nearly the speed of light, so all free electrons start drifting almost at once",
       "[1 mark] (II) Terminal voltage V = ε – Ir; with a large current a high internal resistance r would cause a large drop Ir, leaving very little voltage for the load",
       "[1 mark] (III) V = IR defines resistance and holds for any conductor; Ohm’s law states that V ∝ I (R constant) only for ohmic conductors, and many (e.g. diode) do not obey it",
-      "[1 mark] (ii) Same-orientation cells in parallel: ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) = (12 × 0.5 + 6 × 1)/(1.5)",
-      "[1 mark] ε_eq = 8 V; r_eq = r₁r₂/(r₁ + r₂) = 0.5/1.5 = 1/3 Ω ≈ 0.33 Ω"
+      "[1 mark] (ii) Same-orientation cells in parallel: \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) = (12 × 0.5 + 6 × 1)/(1.5)",
+      "[1 mark] \\(ε_{\\mathrm{eq}}\\) = 8 V; \\(r_{\\mathrm{eq}}\\) = r₁r₂/(r₁ + r₂) = 0.5/1.5 = 1/3 Ω ≈ 0.33 Ω"
     ],
     "authoredStepIdx": [
       0,
@@ -5609,15 +5593,13 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       3,
       4
     ],
-    "finalAnswer": "(ii) ε_eq = 8 V, r_eq = 1/3 Ω",
+    "finalAnswer": "(ii) \\(ε_{\\mathrm{eq}}\\) = 8 V, \\(r_{\\mathrm{eq}}\\) = 1/3 Ω",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q33(b)",
     "requiresDiagram": true,
-    "diagramDescription": "Two branches in parallel between A and B: the top branch has a 12 V, 1 Ω cell and the bottom branch a 6 V, 0.5 Ω cell, both with the positive plate (long line) towards the A side.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two branches in parallel between A and B: the top branch has a 12 V, 1 Ω cell and the bottom branch a 6 V, 0.5 Ω cell, both with the positive plate (long line) towards the A side."
   },
   {
     "id": "C12P-PYQ-2026-55-4-2-01",
@@ -5664,8 +5646,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) The two Kirchhoff’s rules are based on law of conservation of two physical quantities. Name the quantities.\n(b) Find magnitude and direction of current in 1 Ω resistor in the given circuit.",
     "solutionSteps": [
       "[1 mark] (a) Junction rule is based on conservation of charge; loop rule on conservation of energy",
-      "[1 mark] (b) Taking V = V_P – V_Q and the cell polarities from the figure, the currents from P to Q are (V + 6)/3 (left branch), V/1 (middle) and (V – 9)/5 (right branch)",
-      "[1 mark] Junction rule: (V + 6)/3 + V + (V – 9)/5 = 0 ⇒ 23V = –3 ⇒ V = –3/23 V; current in 1 Ω = 3/23 A ≈ 0.13 A, from Q to P"
+      "[1 mark] (b) Taking V = \\(V_{P}\\) − \\(V_{Q}\\) and the cell polarities from the figure, the currents from P to Q are (V + 6)/3 (left branch), V/1 (middle) and (V – 9)/5 (right branch)",
+      "[1 mark] Junction rule: (V + 6)/3 + V + (V – 9)/5 = 0 ⇒ 23V = −3 ⇒ V = −3/23 V; current in 1 Ω = 3/23 A ≈ 0.13 A, from Q to P"
     ],
     "authoredStepIdx": [
       0,
@@ -5756,7 +5738,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "(a) Current is a scalar quantity although we represent current with an arrow. Explain.\n(b) Derive the balance condition of a Wheatstone bridge.",
     "solutionSteps": [
       "[1 mark] (a) Currents add algebraically, not by the parallelogram law (at a junction I = I₁ + I₂ regardless of directions); the arrow only indicates the sense of flow of charge",
-      "[1 mark] (b) Diagram: four resistors P, Q, R, S in a bridge with a galvanometer across the diagonal; at balance the galvanometer current is zero, so V_B = V_D",
+      "[1 mark] (b) Diagram: four resistors P, Q, R, S in a bridge with a galvanometer across the diagonal; at balance the galvanometer current is zero, so \\(V_{B}\\) = \\(V_{D}\\)",
       "[1 mark] I₁P = I₂R and I₁Q = I₂S (same currents in the arms P–Q and R–S) ⇒ P/Q = R/S"
     ],
     "authoredStepIdx": [
@@ -5842,8 +5824,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Diagram of the bridge with arms P, Q, R, S and galvanometer; at balance I_g = 0",
       "[1 mark] I₁P = I₂R and I₁Q = I₂S, dividing gives P/Q = R/S",
-      "[1 mark] (ii) Take L at 6 V and R at 0, nodes T (top) and B (bottom): node T: (6 – x)/20 = x/2 + (x – y)/3 ⇒ 53x – 20y = 18",
-      "[1 mark] Node B: (6 – y)/12 + (x – y)/3 = y ⇒ 4x – 17y = –6",
+      "[1 mark] (ii) Take L at 6 V and R at 0, nodes T (top) and B (bottom): node T: (6 − x)/20 = x/2 + (x – y)/3 ⇒ 53x – 20y = 18",
+      "[1 mark] Node B: (6 − y)/12 + (x – y)/3 = y ⇒ 4x – 17y = −6",
       "[1 mark] Solving: x = 0.519 V, y = 0.475 V; I₃Ω = (x – y)/3 ≈ 1.5×10⁻² A (about 15 mA) from the top node to the bottom node"
     ],
     "authoredStepIdx": [
@@ -5877,10 +5859,10 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) (i) Consider a cylindrical conductor of length l and area of cross-section A. Current I is maintained in the conductor and electrons drift with velocity v_d (|v_d| = e|E|τ/m), (where symbols have their usual meanings). Show that the conductivity σ of the material of the conductor is given by σ = ne²τ/m.\n(ii) The resistance of a metal wire at 20°C is 1·05 Ω and at 100°C is 1·38 Ω. Determine the temperature coefficient of resistivity of this metal.",
     "solutionSteps": [
-      "[1 mark] (i) Current I = neAv_d",
+      "[1 mark] (i) Current I = neA\\(v_{d}\\)",
       "[1 mark] I = neA(eEτ/m) with E = V/l ⇒ I = (ne²τA/ml)V",
       "[1 mark] Comparing with I = V/R: R = ml/(ne²τA) and since R = ρl/A, ρ = m/(ne²τ), so σ = 1/ρ = ne²τ/m",
-      "[1 mark] (ii) α = (R₂ – R₁)/[R₁(T₂ – T₁)] = (1.38 – 1.05)/(1.05 × 80)",
+      "[1 mark] (ii) α = (R₂ − R₁)/[R₁(T₂ − T₁)] = (1.38 − 1.05)/(1.05 × 80)",
       "[1 mark] α = 0.33/84 = 3.9 × 10⁻³ °C⁻¹"
     ],
     "authoredStepIdx": [
@@ -5940,11 +5922,11 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "questionText": "Find the equivalent emf and the equivalent resistance between points A and B for two cells arranged as shown in the figure.",
     "solutionSteps": [
       "[½ mark] E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂)",
-      "[½ mark] = (6 × 0.8 – 3 × 1)/(1 + 0.8) = 1 V",
-      "[½ mark] 1/r_eq = 1/r₁ + 1/r₂ = 1/1 + 1/0.8",
-      "[½ mark] r_eq = 4/9 Ω ≈ 0.44 Ω"
+      "[½ mark] = (6 × 0.8 − 3 × 1)/(1 + 0.8) = 1 V",
+      "[½ mark] 1/\\(r_{\\mathrm{eq}}\\) = 1/r₁ + 1/r₂ = 1/1 + 1/0.8",
+      "[½ mark] \\(r_{\\mathrm{eq}}\\) = 4/9 Ω ≈ 0.44 Ω"
     ],
-    "finalAnswer": "E_eq = 1 V; r_eq = 4/9 Ω ≈ 0.44 Ω",
+    "finalAnswer": "E_eq = 1 V; \\(r_{\\mathrm{eq}}\\) = 4/9 Ω ≈ 0.44 Ω",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
@@ -5969,13 +5951,13 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
       "[½ mark] v_d = I/(neA) = V/(ρ l n e) ⇒ v_d ∝ 1/l",
       "[½ mark] (ii) The resistance becomes 9 times",
       "[½ mark] R′ = ρl′/A′ = ρ(3l)/(A/3) = 9R",
-      "[½ mark] (b) Loop ABDA: –1 – 2(I – I₁) + 2I₁ + 2 – (I – I₁) = 0",
-      "[½ mark] ⇒ –3I + 5I₁ = –1 (i)",
-      "[½ mark] Loop DBCD: –2I₁ + 4 – 3I – 3 – 2I = 0 ⇒ –5I – 2I₁ = –1 (ii)",
-      "[½ mark] Solving: I₁ = –2/31 A and |V_BD| = |I₁| × 2",
-      "[1 mark] |V_BD| = 4/31 V (the scheme labels it |V_AB|)"
+      "[½ mark] (b) Loop ABDA: −1 − 2(I – I₁) + 2I₁ + 2 − (I – I₁) = 0",
+      "[½ mark] ⇒ −3I + 5I₁ = −1 (i)",
+      "[½ mark] Loop DBCD: −2I₁ + 4 − 3I – 3 − 2I = 0 ⇒ −5I – 2I₁ = −1 (ii)",
+      "[½ mark] Solving: I₁ = −2/31 A and |\\(V_{\\mathrm{BD}}\\)| = |I₁| × 2",
+      "[1 mark] |\\(V_{\\mathrm{BD}}\\)| = 4/31 V (the scheme labels it |\\(V_{\\mathrm{AB}}\\)|)"
     ],
-    "finalAnswer": "(a) v_d becomes one-third and R becomes 9R; (b) |V_BD| = 4/31 V",
+    "finalAnswer": "(a) v_d becomes one-third and R becomes 9R; (b) |\\(V_{\\mathrm{BD}}\\)| = 4/31 V",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
@@ -5998,9 +5980,9 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a)(i) Diagram: plot of I = E/(R + r) against R: a decreasing curve starting from E/r at R = 0 and tending to zero",
       "[1 mark] (ii) Plot of terminal p.d. V = ER/(R + r) against R: an increasing curve starting from zero and approaching E for large R",
-      "[½ mark] (b)(i) α = (R₂ – R₁)/[R₁(T₂ – T₁)] = (120 – 100)/[100 × 1000]",
+      "[½ mark] (b)(i) α = (R₂ − R₁)/[R₁(T₂ − T₁)] = (120 − 100)/[100 × 1000]",
       "[½ mark] α = 2 × 10⁻⁴ °C⁻¹",
-      "[½ mark] R₂ = R₁[1 + α(T₂ – T₁)] = 100[1 + 2×10⁻⁴ (425 – 25)]",
+      "[½ mark] R₂ = R₁[1 + α(T₂ − T₁)] = 100[1 + 2×10⁻⁴ (425 − 25)]",
       "[½ mark] R = 108 Ω",
       "[1 mark] (ii) Plot: R versus temperature rise – a straight line with a positive slope (intercept 100 Ω)"
     ],
@@ -6024,12 +6006,12 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 2·00 m long wire ABC made of steel (ρ = 20 × 10⁻⁸ Ω m at 20°C) consists of two parts AB and BC each of 1·00 m. Part AB has a radius of 0·70 mm while BC has a radius of 0·35 mm. Find the magnitude of electric field at a point in part AB and part BC at 20°C if a steady current of 1·54 mA passes through the wire.",
     "solutionSteps": [
-      "[½ mark] E = ρJ = ρI/(πr²); for AB: E_AB = (20×10⁻⁸ × 1.54×10⁻³)/[(22/7)(0.70×10⁻³)²]",
-      "[½ mark] E_AB = 20 × 10⁻⁵ V/m",
-      "[½ mark] For BC: E_BC = (20×10⁻⁸ × 1.54×10⁻³)/[(22/7)(0.35×10⁻³)²]",
-      "[½ mark] E_BC = 80 × 10⁻⁵ V/m"
+      "[½ mark] E = ρJ = ρI/(πr²); for AB: \\(E_{\\mathrm{AB}}\\) = (20×10⁻⁸ × 1.54×10⁻³)/[(22/7)(0.70×10⁻³)²]",
+      "[½ mark] \\(E_{\\mathrm{AB}}\\) = 20 × 10⁻⁵ V/m",
+      "[½ mark] For BC: \\(E_{\\mathrm{BC}}\\) = (20×10⁻⁸ × 1.54×10⁻³)/[(22/7)(0.35×10⁻³)²]",
+      "[½ mark] \\(E_{\\mathrm{BC}}\\) = 80 × 10⁻⁵ V/m"
     ],
-    "finalAnswer": "E_AB = 2.0 × 10⁻⁴ V/m; E_BC = 8.0 × 10⁻⁴ V/m",
+    "finalAnswer": "\\(E_{\\mathrm{AB}}\\) = 2.0 × 10⁻⁴ V/m; \\(E_{\\mathrm{BC}}\\) = 8.0 × 10⁻⁴ V/m",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/2",

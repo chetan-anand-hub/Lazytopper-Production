@@ -29,7 +29,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "CBSE Board 2018 · 55/2 · Q1",
       "CBSE Board 2018 · 55/3 · Q4"
     ],
-    "solutionFigureSpec": "I (y) vs V (x): two curves with the same cut-off voltage and different saturation currents I1 < I2; I2 marked as higher intensity.",
+    "solutionFigureSpec": "I (y) vs V (x): two curves with the same cut-off voltage and different saturation currents I₁ < I₂; I₂ marked as higher intensity.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -129,9 +129,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "Why is wave theory of electromagnetic radiation not able to explain photo electric effect ? How does photon picture resolve this problem ?",
     "solutionSteps": [
       "[1 mark] Wave theory (continuous absorption of energy by free electrons) contradicts the experiments: instantaneous emission, maximum KE independent of intensity, existence of a threshold frequency.",
-      "[1 mark] Photon picture: light interacts as quanta of energy hν; Einstein's equation Kmax = hν – φ0 explains all the observed features."
+      "[1 mark] Photon picture: light interacts as quanta of energy hν; Einstein's equation K_max = hν – φ₀ explains all the observed features."
     ],
-    "finalAnswer": "Wave theory fails to match the experiments; the photon picture with Kmax = hν – φ0 explains them.",
+    "finalAnswer": "Wave theory fails to match the experiments; the photon picture with K_max = hν – φ₀ explains them.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -177,10 +177,10 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Explain with the help of Einstein’s photo electric equation any two observed features in photoelectric effect which cannot be explained by wave theory.",
     "solutionSteps": [
-      "[1 mark] Einstein's equation Kmax = hν – φ0: Kmax depends on the frequency and not on the intensity of light, which wave theory cannot explain.",
-      "[1 mark] Emission occurs only if hν > φ0, i.e. ν > ν0 (threshold frequency exists); emission is instantaneous since a single photon gives its energy to one electron."
+      "[1 mark] Einstein's equation K_max = hν – φ₀: K_max depends on the frequency and not on the intensity of light, which wave theory cannot explain.",
+      "[1 mark] Emission occurs only if hν > φ₀, i.e. ν > ν₀ (threshold frequency exists); emission is instantaneous since a single photon gives its energy to one electron."
     ],
-    "finalAnswer": "Kmax independent of intensity; existence of threshold frequency (and instantaneous emission).",
+    "finalAnswer": "K_max independent of intensity; existence of threshold frequency (and instantaneous emission).",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/2",
@@ -221,18 +221,18 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Define the terms, (i) threshold frequency and (ii) stopping potential in photoelectric effect.\n(b) Plot a graph of photocurrent versus anode potential for a radiation of frequency v and intensities I1 and I2 (I1 < I2).",
+    "questionText": "(a) Define the terms, (i) threshold frequency and (ii) stopping potential in photoelectric effect.\n(b) Plot a graph of photocurrent versus anode potential for a radiation of frequency v and intensities I₁ and I₂ (I₁ < I₂).",
     "solutionSteps": [
       "[½ mark] (a) Threshold frequency: minimum frequency of incident radiation that causes photoemission from the surface",
       "[½ mark] Stopping potential: minimum negative (retarding) potential of the anode at which the photocurrent becomes zero",
-      "[1 mark] (b) Diagram: graph photocurrent versus anode potential; two curves with the same stopping potential V0, saturation current larger for I2"
+      "[1 mark] (b) Diagram: graph photocurrent versus anode potential; two curves with the same stopping potential V₀, saturation current larger for I₂"
     ],
-    "finalAnswer": "Same V0 for both curves; saturation current higher for the larger intensity I2.",
+    "finalAnswer": "Same V₀ for both curves; saturation current higher for the larger intensity I₂.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2019 · 55/1/3 · Q6",
-    "solutionFigureSpec": "Photocurrent (y) vs anode potential (x): two curves starting at the same –V0, saturating at different heights, I2 above I1."
+    "solutionFigureSpec": "Photocurrent (y) vs anode potential (x): two curves starting at the same −V₀, saturating at different heights, I₂ above I₁."
   },
   {
     "id": "C12P-PYQ-2019-55-2-1-07",
@@ -293,18 +293,18 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "On the basis of the graphs shown in the figure, answer the following questions :\n(a) Which physical parameter is kept constant for the three curves ?\n(b) Which is the highest frequency among ν1, ν2 and ν3 ?",
+    "questionText": "On the basis of the graphs shown in the figure, answer the following questions :\n(a) Which physical parameter is kept constant for the three curves ?\n(b) Which is the highest frequency among ν₁, ν₂ and ν₃ ?",
     "solutionSteps": [
       "[½ mark] (a) The intensity of the incident radiation is constant",
       "[½ mark] (b) ν₁ is the highest frequency"
     ],
-    "finalAnswer": "(a) Intensity; (b) ν1",
+    "finalAnswer": "(a) Intensity; (b) ν₁",
     "isCompetencyBased": true,
     "pyqYear": "2019",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2019 · 55/3/1 · Q4",
     "requiresDiagram": true,
-    "diagramDescription": "Photoelectric current versus collector plate potential for three frequencies ν1, ν2, ν3; same saturation current, stopping potentials increasing from ν3 to ν1.",
+    "diagramDescription": "Photoelectric current versus collector plate potential for three frequencies ν₁, ν₂, ν₃; same saturation current, stopping potentials increasing from ν₃ to ν1.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -321,9 +321,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Plot a graph to show the variation of stopping potential with frequency of incident radiation in relation to photoelectric effect.\n(b) Use Einstein’s photoelectric equation to show how from this graph, (i) Threshold frequency, and (ii) Planck’s constant can be determined.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: graph of stopping potential V₀ versus frequency ν: straight line cutting the ν-axis at ν₀ (V₀ = 0), slope h/e, intercept –hν₀/e on the V₀-axis",
+      "[1 mark] (a) Diagram: graph of stopping potential V₀ versus frequency ν: straight line cutting the ν-axis at ν₀ (V₀ = 0), slope h/e, intercept −hν₀/e on the V₀-axis",
       "[½ mark] (b) Einstein’s equation eV₀ = hν – hν₀, so V₀ = (h/e)ν – (h/e)ν₀; compare with y = mx + c",
-      "[½ mark] (i) Threshold frequency ν₀ is the intercept on the ν-axis (alternatively from the V₀-axis intercept c = –hν₀/e)",
+      "[½ mark] (i) Threshold frequency ν₀ is the intercept on the ν-axis (alternatively from the V₀-axis intercept c = −hν₀/e)",
       "[1 mark] (ii) Planck’s constant h = e × slope of the graph"
     ],
     "finalAnswer": "ν₀ = intercept on the ν axis; h = e × slope",
@@ -335,7 +335,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/3/2 · Q19A",
       "CBSE Board 2019 · 55/3/3 · Q15A"
     ],
-    "solutionFigureSpec": "V0 (y-axis) versus ν (x-axis): straight line cutting the ν-axis at ν0, slope h/e."
+    "solutionFigureSpec": "V₀ (y-axis) versus ν (x-axis): straight line cutting the ν-axis at ν₀, slope h/e."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-22B",
@@ -379,9 +379,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "In photoelectric emission, when the frequency of incident radiation is doubled, will the maximum kinetic energy of photoelectrons also be doubled ? Justify your answer.",
     "solutionSteps": [
       "[½ mark] No, the maximum kinetic energy will not be doubled; K_max becomes more than twice its initial value",
-      "[½ mark] Justification: K = hν – φ₀, so K′ = h(2ν) – φ₀ = 2hν – φ₀ = 2K_max + φ₀"
+      "[½ mark] Justification: K = hν – φ₀, so K′ = h(2ν) − φ₀ = 2hν – φ₀ = 2\\(K_{\\mathrm{max}}\\) + φ₀"
     ],
-    "finalAnswer": "No; K′_max = 2K_max + φ₀, more than twice the initial value",
+    "finalAnswer": "No; \\(K^{\\prime}_{\\mathrm{max}}\\) = 2\\(K_{\\mathrm{max}}\\) + φ₀, more than twice the initial value",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/2",
@@ -423,7 +423,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The figure shows the variation of stopping potential V0 with the frequency ν of the incident radiations for two photosensitive metals P and Q. Which metal has smaller threshold wavelength ? Justify your answer.",
+    "questionText": "The figure shows the variation of stopping potential V₀ with the frequency ν of the incident radiations for two photosensitive metals P and Q. Which metal has smaller threshold wavelength ? Justify your answer.",
     "solutionSteps": [
       "[½ mark] Metal Q has the smaller threshold wavelength",
       "[½ mark] Since λ₀ = c/ν₀, the metal with the larger threshold frequency has the smaller threshold wavelength"
@@ -434,7 +434,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2019 · 55/4/1 · Q4",
     "requiresDiagram": true,
-    "diagramDescription": "V0–ν lines for metals P and Q with intercepts at 0.1 and 1.0 (× 10¹⁵ Hz).",
+    "diagramDescription": "V₀–ν lines for metals P and Q with intercepts at 0.1 and 1.0 (× 10¹⁵ Hz).",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -452,9 +452,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "(a) An electron and a proton are accelerated through the same potential. Which one of the two has (i) greater value of de-Broglie wavelength associated with it, and (ii) lesser momentum ? Justify your answer in each case.\n(b) How is the momentum of a particle related with its de-Broglie wavelength ? Show the variation on a graph.",
     "solutionSteps": [
       "[½ mark] (a)(i) λ = h/√(2mqV), so λ ∝ 1/√m for the same potential and charge",
-      "[½ mark] Since m_p > m_e, λ_electron > λ_proton; the electron has the greater de Broglie wavelength",
+      "[½ mark] Since m_p > m_e, \\(λ_{\\mathrm{electron}}\\) > \\(λ_{\\mathrm{proton}}\\); the electron has the greater de Broglie wavelength",
       "[½ mark] (ii) Momentum p = h/λ",
-      "[½ mark] Since λ_electron > λ_proton, the momentum of the electron is lesser",
+      "[½ mark] Since \\(λ_{\\mathrm{electron}}\\) > \\(λ_{\\mathrm{proton}}\\), the momentum of the electron is lesser",
       "[½ mark] (b) λ = h/p (momentum is inversely proportional to the de Broglie wavelength)",
       "[½ mark] Graph of λ against p: a rectangular hyperbola"
     ],
@@ -504,7 +504,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Plot a graph of stopping potential (V0) versus the frequency (ν) of incident radiation in photoelectric emission.",
+    "questionText": "Plot a graph of stopping potential (V₀) versus the frequency (ν) of incident radiation in photoelectric emission.",
     "solutionSteps": [
       "[1 mark] Diagram: graph of stopping potential V₀ versus frequency ν: straight line with intercept ν₀ on the frequency axis (V₀ = 0 for ν ≤ ν₀, rising linearly for ν > ν₀)"
     ],
@@ -513,7 +513,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqYear": "2019",
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2019 · 55/4/3 · Q1",
-    "solutionFigureSpec": "V0 versus ν: straight line with the intercept ν0 on the ν-axis.",
+    "solutionFigureSpec": "V₀ versus ν: straight line with the intercept ν₀ on the ν-axis.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -552,9 +552,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "When a given photosensitive material is irradiated with light of frequency ν, the maximum speed of the emitted photoelectrons equals vmax. The graph shown in the figure gives a plot of vmax² varying with frequency ν. Obtain an expression for (a) Planck’s constant, and (b) The work function of the given photosensitive material in terms of the parameters ‘l’, ‘n’ and the mass ‘m’ of the electron. (c) How is threshold frequency determined from the plot ?",
+    "questionText": "When a given photosensitive material is irradiated with light of frequency ν, the maximum speed of the emitted photoelectrons equals \\(v_{\\mathrm{max}}\\). The graph shown in the figure gives a plot of \\(v_{\\mathrm{max}}\\)² varying with frequency ν. Obtain an expression for (a) Planck’s constant, and (b) The work function of the given photosensitive material in terms of the parameters ‘l’, ‘n’ and the mass ‘m’ of the electron. (c) How is threshold frequency determined from the plot ?",
     "solutionSteps": [
-      "[½ mark] Einstein’s photoelectric equation: K_max = ½mv_max² = hν – φ₀",
+      "[½ mark] Einstein’s photoelectric equation: K_max = ½m\\(v_{\\mathrm{max}}\\)² = hν – φ₀",
       "[½ mark] v²_max = (2h/m)ν – 2φ₀/m (equation of a straight line)",
       "[½ mark] Slope of the graph = 2h/m = l/n (l = intercept on the v²_max axis, n = intercept on the ν axis), so Planck’s constant h = lm/2n",
       "[1 mark] (b) Intercept on the v²_max axis: 2φ₀/m = l, so the work function φ₀ = ml/2",
@@ -566,7 +566,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q20",
     "requiresDiagram": true,
-    "diagramDescription": "Straight-line plot of vmax² against ν with intercepts labelled l and n.",
+    "diagramDescription": "Straight-line plot of \\(v_{\\mathrm{max}}\\)² against ν with intercepts labelled l and n.",
     "pinEligible": false,
     "pinNote": "diagram-step-missing"
   },
@@ -584,7 +584,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "Plot a graph of the de-Broglie wavelength associated with electron as a function of accelerating potential.",
     "solutionSteps": [
       "[½ mark] λ = h/√(2meV), so λ ∝ 1/√V",
-      "[½ mark] Diagram: graph λ (y-axis) versus V (x-axis), a curve falling with V (λ ∝ V^(–1/2))"
+      "[½ mark] Diagram: graph λ (y-axis) versus V (x-axis), a curve falling with V (λ ∝ V^(−1/2))"
     ],
     "finalAnswer": "λ ∝ 1/√V",
     "isCompetencyBased": false,
@@ -606,15 +606,15 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "When light of frequency ν1 is incident on a photosensitive surface, the stopping potential is V1. If the frequency of incident radiation becomes ν1/2, the stopping potential changes to V2. Find out the expression for the threshold frequency for the surface in terms of V1 and V2.\nIf the frequency of incident radiation is doubled, will the maximum kinetic energy of the photoelectrons also be doubled ? Give reason.",
+    "questionText": "When light of frequency ν₁ is incident on a photosensitive surface, the stopping potential is V₁. If the frequency of incident radiation becomes ν₁/2, the stopping potential changes to V₂. Find out the expression for the threshold frequency for the surface in terms of V₁ and V₂.\nIf the frequency of incident radiation is doubled, will the maximum kinetic energy of the photoelectrons also be doubled ? Give reason.",
     "solutionSteps": [
-      "[½ mark] eV1 = hν1 – hν0",
-      "[½ mark] eV2 = hν1/2 – hν0, i.e. 2eV2 = hν1 – 2hν0",
-      "[1 mark] Subtracting: e(V1 – 2V2) = hν0, so ν0 = e(V1 – 2V2)/h",
-      "[½ mark] No: Kmax is not doubled",
-      "[½ mark] K'max = 2hν – hν0 = hν + Kmax > 2Kmax since hν > Kmax (Kmax = hν – hν0)"
+      "[½ mark] eV1 = hν₁ − hν₀",
+      "[½ mark] eV2 = hν₁/2 − hν₀, i.e. 2eV2 = hν₁ − 2hν₀",
+      "[1 mark] Subtracting: e(V₁ − 2V2) = hν₀, so ν₀ = e(V₁ − 2V2)/h",
+      "[½ mark] No: K_max is not doubled",
+      "[½ mark] \\(K^{\\prime}_{\\mathrm{max}}\\) = 2hν – hν₀ = hν + K_max > 2\\(K_{\\mathrm{max}}\\) since hν > K_max (K_max = hν – hν₀)"
     ],
-    "finalAnswer": "ν0 = e(V1 – 2V2)/h; no",
+    "finalAnswer": "ν₀ = e(V₁ − 2V2)/h; no",
     "isCompetencyBased": true,
     "pyqYear": "2019",
     "pyqSet": "55/5/2",
@@ -634,7 +634,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "Plot a graph of de-Broglie wavelength associated with electron as a function of its kinetic energy.",
     "solutionSteps": [
       "[½ mark] λ = h/√(2mK), so λ ∝ 1/√KE",
-      "[½ mark] Diagram: graph λ versus KE, a decreasing curve (λ ∝ KE^(–1/2))"
+      "[½ mark] Diagram: graph λ versus KE, a decreasing curve (λ ∝ KE^(−1/2))"
     ],
     "finalAnswer": "λ ∝ 1/√KE",
     "isCompetencyBased": false,
@@ -658,11 +658,11 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Write Einstein’s photoelectric equation using the quantum picture of radiation. Explain briefly the three characteristic features observed in photoelectric effect which can be explained by Einstein’s equation and not by the wave theory of light.",
     "solutionSteps": [
-      "[1 mark] hν = φ0 + Kmax, i.e. Kmax = hν – φ0 (photon energy hν; energy of a photon given to one electron)",
-      "[1 mark] Kmax depends on frequency (not intensity) and there is a threshold frequency ν0 = φ0/h below which no emission occurs",
+      "[1 mark] hν = φ₀ + K_max, i.e. K_max = hν – φ₀ (photon energy hν; energy of a photon given to one electron)",
+      "[1 mark] K_max depends on frequency (not intensity) and there is a threshold frequency ν₀ = φ₀/h below which no emission occurs",
       "[1 mark] The process is instantaneous (no time lag), and the photocurrent is proportional to intensity (number of photons)"
     ],
-    "finalAnswer": "Kmax = hν – φ0",
+    "finalAnswer": "K_max = hν – φ₀",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/3",
@@ -709,9 +709,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A proton and an electron have equal speeds. Find the ratio of de Broglie wavelengths associated with them.",
     "solutionSteps": [
-      "[1 mark] λ = h/mv, so for equal speeds λ_p/λ_e = m_e/m_p = 1/1836."
+      "[1 mark] λ = h/mv, so for equal speeds \\(λ_{p}\\)/\\(λ_{e}\\) = m_e/m_p = 1/1836."
     ],
-    "finalAnswer": "λ_p : λ_e = 1/1836",
+    "finalAnswer": "\\(λ_{p}\\) : \\(λ_{e}\\) = 1/1836",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
@@ -830,7 +830,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "The maximum kinetic energy of the photoelectrons emitted is doubled when the wavelength of light incident on the photosensitive surface changes from λ₁ to λ₂. Deduce expressions for the threshold wavelength and work function for the metal surface in terms of λ₁ and λ₂.",
     "solutionSteps": [
       "[½ mark] K_max = hc/λ₁ − φ₀ = hc(1/λ₁ − 1/λ₀)",
-      "[½ mark] For λ₂: 2K_max = hc(1/λ₂ − 1/λ₀)",
+      "[½ mark] For λ₂: 2\\(K_{\\mathrm{max}}\\) = hc(1/λ₂ − 1/λ₀)",
       "[½ mark] Dividing: 1/2 = (1/λ₁ − 1/λ₀)/(1/λ₂ − 1/λ₀)",
       "[½ mark] λ₀ = λ₁λ₂/(2λ₂ − λ₁)",
       "[1 mark] φ₀ = hc/λ₀ = hc(2λ₂ − λ₁)/(λ₁λ₂)"
@@ -854,9 +854,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The threshold wavelength for two photosensitive surfaces A and B are λ₁ and λ₂, respectively. What is the ratio of the work functions of the two surfaces ?",
     "solutionSteps": [
-      "[1 mark] φ = hc/λ₀, so φ_A/φ_B = λ₂/λ₁."
+      "[1 mark] φ = hc/λ₀, so \\(φ_{A}\\)/\\(φ_{B}\\) = λ₂/λ₁."
     ],
-    "finalAnswer": "φ_A : φ_B = λ₂ : λ₁",
+    "finalAnswer": "\\(φ_{A}\\) : \\(φ_{B}\\) = λ₂ : λ₁",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/2/2",
@@ -997,9 +997,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "The de Broglie wavelengths associated with an electron and a proton are equal. Prove that the kinetic energy of the electron is greater than that of the proton.",
     "solutionSteps": [
       "[½ mark] λ = h/p",
-      "[½ mark] = h/√(2mE_k)",
+      "[½ mark] = h/√(2m\\(E_{k}\\))",
       "[½ mark] For equal λ: E_k ∝ 1/m",
-      "[½ mark] m_electron < m_proton, so the kinetic energy of the electron is greater"
+      "[½ mark] \\(m_{\\mathrm{electron}}\\) < \\(m_{\\mathrm{proton}}\\), so the kinetic energy of the electron is greater"
     ],
     "finalAnswer": "E_k ∝ 1/m, so E_electron > E_proton",
     "isCompetencyBased": false,
@@ -1021,10 +1021,10 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "What are matter waves ? Find the ratio of de Broglie wavelengths associated with proton and alpha particles when both particles\n(a) are accelerated through the same potential difference.\n(b) have same velocity.",
     "solutionSteps": [
       "[1 mark] Matter waves are the de Broglie waves associated with moving particles.",
-      "[½ mark] (a) λ = h/√(2mE_k) = h/√(2mqV)",
-      "[½ mark] λ_p/λ_α = √(m_αq_α/m_pq_p) = √(4 × 2) = 2√2 : 1",
+      "[½ mark] (a) λ = h/√(2m\\(E_{k}\\)) = h/√(2mqV)",
+      "[½ mark] \\(λ_{p}\\)/\\(λ_{α}\\) = √(\\(m_{α}\\)\\(q_{α}\\)/\\(m_{p}\\)\\(q_{p}\\)) = √(4 × 2) = 2√2 : 1",
       "[½ mark] (b) λ = h/mv",
-      "[½ mark] λ_p/λ_α = m_α/m_p = 4 : 1"
+      "[½ mark] \\(λ_{p}\\)/\\(λ_{α}\\) = \\(m_{α}\\)/m_p = 4 : 1"
     ],
     "finalAnswer": "(a) 2√2 : 1; (b) 4 : 1",
     "isCompetencyBased": false,
@@ -1046,8 +1046,8 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "(a) In what ways are matter waves different from electromagnetic waves ?\n(b) If the kinetic energy of a particle is reduced to one-fourth (1/4) of its initial value, how many times will the de Broglie wavelength associated with it become ?",
     "solutionSteps": [
       "[1 mark] (a) Any one difference: matter waves are associated with moving particles and travel slower than light with no E and B fields, whereas EM waves are produced by accelerated charges, travel with the speed of light and consist of E and B fields.",
-      "[½ mark] (b) λ = h/√(2mE_k), so λ ∝ 1/√E_k",
-      "[½ mark] λ₂/λ₁ = √(E_k1/E_k2) = √4 = 2: the wavelength becomes two times"
+      "[½ mark] (b) λ = h/√(2m\\(E_{k}\\)), so λ ∝ 1/√E_k",
+      "[½ mark] λ₂/λ₁ = √(\\(E_{\\mathrm{k1}}\\)/\\(E_{\\mathrm{k2}}\\)) = √4 = 2: the wavelength becomes two times"
     ],
     "finalAnswer": "(b) λ becomes 2 times",
     "isCompetencyBased": false,
@@ -1075,7 +1075,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "1 : 1",
     "solutionSteps": [
-      "[1 mark] Option (B): λ = h/√(2mK): λ_p/λ_α = √(m_αK_α/m_pK_p) = √(4 × 1/(1 × 4)) = 1, so 1 : 1."
+      "[1 mark] Option (B): λ = h/√(2mK): \\(λ_{p}\\)/\\(λ_{α}\\) = √(\\(m_{α}\\)\\(K_{α}\\)/\\(m_{p}\\)\\(K_{p}\\)) = √(4 × 1/(1 × 4)) = 1, so 1 : 1."
     ],
     "finalAnswer": "B. 1 : 1",
     "isCompetencyBased": false,
@@ -1261,7 +1261,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "3 : 4",
     "solutionSteps": [
-      "[1 mark] Option (B): K = h(υ − υ₀): K_A = hυ/2 and K_B = 2hυ/3, so the ratio is 3 : 4."
+      "[1 mark] Option (B): K = h(υ − υ₀): \\(K_{A}\\) = hυ/2 and \\(K_{B}\\) = 2hυ/3, so the ratio is 3 : 4."
     ],
     "finalAnswer": "B. 3 : 4",
     "isCompetencyBased": false,
@@ -1345,7 +1345,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "3 : 4",
     "solutionSteps": [
-      "[1 mark] Option (C): K = h(υ − υ₀): K_A = hυ/4 and K_B = hυ/3, so the ratio is 3 : 4."
+      "[1 mark] Option (C): K = h(υ − υ₀): \\(K_{A}\\) = hυ/4 and \\(K_{B}\\) = hυ/3, so the ratio is 3 : 4."
     ],
     "finalAnswer": "C. 3 : 4",
     "isCompetencyBased": false,
@@ -1514,9 +1514,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Find the ratio of the de Broglie wavelengths associated with an alpha particle and a proton, if both\n(a) have the same speeds,\n(b) have the same kinetic energy,\n(c) are accelerated through the same potential difference.",
     "solutionSteps": [
-      "[1 mark] (a) λ = h/mv ⇒ λ_α/λ_p = m_p/m_α = 1/4",
-      "[1 mark] (b) λ = h/√(2mK) ⇒ λ_α/λ_p = √(m_p/m_α) = 1/2",
-      "[1 mark] (c) λ = h/√(2mqV) ⇒ λ_α/λ_p = √(m_p q_p/(m_α q_α)) = 1/(2√2)"
+      "[1 mark] (a) λ = h/mv ⇒ \\(λ_{α}\\)/\\(λ_{p}\\) = m_p/\\(m_{α}\\) = 1/4",
+      "[1 mark] (b) λ = h/√(2mK) ⇒ \\(λ_{α}\\)/\\(λ_{p}\\) = √(m_p/\\(m_{α}\\)) = 1/2",
+      "[1 mark] (c) λ = h/√(2mqV) ⇒ \\(λ_{α}\\)/\\(λ_{p}\\) = √(m_p q_p/(\\(m_{α}\\) \\(q_{α}\\))) = 1/(2√2)"
     ],
     "finalAnswer": "(a) 1:4; (b) 1:2; (c) 1:2√2",
     "isCompetencyBased": false,
@@ -1640,10 +1640,10 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Matter waves: the waves associated with a moving material particle (λ = h/p).",
       "[½ mark] λ = h/√(2qmV)",
-      "[½ mark] λ_p/λ_α = √(q_α m_α/(q_p m_p)) = √(2e × 4m/(e × m))",
-      "[½ mark] λ_p/λ_α = 2√2"
+      "[½ mark] \\(λ_{p}\\)/\\(λ_{α}\\) = √(\\(q_{α}\\) \\(m_{α}\\)/(q_p m_p)) = √(2e × 4m/(e × m))",
+      "[½ mark] \\(λ_{p}\\)/\\(λ_{α}\\) = 2√2"
     ],
-    "finalAnswer": "λ_p : λ_α = 2√2 : 1",
+    "finalAnswer": "\\(λ_{p}\\) : \\(λ_{α}\\) = 2√2 : 1",
     "isCompetencyBased": false,
     "pyqYear": "2022",
     "pyqSet": "55/4/1",
@@ -1663,9 +1663,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "(a) Use Einstein's photoelectric equation to depict the variation of the maximum kinetic energy (E_k) of electrons emitted, with the frequency (ν) of the incident radiation.\n(b) A photosensitive surface is illuminated with a beam of (i) yellow light, and (ii) red light, both of the same intensity.\nIn which case will\n(I) photoelectrons have more E_k ?\n(II) more numbers of electrons be emitted ?\nJustify your answer in each case.",
     "solutionSteps": [
       "[1 mark] (a) Graph of E_k = hν − φ₀: straight line with positive slope h, intercept on the ν-axis at ν₀ and negative intercept −φ₀ on the E_k axis.",
-      "[½ mark] (b)(I) E_k = hν − φ₀ and ν_yellow > ν_red",
+      "[½ mark] (b)(I) E_k = hν − φ₀ and \\(ν_{\\mathrm{yellow}}\\) > \\(ν_{\\mathrm{red}}\\)",
       "[½ mark] So photoelectrons have more E_k for yellow light.",
-      "[1 mark] (II) For the same intensity, the number of photons per unit area per unit time is more for red light (N_R > N_Y), so more photoelectrons are emitted with red light."
+      "[1 mark] (II) For the same intensity, the number of photons per unit area per unit time is more for red light (\\(N_{R}\\) > \\(N_{Y}\\)), so more photoelectrons are emitted with red light."
     ],
     "finalAnswer": "(I) yellow light; (II) red light",
     "isCompetencyBased": true,
@@ -1713,13 +1713,13 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A proton is accelerated through a potential difference V. After acceleration, the de Broglie wavelength associated with it is λ. If the proton is replaced by an alpha particle, then find the de Broglie wavelength associated with it if it were accelerated through the same potential difference V. What will be the momentum of the alpha particle ?",
     "solutionSteps": [
-      "[½ mark] λ_p = h/√(2q_p m_p V)",
-      "[½ mark] λ_α = h/√(2 × 2q_p × 4m_p V)",
-      "[½ mark] λ_α = λ/(2√2)",
-      "[½ mark] p_α = h/λ_α",
-      "[1 mark] p_α = 2√2 h/λ"
+      "[½ mark] \\(λ_{p}\\) = h/√(2q_p m_p V)",
+      "[½ mark] \\(λ_{α}\\) = h/√(2 × 2q_p × 4m_p V)",
+      "[½ mark] \\(λ_{α}\\) = λ/(2√2)",
+      "[½ mark] \\(p_{α}\\) = h/\\(λ_{α}\\)",
+      "[1 mark] \\(p_{α}\\) = 2√2 h/λ"
     ],
-    "finalAnswer": "λ_α = λ/(2√2); p_α = 2√2 h/λ",
+    "finalAnswer": "\\(λ_{α}\\) = λ/(2√2); \\(p_{α}\\) = 2√2 h/λ",
     "isCompetencyBased": false,
     "pyqYear": "2022",
     "pyqSet": "55/4/3",
@@ -1837,8 +1837,8 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A proton and an α particle are moving with the same speed. Which one of them has greater value of de Broglie wavelength associated with it ? Justify your answer.\n(b) Lights of wavelengths 430 nm, 450 nm and 660 nm are incident on a metal surface whose threshold wavelength is 600 nm. In which case/cases will photoemission take place and why ? Calculate the threshold frequency of the metal surface.",
     "solutionSteps": [
-      "[½ mark] (a) λ = h/mv, so λ_p/λ_α = m_α/m_p",
-      "[½ mark] m_α > m_p, so λ_p > λ_α: the proton has the greater de Broglie wavelength.",
+      "[½ mark] (a) λ = h/mv, so \\(λ_{p}\\)/\\(λ_{α}\\) = \\(m_{α}\\)/m_p",
+      "[½ mark] \\(m_{α}\\) > m_p, so \\(λ_{p}\\) > \\(λ_{α}\\): the proton has the greater de Broglie wavelength.",
       "[½ mark] (b) Photoemission occurs only if the wavelength is less than the threshold wavelength.",
       "[½ mark] So the 430 nm and 450 nm lights cause photoemission (660 nm does not).",
       "[½ mark] ν₀ = c/λ₀ = 3×10⁸/(600×10⁻⁹)",
@@ -2164,12 +2164,12 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] λ = h/√(2mK)",
       "[½ mark] K = (500/1.673) eV = (500 × 1.6 × 10⁻¹⁹)/1.673 J",
-      "[½ mark] λ_p = 6.63 × 10⁻³⁴/√(2 × 1.673 × 10⁻²⁷ × (500 × 1.6 × 10⁻¹⁹/1.673))",
-      "[½ mark] λ_p ≈ 1.65 × 10⁻¹² m",
+      "[½ mark] \\(λ_{p}\\) = 6.63 × 10⁻³⁴/√(2 × 1.673 × 10⁻²⁷ × (500 × 1.6 × 10⁻¹⁹/1.673))",
+      "[½ mark] \\(λ_{p}\\) ≈ 1.65 × 10⁻¹² m",
       "[½ mark] For the same energy λ ∝ 1/√m",
-      "[½ mark] m_α = 4m_p, so λ_α = λ_p/2"
+      "[½ mark] \\(m_{α}\\) = 4m_p, so \\(λ_{α}\\) = \\(λ_{p}\\)/2"
     ],
-    "finalAnswer": "λ_p ≈ 1.65 × 10⁻¹² m; λ_α = λ_p/2",
+    "finalAnswer": "\\(λ_{p}\\) ≈ 1.65 × 10⁻¹² m; \\(λ_{α}\\) = \\(λ_{p}\\)/2",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/3/1",
@@ -2271,7 +2271,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "(a) The figure shows de Broglie wavelength (λ) for two particles A and B having same charges but different masses as a function of 1/√V, where V is the potential through which the particles are accelerated.\n(i) Which of them is heavier and why ?\n(ii) What does the slope of the line represent ?\n(b) Calculate the momentum of an electron having de Broglie wavelength of 3.0 Å.",
     "solutionSteps": [
       "[½ mark] (a)(i) B is heavier than A",
-      "[½ mark] Reason: λ = (h/√(2mq))(1/√V); the slope ∝ 1/√m and the slope of A is greater than that of B, so m_B > m_A",
+      "[½ mark] Reason: λ = (h/√(2mq))(1/√V); the slope ∝ 1/√m and the slope of A is greater than that of B, so \\(m_{B}\\) > \\(m_{A}\\)",
       "[1 mark] (ii) The slope represents h/√(2mq)",
       "[1 mark] (b) p = h/λ = 6.63 × 10⁻³⁴/(3 × 10⁻¹⁰) = 2.21 × 10⁻²⁴ kg m/s"
     ],
@@ -2331,7 +2331,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] Option B: Since λ = h/√(2mK) and K is the same, λ_p / λ_α = √(m_α / m_p) = √4 = 2."
+      "[1 mark] Option B: Since λ = h/√(2mK) and K is the same, \\(λ_{p}\\) / \\(λ_{α}\\) = √(\\(m_{α}\\) / m_p) = √4 = 2."
     ],
     "finalAnswer": "2",
     "isCompetencyBased": false,
@@ -2449,9 +2449,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q11",
     "requiresDiagram": true,
-    "diagramDescription": "Four p-versus-λ graphs: (A) rising straight line, (B) rising convex curve, (C) falling straight line, (D) falling hyperbola.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four p-versus-λ graphs: (A) rising straight line, (B) rising convex curve, (C) falling straight line, (D) falling hyperbola."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-20A",
@@ -2531,7 +2529,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "requiresDiagram": true,
     "diagramDescription": "Graph of V₀ (vertical) versus 1/λ (horizontal): a straight line AB rising steeply from an intercept B on the 1/λ axis.",
     "pinEligible": false,
-    "pinNote": "figure-missing"
+    "pinNote": "diagram-step-missing"
   },
   {
     "id": "C12P-PYQ-2023-55-5-2-30B",
@@ -2639,9 +2637,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/C/1",
     "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q7",
     "requiresDiagram": true,
-    "diagramDescription": "Four P-versus-λ graphs: (a) a rising straight line, (b) a falling hyperbola, (c) a falling straight line, (d) a rising concave-upward curve.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four P-versus-λ graphs: (a) a rising straight line, (b) a falling hyperbola, (c) a falling straight line, (d) a rising concave-upward curve."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-10",
@@ -2760,21 +2756,17 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A beam of high energy photons, each of energy of E is incident on a metal surface and electrons are ejected from the surface. Assuming that the work function of the metal, φ₀ is negligible, find the relation between the de Broglie wavelength λ associated with photoelectrons and the energy of photons E. Show in a figure, the variation of λ as a function of E.",
     "solutionSteps": [
-      "[½ mark] Einstein's photoelectric equation: hν = φ₀ + ½mv_max² and with φ₀ negligible E = K_max",
+      "[½ mark] Einstein's photoelectric equation: hν = φ₀ + ½m\\(v_{\\mathrm{max}}\\)² and with φ₀ negligible E = K_max",
       "[½ mark] K_max = p²/2m so p = √(2mE)",
-      "[½ mark] de Broglie relation λ = h/p",
-      "[½ mark] λ = h/√(2mE) and the graph of λ versus E is a decreasing curve (λ ∝ E^(−1/2))"
+      "[½ mark] de Broglie relation λ = h/p, so λ = h/√(2mE)",
+      "[½ mark] Diagram: graph of λ versus E, a decreasing curve (λ ∝ E^(−1/2))"
     ],
     "finalAnswer": "λ = h/√(2mE)",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/C/3",
     "sourcePaper": "CBSE Compartment 2023 · 55/C/3 · Q23",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "solutionFigureSpec": "λ versus E graph: a decreasing curve, falling like E^(−1/2) from large λ at small E towards zero at large E.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "solutionFigureSpec": "λ versus E graph: a decreasing curve, falling like E^(−1/2) from large λ at small E towards zero at large E."
   },
   {
     "id": "C12P-PYQ-2024-55-1-1-11",
@@ -2796,7 +2788,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "1/3",
     "solutionSteps": [
-      "[1 mark] Option C: K_A = 3.3 − 2.3 = 1 eV and K_B = 11.3 − 2.3 = 9 eV; therefore v_A / v_B = √(K_A / K_B) = √(1/9) = 1/3."
+      "[1 mark] Option C: \\(K_{A}\\) = 3.3 − 2.3 = 1 eV and \\(K_{B}\\) = 11.3 − 2.3 = 9 eV; therefore \\(v_{A}\\) / \\(v_{B}\\) = √(\\(K_{A}\\) / \\(K_{B}\\)) = √(1/9) = 1/3."
     ],
     "finalAnswer": "1/3",
     "isCompetencyBased": false,
@@ -2871,14 +2863,14 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Consider a neutron (mass m) of kinetic energy E and a photon of the same energy. Let λ_n and λ_p be the de Broglie wavelength of neutron and the wavelength of photon respectively. Obtain an expression for λ_n / λ_p.",
+    "questionText": "Consider a neutron (mass m) of kinetic energy E and a photon of the same energy. Let \\(λ_{n}\\) and \\(λ_{p}\\) be the de Broglie wavelength of neutron and the wavelength of photon respectively. Obtain an expression for \\(λ_{n}\\) / \\(λ_{p}\\).",
     "solutionSteps": [
-      "[½ mark] For photon: E = hc / λ_p ⇒ λ_p = hc / E",
-      "[½ mark] For neutron: λ_n = h / p = h / √(2mE)",
-      "[½ mark] λ_n / λ_p = [h / √(2mE)] × (E / hc)",
-      "[½ mark] λ_n / λ_p = √(E / (2mc²))"
+      "[½ mark] For photon: E = hc / \\(λ_{p}\\) ⇒ \\(λ_{p}\\) = hc / E",
+      "[½ mark] For neutron: \\(λ_{n}\\) = h / p = h / √(2mE)",
+      "[½ mark] \\(λ_{n}\\) / \\(λ_{p}\\) = [h / √(2mE)] × (E / hc)",
+      "[½ mark] \\(λ_{n}\\) / \\(λ_{p}\\) = √(E / (2mc²))"
     ],
-    "finalAnswer": "λ_n / λ_p = √(E / (2mc²))",
+    "finalAnswer": "\\(λ_{n}\\) / \\(λ_{p}\\) = √(E / (2mc²))",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
@@ -3010,8 +3002,8 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "(a) Briefly explain de Broglie hypothesis for wave nature of matter.\n(b) Find the ratio of de Broglie wavelength associated with a proton and an alpha particle when both are\n(i) accelerated from rest through the same potential difference, and\n(ii) moving with the same kinetic energy.",
     "solutionSteps": [
       "[1 mark] (a) Moving particles of matter display wave-like properties; the wavelength associated with a particle of momentum p is λ = h/p = h/mv",
-      "[1 mark] (b)(i) λ = h/√(2mqV); λ_p/λ_α = √(m_α q_α/m_p q_p) = √(4 × 2) = 2√2",
-      "[1 mark] (b)(ii) λ = h/√(2mK); λ_p/λ_α = √(m_α/m_p) = 2"
+      "[1 mark] (b)(i) λ = h/√(2mqV); \\(λ_{p}\\)/\\(λ_{α}\\) = √(\\(m_{α}\\) \\(q_{α}\\)/m_p q_p) = √(4 × 2) = 2√2",
+      "[1 mark] (b)(ii) λ = h/√(2mK); \\(λ_{p}\\)/\\(λ_{α}\\) = √(\\(m_{α}\\)/m_p) = 2"
     ],
     "finalAnswer": "(i) 2√2 : 1; (ii) 2 : 1",
     "isCompetencyBased": false,
@@ -3225,10 +3217,10 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Photon energy E = hc/λ = 1240/600 = 2·06 eV",
       "[½ mark] E < φ₀ = 2·3 eV, so no photoemission takes place",
-      "[½ mark] Longest wavelength λ_max = hc/φ₀ = 1240/2·3",
-      "[½ mark] λ_max = 539 nm"
+      "[½ mark] Longest wavelength \\(λ_{\\mathrm{max}}\\) = hc/φ₀ = 1240/2·3",
+      "[½ mark] \\(λ_{\\mathrm{max}}\\) = 539 nm"
     ],
-    "finalAnswer": "No emission; λ_max ≈ 539 nm",
+    "finalAnswer": "No emission; \\(λ_{\\mathrm{max}}\\) ≈ 539 nm",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/3/3",
@@ -3305,9 +3297,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A proton and α-particle are accelerated through different potentials V₁ and V₂ respectively so that they have the same de Broglie wavelengths. Find V₁/V₂.",
     "solutionSteps": [
-      "[½ mark] λ_p = h/√(2m_p q_p V₁) = h/√(2meV₁)",
-      "[½ mark] λ_α = h/√(2(4m)(2e)V₂) = h/√(16meV₂)",
-      "[½ mark] λ_p = λ_α ⇒ 2meV₁ = 16meV₂",
+      "[½ mark] \\(λ_{p}\\) = h/√(2m_p q_p V₁) = h/√(2meV₁)",
+      "[½ mark] \\(λ_{α}\\) = h/√(2(4m)(2e)V₂) = h/√(16meV₂)",
+      "[½ mark] \\(λ_{p}\\) = \\(λ_{α}\\) ⇒ 2meV₁ = 16meV₂",
       "[½ mark] V₁/V₂ = 8"
     ],
     "finalAnswer": "V₁/V₂ = 8",
@@ -3330,9 +3322,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "What are matter waves ? A proton, an electron and an α-particle have the same kinetic energy. Write the de Broglie wavelengths associated with them in increasing order.",
     "solutionSteps": [
       "[1 mark] Matter waves: the waves associated with every moving particle (de Broglie waves), λ = h/p",
-      "[1 mark] For the same kinetic energy λ = h/√(2mK) ∝ 1/√m; since m_α > m_p > m_e, λ_α < λ_p < λ_e"
+      "[1 mark] For the same kinetic energy λ = h/√(2mK) ∝ 1/√m; since \\(m_{α}\\) > m_p > m_e, \\(λ_{α}\\) < \\(λ_{p}\\) < \\(λ_{e}\\)"
     ],
-    "finalAnswer": "λ_α < λ_p < λ_e",
+    "finalAnswer": "\\(λ_{α}\\) < \\(λ_{p}\\) < \\(λ_{e}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/4/2",
@@ -3349,11 +3341,11 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The ratio of de Broglie wavelengths of a proton and a deuteron accelerated by potential V_p and V_d respectively, (λ_p/λ_d) is 1/2. Find V_p/V_d.",
+    "questionText": "The ratio of de Broglie wavelengths of a proton and a deuteron accelerated by potential V_p and V_d respectively, (\\(λ_{p}\\)/\\(λ_{d}\\)) is 1/2. Find V_p/V_d.",
     "solutionSteps": [
-      "[½ mark] λ_p = h/√(2meV_p)",
-      "[½ mark] λ_d = h/√(2(2m)eV_d)",
-      "[½ mark] λ_p/λ_d = √(2V_d/V_p) = 1/2",
+      "[½ mark] \\(λ_{p}\\) = h/√(2me\\(V_{p}\\))",
+      "[½ mark] \\(λ_{d}\\) = h/√(2(2m)e\\(V_{d}\\))",
+      "[½ mark] \\(λ_{p}\\)/\\(λ_{d}\\) = √(2V_d/V_p) = 1/2",
       "[½ mark] V_p/V_d = 8"
     ],
     "finalAnswer": "V_p/V_d = 8",
@@ -3390,9 +3382,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q8",
     "requiresDiagram": true,
-    "diagramDescription": "V₀ versus υ graph with four parallel, equally inclined straight lines labelled A, B, C, D, cutting the υ-axis at increasing values from A (smallest intercept) to D (largest).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "V₀ versus υ graph with four parallel, equally inclined straight lines labelled A, B, C, D, cutting the υ-axis at increasing values from A (smallest intercept) to D (largest)."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-22",
@@ -3460,9 +3450,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "[½ mark] (i) φ₀ = hν₀",
       "[½ mark] φ₀ = (6.63×10⁻³⁴ × 3.0×10¹⁴)/(1.6×10⁻¹⁹) = 1.24 eV",
       "[½ mark] (ii) K_max = hν − hν₀",
-      "[½ mark] ½mv²_max = h(ν − ν₀) ⇒ v_max = [2h(ν − ν₀)/m]^½",
-      "[½ mark] v_max = [2 × 6.63×10⁻³⁴ × (9 − 3)×10¹⁴/(9.1×10⁻³¹)]^½",
-      "[½ mark] v_max ≈ 9.35 × 10⁵ m/s"
+      "[½ mark] ½mv²_max = h(ν − ν₀) ⇒ \\(v_{\\mathrm{max}}\\) = [2h(ν − ν₀)/m]^½",
+      "[½ mark] \\(v_{\\mathrm{max}}\\) = [2 × 6.63×10⁻³⁴ × (9 − 3)×10¹⁴/(9.1×10⁻³¹)]^½",
+      "[½ mark] \\(v_{\\mathrm{max}}\\) ≈ 9.35 × 10⁵ m/s"
     ],
     "finalAnswer": "(i) 1.24 eV; (ii) 9.35 × 10⁵ m/s",
     "isCompetencyBased": false,
@@ -3618,18 +3608,18 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Let λₑ, λₚ and λ_d be the wavelengths associated with an electron, a proton and a deuteron, all moving with the same speed. Then the correct relation between them is",
+    "questionText": "Let λₑ, λₚ and \\(λ_{d}\\) be the wavelengths associated with an electron, a proton and a deuteron, all moving with the same speed. Then the correct relation between them is",
     "options": [
-      "λ_d > λₚ > λₑ",
-      "λₑ > λₚ > λ_d",
-      "λₚ > λₑ > λ_d",
-      "λₑ = λₚ = λ_d"
+      "\\(λ_{d}\\) > λₚ > λₑ",
+      "λₑ > λₚ > \\(λ_{d}\\)",
+      "λₚ > λₑ > \\(λ_{d}\\)",
+      "λₑ = λₚ = \\(λ_{d}\\)"
     ],
-    "answer": "λₑ > λₚ > λ_d",
+    "answer": "λₑ > λₚ > \\(λ_{d}\\)",
     "solutionSteps": [
-      "[1 mark] Option (B): λ = h/mv; for the same v, λ ∝ 1/m, and mₑ < mₚ < m_d, so λₑ > λₚ > λ_d."
+      "[1 mark] Option (B): λ = h/mv; for the same v, λ ∝ 1/m, and mₑ < mₚ < m_d, so λₑ > λₚ > \\(λ_{d}\\)."
     ],
-    "finalAnswer": "λₑ > λₚ > λ_d",
+    "finalAnswer": "λₑ > λₚ > \\(λ_{d}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/1",
@@ -3699,7 +3689,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Draw a plot of frequency ν of incident radiations as a function of stopping potential V₀ for a given photo emissive material. What information can be obtained from the value of the intercept on the stopping potential axis ?\n(b) Calculate : (i) the momentum and (ii) de Broglie wavelength, of an electron with kinetic energy of 80 eV.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: straight line of ν against V₀ cutting the V₀ axis at a negative value (–φ₀/e)",
+      "[1 mark] (a) Diagram: straight line of ν against V₀ cutting the V₀ axis at a negative value (−φ₀/e)",
       "[½ mark] The intercept gives the work function of the metal",
       "[½ mark] (b)(i) p = √(2mK) = √(2 × 9.1×10⁻³¹ × 80 × 1.6×10⁻¹⁹)",
       "[½ mark] p = 4.8 × 10⁻²⁴ kg m/s",
@@ -3784,9 +3774,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "[½ mark] hν = φ₀ + K_max, i.e. hc/λ = φ₀ + ½mv²",
       "[½ mark] hc/λ = (6.63×10⁻³⁴ × 3×10⁸)/(4×10⁻⁷) ≈ 5×10⁻¹⁹ J",
       "[½ mark] ½mv²_max ≈ 2×10⁻¹⁹ J",
-      "[½ mark] v_max ≈ (2/3)×10⁶ ≈ 6.7×10⁵ m/s"
+      "[½ mark] \\(v_{\\mathrm{max}}\\) ≈ (2/3)×10⁶ ≈ 6.7×10⁵ m/s"
     ],
-    "finalAnswer": "v_max ≈ 6.7 × 10⁵ m/s",
+    "finalAnswer": "\\(v_{\\mathrm{max}}\\) ≈ 6.7 × 10⁵ m/s",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -3816,9 +3806,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of stopping potential V₀ (vertical) versus frequency ν (horizontal): straight line rising from the ν-axis at ν₀ with its extension (dashed) meeting the V₀-axis below origin.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Graph of stopping potential V₀ (vertical) versus frequency ν (horizontal): straight line rising from the ν-axis at ν₀ with its extension (dashed) meeting the V₀-axis below origin."
   },
   {
     "id": "C12P-PYQ-2025-55-2-2-20",
@@ -3860,7 +3848,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
       "[½ mark] (i) φ₀ = hc/λ₀",
       "[½ mark] φ₀ = (6.63×10⁻³⁴ × 3×10⁸)/(450×10⁻⁹ × 1.6×10⁻¹⁹) = 2.76 eV",
       "[½ mark] (ii) K_max = hν – φ₀, hν = hc/250 nm = 4.97 eV",
-      "[½ mark] K_max = 4.97 – 2.76 = 2.21 eV"
+      "[½ mark] K_max = 4.97 − 2.76 = 2.21 eV"
     ],
     "finalAnswer": "φ₀ = 2.76 eV; K_max = 2.21 eV",
     "isCompetencyBased": false,
@@ -3987,7 +3975,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The kinetic energy of an alpha particle is four times the kinetic energy of a proton. The ratio (λ_α / λ_p) of de Broglie wavelengths associated with them will be :",
+    "questionText": "The kinetic energy of an alpha particle is four times the kinetic energy of a proton. The ratio (\\(λ_{α}\\) / \\(λ_{p}\\)) of de Broglie wavelengths associated with them will be :",
     "options": [
       "1/16",
       "1/8",
@@ -3996,7 +3984,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "1/4",
     "solutionSteps": [
-      "[1 mark] Option C: λ = h/√(2mK), so λ_α/λ_p = √((m_p K_p)/(m_α K_α)) = √(1/(4 × 4)) = 1/4."
+      "[1 mark] Option C: λ = h/√(2mK), so \\(λ_{α}\\)/\\(λ_{p}\\) = √((m_p K_p)/(\\(m_{α}\\) \\(K_{α}\\))) = √(1/(4 × 4)) = 1/4."
     ],
     "finalAnswer": "1/4",
     "isCompetencyBased": false,
@@ -4038,14 +4026,14 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Einstein explained photoelectric effect on the basis of Planck's quantum theory, where light travels in the form of small bundles of energy called photons. The energy of each photon is hν, where ν is the frequency of incident light and h is Planck's constant. The number of photons in a beam of light determines the intensity of the incident light. A photon incident on a metal surface transfers its total energy hν to a free electron in the metal. A part of this energy is used in ejecting the electron from the metal and is called its work function. The rest of the energy is carried by the ejected electron as its kinetic energy.\n(i) Which of the following graphs shows the variation of photoelectric current I with the intensity of light?\n(A) Graph (A)  (B) Graph (B)  (C) Graph (C)  (D) Graph (D)\n(ii) When the frequency of the incident light is increased without changing its intensity, the saturation current:\n(A) increases linearly  (B) decreases  (C) increases non-linearly  (D) remains the same\n(iii) Which of the following graphs can be used to obtain the value of Planck's constant?\n(A) Photocurrent versus Intensity of incident light  (B) Photocurrent versus Frequency of incident light  (C) Cut-off potential versus Frequency of incident light  (D) Cut-off potential versus Intensity of incident light\n(iv)(a) Red light, yellow light and blue light of the same intensity are incident on a metal surface successively. K_R, K_Y and K_B represent the maximum kinetic energy of photoelectrons respectively, then :\n(A) K_R > K_Y > K_B  (B) K_Y > K_B > K_R  (C) K_B > K_Y > K_R  (D) K_R > K_B > K_Y\nOR\n(iv)(b) Which of the following metals exhibits photoelectric effect with visible light?\n(A) Caesium  (B) Zinc  (C) Cadmium  (D) Magnesium",
+    "questionText": "Einstein explained photoelectric effect on the basis of Planck's quantum theory, where light travels in the form of small bundles of energy called photons. The energy of each photon is hν, where ν is the frequency of incident light and h is Planck's constant. The number of photons in a beam of light determines the intensity of the incident light. A photon incident on a metal surface transfers its total energy hν to a free electron in the metal. A part of this energy is used in ejecting the electron from the metal and is called its work function. The rest of the energy is carried by the ejected electron as its kinetic energy.\n(i) Which of the following graphs shows the variation of photoelectric current I with the intensity of light?\n(A) Graph (A)  (B) Graph (B)  (C) Graph (C)  (D) Graph (D)\n(ii) When the frequency of the incident light is increased without changing its intensity, the saturation current:\n(A) increases linearly  (B) decreases  (C) increases non-linearly  (D) remains the same\n(iii) Which of the following graphs can be used to obtain the value of Planck's constant?\n(A) Photocurrent versus Intensity of incident light  (B) Photocurrent versus Frequency of incident light  (C) Cut-off potential versus Frequency of incident light  (D) Cut-off potential versus Intensity of incident light\n(iv)(a) Red light, yellow light and blue light of the same intensity are incident on a metal surface successively. \\(K_{R}\\), \\(K_{Y}\\) and \\(K_{B}\\) represent the maximum kinetic energy of photoelectrons respectively, then :\n(A) \\(K_{R}\\) > \\(K_{Y}\\) > \\(K_{B}\\)  (B) \\(K_{Y}\\) > \\(K_{B}\\) > \\(K_{R}\\)  (C) \\(K_{B}\\) > \\(K_{Y}\\) > \\(K_{R}\\)  (D) \\(K_{R}\\) > \\(K_{B}\\) > \\(K_{Y}\\)\nOR\n(iv)(b) Which of the following metals exhibits photoelectric effect with visible light?\n(A) Caesium  (B) Zinc  (C) Cadmium  (D) Magnesium",
     "solutionSteps": [
       "[1 mark] (i) Option C: Photoelectric current I is directly proportional to the intensity of incident light, represented by a straight line through the origin with positive slope.",
       "[1 mark] (ii) Option D: Saturation current remains the same when frequency is increased without changing intensity.",
       "[1 mark] (iii) Option C: The slope of the cut-off potential versus frequency of incident light graph equals h/e, which is used to obtain Planck's constant.",
-      "[1 mark] (iv)(a) Option C: Since ν_B > ν_Y > ν_R and K_max = hν - φ₀, K_B > K_Y > K_R. / (iv)(b) Option A: Alkali metal Caesium has low work function and exhibits photoelectric effect with visible light."
+      "[1 mark] (iv)(a) Option C: Since \\(ν_{B}\\) > \\(ν_{Y}\\) > \\(ν_{R}\\) and K_max = hν - φ₀, \\(K_{B}\\) > \\(K_{Y}\\) > \\(K_{R}\\). / (iv)(b) Option A: Alkali metal Caesium has low work function and exhibits photoelectric effect with visible light."
     ],
-    "finalAnswer": "(i) C (straight line through origin), (ii) D (remains the same), (iii) C (Cut-off potential versus Frequency of incident light), (iv)(a) C (K_B > K_Y > K_R) / (iv)(b) A (Caesium)",
+    "finalAnswer": "(i) C (straight line through origin), (ii) D (remains the same), (iii) C (Cut-off potential versus Frequency of incident light), (iv)(a) C (\\(K_{B}\\) > \\(K_{Y}\\) > \\(K_{R}\\)) / (iv)(b) A (Caesium)",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/5/1",
@@ -4516,7 +4504,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In a photoelectric experiment, the emitter plate is irradiated with radiation of 200 nm. The photocurrent becomes zero when the collector plate potential is −0.80 V. Calculate the work function (in eV) of the emitter.",
     "solutionSteps": [
-      "[½ mark] hν = φ₀ + KE_max, i.e., hc/λ = φ₀ + eV₀",
+      "[½ mark] hν = φ₀ + K\\(E_{\\mathrm{max}}\\), i.e., hc/λ = φ₀ + eV₀",
       "[½ mark] φ₀ = hc/λ − eV₀",
       "[½ mark] φ₀ = [(6.63 × 10⁻³⁴ × 3 × 10⁸) / (1.6 × 10⁻¹⁹ × 200 × 10⁻⁹) − 0.80] eV",
       "[½ mark] φ₀ = 5.4 eV"
@@ -4821,7 +4809,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "2·0 eV",
     "solutionSteps": [
-      "[1 mark] Option (D): E = 1240 eV nm / 200 nm = 6.2 eV; K_max = 6.2 – 4.2 = 2.0 eV."
+      "[1 mark] Option (D): E = 1240 eV nm / 200 nm = 6.2 eV; K_max = 6.2 − 4.2 = 2.0 eV."
     ],
     "authoredStepIdx": [
       0
@@ -5093,7 +5081,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "decrease by 50% of its initial value.",
     "solutionSteps": [
-      "[1 mark] Option (D): λ = h/√(2mK) ∝ K^(–1/2); K → 4K ⇒ λ → λ/2, a 50% decrease."
+      "[1 mark] Option (D): λ = h/√(2mK) ∝ K^(−1/2); K → 4K ⇒ λ → λ/2, a 50% decrease."
     ],
     "authoredStepIdx": [
       0
@@ -5119,14 +5107,14 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) λ = h/p: the left side is a wave property (wavelength) and the right side contains the particle property (momentum), so a particle has a wave nature",
       "[1 mark] (b) With negligible work function K_max = hc/λ = p²/2m",
-      "[1 mark] p = √(2mhc/λ) ⇒ λ_e = h/p = √(hλ/(2mc))"
+      "[1 mark] p = √(2mhc/λ) ⇒ \\(λ_{e}\\) = h/p = √(hλ/(2mc))"
     ],
     "authoredStepIdx": [
       0,
       1,
       2
     ],
-    "finalAnswer": "λ_e = √(hλ/(2mc))",
+    "finalAnswer": "\\(λ_{e}\\) = √(hλ/(2mc))",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/4/1",
@@ -5239,7 +5227,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "Photoemission of electrons occurs from a metal (φ₀ = 1·96 eV) when light of frequency 6·4 × 10¹⁴ Hz is incident on it. Calculate :\n(a) Energy of a photon in the incident light,\n(b) The maximum kinetic energy of the emitted electrons, and\n(c) The stopping potential.",
     "solutionSteps": [
       "[1 mark] (a) E = hν = 6.63×10⁻³⁴ × 6.4×10¹⁴ = 4.24×10⁻¹⁹ J = 2.65 eV",
-      "[1 mark] (b) K_max = hν – φ₀ = 2.65 – 1.96 = 0.69 eV",
+      "[1 mark] (b) K_max = hν – φ₀ = 2.65 − 1.96 = 0.69 eV",
       "[1 mark] (c) eV₀ = K_max ⇒ V₀ = 0.69 V"
     ],
     "authoredStepIdx": [
@@ -5335,7 +5323,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     ],
     "answer": "2·65 × 10⁻²⁷ kg ms⁻¹",
     "solutionSteps": [
-      "[1 mark] Option (C): Photon momentum p = h/λ = 1.33×10⁻²⁷ kg m s⁻¹; on perfect reflection the momentum changes from +p to –p, so the transfer is 2p = 2.65×10⁻²⁷ kg m s⁻¹."
+      "[1 mark] Option (C): Photon momentum p = h/λ = 1.33×10⁻²⁷ kg m s⁻¹; on perfect reflection the momentum changes from +p to −p, so the transfer is 2p = 2.65×10⁻²⁷ kg m s⁻¹."
     ],
     "authoredStepIdx": [
       0
@@ -5411,9 +5399,9 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "When radiation of suitable frequency is incident on a metal surface, electrons are emitted from the surface. This phenomenon is called photoelectric effect. Einstein explained this phenomenon considering the particle nature of radiation and using the law of conservation of energy. Wave theory of light could not explain this phenomenon.\n(i) (a) A photon of 3·8 eV energy is incident on a surface of work function 1·8 eV. The maximum kinetic energy of the electron emitted from the surface will be :\n(A) 3·2 × 10⁻¹⁹ J (B) 1·6 × 10⁻¹⁹ J (C) 1·25 × 10⁻¹⁹ J (D) 2·4 × 10⁻¹⁸ J\nOR\n(b) The work function of a photosensitive surface is 2·21 eV. The value of threshold frequency for the surface is :\n(A) 4·8 × 10¹⁴ Hz (B) 5·3 × 10¹⁴ Hz (C) 1·9 × 10¹⁵ Hz (D) 1·2 × 10¹⁵ Hz\n(ii) The saturation current for a given photosensitive material depends on :\n(A) work function of the material (B) wavelength of the incident radiation (C) intensity of the incident radiation (D) collector plate potential\n(iii) The stopping potential of photoelectrons is found to be 0·40 V when light of wavelength 500 nm is incident on a surface. The work function of the surface is close to :\n(A) 1·20 eV (B) 1·48 eV (C) 2·08 eV (D) 6·48 eV\n(iv) A graph between the frequency of incident radiation (ν) and the corresponding stopping potential (V₀) for a metal is a straight line. Let α and β be the value of the slope and the value of the intercept on the V₀-axis respectively. Then, according to Einstein’s photoelectric equation (β/α) is :\n(A) ν₀ (B) 1/ν₀ (C) eν₀ (D) ν₀/h",
     "solutionSteps": [
-      "[1 mark] (i)(a) (A) 3.2 × 10⁻¹⁹ J [K = 3.8 – 1.8 = 2.0 eV] OR (b) (B) 5.3 × 10¹⁴ Hz [ν₀ = φ/h]",
+      "[1 mark] (i)(a) (A) 3.2 × 10⁻¹⁹ J [K = 3.8 − 1.8 = 2.0 eV] OR (b) (B) 5.3 × 10¹⁴ Hz [ν₀ = φ/h]",
       "[1 mark] (ii) (C) intensity of the incident radiation",
-      "[1 mark] (iii) (C) 2.08 eV [φ = hc/λ – eV₀ = 2.48 – 0.40]",
+      "[1 mark] (iii) (C) 2.08 eV [φ = hc/λ – eV₀ = 2.48 − 0.40]",
       "[1 mark] (iv) (A) ν₀"
     ],
     "finalAnswer": "(i) (A) [OR (B)]; (ii) (C); (iii) (C); (iv) (A)",
@@ -5436,11 +5424,11 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "questionText": "The frequency of the incident light on a metal surface is doubled. Find the new value of the maximum kinetic energy of the electrons and comment on its magnitude in comparison to the initial maximum kinetic energy of electrons.",
     "solutionSteps": [
       "[½ mark] K_max = hν – φ (1)",
-      "[½ mark] For ν′ = 2ν: K′_max = 2hν – φ = 2(K_max + φ) – φ",
-      "[½ mark] K′_max = 2K_max + φ",
-      "[½ mark] K′_max > K_max (more than double the initial value)"
+      "[½ mark] For ν′ = 2ν: \\(K^{\\prime}_{\\mathrm{max}}\\) = 2hν – φ = 2(K_max + φ) − φ",
+      "[½ mark] \\(K^{\\prime}_{\\mathrm{max}}\\) = 2\\(K_{\\mathrm{max}}\\) + φ",
+      "[½ mark] \\(K^{\\prime}_{\\mathrm{max}}\\) > K_max (more than double the initial value)"
     ],
-    "finalAnswer": "K′_max = 2K_max + φ > K_max",
+    "finalAnswer": "\\(K^{\\prime}_{\\mathrm{max}}\\) = 2\\(K_{\\mathrm{max}}\\) + φ > K_max",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/2",

@@ -267,7 +267,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "69°",
     "solutionSteps": [
-      "[1 mark] sin C = n_clad/n_core = 1.40/1.50 = 0.933, so C ≈ 69°. Correct option: (A)"
+      "[1 mark] sin C = \\(n_{\\mathrm{clad}}\\)/\\(n_{\\mathrm{core}}\\) = 1.40/1.50 = 0.933, so C ≈ 69°. Correct option: (A)"
     ],
     "finalAnswer": "69°",
     "isCompetencyBased": false,
@@ -591,7 +591,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "a diverging lens of focal length 72 cm",
     "solutionSteps": [
-      "[1 mark] 1/F = 1/v − 1/u = 1/90 + 1/60 = 1/36, so F = +36 cm. Then 1/f_X = 1/F − 1/f₁ = 1/36 − 1/24 = −1/72: a diverging lens of focal length 72 cm. Correct option: (D)"
+      "[1 mark] 1/F = 1/v − 1/u = 1/90 + 1/60 = 1/36, so F = +36 cm. Then 1/\\(f_{X}\\) = 1/F − 1/f₁ = 1/36 − 1/24 = −1/72: a diverging lens of focal length 72 cm. Correct option: (D)"
     ],
     "finalAnswer": "a diverging lens of focal length 72 cm",
     "isCompetencyBased": true,
@@ -645,7 +645,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "37°",
     "solutionSteps": [
-      "[1 mark] At minimum deviation sin i = n sin(A/2) = 1.5 × 0.5 = 0.75, i = 48.6°; δ_m = 2i − A = 37.2° ≈ 37°. Correct option: (C)"
+      "[1 mark] At minimum deviation sin i = n sin(A/2) = 1.5 × 0.5 = 0.75, i = 48.6°; \\(δ_{m}\\) = 2i − A = 37.2° ≈ 37°. Correct option: (C)"
     ],
     "finalAnswer": "37°",
     "isCompetencyBased": false,
@@ -976,7 +976,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In an optical fibre the core has refractive index 1.48 and the cladding 1.45. Find the largest angle that a ray in the core can make with the axis of the fibre and still be guided by total internal reflection.",
     "solutionSteps": [
-      "[½ mark] sin C = n_cladding/n_core",
+      "[½ mark] sin C = \\(n_{\\mathrm{cladding}}\\)/\\(n_{\\mathrm{core}}\\)",
       "[½ mark] = 1.45/1.48 = 0.980, so C = 78.4°.",
       "[½ mark] A guided ray meets the boundary at C or more, so its angle with the axis is at most 90° − C",
       "[½ mark] = 90° − 78.4° = 11.6°."
@@ -1090,10 +1090,10 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] For a distant scene the image is at the focal plane, at f = 1/P",
       "[½ mark] Before: f = 1/12 m = 8.3 cm. After: P = 1/0.125 m = +8.0 D.",
-      "[½ mark] P = P_A + P_B",
-      "[½ mark] P_B = 8.0 − 12 = −4.0 D: a diverging (concave) lens of focal length −25 cm."
+      "[½ mark] P = \\(P_{A}\\) + \\(P_{B}\\)",
+      "[½ mark] \\(P_{B}\\) = 8.0 − 12 = −4.0 D: a diverging (concave) lens of focal length −25 cm."
     ],
-    "finalAnswer": "old image distance 8.3 cm; P_B = −4 D, diverging",
+    "finalAnswer": "old image distance 8.3 cm; \\(P_{B}\\) = −4 D, diverging",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "ROP-contact-add-lens"
@@ -1513,10 +1513,10 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] (a) sin r₁ = sin i/n at AB, r₂ = A − r₁, and sin e = n sin r₂ at AC",
       "[½ mark] (a) sin r₁ = sin 40°/1.5 = 0.429, so r₁ = 25.4° and r₂ = 34.6°.",
       "[½ mark] (a) sin e = 1.5 sin 34.6° = 0.852, so e = 58.5°.",
-      "[½ mark] (b) δ = i + e − A, and at minimum deviation n = sin[(A + δ_m)/2]/sin(A/2)",
-      "[1 mark] (b) δ = 40° + 58.5° − 60° = 38.5°; sin[(60° + δ_m)/2] = 1.5 sin 30° = 0.75 gives δ_m = 37.2°: the deviation is slightly greater than the minimum, as it must be."
+      "[½ mark] (b) δ = i + e − A, and at minimum deviation n = sin[(A + \\(δ_{m}\\))/2]/sin(A/2)",
+      "[1 mark] (b) δ = 40° + 58.5° − 60° = 38.5°; sin[(60° + \\(δ_{m}\\))/2] = 1.5 sin 30° = 0.75 gives \\(δ_{m}\\) = 37.2°: the deviation is slightly greater than the minimum, as it must be."
     ],
-    "finalAnswer": "(a) e = 58.5° (b) δ = 38.5°, greater than δ_min = 37.2°",
+    "finalAnswer": "(a) e = 58.5° (b) δ = 38.5°, greater than \\(δ_{\\mathrm{min}}\\) = 37.2°",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
@@ -1659,7 +1659,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An optical-fibre link has a core of refractive index 1.52 and a cladding of refractive index 1.44. Light pulses travel along a straight 2.0 km length of the fibre, parallel to its axis.\n(i) What is the critical angle at the core-cladding boundary?\n(ii) A ray in the core meets the boundary at an angle of incidence of 75°. Does it stay in the core?\n(iii) What is the greatest angle that a guided ray can make with the axis of the fibre?\n(iv) How long does a pulse travelling along the axis take to cover the 2.0 km?",
     "solutionSteps": [
-      "[½ mark] (i) sin C = n_cladding/n_core",
+      "[½ mark] (i) sin C = \\(n_{\\mathrm{cladding}}\\)/\\(n_{\\mathrm{core}}\\)",
       "[½ mark] (i) = 1.44/1.52 = 0.947, so C = 71.3°.",
       "[1 mark] (ii) 75° is greater than 71.3°, so the ray is totally reflected and stays in the core.",
       "[½ mark] (iii) greatest angle with the axis = 90° − C",
@@ -1764,7 +1764,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In a test an optician holds a lens A of power +4.0 D in contact with a lens B of power −1.5 D. She then places a small object 60 cm in front of the pair, and finds a sharp image on a screen.\n(i) What is the power of the combination?\n(ii) What is its focal length?\n(iii) Is the combination converging or diverging?\n(iv) At what distance from the lenses is the screen?",
     "solutionSteps": [
-      "[½ mark] (i) P = P_A + P_B",
+      "[½ mark] (i) P = \\(P_{A}\\) + \\(P_{B}\\)",
       "[½ mark] (i) = 4.0 + (−1.5) = +2.5 D.",
       "[½ mark] (ii) f = 1/P",
       "[½ mark] (ii) = 1/2.5 m = 0.40 m = 40 cm.",
@@ -1793,7 +1793,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] (i) At minimum deviation r = A/2, so sin i = n sin(A/2)",
       "[½ mark] (i) = 1.52 × 0.5 = 0.76, so i = 49.5°.",
       "[1 mark] (ii) At minimum deviation the passage is symmetric, so r₁ = r₂ = A/2 = 30°.",
-      "[½ mark] (iii) δ_m = 2i − A",
+      "[½ mark] (iii) \\(δ_{m}\\) = 2i − A",
       "[½ mark] (iii) = 98.9° − 60° = 38.9°.",
       "[½ mark] (iv) δ = (n − 1)A",
       "[½ mark] (iv) = 0.52 × 4.0° = 2.1°."
@@ -1932,7 +1932,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
       "[1 mark] (b) The mirror treats I₁ as a real object 10 cm in front of it, and forms a virtual image 10 cm behind it, i.e. 50 cm from the lens (magnification +1).",
       "[½ mark] (c) Second pass: take the direction of the reflected light (right to left) as positive. The light diverges from the mirror image 50 cm from the lens, on the side it arrives from, so u = −50 cm, f = +10 cm",
       "[½ mark] (c) 1/v = 1/10 − 1/50 = 2/25, v = +12.5 cm: the final image is 12.5 cm from the lens on the object's side (between the lens and O).",
-      "[½ mark] (d) m = m₁ × m_mirror × m₂, with m₂ = v/u",
+      "[½ mark] (d) m = m₁ × \\(m_{\\mathrm{mirror}}\\) × m₂, with m₂ = v/u",
       "[½ mark] (d) = (−2)(+1)(12.5/(−50)) = (−2)(+1)(−0.25) = +0.5; height = 0.5 × 3.0 = 1.5 cm.",
       "[1 mark] (e) The rays actually converge at the final image, so it is real; the net magnification is positive, so it is erect with respect to the object."
     ],
@@ -1960,9 +1960,9 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] (a) = 1/25 + 1/50 = 3/50, so F = 16.7 cm.",
       "[½ mark] (b) P = 1/F",
       "[½ mark] (b) = 1/0.167 m = +6.0 D.",
-      "[½ mark] (c) P = P_A + P_B",
-      "[½ mark] (c) P_B = 6.0 − 10.0 = −4.0 D.",
-      "[1 mark] (d) P_B is negative, so B is a diverging (concave) lens of focal length f_B = 1/P_B = −0.25 m = −25 cm.",
+      "[½ mark] (c) P = \\(P_{A}\\) + \\(P_{B}\\)",
+      "[½ mark] (c) \\(P_{B}\\) = 6.0 − 10.0 = −4.0 D.",
+      "[1 mark] (d) \\(P_{B}\\) is negative, so B is a diverging (concave) lens of focal length \\(f_{B}\\) = 1/\\(P_{B}\\) = −0.25 m = −25 cm.",
       "[½ mark] (e) A real image of equal size needs u = −2F",
       "[½ mark] (e) = −2 × 16.7 = −33.3 cm."
     ],
@@ -1984,11 +1984,11 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In an experiment with an equilateral glass prism (refracting angle 60°) a student measures an angle of minimum deviation of 39.0°. Using this result, find (a) the refractive index of the glass, (b) the speed of light in the glass, (c) the angle of incidence at minimum deviation, (d) the critical angle of the glass for a glass-air boundary, and (e) what happens to a ray that enters the prism normally through one face and reaches the second face.",
     "solutionSteps": [
-      "[½ mark] (a) n = sin[(A + δ_m)/2]/sin(A/2)",
+      "[½ mark] (a) n = sin[(A + \\(δ_{m}\\))/2]/sin(A/2)",
       "[½ mark] (a) = sin 49.5°/sin 30° = 1.52.",
       "[½ mark] (b) v = c/n",
       "[½ mark] (b) = 3.0 × 10⁸/1.52 = 1.97 × 10⁸ m s⁻¹.",
-      "[1 mark] (c) At minimum deviation i = (A + δ_m)/2 = 49.5°.",
+      "[1 mark] (c) At minimum deviation i = (A + \\(δ_{m}\\))/2 = 49.5°.",
       "[½ mark] (d) sin C = 1/n",
       "[½ mark] (d) = 0.658, so C = 41.1°.",
       "[1 mark] (e) A normally entering ray is not deviated at the first face and meets the second face at 60°, which is greater than C = 41.1°: it is totally reflected inside the prism."
@@ -3028,7 +3028,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) v = c/n, so t = nd/c for each layer",
       "[1 mark] t = [(4/3)(0.12) + 1.5(0.090)]/(3.0 × 10⁸) = 0.53 + 0.45 = 0.98 ns.",
-      "[½ mark] (b) t_air = d/c",
+      "[½ mark] (b) \\(t_{\\mathrm{air}}\\) = d/c",
       "[1 mark] = 0.21/(3.0 × 10⁸) = 0.70 ns, so the delay = 0.98 − 0.70 = 0.28 ns."
     ],
     "finalAnswer": "(a) 0.98 ns (b) 0.28 ns",
@@ -3279,7 +3279,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "questionText": "A student measures the deviation δ of a ray through a prism of angle 60° for several angles of incidence i: i = 40°, δ = 55.1°; i = 50°, δ = 48.6°; i = 54°, δ = 48.2°; i = 60°, δ = 48.8°; i = 70°, δ = 52.3°. (a) Say, with a reason, near which angle of incidence the deviation is least. (b) Use the least value of δ to find the refractive index.",
     "solutionSteps": [
       "[1½ mark] (a) δ is smallest near i = 54° (δ = 48.2°); it is larger on both sides, so the minimum lies there, where the ray path is symmetrical.",
-      "[½ mark] (b) n = sin[(A + δ_min)/2]/sin(A/2)",
+      "[½ mark] (b) n = sin[(A + \\(δ_{\\mathrm{min}}\\))/2]/sin(A/2)",
       "[1 mark] = sin(54.1°)/sin 30° = 1.62."
     ],
     "finalAnswer": "(a) near 54° (b) n ≈ 1.62",
@@ -3909,9 +3909,9 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "questionText": "A hollow equilateral prism with very thin glass walls (whose effect may be ignored) is filled in turn with water (n = 1.33) and glycerine (n = 1.47) and placed in air. Find (a) the angle of minimum deviation with water, (b) the angle of minimum deviation with glycerine, (c) the angle of incidence at minimum deviation for glycerine, (d) the refractive index of a liquid that would give a minimum deviation of 40° and (e) explain why the liquid of higher refractive index deviates the light more.",
     "solutionSteps": [
       "[½ mark] (a) n = sin[(A + δ)/2]/sin(A/2)",
-      "[½ mark] sin[(60° + δ)/2] = 1.33 × 0.5 = 0.665, so (60° + δ)/2 = 41.7° and δ_min = 23.4°",
+      "[½ mark] sin[(60° + δ)/2] = 1.33 × 0.5 = 0.665, so (60° + δ)/2 = 41.7° and \\(δ_{\\mathrm{min}}\\) = 23.4°",
       "[½ mark] (b) the same relation",
-      "[½ mark] sin[(60° + δ)/2] = 1.47 × 0.5 = 0.735, so δ_min = 34.6°",
+      "[½ mark] sin[(60° + δ)/2] = 1.47 × 0.5 = 0.735, so \\(δ_{\\mathrm{min}}\\) = 34.6°",
       "[½ mark] (c) at minimum deviation r₁ = A/2 and sin i = n sin r₁",
       "[½ mark] = 1.47 × 0.5 = 0.735, so i = 47.3°",
       "[½ mark] (d) n = sin[(60° + 40°)/2]/sin 30°",
@@ -5152,7 +5152,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. Deviation depends on n_prism/n_medium. When this ratio is less than 1 the ray bends the opposite way, towards the apex. R explains A. Correct option: (A)"
+      "[1 mark] Both are true. Deviation depends on \\(n_{\\mathrm{prism}}\\)/\\(n_{\\mathrm{medium}}\\). When this ratio is less than 1 the ray bends the opposite way, towards the apex. R explains A. Correct option: (A)"
     ],
     "finalAnswer": "(A) A and R are true and R explains A",
     "isCompetencyBased": false,
@@ -5287,7 +5287,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "2000",
     "solutionSteps": [
-      "[1 mark] In the glass there are t/λ_g = nt/λ₀ = 1.5 × 2.0 × 10⁻³/500 × 10⁻⁹ = 6000 wavelengths; in air t/λ₀ = 4000. The difference is 2000. Correct option: (B)"
+      "[1 mark] In the glass there are t/\\(λ_{g}\\) = nt/λ₀ = 1.5 × 2.0 × 10⁻³/500 × 10⁻⁹ = 6000 wavelengths; in air t/λ₀ = 4000. The difference is 2000. Correct option: (B)"
     ],
     "finalAnswer": "2000",
     "isCompetencyBased": true,
@@ -5395,7 +5395,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "−20 cm (diverging)",
     "solutionSteps": [
-      "[1 mark] 1/f = (n_air/n_water − 1)(1/R₁ − 1/R₂) = (3/4 − 1)(1/10 + 1/10) = −0.05 cm⁻¹, so f = −20 cm. The air is rarer than the water, so the biconvex cavity diverges light. Correct option: (D)"
+      "[1 mark] 1/f = (\\(n_{\\mathrm{air}}\\)/\\(n_{\\mathrm{water}}\\) − 1)(1/R₁ − 1/R₂) = (3/4 − 1)(1/10 + 1/10) = −0.05 cm⁻¹, so f = −20 cm. The air is rarer than the water, so the biconvex cavity diverges light. Correct option: (D)"
     ],
     "finalAnswer": "−20 cm (diverging)",
     "isCompetencyBased": true,
@@ -5474,7 +5474,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
       "[½ mark] Substitute n = 1.30",
       "[½ mark] sin i ≤ √(1.69 − 1) = 0.831, so i ≤ 56.2°."
     ],
-    "finalAnswer": "i_max = 56.2°",
+    "finalAnswer": "\\(i_{\\mathrm{max}}\\) = 56.2°",
     "isCompetencyBased": false,
     "sourcePaper": "LazyTopper",
     "variantFamily": "ROP-cube-tir-limit"
@@ -5675,8 +5675,8 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In a fibre-optic liquid sensor, the cladding is stripped from a short length of a fibre of core index 1.46 and the bare core is dipped into a liquid. A ray in the core meets the core surface at an angle of incidence of 75°. (a) Find the largest refractive index of the liquid for which the ray is still totally reflected. (b) A liquid of index 1.42 is tested. Does light leak out?",
     "solutionSteps": [
-      "[½ mark] Total reflection needs sin 75° ≥ n_liquid/n_core",
-      "[1 mark] so n_liquid ≤ 1.46 × sin 75° = 1.46 × 0.966 = 1.410 (about 1.41).",
+      "[½ mark] Total reflection needs sin 75° ≥ \\(n_{\\mathrm{liquid}}\\)/\\(n_{\\mathrm{core}}\\)",
+      "[1 mark] so \\(n_{\\mathrm{liquid}}\\) ≤ 1.46 × sin 75° = 1.46 × 0.966 = 1.410 (about 1.41).",
       "[1½ mark] 1.42 is greater than 1.41, so the ray is no longer totally reflected: part of the light refracts into the liquid and the fibre leaks. (A liquid of index 1.33 would not make it leak.)"
     ],
     "finalAnswer": "(a) 1.41 (b) yes, it leaks",
@@ -5785,10 +5785,10 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A medical endoscope uses a bundle of fibres; each fibre has a core of refractive index 1.62 and a cladding of index 1.52, and a core diameter of 40 μm. Light travels along a fibre 0.50 m long, striking the core wall at the smallest angle of incidence that still gives total reflection.\n(i) What is the critical angle at the core–cladding boundary?\n(ii) What is the largest angle a ray in the core can make with the axis?\n(iii) Find the largest angle to the axis at which light can enter the flat end from air and be guided.\n(iv) Using the largest in-core angle, how many reflections does the ray make in the 0.50 m length?",
     "solutionSteps": [
-      "[½ mark] (i) sin θc = n_clad/n_core",
+      "[½ mark] (i) sin θc = \\(n_{\\mathrm{clad}}\\)/\\(n_{\\mathrm{core}}\\)",
       "[½ mark] (i) = 1.52/1.62 = 0.938, so θc = 69.8°.",
       "[1 mark] (ii) The angle with the axis is 90° − θc = 20.2°.",
-      "[½ mark] (iii) sin α = √(n_core² − n_clad²)",
+      "[½ mark] (iii) sin α = √(\\(n_{\\mathrm{core}}\\)² − \\(n_{\\mathrm{clad}}\\)²)",
       "[½ mark] (iii) = √(2.6244 − 2.3104) = 0.560, so α = 34.1°.",
       "[½ mark] (iv) advance per reflection = d/tan φ",
       "[½ mark] (iv) = 40 μm/tan 20.2° = 109 μm, so the number of reflections = 0.50 m/109 μm ≈ 4.6 × 10³."
@@ -6301,7 +6301,7 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     ],
     "answer": "1.6",
     "solutionSteps": [
-      "[1 mark] At minimum deviation n = sin((A + δ_m)/2)/sin(A/2) = sin 37.75°/sin 22.5° = 1.60 ≈ 1.6. Correct option: (D)"
+      "[1 mark] At minimum deviation n = sin((A + \\(δ_{m}\\))/2)/sin(A/2) = sin 37.75°/sin 22.5° = 1.60 ≈ 1.6. Correct option: (D)"
     ],
     "finalAnswer": "1.6",
     "isCompetencyBased": false,

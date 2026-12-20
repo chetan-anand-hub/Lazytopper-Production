@@ -625,9 +625,9 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "There are two coils A and B separated by some distance. If a current of 2 A flows through A, a magnetic flux of 10⁻² Wb passes through B (no current through B). If no current passes through A and a current of 1 A passes through B, what is the flux through A?",
     "solutionSteps": [
-      "[1 mark] Mutual inductance M = φ_B/I_A = 10⁻²/2 = 5 × 10⁻³ H = 5 mH.",
+      "[1 mark] Mutual inductance M = \\(φ_{B}\\)/\\(I_{A}\\) = 10⁻²/2 = 5 × 10⁻³ H = 5 mH.",
       "[1 mark] M is the same both ways (M₁₂ = M₂₁).",
-      "[1 mark] Flux through A = M I_B = 5 × 10⁻³ × 1 = 5 × 10⁻³ Wb."
+      "[1 mark] Flux through A = M \\(I_{B}\\) = 5 × 10⁻³ × 1 = 5 × 10⁻³ Wb."
     ],
     "finalAnswer": "5 × 10⁻³ Wb",
     "isCompetencyBased": false,

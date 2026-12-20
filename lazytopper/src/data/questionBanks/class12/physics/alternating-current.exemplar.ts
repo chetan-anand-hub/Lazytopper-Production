@@ -15,15 +15,15 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "An electrical device draws 2 kW power from AC mains (voltage 223 V (rms) = √50,000 V). The current differs (lags) in phase by φ (tan φ = −3/4) as compared to voltage. Find (i) R, (ii) X_C − X_L, and (iii) I_M. Another device has twice the values for R, X_C and X_L. How are the answers affected?",
+    "questionText": "An electrical device draws 2 kW power from AC mains (voltage 223 V (rms) = √50,000 V). The current differs (lags) in phase by φ (tan φ = −3/4) as compared to voltage. Find (i) R, (ii) \\(X_{C}\\) − \\(X_{L}\\), and (iii) \\(I_{M}\\). Another device has twice the values for R, \\(X_{C}\\) and \\(X_{L}\\). How are the answers affected?",
     "solutionSteps": [
-      "[1 mark] P = V²/Z (book's treatment): Z = 50000/2000 = 25 Ω, so Z² = R² + (X_C − X_L)² = 625.",
-      "[1 mark] tan φ = (X_C − X_L)/R = −3/4, so R² + (9/16)R² = 625, R² = 400 and R = 20 Ω.",
-      "[1 mark] X_C − X_L = −(3/4) × 20 = −15 Ω.",
-      "[1 mark] I = V/Z = 223/25 ≈ 9 A (rms), so I_M = √2 × 9 ≈ 12.6 A.",
-      "[1 mark] With R, X_C and X_L doubled, tan φ is unchanged; Z doubles, so the current is halved and the power drawn is halved."
+      "[1 mark] P = V²/Z (book's treatment): Z = 50000/2000 = 25 Ω, so Z² = R² + (\\(X_{C}\\) − \\(X_{L}\\))² = 625.",
+      "[1 mark] tan φ = (\\(X_{C}\\) − \\(X_{L}\\))/R = −3/4, so R² + (9/16)R² = 625, R² = 400 and R = 20 Ω.",
+      "[1 mark] \\(X_{C}\\) − \\(X_{L}\\) = −(3/4) × 20 = −15 Ω.",
+      "[1 mark] I = V/Z = 223/25 ≈ 9 A (rms), so \\(I_{M}\\) = √2 × 9 ≈ 12.6 A.",
+      "[1 mark] With R, \\(X_{C}\\) and \\(X_{L}\\) doubled, tan φ is unchanged; Z doubles, so the current is halved and the power drawn is halved."
     ],
-    "finalAnswer": "(i) R = 20 Ω (ii) X_C − X_L = −15 Ω (iii) I_M = 12.6 A; with doubled values tan φ is unchanged, Z doubles, the current and the power drawn are halved.",
+    "finalAnswer": "(i) R = 20 Ω (ii) \\(X_{C}\\) − \\(X_{L}\\) = −15 Ω (iii) \\(I_{M}\\) = 12.6 A; with doubled values tan φ is unchanged, Z doubles, the current and the power drawn are halved.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 7, Q7.27 (LA)"
   },
@@ -38,7 +38,7 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "1 MW power is to be delivered from a power station to a town 10 km away. One uses a pair of Cu wires of radius 0.5 cm for this purpose. Calculate the fraction of ohmic losses to power transmitted if (i) power is transmitted at 220 V. Comment on the feasibility of doing this. (ii) a step-up transformer is used to boost the voltage to 11000 V, power transmitted, then a step-down transformer is used to bring voltage to 220 V. (ρ_Cu = 1.7 × 10⁻⁸ SI unit)",
+    "questionText": "1 MW power is to be delivered from a power station to a town 10 km away. One uses a pair of Cu wires of radius 0.5 cm for this purpose. Calculate the fraction of ohmic losses to power transmitted if (i) power is transmitted at 220 V. Comment on the feasibility of doing this. (ii) a step-up transformer is used to boost the voltage to 11000 V, power transmitted, then a step-down transformer is used to bring voltage to 220 V. (\\(ρ_{\\mathrm{Cu}}\\) = 1.7 × 10⁻⁸ SI unit)",
     "solutionSteps": [
       "[1 mark] Total length of the pair = 20 km: R = ρl/A = 1.7 × 10⁻⁸ × 20000/(π × (0.5 × 10⁻²)²) ≈ 4 Ω.",
       "[1 mark] (i) At 220 V: I = 10⁶/220 = 0.45 × 10⁴ A.",
@@ -87,7 +87,7 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "An alternating current generator has an internal resistance R_g and an internal reactance X_g. It is used to supply power to a passive load consisting of a resistance R_g and a reactance X_L. For maximum power to be delivered from the generator to the load, the value of X_L is equal to",
+    "questionText": "An alternating current generator has an internal resistance R_g and an internal reactance X_g. It is used to supply power to a passive load consisting of a resistance R_g and a reactance \\(X_{L}\\). For maximum power to be delivered from the generator to the load, the value of \\(X_{L}\\) is equal to",
     "options": [
       "zero.",
       "X_g.",
@@ -96,7 +96,7 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     ],
     "answer": "−X_g.",
     "solutionSteps": [
-      "[1 mark] Maximum power transfer needs the total reactance to vanish (resonance): X_g + X_L = 0, so X_L = −X_g."
+      "[1 mark] Maximum power transfer needs the total reactance to vanish (resonance): X_g + \\(X_{L}\\) = 0, so \\(X_{L}\\) = −X_g."
     ],
     "finalAnswer": "(c) −X_g.",
     "isCompetencyBased": false,
@@ -455,10 +455,10 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A coil of 0.01 henry inductance and 1 ohm resistance is connected to 200 volt, 50 Hz ac supply. Find the impedance of the circuit and time lag between max. alternating voltage and current.",
+    "questionText": "A coil of 0.01 henry inductance and 1 Ω resistance is connected to 200 volt, 50 Hz ac supply. Find the impedance of the circuit and time lag between max. alternating voltage and current.",
     "solutionSteps": [
-      "[1 mark] X_L = 2πfL = 2π × 50 × 0.01 = 3.14 Ω; Z = √(R² + X_L²) = √(1 + 3.14²) = √10.86 ≈ 3.3 Ω.",
-      "[1 mark] tan φ = X_L/R = 3.14, so φ ≈ 72° = 72π/180 rad.",
+      "[1 mark] \\(X_{L}\\) = 2πfL = 2π × 50 × 0.01 = 3.14 Ω; Z = √(R² + \\(X_{L}\\)²) = √(1 + 3.14²) = √10.86 ≈ 3.3 Ω.",
+      "[1 mark] tan φ = \\(X_{L}\\)/R = 3.14, so φ ≈ 72° = 72π/180 rad.",
       "[1 mark] Time lag Δt = φ/ω = (72π/180)/(2π × 50) = 1/250 s."
     ],
     "finalAnswer": "Z ≈ 3.3 Ω; time lag = 1/250 s",
@@ -478,9 +478,9 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 60 W load is connected to the secondary of a transformer whose primary draws line voltage. If a current of 0.54 A flows in the load, what is the current in the primary coil? Comment on the type of transformer being used.",
     "solutionSteps": [
-      "[1 mark] Secondary voltage V_L = P/I = 60/0.54 ≈ 110 V, while the primary draws 220 V line voltage.",
+      "[1 mark] Secondary voltage \\(V_{L}\\) = P/I = 60/0.54 ≈ 110 V, while the primary draws 220 V line voltage.",
       "[1 mark] The transformer is step-down, with output = ½ input voltage.",
-      "[1 mark] For an ideal transformer V_pI_p = V_sI_s: I_p = ½ × 0.54 = 0.27 A."
+      "[1 mark] For an ideal transformer \\(V_{p}\\)\\(I_{p}\\) = \\(V_{s}\\)\\(I_{s}\\): I_p = ½ × 0.54 = 0.27 A."
     ],
     "finalAnswer": "0.27 A; a step-down transformer (220 V to about 110 V)",
     "isCompetencyBased": false,
@@ -501,9 +501,9 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] A capacitor blocks d.c.; with a.c. its plates are alternately charged and discharged, and this changing charge is the current.",
       "[1 mark] The faster the voltage changes, i.e. the higher the frequency, the larger the current for the same voltage.",
-      "[1 mark] So the reactance decreases with frequency: X_C = 1/(ωC)."
+      "[1 mark] So the reactance decreases with frequency: \\(X_{C}\\) = 1/(ωC)."
     ],
-    "finalAnswer": "The current through a capacitor is due to its charging and discharging, which is faster at higher frequency, so more current flows: X_C = 1/(ωC) decreases.",
+    "finalAnswer": "The current through a capacitor is due to its charging and discharging, which is faster at higher frequency, so more current flows: \\(X_{C}\\) = 1/(ωC) decreases.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 7, Q7.25 (SA)"
   },
@@ -522,9 +522,9 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] An inductor opposes a change of current by developing a back emf (Lenz's law).",
       "[1 mark] The back emf is proportional to the rate of change of current, which is faster at higher frequency.",
-      "[1 mark] So the opposition increases with frequency: X_L = ωL."
+      "[1 mark] So the opposition increases with frequency: \\(X_{L}\\) = ωL."
     ],
-    "finalAnswer": "The back emf, which opposes the change of current (Lenz's law), is proportional to the rate of change of current, which is larger at higher frequency: X_L = ωL increases.",
+    "finalAnswer": "The back emf, which opposes the change of current (Lenz's law), is proportional to the rate of change of current, which is larger at higher frequency: \\(X_{L}\\) = ωL increases.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 7, Q7.26 (SA)"
   },
@@ -541,7 +541,7 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Draw the effective equivalent circuit of the circuit shown in Fig 7.1, at very high frequencies and find the effective impedance.",
     "solutionSteps": [
-      "[1 mark] At very high frequency X_C = 1/(ωC) → 0 (capacitor ≈ short circuit) and X_L = ωL → ∞ (inductor ≈ open circuit).",
+      "[1 mark] At very high frequency \\(X_{C}\\) = 1/(ωC) → 0 (capacitor ≈ short circuit) and \\(X_{L}\\) = ωL → ∞ (inductor ≈ open circuit).",
       "[1 mark] Diagram: the source in series with R₁ and R₃ only, so the effective impedance Z ≈ R₁ + R₃."
     ],
     "finalAnswer": "At very high frequencies the capacitors act as short circuits and the inductor as an open circuit: Z ≈ R₁ + R₃.",
@@ -565,7 +565,7 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "questionText": "Study the circuits (a) and (b) shown in Fig 7.2 and answer the following questions. (a) Under which conditions would the rms currents in the two circuits be the same? (b) Can the rms current in circuit (b) be larger than that in (a)?",
     "solutionSteps": [
       "[1 mark] (a) If the rms voltages are the same, at resonance Z = R in circuit (b), so the rms currents are the same.",
-      "[1 mark] (b) No: the impedance of (b) is Z = √(R² + (X_L − X_C)²) ≥ R, so I_b ≤ I_a."
+      "[1 mark] (b) No: the impedance of (b) is Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) ≥ R, so I_b ≤ I_a."
     ],
     "finalAnswer": "(a) Yes, at resonance (same rms voltage) the LCR circuit's current equals that of the R circuit (b) No, since Z ≥ R, I_b ≤ I_a",
     "isCompetencyBased": false,
@@ -652,8 +652,8 @@ export const C12P_ALTERNATING_CURRENT_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "How does the sign of the phase angle φ, by which the supply voltage leads the current in an LCR series circuit, change as the supply frequency is gradually increased from very low to very high values?",
     "solutionSteps": [
-      "[1 mark] tan φ = (X_L − X_C)/R: at low frequency X_C > X_L, so φ is negative (capacitive); at resonance X_L = X_C, so φ = 0.",
-      "[1 mark] At high frequency X_L > X_C, so φ is positive: the sign changes from negative to zero to positive."
+      "[1 mark] tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R: at low frequency \\(X_{C}\\) > \\(X_{L}\\), so φ is negative (capacitive); at resonance \\(X_{L}\\) = \\(X_{C}\\), so φ = 0.",
+      "[1 mark] At high frequency \\(X_{L}\\) > \\(X_{C}\\), so φ is positive: the sign changes from negative to zero to positive."
     ],
     "finalAnswer": "From negative to zero to positive; zero at the resonant frequency.",
     "isCompetencyBased": false,

@@ -17,12 +17,12 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) If one of two identical slits producing interference in Young’s experiment is covered with glass, so that the light intensity passing through it is reduced to 50%, find the ratio of the maximum and minimum intensity of the fringe in the interference pattern.\n(b) What kind of fringes do you expect to observe if white light is used instead of monochromatic light ?",
     "solutionSteps": [
-      "[½ mark] (a) I2/I1 = 1/2, so a2/a1 = 1/√2",
-      "[½ mark] Imax/Imin = (a1 + a2)²/(a1 – a2)²",
-      "[1 mark] = [(1 + 1/√2)/(1 – 1/√2)]² = [(√2 + 1)/(√2 – 1)]² ≈ 34 (Imax : Imin ≈ 34 : 1)",
+      "[½ mark] (a) I₂/I1 = 1/2, so a₂/a1 = 1/√2",
+      "[½ mark] I_max/\\(I_{\\mathrm{min}}\\) = (a₁ + a₂)²/(a₁ − a₂)²",
+      "[1 mark] = [(1 + 1/√2)/(1 − 1/√2)]² = [(√2 + 1)/(√2 − 1)]² ≈ 34 (I_max : I_min ≈ 34 : 1)",
       "[1 mark] (b) The central fringe is white; a few coloured fringes appear on either side, after which no clear fringe pattern is seen"
     ],
-    "finalAnswer": "Imax/Imin ≈ 34; central white fringe, coloured fringes either side",
+    "finalAnswer": "I_max/\\(I_{\\mathrm{min}}\\) ≈ 34; central white fringe, coloured fringes either side",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -104,12 +104,12 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Define the term, “refractive index” of a medium. Verify Snell’s law of refraction when a plane wavefront is propagating from a denser to a rarer medium.",
     "solutionSteps": [
-      "[1 mark] Refractive index of medium 2 w.r.t. medium 1 = sin i / sin r = v1/v2 (ratio of speeds of light in the two media).",
+      "[1 mark] Refractive index of medium 2 w.r.t. medium 1 = sin i / sin r = v₁/v2 (ratio of speeds of light in the two media).",
       "[1 mark] Diagram: plane wavefront AB incident at angle i on the interface; it reaches C in time t (BC = v1t) while a wavelet from A travels AE = v2t; tangent CE is the refracted wavefront.",
       "[½ mark] sin i = BC/AC = v1t/AC and sin r = AE/AC = v2t/AC",
-      "[½ mark] sin i / sin r = v1/v2 = μ21 (Snell's law)"
+      "[½ mark] sin i / sin r = v₁/v2 = μ21 (Snell's law)"
     ],
-    "finalAnswer": "sin i / sin r = v1/v2 = constant",
+    "finalAnswer": "sin i / sin r = v₁/v2 = constant",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -134,10 +134,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) Describe any two characteristic features which distinguish between interference and diffraction phenomena. Derive the expression for the intensity at a point of the interference pattern in Young’s double slit experiment.\n(b) In the diffraction due to a single slit experiment, the aperture of the slit is 3 mm. If monochromatic light of wavelength 620 nm is incident normally on the slit, calculate the separation between the first order minima and the 3rd order maxima on one side of the screen. The distance between the slit and the screen is 1.5 m.",
     "solutionSteps": [
       "[1 mark] (a) Two distinguishing features (½ mark each), e.g. interference fringes are equally spaced with equal intensity, diffraction has a central maximum twice as wide with decreasing intensity of higher maxima; interference is superposition of waves from two slits, diffraction from a continuous family of wavelets from one slit",
-      "[1½ marks] Intensity: y1 = a cos ωt, y2 = a cos(ωt + φ); resultant y = 2a cos(φ/2) cos(ωt + φ/2); amplitude A = 2a cos(φ/2)",
+      "[1½ marks] Intensity: y₁ = a cos ωt, y₂ = a cos(ωt + φ); resultant y = 2a cos(φ/2) cos(ωt + φ/2); amplitude A = 2a cos(φ/2)",
       "[½ mark] I ∝ A², I = 4I0 cos²(φ/2)",
-      "[½ mark] (b) First minimum at x1 = λD/a",
-      "[½ mark] Third maximum at x3 = 7λD/2a",
+      "[½ mark] (b) First minimum at x₁ = λD/a",
+      "[½ mark] Third maximum at x₃ = 7λD/2a",
       "[1 mark] Separation = 5λD/2a = 5 × 620 × 10⁻⁹ × 1.5/(2 × 3 × 10⁻³) = 7.75 × 10⁻⁴ m"
     ],
     "finalAnswer": "(b) separation = 7.75 × 10⁻⁴ m.",
@@ -161,14 +161,14 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Why cannot the phenomenon of interference be observed by illuminating two pin holes with two sodium lamps ?\n(b) Two monochromatic waves having displacements y1 = a cos ωt and y2 = a cos(ωt + φ) from two coherent sources interfere to produce an interference pattern. Derive the expression for the resultant intensity and obtain the conditions for constructive and destructive interference.\n(c) Two wavelengths of sodium light of 590 nm and 596 nm are used in turn to study the diffraction taking place at a single slit of aperture 2 × 10⁻⁶ m. If the distance between the slit and the screen is 1·5 m, calculate the separation between the positions of the second maxima of diffraction pattern obtained in the two cases.",
+    "questionText": "(a) Why cannot the phenomenon of interference be observed by illuminating two pin holes with two sodium lamps ?\n(b) Two monochromatic waves having displacements y₁ = a cos ωt and y₂ = a cos(ωt + φ) from two coherent sources interfere to produce an interference pattern. Derive the expression for the resultant intensity and obtain the conditions for constructive and destructive interference.\n(c) Two wavelengths of sodium light of 590 nm and 596 nm are used in turn to study the diffraction taking place at a single slit of aperture 2 × 10⁻⁶ m. If the distance between the slit and the screen is 1·5 m, calculate the separation between the positions of the second maxima of diffraction pattern obtained in the two cases.",
     "solutionSteps": [
       "[½ mark] (a) Two independent sources cannot be coherent (no constant phase relationship)",
-      "[1½ marks] (b) y = y1 + y2 = 2a cos(φ/2) cos(ωt + φ/2); amplitude 2a cos(φ/2); I = 4I0 cos²(φ/2)",
+      "[1½ marks] (b) y = y₁ + y₂ = 2a cos(φ/2) cos(ωt + φ/2); amplitude 2a cos(φ/2); I = 4I0 cos²(φ/2)",
       "[½ mark] Constructive: φ = 0, ±2π, ±4π, …",
       "[½ mark] Destructive: φ = ±π, ±3π, ±5π, …",
-      "[½ mark] (c) Position of the second maximum y2 = 5λD/2a",
-      "[1½ marks] Separation = 5D(λ2 – λ1)/2a = 5 × 1.5 × (596 – 590) × 10⁻⁹/(2 × 2 × 10⁻⁶) ≈ 11.25 × 10⁻³ m"
+      "[½ mark] (c) Position of the second maximum y₂ = 5λD/2a",
+      "[1½ marks] Separation = 5D(λ₂ − λ₁)/2a = 5 × 1.5 × (596 − 590) × 10⁻⁹/(2 × 2 × 10⁻⁶) ≈ 11.25 × 10⁻³ m"
     ],
     "finalAnswer": "(b) I = 4I0 cos²(φ/2); (c) separation ≈ 1.125 × 10⁻² m.",
     "isCompetencyBased": false,
@@ -191,7 +191,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Can the interference pattern be produced by two independent monochromatic sources of light ? Explain.\n(b) The intensity at the central maximum (O) in a Young’s double slit experimental set-up shown in the figure is I0. If the distance OP equals one-third of the fringe width of the pattern, show that the intensity at point P, would equal I0/4.\n(c) In Young’s double slit experiment, the slits are separated by 0·5 mm and screen is placed 1·0 m away from the slit. It is found that the 5th bright fringe is at a distance of 4·13 mm from the 2nd dark fringe. Find the wavelength of light used.",
+    "questionText": "(a) Can the interference pattern be produced by two independent monochromatic sources of light ? Explain.\n(b) The intensity at the central maximum (O) in a Young’s double slit experimental set-up shown in the figure is I₀. If the distance OP equals one-third of the fringe width of the pattern, show that the intensity at point P, would equal I₀/4.\n(c) In Young’s double slit experiment, the slits are separated by 0·5 mm and screen is placed 1·0 m away from the slit. It is found that the 5th bright fringe is at a distance of 4·13 mm from the 2nd dark fringe. Find the wavelength of light used.",
     "solutionSteps": [
       "[1 mark] (a) No: a sustained interference pattern cannot be obtained from two independent sources",
       "[½ mark] Light emitted by a source undergoes abrupt phase changes in times of the order of 10⁻¹⁰ s",
@@ -231,7 +231,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] (a) Diagram of single-slit diffraction: slit LN, rays to point P at angle θ, central point C",
       "[½ mark] Path difference between the waves from L and N = a sinθ",
       "[½ mark] At the first minimum P the path difference = λ (dividing the slit into two halves, each wavelet of the first half is cancelled by one of the second half, path difference λ/2)",
-      "[½ mark] (b) Linear width of the central maximum β_cm = 2λD/a",
+      "[½ mark] (b) Linear width of the central maximum \\(β_{\\mathrm{cm}}\\) = 2λD/a",
       "[½ mark] (i) The width increases when yellow light is replaced by red (larger λ)",
       "[½ mark] (ii) The width increases when the screen is moved away (larger D)",
       "[1 mark] (c) 10 λD/d = 2λD/a (central maximum width = 10 fringe widths)",
@@ -258,7 +258,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The figure shows a modified Young’s double slit experimental set-up. Here SS2 – SS1 = λ/4.\n(a) Write the condition for constructive interference.\n(b) Obtain an expression for the fringe width.",
+    "questionText": "The figure shows a modified Young’s double slit experimental set-up. Here SS2 − SS1 = λ/4.\n(a) Write the condition for constructive interference.\n(b) Obtain an expression for the fringe width.",
     "solutionSteps": [
       "[½ mark] Path difference S₂P – S₁P = y_n d/D + λ/4",
       "[½ mark] Condition for constructive interference: path difference = nλ (n = 0, 1, 2, 3...)",
@@ -275,7 +275,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/4/3 · Q12"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Young's double slit set-up with the source S slightly off the axis such that SS2 – SS1 = λ/4."
+    "diagramDescription": "Young's double slit set-up with the source S slightly off the axis such that SS2 − SS1 = λ/4."
   },
   {
     "id": "C12P-PYQ-2019-55-5-1-18",
@@ -288,10 +288,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Define a wavefront. Using Huygens’ geometrical construction, explain with the help of a diagram how the plane wavefront travels from the instant t1 to t2 in air.\n(b) A plane wavefront is incident on a convex lens. Explain, with the help of the diagram, the shape of the refracted wavefront formed.",
+    "questionText": "(a) Define a wavefront. Using Huygens’ geometrical construction, explain with the help of a diagram how the plane wavefront travels from the instant t₁ to t₂ in air.\n(b) A plane wavefront is incident on a convex lens. Explain, with the help of the diagram, the shape of the refracted wavefront formed.",
     "solutionSteps": [
       "[½ mark] (a) Wavefront: locus of points oscillating in phase (surface of constant phase)",
-      "[1 mark] Diagram: secondary wavelets from points on the wavefront at t1; the common tangent gives the new plane wavefront at t2",
+      "[1 mark] Diagram: secondary wavelets from points on the wavefront at t₁; the common tangent gives the new plane wavefront at t₂",
       "[½ mark] Each point of a wavefront is a source of secondary wavelets; the envelope after time t is the new wavefront",
       "[1 mark] (b) The central part of the wavefront travels the thickest glass and is delayed most, so the emergent wavefront is spherical and converges to the focus (diagram)"
     ],
@@ -300,7 +300,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q18",
-    "solutionFigureSpec": "Plane wavefront moving to the right between t1 and t2; a plane wavefront incident on a convex lens emerges as a converging spherical wavefront."
+    "solutionFigureSpec": "Plane wavefront moving to the right between t₁ and t₂; a plane wavefront incident on a convex lens emerges as a converging spherical wavefront."
   },
   {
     "id": "C12P-PYQ-2019-55-5-2-21",
@@ -316,7 +316,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) What do you understand by coherent sources ?\n(b) Derive the expression for the intensity distribution in the interference pattern on the screen when two harmonic waves having same amplitude (a) and phase difference (φ) are superposed on each other. Hence obtain the conditions for constructive and destructive interference.",
     "solutionSteps": [
       "[½ mark] (a) Coherent sources: sources emitting waves of the same frequency with a constant phase difference",
-      "[1½ marks] (b) y1 = a cos ωt, y2 = a cos(ωt + φ); y = y1 + y2 = 2a cos(φ/2) cos(ωt + φ/2); intensity I ∝ 4a² cos²(φ/2), i.e. I = 4I0 cos²(φ/2)",
+      "[1½ marks] (b) y₁ = a cos ωt, y₂ = a cos(ωt + φ); y = y₁ + y₂ = 2a cos(φ/2) cos(ωt + φ/2); intensity I ∝ 4a² cos²(φ/2), i.e. I = 4I0 cos²(φ/2)",
       "[½ mark] Constructive: φ = 2nπ, I = 4I0 (maximum)",
       "[½ mark] Destructive: φ = (2n + 1)π, I = 0"
     ],
@@ -565,11 +565,11 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] S₂P − S₁P ≈ xd/D",
       "[½ mark] For maxima xd/D = nλ, so xₙ = nλD/d",
       "[½ mark] Fringe width β = xₙ₊₁ − xₙ = λD/d",
-      "[½ mark] (b) μ_w = λ₀/λ_w",
-      "[½ mark] λ_w = 588 × 3/4 = 441 nm",
-      "[1 mark] Speed c_w = c/μ_w = 3×10⁸ × 3/4 = 2.25×10⁸ m/s"
+      "[½ mark] (b) \\(μ_{w}\\) = λ₀/\\(λ_{w}\\)",
+      "[½ mark] \\(λ_{w}\\) = 588 × 3/4 = 441 nm",
+      "[1 mark] Speed c_w = c/\\(μ_{w}\\) = 3×10⁸ × 3/4 = 2.25×10⁸ m/s"
     ],
-    "finalAnswer": "β = λD/d; λ_w = 441 nm; v = 2.25×10⁸ m/s",
+    "finalAnswer": "β = λD/d; \\(λ_{w}\\) = 441 nm; v = 2.25×10⁸ m/s",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/3/1",
@@ -834,7 +834,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) (i) Monochromatic light is incident on a surface separating two media. The frequency of the light after refraction remains unaffected but its wavelength changes. Why ?\n(ii) The frequency of an electromagnetic radiation is 1.0 × 10¹¹ Hz. Identify the radiation and mention its two uses.",
     "solutionSteps": [
-      "[1 mark] (i) Refraction arises through interaction of light with the atomic constituents of matter, which act as oscillators taking up the frequency of the incident wave (forced oscillations); so the frequency of refracted light equals that of incident light. (Alternatively: frequency is a characteristic of the source; λ_m = λ₀/μ changes.)",
+      "[1 mark] (i) Refraction arises through interaction of light with the atomic constituents of matter, which act as oscillators taking up the frequency of the incident wave (forced oscillations); so the frequency of refracted light equals that of incident light. (Alternatively: frequency is a characteristic of the source; \\(λ_{m}\\) = λ₀/μ changes.)",
       "[1 mark] (ii) Radiation: microwaves (also accepted: infrared / radio waves).",
       "[½ mark] Use 1: radar systems / geostationary satellite communication.",
       "[½ mark] Use 2: microwave ovens (any valid use)."
@@ -861,7 +861,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] I. Option (B): interference requires the same frequency, i.e. y₂ and y₃ (both 2ω) and a constant phase difference.",
       "[1 mark] II. Option (C): phase difference π/2 gives I = 4I₀cos²(π/4) = 2I₀.",
-      "[1 mark] III. Option (D): β ∝ λ and λ_red > λ_orange > λ_green, so ω₃ > ω₁ > ω₂.",
+      "[1 mark] III. Option (D): β ∝ λ and \\(λ_{\\mathrm{red}}\\) > \\(λ_{\\mathrm{orange}}\\) > \\(λ_{\\mathrm{green}}\\), so ω₃ > ω₁ > ω₂.",
       "[1 mark] IV. Option (C): β = λD/d ⇒ λ = (0.4×10⁻³ × 0.8×10⁻³)/0.5 = 640 nm.",
       "[1 mark] V. Option (C): angular separation λ/d is independent of the screen distance (i) and decreases when d is increased (ii)."
     ],
@@ -870,6 +870,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2022 · 55/1/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/1/2 · Q12",
+      "CBSE Board 2022 · 55/1/3 · Q12"
+    ],
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -948,6 +952,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/2/2 · Q12",
+      "CBSE Board 2022 · 55/2/3 · Q12"
+    ],
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -965,7 +973,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "In a diffraction pattern due to a single slit, how will the angular width of central maximum change, if\n(i) Orange light is used in place of green light,\n(ii) the screen is moved closer to the slit,\n(iii) the slit width is decreased ?\nJustify your answer in each case.",
     "solutionSteps": [
       "[½ mark] Angular width of central maximum = 2λ/a.",
-      "[½ mark] (i) Increases, since λ_orange > λ_green.",
+      "[½ mark] (i) Increases, since \\(λ_{\\mathrm{orange}}\\) > \\(λ_{\\mathrm{green}}\\).",
       "[1 mark] (ii) No change, since the angular width does not depend on the screen distance D.",
       "[1 mark] (iii) Increases, since the angular width is inversely proportional to the slit width a."
     ],
@@ -1040,7 +1048,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) Fringe spacing β = λD/d decreases as d increases.",
       "[½ mark] Justification: β ∝ 1/d.",
-      "[½ mark] (ii) Decreases, since λ_blue < λ_red.",
+      "[½ mark] (ii) Decreases, since \\(λ_{\\mathrm{blue}}\\) < \\(λ_{\\mathrm{red}}\\).",
       "[½ mark] Justification: β ∝ λ.",
       "[½ mark] (iii) Decreases, since the wavelength in the oil λ/μ is smaller (μ = 1.2 > 1).",
       "[½ mark] Justification: β′ = β/μ."
@@ -1268,7 +1276,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) In Young's double slit experimental set-up, the intensity of the light waves from two coherent sources are in the ratio of 9 : 1. Find the ratio of intensity of bright and dark fringes in the interference pattern.\n(b) Monochromatic light of wavelength 600 nm is incident from air on a water surface. If the refractive index of water is 4/3, then find the wavelength of the refracted light.",
     "solutionSteps": [
       "[1 mark] (a) Amplitude ratio a₁/a₂ = √(I₁/I₂) = 3",
-      "[1 mark] I_max/I_min = (a₁+a₂)²/(a₁−a₂)² = (3+1)²/(3−1)² = 4/1",
+      "[1 mark] I_max/\\(I_{\\mathrm{min}}\\) = (a₁+a₂)²/(a₁−a₂)² = (3+1)²/(3−1)² = 4/1",
       "[½ mark] (b) λ′ = λ/μ = 600/(4/3)",
       "[½ mark] λ′ = 450 nm"
     ],
@@ -1366,7 +1374,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) In Young's double slit experimental set-up, the intensity of the light waves from two coherent sources are in the ratio of 4 : 9. Find the ratio of intensity of bright and dark fringes in the interference pattern.\n(b) Light travels from a rarer to a denser medium. How will (i) the energy carried, and (ii) the wavelength of the light wave, be affected ?",
     "solutionSteps": [
       "[1 mark] (a) Amplitude ratio r = √(4/9) = 2/3",
-      "[1 mark] I_max/I_min = (r+1)²/(r−1)² = (5/3)²/(1/3)² = 25/1",
+      "[1 mark] I_max/\\(I_{\\mathrm{min}}\\) = (r+1)²/(r−1)² = (5/3)²/(1/3)² = 25/1",
       "[½ mark] (b)(i) The energy carried is not affected.",
       "[½ mark] (ii) The wavelength decreases."
     ],
@@ -1444,7 +1452,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] I_max / I_min = (√I₁ + √I₂)² / (√I₁ − √I₂)²",
       "[½ mark] = (I₁ + I₂ + 2√(I₁I₂)) / (I₁ + I₂ − 2√(I₁I₂))",
       "[½ mark] Substituting I₁ = I and I₂ = 4I: = (5I + 4I) / (5I − 4I)",
-      "[½ mark] = 9/1 (Alternatively: a/b = √(4I/I) = 2/1, so I_max/I_min = (2+1)²/(2−1)² = 9/1.)"
+      "[½ mark] = 9/1 (Alternatively: a/b = √(4I/I) = 2/1, so I_max/\\(I_{\\mathrm{min}}\\) = (2+1)²/(2−1)² = 9/1.)"
     ],
     "finalAnswer": "9 : 1",
     "isCompetencyBased": false,
@@ -1581,7 +1589,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "1.5",
     "solutionSteps": [
-      "[1 mark] Option (B): μ = λ_air/λ_medium = 600/400 = 1.5."
+      "[1 mark] Option (B): μ = \\(λ_{\\mathrm{air}}\\)/\\(λ_{\\mathrm{medium}}\\) = 600/400 = 1.5."
     ],
     "finalAnswer": "1.5",
     "isCompetencyBased": false,
@@ -2049,7 +2057,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) Monochromatic light of frequency 5.0 × 10¹⁴ Hz passes from air into a medium of refractive index 1.5. Find the wavelength of the light (i) reflected, and (ii) refracted at the interface of the two media.",
     "solutionSteps": [
       "[1 mark] (i) For reflected light (in air): c = νλ ⇒ 3 × 10⁸ = 5 × 10¹⁴ × λ ⇒ λ = 600 nm (or 6 × 10⁻⁷ m)",
-      "[1 mark] (ii) For refracted light: λ_medium = λ_air / μ = 600 nm / 1.5 = 400 nm (or 4 × 10⁻⁷ m)"
+      "[1 mark] (ii) For refracted light: \\(λ_{\\mathrm{medium}}\\) = \\(λ_{\\mathrm{air}}\\) / μ = 600 nm / 1.5 = 400 nm (or 4 × 10⁻⁷ m)"
     ],
     "finalAnswer": "(i) 600 nm, (ii) 400 nm",
     "isCompetencyBased": false,
@@ -2076,8 +2084,8 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] (ii) Two sources are said to be coherent if the phase difference between them does not change with time.",
       "[½ mark] No, two independent sodium lamps cannot act as coherent sources.",
       "[½ mark] Because light emission from independent atoms undergoes random phase changes, so the phase difference between them does not remain constant with time.",
-      "[½ mark] (iii) Condition for coincidence: 4 β₂ = 5 β₁ ⇒ 4(λ D / d) = 5(λ_known D / d).",
-      "[1 mark] λ = (5/4) × λ_known = (5/4) × 520 nm = 650 nm."
+      "[½ mark] (iii) Condition for coincidence: 4 β₂ = 5 β₁ ⇒ 4(λ D / d) = 5(\\(λ_{\\mathrm{known}}\\) D / d).",
+      "[1 mark] λ = (5/4) × \\(λ_{\\mathrm{known}}\\) = (5/4) × 520 nm = 650 nm."
     ],
     "finalAnswer": "(ii) No, phase difference does not remain constant; (iii) λ = 650 nm",
     "isCompetencyBased": false,
@@ -2491,17 +2499,15 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] Without the liquid f₁ = 30 cm: 1/30 = (1.5 − 1)(2/R), so R = 30 cm",
       "[½ mark] With the liquid the combination has f = 45 cm; 1/f₂ = 1/f − 1/f₁ = 1/45 − 1/30",
       "[½ mark] f₂ = −90 cm (plano-concave liquid lens)",
-      "[1 mark] For the liquid (plano-concave) lens 1/f₂ = (μ_l − 1)/R_liq with |R| = 30 cm and f₂ = −90 cm, so μ_l − 1 = 30/90 and μ_l = 4/3"
+      "[1 mark] For the liquid (plano-concave) lens 1/f₂ = (\\(μ_{l}\\) − 1)/\\(R_{\\mathrm{liq}}\\) with |R| = 30 cm and f₂ = −90 cm, so \\(μ_{l}\\) − 1 = 30/90 and \\(μ_{l}\\) = 4/3"
     ],
-    "finalAnswer": "μ_liquid = 4/3",
+    "finalAnswer": "\\(μ_{\\mathrm{liquid}}\\) = 4/3",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/S/1",
     "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q33B",
     "requiresDiagram": true,
-    "diagramDescription": "Equiconvex lens resting on a thin liquid layer on a plane mirror with a needle P on the principal axis above it.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Equiconvex lens resting on a thin liquid layer on a plane mirror with a needle P on the principal axis above it."
   },
   {
     "id": "C12P-PYQ-2024-COMPTT-55-S-3-28",
@@ -2653,7 +2659,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q33B",
-    "solutionFigureSpec": "Single-slit diffraction: intensity (vertical) versus angle θ (horizontal): tall central maximum between θ = –λ/a and +λ/a, much smaller side maxima, zeros at ±λ/a, ±2λ/a.",
+    "solutionFigureSpec": "Single-slit diffraction: intensity (vertical) versus angle θ (horizontal): tall central maximum between θ = −λ/a and +λ/a, much smaller side maxima, zeros at ±λ/a, ±2λ/a.",
     "pinEligible": false,
     "pinNote": "key-doubtful"
   },
@@ -2768,7 +2774,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A double slit set-up was initially placed in a tank filled with water and the interference pattern was obtained using a laser light. When water is replaced by a transparent liquid of refractive index n > n_water, what will be the effect on the following ?\n(a) Speed, frequency and wavelength of the light of laser beam.\n(b) The fringe width, shape of interference fringes and shift in the position of central maximum.",
+    "questionText": "A double slit set-up was initially placed in a tank filled with water and the interference pattern was obtained using a laser light. When water is replaced by a transparent liquid of refractive index n > \\(n_{\\mathrm{water}}\\), what will be the effect on the following ?\n(a) Speed, frequency and wavelength of the light of laser beam.\n(b) The fringe width, shape of interference fringes and shift in the position of central maximum.",
     "solutionSteps": [
       "[½ mark] (a) Speed of light decreases",
       "[½ mark] Frequency remains unchanged",
@@ -2877,8 +2883,8 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "questionText": "In Young's double slit experiment, the screen is moved 30 cm towards the slits. As a consequence, the fringe width of the pattern changes by 0·09 mm. If the slits separation used is 2 mm, calculate the wavelength of light used in the experiment.",
     "solutionSteps": [
       "[½ mark] β = Dλ/d",
-      "[½ mark] β₁ – β₂ = (λ/d)(D₁ – D₂) with D₁ – D₂ = 30 cm",
-      "[½ mark] λ = (β₁ – β₂)d/(30×10⁻²) = (9×10⁻⁵ × 2×10⁻³)/(30×10⁻²)",
+      "[½ mark] β₁ − β₂ = (λ/d)(D₁ − D₂) with D₁ − D₂ = 30 cm",
+      "[½ mark] λ = (β₁ − β₂)d/(30×10⁻²) = (9×10⁻⁵ × 2×10⁻³)/(30×10⁻²)",
       "[½ mark] λ = 6 × 10⁻⁷ m"
     ],
     "finalAnswer": "λ = 600 nm",
@@ -2904,7 +2910,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] (ii) Destructive: Δ = (n + ½)λ, n = 0, 1, 2, ...",
       "[½ mark] No, they cannot be applied to two sodium lamps",
       "[½ mark] Reason: two independent sources cannot be coherent",
-      "[1 mark] (b) β = λD/d; since λ_red > λ_green, the fringe width increases"
+      "[1 mark] (b) β = λD/d; since \\(λ_{\\mathrm{red}}\\) > \\(λ_{\\mathrm{green}}\\), the fringe width increases"
     ],
     "finalAnswer": "Δ = nλ and Δ = (n + ½)λ; not for independent sodium lamps; fringe width increases for red light",
     "isCompetencyBased": false,
@@ -3034,7 +3040,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "540 nm",
     "solutionSteps": [
-      "[1 mark] Option (A): λ_water = λ_air/μ = 720/(4/3) = 540 nm."
+      "[1 mark] Option (A): \\(λ_{\\mathrm{water}}\\) = \\(λ_{\\mathrm{air}}\\)/μ = 720/(4/3) = 540 nm."
     ],
     "finalAnswer": "540 nm",
     "isCompetencyBased": false,
@@ -3060,7 +3066,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[1 mark] x = (1.0 × 750×10⁻⁹)/(1.5×10⁻³)",
       "[½ mark] x = 0.5 mm"
     ],
-    "finalAnswer": "(a) λ_sound >> λ_light so sound diffracts; (b) x = 0.5 mm",
+    "finalAnswer": "(a) \\(λ_{\\mathrm{sound}}\\) >> \\(λ_{\\mathrm{light}}\\) so sound diffracts; (b) x = 0.5 mm",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/5/3",
@@ -3213,8 +3219,8 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The ratio of the intensities at maxima to minima in Young's double-slit experiment is 25 : 9. Calculate the ratio of intensities of the interfering waves.",
     "solutionSteps": [
-      "[½ mark] I_max/I_min = (a₁ + a₂)²/(a₁ – a₂)² = 25/9",
-      "[½ mark] (a₁ + a₂)/(a₁ – a₂) = 5/3, so 3(a₁ + a₂) = 5(a₁ – a₂), giving a₁/a₂ = 4/1",
+      "[½ mark] I_max/\\(I_{\\mathrm{min}}\\) = (a₁ + a₂)²/(a₁ − a₂)² = 25/9",
+      "[½ mark] (a₁ + a₂)/(a₁ − a₂) = 5/3, so 3(a₁ + a₂) = 5(a₁ − a₂), giving a₁/a₂ = 4/1",
       "[½ mark] I₁/I₂ = (a₁/a₂)² = 16/1",
       "[½ mark] I₁ : I₂ = 16 : 1"
     ],
@@ -3847,7 +3853,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "Light of wavelength λ falls on two slits 2.0 mm apart; screen 5.0 m away with a vertical scale in mm from –3.0 to 3.0; the intensity pattern with maxima at 0 and about ±1.2, ±2.4 mm; a point P marked at about 1.8 mm."
+    "diagramDescription": "Light of wavelength λ falls on two slits 2.0 mm apart; screen 5.0 m away with a vertical scale in mm from −3.0 to 3.0; the intensity pattern with maxima at 0 and about ±1.2, ±2.4 mm; a point P marked at about 1.8 mm."
   },
   {
     "id": "C12P-PYQ-2026-55-5-1-33A",
@@ -3895,14 +3901,14 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In a Young’s double slit experiment, two waves each of intensity I superpose each other and produce an interference pattern. Prove that the resultant intensities at maxima and minima are 4I and zero respectively.",
     "solutionSteps": [
-      "[1 mark] Resultant intensity I_R = I + I + 2√(I·I) cos φ = 2I(1 + cos φ) = 4I cos²(φ/2)",
+      "[1 mark] Resultant intensity \\(I_{R}\\) = I + I + 2√(I·I) cos φ = 2I(1 + cos φ) = 4I cos²(φ/2)",
       "[1 mark] At maxima φ = 2nπ: cos² = 1 ⇒ I_max = 4I; at minima φ = (2n + 1)π: cos² = 0 ⇒ I_min = 0"
     ],
     "authoredStepIdx": [
       0,
       1
     ],
-    "finalAnswer": "I_R = 4I cos²(φ/2); I_max = 4I, I_min = 0",
+    "finalAnswer": "\\(I_{R}\\) = 4I cos²(φ/2); I_max = 4I, I_min = 0",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/2",
@@ -3976,7 +3982,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] I₁ = I₀",
       "[½ mark] (ii) Δx = λ/4 ⇒ φ = π/2; I₂ = 4I₀ cos²(π/4)",
       "[½ mark] I₂ = 2I₀",
-      "[½ mark] (b) Δβ = β₁ – β₂ ⇒ 0.03 = Dλ/d – (D – 5)λ/d",
+      "[½ mark] (b) Δβ = β₁ − β₂ ⇒ 0.03 = Dλ/d – (D – 5)λ/d",
       "[½ mark] 0.03 = 5λ/d (in consistent units)",
       "[½ mark] λ = 0.03 mm × d/5 cm = (0.03×10⁻³ × 1×10⁻³)/(5×10⁻²) m",
       "[½ mark] λ = 6 × 10⁻⁷ m"

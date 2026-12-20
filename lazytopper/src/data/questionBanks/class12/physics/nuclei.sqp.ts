@@ -15,7 +15,7 @@ export const C12P_NUCLEI_SQP: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Binding energy per nucleon versus mass number curve is as shown. ᴬ₂S, ᴬ¹₍Z₁₎W, ᴬ²₍Z₂₎X and ᴬ³₍Z₃₎Y are four nuclei indicated on the curve. Based on the graph:\n(a) Arrange X, W and S in the increasing order of stability.\n(b) Write the relation between the relevant A and Z values for the following nuclear reaction. S → X + W\n(c) Explain why binding energy for heavy nuclei is low.",
+    "questionText": "Binding energy per nucleon versus mass number curve is as shown. \\(^{A}_{2}\\mathrm{S}\\), \\(^{A_{1}}_{Z_{1}}\\mathrm{W}\\), \\(^{A_{2}}_{Z_{2}}\\mathrm{X}\\) and \\(^{A_{3}}_{Z_{3}}\\mathrm{Y}\\) are four nuclei indicated on the curve. Based on the graph:\n(a) Arrange X, W and S in the increasing order of stability.\n(b) Write the relation between the relevant A and Z values for the following nuclear reaction. S → X + W\n(c) Explain why binding energy for heavy nuclei is low.",
     "solutionSteps": [
       "[1 mark] (a) Increasing order of stability: S, W, X (higher binding energy per nucleon means more stable)",
       "[½ mark] (b) Z = Z₁ + Z₂",
@@ -153,9 +153,9 @@ export const C12P_NUCLEI_SQP: C12PRow[] = [
     "questionText": "What is the nuclear radius of ¹²⁵Fe, if that of ²⁷Al is 3.6 fermi?",
     "solutionSteps": [
       "[½ mark] R = R₀A^(1/3), where R₀ is a constant and A is the mass number",
-      "[½ mark] R_Fe/R_Al = (A_Fe/A_Al)^(1/3) = (125/27)^(1/3)",
-      "[½ mark] R_Fe = (5/3) R_Al = (5/3) × 3.6",
-      "[½ mark] R_Fe = 6 fermi"
+      "[½ mark] \\(R_{\\mathrm{Fe}}\\)/\\(R_{\\mathrm{Al}}\\) = (\\(A_{\\mathrm{Fe}}\\)/\\(A_{\\mathrm{Al}}\\))^(1/3) = (125/27)^(1/3)",
+      "[½ mark] \\(R_{\\mathrm{Fe}}\\) = (5/3) \\(R_{\\mathrm{Al}}\\) = (5/3) × 3.6",
+      "[½ mark] \\(R_{\\mathrm{Fe}}\\) = 6 fermi"
     ],
     "finalAnswer": "6 fermi",
     "isCompetencyBased": false,

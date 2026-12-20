@@ -44,10 +44,10 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Explain briefly how Rutherford scattering of α-particle by a target nucleus can provide information on the size of the nucleus.\n(b) Show that density of nucleus is independent of its mass number A.",
     "solutionSteps": [
-      "[1½ marks] (a) In head-on approach the α-particle stops at distance r0 where its kinetic energy equals the electrostatic potential energy: ½mv² = (1/4πε0)(2e)(Ze)/r0, so r0 gives an upper limit for the nuclear size",
-      "[½ mark] (b) Nuclear radius R = R0A^(1/3)",
-      "[½ mark] Volume = (4/3)πR0³A, mass ≈ A u",
-      "[½ mark] Density = mass/volume = 3u/(4πR0³), independent of A"
+      "[1½ marks] (a) In head-on approach the α-particle stops at distance r₀ where its kinetic energy equals the electrostatic potential energy: ½mv² = (1/4πε₀)(2e)(Ze)/r0, so r₀ gives an upper limit for the nuclear size",
+      "[½ mark] (b) Nuclear radius R = R₀A^(1/3)",
+      "[½ mark] Volume = (4/3)πR₀³A, mass ≈ A u",
+      "[½ mark] Density = mass/volume = 3u/(4πR₀³), independent of A"
     ],
     "finalAnswer": "Density ≈ 2.3 × 10¹⁷ kg m⁻³, independent of A.",
     "isCompetencyBased": false,
@@ -69,11 +69,11 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "questionText": "(a) State two distinguishing features of nuclear force.\n(b) Draw a plot showing the variation of potential energy of a pair of nucleons as a function of their separation. Mark the regions on the graph where the force is (i) attractive, and (ii) repulsive.",
     "solutionSteps": [
       "[1 mark] (a) Any two of: short-range, strongest force, attractive in nature, independent of charge",
-      "[1 mark] (b) Diagram: plot of potential energy versus separation r with a minimum at r = r0 (about 0.8 fm)",
-      "[½ mark] Region r > r0: attractive force",
-      "[½ mark] Region r < r0: repulsive force"
+      "[1 mark] (b) Diagram: plot of potential energy versus separation r with a minimum at r = r₀ (about 0.8 fm)",
+      "[½ mark] Region r > r₀: attractive force",
+      "[½ mark] Region r < r₀: repulsive force"
     ],
-    "finalAnswer": "Short-range and charge-independent; force repulsive for r < r0 and attractive for r > r0.",
+    "finalAnswer": "Short-range and charge-independent; force repulsive for r < r₀ and attractive for r > r₀.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
@@ -82,7 +82,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/2/2 · Q23B",
       "CBSE Board 2019 · 55/2/3 · Q22B"
     ],
-    "solutionFigureSpec": "U(r) versus r: steep rise for r < r0, minimum at r0, rises back to zero for large r."
+    "solutionFigureSpec": "U(r) versus r: steep rise for r < r₀, minimum at r₀, rises back to zero for large r."
   },
   {
     "id": "C12P-PYQ-2019-55-3-2-07",
@@ -146,7 +146,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Plot a graph showing the variation of potential energy of a pair of nucleons as a function of their separation. Also indicate the regions where the force is (i) attractive and (ii) repulsive.\n(b) Write two characteristic properties of nuclear force.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: graph of potential energy of a pair of nucleons versus separation r: steep rise for r < r₀, minimum (≈ –100 MeV) at r₀ ≈ 0.8 fm, then rising slowly to zero at large r",
+      "[1 mark] (a) Diagram: graph of potential energy of a pair of nucleons versus separation r: steep rise for r < r₀, minimum (≈ −100 MeV) at r₀ ≈ 0.8 fm, then rising slowly to zero at large r",
       "[½ mark] For separation greater than r₀ the force is attractive",
       "[½ mark] For separation less than r₀ the force is repulsive",
       "[½ mark] (b) Nuclear force is independent of charge",
@@ -160,7 +160,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "alsoIn": [
       "CBSE Board 2023 · 55/5/1 · Q19"
     ],
-    "solutionFigureSpec": "U(r) versus r: steep rise for r < r0, minimum at r0, tends to zero for large r."
+    "solutionFigureSpec": "U(r) versus r: steep rise for r < r₀, minimum at r₀, tends to zero for large r."
   },
   {
     "id": "C12P-PYQ-2019-55-5-1-22A",
@@ -176,7 +176,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "questionText": "(a) Distinguish between isotopes and isobars, giving one example for each.\n(b) Why is the mass of a nucleus always less than the sum of the masses of its constituents ? Write one example to justify your answer.",
     "solutionSteps": [
       "[1 mark] (a) Isotopes: same atomic number, different mass number (e.g. ¹H, ²H); isobars: same mass number, different atomic number (e.g. ¹⁴C and ¹⁴N)",
-      "[1 mark] (b) Mass defect: Δm = [Zmp + (A – Z)mn] – M > 0, and the missing mass equals the binding energy released in forming the nucleus (E = Δmc²)",
+      "[1 mark] (b) Mass defect: Δm = [Zmp + (A – Z)mn] − M > 0, and the missing mass equals the binding energy released in forming the nucleus (E = Δmc²)",
       "[1 mark] Example: for ⁴₂He, the mass of the nucleus is less than the sum of two protons and two neutrons"
     ],
     "finalAnswer": "Mass defect equals the binding energy/c².",
@@ -205,7 +205,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
       "[½ mark] (i) Isotones (same number of neutrons): ¹⁹⁸₈₀Hg and ¹⁹⁷₇₉Au (118 neutrons each)",
       "[½ mark] (ii) Isotopes (same Z): ¹²₆C and ¹⁴₆C",
       "[½ mark] (iii) Isobars (same A): ³₂He and ³₁H",
-      "[½ mark] (b) Nuclear radius R = R0A^(1/3), i.e. volume ∝ A",
+      "[½ mark] (b) Nuclear radius R = R₀A^(1/3), i.e. volume ∝ A",
       "[1 mark] Mass of the nucleus ∝ A, so density = mass/volume = constant, independent of A"
     ],
     "finalAnswer": "Isotones Hg/Au; isotopes C-12/C-14; isobars He-3/H-3; R ∝ A^(1/3).",
@@ -231,7 +231,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The nuclear radius of ²⁷₁₃Al is 3·6 fermi. Find the nuclear radius of ⁶⁴₂₉Cu .",
     "solutionSteps": [
-      "[1 mark] R ∝ A^(1/3): R_Cu = 3.6 × (64/27)^(1/3) = 3.6 × 4/3 = 4.8 fermi."
+      "[1 mark] R ∝ A^(1/3): \\(R_{\\mathrm{Cu}}\\) = 3.6 × (64/27)^(1/3) = 3.6 × 4/3 = 4.8 fermi."
     ],
     "finalAnswer": "4.8 fermi",
     "isCompetencyBased": false,
@@ -818,7 +818,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     ],
     "answer": "(5/3) R",
     "solutionSteps": [
-      "[1 mark] Option (A): R ∝ A^(1/3): R_Y = R (125/27)^(1/3) = (5/3) R."
+      "[1 mark] Option (A): R ∝ A^(1/3): \\(R_{Y}\\) = R (125/27)^(1/3) = (5/3) R."
     ],
     "finalAnswer": "(5/3) R",
     "isCompetencyBased": false,
@@ -1074,7 +1074,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Calculate the binding energy of an alpha particle in MeV. Given\nmass of a proton = 1.007825 u\nmass of a neutron = 1.008665 u\nmass of He nucleus = 4.002800 u\n1 u = 931 MeV/c²",
     "solutionSteps": [
-      "[1 mark] Number of protons = 2 and neutrons = 2; B.E. = [Zm_p + (A − Z)m_n − m_N]c²",
+      "[1 mark] Number of protons = 2 and neutrons = 2; B.E. = [Z\\(m_{p}\\) + (A − Z)m_n − \\(m_{N}\\)]c²",
       "[1 mark] Δm = (2 × 1.007825 + 2 × 1.008665) − 4.002800 u",
       "[1 mark] B.E. = Δm × 931 MeV ≈ 28 MeV"
     ],
@@ -1259,7 +1259,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The carbon isotope ₆¹²C has a nuclear mass of 12.000000 u. Calculate the binding energy of its nucleus.\nGiven m_p = 1.007825 u; m_n = 1.008665 u.",
     "solutionSteps": [
-      "[½ mark] Binding Energy = [Zm_p + (A − Z)m_n − M_N] × 931.5 MeV.",
+      "[½ mark] Binding Energy = [Z\\(m_{p}\\) + (A − Z)m_n − \\(M_{N}\\)] × 931.5 MeV.",
       "[½ mark] B.E. = (6 × 1.007825 + 6 × 1.008665 − 12.000000) × 931.5 MeV.",
       "[½ mark] B.E. = 0.09894 × 931.5 MeV.",
       "[½ mark] B.E. = 92.16 MeV."
@@ -1354,10 +1354,10 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "(a) Define atomic mass unit (u).\n(b) Calculate the energy required to separate a deuteron into its constituent parts (a proton and a neutron). Given :\nm(D) = 2.014102 u\nm_H = 1.007825 u\nm_n = 1.008665 u",
+    "questionText": "(a) Define atomic mass unit (u).\n(b) Calculate the energy required to separate a deuteron into its constituent parts (a proton and a neutron). Given :\nm(D) = 2.014102 u\n\\(m_{H}\\) = 1.007825 u\nm_n = 1.008665 u",
     "solutionSteps": [
       "[1 mark] (a) Atomic mass unit (u) is defined as 1/12th of the mass of the carbon (¹²C) atom.",
-      "[½ mark] (b) m(₁H²) → m(₁H¹) + m(₀n¹); Q = (m_R − m_P) × 931.5 MeV",
+      "[½ mark] (b) m(₁H²) → m(₁H¹) + m(₀n¹); Q = (\\(m_{R}\\) − \\(m_{P}\\)) × 931.5 MeV",
       "[½ mark] Q = (2.014102 − 1.007825 − 1.008665) × 931.5 MeV",
       "[½ mark] Q = −0.002388 × 931.5 MeV",
       "[½ mark] Q = −2.224 MeV; hence energy required is 2.224 MeV."
@@ -1533,7 +1533,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "m, m_n and m_p represents masses of ᴬ_Z X nucleus, a neutron and a proton, respectively. Then :",
+    "questionText": "m, m_n and m_p represents masses of \\(^{A}_{Z}\\mathrm{X}\\) nucleus, a neutron and a proton, respectively. Then :",
     "options": [
       "m < (A – Z) m_n + Z m_p",
       "m = (A – Z) m_n + Z m_p",
@@ -1578,9 +1578,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q11",
     "requiresDiagram": true,
-    "diagramDescription": "Four graphs of B.E./A versus A, labelled (A) to (D); (A) and (B) have a vertical dashed line at A = 56, (C) and (D) at A = 80.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four graphs of B.E./A versus A, labelled (A) to (D); (A) and (B) have a vertical dashed line at A = 56, (C) and (D) at A = 80."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-27",
@@ -1598,7 +1596,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
       "[½ mark] (a) Mass defect: difference between the mass of the nucleus and the sum of masses of its constituents",
       "[½ mark] Binding energy: energy required to separate the nucleons from the nucleus",
       "[½ mark] Fission: a heavy nucleus splits into lighter nuclei with release of energy as binding energy per nucleon increases",
-      "[1 mark] (b) Δm = (mₚ + mₙ) – m_d = 0.002389 u",
+      "[1 mark] (b) Δm = (mₚ + mₙ) − m_d = 0.002389 u",
       "[½ mark] Energy = 0.002389 × 931.5 ≈ 2.22 MeV"
     ],
     "finalAnswer": "Δm = 0.002389 u; E ≈ 2.22 MeV",
@@ -1649,9 +1647,9 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
       "[½ mark] 1 u = (1/12) × mass of carbon atom = 1.66×10⁻²⁷ kg",
       "[½ mark] Mass of two electrons = 2 × 9.1×10⁻³¹/1.66×10⁻²⁷ = 0.00109638 u",
       "[½ mark] Mass of α-particle = mass of helium atom – mass of two electrons",
-      "[½ mark] = 4.002603 – 0.00109638 = 4.00150662 u"
+      "[½ mark] = 4.002603 − 0.00109638 = 4.00150662 u"
     ],
-    "finalAnswer": "m_α ≈ 4.0015066 u",
+    "finalAnswer": "\\(m_{α}\\) ≈ 4.0015066 u",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
@@ -1742,18 +1740,18 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Inside a nucleus, the nuclear forces between proton and proton, proton and neutron, neutron and neutron are F_pp, F_pn and F_nn respectively. Then :",
+    "questionText": "Inside a nucleus, the nuclear forces between proton and proton, proton and neutron, neutron and neutron are \\(F_{\\mathrm{pp}}\\), F_pn and \\(F_{\\mathrm{nn}}\\) respectively. Then :",
     "options": [
-      "F_pp > F_pn > F_nn",
-      "F_pn > F_nn > F_pp",
-      "F_nn > F_pp > F_pn",
-      "F_pp = F_pn = F_nn"
+      "\\(F_{\\mathrm{pp}}\\) > F_pn > \\(F_{\\mathrm{nn}}\\)",
+      "F_pn > \\(F_{\\mathrm{nn}}\\) > \\(F_{\\mathrm{pp}}\\)",
+      "\\(F_{\\mathrm{nn}}\\) > \\(F_{\\mathrm{pp}}\\) > F_pn",
+      "\\(F_{\\mathrm{pp}}\\) = F_pn = \\(F_{\\mathrm{nn}}\\)"
     ],
-    "answer": "F_pp = F_pn = F_nn",
+    "answer": "\\(F_{\\mathrm{pp}}\\) = F_pn = \\(F_{\\mathrm{nn}}\\)",
     "solutionSteps": [
-      "[1 mark] Option D: Nuclear force is charge-independent, so F_pp = F_pn = F_nn."
+      "[1 mark] Option D: Nuclear force is charge-independent, so \\(F_{\\mathrm{pp}}\\) = F_pn = \\(F_{\\mathrm{nn}}\\)."
     ],
-    "finalAnswer": "F_pp = F_pn = F_nn",
+    "finalAnswer": "\\(F_{\\mathrm{pp}}\\) = F_pn = \\(F_{\\mathrm{nn}}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/6/1",
@@ -1827,7 +1825,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "questionText": "Find the Q value of the following nuclear reaction :\n¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He\nIs this reaction exothermic or endothermic ?\nGiven : m(¹²₆C) = 12·000000 u, m(²⁰₁₀Ne) = 19·992439 u, m(⁴₂He) = 4·002603 u, 1 u = 931 MeV/c²",
     "solutionSteps": [
       "[½ mark] Mass defect Δm = mass of reactants – mass of products",
-      "[½ mark] Δm = 2 × 12 – 19.992439 – 4.002603",
+      "[½ mark] Δm = 2 × 12 − 19.992439 − 4.002603",
       "[½ mark] Δm = 0.004958 u",
       "[½ mark] Q = Δm × 931 MeV",
       "[½ mark] Q = 0.004958 × 931 = 4.62 MeV",
@@ -1856,7 +1854,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
       "[½ mark] Example: ²³⁵₉₂U + ¹₀n → ²³⁶₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3 ¹₀n (or any other)",
       "[½ mark] Nuclear fusion: fusing of two lighter nuclei to form a heavier nucleus with release of energy",
       "[½ mark] Example: ¹₁H + ¹₁H → ²₁H + e⁺ + ν + 0.42 MeV (or any other)",
-      "[1 mark] (b) Diagram: graph of potential energy U versus separation r, with a minimum of about –40 MeV at r ≈ 0.8 fm, rising steeply (repulsive) at smaller r and approaching zero at large r"
+      "[1 mark] (b) Diagram: graph of potential energy U versus separation r, with a minimum of about −40 MeV at r ≈ 0.8 fm, rising steeply (repulsive) at smaller r and approaching zero at large r"
     ],
     "finalAnswer": "Fission splits heavy nuclei; fusion joins light nuclei; graph has a minimum near 0.8 fm",
     "isCompetencyBased": false,
@@ -1927,7 +1925,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The mass numbers of two nuclei A and B are 27 and 64 respectively. The ratio of their radii (r_A/r_B) will be :",
+    "questionText": "The mass numbers of two nuclei A and B are 27 and 64 respectively. The ratio of their radii (\\(r_{A}\\)/\\(r_{B}\\)) will be :",
     "options": [
       "27/64",
       "9/16",
@@ -1936,7 +1934,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     ],
     "answer": "3/4",
     "solutionSteps": [
-      "[1 mark] Option (D): R = R₀A^(1/3), so r_A/r_B = (27/64)^(1/3) = 3/4."
+      "[1 mark] Option (D): R = R₀A^(1/3), so \\(r_{A}\\)/\\(r_{B}\\) = (27/64)^(1/3) = 3/4."
     ],
     "finalAnswer": "3/4",
     "isCompetencyBased": false,
@@ -1955,10 +1953,10 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Calculate the binding energy per nucleon (in MeV) of a helium nucleus (⁴₂He).\nGiven : m(⁴₂He) = 4·002603 u, m_n = 1·008665 u, m_H = 1·007825 u, 1 u = 931·5 MeV/c²",
+    "questionText": "Calculate the binding energy per nucleon (in MeV) of a helium nucleus (⁴₂He).\nGiven : m(⁴₂He) = 4·002603 u, m_n = 1·008665 u, \\(m_{H}\\) = 1·007825 u, 1 u = 931·5 MeV/c²",
     "solutionSteps": [
-      "[½ mark] Mass defect Δm = 2m_n + 2m_H – m(⁴₂He)",
-      "[½ mark] Δm = 2 × 1.008665 + 2 × 1.007825 – 4.002603 = 0.030377 u",
+      "[½ mark] Mass defect Δm = 2m_n + 2\\(m_{H}\\) − m(⁴₂He)",
+      "[½ mark] Δm = 2 × 1.008665 + 2 × 1.007825 − 4.002603 = 0.030377 u",
       "[½ mark] BE = Δm × 931.5 = 28.30 MeV",
       "[½ mark] BE per nucleon = 28.30/4 ≈ 7.07 MeV"
     ],
@@ -2012,7 +2010,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
       "[1 mark] Binding energy: the energy released in bringing all the nucleons together to form the nucleus (equivalently the energy required to separate the nucleons)",
       "[½ mark] BE of the parent X = 240 × 7.6 = 1824 MeV",
       "[½ mark] BE of each fragment Y = 120 × 8.5 = 1020 MeV",
-      "[½ mark] Energy released = 2(BE_Y) – BE_X = 2 × 1020 – 1824",
+      "[½ mark] Energy released = 2(B\\(E_{Y}\\)) − B\\(E_{X}\\) = 2 × 1020 − 1824",
       "[½ mark] = 216 MeV"
     ],
     "finalAnswer": "216 MeV",
@@ -2060,8 +2058,8 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "questionText": "What is thermonuclear fusion ?\nCalculate the energy released in MeV in the fusion reaction given below :\n²₁H + ³₁H → ⁴₂He + n\nGiven : m(²₁H) = 2·014102 u, m(³₁H) = 3·016049 u, m(⁴₂He) = 4·002603 u, m_n = 1·008665 u, 1 u = 930 MeV/c²",
     "solutionSteps": [
       "[1 mark] Thermonuclear fusion: two light nuclei fuse to form a larger nucleus at very high temperature, with release of energy",
-      "[½ mark] Mass defect Δm = [m(²₁H) + m(³₁H)] – [m(⁴₂He) + m_n]",
-      "[½ mark] Δm = (2.014102 + 3.016049) – (4.002603 + 1.008665) = 0.018883 u",
+      "[½ mark] Mass defect Δm = [m(²₁H) + m(³₁H)] − [m(⁴₂He) + m_n]",
+      "[½ mark] Δm = (2.014102 + 3.016049) − (4.002603 + 1.008665) = 0.018883 u",
       "[½ mark] Energy released E = Δm × 930 MeV",
       "[½ mark] E = 0.018883 × 930 = 17.56 MeV"
     ],
@@ -2172,8 +2170,8 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] B.E. of parent = 240 × 7.6 = 1824 MeV",
       "[½ mark] B.E. of the two fragments = 2 × 120 × 8.5 = 2040 MeV",
-      "[½ mark] Energy released = B.E.(products) – B.E.(parent)",
-      "[½ mark] = 2040 – 1824 = 216 MeV"
+      "[½ mark] Energy released = B.E.(products) − B.E.(parent)",
+      "[½ mark] = 2040 − 1824 = 216 MeV"
     ],
     "authoredStepIdx": [
       0,
@@ -2292,7 +2290,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Explain the terms mass defect and binding energy. How are they related ?",
     "solutionSteps": [
-      "[½ mark] Mass defect Δm = [Zmₚ + (A – Z)mₙ] – M, the difference between the sum of the masses of the separate nucleons and the mass of the nucleus",
+      "[½ mark] Mass defect Δm = [Zmₚ + (A – Z)mₙ] − M, the difference between the sum of the masses of the separate nucleons and the mass of the nucleus",
       "[½ mark] Binding energy: the energy required to separate a nucleus into its constituent nucleons (minimum energy to break it up)",
       "[1 mark] Relation: B.E. = Δm c² (1 u = 931.5 MeV)"
     ],
@@ -2350,10 +2348,10 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In the nuclear reaction : ²₁H + ²₁H → ᴬ₂X + ¹₀n\n(a) Find the value of A.\n(b) Calculate the amount of energy released in the reaction.\nGiven : m(²₁H) = 2·014102 u, m(ᴬ₂X) = 3·016049 u, m(¹₀n) = 1·008665 u, 1 u = 931·5 MeV/c²",
+    "questionText": "In the nuclear reaction : ²₁H + ²₁H → \\(^{A}_{2}\\mathrm{X}\\) + ¹₀n\n(a) Find the value of A.\n(b) Calculate the amount of energy released in the reaction.\nGiven : m(²₁H) = 2·014102 u, m(\\(^{A}_{2}\\mathrm{X}\\)) = 3·016049 u, m(¹₀n) = 1·008665 u, 1 u = 931·5 MeV/c²",
     "solutionSteps": [
       "[1 mark] (a) Conservation of mass number: 2 + 2 = A + 1 ⇒ A = 3",
-      "[1 mark] (b) Δm = 2(2.014102) – (3.016049 + 1.008665) = 4.028204 – 4.024714 = 0.003490 u",
+      "[1 mark] (b) Δm = 2(2.014102) − (3.016049 + 1.008665) = 4.028204 − 4.024714 = 0.003490 u",
       "[1 mark] Q = 0.003490 × 931.5 MeV = 3.25 MeV"
     ],
     "authoredStepIdx": [
@@ -2558,7 +2556,7 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Any two: strong attractive force; short range (~ a few fm); independent of charge; spin-dependent / saturated",
       "[1 mark] (ii) Although the numbers of nucleons are conserved, the binding energies of reactants and products differ, so the total rest mass of the products differs from that of the reactants (mass defect)",
-      "[1 mark] This mass difference appears as energy Q = (Σm_reactants – Σm_products)c² (energy released or absorbed)"
+      "[1 mark] This mass difference appears as energy Q = (Σ\\(m_{\\mathrm{reactants}}\\) – Σ\\(m_{\\mathrm{products}}\\))c² (energy released or absorbed)"
     ],
     "authoredStepIdx": [
       0,

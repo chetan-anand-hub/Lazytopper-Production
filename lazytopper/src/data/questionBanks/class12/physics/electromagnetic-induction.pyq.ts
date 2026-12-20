@@ -15,15 +15,15 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Define mutual inductance and write its S.I. unit.\n(b) A square loop of side ‘a’ carrying a current I2 is kept at distance x from an infinitely long straight wire carrying a current I1 as shown in the figure. Obtain the expression for the resultant force acting on the loop.",
+    "questionText": "(a) Define mutual inductance and write its S.I. unit.\n(b) A square loop of side ‘a’ carrying a current I₂ is kept at distance x from an infinitely long straight wire carrying a current I₁ as shown in the figure. Obtain the expression for the resultant force acting on the loop.",
     "solutionSteps": [
       "[1 mark] (a) Mutual inductance: magnetic flux linked with a coil when unit current flows in the neighbouring coil (or emf induced per unit rate of change of current in the neighbouring coil)",
       "[½ mark] S.I. unit: henry (H)",
-      "[½ mark] (b) Force on the side at distance x: F1 = μ0I1I2a/(2πx), away from the wire",
-      "[½ mark] Force on the side at distance (x + a): F2 = μ0I1I2a/[2π(x + a)], towards the wire (forces on the other two sides cancel)",
-      "[½ mark] Net F = F1 – F2 = μ0I1I2a²/[2πx(x + a)], away from the wire"
+      "[½ mark] (b) Force on the side at distance x: F₁ = μ₀I₁I₂a/(2πx), away from the wire",
+      "[½ mark] Force on the side at distance (x + a): F₂ = μ₀I₁I₂a/[2π(x + a)], towards the wire (forces on the other two sides cancel)",
+      "[½ mark] Net F = F₁ − F₂ = μ₀I₁I₂a²/[2πx(x + a)], away from the wire"
     ],
-    "finalAnswer": "F = μ0I1I2a²/[2πx(x + a)], away from the wire.",
+    "finalAnswer": "F = μ₀I₁I₂a²/[2πx(x + a)], away from the wire.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -32,7 +32,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/1/2 · Q14"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Square loop of side a at distance x from a long straight wire carrying I1; the loop carries I2."
+    "diagramDescription": "Square loop of side a at distance x from a long straight wire carrying I₁; the loop carries I₂."
   },
   {
     "id": "C12P-PYQ-2019-55-1-2-19",
@@ -45,21 +45,21 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Define the term ‘self inductance’ of a coil. Write its S.I. unit.\n(b) A rectangular loop of sides a and b carrying current I2 is kept at a distance ‘a’ from an infinitely long straight wire carrying current I1 as shown in the figure. Obtain an expression for the resultant force acting on the loop.",
+    "questionText": "(a) Define the term ‘self inductance’ of a coil. Write its S.I. unit.\n(b) A rectangular loop of sides a and b carrying current I₂ is kept at a distance ‘a’ from an infinitely long straight wire carrying current I₁ as shown in the figure. Obtain an expression for the resultant force acting on the loop.",
     "solutionSteps": [
       "[1 mark] (a) Self inductance: magnetic flux linked with the coil when unit current passes through it (or induced emf per unit rate of change of current)",
       "[½ mark] S.I. unit: henry (weber/ampere)",
-      "[½ mark] (b) Force on the side at distance x = a (length b): F1 = μ0I1I2b/(2πx), directed towards the wire",
-      "[½ mark] Force on the opposite side at distance x + a: F2 = μ0I1I2b/[2π(x + a)], away from the wire",
-      "[½ mark] Net force F = (μ0I1I2b/2π)(1/a – 1/2a) = μ0I1I2b/(4πa), towards the wire"
+      "[½ mark] (b) Force on the side at distance x = a (length b): F₁ = μ₀I₁I₂b/(2πx), directed towards the wire",
+      "[½ mark] Force on the opposite side at distance x + a: F₂ = μ₀I₁I₂b/[2π(x + a)], away from the wire",
+      "[½ mark] Net force F = (μ₀I₁I₂b/2π)(1/a – 1/2a) = μ₀I₁I₂b/(4πa), towards the wire"
     ],
-    "finalAnswer": "F = μ0I1I2b/(4πa), towards the wire.",
+    "finalAnswer": "F = μ₀I₁I₂b/(4πa), towards the wire.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/2",
     "sourcePaper": "CBSE Board 2019 · 55/1/2 · Q19",
     "requiresDiagram": true,
-    "diagramDescription": "Rectangular loop of sides a and b at distance a from a long straight wire carrying I1; the loop carries I2."
+    "diagramDescription": "Rectangular loop of sides a and b at distance a from a long straight wire carrying I₁; the loop carries I₂."
   },
   {
     "id": "C12P-PYQ-2019-55-2-1-25B",
@@ -76,13 +76,13 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) The source works against the induced emf: dW = ε I dt = LI dI",
       "[1 mark] W = ∫0I LI dI = ½LI²",
-      "[½ mark] Energy density u = (½LI²)/volume = B²/2μ0",
-      "[1 mark] (b) Near side (10 cm): f1 = μ0I1I2/(2πr1) = 2 × 10⁻⁷ × 1 × 0.2/0.10 = 4 × 10⁻⁷ N/m, attractive",
-      "[1 mark] Far side (15 cm): f2 = 2 × 10⁻⁷ × 0.2/0.15 ≈ 2.7 × 10⁻⁷ N/m, repulsive",
-      "[½ mark] Net force F = (f1 – f2) × 5 × 10⁻² m ≈ 7 × 10⁻⁹ N, attractive (towards the wire)",
+      "[½ mark] Energy density u = (½LI²)/volume = B²/2μ₀",
+      "[1 mark] (b) Near side (10 cm): f₁ = μ₀I₁I₂/(2πr₁) = 2 × 10⁻⁷ × 1 × 0.2/0.10 = 4 × 10⁻⁷ N/m, attractive",
+      "[1 mark] Far side (15 cm): f₂ = 2 × 10⁻⁷ × 0.2/0.15 ≈ 2.7 × 10⁻⁷ N/m, repulsive",
+      "[½ mark] Net force F = (f₁ − f₂) × 5 × 10⁻² m ≈ 7 × 10⁻⁹ N, attractive (towards the wire)",
       "[½ mark] Torque = 0, as the lines of action of the forces coincide"
     ],
-    "finalAnswer": "(a) U = ½LI², u = B²/2μ0; (b) F ≈ 7 × 10⁻⁹ N attractive; torque zero.",
+    "finalAnswer": "(a) U = ½LI², u = B²/2μ₀; (b) F ≈ 7 × 10⁻⁹ N attractive; torque zero.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
@@ -92,9 +92,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/2/3 · Q27B"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Square loop of side 5 cm at 10 cm from a long straight wire; clockwise current of 0.2 A in the loop and 1 A in the wire.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Square loop of side 5 cm at 10 cm from a long straight wire; clockwise current of 0.2 A in the loop and 1 A in the wire."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-08A",
@@ -137,12 +135,12 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A small flat search coil of area 5 cm² with 140 closely wound turns is placed between the poles of a powerful magnet producing magnetic field 0·09 T and then quickly removed out of the field region. Calculate (a) change of magnetic flux through the coil, and (b) emf induced in the coil.",
     "solutionSteps": [
-      "[½ mark] (i) Δφ = φ₂ – φ₁ = 0 – NBA cos0 (flux in the field with the coil plane perpendicular)",
+      "[½ mark] (i) Δφ = φ₂ − φ₁ = 0 − NBA cos0 (flux in the field with the coil plane perpendicular)",
       "[½ mark] = 140 × 0.09 × 5×10⁻⁴ × cos0 = 63 × 10⁻⁴ Wb (6.3×10⁻³ Wb in magnitude)",
-      "[½ mark] (ii) e = –Δφ/Δt",
-      "[½ mark] = –63×10⁻⁴/Δt V (time interval not given in the question; official note: award this mark if the student states emf cannot be fully calculated without Δt, or takes Δφ = 0 giving e = 0 for the coil initially parallel to the field)"
+      "[½ mark] (ii) e = −Δφ/Δt",
+      "[½ mark] = −63×10⁻⁴/Δt V (time interval not given in the question; official note: award this mark if the student states emf cannot be fully calculated without Δt, or takes Δφ = 0 giving e = 0 for the coil initially parallel to the field)"
     ],
-    "finalAnswer": "Δφ = 63 × 10⁻⁴ Wb; e = –Δφ/Δt = 63×10⁻⁴/Δt V in magnitude (no time interval printed in the question)",
+    "finalAnswer": "Δφ = 63 × 10⁻⁴ Wb; e = −Δφ/Δt = 63×10⁻⁴/Δt V in magnitude (no time interval printed in the question)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/1",
@@ -297,7 +295,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A metallic rod PQ of length l is rotated with an angular velocity ω about an axis passing through its mid-pint (O) and perpendicular to the plane of the paper, in uniform magnetic field B, as shown in the figure. What is the potential difference developed between the two ends of the rod, P and Q ?",
     "solutionSteps": [
-      "[1 mark] The emfs developed across OP and OQ are equal in magnitude and the ends are at the same potential, so V_P − V_Q = 0."
+      "[1 mark] The emfs developed across OP and OQ are equal in magnitude and the ends are at the same potential, so \\(V_{P}\\) − \\(V_{Q}\\) = 0."
     ],
     "finalAnswer": "Zero",
     "isCompetencyBased": true,
@@ -394,7 +392,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The energy stored in a solenoid of inductance L is U. The number of turns per unit length of the solenoid is doubled. Keeping the current and all other factors same, find (a) change in inductance of the solenoid, and (b) the final energy stored in the inductor.",
     "solutionSteps": [
-      "[½ mark] (a) L = μ₀μᵣn²Al, so L ∝ n²",
+      "[½ mark] (a) L = μ₀\\(μ_{r}\\)n²Al, so L ∝ n²",
       "[½ mark] L becomes 4 times (change = 3L)",
       "[½ mark] (b) U = ½LI²",
       "[½ mark] With L four times and I constant, the energy becomes 4U"
@@ -442,7 +440,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "questionText": "(a) Define the SI unit of self-inductance.\n(b) The self-inductance of a solenoid is L. If the number of turns per unit length in it is doubled and the area of cross-section is halved, find the new inductance of the solenoid.",
     "solutionSteps": [
       "[1 mark] (a) One henry is the self-inductance of a coil in which an emf of 1 V is induced when the current changes at the rate of 1 A per second (or a flux of 1 Wb is linked per ampere).",
-      "[½ mark] (b) L = μ₀μᵣn²Al so L ∝ n²A",
+      "[½ mark] (b) L = μ₀\\(μ_{r}\\)n²Al so L ∝ n²A",
       "[½ mark] L′ ∝ (2n)²(A/2), so L′ = 2L"
     ],
     "finalAnswer": "1 henry definition; L′ = 2L",
@@ -741,12 +739,12 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Coefficient of self-induction: the magnetic flux linked with a coil when unit current flows through it (or the emf induced when the current changes at 1 A/s)",
       "[½ mark] Field in a solenoid: B = μ₀NI/l",
-      "[½ mark] Total flux linked: Nφ_B = N(μ₀NI/l)A = μ₀N²IA/l",
-      "[½ mark] L = Nφ_B/I",
+      "[½ mark] Total flux linked: N\\(φ_{B}\\) = N(μ₀NI/l)A = μ₀N²IA/l",
+      "[½ mark] L = N\\(φ_{B}\\)/I",
       "[½ mark] L = μ₀N²A/l",
       "[½ mark] (ii) From the table: Z = V/I = 6 Ω (ac) and R = V/I = 4 Ω (dc)",
-      "[½ mark] Z² = R² + X_L² ⇒ X_L² = 36 − 16 = 20",
-      "[½ mark] X_L = 2√5 ≈ 4.5 Ω = 2πνL",
+      "[½ mark] Z² = R² + \\(X_{L}\\)² ⇒ \\(X_{L}\\)² = 36 − 16 = 20",
+      "[½ mark] \\(X_{L}\\) = 2√5 ≈ 4.5 Ω = 2πνL",
       "[½ mark] L = 4.5/(2π × 200/π) = 1.1 × 10⁻² H = 11 mH"
     ],
     "finalAnswer": "L = μ₀N²A/l; coil: L ≈ 1.1 × 10⁻² H (11 mH)",
@@ -779,9 +777,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q34",
     "requiresDiagram": true,
-    "diagramDescription": "Jumping ring set-up: a copper ring (free to move) placed over the vertical iron core of a coil connected to a battery through a switch.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Jumping ring set-up: a copper ring (free to move) placed over the vertical iron core of a coil connected to a battery through a switch."
   },
   {
     "id": "C12P-PYQ-2023-55-3-1-27",
@@ -908,8 +904,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "[½ mark] (a) X is iron cored.",
       "[½ mark] Reason: Slope of the emf vs dI/dt graph is ε / |dI/dt| = L. Slope of X is greater than that of Y, so X has larger self-inductance, which corresponds to an iron-cored solenoid.",
       "[½ mark] (b) Magnetic field along the axis of a long solenoid: B = μ₀NI / L.",
-      "[½ mark] Total magnetic flux linked with N turns: φ_B = N(BA) = (μ₀N²A / L) I.",
-      "[1 mark] Since self-inductance L_self = φ_B / I, we get L_self = μ₀N²A / L."
+      "[½ mark] Total magnetic flux linked with N turns: \\(φ_{B}\\) = N(BA) = (μ₀N²A / L) I.",
+      "[1 mark] Since self-inductance L_self = \\(φ_{B}\\) / I, we get L_self = μ₀N²A / L."
     ],
     "finalAnswer": "(a) X is iron cored (higher slope = higher L); (b) L = μ₀N²A / L_length",
     "isCompetencyBased": true,
@@ -960,8 +956,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A rectangular conductor MNPQ with a movable arm MN (resistance r) is kept in a uniform magnetic field as shown in the figure. Resistance of arms MQ, QP and PN are negligible. Obtain the expression for the :\n(a) current induced in the loop specifying its direction, and\n(b) power required to move the arm.",
     "solutionSteps": [
-      "[½ mark] (a) Flux enclosed by the loop φ_B = Blx",
-      "[½ mark] ε = −dφ_B/dt = −d(Blx)/dt, so |ε| = Blv",
+      "[½ mark] (a) Flux enclosed by the loop \\(φ_{B}\\) = Blx",
+      "[½ mark] ε = −d\\(φ_{B}\\)/dt = −d(Blx)/dt, so |ε| = Blv",
       "[½ mark] Induced current I = ε/r = Blv/r",
       "[½ mark] Direction: anticlockwise (along N → M → Q → P)",
       "[½ mark] (b) P = Fv = IBlv",
@@ -1144,8 +1140,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The figure shows a rectangular conductor PQRS with a movable arm PQ, kept in a uniform magnetic field B pointing into the page.\n(i) PQ is moved towards the right with a velocity v. Obtain the expression for the emf developed across PQ.\n(ii) If r is the resistance of PQRS, find the force required to move PQ with constant velocity v.",
     "solutionSteps": [
-      "[½ mark] (i) Flux φ_B = Blx",
-      "[½ mark] ε = −dφ_B/dt = −d(Blx)/dt",
+      "[½ mark] (i) Flux \\(φ_{B}\\) = Blx",
+      "[½ mark] ε = −d\\(φ_{B}\\)/dt = −d(Blx)/dt",
       "[½ mark] ε = Blv (magnitude)",
       "[½ mark] (ii) Current i = Blv/r",
       "[½ mark] Force on the arm F = i(l × B)",
@@ -1366,7 +1362,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "questionText": "A rectangular loop of sides 10 cm × 20 cm is kept outside a region of uniform magnetic field |B| = 5 mT as shown in the figure. The loop is moved with the velocity of 5 cm/s till it goes completely out of the magnetic field.\n(a) Plot a graph showing variation of the magnetic flux φ with x (0 ≤ x ≤ 100 cm).\n(b) Find the maximum value of magnetic flux linked with the loop.\n(c) Will an external work be required to be done to move the loop through the magnetic field ?",
     "solutionSteps": [
       "[1½ mark] (a) Diagram: Graph of φ vs x: zero up to x = 20 cm, rising linearly to maximum at x = 40 cm, constant from 40 cm to 80 cm, falling linearly to zero at x = 100 cm",
-      "[1 mark] (b) φ_max = B·A = 5×10⁻³ × 20×10⁻² × 10×10⁻² = 10⁻⁴ Wb",
+      "[1 mark] (b) \\(φ_{\\mathrm{max}}\\) = B·A = 5×10⁻³ × 20×10⁻² × 10×10⁻² = 10⁻⁴ Wb",
       "[½ mark] (c) Yes, external work is required (against the opposing magnetic force due to induced current)"
     ],
     "finalAnswer": "(b) 10⁻⁴ Wb; (c) Yes",
@@ -1477,7 +1473,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Diagram: Rectangular coil rotating about an axle between N and S magnetic poles, connected to slip rings, carbon brushes, and output terminals for alternating emf.",
       "[½ mark] Magnetic flux at any instant t: φ = NBA cos θ = NBA cos ωt",
-      "[½ mark] From Faraday's law: ε = −dφ_B/dt",
+      "[½ mark] From Faraday's law: ε = −d\\(φ_{B}\\)/dt",
       "[½ mark] ε = −NBA d/dt(cos ωt)",
       "[½ mark] ε = NBAω sin ωt",
       "[1 mark] (ii) M = (μ₀πr₁²)/(2r₂) = (4π × 10⁻⁷ × πr₁²)/(2r₂)",
@@ -1697,7 +1693,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     ],
     "answer": "5π",
     "solutionSteps": [
-      "[1 mark] Option (B): ε = M di/dt, so ε_max = M ω I₀ = 50×10⁻³ × 100π × 1.0 = 5π V."
+      "[1 mark] Option (B): ε = M di/dt, so \\(ε_{\\mathrm{max}}\\) = M ω I₀ = 50×10⁻³ × 100π × 1.0 = 5π V."
     ],
     "finalAnswer": "5π",
     "isCompetencyBased": false,
@@ -1740,13 +1736,13 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(b) (i) State Faraday's law of electromagnetic induction and mention the utility of Lenz's law. Obtain an expression for self-inductance of a coil in terms of its geometry and permeability of the medium.\n(ii) A resistance of 20 Ω, a capacitance of 80 µF and an inductor of 50 mH are connected in series. This combination is connected across a 220 V ac supply of variable frequency. When the frequency of supply equals the natural frequency of the circuit, calculate :\n(1) angular frequency of supply\n(2) impedance of the circuit",
+    "questionText": "(b) (i) State Faraday's law of electromagnetic induction and mention the utility of Lenz's law. Obtain an expression for self-inductance of a coil in terms of its geometry and permeability of the medium.\n(ii) A resistance of 20 Ω, a capacitance of 80 μF and an inductor of 50 mH are connected in series. This combination is connected across a 220 V ac supply of variable frequency. When the frequency of supply equals the natural frequency of the circuit, calculate :\n(1) angular frequency of supply\n(2) impedance of the circuit",
     "solutionSteps": [
       "[½ mark] Faraday's law: the magnitude of the induced emf in a circuit equals the time rate of change of magnetic flux through the circuit",
       "[½ mark] Utility of Lenz's law: it gives the polarity (direction) of the induced emf",
       "[½ mark] Long solenoid of area A, length l, n turns per unit length: B = μ₀nI",
       "[½ mark] Total flux Nφ = (nl)(μ₀nI)A = μ₀n²AlI",
-      "[1 mark] L = Nφ/I = μ₀n²Al (and μ_r μ₀ n² A l with a core of relative permeability μ_r)",
+      "[1 mark] L = Nφ/I = μ₀n²Al (and \\(μ_{r}\\) μ₀ n² A l with a core of relative permeability \\(μ_{r}\\))",
       "[½ mark] (ii)(1) ω₀ = 1/√(LC)",
       "[½ mark] ω₀ = 1/√(50 × 10⁻³ × 80 × 10⁻⁶) = 500 rad s⁻¹",
       "[½ mark] (2) At resonance Z = R",
@@ -1886,13 +1882,13 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "questionText": "(a) Show that the energy required to build up the current I in a coil of inductance L is ½LI².\n(b) Considering the case of magnetic field produced by air-filled current carrying solenoid, show that the magnetic energy density of a magnetic field B is B²/2μ₀.",
     "solutionSteps": [
       "[½ mark] (a) Induced emf ε = L dI/dt; rate of work dW/dt = εI = LI dI/dt",
-      "[½ mark] W = ∫₀^I LI dI",
+      "[½ mark] W = \\(\\int_{0}^{I}\\) LI dI",
       "[½ mark] W = ½LI²",
-      "[½ mark] (b) U_B = ½LI² with B = μ₀nI and L = μ₀n²Al",
-      "[½ mark] U_B = ½ μ₀n²Al × B²/(μ₀²n²) = B²Al/(2μ₀)",
-      "[½ mark] Energy density = U_B/volume = B²/2μ₀"
+      "[½ mark] (b) \\(U_{B}\\) = ½LI² with B = μ₀nI and L = μ₀n²Al",
+      "[½ mark] \\(U_{B}\\) = ½ μ₀n²Al × B²/(μ₀²n²) = B²Al/(2μ₀)",
+      "[½ mark] Energy density = \\(U_{B}\\)/volume = B²/2μ₀"
     ],
-    "finalAnswer": "W = ½LI²; u_B = B²/2μ₀",
+    "finalAnswer": "W = ½LI²; \\(u_{B}\\) = B²/2μ₀",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/1",
@@ -1980,9 +1976,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q5",
     "requiresDiagram": true,
-    "diagramDescription": "A coil X wound over a hollow wooden pipe with terminals Y and Z joined through an ammeter A; a bar magnet (N end first) moving in with speed v from the right.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "A coil X wound over a hollow wooden pipe with terminals Y and Z joined through an ammeter A; a bar magnet (N end first) moving in with speed v from the right."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-24",
@@ -2010,9 +2004,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q24",
     "requiresDiagram": true,
-    "diagramDescription": "Schematic of an AC generator: a rotating armature coil R between the poles of a horseshoe magnet, with slip rings P and carbon brushes Q connected to external terminals.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Schematic of an AC generator: a rotating armature coil R between the poles of a horseshoe magnet, with slip rings P and carbon brushes Q connected to external terminals."
   },
   {
     "id": "C12P-PYQ-2025-55-2-2-05",
@@ -2070,9 +2062,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q5",
     "requiresDiagram": true,
-    "diagramDescription": "U-shaped permanent magnet with poles N (left) and S (right); a soft iron rod X above the poles about to fall on them; a coil wound around the right arm with terminals Y and Z.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "U-shaped permanent magnet with poles N (left) and S (right); a soft iron rod X above the poles about to fall on them; a coil wound around the right arm with terminals Y and Z."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-24",
@@ -2100,9 +2090,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q24",
     "requiresDiagram": true,
-    "diagramDescription": "Two co-axial coils: coil 2 (left) connected to a battery with a rheostat R₂ through terminals M and N; coil 1 (right) connected across a resistor R₁ through terminals O and P.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two co-axial coils: coil 2 (left) connected to a battery with a rheostat R₂ through terminals M and N; coil 1 (right) connected across a resistor R₁ through terminals O and P."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-32A",
@@ -2122,7 +2110,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "[½ mark] (ii)(I) Anticlockwise current while entering the field",
       "[½ mark] Clockwise current while leaving the field",
       "[1 mark] (II) Diagram: graph flux φ versus t: rises linearly from 0 to Bl²/4 while entering, constant while fully inside, falls linearly to 0 while leaving",
-      "[1 mark] Graph: emf E versus t: constant –Bvl/2 during entry, zero while inside, +Bvl/2 during exit",
+      "[1 mark] Graph: emf E versus t: constant −Bvl/2 during entry, zero while inside, +Bvl/2 during exit",
       "[1 mark] Relevant values marked on the φ and E graphs (times l/2v, l/v etc.)"
     ],
     "finalAnswer": "Anticlockwise on entering, clockwise on leaving; φ-t trapezium and E-t rectangular steps",
@@ -2372,8 +2360,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Lenz's law: The polarity of induced emf is such that it tends to produce a current which opposes the change in magnetic flux that produced it.",
       "[½ mark] The magnitude of the emf generated across length dr of the rod moving at right angles to B is dε = Bv dr (Alternatively: Area of the sector = ½ L²θ)",
-      "[½ mark] ε = ∫₀ᴸ Bv dr (Alternatively: Induced emf ε = B × d/dt (½ L²θ))",
-      "[½ mark] ε = ∫₀ᴸ Bωr dr (Alternatively: ε = ½ BL² dθ/dt)",
+      "[½ mark] ε = \\(\\int_{0}^{L}\\) Bv dr (Alternatively: Induced emf ε = B × d/dt (½ L²θ))",
+      "[½ mark] ε = \\(\\int_{0}^{L}\\) Bωr dr (Alternatively: ε = ½ BL² dθ/dt)",
       "[½ mark] ε = ½ BL²ω"
     ],
     "finalAnswer": "ε = ½ BL²ω",
@@ -2398,8 +2386,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Self inductance of a coil is the ratio of the flux linkage to the current flowing in the coil. (Alternatively: flux linked with the coil when unit current flows through it; OR magnitude of emf induced in the coil when current changes at the rate of 1 A/s in the coil.)",
       "[½ mark] Magnetic field due to current flowing in the solenoid, B = μ₀nI",
-      "[½ mark] Total flux linked with the given solenoid, Nφ_B = (nl)(μ₀nI)A = μ₀n²AlI",
-      "[½ mark] Self inductance, L = Nφ_B / I",
+      "[½ mark] Total flux linked with the given solenoid, N\\(φ_{B}\\) = (nl)(μ₀nI)A = μ₀n²AlI",
+      "[½ mark] Self inductance, L = N\\(φ_{B}\\) / I",
       "[½ mark] L = μ₀n²Al"
     ],
     "finalAnswer": "L = μ₀n²Al",
@@ -2456,7 +2444,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     ],
     "answer": "0.2 mV",
     "solutionSteps": [
-      "[1 mark] Option B: e = B_H l v = (0.4×10⁻⁴ T)(0.5 m)(10 m/s) = 2×10⁻⁴ V = 0.2 mV."
+      "[1 mark] Option B: e = \\(B_{H}\\) l v = (0.4×10⁻⁴ T)(0.5 m)(10 m/s) = 2×10⁻⁴ V = 0.2 mV."
     ],
     "finalAnswer": "0.2 mV",
     "isCompetencyBased": false,
@@ -2562,7 +2550,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     ],
     "answer": "resistance of the coil",
     "solutionSteps": [
-      "[1 mark] Option (B): The induced emf ε = –N dφ/dt depends on N, the rate of change of flux (speed) and the area, but not on the resistance of the coil."
+      "[1 mark] Option (B): The induced emf ε = −N dφ/dt depends on N, the rate of change of flux (speed) and the area, but not on the resistance of the coil."
     ],
     "finalAnswer": "resistance of the coil",
     "isCompetencyBased": false,
@@ -2613,7 +2601,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) Let the source voltage be v = v_m sin ωt; Kirchhoff's loop rule: v – L di/dt = 0",
       "[1 mark] di/dt = (v_m/L) sin ωt, so di = (v_m/L) sin ωt dt",
-      "[½ mark] Integrating: i = –(v_m/ωL) cos ωt",
+      "[½ mark] Integrating: i = −(v_m/ωL) cos ωt",
       "[½ mark] i = i_m sin(ωt – π/2)",
       "[½ mark] The current lags the voltage by π/2, so the voltage leads the current by π/2",
       "[1 mark] (ii)(I) Diagram: |ε| = L(dI/dt) gives straight lines through the origin; the 24 mH line is steeper than the 12 mH line",
@@ -2639,10 +2627,10 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "33. (a) State Faraday's law of electromagnetic induction.\n(b) Derive an expression for the self-inductance of an air-filled long solenoid of length l and cross-sectional area A having N turns.\n(c) A conducting rod of length 50 cm, with one end pivoted, is rotated with angular speed of 60 rpm in a uniform magnetic field of 4.0 mT directed perpendicular to the plane of rotation of rod. Find the emf induced in the rod.",
     "solutionSteps": [
-      "[1 mark] (a) The magnitude of the induced e.m.f. in a circuit is equal to the time rate of change of magnetic flux through the circuit (ε = −dφ_B/dt).",
+      "[1 mark] (a) The magnitude of the induced e.m.f. in a circuit is equal to the time rate of change of magnetic flux through the circuit (ε = −d\\(φ_{B}\\)/dt).",
       "[½ mark] (b) Magnetic field inside a long solenoid of length l, area A, and n turns per unit length: B = μ₀nI",
-      "[½ mark] Total magnetic flux linked with the solenoid: Nφ_B = (nl)(μ₀nI)(A) = μ₀n²AlI",
-      "[½ mark] Self-inductance L = Nφ_B / I",
+      "[½ mark] Total magnetic flux linked with the solenoid: N\\(φ_{B}\\) = (nl)(μ₀nI)(A) = μ₀n²AlI",
+      "[½ mark] Self-inductance L = N\\(φ_{B}\\) / I",
       "[½ mark] L = μ₀n²Al (or μ₀N²A/l)",
       "[½ mark] (c) Induced e.m.f. in a rotating rod: ε = ½ Bl²ω",
       "[1 mark] ε = ½ × 4 × 10⁻³ × (50 × 10⁻²)² × (2π × 1)",
@@ -2729,7 +2717,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(i) Define mutual inductance of a pair of coils. Write its SI unit.\n(ii) A long solenoid of radius R and length L has n turns per unit length. A circular loop of radius r(<R) is placed inside at the centre of the solenoid such that its axis coincides with the axis of the solenoid. Obtain the mutual inductance of the solenoid and the loop.",
     "solutionSteps": [
-      "[½ mark] (i) Mutual inductance M = flux linked with one coil per unit current in the other: φ₂ = M I₁ (equivalently ε₂ = –M dI₁/dt)",
+      "[½ mark] (i) Mutual inductance M = flux linked with one coil per unit current in the other: φ₂ = M I₁ (equivalently ε₂ = −M dI₁/dt)",
       "[½ mark] SI unit: henry (H)",
       "[1 mark] (ii) Field inside solenoid B = μ₀nI; flux through loop φ = B·πr² = μ₀nIπr²",
       "[1 mark] M = φ/I = μ₀ n π r²"
@@ -2762,7 +2750,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "[1 mark] (i) Diagram: armature coil rotating between N and S poles, slip rings, brushes, external load; Labels: coil, magnet poles, slip rings, brushes, axis of rotation",
       "[1 mark] Principle: electromagnetic induction – emf is induced when flux through a coil changes by rotating it in a magnetic field; construction: armature coil (N turns), field magnet, slip rings and brushes; working: as the coil is rotated by an external source the flux changes and an alternating emf appears across the brushes",
       "[1 mark] (ii) Flux φ = NBA cos ωt",
-      "[1 mark] e = –dφ/dt = NBAω sin ωt = ε₀ sin ωt, ε₀ = NBAω",
+      "[1 mark] e = −dφ/dt = NBAω sin ωt = ε₀ sin ωt, ε₀ = NBAω",
       "[1 mark] (iii) Emf is maximum when sin ωt = ±1, i.e. at t = T/4 and t = 3T/4"
     ],
     "authoredStepIdx": [
@@ -2859,7 +2847,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "[1 mark] (i) Lenz’s law: the polarity of the induced emf is such that it tries to produce a current which opposes the change in magnetic flux that produced it",
       "[1 mark] Explanation: if the induced current aided the change, the flux would increase further and give unlimited current/energy with no work done, violating energy conservation; work must be done against the opposing induced effect, and that work appears as electrical energy",
       "[1 mark] (ii) Dimensions of L = [M L² T⁻² A⁻²]",
-      "[1 mark] |ε| = L |ΔI|/Δt ⇒ 50 = L × (8 – 2)/0.6",
+      "[1 mark] |ε| = L |ΔI|/Δt ⇒ 50 = L × (8 − 2)/0.6",
       "[1 mark] L = 50 × 0.6/6 = 5 H"
     ],
     "authoredStepIdx": [
@@ -2950,7 +2938,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "State Faraday’s law of electromagnetic induction. Briefly describe two methods for producing induced emf.",
     "solutionSteps": [
-      "[1 mark] Faraday’s law: the magnitude of the induced emf in a circuit equals the rate of change of magnetic flux through it: ε = –dΦ/dt",
+      "[1 mark] Faraday’s law: the magnitude of the induced emf in a circuit equals the rate of change of magnetic flux through it: ε = −dΦ/dt",
       "[1 mark] Method 1: moving a magnet towards or away from a coil (or the coil relative to the magnet), changing the flux through the coil",
       "[1 mark] Method 2: rotating a coil in a uniform magnetic field (changing its orientation/area), or changing the current in a neighbouring coil"
     ],
@@ -2959,7 +2947,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       1,
       2
     ],
-    "finalAnswer": "ε = –dΦ/dt; emf produced by relative motion of magnet and coil or rotation of coil in a field",
+    "finalAnswer": "ε = −dΦ/dt; emf produced by relative motion of magnet and coil or rotation of coil in a field",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/3/3",
@@ -3043,7 +3031,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "questionText": "(b) A rectangular loop of sides l and b and resistance ‘R’ is kept in a region in which the magnetic field varies as B = B₀ sin ωt.\n(i) Derive expression for the emf induced in the loop.\n(ii) Find the effective value of current that flows in the loop.",
     "solutionSteps": [
       "[1 mark] (i) Flux Φ = BA = B₀ l b sin ωt (field perpendicular to the loop)",
-      "[1 mark] ε = –dΦ/dt = –B₀ l b ω cos ωt",
+      "[1 mark] ε = −dΦ/dt = −B₀ l b ω cos ωt",
       "[1 mark] (ii) Peak emf ε₀ = B₀ l b ω; I₀ = ε₀/R; I_rms = I₀/√2 = B₀ l b ω/(√2 R)"
     ],
     "authoredStepIdx": [
@@ -3051,7 +3039,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       1,
       2
     ],
-    "finalAnswer": "ε = –B₀ l b ω cos ωt; I_rms = B₀ l b ω/(√2 R)",
+    "finalAnswer": "ε = −B₀ l b ω cos ωt; I_rms = B₀ l b ω/(√2 R)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/4/1",
@@ -3290,18 +3278,18 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "questionText": "A plane circular coil is rotated about its vertical diameter with a constant angular speed ω in a uniform horizontal magnetic field. Initially the plane of the coil is parallel to the magnetic field. Draw plots showing the variation of the following physical quantities as the function of ωt, where t represents time elapsed :\n(a) Magnetic flux φ linked with the coil, and\n(b) emf induced in the coil.",
     "solutionSteps": [
       "[1 mark] (a) Initially the plane is parallel to B, so φ = 0; φ = BA sin ωt – a sine curve starting from zero with amplitude BA",
-      "[1 mark] (b) ε = –dφ/dt = –BAω cos ωt – a (negative) cosine curve of amplitude BAω, maximum when the flux is zero, zero when the flux is maximum (90° out of phase with φ)"
+      "[1 mark] (b) ε = −dφ/dt = −BAω cos ωt – a (negative) cosine curve of amplitude BAω, maximum when the flux is zero, zero when the flux is maximum (90° out of phase with φ)"
     ],
     "authoredStepIdx": [
       0,
       1
     ],
-    "finalAnswer": "φ = BA sin ωt; ε = –BAω cos ωt",
+    "finalAnswer": "φ = BA sin ωt; ε = −BAω cos ωt",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q18",
-    "solutionFigureSpec": "Two graphs against ωt (0 to 2π): φ vs ωt – a sine curve from 0 to +BA at π/2, back to 0 at π, –BA at 3π/2; ε vs ωt – a negative cosine curve starting at –BAω, crossing zero at π/2, maximum at π.",
+    "solutionFigureSpec": "Two graphs against ωt (0 to 2π): φ vs ωt – a sine curve from 0 to +BA at π/2, back to 0 at π, −BA at 3π/2; ε vs ωt – a negative cosine curve starting at −BAω, crossing zero at π/2, maximum at π.",
     "pinEligible": false,
     "pinNote": "diagram-step-missing"
   },
@@ -3378,7 +3366,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
     "questionText": "A square loop of side 10 cm free to rotate about a vertical axis coinciding with its one arm is initially held perpendicular to a uniform horizontal magnetic field of 0·2 T. If it is rotated at the uniform speed of 60 rpm, find the emf induced in the loop.",
     "solutionSteps": [
       "[1 mark] ω = 2π × 60/60 = 2π rad s⁻¹; initially φ = BA (plane perpendicular to B), so φ = BA cos ωt with A = 10⁻² m²",
-      "[1 mark] ε = –dφ/dt = BAω sin ωt = 0.2 × 10⁻² × 2π sin(2πt) ≈ 1.26×10⁻² sin(2πt) V; peak emf ≈ 12.6 mV"
+      "[1 mark] ε = −dφ/dt = BAω sin ωt = 0.2 × 10⁻² × 2π sin(2πt) ≈ 1.26×10⁻² sin(2πt) V; peak emf ≈ 12.6 mV"
     ],
     "authoredStepIdx": [
       0,
@@ -3432,9 +3420,9 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_PYQ: C12PRow[] = [
       "[½ mark] (a)(I) I₀ = NBAω/R",
       "[½ mark] = 500 × 0.4 × (25×100×10⁻⁴) × 60/250",
       "[½ mark] I₀ = 12 A",
-      "[½ mark] (II) When the current is zero the flux is maximum: φ_max = NBA",
+      "[½ mark] (II) When the current is zero the flux is maximum: \\(φ_{\\mathrm{max}}\\) = NBA",
       "[½ mark] = 500 × 0.4 × 2500×10⁻⁴",
-      "[½ mark] φ_max = 50 Wb",
+      "[½ mark] \\(φ_{\\mathrm{max}}\\) = 50 Wb",
       "[½ mark] (b) Hydroelectric generator: the mechanical energy for rotating the armature is provided by water falling from a height (dams)",
       "[½ mark] Thermal generator: water is heated to produce steam using coal or other sources; the high-pressure steam rotates the armature (nuclear power generator: nuclear fuel is used)",
       "[½ mark] (examples – any two)",

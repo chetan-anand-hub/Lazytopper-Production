@@ -57,9 +57,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Coulomb's law for electrostatic force between two point charges and Newton's law for gravitational force between two stationary point masses, both have inverse-square dependence on the distance between the charges and masses respectively. (a) Compare the strength of these forces by determining the ratio of their magnitudes (i) for an electron and a proton and (ii) for two protons. (b) Estimate the accelerations of electron and proton due to the electrical force of their mutual attraction when they are 1 Å (= 10⁻¹⁰ m) apart. (m_p = 1.67 × 10⁻²⁷ kg, m_e = 9.11 × 10⁻³¹ kg)",
     "solutionSteps": [
-      "[1 mark] (a)(i) F_e/F_G = e²/(4πε₀Gm_em_p) = (9 × 10⁹ × (1.6 × 10⁻¹⁹)²)/(6.67 × 10⁻¹¹ × 9.11 × 10⁻³¹ × 1.67 × 10⁻²⁷).",
+      "[1 mark] (a)(i) F_e/\\(F_{G}\\) = e²/(4πε₀G\\(m_{e}\\)\\(m_{p}\\)) = (9 × 10⁹ × (1.6 × 10⁻¹⁹)²)/(6.67 × 10⁻¹¹ × 9.11 × 10⁻³¹ × 1.67 × 10⁻²⁷).",
       "[1 mark] ≈ 2.4 × 10³⁹.",
-      "[1 mark] (ii) For two protons: e²/(4πε₀Gm_p²) ≈ 1.3 × 10³⁶.",
+      "[1 mark] (ii) For two protons: e²/(4πε₀G\\(m_{p}\\)²) ≈ 1.3 × 10³⁶.",
       "[1 mark] (b) F = e²/(4πε₀r²) = 9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(10⁻¹⁰)² ≈ 2.3 × 10⁻⁸ N.",
       "[1 mark] a_e = F/m_e ≈ 2.5 × 10²² m s⁻² and a_p = F/m_p ≈ 1.4 × 10¹⁹ m s⁻²: gravity is negligible in comparison."
     ],
@@ -171,11 +171,11 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two point charges q₁ and q₂, of magnitude +10⁻⁸ C and −10⁻⁸ C, respectively, are placed 0.1 m apart. Calculate the electric fields at points A, B and C shown in Fig. 1.11.",
     "solutionSteps": [
-      "[1 mark] At A (0.05 m from each): each charge gives 9 × 10⁹ × 10⁻⁸/(0.05)² = 3.6 × 10⁴ N C⁻¹, both towards the right: E_A = 7.2 × 10⁴ N C⁻¹ to the right.",
-      "[1 mark] At B: q₁ gives 3.6 × 10⁴ N C⁻¹ (left) and q₂ at 0.15 m gives 4 × 10³ N C⁻¹ (right): E_B = 3.2 × 10⁴ N C⁻¹ to the left.",
+      "[1 mark] At A (0.05 m from each): each charge gives 9 × 10⁹ × 10⁻⁸/(0.05)² = 3.6 × 10⁴ N C⁻¹, both towards the right: \\(E_{A}\\) = 7.2 × 10⁴ N C⁻¹ to the right.",
+      "[1 mark] At B: q₁ gives 3.6 × 10⁴ N C⁻¹ (left) and q₂ at 0.15 m gives 4 × 10³ N C⁻¹ (right): \\(E_{B}\\) = 3.2 × 10⁴ N C⁻¹ to the left.",
       "[1 mark] At C (0.1 m from each): each gives 9 × 10³ N C⁻¹ along lines at 120° to each other; the resultant is 9 × 10³ N C⁻¹ to the right."
     ],
-    "finalAnswer": "E_A = 7.2 × 10⁴ N C⁻¹ towards the right; E_B = 3.2 × 10⁴ N C⁻¹ towards the left; E_C = 9 × 10³ N C⁻¹ towards the right",
+    "finalAnswer": "\\(E_{A}\\) = 7.2 × 10⁴ N C⁻¹ towards the right; \\(E_{B}\\) = 3.2 × 10⁴ N C⁻¹ towards the left; \\(E_{C}\\) = 9 × 10³ N C⁻¹ towards the right",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 1, Example 1.8",
     "requiresDiagram": true,
@@ -217,8 +217,8 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The electric field components in Fig. 1.24 are Ex = αx^(1/2), Ey = Ez = 0, in which α = 800 N/C m^(1/2). Calculate (a) the flux through the cube, and (b) the charge within the cube. Assume that a = 0.1 m.",
     "solutionSteps": [
-      "[1 mark] Only the two faces perpendicular to x have flux: left face at x = a: φ_L = −E_L a²; right face at x = 2a: φ_R = E_R a².",
-      "[1 mark] φ = a²(E_R − E_L) = αa²[(2a)^(1/2) − a^(1/2)] = αa^(5/2)(√2 − 1) = 800 × (0.1)^(5/2) × 0.414 ≈ 1.05 N m² C⁻¹.",
+      "[1 mark] Only the two faces perpendicular to x have flux: left face at x = a: \\(φ_{L}\\) = −\\(E_{L}\\) a²; right face at x = 2a: \\(φ_{R}\\) = \\(E_{R}\\) a².",
+      "[1 mark] φ = a²(\\(E_{R}\\) − \\(E_{L}\\)) = αa²[(2a)^(1/2) − a^(1/2)] = αa^(5/2)(√2 − 1) = 800 × (0.1)^(5/2) × 0.414 ≈ 1.05 N m² C⁻¹.",
       "[1 mark] (b) Gauss's law: q = ε₀φ = 1.05 × 8.854 × 10⁻¹² ≈ 9.27 × 10⁻¹² C."
     ],
     "finalAnswer": "(a) φ ≈ 1.05 N m² C⁻¹ (b) q ≈ 9.27 × 10⁻¹² C",
@@ -322,9 +322,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Check that the ratio ke²/(Gm_em_p) is dimensionless. Look up a Table of Physical Constants and determine the value of this ratio. What does the ratio signify?",
+    "questionText": "Check that the ratio ke²/(G\\(m_{e}\\)\\(m_{p}\\)) is dimensionless. Look up a Table of Physical Constants and determine the value of this ratio. What does the ratio signify?",
     "solutionSteps": [
-      "[1 mark] [ke²] = [F r²] = N m² and [Gm_em_p] = [F r²] = N m², so the ratio is dimensionless.",
+      "[1 mark] [ke²] = [F r²] = N m² and [G\\(m_{e}\\)\\(m_{p}\\)] = [F r²] = N m², so the ratio is dimensionless.",
       "[1 mark] Value: 9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(6.67 × 10⁻¹¹ × 9.1 × 10⁻³¹ × 1.67 × 10⁻²⁷) ≈ 2.4 × 10³⁹.",
       "[1 mark] It is the ratio of the electric force to the gravitational force between an electron and a proton at the same distance: gravity is negligible in atoms."
     ],
@@ -383,7 +383,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Four point charges q_A = 2 μC, q_B = −5 μC, q_C = 2 μC, and q_D = −5 μC are located at the corners of a square ABCD of side 10 cm. What is the force on a charge of 1 μC placed at the centre of the square?",
+    "questionText": "Four point charges \\(q_{A}\\) = 2 μC, \\(q_{B}\\) = −5 μC, \\(q_{C}\\) = 2 μC, and \\(q_{D}\\) = −5 μC are located at the corners of a square ABCD of side 10 cm. What is the force on a charge of 1 μC placed at the centre of the square?",
     "solutionSteps": [
       "[1 mark] The centre is equidistant from all corners; the forces due to the equal charges at opposite corners A and C are equal and opposite, and likewise for B and D.",
       "[1 mark] So the net force on the 1 μC charge is zero."
@@ -423,7 +423,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two point charges q_A = 3 μC and q_B = −3 μC are located 20 cm apart in vacuum. (a) What is the electric field at the midpoint O of the line AB joining the two charges? (b) If a negative test charge of magnitude 1.5 × 10⁻⁹ C is placed at this point, what is the force experienced by the test charge?",
+    "questionText": "Two point charges \\(q_{A}\\) = 3 μC and \\(q_{B}\\) = −3 μC are located 20 cm apart in vacuum. (a) What is the electric field at the midpoint O of the line AB joining the two charges? (b) If a negative test charge of magnitude 1.5 × 10⁻⁹ C is placed at this point, what is the force experienced by the test charge?",
     "solutionSteps": [
       "[1 mark] (a) Each charge is 0.1 m from O and gives E = 9 × 10⁹ × 3 × 10⁻⁶/(0.1)² = 2.7 × 10⁶ N C⁻¹, both pointing from A towards B.",
       "[1 mark] E = 5.4 × 10⁶ N C⁻¹ along OB.",
@@ -444,7 +444,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A system has two charges q_A = 2.5 × 10⁻⁷ C and q_B = −2.5 × 10⁻⁷ C located at points A: (0, 0, −15 cm) and B: (0, 0, +15 cm), respectively. What are the total charge and electric dipole moment of the system?",
+    "questionText": "A system has two charges \\(q_{A}\\) = 2.5 × 10⁻⁷ C and \\(q_{B}\\) = −2.5 × 10⁻⁷ C located at points A: (0, 0, −15 cm) and B: (0, 0, +15 cm), respectively. What are the total charge and electric dipole moment of the system?",
     "solutionSteps": [
       "[1 mark] Total charge = 2.5 × 10⁻⁷ − 2.5 × 10⁻⁷ = 0.",
       "[1 mark] p = q × 2a = 2.5 × 10⁻⁷ × 0.30 = 7.5 × 10⁻⁸ C m, directed from the negative charge to the positive charge (along −z, from B to A)."
