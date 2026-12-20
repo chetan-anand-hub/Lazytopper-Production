@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { buildComputedFigure, getSolutionFigures } from "./registry";
 import { FigureSvg } from "./render/FigureSvg";
 import { printFigureSrc } from "../components/worksheet/printFigures";
-import { SOLUTION_CASE_CAPTION, SOLUTION_CROP_CAPTION, SOLUTION_FIGURE_CAPTION } from "./SolutionFigure";
+import { SOLUTION_CASE_CAPTION, SOLUTION_CROP_CAPTION, SOLUTION_FIGURE_CAPTION, assetFigureCaption } from "./SolutionFigure";
 
 export function renderPrintSolutionFigure(questionId: string): ReactNode {
   const items: ReactNode[] = [];
@@ -17,6 +17,17 @@ export function renderPrintSolutionFigure(questionId: string): ReactNode {
         <figure key={`crop-${b.part ?? i}`} className="lt-pfig__fig" data-figure-kind="crop">
           <img className="lt-pfig__img" src={printFigureSrc(b.filePath)} alt={b.alt} decoding="sync" />
           <figcaption className="lt-pfig__cap">{`${SOLUTION_CROP_CAPTION}: ${b.source.figure}`}</figcaption>
+        </figure>,
+      );
+      return;
+    }
+    if (b.kind === "asset") {
+      // SOLUTION-DIAGRAMS-1 — an EAGER <img> (html2canvas / the text-PDF path draw only loaded images; waitForImages waits).
+      const cap = assetFigureCaption(b);
+      items.push(
+        <figure key={`asset-${b.part ?? i}`} className="lt-pfig__fig" data-figure-kind="asset">
+          <img className="lt-pfig__img" src={printFigureSrc(b.filePath)} alt={b.alt} decoding="sync" />
+          <figcaption className="lt-pfig__cap">{[cap.main, b.part, cap.extra].filter(Boolean).join(" — ")}</figcaption>
         </figure>,
       );
       return;

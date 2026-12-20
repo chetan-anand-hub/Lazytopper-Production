@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="300" viewBox="0 0 380 300" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Feasible region: 2x + 3y ≤ 6, 3x − 2y ≤ 6, y ≤ 1, x ≥ 0, y ≥ 0</title>
+<desc>The lines 2x + 3y = 6, 3x − 2y = 6 and y = 1 bound the shaded feasible region with corner points O(0, 0), D(2, 0), C(30/13, 6/13), B(3/2, 1) and A(0, 1).</desc>
+<rect width="380" height="300" fill="#ffffff"/>
+<polygon points="223.43,266 251.03,220.22 178.57,166.8 44,166.8 44,266" fill="#1f9d55" fill-opacity="0.2" stroke="#1f9d55" stroke-width="1.4"/>
+<line x1="44" y1="266" x2="370" y2="266" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="370,266 363,269.15 363,262.85" fill="#334155"/>
+<line x1="44" y1="266" x2="44" y2="8" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="44,8 47.15,15 40.85,15" fill="#334155"/>
+<line x1="88.86" y1="263" x2="88.86" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="88.86" y="281" font-size="10" text-anchor="middle" fill="#64748b">0.5</text>
+<line x1="133.71" y1="263" x2="133.71" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="133.71" y="281" font-size="10" text-anchor="middle" fill="#64748b">1</text>
+<line x1="178.57" y1="263" x2="178.57" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="178.57" y="281" font-size="10" text-anchor="middle" fill="#64748b">1.5</text>
+<line x1="223.43" y1="263" x2="223.43" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="223.43" y="281" font-size="10" text-anchor="middle" fill="#64748b">2</text>
+<line x1="268.29" y1="263" x2="268.29" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="268.29" y="281" font-size="10" text-anchor="middle" fill="#64748b">2.5</text>
+<line x1="313.14" y1="263" x2="313.14" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="313.14" y="281" font-size="10" text-anchor="middle" fill="#64748b">3</text>
+<line x1="358" y1="263" x2="358" y2="269" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="358" y="281" font-size="10" text-anchor="middle" fill="#64748b">3.5</text>
+<line x1="41" y1="216.4" x2="47" y2="216.4" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="219.9" font-size="10" text-anchor="end" fill="#64748b">0.5</text>
+<line x1="41" y1="166.8" x2="47" y2="166.8" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="170.3" font-size="10" text-anchor="end" fill="#64748b">1</text>
+<line x1="41" y1="117.2" x2="47" y2="117.2" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="120.7" font-size="10" text-anchor="end" fill="#64748b">1.5</text>
+<line x1="41" y1="67.6" x2="47" y2="67.6" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="71.1" font-size="10" text-anchor="end" fill="#64748b">2</text>
+<line x1="41" y1="18" x2="47" y2="18" stroke="#334155" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="21.5" font-size="10" text-anchor="end" fill="#64748b">2.5</text>
+<text x="366" y="258" font-size="12" text-anchor="middle" fill="#15233a" font-style="italic">x</text>
+<text x="54" y="16" font-size="12" text-anchor="start" fill="#15233a" font-style="italic">y</text>
+<line x1="44" y1="67.6" x2="313.14" y2="266" stroke="#15233a" stroke-width="1.5" stroke-linecap="round"/>
+<text x="81.68" y="89.38" font-size="11" text-anchor="middle" fill="#15233a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2x + 3y = 6</text>
+<line x1="223.43" y1="266" x2="358" y2="42.8" stroke="#15233a" stroke-width="1.5" stroke-linecap="round"/>
+<text x="336.47" y="78.51" font-size="11" text-anchor="middle" fill="#15233a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3x − 2y = 6</text>
+<line x1="44" y1="166.8" x2="358" y2="166.8" stroke="#15233a" stroke-width="1.5" stroke-linecap="round"/>
+<text x="326.6" y="160.8" font-size="11" text-anchor="middle" fill="#15233a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y = 1</text>
+<circle cx="44" cy="266" r="3.2" fill="#15233a"/>
+<text x="40" y="282" font-size="11" text-anchor="end" fill="#15233a" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">O(0, 0)</text>
+<circle cx="223.43" cy="266" r="3.2" fill="#15233a"/>
+<text x="219.43" y="260" font-size="11" text-anchor="end" fill="#15233a" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">D(2, 0)</text>
+<circle cx="251.03" cy="220.22" r="3.2" fill="#15233a"/>
+<text x="258.03" y="224.22" font-size="11" text-anchor="start" fill="#15233a" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C(30/13, 6/13)</text>
+<circle cx="178.57" cy="166.8" r="3.2" fill="#15233a"/>
+<text x="183.57" y="158.8" font-size="11" text-anchor="start" fill="#15233a" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">B(3/2, 1)</text>
+<circle cx="44" cy="166.8" r="3.2" fill="#15233a"/>
+<text x="51" y="180.8" font-size="11" text-anchor="start" fill="#15233a" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A(0, 1)</text>
+</svg>

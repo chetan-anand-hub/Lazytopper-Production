@@ -8,8 +8,9 @@
  *
  * Styling: the scorecard's own .lt-sc__nfna / .lt-sc__rv* classes (ResultsScorecard's stylesheet).
  */
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { MathText } from "../question/MathText";
+import { lazyWithRetry } from "../../lib/lazyWithRetry";
 import {
   REVEAL_ALL_ACTION,
   REVEAL_ANSWER_ACTION,
@@ -19,6 +20,9 @@ import {
   REVEAL_CONFIRM_YES,
 } from "../../lib/revealAnswerCopy";
 import type { ScorecardRevealAnswer } from "./scorecardVariants";
+
+/** SOLUTION-DIAGRAMS-1 — the revealed answer's reference diagram (lazy: the diagrams registry never ships with the scorecard). */
+const SolutionFigure = lazyWithRetry(() => import("../../diagrams/SolutionFigure"));
 
 const marks = (n: number) => `${n} mark${n === 1 ? "" : "s"}`;
 
@@ -179,6 +183,11 @@ export default function RevealAnswerBlock({ block, nested = false }: { block: Sc
                   ))}
                 </div>
               )}
+              {r.model.questionId && !r.model.generated ? (
+                <Suspense fallback={null}>
+                  <SolutionFigure questionId={r.model.questionId} />
+                </Suspense>
+              ) : null}
               {r.model.finalAnswer && (
                 <div className="lt-sc__rv-final">
                   Answer: <MathText text={r.model.finalAnswer} />

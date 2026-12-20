@@ -328,6 +328,44 @@ describe("StudentsAdminPage — list", () => {
     expect(at("g-plain")).not.toContain("gclid");
   });
 
+  it("★ ADMIN-SET-CLASS-1: a mismatch badge + Set class control in the Class cell; the Class check filter refetches; a set class reloads the list", async () => {
+    let setClassPosts = 0;
+    routeFn = (url) => {
+      if (url.includes("/summary")) return { status: 200, body: SUMMARY };
+      return {
+        status: 200,
+        body: listBody([
+          row("stuC12", { studentClass: null, c12SourceNoClass: true, source: { utm_campaign: "c12_std_search", landing: "/class-12/maths", gclid: true, fbclid: false } }),
+          row("stu10", { studentClass: "10", c12SourceNoClass: false }),
+        ]),
+      };
+    };
+    const base = fetchMock.getMockImplementation()!;
+    fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
+      if (url === "/api/admin/students/set-class") {
+        setClassPosts += 1;
+        return { status: 200, ok: true, json: async () => ({ ok: true, uid: "stuC12", changed: true, fromClass: null, toClass: "12", signupClassSet: false }) } as Response;
+      }
+      return base(url, init);
+    });
+    render(<StudentsAdminPage />);
+    await screen.findAllByTestId("sa-row");
+    expect(screen.getAllByTestId("sa-class-mismatch")).toHaveLength(1);
+    expect(screen.getAllByTestId("sa-setclass")).toHaveLength(2);
+    fireEvent.change(screen.getByLabelText("Class check"), { target: { value: "c12-no-class" } });
+    await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).includes("classCheck=c12-no-class"))).toBe(true));
+    await screen.findAllByTestId("sa-row");
+    const listCalls = () => fetchMock.mock.calls.filter(([u]) => String(u).startsWith("/api/admin/students?")).length;
+    const before = listCalls();
+    fireEvent.click(screen.getAllByRole("button", { name: "Set class" })[0]);
+    expect(screen.queryByRole("region", { name: "Student detail" })).toBeNull(); // the row click did not open the detail panel
+    fireEvent.change(screen.getByLabelText("Reason (required)"), { target: { value: "C12 ad before #2177" } });
+    fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
+    await waitFor(() => expect(setClassPosts).toBe(1));
+    await waitFor(() => expect(listCalls()).toBeGreaterThan(before));
+    fetchMock.mockImplementation(base);
+  });
+
   it("filters refetch with period and plan; an empty result says so", async () => {
     routeFn = (url) => {
       if (url.includes("/summary")) return { status: 200, body: SUMMARY };
