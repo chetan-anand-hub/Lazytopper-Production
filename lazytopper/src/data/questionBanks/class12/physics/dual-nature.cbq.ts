@@ -17,14 +17,14 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) An electron of mass m and a photon carry the same energy E. What is the ratio of de Broglie wavelength associated with the electron to the wavelength of the photon?\n(b) Why do macroscopic objects in our daily life not show wave-like properties whereas in the sub-atomic domain the wave-like character is significant?",
     "solutionSteps": [
-      "[1 mark] (a) λ_e = h/√(2mE) and λ_ph = hc/E, so λ_e/λ_ph = E/(c√(2mE)) = (1/c)√(E/2m)",
+      "[1 mark] (a) \\(λ_{e}\\) = h/√(2mE) and \\(λ_{\\mathrm{ph}}\\) = hc/E, so \\(λ_{e}\\)/\\(λ_{\\mathrm{ph}}\\) = E/(c√(2mE)) = (1/c)√(E/2m)",
       "[1 mark] (b) For macroscopic objects the mass is so large that λ = h/mv is extremely small (h is tiny) and unobservable; for sub-atomic particles λ is comparable to atomic dimensions, so wave-like behaviour is significant"
     ],
     "authoredStepIdx": [
       0,
       1
     ],
-    "finalAnswer": "λ_e/λ_ph = (1/c)√(E/2m)",
+    "finalAnswer": "\\(λ_{e}\\)/\\(λ_{\\mathrm{ph}}\\) = (1/c)√(E/2m)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q2"
   },
@@ -50,7 +50,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       1,
       2
     ],
-    "finalAnswer": "K1 = hν − 2.3 eV (K), K2 = hν − 4.3 eV (Al); slope = h",
+    "finalAnswer": "K₁ = hν − 2.3 eV (K), K₂ = hν − 4.3 eV (Al); slope = h",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q9",
     "requiresDiagram": true,
@@ -67,7 +67,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Given below are two charged subatomic particles P and Q, that are accelerated through same potential difference V.\nHere,\nMasses: m_P = m_Q\nCharges: ½ q_P = q_Q\nWhich of the two sub atomic particles will have longer de Broglie wavelength?",
+    "questionText": "Given below are two charged subatomic particles P and Q, that are accelerated through same potential difference V.\nHere,\nMasses: \\(m_{P}\\) = \\(m_{Q}\\)\nCharges: ½ \\(q_{P}\\) = \\(q_{Q}\\)\nWhich of the two sub atomic particles will have longer de Broglie wavelength?",
     "options": [
       "Particle P, because it has the greater momentum",
       "Particle Q, because it has the greater momentum",
@@ -76,7 +76,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     ],
     "answer": "Particle Q, because it has the smaller momentum",
     "solutionSteps": [
-      "[1 mark] Option D: Momentum p = √(2mqV) and λ = h/p; since q_Q < q_P with equal mass and V, particle Q has smaller momentum and therefore a longer de Broglie wavelength."
+      "[1 mark] Option D: Momentum p = √(2mqV) and λ = h/p; since \\(q_{Q}\\) < \\(q_{P}\\) with equal mass and V, particle Q has smaller momentum and therefore a longer de Broglie wavelength."
     ],
     "finalAnswer": "D. Particle Q, because it has the smaller momentum",
     "isCompetencyBased": true,
@@ -114,7 +114,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) Give reason: A radiation of wavelength λ < λ_threshold incident on a metal sphere placed on an insulated stand results in the emission of photoelectrons for some time and then stops.\n(b) In the photoelectric experiment apparatus containing the collector and the emitter plate, a saturated photoelectron current is observed. If an external electric field is applied in the direction opposite to the motion of the photoelectrons, what is the change observed in each of the following? Give reasons.\ni. The saturation value of the photocurrent\nii. The kinetic energy of the photoelectrons striking the collector plate",
+    "questionText": "(a) Give reason: A radiation of wavelength λ < \\(λ_{\\mathrm{threshold}}\\) incident on a metal sphere placed on an insulated stand results in the emission of photoelectrons for some time and then stops.\n(b) In the photoelectric experiment apparatus containing the collector and the emitter plate, a saturated photoelectron current is observed. If an external electric field is applied in the direction opposite to the motion of the photoelectrons, what is the change observed in each of the following? Give reasons.\ni. The saturation value of the photocurrent\nii. The kinetic energy of the photoelectrons striking the collector plate",
     "solutionSteps": [
       "[1 mark] (a) Incident wavelength lower than threshold emits photoelectrons from the valence band; once all valence electrons are emitted (or as the insulated sphere acquires positive potential), photoemission stops because the incident radiation does not supply sufficient energy to eject further electrons.",
       "[1 mark] (b)(i) The saturation value of the photocurrent remains constant because the rate at which photoelectrons are emitted per unit time remains unchanged.",
@@ -189,14 +189,14 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "λ_α and λ_p are the wavelengths associated with a moving alpha particle and a proton respectively. Obtain the relation between velocities of the two particles for which,\n(a) λ_α > λ_p\n(b) λ_α = λ_p",
+    "questionText": "\\(λ_{α}\\) and \\(λ_{p}\\) are the wavelengths associated with a moving alpha particle and a proton respectively. Obtain the relation between velocities of the two particles for which,\n(a) \\(λ_{α}\\) > \\(λ_{p}\\)\n(b) \\(λ_{α}\\) = \\(λ_{p}\\)",
     "solutionSteps": [
-      "[½ mark] Write de Broglie wavelength expressions: λ_p = h / (m_p v_p) and λ_α = h / (m_α v_α).",
-      "[½ mark] Use mass relation m_α = 4 m_p, so λ_α = h / (4 m_p v_α).",
-      "[½ mark] (a) For λ_α > λ_p: h / (4 m_p v_α) > h / (m_p v_p) ⇒ v_p > 4 v_α.",
-      "[½ mark] (b) For λ_α = λ_p: h / (4 m_p v_α) = h / (m_p v_p) ⇒ v_p = 4 v_α."
+      "[½ mark] Write de Broglie wavelength expressions: \\(λ_{p}\\) = h / (m_p v_p) and \\(λ_{α}\\) = h / (\\(m_{α}\\) \\(v_{α}\\)).",
+      "[½ mark] Use mass relation \\(m_{α}\\) = 4 m_p, so \\(λ_{α}\\) = h / (4 m_p \\(v_{α}\\)).",
+      "[½ mark] (a) For \\(λ_{α}\\) > \\(λ_{p}\\): h / (4 m_p \\(v_{α}\\)) > h / (m_p v_p) ⇒ v_p > 4 \\(v_{α}\\).",
+      "[½ mark] (b) For \\(λ_{α}\\) = \\(λ_{p}\\): h / (4 m_p \\(v_{α}\\)) = h / (m_p v_p) ⇒ v_p = 4 \\(v_{α}\\)."
     ],
-    "finalAnswer": "(a) v_p > 4 v_α; (b) v_p = 4 v_α",
+    "finalAnswer": "(a) v_p > 4 \\(v_{α}\\); (b) v_p = 4 \\(v_{α}\\)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q18"
   },
@@ -259,10 +259,10 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two particles A and B of de Broglie wavelengths λ₁ and λ₂ combine to form a particle C. The process conserves momentum. Find the de Broglie wavelength of the particle C. (The motion is one dimensional).",
     "solutionSteps": [
-      "[1 mark] p_C = |p_A| + |p_B| = h/λ_A + h/λ_B = h/λ_C",
-      "[1 mark] λ_C = (λ_A λ_B) / (λ_A + λ_B) (or λ₁λ₂/(λ₁ + λ₂))"
+      "[1 mark] \\(p_{C}\\) = |\\(p_{A}\\)| + |\\(p_{B}\\)| = h/\\(λ_{A}\\) + h/\\(λ_{B}\\) = h/\\(λ_{C}\\)",
+      "[1 mark] \\(λ_{C}\\) = (\\(λ_{A}\\) \\(λ_{B}\\)) / (\\(λ_{A}\\) + \\(λ_{B}\\)) (or λ₁λ₂/(λ₁ + λ₂))"
     ],
-    "finalAnswer": "λ_C = λ₁λ₂ / (λ₁ + λ₂)",
+    "finalAnswer": "\\(λ_{C}\\) = λ₁λ₂ / (λ₁ + λ₂)",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q17"
   },
@@ -280,7 +280,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "questionText": "French physicist Louis Victor de Broglie in 1924 put forward the bold hypothesis that moving particles of matter should display wave-like properties under suitable conditions. He reasoned that nature was symmetrical and that the two basic physical entities matter and energy, must have symmetrical character. If radiation shows dual aspects, so should matter. de Broglie proposed that the wave length λ associated with a particle of momentum p is given as λ = h/p = h/mv. From this equation λ is smaller for a heavier particle (large m) or more energetic particle (large v). de Broglie wavelength of an electron accelerated by a potential difference 'V' can be calculated by λ = 12.27/√V Å.\n1. Which of the following is not an electromagnetic wave?\n(a) Matter wave (b) X Rays (c) Radio wave (d) Ultraviolet\n2. The temperature at which average de-Broglie wavelength of helium atom becomes 0.5 nm is\n(a) 6.6 K (b) 7.1 K (c) 279.6 K (d) 280.1 K\n3. (a) An electron, proton and alpha particle, all are accelerated with same potential difference V volt. The particle with minimum de Broglie wavelength will be\n(a) electron (b) proton (c) alpha particle (d) deutron\nOR\n3. (b) A photon of wavelength λ (less than threshold wavelength λ₀) is incident on a metal surface of work function W₀. The de-Broglie wavelength of the ejected electron of mass m is\n(a) h[2m(hc/λ − W₀)] (b) h / [2m(hc/λ − W₀)] (c) h / √[2m(hc/λ − W₀)] (d) 1 / [h√(2m(hc/λ − W₀))]\n4. Determine the velocity of a de-Broglie wave of wavelength λ = h/mv where m is the mass of the particle and v is the velocity of particle.\n(a) (v + c) (b) (c − v) (c) v²/c (d) c²/v\nwhere c is the speed of light in vacuum",
     "solutionSteps": [
       "[1 mark] (i) Option (a): Matter wave.",
-      "[1 mark] (ii) Option (a): 6.6 K (using λ = h / √(3 m k_B T)).",
+      "[1 mark] (ii) Option (a): 6.6 K (using λ = h / √(3 m \\(k_{B}\\) T)).",
       "[1 mark] (iii)(a) Option (c): alpha particle; OR (iii)(b) Option (c): h / √[2m(hc/λ − W₀)].",
       "[1 mark] (iv) Option (d): c²/v (phase velocity v_p = νλ = (mc²/h)(h/mv) = c²/v)."
     ],
@@ -431,8 +431,8 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In a photoelectric effect experiment, the graph of stopping potential V versus reciprocal of wavelength λ of incident light for a given material is plotted below.\nIf the existing material is replaced with another material and the intensity of the light is increased, which of the following is most likely to happen?",
     "options": [
-      "The slope theta of the line will increase.",
-      "The slope theta of the line will decrease.",
+      "The slope θ of the line will increase.",
+      "The slope θ of the line will decrease.",
       "There will not be any change in the graph.",
       "The line will cut the 1/λ axis at a different point."
     ],
@@ -466,7 +466,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     ],
     "answer": "0.1242×10⁻² eV",
     "solutionSteps": [
-      "[1 mark] Option A: To respond to all heat radiations, the work function must not exceed the minimum photon energy: φ_max = hν_min = 4.14×10⁻¹⁵ × 3×10¹¹ = 1.242×10⁻³ eV = 0.1242×10⁻² eV."
+      "[1 mark] Option A: To respond to all heat radiations, the work function must not exceed the minimum photon energy: \\(φ_{\\mathrm{max}}\\) = h\\(ν_{\\mathrm{min}}\\) = 4.14×10⁻¹⁵ × 3×10¹¹ = 1.242×10⁻³ eV = 0.1242×10⁻² eV."
     ],
     "finalAnswer": "A. 0.1242×10⁻² eV",
     "isCompetencyBased": true,
@@ -629,11 +629,11 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) How does Einstein's photoelectric equation provide an explanation for the concept of the threshold frequency in the context of the photoelectric effect?\n(b) Why do all the electrons emitted during a photoelectric emission not have the same kinetic energy? Give any TWO reasons.",
     "solutionSteps": [
-      "[1 mark] (a) Einstein's photoelectric equation: KE_max = hν − φ. If hν < φ, KE_max would be negative, which is not physically meaningful. Thus ν > φ/h for the photoelectric effect to take place, where ν_th = φ/h is the threshold frequency.",
+      "[1 mark] (a) Einstein's photoelectric equation: K\\(E_{\\mathrm{max}}\\) = hν − φ. If hν < φ, K\\(E_{\\mathrm{max}}\\) would be negative, which is not physically meaningful. Thus ν > φ/h for the photoelectric effect to take place, where \\(ν_{\\mathrm{th}}\\) = φ/h is the threshold frequency.",
       "[1 mark] (b)(i) Electrons in a material are bound to the atoms by different amounts of energy (surface electrons have weaker binding energies than deeper ones), so a photon must overcome both the work function and the electron's binding energy.",
       "[1 mark] (b)(ii) Electrons might lose some of their kinetic energy due to interactions/collisions with other particles in the material before escaping."
     ],
-    "finalAnswer": "(a) KE_max = hν − φ ≥ 0 requires ν ≥ φ/h = ν_th; (b) Different binding energies of electrons at different depths and energy loss via collisions before escaping.",
+    "finalAnswer": "(a) K\\(E_{\\mathrm{max}}\\) = hν − φ ≥ 0 requires ν ≥ φ/h = \\(ν_{\\mathrm{th}}\\); (b) Different binding energies of electrons at different depths and energy loss via collisions before escaping.",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q151"
   },
@@ -648,11 +648,11 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A photoelectric emission apparatus with an unknown metal is irradiated with 200 nm light. The photocurrent becomes zero at the collector plate potential of -0.80 V.\nDetermine the work function of the unknown metal.\nTake h = 4.13×10⁻¹⁵ eV-s.",
+    "questionText": "A photoelectric emission apparatus with an unknown metal is irradiated with 200 nm light. The photocurrent becomes zero at the collector plate potential of −0.80 V.\nDetermine the work function of the unknown metal.\nTake h = 4.13×10⁻¹⁵ eV-s.",
     "solutionSteps": [
-      "[½ mark] Maximum KE of the emitted photoelectrons: KE_max = eΔV = e × 0.8 = 0.8 eV.",
-      "[½ mark] Work function = hν − KE_max = (hc/λ) − KE_max.",
-      "[1 mark] Work function = (4.13×10⁻¹⁵ × 3×10⁸)/λ − KE_max = (12.40×10⁻⁷ eV-m)/λ − 0.8 eV = (1240 eV-nm)/(200 nm) − 0.8 eV = 5.4 eV."
+      "[½ mark] Maximum KE of the emitted photoelectrons: K\\(E_{\\mathrm{max}}\\) = eΔV = e × 0.8 = 0.8 eV.",
+      "[½ mark] Work function = hν − K\\(E_{\\mathrm{max}}\\) = (hc/λ) − K\\(E_{\\mathrm{max}}\\).",
+      "[1 mark] Work function = (4.13×10⁻¹⁵ × 3×10⁸)/λ − K\\(E_{\\mathrm{max}}\\) = (12.40×10⁻⁷ eV-m)/λ − 0.8 eV = (1240 eV-nm)/(200 nm) − 0.8 eV = 5.4 eV."
     ],
     "finalAnswer": "5.4 eV",
     "isCompetencyBased": false,
@@ -698,7 +698,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     ],
     "answer": "The photoelectrons produced by a monochromatic incident light incident on the metal surface have a spread of kinetic energies.",
     "solutionSteps": [
-      "[1 mark] Option D: Electrons ejected from different depths lose varying amounts of energy before escaping, resulting in a spread of kinetic energies from 0 to KE_max."
+      "[1 mark] Option D: Electrons ejected from different depths lose varying amounts of energy before escaping, resulting in a spread of kinetic energies from 0 to K\\(E_{\\mathrm{max}}\\)."
     ],
     "finalAnswer": "D. The photoelectrons produced by a monochromatic incident light incident on the metal surface have a spread of kinetic energies.",
     "isCompetencyBased": false,
@@ -750,7 +750,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     ],
     "answer": "only photoelectric current",
     "solutionSteps": [
-      "[1 mark] Option A: Increasing intensity at constant frequency increases the number of emitted photoelectrons (photoelectric current) while KE_max, momentum, and de Broglie wavelength remain unchanged."
+      "[1 mark] Option A: Increasing intensity at constant frequency increases the number of emitted photoelectrons (photoelectric current) while K\\(E_{\\mathrm{max}}\\), momentum, and de Broglie wavelength remain unchanged."
     ],
     "finalAnswer": "A. only photoelectric current",
     "isCompetencyBased": false,
@@ -776,7 +776,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     ],
     "answer": "Only III is correct",
     "solutionSteps": [
-      "[1 mark] Option B: Since v₁ > v₂, KE_max1 > KE_max2 (III is correct), which implies f₁ > f₂ and λ₁ < λ₂ (I and II are incorrect)."
+      "[1 mark] Option B: Since v₁ > v₂, K\\(E_{\\mathrm{max1}}\\) > K\\(E_{\\mathrm{max2}}\\) (III is correct), which implies f₁ > f₂ and λ₁ < λ₂ (I and II are incorrect)."
     ],
     "finalAnswer": "B. Only III is correct",
     "isCompetencyBased": true,
@@ -796,8 +796,8 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "questionText": "Given are the work functions of two materials.\nMaterial | Work function (eV)\nSodium | 2.4\nZinc | 4.3\nA radiation of wavelength 400 nm is made to fall on each of the above materials. In which of the two materials is the photoelectric emission observed?\nTake h = 4.1 × 10⁻¹⁵ eV-s",
     "solutionSteps": [
       "[1 mark] Threshold wavelength, λ = hc/Φ₀ = (4.1 × 10⁻¹⁵ × 3 × 10⁸)/Φ₀ = (12.3 × 10⁻⁷)/Φ₀ m.",
-      "[1 mark] For sodium, λ = (12.3 × 10⁻⁷)/2.4 = 5.12 × 10⁻⁷ m = 512 nm. Since λ_incident < λ_threshold, photoelectric emission is observed in sodium.",
-      "[1 mark] For zinc, λ = (12.3 × 10⁻⁷)/4.3 = 286 nm. Since λ_incident > λ_threshold, no photoelectric emission is observed in zinc."
+      "[1 mark] For sodium, λ = (12.3 × 10⁻⁷)/2.4 = 5.12 × 10⁻⁷ m = 512 nm. Since \\(λ_{\\mathrm{incident}}\\) < \\(λ_{\\mathrm{threshold}}\\), photoelectric emission is observed in sodium.",
+      "[1 mark] For zinc, λ = (12.3 × 10⁻⁷)/4.3 = 286 nm. Since \\(λ_{\\mathrm{incident}}\\) > \\(λ_{\\mathrm{threshold}}\\), no photoelectric emission is observed in zinc."
     ],
     "finalAnswer": "Photoelectric emission is observed in Sodium only (not in Zinc).",
     "isCompetencyBased": true,
@@ -816,7 +816,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A light of wavelength 330 nm causes photoelectric emission from a metal of work function 1 eV. What value of collector potential would stop the photoemission? Take hc = 1240 eV-nm",
     "solutionSteps": [
-      "[1 mark] Equation: Φ₀ = hν − KE_max = (hc/λ) − KE_max. Here KE_max = eV₀ where V₀ is the stopping potential applied to the collector plate, so Φ₀ = (hc/λ) − eV₀.",
+      "[1 mark] Equation: Φ₀ = hν − K\\(E_{\\mathrm{max}}\\) = (hc/λ) − K\\(E_{\\mathrm{max}}\\). Here K\\(E_{\\mathrm{max}}\\) = eV₀ where V₀ is the stopping potential applied to the collector plate, so Φ₀ = (hc/λ) − eV₀.",
       "[1 mark] V₀ = (hc/eλ) − (Φ₀/e) = (1240 eV-nm)/(330 nm × e) − (1 eV)/e = 3.75 − 1 = 2.75 volt."
     ],
     "finalAnswer": "2.75 V",

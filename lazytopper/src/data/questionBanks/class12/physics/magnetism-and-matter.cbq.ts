@@ -15,18 +15,18 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Two blocks of different materials are placed in a uniform magnetic field B. The magnetic field lines passing through the two blocks are represented as follows.\nIdentify the suitable values of relative permeability μᵣ and magnetic susceptibility χ for the materials I and II.",
+    "questionText": "Two blocks of different materials are placed in a uniform magnetic field B. The magnetic field lines passing through the two blocks are represented as follows.\nIdentify the suitable values of relative permeability \\(μ_{r}\\) and magnetic susceptibility χ for the materials I and II.",
     "options": [
-      "For I: μᵣ > 1, χ < 0, For II: μᵣ < 1, χ > 0",
-      "For I: μᵣ < 1, χ = 0, For II: μᵣ > 1, χ = 0",
-      "For I: μᵣ = 0, χ = 1, For II: μᵣ = 1, χ = 0",
-      "For I: μᵣ < 1, χ < 0, For II: μᵣ > 1, χ > 0"
+      "For I: \\(μ_{r}\\) > 1, χ < 0, For II: \\(μ_{r}\\) < 1, χ > 0",
+      "For I: \\(μ_{r}\\) < 1, χ = 0, For II: \\(μ_{r}\\) > 1, χ = 0",
+      "For I: \\(μ_{r}\\) = 0, χ = 1, For II: \\(μ_{r}\\) = 1, χ = 0",
+      "For I: \\(μ_{r}\\) < 1, χ < 0, For II: \\(μ_{r}\\) > 1, χ > 0"
     ],
-    "answer": "For I: μᵣ < 1, χ < 0, For II: μᵣ > 1, χ > 0",
+    "answer": "For I: \\(μ_{r}\\) < 1, χ < 0, For II: \\(μ_{r}\\) > 1, χ > 0",
     "solutionSteps": [
-      "[1 mark] Option D: Block I expels magnetic field lines (diamagnetic: μᵣ < 1, χ < 0) and block II concentrates them (paramagnetic/ferromagnetic: μᵣ > 1, χ > 0)."
+      "[1 mark] Option D: Block I expels magnetic field lines (diamagnetic: \\(μ_{r}\\) < 1, χ < 0) and block II concentrates them (paramagnetic/ferromagnetic: \\(μ_{r}\\) > 1, χ > 0)."
     ],
-    "finalAnswer": "D. For I: μᵣ < 1, χ < 0, For II: μᵣ > 1, χ > 0",
+    "finalAnswer": "D. For I: \\(μ_{r}\\) < 1, χ < 0, For II: \\(μ_{r}\\) > 1, χ > 0",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q7",
     "alsoIn": [
@@ -167,12 +167,12 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A current-carrying solenoid of 50 turns/cm carries a current of 2 A.\na. Find the magnetic intensity H at the center of the solenoid.\nb. A material P of magnetic susceptibility χ_p = 5 × 10⁻³ is introduced as the core of the solenoid. Is the material P diamagnetic, paramagnetic or ferromagnetic? Find the magnetization M developed in the core.\nc. The material P is now replaced by the material Q of magnetic susceptibility χ_q = 5 × 10³. Is the material Q diamagnetic, paramagnetic or ferromagnetic?\nd. Mention the type of magnetic material that has\n(i) M >> H\n(ii) M << H",
+    "questionText": "A current-carrying solenoid of 50 turns/cm carries a current of 2 A.\na. Find the magnetic intensity H at the center of the solenoid.\nb. A material P of magnetic susceptibility \\(χ_{p}\\) = 5 × 10⁻³ is introduced as the core of the solenoid. Is the material P diamagnetic, paramagnetic or ferromagnetic? Find the magnetization M developed in the core.\nc. The material P is now replaced by the material Q of magnetic susceptibility \\(χ_{q}\\) = 5 × 10³. Is the material Q diamagnetic, paramagnetic or ferromagnetic?\nd. Mention the type of magnetic material that has\n(i) M >> H\n(ii) M << H",
     "solutionSteps": [
       "[½ mark] a. Magnetic intensity, H = nI = 50 × 100 × 2 = 10⁴ A/m.",
-      "[½ mark] b. Since χ_p = 5 × 10⁻³ is small and positive, material P is paramagnetic.",
-      "[½ mark] Magnetization M developed in P: M = χ_p H = 5 × 10⁻³ × 10⁴ = 50 A/m.",
-      "[½ mark] c. Since χ_q = 5 × 10³ is large and positive, material Q is ferromagnetic.",
+      "[½ mark] b. Since \\(χ_{p}\\) = 5 × 10⁻³ is small and positive, material P is paramagnetic.",
+      "[½ mark] Magnetization M developed in P: M = \\(χ_{p}\\) H = 5 × 10⁻³ × 10⁴ = 50 A/m.",
+      "[½ mark] c. Since \\(χ_{q}\\) = 5 × 10³ is large and positive, material Q is ferromagnetic.",
       "[1 mark] d. (i) Ferromagnetic material has magnetization M >> H [½ mark]; (ii) Paramagnetic material has magnetization M << H [½ mark]."
     ],
     "finalAnswer": "a. 10⁴ A/m; b. Paramagnetic, 50 A/m; c. Ferromagnetic; d. (i) Ferromagnetic, (ii) Paramagnetic",
@@ -255,7 +255,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     ],
     "answer": "A is true but R is false",
     "solutionSteps": [
-      "[1 mark] Option C: Magnetic monopoles do not exist whereas isolated electric charges do (A is true); Gauss's law gives zero net magnetic flux through any closed surface, but electric flux equals q_enclosed/ε₀ and is not always zero (R is false)."
+      "[1 mark] Option C: Magnetic monopoles do not exist whereas isolated electric charges do (A is true); Gauss's law gives zero net magnetic flux through any closed surface, but electric flux equals \\(q_{\\mathrm{enclosed}}\\)/ε₀ and is not always zero (R is false)."
     ],
     "finalAnswer": "C",
     "isCompetencyBased": false,
@@ -272,14 +272,14 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Read the following information.\nEach of the orbiting electrons in an atom contributes towards the orbital magnetic moment. In a diamagnetic material, the resultant magnetic moment of each atom is zero. When exposed to an external magnetic field, the diamagnetic substance experiences repulsion.\nAnswer the following:\n(a) Why are diamagnetic materials repelled when placed in an external field? Give an explanation basis the changes that occur to the orbital magnetic moment of the electrons.\n(b) In contrast to a diamagnetic material, how does a material with each individual atom having a non-zero magnetic dipole moment but all atoms aligned in random directions, respond to an external magnetic field? What are such materials known as?\n(c) In the material identified in (b) what is the effect of fall in temperature and rise in applied magnetic field intensity?\n(d) What does the value μ_r = 0 signify in a magnetic material? Find χ of such material. What are such materials known as?",
+    "questionText": "Read the following information.\nEach of the orbiting electrons in an atom contributes towards the orbital magnetic moment. In a diamagnetic material, the resultant magnetic moment of each atom is zero. When exposed to an external magnetic field, the diamagnetic substance experiences repulsion.\nAnswer the following:\n(a) Why are diamagnetic materials repelled when placed in an external field? Give an explanation basis the changes that occur to the orbital magnetic moment of the electrons.\n(b) In contrast to a diamagnetic material, how does a material with each individual atom having a non-zero magnetic dipole moment but all atoms aligned in random directions, respond to an external magnetic field? What are such materials known as?\n(c) In the material identified in (b) what is the effect of fall in temperature and rise in applied magnetic field intensity?\n(d) What does the value \\(μ_{r}\\) = 0 signify in a magnetic material? Find χ of such material. What are such materials known as?",
     "solutionSteps": [
       "[1 mark] (a) When an external magnetic field B is applied to a diamagnetic material, the electrons with an orbital magnetic moment in the same direction as B slow down whereas the ones in the direction opposite to B speed up. The diamagnetic material develops a net non-zero magnetic moment in the direction opposite to the applied B, resulting in repulsion.",
       "[½ mark] (b) Each atom with a net non-zero magnetic moment aligns parallel to the applied magnetic field B, so the material experiences attraction.",
       "[½ mark] They are known as paramagnetic materials.",
       "[½ mark] (c) With the fall in temperature and rise in the applied magnetic field intensity B, the magnetization intensity M of the paramagnetic material increases until all dipole moments are perfectly aligned to B, reaching magnetic saturation.",
-      "[½ mark] (d) If μ_r = 0, the net magnetic field inside the material B = μH = μ₀μ_r H = 0, meaning the material repels all external magnetic field lines.",
-      "[½ mark] As μ_r = 1 + χ, μ_r = 0 implies χ = −1.",
+      "[½ mark] (d) If \\(μ_{r}\\) = 0, the net magnetic field inside the material B = μH = μ₀\\(μ_{r}\\) H = 0, meaning the material repels all external magnetic field lines.",
+      "[½ mark] As \\(μ_{r}\\) = 1 + χ, \\(μ_{r}\\) = 0 implies χ = −1.",
       "[½ mark] Such materials are known as perfectly diamagnetic materials or superconductors."
     ],
     "finalAnswer": "(a) Opposite induced moment due to change in orbital speeds causes repulsion; (b) Attracted, paramagnetic materials; (c) Magnetisation increases until magnetic saturation; (d) Complete expulsion of field lines (B = 0), χ = −1, perfectly diamagnetic materials / superconductors.",
@@ -323,16 +323,16 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Consider the standard values of magnetic properties of three unknown metals.\nMetal P: μᵣ = 1.0003, χ = 3×10⁻⁴ SI units\nMetal Q: μᵣ = 0.99, χ = −9.63 SI units\nMetal R: μᵣ = 5000, χ = 4.9×10³ SI units\nIdentify which of the following does NOT suggest the expected behaviour of these metals.",
+    "questionText": "Consider the standard values of magnetic properties of three unknown metals.\nMetal P: \\(μ_{r}\\) = 1.0003, χ = 3×10⁻⁴ SI units\nMetal Q: \\(μ_{r}\\) = 0.99, χ = −9.63 SI units\nMetal R: \\(μ_{r}\\) = 5000, χ = 4.9×10³ SI units\nIdentify which of the following does NOT suggest the expected behaviour of these metals.",
     "options": [
-      "With the rise in temperature, the μᵣ value of R changes whereas for Q, it remains constant.",
+      "With the rise in temperature, the \\(μ_{r}\\) value of R changes whereas for Q, it remains constant.",
       "When placed in an identical external magnetizing field, the lines of magnetic field through metal R become denser as compared to metal P.",
       "When placed in identical external magnetizing field B, the net magnetic field inside Q is more than B whereas the net magnetic field inside P is less than B.",
       "If the applied external magnetizing field B is non-uniform and the metals are free to move, Q moves from stronger to weaker field points whereas R moves from weaker to stronger field points."
     ],
     "answer": "When placed in identical external magnetizing field B, the net magnetic field inside Q is more than B whereas the net magnetic field inside P is less than B.",
     "solutionSteps": [
-      "[1 mark] Option C: Q is diamagnetic (μᵣ < 1, so net field inside Q is less than B) and P is paramagnetic (μᵣ > 1, so net field inside P is more than B); hence statement C is incorrect."
+      "[1 mark] Option C: Q is diamagnetic (\\(μ_{r}\\) < 1, so net field inside Q is less than B) and P is paramagnetic (\\(μ_{r}\\) > 1, so net field inside P is more than B); hence statement C is incorrect."
     ],
     "finalAnswer": "C",
     "isCompetencyBased": true,

@@ -257,11 +257,11 @@ export const C12P_NUCLEI_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Given below are two probable nuclear reactions:\nᴬ_Z X -----------> ᴬ⁻¹_Z X + ¹₀n  (1)\nᴬ_Z Y -----------> ᴬ⁻¹_{Z−1} Z + ¹₁p  (2)\na. State the condition under which nuclear reactions can occur spontaneously without any external energy input.\nb. Using the following data of nuclear masses, identify which of the given reactions can occur spontaneously without any external energy input.\nMass of ᴬ_Z X = 230.033927 u\nMass_proton = 1.0078 u\nMass_neutron = 1.0087 u\nMass of ᴬ⁻¹_Z X = 229.033496 u\nMass of ᴬ_Z Y = 230.049289 u\nMass of ᴬ⁻¹_{Z−1} Z = 229.032089 u",
+    "questionText": "Given below are two probable nuclear reactions:\n\\(^{A}_{Z}\\mathrm{X}\\) -----------> \\(^{A-1}_{Z}\\mathrm{X}\\) + ¹₀n  (1)\n\\(^{A}_{Z}\\mathrm{Y}\\) -----------> \\(^{A-1}_{Z-1}\\mathrm{Z}\\) + ¹₁p  (2)\na. State the condition under which nuclear reactions can occur spontaneously without any external energy input.\nb. Using the following data of nuclear masses, identify which of the given reactions can occur spontaneously without any external energy input.\nMass of \\(^{A}_{Z}\\mathrm{X}\\) = 230.033927 u\nMass of proton = 1.0078 u\nMass of neutron = 1.0087 u\nMass of \\(^{A-1}_{Z}\\mathrm{X}\\) = 229.033496 u\nMass of \\(^{A}_{Z}\\mathrm{Y}\\) = 230.049289 u\nMass of \\(^{A-1}_{Z-1}\\mathrm{Z}\\) = 229.032089 u",
     "solutionSteps": [
       "[1 mark] (a) The nuclear reaction that occurs spontaneously without any external energy input is possible if the Q value of the reaction is positive. (Alternatively, sum of the reactant masses exceeds the sum of product masses.)",
-      "[1 mark] (b) Reaction 1: Mass of reactant ᴬ_Z X = 230.033927 u; Sum of masses of products = 229.033496 u + 1.0087 u = 230.042196 u. Since the sum of product masses exceeds the mass of the reactant, reaction 1 is not possible.",
-      "[1 mark] (b) Reaction 2: Mass of reactant ᴬ_Z Y = 230.049289 u; Sum of masses of products = 229.032089 u + 1.0078 u = 230.039889 u. Since the sum of product masses is less than the mass of the reactant, reaction 2 is possible."
+      "[1 mark] (b) Reaction 1: Mass of reactant \\(^{A}_{Z}\\mathrm{X}\\) = 230.033927 u; Sum of masses of products = 229.033496 u + 1.0087 u = 230.042196 u. Since the sum of product masses exceeds the mass of the reactant, reaction 1 is not possible.",
+      "[1 mark] (b) Reaction 2: Mass of reactant \\(^{A}_{Z}\\mathrm{Y}\\) = 230.049289 u; Sum of masses of products = 229.032089 u + 1.0078 u = 230.039889 u. Since the sum of product masses is less than the mass of the reactant, reaction 2 is possible."
     ],
     "finalAnswer": "(a) Q-value > 0 (reactant mass > product mass); (b) Reaction 2 can occur spontaneously.",
     "isCompetencyBased": true,
@@ -443,11 +443,11 @@ export const C12P_NUCLEI_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) Show that it takes more energy, in general, to remove a neutron from a nucleus than a proton. Use the example of ᴢᴬX and the below data for the purpose of explanation.\nMass of ᴢᴬX = 63.546 u\nMass_proton = 1.0073 u\nMass_neutron = 1.0087 u\nMass of ᴢᴬ⁻¹X = 62.5493 u\nMass of ᴢ₋₁ᴬ⁻¹Y = 62.5467 u\n(b) Give reason: Why does it take more energy to separate a neutron from the nucleus than a proton?",
+    "questionText": "(a) Show that it takes more energy, in general, to remove a neutron from a nucleus than a proton. Use the example of \\(^{A}_{Z}\\mathrm{X}\\) and the below data for the purpose of explanation.\nMass of \\(^{A}_{Z}\\mathrm{X}\\) = 63.546 u\nMass of proton = 1.0073 u\nMass of neutron = 1.0087 u\nMass of \\(^{A-1}_{Z}\\mathrm{X}\\) = 62.5493 u\nMass of \\(^{A-1}_{Z-1}\\mathrm{Y}\\) = 62.5467 u\n(b) Give reason: Why does it take more energy to separate a neutron from the nucleus than a proton?",
     "solutionSteps": [
-      "[½ mark] (a) Removing a neutron from ᴢᴬX: ᴢᴬX → ᴢᴬ⁻¹X + ₀¹n. Mass defect = [Mass of ᴢᴬ⁻¹X + Mass_neutron] − Mass of ᴢᴬX = 62.5493 u + 1.0087 u − 63.546 u = 0.012 u.",
+      "[½ mark] (a) Removing a neutron from \\(^{A}_{Z}\\mathrm{X}\\): \\(^{A}_{Z}\\mathrm{X}\\) → \\(^{A-1}_{Z}\\mathrm{X}\\) + ₀¹n. Mass defect = [Mass of \\(^{A-1}_{Z}\\mathrm{X}\\) + Mass of neutron] − Mass of \\(^{A}_{Z}\\mathrm{X}\\) = 62.5493 u + 1.0087 u − 63.546 u = 0.012 u.",
       "[½ mark] Binding energy of the missing neutron = mass defect × 931 MeV = 0.012 × 931 = 11.172 MeV.",
-      "[½ mark] Removing a proton from ᴢᴬX: ᴢᴬX → ᴢ₋₁ᴬ⁻¹Y + ₁¹p. Mass defect = [Mass of ᴢ₋₁ᴬ⁻¹Y + Mass_proton] − Mass of ᴢᴬX = 62.5467 u + 1.0073 u − 63.546 u = 0.008 u.",
+      "[½ mark] Removing a proton from \\(^{A}_{Z}\\mathrm{X}\\): \\(^{A}_{Z}\\mathrm{X}\\) → \\(^{A-1}_{Z-1}\\mathrm{Y}\\) + ₁¹p. Mass defect = [Mass of \\(^{A-1}_{Z-1}\\mathrm{Y}\\) + Mass of proton] − Mass of \\(^{A}_{Z}\\mathrm{X}\\) = 62.5467 u + 1.0073 u − 63.546 u = 0.008 u.",
       "[½ mark] Binding energy of the missing proton = 0.008 × 931 = 7.448 MeV (printed as 7.48 MeV in scheme). Hence BE to remove a neutron is more than that of the proton.",
       "[½ mark] (b) Protons are bound by attractive nuclear forces and also experience repulsion due to electrostatic forces.",
       "[½ mark] Neutrons are bound by attractive nuclear forces only. Hence they require greater energy to get separated from the nucleus."

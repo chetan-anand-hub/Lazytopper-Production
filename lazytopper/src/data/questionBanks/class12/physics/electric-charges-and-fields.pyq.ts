@@ -19,11 +19,11 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Electric flux through a surface is the surface integral of E·dS (dot product of the field and the area vector)",
       "[½ mark] Electric flux is a scalar quantity",
-      "[½ mark] Gauss's law: φ = q(enclosed)/ε0",
-      "[1 mark] Enclose q in a cube of side d (q at the cube's centre): total flux q/ε0 through six faces, so the flux through the square = q/6ε0",
-      "[2 marks] (b) The charge is now at the centre of a cube of side 2d, which still encloses q, so the flux through the square (one face) is again q/6ε0: unchanged"
+      "[½ mark] Gauss's law: φ = q(enclosed)/ε₀",
+      "[1 mark] Enclose q in a cube of side d (q at the cube's centre): total flux q/ε₀ through six faces, so the flux through the square = q/6ε₀",
+      "[2 marks] (b) The charge is now at the centre of a cube of side 2d, which still encloses q, so the flux through the square (one face) is again q/6ε₀: unchanged"
     ],
-    "finalAnswer": "φ = q/6ε0; unchanged",
+    "finalAnswer": "φ = q/6ε₀; unchanged",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -47,15 +47,15 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Use Gauss’ law to derive the expression for the electric field (E) due to a straight uniformly charged infinite line of charge density λ C/m.\n(b) Draw a graph to show the variation of E with perpendicular distance r from the line of charge.\n(c) Find the work done in bringing a charge q from perpendicular distance r1 to r2 (r2 > r1).",
+    "questionText": "(a) Use Gauss’ law to derive the expression for the electric field (E) due to a straight uniformly charged infinite line of charge density λ C/m.\n(b) Draw a graph to show the variation of E with perpendicular distance r from the line of charge.\n(c) Find the work done in bringing a charge q from perpendicular distance r₁ to r₂ (r₂ > r₁).",
     "solutionSteps": [
       "[1 mark] (a) Coaxial cylindrical Gaussian surface of length l: flux through the ends is zero, through the curved surface E × 2πrl",
-      "[1 mark] Enclosed charge λl, so E × 2πrl = λl/ε0",
-      "[1 mark] E = λ/(2πε0r) directed radially (normal to the line)",
+      "[1 mark] Enclosed charge λl, so E × 2πrl = λl/ε₀",
+      "[1 mark] E = λ/(2πε₀r) directed radially (normal to the line)",
       "[1 mark] (b) Diagram: graph E ∝ 1/r, a rectangular hyperbola",
-      "[1 mark] (c) W = ∫ qE dr from r1 to r2 = (λq/2πε0) ln(r2/r1)"
+      "[1 mark] (c) W = ∫ qE dr from r₁ to r₂ = (λq/2πε₀) ln(r₂/r1)"
     ],
-    "finalAnswer": "E = λ/2πε0r; W = (λq/2πε0) ln(r2/r1)",
+    "finalAnswer": "E = λ/2πε₀r; W = (λq/2πε₀) ln(r₂/r1)",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -77,11 +77,11 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Draw the pattern of electric field lines, when a point charge –Q is kept near an uncharged conducting plate.",
+    "questionText": "Draw the pattern of electric field lines, when a point charge −Q is kept near an uncharged conducting plate.",
     "solutionSteps": [
-      "[1 mark] Diagram: field lines start on the induced positive charges on the near face of the plate and end on –Q, with arrows pointing toward –Q; lines meet the plate surface normally (½ mark deducted if arrows are not shown)."
+      "[1 mark] Diagram: field lines start on the induced positive charges on the near face of the plate and end on −Q, with arrows pointing toward −Q; lines meet the plate surface normally (½ mark deducted if arrows are not shown)."
     ],
-    "finalAnswer": "Field lines run from the plate's induced +ve surface charge to –Q, normal to the plate surface, arrows towards –Q.",
+    "finalAnswer": "Field lines run from the plate's induced +ve surface charge to −Q, normal to the plate surface, arrows towards −Q.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -89,7 +89,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "alsoIn": [
       "CBSE Board 2019 · 55/1/3 · Q5"
     ],
-    "solutionFigureSpec": "Point charge –Q drawn above a horizontal conducting plate; curved lines with arrowheads going from the top surface of the plate up to –Q, perpendicular to the plate where they meet it; no lines below the plate.",
+    "solutionFigureSpec": "Point charge −Q drawn above a horizontal conducting plate; curved lines with arrowheads going from the top surface of the plate up to −Q, perpendicular to the plate where they meet it; no lines below the plate.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -107,12 +107,12 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "questionText": "(a) Derive an expression for the electric field at any point on the equatorial line of an electric dipole.\n(b) Two identical point charges, q each, are kept 2 m apart in air. A third point charge Q of unknown magnitude and sign is placed on the line joining the charges such that the system remains in equilibrium. Find the position and nature of Q.",
     "solutionSteps": [
       "[1 mark] (a) Diagram of the dipole and the field vectors E+q and E–q at a point on the equatorial line",
-      "[1 mark] E+q = E–q = (1/4πε0)·q/(r² + a²); components normal to the axis cancel, the components along the axis add",
-      "[1 mark] E = –(1/4πε0)·p/(r² + a²)^(3/2) (directed opposite to the dipole moment)",
-      "[1 mark] (b) Net force on Q is zero: (1/4πε0)qQ/x² = (1/4πε0)qQ/(2 – x)² ⇒ x = 1 m, i.e. midway between the charges",
+      "[1 mark] E+q = E–q = (1/4πε₀)·q/(r² + a²); components normal to the axis cancel, the components along the axis add",
+      "[1 mark] E = −(1/4πε₀)·p/(r² + a²)^(3/2) (directed opposite to the dipole moment)",
+      "[1 mark] (b) Net force on Q is zero: (1/4πε₀)qQ/x² = (1/4πε₀)qQ/(2 − x)² ⇒ x = 1 m, i.e. midway between the charges",
       "[1 mark] For q to be in equilibrium Q must be opposite in nature to q (and of magnitude q/4)"
     ],
-    "finalAnswer": "(a) E = –p/[4πε0(r² + a²)^(3/2)]; (b) midpoint, Q opposite in sign to q.",
+    "finalAnswer": "(a) E = −p/[4πε₀(r² + a²)^(3/2)]; (b) midpoint, Q opposite in sign to q.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -121,7 +121,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/1/2 · Q26B",
       "CBSE Board 2019 · 55/1/3 · Q25B"
     ],
-    "solutionFigureSpec": "Dipole (–q, +q) on the axis with field vectors on the equatorial line."
+    "solutionFigureSpec": "Dipole (−q, +q) on the axis with field vectors on the equatorial line."
   },
   {
     "id": "C12P-PYQ-2019-55-1-3-16",
@@ -137,15 +137,15 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "questionText": "(a) Draw the equipotential surfaces due to an electric dipole.\n(b) Derive an expression for the electric field due to a dipole of dipole moment p at a point on its perpendicular bisector.",
     "solutionSteps": [
       "[1 mark] (a) Diagram: equipotential surfaces of a dipole; the plane perpendicular to the dipole axis through its centre is the V = 0 surface",
-      "[1 mark] (b) E+ = E– = (1/4πε0) q/(r² + a²); components along the bisector cancel",
-      "[1 mark] E = (1/4πε0) p/(r² + a²)^(3/2), directed opposite to p"
+      "[1 mark] (b) E+ = E– = (1/4πε₀) q/(r² + a²); components along the bisector cancel",
+      "[1 mark] E = (1/4πε₀) p/(r² + a²)^(3/2), directed opposite to p"
     ],
-    "finalAnswer": "E = p/[4πε0(r² + a²)^(3/2)], antiparallel to p.",
+    "finalAnswer": "E = p/[4πε₀(r² + a²)^(3/2)], antiparallel to p.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2019 · 55/1/3 · Q16",
-    "solutionFigureSpec": "Dipole (+q, –q) with curved closed equipotential surfaces around each charge and a straight vertical line (V = 0) between them."
+    "solutionFigureSpec": "Dipole (+q, −q) with curved closed equipotential surfaces around each charge and a straight vertical line (V = 0) between them."
   },
   {
     "id": "C12P-PYQ-2019-55-2-1-17A",
@@ -158,14 +158,14 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Two large charged plane sheets of charge densities σ and –2σ C/m² are arranged vertically with a separation of d between them. Deduce expressions for the electric field at points (i) to the left of the first sheet, (ii) to the right of the second sheet, and (iii) between the two sheets.",
+    "questionText": "Two large charged plane sheets of charge densities σ and −2σ C/m² are arranged vertically with a separation of d between them. Deduce expressions for the electric field at points (i) to the left of the first sheet, (ii) to the right of the second sheet, and (iii) between the two sheets.",
     "solutionSteps": [
-      "[1½ marks] Diagram: two parallel sheets with the field vectors E1 and E2 marked in the three regions",
-      "[½ mark] (i) Left of the first sheet: E = σ/2ε0 – 2σ/2ε0 = –σ/2ε0 in magnitude σ/2ε0, towards the right",
-      "[½ mark] (ii) Right of the second sheet: E = σ/2ε0 – 2σ/2ε0, magnitude σ/2ε0, towards the left",
-      "[½ mark] (iii) Between the sheets: E = σ/2ε0 + 2σ/2ε0 = 3σ/2ε0, towards the right"
+      "[1½ marks] Diagram: two parallel sheets with the field vectors E₁ and E₂ marked in the three regions",
+      "[½ mark] (i) Left of the first sheet: E = σ/2ε₀ − 2σ/2ε₀ = −σ/2ε₀ in magnitude σ/2ε₀, towards the right",
+      "[½ mark] (ii) Right of the second sheet: E = σ/2ε₀ − 2σ/2ε₀, magnitude σ/2ε₀, towards the left",
+      "[½ mark] (iii) Between the sheets: E = σ/2ε₀ + 2σ/2ε₀ = 3σ/2ε₀, towards the right"
     ],
-    "finalAnswer": "Left: σ/2ε0 (→); right: σ/2ε0 (←); between: 3σ/2ε0 (→).",
+    "finalAnswer": "Left: σ/2ε₀ (→); right: σ/2ε₀ (←); between: 3σ/2ε₀ (→).",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
@@ -174,7 +174,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/2/2 · Q19A",
       "CBSE Board 2019 · 55/2/3 · Q18A"
     ],
-    "solutionFigureSpec": "Two vertical sheets (+σ and –2σ) separated by d; arrows showing the resultant field in the three regions."
+    "solutionFigureSpec": "Two vertical sheets (+σ and −2σ) separated by d; arrows showing the resultant field in the three regions."
   },
   {
     "id": "C12P-PYQ-2019-55-2-2-03",
@@ -189,14 +189,14 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Draw the pattern of electric field lines due to an electric dipole.",
     "solutionSteps": [
-      "[1 mark] Diagram: field lines leave +q and end on –q (curved lines with arrows)"
+      "[1 mark] Diagram: field lines leave +q and end on −q (curved lines with arrows)"
     ],
     "finalAnswer": "Standard dipole field pattern.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/2",
     "sourcePaper": "CBSE Board 2019 · 55/2/2 · Q3",
-    "solutionFigureSpec": "Dipole (+q left, –q right) with curved field lines from + to –, arrows pointing towards –q.",
+    "solutionFigureSpec": "Dipole (+q left, −q right) with curved field lines from + to –, arrows pointing towards −q.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -295,12 +295,12 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Five point charges, each of charge +q are placed on five vertices of a regular hexagon of side ‘l’. Find the magnitude of the resultant force on a charge –q placed at the centre of the hexagon.",
+    "questionText": "Five point charges, each of charge +q are placed on five vertices of a regular hexagon of side ‘l’. Find the magnitude of the resultant force on a charge −q placed at the centre of the hexagon.",
     "solutionSteps": [
-      "[1 mark] Diagram (or statement) for justification: the forces of the charges at diagonally opposite vertices on the charge –q cancel in pairs, so the net force is due to one charge only",
+      "[1 mark] Diagram (or statement) for justification: the forces of the charges at diagonally opposite vertices on the charge −q cancel in pairs, so the net force is due to one charge only",
       "[1 mark] Net force |F| = (1/4πε₀)(q²/l²)"
     ],
-    "finalAnswer": "F = q²/(4πε0 l²)",
+    "finalAnswer": "F = q²/(4πε₀ l²)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/1",
@@ -324,8 +324,8 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "questionText": "A simple pendulum consists of a small sphere of mass m suspended by a thread of length l. The sphere carries a positive charge q. The pendulum is placed in a uniform electric field of strength E directed vertically downwards. Find the period of oscillation of the pendulum due to the electrostatic force acting on the sphere, neglecting the effect of the gravitational force.",
     "solutionSteps": [
       "[½ mark] Diagram",
-      "[½ mark] Restoring force Fᵣ = –qE sinφ; ma = –qE sinφ; for small φ, ma = –qEφ",
-      "[½ mark] m d²x/dt² = –qE x/l, i.e. d²x/dt² = –(qE/ml) x; comparing with d²x/dt² = –ω²x gives ω = √(qE/ml)",
+      "[½ mark] Restoring force \\(F_{r}\\) = −qE sinφ; ma = −qE sinφ; for small φ, ma = −qEφ",
+      "[½ mark] m d²x/dt² = −qE x/l, i.e. d²x/dt² = −(qE/ml) x; comparing with d²x/dt² = −ω²x gives ω = √(qE/ml)",
       "[½ mark] T = 2π/ω = 2π√(ml/qE) (angular-SHM expression also accepted; full marks for the correct answer even without intermediate steps)"
     ],
     "finalAnswer": "T = 2π√(ml/qE)",
@@ -349,7 +349,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Two identical conducting balls A and B have charges –Q and +3Q respectively. They are brought in contact with each other and then separated by a distance d apart. Find the nature of the Coulomb force between them.",
+    "questionText": "Two identical conducting balls A and B have charges −Q and +3Q respectively. They are brought in contact with each other and then separated by a distance d apart. Find the nature of the Coulomb force between them.",
     "solutionSteps": [
       "[1 mark] Repulsive (after contact each ball has charge +Q)"
     ],
@@ -404,12 +404,12 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two large parallel plane sheets have uniform charge densities +σ and –σ. Determine the electric field (i) between the sheets, and (ii) outside the sheets.",
+    "questionText": "Two large parallel plane sheets have uniform charge densities +σ and −σ. Determine the electric field (i) between the sheets, and (ii) outside the sheets.",
     "solutionSteps": [
       "[½ mark] Electric field due to a plane sheet of charge E = σ/2ε₀ (field of A and B sheets)",
-      "[½ mark] Diagram with the directions of E_A and E_B at points P, Q (between) and R",
-      "[½ mark] (i) Between the sheets: E = E_A + E_B = σ/2ε₀ + σ/2ε₀ = σ/ε₀",
-      "[½ mark] (ii) Outside the sheets: E = E_A + E_B = σ/2ε₀ – σ/2ε₀ = 0"
+      "[½ mark] Diagram with the directions of \\(E_{A}\\) and \\(E_{B}\\) at points P, Q (between) and R",
+      "[½ mark] (i) Between the sheets: E = \\(E_{A}\\) + \\(E_{B}\\) = σ/2ε₀ + σ/2ε₀ = σ/ε₀",
+      "[½ mark] (ii) Outside the sheets: E = \\(E_{A}\\) + \\(E_{B}\\) = σ/2ε₀ − σ/2ε₀ = 0"
     ],
     "finalAnswer": "Between the sheets σ/ε₀; outside 0",
     "isCompetencyBased": false,
@@ -462,10 +462,10 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Derive an expression for the electric field at a point on the axis of an electric dipole of dipole moment p. Also write its expression when the distance r ≫ the length ‘a’ of the dipole.",
     "solutionSteps": [
-      "[1 mark] E = E+q + E–q = (q/4πε0)[1/(r – a)² – 1/(r + a)²] = (1/4πε0) 4qar/(r² – a²)² = 2pr/[4πε0(r² – a²)²] along p",
-      "[1 mark] For r ≫ a: E ≈ 2p/(4πε0r³)"
+      "[1 mark] E = E+q + E–q = (q/4πε₀)[1/(r – a)² − 1/(r + a)²] = (1/4πε₀) 4qar/(r² − a²)² = 2pr/[4πε₀(r² − a²)²] along p",
+      "[1 mark] For r ≫ a: E ≈ 2p/(4πε₀r³)"
     ],
-    "finalAnswer": "E = 2pr/[4πε0(r² – a²)²]; E ≈ p/(2πε0r³)",
+    "finalAnswer": "E = 2pr/[4πε₀(r² − a²)²]; E ≈ p/(2πε₀r³)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -495,7 +495,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "no net charge is enclosed by the surface.",
     "solutionSteps": [
-      "[1 mark] Option (A): By Gauss's law the flux equals q_enclosed/ε₀, so zero flux means no net charge is enclosed."
+      "[1 mark] Option (A): By Gauss's law the flux equals \\(q_{\\mathrm{enclosed}}\\)/ε₀, so zero flux means no net charge is enclosed."
     ],
     "finalAnswer": "A. no net charge is enclosed by the surface.",
     "isCompetencyBased": false,
@@ -517,7 +517,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "questionText": "(a) Using Gauss law, derive expression for electric field due to a spherical shell of uniform charge distribution σ and radius R at a point lying at a distance x from the centre of shell, such that (i) 0 < x < R, and (ii) x > R.\n(b) An electric field is uniform and acts along + x direction in the region of positive x. It is also uniform with the same magnitude but acts in – x direction in the region of negative x. The value of the field is E = 200 N/C for x > 0 and E = – 200 N/C for x < 0. A right circular cylinder of length 20 cm and radius 5 cm has its centre at the origin and its axis along the x-axis so that one flat face is at x = + 10 cm and the other is at x = – 10 cm. Find (i) The net outward flux through the cylinder. (ii) The net charge present inside the cylinder.",
     "solutionSteps": [
       "[½ mark] (a)(i) Gaussian sphere of radius x < R (diagram).",
-      "[½ mark] By Gauss's law ∮E·dA = q_in/ε₀ and q_in = 0 inside the hollow shell",
+      "[½ mark] By Gauss's law ∮E·dA = \\(q_{\\mathrm{in}}\\)/ε₀ and \\(q_{\\mathrm{in}}\\) = 0 inside the hollow shell",
       "[½ mark] Hence E = 0 for 0 < x < R.",
       "[½ mark] (ii) Charge on the shell q = σ4πR²; Gaussian sphere of radius x > R.",
       "[½ mark] E·4πx² = σ4πR²/ε₀",
@@ -624,14 +624,14 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two small identical electric dipoles AB and CD, each of dipole moment p are kept at an angle of 120° to each other in an external electric field E pointing along the x-axis as shown in the figure. Find the\n(a) dipole moment of the arrangement, and\n(b) magnitude and direction of the net torque acting on it.",
     "solutionSteps": [
-      "[½ mark] (a) p_net = √(p² + p² + 2p² cos 120°)",
+      "[½ mark] (a) \\(p_{\\mathrm{net}}\\) = √(p² + p² + 2p² cos 120°)",
       "[½ mark] = p",
       "[½ mark] Direction: making 60° with p₁ (30° with the x-axis)",
       "[½ mark] (b) τ = p × E",
       "[½ mark] τ = pE sin 30° = pE/2",
       "[½ mark] Direction: into the plane of the paper (along −z)"
     ],
-    "finalAnswer": "p_net = p at 30° to the x-axis; τ = pE/2 along −z",
+    "finalAnswer": "\\(p_{\\mathrm{net}}\\) = p at 30° to the x-axis; τ = pE/2 along −z",
     "isCompetencyBased": true,
     "pyqYear": "2020",
     "pyqSet": "55/2/1",
@@ -795,7 +795,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] τ = pE sin θ, i.e. τ = p × E",
       "[½ mark] (i) Maximum torque for θ = 90° (p ⟂ E)",
       "[½ mark] (ii) Half the maximum torque for θ = 30°",
-      "[½ mark] (b) At the point of zero field E_A = E_B: kq₁/x² = kq₂/(2 − x)²",
+      "[½ mark] (b) At the point of zero field \\(E_{A}\\) = \\(E_{B}\\): kq₁/x² = kq₂/(2 − x)²",
       "[½ mark] 1/x² = 4/(2 − x)², so 1/x = 2/(2 − x)",
       "[½ mark] 2 − x = 2x",
       "[½ mark] x = 2/3 m from q₁ (between the charges)"
@@ -820,10 +820,10 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An electric dipole consisting of charges + q and – q separated by a distance r, is kept symmetrically at the centre of an imaginary sphere of radius R (> r). Another point charge Q is also kept at the centre of the sphere. The net electric flux coming out of the sphere will be",
     "options": [
-      "–(2q + Q)/4πε₀",
+      "−(2q + Q)/4πε₀",
       "Q/ε₀",
       "(2q + Q)/ε₀",
-      "–Q/ε₀"
+      "−Q/ε₀"
     ],
     "answer": "Q/ε₀",
     "solutionSteps": [
@@ -897,7 +897,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A hollow conducting sphere of inner radius r₁ and outer radius r₂ has a charge Q on its surface. A point charge –q is also placed at the centre of the sphere.\n(a) What is the surface charge density on the (i) inner and (ii) outer surface of the sphere ?\n(b) Use Gauss' law of electrostatics to obtain the expression for the electric field at a point lying outside the sphere.",
+    "questionText": "A hollow conducting sphere of inner radius r₁ and outer radius r₂ has a charge Q on its surface. A point charge −q is also placed at the centre of the sphere.\n(a) What is the surface charge density on the (i) inner and (ii) outer surface of the sphere ?\n(b) Use Gauss' law of electrostatics to obtain the expression for the electric field at a point lying outside the sphere.",
     "solutionSteps": [
       "[½ mark] (a)(i) Inner surface: +q is induced, σ = q/(4πr₁²)",
       "[½ mark] (ii) Outer surface: charge Q − q, σ = (Q − q)/(4πr₂²)",
@@ -905,7 +905,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] E × 4πx² = (Q − q)/ε₀",
       "[½ mark] E = (1/4πε₀)(Q − q)/x²"
     ],
-    "finalAnswer": "σ_in = q/4πr₁², σ_out = (Q − q)/4πr₂²; E = (Q − q)/4πε₀x²",
+    "finalAnswer": "\\(σ_{\\mathrm{in}}\\) = q/4πr₁², \\(σ_{\\mathrm{out}}\\) = (Q − q)/4πr₂²; E = (Q − q)/4πε₀x²",
     "isCompetencyBased": true,
     "pyqYear": "2020",
     "pyqSet": "55/4/1",
@@ -957,7 +957,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "Net charge enclosed and permittivity of the medium",
     "solutionSteps": [
-      "[1 mark] Option (A): By Gauss's law, flux = q_enclosed/ε, independent of the size of the surface."
+      "[1 mark] Option (A): By Gauss's law, flux = \\(q_{\\mathrm{enclosed}}\\)/ε, independent of the size of the surface."
     ],
     "finalAnswer": "A. Net charge enclosed and permittivity of the medium",
     "isCompetencyBased": false,
@@ -1148,8 +1148,8 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] E⃗ = −p⃗ / [4πε₀ (r² + a²)³/²] (deduct ½ mark if not in vector form).",
       "[½ mark] (ii) At a far-off point (r >> a), E⃗ = −p⃗ / (4πε₀ r³). When distance is halved (r → r/2), E⃗' = −p⃗ / [4πε₀ (r/2)³] = −8p⃗ / (4πε₀ r³).",
       "[½ mark] Thus, the electric field E⃗ becomes 8 times its original value.",
-      "[½ mark] (iii) Diagonal length AC = BD = √2 × √2 = 2 m, so r = OA = OB = OC = OD = 1 m. Dipole moments p₁ = 2q C m along OA and p₂ = 2q C m along OD, so p_net = √(p₁² + p₂²) = 2√2 q C m (or via point-charge fields E₁ = 2kq along OB and E₂ = 2kq along OC).",
-      "[½ mark] Using E = k p_net / (r² + a²)³/² with r = 0, a = 1 m (or E_net = √(E₁² + E₂²)),",
+      "[½ mark] (iii) Diagonal length AC = BD = √2 × √2 = 2 m, so r = OA = OB = OC = OD = 1 m. Dipole moments p₁ = 2q C m along OA and p₂ = 2q C m along OD, so \\(p_{\\mathrm{net}}\\) = √(p₁² + p₂²) = 2√2 q C m (or via point-charge fields E₁ = 2kq along OB and E₂ = 2kq along OC).",
+      "[½ mark] Using E = k \\(p_{\\mathrm{net}}\\) / (r² + a²)³/² with r = 0, a = 1 m (or E_net = √(E₁² + E₂²)),",
       "[½ mark] E_net = 2√2 kq = 2√2 q / (4πε₀).",
       "[½ mark] Direction: Along DC (or AB, from left to right)."
     ],
@@ -1293,7 +1293,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "3.0 × 10⁴ V m⁻¹",
     "solutionSteps": [
-      "[1 mark] Option (C): τ_max = pE ⇒ E = 6 × 10⁻⁴/(2 × 10⁻⁸) = 3.0 × 10⁴ V m⁻¹."
+      "[1 mark] Option (C): \\(τ_{\\mathrm{max}}\\) = pE ⇒ E = 6 × 10⁻⁴/(2 × 10⁻⁸) = 3.0 × 10⁴ V m⁻¹."
     ],
     "finalAnswer": "3.0 × 10⁴ V m⁻¹",
     "isCompetencyBased": false,
@@ -1404,9 +1404,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] Gauss' law: ∮E · dA = q/ε₀",
       "[½ mark] 2EA = σA/ε₀",
       "[½ mark] E = σ/2ε₀",
-      "[½ mark] (iii) Flux through the left face (x = 0): φ_L = −BL²",
-      "[½ mark] Flux through the right face (x = L): φ_R = (AL + B)L² = AL³ + BL²",
-      "[½ mark] Net flux = φ_L + φ_R = AL³",
+      "[½ mark] (iii) Flux through the left face (x = 0): \\(φ_{L}\\) = −BL²",
+      "[½ mark] Flux through the right face (x = L): \\(φ_{R}\\) = (AL + B)L² = AL³ + BL²",
+      "[½ mark] Net flux = \\(φ_{L}\\) + \\(φ_{R}\\) = AL³",
       "[½ mark] Net flux = q/ε₀ ⇒ q = ε₀AL³"
     ],
     "finalAnswer": "(ii) E = σ/(2ε₀); (iii) q = ε₀AL³",
@@ -1619,16 +1619,16 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An electric dipole of length 2 cm is placed at an angle of 30° with an electric field 2 × 10⁵ N/C. If the dipole experiences a torque of 8 × 10⁻³ Nm, the magnitude of either charge of the dipole, is",
     "options": [
-      "4 µC",
-      "7 µC",
+      "4 μC",
+      "7 μC",
       "8 mC",
       "2 mC"
     ],
-    "answer": "4 µC",
+    "answer": "4 μC",
     "solutionSteps": [
-      "[1 mark] Option (A): τ = qE(2l) sin θ ⇒ q = 8 × 10⁻³/(2 × 10⁵ × 0.02 × 0.5) = 4 × 10⁻⁶ C = 4 µC."
+      "[1 mark] Option (A): τ = qE(2l) sin θ ⇒ q = 8 × 10⁻³/(2 × 10⁵ × 0.02 × 0.5) = 4 × 10⁻⁶ C = 4 μC."
     ],
-    "finalAnswer": "4 µC",
+    "finalAnswer": "4 μC",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/5/1",
@@ -1726,10 +1726,10 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) U = kQq/L − kQq/L − kq²/L (sum over the three pairs)",
       "[½ mark] U = −kq²/L = −q²/(4πε₀L)",
-      "[½ mark] (ii) V_D = kQ/(L√3/2) + k(−q)/(L/2) + kq/(L/2)",
-      "[½ mark] V_D = 2kQ/(√3 L) = Q/(2√3 πε₀L)"
+      "[½ mark] (ii) \\(V_{D}\\) = kQ/(L√3/2) + k(−q)/(L/2) + kq/(L/2)",
+      "[½ mark] \\(V_{D}\\) = 2kQ/(√3 L) = Q/(2√3 πε₀L)"
     ],
-    "finalAnswer": "U = −kq²/L; V_D = 2kQ/(√3 L)",
+    "finalAnswer": "U = −kq²/L; \\(V_{D}\\) = 2kQ/(√3 L)",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/5/3",
@@ -1905,9 +1905,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A cube of side 0.1 m is placed, as shown in the figure, in a region where electric field E⃗ = 500 x î exists. Here x is in meters and E in N C⁻¹. Calculate :\n(a) the flux passing through the cube, and\n(b) the charge within the cube.",
     "solutionSteps": [
-      "[½ mark] (a) Flux through left face (at x = 0.1 m): φ_L = E⃗_L · A⃗ = −(500 × 0.1) × (0.1)² = −0.5 N m² C⁻¹",
-      "[½ mark] Flux through right face (at x = 0.2 m): φ_R = E⃗_R · A⃗ = +(500 × 0.2) × (0.1)² = 1 N m² C⁻¹",
-      "[1 mark] Net flux φ = φ_L + φ_R = −0.5 + 1 = 0.5 N m² C⁻¹",
+      "[½ mark] (a) Flux through left face (at x = 0.1 m): \\(φ_{L}\\) = \\(\\vec{E}_{L}\\) · A⃗ = −(500 × 0.1) × (0.1)² = −0.5 N m² C⁻¹",
+      "[½ mark] Flux through right face (at x = 0.2 m): \\(φ_{R}\\) = \\(\\vec{E}_{R}\\) · A⃗ = +(500 × 0.2) × (0.1)² = 1 N m² C⁻¹",
+      "[1 mark] Net flux φ = \\(φ_{L}\\) + \\(φ_{R}\\) = −0.5 + 1 = 0.5 N m² C⁻¹",
       "[½ mark] (b) By Gauss's law, φ = q / ε₀",
       "[½ mark] q = φ × ε₀ = 0.5 × 8.854 × 10⁻¹² = 4.4 × 10⁻¹² C"
     ],
@@ -1988,18 +1988,18 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two charged particles P and Q, having the same charge but different masses m_P and m_Q, start from rest and travel equal distances in a uniform electric field E⃗ in time t_P and t_Q respectively. Neglecting the effect of gravity, the ratio (t_P / t_Q) is :",
+    "questionText": "Two charged particles P and Q, having the same charge but different masses \\(m_{P}\\) and \\(m_{Q}\\), start from rest and travel equal distances in a uniform electric field E⃗ in time \\(t_{P}\\) and \\(t_{Q}\\) respectively. Neglecting the effect of gravity, the ratio (\\(t_{P}\\) / \\(t_{Q}\\)) is :",
     "options": [
-      "m_P / m_Q",
-      "m_Q / m_P",
-      "√(m_P / m_Q)",
-      "√(m_Q / m_P)"
+      "\\(m_{P}\\) / \\(m_{Q}\\)",
+      "\\(m_{Q}\\) / \\(m_{P}\\)",
+      "√(\\(m_{P}\\) / \\(m_{Q}\\))",
+      "√(\\(m_{Q}\\) / \\(m_{P}\\))"
     ],
-    "answer": "√(m_P / m_Q)",
+    "answer": "√(\\(m_{P}\\) / \\(m_{Q}\\))",
     "solutionSteps": [
-      "[1 mark] Option C: Since s = ½at² = ½(qE/m)t² and q, E, s are the same, t ∝ √m, so t_P / t_Q = √(m_P / m_Q)."
+      "[1 mark] Option C: Since s = ½at² = ½(qE/m)t² and q, E, s are the same, t ∝ √m, so \\(t_{P}\\) / \\(t_{Q}\\) = √(\\(m_{P}\\) / \\(m_{Q}\\))."
     ],
-    "finalAnswer": "√(m_P / m_Q)",
+    "finalAnswer": "√(\\(m_{P}\\) / \\(m_{Q}\\))",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/2/1",
@@ -2025,8 +2025,8 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] E⃗ = (σ / 2ε₀) n̂, where n̂ is the unit vector directed normally out of the plane.",
       "[½ mark] (ii) Using E⃗ = (λ / 2πε₀r) r̂: E⃗₁ at P = [10×10⁻⁶ / (2πε₀ × 10×10⁻²)](−ĵ) N/C.",
       "[½ mark] E⃗₂ at P = [20×10⁻⁶ / (2πε₀ × 20×10⁻²)](−ĵ) N/C.",
-      "[½ mark] E⃗_net = (10×10⁻⁶ / 2πε₀)(1/0.1 + 2/0.2)(−ĵ) = 3.6×10⁶ (−ĵ) N/C.",
-      "[½ mark] F⃗_net = q E⃗_net = (−1.6×10⁻¹⁹) × 3.6×10⁶ (−ĵ) = 5.76×10⁻¹³ N (ĵ)."
+      "[½ mark] \\(\\vec{E}_{\\mathrm{net}}\\) = (10×10⁻⁶ / 2πε₀)(1/0.1 + 2/0.2)(−ĵ) = 3.6×10⁶ (−ĵ) N/C.",
+      "[½ mark] \\(\\vec{F}_{\\mathrm{net}}\\) = q \\(\\vec{E}_{\\mathrm{net}}\\) = (−1.6×10⁻¹⁹) × 3.6×10⁶ (−ĵ) = 5.76×10⁻¹³ N (ĵ)."
     ],
     "finalAnswer": "(i) E⃗ = (σ / 2ε₀) n̂; (ii) F⃗ = 5.76×10⁻¹³ N ĵ",
     "isCompetencyBased": true,
@@ -2087,9 +2087,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] E = (σ/ε₀)(R²/r²) = Q/(4πε₀r²)",
       "[½ mark] (ii) For a conducting sheet, electric field E_c = σ/ε₀.",
       "[½ mark] For a non-conducting sheet, electric field E_nc = σ/(2ε₀).",
-      "[1 mark] Since surface charge density σ is the same, E_c = 2E_nc."
+      "[1 mark] Since surface charge density σ is the same, E_c = 2\\(E_{\\mathrm{nc}}\\)."
     ],
-    "finalAnswer": "(i) Inside: E = 0, Outside: E = Q/(4πε₀r²); (ii) E_c = 2E_nc",
+    "finalAnswer": "(i) Inside: E = 0, Outside: E = Q/(4πε₀r²); (ii) E_c = 2\\(E_{\\mathrm{nc}}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/3/1",
@@ -2169,7 +2169,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[1 mark] Flux = 2EA (field lines cross the two end faces only)",
       "[1 mark] Gauss's law: 2EA = σA/ε₀ ⇒ E = σ/2ε₀, in vector form E = (σ/2ε₀) n̂ (normally outward)",
       "[1 mark] (ii)(1) Flux = [E(right) − E(left)]A = [5(0·1)² + 2 − 2]×(0·1)² = 5×10⁻⁴ N m² C⁻¹",
-      "[1 mark] (2) q_en = ε₀φ = 8·85×10⁻¹² × 5×10⁻⁴ = 4·43×10⁻¹⁵ C"
+      "[1 mark] (2) \\(q_{\\mathrm{en}}\\) = ε₀φ = 8·85×10⁻¹² × 5×10⁻⁴ = 4·43×10⁻¹⁵ C"
     ],
     "finalAnswer": "(ii) flux 5×10⁻⁴ N m² C⁻¹; q = 4·43×10⁻¹⁵ C",
     "isCompetencyBased": false,
@@ -2307,18 +2307,18 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) Four point charges of 1 µC, −2 µC, 1 µC and −2 µC are placed at the corners A, B, C and D respectively, of a square of side 30 cm. Find the net force acting on a charge of 4 µC placed at the centre of the square.",
+    "questionText": "(a) Four point charges of 1 μC, −2 μC, 1 μC and −2 μC are placed at the corners A, B, C and D respectively, of a square of side 30 cm. Find the net force acting on a charge of 4 μC placed at the centre of the square.",
     "solutionSteps": [
-      "[1 mark] Diagram: square ABCD with the 4 µC charge at the centre O (OA = OB = OC = OD = r) and the forces F_OA, F_OB, F_OC, F_OD marked along the diagonals",
-      "[½ mark] F = F_OA + F_OB + F_OC + F_OD, with F_OA = −F_OC (equal charges at A and C) and F_OB = −F_OD (equal charges at B and D)",
-      "[½ mark] Pairs cancel: net force F = 0 (alternatively F_OA = F_OC = 0.8 N, F_OB = F_OD = 1.6 N, and the opposite forces cancel pairwise)"
+      "[1 mark] Diagram: square ABCD with the 4 μC charge at the centre O (OA = OB = OC = OD = r) and the forces \\(F_{\\mathrm{OA}}\\), \\(F_{\\mathrm{OB}}\\), \\(F_{\\mathrm{OC}}\\), \\(F_{\\mathrm{OD}}\\) marked along the diagonals",
+      "[½ mark] F = \\(F_{\\mathrm{OA}}\\) + \\(F_{\\mathrm{OB}}\\) + \\(F_{\\mathrm{OC}}\\) + \\(F_{\\mathrm{OD}}\\), with \\(F_{\\mathrm{OA}}\\) = −\\(F_{\\mathrm{OC}}\\) (equal charges at A and C) and \\(F_{\\mathrm{OB}}\\) = −\\(F_{\\mathrm{OD}}\\) (equal charges at B and D)",
+      "[½ mark] Pairs cancel: net force F = 0 (alternatively \\(F_{\\mathrm{OA}}\\) = \\(F_{\\mathrm{OC}}\\) = 0.8 N, \\(F_{\\mathrm{OB}}\\) = \\(F_{\\mathrm{OD}}\\) = 1.6 N, and the opposite forces cancel pairwise)"
     ],
     "finalAnswer": "Net force = 0",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q17A",
-    "solutionFigureSpec": "Square ABCD of side 30 cm with charges +1 µC at A and C, −2 µC at B and D, test charge 4 µC at the centre O; the four forces along the diagonals cancel in pairs."
+    "solutionFigureSpec": "Square ABCD of side 30 cm with charges +1 μC at A and C, −2 μC at B and D, test charge 4 μC at the centre O; the four forces along the diagonals cancel in pairs."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-17B",
@@ -2333,9 +2333,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) Three point charges, 1 pC each, are kept at the vertices of an equilateral triangle of side 10 cm. Find the net electric field at the centroid of triangle.",
     "solutionSteps": [
-      "[1 mark] Diagram: equilateral triangle ABC with equal charges at the vertices and the three field vectors E_OA, E_OB, E_OC of equal magnitude at the centroid O, 120° apart",
-      "[½ mark] E_BC = E_OB + E_OC has magnitude E_OB (since the angle between them is 120°) and is directed opposite to E_OA, so E_BC = −E_OA",
-      "[½ mark] Net field E_O = E_OA + E_BC = 0"
+      "[1 mark] Diagram: equilateral triangle ABC with equal charges at the vertices and the three field vectors \\(E_{\\mathrm{OA}}\\), \\(E_{\\mathrm{OB}}\\), \\(E_{\\mathrm{OC}}\\) of equal magnitude at the centroid O, 120° apart",
+      "[½ mark] \\(E_{\\mathrm{BC}}\\) = \\(E_{\\mathrm{OB}}\\) + \\(E_{\\mathrm{OC}}\\) has magnitude \\(E_{\\mathrm{OB}}\\) (since the angle between them is 120°) and is directed opposite to \\(E_{\\mathrm{OA}}\\), so \\(E_{\\mathrm{BC}}\\) = −\\(E_{\\mathrm{OA}}\\)",
+      "[½ mark] Net field \\(E_{O}\\) = \\(E_{\\mathrm{OA}}\\) + \\(E_{\\mathrm{BC}}\\) = 0"
     ],
     "finalAnswer": "Net electric field at the centroid = 0",
     "isCompetencyBased": false,
@@ -2359,9 +2359,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Electric flux is the measure of the total number of electric field lines passing normally through a surface (surface integral of E over the surface; φ = E · A)",
       "[½ mark] Dimensions of electric flux: [ML³T⁻³A⁻¹]",
-      "[½ mark] (b) φ_E = E · A",
+      "[½ mark] (b) \\(φ_{E}\\) = E · A",
       "[½ mark] A = (10⁻² m)² n̂ = 10⁻⁴ n̂ m², E = 100 î N/C",
-      "[½ mark] φ_E = (100 î) · (10⁻⁴)(0.8 î + 0.6 k̂) = 8 × 10⁻³ N m² C⁻¹"
+      "[½ mark] \\(φ_{E}\\) = (100 î) · (10⁻⁴)(0.8 î + 0.6 k̂) = 8 × 10⁻³ N m² C⁻¹"
     ],
     "finalAnswer": "(a) ML³T⁻³A⁻¹; (b) 8 × 10⁻³ N m² C⁻¹",
     "isCompetencyBased": false,
@@ -2380,7 +2380,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(b) (i) A thin spherical shell of radius R has a uniform surface charge density σ. Using Gauss' law, deduce an expression for electric field (i) outside and (ii) inside the shell.\n(ii) Two long straight thin wires AB and CD have linear charge densities 10 µC/m and −20 µC/m, respectively. They are kept parallel to each other at a distance 1 m. Find magnitude and direction of the net electric field at a point midway between them.",
+    "questionText": "(b) (i) A thin spherical shell of radius R has a uniform surface charge density σ. Using Gauss' law, deduce an expression for electric field (i) outside and (ii) inside the shell.\n(ii) Two long straight thin wires AB and CD have linear charge densities 10 μC/m and −20 μC/m, respectively. They are kept parallel to each other at a distance 1 m. Find magnitude and direction of the net electric field at a point midway between them.",
     "solutionSteps": [
       "[½ mark] (i) Outside: Diagram: concentric spherical Gaussian surface of radius r > R around the shell",
       "[½ mark] Flux through the Gaussian surface Φ = E × 4πr²; enclosed charge Q = σ × 4πR²",
@@ -2398,7 +2398,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q31B",
-    "solutionFigureSpec": "Thin shell of radius R with Gaussian spheres of radius r > R and r < R; two long parallel charged wires AB (+10 µC/m) and CD (−20 µC/m), 1 m apart, with the midpoint field E₁ and E₂ both directed towards CD."
+    "solutionFigureSpec": "Thin shell of radius R with Gaussian spheres of radius r > R and r < R; two long parallel charged wires AB (+10 μC/m) and CD (−20 μC/m), 1 m apart, with the midpoint field E₁ and E₂ both directed towards CD."
   },
   {
     "id": "C12P-PYQ-2024-COMPTT-55-S-1-21B",
@@ -2411,7 +2411,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(b) Two point charges of 3 µC and 4 µC are kept in air at (0.3 m, 0) and (0, 0.3 m) in x-y plane. Find the magnitude and direction of the net electric field produced at the origin (0, 0).",
+    "questionText": "(b) Two point charges of 3 μC and 4 μC are kept in air at (0.3 m, 0) and (0, 0.3 m) in x-y plane. Find the magnitude and direction of the net electric field produced at the origin (0, 0).",
     "solutionSteps": [
       "[½ mark] E₁ = kq₁/r₁² = 9 × 10⁹ × 3 × 10⁻⁶/(0.3)² = 3 × 10⁵ N/C along −x",
       "[½ mark] E₂ = kq₂/r₂² = 4 × 10⁵ N/C along −y",
@@ -2437,14 +2437,14 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) Two large plane sheets P₁ and P₂ having charge densities +σ and −3σ respectively are arranged parallel to each other as shown in the figure. Find the net electric field (E) at points A, B and C.",
     "solutionSteps": [
-      "[½ mark] At A (left of both sheets): E_A = (−σ/2ε₀ î) + (3σ/2ε₀ î)",
-      "[½ mark] E_A = (σ/ε₀) î",
-      "[½ mark] At B (between the sheets): E_B = σ/2ε₀ î + 3σ/2ε₀ î",
-      "[½ mark] E_B = (2σ/ε₀) î",
-      "[½ mark] At C (right of both sheets): E_C = σ/2ε₀ î − 3σ/2ε₀ î",
-      "[½ mark] E_C = (σ/ε₀)(−î)"
+      "[½ mark] At A (left of both sheets): \\(E_{A}\\) = (−σ/2ε₀ î) + (3σ/2ε₀ î)",
+      "[½ mark] \\(E_{A}\\) = (σ/ε₀) î",
+      "[½ mark] At B (between the sheets): \\(E_{B}\\) = σ/2ε₀ î + 3σ/2ε₀ î",
+      "[½ mark] \\(E_{B}\\) = (2σ/ε₀) î",
+      "[½ mark] At C (right of both sheets): \\(E_{C}\\) = σ/2ε₀ î − 3σ/2ε₀ î",
+      "[½ mark] \\(E_{C}\\) = (σ/ε₀)(−î)"
     ],
-    "finalAnswer": "E_A = σ/ε₀ î; E_B = 2σ/ε₀ î; E_C = σ/ε₀ (−î)",
+    "finalAnswer": "\\(E_{A}\\) = σ/ε₀ î; \\(E_{B}\\) = 2σ/ε₀ î; \\(E_{C}\\) = σ/ε₀ (−î)",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/S/1",
@@ -2467,7 +2467,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "answer": "(i) B (ii) C (iii) A (iv) C / B",
     "solutionSteps": [
       "[1 mark] (i) (B) qd(î + ĵ), since each dipole moment points from −q to +q and the two moments add",
-      "[1 mark] (ii) (C) 2, since E_axis = 2kp/r³ and E_equatorial = kp/r³",
+      "[1 mark] (ii) (C) 2, since E_axis = 2kp/r³ and \\(E_{\\mathrm{equatorial}}\\) = kp/r³",
       "[1 mark] (iii) (A) 2.5 × 10⁻⁵ Nm, since τ = pE sin 30° = 5 × 10⁻⁸ × 10³ × 0.5",
       "[1 mark] (iv) (a) (C) ½ evr, since μ = IA = (ev/2πr)(πr²); OR (b) (B) 5.0 × 10⁻³ Am², since μ = IA = 2 × 25 × 10⁻⁴"
     ],
@@ -2518,24 +2518,24 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(i) Consider three metal spherical shells A, B and C, each of radius R. Each shell is having a concentric metal ball of radius R/10. The spherical shells A, B and C are given charges +6q, –4q, and 14q respectively. Their inner metal balls are also given charges –2q, +8q and –10q respectively. Compare the magnitude of the electric fields due to shells A, B and C at a distance 3R from their centres.\n(ii) A charge –6 μC is placed at the centre B of a semicircle of radius 5 cm, as shown in the figure. An equal and opposite charge is placed at point D at a distance of 10 cm from B. A charge +5 μC is moved from point 'C' to point 'A' along the circumference. Calculate the work done on the charge.",
+    "questionText": "(i) Consider three metal spherical shells A, B and C, each of radius R. Each shell is having a concentric metal ball of radius R/10. The spherical shells A, B and C are given charges +6q, −4q, and 14q respectively. Their inner metal balls are also given charges −2q, +8q and −10q respectively. Compare the magnitude of the electric fields due to shells A, B and C at a distance 3R from their centres.\n(ii) A charge −6 μC is placed at the centre B of a semicircle of radius 5 cm, as shown in the figure. An equal and opposite charge is placed at point D at a distance of 10 cm from B. A charge +5 μC is moved from point 'C' to point 'A' along the circumference. Calculate the work done on the charge.",
     "solutionSteps": [
       "[1 mark] (i) Total charge on A = total on B = total on C = +4q",
       "[½ mark] E = kQ/r² with Q = 4q and r = 3R gives E = 4kq/9R² for each",
-      "[½ mark] E_A = E_B = E_C",
-      "[1 mark] (ii) V_C = k(–6 μC)/(5 cm) + k(+6 μC)/(5 cm) = 0",
-      "[½ mark] V_A = k(–6 μC)/(5 cm) + k(6 μC)/(15 cm)",
-      "[½ mark] V_A = –7.2 × 10⁵ V",
-      "[½ mark] W = q(V_A – V_C)",
-      "[½ mark] W = 5×10⁻⁶ × (–7.2×10⁵ – 0) = –3.6 J"
+      "[½ mark] \\(E_{A}\\) = \\(E_{B}\\) = \\(E_{C}\\)",
+      "[1 mark] (ii) \\(V_{C}\\) = k(−6 μC)/(5 cm) + k(+6 μC)/(5 cm) = 0",
+      "[½ mark] \\(V_{A}\\) = k(−6 μC)/(5 cm) + k(6 μC)/(15 cm)",
+      "[½ mark] \\(V_{A}\\) = −7.2 × 10⁵ V",
+      "[½ mark] W = q(\\(V_{A}\\) − \\(V_{C}\\))",
+      "[½ mark] W = 5×10⁻⁶ × (−7.2×10⁵ – 0) = −3.6 J"
     ],
-    "finalAnswer": "E_A : E_B : E_C = 1 : 1 : 1; W = –3.6 J",
+    "finalAnswer": "\\(E_{A}\\) : \\(E_{B}\\) : \\(E_{C}\\) = 1 : 1 : 1; W = −3.6 J",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q31B",
     "requiresDiagram": true,
-    "diagramDescription": "Diameter line D–C–B–A with +6q at D, –6q at B (centre) and a semicircular arc from C to A of radius 5 cm; DC = 5 cm."
+    "diagramDescription": "Diameter line D–C–B–A with +6q at D, −6q at B (centre) and a semicircular arc from C to A of radius 5 cm; DC = 5 cm."
   },
   {
     "id": "C12P-PYQ-2025-55-1-3-01",
@@ -2578,7 +2578,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two charges –q each are placed at the vertices A and B of an equilateral triangle ABC. If M is the mid-point of AB, the net electric field at C will point along",
+    "questionText": "Two charges −q each are placed at the vertices A and B of an equilateral triangle ABC. If M is the mid-point of AB, the net electric field at C will point along",
     "options": [
       "CA",
       "CB",
@@ -2634,14 +2634,14 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(i) What is difference between an open surface and a closed surface ? Draw elementary surface vector dS⃗ for a spherical surface S.\n(ii) Define electric flux through a surface. Give the significance of a Gaussian surface. A charge outside a Gaussian surface does not contribute to total electric flux through the surface. Why ?\n(iii) A small spherical shell S₁ has point charges q₁ = –3 μC, q₂ = –2 μC and q₃ = 9 μC inside it. This shell is enclosed by another big spherical shell S₂. A point charge Q is placed in between the two surfaces S₁ and S₂. If the electric flux through the surface S₂ is four times the flux through surface S₁, find charge Q.",
+    "questionText": "(i) What is difference between an open surface and a closed surface ? Draw elementary surface vector dS⃗ for a spherical surface S.\n(ii) Define electric flux through a surface. Give the significance of a Gaussian surface. A charge outside a Gaussian surface does not contribute to total electric flux through the surface. Why ?\n(iii) A small spherical shell S₁ has point charges q₁ = −3 μC, q₂ = −2 μC and q₃ = 9 μC inside it. This shell is enclosed by another big spherical shell S₂. A point charge Q is placed in between the two surfaces S₁ and S₂. If the electric flux through the surface S₂ is four times the flux through surface S₁, find charge Q.",
     "solutionSteps": [
       "[½ mark] (i) Open surface does not enclose a volume; closed surface encloses a volume",
       "[1 mark] Diagram: spherical surface with elementary area vector dS⃗ drawn radially outward",
       "[1 mark] (ii) Electric flux = number of field lines crossing the surface normally (Φ = E⃗·A⃗ = EA cos θ)",
       "[½ mark] Significance of Gaussian surface: it helps to find the electric field in a simple way",
       "[½ mark] Reason: field lines from an outside charge enter the surface at one point and leave at another, so net flux is zero",
-      "[½ mark] (iii) Charge enclosed by S₁ = (–3 – 2 + 9) μC = 4 μC; by S₂ = Q + 4 μC",
+      "[½ mark] (iii) Charge enclosed by S₁ = (−3 − 2 + 9) μC = 4 μC; by S₂ = Q + 4 μC",
       "[½ mark] Φ₂ = 4Φ₁: (Q + 4 μC)/ε₀ = 4 × (4 μC)/ε₀",
       "[½ mark] Q = 12 μC"
     ],
@@ -2691,16 +2691,16 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Consider two identical dipoles D₁ and D₂. Charges –q and q of dipole D₁ are located at (0, 0) and (a, 0) and that of dipole D₂ at (0, a) and (0, 2a) in x-y plane, respectively. The net dipole moment of the system is",
+    "questionText": "Consider two identical dipoles D₁ and D₂. Charges −q and q of dipole D₁ are located at (0, 0) and (a, 0) and that of dipole D₂ at (0, a) and (0, 2a) in x-y plane, respectively. The net dipole moment of the system is",
     "options": [
       "qa(î + ĵ)",
-      "–qa(î + ĵ)",
+      "−qa(î + ĵ)",
       "qa(î – ĵ)",
-      "–qa(î – ĵ)"
+      "−qa(î – ĵ)"
     ],
     "answer": "qa(î + ĵ)",
     "solutionSteps": [
-      "[1 mark] Option (A): p⃗₁ = qa î (from –q at origin to +q at (a,0)), p⃗₂ = qa ĵ; the net dipole moment is p⃗₁ + p⃗₂ = qa(î + ĵ)."
+      "[1 mark] Option (A): p⃗₁ = qa î (from −q at origin to +q at (a,0)), p⃗₂ = qa ĵ; the net dipole moment is p⃗₁ + p⃗₂ = qa(î + ĵ)."
     ],
     "finalAnswer": "qa(î + ĵ)",
     "isCompetencyBased": false,
@@ -2747,19 +2747,19 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(i) Two point charges +q and –q are held at (a, 0) and (–a, 0) in x-y plane. Obtain an expression for the net electric field due to the charges at a point (0, y). Hence, find electric field at a far off point (y >> a).\n(ii) Three point charges of –2 nC, –1 nC, and +5 nC are kept at the vertices A, B and C of an equilateral triangle of side 0·2 m. Find the total amount of work done in shifting the charges from A to A₁, B to B₁ and C to C₁. Here A₁, B₁ and C₁ are the midpoints of sides AB, BC and CA, respectively.",
+    "questionText": "(i) Two point charges +q and −q are held at (a, 0) and (−a, 0) in x-y plane. Obtain an expression for the net electric field due to the charges at a point (0, y). Hence, find electric field at a far off point (y >> a).\n(ii) Three point charges of −2 nC, −1 nC, and +5 nC are kept at the vertices A, B and C of an equilateral triangle of side 0·2 m. Find the total amount of work done in shifting the charges from A to A₁, B to B₁ and C to C₁. Here A₁, B₁ and C₁ are the midpoints of sides AB, BC and CA, respectively.",
     "solutionSteps": [
       "[½ mark] (i) Magnitudes: E₊q = E₋q = (1/4πε₀) q/(y² + a²)",
       "[½ mark] Components normal to the dipole axis cancel; those along the axis add",
-      "[½ mark] E⃗ = –(E₊q + E₋q) cos θ p̂",
-      "[½ mark] E⃗ = –(1/4πε₀) 2qa/(y² + a²)^(3/2) p̂",
-      "[1 mark] For y >> a: E⃗ = –(1/4πε₀) 2qa/y³ p̂ (p̂ along the dipole moment)",
-      "[½ mark] (ii) Initial energy U₁ = (1/4πε₀)(q_Aq_B/AB + q_Aq_C/AC + q_Bq_C/BC)",
-      "[½ mark] U₁ = 9×10⁹ (2 – 10 – 5)×10⁻¹⁸/0.2 = –5.85×10⁻⁷ J",
-      "[½ mark] Final energy with sides halved: U₂ = –11.7×10⁻⁷ J",
-      "[½ mark] W = U₂ – U₁ = –5.85×10⁻⁷ J"
+      "[½ mark] E⃗ = −(E₊q + E₋q) cos θ p̂",
+      "[½ mark] E⃗ = −(1/4πε₀) 2qa/(y² + a²)^(3/2) p̂",
+      "[1 mark] For y >> a: E⃗ = −(1/4πε₀) 2qa/y³ p̂ (p̂ along the dipole moment)",
+      "[½ mark] (ii) Initial energy U₁ = (1/4πε₀)(\\(q_{A}\\)\\(q_{B}\\)/AB + \\(q_{A}\\)\\(q_{C}\\)/AC + \\(q_{B}\\)\\(q_{C}\\)/BC)",
+      "[½ mark] U₁ = 9×10⁹ (2 − 10 − 5)×10⁻¹⁸/0.2 = −5.85×10⁻⁷ J",
+      "[½ mark] Final energy with sides halved: U₂ = −11.7×10⁻⁷ J",
+      "[½ mark] W = U₂ − U₁ = −5.85×10⁻⁷ J"
     ],
-    "finalAnswer": "E = –(1/4πε₀)(2qa)/(y²+a²)^(3/2) p̂ ≈ –2qa/(4πε₀y³) p̂; W = –5.85 × 10⁻⁷ J",
+    "finalAnswer": "E = −(1/4πε₀)(2qa)/(y²+a²)^(3/2) p̂ ≈ −2qa/(4πε₀y³) p̂; W = −5.85 × 10⁻⁷ J",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
@@ -2776,18 +2776,18 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(i) Show that Gauss's theorem is consistent with Coulomb's law. Using it, derive an expression for the electric field due to a uniformly charged thin spherical shell of radius r at a point at a distance y from the centre of the shell such that (I) y > r, and (II) y < r.\n(ii) A point charge +2 nC is kept at the origin of a three-dimensional coordinate system. Find the type and magnitude of the charge which should be kept at (0, 0, –6m) so that the potential due to the system becomes zero at (0, 0, 2m).",
+    "questionText": "(i) Show that Gauss's theorem is consistent with Coulomb's law. Using it, derive an expression for the electric field due to a uniformly charged thin spherical shell of radius r at a point at a distance y from the centre of the shell such that (I) y > r, and (II) y < r.\n(ii) A point charge +2 nC is kept at the origin of a three-dimensional coordinate system. Find the type and magnitude of the charge which should be kept at (0, 0, −6m) so that the potential due to the system becomes zero at (0, 0, 2m).",
     "solutionSteps": [
       "[1 mark] (i) Gauss's theorem rests on the inverse-square dependence of Coulomb's law: ∮E⃗·dS⃗ = q/ε₀ gives E = q/(4πε₀r²), the same force F = qq₀/(4πε₀r²) as Coulomb's law",
       "[½ mark] (I) For y > r: flux = E × 4πy², enclosed charge = σ4πr²",
       "[½ mark] E = q/(4πε₀y²) r̂ (as if all charge were at the centre)",
       "[½ mark] (II) For y < r: charge enclosed by the Gaussian surface = 0",
       "[½ mark] E(4πy²) = 0, so E = 0 for y < r",
-      "[½ mark] (ii) Let the charge be q at (0,0,–6): V = V₁ + V₂",
+      "[½ mark] (ii) Let the charge be q at (0,0,−6): V = V₁ + V₂",
       "[½ mark] V = (1/4πε₀)[2×10⁻⁹/2 + q/(6 + 2)] = 0",
-      "[1 mark] q = –8 × 10⁻⁹ C (a negative charge of 8 nC)"
+      "[1 mark] q = −8 × 10⁻⁹ C (a negative charge of 8 nC)"
     ],
-    "finalAnswer": "E = q/(4πε₀y²) outside, 0 inside; q = –8 nC",
+    "finalAnswer": "E = q/(4πε₀y²) outside, 0 inside; q = −8 nC",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
@@ -2832,7 +2832,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two point charges Q and –q are held 'r' distance apart in free space. A uniform electric field E⃗ is applied in the region perpendicular to the line joining the two charges. Which one of the following angles will the direction of the net force acting on charge –q make with the line joining Q and –q ?",
+    "questionText": "Two point charges Q and −q are held 'r' distance apart in free space. A uniform electric field E⃗ is applied in the region perpendicular to the line joining the two charges. Which one of the following angles will the direction of the net force acting on charge −q make with the line joining Q and −q ?",
     "options": [
       "tan⁻¹(4πε₀Er²/Q)",
       "cot⁻¹(4πε₀Er²/Q)",
@@ -2866,7 +2866,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] Electric field due to wire 1 at point P (distance x from wire 1): E₁ = λ / (2πε₀x)",
       "[½ mark] Electric field due to wire 2 at point P: E₂ = (λ/2) / [2πε₀(x + d)]",
       "[½ mark] For net electric field to be zero: E₁ = E₂ ⇒ λ/(2πε₀x) = λ/[4πε₀(x + d)]",
-      "[½ mark] Solving: x = -2d (magnitude 2d from wire 1; full credit if student takes point directly in Region C and gets distance 2d from wire 1).",
+      "[½ mark] Solving: x = −2d (magnitude 2d from wire 1; full credit if student takes point directly in Region C and gets distance 2d from wire 1).",
       "[½ mark] Region identification: Negative sign indicates the point lies in Region C, at a distance 2d from wire 1."
     ],
     "finalAnswer": "At a distance 2d from wire '1', lying in Region C",
@@ -2896,10 +2896,10 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       "[½ mark] Direction of electric field is opposite to dipole moment (p⃗).",
       "[½ mark] (I) At centre of dipole, r = 0: E⃗ = −p⃗ / (4πε₀a³)",
       "[½ mark] (II) At a point r >> a: E⃗ = −p⃗ / (4πε₀r³)",
-      "[½ mark] (ii) E⃗ = (10x + 5)î N/C; φ_L = ∫ E⃗ · ds⃗ = −E_L(L²) = −5L²",
-      "[½ mark] φ_R = E_R(L²) = (10L + 5)L²",
-      "[½ mark] φ_net = φ_L + φ_R = −5L² + (10L + 5)L²",
-      "[½ mark] φ_net = 10L³ N m²/C"
+      "[½ mark] (ii) E⃗ = (10x + 5)î N/C; \\(φ_{L}\\) = ∫ E⃗ · ds⃗ = −\\(E_{L}\\)(L²) = −5L²",
+      "[½ mark] \\(φ_{R}\\) = \\(E_{R}\\)(L²) = (10L + 5)L²",
+      "[½ mark] \\(φ_{\\mathrm{net}}\\) = \\(φ_{L}\\) + \\(φ_{R}\\) = −5L² + (10L + 5)L²",
+      "[½ mark] \\(φ_{\\mathrm{net}}\\) = 10L³ N m²/C"
     ],
     "finalAnswer": "(i) E⃗ = −p⃗/(4πε₀(r² + a²)^(3/2)) opposite to p⃗; (I) −p⃗/(4πε₀a³); (II) −p⃗/(4πε₀r³); (ii) 10L³ N m²/C",
     "isCompetencyBased": true,
@@ -2921,13 +2921,13 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electric field E⃗ given by :\nE⃗ = 100 î N/C for x > 0\n= –100 î N/C for x < 0\nexists in a region. A right circular cylinder of length 10 cm and radius 2 cm, is placed in the region such that its axis coincides with the x-axis and its two faces are at x = –5 cm and x = 5 cm. Calculate :\n(a) the net outward flux through the cylinder, and\n(b) the net charge inside the cylinder.",
+    "questionText": "An electric field E⃗ given by :\nE⃗ = 100 î N/C for x > 0\n= −100 î N/C for x < 0\nexists in a region. A right circular cylinder of length 10 cm and radius 2 cm, is placed in the region such that its axis coincides with the x-axis and its two faces are at x = −5 cm and x = 5 cm. Calculate :\n(a) the net outward flux through the cylinder, and\n(b) the net charge inside the cylinder.",
     "solutionSteps": [
-      "[½ mark] (a) Flux through the left face: φ_L = E⃗·S⃗ = (–100î)·(–Sî) = 100 × π(2×10⁻²)² = 4π × 10⁻² N m²/C",
-      "[½ mark] Flux through the right face: φ_R = (100î)·(Sî) = 4π × 10⁻² N m²/C; no flux through the curved surface",
-      "[½ mark] φ_total = φ_L + φ_R = 8π × 10⁻² N m²/C",
-      "[½ mark] φ_total ≈ 25.12 × 10⁻² N m²/C ≈ 0.25 N m²/C",
-      "[1 mark] (b) q = ε₀φ_total = 8.85×10⁻¹² × 25.12×10⁻² ≈ 2.2 × 10⁻¹² C"
+      "[½ mark] (a) Flux through the left face: \\(φ_{L}\\) = E⃗·S⃗ = (−100î)·(−Sî) = 100 × π(2×10⁻²)² = 4π × 10⁻² N m²/C",
+      "[½ mark] Flux through the right face: \\(φ_{R}\\) = (100î)·(Sî) = 4π × 10⁻² N m²/C; no flux through the curved surface",
+      "[½ mark] \\(φ_{\\mathrm{total}}\\) = \\(φ_{L}\\) + \\(φ_{R}\\) = 8π × 10⁻² N m²/C",
+      "[½ mark] \\(φ_{\\mathrm{total}}\\) ≈ 25.12 × 10⁻² N m²/C ≈ 0.25 N m²/C",
+      "[1 mark] (b) q = ε₀\\(φ_{\\mathrm{total}}\\) = 8.85×10⁻¹² × 25.12×10⁻² ≈ 2.2 × 10⁻¹² C"
     ],
     "finalAnswer": "(a) ≈ 0.25 N m²/C; (b) ≈ 2.2 × 10⁻¹² C",
     "isCompetencyBased": true,
@@ -3006,17 +3006,17 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) F⃗₂₁ = (1/4πε₀)(q₁q₂/r₂₁²) r̂₂₁ (vector form of Coulomb's law)",
       "[1 mark] For a system of point charges, E⃗₁ = (1/4πε₀)(q₁/r₁p²) r̂₁p, E⃗₂ = (1/4πε₀)(q₂/r₂p²) r̂₂p, and so on",
-      "[1 mark] By the superposition principle E⃗ = E⃗₁ + E⃗₂ + ... = (1/4πε₀) Σ qᵢ r̂ᵢp/rᵢp²",
-      "[½ mark] (ii) E_AB = E_AC = (1/4πε₀)(2×10⁻⁶)/l²; their resultant E_BC = 2E_AB cos 30° = (1/4πε₀)(2×10⁻⁶)√3/l²",
-      "[½ mark] The field of q at M (AM = √3l/2): E_AM = (1/4πε₀) q/(3l²/4)",
-      "[1 mark] For zero net field, E_AM = E_BC in magnitude and opposite in direction: q must be negative, and 4q/3 = 2√3 × 10⁻⁶, so q = –(3√3/2) × 10⁻⁶ C ≈ –2.6 μC"
+      "[1 mark] By the superposition principle E⃗ = E⃗₁ + E⃗₂ + ... = (1/4πε₀) Σ \\(q_{i}\\,\\hat{r}_{ip}/r_{ip}^{2}\\)",
+      "[½ mark] (ii) \\(E_{\\mathrm{AB}}\\) = \\(E_{\\mathrm{AC}}\\) = (1/4πε₀)(2×10⁻⁶)/l²; their resultant \\(E_{\\mathrm{BC}}\\) = 2\\(E_{\\mathrm{AB}}\\) cos 30° = (1/4πε₀)(2×10⁻⁶)√3/l²",
+      "[½ mark] The field of q at M (AM = √3l/2): \\(E_{\\mathrm{AM}}\\) = (1/4πε₀) q/(3l²/4)",
+      "[1 mark] For zero net field, \\(E_{\\mathrm{AM}}\\) = \\(E_{\\mathrm{BC}}\\) in magnitude and opposite in direction: q must be negative, and 4q/3 = 2√3 × 10⁻⁶, so q = −(3√3/2) × 10⁻⁶ C ≈ −2.6 μC"
     ],
-    "finalAnswer": "q = –(3√3/2) μC ≈ –2.6 μC",
+    "finalAnswer": "q = −(3√3/2) μC ≈ −2.6 μC",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
     "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q32B",
-    "solutionFigureSpec": "Equilateral triangle ABC with +2 μC at B and C, midpoint M of BC, field vectors E_AB and E_AC at A and the opposing field E_AM drawn from the charge at M."
+    "solutionFigureSpec": "Equilateral triangle ABC with +2 μC at B and C, midpoint M of BC, field vectors \\(E_{\\mathrm{AB}}\\) and \\(E_{\\mathrm{AC}}\\) at A and the opposing field \\(E_{\\mathrm{AM}}\\) drawn from the charge at M."
   },
   {
     "id": "C12P-PYQ-2025-COMPTT-55-S-2-09",
@@ -3220,7 +3220,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(i) Draw electric field lines and equipotential surfaces for a system of two equal and opposite point charges separated by some distance.\n(ii) Why electric field E at a point on an equipotential surface must be perpendicular to the surface at that point ?",
     "solutionSteps": [
-      "[1 mark] (i) Diagram: electric field lines of a dipole, curving from +q to –q",
+      "[1 mark] (i) Diagram: electric field lines of a dipole, curving from +q to −q",
       "[1 mark] Equipotential surfaces drawn perpendicular to the field lines at every point (including the plane perpendicular bisector at zero potential)",
       "[1 mark] (ii) If E had a component along the surface, work would be needed to move a charge along the surface, i.e. potential would differ between points of the surface – contradicting that it is equipotential; so E must be normal to the surface"
     ],
@@ -3234,7 +3234,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/2/2",
     "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q25",
-    "solutionFigureSpec": "Two charges +q (left) and –q (right); smooth field lines curving from +q to –q; dashed closed curves around each charge plus a straight dashed vertical line on the perpendicular bisector, all crossing the field lines at right angles."
+    "solutionFigureSpec": "Two charges +q (left) and −q (right); smooth field lines curving from +q to −q; dashed closed curves around each charge plus a straight dashed vertical line on the perpendicular bisector, all crossing the field lines at right angles."
   },
   {
     "id": "C12P-PYQ-2026-55-2-3-26",
@@ -3276,13 +3276,13 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(b) (i) Two infinitely long straight wires having linear charge densities –λ and 3λ are held vertically parallel to each other, distance r apart in free space. Find the nature and magnitude of the force/length exerted by one wire on the other.\n(ii) A small hollow conducting sphere of radius r₁ is given a charge Q. It is surrounded by a concentric conducting spherical shell of inner radius r₂ and outer radius r₃, having charge –3q. If a point charge 2q were kept at the centre, find :\n(I) the electric flux through a concentric spherical Gaussian surface of radius x for (1) x < r₁, and (2) r₁ < x < r₂.\n(II) electric field at a point distant x from the centre for (1) x > r₃, and (2) r₁ < x < r₂.\n(III) surface charge density on the inner surface of (1) sphere, and (2) shell.",
+    "questionText": "(b) (i) Two infinitely long straight wires having linear charge densities −λ and 3λ are held vertically parallel to each other, distance r apart in free space. Find the nature and magnitude of the force/length exerted by one wire on the other.\n(ii) A small hollow conducting sphere of radius r₁ is given a charge Q. It is surrounded by a concentric conducting spherical shell of inner radius r₂ and outer radius r₃, having charge −3q. If a point charge 2q were kept at the centre, find :\n(I) the electric flux through a concentric spherical Gaussian surface of radius x for (1) x < r₁, and (2) r₁ < x < r₂.\n(II) electric field at a point distant x from the centre for (1) x > r₃, and (2) r₁ < x < r₂.\n(III) surface charge density on the inner surface of (1) sphere, and (2) shell.",
     "solutionSteps": [
-      "[1 mark] (b)(i) Field of wire carrying –λ at the other wire: E = λ/(2πε₀r) (directed toward it)",
+      "[1 mark] (b)(i) Field of wire carrying −λ at the other wire: E = λ/(2πε₀r) (directed toward it)",
       "[1 mark] Force per unit length on the wire with 3λ: F/L = 3λ·λ/(2πε₀r) = 3λ²/(2πε₀r), attractive (opposite charges)",
       "[1 mark] (ii)(I) Flux: (1) x < r₁: φ = 2q/ε₀; (2) r₁ < x < r₂: φ = (2q + Q)/ε₀",
       "[1 mark] (II) E: (1) x > r₃: E = (Q + 2q – 3q)/(4πε₀x²) = (Q – q)/(4πε₀x²); (2) r₁ < x < r₂: E = (Q + 2q)/(4πε₀x²)",
-      "[1 mark] (III) Inner surface charge densities: (1) sphere: σ = –2q/(4πr₁²); (2) shell: σ = –(Q + 2q)/(4πr₂²)"
+      "[1 mark] (III) Inner surface charge densities: (1) sphere: σ = −2q/(4πr₁²); (2) shell: σ = −(Q + 2q)/(4πr₂²)"
     ],
     "authoredStepIdx": [
       0,
@@ -3348,7 +3348,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "1·27 × 10⁻²⁴ J",
     "solutionSteps": [
-      "[1 mark] Option (B): W = U_final – U_initial = –p′·E + p·E = –(2.54×10⁻²⁸)(–3)(1000) + (2.54×10⁻²⁸)(2)(1000) = 2.54×10⁻²⁵ × (3 + 2) = 1.27×10⁻²⁴ J."
+      "[1 mark] Option (B): W = U_final – U_initial = −p′·E + p·E = −(2.54×10⁻²⁸)(−3)(1000) + (2.54×10⁻²⁸)(2)(1000) = 2.54×10⁻²⁵ × (3 + 2) = 1.27×10⁻²⁴ J."
     ],
     "authoredStepIdx": [
       0
@@ -3379,7 +3379,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "repel with a force F/2",
     "solutionSteps": [
-      "[1 mark] Option (B): Initially F = k(2q²)/r² (attractive). After contact each ball has –q/2 (repulsion): F′ = k(q/2)²/(r/2)² = kq²/r² = F/2."
+      "[1 mark] Option (B): Initially F = k(2q²)/r² (attractive). After contact each ball has −q/2 (repulsion): F′ = k(q/2)²/(r/2)² = kq²/r² = F/2."
     ],
     "authoredStepIdx": [
       0
@@ -3410,7 +3410,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "(1/4πε₀)(Q/d²)(î – ĵ)",
     "solutionSteps": [
-      "[1 mark] Option (C): –Q at (d, 0) attracts: field at O is (Q/4πε₀d²) î; +Q at (0, d) repels: field at O is (Q/4πε₀d²)(–ĵ). Sum = (Q/4πε₀d²)(î – ĵ)."
+      "[1 mark] Option (C): −Q at (d, 0) attracts: field at O is (Q/4πε₀d²) î; +Q at (0, d) repels: field at O is (Q/4πε₀d²)(–ĵ). Sum = (Q/4πε₀d²)(î – ĵ)."
     ],
     "authoredStepIdx": [
       0
@@ -3432,7 +3432,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The figure shows three point charges kept at the vertices of triangle ABC (2q at A, –q at B, –q at C, BC = 2l, AB = AC = l√2). The net electric field, due to this system of charges, at the midpoint M of base BC will be :",
+    "questionText": "The figure shows three point charges kept at the vertices of triangle ABC (2q at A, −q at B, −q at C, BC = 2l, AB = AC = l√2). The net electric field, due to this system of charges, at the midpoint M of base BC will be :",
     "options": [
       "q/(4πε₀l²) pointing along MA",
       "q/(πε₀l²) pointing along AM",
@@ -3441,7 +3441,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     ],
     "answer": "q/(2πε₀l²) pointing along AM",
     "solutionSteps": [
-      "[1 mark] Option (C): The fields of the equal charges –q at B and C cancel at M. AM = √(2l² – l²) = l, so only 2q at A contributes: E = 2q/(4πε₀l²) = q/(2πε₀l²), directed away from A, i.e. along AM."
+      "[1 mark] Option (C): The fields of the equal charges −q at B and C cancel at M. AM = √(2l² − l²) = l, so only 2q at A contributes: E = 2q/(4πε₀l²) = q/(2πε₀l²), directed away from A, i.e. along AM."
     ],
     "authoredStepIdx": [
       0
@@ -3452,7 +3452,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/3",
     "sourcePaper": "CBSE Board 2026 · 55/5/3 · Q9",
     "requiresDiagram": true,
-    "diagramDescription": "Isosceles triangle ABC with 2q at the apex A, –q at B and –q at C, base BC = 2l with midpoint M, equal sides l√2."
+    "diagramDescription": "Isosceles triangle ABC with 2q at the apex A, −q at B and −q at C, base BC = 2l with midpoint M, equal sides l√2."
   },
   {
     "id": "C12P-PYQ-2026-55-5-3-25",
@@ -3465,9 +3465,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two point charges q₁ = 2·5 × 10⁻⁷ C and q₂ = –2·5 × 10⁻⁷ C are located at points (0, 0, –15 cm) and (0, 0, 15 cm) respectively. Find :\n(a) the electric dipole moment of the system, and\n(b) the magnitude and direction of electric field at the origin (0, 0, 0).",
+    "questionText": "Two point charges q₁ = 2·5 × 10⁻⁷ C and q₂ = −2·5 × 10⁻⁷ C are located at points (0, 0, −15 cm) and (0, 0, 15 cm) respectively. Find :\n(a) the electric dipole moment of the system, and\n(b) the magnitude and direction of electric field at the origin (0, 0, 0).",
     "solutionSteps": [
-      "[1 mark] (a) p = q × 2a = 2.5×10⁻⁷ × 0.30 = 7.5×10⁻⁸ C m, directed from the negative charge to the positive charge, i.e. along –z",
+      "[1 mark] (a) p = q × 2a = 2.5×10⁻⁷ × 0.30 = 7.5×10⁻⁸ C m, directed from the negative charge to the positive charge, i.e. along −z",
       "[1 mark] (b) Each charge is at 0.15 m: E₁ = E₂ = 9×10⁹ × 2.5×10⁻⁷/(0.15)² = 1.0×10⁵ N C⁻¹",
       "[1 mark] Both fields point along +z (away from q₁ and towards q₂), so E = 2.0 × 10⁵ N C⁻¹ along +z (opposite to p)"
     ],
@@ -3476,7 +3476,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
       1,
       2
     ],
-    "finalAnswer": "(a) 7.5 × 10⁻⁸ C m along –z; (b) 2.0 × 10⁵ N/C along +z",
+    "finalAnswer": "(a) 7.5 × 10⁻⁸ C m along −z; (b) 2.0 × 10⁵ N/C along +z",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/3",
@@ -3523,21 +3523,21 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Two infinitely long thin straight wires AB and CD with charge densities –12 μC/m and +12 μC/m are lying parallel to y-axis at points (–1 m, 0, 0) and (1 m, 0, 0) respectively, as shown in the figure. Find the net electric field E at points P₁ (–2 m, 0, 0), O (0, 0, 0) and P₂ (2 m, 0, 0).",
+    "questionText": "(a) Two infinitely long thin straight wires AB and CD with charge densities −12 μC/m and +12 μC/m are lying parallel to y-axis at points (−1 m, 0, 0) and (1 m, 0, 0) respectively, as shown in the figure. Find the net electric field E at points P₁ (−2 m, 0, 0), O (0, 0, 0) and P₂ (2 m, 0, 0).",
     "solutionSteps": [
-      "[½ mark] E_P1 = E_AB + E_CD = (λ/2πε₀r₁) î + (λ/2πε₀r₂)(–î)",
-      "[½ mark] = 2 × 9×10⁹ × 12×10⁻⁶ (1 – 1/3) î = 1.44 × 10⁵ î N/C",
-      "[½ mark] E_O = E_AB + E_CD = 2 × 9×10⁹ × 12×10⁻⁶ (1 + 1)(–î)",
-      "[½ mark] E_O = –4.32 × 10⁵ î N/C",
-      "[½ mark] E_P2 = E_AB + E_CD = (λ/2πε₀)(–1/3 + 1) î",
-      "[½ mark] E_P2 = 1.44 × 10⁵ î N/C"
+      "[½ mark] \\(E_{\\mathrm{P1}}\\) = \\(E_{\\mathrm{AB}}\\) + \\(E_{\\mathrm{CD}}\\) = (λ/2πε₀r₁) î + (λ/2πε₀r₂)(–î)",
+      "[½ mark] = 2 × 9×10⁹ × 12×10⁻⁶ (1 − 1/3) î = 1.44 × 10⁵ î N/C",
+      "[½ mark] \\(E_{O}\\) = \\(E_{\\mathrm{AB}}\\) + \\(E_{\\mathrm{CD}}\\) = 2 × 9×10⁹ × 12×10⁻⁶ (1 + 1)(–î)",
+      "[½ mark] \\(E_{O}\\) = −4.32 × 10⁵ î N/C",
+      "[½ mark] \\(E_{\\mathrm{P2}}\\) = \\(E_{\\mathrm{AB}}\\) + \\(E_{\\mathrm{CD}}\\) = (λ/2πε₀)(−1/3 + 1) î",
+      "[½ mark] \\(E_{\\mathrm{P2}}\\) = 1.44 × 10⁵ î N/C"
     ],
-    "finalAnswer": "E(P₁) = 1.44 × 10⁵ î; E(O) = –4.32 × 10⁵ î; E(P₂) = 1.44 × 10⁵ î (N/C), as in the official scheme",
+    "finalAnswer": "E(P₁) = 1.44 × 10⁵ î; E(O) = −4.32 × 10⁵ î; E(P₂) = 1.44 × 10⁵ î (N/C), as in the official scheme",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q28(a)",
     "requiresDiagram": true,
-    "diagramDescription": "Two parallel vertical wires: AB with charge density –12 μC/m at x = –1 m and CD with +12 μC/m at x = +1 m; points P₁ (x = –2 m), O (origin) and P₂ (x = 2 m) on the x-axis; axes î, ĵ, k̂ shown."
+    "diagramDescription": "Two parallel vertical wires: AB with charge density −12 μC/m at x = −1 m and CD with +12 μC/m at x = +1 m; points P₁ (x = −2 m), O (origin) and P₂ (x = 2 m) on the x-axis; axes î, ĵ, k̂ shown."
   }
 ];

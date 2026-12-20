@@ -53,7 +53,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "answer": "√2",
     "solutionSteps": [
-      "[1 mark] Option B: r = √(2mK)/(qB); for deuteron (m_d = 2u, q_d = e) and alpha particle (m_α = 4u, q_α = 2e), r_d/r_α = (√2/1)/(√4/2) = √2."
+      "[1 mark] Option B: r = √(2mK)/(qB); for deuteron (m_d = 2u, q_d = e) and alpha particle (\\(m_{α}\\) = 4u, \\(q_{α}\\) = 2e), r_d/\\(r_{α}\\) = (√2/1)/(√4/2) = √2."
     ],
     "finalAnswer": "B. √2",
     "isCompetencyBased": false,
@@ -109,7 +109,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "answer": "Current I cannot have a magnitude of more than 15 A in the upward direction.",
     "solutionSteps": [
-      "[1 mark] Option C: Wire P (10 A upward) attracts R (4 A upward) from 4 cm away; for net force on R to be towards P, if I in Q (6 cm away) is upward, F_P > F_Q ⇒ 10/4 > I/6 ⇒ I < 15 A, so I cannot exceed 15 A upward."
+      "[1 mark] Option C: Wire P (10 A upward) attracts R (4 A upward) from 4 cm away; for net force on R to be towards P, if I in Q (6 cm away) is upward, \\(F_{P}\\) > \\(F_{Q}\\) ⇒ 10/4 > I/6 ⇒ I < 15 A, so I cannot exceed 15 A upward."
     ],
     "finalAnswer": "Current I cannot have a magnitude of more than 15 A in the upward direction.",
     "isCompetencyBased": true,
@@ -137,7 +137,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "answer": "B₃ < B₁ < B₂",
     "solutionSteps": [
-      "[1 mark] Option B: For fixed wire length L_w, number of turns N = L_w/(2πR), so B = μ_r μ₀ (N/l) I ∝ μ_r / R; thus larger radius (Student 3) gives fewer turns (B₃ < B₁), and iron core (Student 2) greatly increases B (B₁ < B₂), giving B₃ < B₁ < B₂."
+      "[1 mark] Option B: For fixed wire length L_w, number of turns N = L_w/(2πR), so B = \\(μ_{r}\\) μ₀ (N/l) I ∝ \\(μ_{r}\\) / R; thus larger radius (Student 3) gives fewer turns (B₃ < B₁), and iron core (Student 2) greatly increases B (B₁ < B₂), giving B₃ < B₁ < B₂."
     ],
     "finalAnswer": "B₃ < B₁ < B₂",
     "isCompetencyBased": true,
@@ -186,7 +186,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) For a charged particle executing a circular path, θ = 90°, so magnetic force F = qvB.",
       "[½ mark] Equating to centripetal force: mv²/r = qvB ⇒ q/m = v/(rB).",
-      "[1 mark] Since v and B are constant for both particles, q/m ∝ 1/r; as r_B > r_A, particle A has a greater charge-to-mass ratio than B.",
+      "[1 mark] Since v and B are constant for both particles, q/m ∝ 1/r; as \\(r_{B}\\) > \\(r_{A}\\), particle A has a greater charge-to-mass ratio than B.",
       "[½ mark] (b) A proton has a greater charge-to-mass ratio than an alpha particle.",
       "[½ mark] Hence, particle A is likely to be a proton."
     ],
@@ -285,12 +285,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A galvanometer is used in an electric circuit to detect current and in some experiments to locate the null point. The galvanometer cannot be used as such to measure the value of current. A galvanometer is a very sensitive device. It gives full scale deflection even for a very small current of the order of few microamperes. On the passage of a large current the galvanometer may get damaged either due to the breaking of the pointer or the coil may burn due the production of the excessive heat. A galvanometer can be converted an ammeter by the use of a shunt resistance.\n1. How is a moving coil galvanometer converted into an ammeter of desired range?\n(a) Connecting a shunt resistance in series (b) Connecting a shunt resistance in parallel (c) Connecting large resistance in series (d) Connecting a large resistance in parallel\n2. A moving coil galvanometer of resistance G gives a full-scale deflection for a current I_g. It is converted into an ammeter of range 0–I ampere. What should be the value of shunt resistance to convert it into an ammeter of desired range?\n(a) S = [I_g / (I − I_g)] G (b) S = [(I − I_g) / I] G (c) S = (I / I_g) G (d) S = (I_g / I) G\n3. Which one will have the greatest resistance, a micro-ammeter, a milli-ammeter, or an ammeter?\n(a) Microammeter (b) Milliammeter (c) Ammeter (d) All will have the same resistance\n4. (a) The sensitivity of a galvanometer is 60 div/ampere. When a shunt resistance is connected its current sensitivity decreases to 10 div/ampere. What will be the shunt resistance if the resistance of the galvanometer is 20ohm?\n(a) 4 ohm (b) 5 ohm (c) 4.5 ohm (d) 5.5 ohm\nOR\n4. (b) An ammeter reads up to 1 ampere. Its internal resistance is 0.81 ohm. To increase the range to 10A, the value of the required shunt is\n(a) 0.9 ohm (b) 0.09 ohm (c) 0.03 ohm (d) 0.3 ohm",
+    "questionText": "A galvanometer is used in an electric circuit to detect current and in some experiments to locate the null point. The galvanometer cannot be used as such to measure the value of current. A galvanometer is a very sensitive device. It gives full scale deflection even for a very small current of the order of few microamperes. On the passage of a large current the galvanometer may get damaged either due to the breaking of the pointer or the coil may burn due the production of the excessive heat. A galvanometer can be converted an ammeter by the use of a shunt resistance.\n1. How is a moving coil galvanometer converted into an ammeter of desired range?\n(a) Connecting a shunt resistance in series (b) Connecting a shunt resistance in parallel (c) Connecting large resistance in series (d) Connecting a large resistance in parallel\n2. A moving coil galvanometer of resistance G gives a full-scale deflection for a current I_g. It is converted into an ammeter of range 0–I ampere. What should be the value of shunt resistance to convert it into an ammeter of desired range?\n(a) S = [I_g / (I − I_g)] G (b) S = [(I − I_g) / I] G (c) S = (I / I_g) G (d) S = (I_g / I) G\n3. Which one will have the greatest resistance, a micro-ammeter, a milli-ammeter, or an ammeter?\n(a) Microammeter (b) Milliammeter (c) Ammeter (d) All will have the same resistance\n4. (a) The sensitivity of a galvanometer is 60 div/ampere. When a shunt resistance is connected its current sensitivity decreases to 10 div/ampere. What will be the shunt resistance if the resistance of the galvanometer is 20ohm?\n(a) 4 Ω (b) 5 Ω (c) 4.5 Ω (d) 5.5 Ω\nOR\n4. (b) An ammeter reads up to 1 ampere. Its internal resistance is 0.81 Ω. To increase the range to 10A, the value of the required shunt is\n(a) 0.9 Ω (b) 0.09 Ω (c) 0.03 Ω (d) 0.3 Ω",
     "solutionSteps": [
       "[1 mark] (i) Option (b): Connecting a shunt resistance in parallel.",
       "[1 mark] (ii) Option (a): S = [I_g / (I − I_g)] G.",
       "[1 mark] (iii) Option (c): Ammeter (as keyed in the official marking scheme).",
-      "[1 mark] (iv)(a) Option (a): 4 ohm; OR (iv)(b) Option (b): 0.09 ohm."
+      "[1 mark] (iv)(a) Option (a): 4 Ω; OR (iv)(b) Option (b): 0.09 Ω."
     ],
     "finalAnswer": "1(b), 2(a), 3(c), 4(a) OR 4(b)",
     "isCompetencyBased": true,
@@ -422,7 +422,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     ],
     "answer": "Both A and R are true and R is the correct explanation of A",
     "solutionSteps": [
-      "[1 mark] Option A: Since F_E = qE is independent of v and F_B = qvB is proportional to v, F_B = F_E at v = E/B, F_B > F_E for speed > v, and F_B < F_E for speed < v."
+      "[1 mark] Option A: Since \\(F_{E}\\) = qE is independent of v and \\(F_{B}\\) = qvB is proportional to v, \\(F_{B}\\) = \\(F_{E}\\) at v = E/B, \\(F_{B}\\) > \\(F_{E}\\) for speed > v, and \\(F_{B}\\) < \\(F_{E}\\) for speed < v."
     ],
     "finalAnswer": "A",
     "isCompetencyBased": false,
@@ -559,16 +559,16 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A charged particle '+q' moving with a velocity 'v' enters region I of crossed electric and magnetic field as shown below.\nRepresent the various paths that can be described by the particle in the region I. Also, specify the condition under which it describes each path.\n(Neglect the effect of gravity acting on the particle)",
     "solutionSteps": [
-      "[1 mark] Diagram: Case 1 (F_E > F_B, where F_E = qE along +y and F_B = qvB along −y) — particle enters horizontally from left and curves upward toward the top plate in the +y direction.",
-      "[1 mark] Diagram: Case 2 (F_E < F_B) — particle enters horizontally from left and curves downward toward the bottom plate in the −y direction.",
-      "[1 mark] Diagram: Case 3 (F_E = F_B) — particle travels straight along a horizontal undeflected path through Region I."
+      "[1 mark] Diagram: Case 1 (\\(F_{E}\\) > \\(F_{B}\\), where \\(F_{E}\\) = qE along +y and \\(F_{B}\\) = qvB along −y) — particle enters horizontally from left and curves upward toward the top plate in the +y direction.",
+      "[1 mark] Diagram: Case 2 (\\(F_{E}\\) < \\(F_{B}\\)) — particle enters horizontally from left and curves downward toward the bottom plate in the −y direction.",
+      "[1 mark] Diagram: Case 3 (\\(F_{E}\\) = \\(F_{B}\\)) — particle travels straight along a horizontal undeflected path through Region I."
     ],
-    "finalAnswer": "Curves upward (+y) when F_E > F_B; curves downward (−y) when F_E < F_B; goes undeflected in a straight line when F_E = F_B.",
+    "finalAnswer": "Curves upward (+y) when \\(F_{E}\\) > \\(F_{B}\\); curves downward (−y) when \\(F_{E}\\) < \\(F_{B}\\); goes undeflected in a straight line when \\(F_{E}\\) = \\(F_{B}\\).",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q71",
     "requiresDiagram": true,
     "diagramDescription": "Left: 3D axes with v along +x, E along +y, B along +z. Right: Region I between two horizontal plates containing uniform B directed out of the page (circled dots) and uniform E directed upward (+y), with +q entering horizontally from the left at velocity v.",
-    "solutionFigureSpec": "Three separate diagrams of Region I (between two horizontal plates, B out of page as circled dots, upward arrow E on right): (1) Case 1 (F_E > F_B): trajectory entering horizontally from left and curving smoothly upward to the upper right; (2) Case 2 (F_E < F_B): trajectory entering horizontally from left and curving smoothly downward to the lower right; (3) Case 3 (F_E = F_B): straight horizontal arrow passing undeflected from left to right."
+    "solutionFigureSpec": "Three separate diagrams of Region I (between two horizontal plates, B out of page as circled dots, upward arrow E on right): (1) Case 1 (\\(F_{E}\\) > \\(F_{B}\\)): trajectory entering horizontally from left and curving smoothly upward to the upper right; (2) Case 2 (\\(F_{E}\\) < \\(F_{B}\\)): trajectory entering horizontally from left and curving smoothly downward to the lower right; (3) Case 3 (\\(F_{E}\\) = \\(F_{B}\\)): straight horizontal arrow passing undeflected from left to right."
   },
   {
     "id": "C12P-CFPQ2-049",
@@ -682,7 +682,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Three particles are projected into identical magnetic fields.\nParticle: Proton | Deuteron | Alpha particle\nSpeed of projection: 10⁶ m/s | 10⁶ m/s | 10⁶ m/s\nAngle between v and B: 30° | 90° | 60°\nCharge q: e | e | 2e\nMass M: m | 2m | 4m\nAnswer the following. Show the working in each case.\ni. Which of the particles will revolve along the circular paths with maximum frequency?\nii. Identify the particle/s that will follow a spiral path.\niii. Which particle/s revolves around the curved path of maximum radius?",
     "solutionSteps": [
-      "[1 mark] i. Frequency of revolution n = qB / (2πm). Since B is the same, n ∝ q/m. nₚ ∝ e/m, n_d ∝ e/(2m), n_α ∝ 2e/(4m) = e/(2m). Therefore, the proton will have the maximum frequency of revolution.",
+      "[1 mark] i. Frequency of revolution n = qB / (2πm). Since B is the same, n ∝ q/m. nₚ ∝ e/m, n_d ∝ e/(2m), \\(n_{α}\\) ∝ 2e/(4m) = e/(2m). Therefore, the proton will have the maximum frequency of revolution.",
       "[½ mark] ii. A particle having a velocity component parallel to the magnetic field direction follows a spiral (helical) path.",
       "[½ mark] Proton is projected at 30° to B: v_∥ = v cos 30° = (√3/2)v ≠ 0, so proton follows a spiral path.",
       "[½ mark] Deuteron is projected at 90° to B: v_∥ = v cos 90° = 0, so deuteron follows a circular path.",
@@ -758,7 +758,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
     "questionText": "An electric field E = 2000 N/C is directed vertically downwards and a horizontal magnetic field B is directed eastwards in a given velocity selector. A stream of charged particles projected southwards at a speed of 2×10³ m/s is able to pass through this velocity selector completely undeflected. A different particle of charge +3 μC, when projected southwards with a speed v in the above magnetic field, experiences a net force of 2×10⁻³ N, pointing vertically downwards. Find v.",
     "solutionSteps": [
       "[1 mark] In the first case, for undeflected motion: qE = qvB ⇒ B = E / v = 2000 / (2×10³) = 1 T.",
-      "[1 mark] In the second case, net downward force F_N = F_E − F_B = q(E − vB) ⇒ 2×10⁻³ = 3×10⁻⁶(2000 − v × 1) ⇒ v = 4000 / 3 = 1.33×10³ m/s (or 1.3×10³ m/s)."
+      "[1 mark] In the second case, net downward force \\(F_{N}\\) = \\(F_{E}\\) − \\(F_{B}\\) = q(E − vB) ⇒ 2×10⁻³ = 3×10⁻⁶(2000 − v × 1) ⇒ v = 4000 / 3 = 1.33×10³ m/s (or 1.3×10³ m/s)."
     ],
     "finalAnswer": "1.33×10³ m/s (or 4000/3 m/s)",
     "isCompetencyBased": true,
@@ -828,8 +828,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] (a) Place the straight wire in the plane of the paper and the solenoid on the right side of the wire with its axis perpendicular to the plane of the paper (or on the left side if wire current is downwards).",
       "[1 mark] With upward current in the wire (field into the paper on the right), current in the solenoid should flow anticlockwise when viewed from above (field out of the paper). (Alternatively, downward current in the wire with solenoid on the left carrying anticlockwise current viewed from above).",
       "[½ mark] (b) Magnetic field due to straight wire: B_w = μ₀I_w / (2πr).",
-      "[½ mark] Magnetic field along the axis of the solenoid: B_s = μ₀nI_s.",
-      "[1 mark] For net zero field: μ₀I_w / (2πr) = μ₀nI_s ⇒ r = (I_w / I_s) / (2πn) = 200 / (2π × 100) = 1/π m."
+      "[½ mark] Magnetic field along the axis of the solenoid: B_s = μ₀n\\(I_{s}\\).",
+      "[1 mark] For net zero field: μ₀I_w / (2πr) = μ₀n\\(I_{s}\\) ⇒ r = (I_w / I_s) / (2πn) = 200 / (2π × 100) = 1/π m."
     ],
     "finalAnswer": "(a) Solenoid axis perpendicular to plane of paper beside the wire with opposing fields; (b) 1/π m",
     "isCompetencyBased": true,

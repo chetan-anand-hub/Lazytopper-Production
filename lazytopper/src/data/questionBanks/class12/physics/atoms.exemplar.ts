@@ -17,13 +17,13 @@ export const C12P_ATOMS_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "If a proton had a radius R and the charge was uniformly distributed, calculate using Bohr theory, the ground state energy of a H-atom when (i) R = 0.1 Å, and (ii) R = 10 Å.",
     "solutionSteps": [
-      "[1 mark] Point nucleus: r_B = 4πε₀ħ²/(me²) = 0.51 Å, PE = −27.2 eV, KE = 13.6 eV, total −13.6 eV.",
-      "[1 mark] (i) R = 0.1 Å < r_B: the electron orbits outside the charge, which acts as a point charge: E = −13.6 eV.",
-      "[1 mark] (ii) R = 10 Å >> r_B: the electron moves inside the sphere and sees only the charge e(r′/R)³: mv²/r′ = e²r′/(4πε₀R³) with mvr′ = ħ gives r′_B⁴ = (0.51 Å)R³, i.e. r′_B ≈ (510)^(1/4) Å ≈ 4.75 Å < R.",
-      "[1 mark] KE = ħ²/(2mr′_B²) = 13.6 eV × (0.51/4.75)² ≈ 0.16 eV.",
-      "[1 mark] PE inside a uniform sphere = −(e²/(8πε₀R))(3 − r′_B²/R²); with the book's numbers the total ground state energy ≈ −3.83 eV."
+      "[1 mark] Point nucleus: \\(r_{B}\\) = 4πε₀ħ²/(me²) = 0.51 Å, PE = −27.2 eV, KE = 13.6 eV, total −13.6 eV.",
+      "[1 mark] (i) R = 0.1 Å < \\(r_{B}\\): the electron orbits outside the charge, which acts as a point charge: E = −13.6 eV.",
+      "[1 mark] (ii) R = 10 Å >> \\(r_{B}\\): the electron moves inside the sphere and sees only the charge e(r′/R)³: mv²/r′ = e²r′/(4πε₀R³) with mvr′ = ħ gives \\(r^{\\prime}_{B}\\)⁴ = (0.51 Å)R³, i.e. \\(r^{\\prime}_{B}\\) ≈ (510)^(1/4) Å ≈ 4.75 Å < R.",
+      "[1 mark] KE = ħ²/(2m\\(r^{\\prime}_{B}\\)²) = 13.6 eV × (0.51/4.75)² ≈ 0.16 eV.",
+      "[1 mark] PE inside a uniform sphere = −(e²/(8πε₀R))(3 − \\(r^{\\prime}_{B}\\)²/R²); with the book's numbers the total ground state energy ≈ −3.83 eV."
     ],
-    "finalAnswer": "(i) −13.6 eV, as for a point nucleus (R < r_B) (ii) about −3.83 eV",
+    "finalAnswer": "(i) −13.6 eV, as for a point nucleus (R < \\(r_{B}\\)) (ii) about −3.83 eV",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 12, Q12.26 (LA)"
   },
@@ -437,7 +437,7 @@ export const C12P_ATOMS_EXEMPLAR: C12PRow[] = [
     "questionText": "Positronium is just like a H-atom with the proton replaced by the positively charged anti-particle of the electron (called the positron which is as massive as the electron). What would be the ground state energy of positronium?",
     "solutionSteps": [
       "[1 mark] The mass m in the Bohr formula E_n = −me⁴/(8ε₀²n²h²) is the reduced mass; for H it is ≈ m_e.",
-      "[1 mark] For positronium the reduced mass is m_em_e/(m_e + m_e) = m_e/2.",
+      "[1 mark] For positronium the reduced mass is \\(m_{e}\\)\\(m_{e}\\)/(m_e + m_e) = m_e/2.",
       "[1 mark] So E₁ = −13.6/2 ≈ −6.8 eV."
     ],
     "finalAnswer": "E₁ ≈ −6.8 eV",
@@ -497,9 +497,9 @@ export const C12P_ATOMS_EXEMPLAR: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "What is the minimum energy that must be given to a H atom in ground state so that it can emit an H_γ line in Balmer series? If the angular momentum of the system is conserved, what would be the angular momentum of such H_γ photon?",
+    "questionText": "What is the minimum energy that must be given to a H atom in ground state so that it can emit an \\(H_{γ}\\) line in Balmer series? If the angular momentum of the system is conserved, what would be the angular momentum of such \\(H_{γ}\\) photon?",
     "solutionSteps": [
-      "[1 mark] H_γ is the transition n = 5 → n = 2, so the atom must first be raised to n = 5: energy = E₅ − E₁ = 13.6 − 0.54 = 13.06 eV.",
+      "[1 mark] \\(H_{γ}\\) is the transition n = 5 → n = 2, so the atom must first be raised to n = 5: energy = E₅ − E₁ = 13.6 − 0.54 = 13.06 eV.",
       "[1 mark] Angular momentum of the photon = change in the electron's angular momentum = L₅ − L₂ = 5ħ − 2ħ = 3ħ.",
       "[1 mark] = 3 × 1.06 × 10⁻³⁴ = 3.18 × 10⁻³⁴ kg m² s⁻¹."
     ],

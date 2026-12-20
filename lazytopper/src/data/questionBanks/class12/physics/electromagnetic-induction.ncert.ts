@@ -128,7 +128,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_NCERT: C12PRow[] = [
     "questionText": "A metallic rod of 1 m length is rotated with a frequency of 50 rev/s, with one end hinged at the centre and the other end at the circumference of a circular metallic ring of radius 1 m, about an axis passing through the centre and perpendicular to the plane of the ring (Fig. 6.11). A constant and uniform magnetic field of 1 T parallel to the axis is present everywhere. What is the emf between the centre and the metallic ring?",
     "solutionSteps": [
       "[1 mark] An element dr at distance r moves with speed v = ωr, so dε = Bωr dr.",
-      "[1 mark] ε = ∫₀ᴿ Bωr dr = ½BωR².",
+      "[1 mark] ε = \\(\\int_{0}^{R}\\) Bωr dr = ½BωR².",
       "[1 mark] With ω = 2π × 50 rad s⁻¹: ε = ½ × 1.0 × 2π × 50 × 1² = 157 V."
     ],
     "finalAnswer": "157 V",
@@ -148,7 +148,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_NCERT: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A wheel with 10 metallic spokes each 0.5 m long is rotated with a speed of 120 rev/min in a plane normal to the horizontal component of earth's magnetic field H_E at a place. If H_E = 0.4 G at the place, what is the induced emf between the axle and the rim of the wheel? Note that 1 G = 10⁻⁴ T.",
+    "questionText": "A wheel with 10 metallic spokes each 0.5 m long is rotated with a speed of 120 rev/min in a plane normal to the horizontal component of earth's magnetic field \\(H_{E}\\) at a place. If \\(H_{E}\\) = 0.4 G at the place, what is the induced emf between the axle and the rim of the wheel? Note that 1 G = 10⁻⁴ T.",
     "solutionSteps": [
       "[1 mark] ε = ½ωBR² with ω = 2π × 2 = 4π rad s⁻¹: ε = ½ × 4π × 0.4 × 10⁻⁴ × (0.5)² = 6.28 × 10⁻⁵ V.",
       "[1 mark] The number of spokes does not matter: their emfs are in parallel."
@@ -191,11 +191,11 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Obtain the expression for the magnetic energy stored in a solenoid in terms of magnetic field B, area A and length l of the solenoid. (b) How does this magnetic energy compare with the electrostatic energy stored in a capacitor?",
     "solutionSteps": [
-      "[1 mark] (a) U_B = ½LI² with L = μ₀n²Al and B = μ₀nI, so I = B/(μ₀n).",
-      "[1 mark] U_B = ½μ₀n²Al(B/(μ₀n))² = B²Al/(2μ₀).",
-      "[1 mark] (b) Energy per unit volume u_B = B²/(2μ₀), analogous to u_E = ½ε₀E² for a capacitor: both are proportional to the square of the field."
+      "[1 mark] (a) \\(U_{B}\\) = ½LI² with L = μ₀n²Al and B = μ₀nI, so I = B/(μ₀n).",
+      "[1 mark] \\(U_{B}\\) = ½μ₀n²Al(B/(μ₀n))² = B²Al/(2μ₀).",
+      "[1 mark] (b) Energy per unit volume \\(u_{B}\\) = B²/(2μ₀), analogous to \\(u_{E}\\) = ½ε₀E² for a capacitor: both are proportional to the square of the field."
     ],
-    "finalAnswer": "(a) U_B = (1/2μ₀)B²Al (b) energy density B²/(2μ₀), analogous to ε₀E²/2 for a capacitor; both are proportional to the square of the field",
+    "finalAnswer": "(a) \\(U_{B}\\) = (1/2μ₀)B²Al (b) energy density B²/(2μ₀), analogous to ε₀E²/2 for a capacitor; both are proportional to the square of the field",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 6, Example 6.9"
   },

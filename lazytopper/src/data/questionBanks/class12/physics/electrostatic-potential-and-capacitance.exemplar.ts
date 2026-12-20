@@ -41,7 +41,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     "questionText": "Two point charges of magnitude +q and −q are placed at (−d/2, 0, 0) and (d/2, 0, 0), respectively. Find the equation of the equipotential surface where the potential is zero.",
     "solutionSteps": [
       "[1 mark] Let P be a point at distance x from the origin along the x-axis and h from it (h² = y² + z²).",
-      "[1 mark] V_P = q/(4πε₀[(x + d/2)² + h²]^(1/2)) − q/(4πε₀[(x − d/2)² + h²]^(1/2)).",
+      "[1 mark] \\(V_{P}\\) = q/(4πε₀[(x + d/2)² + h²]^(1/2)) − q/(4πε₀[(x − d/2)² + h²]^(1/2)).",
       "[1 mark] For V = 0: (x − d/2)² + h² = (x + d/2)² + h².",
       "[1 mark] Expanding: x² − dx + d²/4 = x² + dx + d²/4, so 2dx = 0 and x = 0.",
       "[1 mark] The zero-potential surface is the plane x = 0 (the perpendicular bisector plane of the line joining the charges)."
@@ -112,7 +112,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
       "[1 mark] For three charges on an equilateral triangle of side r: U = (1/(4πε₀r))(q₁q₂ + q₂q₃ + q₃q₁).",
       "[1 mark] (a) Neutron (u d d): sum of products = (2/3)(−1/3) + (2/3)(−1/3) + (−1/3)(−1/3) = −4/9 + 1/9 = −1/3 (in units of e²).",
       "[1 mark] U = −9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(3 × 10⁻¹⁵) = −7.68 × 10⁻¹⁴ J.",
-      "[1 mark] = −4.8 × 10⁵ eV = −0.48 MeV, about 5.11 × 10⁻⁴ of the rest energy m_nc² = 939 MeV, a very small fraction.",
+      "[1 mark] = −4.8 × 10⁵ eV = −0.48 MeV, about 5.11 × 10⁻⁴ of the rest energy \\(m_{\\mathrm{nc}}\\)² = 939 MeV, a very small fraction.",
       "[1 mark] (b) Proton (u u d): (2/3)(2/3) + (2/3)(−1/3) + (2/3)(−1/3) = 4/9 − 4/9 = 0, so U = 0."
     ],
     "finalAnswer": "(a) U = −7.68 × 10⁻¹⁴ J = −0.48 MeV ≈ 5.11 × 10⁻⁴ of the neutron's rest energy (b) U = 0 for the proton",
@@ -157,8 +157,8 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     "solutionSteps": [
       "[1 mark] Surface charge density σ = Q/(πR²). Divide the disc into rings of radius r and width dr: charge dq = σ·2πr dr.",
       "[1 mark] Each point of the ring is at distance √(r² + z²) from P on the axis: dV = σ·2πr dr/(4πε₀√(r² + z²)).",
-      "[1 mark] V = (2πσ/(4πε₀)) ∫₀ᴿ r dr/√(r² + z²).",
-      "[1 mark] = (2πσ/(4πε₀))[√(r² + z²)]₀ᴿ = (2πσ/(4πε₀))[√(R² + z²) − z].",
+      "[1 mark] V = (2πσ/(4πε₀)) \\(\\int_{0}^{R}\\) r dr/√(r² + z²).",
+      "[1 mark] = (2πσ/(4πε₀))[√(r² + z²)\\(\\Big]_{0}^{R}\\) = (2πσ/(4πε₀))[√(R² + z²) − z].",
       "[1 mark] With σ = Q/(πR²): V = (2Q/(4πε₀R²))[√(R² + z²) − z]."
     ],
     "finalAnswer": "V = (2Q/(4πε₀R²))[√(R² + z²) − z]",
@@ -286,7 +286,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     ],
     "answer": "The work done is the same in Fig. (i), Fig. (ii) and Fig. (iii).",
     "solutionSteps": [
-      "[1 mark] W = q(V_B − V_A) depends only on the potentials of A and B, which are the same in all three figures, so the work done is the same."
+      "[1 mark] W = q(\\(V_{B}\\) − \\(V_{A}\\)) depends only on the potentials of A and B, which are the same in all three figures, so the work done is the same."
     ],
     "finalAnswer": "(c) The work done is the same in Fig. (i), Fig. (ii) and Fig. (iii).",
     "isCompetencyBased": false,
@@ -305,18 +305,18 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The electrostatic potential on the surface of a charged conducting sphere is 100 V. Two statements are made in this regard: S1: At any point inside the sphere, electric intensity is zero. S2: At any point inside the sphere, the electrostatic potential is 100 V. Which of the following is a correct statement?",
+    "questionText": "The electrostatic potential on the surface of a charged conducting sphere is 100 V. Two statements are made in this regard: S₁: At any point inside the sphere, electric intensity is zero. S₂: At any point inside the sphere, the electrostatic potential is 100 V. Which of the following is a correct statement?",
     "options": [
-      "S1 is true but S2 is false.",
-      "Both S1 and S2 are false.",
-      "S1 is true, S2 is also true and S1 is the cause of S2.",
-      "S1 is true, S2 is also true but the statements are independent."
+      "S₁ is true but S₂ is false.",
+      "Both S₁ and S₂ are false.",
+      "S₁ is true, S₂ is also true and S₁ is the cause of S₂.",
+      "S₁ is true, S₂ is also true but the statements are independent."
     ],
-    "answer": "S1 is true, S2 is also true and S1 is the cause of S2.",
+    "answer": "S₁ is true, S₂ is also true and S₁ is the cause of S₂.",
     "solutionSteps": [
-      "[1 mark] Inside a conductor E = 0 (S1); since E = −dV/dr = 0, V does not change from its surface value, so V = 100 V everywhere inside (S2): S1 is the cause of S2."
+      "[1 mark] Inside a conductor E = 0 (S₁); since E = −dV/dr = 0, V does not change from its surface value, so V = 100 V everywhere inside (S₂): S₁ is the cause of S₂."
     ],
-    "finalAnswer": "(c) S1 is true, S2 is also true and S1 is the cause of S2.",
+    "finalAnswer": "(c) S₁ is true, S₂ is also true and S₁ is the cause of S₂.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 2, Q2.4 (MCQ I)"
   },
@@ -385,7 +385,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Consider a uniform electric field in the ẑ direction. The potential is a constant",
+    "questionText": "Consider a uniform electric field in the ẑ direction. The potential is a constant",
     "options": [
       "in all space.",
       "for any x for a given z.",
@@ -450,7 +450,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR: C12PRow[] = 
     ],
     "answer": "must be defined as −∫ E · dl from A to B. | is zero.",
     "solutionSteps": [
-      "[1 mark] Work per unit charge is −∫ E · dl from A to B = V_B − V_A, which is zero along an equipotential, so (b) and (c)."
+      "[1 mark] Work per unit charge is −∫ E · dl from A to B = \\(V_{B}\\) − \\(V_{A}\\), which is zero along an equipotential, so (b) and (c)."
     ],
     "finalAnswer": "(b) must be defined as −∫ E · dl from A to B., (c) is zero.",
     "isCompetencyBased": false,
