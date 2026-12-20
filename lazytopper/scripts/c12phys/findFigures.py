@@ -1,0 +1,300 @@
+"""PHYS-INFRA-1 (20 Dec 2026): locate the printed figure of a Class 12 Physics (042) board question on the official CBSE QP PDF.
+
+Called by rowsToTs.mjs for a row whose question shows a figure and that has no reviewed box in figureBoxes.json; also runnable
+by hand to propose boxes for review. Not imported by the app.
+
+stdin:  {"jobs": [{"rowId", "pdf": <absolute path>, "qNo": "18" | "22(OR)", "stem": <questionText>, "pageHint": int|null}]}
+stdout: {"<rowId>": {"figures": [{"page": <1-based>, "bbox": [x0, y0, x1, y1] (PDF points, top-left origin)}, ...], "method": "..."}
+         | {"error": "..."}}
+
+How (the papers are bilingual: Hindi on one page, the same question in English on the facing page; figures are raster images
+placed on the page, a few are vector drawings):
+  1. Find the English stem: the page block whose words best match the first words of the row's stem (pageHint pages first).
+  2. The question's region runs from that block down to the next question number at the left margin ("19."), an "OR" line,
+     or the page footer; when the region ends at the footer the top of the next page (down to its first question) is searched too.
+  3. Graphics in the region: placed images (and dense vector-drawing clusters) at least 18 pt tall, plus small images and short
+     text labels touching them; an image on an option line under 30 pt tall is a typeset formula, not a figure. Options drawn
+     as graphs become ONE figure with their (A)-(D) labels.
+  4. Each connected cluster is one figure (a case study can print several), padded by 6 pt and clipped to the page margins.
+"""
+import difflib
+import json
+import re
+import sys
+
+import pymupdf
+
+HEADER_Y = 60
+PAD = 6.0
+
+
+def words(t):
+    return re.findall(r"[a-z]{3,}", t.lower())
+
+
+def blocks(page):
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        if b["type"] != 0:
+            continue
+        txt = " ".join(s["text"] for l in b["lines"] for s in l["spans"]).strip()
+        if txt:
+            out.append((pymupdf.Rect(b["bbox"]), txt))
+    return out
+
+
+QSTART = re.compile(r"^\s*(\d{1,2})\s*\.(?:\s|$)")
+OPTION = re.compile(r"^\s*\(([A-Da-d])\)")
+
+
+def stem_score(btxt, stem_words):
+    bw = words(btxt)
+    if not bw or not stem_words:
+        return 0.0
+    head = stem_words[:14]
+    s = set(bw)
+    return sum(1 for w in head if w in s) / len(head)
+
+
+def page_words(page):
+    out = []
+    for w in page.get_text("words"):
+        for t in words(w[4]):
+            out.append((t, pymupdf.Rect(w[:4])))
+    return out
+
+
+def find_stem(doc, stem, hint):
+    """find_stem_at the stem's first words; when the paper's text layer lost them (a line set as outlines), retry from later
+    words of the stem (a weaker anchor: the region then starts at the row's question number when one stands above)."""
+    best = find_stem_at(doc, stem, hint, 0)
+    for off in (10, 20, 30):
+        if best[0] >= 0.6:
+            break
+        alt = find_stem_at(doc, stem, hint, off)
+        if alt[0] > best[0]:
+            best = alt
+    return best
+
+
+def find_stem_at(doc, stem, hint, off):
+    """(score, page index, rect of the stem's first word): the run of page words that best matches the stem's first 12 words IN
+    ORDER (difflib on word lists; words of 3+ letters, so subscripts and symbols never break the match). The run must start on
+    one of the stem's first three words."""
+    head = words(re.sub(r"^\s*(\d{1,2}\.)?\s*(\([a-z]+\)\s*)*", "", stem))[off : off + 12]
+    if len(head) < 6:
+        return (0.0, None, None)
+    best = (0.0, None, None)
+    for i in range(len(doc)):
+        if not is_english(doc[i]):
+            continue
+        pw = page_words(doc[i])
+        toks = [t for t, _ in pw]
+        for k in range(len(pw)):
+            if toks[k] not in head[:3]:
+                continue
+            sc = difflib.SequenceMatcher(None, head, toks[k : k + len(head)], autojunk=False).ratio() + (0.05 if hint and i == hint - 1 else 0)
+            if sc > best[0] + 1e-9:
+                best = (sc, i, pw[k][1])
+    return best
+
+
+def footer_y(page):
+    """Top of the page footer ("55/6/1  Page 5 of 31  P.T.O.", "11-55/1/1  5  P.T.O."), else 60 pt above the page bottom."""
+    ys = [r.y0 for r, t in blocks(page) if re.search(r"P\.T\.O|Page\s+\d+\s+of\s+\d+|^\s*~?\d{2}/\d/\d", t) and r.y0 > page.rect.height * 0.75]
+    return min(ys) - 2 if ys else page.rect.height - 60
+
+
+def region_end(page, top):
+    ends = [footer_y(page)]
+    for r, t in blocks(page):
+        if r.y0 <= top + 2:
+            continue
+        if (QSTART.match(t) and r.x0 < 75) or t.strip().upper() == "OR":
+            ends.append(r.y0)
+    return min(ends)
+
+
+def graphics(page, y0, y1):
+    """Rects of images and dense drawing clusters inside [y0, y1]."""
+    out = []
+    W = page.rect.width
+    for im in page.get_images(full=True):
+        for r in page.get_image_rects(im[0]):
+            if r.y1 <= y0 + 1 or r.y0 >= y1 - 1 or r.y0 < HEADER_Y or r.y1 > footer_y(page) + 4:
+                continue
+            if r.width < 25 and r.height < 25:
+                continue
+            out.append(("img", pymupdf.Rect(r)))
+    # A raster figure is often placed as horizontal strips that touch: one image again, so no strip is mistaken for a formula.
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(out)):
+            for j in range(i + 1, len(out)):
+                a, b = out[i][1], out[j][1]
+                if min(a.x1, b.x1) - max(a.x0, b.x0) > 0.5 * min(a.width, b.width) and (b.y0 - a.y1 <= 2 and a.y0 - b.y1 <= 2):
+                    out[i] = ("img", a | b)
+                    del out[j]
+                    merged = True
+                    break
+            if merged:
+                break
+    # Vector figures: drawings that are not glyph-sized, unioned when they touch.
+    dr = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()]
+    dr = [r for r in dr if r.y0 >= y0 - 1 and r.y1 <= y1 + 1 and HEADER_Y < r.y0 and r.y1 < footer_y(page) and r.x0 > 25 and r.x1 < W - 20]
+    clusters = []
+    for r in dr:
+        rr = pymupdf.Rect(r) + (-4, -4, 4, 4)
+        hit = [c for c in clusters if c[0].intersects(rr)]
+        for c in hit:
+            clusters.remove(c)
+            rr |= c[0]
+        clusters.append((rr, 1 + sum(c[1] for c in hit)))
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(clusters)):
+            for j in range(i + 1, len(clusters)):
+                if clusters[i][0].intersects(clusters[j][0]):
+                    a, b = clusters[i], clusters[j]
+                    clusters[i] = (a[0] | b[0], a[1] + b[1])
+                    del clusters[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    for r, n in clusters:
+        if n >= 6 and r.height >= 30 and r.width >= 40:
+            out.append(("vec", r + (4, 4, -4, -4)))
+    return out
+
+
+def option_bands(page, y0, y1):
+    bands = []
+    for r, t in blocks(page):
+        if r.y0 >= y0 and r.y1 <= y1 + 2 and OPTION.match(t):
+            bands.append(r)
+    return bands
+
+
+def text_lines(page, y0, y1):
+    return [(r, t) for r, t in blocks(page) if r.y0 >= y0 - 1 and r.y1 <= y1 + 1]
+
+
+def cluster(page, y0, y1):
+    g = graphics(page, y0, y1)
+    bands = option_bands(page, y0, y1)
+    major = []
+    minor = []
+    for kind, r in g:
+        on_option = any(min(r.y1, b.y1) - max(r.y0, b.y0) > 2 for b in bands)
+        if r.height < 30 and on_option:
+            continue  # a typeset formula on an option line (graphs drawn as options are taller; a tall formula is caught in review, figureBoxes.json)
+        (major if r.height >= 18 else minor).append(r)
+    if not major:
+        return []
+    # union touching rects
+    groups = []
+    for r in major + minor:
+        rr = pymupdf.Rect(r)
+        hit = [x for x in groups if (x + (-8, -8, 8, 8)).intersects(rr)]
+        for x in hit:
+            groups.remove(x)
+            rr |= x
+        groups.append(rr)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(groups)):
+            for j in range(i + 1, len(groups)):
+                if (groups[i] + (-8, -8, 8, 8)).intersects(groups[j]):
+                    groups[i] = groups[i] | groups[j]
+                    del groups[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    groups = [x for x in groups if any(x.contains(m) or x.intersects(m) for m in major)]
+    # Options drawn as graphs: one figure for all four, with their (A)-(D) labels. A label line is one that carries no words
+    # ("(a)   (b)   (c)   (d)"); an option line with words ("(a) Copper (b) Iron") is a text option, never part of a figure.
+    label_bands = [b for b in bands if not words(" ".join(t for r, t in blocks(page) if r == b))]
+    bands = label_bands
+    opt = [x for x in groups if any(min(x.y1, b.y1) - max(x.y0, b.y0) > 2 for b in bands)]
+    if opt:
+        u = opt[0]
+        for x in opt[1:]:
+            u = u | x
+        for b in bands:
+            if min(u.y1, b.y1) - max(u.y0, b.y0) > 2:
+                u = u | b
+        groups = [x for x in groups if x not in opt] + [u]
+    W = page.rect.width
+    out = []
+    lines = text_lines(page, y0, y1)
+    for box in sorted(groups, key=lambda b: (b.y0, b.x0)):
+        # short text labels touching a figure (axis names, component values) belong to it
+        for r, t in lines:
+            if (box + (-10, -10, 10, 10)).intersects(r) and r.width < 0.45 * (box.width + 60) and not OPTION.match(t) and not QSTART.match(t):
+                box |= r
+        b = pymupdf.Rect(max(20, box.x0 - PAD), max(HEADER_Y, box.y0 - PAD), min(W - 20, box.x1 + PAD), min(footer_y(page), box.y1 + PAD))
+        # The padding must not take in a line of the stem or an option printed just above or below the figure.
+        for r, t in lines:
+            if r.intersects(b) and not box.contains(r) and not (box + (-10, -10, 10, 10)).contains(r):
+                if (r.y0 + r.y1) / 2 < (box.y0 + box.y1) / 2:
+                    b.y0 = max(b.y0, min(r.y1 + 1, box.y0))
+                else:
+                    b.y1 = min(b.y1, max(r.y0 - 1, box.y1))
+        out.append(b)
+    return out
+
+
+STOP = {"the", "of", "and", "is", "in", "to", "a", "an", "which", "for", "on", "with", "at", "its", "are", "be"}
+
+
+def is_english(page):
+    """The English half of a bilingual paper. Some papers set Hindi in a legacy font whose text extracts as Latin letters, so the
+    test is English function words, not the script."""
+    w = re.findall(r"[A-Za-z]+", page.get_text())
+    return len(w) > 20 and sum(1 for x in w if x.lower() in STOP) / len(w) > 0.12
+
+
+def locate(job):
+    doc = pymupdf.open(job["pdf"])
+    sc, pi, srect = find_stem(doc, job["stem"], job.get("pageHint"))
+    if pi is None or sc < 0.6:
+        return {"error": f"stem not found (best match {sc:.2f})"}
+    page = doc[pi]
+    # Some papers print the question number, then the figure, then the stem ("25." / figure / "An ac voltage ..."): the region
+    # starts at the row's own question number when it stands above the stem on the same page.
+    qn = None if "OR" in str(job.get("qNo") or "").upper() else re.match(r"\d+", str(job.get("qNo") or ""))
+    top = srect.y0
+    if qn:
+        above = [r.y0 for r, t in blocks(page) if r.x0 < 75 and r.y0 <= srect.y0 + 2 and re.match(rf"^\s*{qn.group(0)}\s*\.(?:\s|$)", t)]
+        if above:
+            top = min(top, max(above))
+    end = region_end(page, top)
+    found = [{"page": pi + 1, "bbox": [round(v, 1) for v in b]} for b in cluster(page, top, end)]
+    if end >= footer_y(page) - 1 and pi + 2 < len(doc) and is_english(doc[pi + 2]):
+        # The question runs off the page: the rest is at the top of the next English page (Hindi and English pages interleave).
+        p2 = doc[pi + 2]
+        first = min([r.y0 for r, t in blocks(p2) if QSTART.match(t) and r.x0 < 75 and r.y0 > HEADER_Y] + [footer_y(p2)])
+        found += [{"page": pi + 3, "bbox": [round(v, 1) for v in b]} for b in cluster(p2, HEADER_Y, first)]
+    if not found:
+        return {"error": f"no figure in the question region (page {pi + 1}, y {top:.0f}-{end:.0f})"}
+    return {"figures": found, "method": f"stem-match {sc:.2f}"}
+
+
+def main():
+    job = json.load(sys.stdin)
+    res = {}
+    for j in job["jobs"]:
+        try:
+            res[j["rowId"]] = locate(j)
+        except Exception as e:  # noqa: BLE001
+            res[j["rowId"]] = {"error": str(e)}
+    json.dump(res, sys.stdout, indent=1, sort_keys=True)
+
+
+if __name__ == "__main__":
+    main()

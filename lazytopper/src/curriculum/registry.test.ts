@@ -7,6 +7,8 @@ import { getCurriculum } from "./index";
 import { CLASS12_MATHS, SCOUT_SHA256 } from "./class12Maths";
 import { CLASS12_MATHS_BANNED_SUBTOPICS } from "./class12MathsBanned";
 import { CLASS12_CHEMISTRY_BANNED_SUBTOPICS } from "./class12ChemistryBanned";
+import { CLASS12_PHYSICS_PRINTED_UNITS } from "./class12Physics";
+import { CLASS12_PHYSICS_BANNED_SUBTOPICS } from "./class12PhysicsBanned";
 
 const c12 = getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" });
 
@@ -98,5 +100,43 @@ describe("CHEM-INFRA-1 registry: Class 12 Chemistry (043)", () => {
   });
   it("Class 12 Maths is unchanged by the new entry", () => {
     expect(getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" })).toBe(CLASS12_MATHS);
+  });
+});
+
+describe("PHYS-INFRA-1 registry: Class 12 Physics (042)", () => {
+  const phys = getCurriculum({ classLevel: "12", subject: "physics", session: "2026-27" });
+  it("14 chapters in NCERT order with c12-phys-* keys and NCERT numbers 1-14", () => {
+    expect(phys.chapters.map((c) => c.key)).toEqual([
+      "c12-phys-electric-charges-and-fields", "c12-phys-electrostatic-potential-and-capacitance", "c12-phys-current-electricity",
+      "c12-phys-moving-charges-and-magnetism", "c12-phys-magnetism-and-matter", "c12-phys-electromagnetic-induction",
+      "c12-phys-alternating-current", "c12-phys-electromagnetic-waves", "c12-phys-ray-optics", "c12-phys-wave-optics",
+      "c12-phys-dual-nature", "c12-phys-atoms", "c12-phys-nuclei", "c12-phys-semiconductor-electronics",
+    ]);
+    expect(phys.chapters.map((c) => c.ncertChapter)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  });
+  it("unit marks are the curriculum's five bands (p.12: 16/17/18/12/7 = 70); every chapter's band exists; nine printed units", () => {
+    expect(phys.units.map((u) => [u.unit, u.marks])).toEqual([["I-II", 16], ["III-IV", 17], ["V-VI", 18], ["VII-VIII", 12], ["IX", 7]]);
+    expect(phys.units.reduce((a, u) => a + u.marks, 0)).toBe(70);
+    const units = new Set(phys.units.map((u) => u.unit));
+    for (const c of phys.chapters) expect(units.has(c.unit), c.key).toBe(true);
+    expect(CLASS12_PHYSICS_PRINTED_UNITS.map((u) => u.unit)).toEqual(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]);
+    for (const u of CLASS12_PHYSICS_PRINTED_UNITS) expect(units.has(u.band), u.unit).toBe(true);
+  });
+  it("paper design is the SQP 2026-27 pattern: 16 + 5 + 7 + 2 + 3 questions, 70 marks", () => {
+    const d = phys.paperDesign as { marks: number; sections: { count: number; marks: number }[] };
+    expect(d.marks).toBe(70);
+    expect(d.sections.map((s) => [s.count, s.marks])).toEqual([[16, 1], [5, 2], [7, 3], [2, 4], [3, 5]]);
+    expect(d.sections.reduce((a, s) => a + s.count * s.marks, 0)).toBe(70);
+  });
+  it("banned list is wired in and never bans an IN sub-topic; IN sub-topics are unique", () => {
+    expect(phys.bannedSubtopics).toEqual([...CLASS12_PHYSICS_BANNED_SUBTOPICS]);
+    const ins = phys.chapters.flatMap((c) => c.syllabus.in);
+    expect(new Set(ins).size).toBe(ins.length);
+    for (const s of ins) expect(phys.bannedSubtopics.includes(s), s).toBe(false);
+    for (const out of ["Potentiometer", "Logic gates", "Polarisation", "Radioactivity"]) expect(phys.bannedSubtopics).toContain(out);
+  });
+  it("Class 12 Maths and Chemistry are unchanged by the new entry", () => {
+    expect(getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" })).toBe(CLASS12_MATHS);
+    expect(getCurriculum({ classLevel: "12", subject: "chemistry", session: "2026-27" }).bannedSubtopics).toEqual([...CLASS12_CHEMISTRY_BANNED_SUBTOPICS]);
   });
 });
