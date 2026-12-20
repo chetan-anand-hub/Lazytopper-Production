@@ -77,7 +77,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) A is true but R is false. A is true because propanol molecules are associated by intermolecular hydrogen bonds. R is false: the hydrogen bonding is intermolecular, not intramolecular."
     ],
     "finalAnswer": "(C) A is true but R is false.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-128",
@@ -120,7 +120,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_CBQ: C12CRow[] = [
       "[1 mark] Warming the diazonium salt with water gives phenol: C₆H₅N₂⁺Cl⁻ + H₂O → C₆H₅OH + N₂ + HCl."
     ],
     "finalAnswer": "Nitrobenzene → aniline → benzenediazonium chloride → phenol",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-130",

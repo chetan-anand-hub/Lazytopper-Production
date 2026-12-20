@@ -1278,7 +1278,7 @@ export const C12C_CHEMICAL_KINETICS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Heating (about 60 °C) increases the rate so the end point is sharp."
     ],
     "finalAnswer": "To increase the rate of a slow reaction.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-3-sa-50",

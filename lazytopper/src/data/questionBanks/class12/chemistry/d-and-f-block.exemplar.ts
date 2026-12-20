@@ -220,7 +220,7 @@ export const C12C_D_AND_F_BLOCK_EXEMPLAR: C12CRow[] = [
       "[1 mark] (b)(ii) M = Mn: in MnO₃F manganese is +7 (3 × −2 + −1 + 7 = 0), the highest oxidation state, with no d-electrons left."
     ],
     "finalAnswer": "(a) Cu, Zn, Zn; (b) Fe(CO)₅ and MnO₃F (M = Mn)",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-4-la-69",

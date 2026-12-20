@@ -1027,7 +1027,7 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Order of acidity: o-cresol < phenol < o-nitrophenol."
     ],
     "finalAnswer": "o-Cresol < phenol < o-nitrophenol",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-7-sa-35",

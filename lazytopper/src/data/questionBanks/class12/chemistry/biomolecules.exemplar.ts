@@ -1119,7 +1119,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] So the ring cannot open to give the free aldehyde group, and no oxime is formed."
     ],
     "finalAnswer": "It has no free -OH at C1, so it cannot open to give a -CHO group.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-10-sa-44",
@@ -1159,7 +1159,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Since the laevorotation of fructose is greater than the dextrorotation of glucose, the mixture is laevorotatory."
     ],
     "finalAnswer": "Fructose is more laevorotatory than glucose is dextrorotatory.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-10-sa-46",
@@ -1241,7 +1241,7 @@ export const C12C_BIOMOLECULES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Sucrase lowers Ea from 6.22 to 2.15 kJ mol⁻¹, so the reaction is much faster."
     ],
     "finalAnswer": "Enzymes provide a lower-energy path.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-10-sa-50",

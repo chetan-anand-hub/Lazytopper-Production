@@ -73,7 +73,7 @@ export const C12C_CHEMICAL_KINETICS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (A) Iron changes the activation energy of the reaction and molybdenum increases the efficiency of the catalyst.. A catalyst lowers the activation energy without altering ΔH, ΔG or K; a promoter enhances the activity of the catalyst."
     ],
     "finalAnswer": "(A) Iron changes the activation energy of the reaction and molybdenum increases the efficiency of the catalyst.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-81",
@@ -98,7 +98,7 @@ export const C12C_CHEMICAL_KINETICS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) P, R, and S. Higher temperature, a catalyst and a higher reactant concentration all raise the rate; product concentration does not."
     ],
     "finalAnswer": "(C) P, R, and S",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-82",
@@ -281,7 +281,7 @@ export const C12C_CHEMICAL_KINETICS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (B) i and ii only. (i) and (ii) follow from the lower activation energy; (iii) is false, a catalyst does not change reactant concentrations."
     ],
     "finalAnswer": "(B) i and ii only",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-90",
@@ -322,7 +322,7 @@ export const C12C_CHEMICAL_KINETICS_CBQ: C12CRow[] = [
       "[1 mark] t = (2.303/k) log([A]₀/[A]) = (2.303/1.21 × 10⁻⁴) × log 10 ≈ 1.9 × 10⁴ years."
     ],
     "finalAnswer": "≈ 19,000 years",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-93",
@@ -452,7 +452,7 @@ export const C12C_CHEMICAL_KINETICS_CBQ: C12CRow[] = [
       "[1 mark] Solving gives T ≈ 500 K."
     ],
     "finalAnswer": "(i) 0.02 s⁻¹; (ii) T ≈ 500 K",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-103",

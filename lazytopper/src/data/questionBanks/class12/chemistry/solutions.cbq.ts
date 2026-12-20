@@ -99,7 +99,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) Interaction between unlike molecules is stronger than that between like molecules in the mixture.. A maximum boiling azeotrope shows negative deviation from Raoult's law: ΔₘᵢₓV and ΔₘᵢₓH are negative and unlike molecules attract more strongly. An azeotrope has the same composition in liquid and vapour."
     ],
     "finalAnswer": "(C) Interaction between unlike molecules is stronger than that between like molecules in the mixture.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-24",
@@ -174,7 +174,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) 373.67 K. Molality = 1 mol/kg, so ΔTb = 0.52 × 1 = 0.52 K and Tb = 373.15 + 0.52 = 373.67 K."
     ],
     "finalAnswer": "(C) 373.67 K",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-27",
@@ -299,7 +299,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) C. Molality = 93/62 = 1.5 mol/kg, so ΔTf = 2 × 1.5 = 3 K and the solution freezes at 270 K (graphs A and C). The liquid water curve must rise with temperature (not fall), which is graph C."
     ],
     "finalAnswer": "(C) C",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "requiresDiagram": true,
     "diagramDescription": "Vapour pressure vs temperature graphs A to D"
   },
@@ -493,7 +493,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
       "[1 mark] V2 = (0.6/0.3) × (298/283) V1 ≈ 2.1 V1."
     ],
     "finalAnswer": "V₂ ≈ 2.1 V₁",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-43",
@@ -577,7 +577,7 @@ export const C12C_SOLUTIONS_CBQ: C12CRow[] = [
       "[1 mark] 2 × C(NaCl) = 3 × (3 × 0.2), so C(NaCl) = 0.9 M."
     ],
     "finalAnswer": "0.9 M",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-47",

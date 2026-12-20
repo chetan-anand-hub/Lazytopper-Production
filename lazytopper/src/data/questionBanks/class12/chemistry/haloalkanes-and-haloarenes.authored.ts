@@ -135,7 +135,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
       "[½ mark] C = propane, CH₃CH₂CH₃"
     ],
     "finalAnswer": "A = biphenyl (Fittig reaction); B = (CH₃)₂CHMgBr; C = propane",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Scheme: bromobenzene with Na in dry ether gives A; 2-bromopropane with Mg in dry ether gives B, which with water gives C.",
     "variantFamily": "HAL-DGM-metals"
@@ -1361,7 +1361,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_AUTHORED: C12CRow[] = [
       "[½ mark] On hydrolysis it gives butane, CH₃CH₂CH₂CH₃, and Mg(OH)Br."
     ],
     "finalAnswer": "A = 2-bromobutane, B = but-2-ene; butane",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "variantFamily": "HAL-A2BB"
   },
   {

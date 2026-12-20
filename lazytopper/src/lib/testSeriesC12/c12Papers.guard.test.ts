@@ -359,7 +359,7 @@ describe("C12 Test Series papers", () => {
     expect([SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha), "the Maths and Class 10 files are never touched").toEqual(before);
   }, 120_000);
 
-  it("CHEMISTRY: the pinned papers (if any) meet every rule - 70-mark pattern (D case x4, E long x5), >= 35 CBQ marks, units, one row per family, row cap, difficulty mix", () => {
+  it("CHEMISTRY: the pinned papers (if any) meet every rule - 70-mark pattern (D case x4, E long x5), >= 39 CBQ marks, units, one row per family, row cap, difficulty mix", () => {
     const entries = readChemServer();
     const ids = readChemClient();
     expect(Object.keys(ids).sort(), "client pins and server manifest list the same papers").toEqual(entries.map((e) => e.key).sort());
