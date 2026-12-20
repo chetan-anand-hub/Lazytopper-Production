@@ -52,7 +52,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (D) The cell will act as an electrolytic cell.. An opposing potential greater than the cell emf reverses the cell reactions, so the galvanic cell works as an electrolytic cell."
     ],
     "finalAnswer": "(D) The cell will act as an electrolytic cell.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-52",
@@ -102,7 +102,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) The impure copper rod acts as the negative electrode.. In an electrolytic cell the anode (impure copper, where oxidation occurs) is the positive electrode, so calling it negative is incorrect."
     ],
     "finalAnswer": "(C) The impure copper rod acts as the negative electrode.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-54",
@@ -152,7 +152,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (C) E°cell = +ve, ΔG = −ve. ΔG = −nFE°cell, so a positive E°cell gives a negative ΔG, which is spontaneous."
     ],
     "finalAnswer": "(C) E°cell = +ve, ΔG = −ve",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-56",
@@ -177,7 +177,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (D) 1.25 F. Moles of MnO₄⁻ = 0.5 × 0.5 = 0.25 mol; MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O needs 5 F per mole, so 0.25 × 5 = 1.25 F."
     ],
     "finalAnswer": "(D) 1.25 F",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-59",
@@ -264,7 +264,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] For n = 2 and E°cell = 1.10 V: log Kc = 2 × 1.10/0.059 ≈ 37.3."
     ],
     "finalAnswer": "E°cell = (0.059/n) log Kc; log Kc ≈ 37.3",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-64",
@@ -284,7 +284,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] (ii) It is a primary cell: the cell reaction cannot be reversed, so the cell cannot be recharged and becomes dead after use."
     ],
     "finalAnswer": "(i) Zn + 2MnO₂ + 2NH₄⁺ → Zn²⁺ + Mn₂O₃ + 2NH₃ + H₂O; (ii) primary cell",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-65",
@@ -304,7 +304,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Q = It, so t = 289500/2 = 144750 s ≈ 2412.5 min ≈ 40.2 h."
     ],
     "finalAnswer": "144750 s (≈ 40.2 h)",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-66",
@@ -326,7 +326,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[½ mark] (d) 4Fe²⁺(aq) + O₂(g) + 4H₂O(l) → 2Fe₂O₃(s) + 8H⁺(aq); rust is Fe₂O₃·xH₂O."
     ],
     "finalAnswer": "See steps (a) to (d)",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-67",
@@ -368,7 +368,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Mass = 63.5 × 900/(2 × 96500) ≈ 0.296 g."
     ],
     "finalAnswer": "≈ 0.296 g",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "variantFamily": "NEAR-CBQ-V2-68"
   },
   {
@@ -389,7 +389,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Since 1 m³ = 1000 L, C = 0.0240 mol L⁻¹."
     ],
     "finalAnswer": "0.024 mol L⁻¹ (24 mol m⁻³)",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-70",
@@ -409,7 +409,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] α = Λm/Λ°m = 46.1/404.2 ≈ 0.114."
     ],
     "finalAnswer": "α ≈ 0.114",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-71",
@@ -430,7 +430,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] (b) The same charge passes through A: mass of Cu = 63.5 × 1197/(2 × 96500) ≈ 0.394 g."
     ],
     "finalAnswer": "(a) ≈ 13.3 min; (b) ≈ 0.394 g",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-72",
@@ -450,7 +450,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] log Kc = nE°/0.0591 = 2 × 2.71/0.0591 ≈ 91.7, so Kc ≈ 5 × 10⁹¹."
     ],
     "finalAnswer": "Kc ≈ 5 × 10⁹¹",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-73",
@@ -530,7 +530,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] E = −0.0591 × 10 = −0.591 V."
     ],
     "finalAnswer": "E = −0.591 V",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-77",
@@ -550,7 +550,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Charge for 0.5 mol = 0.5 × 6 × 96500 = 289500 C."
     ],
     "finalAnswer": "289500 C",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-78",
@@ -570,7 +570,7 @@ export const C12C_ELECTROCHEMISTRY_CBQ: C12CRow[] = [
       "[1 mark] Ratio = 108 : 31.75 : 9, i.e. about 12 : 3.5 : 1."
     ],
     "finalAnswer": "Ag : Cu : Al = 108 : 31.75 : 9 (≈ 12 : 3.5 : 1)",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-79",

@@ -1140,7 +1140,7 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
       "[1 mark] (c) t½ = 0.693/k."
     ],
     "finalAnswer": "first order; slope k/2.303; t½ = 0.693/k",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "pyqYear": "2022",
     "pyqSet": "56/5/1"
   },
@@ -4459,7 +4459,7 @@ export const C12C_CHEMICAL_KINETICS_PYQ: C12CRow[] = [
       "[1 mark] k = (2.303/30) log(0.30/0.10) = (2.303/30) × 0.48 = 3.68 × 10⁻² s⁻¹."
     ],
     "finalAnswer": "k = 3.7 × 10⁻² s⁻¹",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "56/1/1"
   },

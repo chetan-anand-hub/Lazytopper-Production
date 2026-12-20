@@ -123,7 +123,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] [Co(CN)₆]³⁻: Co³⁺ d⁶, strong field, t₂g⁶eg⁰, 0 unpaired, μ = 0 (diamagnetic)."
     ],
     "finalAnswer": "[CoF₆]³⁻: t₂g⁴eg², 4.90 BM; [Co(H₂O)₆]²⁺: t₂g⁵eg², 3.87 BM; [Co(CN)₆]³⁻: t₂g⁶, 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "variantFamily": "NEAR-EXEMP-5-la-46"
   },
   {
@@ -145,7 +145,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] [Fe(CN)₆]⁴⁻: Fe²⁺ d⁶, strong field, all electrons paired, t₂g⁶, μ = 0 (diamagnetic)."
     ],
     "finalAnswer": "[FeF₆]³⁻: t₂g³eg², 5.92 BM; [Fe(H₂O)₆]²⁺: t₂g⁴eg², 4.90 BM; [Fe(CN)₆]⁴⁻: t₂g⁶, 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "variantFamily": "NEAR-EXEMP-5-la-46"
   },
   {
@@ -169,7 +169,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] For [FeCl₆]⁴⁻: μ = √24 = 4.90 BM."
     ],
     "finalAnswer": "See steps.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-5-la-49",
@@ -851,7 +851,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] Cl⁻ is a weak field ligand, so the complex is tetrahedral (sp³ hybridisation) with all five d-electrons unpaired."
     ],
     "finalAnswer": "Mn²⁺ (d⁵) with five unpaired electrons; tetrahedral sp³.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-5-sa-28",
@@ -934,7 +934,7 @@ export const C12C_COORDINATION_COMPOUNDS_EXEMPLAR: C12CRow[] = [
       "[1 mark] μ = √3 = 1.73 BM (the book value 1.74)."
     ],
     "finalAnswer": "H₂O is weak field (5 unpaired); CN⁻ is strong field (1 unpaired).",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-5-sa-32",

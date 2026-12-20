@@ -1197,7 +1197,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] (b) Salt causes depression in freezing point of water, so the snow melts easily."
     ],
     "finalAnswer": "(a) more dissolved O₂ in cold water; (b) depression in freezing point",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "56/3/1"
   },
@@ -1296,7 +1296,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] Acetone molecules break the hydrogen bonds of ethanol, so the ethanol–acetone interactions are weaker than ethanol–ethanol and acetone–acetone interactions, raising the vapour pressure."
     ],
     "finalAnswer": "positive deviation; weaker A–B interactions",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "56/3/3"
   },
@@ -4700,7 +4700,7 @@ export const C12C_SOLUTIONS_PYQ: C12CRow[] = [
       "[1 mark] Correct option: (C) A is true but R is false. For an ideal solution A–B interactions equal A–A and B–B interactions; the reason describes a positive deviation and is false."
     ],
     "finalAnswer": "(C) A is true but R is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "56/7/1"
   },

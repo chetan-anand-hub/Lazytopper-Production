@@ -127,7 +127,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ: C12CRow[] = [
       "[1 mark] Correct option: (D) The carboxyl group deactivates the meta position less than the ortho and para positions.. –COOH withdraws electrons and deactivates the whole ring, but the ortho and para positions are deactivated more, so the meta position is the least deactivated."
     ],
     "finalAnswer": "(D) The carboxyl group deactivates the meta position less than the ortho and para positions.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-136",
@@ -242,7 +242,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ: C12CRow[] = [
       "[1 mark] Prop-2-en-1-ol, CH₂=CH–CH₂OH (an alcohol); methoxyethene, CH₂=CH–O–CH₃ (an ether), is also acceptable."
     ],
     "finalAnswer": "CH₃CH₂CHO and CH₂=CHCH₂OH",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-141",
@@ -283,7 +283,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ: C12CRow[] = [
       "[1 mark] The –NO₂ group is strongly electron-withdrawing (–I and –M), which makes the carbonyl carbon more positive (more electrophilic) than in benzaldehyde."
     ],
     "finalAnswer": "4-Nitrobenzaldehyde",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-145-146",
@@ -345,7 +345,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ: C12CRow[] = [
       "[1 mark] (b) Meta position: ortho and para positions are deactivated most (positive charge on the ring carbon next to –CHO in their intermediates), so meta is the least deactivated."
     ],
     "finalAnswer": "(a) less reactive; (b) meta",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-CBQ-V2-149",
@@ -406,7 +406,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_CBQ: C12CRow[] = [
       "[1 mark] Final product after loss of water: 2-cyclohexylidenecyclohexanone (α,β-unsaturated ketone)."
     ],
     "finalAnswer": "2-(1-hydroxycyclohexyl)cyclohexanone → 2-cyclohexylidenecyclohexanone",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "requiresDiagram": true,
     "diagramDescription": "Cyclohexanone"
   }

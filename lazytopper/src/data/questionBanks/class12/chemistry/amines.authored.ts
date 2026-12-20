@@ -1319,7 +1319,7 @@ export const C12C_AMINES_AUTHORED: C12CRow[] = [
       "[½ mark] Sandmeyer reaction"
     ],
     "finalAnswer": "A = 4-methylaniline; B = 4-methylbenzenediazonium chloride; C = 4-methylbenzonitrile; Sandmeyer reaction",
-    "isCompetencyBased": false,
+    "isCompetencyBased": true,
     "requiresDiagram": true,
     "diagramDescription": "Scheme: 1-methyl-4-nitrobenzene → (Sn, HCl) A → (NaNO₂ + HCl, 273–278 K) B → (CuCN/KCN) C.",
     "variantFamily": "AMN-DGM-sequence"

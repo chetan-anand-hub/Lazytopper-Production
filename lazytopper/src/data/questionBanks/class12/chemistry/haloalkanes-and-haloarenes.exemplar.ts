@@ -1328,7 +1328,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] The ethyl cation is primary and not stabilised, so benzyl chloride reacts faster."
     ],
     "finalAnswer": "C₆H₅CH₂Cl",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-6-sa-47",
@@ -1429,7 +1429,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] The secondary carbocation CH₃CH⁺CH₃ is more stable than the primary one, so B (2-iodopropane) is the major product."
     ],
     "finalAnswer": "B, 2-iodopropane.",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-6-sa-52",
@@ -1659,7 +1659,7 @@ export const C12C_HALOALKANES_AND_HALOARENES_EXEMPLAR: C12CRow[] = [
       "[1 mark] Br⁻ is also a better leaving group than Cl⁻, so it reacts fastest."
     ],
     "finalAnswer": "2-Bromo-2-methylpropane",
-    "isCompetencyBased": true
+    "isCompetencyBased": false
   },
   {
     "id": "C12C-EXEMP-6-sa-63",

@@ -752,7 +752,7 @@ export const C12C_CHEMICAL_KINETICS_NCERT: C12CRow[] = [
       "[1 mark] = 4 × 10¹⁰ × exp(−29.01) = 1.0 × 10⁻² s⁻¹."
     ],
     "finalAnswer": "Ea ≈ 76.7 kJ mol⁻¹ (NCERT 76.75); k(318 K) ≈ 1.0 × 10⁻² s⁻¹",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "pinEligible": false,
     "pinNote": "thin-5-mark"
   },
