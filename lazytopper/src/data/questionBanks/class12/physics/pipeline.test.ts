@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
+  applyCbqOverrides,
   DIAGRAM_STEP as GEN_DIAGRAM_STEP,
   DRAW_ASK as GEN_DRAW_ASK,
   FIGURE_REF as GEN_FIGURE_REF,
@@ -34,6 +35,7 @@ import {
 import { estimateSolveMinutes } from "../../../../lib/solveTime/estimate";
 import type { C12PRow } from "./chapters";
 import { DIAGRAM_STEP, DRAW_ASK, FIGURE_REF, INTERNAL_CHOICE, checkC12PRows, stepMark } from "./guards";
+import { class12PhysicsBank } from "./index";
 
 const FIX = resolve(__dirname, "../../../../../scripts/c12phys/fixtures");
 const ROWS = join(FIX, "booklet_rows.json");
@@ -242,5 +244,45 @@ describe("PHYS-INFRA-1 generator", () => {
     writeFileSync(file, edited);
     run([more, "--out", bank, "--public", pubG, "--boxes", BOXES, "--no-figures", "--force"]);
     expect(readFileSync(file, "utf8")).toBe(text);
+  });
+  it("PHYS-CBQ-AUDIT-1: cbqOverrides.json relabels non-board rows only, and a stale or foreign entry stops the run", () => {
+    const rows = [
+      { id: "C12P-CFPQ1-001", source: "cbse-practice", isCompetencyBased: true },
+      { id: "C12P-PYQ-2025-55-6-1-01", source: "board", isCompetencyBased: true },
+    ];
+    const ok = applyCbqOverrides(rows, { overrides: { "C12P-CFPQ1-001": { cbq: false, reason: "textbook A-R" } } });
+    expect(ok.errors).toEqual([]);
+    expect(ok.applied).toBe(1);
+    expect(ok.rows.map((r: { isCompetencyBased: boolean }) => r.isCompetencyBased)).toEqual([false, true]);
+    expect(rows[0].isCompetencyBased).toBe(true); // pure
+    // A map naming none of the inputs is another bank's (a fixture run): ignored.
+    expect(applyCbqOverrides(rows, { overrides: { "C12P-CFPQ2-999": { cbq: false, reason: "x" } } }).applied).toBe(0);
+    const bad = applyCbqOverrides(rows, {
+      overrides: {
+        "C12P-CFPQ1-001": { cbq: true, reason: "no change" },
+        "C12P-PYQ-2025-55-6-1-01": { cbq: false, reason: "board" },
+        "C12P-CFPQ2-999": { cbq: false, reason: "gone" },
+      },
+    });
+    expect(bad.errors.join("\n")).toMatch(/C12P-CFPQ1-001: .*stale/);
+    expect(bad.errors.join("\n")).toMatch(/C12P-PYQ-2025-55-6-1-01: board rows/);
+    expect(bad.errors.join("\n")).toMatch(/C12P-CFPQ2-999: .*not in the inputs/);
+    // Through run(): the fixture's CBQ row comes out false, and the report counts it.
+    const map = join(tmp, "cbq_overrides.json");
+    writeFileSync(map, JSON.stringify({ overrides: { "C12P-CFPQ-1-02": { cbq: false, reason: "standard network reduction" } } }));
+    const p = run([ROWS, "--out", join(tmp, "cbq-out"), "--public", join(tmp, "cbq-public"), "--boxes", BOXES, "--no-figures", "--cbq-overrides", map]);
+    expect(p.cbqOverridden).toBe(1);
+    expect(p.stored.find((r: { id: string }) => r.id === "C12P-CFPQ-1-02").isCompetencyBased).toBe(false);
+  });
+  it("PHYS-CBQ-AUDIT-1: the committed bank carries every reviewed label in cbqOverrides.json", () => {
+    const file = JSON.parse(readFileSync(resolve(__dirname, "../../../../../scripts/c12phys/cbqOverrides.json"), "utf8"));
+    const byId = new Map(class12PhysicsBank.map((r) => [r.id, r]));
+    const entries = Object.entries(file.overrides as Record<string, { cbq: boolean; reason: string }>);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const [id, o] of entries) {
+      expect(id, id).not.toMatch(/^C12P-PYQ-/);
+      expect(byId.get(id)?.isCompetencyBased, id).toBe(o.cbq);
+      expect(o.reason.trim().length, id).toBeGreaterThan(10);
+    }
   });
 });

@@ -27,7 +27,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Option A: Angular momentum L = nh/(2π); for n = 6, L = 6h/(2π) = 3h/π, which is an allowed Bohr orbit (whereas B, C, and D are false)."
     ],
     "finalAnswer": "A. The angular momentum of the orbiting electron is 3h/π.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q16"
   },
   {
@@ -251,7 +251,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Option B: Using L = nh/2π, n = (8.28/π × 10⁻¹⁵) × (2π / 4.14 × 10⁻¹⁵) = 4; excitation energy from n = 1 to n = 4 is ΔE = 13.6(1 − 1/16) = 12.75 eV."
     ],
     "finalAnswer": "12.75 eV",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q155"
   },
   {
@@ -303,7 +303,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Option D: For hydrogen, ΔE(2→1) = 10.2 eV; for the hydrogen-like atom, ΔE = 10.2 + 81.6 = 91.8 eV = 10.2 Z², giving Z² = 9 and ionization energy = 13.6 × 9 = 122.4 eV."
     ],
     "finalAnswer": "122.4 eV",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q157"
   },
   {
@@ -355,7 +355,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Option B: Third excited state is n = 4; longest wavelength corresponds to the smallest energy jump (n = 4 to n = 3); since v ∝ 1/n, v₄/v₃ = 3/4."
     ],
     "finalAnswer": "3/4",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q159"
   },
   {
@@ -445,7 +445,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Using 1/λ = R(1/2² − 1/3²) = 5R/36, hence λ = 36/(5R)."
     ],
     "finalAnswer": "36/(5R)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q163"
   },
   {
@@ -465,7 +465,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Region 3: Shows that only a small portion of alpha particles have a large deflection angle (> 90°), indicating that all the positive charge and mass of an atom are concentrated in a very small volume within the atom."
     ],
     "finalAnswer": "Region 1: Most space in an atom is empty; Region 3: Positive charge and mass are concentrated in a very small volume.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q164",
     "requiresDiagram": true,
     "diagramDescription": "graph: Number of scattered particles detected (log scale 10 to 10⁷) vs Scattering angle θ (0° to 180°), divided by vertical dashed lines into Region 1 (small θ), Region 2 (intermediate θ), and Region 3 (θ > 90°)"
@@ -713,7 +713,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Option B: Distance of closest approach d ∝ 1/K ∝ 1/v², so halving d to d/2 doubles v², giving the new speed as √2v."
     ],
     "finalAnswer": "B. √2v",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q178"
   },
   {
@@ -791,7 +791,7 @@ export const C12P_ATOMS_CBQ: C12PRow[] = [
       "[1 mark] Option C: In Bohr's model, PE = −2KE = −6.8 eV and TE = −KE = −3.4 eV, not +6.8 eV and +10.2 eV."
     ],
     "finalAnswer": "C. If KE = 3.4 eV, the corresponding potential energy PE is 6.8 eV and Total energy TE is 10.2 eV",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q118"
   },
   {

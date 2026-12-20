@@ -95,7 +95,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] Option B: From K_max = hν − φ₀, the y-intercept (at ν = 0) gives −φ₀, whose magnitude is the work function."
     ],
     "finalAnswer": "y-intercept",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q3",
     "requiresDiagram": true,
     "diagramDescription": "graph: Photoelectron kinetic energy (J) on y-axis vs Light frequency (Hz) on x-axis, straight line with positive slope"
@@ -337,7 +337,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] Option D: Assertion is false because the photoelectric effect supports the particle (photon) nature of light, while Reason is true because photoelectric emission stops above the threshold wavelength λ₀."
     ],
     "finalAnswer": "D. Assertion is false but the reason is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q141"
   },
   {
@@ -363,7 +363,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] Option A: Electrons exhibit wave-particle duality, so passing them through a double slit produces an interference pattern."
     ],
     "finalAnswer": "A. Both assertion and reason are true and reason is the correct explanation for assertion.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q142"
   },
   {
@@ -443,7 +443,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] Option C: Increasing intensity increases the number of incident photons (and thus ejected photoelectrons) when ν > ν₀, while the energy of each photon depends only on frequency (E = hν), not intensity."
     ],
     "finalAnswer": "C. Assertion is true but the reason is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q145"
   },
   {
@@ -497,7 +497,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] Option D: Both A and R are false because the classical wave picture fails to explain the existence of a threshold frequency, instantaneous emission, and the independence of maximum kinetic energy from intensity."
     ],
     "finalAnswer": "D. A is false and R is also false",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q147"
   },
   {
@@ -561,7 +561,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] λ₁ = (6.67×10⁻³⁴ × 3×10⁸) / (1.82×10⁻¹⁹) = 1099.50 nm; λ₂ = (6.67×10⁻³⁴ × 3×10⁸) / (5.45×10⁻¹⁹) = 350.43 nm. The sensor will be sensitive to wavelengths in the range of 350.43 nm to 1099.50 nm."
     ],
     "finalAnswer": "350.43 nm to 1099.50 nm",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q150"
   },
   {
@@ -675,7 +675,7 @@ export const C12P_DUAL_NATURE_CBQ: C12PRow[] = [
       "[1 mark] Option C: A photon has zero rest mass (never at rest), so its energy in motion is purely kinetic and it travels at speed c in vacuum; Reason 3 is incorrect."
     ],
     "finalAnswer": "C. Assertion is correct. Only reasons 1 and 2 are correct.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q127"
   },
   {

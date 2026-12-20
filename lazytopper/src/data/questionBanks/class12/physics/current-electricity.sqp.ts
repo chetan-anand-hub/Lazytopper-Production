@@ -122,7 +122,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
       "[1 mark] Option B: Bridge is balanced since 2/4 = 3/6; 5 Ω is ineffective, so R_eq = (6×9)/(6+9) = 18/5 Ω and I = 18/(18/5) = 5 A."
     ],
     "finalAnswer": "B. 5 A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q9",
     "requiresDiagram": true,
     "diagramDescription": "Wheatstone bridge circuit with 2 Ω and 4 Ω in upper arms, 3 Ω and 6 Ω in lower arms, 5 Ω across central branch XY, connected to an 18 V battery"

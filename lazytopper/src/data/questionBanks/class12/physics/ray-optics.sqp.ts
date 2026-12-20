@@ -151,7 +151,7 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
       "[1 mark] Option A: Both A and R are true and R explains A because in water the relative refractive index μ_lens/μ_medium decreases, so (μ_lens/μ_medium − 1) decreases and f increases."
     ],
     "finalAnswer": "A. both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q14"
   },
   {
@@ -172,7 +172,7 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
       "[1 mark] II. A well-cut diamond has facets angled such that light entering it strikes internal faces at angles greater than the critical angle, undergoing multiple total internal reflections instead of escaping, which makes it sparkle."
     ],
     "finalAnswer": "I. Total Internal Reflection (TIR); II. Multiple TIR due to small critical angle and properly angled facets.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q25"
   },
   {

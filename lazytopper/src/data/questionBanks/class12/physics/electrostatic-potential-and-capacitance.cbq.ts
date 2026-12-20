@@ -80,7 +80,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[½ mark] At mid-point Q in Fig II, E is non-zero, but V adds up to zero."
     ],
     "finalAnswer": "(a) V = 0 or constant; (b) Fig I: E = 0, V ≠ 0; Fig II: E ≠ 0, V = 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q19",
     "alsoIn": [
       "CBSE Competency Focused Practice Questions Vol 2 · Q14"
@@ -213,7 +213,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[½ mark] Reason: Work done between two surfaces is independent of the path since the electrostatic force is conservative in nature."
     ],
     "finalAnswer": "(a) 30 V; (b) −40 J, same along Path 2 (electrostatic force is conservative)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q23",
     "requiresDiagram": true,
     "diagramDescription": "diagram: two parallel equipotential surfaces Y (V_Y) and X (10 V) separated by 2 m in uniform electric field E directed from Y to X, with Path 1 and Path 2 between them"
@@ -374,7 +374,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option D: Every point on the circle is equidistant from q, making the circle an equipotential path, so work done between any two points on it is zero."
     ],
     "finalAnswer": "D. Work done in moving a test charge between any two points along the circle is zero.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q4",
     "requiresDiagram": true,
     "diagramDescription": "Circle with charge q at the centre and four points A, B, C, D marked at the ends of two perpendicular diameters"
@@ -553,7 +553,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option C: Since the electrostatic field is conservative, work done between A and B is path-independent, so work done along path II equals work done along path III."
     ],
     "finalAnswer": "C. Work done along path II is more than the work done along path III.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q22",
     "requiresDiagram": true,
     "diagramDescription": "two diagrams: (a) circular path I of radius r around positive charge Q for test charge q; (b) curved path II and straight path III from A to B with return path B–C–A"
@@ -581,7 +581,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option C: C₂ (8 μF) and C₃ (4 μF) in parallel give 12 μF, in series with C₁ (4 μF) giving C_eq = 3 μF; total charge on C₁ is 3 μF × 10 V = 30 μC, which splits between C₂ (20 μC) and C₃ (10 μC), so (i) and (iii) are correct."
     ],
     "finalAnswer": "C. Both (i) and (iii) are correct.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q23",
     "requiresDiagram": true,
     "diagramDescription": "circuit: C₁ = 4 μF in series with parallel combination of C₂ = 8 μF and C₃ = 4 μF across a 10 V battery"
@@ -609,7 +609,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option A: Capacitance C = Q/V increases by factor K > 1 on inserting a dielectric regardless of whether V or Q is held constant, so both A and R are true and R explains A."
     ],
     "finalAnswer": "A. Both assertion and reason are true and reason is the correct explanation for assertion.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q24"
   },
   {
@@ -663,7 +663,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option B: The electric force on a negative electron is opposite to E, in the same direction as its displacement, so the field does positive work and potential energy decreases."
     ],
     "finalAnswer": "B. The field does positive work on the electron and its potential energy decreases.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q26"
   },
   {
@@ -689,7 +689,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option A: Electric potential depends only on the source field, while potential energy U = qV depends on both the field and the test charge; both A and R are true and R correctly explains A."
     ],
     "finalAnswer": "A. Both A and R are true and R is the correct explanation of A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q27"
   },
   {
@@ -715,7 +715,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option C: Inside a charged conductor E = 0, so potential is constant and equal to the surface value (A is true), and zero work (not a non-zero constant work) is done moving a test charge inside to the surface (R is false)."
     ],
     "finalAnswer": "C. A is true but R is false",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q28"
   },
   {
@@ -809,7 +809,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Since the spheres are very far apart, E₁ = kq₁/r₁² and E₂ = kq₂/r₂², giving E₁/E₂ = r₂/r₁."
     ],
     "finalAnswer": "E₁/E₂ = r₂/r₁",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q32",
     "alsoIn": [
       "CBSE Competency Focused Practice Questions Vol 2 · Q20"
@@ -843,7 +843,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[½ mark] Energy stored (U = ½QV) is proportional to both charge and potential difference; Q is constant while V has increased."
     ],
     "finalAnswer": "(a) Decreases, (b) Remains the same, (c) Increases, (d) Remains the same, (e) Increases.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q33",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
@@ -997,7 +997,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Option A: The electric field between the plates of a parallel plate capacitor is uniform, so both protons experience the same electrostatic force F = eE."
     ],
     "finalAnswer": "A. The forces on the two protons are identical.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q4",
     "requiresDiagram": true,
     "diagramDescription": "Parallel plate capacitor connected to potential difference V, with proton P near the positive plate and proton Q near the negative plate."
@@ -1135,7 +1135,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Comparing the two equations: V_B = (a/b)V. Since sphere A is inside the shell B, its potential now becomes the same as that of B, that is, V_A' = (a/b)V."
     ],
     "finalAnswer": "(a/b)V",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q15",
     "requiresDiagram": true,
     "diagramDescription": "Solid metal sphere A of radius a enclosed concentrically inside a hollow metal shell B of radius b."
@@ -1203,7 +1203,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] Equivalent capacitance = C(KC) / (C + KC) = KC² / [C(1 + K)] = KC / (1 + K) = 4C/5."
     ],
     "finalAnswer": "Fig (a): 5C; Fig (b): (4/5)C",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q18",
     "requiresDiagram": true,
     "diagramDescription": "Two parallel plate capacitors half-filled with dielectric K = 4: Fig (a) split vertically by area (parallel) and Fig (b) split horizontally by thickness (series)."
@@ -1227,7 +1227,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] (b) Potential difference after the dielectric is removed is V' = Q/C', where C' is capacitance without the dielectric. Since C' < C and charge Q remains the same in an isolated capacitor, V' > V."
     ],
     "finalAnswer": "(a) Increases (due to external work done in withdrawing the dielectric); (b) Increases.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q22"
   },
   {
@@ -1270,7 +1270,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] CV = (C parallel C₀)_eqv · (V/3) ⇒ CV = (C + C₀)(V/3) ⇒ C = C₀/2."
     ],
     "finalAnswer": "C = C₀/2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q24"
   },
   {
@@ -1290,7 +1290,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
       "[1 mark] In case some charge does appear on the inner sphere P, it creates an electric field between the inner and the outer shell causing the charge to move to the outer shell, so only the outer sphere gathers all the charge. (OR: If some charge appears on P, the inner shell will be at a higher potential than Q, causing the entire charge to move from P to Q until potentials on both shells become the same.)"
     ],
     "finalAnswer": "0 C on inner shell P and 10 C on outer shell Q.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q25",
     "requiresDiagram": true,
     "diagramDescription": "Two concentric hollow conducting shells: inner shell P of radius a = 0.4 m and outer shell Q of radius b = 0.6 m, connected by a conducting wire."

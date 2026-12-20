@@ -27,7 +27,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[1 mark] Option D: M = μ₀πR₂²/(2R₁); substituting R₂ = 0.01 R₁ gives M ∝ R₁²/R₁ = R₁."
     ],
     "finalAnswer": "D. R₁",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q8",
     "alsoIn": [
       "CBSE Competency Focused Practice Questions Vol 2 · Q87"
@@ -127,7 +127,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[1 mark] Final answer: L_q = 62.5 mH."
     ],
     "finalAnswer": "62.5 mH",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q28B"
   },
   {
@@ -153,7 +153,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[1 mark] Option B: Using V_B − V_A = −IR − 15 − L(dI/dt) = −(5)(1) − 15 − (5×10⁻³)(−10³) = −5 − 15 + 5 = −15 V."
     ],
     "finalAnswer": "-15V",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q10",
     "requiresDiagram": true,
     "diagramDescription": "series branch from A to B with current I flowing left to right through a 1 Ω resistor, a 15 V cell (positive terminal towards A), and a 5 mH inductor"
@@ -235,7 +235,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[1 mark] Option D: Induced emf depends only on the rate of change of magnetic flux and is independent of coil resistance (A is false), whereas current I = ε/R decreases as resistance increases (R is true)."
     ],
     "finalAnswer": "D. Assertion is false but the reason is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q81"
   },
   {
@@ -317,7 +317,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[1 mark] Option C: As per the official marking scheme, Assertion (A) is true while Reason (R) is false."
     ],
     "finalAnswer": "C. A is true but R is false",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q84"
   },
   {
@@ -341,7 +341,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[½ mark] Diagram (Fig c): Straight conducting segment between A and B with no equivalent battery (zero emf)."
     ],
     "finalAnswer": "Fig a: ε = vlB sin θ; Fig b: ε = vlB cos θ; Fig c: ε = 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q85",
     "requiresDiagram": true,
     "diagramDescription": "Three figures (Fig a, Fig b, Fig c) showing a rod of length l moving at velocity v at different angles in a uniform magnetic field B into the page",
@@ -517,7 +517,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[½ mark] Rate of change in flux ΔΦ/Δt = 2BNSω/π."
     ],
     "finalAnswer": "2BNSω/π",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q92",
     "requiresDiagram": true,
     "diagramDescription": "Coil C with area vector S pointing left opposite to uniform horizontal magnetic field B pointing right, rotating about its vertical diameter"
@@ -668,7 +668,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_CBQ: C12PRow[] = [
       "[1 mark] Option C: By reciprocity of mutual inductance (M₁₂ = M₂₁ = μ₀N₁N₂A/l₁), the flux linked with solenoid S due to current I in coil C is Φ = MI = μ₀N₁N₂AI/l₁."
     ],
     "finalAnswer": "μ₀N₁N₂AI/l₁",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q86"
   },
   {

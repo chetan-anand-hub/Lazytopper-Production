@@ -27,7 +27,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[1 mark] Option D: Block I expels magnetic field lines (diamagnetic: μᵣ < 1, χ < 0) and block II concentrates them (paramagnetic/ferromagnetic: μᵣ > 1, χ > 0)."
     ],
     "finalAnswer": "D. For I: μᵣ < 1, χ < 0, For II: μᵣ > 1, χ > 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q7",
     "alsoIn": [
       "CBSE Competency Focused Practice Questions Vol 2 · Q57"
@@ -54,7 +54,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[½ mark] U = −m·B = −mB cos θ; potential energy in case of orientation I is positive (maximum)."
     ],
     "finalAnswer": "(a) Orientation II; (b) Orientation I",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q20",
     "requiresDiagram": true,
     "diagramDescription": "Uniform magnetic field B with three magnetic dipole moment vectors m labeled I (obtuse/antiparallel to B), II (perpendicular to B), and III (acute/parallel to B)"
@@ -151,7 +151,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[1 mark] Torque acting on dipole at 60° = MB sin 60° = 8 × √3/2 = 4√3 N·m. Equating to torque of force F at 5 cm from pivot: 4√3 = F × (5/100) ⇒ F = 400√3/5 = 80√3 N."
     ],
     "finalAnswer": "80√3 N",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q72",
     "requiresDiagram": true,
     "diagramDescription": "A bar magnet pivoted at its centre in a uniform horizontal magnetic field B (arrows to the right), initially horizontal along M, rotated 60° anticlockwise (dashed outline), with force F applied perpendicular to the magnet axis at a distance of 5 cm from the pivot."
@@ -176,7 +176,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[1 mark] d. (i) Ferromagnetic material has magnetization M >> H [½ mark]; (ii) Paramagnetic material has magnetization M << H [½ mark]."
     ],
     "finalAnswer": "a. 10⁴ A/m; b. Paramagnetic, 50 A/m; c. Ferromagnetic; d. (i) Ferromagnetic, (ii) Paramagnetic",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q73"
   },
   {
@@ -202,7 +202,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[1 mark] Option C: Paramagnetic substances are weakly attracted to magnets (A is true), because their individual atoms DO possess a permanent magnetic dipole moment (R is false)."
     ],
     "finalAnswer": "C",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q74"
   },
   {
@@ -256,7 +256,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[1 mark] Option C: Magnetic monopoles do not exist whereas isolated electric charges do (A is true); Gauss's law gives zero net magnetic flux through any closed surface, but electric flux equals q_enclosed/ε₀ and is not always zero (R is false)."
     ],
     "finalAnswer": "C",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q76"
   },
   {
@@ -307,7 +307,7 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
       "[1 mark] Option D: A magnetic dipole executes SHM only for small angular displacements about its stable equilibrium position (aligned parallel to B), not for any arbitrary orientation."
     ],
     "finalAnswer": "D",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q56"
   },
   {

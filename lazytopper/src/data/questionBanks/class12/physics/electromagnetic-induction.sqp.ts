@@ -74,7 +74,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_SQP: C12PRow[] = [
       "[1 mark] As per MS, ε_max = N_c B A = 50 × 8π × 10⁻² × (5/π) × 10⁻⁴ = 2 × 10⁻³ V = 2 mV."
     ],
     "finalAnswer": "2 mV",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q28"
   },
   {

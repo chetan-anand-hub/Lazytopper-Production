@@ -321,7 +321,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] Option A: Magnetic force F = q(v × B) is always perpendicular to velocity (direction of motion), so work done W = F·ds = 0."
     ],
     "finalAnswer": "A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q61"
   },
   {
@@ -347,7 +347,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] Option D: Velocity changes in direction continuously (so R is true), but speed and kinetic energy remain constant because magnetic force does no work (so A is false)."
     ],
     "finalAnswer": "D",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q62"
   },
   {
@@ -373,7 +373,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] Option D: Every electron has an intrinsic spin magnetic moment (R is true), but in diamagnetic atoms paired electrons cancel out to give zero net magnetic moment (A is false)."
     ],
     "finalAnswer": "D",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q63"
   },
   {
@@ -399,7 +399,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] Option D: Side of equilateral triangle a = L/3, area A = (√3/4)a² = (√3 L²)/36, so magnetic dipole moment m = IA = (√3 × IL²)/36."
     ],
     "finalAnswer": "D",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q64"
   },
   {
@@ -425,7 +425,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] Option A: Since F_E = qE is independent of v and F_B = qvB is proportional to v, F_B = F_E at v = E/B, F_B > F_E for speed > v, and F_B < F_E for speed < v."
     ],
     "finalAnswer": "A",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q65"
   },
   {
@@ -520,7 +520,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[1 mark] Counter torque required to hold the dipole at 60°: τ = mB sin θ = mB sin 60° = (√3 mB)/2 = √3 × W = √3 × 0.25 = √3/4 N·m."
     ],
     "finalAnswer": "√3/4 N·m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q69",
     "alsoIn": [
       "CBSE Competency Focused Practice Questions Vol 2 · Q77"
@@ -806,7 +806,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ: C12PRow[] = [
       "[½ mark] This orientation constitutes unstable equilibrium."
     ],
     "finalAnswer": "(a) In the plane of the loop; (b) No; (c) Sinusoidal; (d) Area vector antiparallel to B, unstable equilibrium",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q71",
     "solutionFigureSpec": "2D graph with horizontal axis labelled θ (marked at 0°, 90°, 180°) and vertical axis labelled τ. A smooth positive half-sine wave starts at (0°, 0), reaches maximum at θ = 90°, and returns to zero at θ = 180°.",
     "pinEligible": false,
