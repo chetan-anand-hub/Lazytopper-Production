@@ -6,3 +6,40 @@ names the other paper(s); the copy is listed here.
 
 | Id | Source | Reason |
 |---|---|---|
+| C12P-APQ-2022-23-15 | CBSE Additional Practice Questions 2022-23 · Q15 | out of the 2026-27 syllabus: Heisenberg's uncertainty principle is not in the CBSE Class 12 Physics 2026-27 syllabus. |
+| C12P-APQ-2022-23-24B | CBSE Additional Practice Questions 2022-23 · Q24 | out of the 2026-27 syllabus: Nuclear reactor (reproduction factor K and moderators) is deleted from the CBSE Class 12 Physics 2026-27 syllabus. |
+| C12P-CFPQ1-078 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q78 | out of the 2026-27 syllabus: Earth's magnetic field is deleted in the CBSE 2026-27 Physics syllabus, though the axial magnetic dipole field formula remains in syllabus. |
+| C12P-CFPQ1-175 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q175 | out of the 2026-27 syllabus: Radioactivity (alpha/beta decay) is deleted from the CBSE 2026-27 syllabus. |
+| C12P-CFPQ1-177 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q177 | out of the 2026-27 syllabus: Alpha decay is deleted from the CBSE 2026-27 syllabus. |
+| C12P-CFPQ1-180 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q180 | out of the 2026-27 syllabus: Radioactivity (alpha/beta decay) is deleted from the CBSE 2026-27 syllabus. |
+| C12P-CFPQ2-001 | CBSE Competency Focused Practice Questions Vol 2 · Q1 | duplicate of C12P-APQ-2022-23-02 (similarity 1) |
+| C12P-CFPQ2-002 | CBSE Competency Focused Practice Questions Vol 2 · Q2 | duplicate of C12P-APQ-2022-23-01 (similarity 1) |
+| C12P-CFPQ2-003 | CBSE Competency Focused Practice Questions Vol 2 · Q3 | duplicate of C12P-APQ-2022-23-03 (similarity 1) |
+| C12P-CFPQ2-011 | CBSE Competency Focused Practice Questions Vol 2 · Q11 | out of the 2026-27 syllabus: Marked inSyllabus2026_27 false because CBSE 2026-27 syllabus includes only a uniformly charged thin spherical shell under Gauss's law applications, not a uniformly charged insulating solid sphere. |
+| C12P-CFPQ2-014 | CBSE Competency Focused Practice Questions Vol 2 · Q14 | duplicate of C12P-APQ-2022-23-19 (similarity 1) |
+| C12P-CFPQ2-020 | CBSE Competency Focused Practice Questions Vol 2 · Q20 | duplicate of C12P-CFPQ1-032 (similarity 1) |
+| C12P-CFPQ2-021 | CBSE Competency Focused Practice Questions Vol 2 · Q21 | duplicate of C12P-APQ-2022-23-31B (similarity 1) |
+| C12P-CFPQ2-035 | CBSE Competency Focused Practice Questions Vol 2 · Q35 | out of the 2026-27 syllabus: Metre bridge is outside the CBSE 2026-27 syllabus. |
+| C12P-CFPQ2-050 | CBSE Competency Focused Practice Questions Vol 2 · Q50 | duplicate of C12P-APQ-2022-23-06 (similarity 1) |
+| C12P-CFPQ2-055 | CBSE Competency Focused Practice Questions Vol 2 · Q55 | duplicate of C12P-APQ-2022-23-05 (similarity 0.933) |
+| C12P-CFPQ2-057 | CBSE Competency Focused Practice Questions Vol 2 · Q57 | duplicate of C12P-APQ-2022-23-07 (similarity 1) |
+| C12P-CFPQ2-058 | CBSE Competency Focused Practice Questions Vol 2 · Q58 | out of the 2026-27 syllabus: Hysteresis loop and electromagnets are outside the 2026-27 CBSE syllabus. |
+| C12P-CFPQ2-059 | CBSE Competency Focused Practice Questions Vol 2 · Q59 | out of the 2026-27 syllabus: Option labels in PDF OCR were slightly garbled; hysteresis/permanent magnets/electromagnets are outside the 2026-27 syllabus. |
+| C12P-CFPQ2-061 | CBSE Competency Focused Practice Questions Vol 2 · Q61 | out of the 2026-27 syllabus: Uses magnetic meridian (Earth's magnetism), which is deleted from the 2026-27 syllabus. |
+| C12P-CFPQ2-062 | CBSE Competency Focused Practice Questions Vol 2 · Q62 | out of the 2026-27 syllabus: Hysteresis loop is outside the 2026-27 CBSE syllabus. |
+| C12P-CFPQ2-066 | CBSE Competency Focused Practice Questions Vol 2 · Q66 | duplicate of C12P-CFPQ1-066 (similarity 1) |
+| C12P-CFPQ2-067 | CBSE Competency Focused Practice Questions Vol 2 · Q67 | duplicate of C12P-CFPQ1-067 (similarity 1) |
+| C12P-CFPQ2-075 | CBSE Competency Focused Practice Questions Vol 2 · Q75 | duplicate of C12P-CFPQ1-068 (similarity 1) |
+| C12P-CFPQ2-076 | CBSE Competency Focused Practice Questions Vol 2 · Q76 | out of the 2026-27 syllabus: Uses Earth's horizontal magnetic field B_H (Earth's magnetism is outside the 2026-27 syllabus). |
+| C12P-CFPQ2-077 | CBSE Competency Focused Practice Questions Vol 2 · Q77 | duplicate of C12P-CFPQ1-069 (similarity 1) |
+| C12P-CFPQ2-078 | CBSE Competency Focused Practice Questions Vol 2 · Q78 | out of the 2026-27 syllabus: Time period of oscillation of a bar magnet is outside the 2026-27 CBSE syllabus; note the scheme has a typo writing T₁/T₂ = √2 before giving the correct T₂ = 5√2 s. |
+| C12P-CFPQ2-079 | CBSE Competency Focused Practice Questions Vol 2 · Q79 | out of the 2026-27 syllabus: Angle of dip and Earth's magnetism are deleted from the 2026-27 CBSE syllabus; the scheme wrote 2π instead of 1/(2π) in the frequency formula, which cancels in the ratio. |
+| C12P-CFPQ2-080 | CBSE Competency Focused Practice Questions Vol 2 · Q80 | out of the 2026-27 syllabus: Hysteresis loop is outside the 2026-27 CBSE syllabus. |
+| C12P-CFPQ2-081 | CBSE Competency Focused Practice Questions Vol 2 · Q81 | out of the 2026-27 syllabus: Uses Earth's magnetic field B_H and oscillation time period, both outside the 2026-27 CBSE syllabus. |
+| C12P-CFPQ2-082 | CBSE Competency Focused Practice Questions Vol 2 · Q82 | out of the 2026-27 syllabus: Toroid is deleted from the 2026-27 CBSE syllabus. |
+| C12P-CFPQ2-083 | CBSE Competency Focused Practice Questions Vol 2 · Q83 | duplicate of C12P-APQ-2022-23-26 (similarity 0.996) |
+| C12P-CFPQ2-087 | CBSE Competency Focused Practice Questions Vol 2 · Q87 | duplicate of C12P-APQ-2022-23-08 (similarity 1) |
+| C12P-CFPQ2-094 | CBSE Competency Focused Practice Questions Vol 2 · Q94 | duplicate of C12P-APQ-2022-23-09 (similarity 1) |
+| C12P-CFPQ2-095 | CBSE Competency Focused Practice Questions Vol 2 · Q95 | duplicate of C12P-APQ-2022-23-10 (similarity 1) |
+| C12P-CFPQ2-100 | CBSE Competency Focused Practice Questions Vol 2 · Q100 | duplicate of C12P-APQ-2022-23-27 (similarity 1) |
+| C12P-CFPQ2-153 | CBSE Competency Focused Practice Questions Vol 2 · Q153 | out of the 2026-27 syllabus: Doppler effect in light is excluded from the CBSE 2026-27 Class 12 Physics syllabus. |

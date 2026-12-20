@@ -16,6 +16,11 @@ placed on the page, a few are vector drawings):
      text labels touching them; an image on an option line under 30 pt tall is a typeset formula, not a figure. Options drawn
      as graphs become ONE figure with their (A)-(D) labels.
   4. Each connected cluster is one figure (a case study can print several), padded by 6 pt and clipped to the page margins.
+
+"layout": "booklet" (PHYS-INGEST-2: CBSE APQ, SQP and CFPQ booklets) - English only, one question per TABLE row (Q.No | Question |
+Marks). The question's region runs from the stem to the next question-number cell ("21", "21.", "Q.21") in the Q.No column, or the
+page footer, continuing on the NEXT page (not two on, as in a bilingual paper). Graphics are taken inside the Question column only,
+and the table's own rules (lines and cell fills that span the column) are never part of a figure. Options print as "A." or "(A)".
 """
 import difflib
 import json
@@ -25,6 +30,7 @@ import sys
 import pymupdf
 
 HEADER_Y = 60
+HEADER_BK = 36  # booklet pages have no running header; a figure may start in the top margin
 PAD = 6.0
 
 
@@ -99,8 +105,12 @@ def find_stem_at(doc, stem, hint, off):
     return best
 
 
-def footer_y(page):
-    """Top of the page footer ("55/6/1  Page 5 of 31  P.T.O.", "11-55/1/1  5  P.T.O."), else 60 pt above the page bottom."""
+def footer_y(page, booklet=False):
+    """Top of the page footer ("55/6/1  Page 5 of 31  P.T.O.", "11-55/1/1  5  P.T.O."), else 60 pt above the page bottom. A booklet
+    page's footer is whatever text stands in its bottom tenth (a page number, the booklet's running title, a footnote)."""
+    if booklet:
+        ys = [r.y0 for r, t in blocks(page) if r.y0 > page.rect.height * 0.9]
+        return min(ys) - 2 if ys else page.rect.height - 40
     ys = [r.y0 for r, t in blocks(page) if re.search(r"P\.T\.O|Page\s+\d+\s+of\s+\d+|^\s*~?\d{2}/\d/\d", t) and r.y0 > page.rect.height * 0.75]
     return min(ys) - 2 if ys else page.rect.height - 60
 
@@ -115,13 +125,17 @@ def region_end(page, top):
     return min(ends)
 
 
-def graphics(page, y0, y1):
-    """Rects of images and dense drawing clusters inside [y0, y1]."""
+def graphics(page, y0, y1, col=None):
+    """Rects of images and dense drawing clusters inside [y0, y1]. `col` (booklet layout): the Question column's (x0, x1); only
+    graphics inside it count, and table rules / cell fills spanning most of it are dropped."""
     out = []
     W = page.rect.width
+    fy = footer_y(page, col is not None)
     for im in page.get_images(full=True):
         for r in page.get_image_rects(im[0]):
-            if r.y1 <= y0 + 1 or r.y0 >= y1 - 1 or r.y0 < HEADER_Y or r.y1 > footer_y(page) + 4:
+            if r.y1 <= y0 + 1 or r.y0 >= y1 - 1 or r.y0 < (HEADER_BK if col else HEADER_Y) or r.y1 > fy + 4:
+                continue
+            if col and (r.x1 < col[0] or r.x0 > col[1]):
                 continue
             if r.width < 25 and r.height < 25:
                 continue
@@ -142,7 +156,10 @@ def graphics(page, y0, y1):
                 break
     # Vector figures: drawings that are not glyph-sized, unioned when they touch.
     dr = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()]
-    dr = [r for r in dr if r.y0 >= y0 - 1 and r.y1 <= y1 + 1 and HEADER_Y < r.y0 and r.y1 < footer_y(page) and r.x0 > 25 and r.x1 < W - 20]
+    dr = [r for r in dr if r.y0 >= y0 - 1 and r.y1 <= y1 + 1 and (HEADER_BK if col else HEADER_Y) < r.y0 and r.y1 < fy and r.x0 > 25 and r.x1 < W - 20]
+    if col:
+        cw = col[1] - col[0]
+        dr = [r for r in dr if r.x0 >= col[0] - 1 and r.x1 <= col[1] + 1 and r.width < 0.8 * cw]
     clusters = []
     for r in dr:
         rr = pymupdf.Rect(r) + (-4, -4, 4, 4)
@@ -170,21 +187,38 @@ def graphics(page, y0, y1):
     return out
 
 
-def option_bands(page, y0, y1):
+OPTION_BK = re.compile(r"^\s*(?:\(([A-Da-d])\)|([A-D])\.(?:\s|$))")
+
+
+def option_bands(page, y0, y1, opt=OPTION):
     bands = []
     for r, t in blocks(page):
-        if r.y0 >= y0 and r.y1 <= y1 + 2 and OPTION.match(t):
+        if r.y0 >= y0 and r.y1 <= y1 + 2 and opt.match(t):
             bands.append(r)
     return bands
 
 
-def text_lines(page, y0, y1):
-    return [(r, t) for r, t in blocks(page) if r.y0 >= y0 - 1 and r.y1 <= y1 + 1]
+def text_lines(page, y0, y1, by_line=False):
+    """Text blocks inside [y0, y1]; `by_line` (booklet layout): single lines, since a booklet's block can run a stem line above a
+    figure and one below it together."""
+    if not by_line:
+        return [(r, t) for r, t in blocks(page) if r.y0 >= y0 - 1 and r.y1 <= y1 + 1]
+    out = []
+    for b in page.get_text("dict")["blocks"]:
+        if b["type"] != 0:
+            continue
+        for l in b["lines"]:
+            t = " ".join(s["text"] for s in l["spans"]).strip()
+            r = pymupdf.Rect(l["bbox"])
+            if t and r.y0 >= y0 - 1 and r.y1 <= y1 + 1:
+                out.append((r, t))
+    return out
 
 
-def cluster(page, y0, y1):
-    g = graphics(page, y0, y1)
-    bands = option_bands(page, y0, y1)
+def cluster(page, y0, y1, col=None):
+    g = graphics(page, y0, y1, col)
+    opt_re = OPTION_BK if col else OPTION
+    bands = option_bands(page, y0, y1, opt_re)
     major = []
     minor = []
     for kind, r in g:
@@ -218,7 +252,11 @@ def cluster(page, y0, y1):
     groups = [x for x in groups if any(x.contains(m) or x.intersects(m) for m in major)]
     # Options drawn as graphs: one figure for all four, with their (A)-(D) labels. A label line is one that carries no words
     # ("(a)   (b)   (c)   (d)"); an option line with words ("(a) Copper (b) Iron") is a text option, never part of a figure.
-    label_bands = [b for b in bands if not words(" ".join(t for r, t in blocks(page) if r == b))]
+    if col:
+        # booklet: a label line holds option letters only ("(A)   (B)"); "A.  1/6 A" is a text option, never part of a figure
+        label_bands = [b for b in bands if not re.sub(r"\([A-Da-d]\)|\b[A-D]\.", " ", " ".join(t for r, t in blocks(page) if r == b)).strip()]
+    else:
+        label_bands = [b for b in bands if not words(" ".join(t for r, t in blocks(page) if r == b))]
     bands = label_bands
     opt = [x for x in groups if any(min(x.y1, b.y1) - max(x.y0, b.y0) > 2 for b in bands)]
     if opt:
@@ -231,13 +269,25 @@ def cluster(page, y0, y1):
         groups = [x for x in groups if x not in opt] + [u]
     W = page.rect.width
     out = []
-    lines = text_lines(page, y0, y1)
+    lines = text_lines(page, y0, y1, col is not None)
+    if col:
+        lines = [(r, t) for r, t in lines if r.x0 >= col[0] - 1 and r.x1 <= col[1] + 1]
+    lo, hi = (col[0] + 2, col[1] - 2) if col else (20, W - 20)
+    rules = []
+    if col:
+        for d in page.get_drawings():
+            r = pymupdf.Rect(d["rect"])
+            if r.height <= 2.5 and r.width >= 0.8 * (col[1] - col[0]) and y0 - 10 <= r.y0 <= y1 + 10:
+                rules.append((r.y0 + r.y1) / 2)
     for box in sorted(groups, key=lambda b: (b.y0, b.x0)):
         # short text labels touching a figure (axis names, component values) belong to it
         for r, t in lines:
-            if (box + (-10, -10, 10, 10)).intersects(r) and r.width < 0.45 * (box.width + 60) and not OPTION.match(t) and not QSTART.match(t):
+            if (box + (-10, -10, 10, 10)).intersects(r) and r.width < 0.45 * (box.width + 60) and not opt_re.match(t) and not QSTART.match(t):
+                # booklet: the tail of a stem sentence ("below?") above or below a figure is never one of its labels
+                if col and (re.search(r"[a-z]{3,}.*[?.:]\s*$", t) or (r.x0 <= col[0] + 8 and (r.y1 <= box.y0 + 2 or r.y0 >= box.y1 - 2))):
+                    continue
                 box |= r
-        b = pymupdf.Rect(max(20, box.x0 - PAD), max(HEADER_Y, box.y0 - PAD), min(W - 20, box.x1 + PAD), min(footer_y(page), box.y1 + PAD))
+        b = pymupdf.Rect(max(lo, box.x0 - PAD), max(HEADER_BK if col else HEADER_Y, box.y0 - PAD), min(hi, box.x1 + PAD), min(footer_y(page, col is not None), box.y1 + PAD))
         # The padding must not take in a line of the stem or an option printed just above or below the figure.
         for r, t in lines:
             if r.intersects(b) and not box.contains(r) and not (box + (-10, -10, 10, 10)).contains(r):
@@ -245,6 +295,12 @@ def cluster(page, y0, y1):
                     b.y0 = max(b.y0, min(r.y1 + 1, box.y0))
                 else:
                     b.y1 = min(b.y1, max(r.y0 - 1, box.y1))
+        # Booklet layout: the padding stops short of the table's own row rules.
+        for y in rules:
+            if b.y0 - 1 <= y <= box.y0 + 0.5:
+                b.y0 = max(b.y0, y + 1.5)
+            if box.y1 - 0.5 <= y <= b.y1 + 1:
+                b.y1 = min(b.y1, y - 1.5)
         out.append(b)
     return out
 
@@ -259,11 +315,77 @@ def is_english(page):
     return len(w) > 20 and sum(1 for x in w if x.lower() in STOP) / len(w) > 0.12
 
 
+QNUM_CELL = re.compile(r"^\s*(?:Q\s*\.?\s*)?(\d{1,3})\s*[.:]?\s*$")
+QNUM_FREE = re.compile(r"^\s*Q\s*\.?\s*(\d{1,3})\s*[.:]?\s*$")
+
+
+def qnum_words(page, qcol_x1):
+    """Rects of question numbers ("21", "21.", "Q.21") standing in the Q.No column (a text block may run the number cell and the
+    stem together, so this reads words, not blocks). qcol_x1 None: a booklet without a table ("Q10. The network ..."), whose
+    numbers carry the Q and stand at the left margin."""
+    ws = page.get_text("words")
+    if qcol_x1 is None:
+        m0 = min([w[0] for w in ws] + [page.rect.width])
+        return [(pymupdf.Rect(w[:4]), QNUM_FREE.match(w[4]).group(1)) for w in ws if w[0] < m0 + 15 and QNUM_FREE.match(w[4])]
+    return [(pymupdf.Rect(w[:4]), QNUM_CELL.match(w[4]).group(1)) for w in ws if w[0] < qcol_x1 - 1 and QNUM_CELL.match(w[4])]
+
+
+def columns(page, near):
+    """(Q.No column right edge, Question column (x0, x1)) of a booklet page from its vertical table rules, near the stem rect."""
+    W = page.rect.width
+    xs = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()]
+    xs = [r for r in xs if r.width <= 2.5 and r.height >= 8 and r.y0 <= near.y1 + 40 and r.y1 >= near.y0 - 40]
+    left = [r.x0 for r in xs if r.x0 < near.x0 - 0.5]
+    right = [r.x0 for r in xs if r.x0 > max(near.x1, W * 0.7)]
+    x0 = max(left) if left else 20.0
+    x1 = min(right) if right else W - 20.0
+    # no table rules at all: numbers at the left margin (qnum_words(page, None)), graphics anywhere between the margins
+    return (x0 if left else None), (x0 + 1, x1 - 1)
+
+
+def qnum_cells(page, qcol_x1, below, own=None):
+    """Tops of question-number cells in the Q.No column below `below` (and "OR" / "SECTION" rows across the table). The row's own
+    number (`own`) is skipped: a booklet may set it lower in its cell than the first line of the stem."""
+    out = [r.y0 for r, n in qnum_words(page, qcol_x1) if r.y0 > below + 2 and n.lstrip("0") != own]
+    for r, t in text_lines(page, below, page.rect.height, True):
+        if r.y0 <= below + 2:
+            continue
+        if t.strip().upper() == "OR" or re.match(r"^\s*SECTION\s+[A-E]\b", t, re.I):
+            out.append(r.y0)
+    return out
+
+
+def locate_booklet(doc, job, sc, pi, srect):
+    page = doc[pi]
+    qx, col = columns(page, srect)
+    top = srect.y0
+    # the question's own number cell starts its row (the figure may stand above the first stem line in a cell)
+    own = re.match(r"\d+", str(job.get("qNo") or ""))
+    own = str(int(own.group(0))) if own else None
+    same = [r.y0 for r, n in qnum_words(page, qx) if r.y0 <= srect.y0 + 2 and n.lstrip("0") == own]
+    # an OR alternative ("21B", "21 (OR)") starts at its own stem, below the "OR" line, never at the shared question number
+    if same and not re.search(r"(?:B|OR)\W*$", str(job.get("qNo") or ""), re.I):
+        top = min(top, max(same))
+    end = min(qnum_cells(page, qx, top, own) + [footer_y(page, True)])
+    found = [{"page": pi + 1, "bbox": [round(v, 1) for v in b]} for b in cluster(page, top, end, col)]
+    if end >= footer_y(page, True) - 1 and pi + 1 < len(doc):
+        p2 = doc[pi + 1]
+        qx2, col2 = columns(p2, pymupdf.Rect(col[0] + 15, HEADER_BK, col[0] + 40, p2.rect.height * 0.9))
+        first = min(qnum_cells(p2, qx2, 0) + [footer_y(p2, True)])  # a number set in the top margin ends it too
+        if first > HEADER_BK + 10:
+            found += [{"page": pi + 2, "bbox": [round(v, 1) for v in b]} for b in cluster(p2, HEADER_BK, first, col2)]
+    if not found:
+        return {"error": f"no figure in the question region (page {pi + 1}, y {top:.0f}-{end:.0f})"}
+    return {"figures": found, "method": f"booklet stem-match {sc:.2f}"}
+
+
 def locate(job):
     doc = pymupdf.open(job["pdf"])
     sc, pi, srect = find_stem(doc, job["stem"], job.get("pageHint"))
     if pi is None or sc < 0.6:
         return {"error": f"stem not found (best match {sc:.2f})"}
+    if job.get("layout") == "booklet":
+        return locate_booklet(doc, job, sc, pi, srect)
     page = doc[pi]
     # Some papers print the question number, then the figure, then the stem ("25." / figure / "An ac voltage ..."): the region
     # starts at the row's own question number when it stands above the stem on the same page.

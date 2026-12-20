@@ -3,7 +3,7 @@
 // an MCQ with "(A)" prefixes, a figure question with a reviewed box, a draw question with no Diagram step, a 4-mark case and a
 // 5-mark long printed with the OLDER letters, an out-of-syllabus row, a stem that refers to a figure with none bound, and the same
 // MCQ printed in a second booklet). Figures are not rendered here (--no-figures; CI has no PyMuPDF).
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -15,11 +15,19 @@ import {
   bankFileRows,
   bankOverwrites,
   collectInputs,
+  CFPQ1_BOOKLET,
+  CFPQ1_CHUNK_START,
+  CFPQ2_BOOKLET,
+  CFPQ2_CHUNK_START,
+  bookletDocOf,
+  figureSource,
   findDuplicates,
   normaliseRow,
+  plan,
   parseRowsText,
   readCurriculum,
   run,
+  sourcePaperOf as sourcePaperOfRow,
   stepMark as genStepMark,
   structuralErrors,
 } from "../../../../../scripts/c12phys/rowsToTs.mjs";
@@ -120,6 +128,62 @@ describe("PHYS-INFRA-1 generator", () => {
     expect(structuralErrors(paper({ 1: 18, 2: 7, 3: 5, 4: 2, 5: 3 }, "2023"), chapters)).toEqual([]);
     expect(structuralErrors(paper({ 1: 16, 2: 5, 3: 6, 4: 2, 5: 3 }), chapters).join("\n")).toMatch(/match no known 042 pattern/);
   });
+  it("PHYS-INGEST-2: booklet / SQP provenance from the id, content-classified formats, off-pattern rows practice-only", () => {
+    const { chapters } = readCurriculum(APP);
+    expect(bookletDocOf("C12P-APQ-2023-24-S1-07")).toBe("CBSE Additional Practice Questions 2023-24 · Set 1");
+    expect(bookletDocOf("C12P-APQ-2022-23-26")).toBe("CBSE Additional Practice Questions 2022-23");
+    expect(bookletDocOf("C12P-CFPQ1-033")).toBe("CBSE Competency Focused Practice Questions Vol 1 (2023)");
+    expect(bookletDocOf("C12P-CFPQ2-097")).toBe("CBSE Competency Focused Practice Questions Vol 2");
+    expect(bookletDocOf("C12P-PYQ-2025-55-6-1-01")).toBeNull();
+    const base = { ...parseRowsText(readFileSync(ROWS, "utf8"))[1], subtopic: "Wheatstone bridge" }; // a 3-mark SA
+    const apq = normaliseRow({ ...base, id: "C12P-APQ-2023-24-S2-07", qNo: "7", sourceDoc: undefined, pyqSet: "APQ 2023-24 Set 2" });
+    expect(apq).toMatchObject({ sourceDoc: "CBSE Additional Practice Questions 2023-24 · Set 2", nonStandard: false });
+    expect(apq.pyqSet).toBeUndefined();
+    expect(sourcePaperOfRow(apq)).toBe("CBSE Additional Practice Questions 2023-24 · Set 2 · Q7");
+    const sqp = normaliseRow({ ...base, id: "C12P-SQP-2026-27-07", qNo: "7", source: "sqp", sourceDoc: undefined, pyqSet: "SQP 2026-27" });
+    expect(sqp.session).toBe("2026-27");
+    expect(sourcePaperOfRow(sqp)).toBe("CBSE Sample Question Paper 2026-27 · Q7");
+    // a 2-mark question printed under Section C ("SA") is a 2-mark written answer: VSA, pinnable
+    const q26 = normaliseRow({ ...base, id: "C12P-APQ-2022-23-26", marks: 2, section: "C", format: "SA", sourceDoc: undefined, questionText: "Find the net resistance of three 2 Ω resistors in parallel.", figure: null, solutionSteps: ["[1 mark] a", "[1 mark] b"] });
+    expect(q26).toMatchObject({ format: "VSA", section: "B", nonStandard: false });
+    // off the slot pattern: a 4-mark long answer, a 1-mark written answer, printed marks outside 1-5 (the scheme's steps decide marks)
+    const la4 = normaliseRow({ ...base, id: "C12P-CFPQ1-012", marks: 4, section: "D", format: "LA", sourceDoc: undefined, solutionSteps: ["[2 marks] a", "[2 marks] b"] });
+    expect(la4).toMatchObject({ format: "Long", section: "D", nonStandard: true });
+    const six = normaliseRow({ ...base, id: "C12P-CFPQ1-033", marks: 6, section: "E", format: "LA", sourceDoc: undefined, solutionSteps: ["[2 marks] a", "[3 marks] b"] });
+    expect(six).toMatchObject({ marks: 5, printedMarks: 6, format: "Long", section: "E", nonStandard: true });
+    const rows = [la4, six, q26].map((r) => ({ ...r, __file: "gemini_physics_cfpq1_c01_rows.txt" }));
+    expect(structuralErrors(rows, chapters)).toEqual([]);
+    const p2 = plan(rows, { chapters, bands: readCurriculum(APP).bands, figs: new Map() });
+    const st = Object.fromEntries(p2.stored.map((r: C12PRow) => [r.id, r]));
+    expect(st["C12P-CFPQ1-012"]).toMatchObject({ section: "E", marks: 4, format: "Long", pinEligible: false, pinNote: "non-standard-pattern" });
+    expect(st["C12P-CFPQ1-033"]).toMatchObject({ section: "D", marks: 5, printedMarks: 6, pinEligible: false, pinNote: "non-standard-pattern" });
+    expect(st["C12P-APQ-2022-23-26"].pinEligible).toBeUndefined();
+    expect(checkC12PRows(p2.stored)).toEqual([]);
+    // a board / SQP row never takes a non-standard format
+    expect(structuralErrors([{ ...la4, id: "C12P-SQP-2026-27-30", source: "sqp", __file: "x" }], chapters).join("\n")).toMatch(/a 4-mark question must be Case-Based, is Long/);
+  });
+  it("PHYS-INGEST-2: figure sources for booklet rows; CFPQ chunk pages map to the whole booklet; noFigure", () => {
+    const root = join(tmp, "src");
+    mkdirSync(root, { recursive: true });
+    for (const n of ["QP_2025_55-6-1.pdf", "MS_2025_55-6.pdf", "C12_Physics_APQ_2023-24_Set1.pdf", "C12_Physics_APQ_2023-24_Set1_MS.pdf", "C12_Physics_APQ_2022-23.pdf", "SQP_2026-27.pdf", "MS_SQP_2026-27.pdf", "CFPQ1_c03_ch3.pdf", CFPQ1_BOOKLET, "CFPQ2_c05.pdf", CFPQ2_BOOKLET]) writeFileSync(join(root, n), "");
+    const at = (file: string, o: Record<string, unknown> = {}) => figureSource(root, { source: "cbse-practice", __file: file, ...o });
+    expect(figureSource(root, { source: "board", pyqYear: "2025", pyqSet: "55/6/1" })).toEqual({ find: "QP_2025_55-6-1.pdf", store: "QP_2025_55-6-1.pdf", offset: 0, layout: "board" });
+    expect(at("gemini_physics_apq_2023-24_s1_rows.txt")).toEqual({ find: "C12_Physics_APQ_2023-24_Set1.pdf", store: "C12_Physics_APQ_2023-24_Set1.pdf", offset: 0, layout: "booklet" });
+    expect(at("gemini_physics_apq_2022-23_rows.txt")?.find).toBe("C12_Physics_APQ_2022-23.pdf");
+    expect(at("gemini_physics_sqp_2026-27_rows.txt", { source: "sqp" })?.find).toBe("SQP_2026-27.pdf");
+    expect(at("gemini_physics_cfpq1_c03_rows.txt")).toEqual({ find: "CFPQ1_c03_ch3.pdf", store: CFPQ1_BOOKLET, offset: CFPQ1_CHUNK_START.c03, layout: "booklet" });
+    expect(at("gemini_physics_cfpq1_c04_rows.txt")).toBeNull(); // chunk PDF not under the root
+    expect(at("gemini_physics_cfpq2_c05_rows.txt")).toEqual({ find: "CFPQ2_c05.pdf", store: CFPQ2_BOOKLET, offset: CFPQ2_CHUNK_START.c05, layout: "booklet" });
+    expect(at("gemini_physics_apq_2023-24_s2_rows.txt")).toBeNull();
+    expect(Object.keys(CFPQ1_CHUNK_START)).toHaveLength(12);
+    // noFigure: the extraction's "figure" is a typeset table the stem carries -> no figure, no figure-missing pin
+    const { chapters, bands } = readCurriculum(APP);
+    const t = { ...normaliseRow({ ...parseRowsText(readFileSync(ROWS, "utf8"))[1], id: "C12P-APQ-2023-24-S1-28B", sourceDoc: undefined, questionText: "Given below are a few characteristics of solenoids p and q.", figure: "table: solenoids" }), __file: "x" };
+    expect(plan([t], { chapters, bands, figs: new Map() }).stored[0]).toMatchObject({ requiresDiagram: true, pinNote: "figure-missing" });
+    const s2 = plan([t], { chapters, bands, figs: new Map(), noFigure: new Set([t.id]) }).stored[0];
+    expect(s2.requiresDiagram).toBeUndefined();
+    expect(s2.pinEligible).toBeUndefined();
+  });
   it("structural errors are reported, nothing written", () => {
     const { chapters } = readCurriculum(APP);
     const r = { ...normaliseRow(parseRowsText(readFileSync(ROWS, "utf8"))[1]), __file: "x" };
@@ -150,6 +214,10 @@ describe("PHYS-INFRA-1 generator", () => {
     expect(findDuplicates([a, { ...a, id: "C12P-CFPQ-1-02" }])).toHaveLength(0); // same booklet: two questions, not one
     expect(findDuplicates([a, { ...a, id: "C12P-APQ-2-01", sourceDoc: "b2", answer: "d" }])).toHaveLength(0);
     expect(findDuplicates([a, { ...a, id: "C12P-APQ-2-01", sourceDoc: "b2", questionText: "The magnetic field in the coil is" }])).toHaveLength(0);
+    // PHYS-INGEST-2: the board paper's copy is kept over a booklet's or an SQP's, whatever the ids sort to
+    const board = { ...a, id: "C12P-PYQ-2025-55-6-1-01", source: "board", pyqYear: "2025", pyqSet: "55/6/1", sourceDoc: undefined };
+    expect(findDuplicates([a, board])).toEqual([{ keep: "C12P-PYQ-2025-55-6-1-01", drop: "C12P-CFPQ-1-01", score: 1 }]);
+    expect(findDuplicates([{ ...a, id: "C12P-SQP-2026-27-01", source: "sqp", session: "2026-27", sourceDoc: undefined }, a])[0].keep).toBe("C12P-SQP-2026-27-01");
   });
   it("C12-CHEM-SAFEGUARD-1: a re-run never reverts a hand-edited row or drops one; it only adds rows, unless --force", () => {
     const bank = join(tmp, "guarded");

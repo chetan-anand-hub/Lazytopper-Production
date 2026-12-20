@@ -39,7 +39,8 @@
  *   3. exclude inSyllabus2026_27 === false rows (EXCLUDED_ROWS.md, with the extraction's note);
  *   4. de-duplicate across papers (one question in two sets: same marks, format and key, normalised stem + options >= 0.92 alike,
  *      or an explicit duplicateOf): the first by id is kept and names every paper in `alsoIn`;
- *   5. question figures (R4a / R5): boxes from figureBoxes.json, else findFigures.py on the official QP (--src-root); crops rendered
+ *   5. question figures (R4a / R5): boxes from figureBoxes.json (a reviewed box with noFigure: true says the extraction's `figure` is
+ *      a typeset table the stem already carries: no figure), else findFigures.py on the official PDF (--src-root, figureSource); crops rendered
  *      by scripts/c12chem/renderFigures.py. A row whose stem refers to a figure with none bound stays for practice but is never pinned
  *      (pinEligible false, pinNote "figure-missing");
  *   6. R3: a stem that asks to draw / sketch / plot needs a "[N mark] Diagram: ..." step, else pinNote "diagram-step-missing";
@@ -94,8 +95,8 @@ export const FORMAT = { MCQ: "MCQ", AR: "Assertion-Reasoning", "Assertion-Reason
 export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-practice": "cbq", "cbse-cbq": "cbq", "cbse-casebank": "cbq", ncert: "ncert", "ncert-exemplar": "exemplar", authored: "authored" };
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const PAPER_SOURCES = new Set(["board", "comptt", "sqp"]);
-/** Why a row is kept off board-pattern papers. Pinned equal to chapters.ts by index.test.ts. The generator sets the last two. */
-export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing"];
+/** Why a row is kept off board-pattern papers. Pinned equal to chapters.ts by index.test.ts. The generator sets the last three. */
+export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern"];
 const BLOOM = { remember: "Remembering", remembering: "Remembering", understand: "Understanding", understanding: "Understanding", apply: "Applying", applying: "Applying", analyse: "Analysing", analyze: "Analysing", analysing: "Analysing", analyzing: "Analysing", evaluate: "Evaluating", evaluating: "Evaluating", create: "Creating", creating: "Creating" };
 const GROUP_NOTE = {
   pyq: "CBSE board papers (main and compartment). Steps follow the official marking scheme.",
@@ -167,6 +168,22 @@ export function collectInputs(paths) {
   return { rows: [...[...rows.values()].map((x) => x.path), ...explicit].sort(), figs };
 }
 
+// ── Booklet / SQP provenance (PHYS-INGEST-2) ──
+/** The CBSE booklet a row id names, in words: its `sourceDoc` when the extraction left it out (cbse-practice rows need one). */
+export function bookletDocOf(id) {
+  const apq = /^C12P-APQ-(20\d\d-\d\d)(?:-S(\d))?-/.exec(String(id));
+  if (apq) return `CBSE Additional Practice Questions ${apq[1]}${apq[2] ? ` · Set ${apq[2]}` : ""}`;
+  if (/^C12P-CFPQ1-/.test(String(id))) return "CBSE Competency Focused Practice Questions Vol 1 (2023)";
+  if (/^C12P-CFPQ2-/.test(String(id))) return "CBSE Competency Focused Practice Questions Vol 2";
+  return null;
+}
+/** The session an SQP row id names ("C12P-SQP-2026-27-07" -> "2026-27"). */
+export const sqpSessionOf = (id) => /^C12P-SQP-(20\d\d-\d\d)-/.exec(String(id))?.[1] ?? null;
+/** Written-answer formats are named by their marks (2 VSA, 3 Short, 5 Long); the printed label is only the booklet's. */
+const WRITTEN = new Set(["VSA", "Short", "Long"]);
+const WRITTEN_OF_MARKS = { 2: "VSA", 3: "Short", 5: "Long" };
+const stepSum = (steps) => (Array.isArray(steps) ? steps.reduce((a, x) => a + (stepMark(x) ?? NaN), 0) : NaN);
+
 // ── Normalisation (mechanical, never changes meaning) ──
 const OPT_PREFIX = /^\s*\(([A-D])\)\s*/;
 /** The extraction's provenance marker on a step it wrote itself (removed from the text; see normaliseRow). */
@@ -195,6 +212,20 @@ export function normaliseRow(r, aliases = {}) {
     if (idx.length) q.authoredStepIdx = idx;
   }
   if (typeof q.format === "string" && FORMAT[q.format.trim()]) q.format = FORMAT[q.format.trim()];
+  // PHYS-INGEST-2. Booklet provenance the extraction left out: sourceDoc from the id (APQ / CFPQ), the SQP session from the id.
+  if (!present(q.sourceDoc) && q.source !== "board" && q.source !== "comptt" && q.source !== "sqp" && bookletDocOf(q.id)) q.sourceDoc = bookletDocOf(q.id);
+  if (q.source === "sqp" && !present(q.session) && sqpSessionOf(q.id)) q.session = sqpSessionOf(q.id);
+  // A booklet that prints marks outside 1-5 (CFPQ Vol 1 Q33: "6") while its marking scheme's steps sum to a standard value: the row
+  // carries the scheme's marks (the steps are what a student is marked on) and keeps the printed value in printedMarks.
+  if (!SECTION_OF_MARKS[q.marks] && SECTION_OF_MARKS[stepSum(q.solutionSteps)]) {
+    q.printedMarks = q.marks;
+    q.marks = stepSum(q.solutionSteps);
+  }
+  // Classify by content: a written answer's format is named by its marks (APQ 2022-23 Q26 is a 2-mark question printed in Section C).
+  if (WRITTEN.has(q.format) && WRITTEN_OF_MARKS[q.marks]) q.format = WRITTEN_OF_MARKS[q.marks];
+  // Off the 2024-26 slot pattern (A1 B2 C3 D4-case E5-long): a 4-mark long answer, a 1-mark written answer, printed marks not 1-5.
+  // Kept for practice, never pinned (pinNote non-standard-pattern).
+  q.nonStandard = present(q.printedMarks) || !(FORMATS_OF_MARKS[q.marks] ?? []).includes(q.format);
   q.printedSection = q.section;
   if (SECTION_OF_MARKS[q.marks]) q.section = SECTION_OF_MARKS[q.marks];
   if (typeof q.difficulty === "string") q.difficulty = q.difficulty.trim().replace(/^(.)(.*)$/, (_, a, b) => a.toUpperCase() + b.toLowerCase());
@@ -260,7 +291,8 @@ export function structuralErrors(rows, chapters) {
     }
     const fm = FORMATS_OF_MARKS[r.marks];
     if (!fm) errs.push(`${at}: marks ${r.marks} not 1-5`);
-    else if (!fm.includes(r.format)) errs.push(`${at}: a ${r.marks}-mark question must be ${fm.join("/")}, is ${r.format}`);
+    else if (!fm.includes(r.format) && !(r.nonStandard && Object.values(FORMAT).includes(r.format) && r.source !== "board" && r.source !== "comptt" && r.source !== "sqp"))
+      errs.push(`${at}: a ${r.marks}-mark question must be ${fm.join("/")}, is ${r.format}`);
     if (!["Easy", "Medium", "Hard"].includes(r.difficulty)) errs.push(`${at}: difficulty ${r.difficulty}`);
     if (!Object.values(BLOOM).includes(r.bloomSkill)) errs.push(`${at}: bloomSkill ${r.bloomSkill}`);
     if (typeof r.isCompetencyBased !== "boolean") errs.push(`${at}: isCompetencyBased must be true or false (the rubric's call)`);
@@ -329,11 +361,14 @@ export function similarity(a, b) {
   }
   return (2 * prev[y.length]) / (x.length + y.length);
 }
-export const DUP_SIMILARITY = 0.92;
-/** [{ keep, drop, score }]: rows of DIFFERENT papers that are one question (the first by id is kept). */
+export const DUP_SIMILARITY = 0.9;
+/** Which copy of a reused question is kept: the board paper's, then the SQP's, then a booklet's (then the first by id). */
+const KEEP_RANK = { board: 0, comptt: 1, sqp: 2 };
+const keepRank = (r) => KEEP_RANK[r.source] ?? 3;
+/** [{ keep, drop, score }]: rows of DIFFERENT papers that are one question (board > SQP > booklet, then the first by id, is kept). */
 export function findDuplicates(rows) {
   const out = [];
-  const sorted = [...rows].sort((a, b) => byId(a.id, b.id));
+  const sorted = [...rows].sort((a, b) => keepRank(a) - keepRank(b) || byId(a.id, b.id));
   const sig = new Map(sorted.map((r) => [r.id, signature(r)]));
   const dropped = new Set();
   for (let i = 0; i < sorted.length; i++) {
@@ -363,6 +398,7 @@ export function toStored(r) {
     subtopic: r.subtopic,
     section: STORED_SECTION[r.section],
     marks: r.marks,
+    ...(present(r.printedMarks) ? { printedMarks: r.printedMarks } : {}),
     format: r.format,
     difficulty: r.difficulty,
     bloomSkill: r.bloomSkill,
@@ -416,6 +452,11 @@ export function cbqCapacity(rows, bands) {
     if (!cur || (v.cbq && !cur.cbq)) fam.set(k, v);
   }
   const fams = [...fam.values()];
+  const bySection = Object.fromEntries(Object.keys(SLOTS).map((sec) => {
+    const f = fams.filter((x) => x.printed === sec);
+    const c = f.filter((x) => x.cbq);
+    return [sec, { families: f.length, cbqFamilies: c.length, cbqMarks: c.reduce((a, x) => a + x.marks, 0) }];
+  }));
   const bandMarks = Object.fromEntries(Object.values(bands).map(([b, m]) => [b, m]));
   const ok = (n) => {
     for (const s of Object.keys(SLOTS)) if (fams.filter((f) => f.printed === s).length * MAX_PAPERS_PER_ROW < n * SLOTS[s]) return false;
@@ -425,7 +466,10 @@ export function cbqCapacity(rows, bands) {
   };
   let n = 0;
   while (n < FULL_PAPERS && ok(n + 1)) n++;
-  return { families: fams.length, cbqFamilies: fams.filter((f) => f.cbq).length, cbqFamilyMarks: fams.filter((f) => f.cbq).reduce((a, f) => a + f.marks, 0), maxPapers: n };
+  // Headroom: how far past the 50 papers the same necessary conditions still hold.
+  let headroom = n;
+  if (n === FULL_PAPERS) while (headroom < 10 * FULL_PAPERS && ok(headroom + 1)) headroom++;
+  return { families: fams.length, cbqFamilies: fams.filter((f) => f.cbq).length, cbqFamilyMarks: fams.filter((f) => f.cbq).reduce((a, f) => a + f.marks, 0), maxPapers: n, headroom, bySection };
 }
 
 /** The CBQ_REPORT.md text from the stored rows; `perPaper`: [[paper, main questions, marks, CBQ marks]] from the inputs. */
@@ -451,9 +495,14 @@ export function cbqReport(stored, perPaper, bands, titles) {
   }
   const cap = cbqCapacity(stored, bands);
   L.push("", "## Full papers that can reach the CBQ floor", "");
+  L.push("CBQ question groups (pinnable families; an OR pair is one, counted CBQ when either alternative is) by 2026-27 printed section:", "");
+  L.push("| Section | Slots per paper | Families | CBQ families | CBQ family marks |", "|---|---|---|---|---|");
+  for (const sec of Object.keys(SLOTS)) L.push(`| ${sec} (${MARKS_OF_PRINTED[sec]} mark${sec === "A" ? "" : "s"}) | ${SLOTS[sec]} | ${cap.bySection[sec].families} | ${cap.bySection[sec].cbqFamilies} | ${cap.bySection[sec].cbqMarks} |`);
+  L.push("");
   L.push(`Pinnable families (an OR pair is one): ${cap.families}; CBQ families: ${cap.cbqFamilies} (${cap.cbqFamilyMarks} marks).`);
   L.push(`Upper bound on 70-mark full papers with >= ${PHYS_MIN_CBQ_MARKS} CBQ marks (a row on at most ${MAX_PAPERS_PER_ROW} papers, every slot and unit band filled): **${cap.maxPapers} of ${FULL_PAPERS}**.`);
-  L.push("Necessary conditions only: the papers lane's assembler must still find them. CBSE CFPQ / APQ booklet rows raise it.");
+  if (cap.maxPapers === FULL_PAPERS) L.push(`The same conditions hold up to ${cap.headroom} papers (headroom).`);
+  L.push("Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).");
   return `${L.join("\n")}\n`;
 }
 
@@ -480,10 +529,13 @@ export function plan(rows, ctx) {
   for (const r of kept) r.alsoIn.sort();
   kept.sort((a, b) => byId(a.id, b.id));
 
+  // A reviewed box marked noFigure: the extraction's `figure` is a typeset table whose data the stem already carries (PHYS-INGEST-2).
+  for (const r of kept) if (ctx.noFigure?.has(r.id) && !FIGURE_REF.test(r.questionText)) r.figure = null;
   // Pinning rules the generator owns (R5, R3, internal choice); an input pinNote stays when none of them applies.
   for (const r of kept) {
     if (!r.figure && FIGURE_REF.test(r.questionText)) r.figure = { description: "Figure printed on the question paper" };
     const reasons = [];
+    if (r.nonStandard) reasons.push("non-standard-pattern");
     if (r.figure && !(figs.get(r.id) ?? []).length) reasons.push("figure-missing");
     if (DRAW_ASK.test(r.questionText) && !r.solutionSteps.some((s) => DIAGRAM_STEP.test(s))) reasons.push("diagram-step-missing");
     if (INTERNAL_CHOICE.test(r.questionText)) reasons.push("internal-choice");
@@ -662,6 +714,52 @@ export function qpFile(srcRoot, r) {
   return readdirSync(srcRoot).filter((n) => /\.pdf$/i.test(n) && n.includes(String(r.pyqYear)) && n.includes(set) && !/(^|[_-])MS([_-]|\.)/i.test(n)).sort()[0] ?? null;
 }
 
+/**
+ * PHYS-INGEST-2: CBSE Competency Focused Practice Questions Vol 1 (2023) was extracted in per-chapter chunks (CFPQ1_cNN_*.pdf, one
+ * rows file per chunk, figurePage = the page within the chunk). Crops are taken from the WHOLE official booklet: chunk cNN page p is
+ * booklet page CFPQ1_CHUNK_START[cNN] + p (1-based; checked page by page, the chunk text equals the booklet's).
+ */
+export const CFPQ1_BOOKLET = "C12_Physics_CFPQ_Vol1_2023.pdf";
+export const CFPQ1_CHUNK_START = { c01: 3, c02: 18, c03: 32, c04: 47, c05: 61, c06: 77, c07: 88, c08: 109, c09: 123, c10: 137, c11: 145, c12: 166 };
+/** CFPQ Vol 2, extracted the same way (CFPQ2_cNN.pdf; each chunk carries one overlap page at its end): chunk page p = booklet page
+ *  CFPQ2_CHUNK_START[cNN] + p (checked page by page). */
+export const CFPQ2_BOOKLET = "CBSE_Competency_XII_Physics_Vol2.pdf";
+export const CFPQ2_CHUNK_START = { c01: 3, c02: 28, c03: 46, c04: 72, c05: 95, c06: 113 };
+/**
+ * The official PDF a row's question figure is cropped from, under --src-root: { find, store, offset, layout } (findFigures.py reads
+ * `find`; the box is stored against `store`, its page + `offset`), or null. Board rows: the QP named with the year and set. Booklet
+ * and SQP rows (by their rows file): APQ -> C12_Physics_APQ_<session>[_Set<n>].pdf, SQP -> SQP_<session>.pdf, CFPQ Vol 1 chunk cNN ->
+ * CFPQ1_cNN_*.pdf, stored against the whole booklet. These print one question per table row ("booklet" layout), never bilingual.
+ */
+export function figureSource(srcRoot, r) {
+  if (!srcRoot || !existsSync(srcRoot)) return null;
+  if (r.source === "board" || r.source === "comptt") {
+    const f = qpFile(srcRoot, r);
+    return f ? { find: f, store: f, offset: 0, layout: "board" } : null;
+  }
+  const names = readdirSync(srcRoot).filter((n) => /\.pdf$/i.test(n) && !/(^|[_-])MS([_-]|\.)/i.test(n)).sort();
+  const file = String(r.__file ?? "");
+  const has = (n) => (names.includes(n) ? n : null);
+  let m;
+  if ((m = /_apq_(20\d\d-\d\d)(?:_s(\d))?_rows/.exec(file))) {
+    const f = has(`C12_Physics_APQ_${m[1]}${m[2] ? `_Set${m[2]}` : ""}.pdf`);
+    return f ? { find: f, store: f, offset: 0, layout: "booklet" } : null;
+  }
+  if ((m = /_sqp_(20\d\d-\d\d)_rows/.exec(file))) {
+    const f = has(`SQP_${m[1]}.pdf`);
+    return f ? { find: f, store: f, offset: 0, layout: "booklet" } : null;
+  }
+  if ((m = /_cfpq1_(c\d\d)_rows/.exec(file)) && CFPQ1_CHUNK_START[m[1]] !== undefined) {
+    const f = names.find((n) => n.startsWith(`CFPQ1_${m[1]}_`));
+    return f && has(CFPQ1_BOOKLET) ? { find: f, store: CFPQ1_BOOKLET, offset: CFPQ1_CHUNK_START[m[1]], layout: "booklet" } : null;
+  }
+  if ((m = /_cfpq2_(c\d\d)_rows/.exec(file)) && CFPQ2_CHUNK_START[m[1]] !== undefined) {
+    const f = has(`CFPQ2_${m[1]}.pdf`);
+    return f && has(CFPQ2_BOOKLET) ? { find: f, store: CFPQ2_BOOKLET, offset: CFPQ2_CHUNK_START[m[1]], layout: "booklet" } : null;
+  }
+  return null;
+}
+
 /** ATOMIC: plan, render every figure into a staging folder and check it, and only then write. */
 export function run(argv) {
   const a = parseArgs(argv);
@@ -689,19 +787,30 @@ export function run(argv) {
   }
 
   // Question figures: reviewed boxes first; findFigures.py proposes the rest (recorded unreviewed).
-  const need = rows.filter((r) => r.inSyllabus2026_27 !== false && (r.figure || FIGURE_REF.test(r.questionText)) && !boxes[r.id] && qpFile(a.srcRoot, r));
+  // Only rows that will be bank rows: a merged duplicate's copy gets no box (the kept row carries the figure).
+  const inSyl = rows.filter((r) => r.inSyllabus2026_27 !== false);
+  const dropped = new Set([...findDuplicates(inSyl.filter((r) => !present(r.duplicateOf))).map((d) => d.drop), ...inSyl.filter((r) => present(r.duplicateOf)).map((r) => r.id)]);
+  const need = inSyl.filter((r) => !dropped.has(r.id) && (r.figure || FIGURE_REF.test(r.questionText)) && !boxes[r.id] && figureSource(a.srcRoot, r));
   const found = {};
   if (need.length) {
-    const job = { jobs: need.map((r) => ({ rowId: r.id, pdf: join(a.srcRoot, qpFile(a.srcRoot, r)), qNo: r.qNo, stem: r.questionText, pageHint: r.figure?.page ?? null })) };
+    const src = new Map(need.map((r) => [r.id, figureSource(a.srcRoot, r)]));
+    const job = {
+      jobs: need.map((r) => ({ rowId: r.id, pdf: join(a.srcRoot, src.get(r.id).find), layout: src.get(r.id).layout, qNo: r.qNo, stem: r.questionText, pageHint: r.figure?.page ?? r.figurePage ?? null })),
+    };
     const res = spawnSync(process.env.PYTHON ?? "python3", ["-I", join(HERE, "findFigures.py")], { input: JSON.stringify(job), encoding: "utf8", maxBuffer: 1 << 26 });
     if (res.status !== 0) throw new Error(`findFigures.py failed (nothing written):\n${res.stderr || res.stdout}`);
     const out = JSON.parse(res.stdout);
-    for (const r of need) found[r.id] = { pdf: qpFile(a.srcRoot, r), figures: out[r.id]?.figures ?? [], reviewed: false, note: out[r.id]?.error ?? out[r.id]?.method ?? "" };
+    for (const r of need) {
+      const s = src.get(r.id);
+      const figures = (out[r.id]?.figures ?? []).map((f) => ({ ...f, page: f.page + s.offset }));
+      found[r.id] = { pdf: s.store, figures, reviewed: false, note: out[r.id]?.error ?? out[r.id]?.method ?? "" };
+    }
   }
   const allBoxes = { ...boxes, ...found };
   const figMap = new Map(Object.entries(allBoxes).map(([id, b]) => [id, (b.figures ?? []).map((f) => ({ ...f, pdf: b.pdf }))]));
 
-  const p = plan(rows, { chapters, bands, figs: figMap });
+  const noFigure = new Set(Object.entries(allBoxes).filter(([, b]) => b.noFigure === true).map(([id]) => id));
+  const p = plan(rows, { chapters, bands, figs: figMap, noFigure });
   const over = a.force ? [] : bankOverwrites(a.out, p.files);
   if (over.length) {
     const list = over.slice(0, 40).map((o) => `  ${o.id} (${o.file}): ${o.change}`);
