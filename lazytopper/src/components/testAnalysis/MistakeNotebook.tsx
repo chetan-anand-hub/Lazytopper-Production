@@ -16,6 +16,8 @@ import {
   type AnalysedQuestion,
   type DisplaySubject,
 } from "./testAnalysisModel";
+import NotebookPdfButton from "./NotebookPdfButton";
+import type { NotebookPdfSource } from "./notebookPdfSource";
 import "./testAnalysis.css";
 
 const NOTEBOOK_PAGE = 20;
@@ -31,6 +33,7 @@ export default function MistakeNotebook({
   subjectFilter = true,
   emptyLine = "No lost-marks questions in your chapter tests and full mocks yet.",
   renderEntryAction,
+  pdf,
 }: {
   rows: readonly AnalysedQuestion[];
   returnTo: string;
@@ -40,6 +43,8 @@ export default function MistakeNotebook({
   emptyLine?: string;
   /** C12-ANALYSIS-1: replaces the Class 10 "Practise again" link (Class 12 has no Quick Practice). Default: the Class 10 link. */
   renderEntryAction?: (r: AnalysedQuestion) => ReactNode;
+  /** MISTAKE-NOTEBOOK-PDF-1: "Download my mistake notebook (PDF)" (shown once the student has a graded question). */
+  pdf?: NotebookPdfSource;
 }) {
   const loc = useLocation(); // TS-NAV-1: on a series paper the retry link also carries `from=test-series`
   const [open, setOpen] = useState(startOpen);
@@ -53,6 +58,7 @@ export default function MistakeNotebook({
   return (
     <>
       <h2 className="lt-tsa__h">Mistake notebook</h2>
+      {pdf && rows.length > 0 && <NotebookPdfButton rows={rows} source={pdf} />}
       {total === 0 ? (
         <p className="lt-tsa__p">{emptyLine}</p>
       ) : !open ? (

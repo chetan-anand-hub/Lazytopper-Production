@@ -61,6 +61,9 @@ import "../../components/packs/testSeriesPerTest.css";
 import "../../components/testSeries/seriesChooser.css";
 import "./class12TestSeries.css";
 
+// MISTAKE-NOTEBOOK-PDF-1: the Class 12 Mistake notebook (with its PDF download), mounted on the student's tap only.
+const C12MistakeNotebookSection = lazy(() => import("../../components/testAnalysis/C12MistakeNotebookSection"));
+
 /**
  * `/class-12/maths/:paper/test-series` (C12-TS-UI-1; C12-TS-RUNNER-1 moved it onto the Class 10 /test-series markup; C12-TS-UI-REVAMP-1,
  * owner 12 Dec 2026: "real poor UI - needs a UI revamp"). The Class 10 page's OWN grammar - its hero, offer card, "Take 1 test free" box,
@@ -707,6 +710,11 @@ function SeriesBody({ product }: { product: C12Product }) {
     };
   }, [authLoading, signedIn, user?.uid, product]);
   const total = items.chapters.length + items.mocks.length;
+  // MISTAKE-NOTEBOOK-PDF-1: the notebook section mounts on the tap (so the signed-out page and first paint are unchanged).
+  const [notebookOpen, setNotebookOpen] = useState(false);
+  useEffect(() => {
+    if (notebookOpen) document.getElementById("c12-mistake-notebook")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }, [notebookOpen]);
   const owns = state.phase === "ready" && state.owns;
   const freeOn = !freeWrittenCheckDisabled();
   // The free box: signed out (once auth has resolved), or signed in without the series and with the server's free-test state.
@@ -889,6 +897,11 @@ function SeriesBody({ product }: { product: C12Product }) {
                       tests done.
                     </p>
                     <progress className="lt-ts-me__bar" max={progress.total} value={progress.done} aria-label="Tests done" />
+                    {progress.done > 0 && (
+                      <a href="#c12-mistake-notebook" className="lt-ts-me__nb" data-testid="c12-ts-notebook-link" onClick={() => setNotebookOpen(true)}>
+                        Open my mistake notebook
+                      </a>
+                    )}
                   </>
                 ) : (
                   <p className="lt-ts-me__txt">Loading your progress…</p>
@@ -1002,6 +1015,14 @@ function SeriesBody({ product }: { product: C12Product }) {
             </h2>
             <p className="lt-sp-lede">A recommended plan, not a lock: every test is open now, and your school sets its own pre-boards.</p>
             <Calendar rows={schedule} current={current} />
+          </section>
+        )}
+        {/* MISTAKE-NOTEBOOK-PDF-1 - last in the page, so opening it moves nothing above it (the Class 10 page's rule). */}
+        {notebookOpen && progress && uid && (
+          <section className="lt-sp__w" id="c12-mistake-notebook" aria-label="Mistake notebook" data-testid="c12-ts-notebook">
+            <Suspense fallback={null}>
+              <C12MistakeNotebookSection uid={uid} product={product} seriesName={seriesName} productLabel={info.shortLabel} returnTo={c12SeriesPath(product)} />
+            </Suspense>
           </section>
         )}
       </main>

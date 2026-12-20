@@ -39,3 +39,9 @@ thead .lt-tsa__c { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; te
 .lt-tsa__open > summary { list-style: none; cursor: pointer; display: inline-block; }
 .lt-tsa__openbody { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ct-ink, #0f1f3d); }
 .lt-tsa__row:has(> .lt-tsa__open) { flex-wrap: wrap; }
+/* MISTAKE-NOTEBOOK-PDF-1 — the notebook's "Download my mistake notebook (PDF)" row. */
+.lt-tsa__pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.lt-tsa__pdf .lt-tsa__note { flex-basis: 100%; margin: 0; }
+.lt-tsa__pdf button[disabled] { cursor: progress; opacity: 0.85; }
+.lt-tsa__err { color: #b4233a; }
+.lt-tsa--section .lt-ct__btn--primary { background: hsl(152, 60%, 28%); color: #fff; border-color: hsl(152, 60%, 28%); }
