@@ -306,6 +306,22 @@ export function judgePhys(a: PhysFeat, b: PhysFeat, official: boolean): string[]
   return why;
 }
 
+/** Reference entries read straight off the bank's NCERT (`C12P-NCERT-`) and NCERT Exemplar (`C12P-EXEMP-`) rows: cannot go stale. */
+export function referenceFromBank(rows: readonly C12PRow[]): PhysReferenceEntry[] {
+  const out: PhysReferenceEntry[] = [];
+  for (const q of rows) {
+    const kind = q.id.startsWith("C12P-NCERT-") ? "ncert" : q.id.startsWith("C12P-EXEMP-") ? "exemplar" : null;
+    if (kind && (q.questionText ?? "").trim()) out.push({ src: q.id, topicKey: q.topicKey ?? null, kind, text: q.questionText.replace(/\s+/g, " ").trim() });
+  }
+  return out;
+}
+/** The full reference set: the bank's NCERT / Exemplar rows plus the fixture entries the bank does not hold (out-of-syllabus / merged rows), by src. */
+export function fullReference(rows: readonly C12PRow[], fixture: readonly PhysReferenceEntry[]): PhysReferenceEntry[] {
+  const bank = referenceFromBank(rows);
+  const have = new Set(bank.map((e) => e.src));
+  return [...bank, ...fixture.filter((e) => !have.has(e.src))];
+}
+
 export interface PhysHit { authored: string; other: string; rules: string[] }
 type RowLike = Pick<C12PRow, "id" | "questionText" | "topicKey"> & { diagramDescription?: string };
 /** Every flagged (authored row, other row / reference entry) pair; an authored pair is reported once. */
