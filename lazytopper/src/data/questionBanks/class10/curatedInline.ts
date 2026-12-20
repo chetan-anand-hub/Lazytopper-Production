@@ -405,13 +405,10 @@ export const CURATED_INLINE_QUESTIONS: CanonicalQuestion[] = [
     "answer": "A reflex action is an automatic, rapid response to a stimulus that is not under conscious control. Reflex arc: receptor → sensory neuron → spinal cord (relay neuron) → motor neuron → effector (muscle or gland), giving a quick response without conscious thinking.",
     "explanation": "",
     "solutionSteps": [
-      "Define reflex action as an automatic, rapid response to a stimulus that is not under conscious control.",
-      "State that a reflex arc is the pathway taken by nerve impulses during a reflex action.",
-      "Describe the pathway: stimulus is detected by receptors, generating an impulse in a sensory neuron.",
-      "The sensory neuron carries the impulse to the spinal cord (or brain), where it is passed to a relay neuron.",
-      "The relay neuron passes the impulse to a motor neuron, which carries it to an effector (muscle or gland).",
-      "The effector responds (e.g., withdrawing hand from a hot object).",
-      "Mention that this pathway allows quick response without waiting for conscious thinking."
+      "[0.5 mark] Reflex action: an automatic, rapid response to a stimulus that is not under conscious control (e.g. withdrawing the hand from a hot object).",
+      "[1 mark] Pathway of the reflex arc: receptor (detects the stimulus) → sensory neuron → spinal cord, where a relay neuron passes the impulse on → motor neuron → effector (muscle or gland), which responds without waiting for conscious thought.",
+      "[1 mark] Diagram: a reflex arc drawn through a section of the spinal cord - receptor in the skin of the hand, sensory neuron entering the spinal cord, relay neuron inside it, motor neuron leaving it to a muscle of the arm; arrows show the direction of the impulse.",
+      "[0.5 mark] Labels: receptor, sensory neuron, spinal cord, relay neuron, motor neuron, effector (muscle)."
     ],
     "finalAnswer": "A reflex action is an automatic, rapid response to a stimulus that is not under conscious control. Reflex arc: receptor → sensory neuron → spinal cord (relay neuron) → motor neuron → effector (muscle or gland), giving a quick response without conscious thinking.",
     "strategyHint": "",
@@ -514,7 +511,8 @@ export const CURATED_INLINE_QUESTIONS: CanonicalQuestion[] = [
       "[0.5 mark] Define myopia (short-sightedness) as the defect in which a person can see nearby objects clearly but cannot see distant objects distinctly.",
       "[1 mark] State two causes: (i) the eyeball becomes too long, (ii) the focal length of the eye lens decreases.",
       "[0.5 mark] Explain that due to myopia, images of distant objects are formed in front of the retina instead of on it. Myopia is corrected by using a concave (diverging) lens of suitable focal length in spectacles. The concave lens diverges the incoming parallel rays so that after refraction by the eye lens, the image forms exactly on the retina.",
-      "[1 mark] Draw a labelled ray diagram showing a distant object, concave lens in front of the myopic eye, and the final image on the retina."
+      "[0.5 mark] Diagram: a concave lens placed in front of the myopic eye; parallel rays from a distant object are diverged by the lens so that they appear to come from the far point and are then focused by the eye lens on the retina; arrows on the rays.",
+      "[0.5 mark] Labels: distant object (parallel rays), concave lens, far point, eye lens, retina, image on the retina."
     ],
     "finalAnswer": "Myopia (short-sightedness) is the defect in which nearby objects are seen clearly but distant objects are not. Causes: the eyeball becomes too long, or the focal length of the eye lens decreases. It is corrected by a concave (diverging) lens of suitable focal length.",
     "strategyHint": "",

@@ -182,8 +182,8 @@ export const C12C_COORDINATION_COMPOUNDS_PYQ: C12CRow[] = [
     "answer": "Tetraamminedichloridochromium(III) ion; cis and trans geometrical isomers",
     "solutionSteps": [
       "[1 mark] IUPAC name: tetraamminedichloridochromium(III) ion.",
-      "[½ mark] cis-isomer: the two Cl⁻ ligands occupy adjacent (90°) positions of the octahedron.",
-      "[½ mark] trans-isomer: the two Cl⁻ ligands occupy opposite (180°) positions."
+      "[½ mark] Structure (cis): an octahedron with Cr at the centre and four NH₃ and two Cl⁻ at the corners, the two Cl⁻ adjacent (90° apart).",
+      "[½ mark] Structure (trans): the same octahedron with the two Cl⁻ opposite each other (180° apart, one above and one below Cr)."
     ],
     "finalAnswer": "Tetraamminedichloridochromium(III) ion; cis and trans geometrical isomers",
     "isCompetencyBased": false,
