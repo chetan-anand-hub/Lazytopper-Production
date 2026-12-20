@@ -566,6 +566,28 @@ describe.each(INSTANTS)("adminStudents @ now=%s", (NOW) => {
       }
     });
 
+    it("★ ADMIN-SET-CLASS-1: c12SourceNoClass flags a Class 12 source with no class saved; ?classCheck=c12-no-class lists only those", async () => {
+      const world = listWorld();
+      world.store["signupSources/stu000"] = { utm_source: "google", utm_campaign: "c12_std_search", landing: "/class-12/maths", gclid: true, fbclid: false };
+      world.store["signupSources/stu001"] = { utm_source: "google", utm_campaign: "c12_std_search", landing: "/class-12/maths", gclid: true, fbclid: false };
+      world.store["studentClasses/stu001"] = { studentClass: "12", signupClass: "12", setBy: "signup" };
+      const w = buildRoutes(world);
+      const all = await w.get("/api/admin/students", "admin-token");
+      const flagged = all.body.rows.filter((x: { c12SourceNoClass?: boolean }) => x.c12SourceNoClass === true).map((x: { uid: string }) => x.uid);
+      expect(flagged).toEqual(["stu000"]);
+      const byUid = (u: string) => all.body.rows.find((x: { uid: string }) => x.uid === u);
+      expect(byUid("stu001").signupClassSaved).toBe(true);
+      expect(byUid("stu000").signupClassSaved).toBe(false);
+      const only = await w.get("/api/admin/students?classCheck=c12-no-class", "admin-token");
+      expect(only.status).toBe(200);
+      expect(only.body.classCheck).toBe("c12-no-class");
+      expect(only.body.total).toBe(1);
+      expect(only.body.rows.map((x: { uid: string }) => x.uid)).toEqual(["stu000"]);
+      expect(only.body.rows[0].studentClass).toBeNull();
+      expect((await w.get("/api/admin/students?classCheck=bogus", "admin-token")).status).toBe(400);
+      expect(w.fs.writes).toEqual([]); // still read-only
+    });
+
     it("★ SOURCE-1: each row carries the coarse source from signupSources/{uid}; a missing doc is null (an account from before the lane)", async () => {
       const world = listWorld();
       world.store["signupSources/stu000"] = {
