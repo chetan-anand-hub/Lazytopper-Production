@@ -17,6 +17,9 @@
  *   finalAnswer, isCompetencyBased, competencyReason, figure (null | description | {needed, page, description}), figurePage,
  *   solutionFigure, source (board | comptt | sqp | cbse-practice | cbse-cbq | cbse-casebank | ncert | ncert-exemplar | authored),
  *   sourceDoc (booklet / SQP name, for non-board rows), session (SQP), notes, duplicateOf, pinEligible/pinNote, minutes/minutesReason.
+ *   AUTHORED rows (PHYS-AUTHORED-INFRA-1; source "authored", id C12P-LT-<CH>-NNN[A|B], files <chapter>_authored_rows.json ->
+ *   <chapter>.authored.ts): also competencyReason, variantFamily, solutionFigure, and figureSvg (an .svg under figs/ next to the rows
+ *   file: the question figure, sanitised and served as public/figures/c12-phys/<rowId>.svg). Their extra rules: ./authored.mjs.
  *
  * SECTIONS ARE READ FROM CONTENT, NOT FROM THE PRINTED LETTER. Papers before 2024 print another pattern (2023: A 18 x 1, B 7 x 2,
  * C 5 x 3, D 3 x 5 long, E 2 x 4 case), so a row's 2026-27 section comes from its marks (and format): 1 -> A, 2 -> B, 3 -> C,
@@ -53,9 +56,10 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ruleMinutes, SOLVE_RULE } from "../c12chem/rowsToTs.mjs";
+import { ruleMinutes, sanitiseSvg, SOLVE_RULE } from "../c12chem/rowsToTs.mjs";
+import { authoredErrors } from "./authored.mjs";
 
 export { SOLVE_RULE };
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -350,6 +354,8 @@ export function structuralErrors(rows, chapters) {
     if (!t) errs.push(`${r.id}: duplicateOf ${r.duplicateOf} is not a row of the inputs`);
     else if (present(t.duplicateOf)) errs.push(`${r.id}: duplicateOf ${r.duplicateOf}, itself a duplicate`);
   }
+  // PHYS-AUTHORED-INFRA-1: the authored-row rules (C12P-LT ids, worked solution, no derivation ask, Diagram / Labels steps, SVG figures).
+  errs.push(...authoredErrors(rows, CHAPTER_CODES, { DRAW_ASK, DIAGRAM_STEP, FIGURE_REF }));
   // Paper pattern: a board / SQP rows file is the whole paper; its main questions by marks must be a known CBSE pattern.
   const papers = new Map();
   for (const r of rows) if (PAPER_SOURCES.has(r.source) && !/B$/.test(r.id)) {
@@ -457,7 +463,8 @@ export function toStored(r) {
 }
 
 const constName = (stem, group) => `C12P_${stem.replace(/-/g, "_").toUpperCase()}_${group.toUpperCase()}`;
-export const assetName = (rowId, i) => `${rowId}${i ? `-${i + 1}` : ""}.webp`;
+/** An authored row's question figure is an exact SVG (kind "svg"); every other figure is a page crop (WebP). */
+export const assetName = (rowId, i, kind) => `${rowId}${i ? `-${i + 1}` : ""}.${kind === "svg" ? "svg" : "webp"}`;
 
 // ── CBQ report (owner ruling 20 Dec 2026: Physics papers carry >= 50% CBQ; the papers floor is 39 of 70, as Chemistry's) ──
 export const PHYS_MIN_CBQ_MARKS = 39;
@@ -597,7 +604,7 @@ export function plan(rows, ctx) {
     if (!minutes.has(key)) minutes.set(key, { values: [], reasons: [] });
     minutes.get(key).values.push([r.id, v]);
     if (why) minutes.get(key).reasons.push([r.id, why]);
-    if (r.figure) (figs.get(r.id) ?? []).forEach((f, i) => figures.push({ rowId: r.id, topicKey: r.topicKey, index: i, pdf: f.pdf, page: f.page, bbox: f.bbox }));
+    if (r.figure) (figs.get(r.id) ?? []).forEach((f, i) => figures.push({ rowId: r.id, topicKey: r.topicKey, index: i, ...(f.kind === "svg" ? { kind: "svg", file: f.file } : { pdf: f.pdf, page: f.page, bbox: f.bbox }) }));
   }
   const order = [...groups.keys()].sort((a, b) => {
     const [sa, ga] = a.split("."), [sb, gb] = b.split(".");
@@ -662,7 +669,7 @@ export function plan(rows, ctx) {
 export function figuresTs(figs) {
   const entries = figs.map((f) =>
     `  { id: ${JSON.stringify(`phys-c12-${f.rowId.toLowerCase()}${f.index ? `-${f.index + 1}` : ""}`)}, title: "Figure", chapter: ${JSON.stringify(f.topicKey)}, ` +
-    `subject: "science", filePath: ${JSON.stringify(`/figures/c12-phys/${assetName(f.rowId, f.index)}`)}, keywords: [], isInteractive: false, questionId: ${JSON.stringify(f.rowId)} },`,
+    `subject: "science", filePath: ${JSON.stringify(`/figures/c12-phys/${assetName(f.rowId, f.index, f.kind)}`)}, keywords: [], isInteractive: false, questionId: ${JSON.stringify(f.rowId)} },`,
   );
   return (
     `${MARKER}\n// Question figures for Class 12 Physics rows (PHYS-INFRA-1), id-keyed, the entry shape of class12ChemistryFigureVisuals.ts.\n` +
@@ -807,6 +814,7 @@ export function run(argv) {
     for (const raw of parseRowsText(readFileSync(f, "utf8"), f)) {
       const s = side[raw.id] ?? {};
       const row = { ...normaliseRow({ ...raw, figurePage: raw.figurePage ?? s.figurePage }, aliases), __file: basename(f) };
+      if (typeof row.figureSvg === "string" && row.figureSvg && !isAbsolute(row.figureSvg)) row.figureSvg = resolve(dirname(f), row.figureSvg);
       if (!present(row.solutionFigure) && present(s.solutionFigure)) row.solutionFigure = s.solutionFigure;
       rows.push(row);
     }
@@ -843,6 +851,8 @@ export function run(argv) {
   }
   const allBoxes = { ...boxes, ...found };
   const figMap = new Map(Object.entries(allBoxes).map(([id, b]) => [id, (b.figures ?? []).map((f) => ({ ...f, pdf: b.pdf }))]));
+  // PHYS-AUTHORED-INFRA-1: an authored row's question figure is its own exact SVG (sanitised below), never a crop.
+  for (const r of rows) if (r.source === "authored" && r.figureSvg) figMap.set(r.id, [{ kind: "svg", file: r.figureSvg }]);
 
   const noFigure = new Set(Object.entries(allBoxes).filter(([, b]) => b.noFigure === true).map(([id]) => id));
   const p = plan(rows, { chapters, bands, figs: figMap, noFigure });
@@ -859,7 +869,11 @@ export function run(argv) {
 
   const stage = mkdtempSync(join(tmpdir(), "c12phys-figs-"));
   try {
-    const toRender = a.figures ? p.figures : [];
+    for (const f of p.figures.filter((x) => x.kind === "svg")) {
+      if (!existsSync(f.file)) throw new Error(`${f.rowId}: figureSvg not found: ${f.file}`);
+      writeFileSync(join(stage, assetName(f.rowId, f.index, "svg")), sanitiseSvg(readFileSync(f.file, "utf8"), `${f.rowId} (${f.file})`));
+    }
+    const toRender = a.figures ? p.figures.filter((f) => f.kind !== "svg") : [];
     if (toRender.length) {
       if (!a.srcRoot) throw new Error("rowsToTs: question figures are cropped from the official QP PDFs; pass --src-root <folder> (or --no-figures)");
       const missing = [...new Set(toRender.filter((f) => !existsSync(join(a.srcRoot, f.pdf))).map((f) => f.pdf))];
@@ -882,14 +896,15 @@ export function run(argv) {
 
     const figDir = join(a.pub, "figures/c12-phys");
     mkdirSync(figDir, { recursive: true });
-    const wanted = new Set(p.figures.map((f) => assetName(f.rowId, f.index)));
-    if (a.figures) for (const n of readdirSync(figDir)) if (/^C12P-.*\.webp$/.test(n) && !wanted.has(n)) rmSync(join(figDir, n));
-    for (const f of toRender) copyFileSync(join(stage, assetName(f.rowId, f.index)), join(figDir, assetName(f.rowId, f.index)));
+    const wanted = new Set(p.figures.map((f) => assetName(f.rowId, f.index, f.kind)));
+    if (a.figures) for (const n of readdirSync(figDir)) if (/^C12P-.*\.(?:webp|svg)$/.test(n) && !wanted.has(n)) rmSync(join(figDir, n));
+    for (const f of [...p.figures.filter((x) => x.kind === "svg"), ...toRender]) copyFileSync(join(stage, assetName(f.rowId, f.index, f.kind)), join(figDir, assetName(f.rowId, f.index, f.kind)));
     const manifest = {
       generator: "lazytopper/scripts/c12phys/rowsToTs.mjs + scripts/c12chem/renderFigures.py (page crops of the official CBSE QP, 200 dpi WebP)",
       entries: p.figures.map((f) => {
-        const file = `/figures/c12-phys/${assetName(f.rowId, f.index)}`;
-        const abs = join(figDir, assetName(f.rowId, f.index));
+        const file = `/figures/c12-phys/${assetName(f.rowId, f.index, f.kind)}`;
+        const abs = join(figDir, assetName(f.rowId, f.index, f.kind));
+        if (f.kind === "svg") return { rowId: f.rowId, kind: "svg", file, sourceSvg: `figs/${basename(f.file)}`, sha256: existsSync(abs) ? sha(abs) : null };
         return { rowId: f.rowId, kind: "page-crop", file, sourcePdf: f.pdf, page: f.page, bbox: f.bbox, sha256: existsSync(abs) ? sha(abs) : null };
       }),
     };

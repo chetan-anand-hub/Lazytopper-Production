@@ -1,0 +1,83 @@
+[
+ {
+  "inSyllabus2026_27": true,
+  "source": "authored",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "options": [
+   "(A) 41.8°",
+   "(B) 48.6°",
+   "(C) 56.2°",
+   "(D) 33.7°"
+  ],
+  "answer": "C",
+  "figure": null,
+  "notes": "TEST-ONLY fixture row (PHYS-AUTHORED-INFRA-1); never a bank row.",
+  "id": "C12P-LT-ROP-001",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "subtopic": "Total internal reflection and optical fibres",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A ray travels inside a glass block (refractive index 1.60) towards its boundary with water (refractive index 1.33). The critical angle for this boundary is closest to",
+  "solutionSteps": [
+   "[1 mark] sin C = n_water/n_glass = 1.33/1.60 ≈ 0.831, so C ≈ 56.2°. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 56.2°",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of sin C = n₂/n₁."
+ },
+ {
+  "inSyllabus2026_27": true,
+  "source": "authored",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "options": null,
+  "answer": null,
+  "figure": null,
+  "notes": "TEST-ONLY fixture row (PHYS-AUTHORED-INFRA-1); never a bank row.",
+  "id": "C12P-LT-ROP-002",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "subtopic": "Reflection by spherical mirrors and the mirror formula",
+  "section": "C",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "An object 2 cm tall stands 18 cm in front of a concave mirror of focal length 12 cm. (a) Draw a ray diagram of the image formation. (b) Find the position and the height of the image.",
+  "solutionSteps": [
+   "[1 mark] Diagram: concave mirror, principal axis, F at 12 cm and C at 24 cm; object between F and C; a ray parallel to the axis reflected through F and a ray through F reflected parallel; real, inverted, magnified image beyond C",
+   "[1 mark] 1/v = 1/f − 1/u = −1/12 + 1/18 = −1/36, so v = −36 cm (36 cm in front of the mirror)",
+   "[1 mark] m = −v/u = −2, so h′ = −4 cm: the image is real, inverted and 4 cm tall"
+  ],
+  "solutionFigure": "Concave mirror with principal axis; pole P, F at 12 cm, C at 24 cm; object AB (2 cm) at 18 cm. Rays: from B parallel to the axis, reflected through F; from B through F, reflected parallel to the axis; arrows on every ray in the direction of travel; the reflected rays meet at B′ beyond C; image A′B′ inverted, 4 cm.",
+  "finalAnswer": "v = −36 cm; image 4 cm tall, real and inverted",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard mirror-formula numerical with a ray diagram.",
+  "variantFamily": "ROP-concave-mirror-real-image"
+ },
+ {
+  "inSyllabus2026_27": true,
+  "source": "authored",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "options": null,
+  "answer": null,
+  "figure": null,
+  "notes": "TEST-ONLY fixture row (PHYS-AUTHORED-INFRA-1); never a bank row.",
+  "id": "C12P-LT-ROP-003",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "subtopic": "Magnification and power of a lens",
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "A student makes a reading magnifier from a single thin convex lens of power +8 D. She holds a printed page 10 cm from the lens and looks through it.\n(i) What is the focal length of the lens?\n(ii) State the nature of the image she sees.\n(iii) Find the distance of the image from the lens.\n(iv) Find the magnification of the image.",
+  "solutionSteps": [
+   "[1 mark] (i) f = 1/P = 1/8 m = 12.5 cm",
+   "[1 mark] (ii) The page is inside the focal length: the image is virtual, erect and magnified",
+   "[1 mark] (iii) 1/v = 1/f + 1/u = 1/12.5 − 1/10 = −1/50, so v = −50 cm (on the same side as the page)",
+   "[1 mark] (iv) m = v/u = (−50)/(−10) = 5"
+  ],
+  "finalAnswer": "(i) 12.5 cm (ii) virtual, erect, magnified (iii) v = −50 cm (iv) m = 5",
+  "isCompetencyBased": true,
+  "competencyReason": "Case-based: applies the lens formula to a described everyday device."
+ }
+]
