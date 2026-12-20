@@ -493,8 +493,8 @@ export const LGHT_GDR: CanonicalQuestion[] = [
     subtopic: "Spherical Lenses", section: "B", marks: 2, format: "Short", difficulty: "Easy",
     bloomSkill: "Understanding", questionText: "Draw ray diagrams to represent the nature, position and relative size of the image formed by a convex lens for the object placed: (a) at 2F1 (b) between F1 and the optical centre O of the lens.",
     solutionSteps: [
-      "[1 mark] (a) Ray diagram: object AB at 2F₁; a ray from A parallel to the principal axis refracts through F₂ and a ray from A through O goes undeviated; they meet at 2F₂ - image A′B′ at 2F₂, real, inverted and of the same size as the object (principal axis, O, F₁, 2F₁, F₂, 2F₂ labelled, arrows on the rays).",
-      "[1 mark] (b) Ray diagram: object AB between F₁ and O; a ray from A parallel to the axis refracts through F₂ and a ray through O goes undeviated; the refracted rays diverge and, produced backwards (dotted), meet on the same side as the object - image A′B′ virtual, erect and magnified (O, F₁, F₂ labelled, arrows on the rays)."
+      "[1 mark] (a) Object at 2F1: image at 2F2 on the other side of the lens, real, inverted and of the same size. Ray diagram: object AB at 2F₁; a ray from A parallel to the principal axis refracts through F₂ and a ray from A through O goes undeviated; they meet at 2F₂, giving image A′B′ (principal axis, O, F₁, 2F₁, F₂, 2F₂ labelled, arrows on the rays).",
+      "[1 mark] (b) Object between F1 and O: image on the same side as the object, virtual, erect and magnified. Ray diagram: object AB between F₁ and O; a ray from A parallel to the axis refracts through F₂ and a ray through O goes undeviated; the refracted rays diverge and, produced backwards (dotted), meet at A′ on the object's side, giving image A′B′ (O, F₁, F₂ labelled, arrows on the rays)."
     ],
     finalAnswer: "(a) Real, inverted, same size at 2F2; (b) virtual, erect, magnified on the object side",
     isCompetencyBased: false, requiresDiagram: false,
