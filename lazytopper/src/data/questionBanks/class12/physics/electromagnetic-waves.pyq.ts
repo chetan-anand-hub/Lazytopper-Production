@@ -5,6 +5,1077 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
   {
+    "id": "C12P-PYQ-2018-55-1-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic radiations used for (a) water purification, and (b) eye surgery.",
+    "solutionSteps": [
+      "[½ mark] (a) Ultraviolet rays",
+      "[½ mark] (b) Ultraviolet rays / laser"
+    ],
+    "finalAnswer": "(a) Ultraviolet; (b) ultraviolet / laser",
+    "isCompetencyBased": false,
+    "pyqYear": "2018",
+    "pyqSet": "55/1",
+    "sourcePaper": "CBSE Board 2018 · 55/1 · Q2",
+    "alsoIn": [
+      "CBSE Board 2018 · 55/2 · Q5",
+      "CBSE Board 2018 · 55/3 · Q3"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2018-55-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Why are infra-red waves often called heat waves ? Explain.\n(b) What do you understand by the statement, ‘‘Electromagnetic waves transport momentum’’ ?",
+    "solutionSteps": [
+      "[1 mark] (a) Infra-red waves are readily absorbed by the water molecules in most substances, increasing their thermal motion, so they heat the substance",
+      "[1 mark] (b) Electromagnetic waves can set (and sustain) charges in motion; they exert radiation pressure, i.e. carry momentum"
+    ],
+    "finalAnswer": "IR absorbed by molecules (heating); EM waves exert radiation pressure",
+    "isCompetencyBased": false,
+    "pyqYear": "2018",
+    "pyqSet": "55/1",
+    "sourcePaper": "CBSE Board 2018 · 55/1 · Q8",
+    "alsoIn": [
+      "CBSE Board 2018 · 55/2 · Q6",
+      "CBSE Board 2018 · 55/3 · Q9"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-1-1-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Identify the part of the electromagnetic spectrum used in (i) radar and (ii) eye surgery. Write their frequency range.\n(b) Prove that the average energy density of the oscillating electric field is equal to that of the oscillating magnetic field.",
+    "solutionSteps": [
+      "[1 mark] (a) (i) Radar: microwaves; (ii) eye surgery: ultraviolet rays (½ mark each)",
+      "[1 mark] Frequency ranges: microwaves ≈ 10¹⁰ to 10¹² Hz; ultraviolet ≈ 10¹⁵ to 10¹⁷ Hz (½ mark each)",
+      "[½ mark] (b) Average energy density of the electric field uE = ½ε0E²; with E = cB, uE = ½ε0c²B²",
+      "[½ mark] = ½ε0(1/μ0ε0)B² = B²/2μ0 = uB (average energy density of the magnetic field)"
+    ],
+    "finalAnswer": "(a) Microwaves; ultraviolet. (b) uE = uB = B²/2μ0.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2019 · 55/1/1 · Q15",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/1/2 · Q23",
+      "CBSE Board 2019 · 55/1/3 · Q20"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-05A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which part of the electromagnetic spectrum is used in RADAR ? Give its frequency range.",
+    "solutionSteps": [
+      "[½ mark] Microwaves",
+      "[½ mark] Frequency range about 10¹⁰ Hz to 10¹² Hz"
+    ],
+    "finalAnswer": "Microwaves, 10¹⁰–10¹² Hz",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q5A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q4A",
+      "CBSE Board 2019 · 55/2/3 · Q3A"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-05B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "How are electromagnetic waves produced by accelerating charges ?",
+    "solutionSteps": [
+      "[1 mark] An accelerated charge produces an oscillating electric field, which produces an oscillating magnetic field, which in turn is a source of an oscillating electric field, and so on; the coupled fields propagate as an electromagnetic wave."
+    ],
+    "finalAnswer": "Accelerated charge → oscillating E and B fields sustaining each other.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q5B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q4B",
+      "CBSE Board 2019 · 55/2/3 · Q3B"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A capacitor made of two parallel plates, each of area ‘A’ and separation ‘d’ is charged by an external dc source. Show that during charging, the displacement current inside the capacitor is the same as the current charging the capacitor.",
+    "solutionSteps": [
+      "[1 mark] Total current i = ic + id, where ic is the conduction current and id the displacement current",
+      "[½ mark] Outside the capacitor id = 0, so i = ic",
+      "[½ mark] Inside the capacitor ic = 0, so i = id; hence id equals the charging current"
+    ],
+    "finalAnswer": "id = ic (charging current)",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How is the equation for Ampere’s circuital law modified in the presence of displacement current ? Explain.",
+    "solutionSteps": [
+      "[1 mark] Ampere–Maxwell law: ∮B·dl = μ0(ic + id) = μ0ic + μ0ε0 dΦE/dt",
+      "[1 mark] Explanation: ic is the conduction current and id = ε0 dΦE/dt is the displacement current due to a changing electric flux, which is needed where there is no conduction current (e.g. between capacitor plates)"
+    ],
+    "finalAnswer": "∮B·dl = μ0(ic + ε0 dΦE/dt)",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2019 · 55/2/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How are electromagnetic waves produced by oscillating charges ? What is the source of the energy associated with the em waves ?",
+    "solutionSteps": [
+      "[1 mark] An oscillating charge produces oscillating electric and magnetic fields that regenerate each other and propagate as an electromagnetic wave",
+      "[1 mark] The energy comes from the source that keeps the charge oscillating (the oscillating charge/source supplies the energy)"
+    ],
+    "finalAnswer": "Oscillating charge radiates E and B fields; energy is supplied by the oscillating source.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2019 · 55/2/3 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-1-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the radiation of the electromagnetic spectrum which is used for the following :\n(a) Radar\n(b) To photograph internal parts of human body\n(c) For taking photographs of the sky during night and foggy conditions\nGive the frequency range in each case.",
+    "solutionSteps": [
+      "[½ mark] (a) Radar: microwaves",
+      "[½ mark] Frequency range 10¹⁰ Hz to 10¹² Hz",
+      "[½ mark] (b) Photographing internal parts of the body: X-rays",
+      "[½ mark] Frequency range 10¹⁶ Hz to 10²⁰ Hz",
+      "[½ mark] (c) Photographs of the sky at night / in fog: infrared",
+      "[½ mark] Frequency range 10¹² Hz to 10¹⁴ Hz"
+    ],
+    "finalAnswer": "Microwaves (10¹⁰–10¹² Hz); X-rays (10¹⁶–10²⁰ Hz); infrared (10¹²–10¹⁴ Hz)",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2019 · 55/3/1 · Q19"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-2-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "When a parallel plate capacitor is being charged by a dc battery, why does a galvanometer show a momentary deflection ? Obtain the expression for the displacement current and show how it is related to conduction current in a steady state.",
+    "solutionSteps": [
+      "[1 mark] While the capacitor is being charged, electrons flow from the battery into the capacitor until it is completely charged; as a result the galvanometer shows a (momentary) deflection",
+      "[1 mark] Between the plates Φ_E = EA = (Q/Aε₀)A = Q/ε₀",
+      "[1 mark] Q changes with time, so dΦ_E/dt = (1/ε₀) dQ/dt, i.e. i_d = ε₀ dΦ_E/dt = dQ/dt = i_c: the displacement current equals the conduction current (outside the plates the conduction current is the flow of charge; in the steady state the current is zero)"
+    ],
+    "finalAnswer": "i_d = ε₀ dΦ_E/dt = dQ/dt = i_c",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2019 · 55/3/2 · Q14"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-3-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Write the range of the wavelength of the following electromagnetic radiations :\n(a) Infrared rays\n(b) Ultraviolet rays\n(c) γ-rays\nWrite one use of each of the above.",
+    "solutionSteps": [
+      "[½ mark] (a) Infrared rays: wavelength range 10⁻⁴ m to 10⁻⁵ m (as given in the official scheme)",
+      "[½ mark] Ultraviolet rays: 10⁻⁷ m to 10⁻⁹ m",
+      "[½ mark] γ-rays: 10⁻¹¹ m to 10⁻¹⁴ m",
+      "[½ mark] (b) Use of infrared rays (any one): pain reliever / night photography / remote control",
+      "[½ mark] Use of ultraviolet rays (any one): water purifier / sterilizer",
+      "[½ mark] Use of γ-rays: cancer treatment"
+    ],
+    "finalAnswer": "Infrared 10⁻⁴–10⁻⁵ m, ultraviolet 10⁻⁷–10⁻⁹ m, γ-rays 10⁻¹¹–10⁻¹⁴ m (as in the official key); uses: night photography, water purification, cancer treatment",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2019 · 55/3/3 · Q14"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-1-03A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The small ozone layer on top of the stratosphere is crucial for human survival. Why ?",
+    "solutionSteps": [
+      "[1 mark] The ozone layer absorbs the harmful ultraviolet radiation from the Sun"
+    ],
+    "finalAnswer": "It absorbs harmful UV radiation.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2019 · 55/4/1 · Q3A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/4/2 · Q1A",
+      "CBSE Board 2019 · 55/4/3 · Q5A"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-1-03B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Illustrate by giving suitable examples, how you can show that electromagnetic waves carry both energy and momentum.",
+    "solutionSteps": [
+      "[1 mark] When e.m. waves fall on charged particles they set the charges into motion, illustrating that e.m. waves carry energy and momentum (any one example: sunshine felt as heat on the hand; radio/TV signals carry energy; photoelectric effect)"
+    ],
+    "finalAnswer": "Energy (heating) and momentum (radiation pressure).",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2019 · 55/4/1 · Q3B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/4/2 · Q1B",
+      "CBSE Board 2019 · 55/4/3 · Q5B"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A parallel plate capacitor of plate area A each and separation d, is being charged by an ac source. Show that the displacement current inside the capacitor is the same as the current charging the capacitor.",
+    "solutionSteps": [
+      "[½ mark] Electric flux Φ_E(t) = Q(t)/ε₀, with Q(t) = CV(t) = CV₀ sinωt (capacitor charged by V = V₀ sinωt)",
+      "[½ mark] Displacement current i_d = ε₀ dΦ_E/dt = ωCV₀ cosωt = ωCV₀ sin(ωt + π/2)",
+      "[½ mark] Conduction current i_c leads the voltage by π/2: i_c = V₀/(1/ωC) sin(ωt + π/2)",
+      "[½ mark] = ωCV₀ cosωt; hence i_d = i_c (full marks also if the student states Maxwell’s explanation that instantaneous displacement current = conduction current)"
+    ],
+    "finalAnswer": "i_d = ε₀ dΦ_E/dt = ωCV₀ cosωt = i_c",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2019 · 55/4/1 · Q8",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/4/2 · Q11",
+      "CBSE Board 2019 · 55/4/3 · Q7"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Define displacement current. What role does it play while charging a capacitor by dc source. Is the value of displacement current same as that of the conduction current ? Explain.",
+    "solutionSteps": [
+      "[1 mark] Displacement current id = ε0 dΦE/dt: the current due to a time-varying electric flux",
+      "[1 mark] While charging, between the plates there is no conduction current but a changing electric field; id keeps the current continuous through the circuit",
+      "[1 mark] Yes, id = ic (= dq/dt) at every instant, so the total current is continuous"
+    ],
+    "finalAnswer": "id = ε0 dΦE/dt = ic",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q16",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/5/2 · Q23",
+      "CBSE Board 2019 · 55/5/3 · Q22"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Write the mathematical form of Ampere-Maxwell circuital law.",
+    "solutionSteps": [
+      "[1 mark] ∮B·dl = μ₀(i_c + i_d) where i_d = ε₀ dΦ_E/dt."
+    ],
+    "finalAnswer": "∮B·dl = μ₀(i_c + i_d)",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q16",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-1-32",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Write the expression for the speed of light in a material medium of relative permittivity ε_r and relative magnetic permeability μ_r.\n(b) Write the wavelength range and name of the electromagnetic waves which are used in (i) radar systems for aircraft navigation, and (ii) Earth satellites to observe the growth of the crops.",
+    "solutionSteps": [
+      "[1 mark] (a) v = 1/√(μ ε) = 1/√(μ₀μ_r ε₀ε_r)",
+      "[½ mark] (b)(i) Microwaves",
+      "[½ mark] wavelength range 0.1 m – 1 mm",
+      "[½ mark] (ii) Infrared waves",
+      "[½ mark] wavelength range 1 mm – 700 nm"
+    ],
+    "finalAnswer": "v = c/√(μ_rε_r); microwaves (0.1 m–1 mm); infrared (1 mm–700 nm).",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q32"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How is displacement current produced between the plates of a parallel plate capacitor during charging ?",
+    "solutionSteps": [
+      "[1 mark] As the charge on the plates changes, the electric field/flux between the plates changes, which produces the displacement current i_d = ε₀ dΦ_E/dt."
+    ],
+    "finalAnswer": "By the changing electric field (flux) between the plates.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2020 · 55/1/2 · Q20",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-3-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between conduction current and displacement current.",
+    "solutionSteps": [
+      "[1 mark] Conduction current is due to the flow of charges, whereas displacement current is due to a changing electric field (flux), e.g. between the capacitor plates."
+    ],
+    "finalAnswer": "Conduction current: flow of charges; displacement current: changing electric field/flux.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2020 · 55/1/3 · Q19",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-1-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Displacement current exists only when",
+    "options": [
+      "electric field is changing.",
+      "magnetic field is changing.",
+      "electric field is not changing.",
+      "magnetic field is not changing."
+    ],
+    "answer": "electric field is changing.",
+    "solutionSteps": [
+      "[1 mark] Option (A): i_d = ε₀ dΦ_E/dt exists only when the electric field changes."
+    ],
+    "finalAnswer": "A. electric field is changing.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Electromagnetic waves used as a diagnostic tool in medicine are",
+    "options": [
+      "X-rays.",
+      "ultraviolet rays.",
+      "infrared radiation.",
+      "ultrasonic waves."
+    ],
+    "answer": "X-rays.",
+    "solutionSteps": [
+      "[1 mark] Option (A): X-rays are used as a diagnostic tool in medicine."
+    ],
+    "finalAnswer": "A. X-rays.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-1-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following electromagnetic waves has (a) minimum wavelength, and (b) minimum frequency ? Write one use of each of these two waves.\nInfrared waves, Microwaves, γ-rays and X-rays",
+    "solutionSteps": [
+      "[½ mark] (a) Minimum wavelength: γ-rays",
+      "[½ mark] (b) Minimum frequency: microwaves",
+      "[½ mark] γ-rays are used to treat cancer",
+      "[½ mark] Microwaves are used for communication (any other correct use)"
+    ],
+    "finalAnswer": "γ-rays (min λ, cancer treatment); microwaves (min frequency, communication)",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q24"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A welder wears special glasses to protect his eyes mostly from the harmful effect of",
+    "options": [
+      "very intense visible light.",
+      "infrared radiation.",
+      "ultraviolet rays.",
+      "microwaves."
+    ],
+    "answer": "ultraviolet rays.",
+    "solutionSteps": [
+      "[1 mark] Option (C): Welding arcs emit intense ultraviolet rays that harm the eyes."
+    ],
+    "finalAnswer": "C. ultraviolet rays.",
+    "isCompetencyBased": true,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2020 · 55/2/2 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-3-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In a travelling plane electromagnetic wave, which of the following have zero average value ?",
+    "options": [
+      "Magnetic energy and electric energy",
+      "Magnetic field and electric field",
+      "Magnetic energy and magnetic field",
+      "Electric energy and electric field"
+    ],
+    "answer": "Magnetic field and electric field",
+    "solutionSteps": [
+      "[1 mark] Option (B): The fields E and B oscillate sinusoidally and average to zero; the energies are always positive."
+    ],
+    "finalAnswer": "B. Magnetic field and electric field",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2020 · 55/2/3 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Mention the contribution of Indian physicist J.C. Bose in the production of electromagnetic waves.",
+    "solutionSteps": [
+      "[1 mark] J.C. Bose produced and observed short-wavelength electromagnetic waves."
+    ],
+    "finalAnswer": "He produced/observed electromagnetic waves of very short wavelength (millimetre waves).",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q19",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Write one use of the electromagnetic waves of frequency range from 10¹⁶ Hz to 10²⁰ Hz.",
+    "solutionSteps": [
+      "[1 mark] This range corresponds to X-rays (and part of γ-rays); X-rays are used as a diagnostic tool in medicine."
+    ],
+    "finalAnswer": "X-rays: diagnostic tool in medicine (or gamma rays to destroy cancer cells).",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q20",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-24A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How does an oscillating charge radiate an electromagnetic wave ? Give the relation between the frequency of radiated wave and the frequency of oscillating charge.",
+    "solutionSteps": [
+      "[1 mark] An oscillating charge produces an oscillating electric field, which produces an oscillating magnetic field, which in turn regenerates the electric field, and so on; the fields regenerate each other and propagate as a wave.",
+      "[1 mark] The frequency of the radiated wave equals the frequency of oscillation of the charge."
+    ],
+    "finalAnswer": "Frequency of wave = frequency of oscillating charge",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q24A"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-24B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain briefly the fact that electromagnetic waves carry energy.\n(b) Why do we not feel the pressure due to sunshine ?",
+    "solutionSteps": [
+      "[1 mark] (a) Charges in the path of the wave are set in motion and sustained by its electric and magnetic fields, so they acquire energy and momentum from the wave.",
+      "[1 mark] (b) The momentum transferred to the hand is extremely small because c is very large, so the pressure is not felt (only warmth from absorbed energy)."
+    ],
+    "finalAnswer": "EM waves transfer energy and momentum; the radiation pressure of sunlight is negligible",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q24B"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which physical quantity associated with an electromagnetic wave does not change when it propagates from one medium into another medium ?",
+    "solutionSteps": [
+      "[1 mark] The frequency is fixed by the source and stays the same; speed and wavelength change."
+    ],
+    "finalAnswer": "Frequency",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2020 · 55/3/2 · Q20",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic radiations which may cause sunburn. Write their wavelength range.",
+    "solutionSteps": [
+      "[1 mark] Ultraviolet rays cause sunburn; their wavelength range is about 400 nm to 1 nm."
+    ],
+    "finalAnswer": "Ultraviolet radiation, 400 nm to 1 nm",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2020 · 55/3/3 · Q20",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-1-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An A.C. source with variable frequency is connected to a parallel plate capacitor. How will the displacement current be affected with the decrease in frequency of the source ?",
+    "solutionSteps": [
+      "[1 mark] I_C = V/X_C = ωCV decreases as ω decreases (the rate of change of electric flux decreases)."
+    ],
+    "finalAnswer": "The displacement current decreases.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2020 · 55/4/1 · Q18",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-1-32",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electro-magnetic waves with their frequency range, produced in\n(a) some radioactive decay\n(b) sparks during electric welding\n(c) TV remote",
+    "solutionSteps": [
+      "[1 mark] (a) Gamma rays, frequency range 10¹⁹ to 10²⁴ Hz",
+      "[1 mark] (b) Ultraviolet rays, frequency range 10¹⁵ to 10¹⁷ Hz",
+      "[1 mark] (c) Infrared rays, frequency range 10¹² to 10¹⁴ Hz"
+    ],
+    "finalAnswer": "(a) γ-rays; (b) UV; (c) IR",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2020 · 55/4/1 · Q32"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-2-31",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) We feel the warmth of the sun light but not the pressure on our hands. Explain.\n(b) Which out of wavelength, frequency and speed of an electro-magnetic wave does not change on passing from one medium to another ?\n(c) A thin ozone layer in the upper atmosphere is crucial for human survival on earth, why ?",
+    "solutionSteps": [
+      "[1 mark] (a) The momentum transferred to our hands by the radiation is extremely small, so we do not feel the pressure.",
+      "[1 mark] (b) Frequency does not change.",
+      "[1 mark] (c) The ozone layer stops harmful ultraviolet rays from penetrating to the earth's surface."
+    ],
+    "finalAnswer": "(a) very small momentum transfer; (b) frequency; (c) ozone absorbs UV",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2020 · 55/4/2 · Q31"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-3-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) How are electro-magnetic waves produced ? Depict an electro-magnetic wave propagating in Z-direction with its magnetic field B oscillating along X-direction.\n(b) Write two characteristics of electro-magnetic waves.",
+    "solutionSteps": [
+      "[1 mark] (a) Electromagnetic waves are produced by accelerated (oscillating) charges.",
+      "[1 mark] (a) Diagram: sinusoidal B along X and E along Y (mutually perpendicular), both perpendicular to the direction of propagation Z.",
+      "[1 mark] (b) Any two characteristics: E and B oscillate mutually perpendicular and perpendicular to the direction of propagation (transverse waves); they carry energy and momentum."
+    ],
+    "finalAnswer": "Produced by accelerated charges; transverse, carry energy and momentum",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2020 · 55/4/3 · Q29",
+    "solutionFigureSpec": "3-D axes: wave travels along Z; B oscillates sinusoidally in the XZ plane (along X); E oscillates in the YZ plane (along Y), in phase with B."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-1-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Depict the fields diagram of an electromagnetic wave propagating along positive X-axis with its electric field along Y-axis.",
+    "solutionSteps": [
+      "[1 mark] Diagram: E and B are mutually perpendicular and perpendicular to the direction of propagation; with E along Y and propagation along X, B is along Z."
+    ],
+    "finalAnswer": "E along Y and B along Z, both sinusoidal and in phase, perpendicular to the X propagation direction.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q17",
+    "solutionFigureSpec": "3-D axes: wave travels along +X; E oscillates sinusoidally in the XY plane (along Y); B oscillates in phase in the XZ plane (along Z).",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-1-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Gamma rays and radio waves travel with the same velocity in free space. Distinguish between them in terms of their origin and the main application.",
+    "solutionSteps": [
+      "[½ mark] Origin: gamma rays are emitted by radioactive nuclei / produced in nuclear reactions.",
+      "[½ mark] Origin: radio waves are produced by accelerated (oscillating) charges / LC circuits.",
+      "[½ mark] Application: gamma rays are used in the treatment of cancer.",
+      "[½ mark] Application: radio waves are used in radio/television and cellular communication."
+    ],
+    "finalAnswer": "Gamma: nuclear origin, cancer treatment; radio: oscillating charges, communication",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q22"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-1-04A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(i) Depict a plane electromagnetic wave propagating along the x-axis. Write the expressions for its oscillating electric and magnetic fields.\n(ii) Write three characteristics of electromagnetic waves.",
+    "solutionSteps": [
+      "[½ mark] (i) Diagram: plane EM wave along +x with E along y and B along z, mutually perpendicular, labelled with the direction of propagation.",
+      "[½ mark] E_y = E₀ sin(kx − ωt)",
+      "[½ mark] B_z = B₀ sin(kx − ωt)",
+      "[½ mark] (ii) They travel with the velocity of light in vacuum.",
+      "[½ mark] They carry energy and momentum.",
+      "[½ mark] They are transverse in nature (or any other valid characteristic)."
+    ],
+    "finalAnswer": "E_y = E₀ sin(kx − ωt), B_z = B₀ sin(kx − ωt); EM waves are transverse, travel at c and carry energy and momentum.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q4A",
+    "solutionFigureSpec": "Axes with x as direction of propagation; sinusoidal E-vector oscillating in the x-y plane (label E_y), sinusoidal B-vector oscillating in the x-z plane (label B_z); arrow along +x labelled 'direction of propagation'."
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-1-04B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves which are produced by the following :\n(i) Radioactive decays of nucleus\n(ii) Welding arcs\n(iii) Hot bodies\nWrite one use each of these waves.",
+    "solutionSteps": [
+      "[½ mark] (i) Gamma rays",
+      "[½ mark] Use: cancer treatment",
+      "[½ mark] (ii) Ultraviolet rays",
+      "[½ mark] Use: any valid use (e.g. LASIK eye surgery, water purification)",
+      "[½ mark] (iii) Infrared rays",
+      "[½ mark] Use: night vision cameras, bolometer and thermopiles"
+    ],
+    "finalAnswer": "(i) Gamma rays – cancer treatment; (ii) Ultraviolet rays – e.g. LASIK / sterilisation; (iii) Infrared rays – night vision cameras.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q4B"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-3-1-11A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Electromagnetic waves of wavelengths λ₁, λ₂ and λ₃ are used in radar systems, in water purifiers and in remote switches of TV, respectively.\n(i) Identify the electromagnetic waves, and\n(ii) Write one source of each of them.",
+    "solutionSteps": [
+      "[½ mark] λ₁: microwaves.",
+      "[½ mark] Source: magnetron valve / klystron valve / Gunn diode.",
+      "[½ mark] λ₂: ultraviolet rays.",
+      "[½ mark] Source: high voltage gas discharge tube.",
+      "[½ mark] λ₃: infrared rays.",
+      "[½ mark] Source: hot bodies and molecules."
+    ],
+    "finalAnswer": "λ₁ microwaves (klystron/magnetron); λ₂ UV (gas discharge tube); λ₃ infrared (hot bodies).",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q11A"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-4-1-11A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Identify electromagnetic waves which :\n(i) are used in radar system.\n(ii) affect a photographic plate.\n(iii) are used in surgery.\nWrite their frequency range.",
+    "solutionSteps": [
+      "[½ mark] (i) Microwaves",
+      "[½ mark] Frequency range 10¹⁰ Hz – 10¹² Hz",
+      "[½ mark] (ii) X-rays (alternatively gamma rays)",
+      "[½ mark] Frequency range 10¹⁶ Hz – 10²⁰ Hz (gamma rays: 10²⁰ – 10²⁴ Hz)",
+      "[½ mark] (iii) Gamma rays (alternatively infrared radiation)",
+      "[½ mark] Frequency range 10²⁰ Hz – 10²⁴ Hz (infrared: 10¹² – 10¹⁴ Hz)"
+    ],
+    "finalAnswer": "Microwaves (10¹⁰–10¹² Hz); X-rays (10¹⁶–10²⁰ Hz); gamma rays (10²⁰–10²⁴ Hz).",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2022 · 55/4/1 · Q11A"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-5-1-11A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) (i) Arrange the following electromagnetic radiation in the ascending order of their frequencies : X-rays, microwaves, gamma rays, radio waves\n(ii) Write two uses of any two of these radiation.",
+    "solutionSteps": [
+      "[1 mark] (i) Radio waves < microwaves < X-rays < gamma rays",
+      "[½ mark] (ii) Radiation 1 (e.g. radio waves): use 1 (TV transmission).",
+      "[½ mark] Radiation 1: use 2 (radio broadcast / mobile communication).",
+      "[½ mark] Radiation 2 (e.g. gamma rays): use 1 (treatment of cancer).",
+      "[½ mark] Radiation 2: use 2 (sterilisation and disinfection)."
+    ],
+    "finalAnswer": "Radio < microwaves < X-rays < gamma rays; uses as given.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q11A"
+  },
+  {
+    "id": "C12P-PYQ-2022-COMPTT-55-6-1-01A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) (i) Long distance radio broadcasts use short-wave bands. Why ?\n(ii) The experimental demonstration of electromagnetic waves is possible only in the low frequency region (the radio wave region). Explain.",
+    "solutionSteps": [
+      "[1 mark] (i) The ionosphere reflects waves in these (short-wave) bands back to the Earth.",
+      "[1 mark] (ii) The highest frequency obtainable even with modern electronic circuits is hardly about 10¹¹ Hz, which is why the experimental demonstration of electromagnetic waves had to be in the low-frequency (radio) region."
+    ],
+    "finalAnswer": "(i) Ionospheric reflection; (ii) electronic circuits cannot produce higher frequencies than ~10¹¹ Hz.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/6/1",
+    "sourcePaper": "CBSE Compartment 2022 · 55/6/1 · Q1A"
+  },
+  {
+    "id": "C12P-PYQ-2022-COMPTT-55-6-1-01B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(b) (i) Draw a diagram showing a linearly polarized electromagnetic wave, propagating in the z-direction depicting E and B.\n(ii) The wavelength of an electromagnetic wave is 10⁻¹⁰ m. Identify the wave and mention its one use.",
+    "solutionSteps": [
+      "[1 mark] (i) Diagram: diagram of E and B oscillating along mutually perpendicular directions (e.g. E along x, B along y) with propagation along z.",
+      "[½ mark] (ii) The wave is X-rays.",
+      "[½ mark] Use: diagnostic tool in medicine / treatment of cancer (any one)."
+    ],
+    "finalAnswer": "X-rays; use in medical diagnosis.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/6/1",
+    "sourcePaper": "CBSE Compartment 2022 · 55/6/1 · Q1B",
+    "solutionFigureSpec": "Sinusoidal E-vector along x-axis and B-vector along y-axis, in phase, with the z-axis as the direction of propagation."
+  },
+  {
     "id": "C12P-PYQ-2023-55-1-1-08",
     "classLevel": "12",
     "subject": "Physics",
@@ -53,6 +1124,262 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-1-2-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A plane electromagnetic wave propagates in vacuum along x-axis.\n(a) Give the direction of electric field and magnetic field vectors.\n(b) E₀ and B₀ are the magnitudes of electric and magnetic fields respectively in a plane electromagnetic wave. Find the ratio of energy densities of electric field and magnetic field.",
+    "solutionSteps": [
+      "[1 mark] (a) The electric field vector is along the y-axis and the magnetic field vector along the z-axis (or vice versa), perpendicular to each other and to the direction of propagation",
+      "[½ mark] (b) u_E = ½ε₀E₀² and u_B = B₀²/(2μ₀), so u_E/u_B = μ₀ε₀E₀²/B₀²",
+      "[½ mark] Using E₀/B₀ = c and c = 1/√(μ₀ε₀): u_E/u_B = μ₀ε₀c² = 1"
+    ],
+    "finalAnswer": "(a) E along y, B along z; (b) u_E : u_B = 1 : 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2023 · 55/1/2 · Q22"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-1-3-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Identify the part of electromagnetic spectrum which is :\n(a) next to the lowest frequency end of the visible part of electromagnetic spectrum, and\n(b) produced by bombarding a metal target by high energy electrons.\nGive one use of each of them.",
+    "solutionSteps": [
+      "[½ mark] (a) Infrared rays",
+      "[½ mark] One use of infrared rays: muscular pain therapy / remote control / photography in foggy conditions",
+      "[½ mark] (b) X-rays",
+      "[½ mark] One use of X-rays: to study crystal structure / detection of fracture in bones / cancer treatment"
+    ],
+    "finalAnswer": "(a) Infrared; (b) X-rays - with one use each",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2023 · 55/1/3 · Q24"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "E and B represent the electric and the magnetic field of an electromagnetic wave respectively. The direction of propagation of the wave is along",
+    "options": [
+      "B",
+      "E",
+      "E × B",
+      "B × E"
+    ],
+    "answer": "E × B",
+    "solutionSteps": [
+      "[1 mark] Option (C): An electromagnetic wave travels along the direction of E × B."
+    ],
+    "finalAnswer": "E × B",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-20A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) How are infrared waves produced ? Why are these waves referred to as heat waves ? Give any two uses of infrared waves.",
+    "solutionSteps": [
+      "[½ mark] Infrared waves are produced by hot bodies and by vibrations of atoms and molecules",
+      "[½ mark] They are called heat waves because they are readily absorbed by water molecules, increasing their thermal energy and heating them",
+      "[½ mark] Use 1: dehydration of fruits / greenhouse effect / remote switches (any two)",
+      "[½ mark] Use 2: any other correct use of infrared waves"
+    ],
+    "finalAnswer": "Produced by hot bodies; heat waves as absorbed by water molecules; two uses",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q20A"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-20B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(b) How are X-rays produced ? Give any two uses of these.",
+    "solutionSteps": [
+      "[1 mark] X-rays are produced when fast-moving electrons strike a heavy metal target such as tungsten",
+      "[½ mark] Use 1: diagnostic tool in medicine",
+      "[½ mark] Use 2: treatment of certain forms of cancer / study of crystal structure"
+    ],
+    "finalAnswer": "Produced by fast electrons striking a heavy target; two uses",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q20B"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-2-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The ratio of the magnitudes of the electric field and magnetic field of a plane electromagnetic wave is",
+    "options": [
+      "1",
+      "1/c",
+      "c",
+      "1/c²"
+    ],
+    "answer": "c",
+    "solutionSteps": [
+      "[1 mark] Option (C): In an electromagnetic wave E₀/B₀ = c."
+    ],
+    "finalAnswer": "c",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2023 · 55/2/2 · Q1"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-3-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "An electromagnetic wave is produced by a charge",
+    "options": [
+      "moving with a constant velocity",
+      "moving with a constant speed parallel to a magnetic field",
+      "moving with an acceleration",
+      "at rest"
+    ],
+    "answer": "moving with an acceleration",
+    "solutionSteps": [
+      "[1 mark] Option (C): Only accelerated (oscillating) charges radiate electromagnetic waves."
+    ],
+    "finalAnswer": "moving with an acceleration",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2023 · 55/2/3 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What is meant by the term 'displacement current' ? Briefly explain how this current is different from a conduction current.",
+    "solutionSteps": [
+      "[1 mark] Displacement current is the current that arises due to the rate of change of electric field/flux: I_d = ε₀ dΦ_E/dt",
+      "[1 mark] Difference: displacement current is due to a changing electric flux (exists even in vacuum), whereas conduction current is due to the flow of charges (I_c = dq/dt)"
+    ],
+    "finalAnswer": "I_d = ε₀ dΦ_E/dt; arises from changing electric flux, not charge flow",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2023 · 55/3/1 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-2-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Electromagnetic waves of wavelength of the order of a few meters were first produced and detected in the laboratory by :",
+    "options": [
+      "J.C. Maxwell",
+      "J.C. Bose",
+      "H.R. Hertz",
+      "G. Marconi"
+    ],
+    "answer": "H.R. Hertz",
+    "solutionSteps": [
+      "[1 mark] Option (C): Heinrich Hertz first produced and detected electromagnetic waves (of metre-order wavelength) in 1887."
+    ],
+    "finalAnswer": "H.R. Hertz",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2023 · 55/3/2 · Q12"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-3-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A capacitor is charged by a battery. Between the plates, during process of charging :",
+    "options": [
+      "only displacement current exists.",
+      "only conduction current exists.",
+      "both displacement current and conduction current exist.",
+      "no current exists."
+    ],
+    "answer": "only displacement current exists.",
+    "solutionSteps": [
+      "[1 mark] Option (A): Between the plates there is no charge flow, only a changing electric field, so only displacement current exists."
+    ],
+    "finalAnswer": "only displacement current exists.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2023 · 55/3/3 · Q5"
   },
   {
     "id": "C12P-PYQ-2023-55-4-1-05",
@@ -127,6 +1454,213 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2023 · 55/4/1 · Q22B"
   },
   {
+    "id": "C12P-PYQ-2023-55-4-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves also known as 'heat waves'.",
+    "options": [
+      "Radio waves",
+      "Microwaves",
+      "X-rays",
+      "Infrared waves"
+    ],
+    "answer": "Infrared waves",
+    "solutionSteps": [
+      "[1 mark] Option (D): Infrared waves are readily absorbed by water molecules and heat them, so they are called heat waves."
+    ],
+    "finalAnswer": "Infrared waves",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2023 · 55/4/3 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which one of the following electromagnetic radiation has the least wavelength ?",
+    "options": [
+      "Gamma rays",
+      "Microwaves",
+      "Visible light",
+      "X-rays"
+    ],
+    "answer": "Gamma rays",
+    "solutionSteps": [
+      "[1 mark] Option (A): Gamma rays have the shortest wavelength in the electromagnetic spectrum."
+    ],
+    "finalAnswer": "Gamma rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Identify the electromagnetic wave whose wavelengths range is from about\n(a) 10⁻¹² m to about 10⁻⁸ m.\n(b) 10⁻³ m to about 10⁻¹ m.\nWrite one use of each.",
+    "solutionSteps": [
+      "[½ mark] (a) X-rays",
+      "[½ mark] Use: diagnostic tool in medicine / treatment of certain cancers / study of crystal structure (alternatively gamma rays, used in medicine to destroy cancer cells)",
+      "[½ mark] (b) Microwaves",
+      "[½ mark] Use: in radar systems for aircraft navigation (or any other suitable use)"
+    ],
+    "finalAnswer": "(a) X-rays; (b) microwaves",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Choose the correct option related to wavelengths (λ) of different parts of electromagnetic spectrum.",
+    "options": [
+      "λ(X-rays) < λ(micro waves) < λ(radio waves) < λ(visible)",
+      "λ(visible) > λ(X-rays) > λ(radio waves) > λ(micro waves)",
+      "λ(radio wave) > λ(micro waves) > λ(visible) > λ(X-rays)",
+      "λ(visible) < λ(micro waves) < λ(radio waves) < λ(X-rays)"
+    ],
+    "answer": "λ(radio wave) > λ(micro waves) > λ(visible) > λ(X-rays)",
+    "solutionSteps": [
+      "[1 mark] Option (C): The wavelength order is radio waves > microwaves > visible light > X-rays."
+    ],
+    "finalAnswer": "λ(radio wave) > λ(micro waves) > λ(visible) > λ(X-rays)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2023 · 55/5/2 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-2-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Identify the electromagnetic radiation and write its wavelength range, which is used to kill germs in water purifier. Name the two sources of these radiations.",
+    "solutionSteps": [
+      "[½ mark] Ultraviolet rays",
+      "[½ mark] Wavelength range 4 × 10⁻⁷ m to 6 × 10⁻¹⁰ m",
+      "[½ mark] Source 1: the Sun",
+      "[½ mark] Source 2: any device in which inner-shell electrons move to a lower energy level (or any other relevant source)"
+    ],
+    "finalAnswer": "Ultraviolet rays; 4 × 10⁻⁷ m to 6 × 10⁻¹⁰ m; Sun and similar sources",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2023 · 55/5/2 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-3-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "How are electromagnetic waves produced ? Write their two characteristics.",
+    "solutionSteps": [
+      "[1 mark] Electromagnetic waves are produced by a charged particle moving with varying speed (an accelerated charge), or by an oscillating charge, or by an LC circuit (any one)",
+      "[½ mark] Characteristic 1: they travel with the speed of light in vacuum / are transverse in nature (any one)",
+      "[½ mark] Characteristic 2: no medium is required for propagation / they can be polarised / they exert pressure (any other)"
+    ],
+    "finalAnswer": "Produced by accelerated or oscillating charges; transverse, speed c in vacuum, need no medium",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) The electric field of an electromagnetic wave passing through vacuum is represented as Eₓ = E₀ sin (kz − ωt). Identify the parameter which is related to the (i) wavelength, and (ii) the frequency of the wave in the above equation.\n(b) Write two properties of a medium that determine the velocity of light in that medium.",
+    "solutionSteps": [
+      "[½ mark] (a)(i) The parameter k (= 2π/λ) is related to the wavelength",
+      "[½ mark] (a)(ii) The parameter ω (= 2πν) is related to the frequency",
+      "[½ mark] (b) Electric property of the medium (permittivity ε)",
+      "[½ mark] Magnetic property of the medium (permeability μ)"
+    ],
+    "finalAnswer": "k = 2π/λ; ω = 2πν; v = 1/√(με)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q19"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-3-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following radiations has the highest frequency ?",
+    "options": [
+      "Visible light",
+      "Infrared rays",
+      "Microwaves",
+      "X-rays"
+    ],
+    "answer": "X-rays",
+    "solutionSteps": [
+      "[1 mark] Option (D): X-rays have the shortest wavelength and the highest frequency among the given radiations."
+    ],
+    "finalAnswer": "X-rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/3",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/3 · Q5"
+  },
+  {
     "id": "C12P-PYQ-2024-55-1-1-08",
     "classLevel": "12",
     "subject": "Physics",
@@ -176,7 +1710,66 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
-    "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q26"
+    "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q26",
+    "alsoIn": [
+      "CBSE Board 2024 · 55/1/2 · Q27"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2024-55-1-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The electric and magnetic fields of electromagnetic waves are :",
+    "options": [
+      "In the same phase and perpendicular to each other.",
+      "In the same phase and not perpendicular to each other.",
+      "Not in the same phase but are perpendicular to each other.",
+      "Neither in the same phase nor perpendicular to each other."
+    ],
+    "answer": "In the same phase and perpendicular to each other.",
+    "solutionSteps": [
+      "[1 mark] Option (A): In an electromagnetic wave E and B oscillate in phase and are mutually perpendicular (and perpendicular to the direction of propagation)."
+    ],
+    "finalAnswer": "In the same phase and perpendicular to each other.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2024 · 55/1/2 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-1-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The first scientist who produced and observed electromagnetic waves of wavelengths in the range 25 mm – 5 mm was :",
+    "options": [
+      "J.C. Maxwell",
+      "H.R. Hertz",
+      "J.C. Bose",
+      "G. Marconi"
+    ],
+    "answer": "J.C. Bose",
+    "solutionSteps": [
+      "[1 mark] Option (C): J.C. Bose produced and observed electromagnetic waves of wavelength 25 mm to 5 mm (1895)."
+    ],
+    "finalAnswer": "J.C. Bose",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2024 · 55/1/3 · Q8"
   },
   {
     "id": "C12P-PYQ-2024-55-2-1-07",
@@ -231,6 +1824,62 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/2/1 · Q23"
   },
   {
+    "id": "C12P-PYQ-2024-55-2-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Welders wear special glass goggles or face masks with glass windows to protect their eyes from radiations produced by welding arcs. These radiations are :",
+    "options": [
+      "X-rays",
+      "Ultraviolet rays",
+      "Infrared waves",
+      "Gamma rays"
+    ],
+    "answer": "Ultraviolet rays",
+    "solutionSteps": [
+      "[1 mark] Option (B): Welding arcs emit strong ultraviolet radiation, which glass goggles absorb to protect the eyes."
+    ],
+    "finalAnswer": "Ultraviolet rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2024 · 55/2/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-2-3-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "In four regions I, II, III and IV, the magnetic field is given by :\nI. B_y = B₀ sin kz\nII. B_y = B₀ cos kz\nIII. B_y = B₀ sin (kz − ωt)\nIV. B_y = B₀ sin kz + B₀ cos kz\nThe electromagnetic wave will exist in the region :",
+    "options": [
+      "IV",
+      "I",
+      "III",
+      "II"
+    ],
+    "answer": "III",
+    "solutionSteps": [
+      "[1 mark] Option (C): A travelling wave must depend on kz − ωt (or kz + ωt); only region III is a function of (kz − ωt), so only it represents a propagating electromagnetic wave."
+    ],
+    "finalAnswer": "III",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2024 · 55/2/3 · Q7"
+  },
+  {
     "id": "C12P-PYQ-2024-55-3-1-08",
     "classLevel": "12",
     "subject": "Physics",
@@ -283,6 +1932,638 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2024 · 55/3/1 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-3-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Electromagnetic waves with frequency 1·0 × 10¹⁸ Hz are known as :",
+    "options": [
+      "Infrared rays",
+      "Ultraviolet rays",
+      "X-rays",
+      "Gamma rays"
+    ],
+    "answer": "X-rays",
+    "solutionSteps": [
+      "[1 mark] Option (C): A frequency of about 10¹⁸ Hz (wavelength ~0·3 nm) lies in the X-ray region of the spectrum."
+    ],
+    "finalAnswer": "X-rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2024 · 55/3/2 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-3-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A plane electromagnetic wave is travelling in air in +x direction. At a particular moment, its electric field E is along +y direction. At that moment, the magnetic field B is along :",
+    "options": [
+      "+z direction and in phase with E",
+      "−z direction and in phase with E",
+      "+z direction and out of phase with E",
+      "−z direction and out of phase with E"
+    ],
+    "answer": "+z direction and in phase with E",
+    "solutionSteps": [
+      "[1 mark] Option (A): E × B must point along the propagation direction (+x): ŷ × ẑ = x̂, so B is along +z; E and B are in phase."
+    ],
+    "finalAnswer": "+z direction and in phase with E",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2024 · 55/3/3 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The phase difference between electric field E and magnetic field B in an electromagnetic wave propagating along z-axis is –",
+    "options": [
+      "zero",
+      "π",
+      "π/2",
+      "π/4"
+    ],
+    "answer": "zero",
+    "solutionSteps": [
+      "[1 mark] Option (A): E and B oscillate in phase in an electromagnetic wave, so the phase difference is zero."
+    ],
+    "finalAnswer": "zero",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves with their wavelength range which are used for\n(i) FM radio broadcast\n(ii) detection of fracture in bones\n(iii) treatment of muscular strain",
+    "solutionSteps": [
+      "[1 mark] (i) Radio waves (wavelength greater than about 0·1 m)",
+      "[1 mark] (ii) X-rays (wavelength about 10⁻³ nm to 10 nm)",
+      "[1 mark] (iii) Infrared waves (wavelength about 1 mm to 700 nm)"
+    ],
+    "finalAnswer": "(i) radio waves; (ii) X-rays; (iii) infrared",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-2-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "What is meant by displacement current ? How is this current different from the conduction current ? A capacitor is being charged by a source of emf. Justify the continuity of current in the circuit.",
+    "solutionSteps": [
+      "[1 mark] Displacement current is the current that arises due to a time-varying electric field (rate of change of electric flux)",
+      "[1 mark] Difference: displacement current is due to a varying electric field, while conduction current is due to the motion of charges (electrons) in an electric field",
+      "[1 mark] While a capacitor charges, the electric field between its plates changes with time, producing a displacement current equal in magnitude to the conduction current in the wires, so the total current is continuous"
+    ],
+    "finalAnswer": "i_d = ε₀ dΦ_E/dt equals the conduction current i_c, so current is continuous.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-3-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the following giving reasons :\n(i) 'Electromagnetic waves differ considerably in their mode of interaction with matter'.\n(ii) 'Food items to be heated in microwave oven must contain water'.\n(iii) 'Welders wear face mask with glasses during welding'.",
+    "solutionSteps": [
+      "[1 mark] (i) They have different wavelengths and frequencies, so they interact with matter differently",
+      "[1 mark] (ii) The microwave frequency matches the resonant frequency of water molecules, so wave energy is transferred to water molecules (heating the food)",
+      "[1 mark] (iii) To protect their eyes from the large amount of ultraviolet rays produced by welding arcs"
+    ],
+    "finalAnswer": "(i) different λ and ν; (ii) microwave resonance with water; (iii) UV from the arc.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2024 · 55/4/3 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The electromagnetic waves used to purify water are",
+    "options": [
+      "Infrared rays",
+      "Ultraviolet rays",
+      "X-rays",
+      "Gamma rays"
+    ],
+    "answer": "Ultraviolet rays",
+    "solutionSteps": [
+      "[1 mark] Option (B): Ultraviolet rays are used in water purifiers to kill germs."
+    ],
+    "finalAnswer": "Ultraviolet rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Name the parts of the electromagnetic spectrum which are (i) also known as 'heat waves' and (ii) absorbed by ozone layer in the atmosphere.\n(b) Write briefly one method each, of the production and detection of these radiations.",
+    "solutionSteps": [
+      "[½ mark] (a)(i) Infrared waves",
+      "[½ mark] (a)(ii) Ultraviolet rays",
+      "[½ mark] (b) Production of infrared: hot bodies / vibration of atoms and molecules",
+      "[½ mark] Production of ultraviolet: special UV lamps / the Sun / very hot bodies",
+      "[½ mark] Detection of infrared: thermopile / bolometer / infrared photographic film",
+      "[½ mark] Detection of ultraviolet: photocells / photographic film"
+    ],
+    "finalAnswer": "(i) Infrared; (ii) Ultraviolet - with one production and one detection method each",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-2-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the part of the electromagnetic spectrum which are\n(i) stopped by face mask worn by welders.\n(ii) used in detectors in Earth satellites.\n(iii) used in 'short-wave band' in communication.\nAlso write the order of wavelengths, in each case.",
+    "solutionSteps": [
+      "[½ mark] (i) Ultraviolet rays",
+      "[½ mark] Order of wavelength of ultraviolet: 400 nm – 1 nm",
+      "[½ mark] (ii) Infrared waves",
+      "[½ mark] Order of wavelength of infrared: as given in the official scheme, 1 nm – 700 nm",
+      "[½ mark] (iii) Radio waves",
+      "[½ mark] Order of wavelength of radio waves: > 0.1 m"
+    ],
+    "finalAnswer": "(i) UV (400 nm - 1 nm); (ii) infrared; (iii) radio waves (> 0.1 m)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2024 · 55/5/2 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The electric field E associated with an electromagnetic wave is represented by E_y = E₀ sin (kx − ωt). Which of the following statements is correct ?",
+    "options": [
+      "The wave is propagating along +x-axis.",
+      "The wave is propagating along +z-axis.",
+      "The magnetic field B of the wave is acting along +y-axis.",
+      "The magnetic field B of the wave is acting along –x-axis."
+    ],
+    "answer": "The wave is propagating along +x-axis.",
+    "solutionSteps": [
+      "[1 mark] Option (A): The phase kx − ωt indicates propagation along +x; B is then along z, perpendicular to both E and the direction of propagation."
+    ],
+    "finalAnswer": "The wave is propagating along +x-axis.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the following, giving proper reason :\n(a) During charging of a capacitor, displacement current exists in the capacitor. But there is no displacement current when it gets fully charged.\n(b) The frequency of microwaves in ovens matches with the resonant frequency of water molecules.\n(c) Infrared waves are also known as heat waves.",
+    "solutionSteps": [
+      "[1 mark] (a) i_d = ε₀ dφ_E/dt; during charging the electric flux changes, so displacement current exists; when fully charged the field and flux are constant, so there is no displacement current",
+      "[1 mark] (b) The frequency is matched with the resonant frequency of water molecules so that the energy of the waves is transferred efficiently to the kinetic energy of the molecules",
+      "[1 mark] (c) Water molecules present in most materials readily absorb infrared waves, their thermal motion increases and they heat up"
+    ],
+    "finalAnswer": "(a) changing flux gives i_d; (b) resonance transfers energy; (c) IR is absorbed as heat",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-2-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The magnetic field of an electromagnetic wave is represented as B_x = B₀ sin (ky − ωt). It means that the wave propagation direction and wave vector k are respectively :",
+    "options": [
+      "+ z axis, 2π/v",
+      "− z axis, 2π/T",
+      "+ y axis, 2π/λ",
+      "− y axis, λ/2π"
+    ],
+    "answer": "+ y axis, 2π/λ",
+    "solutionSteps": [
+      "[1 mark] Option (C): The phase ky − ωt means propagation along +y, with wave number k = 2π/λ."
+    ],
+    "finalAnswer": "+ y axis, 2π/λ",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/2 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The given diagram exhibits the relationship between the wavelength of the electromagnetic waves and the energy of photon associated with them. The three points P, Q and R marked on the diagram may correspond respectively to :",
+    "options": [
+      "X-rays, microwaves, UV radiation",
+      "X-rays, UV radiation, microwaves",
+      "UV radiation, microwaves, X-rays",
+      "Microwaves, UV radiation, X-rays"
+    ],
+    "answer": "X-rays, microwaves, UV radiation",
+    "solutionSteps": [
+      "[1 mark] Option (A): Photon energy E = hc/λ; P (highest energy, shortest λ) is X-rays, Q (lowest energy, longest λ) is microwaves and R in between is UV radiation."
+    ],
+    "finalAnswer": "X-rays, microwaves, UV radiation",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q7",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of energy (vertical) versus wavelength λ (horizontal): a decreasing curve with points P near the top left, R in the middle and Q at the lower right.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) A parallel plate capacitor is charged by an ac source. Show that the sum of conduction current (I_c) and the displacement current (I_d) has the same value at all points of the circuit.\n(b) In case (a) above, is Kirchhoff's first rule (junction rule) valid at each plate of the capacitor ? Explain.",
+    "solutionSteps": [
+      "[½ mark] (a) Outside the capacitor I_d = 0, so I = I_c",
+      "[½ mark] Inside the capacitor I_c = 0, so I = I_d",
+      "[½ mark] I_d = ε₀ dΦ_E/dt = ε₀ d(EA)/dt",
+      "[½ mark] E = Q/(ε₀A), so I_d = dQ/dt = I_c, hence I_c + I_d is the same everywhere",
+      "[1 mark] (b) Yes: current entering the plate is I_c and the current between the plates is I_d = I_c, so the junction rule holds when displacement current is included"
+    ],
+    "finalAnswer": "I_c + I_d is the same everywhere; yes, Kirchhoff's junction rule is valid",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which one of the following correctly represents the change in wave characteristics (all in vacuum) from microwaves to X-rays in electromagnetic spectrum ?",
+    "options": [
+      "Speed: remains same; Wavelength: decreases; Frequency: remains same",
+      "Speed: remains same; Wavelength: decreases; Frequency: increases",
+      "Speed: increases; Wavelength: increases; Frequency: decreases",
+      "Speed: remains same; Wavelength: increases; Frequency: remains same"
+    ],
+    "answer": "Speed: remains same; Wavelength: decreases; Frequency: increases",
+    "solutionSteps": [
+      "[1 mark] Option (B): All EM waves travel at c in vacuum; going from microwaves to X-rays the wavelength decreases and the frequency increases."
+    ],
+    "finalAnswer": "Speed: remains same; Wavelength: decreases; Frequency: increases",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2025 · 55/1/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-3-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "X-rays are more harmful to human beings than ultraviolet radiations because X-rays",
+    "options": [
+      "have frequency lower than that of ultraviolet radiations.",
+      "have wavelength smaller than that of ultraviolet radiations.",
+      "move faster than ultraviolet radiations in air.",
+      "are mechanical waves but ultraviolet radiations are electro-magnetic waves."
+    ],
+    "answer": "have wavelength smaller than that of ultraviolet radiations.",
+    "solutionSteps": [
+      "[1 mark] Option (B): X-rays have shorter wavelength (higher frequency, higher photon energy) than UV, hence are more penetrating and harmful."
+    ],
+    "finalAnswer": "have wavelength smaller than that of ultraviolet radiations.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assertion (A): Out of Infrared and radio waves, the radio waves show more diffraction effect.\nReason (R): Radio waves have greater frequency than infrared waves.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Option (C): Radio waves have larger wavelength and so diffract more (A true); but their frequency is lower than that of infrared (R false)."
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q15"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) The electric field E⃗ of an electromagnetic wave propagating in north direction is oscillating in up and down direction. Describe the direction of magnetic field B⃗ of the wave.\n(b) Are the wave length of radio waves and microwaves longer or shorter than those detectable by human eyes ?\n(c) Write main use of each of the following in human life : (i) Infrared waves (ii) Gamma rays",
+    "solutionSteps": [
+      "[1 mark] (a) B⃗ oscillates in the east-west direction, perpendicular to both E⃗ and the direction of propagation",
+      "[1 mark] (b) Wavelengths of radio waves and microwaves are longer than visible light",
+      "[½ mark] (c)(i) Infrared: physical therapy / remote controls / satellite photography",
+      "[½ mark] (ii) Gamma rays: treatment of cancer / diagnostic imaging / sterilising equipment"
+    ],
+    "finalAnswer": "B east-west; radio waves and microwaves have longer wavelengths",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-2-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) How is an electromagnetic wave produced ?\n(b) An electromagnetic wave is travelling in vertically upward direction. At an instant, its electric field vector points in west direction. In which direction does the magnetic field vector point at that instant ?\n(c) Estimate the ratio of shortest wave length of radio waves to the longest wave length of gamma waves.",
+    "solutionSteps": [
+      "[1 mark] (a) Electromagnetic waves are produced by accelerating (oscillating) charges",
+      "[1 mark] (b) The magnetic field points towards the south (E × B along the direction of propagation: west × south = up)",
+      "[1 mark] (c) Shortest radio wavelength ≈ 0.1 m, longest gamma wavelength ≈ 10⁻¹² m, ratio ≈ 10¹¹"
+    ],
+    "finalAnswer": "Accelerating charges; B towards south; ratio ≈ 10¹¹",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2025 · 55/2/2 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-3-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) The amplitude of a light wave becomes n times. This results in intensity of the wave becoming m times. What is the relation between n and m ?\n(b) White light is incident on three identical surfaces – a black surface, a yellow surface and a white surface, one by one. For which surface, the pressure exerted on the surface by the incident light will be (i) maximum (ii) minimum ? Justify your answer.",
+    "solutionSteps": [
+      "[1 mark] (a) Intensity I ∝ (amplitude)², so m = n²",
+      "[½ mark] (b)(i) White surface: maximum pressure",
+      "[½ mark] Justification: it reflects most light, so the change in momentum of light is maximum",
+      "[½ mark] (ii) Black surface: minimum pressure",
+      "[½ mark] Justification: it absorbs most light, so the change in momentum is minimum"
+    ],
+    "finalAnswer": "m = n²; maximum pressure on white, minimum on black",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The amplitude of electric field in an electromagnetic wave in free space is 1000 Vm⁻¹. The amplitude of the magnetic field in this electromagnetic wave is :",
+    "options": [
+      "3·0 × 10⁻³ T",
+      "3·33 × 10⁻⁸ T",
+      "3·0 × 10¹¹ T",
+      "3·33 × 10⁻⁶ T"
+    ],
+    "answer": "3·33 × 10⁻⁶ T",
+    "solutionSteps": [
+      "[1 mark] Option (D): B₀ = E₀/c = 1000/(3×10⁸) = 3.33×10⁻⁶ T."
+    ],
+    "finalAnswer": "3·33 × 10⁻⁶ T",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) State any three characteristics of electromagnetic waves.\n(b) Briefly explain how and where the displacement current exists during the charging of a capacitor.",
+    "solutionSteps": [
+      "[1½ mark] (a) Any three: carry energy; carry momentum; travel with speed of light in vacuum; E, B and direction of propagation are mutually perpendicular; transverse; need no medium",
+      "[1 mark] (b) During charging, the time-varying electric field (flux) between the plates induces the displacement current",
+      "[½ mark] Displacement current exists between the plates of the capacitor"
+    ],
+    "finalAnswer": "Three characteristics of EM waves; displacement current between the plates due to changing electric flux",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The electric field in space between the plates of a parallel plate capacitor (each of area 2·5 × 10⁻³ m²) is changing at the rate of 4 × 10⁶ Vm⁻¹s⁻¹. The displacement current between the plates of the capacitor is :",
+    "options": [
+      "1·8 × 10⁻⁵ A",
+      "3·47 × 10⁻⁶ A",
+      "8·85 × 10⁻⁸ A",
+      "6·32 × 10⁻⁴ A"
+    ],
+    "answer": "8·85 × 10⁻⁸ A",
+    "solutionSteps": [
+      "[1 mark] Option (C): I_d = ε₀A dE/dt = 8.85×10⁻¹² × 2.5×10⁻³ × 4×10⁶ = 8.85×10⁻⁸ A."
+    ],
+    "finalAnswer": "8·85 × 10⁻⁸ A",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2025 · 55/4/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-3-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In an electromagnetic wave travelling in free space, the amplitude of magnetic field is 6·0 × 10⁻⁴ T. The amplitude of its electric field is :",
+    "options": [
+      "2 × 10⁴ Vm⁻¹",
+      "1·5 × 10¹² Vm⁻¹",
+      "1·8 × 10⁵ Vm⁻¹",
+      "0·3 × 10⁴ Vm⁻¹"
+    ],
+    "answer": "1·8 × 10⁵ Vm⁻¹",
+    "solutionSteps": [
+      "[1 mark] Option (C): E₀ = cB₀ = 3×10⁸ × 6.0×10⁻⁴ = 1.8×10⁵ V m⁻¹."
+    ],
+    "finalAnswer": "1·8 × 10⁵ Vm⁻¹",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2025 · 55/4/3 · Q7"
   },
   {
     "id": "C12P-PYQ-2025-55-5-1-07",
@@ -474,6 +2755,170 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2025 · 55/7/1 · Q25"
   },
   {
+    "id": "C12P-PYQ-2025-55-7-2-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) How are electromagnetic waves produced ?\n(b) Write the wavelength range and one use of :\n(i) Microwaves, and\n(ii) Ultraviolet waves.",
+    "solutionSteps": [
+      "[1 mark] (a) Electromagnetic waves are produced by an oscillating (accelerated) charge: an oscillating electric field produces an oscillating magnetic field, which in turn produces an oscillating electric field, and so on",
+      "[½ mark] (b)(i) Microwaves: wavelength from about 0.1 m to 1 mm",
+      "[½ mark] Use: radar in aircraft navigation or microwave ovens (any one)",
+      "[½ mark] (ii) Ultraviolet: wavelength from about 400 nm to 1 nm",
+      "[½ mark] Use: killing germs in UV water purifiers or LASIK eye surgery (any one)"
+    ],
+    "finalAnswer": "Accelerated charges produce EM waves; microwaves 0.1 m–1 mm; UV 400 nm–1 nm",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/7/2",
+    "sourcePaper": "CBSE Board 2025 · 55/7/2 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-7-3-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic radiations and write their frequency range :\n(a) Used to take the photograph of the bones\n(b) Produced by hot bodies\n(c) Used in television communication systems",
+    "solutionSteps": [
+      "[½ mark] (a) X-rays",
+      "[½ mark] Frequency range about 10¹⁶ – 10²⁰ Hz",
+      "[½ mark] (b) Infrared radiation",
+      "[½ mark] Frequency range about 10¹² – 10¹⁴ Hz",
+      "[½ mark] (c) Radio waves",
+      "[½ mark] Frequency range about 10⁵ – 10⁹ Hz"
+    ],
+    "finalAnswer": "(a) X-rays 10¹⁶–10²⁰ Hz; (b) infrared 10¹²–10¹⁴ Hz; (c) radio waves 10⁵–10⁹ Hz",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/7/3",
+    "sourcePaper": "CBSE Board 2025 · 55/7/3 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Electromagnetic radiation used to kill germs in water purifiers is :",
+    "options": [
+      "Microwaves",
+      "Ultraviolet rays",
+      "Gamma rays",
+      "Radio waves"
+    ],
+    "answer": "Ultraviolet rays",
+    "solutionSteps": [
+      "[1 mark] Option (B): Ultraviolet rays are used in water purifiers to kill germs."
+    ],
+    "finalAnswer": "Ultraviolet rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q6",
+    "alsoIn": [
+      "CBSE Board 2023 · 55/3/1 · Q7"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-1-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Depict the variation of electric and magnetic fields in an electromagnetic wave as it propagates along z-axis. In a plane electromagnetic wave in free space, the electric field oscillates sinusoidally at a frequency of 1·5 × 10¹⁰ Hz with amplitude 36 Vm⁻¹. Find :\n(a) the wavelength of the wave, and\n(b) the amplitude of the associated magnetic field.",
+    "solutionSteps": [
+      "[1 mark] Diagram: E and B sinusoids in phase, mutually perpendicular and both perpendicular to the direction of propagation (z-axis)",
+      "[½ mark] (a) λ = c/ν",
+      "[½ mark] λ = (3×10⁸)/(1.5×10¹⁰) = 2 × 10⁻² m = 0.02 m",
+      "[½ mark] (b) B₀ = E₀/c",
+      "[½ mark] B₀ = 36/(3×10⁸) = 1.2 × 10⁻⁷ T"
+    ],
+    "finalAnswer": "(a) 0.02 m; (b) 1.2 × 10⁻⁷ T",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q23",
+    "solutionFigureSpec": "3D axes with z as the propagation direction; E oscillating along x and B oscillating along y as in-phase sine waves along z."
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-2-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Welders wear special glass goggles or face masks with glass windows to protect their eyes from :",
+    "options": [
+      "UV rays",
+      "X-rays",
+      "IR rays",
+      "Gamma rays"
+    ],
+    "answer": "UV rays",
+    "solutionSteps": [
+      "[1 mark] Option (A): The arc produces intense ultraviolet radiation, and glass absorbs UV rays, so goggles protect the eyes from UV rays."
+    ],
+    "finalAnswer": "UV rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/2 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-3-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following electromagnetic waves are known as 'heat waves' ?",
+    "options": [
+      "UV rays",
+      "IR rays",
+      "X-rays",
+      "Gamma rays"
+    ],
+    "answer": "IR rays",
+    "solutionSteps": [
+      "[1 mark] Option (B): Infrared rays are known as heat waves because they are readily absorbed by water molecules and produce heating effect."
+    ],
+    "finalAnswer": "IR rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/3",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/3 · Q6"
+  },
+  {
     "id": "C12P-PYQ-2026-55-1-1-05",
     "classLevel": "12",
     "subject": "Physics",
@@ -534,5 +2979,592 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2026 · 55/1/1 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-1-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Electromagnetic waves used for purification of water are",
+    "options": [
+      "X-rays",
+      "Ultraviolet rays",
+      "Infrared rays",
+      "Ultrasonic rays"
+    ],
+    "answer": "Ultraviolet rays",
+    "solutionSteps": [
+      "[1 mark] Option (B): Ultraviolet rays kill germs/bacteria in water (used in UV water purifiers); ultrasonic waves are not electromagnetic."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Ultraviolet rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2026 · 55/1/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-1-3-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Welders wear special glass goggles or face masks with glass windows to protect their eyes from",
+    "options": [
+      "Infrared rays",
+      "Ultraviolet rays",
+      "X-rays",
+      "Microwaves"
+    ],
+    "answer": "Ultraviolet rays",
+    "solutionSteps": [
+      "[1 mark] Option (B): Welding arcs emit intense ultraviolet radiation which glass absorbs, protecting the eyes."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Ultraviolet rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2026 · 55/1/3 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "An electromagnetic wave is propagating along x-axis. At any instant, the phase difference (in radian) between the electric field (E) and the magnetic field (B) associated with the wave is",
+    "options": [
+      "zero",
+      "π/4",
+      "π/2",
+      "π"
+    ],
+    "answer": "zero",
+    "solutionSteps": [
+      "[1 mark] Option (A): In an electromagnetic wave E and B oscillate in phase (they reach maxima and minima together)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "zero",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves which are used for\n(i) detection of fractures in bones\n(ii) physiotherapy\n(iii) radar systems\nAlso write their wavelength range.",
+    "solutionSteps": [
+      "[1 mark] (i) X-rays; wavelength range ~10⁻⁸ m to 10⁻¹³ m (about 1 nm to 10⁻³ nm)",
+      "[1 mark] (ii) Infrared waves; ~10⁻³ m to 7×10⁻⁷ m",
+      "[1 mark] (iii) Microwaves; ~10⁻³ m to 0.1 m"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(i) X-rays (1 nm – 10⁻³ nm); (ii) infrared (1 mm – 700 nm); (iii) microwaves (1 mm – 0.1 m)",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q24"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "The expression of magnetic fields associated with four electromagnetic waves are given below :\nI. B₁ = (4 × 10⁻⁶ T) sin [0.7 × 10³x + 1.4 × 10¹¹ t]\nII. B₂ = (2 × 10⁻⁷ T) sin [0.6 × 10³x + 1.5 × 10¹¹ t]\nIII. B₃ = (3 × 10⁻⁵ T) sin [0.5 × 10³x + 1.5 × 10¹¹ t]\nIV. B₄ = (5 × 10⁻⁴ T) sin [0.2 × 10⁴x + 4.8 × 10¹¹ t]\nWhich wave is travelling in free space ?",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "answer": "III",
+    "solutionSteps": [
+      "[1 mark] Option (C): Speed of wave = ω/k: I 2.0×10⁸, II 2.5×10⁸, III 1.5×10¹¹/0.5×10³ = 3×10⁸ m/s = c, IV 2.4×10⁸ m/s; only III travels at c, i.e. in free space."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "III",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-2-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves which are used\n(i) as a diagnostic tool in medicine\n(ii) in remote switches for TV sets\n(iii) in water purifiers\nAlso write their wavelength range.",
+    "solutionSteps": [
+      "[1 mark] (i) X-rays; wavelength range ~10⁻⁸ m to 10⁻¹³ m (1 nm to 10⁻³ nm)",
+      "[1 mark] (ii) Infrared waves; ~10⁻³ m to 7×10⁻⁷ m (1 mm to 700 nm)",
+      "[1 mark] (iii) Ultraviolet rays; ~4×10⁻⁷ m to 6×10⁻¹⁰ m (400 nm to ~1 nm)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(i) X-rays; (ii) infrared; (iii) ultraviolet — with ranges as above",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q24"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-3-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The electric field and the magnetic field components of an electromagnetic wave travelling in vacuum are represented as\nE = m sin(αz – βt)\nB = n sin(αz – βt)\nwhere m, n, α and β are constants characterising the wave. Then",
+    "options": [
+      "m/n = c, β/α ≠ c",
+      "n/m = α/β = c",
+      "β/α = c, m/n ≠ c",
+      "m/n = β/α = c"
+    ],
+    "answer": "m/n = β/α = c",
+    "solutionSteps": [
+      "[1 mark] Option (D): In vacuum E₀/B₀ = m/n = c and wave speed ω/k = β/α = c."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "m/n = β/α = c",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2026 · 55/2/3 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-3-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves which are (i) also known as ‘heat waves’, (ii) used in LASIK eye surgery, (iii) used to destroy cancer cells. Also write their wavelength range.",
+    "solutionSteps": [
+      "[1 mark] (i) Infrared waves; ~10⁻³ m to 7×10⁻⁷ m (1 mm to 700 nm)",
+      "[1 mark] (ii) Ultraviolet rays; ~4×10⁻⁷ m to 6×10⁻¹⁰ m (400 nm to ~1 nm)",
+      "[1 mark] (iii) Gamma rays; below ~10⁻¹² m (about 10⁻³ nm to less than 10⁻⁵ nm)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(i) infrared; (ii) ultraviolet; (iii) gamma rays — with ranges as above",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2026 · 55/2/3 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A plane electromagnetic wave travels through a medium and the magnetic field associated with it is given by\nB = 5 × 10⁻⁸ sin (3 × 10¹⁰ t – 150 x) T\nwhere x is in metres and t is in seconds.\nThe velocity of the wave is :",
+    "options": [
+      "2·0 × 10⁸ ms⁻¹",
+      "4·5 × 10⁷ ms⁻¹",
+      "3·5 × 10⁷ ms⁻¹",
+      "2·5 × 10⁸ ms⁻¹"
+    ],
+    "answer": "2·0 × 10⁸ ms⁻¹",
+    "solutionSteps": [
+      "[1 mark] Option (A): v = ω/k = 3×10¹⁰/150 = 2.0×10⁸ m s⁻¹."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "2·0 × 10⁸ ms⁻¹",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2026 · 55/3/1 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Depict the variation of electric field (E) and magnetic field (B) with respect to the direction of propagation of an electromagnetic wave. Write their two important characteristics.\n(b) Show that 1/√(ε₀μ₀) gives the velocity of an electromagnetic wave in free space.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: E and B sinusoidal, perpendicular to each other and to the direction of propagation, varying in phase (E along y, B along z, propagation along x)",
+      "[½ mark] Two characteristics: transverse waves (E ⟂ B ⟂ direction of travel); E and B are in phase with E₀/B₀ = c",
+      "[1 mark] (b) For a plane wave E = E₀ sin(kx – ωt): Faraday’s law gives kE₀ = ωB₀ and Maxwell–Ampère law gives kB₀ = μ₀ε₀ωE₀; multiplying, k² = μ₀ε₀ω²",
+      "[½ mark] v = ω/k = 1/√(μ₀ε₀)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "v = ω/k = 1/√(μ₀ε₀)",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2026 · 55/3/1 · Q25",
+    "solutionFigureSpec": "Three-dimensional axes: wave travelling along x; E drawn as a sinusoid in the xy-plane, B drawn as a sinusoid in the xz-plane, both with the same phase and wavelength."
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The ratio of amplitude of electric field to the amplitude of the magnetic field associated with an electromagnetic wave propagating in glass (n = 1·5) is :",
+    "options": [
+      "3 × 10⁸ ms⁻¹",
+      "2 × 10⁸ ms⁻¹",
+      "3·3 × 10⁻⁹ ms⁻¹",
+      "5 × 10⁻⁹ ms⁻¹"
+    ],
+    "answer": "2 × 10⁸ ms⁻¹",
+    "solutionSteps": [
+      "[1 mark] Option (B): E₀/B₀ = v = c/n = 3×10⁸/1.5 = 2×10⁸ m s⁻¹."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "2 × 10⁸ ms⁻¹",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "What are infrared waves ? Why are these waves referred to as ‘heat waves’ ? Give any two uses of these waves.",
+    "solutionSteps": [
+      "[1 mark] Infrared waves: electromagnetic waves of wavelength about 1 mm down to 700 nm, produced by hot bodies and by molecular vibrations",
+      "[1 mark] Called heat waves because water and other molecules readily absorb them, which increases their thermal motion and heats the body",
+      "[1 mark] Uses (any two): physiotherapy / heat treatment; remote controls of TV and other appliances; infrared photography / night vision; greenhouse effect (keeping the Earth warm)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "Infrared waves are absorbed by molecules and raise thermal motion, hence ‘heat waves’",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-2-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "What are microwaves ? How are they produced ? Give any two uses of microwaves.",
+    "solutionSteps": [
+      "[1 mark] Microwaves: electromagnetic waves of frequency about 10⁹–10¹¹ Hz (wavelength about 1 mm to 0.3 m)",
+      "[1 mark] Produced by special vacuum tubes: klystron, magnetron or Gunn diode",
+      "[1 mark] Uses (any two): radar systems; microwave ovens; long-distance communication / satellite links"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "Short-wavelength radio waves from klystron/magnetron; used in radar and microwave ovens",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2026 · 55/4/2 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The magnetic field in a plane electromagnetic wave travelling in glass (n = 1·5) is given by B_y = (2 × 10⁻⁷ T) sin (αx + 1·5 × 10¹¹ t), where x is in metres and t is in seconds. The value of α is :",
+    "options": [
+      "0·5 × 10³ m⁻¹",
+      "6·0 × 10² m⁻¹",
+      "7·5 × 10² m⁻¹",
+      "1·5 × 10³ m⁻¹"
+    ],
+    "answer": "7·5 × 10² m⁻¹",
+    "solutionSteps": [
+      "[1 mark] Option (C): v = c/n = 2×10⁸ m s⁻¹; α = k = ω/v = 1.5×10¹¹/(2×10⁸) = 7.5×10² m⁻¹."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "7·5 × 10² m⁻¹",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "What is displacement current (i_d) ? Considering the case of charging of a capacitor, show that i_d = ε₀ dφ_E/dt. What is the value of i_d for a conductor across which a constant voltage is applied ?",
+    "solutionSteps": [
+      "[1 mark] Displacement current: the current that arises from a time-varying electric field (changing electric flux) between the capacitor plates",
+      "[1 mark] During charging q = CV with E = q/(ε₀A): φ_E = EA = q/ε₀ ⇒ i = dq/dt = ε₀ dφ_E/dt = i_d (continuity of current)",
+      "[1 mark] For a constant voltage the electric field is constant, so dφ_E/dt = 0 and i_d = 0"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "i_d = ε₀ dφ_E/dt; i_d = 0 for a constant voltage",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q25"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-2-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between conduction current and displacement current. A capacitor is connected across a source providing time dependent current. Explain how the total current at an instant is the sum of conduction current and displacement current in the circuit at that instant.",
+    "solutionSteps": [
+      "[1 mark] Conduction current is due to the flow of free charges in a conductor; displacement current arises from a time-varying electric field (changing flux) and exists even in vacuum or a dielectric",
+      "[1 mark] In the wires, the conduction current i_c = dq/dt charges the plates; between the plates there is no conduction current but the field E = q/(ε₀A) changes",
+      "[1 mark] i_d = ε₀ dφ_E/dt = dq/dt = i_c, so the total current i = i_c + i_d is continuous (equal to i_c in the wires and i_d between the plates) at every instant"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "i = i_c + i_d, with i_d = ε₀ dφ_E/dt",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2026 · 55/5/2 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-3-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Understanding",
+    "questionText": "What is meant by displacement current ? A capacitor is being charged by a battery. Show that Ampere-Maxwell law justifies continuity and constancy of the current flowing in the circuit.",
+    "solutionSteps": [
+      "[1 mark] Displacement current i_d = ε₀ dφ_E/dt, the current associated with a time-varying electric flux",
+      "[1 mark] Ampère–Maxwell law: ∮B·dl = μ₀(i_c + i_d); take a loop in the wire and a loop of the same radius between the plates with the same surface",
+      "[1 mark] Through a surface in the wire i_c = i and i_d = 0; through the surface between the plates i_c = 0 and i_d = ε₀ dφ_E/dt = dq/dt = i, so the B field (and the current) is the same: the current is continuous"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "∮B·dl = μ₀(i_c + i_d); i_d = i between the plates",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2026 · 55/5/3 · Q22"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "In an electromagnetic wave, the electric field (E) and the magnetic field (B) oscillate along x-axis and y-axis respectively. The wave is propagating along :",
+    "options": [
+      "z-axis",
+      "– z-axis",
+      "x-axis",
+      "– y-axis"
+    ],
+    "answer": "z-axis",
+    "solutionSteps": [
+      "[1 mark] Option (A): The wave travels along E × B = î × ĵ = k̂, i.e. along the z-axis."
+    ],
+    "finalAnswer": "z-axis",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following is also referred to as ‘heat waves’ ?",
+    "options": [
+      "Gamma rays",
+      "X-rays",
+      "UV rays",
+      "Infrared rays"
+    ],
+    "answer": "Infrared rays",
+    "solutionSteps": [
+      "[1 mark] Option (D): Infrared rays are called heat waves because they are readily absorbed by matter, raising its thermal motion."
+    ],
+    "finalAnswer": "Infrared rays",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "If ν_X, ν_G and ν_U are frequencies of X-rays, Gamma-rays and UV rays respectively, then :",
+    "options": [
+      "ν_X > ν_G > ν_U",
+      "ν_G > ν_X > ν_U",
+      "ν_U > ν_X > ν_G",
+      "ν_X > ν_U > ν_G"
+    ],
+    "answer": "ν_G > ν_X > ν_U",
+    "solutionSteps": [
+      "[1 mark] Option (B): Frequency order in the spectrum: gamma rays > X-rays > ultraviolet."
+    ],
+    "finalAnswer": "ν_G > ν_X > ν_U",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q7"
   }
 ];

@@ -5,6 +5,527 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Temperature dependence of resistance",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Define temperature coefficient of resistivity",
+    "solutionSteps": [
+      "[1 mark] Temperature coefficient of resistivity α = (ρ_T − ρ₀)/[ρ₀(T − T₀)], the fractional change in resistivity per unit change in temperature."
+    ],
+    "finalAnswer": "Fractional change in resistivity per unit change in temperature",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q2",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2018-19-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Combination of resistors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A network of resistors is connected to a 16 V battery with internal resistance of 1 Ω, as shown in the following figure. Compute the equivalent resistance of the network.",
+    "solutionSteps": [
+      "[1 mark] R_eq = R₁R₂/(R₁+R₂) + R₃ + R₄R₅/(R₄+R₅) with 4 Ω ∥ 4 Ω, 1 Ω, 12 Ω ∥ 6 Ω",
+      "[½ mark] = (4×4)/(4+4) + 1 + (12×6)/(12+6) = 2 + 1 + 4",
+      "[½ mark] R_eq = 7 Ω"
+    ],
+    "finalAnswer": "7 Ω",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q6",
+    "requiresDiagram": true,
+    "diagramDescription": "Series network between A and D: 4 Ω ∥ 4 Ω (A–B), 1 Ω (B–C), 12 Ω ∥ 6 Ω (C–D); 16 V battery with 1 Ω internal resistance."
+  },
+  {
+    "id": "C12P-SQP-2018-19-06B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Internal resistance, potential difference and emf of a cell",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A 9 V battery is connected in series with a resistor. The terminal voltage is found to be 8 V. Current through the circuit is measured as 5 A. What is the internal resistance of the battery?",
+    "solutionSteps": [
+      "[1 mark] r = (E − V)/I",
+      "[½ mark] = (9 V − 8 V)/5 A",
+      "[½ mark] r = 0.2 Ω"
+    ],
+    "finalAnswer": "0.2 Ω",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q6"
+  },
+  {
+    "id": "C12P-SQP-2018-19-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Drift velocity, mobility and their relation with current",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Two material bars A and B of equal area of cross-section, are connected in series to a DC supply. A is made of usual resistance wire and B of an n-type semiconductor.\n(a) In which bar is drift speed of free electrons greater?\n(b) If the same constant current continues to flow for a long time, how will the voltage drop across A and B be affected?\nJustify each answer.",
+    "solutionSteps": [
+      "[½ mark] (a) Drift speed is greater in B (n-type semiconductor)",
+      "[½ mark] I = neAv_d is the same for both and n is much smaller in the semiconductor, so v_d is larger",
+      "[1 mark] (b) The voltage drop across A increases because the resistance of A increases with the temperature rise",
+      "[1 mark] The voltage drop across B decreases because the resistance of the semiconductor decreases with increasing temperature"
+    ],
+    "finalAnswer": "(a) B; (b) V_A increases, V_B decreases",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q15"
+  },
+  {
+    "id": "C12P-SQP-2019-20-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Ohm's law and V-I characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "If the ammeter in the given circuit shown in the diagram reads 2A, the resistance R is",
+    "options": [
+      "1Ω",
+      "2Ω",
+      "3Ω",
+      "4Ω"
+    ],
+    "answer": "1Ω",
+    "solutionSteps": [
+      "[1 mark] Option (A): total resistance = 6 V/2 A = 3 Ω = 2 Ω + R, so R = 1 Ω."
+    ],
+    "finalAnswer": "1Ω",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q3",
+    "requiresDiagram": true,
+    "diagramDescription": "Series circuit: 6 V battery, 2 Ω resistor, unknown resistor R and an ammeter."
+  },
+  {
+    "id": "C12P-SQP-2019-20-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Electrical energy and power",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The heat produced by 100W heater in 2 minutes is equal to",
+    "options": [
+      "10.5kJ",
+      "16.3kJ",
+      "12.0kJ",
+      "14.2kJ"
+    ],
+    "answer": "12.0kJ",
+    "solutionSteps": [
+      "[1 mark] Option (C): H = Pt = 100 × 120 = 12000 J = 12.0 kJ."
+    ],
+    "finalAnswer": "12.0kJ",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2019-20-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Drift velocity, mobility and their relation with current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Derive the expression for drift velocity of free electron in terms of relaxation time and electric field applied across a conductor.",
+    "solutionSteps": [
+      "[1 mark] On applying field E the force on an electron is −eE, so its acceleration is a = −eE/m; the average thermal velocity is zero",
+      "[1 mark] Drift velocity v_d = (u)_av + aτ = 0 − eEτ/m, i.e. v_d = −eEτ/m (magnitude eEτ/m)"
+    ],
+    "finalAnswer": "v_d = −eEτ/m",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q21"
+  },
+  {
+    "id": "C12P-SQP-2020-21-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Internal resistance, potential difference and emf of a cell",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A variable resistor R is connected across a cell of emf E and internal resistance r.\na) Draw the circuit diagram.\nb) Plot the graph showing variation of potential drop across R as function of R.\nc) At what value of R current in circuit will be maximum.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: cell (E, r) connected in series to variable resistor R",
+      "[1 mark] (b) V = ER/(R + r): graph rises from 0 at R = 0 and approaches E asymptotically as R → ∞",
+      "[1 mark] (c) I = E/(R + r) is maximum at R = 0"
+    ],
+    "finalAnswer": "V = ER/(R+r), maximum current at R = 0",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q27",
+    "solutionFigureSpec": "Circuit: cell with emf E and internal resistance r in series with rheostat R. Graph of V_R versus R: curve starting at the origin, rising concavely and approaching the horizontal line V = E."
+  },
+  {
+    "id": "C12P-SQP-2020-21-27B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Internal resistance, potential difference and emf of a cell",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A storage battery is of emf 8V and internal resistance 0.5 ohm is being charged by d.c supply of 120 V using a resistor of 15.5 ohm\na) Draw the circuit diagram.\nb) Calculate the potential difference across the battery.\nc) What is the purpose of having series resistance in this circuit?",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: 120 V d.c. supply in series with 15.5 Ω resistor and the battery (8 V, 0.5 Ω) with the positive terminals connected together",
+      "[1 mark] (b) I = (120 − 8)/(15.5 + 0.5) = 7 A; V = E + Ir = 8 + 7×0.5 = 11.5 V",
+      "[1 mark] (c) The series resistor limits the current drawn from the source"
+    ],
+    "finalAnswer": "V = 11.5 V; series resistance limits the current",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q27",
+    "solutionFigureSpec": "Circuit: 120 V d.c. source, 15.5 Ω resistor, and storage battery (8 V, 0.5 Ω) in one loop, positive terminal of the supply connected to the positive terminal of the battery."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Combination of resistors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electric current is passed through a circuit containing two wires of same material, connected in parallel. If the lengths and radii of the wires are in the ratio of 3:2 and 2:3, then the ratio of the current passing through the wire will be",
+    "options": [
+      "2:3",
+      "3:2",
+      "8:27",
+      "27:8"
+    ],
+    "answer": "8:27",
+    "solutionSteps": [
+      "[1 mark] Option (C): R ∝ l/r²: R₁/R₂ = (3/2)(3/2)² = 27/8; in parallel I₁/I₂ = R₂/R₁ = 8/27."
+    ],
+    "finalAnswer": "8:27",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q9"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Temperature dependence of resistance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "By increasing the temperature, the specific resistance of a conductor and a semiconductor-",
+    "options": [
+      "increases for both.",
+      "decreases for both.",
+      "increases for a conductor and decreases for a semiconductor.",
+      "decreases for a conductor and increases for a semiconductor."
+    ],
+    "answer": "increases for a conductor and decreases for a semiconductor.",
+    "solutionSteps": [
+      "[1 mark] Option (C): a conductor has a positive temperature coefficient of resistivity, a semiconductor a negative one."
+    ],
+    "finalAnswer": "increases for a conductor and decreases for a semiconductor.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q10"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Resistivity and conductivity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "We use alloys for making standard resistors because they have",
+    "options": [
+      "low temperature coefficient of resistivity and high specific resistance",
+      "high temperature coefficient of resistivity and low specific resistance",
+      "low temperature coefficient of resistivity and low specific resistance",
+      "high temperature coefficient of resistivity and high specific resistance"
+    ],
+    "answer": "low temperature coefficient of resistivity and high specific resistance",
+    "solutionSteps": [
+      "[1 mark] Option (A): alloys have a low temperature coefficient of resistivity (resistance hardly changes with temperature) and a high specific resistance."
+    ],
+    "finalAnswer": "low temperature coefficient of resistivity and high specific resistance",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q11"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Electrical energy and power",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A constant voltage is applied between the two ends of a uniform metallic wire, heat 'H' is developed in it. If another wire of the same material, double the radius and twice the length as compared to original wire is used then the heat developed in it will be-",
+    "options": [
+      "H/2",
+      "H",
+      "2H",
+      "4H"
+    ],
+    "answer": "2H",
+    "solutionSteps": [
+      "[1 mark] Option (C): R = ρl/πr²; new R' = ρ(2l)/π(4r²) = R/2; H = V²t/R so H' = 2H."
+    ],
+    "finalAnswer": "2H",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q12"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Drift velocity, mobility and their relation with current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "If the potential difference V applied across a conductor is increased to 2V with its temperature kept constant, the drift velocity of the free electrons in a conductor will -",
+    "options": [
+      "remain the same.",
+      "become half of its previous value.",
+      "be double of its initial value.",
+      "become zero."
+    ],
+    "answer": "be double of its initial value.",
+    "solutionSteps": [
+      "[1 mark] Option (C): v_d = (eV/ml)τ with τ constant, so v_d ∝ V and doubles when V is doubled."
+    ],
+    "finalAnswer": "be double of its initial value.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q13",
+    "keyNote": "Official CBSE key differs: (ii) half"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Combination of resistors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The equivalent resistance between A and B is-",
+    "options": [
+      "3 ohms",
+      "5.5 ohms",
+      "7.5 ohms",
+      "9.5 ohms"
+    ],
+    "answer": "7.5 ohms",
+    "solutionSteps": [
+      "[1 mark] Option (C): 3 Ω and 6 Ω in parallel give 2 Ω; in series with 8 Ω gives 10 Ω; this in parallel with 30 Ω gives (10×30)/40 = 7.5 Ω."
+    ],
+    "finalAnswer": "7.5 ohms",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q14",
+    "requiresDiagram": true,
+    "diagramDescription": "Circuit between terminals A and B containing resistors 3 Ω, 6 Ω, 8 Ω and 30 Ω arranged in series-parallel combination.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-34",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Electric current and flow of charges in a conductor",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A battery is connected to the conductor of non-uniform cross section area. The quantities or quantity which remains constant is-",
+    "options": [
+      "electric field only",
+      "drift speed and electric field",
+      "electric field and current",
+      "current only"
+    ],
+    "answer": "current only",
+    "solutionSteps": [
+      "[1 mark] Option (D): current is the same through every cross section (charge conservation); field and drift speed vary with the area."
+    ],
+    "finalAnswer": "current only",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q34"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-35",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Electrical energy and power",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Three resistors having values R₁, R₂, and R₃ are connected in series to a battery. Suppose R₁ carries a current of 2.0 A, R₂ has a resistance of 3.0 ohms, and R₃ dissipates 6.0 watts of power. Then the voltage across R₃ is-",
+    "options": [
+      "1 V",
+      "2 V",
+      "3 V",
+      "4 V"
+    ],
+    "answer": "3 V",
+    "solutionSteps": [
+      "[1 mark] Option (C): I = 2 A throughout; P = I²R₃ gives R₃ = 6/4 = 1.5 Ω; V₃ = IR₃ = 3 V."
+    ],
+    "finalAnswer": "3 V",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q35"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-36",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Internal resistance, potential difference and emf of a cell",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A straight line plot showing the terminal potential difference (V) of a cell as a function of current (I) drawn from it, is shown in the figure. The internal resistance of the cell would be then-",
+    "options": [
+      "2.8 ohms",
+      "1.4 ohms",
+      "1.2 ohms",
+      "zero"
+    ],
+    "answer": "2.8 ohms",
+    "solutionSteps": [
+      "[1 mark] Option (A): at I = 0, V = E = 5.6 V; at V = 0, I = 2.0 A; r = E/I = 5.6/2.0 = 2.8 Ω."
+    ],
+    "finalAnswer": "2.8 ohms",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q36",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of terminal voltage V (volts, 1.4 to 5.6) versus current I (amperes, 0 to 2.0): a straight line falling from 5.6 V at I = 0 to 0 V at I = 2.0 A.",
+    "pinEligible": false,
+    "pinNote": "diagram-step-missing"
+  },
+  {
+    "id": "C12P-SQP-2022-23-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Temperature dependence of resistance",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The temperature (T) dependence of resistivity of materials A and material B is represented by fig (i) and fig (ii) respectively. Identify material A and material B.",
+    "options": [
+      "material A is copper and material B is germanium",
+      "material A is germanium and material B is copper",
+      "material A is nichrome and material B is germanium",
+      "material A is copper and material B is nichrome"
+    ],
+    "answer": "material A is germanium and material B is copper",
+    "solutionSteps": [
+      "[1 mark] Option (B): in fig (i) resistivity falls with temperature (semiconductor, germanium); in fig (ii) it rises with temperature (metal, copper)."
+    ],
+    "finalAnswer": "material A is germanium and material B is copper",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q3",
+    "requiresDiagram": true,
+    "diagramDescription": "Two graphs of resistivity ρ versus temperature T: fig (i) ρ decreases with T (falling curve); fig (ii) ρ increases with T (rising curve)."
+  },
+  {
+    "id": "C12P-SQP-2022-23-32",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Combination of cells in series and in parallel",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain the term drift velocity of electrons in a conductor. Hence obtain the expression for the current through a conductor in terms of drift velocity.\n(b) Two cells of emfs E₁ and E₂ and internal resistances r₁ and r₂ respectively are connected in parallel as shown in the figure. Deduce the expression for the\n(i) equivalent emf of the combination\n(ii) equivalent internal resistance of the combination\n(iii) potential difference between the points A and B.",
+    "solutionSteps": [
+      "[½ mark] Drift velocity: average velocity acquired by free electrons, superimposed on random motion, in the direction opposite to the electric field",
+      "[1½ mark] Derivation: I = neAv_d",
+      "[3 mark] (b) With I = I₁ + I₂, I₁ = (E₁ − V)/r₁, I₂ = (E₂ − V)/r₂, we get V = (E₁r₂ + E₂r₁)/(r₁ + r₂) − I r₁r₂/(r₁ + r₂); comparing with V = E_eq − I r_eq gives (i) E_eq = (E₁r₂ + E₂r₁)/(r₁ + r₂), (ii) r_eq = r₁r₂/(r₁ + r₂), (iii) V_AB = E_eq − I r_eq"
+    ],
+    "finalAnswer": "I = neAv_d; E_eq = (E₁r₂ + E₂r₁)/(r₁+r₂); r_eq = r₁r₂/(r₁+r₂); V = E_eq − I r_eq",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q32",
+    "requiresDiagram": true,
+    "diagramDescription": "Two cells (E₁, r₁) and (E₂, r₂) connected in parallel between terminals A and B, with current I entering at A and leaving at B."
+  },
+  {
+    "id": "C12P-SQP-2022-23-32B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Wheatstone bridge",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) State the two Kirchhoff's rules used in the analysis of electric circuits and explain them.\n(b) Derive the equation of the balanced state in a Wheatstone bridge using Kirchhoff's laws.",
+    "solutionSteps": [
+      "[1 mark] Junction rule: at any junction the sum of currents entering equals the sum of currents leaving",
+      "[1 mark] Loop rule: the algebraic sum of changes in potential around any closed loop is zero",
+      "[3 mark] Derivation of balance condition P/Q = R/S using the junction and loop rules with zero galvanometer current"
+    ],
+    "finalAnswer": "Junction rule and loop rule; balance condition P/Q = R/S",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q32",
+    "solutionFigureSpec": "Wheatstone bridge: four resistors P, Q, R, S in a diamond with galvanometer G across the middle junctions and a cell across the other two; currents labelled I₁, I₂, I_g = 0 at balance."
+  },
+  {
     "id": "C12P-SQP-2025-26-02",
     "classLevel": "12",
     "subject": "Physics",

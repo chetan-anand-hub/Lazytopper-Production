@@ -16,8 +16,12 @@ import { CLASS12_PHYSICS } from "../../../../curriculum/class12Physics";
  *                           row then carries the marking scheme's marks and `printedMarks`). Set by the generator; practice only.
  *    multiple-correct     - PHYS-NCERT-EXEMP-1: an NCERT Exemplar "MCQ II" with more than one correct option. The board paper has no
  *                           such item, so it is practice only; its `answer` is every correct option's text joined by " | "
- *                           (C12_PHYS_MULTI_KEY_SEP). */
-export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct"] as const;
+ *                           (C12_PHYS_MULTI_KEY_SEP).
+ *    key-doubtful         - PHYS-INGEST-3: an official board / SQP question whose key or printed data cannot be settled (a misprint,
+ *                           a reading the paper leaves open); kept for practice, never pinned.
+ *  PHYS-INGEST-3 also lets a board / SQP row of a paper printed before the 2023 pattern (2018-2022 boards, SQPs before 2022-23) carry
+ *  non-standard-pattern: those papers printed 1-mark written answers, 4-mark long answers and 5-mark case studies. */
+export const C12_PHYS_PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct", "key-doubtful"] as const;
 /** The separator of a multiple-correct key (pinNote "multiple-correct"). Pinned equal to MULTI_KEY_SEP in scripts/c12phys/rowsToTs.mjs. */
 export const C12_PHYS_MULTI_KEY_SEP = " | ";
 export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
@@ -33,6 +37,8 @@ export type C12PhysPinNote = (typeof C12_PHYS_PIN_NOTES)[number];
  *                       from a spec, never AI images). Lane SOLUTION-DIAGRAMS-1 binds the drawing; nothing renders it yet;
  *   printedMarks        PHYS-INGEST-2: the marks the booklet PRINTS when they are outside 1-5 and its marking scheme's steps sum to a
  *                       standard value (CFPQ Vol 1 Q33 prints 6, its scheme awards 5): `marks` is the scheme's; the row is never pinned;
+ *   keyNote             PHYS-INGEST-3: "Official CBSE key differs: <key>" on a row whose official key was physically wrong; the row
+ *                       stores the correct answer and steps (coordinator ruling 20 Dec 2026). Provenance only: never shown to a student;
  *   variantFamily, pinEligible / pinNote as Chemistry (C12CRow).
  */
 export type C12PRow = CanonicalQuestion & {
@@ -42,6 +48,7 @@ export type C12PRow = CanonicalQuestion & {
   solutionFigureSpec?: string;
   printedMarks?: number;
   variantFamily?: string;
+  keyNote?: string;
   pinEligible?: false;
   pinNote?: C12PhysPinNote;
 };

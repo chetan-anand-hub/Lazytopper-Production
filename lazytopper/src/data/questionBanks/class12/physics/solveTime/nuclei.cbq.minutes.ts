@@ -2,6 +2,7 @@
 /** Solve-time minutes for every row of ../nuclei.cbq.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-APQ-2021-22T2-07": 5,
   "C12P-APQ-2022-23-17": 2,
   "C12P-APQ-2023-24-S1-22": 4,
   "C12P-APQ-2023-24-S2-20": 3,

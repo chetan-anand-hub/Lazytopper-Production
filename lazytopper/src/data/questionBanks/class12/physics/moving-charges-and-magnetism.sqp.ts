@@ -5,6 +5,406 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Derive an expression for the velocity v_C of a positive ions passing undeflected through a region where crossed and uniform electric field E and magnetic field B are simultaneously present. Draw and justify the trajectory of identical positive ions whose velocity has a magnitude less than |v_C|.",
+    "solutionSteps": [
+      "[1 mark] Forces F_E = qE (along E) and F_B = q(v × B); undeflected motion needs F_E = −F_B",
+      "[½ mark] This gives qE = qv_C B, so v_C = E/B (direction perpendicular to both fields)",
+      "[½ mark] Diagram: trajectory of an undeflected ion",
+      "[½ mark] For v < v_C: F_B' = qvB < F_B while F_E' = qE is unchanged, so the forces are unbalanced and the ion accelerates along E",
+      "[½ mark] Initial velocity is perpendicular to E, so the trajectory is parabolic (curving in the direction of the electric force)"
+    ],
+    "finalAnswer": "v_C = E/B; parabolic path for v < v_C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q16",
+    "solutionFigureSpec": "Region of crossed E (along +y) and B (along +z); a straight line along +x for v = E/B; for v < E/B the ion path curves parabolically towards +y."
+  },
+  {
+    "id": "C12P-SQP-2018-19-16B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A particle of mass m and charge q is in motion at speed v parallel to a long straight conductor carrying current I as shown below. Find magnitude and direction of electric field required so that the particle goes undeflected.",
+    "solutionSteps": [
+      "[½ mark] For undeflected motion the net force is zero: F_E + F_B = 0",
+      "[½ mark] |F_E| = |F_B|, i.e. qE = Bqv sin 90° = Bqv",
+      "[½ mark] So E = vB",
+      "[1 mark] Field of the wire at distance r: B = μ₀I/2πr, hence E = μ₀Iv/2πr",
+      "[½ mark] The magnetic force is towards the wire, so the electric force (and the electric field for a positive charge) must be directed away from the wire"
+    ],
+    "finalAnswer": "E = μ₀Iv/2πr, directed away from the wire",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q16",
+    "requiresDiagram": true,
+    "diagramDescription": "Long straight conductor carrying current I along +x with a particle at distance r moving with velocity v parallel to it; axes X, Y shown.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-SQP-2018-19-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Current loop as a magnetic dipole",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Write the expression for the equivalent magnetic moment of a planer current loop of area A, having N turns and carrying a current i. Use the expression to find the magnetic dipole moment of a revolving electron.\n(b) A circular loop of radius r, having N turns and carrying current I, is kept in the XY plane. It is then subjected to a uniform magnetic field B = B_x i + B_y j + B_z k. Obtain expression for the magnetic potential energy of the coil-magnetic field system.",
+    "solutionSteps": [
+      "[½ mark] (a) μ = NiA",
+      "[½ mark] Direction: perpendicular to the plane of the loop along the advance of a right-handed screw turned in the current direction",
+      "[2 mark] Revolving electron: I = e/T = ev/2πr, μ = IA = (ev/2πr)πr² = evr/2 = (e/2m)L",
+      "[½ mark] (b) For the loop μ = N(πr²)I(±k̂)",
+      "[½ mark] Magnetic potential energy U = −μ·B",
+      "[½ mark] = −N(πr²)I(±k̂)·(B_x î + B_y ĵ + B_z k̂)",
+      "[½ mark] = ∓πr²NIB_z"
+    ],
+    "finalAnswer": "μ = NiA; μ_e = evr/2 = (e/2m)L; U = −μ·B = ∓πr²NIB_z",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q25"
+  },
+  {
+    "id": "C12P-SQP-2019-20-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Time period of a charged particle undergoing a circular motion in a uniform magnetic field is independent of",
+    "options": [
+      "speed of the particle",
+      "mass of the particle",
+      "charge of the particle",
+      "magnetic field"
+    ],
+    "answer": "speed of the particle",
+    "solutionSteps": [
+      "[1 mark] Option (A): T = 2πm/qB does not depend on the speed of the particle."
+    ],
+    "finalAnswer": "speed of the particle",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q5"
+  },
+  {
+    "id": "C12P-SQP-2019-20-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Biot-Savart law and the circular current loop",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Using Biot-Savart's law, derive an expression for magnetic field at any point on axial line of a current carrying circular loop. Hence, find magnitude of magnetic field intensity at the centre of circular coil.",
+    "solutionSteps": [
+      "[1 mark] Biot–Savart law: dB = (μ₀/4π) I dl sin 90°/r², r² = x² + R²; direction ⊥ to the plane of dl and r",
+      "[½ mark] Resolve dB into components: dB_x = dB sin α along the axis and dB_y = dB cos α perpendicular (cancels by symmetry)",
+      "[½ mark] B_x = ∮dB sin α = (μ₀I/4π)(R/r³)∮dl",
+      "[1 mark] B_P = μ₀IR²/[2(x² + R²)^(3/2)]; at the centre x = 0: B = μ₀I/2R"
+    ],
+    "finalAnswer": "B = μ₀IR²/[2(R²+x²)^(3/2)]; at centre B = μ₀I/2R",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q29",
+    "solutionFigureSpec": "Circular loop of radius R in the y-z plane carrying current I; current element dl, position vector r to axial point P at distance x, dB perpendicular to r with components dB_x and dB_y."
+  },
+  {
+    "id": "C12P-SQP-2020-21-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "An electron with charge -e and mass m travels at a speed v in a plane perpendicular to a magnetic field of magnitude B. The electron follows a circular path of radius R. In a time, t, the electron travels halfway around the circle. What is the amount of work done by the magnetic field?",
+    "solutionSteps": [
+      "[1 mark] Zero: the magnetic force is always perpendicular to the velocity, so it does no work"
+    ],
+    "finalAnswer": "Zero",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q3",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Ampere's law and the infinitely long straight wire",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Two straight infinitely long wires are fixed in space so that the current in the left wire is 2 A and directed out of the plane of the page and the current in the right wire is 3 A and directed into the plane of the page. In which region(s) is/are there a point on the x-axis, at which the magnetic field is equal to zero due to these currents carrying wires? Justify your answer.",
+    "solutionSteps": [
+      "[1 mark] Directions of the magnetic fields of the two wires are shown in all three regions: they point the same way between the wires (Region II) and oppose each other outside (Regions I and III)",
+      "[1 mark] Zero field needs opposite fields and equal magnitudes; this is possible only closer to the smaller current, i.e. in Region I (left of the 2 A wire)"
+    ],
+    "finalAnswer": "Region I (left of the 2 A wire)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q17",
+    "requiresDiagram": true,
+    "diagramDescription": "Two long wires on the x-axis: left wire with 2 A out of the page (dot) and right wire with 3 A into the page (cross); Regions I, II, III marked."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Magnetic field and Oersted's experiment",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Remembering",
+    "questionText": "The SI unit of magnetic field intensity is",
+    "options": [
+      "A m N⁻¹",
+      "N A⁻¹ m⁻¹",
+      "N A⁻² m⁻²",
+      "N A⁻¹ m⁻²"
+    ],
+    "answer": "N A⁻¹ m⁻¹",
+    "solutionSteps": [
+      "[1 mark] Option (B): B = F/(Il sin θ), so the unit is N/(A·m) = N A⁻¹ m⁻¹."
+    ],
+    "finalAnswer": "N A⁻¹ m⁻¹",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q15"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Current loop as a magnetic dipole",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two wires of the same length are shaped into a square of side 'a' and a circle with radius 'r'. If they carry same current, the ratio of their magnetic moment is",
+    "options": [
+      "2 : π",
+      "π : 2",
+      "π : 4",
+      "4 : π"
+    ],
+    "answer": "π : 4",
+    "solutionSteps": [
+      "[1 mark] Option (C): l = 4a so a = l/4, A₁ = l²/16; l = 2πr so A₂ = l²/4π; M ∝ A gives M₁ : M₂ = π : 4."
+    ],
+    "finalAnswer": "π : 4",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q17"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-38",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The current sensitivity of a galvanometer increases by 20%. If its resistance also increases by 25%, the voltage sensitivity will",
+    "options": [
+      "decrease by 1%",
+      "increased by 5%",
+      "increased by 10%",
+      "decrease by 4%"
+    ],
+    "answer": "decrease by 4%",
+    "solutionSteps": [
+      "[1 mark] Option (D): voltage sensitivity = current sensitivity / R = 1.2/1.25 = 0.96 of the original, i.e. a 4% decrease."
+    ],
+    "finalAnswer": "decrease by 4%",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q38"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-39",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force between parallel currents and the ampere",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Three infinitely long parallel straight current carrying wires A, B and C are kept at equal distance from each other as shown in the figure. The wire C experiences net force F. The net force on wire C, when the current in wire A is reversed will be",
+    "options": [
+      "Zero",
+      "F/2",
+      "F",
+      "2F"
+    ],
+    "answer": "Zero",
+    "solutionSteps": [
+      "[1 mark] Option (A): originally A and B both attract C, each with force per unit length μ₀I²/2πr (A: μ₀(2I)I/2π(2r)); when the current in A is reversed A repels C with the same magnitude while B still attracts, so the net force on C is zero."
+    ],
+    "finalAnswer": "Zero",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q39",
+    "requiresDiagram": true,
+    "diagramDescription": "Three parallel long wires A, B and C with currents 2I, I and I (upward) at equal spacing r."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-40",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Current loop as a magnetic dipole",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In a hydrogen atom the electron moves in an orbit of radius 0.5 Å making 10 revolutions per second, the magnetic moment associated with the orbital motion of the electron will be",
+    "options": [
+      "2.512 × 10⁻³⁸ Am²",
+      "1.256 × 10⁻³⁸ Am²",
+      "0.628 × 10⁻³⁸ Am²",
+      "zero"
+    ],
+    "answer": "1.256 × 10⁻³⁸ Am²",
+    "solutionSteps": [
+      "[1 mark] Option (B): M = IA = eνπr² = 1.6×10⁻¹⁹ × 10 × 3.14 × (0.5×10⁻¹⁰)² = 1.256×10⁻³⁸ Am²."
+    ],
+    "finalAnswer": "1.256 × 10⁻³⁸ Am²",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q40"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-45",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): To increase the range of an ammeter, we must connect a suitable high resistance in series to it. Reason (R): The ammeter with increased range should have high resistance.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "A is false and R is also false",
+    "solutionSteps": [
+      "[1 mark] Option (D): both statements are false: to increase the range a suitable low resistance (shunt) is connected in parallel, and an ammeter of increased range has low resistance."
+    ],
+    "finalAnswer": "A is false and R is also false",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q45"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-48",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assertion (A): A proton and an electron, with same momenta, enter in a magnetic field in a direction at right angles to the lines of the force. The radius of the paths followed by them will be same. Reason (R): Electron has less mass than the proton.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "Both A and R are true and R is NOT the correct explanation of A",
+    "solutionSteps": [
+      "[1 mark] Option (B): r = p/(qB) is the same for equal p and equal |q|, so A is true; R is true but is not the explanation."
+    ],
+    "finalAnswer": "Both A and R are true and R is NOT the correct explanation of A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q48"
+  },
+  {
+    "id": "C12P-SQP-2022-23-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Biot-Savart law and the circular current loop",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two concentric and coplanar circular loops P and Q have their radii in the ratio 2:3. Loop Q carries a current 9 A in the anticlockwise direction. For the magnetic field to be zero at the common centre, loop P must carry",
+    "options": [
+      "3A in clockwise direction",
+      "9A in clockwise direction",
+      "6 A in anti-clockwise direction",
+      "6 A in the clockwise direction."
+    ],
+    "answer": "6 A in the clockwise direction.",
+    "solutionSteps": [
+      "[1 mark] Option (D): B = μ₀I/2r must cancel: I_P/2 = 9/3 gives I_P = 6 A, and in the direction opposite to Q (clockwise)."
+    ],
+    "finalAnswer": "6 A in the clockwise direction.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2022-23-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force between parallel currents and the ampere",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Two long straight parallel conductors carrying currents I₁ and I₂ are separated by a distance d. If the currents are flowing in the same direction, show how the magnetic field produced by one exerts an attractive force on the other. Obtain the expression for this force and hence define 1 ampere.",
+    "solutionSteps": [
+      "[½ mark] Diagram: two parallel wires with currents in the same direction, fields and forces shown",
+      "[1½ mark] Derivation: B₁ = μ₀I₁/2πd at wire 2; F₂₁ = B₁I₂L, directed towards wire 1 (right-hand rule); force per unit length f = μ₀I₁I₂/2πd, attractive",
+      "[1 mark] 1 ampere is that steady current which, maintained in each of two very long, straight, parallel conductors of negligible cross-section placed one metre apart in vacuum, exerts on each a force of 2×10⁻⁷ N per metre of length"
+    ],
+    "finalAnswer": "f = μ₀I₁I₂/2πd (attractive); definition of 1 A as above",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q26",
+    "solutionFigureSpec": "Two long parallel wires carrying currents I₁ and I₂ in the same direction separated by d; field B₁ of wire 1 shown (circles/⊗ at wire 2) and force arrows F₁₂, F₂₁ directed towards each other."
+  },
+  {
     "id": "C12P-SQP-2025-26-08",
     "classLevel": "12",
     "subject": "Physics",

@@ -2,6 +2,21 @@
 /** Solve-time minutes for every row of ../electromagnetic-induction.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2019-20-12": 1,
+  "C12P-SQP-2019-20-13": 1,
+  "C12P-SQP-2019-20-36": 10,
+  "C12P-SQP-2020-21-04": 1,
+  "C12P-SQP-2020-21-21": 3,
+  "C12P-SQP-2020-21-26": 6,
+  "C12P-SQP-2020-21-32B": 8,
+  "C12P-SQP-2021-22T1-20": 1,
+  "C12P-SQP-2021-22T1-21": 1,
+  "C12P-SQP-2021-22T1-22": 1,
+  "C12P-SQP-2021-22T1-41": 2,
+  "C12P-SQP-2021-22T1-43": 2,
+  "C12P-SQP-2021-22T1-44": 1,
+  "C12P-SQP-2022-23-09": 2,
+  "C12P-SQP-2022-23-27": 6,
   "C12P-SQP-2025-26-09": 1,
   "C12P-SQP-2025-26-10": 1,
   "C12P-SQP-2025-26-28": 5,

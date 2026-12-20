@@ -5,6 +5,60 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode I-V characteristics in forward and reverse bias",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Define barrier potential across a p-n junction. What is the impact on the barrier potential when the p-n junction is connected in forward bias?\n(b) How does the current change as the voltage applied across the p-n junction varies from small to very high in reverse bias condition?",
+    "solutionSteps": [
+      "[½ mark] (a) Barrier potential is the potential difference developed across the depletion region that opposes further diffusion of carriers",
+      "[½ mark] In forward bias the barrier potential decreases (the depletion region narrows)",
+      "[1 mark] (b) In reverse bias the current is very small and nearly constant (reverse saturation current, of the order of μA) as the voltage is increased, until a very high voltage causes breakdown and the current rises sharply"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "Barrier decreases in forward bias; reverse current is tiny and nearly constant",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q3"
+  },
+  {
+    "id": "C12P-APQ-2021-22T2-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode I-V characteristics in forward and reverse bias",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) In the circuit given, identify the nature of biasing (forward or reverse) across each of the diodes.\n(b) Consider a network ABCD containing two identical diodes D₁ and D₂. The two diodes offer a resistance of 30 Ω when in forward bias and infinite resistance when in reverse bias. If the maximum current that can flow in either of the diodes is 30 mA beyond which they burn out, determine which of the diodes are safe in the above circuit?",
+    "solutionSteps": [
+      "[1 mark] (a) The diodes are connected in opposite directions across an ac source: in the half-cycle when the upper terminal is positive D₁ is forward biased and D₂ reverse biased; in the other half-cycle D₂ is forward biased and D₁ reverse biased",
+      "[1 mark] (b) The 5 V battery has its positive terminal towards A: D₁ is forward biased and D₂ reverse biased (no current in the A–C branch)",
+      "[1 mark] Current path A → D₁ → B → 100 Ω → C → 70 Ω → D: R = 30 + 100 + 70 = 200 Ω, I = 5/200 = 25 mA < 30 mA; so D₁ carries 25 mA and D₂ none: both diodes are safe"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(a) D₁/D₂ alternately forward; (b) I = 25 mA < 30 mA: both safe",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q6",
+    "requiresDiagram": true,
+    "diagramDescription": "(a) AC source with a series resistor feeding two parallel branches: D₁ pointing downward and D₂ pointing upward. (b) Bridge network ABCD: D₁ in arm AB (pointing from A towards B), 100 Ω in BC, D₂ with 30 Ω in arm AC (pointing from C towards A), 70 Ω in CD and a 5 V battery in DA."
+  },
+  {
     "id": "C12P-APQ-2022-23-18",
     "classLevel": "12",
     "subject": "Physics",

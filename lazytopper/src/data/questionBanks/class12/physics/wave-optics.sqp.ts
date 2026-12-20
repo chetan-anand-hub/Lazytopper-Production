@@ -5,6 +5,306 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_WAVE_OPTICS_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) There are two sets of apparatus of Young's double slit experiment. In set A, the phase difference between the two waves emanating from the slits does not change with time, whereas in set B, the phase difference between the two waves from the slits changes rapidly with time. What difference will be observed in the pattern obtained on the screen in the two set ups?\n(b) Deduce the expression for the resultant intensity in both the above mentioned set ups (A and B), assuming that the waves emanating from the two slits have the same amplitude A and same wavelength λ.",
+    "solutionSteps": [
+      "[1 mark] (a) Set A: a stable interference pattern; positions of maxima and minima do not change with time",
+      "[1 mark] Set B: positions of maxima and minima change rapidly, so an average uniform intensity is observed",
+      "[2 mark] (b) Set A: y₁ = A cos ωt, y₂ = A cos(ωt + φ); resultant amplitude 2A cos(φ/2), so I = 4I₀ cos²(φ/2) (maximum 4I₀)",
+      "[1 mark] Set B: the average of cos²(φ/2) over time is ½, so I = 2I₀ (uniform)"
+    ],
+    "finalAnswer": "Set A: I = 4I₀cos²(φ/2); set B: I = 2I₀",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q26"
+  },
+  {
+    "id": "C12P-SQP-2019-20-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The shape of the interference fringes in Young's double slit experiment when D (distance between slit and screen) is very large as compared to fringe width is nearly",
+    "options": [
+      "straight line",
+      "parabolic",
+      "circular",
+      "hyperbolic"
+    ],
+    "answer": "straight line",
+    "solutionSteps": [
+      "[1 mark] Option (A): fringes are hyperbolic in general but become nearly straight lines when D is much larger than the fringe width."
+    ],
+    "finalAnswer": "straight line",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q7"
+  },
+  {
+    "id": "C12P-SQP-2020-21-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw the graph showing intensity distribution of fringes with phase angle due to diffraction through single slit.",
+    "solutionSteps": [
+      "[2 mark] Diagram: intensity versus phase angle with a central maximum and weaker secondary maxima on either side, properly labelled"
+    ],
+    "finalAnswer": "Single-slit intensity distribution",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q18",
+    "solutionFigureSpec": "Intensity I versus phase angle φ: tall central maximum at φ = 0, minima at ±2π, ±4π and weak secondary maxima near ±3π, ±5π; axes labelled."
+  },
+  {
+    "id": "C12P-SQP-2020-21-18B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "What should be the width of each slit to obtain n maxima of double slit pattern within the central maxima of single slit pattern?",
+    "solutionSteps": [
+      "[1 mark] Central maximum of the single slit has width 2λD/a; fringe width of the double slit pattern is λD/d; n fringes fit within the central maximum if nλD/d = 2λD/a",
+      "[1 mark] Hence n/d = 2/a, so a = 2d/n (d is the slit separation, a is the width of each slit)"
+    ],
+    "finalAnswer": "a = 2d/n",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q18"
+  },
+  {
+    "id": "C12P-SQP-2020-21-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two waves from two coherent sources S and S' superimpose at X as shown in the figure. If X is a point on the second minima and SX – S'X is 4.5 cm. Calculate the wavelength of the waves.",
+    "solutionSteps": [
+      "[1 mark] For the second minimum path difference = 3λ/2",
+      "[1 mark] 3λ/2 = 4.5 cm, so λ = 3 cm"
+    ],
+    "finalAnswer": "3 cm",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q22",
+    "requiresDiagram": true,
+    "diagramDescription": "Two coherent sources S and S' separated vertically, with point X above S' on the screen."
+  },
+  {
+    "id": "C12P-SQP-2020-21-33",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Wavefront and Huygens' principle",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "a) Define a wave front.\nb) Draw the diagram to show the shape of plane wave front as they pass through (i) a thin prism and (ii) a thin convex lens. State the nature of refracted wave front.\nc) Verify Snell's law of refraction using Huygens's principle.",
+    "solutionSteps": [
+      "[1 mark] (a) A wavefront is the locus of points having the same phase of oscillation at a given instant",
+      "[1 mark] (b)(i) Diagram: plane wavefront through a thin prism emerges as a tilted plane wavefront",
+      "[1 mark] (b)(ii) Diagram: plane wavefront through a convex lens becomes a spherical wavefront converging to the focus",
+      "[2 mark] (c) Huygens' construction of the refracted wavefront at a plane interface gives sin i/sin r = v₁/v₂ = n₂/n₁, i.e. Snell's law"
+    ],
+    "finalAnswer": "Prism: tilted plane wavefront; lens: converging spherical wavefront; sin i/sin r = v₁/v₂",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q33",
+    "solutionFigureSpec": "(i) Plane wavefront incident on a prism and emerging as a plane wavefront tilted towards the base; (ii) plane wavefront incident on a convex lens and emerging as a converging spherical wavefront with centre at the focus."
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Reflection and refraction of a plane wave using wavefronts",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Define wavefront. Draw the shape of refracted wavefront when the plane incident wave undergoes refraction from optically denser medium to rarer medium. Hence prove Snell's law of refraction.",
+    "solutionSteps": [
+      "[1 mark] A wavefront is a locus of points oscillating in phase (a surface of constant phase)",
+      "[1 mark] Diagram: plane wavefront incident from denser to rarer medium; refracted plane wavefront bending away from the normal",
+      "[1 mark] Proof of Snell's law using Huygens' construction: n₁ sin i = n₂ sin r"
+    ],
+    "finalAnswer": "n₁ sin i = n₂ sin r",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q7",
+    "solutionFigureSpec": "Interface with a plane incident wavefront AB in the denser medium (angle i), secondary wavelet construction, and refracted wavefront EC in the rarer medium with angle r > i; rays drawn perpendicular to wavefronts."
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-11B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) \"If the slits in Young's double slit experiment are identical, then intensity at any point on the screen may vary between zero and four times to the intensity due to single slit\". Justify the above statement through a relevant mathematical expression.\n(b) Draw the intensity distribution as function of phase angle when diffraction of light takes place through coherently illuminated single slit.",
+    "solutionSteps": [
+      "[2 mark] (a) I = I₁ + I₂ + 2√(I₁I₂) cos φ with I₁ = I₂ = I₀: I = 2I₀(1 + cos φ) = 4I₀cos²(φ/2); for φ = 0, I = 4I₀; for φ = 90° or π, I = 0; so I varies between 0 and 4I₀",
+      "[1 mark] (b) Diagram: intensity versus phase angle for a single slit"
+    ],
+    "finalAnswer": "I = 4I₀ cos²(φ/2): between 0 and 4I₀",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q11",
+    "solutionFigureSpec": "Single-slit diffraction: intensity versus phase angle φ with a tall central maximum and much weaker, narrower secondary maxima on both sides at φ = ±3π, ±5π...; minima at ±2π, ±4π."
+  },
+  {
+    "id": "C12P-SQP-2022-23-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Interference, coherent sources and sustained interference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "In a Young's double slit experiment, the path difference at a certain point on the screen between two interfering waves is 1/8th of the wavelength. The ratio of intensity at this point to that at the centre of a bright fringe is close to",
+    "options": [
+      "0.80",
+      "0.74",
+      "0.94",
+      "0.85"
+    ],
+    "answer": "0.85",
+    "solutionSteps": [
+      "[1 mark] Option (D): φ = (2π/λ)(λ/8) = π/4; I/I₀ = cos²(φ/2) = cos²(π/8) ≈ 0.85."
+    ],
+    "finalAnswer": "0.85",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q10"
+  },
+  {
+    "id": "C12P-SQP-2022-23-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "ASSERTION: In an interference pattern observed in Young's double slit experiment, if the separation (d) between coherent sources as well as the distance (D) of the screen from the coherent sources both are reduced to 1/3 rd, then new fringe width remains the same. REASON: Fringe width is proportional to (d/D).",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "A is true but R is false",
+    "solutionSteps": [
+      "[1 mark] Option (C): β = λD/d is unchanged when D and d are both scaled by 1/3, so A is true; but β is proportional to D/d, not d/D, so R is false."
+    ],
+    "finalAnswer": "A is true but R is false",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q17"
+  },
+  {
+    "id": "C12P-SQP-2022-23-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A narrow slit is illuminated by a parallel beam of monochromatic light of wavelength λ equal to 6000 Å and the angular width of the central maximum in the resulting diffraction pattern is measured. When the slit is next illuminated by light of wavelength λ', the angular width decreases by 30%. Calculate the value of the wavelength λ'.",
+    "solutionSteps": [
+      "[½ mark] Angular width of central maximum 2φ = 2λ/d",
+      "[½ mark] λ = 6000 Å; new angular width = 0.70 × (2λ/d)",
+      "[½ mark] 2λ'/d = 0.70 × (2λ/d)",
+      "[½ mark] λ' = 0.7 × 6000 = 4200 Å"
+    ],
+    "finalAnswer": "4200 Å",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q24"
+  },
+  {
+    "id": "C12P-SQP-2022-23-33",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Draw the graph showing intensity distribution of fringes with phase angle due to diffraction through a single slit. What is the width of the central maximum in comparison to that of a secondary maximum?\n(b) A ray PQ is incident normally on the face AB of a triangular prism of refracting angle 60° as shown in figure. The prism is made of a transparent material of refractive index 2/√3. Trace the path of the ray as it passes through the prism. Calculate the angle of emergence and the angle of deviation.",
+    "solutionSteps": [
+      "[1 mark] Diagram: intensity versus phase angle for single-slit diffraction (broad central maximum with weaker secondary maxima)",
+      "[1 mark] Width of central maximum is twice that of a secondary maximum",
+      "[1 mark] Diagram: ray PQ enters AB undeviated and meets face AC at angle 60°",
+      "[1 mark] sin C = 1/μ = √3/2 = sin 60°, so C = 60°; the ray grazes along AC, so angle of emergence e = 90°",
+      "[1 mark] i + e = A + δ: 0 + 90° = 60° + δ, so δ = 30°"
+    ],
+    "finalAnswer": "Emergent ray grazes AC (e = 90°); deviation δ = 30°",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q33",
+    "requiresDiagram": true,
+    "diagramDescription": "Triangular prism ABC with apex A (refracting angle 60°); ray PQ falls normally on face AB at Q.",
+    "solutionFigureSpec": "(a) Intensity versus phase angle: central peak with width twice that of the weaker secondary maxima on either side. (b) Ray PQ enters AB undeviated, strikes AC at 60° (equal to critical angle) and emerges along AC."
+  },
+  {
+    "id": "C12P-SQP-2022-23-33B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Diffraction at a single slit (qualitative)",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Write two points of difference between an interference pattern and a diffraction pattern.\n(b) (i) A ray of light incident on face AB of an equilateral glass prism, shows minimum deviation of 30°. Calculate the speed of light through the prism.\n(ii) Find the angle of incidence at face AB so that the emergent ray grazes along the face AC.",
+    "solutionSteps": [
+      "[1 mark] Interference: equally spaced bright and dark bands; diffraction: central maximum twice as wide as the others, with falling intensity",
+      "[1 mark] Interference: superposition of two waves from two narrow slits; diffraction: superposition of a continuous family of waves from each point of a single slit",
+      "[1½ mark] (b)(i) μ = sin[(A + δm)/2]/sin(A/2) = sin 45°/sin 30° = √2; v = c/μ = 3×10⁸/√2 = 2.1×10⁸ m/s",
+      "[1½ mark] (ii) At AC, sin r₂ = 1/μ = 1/√2, so r₂ = 45°; r₁ = A − r₂ = 15°; sin i = μ sin r₁ = √2 sin 15°, so i ≈ 21.5°"
+    ],
+    "finalAnswer": "v = 3×10⁸/√2 ≈ 2.1×10⁸ m/s; i ≈ 21.5°",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q33",
+    "requiresDiagram": true,
+    "diagramDescription": "Equilateral prism ABC drawn without ray (for part (b))."
+  },
+  {
     "id": "C12P-SQP-2025-26-06",
     "classLevel": "12",
     "subject": "Physics",

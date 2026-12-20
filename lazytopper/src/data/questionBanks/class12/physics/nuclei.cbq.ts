@@ -5,6 +5,32 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_NUCLEI_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Given are two nuclei: ³₁H and ³₂He. Justify that these two nuclei have the same radii.\n(b) A scientist hypothesizes the existence of a neutral particle of mass 2.0272 u which consists of two neutrons only. Take mass of neutron = 1.0086 u.\ni. What is the mass defect of this particle?\nii. Can such a particle exist? Give a reason for your answer.",
+    "solutionSteps": [
+      "[1 mark] (a) Nuclear radius R = R₀A^(1/3) depends only on the mass number; both nuclei have A = 3, so the radii are equal",
+      "[1 mark] (b)(i) Δm = 2 × 1.0086 − 2.0272 = −0.0100 u (negative)",
+      "[1 mark] (ii) No: a negative mass defect means negative binding energy, so the two neutrons would not be bound and the particle cannot exist"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(a) same A = 3; (b)(i) −0.0100 u; (ii) cannot exist",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q7"
+  },
+  {
     "id": "C12P-APQ-2022-23-17",
     "classLevel": "12",
     "subject": "Physics",

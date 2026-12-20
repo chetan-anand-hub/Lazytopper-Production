@@ -6,6 +6,8 @@ names the other paper(s); the copy is listed here.
 
 | Id | Source | Reason |
 |---|---|---|
+| C12P-APQ-2021-22T2-01 | CBSE Additional Practice Questions 2021-22 (Term 2) · Q1 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (part (b): photodiode and LED deleted). Self-written steps (no marking scheme supplied for the APQ); mark split follows the printed sub-part structure. |
+| C12P-APQ-2021-22T2-05 | CBSE Additional Practice Questions 2021-22 (Term 2) · Q5 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) / Self-written steps (no marking scheme supplied for the APQ); mark split follows the printed sub-part structure. |
 | C12P-APQ-2022-23-15 | CBSE Additional Practice Questions 2022-23 · Q15 | out of the 2026-27 syllabus: Heisenberg's uncertainty principle is not in the CBSE Class 12 Physics 2026-27 syllabus. |
 | C12P-APQ-2022-23-24B | CBSE Additional Practice Questions 2022-23 · Q24 | out of the 2026-27 syllabus: Nuclear reactor (reproduction factor K and moderators) is deleted from the CBSE Class 12 Physics 2026-27 syllabus. |
 | C12P-CFPQ1-078 | CBSE Competency Focused Practice Questions Vol 1 (2023) · Q78 | out of the 2026-27 syllabus: Earth's magnetic field is deleted in the CBSE 2026-27 Physics syllabus, though the axial magnetic dipole field formula remains in syllabus. |
@@ -126,3 +128,201 @@ names the other paper(s); the copy is listed here.
 | C12P-NCERT-7-ex-6 | NCERT Physics Part 1, Ch 7, Exercise 7.6 | out of the 2026-27 syllabus: Free oscillations of an LC circuit are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: LC oscillations). |
 | C12P-NCERT-10-eg-2 | NCERT Physics Part 2, Ch 10, Example 10.2 | out of the 2026-27 syllabus: Polaroids and polarisation are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation). |
 | C12P-NCERT-10-ex-4 | NCERT Physics Part 2, Ch 10, Exercise 10.4 | duplicate of C12P-APQ-2023-24-S2-18 (similarity 1) |
+| C12P-PYQ-2018-55-1-07B | CBSE Board 2018 · 55/1 · Q7B | out of the 2026-27 syllabus: Out of the 2026-27 syllabus (potentiometer deleted). Also appears as: 55/2 Q10B, 55/3 Q8B. |
+| C12P-PYQ-2018-55-1-15 | CBSE Board 2018 · 55/1 · Q15 | out of the 2026-27 syllabus: Indices 3/2 and 4/3 reconstructed from the scheme (relative index 9/8); the text layer shows only fragments. Part (a) is polarisation by reflection (deleted topic). Also appears as: 55/2 Q16, 55/3 Q17. |
+| C12P-PYQ-2018-55-1-19 | CBSE Board 2018 · 55/1 · Q19 | out of the 2026-27 syllabus: Part (b) uses the law of radioactive decay and half-life (deleted topic). Also appears as: 55/2 Q21, 55/3 Q13. |
+| C12P-PYQ-2018-55-1-20 | CBSE Board 2018 · 55/1 · Q20 | out of the 2026-27 syllabus: Part (b) is Logic gates (deleted topic); part (a) alone would be in syllabus. Also appears as: 55/2 Q22, 55/3 Q12. |
+| C12P-PYQ-2018-55-1-21 | CBSE Board 2018 · 55/1 · Q21 | out of the 2026-27 syllabus: Also appears as: 55/2 Q19, 55/3 Q11. |
+| C12P-PYQ-2018-55-1-25A | CBSE Board 2018 · 55/1 · Q25A | out of the 2026-27 syllabus: Part (b) needs the angle of dip / horizontal-vertical components of the Earth's field (Earth's magnetism, a deleted topic). Also appears as: 55/2 Q26A, 55/3 Q24A. |
+| C12P-PYQ-2019-55-1-1-04 | CBSE Board 2019 · 55/1/1 · Q4 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2019-55-1-1-09A | CBSE Board 2019 · 55/1/1 · Q9A | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) / Also appears as: 55/1/2 Q10A, 55/1/3 Q8A. |
+| C12P-PYQ-2019-55-1-1-14B | CBSE Board 2019 · 55/1/1 · Q14B | out of the 2026-27 syllabus: Also appears as: 55/1/2 Q16B, 55/1/3 Q17B. |
+| C12P-PYQ-2019-55-1-1-21 | CBSE Board 2019 · 55/1/1 · Q21 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2019-55-1-1-22 | CBSE Board 2019 · 55/1/1 · Q22 | out of the 2026-27 syllabus: Also appears as: 55/1/2 Q24, 55/1/3 Q24. Steps follow the official marking scheme (MS 55-1-1) value points and mark split. The official key states that D₂ (band gap 2 eV, less than the 2.08 eV photon energy) will not be able to detect the light; this is physically wrong (a photodiode responds when the photon energy exceeds the band gap, so D₂ detects it, and D₁ and D₃ do not). The physically correct answer is stored; the official key differs. The scheme also allows ½ mark for the identification if the student takes the photon energy as 2 eV. |
+| C12P-PYQ-2019-55-1-1-23A | CBSE Board 2019 · 55/1/1 · Q23A | out of the 2026-27 syllabus: Also appears as: 55/1/2 Q20A, 55/1/3 Q18A. |
+| C12P-PYQ-2019-55-1-2-02 | CBSE Board 2019 · 55/1/2 · Q2 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2019-55-1-2-17 | CBSE Board 2019 · 55/1/2 · Q17 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2019-55-1-3-01 | CBSE Board 2019 · 55/1/3 · Q1 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2019-55-1-3-14 | CBSE Board 2019 · 55/1/3 · Q14 | out of the 2026-27 syllabus: Cyclotron |
+| C12P-PYQ-2019-55-2-1-04 | CBSE Board 2019 · 55/2/1 · Q4 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2019-55-2-1-09B | CBSE Board 2019 · 55/2/1 · Q9B | out of the 2026-27 syllabus: The expression for resolving power belongs to the deleted topic. Also appears as: 55/2/2 Q10B, 55/2/3 Q10B. |
+| C12P-PYQ-2019-55-2-1-11 | CBSE Board 2019 · 55/2/1 · Q11 | out of the 2026-27 syllabus: Rainbow / atmospheric optics is not in the 2026-27 list; logged under the banned sub-topic 'Scattering of light' (nearest). |
+| C12P-PYQ-2019-55-2-1-12 | CBSE Board 2019 · 55/2/1 · Q12 | out of the 2026-27 syllabus: Also appears as: 55/2/3 Q11. |
+| C12P-PYQ-2019-55-2-1-14 | CBSE Board 2019 · 55/2/1 · Q14 | out of the 2026-27 syllabus: Zener diode |
+| C12P-PYQ-2019-55-2-1-15A | CBSE Board 2019 · 55/2/1 · Q15A | out of the 2026-27 syllabus: Also appears as: 55/2/2 Q17A, 55/2/3 Q16A. |
+| C12P-PYQ-2019-55-2-1-15B | CBSE Board 2019 · 55/2/1 · Q15B | out of the 2026-27 syllabus: Part (b) asks about the toroid (deleted); the solenoid field derivation is also qualitative-only in 2026-27. Also appears as: 55/2/2 Q17B, 55/2/3 Q16B. |
+| C12P-PYQ-2019-55-2-1-21A | CBSE Board 2019 · 55/2/1 · Q21A | out of the 2026-27 syllabus: Also appears as: 55/2/2 Q23A, 55/2/3 Q22A. |
+| C12P-PYQ-2019-55-2-1-23 | CBSE Board 2019 · 55/2/1 · Q23 | out of the 2026-27 syllabus: Also appears as: 55/2/2 Q24, 55/2/3 Q20. |
+| C12P-PYQ-2019-55-2-1-25A | CBSE Board 2019 · 55/2/1 · Q25A | out of the 2026-27 syllabus: Part (b) uses the angle of dip (Earth's magnetic elements - deleted topic). Also appears as: 55/2/2 Q26A, 55/2/3 Q27A. |
+| C12P-PYQ-2019-55-2-1-26A | CBSE Board 2019 · 55/2/1 · Q26A | out of the 2026-27 syllabus: Also appears as: 55/2/2 Q27A, 55/2/3 Q25A. |
+| C12P-PYQ-2019-55-2-1-27A | CBSE Board 2019 · 55/2/1 · Q27A | out of the 2026-27 syllabus: Also appears as: 55/2/2 Q25A, 55/2/3 Q26A. |
+| C12P-PYQ-2019-55-2-1-27B | CBSE Board 2019 · 55/2/1 · Q27B | out of the 2026-27 syllabus: Also appears as: 55/2/2 Q25B, 55/2/3 Q26B. |
+| C12P-PYQ-2019-55-2-2-05 | CBSE Board 2019 · 55/2/2 · Q5 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2019-55-2-2-16 | CBSE Board 2019 · 55/2/2 · Q16 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2019-55-2-3-05 | CBSE Board 2019 · 55/2/3 · Q5 | out of the 2026-27 syllabus: Zener diode |
+| C12P-PYQ-2019-55-2-3-13 | CBSE Board 2019 · 55/2/3 · Q13 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2019-55-3-1-11 | CBSE Board 2019 · 55/3/1 · Q11 | out of the 2026-27 syllabus: Also appears as: 55/3/2 Q10, 55/3/3 Q6. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-12 | CBSE Board 2019 · 55/3/1 · Q12 | out of the 2026-27 syllabus: Isotope labels confirmed against the official scheme (²³⁸₉₂U → ²³⁴₉₀Th; ²²₁₁Na → ²²₁₀Ne). Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-15 | CBSE Board 2019 · 55/3/1 · Q15 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-16 | CBSE Board 2019 · 55/3/1 · Q16 | out of the 2026-27 syllabus: Re-checked E2: not a banned string, but class12Physics.ts limits torque on a bar magnet to qualitative treatment only; this is a quantitative oscillation-period derivation, so kept out of syllabus on the limit clause. Coordinator to confirm. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-17 | CBSE Board 2019 · 55/3/1 · Q17 | out of the 2026-27 syllabus: Also appears as: 55/3/2 Q23, 55/3/3 Q21. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-21 | CBSE Board 2019 · 55/3/1 · Q21 | out of the 2026-27 syllabus: Also appears as: 55/3/2 Q24, 55/3/3 Q16. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-23A | CBSE Board 2019 · 55/3/1 · Q23A | out of the 2026-27 syllabus: Also appears as: 55/3/2 Q22A, 55/3/3 Q20A. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-27A | CBSE Board 2019 · 55/3/1 · Q27A | out of the 2026-27 syllabus: Also appears as: 55/3/2 Q26A, 55/3/3 Q25A. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-1-27B | CBSE Board 2019 · 55/3/1 · Q27B | out of the 2026-27 syllabus: Also appears as: 55/3/2 Q26B, 55/3/3 Q25B. Steps follow the official marking scheme (MS 55-3-1) value points and mark split. |
+| C12P-PYQ-2019-55-3-2-21 | CBSE Board 2019 · 55/3/2 · Q21 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-3-2) value points and mark split. |
+| C12P-PYQ-2019-55-3-3-07 | CBSE Board 2019 · 55/3/3 · Q7 | out of the 2026-27 syllabus: Isotope labels confirmed by the official scheme (³²₁₆S, ²⁰₁₀Ne). Steps follow the official marking scheme (MS 55-3-3) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-10 | CBSE Board 2019 · 55/4/1 · Q10 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-1) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-12 | CBSE Board 2019 · 55/4/1 · Q12 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-1) value points and mark split. Graph reading: the I_B = 60 μA curve at V_CE = 12.5 V lies at about 6 mA (the official scheme takes 6 mA); the official scheme writes the base current as "60 mA" in one line, a typo for 60 μA. |
+| C12P-PYQ-2019-55-4-1-14A | CBSE Board 2019 · 55/4/1 · Q14A | out of the 2026-27 syllabus: Also appears as: 55/4/2 Q17A, 55/4/3 Q16A. Steps follow the official marking scheme (MS 55-4-1) value points and mark split. The official key states "decreases" in the headline of (ii) but its own justification (V = E – Ir increases) gives an increased balancing length; the physically correct answer (increases) is stored. |
+| C12P-PYQ-2019-55-4-1-14B | CBSE Board 2019 · 55/4/1 · Q14B | out of the 2026-27 syllabus: Also appears as: 55/4/2 Q17B, 55/4/3 Q16B. Steps follow the official marking scheme (MS 55-4-1) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-18A | CBSE Board 2019 · 55/4/1 · Q18A | out of the 2026-27 syllabus: Resolution part is from the deleted 'resolving power' topic. Also appears as: 55/4/2 Q14A, 55/4/3 Q20A. Steps follow the official marking scheme (MS 55-4-1) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-19A | CBSE Board 2019 · 55/4/1 · Q19A | out of the 2026-27 syllabus: Also appears as: 55/4/2 Q22A, 55/4/3 Q22A. Steps follow the official marking scheme (MS 55-4-1) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-20 | CBSE Board 2019 · 55/4/1 · Q20 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) / Steps follow the official marking scheme (MS 55-4-1) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-23 | CBSE Board 2019 · 55/4/1 · Q23 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-1) value points and mark split. |
+| C12P-PYQ-2019-55-4-1-27B | CBSE Board 2019 · 55/4/1 · Q27B | out of the 2026-27 syllabus: Also appears as: 55/4/2 Q25B, 55/4/3 Q26B. Steps follow the official marking scheme (MS 55-4-1) value points and mark split. Official key says "two maxima and two minima"; strictly, I = 0 at θ = 0, π/2 and π (three zeros if the end-points are counted). |
+| C12P-PYQ-2019-55-4-2-08 | CBSE Board 2019 · 55/4/2 · Q8 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-2) value points and mark split. Graph reading: the I_B = 40 μA curve is at about 5.5–6 mA near V_CE = 10 V; the official scheme takes I_C = 6 mA. |
+| C12P-PYQ-2019-55-4-2-16 | CBSE Board 2019 · 55/4/2 · Q16 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-2) value points and mark split. |
+| C12P-PYQ-2019-55-4-3-09 | CBSE Board 2019 · 55/4/3 · Q9 | out of the 2026-27 syllabus: Resolving-power content is deleted for 2026-27. Steps follow the official marking scheme (MS 55-4-3) value points and mark split. |
+| C12P-PYQ-2019-55-4-3-11 | CBSE Board 2019 · 55/4/3 · Q11 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-3) value points and mark split. |
+| C12P-PYQ-2019-55-4-3-15 | CBSE Board 2019 · 55/4/3 · Q15 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-3) value points and mark split. |
+| C12P-PYQ-2019-55-4-3-24 | CBSE Board 2019 · 55/4/3 · Q24 | out of the 2026-27 syllabus: Steps follow the official marking scheme (MS 55-4-3) value points and mark split. |
+| C12P-PYQ-2019-55-5-1-05A | CBSE Board 2019 · 55/5/1 · Q5A | out of the 2026-27 syllabus: Also appears as: 55/5/2 Q2A, 55/5/3 Q2A. |
+| C12P-PYQ-2019-55-5-1-05B | CBSE Board 2019 · 55/5/1 · Q5B | out of the 2026-27 syllabus: Also appears as: 55/5/2 Q2B, 55/5/3 Q2B. |
+| C12P-PYQ-2019-55-5-1-17A | CBSE Board 2019 · 55/5/1 · Q17A | duplicate of C12P-NCERT-9-ex-19 (explicit) |
+| C12P-PYQ-2019-55-5-1-19 | CBSE Board 2019 · 55/5/1 · Q19 | out of the 2026-27 syllabus: Also appears as: 55/5/2 Q14, 55/5/3 Q14. |
+| C12P-PYQ-2019-55-5-1-23 | CBSE Board 2019 · 55/5/1 · Q23 | out of the 2026-27 syllabus: Also appears as: 55/5/2 Q24, 55/5/3 Q24. |
+| C12P-PYQ-2019-55-5-1-24 | CBSE Board 2019 · 55/5/1 · Q24 | out of the 2026-27 syllabus: Also appears as: 55/5/2 Q19, 55/5/3 Q21. |
+| C12P-PYQ-2019-55-5-1-26B | CBSE Board 2019 · 55/5/1 · Q26B | out of the 2026-27 syllabus: Part (b) is about eddy currents (deleted topic). Also appears as: 55/5/2 Q27B, 55/5/3 Q25B. |
+| C12P-PYQ-2019-55-5-2-03 | CBSE Board 2019 · 55/5/2 · Q3 | out of the 2026-27 syllabus: Official scheme: 'Whether students write yes or no award 1 mark'. |
+| C12P-PYQ-2019-55-5-2-18 | CBSE Board 2019 · 55/5/2 · Q18 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) / Wavelengths read from the page image (the text layer drops them). |
+| C12P-PYQ-2020-55-1-1-03 | CBSE Board 2020 · 55/1/1 · Q3 | out of the 2026-27 syllabus: Official scheme key is (C) 'no current flows in the potentiometer wire at balance'; physically option (B) (no current drawn from the cell) is the usual textbook statement. Official key retained. |
+| C12P-PYQ-2020-55-1-1-06 | CBSE Board 2020 · 55/1/1 · Q6 | out of the 2026-27 syllabus: Resolving power of optical instruments |
+| C12P-PYQ-2020-55-1-1-11 | CBSE Board 2020 · 55/1/1 · Q11 | out of the 2026-27 syllabus: Earth's magnetism |
+| C12P-PYQ-2020-55-1-1-12 | CBSE Board 2020 · 55/1/1 · Q12 | out of the 2026-27 syllabus: Eddy currents |
+| C12P-PYQ-2020-55-1-1-14B | CBSE Board 2020 · 55/1/1 · Q14B | out of the 2026-27 syllabus: Alpha, beta and gamma decay |
+| C12P-PYQ-2020-55-1-1-20 | CBSE Board 2020 · 55/1/1 · Q20 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-1-1-21 | CBSE Board 2020 · 55/1/1 · Q21 | out of the 2026-27 syllabus: Metre bridge |
+| C12P-PYQ-2020-55-1-1-23 | CBSE Board 2020 · 55/1/1 · Q23 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-1-1-33 | CBSE Board 2020 · 55/1/1 · Q33 | out of the 2026-27 syllabus: Official scheme: kinetic energy comes out negative, 'wrong information'; full marks awarded till this step. Out of syllabus (radioactive decay). |
+| C12P-PYQ-2020-55-1-1-34 | CBSE Board 2020 · 55/1/1 · Q34 | out of the 2026-27 syllabus: Zener diode |
+| C12P-PYQ-2020-55-1-1-37A | CBSE Board 2020 · 55/1/1 · Q37A | out of the 2026-27 syllabus: Rated out of syllabus because part (a) asks the resolving power of the telescope (deleted sub-topic). |
+| C12P-PYQ-2020-55-1-2-03 | CBSE Board 2020 · 55/1/2 · Q3 | out of the 2026-27 syllabus: Resolving power of optical instruments |
+| C12P-PYQ-2020-55-1-2-27 | CBSE Board 2020 · 55/1/2 · Q27 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-1-2-29 | CBSE Board 2020 · 55/1/2 · Q29 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-1-3-22B | CBSE Board 2020 · 55/1/3 · Q22B | out of the 2026-27 syllabus: Out of syllabus (beta emission); the scheme accepts any two relevant differences. |
+| C12P-PYQ-2020-55-1-3-29 | CBSE Board 2020 · 55/1/3 · Q29 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-2-1-10 | CBSE Board 2020 · 55/2/1 · Q10 | out of the 2026-27 syllabus: Alpha, beta and gamma decay |
+| C12P-PYQ-2020-55-2-1-13 | CBSE Board 2020 · 55/2/1 · Q13 | out of the 2026-27 syllabus: Resolving power of optical instruments |
+| C12P-PYQ-2020-55-2-1-14 | CBSE Board 2020 · 55/2/1 · Q14 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-2-1-15 | CBSE Board 2020 · 55/2/1 · Q15 | out of the 2026-27 syllabus: Scattering of light |
+| C12P-PYQ-2020-55-2-1-29 | CBSE Board 2020 · 55/2/1 · Q29 | out of the 2026-27 syllabus: PHYS-INGEST-3: Part (b) asks for the metre bridge circuit (class12PhysicsBanned.ts: Metre bridge) |
+| C12P-PYQ-2020-55-2-1-33 | CBSE Board 2020 · 55/2/1 · Q33 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-2-1-34 | CBSE Board 2020 · 55/2/1 · Q34 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-2-1-36A | CBSE Board 2020 · 55/2/1 · Q36A | out of the 2026-27 syllabus: Official scheme gives the direction as 'towards east'. With current towards north and the Earth's field dipping downward (northern hemisphere), F = I l × B points towards the WEST, so the physically correct direction (west) is stored; official key differs. Part (b) uses angle of dip (Earth's magnetism, deleted from 2026-27), so the question is flagged out of syllabus. |
+| C12P-PYQ-2020-55-2-1-36B | CBSE Board 2020 · 55/2/1 · Q36B | out of the 2026-27 syllabus: Part (b) is a cyclotron question (cyclotron deleted from 2026-27 syllabus), so the whole question is flagged out of syllabus; part (a) is in syllabus. |
+| C12P-PYQ-2020-55-2-2-14 | CBSE Board 2020 · 55/2/2 · Q14 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-2-2-26 | CBSE Board 2020 · 55/2/2 · Q26 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-2-2-34 | CBSE Board 2020 · 55/2/2 · Q34 | out of the 2026-27 syllabus: Photodiode (part a) and Zener regulator (part b) are both deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2020-55-2-3-13 | CBSE Board 2020 · 55/2/3 · Q13 | out of the 2026-27 syllabus: Resolving power of optical instruments |
+| C12P-PYQ-2020-55-2-3-15 | CBSE Board 2020 · 55/2/3 · Q15 | out of the 2026-27 syllabus: Scattering of light |
+| C12P-PYQ-2020-55-2-3-26 | CBSE Board 2020 · 55/2/3 · Q26 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-3-1-08 | CBSE Board 2020 · 55/3/1 · Q8 | out of the 2026-27 syllabus: Zener diode |
+| C12P-PYQ-2020-55-3-1-14 | CBSE Board 2020 · 55/3/1 · Q14 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-3-1-18B | CBSE Board 2020 · 55/3/1 · Q18B | out of the 2026-27 syllabus: Eddy currents |
+| C12P-PYQ-2020-55-3-1-21 | CBSE Board 2020 · 55/3/1 · Q21 | out of the 2026-27 syllabus: Potentiometer |
+| C12P-PYQ-2020-55-3-1-25B | CBSE Board 2020 · 55/3/1 · Q25B | out of the 2026-27 syllabus: Resolving power of optical instruments |
+| C12P-PYQ-2020-55-3-1-33 | CBSE Board 2020 · 55/3/1 · Q33 | out of the 2026-27 syllabus: Zener diode |
+| C12P-PYQ-2020-55-3-1-36B | CBSE Board 2020 · 55/3/1 · Q36B | out of the 2026-27 syllabus: Part (a) is a cyclotron (deleted from 2026-27 syllabus), so the question is flagged out of syllabus; part (b) is in syllabus. |
+| C12P-PYQ-2020-55-3-1-37A | CBSE Board 2020 · 55/3/1 · Q37A | out of the 2026-27 syllabus: Polarisation is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2020-55-4-1-13A | CBSE Board 2020 · 55/4/1 · Q13A | out of the 2026-27 syllabus: Metre bridge |
+| C12P-PYQ-2020-55-4-1-13B | CBSE Board 2020 · 55/4/1 · Q13B | out of the 2026-27 syllabus: Potentiometer |
+| C12P-PYQ-2020-55-4-1-14 | CBSE Board 2020 · 55/4/1 · Q14 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-4-1-15 | CBSE Board 2020 · 55/4/1 · Q15 | out of the 2026-27 syllabus: Alpha, beta and gamma decay |
+| C12P-PYQ-2020-55-4-1-17 | CBSE Board 2020 · 55/4/1 · Q17 | out of the 2026-27 syllabus: Earth's magnetism |
+| C12P-PYQ-2020-55-4-1-26A | CBSE Board 2020 · 55/4/1 · Q26A | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-4-1-26B | CBSE Board 2020 · 55/4/1 · Q26B | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-4-1-29 | CBSE Board 2020 · 55/4/1 · Q29 | out of the 2026-27 syllabus: Potentiometer |
+| C12P-PYQ-2020-55-4-1-37A | CBSE Board 2020 · 55/4/1 · Q37A | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-4-1-37B | CBSE Board 2020 · 55/4/1 · Q37B | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2020-55-4-2-11 | CBSE Board 2020 · 55/4/2 · Q11 | out of the 2026-27 syllabus: Alpha, beta and gamma decay |
+| C12P-PYQ-2020-55-4-2-12 | CBSE Board 2020 · 55/4/2 · Q12 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-4-2-20 | CBSE Board 2020 · 55/4/2 · Q20 | out of the 2026-27 syllabus: Earth's magnetism |
+| C12P-PYQ-2020-55-4-2-23 | CBSE Board 2020 · 55/4/2 · Q23 | duplicate of C12P-PYQ-2020-55-4-1-21 (similarity 1) |
+| C12P-PYQ-2020-55-4-3-19 | CBSE Board 2020 · 55/4/3 · Q19 | out of the 2026-27 syllabus: Earth's magnetism |
+| C12P-PYQ-2020-55-5-1-01 | CBSE Board 2020 · 55/5/1 · Q1 | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-5-1-02 | CBSE Board 2020 · 55/5/1 · Q2 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-5-1-05 | CBSE Board 2020 · 55/5/1 · Q5 | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-5-1-23A | CBSE Board 2020 · 55/5/1 · Q23A | out of the 2026-27 syllabus: Polarisation |
+| C12P-PYQ-2020-55-5-1-30 | CBSE Board 2020 · 55/5/1 · Q30 | out of the 2026-27 syllabus: Scheme error: the official key's arithmetic gives 3.9 × 10¹⁴ atoms/year (1.24 × 10⁷ per second); the correct value of λN is 3.9 × 10¹² per year = 1.24 × 10⁵ per second. The physically correct value is stored. |
+| C12P-PYQ-2020-55-5-1-31A | CBSE Board 2020 · 55/5/1 · Q31A | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2020-55-5-1-35B | CBSE Board 2020 · 55/5/1 · Q35B | out of the 2026-27 syllabus: Part (a) is on resolving power of a telescope, which is outside the 2026-27 syllabus, so the whole alternative is flagged out of syllabus; part (b) alone (displacement method for a lens) is in syllabus. |
+| C12P-PYQ-2020-55-5-2-05 | CBSE Board 2020 · 55/5/2 · Q5 | out of the 2026-27 syllabus: The official key accepts (b), (c) or both, since options (b) and (c) state the same relation. |
+| C12P-PYQ-2020-55-5-2-21 | CBSE Board 2020 · 55/5/2 · Q21 | out of the 2026-27 syllabus: Law of radioactive decay and half-life |
+| C12P-PYQ-2020-55-5-2-32 | CBSE Board 2020 · 55/5/2 · Q32 | duplicate of C12P-PYQ-2020-55-5-1-34 (similarity 0.918) |
+| C12P-PYQ-2020-55-5-3-25 | CBSE Board 2020 · 55/5/3 · Q25 | duplicate of C12P-PYQ-2020-55-5-1-27 (similarity 0.933) |
+| C12P-PYQ-2020-55-5-3-28 | CBSE Board 2020 · 55/5/3 · Q28 | out of the 2026-27 syllabus: Scheme error: the official key's arithmetic gives 1.95 × 10¹⁴ atoms/year (6.2 × 10⁶ per second); the correct value of λN is 1.95 × 10¹² per year = 6.2 × 10⁴ per second. The physically correct value is stored. |
+| C12P-PYQ-2020-55-5-3-29B | CBSE Board 2020 · 55/5/3 · Q29B | out of the 2026-27 syllabus: Optoelectronic junction devices |
+| C12P-PYQ-2022-55-1-1-10 | CBSE Board 2022 · 55/1/1 · Q10 | out of the 2026-27 syllabus: LED is deleted from the 2026-27 syllabus (optoelectronic junction devices). |
+| C12P-PYQ-2022-55-1-2-09 | CBSE Board 2022 · 55/1/2 · Q9 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2022-55-2-1-03 | CBSE Board 2022 · 55/2/1 · Q3 | out of the 2026-27 syllabus: Solar cell (optoelectronic junction devices) is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2022-55-2-2-02 | CBSE Board 2022 · 55/2/2 · Q2 | out of the 2026-27 syllabus: Light emitting diode (optoelectronic junction devices) is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2022-55-2-3-01 | CBSE Board 2022 · 55/2/3 · Q1 | out of the 2026-27 syllabus: Solar cell is deleted from the 2026-27 syllabus (optoelectronic junction devices). |
+| C12P-PYQ-2022-55-3-1-05 | CBSE Board 2022 · 55/3/1 · Q5 | out of the 2026-27 syllabus: Solar cell is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2022-55-3-2-02 | CBSE Board 2022 · 55/3/2 · Q2 | out of the 2026-27 syllabus: Photodiode (optoelectronic junction devices) is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2022-55-4-1-02A | CBSE Board 2022 · 55/4/1 · Q2A | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2022-55-4-1-03 | CBSE Board 2022 · 55/4/1 · Q3 | out of the 2026-27 syllabus: LED is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2022-55-4-1-05 | CBSE Board 2022 · 55/4/1 · Q5 | out of the 2026-27 syllabus: Part (c) (photodiode) is deleted from the 2026-27 syllabus, so the question as printed is out of syllabus; parts (a) and (b) are in syllabus. |
+| C12P-PYQ-2022-55-5-1-03 | CBSE Board 2022 · 55/5/1 · Q3 | out of the 2026-27 syllabus: Photodiode is deleted from the 2026-27 syllabus. |
+| C12P-PYQ-2022-55-5-3-05 | CBSE Board 2022 · 55/5/3 · Q5 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2022-COMPTT-55-6-3-07 | CBSE Compartment 2022 · 55/6/3 · Q7 | out of the 2026-27 syllabus: Reaction is an alpha decay; kept as a mass-defect question. Radioactivity sub-topics are deleted in 2026-27, so flagged out of syllabus. |
+| C12P-PYQ-2023-55-1-2-25 | CBSE Board 2023 · 55/1/2 · Q25 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2023-55-2-3-19 | CBSE Board 2023 · 55/2/3 · Q19 | duplicate of C12P-PYQ-2023-55-2-1-22 (similarity 1) |
+| C12P-PYQ-2023-55-3-1-12 | CBSE Board 2023 · 55/3/1 · Q12 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2023-55-5-2-30A | CBSE Board 2023 · 55/5/2 · Q30A | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) / Official scheme lists the second line as n = 4 → 2 and 1/λ = 3R/16 and the first line as 5R/36, giving 6562.35 Å (scheme's printed ratio steps are garbled). |
+| C12P-PYQ-2023-COMPTT-55-C-1-30A | CBSE Compartment 2023 · 55/C/1 · Q30A | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) / Marks per scheme: 0.5 + (0.5+0.5) + (0.5+0.5) + 0.5 = 3. |
+| C12P-PYQ-2023-COMPTT-55-C-2-26 | CBSE Compartment 2023 · 55/C/2 · Q26 | out of the 2026-27 syllabus: PHYS-INGEST-3: Uses the Earth's horizontal magnetic field (class12PhysicsBanned.ts: Earth's magnetism) |
+| C12P-PYQ-2023-COMPTT-55-C-3-30 | CBSE Compartment 2023 · 55/C/3 · Q30 | out of the 2026-27 syllabus: Part (b) requires the sub-topic Eddy currents, which is excluded from the 2026-27 syllabus, so the whole row is flagged out of syllabus. |
+| C12P-PYQ-2025-55-4-2-20 | CBSE Board 2025 · 55/4/2 · Q20 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-PYQ-2026-COMPTT-55-7-1-15 | CBSE Compartment 2026 · 55/7/1 · Q15 | out of the 2026-27 syllabus: PHYS-INGEST-3: Free-neutron beta decay (class12PhysicsBanned.ts: Radioactivity / Alpha, beta and gamma decay) |
+| C12P-SQP-2018-19-07 | CBSE Sample Question Paper 2018-19 · Q7 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (potentiometer deleted). |
+| C12P-SQP-2018-19-07B | CBSE Sample Question Paper 2018-19 · Q7 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (metre bridge theory deleted). |
+| C12P-SQP-2018-19-11 | CBSE Sample Question Paper 2018-19 · Q11 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (logic gates deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2018-19-12 | CBSE Sample Question Paper 2018-19 · Q12 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (communication systems deleted); filed under Chapter-8 as the nearest of the 14 chapter keys (original paper: line-of-sight range). |
+| C12P-SQP-2018-19-18B | CBSE Sample Question Paper 2018-19 · Q18 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (LC oscillations deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2018-19-19B | CBSE Sample Question Paper 2018-19 · Q19 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (resolving power deleted). |
+| C12P-SQP-2018-19-24 | CBSE Sample Question Paper 2018-19 · Q24 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (communication systems deleted); filed under Chapter-8 as the nearest of the 14 chapter keys (original paper: amplitude modulation). |
+| C12P-SQP-2018-19-25B | CBSE Sample Question Paper 2018-19 · Q25 | out of the 2026-27 syllabus: PHYS-INGEST-3: Asks for the magnetic intensity H and orientation in the magnetic meridian (Earth's magnetism, class12PhysicsBanned.ts) / Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2018-19-26B | CBSE Sample Question Paper 2018-19 · Q26 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (polarisation deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2018-19-27 | CBSE Sample Question Paper 2018-19 · Q27 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (transistor deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2018-19-27B | CBSE Sample Question Paper 2018-19 · Q27 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (optoelectronic devices deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2019-20-08 | CBSE Sample Question Paper 2019-20 · Q8 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (polarisation deleted). |
+| C12P-SQP-2019-20-11 | CBSE Sample Question Paper 2019-20 · Q11 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism deleted). |
+| C12P-SQP-2019-20-11B | CBSE Sample Question Paper 2019-20 · Q11 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism deleted). |
+| C12P-SQP-2019-20-17 | CBSE Sample Question Paper 2019-20 · Q17 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Zener diode deleted). |
+| C12P-SQP-2019-20-18 | CBSE Sample Question Paper 2019-20 · Q18 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (radioactivity deleted). |
+| C12P-SQP-2019-20-20 | CBSE Sample Question Paper 2019-20 · Q20 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (LED deleted). |
+| C12P-SQP-2019-20-20B | CBSE Sample Question Paper 2019-20 · Q20 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (LED deleted). |
+| C12P-SQP-2019-20-24 | CBSE Sample Question Paper 2019-20 · Q24 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (polarisation deleted). |
+| C12P-SQP-2019-20-27B | CBSE Sample Question Paper 2019-20 · Q27 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (photodiode deleted). Scheme computes 2.06 eV (wavelength read as 6000 Å); conclusion is the same for 6000 nm. |
+| C12P-SQP-2019-20-28 | CBSE Sample Question Paper 2019-20 · Q28 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (potentiometer deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2019-20-32 | CBSE Sample Question Paper 2019-20 · Q32 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (resolving power deleted). |
+| C12P-SQP-2019-20-36B | CBSE Sample Question Paper 2019-20 · Q36 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (cyclotron deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2020-21-07 | CBSE Sample Question Paper 2020-21 · Q7 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (radioactive decay deleted). |
+| C12P-SQP-2020-21-07B | CBSE Sample Question Paper 2020-21 · Q7 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (radioactive decay deleted). |
+| C12P-SQP-2020-21-10 | CBSE Sample Question Paper 2020-21 · Q10 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (optoelectronic devices deleted). |
+| C12P-SQP-2020-21-20 | CBSE Sample Question Paper 2020-21 · Q20 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (LED deleted). |
+| C12P-SQP-2020-21-24 | CBSE Sample Question Paper 2020-21 · Q24 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism deleted). Scheme gives value points only; step wording expanded from its value points. |
+| C12P-SQP-2020-21-24B | CBSE Sample Question Paper 2020-21 · Q24 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism deleted). |
+| C12P-SQP-2021-22T1-08 | CBSE Sample Question Paper 2021-22 Term 1 · Q8 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (potentiometer deleted). |
+| C12P-SQP-2021-22T1-16 | CBSE Sample Question Paper 2021-22 Term 1 · Q16 | out of the 2026-27 syllabus: PHYS-INGEST-3: The answer is electromagnetic damping by eddy currents (class12PhysicsBanned.ts: Eddy currents) |
+| C12P-SQP-2021-22T1-18 | CBSE Sample Question Paper 2021-22 Term 1 · Q18 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism / angle of dip deleted). |
+| C12P-SQP-2021-22T1-19 | CBSE Sample Question Paper 2021-22 Term 1 · Q19 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism deleted). |
+| C12P-SQP-2021-22T1-37 | CBSE Sample Question Paper 2021-22 Term 1 · Q37 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (potentiometer deleted). |
+| C12P-SQP-2021-22T1-47 | CBSE Sample Question Paper 2021-22 Term 1 · Q47 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (Earth's magnetism deleted). |
+| C12P-SQP-2021-22T2-02 | CBSE Sample Question Paper 2021-22 Term 2 · Q2 | duplicate of C12P-EXEMP-12-vsa-18 (explicit) |
+| C12P-SQP-2021-22T2-03 | CBSE Sample Question Paper 2021-22 Term 2 · Q3 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (optoelectronic devices deleted). |
+| C12P-SQP-2021-22T2-06 | CBSE Sample Question Paper 2021-22 Term 2 · Q6 | duplicate of C12P-NCERT-13-ex-8 (explicit) |
+| C12P-SQP-2022-23-21B | CBSE Sample Question Paper 2022-23 · Q21 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
+| C12P-SQP-2022-23-35 | CBSE Sample Question Paper 2022-23 · Q35 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (LED / optoelectronic devices deleted). |
+| C12P-SQP-2022-23-35B | CBSE Sample Question Paper 2022-23 · Q35 | out of the 2026-27 syllabus: Case is LED-based; flagged out of syllabus as a whole. |

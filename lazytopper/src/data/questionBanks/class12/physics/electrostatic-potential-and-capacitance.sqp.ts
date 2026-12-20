@@ -5,6 +5,509 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Dielectrics and electric polarisation",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "State the SI unit of the electric polarization vector P",
+    "solutionSteps": [
+      "[1 mark] The SI unit of polarisation (dipole moment per unit volume) is C/m²."
+    ],
+    "finalAnswer": "C/m²",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q1",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2018-19-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A particle, having a charge +5 μC, is initially at rest at the point x = 30 cm on the x axis. The particle begins to move due to the presence of a charge Q that is kept fixed at the origin. Find the kinetic energy of the particle at the instant it has moved 15 cm from its initial position if (a) Q = +15 μC and (b) Q = −15 μC",
+    "solutionSteps": [
+      "[½ mark] Energy conservation: U_i + K_i = U_f + K_f",
+      "[½ mark] K_f = kQq(1/r_i − 1/r_f)",
+      "[½ mark] (a) Q = +15 μC: q moves away, r_f = 45 cm: K_f = 9×10⁹ × 15×10⁻⁶ × 5×10⁻⁶ (1/0.30 − 1/0.45)",
+      "[½ mark] K_f = 0.75 J",
+      "[½ mark] (b) Q = −15 μC: q moves towards Q, r_f = 15 cm: K_f = 9×10⁹ × (−15×10⁻⁶) × 5×10⁻⁶ (1/0.30 − 1/0.15)",
+      "[½ mark] K_f = 2.25 J"
+    ],
+    "finalAnswer": "(a) 0.75 J; (b) 2.25 J",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q13"
+  },
+  {
+    "id": "C12P-SQP-2018-19-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "(a) An electric dipole is kept first to the left and then to the right of a negatively charged infinite plane sheet having a uniform surface charge density. The arrows p₁ and p₂ show the directions of its electric dipole moment in the two cases. Identify for each case, whether the dipole is in stable or unstable equilibrium. Justify each answer.\n(b) Next, the dipole is kept in a similar way (as shown), near an infinitely long straight wire having uniform negative linear charge density. Will the dipole be in equilibrium at these two positions? Justify your answer.",
+    "solutionSteps": [
+      "[½ mark] (a) p₁: stable equilibrium; p₂: unstable equilibrium",
+      "[1 mark] The field on either side points towards the negative sheet and its magnitude is independent of distance; for p₁ the dipole moment and field are parallel, for p₂ antiparallel",
+      "[½ mark] (b) The dipole will not be in equilibrium at either position",
+      "[½ mark] The field of an infinite straight charged wire is non-uniform (E ∝ 1/r)",
+      "[½ mark] So there is a net non-zero force on the dipole in each case"
+    ],
+    "finalAnswer": "(a) p₁ stable, p₂ unstable; (b) not in equilibrium",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q14",
+    "requiresDiagram": true,
+    "diagramDescription": "Dipole moments p₁ and p₂ (arrows) placed to the left and right of an infinite charged plane sheet; second drawing: p₁ and p₂ on either side of an infinitely long straight charged wire."
+  },
+  {
+    "id": "C12P-SQP-2019-20-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Electric potential and potential difference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The electric potential of earth is taken to be zero because earth is a good",
+    "options": [
+      "Insulator",
+      "conductor",
+      "semiconductor",
+      "dielectric"
+    ],
+    "answer": "conductor",
+    "solutionSteps": [
+      "[1 mark] Option (B): the Earth is a good conductor, so it remains at a constant (zero) potential."
+    ],
+    "finalAnswer": "conductor",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q2"
+  },
+  {
+    "id": "C12P-SQP-2019-20-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Energy stored in a capacitor",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Find total energy stored in capacitors given in the circuit",
+    "solutionSteps": [
+      "[1 mark] C₂ and C₃ in series: 1/C' = 1/2 + 1/2 = 1, so C' = 1 μF; in parallel with C₄ = 1 μF gives C'' = 2 μF",
+      "[½ mark] C'' in series with C₅ = 2 μF gives 1 μF; in parallel with C₁ = 1 μF gives C_eq = 2 μF",
+      "[½ mark] Energy stored U = ½C_eq V² = ½ × 2×10⁻⁶ × 6² = 36×10⁻⁶ J"
+    ],
+    "finalAnswer": "36 μJ",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q22",
+    "requiresDiagram": true,
+    "diagramDescription": "Circuit with a 6 V battery and capacitors of 1 μF, 2 μF, 1 μF, 2 μF and 2 μF in a series-parallel network (diagonal dashed lines show the connection of the middle branch)."
+  },
+  {
+    "id": "C12P-SQP-2019-20-35B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Define electrostatic potential at a point. Write its SI unit. Three charges q₁, q₂ and q₃ are kept respectively at points A, B and C as shown in figures. Write the expression for electrostatic potential energy of the system.\n(b) Depict the equipotential surfaces due to (i) an electric dipole (ii) two identical negative charges separated by a small distance.",
+    "solutionSteps": [
+      "[1 mark] (a) Electrostatic potential at a point is the work done per unit positive charge in bringing it from infinity to that point; SI unit joule/coulomb (volt)",
+      "[2 mark] U = (1/4πε₀)[q₁q₂/r₁₂ + q₂q₃/r₂₃ + q₁q₃/r₁₃]",
+      "[1 mark] (b)(i) Diagram: equipotential surfaces of an electric dipole",
+      "[1 mark] (b)(ii) Diagram: equipotential surfaces of two identical negative charges"
+    ],
+    "finalAnswer": "U = (1/4πε₀)(q₁q₂/r₁₂ + q₂q₃/r₂₃ + q₁q₃/r₁₃)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q35",
+    "requiresDiagram": true,
+    "diagramDescription": "Triangle with charges q₁ at A, q₂ at B, q₃ at C and sides r₁₂, r₁₃ and r₂₃.",
+    "solutionFigureSpec": "(i) Dipole equipotentials: curved surfaces around each charge with the central plane at zero potential; (ii) two identical negative charges: closed surfaces around each charge merging into oval surfaces enclosing both, with a neutral point midway."
+  },
+  {
+    "id": "C12P-SQP-2020-21-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Electric potential and potential difference",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion(A): Electric field is always normal to equipotential surfaces and along the direction of decreasing order of potential. Reason(R): Negative gradient of electric potential is electric field.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "Both A and R are true and R is the correct explanation of A",
+    "solutionSteps": [
+      "[1 mark] Option (A): E = −dV/dr is normal to equipotentials and points towards decreasing potential; R explains A."
+    ],
+    "finalAnswer": "Both A and R are true and R is the correct explanation of A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q12"
+  },
+  {
+    "id": "C12P-SQP-2020-21-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Understanding",
+    "questionText": "Deduce an expression for the potential energy of a system of two point charges q₁ and q₂ located at positions r₁ and r₂ respectively in an external field (E).",
+    "solutionSteps": [
+      "[1 mark] Work done in bringing q₁ from infinity to r₁ in the external field = q₁V(r₁); then q₂ to r₂ = q₂V(r₂) plus work against the field of q₁",
+      "[1 mark] U = q₁V(r₁) + q₂V(r₂) + q₁q₂/(4πε₀r₁₂), r₁₂ = |r₁ − r₂|"
+    ],
+    "finalAnswer": "U = q₁V(r₁) + q₂V(r₂) + q₁q₂/(4πε₀r₁₂)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q19"
+  },
+  {
+    "id": "C12P-SQP-2020-21-19B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Establish the relation between electric field and electric potential at a point. Draw the equipotential surface for an electric field pointing in +Z direction with its magnitude increasing at constant rate along –Z direction",
+    "solutionSteps": [
+      "[1 mark] Work done in moving a unit test charge through dr against E: dV = −E·dr, so E = −dV/dr (field points in the direction of decreasing potential)",
+      "[1 mark] Diagram: equipotential surfaces are planes perpendicular to z, spaced closer together as the field strength increases along −Z"
+    ],
+    "finalAnswer": "E = −dV/dr; equipotentials are horizontal planes crowded towards −Z",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q19",
+    "solutionFigureSpec": "Vertical Z axis with arrow +Z showing field direction; horizontal planes (equipotentials) drawn with progressively smaller spacing as one moves along −Z."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electric dipole of moment p is placed parallel to the uniform electric field. The amount of work done in rotating the dipole by 90° is-",
+    "options": [
+      "2pE",
+      "pE",
+      "pE/2",
+      "Zero"
+    ],
+    "answer": "pE",
+    "solutionSteps": [
+      "[1 mark] Option (B): W = pE(cos θ₁ − cos θ₂) = pE(cos 0° − cos 90°) = pE."
+    ],
+    "finalAnswer": "pE",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q3"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Combination of capacitors in series and in parallel",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Three capacitors 2µF, 3µF and 6µF are joined in series with each other. The equivalent capacitance is-",
+    "options": [
+      "1/2 µF",
+      "1 µF",
+      "2 µF",
+      "11 µF"
+    ],
+    "answer": "1 µF",
+    "solutionSteps": [
+      "[1 mark] Option (B): 1/C = 1/2 + 1/3 + 1/6 = (3 + 2 + 1)/6 = 1, so C = 1 µF."
+    ],
+    "finalAnswer": "1 µF",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A capacitor plates are charged by a battery with 'V' volts. After charging battery is disconnected and a dielectric slab with dielectric constant 'K' is inserted between its plates, the potential across the plates of a capacitor will become",
+    "options": [
+      "Zero",
+      "V/2",
+      "V/K",
+      "KV"
+    ],
+    "answer": "V/K",
+    "solutionSteps": [
+      "[1 mark] Option (C): charge Q stays constant; C' = KC, so V' = Q/C' = V/K."
+    ],
+    "finalAnswer": "V/K",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q7"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-28",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Consider an uncharged conducting sphere. A positive point charge is placed outside the sphere. The net charge on the sphere is then,",
+    "options": [
+      "negative and uniformly distributed over the surface of sphere",
+      "positive and uniformly distributed over the surface of sphere",
+      "negative and appears at a point the surface of sphere closest to point charge.",
+      "Zero"
+    ],
+    "answer": "Zero",
+    "solutionSteps": [
+      "[1 mark] Option (D): equal and opposite charges are induced on the near and far sides, but the net charge on the sphere remains zero."
+    ],
+    "finalAnswer": "Zero",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q28"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Three Charges 2q, -q and -q lie at vertices of a triangle. The value of E and V at centroid of triangle will be-",
+    "options": [
+      "E≠0 and V≠0",
+      "E=0 and V=0",
+      "E≠0 and V=0",
+      "E=0 and V≠0"
+    ],
+    "answer": "E≠0 and V=0",
+    "solutionSteps": [
+      "[1 mark] Option (C): at the centroid all charges are at the same distance r: V = k(2q − q − q)/r = 0, but the field contributions do not cancel, so E ≠ 0."
+    ],
+    "finalAnswer": "E≠0 and V=0",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q29"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-33",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "A solid spherical conductor has charge +Q and radius R. It is surrounded by a solid spherical shell with charge -Q, inner radius 2R, and outer radius 3R. Which of the following statements is true?",
+    "options": [
+      "The electric potential has a maximum magnitude at C and the electric field has a maximum magnitude at A",
+      "The electric potential has a maximum magnitude at D and the electric field has a maximum magnitude at B.",
+      "The electric potential at A is zero and the electric field has a maximum magnitude at D.",
+      "Both the electric potential and electric field achieve a maximum magnitude at B."
+    ],
+    "answer": "Both the electric potential and electric field achieve a maximum magnitude at B.",
+    "solutionSteps": [
+      "[1 mark] Option (D): as per the official scheme the field is largest and the potential has its maximum magnitude on the surface of the inner sphere (point B); the other statements are incorrect."
+    ],
+    "finalAnswer": "Both the electric potential and electric field achieve a maximum magnitude at B.",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q33",
+    "requiresDiagram": true,
+    "diagramDescription": "Solid sphere (radius R) at the centre, surrounded by a concentric thick shell (inner radius 2R, outer radius 3R); points A, B, C, D marked at the centre, the surface of the inner sphere, a point in the gap region and the outer surface; scale showing R, 2R, 3R.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-46",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): An electron has a high potential energy when it is at a location associated with a more negative value of potential, and a low potential energy when at a location associated with a more positive potential. Reason (R): Electrons move from a region of higher potential to region of lower potential.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "A is true but R is false",
+    "solutionSteps": [
+      "[1 mark] Option (C): A is true (U = qV with q negative), but R is false because electrons move from low potential to high potential."
+    ],
+    "finalAnswer": "A is true but R is false",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q46"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-51",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A free electron and a free proton are placed between two oppositely charged parallel plates. Both are closer to the positive plate than the negative plate. Which of the following statements is true? I. The force on the proton is greater than the force on the electron. II. The potential energy of the proton is greater than that of the electron. III. The potential energy of the proton and the electron is the same.",
+    "options": [
+      "I only",
+      "II only",
+      "III and I only",
+      "II and I only"
+    ],
+    "answer": "II only",
+    "solutionSteps": [
+      "[1 mark] Option (B): forces are equal (F = qE, same |q|, same E); the proton, being nearer the positive plate (higher potential), has the larger potential energy U = qV, so only II is true."
+    ],
+    "finalAnswer": "II only",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q51",
+    "requiresDiagram": true,
+    "diagramDescription": "Two parallel plates: positive plate (top) and negative plate (bottom) with a proton and an electron both located near the positive plate."
+  },
+  {
+    "id": "C12P-SQP-2022-23-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The electric potential on the axis of an electric dipole at a distance 'r from it's centre is V. Then the potential at a point at the same distance on its equatorial line will be",
+    "options": [
+      "2V",
+      "-V",
+      "V/2",
+      "Zero"
+    ],
+    "answer": "Zero",
+    "solutionSteps": [
+      "[1 mark] Option (D): potential on the equatorial line of a dipole is zero."
+    ],
+    "finalAnswer": "Zero",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q2"
+  },
+  {
+    "id": "C12P-SQP-2022-23-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Electric potential and potential difference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The electric potential V as a function of distance X is shown in the figure. The graph of the magnitude of electric field intensity E as a function of X is",
+    "options": [
+      "Graph (i): constant magnitude of E from 0 to 2, zero from 2 to 4, constant magnitude from 4 to 6 (E plotted negative for 0–2 and positive for 4–6)",
+      "Graph (ii): E rising linearly from 0 to 2, then a linearly varying section from 4 to 6",
+      "Graph (iii): constant positive E from 0 to 2, zero from 2 to 4, constant negative E from 4 to 6",
+      "Graph (iv): constant positive E from 0 to 6 beyond which E is negative"
+    ],
+    "answer": "Graph (i): constant magnitude of E from 0 to 2, zero from 2 to 4, constant magnitude from 4 to 6 (E plotted negative for 0–2 and positive for 4–6)",
+    "solutionSteps": [
+      "[1 mark] Option (A): E = −dV/dx: V rises linearly from 0 to 2 (constant field in one sense), is constant from 2 to 4 (E = 0) and falls linearly from 4 to 6 (constant field in the opposite sense); this matches graph (i) as marked in the scheme."
+    ],
+    "finalAnswer": "Graph (i): constant magnitude of E from 0 to 2, zero from 2 to 4, constant magnitude from 4 to 6 (E plotted negative for 0–2 and positive for 4–6)",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q15",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of V versus X: V rises linearly from 0 at X=0 to a maximum at X=2, stays constant from X=2 to 4, then falls linearly to zero at X=6. Four candidate E-versus-X graphs (i)-(iv) are given as options."
+  },
+  {
+    "id": "C12P-SQP-2022-23-31",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Draw equipotential surfaces for (i) an electric dipole and (ii) two identical positive charges placed near each other.\n(b) In a parallel plate capacitor with air between the plates, each plate has an area of 6 × 10⁻³ m² and the separation between the plates is 3 mm.\n(i) Calculate the capacitance of the capacitor.\n(ii) If the capacitor is connected to 100 V supply, what would be the charge on each plate?\n(iii) How would charge on the plate be affected if a 3 mm thick mica sheet of k=6 is inserted between the plates while the voltage supply remains connected?",
+    "solutionSteps": [
+      "[1 mark] Diagram: equipotential surfaces for an electric dipole",
+      "[1 mark] Diagram: equipotential surfaces for two identical positive charges",
+      "[1 mark] (b)(i) C = ε₀A/d = 8.85×10⁻¹² × 6×10⁻³ / 3×10⁻³ = 17.7×10⁻¹² F",
+      "[1 mark] (ii) Q = CV = 17.7×10⁻¹² × 100 = 17.7×10⁻¹⁰ C",
+      "[1 mark] (iii) With V constant, Q' = KQ = 6 × 17.7×10⁻¹⁰ = 1.062×10⁻⁸ C (charge increases six times)"
+    ],
+    "finalAnswer": "C = 17.7 pF; Q = 17.7×10⁻¹⁰ C; Q' = 1.062×10⁻⁸ C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q31",
+    "solutionFigureSpec": "(i) Dipole: family of curved equipotential surfaces perpendicular to field lines, plane midway (equatorial) at zero potential; (ii) two like charges: closed oval surfaces around each charge merging into a figure-eight/outer ovals further away, with a saddle point midway."
+  },
+  {
     "id": "C12P-SQP-2025-26-01",
     "classLevel": "12",
     "subject": "Physics",

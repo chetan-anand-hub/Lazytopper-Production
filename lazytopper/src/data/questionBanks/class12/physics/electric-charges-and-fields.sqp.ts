@@ -5,6 +5,395 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2019-20-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A charge q is placed at the point of intersection of body diagonals of a cube. The electric flux passing through any one of its face is",
+    "options": [
+      "q/6ε₀",
+      "3q/ε₀",
+      "6q/ε₀",
+      "q/8ε₀"
+    ],
+    "answer": "q/6ε₀",
+    "solutionSteps": [
+      "[1 mark] Option (A): total flux = q/ε₀ through the six identical faces, so each face gets q/6ε₀."
+    ],
+    "finalAnswer": "q/6ε₀",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q1"
+  },
+  {
+    "id": "C12P-SQP-2019-20-35",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Using Gauss's law, derive expression for intensity of electric field at any point near the infinitely long straight uniformly charged wire.\n(b) The electric field components in the following figure are Ex = αx, Ey = 0, Ez = 0; in which α = 400 N/C m. Calculate (i) the electric flux through the cube, and (ii) the charge within the cube assume that a = 0.1 m.",
+    "solutionSteps": [
+      "[1 mark] (a) Gaussian surface: coaxial cylinder of radius r and length L around the line charge (linear density λ)",
+      "[1 mark] Flux only through the curved surface: E × 2πrL = λL/ε₀",
+      "[1 mark] E = λ/(2πε₀r)",
+      "[1 mark] (b)(i) Flux only through the faces perpendicular to x: φ = −(400a)a² + (400 × 2a)a² = 400a³ = 400 × (0.1)³ = 0.4 N m²/C",
+      "[1 mark] (ii) q = ε₀φ = 8.85×10⁻¹² × 0.4 = 3.54×10⁻¹² C"
+    ],
+    "finalAnswer": "E = λ/2πε₀r; φ = 0.4 N m²/C; q = 3.54×10⁻¹² C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q35",
+    "requiresDiagram": true,
+    "diagramDescription": "Cube of side a with one edge along the x-axis; unit normals n_L (left face) and n_R (right face) shown along ∓x, axes x, y, z."
+  },
+  {
+    "id": "C12P-SQP-2020-21-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Torque on a dipole in a uniform electric field",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion(A): In a nonuniform electric field, a dipole will have translatory as well as rotatory motion. Reason(R): In a nonuniform electric field, a dipole experiences a force as well as torque.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "Both A and R are true and R is the correct explanation of A",
+    "solutionSteps": [
+      "[1 mark] Option (A): in a non-uniform field a dipole experiences a net force (translation) and a torque (rotation); R explains A."
+    ],
+    "finalAnswer": "Both A and R are true and R is the correct explanation of A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q11"
+  },
+  {
+    "id": "C12P-SQP-2020-21-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Faraday Cage: A Faraday cage or Faraday shield is an enclosure made of a conducting material. The fields within a conductor cancel out with any external fields, so the electric field within the enclosure is zero. These Faraday cages act as big hollow conductors you can put things in to shield them from electrical fields. Any electrical shocks the cage receives, pass harmlessly around the outside of the cage.\n(Attempt any 4 sub-parts.)\n1. Which of the following material can be used to make a Faraday cage? a) Plastic b) Glass c) Copper d) Wood\n2. Example of a real-world Faraday cage is a) car b) plastic box c) lightning rod d) metal rod\n3. What is the electrical force inside a Faraday cage when it is struck by lightning? a) The same as the lightning b) Half that of the lightning c) Zero d) A quarter of the lightning\n4. An isolated point charge +q is placed inside the Faraday cage. Its surface must have charge equal to- a) Zero b) +q c) -q d) +2q\n5. A point charge of 2C is placed at centre of Faraday cage in the shape of cube with surface of 9 cm edge. The number of electric field lines passing through the cube normally will be- a) 1.9×10⁵ Nm²/C entering the surface b) 1.9×10⁵ Nm²/C leaving the surface c) 2.0×10⁵ Nm²/C leaving the surface d) 2.0×10⁵ Nm²/C entering the surface",
+    "solutionSteps": [
+      "[1 mark] 1. (c) Copper: a conducting material is needed",
+      "[1 mark] 2. (a) car: a metal car body acts as a Faraday cage",
+      "[1 mark] 3. (c) Zero: the field inside a conducting enclosure vanishes",
+      "[1 mark] 4. (a) per the scheme; (the induced charge on the inner surface is −q)",
+      "[0 mark] 5. (b) 1.9×10⁵ Nm²/C leaving the surface (optional fifth part; attempt any four)"
+    ],
+    "finalAnswer": "1-c, 2-a, 3-c, 4-a, 5-b",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q15",
+    "requiresDiagram": true,
+    "diagramDescription": "Photograph of a metal-mesh Faraday cage and a closed metal container.",
+    "pinEligible": false,
+    "pinNote": "internal-choice"
+  },
+  {
+    "id": "C12P-SQP-2020-21-31",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "a) State Gauss's law in electrostatics. Show that with help of suitable figure that outward flux due to a point charge Q, in vacuum within gaussian surface, is independent of its size and shape.\nb) In the figure there are three infinite long thin sheets having surface charge density +2σ, -2σ and +σ respectively. Give the magnitude and direction of electric field at a point to the left of sheet of charge density +2σ and to the right of sheet of charge density +σ.",
+    "solutionSteps": [
+      "[1 mark] (a) Gauss's law: the total electric flux through a closed surface equals (1/ε₀) times the net charge enclosed",
+      "[2 mark] Proof: flux through a small solid-angle element dS is Q dΩ/4πε₀ independent of distance and shape; summing over 4π solid angle gives Q/ε₀ for any closed surface",
+      "[1 mark] (b) Left of the +2σ sheet: E = σ/2ε₀ directed towards the left",
+      "[1 mark] Right of the +σ sheet: E = σ/2ε₀ directed towards the right"
+    ],
+    "finalAnswer": "Flux = Q/ε₀; left: σ/2ε₀ (left); right: σ/2ε₀ (right)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q31",
+    "requiresDiagram": true,
+    "diagramDescription": "Three parallel infinite sheets A, B, C labelled with surface charge densities 2σ, −2σ and σ and regions A, B, C, D indicated.",
+    "solutionFigureSpec": "Spherical and irregular closed surfaces enclosing point charge Q with a cone of small solid angle dΩ cutting area elements dS₁, dS₂ at distances r₁, r₂."
+  },
+  {
+    "id": "C12P-SQP-2020-21-31B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Torque on a dipole in a uniform electric field",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "a) Define an ideal electric dipole. Give an example.\nb) Derive an expression for the torque experienced by an electric dipole in a uniform electric field. What is net force acting on this dipole.\nc) An electric dipole of length 2cm is placed with its axis making an angle of 60° with respect to uniform electric field of 10⁵ N/C. If it experiences a torque of 8√3 Nm, calculate the (i) magnitude of charge on the dipole, and its potential energy.",
+    "solutionSteps": [
+      "[½ mark] (a) Ideal dipole: a pair of equal and opposite point charges separated by a very small distance (p = q·2a finite, 2a → 0)",
+      "[½ mark] Example: a water (H₂O) molecule / HCl molecule",
+      "[2 mark] (b) Forces qE and −qE form a couple: torque τ = qE·2a sin θ = pE sin θ (τ = p × E); net force is zero",
+      "[1 mark] (c)(i) p = τ/(E sin θ) = 8√3/(10⁵ × √3/2) = 16×10⁻⁵ C m; q = p/2a = 8×10⁻³ C",
+      "[1 mark] (c)(ii) U = −pE cos θ = −16×10⁻⁵ × 10⁵ × 0.5 = −8 J"
+    ],
+    "finalAnswer": "τ = pE sin θ, net force 0; q = 8×10⁻³ C; U = −8 J",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q31",
+    "solutionFigureSpec": "Dipole with charges +q and −q separated by 2a in uniform field E, making angle θ; forces qE and −qE shown."
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two point charges +8q and -2q are located at x=0 and x=L respectively. The point on x axis at which net electric field is zero due to these charges is-",
+    "options": [
+      "8L",
+      "4L",
+      "2L",
+      "L"
+    ],
+    "answer": "2L",
+    "solutionSteps": [
+      "[1 mark] Option (C): let P be at distance r from −2q (outside, at L + r from +8q): k(8q)/(L+r)² = k(2q)/r² gives 2r = L + r, r = L, so P is at x = 2L."
+    ],
+    "finalAnswer": "2L",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q2"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Coulomb's law and forces between multiple charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Two point charges placed in a medium of dielectric constant 5 are at a distance r between them, experience an electrostatic force 'F'. The electrostatic force between them in vacuum at the same distance r will be-",
+    "options": [
+      "5F",
+      "F",
+      "F/2",
+      "F/5"
+    ],
+    "answer": "5F",
+    "solutionSteps": [
+      "[1 mark] Option (A): F_medium = F_vacuum/K, so F_vacuum = KF = 5F."
+    ],
+    "finalAnswer": "5F",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q5"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which statement is true for Gauss law-",
+    "options": [
+      "All the charges whether inside or outside the gaussian surface contribute to the electric flux.",
+      "Electric flux depends upon the geometry of the gaussian surface.",
+      "Gauss theorem can be applied to non-uniform electric field.",
+      "The electric field over the gaussian surface remains continuous and uniform at every point."
+    ],
+    "answer": "Gauss theorem can be applied to non-uniform electric field.",
+    "solutionSteps": [
+      "[1 mark] Option (C): Gauss's law holds for any closed surface and any field, uniform or not; only charges enclosed contribute to the net flux, and the flux does not depend on the shape of the surface."
+    ],
+    "finalAnswer": "Gauss theorem can be applied to non-uniform electric field.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q6",
+    "keyNote": "Official CBSE key differs: (iv) the electric field over the gaussian surface remains continuous and uniform at every point"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric flux",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A cylinder of radius r and length l is placed in an uniform electric field parallel to the axis of the cylinder. The total flux for the surface of the cylinder is given by-",
+    "options": [
+      "zero",
+      "π r²",
+      "E π r²",
+      "2 E π r²"
+    ],
+    "answer": "zero",
+    "solutionSteps": [
+      "[1 mark] Option (A): the flux entering one end equals the flux leaving the other and the curved surface has none; the net flux is zero."
+    ],
+    "finalAnswer": "zero",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q26"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two parallel large thin metal sheets have equal surface densities 26.4×10⁻¹² C/m² of opposite signs. The electric field between these sheets is-",
+    "options": [
+      "1.5 N/C",
+      "1.5 × 10⁻¹⁶ N/C",
+      "3 × 10⁻¹⁰ N/C",
+      "3 N/C"
+    ],
+    "answer": "3 N/C",
+    "solutionSteps": [
+      "[1 mark] Option (D): E = σ/ε₀ = 26.4×10⁻¹² / 8.85×10⁻¹² = 3 N/C."
+    ],
+    "finalAnswer": "3 N/C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q27"
+  },
+  {
+    "id": "C12P-SQP-2021-22T1-50",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A small object with charge q and weight mg is attached to one end of a string of length 'L' attached to a stationary support. The system is placed in a uniform horizontal electric field 'E', as shown in the accompanying figure. In the presence of the field, the string makes a constant angle θ with the vertical. The sign and magnitude of q-",
+    "options": [
+      "positive with magnitude mg/E",
+      "positive with magnitude (mg/E) tan θ",
+      "negative with magnitude (mg/E) tan θ",
+      "positive with magnitude E tan θ/mg"
+    ],
+    "answer": "positive with magnitude (mg/E) tan θ",
+    "solutionSteps": [
+      "[1 mark] Option (B): equilibrium: T cos θ = mg and T sin θ = qE, so qE = mg tan θ and q = (mg/E) tan θ, positive since the object is deflected along E."
+    ],
+    "finalAnswer": "positive with magnitude (mg/E) tan θ",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q50",
+    "requiresDiagram": true,
+    "diagramDescription": "Small charged bob of weight mg hanging from a string of length L fixed at a support, deflected by angle θ from the vertical by a uniform horizontal electric field E (arrows pointing right)."
+  },
+  {
+    "id": "C12P-SQP-2022-23-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Coulomb's law and forces between multiple charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "According to Coulomb's law, which is the correct relation for the following figure?",
+    "options": [
+      "q₁q₂ > 0",
+      "q₁q₂ < 0",
+      "q₁q₂ = 0",
+      "1 > q₁/q₂ > 0"
+    ],
+    "answer": "q₁q₂ < 0",
+    "solutionSteps": [
+      "[1 mark] Option (B): the forces F₁₂ and F₂₁ are shown directed towards each other, i.e. attractive, so the charges are unlike and q₁q₂ < 0."
+    ],
+    "finalAnswer": "q₁q₂ < 0",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q1",
+    "requiresDiagram": true,
+    "diagramDescription": "Two point charges q₁ and q₂ on a line joined by a dotted line; force F₁₂ on q₁ and F₂₁ on q₂ are drawn pointing towards each other."
+  },
+  {
+    "id": "C12P-SQP-2022-23-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Electric field and force on a charge in a field",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Two large, thin metal plates are parallel and close to each other. On their inner faces, the plates have surface charge densities of opposite signs and of magnitude 17.7 × 10⁻²² C/m². What is electric field intensity E:\n(a) in the outer region of the first plate, and\n(b) between the plates?",
+    "solutionSteps": [
+      "[½ mark] Plate A carries +17.7×10⁻²² C/m², plate B carries −17.7×10⁻²² C/m²",
+      "[½ mark] (a) In the outer region of plate I, E = 0",
+      "[½ mark] (b) Between the plates E = σ/ε₀",
+      "[½ mark] E = 17.7×10⁻²² / 8.85×10⁻¹² = 2.0×10⁻¹⁰ N/C"
+    ],
+    "finalAnswer": "(a) 0; (b) 2.0 × 10⁻¹⁰ N/C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q25"
+  },
+  {
+    "id": "C12P-SQP-2022-23-31B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "subtopic": "Gauss's theorem and its applications",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Three charges −q, Q and −q are placed at equal distances on a straight line. If the potential energy of the system of these charges is zero, then what is the ratio Q:q?\n(b)(i) Obtain the expression for the electric field intensity due to a uniformly charged spherical shell of radius R at a point distant r from the centre of the shell outside it.\n(ii) Draw a graph showing the variation of electric field intensity E with r, for r > R and r < R.",
+    "solutionSteps": [
+      "[½ mark] (a) Diagram: charges −q, Q, −q placed in a line at equal spacing a",
+      "[1 mark] U = (1/4πε₀)[(−q)(Q)/a + (Q)(−q)/a + (−q)(−q)/2a] = 0",
+      "[½ mark] Simplifying: −2qQ + q²/2 = 0, so q = 4Q, i.e. Q:q = 1:4",
+      "[½ mark] (b) Diagram: spherical shell with Gaussian surface of radius r > R",
+      "[½ mark] Flux φ = ∮E·dS = E × 4πr²",
+      "[½ mark] Gauss's law: φ = q/ε₀",
+      "[1 mark] E = q/(4πε₀r²) for r > R",
+      "[½ mark] (ii) Graph: E = 0 for r < R, jumps to maximum at r = R, then falls as 1/r² for r > R"
+    ],
+    "finalAnswer": "Q:q = 1:4; E = q/(4πε₀r²) for r > R",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q31",
+    "solutionFigureSpec": "Graph of E versus r: E = 0 from r = 0 to r = R, vertical rise at r = R to E = q/4πε₀R², then decreasing curve ∝ 1/r² for r > R."
+  },
+  {
     "id": "C12P-SQP-2025-26-16",
     "classLevel": "12",
     "subject": "Physics",

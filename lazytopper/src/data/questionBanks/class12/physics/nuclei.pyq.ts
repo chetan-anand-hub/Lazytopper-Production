@@ -5,6 +5,592 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_NUCLEI_PYQ: C12PRow[] = [
   {
+    "id": "C12P-PYQ-2018-55-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Four nuclei of an element undergo fusion to form a heavier nucleus, with release of energy. Which of the two — the parent or the daughter nucleus — would have higher binding energy per nucleon ?",
+    "solutionSteps": [
+      "[1 mark] The daughter nucleus (energy is released when nuclei fuse to a nucleus with higher binding energy per nucleon)."
+    ],
+    "finalAnswer": "Daughter nucleus",
+    "isCompetencyBased": false,
+    "pyqYear": "2018",
+    "pyqSet": "55/1",
+    "sourcePaper": "CBSE Board 2018 · 55/1 · Q4",
+    "alsoIn": [
+      "CBSE Board 2018 · 55/2 · Q3",
+      "CBSE Board 2018 · 55/3 · Q2"
+    ],
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-1-3-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Explain briefly how Rutherford scattering of α-particle by a target nucleus can provide information on the size of the nucleus.\n(b) Show that density of nucleus is independent of its mass number A.",
+    "solutionSteps": [
+      "[1½ marks] (a) In head-on approach the α-particle stops at distance r0 where its kinetic energy equals the electrostatic potential energy: ½mv² = (1/4πε0)(2e)(Ze)/r0, so r0 gives an upper limit for the nuclear size",
+      "[½ mark] (b) Nuclear radius R = R0A^(1/3)",
+      "[½ mark] Volume = (4/3)πR0³A, mass ≈ A u",
+      "[½ mark] Density = mass/volume = 3u/(4πR0³), independent of A"
+    ],
+    "finalAnswer": "Density ≈ 2.3 × 10¹⁷ kg m⁻³, independent of A.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2019 · 55/1/3 · Q13"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-21B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) State two distinguishing features of nuclear force.\n(b) Draw a plot showing the variation of potential energy of a pair of nucleons as a function of their separation. Mark the regions on the graph where the force is (i) attractive, and (ii) repulsive.",
+    "solutionSteps": [
+      "[1 mark] (a) Any two of: short-range, strongest force, attractive in nature, independent of charge",
+      "[1 mark] (b) Diagram: plot of potential energy versus separation r with a minimum at r = r0 (about 0.8 fm)",
+      "[½ mark] Region r > r0: attractive force",
+      "[½ mark] Region r < r0: repulsive force"
+    ],
+    "finalAnswer": "Short-range and charge-independent; force repulsive for r < r0 and attractive for r > r0.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q21B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q23B",
+      "CBSE Board 2019 · 55/2/3 · Q22B"
+    ],
+    "solutionFigureSpec": "U(r) versus r: steep rise for r < r0, minimum at r0, rises back to zero for large r."
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-2-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Distinguish between nuclear fusion and nuclear fission. Give one example for each.",
+    "solutionSteps": [
+      "[1 mark] Distinguishing property: in nuclear fission a heavy nucleus splits into two or more lighter nuclei with release of energy; in nuclear fusion two light nuclei combine to form a heavier nucleus with release of energy",
+      "[½ mark] Example of fission: ¹₀n + ²³⁵₉₂U → ²³⁶₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3¹₀n",
+      "[½ mark] Example of fusion: 4¹₁H → ⁴₂He + 2e⁺ + 2ν + 26.7 MeV"
+    ],
+    "finalAnswer": "Fission splits a heavy nucleus; fusion joins light nuclei",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2019 · 55/3/2 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-1-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a graph showing the variation of binding energy per nucleon with mass number of different nuclei. Write any two salient features of the curve. How does this curve explain the release of energy both in the processes of nuclear fission and fusion ?",
+    "solutionSteps": [
+      "[1 mark] Diagram: graph of binding energy per nucleon versus mass number A (rises steeply for light nuclei, peak ≈ 8.7 MeV near Fe (A ≈ 56), gentle fall to ≈ 7.6 MeV at A = 238)",
+      "[½ mark] Salient feature (i): the binding energy per nucleon is practically constant (independent of mass number) for nuclei of middle mass number (30 < A < 170)",
+      "[½ mark] Salient feature (ii): the binding energy per nucleon is lower for both light nuclei (A < 30) and heavy nuclei (A > 170)",
+      "[½ mark] Fission: a very heavy nucleus with low B.E./nucleon splits into two medium-sized nuclei of larger B.E./nucleon, releasing a large amount of energy",
+      "[½ mark] Fusion: two very light nuclei of low B.E./nucleon combine into a medium-sized nucleus of higher B.E./nucleon, releasing enormous energy"
+    ],
+    "finalAnswer": "Energy is released when nuclei move towards the maximum of binding energy per nucleon (fission of heavy, fusion of light nuclei)",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2019 · 55/4/1 · Q21",
+    "solutionFigureSpec": "BE/A (MeV) vs A: rapid rise, a peak ≈ 8.7 MeV at A ≈ 56, a slow decrease to ≈ 7.6 MeV at A = 238."
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-2-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Plot a graph showing the variation of potential energy of a pair of nucleons as a function of their separation. Also indicate the regions where the force is (i) attractive and (ii) repulsive.\n(b) Write two characteristic properties of nuclear force.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: graph of potential energy of a pair of nucleons versus separation r: steep rise for r < r₀, minimum (≈ –100 MeV) at r₀ ≈ 0.8 fm, then rising slowly to zero at large r",
+      "[½ mark] For separation greater than r₀ the force is attractive",
+      "[½ mark] For separation less than r₀ the force is repulsive",
+      "[½ mark] (b) Nuclear force is independent of charge",
+      "[½ mark] Nuclear force is short ranged (any two characteristics)"
+    ],
+    "finalAnswer": "Repulsive for r < r₀, attractive for r > r₀; nuclear force is charge independent and short ranged",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2019 · 55/4/2 · Q18",
+    "alsoIn": [
+      "CBSE Board 2023 · 55/5/1 · Q19"
+    ],
+    "solutionFigureSpec": "U(r) versus r: steep rise for r < r0, minimum at r0, tends to zero for large r."
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-1-22A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Distinguish between isotopes and isobars, giving one example for each.\n(b) Why is the mass of a nucleus always less than the sum of the masses of its constituents ? Write one example to justify your answer.",
+    "solutionSteps": [
+      "[1 mark] (a) Isotopes: same atomic number, different mass number (e.g. ¹H, ²H); isobars: same mass number, different atomic number (e.g. ¹⁴C and ¹⁴N)",
+      "[1 mark] (b) Mass defect: Δm = [Zmp + (A – Z)mn] – M > 0, and the missing mass equals the binding energy released in forming the nucleus (E = Δmc²)",
+      "[1 mark] Example: for ⁴₂He, the mass of the nucleus is less than the sum of two protons and two neutrons"
+    ],
+    "finalAnswer": "Mass defect equals the binding energy/c².",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q22A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/5/2 · Q20A",
+      "CBSE Board 2019 · 55/5/3 · Q20A"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-1-22B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Classify the following six nuclides into (i) isotones, (ii) isotopes, and (iii) isobars :\n¹²₆C, ³₂He, ¹⁹⁸₈₀Hg, ³₁H, ¹⁹⁷₇₉Au, ¹⁴₆C\n(b) How does the size of a nucleus depend on its mass number ? Hence explain why the density of nuclear matter should be independent of the size of the nucleus.",
+    "solutionSteps": [
+      "[½ mark] (i) Isotones (same number of neutrons): ¹⁹⁸₈₀Hg and ¹⁹⁷₇₉Au (118 neutrons each)",
+      "[½ mark] (ii) Isotopes (same Z): ¹²₆C and ¹⁴₆C",
+      "[½ mark] (iii) Isobars (same A): ³₂He and ³₁H",
+      "[½ mark] (b) Nuclear radius R = R0A^(1/3), i.e. volume ∝ A",
+      "[1 mark] Mass of the nucleus ∝ A, so density = mass/volume = constant, independent of A"
+    ],
+    "finalAnswer": "Isotones Hg/Au; isotopes C-12/C-14; isobars He-3/H-3; R ∝ A^(1/3).",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q22B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/5/2 · Q20B",
+      "CBSE Board 2019 · 55/5/3 · Q20B"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-1-18A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The nuclear radius of ²⁷₁₃Al is 3·6 fermi. Find the nuclear radius of ⁶⁴₂₉Cu .",
+    "solutionSteps": [
+      "[1 mark] R ∝ A^(1/3): R_Cu = 3.6 × (64/27)^(1/3) = 3.6 × 4/3 = 4.8 fermi."
+    ],
+    "finalAnswer": "4.8 fermi",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q18A",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "When two nuclei (A ≤ 10) fuse together to form a heavier nucleus, the",
+    "options": [
+      "binding energy per nucleon increases.",
+      "binding energy per nucleon decreases.",
+      "binding energy per nucleon does not change.",
+      "total binding energy decreases."
+    ],
+    "answer": "binding energy per nucleon increases.",
+    "solutionSteps": [
+      "[1 mark] Option (A): For light nuclei, fusion gives a nucleus with higher binding energy per nucleon."
+    ],
+    "finalAnswer": "A. binding energy per nucleon increases.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-31",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) The density of the nuclear matter is tremendously larger than the physical density of the material. Explain.\n(b) The nuclear forces are not coulomb forces between nucleons. Explain.\n(c) Draw a plot of the potential energy between a pair of nucleons as a function of distance between them inside a nucleus.",
+    "solutionSteps": [
+      "[1 mark] (a) The nucleus has a very small volume but carries almost all the mass of the atom (the atom is mostly empty space), so density = mass/volume is very large.",
+      "[1 mark] (b) Nuclear forces are very strong, attractive, short-ranged and independent of charge, whereas Coulomb forces depend on charge and are long-ranged.",
+      "[1 mark] (c) Diagram: potential energy versus separation r — a minimum of about −8 MeV near r₀ ≈ 0.8 fm, rising steeply (repulsive) below r₀ and approaching zero beyond about 2–3 fm."
+    ],
+    "finalAnswer": "Density high because mass is concentrated in a tiny volume; nuclear force is charge independent and short-ranged",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q31",
+    "solutionFigureSpec": "Graph of potential energy U (y) against separation r (x, in fm): U is large positive for r below 0.8 fm, drops through zero to a minimum (about −8 MeV) at r₀ ≈ 0.8 fm, then rises towards zero from below for r > 1 fm."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-3-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A neutron is bombarded on a ¹⁰₅B nucleus and an alpha particle is emitted. The nuclear reaction involved is\n¹₀n + ¹⁰₅B → ⁴₂He + ……",
+    "solutionSteps": [
+      "[1 mark] Conserving mass number (1 + 10 = 4 + 7) and charge (0 + 5 = 2 + 3) gives the product ⁷₃Li."
+    ],
+    "finalAnswer": "⁷₃Li",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2020 · 55/4/3 · Q13",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-1-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A heavy nucleus P of mass number 240 and binding energy 7.6 MeV per nucleon splits in to two nuclei Q and R of mass numbers 110, 130 and binding energy per nucleon 8.5 MeV and 8.4 MeV, respectively. Calculate the energy released in the fission.",
+    "solutionSteps": [
+      "[½ mark] B.E. of P = 240 × 7.6 = 1824 MeV",
+      "[½ mark] B.E. of Q = 110 × 8.5 = 935 MeV",
+      "[½ mark] B.E. of R = 130 × 8.4 = 1092 MeV",
+      "[½ mark] Energy released = (935 + 1092) − 1824 = 203 MeV"
+    ],
+    "finalAnswer": "203 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q24",
+    "alsoIn": [
+      "CBSE Board 2023 · 55/5/3 · Q30B"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-2-33",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw the curve showing the variation of binding energy per nucleon with the mass number of nuclei. Using it explain the fusion of nuclei lying on ascending part and fission of nuclei lying on descending part of this curve.",
+    "solutionSteps": [
+      "[1 mark] Diagram: binding energy per nucleon (y) against mass number A (x): rises steeply to a peak (about 8.7 MeV near A ≈ 56), then falls slowly for heavy nuclei.",
+      "[1 mark] Fusion: on the ascending part B.E./A increases with A, so fusing light nuclei gives a nucleus of higher binding energy per nucleon (more stable), releasing energy.",
+      "[1 mark] Fission: on the descending part heavy nuclei have lower B.E. per nucleon, so splitting them gives nuclei of higher B.E. per nucleon (more stable), releasing energy."
+    ],
+    "finalAnswer": "Fusion and fission both move nuclei towards higher binding energy per nucleon",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2020 · 55/5/2 · Q33",
+    "solutionFigureSpec": "Graph of B.E. per nucleon (MeV) against mass number A: steep rise from light nuclei (e.g. ²H, ⁴He with a peak), maximum of about 8.7 MeV near A ≈ 56 (iron), then gradual decline to about 7.6 MeV at A ≈ 240."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-3-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate for how many years will the fusion of 2.0 kg deuterium keep 800 W electric lamp glowing. Take the fusion reaction as\n²₁H + ²₁H → ³₂He + ¹₀n + 3.27 MeV",
+    "solutionSteps": [
+      "[½ mark] Energy per deuterium atom = (3.27/2) MeV = (3.27/2) × 1.6 × 10⁻¹³ J",
+      "[½ mark] Number of atoms in 2 kg = (6.023 × 10²³ × 2000)/2 = 6.023 × 10²⁶",
+      "[½ mark] Total energy = 6.023 × 10²⁶ × (3.27/2) × 1.6 × 10⁻¹³ ≈ 1.58 × 10¹⁴ J",
+      "[½ mark] Time = E/P = 1.58 × 10¹⁴/800 ≈ 1.97 × 10¹¹ s ≈ 6.2 × 10³ years"
+    ],
+    "finalAnswer": "About 1.97 × 10¹¹ s ≈ 6.2 × 10³ years",
+    "isCompetencyBased": true,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2020 · 55/5/3 · Q24",
+    "keyNote": "Official CBSE key differs: 2.28 × 10⁶ years"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-1-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the energy released in MeV in the following reaction :\n²₁H + ³₁H → ⁴₂He + n\nGiven : m(²₁H) = 2.014102 u, m(³₁H) = 3.016049 u, m(⁴₂He) = 4.002603 u, mₙ = 1.008665 u",
+    "solutionSteps": [
+      "[½ mark] Mass defect Δm = [m(²₁H) + m(³₁H)] − [m(⁴₂He) + mₙ]",
+      "[½ mark] Δm = (2.014102 + 3.016049) − (4.002603 + 1.008665)",
+      "[½ mark] = 5.030151 − 5.011268",
+      "[½ mark] = 0.018883 u",
+      "[½ mark] Energy released = Δm × 931.5 MeV",
+      "[½ mark] = 0.018883 × 931.5 ≈ 17.58 MeV"
+    ],
+    "finalAnswer": "Energy released ≈ 17.58 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2022 · 55/1/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Depict the variation of the potential energy of a pair of nucleons with the separation between them.\n(b) Imagine the fission of a ⁵⁶₂₆Fe into two equal fragments of ²⁸₁₃Al nucleus. Is the fission energetically possible ? Justify your answer by working out Q value of the process.\nGiven : m(⁵⁶₂₆Fe) = 55·93494 u, m(²⁸₁₃Al) = 27·98191 u.",
+    "solutionSteps": [
+      "[1½ marks] (a) Graph of potential energy vs separation: minimum of about −40 MeV at about 0.8 fm, steeply rising (repulsive) below, tending to zero at large separation.",
+      "[1 mark] (b) Mass difference = 55.93494 − 2 × 27.98191 = −0.02442 u",
+      "[½ mark] Q is negative, so the fission is not energetically possible."
+    ],
+    "finalAnswer": "Δm = −0.02442 u, Q < 0, so the fission of Fe-56 into two Al-28 nuclei is not energetically possible.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q9",
+    "solutionFigureSpec": "Graph of potential energy U(r) vs separation r: curve with a deep minimum near r ≈ 0.8 fm, rising steeply for smaller r, and rising gently towards zero from below at larger r."
+  },
+  {
+    "id": "C12P-PYQ-2022-55-3-1-02A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) (i) Distinguish between isotopes and isobars.\n(ii) Two nuclei have different mass numbers A₁ and A₂. Are these nuclei necessarily the isotopes of the same element ? Explain.",
+    "solutionSteps": [
+      "[½ mark] (i) Isotopes: atoms having the same atomic number (Z) but different mass number (A).",
+      "[½ mark] Isobars: atoms of different elements having the same mass number.",
+      "[½ mark] (ii) No.",
+      "[½ mark] A = Z + N: two nuclei with different mass numbers A₁ and A₂ may have different Z (they need not be isotopes)."
+    ],
+    "finalAnswer": "Isotopes: same Z; isobars: same A. No, nuclei with different A need not have the same Z.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q2A"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-3-3-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) James Chadwick, in 1932, studied the emission of neutral radiations when Beryllium nuclei were bombarded with alpha particles. He concluded that emitted radiations were neutrons and not photons. Explain.\n(b) Two nuclei may have the same radius, even though they contain different number of protons and neutrons. Explain.",
+    "solutionSteps": [
+      "[1½ marks] (a) If the neutral radiation consisted of photons, conservation of energy and momentum would require their energy to be much higher than the energy available from bombarding Be nuclei with α-particles; so he assumed the radiation consisted of a new neutral particle, the neutron.",
+      "[½ mark] (b) The radius of a nucleus depends on its mass number: R = R₀A^(1/3).",
+      "[½ mark] A = N + Z.",
+      "[½ mark] For isobars the mass number is the same although N and Z differ, so the radii are the same."
+    ],
+    "finalAnswer": "Neutron hypothesis from energy-momentum conservation; nuclear radius depends only on A, so isobars have equal radii.",
+    "isCompetencyBased": true,
+    "pyqYear": "2022",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2022 · 55/3/3 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-4-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Differentiate between nuclear fission and nuclear fusion.\n(b) Deuterium undergoes fusion as per the reaction : ²₁H + ²₁H → ³₂He + ¹₀n + 3·27 MeV\nFind the duration for which an electric bulb of 500 W can be kept glowing by the fusion of 100 g of deuterium.",
+    "solutionSteps": [
+      "[½ mark] (a) Fission: breaking of a very heavy nucleus into lighter nuclei of middle mass number.",
+      "[½ mark] Fusion: joining of very light nuclei to form a heavier nucleus.",
+      "[½ mark] (b) Number of atoms in 100 g = (6.023×10²³/2) × 100 = 3.0115×10²⁵; energy per atom = 3.27/2 = 1.635 MeV",
+      "[½ mark] Total energy = 3.0115×10²⁵ × 1.635 × 1.6×10⁻¹³ J = 7.878×10¹² J",
+      "[½ mark] t = E/P = 7.878×10¹²/500",
+      "[½ mark] t = 1.5756×10¹⁰ s ≈ 500 years"
+    ],
+    "finalAnswer": "(b) t ≈ 1.58×10¹⁰ s ≈ 500 years",
+    "isCompetencyBased": true,
+    "pyqYear": "2022",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2022 · 55/4/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-5-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In a fission event of ²³⁸₉₂U by fast moving neutrons, no neutrons are emitted and final products, after the beta decay of the primary fragments, are ¹⁴⁰₅₈Ce and ⁹⁹₄₄Ru. Calculate Q for this process. Neglect the masses of electrons/positrons emitted during the intermediate steps.\nGiven : m(²³⁸₉₂U) = 238.05079 u; m(¹⁴⁰₅₈Ce) = 139.90543 u; m(⁹⁹₄₄Ru) = 98.90594 u; m(¹₀n) = 1.008665 u",
+    "solutionSteps": [
+      "[½ mark] Δm = total mass of reactants − total mass of products = [m(U) + m_n] − [m(Ce) + m(Ru)]",
+      "[½ mark] = (238.05079 + 1.008665) − (139.90543 + 98.90594) u",
+      "[1 mark] = 239.059455 − 238.81137 = 0.248085 u",
+      "[½ mark] Q = Δm × 931.5 MeV",
+      "[½ mark] Q ≈ 231.09 MeV"
+    ],
+    "finalAnswer": "Q ≈ 231.09 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2022-COMPTT-55-6-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Determine from the given data, whether the following reaction is exothermic or endothermic :\n¹₁H + ³₁H → 2 ²₁H\nAtomic masses : m(²₁H) = 2·014102 u, m(³₁H) = 3·016049 u, m(¹₁H) = 1·007825 u\n(b) What is the ratio of the nuclear density of the gold isotope ¹⁹⁷₇₉Au and the silver isotope ¹⁰⁷₄₇Ag ?",
+    "solutionSteps": [
+      "[½ mark] (a) Mass of reactants = 1.007825 + 3.016049 = 4.023874 u",
+      "[½ mark] Mass of products = 2 × 2.014102 = 4.028204 u",
+      "[½ mark] Mass of reactants < mass of products",
+      "[½ mark] Hence the reaction is endothermic.",
+      "[1 mark] (b) Nuclear density is independent of mass number: ratio = 1 : 1"
+    ],
+    "finalAnswer": "(a) Endothermic; (b) 1 : 1",
+    "isCompetencyBased": true,
+    "pyqYear": "2022",
+    "pyqSet": "55/6/1",
+    "sourcePaper": "CBSE Compartment 2022 · 55/6/1 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2022-COMPTT-55-6-2-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Determine from the given data, whether the following reaction is exothermic or endothermic :\n¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He\nAtomic masses : m(⁴₂He) = 4·002603 u, m(¹²₆C) = 12·000000 u, m(²⁰₁₀Ne) = 19·992439 u\n(b) What is the ratio of the nuclear density of the phosphorus ³⁰₁₅P and nitrogen ¹⁴₇N ?",
+    "solutionSteps": [
+      "[½ mark] (a) Mass of products = 19.992439 + 4.002603 = 23.995042 u",
+      "[½ mark] Mass of reactants = 2 × 12.000000 = 24.000000 u",
+      "[1 mark] Mass of reactants > mass of products, so the reaction is exothermic.",
+      "[1 mark] (b) Nuclear density is independent of mass number: ratio = 1 : 1"
+    ],
+    "finalAnswer": "(a) Exothermic; (b) 1 : 1",
+    "isCompetencyBased": true,
+    "pyqYear": "2022",
+    "pyqSet": "55/6/2",
+    "sourcePaper": "CBSE Compartment 2022 · 55/6/2 · Q10"
+  },
+  {
     "id": "C12P-PYQ-2023-55-1-1-12",
     "classLevel": "12",
     "subject": "Physics",
@@ -55,6 +641,244 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q30B",
     "solutionFigureSpec": "Graph with y-axis 'Binding energy per nucleon (MeV)' (0 to 10) and x-axis 'Mass number (A)' (0 to 250). Curve starts low at ²H (~1 MeV), rises steeply with small peaks at ⁴He, ¹²C, ¹⁶O, reaches maximum ~8.75 MeV at ⁵⁶Fe, stays nearly flat between A = 30 and A = 170, then slopes gently down to ~7.6 MeV at ²³⁸U."
+  },
+  {
+    "id": "C12P-PYQ-2023-55-1-2-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The atomic number of an atom represents :",
+    "options": [
+      "number of neutrons in nucleus.",
+      "total number of protons and electrons in the atom.",
+      "number of protons in nucleus.",
+      "total number of protons and neutrons in nucleus."
+    ],
+    "answer": "number of protons in nucleus.",
+    "solutionSteps": [
+      "[1 mark] Option (C): The atomic number Z is the number of protons in the nucleus."
+    ],
+    "finalAnswer": "number of protons in nucleus.",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2023 · 55/1/2 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-1-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Two nuclei have their mass numbers in the ratio of 8 : 1. The ratio of their nuclear densities is :",
+    "options": [
+      "8 : 1",
+      "4 : 1",
+      "2 : 1",
+      "1 : 1"
+    ],
+    "answer": "1 : 1",
+    "solutionSteps": [
+      "[1 mark] Option (D): Nuclear density is independent of mass number (R ∝ A^(1/3), so mass/volume is constant): the ratio is 1 : 1."
+    ],
+    "finalAnswer": "1 : 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2023 · 55/1/3 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The curve of binding energy per nucleon as a function of atomic mass number has a sharp peak for helium nucleus. This implies that helium nucleus is",
+    "options": [
+      "radioactive",
+      "unstable",
+      "easily fissionable",
+      "more stable nucleus than its neighbours"
+    ],
+    "answer": "more stable nucleus than its neighbours",
+    "solutionSteps": [
+      "[1 mark] Option (D): A peak in binding energy per nucleon means the helium nucleus is more tightly bound, i.e. more stable than its neighbours."
+    ],
+    "finalAnswer": "more stable nucleus than its neighbours",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q12"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-23B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) Define the term, mass defect. How is it related to stability of the nucleus ?",
+    "solutionSteps": [
+      "[1 mark] Mass defect is the difference between the sum of the masses of the nucleons and the actual mass of the nucleus",
+      "[1 mark] The greater the mass defect, the greater the binding energy and the more stable the nucleus"
+    ],
+    "finalAnswer": "Greater mass defect means greater binding energy and greater stability",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q23B"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-30A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) (i) Distinguish between nuclear fission and fusion giving an example of each.\n(ii) Explain the release of energy in nuclear fission and fusion on the basis of binding energy per nucleon curve.",
+    "solutionSteps": [
+      "[½ mark] (i) Fission: a heavy nucleus, on bombardment by a slow neutron, splits into two lighter nuclei of comparable masses with release of a large amount of energy",
+      "[½ mark] Fusion: two lighter nuclei fuse (at extremely high temperature) to form a heavier nucleus with release of energy",
+      "[½ mark] Example of fission: n + ²³⁵₉₂U → ²³⁶₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3n + Q",
+      "[½ mark] Example of fusion: ²₁H + ²₁H → ³₂He + n + Q (or ¹₁H + ¹₁H → ²₁H + e⁺ + ν + Q)",
+      "[1 mark] (ii) The binding energy per nucleon of the products (in fission of heavy nuclei and in fusion of light nuclei) is greater than that of the reactants, so the difference is released as energy"
+    ],
+    "finalAnswer": "Energy is released because products have greater binding energy per nucleon",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q30A"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-30B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) (i) How is the size of a nucleus found experimentally ? Write the relation between the radius and mass number of a nucleus.\n(ii) Prove that the density of a nucleus is independent of its mass number.",
+    "solutionSteps": [
+      "[½ mark] (i) The size is found by scattering experiments in which fast electrons are used to bombard targets",
+      "[1 mark] Relation: R = R₀A^(1/3)",
+      "[½ mark] (ii) Density ρ = mass/volume = mA/((4/3)πR³)",
+      "[½ mark] Substituting R = R₀A^(1/3): ρ = 3m/(4πR₀³)",
+      "[½ mark] Hence the density of a nucleus is independent of the mass number A"
+    ],
+    "finalAnswer": "ρ = 3m/(4πR₀³), independent of A",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q30B"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-3-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The radius of ²⁷₁₃X nucleus is R. The radius of ¹²⁵₅₃Y nucleus will be",
+    "options": [
+      "(5/3) R",
+      "(13/53)^(1/3) R",
+      "((5/3) R)^(1/3)",
+      "((13/53) R)^(1/3)"
+    ],
+    "answer": "(5/3) R",
+    "solutionSteps": [
+      "[1 mark] Option (A): R ∝ A^(1/3): R_Y = R (125/27)^(1/3) = (5/3) R."
+    ],
+    "finalAnswer": "(5/3) R",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2023 · 55/2/3 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-1-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The nucleus ⁷₃X is more stable than the nucleus ⁴₃Y.\nReason (R) : ⁷₃X contains more number of protons.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Option (C): ⁷₃X (3 protons, 4 neutrons) has a more favourable neutron-proton ratio than ⁴₃Y, so A is true; both nuclei have the same number of protons (3), so R is false."
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2023 · 55/3/1 · Q18"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-1-30A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) (i) Prove that the nuclear density is same for all nuclei.\n(ii) Draw a plot of potential energy of a pair of nucleons as a function of their separation. Draw two inferences from this plot.",
+    "solutionSteps": [
+      "[½ mark] (i) ρ = mass/volume = (A × m)/((4/3)π R³)",
+      "[½ mark] With R = R₀A^(1/3): ρ = 3m/(4πR₀³), independent of A",
+      "[1 mark] (ii) Diagram: plot of potential energy versus separation r: a steep rise for small r, a minimum at r₀ and a rise to zero for large r",
+      "[½ mark] Inference 1: the force is attractive for distances larger than r₀",
+      "[½ mark] Inference 2: the force is repulsive for distances less than r₀"
+    ],
+    "finalAnswer": "ρ = 3m/(4πR₀³), independent of A; force is attractive beyond r₀ and repulsive below r₀",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2023 · 55/3/1 · Q30A",
+    "solutionFigureSpec": "Potential energy U versus separation r of a pair of nucleons: strongly positive at small r, crossing zero, a minimum at r = r₀ and rising gradually to zero at large r; repulsion to the left of r₀, attraction to the right."
   },
   {
     "id": "C12P-PYQ-2023-55-4-1-08",
@@ -136,6 +960,243 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "solutionFigureSpec": "Plot with x-axis 'Mass number (A)' (0 to 250) and y-axis 'Binding energy per nucleon (MeV)' (0 to 10); curve rising steeply from ²H through local peaks at ⁴He, ¹²C, ¹⁶O to a maximum ~8.75 MeV at ⁵⁶Fe, then sloping gently down to ~7.6 MeV at ²³⁸U."
   },
   {
+    "id": "C12P-PYQ-2023-55-4-2-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Show that the density of a nucleus is independent of its mass number. Why are lighter nuclei more stable than heavier nuclei ?",
+    "solutionSteps": [
+      "[½ mark] Density of nucleus = mass of nucleons/volume = mA/((4/3)πR³)",
+      "[½ mark] R = R₀A^(1/3)",
+      "[½ mark] ρ = mA/((4/3)πR₀³A) = m/((4/3)πR₀³), independent of A",
+      "[½ mark] Reason: the neutron-proton ratio (lighter nuclei have a favourable N/Z ratio and less Coulomb repulsion)"
+    ],
+    "finalAnswer": "ρ = 3m/(4πR₀³), independent of A",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2023 · 55/4/2 · Q23"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-4-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Briefly describe the multi-step process involved in the generation of energy in the Sun.",
+    "solutionSteps": [
+      "[½ mark] The fusion reaction in the Sun is a multi-step process in which hydrogen is burned into helium: ¹₁H + ¹₁H → ²₁H + e⁺ + ν + Q₁",
+      "[½ mark] e⁺ + e⁻ → γ + γ + Q₂",
+      "[½ mark] ²₁H + ¹₁H → ³₂He + γ + Q₃",
+      "[½ mark] ³₂He + ³₂He → ⁴₂He + ¹₁H + ¹₁H + Q₄"
+    ],
+    "finalAnswer": "Proton-proton chain: four hydrogen nuclei fuse to give helium with release of energy",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2023 · 55/4/3 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-4-3-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a plot showing the variation of potential energy of two nucleons as a function of distance between them. Identify the regions in which the force between the nucleons is (i) attractive, and (ii) repulsive. Justify your answers.",
+    "solutionSteps": [
+      "[1 mark] Diagram: plot of potential energy U versus separation r: a steep rise for small r, a minimum at r₀ and a rise towards zero for large r",
+      "[½ mark] (i) The force is attractive for separation greater than r₀",
+      "[½ mark] (ii) The force is repulsive for separation less than r₀",
+      "[½ mark] Justification: the potential energy is minimum at r₀, so the force F = −dU/dr is zero there",
+      "[½ mark] For r < r₀ the slope is negative (F positive, repulsive) and for r > r₀ the slope is positive (F negative, attractive)"
+    ],
+    "finalAnswer": "Attractive for r > r₀, repulsive for r < r₀",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2023 · 55/4/3 · Q26",
+    "solutionFigureSpec": "Potential energy U versus r: steep fall from large positive values at small r to a minimum at r₀ (U < 0) and then rising slowly to zero; repulsion region marked to the left of r₀ and attraction region to the right."
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The ratio of the nuclear densities of two nuclei having mass numbers 64 and 125 is",
+    "options": [
+      "64/125",
+      "4/5",
+      "5/4",
+      "1"
+    ],
+    "answer": "1",
+    "solutionSteps": [
+      "[1 mark] Option (D): Nuclear density is independent of mass number, so the ratio is 1."
+    ],
+    "finalAnswer": "1",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-3-30A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Calculate the binding energy of an alpha particle in MeV. Given\nmass of a proton = 1.007825 u\nmass of a neutron = 1.008665 u\nmass of He nucleus = 4.002800 u\n1 u = 931 MeV/c²",
+    "solutionSteps": [
+      "[1 mark] Number of protons = 2 and neutrons = 2; B.E. = [Zm_p + (A − Z)m_n − m_N]c²",
+      "[1 mark] Δm = (2 × 1.007825 + 2 × 1.008665) − 4.002800 u",
+      "[1 mark] B.E. = Δm × 931 MeV ≈ 28 MeV"
+    ],
+    "finalAnswer": "B.E. ≈ 28 MeV",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q30A"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "In the nuclear reaction ¹⁴₇N + ⁴₂He → X + ¹₁H, X represents :",
+    "options": [
+      "¹⁶₇O",
+      "¹⁷₈N",
+      "¹⁷₈O",
+      "¹⁶₇N"
+    ],
+    "answer": "¹⁷₈O",
+    "solutionSteps": [
+      "[1 mark] Option (C): Conservation of mass number (14 + 4 − 1 = 17) and charge (7 + 2 − 1 = 8) gives X = ¹⁷₈O."
+    ],
+    "finalAnswer": "¹⁷₈O",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Two nuclei have their mass numbers in the ratio of 1 : 27. What is the ratio of their nuclear densities ?",
+    "options": [
+      "1 : 27",
+      "1 : 1",
+      "1 : 9",
+      "1 : 3"
+    ],
+    "answer": "1 : 1",
+    "solutionSteps": [
+      "[1 mark] Option (B): Nuclear density is independent of the mass number."
+    ],
+    "finalAnswer": "1 : 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q12"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "The binding energy per nucleon of ¹⁶₈O is 7.97 MeV and that of ¹⁷₈O is 7.75 MeV. The energy (in MeV) required to remove a neutron from ¹⁷₈O is :",
+    "options": [
+      "0.42 MeV",
+      "7.86 MeV",
+      "4.23 MeV",
+      "3.64 MeV"
+    ],
+    "answer": "4.23 MeV",
+    "solutionSteps": [
+      "[1 mark] Option (C): Energy needed = 17 × 7.75 − 16 × 7.97 = 131.75 − 127.52 = 4.23 MeV."
+    ],
+    "finalAnswer": "4.23 MeV",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/2",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/2 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The binding energy per nucleon is lower :",
+    "options": [
+      "for light nuclei only",
+      "for heavy nuclei only",
+      "for nuclei of middle mass numbers only",
+      "both for the light nuclei and the heavy nuclei"
+    ],
+    "answer": "both for the light nuclei and the heavy nuclei",
+    "solutionSteps": [
+      "[1 mark] Option (D): The BE/A curve peaks for middle-mass nuclei and is lower for both light and heavy nuclei."
+    ],
+    "finalAnswer": "both for the light nuclei and the heavy nuclei",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/3",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/3 · Q8"
+  },
+  {
     "id": "C12P-PYQ-2024-55-1-1-28",
     "classLevel": "12",
     "subject": "Physics",
@@ -158,6 +1219,32 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q28"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-1-2-28",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Write two characteristic properties of nuclear force.\n(b) Draw a plot of potential energy of a pair of nucleons as a function of their separation. Write two important conclusions that can be drawn from the plot.",
+    "solutionSteps": [
+      "[½ mark] (a) Nuclear force is much stronger than the Coulomb and gravitational forces",
+      "[½ mark] (a) It is short-ranged (falls rapidly to zero beyond a few fm) / charge independent",
+      "[1 mark] (b) Diagram: Plot of potential energy U(r) vs separation r with a minimum at r = r₀, positive and steeply rising for r < r₀, and tending to zero for large r",
+      "[½ mark] (b) Conclusion 1: potential energy is minimum at distance r₀",
+      "[½ mark] (b) Conclusion 2: force is attractive for r > r₀ and repulsive for r < r₀"
+    ],
+    "finalAnswer": "Nuclear force: strong, short-range, charge independent; U–r curve has a minimum at r₀.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2024 · 55/1/2 · Q28",
+    "solutionFigureSpec": "Graph: x-axis separation r, y-axis potential energy U(r); curve with a deep minimum at r = r₀ (about 0.8 fm), steeply positive for r < r₀ and rising to zero from below for r > r₀."
   },
   {
     "id": "C12P-PYQ-2024-55-2-1-20",
@@ -184,6 +1271,79 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/2/1 · Q20"
   },
   {
+    "id": "C12P-PYQ-2024-55-2-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the energy released/absorbed in the following nuclear reaction :\n¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He\nGiven : m(¹²₆C) = 12·000000 u, m(²⁰₁₀Ne) = 19·992439 u, m(⁴₂He) = 4·002603 u, 1 u = 931 MeV/c²",
+    "solutionSteps": [
+      "[½ mark] Energy = mass defect × 931 MeV",
+      "[½ mark] Δm = 2 × 12·000000 − (19·992439 + 4·002603)",
+      "[½ mark] Δm = 0·004958 u",
+      "[½ mark] Energy released = 0·004958 × 931 = 4·62 MeV"
+    ],
+    "finalAnswer": "4·62 MeV released",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2024 · 55/2/2 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-2-2-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Plot a graph depicting potential energy of a pair of nucleons in a nucleus as a function of their separation.\n(b) Identify the regions where the nuclear force is (i) attractive, and (ii) repulsive. Justify your answer.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: Plot of U(r) vs r with a minimum at r = r₀, steeply rising for r < r₀ and approaching zero from below for large r",
+      "[1 mark] (b)(i) For r > r₀ the force is attractive, because F = −dU/dr and the slope of the curve is positive",
+      "[1 mark] (b)(ii) For r < r₀ the force is repulsive, because the slope of the curve is negative"
+    ],
+    "finalAnswer": "Attractive for r > r₀; repulsive for r < r₀.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2024 · 55/2/2 · Q27",
+    "solutionFigureSpec": "Graph: x-axis separation r, y-axis potential energy U; curve with deep minimum at r₀, steeply positive for r < r₀, rising to zero from below for r > r₀."
+  },
+  {
+    "id": "C12P-PYQ-2024-55-2-3-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Briefly discuss three characteristics of the forces between nucleons.\n(b) Which out of ⁸₄X and ⁵₃Y nuclei is more stable and why ?",
+    "solutionSteps": [
+      "[½ mark] (a) Characteristic 1: nuclear force is saturated in nature",
+      "[½ mark] (a) Characteristic 2: attractive for distances larger than r₀ and repulsive for distances less than r₀ (short-range, much stronger than gravitational and electrostatic forces)",
+      "[½ mark] (a) Characteristic 3: independent of electric charge (same for n–n, n–p and p–p pairs)",
+      "[½ mark] (b) ⁸₄X is more stable",
+      "[1 mark] (b) Reason: the neutron-to-proton ratio is higher/closer to stable values in ⁸₄X (4 neutrons, 4 protons) than in ⁵₃Y (2 neutrons, 3 protons)"
+    ],
+    "finalAnswer": "(b) ⁸₄X is more stable because its neutron/proton ratio is higher.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2024 · 55/2/3 · Q26"
+  },
+  {
     "id": "C12P-PYQ-2024-55-3-1-27",
     "classLevel": "12",
     "subject": "Physics",
@@ -207,6 +1367,295 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2024 · 55/3/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Differentiate between nuclear fission and fusion.\n(b) The fission properties of ²³⁹₉₄Pu are very similar to those of ²³⁵₉₂U. How much energy (in MeV), is released if all the atoms in 1 g of pure ²³⁹₉₄Pu undergo fission ? The average energy released per fission is 180 MeV.",
+    "solutionSteps": [
+      "[1 mark] (a) Fission: a heavy nucleus splits into two or more lighter nuclei with release of energy; fusion: lighter nuclei combine to form a heavier nucleus with release of (larger) energy per unit mass",
+      "[1 mark] (b) Number of atoms in 1 g = 6·023×10²³/239 = 2·5 × 10²¹",
+      "[1 mark] Energy = 180 MeV × 2·5×10²¹ = 4·5 × 10²³ MeV"
+    ],
+    "finalAnswer": "4·5 × 10²³ MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q22"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The potential energy between two nucleons inside a nucleus is minimum at a distance of about",
+    "options": [
+      "0.8 fm",
+      "1.6 fm",
+      "2.0 fm",
+      "2.8 fm"
+    ],
+    "answer": "0.8 fm",
+    "solutionSteps": [
+      "[1 mark] Option (A): The potential energy curve of two nucleons has its minimum at about 0.8 fm."
+    ],
+    "finalAnswer": "0.8 fm",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the energy released/absorbed (in MeV) in the nuclear reaction :\n¹₁H + ³₁H → ²₁H + ²₁H\nGiven : m(¹₁H) = 1.007825 u, m(²₁H) = 2.014102 u, m(³₁H) = 3.016049 u",
+    "solutionSteps": [
+      "[1 mark] Mass of reactants = 1.007825 + 3.016049 = 4.023874 u; mass of products = 2 × 2.014102 = 4.028204 u; mass defect Δm = 4.023874 − 4.028204 = −0.00433 u",
+      "[½ mark] Since the mass defect is negative, energy is absorbed",
+      "[½ mark] E = 0.00433 × 931.5 MeV ≈ 4.03 MeV"
+    ],
+    "finalAnswer": "Energy absorbed ≈ 4.03 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2024 · 55/5/2 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Deuterium undergoes the following fusion reaction :\n²₁H + ²₁H → ³₂He + n + 3.27 MeV\nHow long an electric bulb of 200 W will glow by using the energy released in 2 g of deuterium ?",
+    "solutionSteps": [
+      "[½ mark] Number of atoms in 2 g of deuterium = 6.023 × 10²³",
+      "[½ mark] Energy released per atom = 3.27/2 = 1.635 MeV (two atoms take part in each reaction)",
+      "[½ mark] t = total energy released/power",
+      "[½ mark] t = (6.023×10²³ × 1.635 × 1.6×10⁻¹³)/200 ≈ 7.88 × 10⁸ s"
+    ],
+    "finalAnswer": "t ≈ 7.88 × 10⁸ s",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2024 · 55/5/3 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Isotones are nuclides having :",
+    "options": [
+      "same number of neutrons but different number of protons",
+      "same number of protons but different number of neutrons",
+      "same number of protons and also same number of neutrons",
+      "different number of protons and also different number of neutrons"
+    ],
+    "answer": "same number of neutrons but different number of protons",
+    "solutionSteps": [
+      "[1 mark] Option (A): Isotones have the same neutron number but different proton numbers."
+    ],
+    "finalAnswer": "same number of neutrons but different number of protons",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Nuclear fission reactions are responsible for energy generation in the Sun.\nReason (R) : Light nuclei fuse together in the nuclear fission reactions.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is also false.",
+    "solutionSteps": [
+      "[1 mark] Option (D): Energy in the Sun comes from nuclear fusion, and fusion (not fission) is the joining of light nuclei; both statements are false."
+    ],
+    "finalAnswer": "Assertion (A) is false and Reason (R) is also false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q16"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-3-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "m, m_n and m_p represents masses of ᴬ_Z X nucleus, a neutron and a proton, respectively. Then :",
+    "options": [
+      "m < (A – Z) m_n + Z m_p",
+      "m = (A – Z) m_n + Z m_p",
+      "m = (A – Z) m_p + Z m_n",
+      "m > (A – Z) m_n + Z m_p"
+    ],
+    "answer": "m < (A – Z) m_n + Z m_p",
+    "solutionSteps": [
+      "[1 mark] Option (A): The nuclear mass is less than the sum of its constituent masses (mass defect)."
+    ],
+    "finalAnswer": "m < (A – Z) m_n + Z m_p",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/3",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/3 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following figures correctly represent the shape of curve of binding energy per nucleon as a function of mass number ?",
+    "options": [
+      "Curve rising steeply, peaking near A = 56 and then falling slowly",
+      "Curve rising steeply to a flat plateau after A = 56",
+      "Curve with peak at A = 80 and a dip afterwards, then rising",
+      "Curve with peak at A = 80 then falling and levelling"
+    ],
+    "answer": "Curve rising steeply, peaking near A = 56 and then falling slowly",
+    "solutionSteps": [
+      "[1 mark] Option (A): The B.E. per nucleon curve rises sharply for light nuclei, has a broad maximum near A = 56 (iron) and then decreases slowly for heavier nuclei."
+    ],
+    "finalAnswer": "Curve rising steeply, peaking near A = 56 and then falling slowly",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q11",
+    "requiresDiagram": true,
+    "diagramDescription": "Four graphs of B.E./A versus A, labelled (A) to (D); (A) and (B) have a vertical dashed line at A = 56, (C) and (D) at A = 80.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Define 'Mass defect' and 'Binding energy' of a nucleus. Describe 'Fission process' on the basis of binding energy per nucleon.\n(b) A deuteron contains a proton and a neutron and has a mass of 2.013553 u. Calculate the mass defect for it in u and its energy equivalence in MeV. (mₚ = 1.007277 u, mₙ = 1.008665 u, 1u = 931.5 MeV/c²)",
+    "solutionSteps": [
+      "[½ mark] (a) Mass defect: difference between the mass of the nucleus and the sum of masses of its constituents",
+      "[½ mark] Binding energy: energy required to separate the nucleons from the nucleus",
+      "[½ mark] Fission: a heavy nucleus splits into lighter nuclei with release of energy as binding energy per nucleon increases",
+      "[1 mark] (b) Δm = (mₚ + mₙ) – m_d = 0.002389 u",
+      "[½ mark] Energy = 0.002389 × 931.5 ≈ 2.22 MeV"
+    ],
+    "finalAnswer": "Δm = 0.002389 u; E ≈ 2.22 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Show the variation of binding energy per nucleon with mass number. Write the significance of the binding energy curve.\n(b) Two nuclei with lower binding energy per nucleon form a nuclei with more binding energy per nucleon.\n(i) What type of nuclear reaction is it ?\n(ii) Whether the total mass of nuclei increases, decreases or remains unchanged ?\n(iii) Does the process require energy or produce energy ?",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: B.E. per nucleon vs A rising sharply, maximum (~8.75 MeV) near A = 56, slowly falling for heavy nuclei",
+      "[½ mark] Significance: explains why light nuclei undergo fusion and heavy nuclei undergo fission (or energy released in both)",
+      "[½ mark] (b)(i) Nuclear fusion",
+      "[½ mark] (ii) Total mass decreases",
+      "[½ mark] (iii) The process produces energy"
+    ],
+    "finalAnswer": "Fusion; mass decreases; energy is produced",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q27",
+    "solutionFigureSpec": "Graph of binding energy per nucleon (MeV, vertical, up to ~9) versus mass number A (horizontal, 0-240): steep rise for light nuclei, peak near A = 56, gentle decline to ~7.6 MeV at A = 238; light nuclei (fusion) and heavy nuclei (fission) regions marked."
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the mass of an α-particle in atomic mass unit (u). Given,\nMass of a normal helium atom = 4·002603 u\nMass of carbon atom = 1·9926 × 10⁻²⁶ kg",
+    "solutionSteps": [
+      "[½ mark] 1 u = (1/12) × mass of carbon atom = 1.66×10⁻²⁷ kg",
+      "[½ mark] Mass of two electrons = 2 × 9.1×10⁻³¹/1.66×10⁻²⁷ = 0.00109638 u",
+      "[½ mark] Mass of α-particle = mass of helium atom – mass of two electrons",
+      "[½ mark] = 4.002603 – 0.00109638 = 4.00150662 u"
+    ],
+    "finalAnswer": "m_α ≈ 4.0015066 u",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q20"
   },
   {
     "id": "C12P-PYQ-2025-55-5-1-14",
@@ -259,6 +1708,28 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2025 · 55/5/1 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-5-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Why is the mass of a nucleus always less than the sum of the masses of its constituents, i.e. free neutrons and free protons ?\n(b) How is Coulomb repulsion between protons in a nucleus overcome ? Explain.",
+    "solutionSteps": [
+      "[1 mark] (a) During formation of a nucleus, some energy (binding energy) is released, so mass decreases; the mass defect equals binding energy/c²",
+      "[1 mark] (b) Coulomb repulsion is overcome by the very strong attractive nuclear force acting between nucleons"
+    ],
+    "finalAnswer": "(a) mass defect converted to binding energy; (b) strong nuclear force",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2025 · 55/5/2 · Q20"
   },
   {
     "id": "C12P-PYQ-2025-55-6-1-12",
@@ -343,6 +1814,58 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2025 · 55/6/1 · Q28"
   },
   {
+    "id": "C12P-PYQ-2025-55-6-2-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Find the Q value of the following nuclear reaction :\n¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He\nIs this reaction exothermic or endothermic ?\nGiven : m(¹²₆C) = 12·000000 u, m(²⁰₁₀Ne) = 19·992439 u, m(⁴₂He) = 4·002603 u, 1 u = 931 MeV/c²",
+    "solutionSteps": [
+      "[½ mark] Mass defect Δm = mass of reactants – mass of products",
+      "[½ mark] Δm = 2 × 12 – 19.992439 – 4.002603",
+      "[½ mark] Δm = 0.004958 u",
+      "[½ mark] Q = Δm × 931 MeV",
+      "[½ mark] Q = 0.004958 × 931 = 4.62 MeV",
+      "[½ mark] Q is positive, so the reaction is exothermic"
+    ],
+    "finalAnswer": "Q ≈ 4.62 MeV; exothermic",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/6/2",
+    "sourcePaper": "CBSE Board 2025 · 55/6/2 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-6-3-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Differentiate between 'nuclear fission' and 'nuclear fusion'. Briefly discuss one example of each.\n(b) Draw a graph of potential energy between a pair of nucleons as a function of their separation.",
+    "solutionSteps": [
+      "[½ mark] (a) Nuclear fission: splitting of a heavy nucleus into lighter nuclei with release of energy",
+      "[½ mark] Example: ²³⁵₉₂U + ¹₀n → ²³⁶₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3 ¹₀n (or any other)",
+      "[½ mark] Nuclear fusion: fusing of two lighter nuclei to form a heavier nucleus with release of energy",
+      "[½ mark] Example: ¹₁H + ¹₁H → ²₁H + e⁺ + ν + 0.42 MeV (or any other)",
+      "[1 mark] (b) Diagram: graph of potential energy U versus separation r, with a minimum of about –40 MeV at r ≈ 0.8 fm, rising steeply (repulsive) at smaller r and approaching zero at large r"
+    ],
+    "finalAnswer": "Fission splits heavy nuclei; fusion joins light nuclei; graph has a minimum near 0.8 fm",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/6/3",
+    "sourcePaper": "CBSE Board 2025 · 55/6/3 · Q23",
+    "solutionFigureSpec": "Graph of U(r) versus r: curve with a deep minimum near r = 0.8 fm, steeply positive for r < 0.8 fm and rising gradually to zero from below for r > 0.8 fm."
+  },
+  {
     "id": "C12P-PYQ-2025-55-7-1-12",
     "classLevel": "12",
     "subject": "Physics",
@@ -392,6 +1915,161 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Board 2025 · 55/7/1 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-7-2-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The mass numbers of two nuclei A and B are 27 and 64 respectively. The ratio of their radii (r_A/r_B) will be :",
+    "options": [
+      "27/64",
+      "9/16",
+      "3√3/8",
+      "3/4"
+    ],
+    "answer": "3/4",
+    "solutionSteps": [
+      "[1 mark] Option (D): R = R₀A^(1/3), so r_A/r_B = (27/64)^(1/3) = 3/4."
+    ],
+    "finalAnswer": "3/4",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/7/2",
+    "sourcePaper": "CBSE Board 2025 · 55/7/2 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-7-2-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the binding energy per nucleon (in MeV) of a helium nucleus (⁴₂He).\nGiven : m(⁴₂He) = 4·002603 u, m_n = 1·008665 u, m_H = 1·007825 u, 1 u = 931·5 MeV/c²",
+    "solutionSteps": [
+      "[½ mark] Mass defect Δm = 2m_n + 2m_H – m(⁴₂He)",
+      "[½ mark] Δm = 2 × 1.008665 + 2 × 1.007825 – 4.002603 = 0.030377 u",
+      "[½ mark] BE = Δm × 931.5 = 28.30 MeV",
+      "[½ mark] BE per nucleon = 28.30/4 ≈ 7.07 MeV"
+    ],
+    "finalAnswer": "≈ 7.07 MeV per nucleon",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/7/2",
+    "sourcePaper": "CBSE Board 2025 · 55/7/2 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-1-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The potential energy of a pair of nucleons is minimum when they are separated by about :",
+    "options": [
+      "0·8 × 10⁻¹⁵ m",
+      "0·8 × 10⁻¹⁰ m",
+      "2·0 × 10⁻¹³ m",
+      "2·0 × 10⁻¹⁴ m"
+    ],
+    "answer": "0·8 × 10⁻¹⁵ m",
+    "solutionSteps": [
+      "[1 mark] Option (A): The potential energy curve for a pair of nucleons has its minimum at a separation of about 0.8 fm (0.8 × 10⁻¹⁵ m)."
+    ],
+    "finalAnswer": "0·8 × 10⁻¹⁵ m",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Define binding energy (BE) of a nucleus. An unstable nucleus has mass number A = 240 and BE/A = 7·6 MeV. It splits in two fragments, each of A = 120 with BE/A = 8·5 MeV. Calculate the energy released.",
+    "solutionSteps": [
+      "[1 mark] Binding energy: the energy released in bringing all the nucleons together to form the nucleus (equivalently the energy required to separate the nucleons)",
+      "[½ mark] BE of the parent X = 240 × 7.6 = 1824 MeV",
+      "[½ mark] BE of each fragment Y = 120 × 8.5 = 1020 MeV",
+      "[½ mark] Energy released = 2(BE_Y) – BE_X = 2 × 1020 – 1824",
+      "[½ mark] = 216 MeV"
+    ],
+    "finalAnswer": "216 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-2-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Give an example of fission reaction. Calculate the energy released by the fission of 1 kg of ²³⁵₉₂U in kWh. The energy released per fission is 200 MeV.",
+    "solutionSteps": [
+      "[1 mark] Example: ¹₀n + ²³⁵₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3 ¹₀n (or any other fission reaction)",
+      "[½ mark] Number of atoms in 1 kg of ²³⁵U = (6.023×10²³/235) × 1000",
+      "[½ mark] Total energy = (6.023×10²⁶/235) × 200 MeV",
+      "[½ mark] = (6.023×10²⁶ × 200 × 1.6×10⁻¹³)/(235 × 3.6×10⁶) kWh",
+      "[½ mark] ≈ 2.27 × 10⁷ kWh"
+    ],
+    "finalAnswer": "≈ 2.27 × 10⁷ kWh",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/2 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-3-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "What is thermonuclear fusion ?\nCalculate the energy released in MeV in the fusion reaction given below :\n²₁H + ³₁H → ⁴₂He + n\nGiven : m(²₁H) = 2·014102 u, m(³₁H) = 3·016049 u, m(⁴₂He) = 4·002603 u, m_n = 1·008665 u, 1 u = 930 MeV/c²",
+    "solutionSteps": [
+      "[1 mark] Thermonuclear fusion: two light nuclei fuse to form a larger nucleus at very high temperature, with release of energy",
+      "[½ mark] Mass defect Δm = [m(²₁H) + m(³₁H)] – [m(⁴₂He) + m_n]",
+      "[½ mark] Δm = (2.014102 + 3.016049) – (4.002603 + 1.008665) = 0.018883 u",
+      "[½ mark] Energy released E = Δm × 930 MeV",
+      "[½ mark] E = 0.018883 × 930 = 17.56 MeV"
+    ],
+    "finalAnswer": "E ≈ 17.56 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/3",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/3 · Q26"
   },
   {
     "id": "C12P-PYQ-2026-55-1-1-15",
@@ -446,5 +2124,509 @@ export const C12P_NUCLEI_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2026 · 55/1/1 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-1-2-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a graph showing variation of binding energy per nucleon as a function of mass number A. The binding energy per nucleon for heavy nuclei (A > 170) decreases with increase in mass number. Explain its significance.",
+    "solutionSteps": [
+      "[1 mark] Diagram: graph of binding energy per nucleon (MeV) versus mass number A — rises steeply for light nuclei, maximum of about 8.75 MeV near A ≈ 56, then slowly falls to about 7.6 MeV for A ≈ 240",
+      "[½ mark] Significance: heavy nuclei (lower B.E./nucleon) are less tightly bound / less stable",
+      "[½ mark] When a heavy nucleus splits (fission) into medium-mass nuclei the B.E./nucleon increases, so energy is released"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "Heavy nuclei are less stable; fission to medium-mass nuclei releases energy",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2026 · 55/1/2 · Q21",
+    "alsoIn": [
+      "CBSE Board 2023 · 55/3/1 · Q23A"
+    ],
+    "solutionFigureSpec": "Graph: horizontal axis mass number A (0 to 240), vertical axis binding energy per nucleon (MeV, 0 to 9); curve rising sharply (with a small bump at ⁴He), peaking near A = 56 at about 8.75 MeV, then gently decreasing to about 7.6 MeV at A = 240."
+  },
+  {
+    "id": "C12P-PYQ-2026-55-1-3-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Suppose a nucleus with mass number A = 240 and B.E./A = 7.6 MeV, breaks into two nuclei, each of mass number A = 120 with B.E./A = 8.5 MeV. Calculate the energy released in the process.",
+    "solutionSteps": [
+      "[½ mark] B.E. of parent = 240 × 7.6 = 1824 MeV",
+      "[½ mark] B.E. of the two fragments = 2 × 120 × 8.5 = 2040 MeV",
+      "[½ mark] Energy released = B.E.(products) – B.E.(parent)",
+      "[½ mark] = 2040 – 1824 = 216 MeV"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "216 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2026 · 55/1/3 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Consider the following nuclides :\n¹²₆C, ¹⁹⁸₈₀Hg, ¹⁴₆C, ¹⁹⁷₇₉Au\nGroup them into isotopes and isotones.\n(b) How does the size of a nucleus depend on its mass number A ? Hence prove that the density of nucleus is a constant, independent of A, for all nuclei.",
+    "solutionSteps": [
+      "[½ mark] (a) Isotopes (same Z): ¹²₆C and ¹⁴₆C",
+      "[1 mark] Isotones (same N = A – Z): ¹⁹⁸₈₀Hg (N = 118) and ¹⁹⁷₇₉Au (N = 118)",
+      "[½ mark] (b) R = R₀A^(1/3) (radius ∝ A^(1/3)), R₀ ≈ 1.2 fm",
+      "[1 mark] Density ρ = mass/volume = A·m / [(4/3)π R₀³ A] = 3m/(4πR₀³), independent of A"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "Isotopes: ¹²C, ¹⁴C; isotones: ¹⁹⁸Hg, ¹⁹⁷Au; R ∝ A^(1/3); ρ = 3m/(4πR₀³) = constant",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q22"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "If r₁ and r₂ are the radii of atomic nuclei of mass numbers 64 and 27 respectively, then the value of (r₁/r₂) is :",
+    "options": [
+      "1",
+      "4/3",
+      "3/4",
+      "27/64"
+    ],
+    "answer": "4/3",
+    "solutionSteps": [
+      "[1 mark] Option (B): r ∝ A^(1/3) ⇒ r₁/r₂ = (64/27)^(1/3) = 4/3."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "4/3",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2026 · 55/3/1 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "For question numbers 13 to 16, two statements are given – one labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the options (A), (B), (C) and (D) as given below :\nAssertion (A) : Nuclear forces are always attractive.\nReason (R) : The nuclear force between protons and neutrons in a nucleus is a weak force.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is also false.",
+    "solutionSteps": [
+      "[1 mark] Option (D): Nuclear force becomes repulsive at very small separations (< 0.8 fm), so A is false; it is a strong force, so R is false."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is false and Reason (R) is also false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2026 · 55/3/1 · Q16"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-1-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Explain the terms mass defect and binding energy. How are they related ?",
+    "solutionSteps": [
+      "[½ mark] Mass defect Δm = [Zmₚ + (A – Z)mₙ] – M, the difference between the sum of the masses of the separate nucleons and the mass of the nucleus",
+      "[½ mark] Binding energy: the energy required to separate a nucleus into its constituent nucleons (minimum energy to break it up)",
+      "[1 mark] Relation: B.E. = Δm c² (1 u = 931.5 MeV)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "B.E. = Δm c²",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2026 · 55/3/1 · Q19"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between nuclear fission and nuclear fusion. Give one example for each with nuclear reaction.",
+    "solutionSteps": [
+      "[1 mark] Fission: splitting of a heavy nucleus into lighter nuclei (mass number A ~ 240 → medium nuclei); Fusion: combining of light nuclei to form a heavier nucleus",
+      "[½ mark] Fission: occurs with slow neutrons at ordinary temperature (chain reaction); Fusion: needs very high temperature (~10⁷ K) and pressure",
+      "[½ mark] Fission energy ~200 MeV per fission; fusion releases about 3–25 MeV per reaction but more energy per unit mass",
+      "[½ mark] Example of fission: ²³⁵₉₂U + ¹₀n → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3¹₀n + energy",
+      "[½ mark] Example of fusion: ²₁H + ²₁H → ³₂He + ¹₀n + 3.27 MeV"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "finalAnswer": "Fission splits heavy nuclei (e.g. U-235); fusion joins light nuclei (e.g. D + D → He-3 + n)",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2026 · 55/3/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In the nuclear reaction : ²₁H + ²₁H → ᴬ₂X + ¹₀n\n(a) Find the value of A.\n(b) Calculate the amount of energy released in the reaction.\nGiven : m(²₁H) = 2·014102 u, m(ᴬ₂X) = 3·016049 u, m(¹₀n) = 1·008665 u, 1 u = 931·5 MeV/c²",
+    "solutionSteps": [
+      "[1 mark] (a) Conservation of mass number: 2 + 2 = A + 1 ⇒ A = 3",
+      "[1 mark] (b) Δm = 2(2.014102) – (3.016049 + 1.008665) = 4.028204 – 4.024714 = 0.003490 u",
+      "[1 mark] Q = 0.003490 × 931.5 MeV = 3.25 MeV"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "A = 3; Q ≈ 3.25 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Prove that the density of nuclear matter is same for all nuclei.",
+    "solutionSteps": [
+      "[1 mark] Nuclear radius R = R₀A^(1/3), so the volume V = (4/3)πR₀³A, and the mass of the nucleus ≈ A u",
+      "[1 mark] Density ρ = A u/[(4/3)πR₀³A] = 3u/(4πR₀³), independent of A (≈ 2.3 × 10¹⁷ kg m⁻³), hence the same for all nuclei"
+    ],
+    "authoredStepIdx": [
+      0,
+      1
+    ],
+    "finalAnswer": "ρ = 3u/(4πR₀³), independent of A",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2026 · 55/4/2 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-3-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Differentiate between nuclear fission and nuclear fusion giving one example for each.",
+    "solutionSteps": [
+      "[1 mark] Fission: breaking of a heavy nucleus into two lighter nuclei, e.g. ²³⁵₉₂U + ¹₀n → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3¹₀n + energy",
+      "[1 mark] Fusion: combining of two light nuclei into a heavier nucleus (needs very high temperature), e.g. ²₁H + ²₁H → ³₂He + ¹₀n + 3.27 MeV"
+    ],
+    "authoredStepIdx": [
+      0,
+      1
+    ],
+    "finalAnswer": "Fission splits heavy nuclei; fusion joins light nuclei",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2026 · 55/4/3 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-3-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Distinguish between isotopes and isobars giving one example for each.\n(b) Derive the relation between atomic mass unit (u) and electron volt (eV).",
+    "solutionSteps": [
+      "[1 mark] (a) Isotopes: same atomic number Z, different mass number A, e.g. ¹H and ²H; isobars: same mass number A, different Z, e.g. ³H and ³He",
+      "[1 mark] (b) 1 u = 1/12 of the mass of a ¹²C atom = 1.66×10⁻²⁷ kg",
+      "[1 mark] E = mc² = 1.66×10⁻²⁷ × (3×10⁸)² = 1.494×10⁻¹⁰ J = 1.494×10⁻¹⁰/(1.6×10⁻¹⁹) eV ≈ 931.5 MeV, so 1 u = 931.5 MeV/c²"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "1 u = 931.5 MeV/c²",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2026 · 55/4/3 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Nuclides with the same number of neutrons are called :",
+    "options": [
+      "Isobars",
+      "Isotones",
+      "Isotopes",
+      "Isomers"
+    ],
+    "answer": "Isotones",
+    "solutionSteps": [
+      "[1 mark] Option (B): Isotones have the same neutron number; isobars the same A, isotopes the same Z."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Isotones",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The radius of a nucleus of mass number 125 is :",
+    "options": [
+      "6·0 fm",
+      "30 fm",
+      "72 fm",
+      "150 fm"
+    ],
+    "answer": "6·0 fm",
+    "solutionSteps": [
+      "[1 mark] Option (A): R = R₀A^(1/3) = 1.2 × (125)^(1/3) = 1.2 × 5 = 6.0 fm."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "6·0 fm",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q9",
+    "alsoIn": [
+      "CBSE Board 2026 · 55/5/3 · Q12"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fusion",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "For question numbers 13 to 16, two statements are given – one labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the options (A), (B), (C) and (D) as given below :\nAssertion (A) : Energy is released when heavy nuclei undergo fission or light nuclei undergo fusion.\nReason (R) : For heavy nuclei, binding energy per nucleon increases with increasing Z while for light nuclei, it decreases with increasing Z.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Option (C): Energy is released because the products have higher binding energy per nucleon (A true); the stated trend is reversed – for heavy nuclei B.E./nucleon decreases with Z and for light nuclei it increases (R false)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q15"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-26A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) (i) Write any two features of nuclear forces.\n(ii) If both the number of protons and the neutrons are conserved in each nuclear reaction, in what way is mass converted into energy (or vice versa) in a nuclear reaction ? Explain.",
+    "solutionSteps": [
+      "[1 mark] (i) Any two: strong attractive force; short range (~ a few fm); independent of charge; spin-dependent / saturated",
+      "[1 mark] (ii) Although the numbers of nucleons are conserved, the binding energies of reactants and products differ, so the total rest mass of the products differs from that of the reactants (mass defect)",
+      "[1 mark] This mass difference appears as energy Q = (Σm_reactants – Σm_products)c² (energy released or absorbed)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "Mass defect Δm gives Q = Δm c²",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q26(a)"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-3-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Consider the nuclear reaction X → Y + Z. Let Mₓ, M_y and M_z be the masses of the three nuclei X, Y and Z respectively. Then which of the following relations hold true ?",
+    "options": [
+      "(Mₓ – M_z) < M_y",
+      "(Mₓ – M_y) < M_z",
+      "Mₓ > (M_y + M_z)",
+      "Mₓ < (M_y + M_z)"
+    ],
+    "answer": "Mₓ > (M_y + M_z)",
+    "solutionSteps": [
+      "[1 mark] Option (C): A spontaneous reaction releasing energy (Q > 0) requires the mass of the parent to exceed the combined mass of the products: Mₓ > M_y + M_z."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "Mₓ > (M_y + M_z)",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2026 · 55/5/3 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a plot showing the variation of potential energy of a pair of nucleons as a function of their separation. With the help of the plot, explain why the nuclear force is attractive for r > r₀ and repulsive for r < r₀.",
+    "solutionSteps": [
+      "[1 mark] Diagram: plot of potential energy of a pair of nucleons against separation r with a minimum at r₀",
+      "[½ mark] For r > r₀ the potential energy gradually decreases with increasing r (U increases towards zero as r increases), indicating an attractive force",
+      "[½ mark] For r < r₀ the potential energy rises rapidly as r decreases, indicating a repulsive force"
+    ],
+    "finalAnswer": "Attractive beyond r₀, repulsive within r₀",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q20",
+    "alsoIn": [
+      "CBSE Board 2026 · 55/3/2 · Q28"
+    ],
+    "solutionFigureSpec": "U(r) against r: a curve that rises steeply as r decreases below r₀ (repulsive core), has a minimum at r₀ (about 0.8 fm) and rises gradually towards zero for larger r."
   }
 ];

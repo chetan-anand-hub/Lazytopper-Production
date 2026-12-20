@@ -19,6 +19,10 @@ import {
   PIN_NOTES,
   bankFileRows,
   cbqCapacity,
+  findDuplicates,
+  KEY_NOTE_PREFIX,
+  LEGACY_BEFORE,
+  numbersOf,
   readCurriculum,
 } from "../../../../../scripts/c12phys/rowsToTs.mjs";
 import {
@@ -31,7 +35,7 @@ import {
   type C12PRow,
 } from "./chapters";
 import { CLASS12_PHYS_FIGURE_VISUALS, getClass12PhysFiguresForQuestion } from "../../../figures/class12PhysicsFigureVisuals";
-import { checkC12PRows, stepMark } from "./guards";
+import { checkC12PRows, KEY_NOTE_PREFIX as GUARD_KEY_NOTE_PREFIX, LEGACY_BEFORE as GUARD_LEGACY_BEFORE, stepMark } from "./guards";
 import { class12PhysicsBank } from "./index";
 
 const PUBLIC = resolve(__dirname, "../../../../../public");
@@ -79,6 +83,8 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(Object.fromEntries(Object.values(C12_PHYS_CHAPTERS).map((c) => [c.key, [...c.codes]]))).toEqual(CHAPTER_CODES);
     expect([...C12_PHYS_PIN_NOTES]).toEqual(PIN_NOTES);
     expect(C12_PHYS_MULTI_KEY_SEP).toBe(MULTI_KEY_SEP);
+    expect(GUARD_KEY_NOTE_PREFIX).toBe(KEY_NOTE_PREFIX);
+    expect(GUARD_LEGACY_BEFORE).toBe(LEGACY_BEFORE);
     for (const [printed, stored] of Object.entries(C12_PHYS_STORED_SECTION)) expect(C12_PHYS_PRINTED_SECTION[stored]).toBe(printed);
     // rowsToTs.mjs reads the TypeScript curriculum as text: its reading must be the module's.
     const { chapters, bands } = readCurriculum(resolve(__dirname, "../../../../.."));
@@ -206,5 +212,28 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(checkC12PRows([good({ ...multi, answer: "1 | 5", pinEligible: false, pinNote: "multiple-correct" })])).toHaveLength(1);
     expect(checkC12PRows([good({ ...multi, answer: "1", pinEligible: false, pinNote: "multiple-correct" })])).toHaveLength(1);
     expect(checkC12PRows([good({ ...booklet, section: "D", marks: 5, format: "Long", solutionSteps: ["[5 marks] a"], printedMarks: 6 })])).toHaveLength(1);
+    // PHYS-INGEST-3: a pre-2023 board / SQP paper's off-slot row (1-mark written answer, 4-mark long) is practice-only; 2023+ papers are the pattern
+    const vsa1 = { section: "A", marks: 1, format: "VSA" as const, options: undefined, answer: undefined, solutionSteps: ["[1 mark] a"], pinEligible: false as const, pinNote: "non-standard-pattern" as const };
+    expect(checkC12PRows([good({ ...vsa1, id: "C12P-PYQ-2019-55-1-1-02", pyqYear: "2019", pyqSet: "55/1/1" })])).toEqual([]);
+    expect(checkC12PRows([good({ ...vsa1, id: "C12P-PYQ-2020-COMPTT-55-6-1-02", pyqYear: "2020", pyqSet: "55/6/1" })])).toEqual([]);
+    expect(checkC12PRows([good({ ...vsa1, id: "C12P-SQP-2021-22T1-02", pyqYear: undefined, pyqSet: undefined, sourcePaper: "CBSE Sample Question Paper 2021-22 Term 1 · Q2" })])).toEqual([]);
+    expect(checkC12PRows([good({ ...vsa1, id: "C12P-PYQ-2023-55-1-1-02", pyqYear: "2023", pyqSet: "55/1/1" })])).toHaveLength(1);
+    expect(checkC12PRows([good({ ...vsa1, id: "C12P-SQP-2023-24-02", pyqYear: undefined, pyqSet: undefined, sourcePaper: "CBSE Sample Question Paper 2023-24 · Q2" })])).toHaveLength(1);
+    // ruling 1: a corrected official key says what the board printed
+    expect(checkC12PRows([good({ keyNote: "Official CBSE key differs: (A) attract each other" })])).toEqual([]);
+    expect(checkC12PRows([good({ keyNote: "scheme says A" })])).toHaveLength(1);
+    expect(checkC12PRows([good({ pinEligible: false, pinNote: "key-doubtful" })])).toEqual([]);
+  });
+  it("PHYS-INGEST-3: a changed number is a new question (never merged); the lanes' reprints are named in alsoIn", () => {
+    const a = { id: "C12P-PYQ-2020-55-4-1-22", source: "board", pyqYear: "2020", pyqSet: "55/4/1", marks: 3, format: "Short", questionText: "The self inductance of a coil is L0 and resistance R0. When the length is made 2 L0, find the new resistance." };
+    expect(findDuplicates([a, { ...a, id: "C12P-PYQ-2020-55-4-3-22", pyqSet: "55/4/3", questionText: a.questionText.replace("2 L0", "1·5 L0") }])).toEqual([]);
+    expect(findDuplicates([a, { ...a, id: "C12P-PYQ-2020-55-4-3-22", pyqSet: "55/4/3" }])).toHaveLength(1);
+    expect(numbersOf({ questionText: "a 1·5 m rod, 1.50 T" })).toBe(numbersOf({ questionText: "1.5 T and a 1.5 m rod" }));
+    const reprints = JSON.parse(readFileSync(resolve(__dirname, "../../../../../scripts/c12phys/reprints.json"), "utf8")).reprints as Record<string, string[]>;
+    const byId = new Map(class12PhysicsBank.map((q) => [q.id, q]));
+    for (const [id, papers] of Object.entries(reprints)) {
+      expect(byId.has(id), id).toBe(true);
+      for (const p of papers) expect(byId.get(id)?.alsoIn ?? [], id).toContain(p);
+    }
   });
 });

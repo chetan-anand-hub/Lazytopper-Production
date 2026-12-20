@@ -2,6 +2,8 @@
 /** Solve-time minutes for every row of ../dual-nature.cbq.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-APQ-2021-22T2-02": 3,
+  "C12P-APQ-2021-22T2-09": 6,
   "C12P-APQ-2022-23-14": 1,
   "C12P-APQ-2022-23-29A": 5,
   "C12P-APQ-2022-23-29B": 5,

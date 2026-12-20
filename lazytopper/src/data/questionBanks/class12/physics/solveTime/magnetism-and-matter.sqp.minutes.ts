@@ -2,6 +2,9 @@
 /** Solve-time minutes for every row of ../magnetism-and-matter.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2020-21-01": 1,
+  "C12P-SQP-2022-23-06": 1,
+  "C12P-SQP-2022-23-20": 3,
   "C12P-SQP-2025-26-12": 1,
   "C12P-SQP-2025-26-20B": 2,
   "C12P-SQP-2025-26-27B": 4,

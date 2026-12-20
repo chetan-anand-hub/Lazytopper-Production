@@ -2,6 +2,17 @@
 /** Solve-time minutes for every row of ../semiconductor-electronics.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2019-20-27": 2,
+  "C12P-SQP-2019-20-34": 6,
+  "C12P-SQP-2020-21-08": 1,
+  "C12P-SQP-2020-21-08B": 1,
+  "C12P-SQP-2020-21-09": 1,
+  "C12P-SQP-2020-21-23": 2,
+  "C12P-SQP-2021-22T2-01": 2,
+  "C12P-SQP-2021-22T2-05": 5,
+  "C12P-SQP-2022-23-16": 2,
+  "C12P-SQP-2022-23-23": 3,
+  "C12P-SQP-2022-23-23B": 3,
   "C12P-SQP-2025-26-22": 4,
   "C12P-SQP-2025-26-29": 6,
   "C12P-SQP-2026-27-22": 5,

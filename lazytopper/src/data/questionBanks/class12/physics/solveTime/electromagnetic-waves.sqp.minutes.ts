@@ -2,6 +2,14 @@
 /** Solve-time minutes for every row of ../electromagnetic-waves.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2018-19-03": 1,
+  "C12P-SQP-2018-19-03B": 1,
+  "C12P-SQP-2018-19-09": 3,
+  "C12P-SQP-2020-21-02": 1,
+  "C12P-SQP-2020-21-02B": 1,
+  "C12P-SQP-2021-22T2-11": 5,
+  "C12P-SQP-2022-23-08": 1,
+  "C12P-SQP-2022-23-19": 2,
   "C12P-SQP-2025-26-04": 1,
   "C12P-SQP-2025-26-17": 2,
   "C12P-SQP-2026-27-04": 1,

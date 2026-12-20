@@ -5,6 +5,77 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_MAGNETISM_AND_MATTER_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2020-21-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Magnetic field of a magnetic dipole (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the physical quantity having unit J/T.",
+    "solutionSteps": [
+      "[1 mark] Magnetic dipole moment (m = U/B, unit J/T = A m²)"
+    ],
+    "finalAnswer": "Magnetic dipole moment",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q1",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2022-23-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "If the magnetizing field on a ferromagnetic material is increased, its permeability",
+    "options": [
+      "decreases",
+      "increases",
+      "remains unchanged",
+      "first decreases and then increases"
+    ],
+    "answer": "decreases",
+    "solutionSteps": [
+      "[1 mark] Option (A): for a ferromagnetic material permeability decreases as the magnetizing field increases (approach to saturation)."
+    ],
+    "finalAnswer": "decreases",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q6"
+  },
+  {
+    "id": "C12P-SQP-2022-23-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "A uniform magnetic field gets modified as shown in figure when two specimens A and B are placed in it.\n(i) Identify the specimen A and B.\n(ii) How is the magnetic susceptibility of specimen A different from that of specimen B?",
+    "solutionSteps": [
+      "[½ mark] A – diamagnetic",
+      "[½ mark] B – paramagnetic",
+      "[½ mark] Susceptibility of A is small and negative",
+      "[½ mark] Susceptibility of B is small and positive"
+    ],
+    "finalAnswer": "A diamagnetic, B paramagnetic; χ(A) small negative, χ(B) small positive",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q20",
+    "requiresDiagram": true,
+    "diagramDescription": "Two uniform magnetic fields: in specimen (a) the field lines are repelled and bend away from the block (expelled); in specimen (b) the field lines are drawn into and concentrated inside the block."
+  },
+  {
     "id": "C12P-SQP-2025-26-12",
     "classLevel": "12",
     "subject": "Physics",

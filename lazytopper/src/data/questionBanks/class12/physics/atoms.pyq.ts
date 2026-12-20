@@ -5,6 +5,1039 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ATOMS_PYQ: C12PRow[] = [
   {
+    "id": "C12P-PYQ-2018-55-1-18",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) State Bohr’s postulate to define stable orbits in hydrogen atom. How does de Broglie’s hypothesis explain the stability of these orbits ?\n(b) A hydrogen atom initially in the ground state absorbs a photon which excites it to the n = 4 level. Estimate the frequency of the photon.",
+    "solutionSteps": [
+      "[1 mark] (a) Postulate: the electron revolves only in orbits where its angular momentum is an integral multiple of h/2π (mvr = nh/2π)",
+      "[½ mark] de Broglie: a stable orbit must fit an integral number of wavelengths, 2πr = nλ = nh/mv, i.e. mvr = nh/2π (stationary pattern)",
+      "[1 mark] (b) E4 = –E0/16, so photon energy = E0(1 – 1/16) = (15/16) × 13.6 eV",
+      "[½ mark] hν = (15/16) × 13.6 × 1.6 × 10⁻¹⁹ J, so ν ≈ 3.1 × 10¹⁵ Hz"
+    ],
+    "finalAnswer": "ν ≈ 3.1 × 10¹⁵ Hz",
+    "isCompetencyBased": false,
+    "pyqYear": "2018",
+    "pyqSet": "55/1",
+    "sourcePaper": "CBSE Board 2018 · 55/1 · Q18",
+    "alsoIn": [
+      "CBSE Board 2018 · 55/2 · Q17",
+      "CBSE Board 2018 · 55/3 · Q16"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-1-1-09B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the orbital period of the electron in the first excited state of hydrogen atom.",
+    "solutionSteps": [
+      "[½ mark] Radius rn = ε0h²n²/(πme²)",
+      "[½ mark] Speed vn = e²/(2ε0hn)",
+      "[½ mark] Tn = 2πrn/vn = 4ε0²h³n³/(me⁴)",
+      "[½ mark] For n = 2: T2 = 32ε0²h³/(me⁴) ≈ 1.22 × 10⁻¹⁵ s"
+    ],
+    "finalAnswer": "T ≈ 1.22 × 10⁻¹⁵ s",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2019 · 55/1/1 · Q9B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/1/2 · Q10B",
+      "CBSE Board 2019 · 55/1/3 · Q8B"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-1-3-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Obtain the expression for the ratio of the de-Broglie wavelengths associated with the electron orbiting in the second and third excited states of hydrogen atom.",
+    "solutionSteps": [
+      "[1 mark] de Broglie condition 2πrn = nλn, so λn = 2πrn/n ∝ n²/n = n (since rn ∝ n²)",
+      "[½ mark] Second excited state n = 3, third excited state n = 4",
+      "[½ mark] λ3/λ4 = 3/4"
+    ],
+    "finalAnswer": "λ(second excited) : λ(third excited) = 3 : 4",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2019 · 55/1/3 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-08A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A photon emitted during the de-excitation of electron from a state n to the first excited state in a hydrogen atom, irradiates a metallic cathode of work function 2 eV, in a photo cell, with a stopping potential of 0·55 V. Obtain the value of the quantum number of the state n.",
+    "solutionSteps": [
+      "[½ mark] Einstein's equation: hν = φ0 + eVs = 2 + 0.55 = 2.55 eV",
+      "[½ mark] En = –13.6/n² eV",
+      "[1 mark] Energy difference: –13.6/n² – (–13.6/4) = 2.55 ⇒ 13.6/n² = 0.85 ⇒ n = 4"
+    ],
+    "finalAnswer": "n = 4",
+    "isCompetencyBased": true,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q8A",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q9A",
+      "CBSE Board 2019 · 55/2/3 · Q7A"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-08B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A hydrogen atom in the ground state is excited by an electron beam of 12·5 eV energy. Find out the maximum number of lines emitted by the atom from its excited state.",
+    "solutionSteps": [
+      "[½ mark] Energy of excited state = –13.6 + 12.5 = –1.1 eV",
+      "[½ mark] En = –13.6/n² = –1.1 ⇒ n = 3",
+      "[1 mark] Maximum number of lines = 3 (3→2, 3→1, 2→1)"
+    ],
+    "finalAnswer": "3 lines",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q8B",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/2/2 · Q9B",
+      "CBSE Board 2019 · 55/2/3 · Q7B"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-1-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a plot of α-particle scattering by a thin foil of gold to show the variation of the number of the scattered particles with scattering angle. Describe briefly how the large angle scattering explains the existence of the nucleus inside the atom. Explain with the help of impact parameter picture, how Rutherford scattering serves a powerful way to determine an upper limit on the size of the nucleus.",
+    "solutionSteps": [
+      "[1 mark] Diagram: plot number of scattered α-particles versus scattering angle θ (very large at small θ, falling steeply with angle)",
+      "[1 mark] Most α-particles pass undeviated (atom is mostly empty space) while a few are scattered through large angles – a massive, positively charged nucleus occupies a tiny central region",
+      "[1 mark] Impact parameter picture: only α-particles with a very small impact parameter are scattered through large angles (back-scatter); this sets an upper limit on the size of the nucleus"
+    ],
+    "finalAnswer": "Large-angle scattering ⇒ tiny massive nucleus; small impact parameter ⇒ upper limit on its size.",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2019 · 55/2/1 · Q19",
+    "solutionFigureSpec": "Plot of N(θ) versus θ decreasing steeply from θ = 0° to 180°; impact-parameter diagram with a nucleus and an incoming α-particle."
+  },
+  {
+    "id": "C12P-PYQ-2019-55-2-2-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "(a) How is the stability of hydrogen atom in Bohr model explained by de-Broglie’s hypothesis ?\n(b) A hydrogen atom initially in the ground state absorbs a photon which excites it to n = 4 level. When it gets de-excited, find the maximum number of lines which are emitted by the atom. Identify the series to which these lines belong. Which of them has the shortest wavelength ?",
+    "solutionSteps": [
+      "[1 mark] (a) de Broglie: the electron's orbit must hold a whole number of wavelengths, 2πr = nλ, which gives mvr = nh/2π, so only standing-wave (stable) orbits exist",
+      "[1 mark] (b) Maximum number of lines = 6 (4→3, 4→2, 4→1, 3→2, 3→1, 2→1)",
+      "[½ mark] Series: Lyman (to n = 1), Balmer (to n = 2), Paschen (to n = 3)",
+      "[½ mark] The line from n = 4 to n = 1 (Lyman series) has the shortest wavelength"
+    ],
+    "finalAnswer": "6 lines (Lyman, Balmer, Paschen); shortest wavelength: 4 → 1 (Lyman).",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2019 · 55/2/2 · Q14"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Obtain Bohr’s quantisation condition for angular momentum of electron orbiting in nth orbit in hydrogen atom on the basis of the wave picture of an electron using de Broglie hypothesis.",
+    "solutionSteps": [
+      "[½ mark] λ = h/mv for the electron orbiting in the nth orbit",
+      "[½ mark] The orbit holds a whole number of wavelengths: 2πr = nλ",
+      "[1 mark] 2πr = nh/mv, hence angular momentum L = mvr = nh/2π"
+    ],
+    "finalAnswer": "L = mvr = nh/2π",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2019 · 55/3/1 · Q10",
+    "alsoIn": [
+      "CBSE Board 2019 · 55/3/3 · Q8"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2019-55-3-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electron in a hydrogen atom in the second excited state jumps to the first and ground state of the atom. Find the ratio of the wavelengths emitted during this process.",
+    "solutionSteps": [
+      "[½ mark] Formula: 1/λ = R(1/n₁² – 1/n₂²)",
+      "[½ mark] Transition from the second excited state (n = 3) to the first excited state (n = 2): 1/λ₁ = R(1/2² – 1/3²)",
+      "[½ mark] Transition from n = 3 to the ground state (n = 1): 1/λ₂ = R(1/1² – 1/3²)",
+      "[½ mark] λ₁/λ₂ = (8/9)/(5/36) = 32/5"
+    ],
+    "finalAnswer": "λ(3→2) : λ(3→1) = 32 : 5",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2019 · 55/3/2 · Q8",
+    "keyNote": "Official CBSE key differs: 27/5 (the scheme's first method uses the 3→2 and 2→1 transitions)"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-2-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Using Bohr’s postulates, derive the expression for the radius of the nth orbit in which the electron is revolving in hydrogen atom. How does de-Broglie’s hypothesis explain the stability of hydrogen atom ? Explain.",
+    "solutionSteps": [
+      "[½ mark] The centripetal force is provided by the electrostatic attraction: mv₀²/rₙ = (1/4πε₀)(Ze²/rₙ²), i.e. mv₀² = (1/4πε₀)(Ze²/rₙ) (i)",
+      "[½ mark] Bohr’s postulate: mv₀rₙ = nh/2π, so m²v₀²rₙ² = n²h²/4π² (ii)",
+      "[1 mark] Dividing (ii) by (i): rₙ = ε₀h²n²/(πmZe²) (n² dependence of the radius)",
+      "[½ mark] de Broglie hypothesis: the electron in its circular orbit is seen as a particle wave, so 2πrₙ = nλ with λ = h/p",
+      "[½ mark] 2πrₙ = nh/mv₀, i.e. mv₀rₙ = nh/2π: this is the basis for the discrete orbits, and explains the stability of the hydrogen atom"
+    ],
+    "finalAnswer": "rₙ = ε₀h²n²/(πmZe²) (Z = 1 for hydrogen); standing de Broglie waves 2πrₙ = nλ explain the stable orbits",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2019 · 55/4/2 · Q15"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-4-3-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Use Bohr’s postulates to derive the expressions for the potential and kinetic energy of the electron moving in the nth orbit of the hydrogen atom. How is the total energy of the electron expressed in terms of its kinetic and potential energies ?",
+    "solutionSteps": [
+      "[½ mark] Velocity of the electron in the nth orbit vₙ = e²/(2ε₀nh)",
+      "[½ mark] Kinetic energy K = ½mv² = me⁴/(8n²h²ε₀²)",
+      "[½ mark] Potential energy U = –me⁴/(4n²h²ε₀²) (= –2K)",
+      "[½ mark] Total energy E = K + U = me⁴/(8n²h²ε₀²) – me⁴/(4n²h²ε₀²) = –me⁴/(8n²h²ε₀²)",
+      "[½ mark] Total energy E = –K.E.",
+      "[½ mark] Total energy E = P.E./2"
+    ],
+    "finalAnswer": "K = me⁴/(8n²h²ε₀²); U = –me⁴/(4n²h²ε₀²); E = –K = U/2 = –13.6/n² eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2019",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2019 · 55/4/3 · Q13"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-1-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Obtain the first Bohr’s radius and the ground state energy of a muonic hydrogen atom i.e. an atom where the electron is replaced by a negatively charged muon (μ⁻) of mass about 207 me that orbits around a proton. (Given for hydrogen atom, radius of first orbit and ground state energy are 0·53 × 10⁻¹⁰ m and –13·6 eV respectively)",
+    "solutionSteps": [
+      "[1 mark] Bohr radius r ∝ 1/m: r = 0.53 × 10⁻¹⁰/207 ≈ 2.56 × 10⁻¹³ m",
+      "[1 mark] Energy E ∝ m: E = –13.6 × 207 eV ≈ –2.8 keV",
+      "[1 mark] Result: first radius ≈ 2.6 × 10⁻¹³ m, ground-state energy ≈ –2.8 keV"
+    ],
+    "finalAnswer": "r ≈ 2.6 × 10⁻¹³ m; E ≈ –2.8 keV",
+    "isCompetencyBased": true,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2019-55-5-3-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Hydrogen atom in third excited state de-excites to the first excited state. Obtain the expressions for the frequency of radiation emitted in this process. Also determine the ratio of the wavelengths of the emitted radiations when the atom de-excites from the third excited state to the second excited state and from the third excited state to the first excited state.",
+    "solutionSteps": [
+      "[1 mark] ν42 = cR(1/2² – 1/4²) = 3Rc/16",
+      "[½ mark] 1/λ43 = R(1/3² – 1/4²) = 7R/144",
+      "[½ mark] 1/λ42 = R(1/2² – 1/4²) = 3R/16",
+      "[1 mark] λ43/λ42 = (3 × 144)/(16 × 7) = 27/7"
+    ],
+    "finalAnswer": "ν = 3Rc/16; λ43 : λ42 = 27 : 7",
+    "isCompetencyBased": true,
+    "pyqYear": "2019",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2019 · 55/5/3 · Q23"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following statements is not correct according to Rutherford model ?",
+    "options": [
+      "Most of the space inside an atom is empty.",
+      "The electrons revolve around the nucleus under the influence of coulomb force acting on them.",
+      "Most part of the mass of the atom and its positive charge are concentrated at its centre.",
+      "The stability of atom was established by the model."
+    ],
+    "answer": "The stability of atom was established by the model.",
+    "solutionSteps": [
+      "[1 mark] Option (D): Rutherford's model could not explain the stability of the atom."
+    ],
+    "finalAnswer": "D. The stability of atom was established by the model.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-1-14A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "According to Bohr's atomic model, the circumference of the electron orbit is always an ___________ multiple of de Broglie wavelength.",
+    "solutionSteps": [
+      "[1 mark] 2πr = nλ, so the circumference is an integral multiple of the de Broglie wavelength."
+    ],
+    "finalAnswer": "Integral",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q14A",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-1-26A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Using Bohr's atomic model, derive the expression for the radius of nth orbit of the revolving electron in a hydrogen atom.",
+    "solutionSteps": [
+      "[½ mark] Electrostatic force = centripetal force: m_e v²/r = ke²/r² (so m_e v²r = ke²).",
+      "[½ mark] Bohr's second postulate: m_e v r = nh/2π.",
+      "[1 mark] Eliminating v: r_n = n²h²/(4π²m_e k e²)."
+    ],
+    "finalAnswer": "r_n = n²h²/(4π² m_e k e²)",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q26A"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-1-3-22A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Using Bohr's atomic model, derive the expression for the velocity of electron revolving in the nth orbit of hydrogen atom.",
+    "solutionSteps": [
+      "[½ mark] The centripetal force is provided by the electrostatic force: m_e v_n²/r_n = ke²/r_n²",
+      "[½ mark] so m_e v_n² r_n = ke²",
+      "[½ mark] Bohr's second postulate: m_e v_n r_n = nh/2π",
+      "[½ mark] Dividing: v_n = 2πke²/(nh) = e²/(2ε₀nh)"
+    ],
+    "finalAnswer": "v_n = 2πke²/(nh) = e²/(2ε₀ n h)",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2020 · 55/1/3 · Q22A"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In Geiger-Marsden scattering experiment, the trajectory of α-particles in Coulomb's field of a heavy nucleus is shown in the figure.\n(a) What do 'b' and 'θ' represent in the figure ?\n(b) What will be the value of 'b' for (i) θ = 0°, and (ii) θ = 180° ?",
+    "solutionSteps": [
+      "[½ mark] (a) b is the impact parameter",
+      "[½ mark] θ is the scattering angle",
+      "[½ mark] (b)(i) For θ = 0° the impact parameter is large (infinite)",
+      "[½ mark] (ii) For θ = 180° the impact parameter is zero"
+    ],
+    "finalAnswer": "b = impact parameter, θ = scattering angle; b large for θ = 0°, b = 0 for θ = 180°",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q26",
+    "requiresDiagram": true,
+    "diagramDescription": "Several α-particle paths approaching a target nucleus; the lowest path has impact parameter b (perpendicular distance from the line through the nucleus) and is deflected through angle θ."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-2-3-33",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Draw the graph of radius of orbit (rₙ) in hydrogen atom as a function of orbit number (n).\n(b) In a hydrogen atom, find the ratio of the time taken by the electron to complete one revolution in the first excited and in the second excited states.",
+    "solutionSteps": [
+      "[1 mark] (a) Diagram: rₙ against n is a parabola through the origin (rₙ ∝ n²).",
+      "[½ mark] (b) rₙ ∝ n² and vₙ ∝ 1/n",
+      "[½ mark] Tₙ = 2πrₙ/vₙ ∝ n³",
+      "[1 mark] First excited state n = 2, second excited n = 3: T₂/T₃ = 8/27"
+    ],
+    "finalAnswer": "T₂ : T₃ = 8 : 27",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2020 · 55/2/3 · Q33",
+    "solutionFigureSpec": "Graph of orbit radius rₙ (y) versus n (x): half-parabola starting at the origin, rₙ = n²r₁, with points at n = 1, 2, 3 at heights r₁, 4r₁, 9r₁."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In Bohr's model of hydrogen atom, the total energy of the electron in nth discrete orbit is proportional to",
+    "options": [
+      "n",
+      "1/n",
+      "n²",
+      "1/n²"
+    ],
+    "answer": "1/n²",
+    "solutionSteps": [
+      "[1 mark] Option (D): Eₙ = −13.6/n² eV, so Eₙ ∝ 1/n²."
+    ],
+    "finalAnswer": "D. 1/n²",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q7"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-3-1-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A hydrogen atom is in its third excited state.\n(a) How many spectral lines can be emitted by it before coming to the ground state ? Show these transitions in the energy level diagram.\n(b) In which of the above transitions will the spectral line of shortest wavelength be emitted ?",
+    "solutionSteps": [
+      "[½ mark] (a) Third excited state is n = 4; number of spectral lines = 4×3/2 = 6",
+      "[1 mark] Diagram: energy level diagram showing the six transitions 4→3, 4→2, 4→1, 3→2, 3→1, 2→1.",
+      "[½ mark] (b) Shortest wavelength: transition n = 4 to n = 1"
+    ],
+    "finalAnswer": "6 lines; shortest wavelength for n = 4 → n = 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q27",
+    "solutionFigureSpec": "Energy level diagram with levels n = 1 to 4 (energies −13.6, −3.4, −1.51, −0.85 eV) and six downward arrows: 4→3, 4→2, 4→1, 3→2, 3→1, 2→1."
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Paschen series of atomic spectrum of hydrogen gas lies in :",
+    "options": [
+      "Infrared region",
+      "Ultraviolet region",
+      "Visible region",
+      "Partly in ultraviolet and partly in visible region"
+    ],
+    "answer": "Infrared region",
+    "solutionSteps": [
+      "[1 mark] Option (A): The Paschen series (transitions to n = 3) lies in the infrared region."
+    ],
+    "finalAnswer": "A. Infrared region",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2020 · 55/4/1 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-4-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In the α–particle scattering experiment, the shape of the trajectory of the scattered α–particles depend upon :",
+    "options": [
+      "only on impact parameter.",
+      "only on the source of α–particles.",
+      "both impact parameter and source of α–particles.",
+      "impact parameter and the screen material of the detector."
+    ],
+    "answer": "only on impact parameter.",
+    "solutionSteps": [
+      "[1 mark] Option (A): The trajectory (hence scattering angle) depends only on the impact parameter."
+    ],
+    "finalAnswer": "A. only on impact parameter.",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2020 · 55/4/1 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Use Bohr's model of hydrogen atom to obtain the relationship between the angular momentum and the magnetic moment of the revolving electron.",
+    "solutionSteps": [
+      "[½ mark] Angular momentum L = mvr = nh/2π",
+      "[½ mark] Magnetic moment μ = current × area = (e/T)(πr²)",
+      "[½ mark] = e v r/2 (using T = 2πr/v)",
+      "[½ mark] μ/L = (evr/2)/(mvr) = e/2m, so μ = (e/2m)L"
+    ],
+    "finalAnswer": "μ = (e/2m) L",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-1-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the de-Broglie wavelength associated with the electron revolving in the first excited state of hydrogen atom. The ground state energy of the hydrogen atom is –13.6 eV.",
+    "solutionSteps": [
+      "[½ mark] Energy in the first excited state (n = 2): E₂ = −13.6/2² = −3.4 eV",
+      "[½ mark] = −3.4 × 1.6 × 10⁻¹⁹ = −5.44 × 10⁻¹⁹ J",
+      "[½ mark] Kinetic energy K = −E = 5.44 × 10⁻¹⁹ J",
+      "[½ mark] λ = h/√(2mK)",
+      "[½ mark] = 6.63×10⁻³⁴/√(2 × 9.1×10⁻³¹ × 5.44×10⁻¹⁹)",
+      "[½ mark] λ ≈ 0.663 × 10⁻⁹ m = 0.663 nm"
+    ],
+    "finalAnswer": "λ ≈ 0.663 nm",
+    "isCompetencyBased": true,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q29"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-3-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Write shortcomings of Rutherford atomic model. Explain how these were overcome by the postulates of Bohr's atomic model.",
+    "solutionSteps": [
+      "[½ mark] Shortcoming 1: Rutherford's model could not explain the stability of the atom.",
+      "[½ mark] Shortcoming 2: it could not explain the observed line spectrum of hydrogen.",
+      "[½ mark] Bohr: electrons orbit only in special orbits (mvr = nh/2π) in which they do not radiate, so the atom is stable.",
+      "[½ mark] Bohr: an electron emits a photon of well-defined energy hν = E₂ − E₁ when it jumps between permitted orbits, explaining the line spectrum."
+    ],
+    "finalAnswer": "Stability and line spectrum explained by Bohr's postulates",
+    "isCompetencyBased": false,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2020 · 55/5/3 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2020-55-5-3-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the de-Broglie wavelength associated with the electron in the 2ⁿᵈ excited state of hydrogen atom. The ground state energy of the hydrogen atom is 13.6 eV.",
+    "solutionSteps": [
+      "[½ mark] Second excited state is n = 3: E₃ = −13.6/3²",
+      "[½ mark] = −1.51 eV",
+      "[1 mark] Kinetic energy K = −E = 1.51 eV = 1.51 × 1.6 × 10⁻¹⁹ J",
+      "[½ mark] λ = h/p = h/√(2mK)",
+      "[½ mark] = 6.63 × 10⁻³⁴/√(2 × 9.1 × 10⁻³¹ × 1.51 × 1.6 × 10⁻¹⁹) ≈ 1.0 × 10⁻⁹ m = 1 nm"
+    ],
+    "finalAnswer": "λ ≈ 1 nm",
+    "isCompetencyBased": true,
+    "pyqYear": "2020",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2020 · 55/5/3 · Q30"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-1-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Define the term – Distance of closest approach. How will it be affected, for an α-particle, if kinetic energy of the particle is doubled ?",
+    "solutionSteps": [
+      "[1½ marks] Distance of closest approach: the minimum distance up to which an α-particle moving directly towards the centre of a nucleus approaches before it stops and rebounds (all its kinetic energy is converted to electrostatic potential energy).",
+      "[½ mark] r₀ = 2Ze²/(4πε₀K)",
+      "[½ mark] r₀ ∝ 1/K",
+      "[½ mark] When K is doubled, r₀ is halved."
+    ],
+    "finalAnswer": "r₀ is halved.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2022 · 55/1/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-1-02A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(i) Define the terms: 'impact parameter' and 'distance of closest approach' for an α-particle in Geiger-Marsden scattering experiment.\n(ii) What will be the value of the impact parameter for scattering angle (I) θ = 0° and (II) θ = 180° ?",
+    "solutionSteps": [
+      "[½ mark] (i) Impact parameter: the perpendicular distance of the initial velocity vector of the approaching α-particle from the centre of the nucleus.",
+      "[½ mark] Distance of closest approach: the minimum distance of the approaching α-particle from the target gold nucleus, d = 2Ze²/(4πε₀K), where K is the kinetic energy.",
+      "[½ mark] (ii) For θ = 0°: b = maximum (almost of atomic size).",
+      "[½ mark] For θ = 180°: b = minimum = zero."
+    ],
+    "finalAnswer": "θ = 0° gives maximum impact parameter (about atomic size); θ = 180° gives b = 0.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q2A"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The energy of a hydrogen atom in the first excited state is − 3·4 eV. Find :\n(a) the radius of this orbit. (Take Bohr radius = 0·53 Å)\n(b) the angular momentum of the electron in the orbit.\n(c) the kinetic and potential energy of the electron in the orbit.",
+    "solutionSteps": [
+      "[1 mark] (a) r = n²r₀ = (2)² × 0.53 = 2.12 Å",
+      "[1 mark] (b) L = nh/2π = 2 × 6.63×10⁻³⁴/(2 × 3.14) ≈ 2×10⁻³⁴ kg m²/s",
+      "[1 mark] (c) K.E. = +3.4 eV and P.E. = −6.8 eV"
+    ],
+    "finalAnswer": "(a) 2.12 Å; (b) ≈ 2×10⁻³⁴ kg m²/s; (c) K = 3.4 eV, U = −6.8 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-2-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) State Bohr's quantization condition for defining stationary orbits.\n(b) Use the energy level diagram shown below to obtain the relation between three wavelengths λ₁, λ₂ and λ₃ emitted due to the transition of electron from the energy states C and B.",
+    "solutionSteps": [
+      "[1 mark] (a) The electron revolves only in those orbits for which the angular momentum is an integral multiple of h/2π: mvr = nh/2π.",
+      "[½ mark] (b) Transition C → A: hc/λ₃ = E_C − E_A",
+      "[½ mark] Transition C → B: hc/λ₁ = E_C − E_B",
+      "[½ mark] Transition B → A: hc/λ₂ = E_B − E_A",
+      "[½ mark] E_C − E_A = (E_C − E_B) + (E_B − E_A) ⇒ 1/λ₃ = 1/λ₁ + 1/λ₂"
+    ],
+    "finalAnswer": "mvr = nh/2π; 1/λ₃ = 1/λ₁ + 1/λ₂",
+    "isCompetencyBased": true,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2022 · 55/2/2 · Q9",
+    "requiresDiagram": true,
+    "diagramDescription": "Energy level diagram with three levels C (top), B (middle), A (bottom); arrows C→B labelled λ₁, B→A labelled λ₂, C→A labelled λ₃."
+  },
+  {
+    "id": "C12P-PYQ-2022-55-2-3-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electron is in the third excited state in a hydrogen atom. It undergoes transitions to the lower energy states.\n(a) What is the maximum number of spectral lines that can be emitted ?\n(b) Calculate the minimum wavelength of the spectral lines emitted.",
+    "solutionSteps": [
+      "[1 mark] (a) Third excited state n = 4; number of lines = n(n−1)/2 = 6.",
+      "[½ mark] (b) Minimum wavelength corresponds to the transition n = 4 → n = 1: hc/λ = E₄ − E₁",
+      "[½ mark] E₄ − E₁ = −0.85 − (−13.6) = 12.75 eV",
+      "[½ mark] λ = hc/ΔE = (6.63×10⁻³⁴ × 3×10⁸)/(12.75 × 1.6×10⁻¹⁹)",
+      "[½ mark] λ ≈ 9.75×10⁻⁸ m (≈ 975 Å)"
+    ],
+    "finalAnswer": "(a) 6 lines; (b) λ_min ≈ 9.75×10⁻⁸ m",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2022 · 55/2/3 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-3-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "State Bohr's postulate to explain stable orbits in a hydrogen atom. Prove that the speed with which the electron revolves in nᵗʰ orbit is proportional to (1/n).",
+    "solutionSteps": [
+      "[1 mark] Bohr's postulate: the electron revolves only in those orbits in which its angular momentum is an integral multiple of h/2π.",
+      "[½ mark] Centripetal force = electrostatic force: mv²/r = (1/4πε₀) e²/r²",
+      "[½ mark] Quantisation: mvr = nh/2π",
+      "[½ mark] Eliminating r: v = e²/(2ε₀h) × (1/n)",
+      "[½ mark] Hence v ∝ 1/n."
+    ],
+    "finalAnswer": "v = e²/(2ε₀ h n), so v ∝ 1/n.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-3-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A narrow beam of protons, each having 4.1 MeV energy is approaching a sheet of lead (Z = 82). Calculate :\n(i) the speed of a proton in the beam, and\n(ii) the distance of its closest approach",
+    "solutionSteps": [
+      "[½ mark] (i) ½mv² = 4.1 × 1.6×10⁻¹³ J",
+      "[½ mark] v = √(2 × 4.1 × 1.6×10⁻¹³/1.673×10⁻²⁷)",
+      "[½ mark] v ≈ 2.8×10⁷ m/s",
+      "[½ mark] (ii) d = Ze²/(4πε₀E_k)",
+      "[½ mark] d = 9×10⁹ × 82 × 1.6×10⁻¹⁹ × 1.6×10⁻¹⁹/(4.1 × 1.6×10⁻¹³)",
+      "[½ mark] d ≈ 2.88×10⁻¹⁴ m"
+    ],
+    "finalAnswer": "(i) 2.8×10⁷ m/s; (ii) 2.88×10⁻¹⁴ m",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-3-3-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) The energy of hydrogen atom in an orbit is −1.51 eV. What are kinetic and potential energies of the electron in this orbit ?\n(b) The electron in a hydrogen atom is typically found at a distance of about 5.3 × 10⁻¹¹ m from the nucleus which has a diameter of about 1.0 × 10⁻¹⁵ m. Assuming the hydrogen atom to be a sphere of radius 5.3 × 10⁻¹¹ m, what fraction of its volume is occupied by the nucleus ?",
+    "solutionSteps": [
+      "[½ mark] (a) K = −E = 1.51 eV",
+      "[½ mark] U = 2E = −3.02 eV",
+      "[½ mark] (b) Fraction = (r_nucleus/r_atom)³",
+      "[½ mark] = (0.5×10⁻¹⁵/5.3×10⁻¹¹)³",
+      "[1 mark] ≈ 8.3×10⁻¹⁶"
+    ],
+    "finalAnswer": "(a) K = 1.51 eV, U = −3.02 eV; (b) ≈ 8.3×10⁻¹⁶",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2022 · 55/3/3 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-4-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) In Geiger-Marsden experiment, calculate the distance of closest approach for an alpha particle with energy 2·56 × 10⁻¹² J. Consider that the particle approaches gold nucleus (Z = 79) in head-on position.\n(b) If the above experiment is repeated with a proton of the same energy, then what will be the value of the distance of closest approach ?",
+    "solutionSteps": [
+      "[½ mark] (a) r = (1/4πε₀)(2Ze²/E_k)",
+      "[½ mark] r = (9×10⁹ × 2 × 79 × (1.6×10⁻¹⁹)²)/(2.56×10⁻¹²)",
+      "[½ mark] r = 14.22×10⁻¹⁵ m = 14.22 fm",
+      "[½ mark] (b) For a proton r_p = (1/4πε₀)(Ze²/E_k)",
+      "[½ mark] r_p = r/2",
+      "[½ mark] r_p = 7.11×10⁻¹⁵ m"
+    ],
+    "finalAnswer": "(a) 14.22 fm; (b) 7.11 fm",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2022 · 55/4/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-5-1-02A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(a) What results do you expect if α-particle scattering experiment is repeated using a thin sheet of hydrogen in place of a gold foil ? Explain. (Hydrogen is a solid at temperature below 14K)",
+    "solutionSteps": [
+      "[1 mark] There would be no large angle scattering (the size of the nucleus cannot be determined).",
+      "[1 mark] The hydrogen nucleus (a single proton) is much lighter than the approaching α-particle, so the repulsive force/recoil effect is small and the α-particle is not deflected through large angles."
+    ],
+    "finalAnswer": "No large-angle scattering, because the target proton is lighter than the α-particle.",
+    "isCompetencyBased": true,
+    "pyqYear": "2022",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q2A"
+  },
+  {
+    "id": "C12P-PYQ-2022-55-5-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a graph showing the variation of number of particles scattered (N) with the scattering angle θ in Geiger-Marsden experiment. Why only a small fraction of the particles are scattered at θ > 90° ? Mention two limitations of Rutherford nuclear model of an atom.",
+    "solutionSteps": [
+      "[1 mark] Diagram: graph of N versus θ: N decreases rapidly as θ increases (very large at small angles).",
+      "[1 mark] Only a small fraction are scattered at θ > 90° because there is a large empty space in an atom and few α-particles head directly towards the nucleus (large angles need a very small impact parameter).",
+      "[½ mark] Limitation 1: it cannot explain the stability of the atom.",
+      "[½ mark] Limitation 2: it cannot explain the existence of line spectra."
+    ],
+    "finalAnswer": "Large-angle scattering needs very small impact parameter; model cannot explain stability or line spectra.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q4",
+    "solutionFigureSpec": "Graph: θ (0–180°) on x-axis, N on y-axis: steeply decreasing curve."
+  },
+  {
+    "id": "C12P-PYQ-2022-55-5-2-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Use Bohr's postulate to prove that the radius of nᵗʰ orbit in a hydrogen atom is proportional to n².\n(b) How will the energy of a hydrogen atom change if n increases from 1 to ∞ ?",
+    "solutionSteps": [
+      "[½ mark] (a) Centripetal force = electrostatic force: mv²/r = e²/(4πε₀r²)",
+      "[½ mark] Bohr's quantisation: mvr = nh/2π",
+      "[½ mark] Substituting v: r = n²h²ε₀/(πme²)",
+      "[½ mark] Hence r ∝ n².",
+      "[½ mark] (b) E_n = −13.6/n² eV; E₁ = −13.6 eV, E_∞ = 0",
+      "[½ mark] The energy increases (by 13.6 eV)."
+    ],
+    "finalAnswer": "r ∝ n²; energy increases from −13.6 eV to 0.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2022 · 55/5/2 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2022-COMPTT-55-6-1-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) In Geiger-Marsden experiment, the distance of closest approach is considerably larger than the sum of the radii of the gold nucleus and the α-particle. Explain.\n(b) The total energy of hydrogen atom in a state is −3·4 eV. What are the kinetic and potential energies of the electron in this state ?",
+    "solutionSteps": [
+      "[1 mark] (a) The α-particle reverses its direction because of the strong repulsive force exerted by the positively charged nucleus, without actually touching the gold nucleus.",
+      "[½ mark] (b) E = −3.4 eV, so K = −E = 3.4 eV",
+      "[½ mark] U = 2E = −6.8 eV"
+    ],
+    "finalAnswer": "(b) K = 3.4 eV, U = −6.8 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/6/1",
+    "sourcePaper": "CBSE Compartment 2022 · 55/6/1 · Q2"
+  },
+  {
+    "id": "C12P-PYQ-2022-COMPTT-55-6-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) How did de Broglie hypothesis provide an explanation for Bohr's second postulate for quantisation of orbital angular momentum of the orbiting electron in hydrogen atom ? Discuss.\n(b) Identify the transition of electron in Bohr model which gives rise to (i) the maximum, and (ii) the minimum wavelength in Balmer series of hydrogen spectrum.",
+    "solutionSteps": [
+      "[½ mark] (a) For the nth circular orbit the electron wave must fit the circumference: 2πr_n = nλ (n = 1, 2, 3 ...)",
+      "[½ mark] de Broglie wavelength λ = h/mv",
+      "[½ mark] Hence 2πr_n = nh/mv",
+      "[½ mark] mvr_n = nh/2π, which is Bohr's quantum condition.",
+      "[½ mark] (b)(i) Maximum wavelength: transition n = 3 to n = 2.",
+      "[½ mark] (ii) Minimum wavelength: transition n = ∞ to n = 2."
+    ],
+    "finalAnswer": "mvr = nh/2π; max wavelength n=3→2, min wavelength n=∞→2.",
+    "isCompetencyBased": false,
+    "pyqYear": "2022",
+    "pyqSet": "55/6/1",
+    "sourcePaper": "CBSE Compartment 2022 · 55/6/1 · Q8"
+  },
+  {
     "id": "C12P-PYQ-2023-55-1-1-10",
     "classLevel": "12",
     "subject": "Physics",
@@ -30,7 +1063,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/1/1",
-    "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q10"
+    "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q10",
+    "alsoIn": [
+      "CBSE Board 2023 · 55/5/1 · Q15"
+    ]
   },
   {
     "id": "C12P-PYQ-2023-55-1-1-11",
@@ -110,6 +1146,156 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionFigureSpec": "Vertical energy axis E (eV) with horizontal lines at n = 1 (−13.6 eV, Ground state), n = 2 (−3.40 eV), n = 3 (−1.51 eV), n = 4 (−0.85 eV), n = 5, and n = ∞ (0 eV, Ionised atom). Downward vertical arrows from higher levels to n = 1 grouped and labelled 'Lyman series (UV Region)', to n = 2 labelled 'Balmer series (Visible Region)', and to n = 3 / n = 4 labelled 'Paschen / Brackett series (IR Region)'."
   },
   {
+    "id": "C12P-PYQ-2023-55-1-3-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The ground state energy of hydrogen atom is −13.6 eV in Bohr model. An electron makes a transition from an energy level of −1.51 eV to that of −3.4 eV. Calculate the wavelength of the spectral line emitted.",
+    "solutionSteps": [
+      "[½ mark] ΔE = E₂ − E₁ = (−1.51) − (−3.4) eV",
+      "[½ mark] ΔE = 1.89 eV = 1.89 × 1.6×10⁻¹⁹ J",
+      "[½ mark] ΔE = hc/λ",
+      "[½ mark] λ = hc/ΔE = (6.63×10⁻³⁴ × 3×10⁸)/(1.89 × 1.6×10⁻¹⁹) = 6.58 × 10⁻⁷ m = 658 nm"
+    ],
+    "finalAnswer": "λ ≈ 658 nm",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2023 · 55/1/3 · Q22"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A hydrogen atom makes a transition from n = 5 to n = 1 orbit. The wavelength of photon emitted is λ. The wavelength of photon emitted when it makes a transition from n = 5 to n = 2 orbit is",
+    "options": [
+      "(8/7)λ",
+      "(16/7)λ",
+      "(24/7)λ",
+      "(32/7)λ"
+    ],
+    "answer": "(32/7)λ",
+    "solutionSteps": [
+      "[1 mark] Option (D): 1/λ = R(1 − 1/25) = 24R/25 and 1/λ′ = R(1/4 − 1/25) = 21R/100, so λ′/λ = (24/25)(100/21) = 32/7."
+    ],
+    "finalAnswer": "(32/7)λ",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-1-23A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) What is meant by ionisation energy ? Write its value for hydrogen atom.",
+    "solutionSteps": [
+      "[1 mark] Ionisation energy is the minimum energy required to remove an electron from an isolated atom (for hydrogen, the energy to take the electron from n = 1 to n = ∞)",
+      "[1 mark] The ionisation energy of the hydrogen atom is 13.6 eV"
+    ],
+    "finalAnswer": "13.6 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q23A"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-2-2-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Specify the transition of electron in the wavelength of the line in the Bohr model of hydrogen atom which gives rise to the spectral line of highest wavelength.",
+    "options": [
+      "n = 3 to n = 1",
+      "n = 3 to n = 2",
+      "n = 4 to n = 1",
+      "n = 4 to n = 2"
+    ],
+    "answer": "n = 3 to n = 2",
+    "solutionSteps": [
+      "[1 mark] Option (B): Highest wavelength means lowest energy difference; among the options 3 → 2 has the smallest energy gap."
+    ],
+    "finalAnswer": "n = 3 to n = 2",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2023 · 55/2/2 · Q2"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-1-23B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) Using Bohr's postulates, obtain the expression for radius of nth stable orbit in a hydrogen atom.",
+    "solutionSteps": [
+      "[½ mark] Centripetal force from Coulomb force: mv²/rₙ = e²/(4πε₀rₙ²)  ... (1)",
+      "[½ mark] Quantisation of angular momentum: mvrₙ = nh/2π  ... (2)",
+      "[1 mark] From (1) and (2): rₙ = n²h²4πε₀/(m(2π)²e²) = 0.53 × 10⁻¹⁰ n² m"
+    ],
+    "finalAnswer": "rₙ = n²h²ε₀/(πme²) = 0.53 × 10⁻¹⁰ n² m",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2023 · 55/3/1 · Q23B"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-3-1-30B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) (i) Draw a graph to show the variation of the number of scattered particles detected (N) in Geiger-Marsden experiment as a function of scattering angle (θ).\n(ii) Discuss briefly two conclusions that can be drawn from this graph and how they lead to the discovery of nucleus in an atom.",
+    "solutionSteps": [
+      "[1 mark] (i) Diagram: graph number of scattered alpha particles versus scattering angle (log scale), falling steeply from θ = 0° to 180°",
+      "[½ mark] (ii) Conclusion 1: the entire positive charge and most of the mass of the atom are concentrated in a small space",
+      "[½ mark] Conclusion 2: many alpha particles pass through the foil without any collision",
+      "[1 mark] To deflect an alpha particle backwards a large repulsive force is required, which is provided only if the greater part of the mass and the positive charge are tightly concentrated at the centre; this led to the discovery of the nucleus"
+    ],
+    "finalAnswer": "Most particles pass straight through; backward deflection needs a tiny, dense, positive nucleus",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/3/1",
+    "sourcePaper": "CBSE Board 2023 · 55/3/1 · Q30B",
+    "solutionFigureSpec": "Graph of number of scattered particles detected (log scale, 10⁰-10⁵) versus scattering angle θ (0-180°): a decreasing curve, steep at small angles and nearly flat beyond 100°."
+  },
+  {
     "id": "C12P-PYQ-2023-55-4-1-13",
     "classLevel": "12",
     "subject": "Physics",
@@ -162,6 +1348,166 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionFigureSpec": "Graph with y-axis 'Number of scattered particles (N)' and x-axis 'Scattering angle θ (in degrees)' marked 0 to 180; smooth concave-up curve falling rapidly from high N near θ = 0° to very small N near θ = 180°."
   },
   {
+    "id": "C12P-PYQ-2023-55-4-2-28",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Differentiate between 'impact parameter' and 'distance of closest approach' in alpha particle scattering experiment. Identify situations when impact parameter is (i) minimum, and (ii) very large.\n(b) An electron cannot revolve around the nucleus in a hydrogen atom at an arbitrary distance. Explain.",
+    "solutionSteps": [
+      "[½ mark] (a) Impact parameter: the perpendicular distance of the initial velocity vector of the alpha particle from the centre of the nucleus",
+      "[½ mark] Distance of closest approach: the minimum distance between the alpha particle and the target nucleus at which its kinetic energy becomes equal to the potential energy",
+      "[½ mark] (i) Impact parameter is minimum when the alpha particle rebounds back (θ = π)",
+      "[½ mark] (ii) Impact parameter is very large when the alpha particle goes nearly undeviated (θ ≈ 0°)",
+      "[1 mark] (b) By Bohr's second postulate the electron revolves only in those orbits for which the angular momentum is nh/2π; the observed spectral lines of hydrogen confirm this"
+    ],
+    "finalAnswer": "Electron orbits are quantised (L = nh/2π)",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2023 · 55/4/2 · Q28"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The diagram shows four energy level of an electron in Bohr model of hydrogen atom. Identify the transition in which the emitted photon will have the highest energy.",
+    "options": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "answer": "I",
+    "solutionSteps": [
+      "[1 mark] Option (A): The emitted photon energy is largest for the transition with the largest energy gap, n = 3 to n = 1 (arrow I)."
+    ],
+    "finalAnswer": "I",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q10",
+    "requiresDiagram": true,
+    "diagramDescription": "Energy level diagram with levels n = 4, 3, 2, 1; arrow II: n = 4 → 3, arrow IV: n = 3 → 2, arrow I: n = 3 → 1 (long arrow at the left), arrow III: n = 2 → 1.",
+    "pinEligible": false,
+    "pinNote": "figure-missing"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-30A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) (i) Differentiate between 'distance of closest approach' and 'impact parameter'.\n(ii) Determine the distance of closest approach when an alpha particle of kinetic energy 3.95 MeV approaches a nucleus of Z = 79, stops and reverses its directions.",
+    "solutionSteps": [
+      "[1 mark] Distance of closest approach: the minimum distance of the α-particle from the centre of the nucleus at which its total kinetic energy gets converted into electrostatic potential energy, r₀ = (1/4πε₀)(2Ze²/E_K)",
+      "[1 mark] Impact parameter: the perpendicular distance of the initial velocity vector of the α-particle from the centre of the nucleus",
+      "[½ mark] (ii) r₀ = (1/4πε₀)(2Ze²/E_K)",
+      "[½ mark] r₀ = (9 × 10⁹ × 2 × 79 × (1.6 × 10⁻¹⁹)²)/(3.95 × 1.6 × 10⁻¹³) = 57.6 × 10⁻¹⁵ m"
+    ],
+    "finalAnswer": "r₀ = 57.6 × 10⁻¹⁵ m",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q30A"
+  },
+  {
+    "id": "C12P-PYQ-2023-55-5-1-30B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) (i) State three postulates of Bohr's theory of hydrogen atom.\n(ii) Find the angular momentum of an electron revolving in the second orbit in Bohr's hydrogen atom.",
+    "solutionSteps": [
+      "[½ mark] (i) An electron revolves in certain stable orbits without the emission of radiant energy",
+      "[½ mark] The electron revolves only in orbits for which the angular momentum is an integral multiple of h/2π",
+      "[½ mark] When an electron makes a transition from one non-radiating orbit to another of lower energy, a photon is emitted with energy equal to the energy difference",
+      "[½ mark] (ii) Angular momentum L = nh/2π",
+      "[½ mark] For n = 2: L = 2h/2π = h/π",
+      "[½ mark] L = 6.63 × 10⁻³⁴/π = 2.1 × 10⁻³⁴ kg m² s⁻¹"
+    ],
+    "finalAnswer": "L = 2.1 × 10⁻³⁴ kg m² s⁻¹",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q30B"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The impact parameter for an alpha particle approaching a target nucleus is maximum when the scattering angle (θ) is :",
+    "options": [
+      "0°",
+      "90°",
+      "180°",
+      "45°"
+    ],
+    "answer": "0°",
+    "solutionSteps": [
+      "[1 mark] Option (A): Large impact parameter means the particle passes far from the nucleus and is hardly deflected, θ ≈ 0°."
+    ],
+    "finalAnswer": "0°",
+    "isCompetencyBased": false,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2023-COMPTT-55-C-1-30B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(b) (i) An α-particle having kinetic energy K approaches a nucleus of atomic number Z. It gets close to the nucleus and then approaches a distance (d) and reverses its direction. Obtain an expression for the distance of closest approach (d) in terms of kinetic energy of the α-particle.\n(ii) A proton and an alpha particle approach a target nucleus in head-on position, with equal velocities. Find the ratio of their distances of closest approach to the target nucleus.",
+    "solutionSteps": [
+      "[½ mark] At the distance of closest approach K = (Ze)(2e)/(4πε₀d)",
+      "[1 mark] d = 2Ze²/(4πε₀K)",
+      "[½ mark] With K = ½mv²: d = (Ze)q/(πε₀mv²)·(1/2)... i.e. d ∝ q/m for equal velocities",
+      "[½ mark] d_p/d_α = (e/m)/(2e/4m)",
+      "[½ mark] d_p : d_α = 2 : 1"
+    ],
+    "finalAnswer": "d = Ze²·2/(4πε₀K); d_p : d_α = 2 : 1",
+    "isCompetencyBased": true,
+    "pyqYear": "2023",
+    "pyqSet": "55/C/1",
+    "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q30B"
+  },
+  {
     "id": "C12P-PYQ-2024-55-1-1-09",
     "classLevel": "12",
     "subject": "Physics",
@@ -187,7 +1533,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
-    "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q9"
+    "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q9",
+    "alsoIn": [
+      "CBSE Board 2024 · 55/1/2 · Q12"
+    ]
   },
   {
     "id": "C12P-PYQ-2024-55-1-1-27",
@@ -210,7 +1559,35 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
-    "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q27"
+    "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q27",
+    "alsoIn": [
+      "CBSE Board 2024 · 55/1/2 · Q26"
+    ]
+  },
+  {
+    "id": "C12P-PYQ-2024-55-1-3-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "State the three postulates of Bohr's theory of hydrogen atom. A hydrogen atom de-excites from level n to level (n − 1). Show that, ν ≈ α/n³ for large values of n, where α is a constant. This result exactly agrees with that obtained from classical physics theory.",
+    "solutionSteps": [
+      "[½ mark] Postulate 1: electron revolves in certain stable (non-radiating) orbits",
+      "[½ mark] Postulate 2: angular momentum of electron in an allowed orbit is an integral multiple of h/2π",
+      "[½ mark] Postulate 3: on a transition to a lower orbit a photon of energy hν = E_i − E_f is emitted",
+      "[½ mark] E_n = −k/n², so hν = k[1/(n−1)² − 1/n²] = k(2n − 1)/[n²(n − 1)²]",
+      "[1 mark] For large n, 2n − 1 ≈ 2n and (n − 1)² ≈ n², giving ν ≈ 2k/(h n³) = α/n³ (α constant)"
+    ],
+    "finalAnswer": "ν ≈ α/n³ for large n, agreeing with the classical orbital frequency.",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2024 · 55/1/3 · Q27"
   },
   {
     "id": "C12P-PYQ-2024-55-2-1-09",
@@ -295,6 +1672,54 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/2/1 · Q26"
   },
   {
+    "id": "C12P-PYQ-2024-55-2-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, find the ratio of period of revolution of the electron in the orbit n = 2 to that in the orbit n = 1.",
+    "solutionSteps": [
+      "[½ mark] T = 2πr_n/v_n with r_n ∝ n² and v_n ∝ 1/n",
+      "[½ mark] So T ∝ n³",
+      "[½ mark] T₂/T₁ = (2)³/(1)³",
+      "[½ mark] = 8 : 1"
+    ],
+    "finalAnswer": "T₂ : T₁ = 8 : 1",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2024 · 55/2/3 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-2-3-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw a schematic arrangement of Geiger-Marsden experiment. Briefly explain the conclusions drawn from the observations about the structure of an atom. Define 'distance of closest approach' in this case.",
+    "solutionSteps": [
+      "[1 mark] Diagram: Schematic arrangement: α-particle source in a lead box, collimated beam on a thin gold foil, rotatable detector (microscope with zinc sulphide screen) at various scattering angles",
+      "[1 mark] Conclusions: most α-particles pass undeflected (atom is mostly empty space); a few are deflected through large angles and very few retrace their path (the positive charge and almost all the mass are concentrated in a tiny nucleus)",
+      "[1 mark] Distance of closest approach: the minimum distance from the nucleus up to which an α-particle approaches head-on before it is momentarily brought to rest and its initial kinetic energy is converted entirely to electric potential energy"
+    ],
+    "finalAnswer": "Atom is mostly empty with a small dense positive nucleus; r₀ = (1/4πε₀)(2Ze²/K).",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2024 · 55/2/3 · Q27",
+    "solutionFigureSpec": "Schematic: radioactive source in a lead cavity emitting a narrow α-beam on a thin gold foil; a rotating detector (ZnS screen + microscope) on a circle around the foil showing a few scattering angles."
+  },
+  {
     "id": "C12P-PYQ-2024-55-3-1-09",
     "classLevel": "12",
     "subject": "Physics",
@@ -377,6 +1802,628 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/3/1 · Q26"
   },
   {
+    "id": "C12P-PYQ-2024-55-3-2-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Explain the origin of the spectral lines of hydrogen atom using Bohr's theory. Draw the energy level diagram of hydrogen atom showing its various spectral series.",
+    "solutionSteps": [
+      "[1 mark] When an electron makes a transition from a higher energy level (n_i) to a lower one (n_f), a photon of energy hν = E_i − E_f is emitted, giving a spectral line",
+      "[2 marks] Diagram: Energy level diagram of hydrogen (E_n = −13·6/n² eV) showing the Lyman series (transitions to n = 1), Balmer series (to n = 2), Paschen series (to n = 3), Brackett series (to n = 4) and Pfund series (to n = 5)"
+    ],
+    "finalAnswer": "Spectral lines arise from transitions between energy levels; series: Lyman, Balmer, Paschen, Brackett, Pfund.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/3/2",
+    "sourcePaper": "CBSE Board 2024 · 55/3/2 · Q26",
+    "solutionFigureSpec": "Vertical energy-level diagram: levels n = 1 (−13·6 eV), n = 2 (−3·4 eV), n = 3 (−1·51 eV), n = 4 (−0·85 eV), n = 5, ∞ (0); downward arrows grouped as Lyman (to n = 1, UV), Balmer (to n = 2, visible), Paschen (to n = 3), Brackett (to n = 4), Pfund (to n = 5)."
+  },
+  {
+    "id": "C12P-PYQ-2024-55-3-3-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "State Bohr's second postulate for his theory of hydrogen atom. Prove that the radius of the nth orbit of a hydrogen atom is directly proportional to n², where n is the principal quantum number.",
+    "solutionSteps": [
+      "[½ mark] Second postulate: the electron revolves only in those orbits for which the angular momentum is an integral multiple of h/2π, mv_nr_n = nh/2π",
+      "[½ mark] Electrostatic force supplies the centripetal force: mv_n²/r_n = e²/(4πε₀r_n²)",
+      "[1 mark] From this v_n² = e²/(4πε₀ m r_n)",
+      "[1 mark] Substituting v_n = nh/(2πmr_n): r_n = n²h²ε₀/(πme²) ⇒ r_n ∝ n²"
+    ],
+    "finalAnswer": "r_n = n²h²ε₀/(πme²) ∝ n²",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2024 · 55/3/3 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The radius (rₙ) of nth orbit in Bohr model of hydrogen atom varies with n as",
+    "options": [
+      "rₙ ∝ n",
+      "rₙ ∝ 1/n",
+      "rₙ ∝ n²",
+      "rₙ ∝ 1/n²"
+    ],
+    "answer": "rₙ ∝ n²",
+    "solutionSteps": [
+      "[1 mark] Option (C): rₙ = n²h²ε₀/(πme²), so rₙ ∝ n²."
+    ],
+    "finalAnswer": "rₙ ∝ n²",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In Balmer series of hydrogen atom, as the wavelength of spectral lines decreases, they appear",
+    "options": [
+      "equally spaced and equally intense.",
+      "further apart and stronger in intensity.",
+      "closer together and stronger in intensity.",
+      "closer together and weaker in intensity."
+    ],
+    "answer": "closer together and weaker in intensity.",
+    "solutionSteps": [
+      "[1 mark] Option (D): Towards the series limit (shorter wavelength) the Balmer lines crowd closer together and become fainter."
+    ],
+    "finalAnswer": "closer together and weaker in intensity.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q12"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-4-1-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw the graph showing variation of scattered particles detected (N) with the scattering angle (θ) in Geiger-Marsden experiment. Write two conclusions that you can draw from this graph. Obtain the expression for the distance of closest approach in this experiment.",
+    "solutionSteps": [
+      "[1 mark] Diagram: Graph of N (log scale, y-axis) vs scattering angle θ (x-axis): maximum at small θ, falling steeply as θ increases",
+      "[1 mark] Conclusions: (i) most of an atom is empty space; (ii) almost the entire mass and positive charge is concentrated in a very small region (nucleus)",
+      "[1 mark] At closest approach K = (1/4πε₀)(Ze)(2e)/d ⇒ d = (1/4πε₀)(2Ze²/K)"
+    ],
+    "finalAnswer": "d = 2Ze²/(4πε₀K)",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q24",
+    "solutionFigureSpec": "Graph: x-axis scattering angle θ (0 to 180°), y-axis number of scattered particles N (log scale); curve decreasing sharply from a high value at small θ to a very small value at large θ."
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The energy of an electron in the ground state of hydrogen atom is −13.6 eV. The kinetic and potential energy of the electron in the first excited state will be",
+    "options": [
+      "−13.6 eV, 27.2 eV",
+      "−6.8 eV, 13.6 eV",
+      "3.4 eV, −6.8 eV",
+      "6.8 eV, −3.4 eV"
+    ],
+    "answer": "3.4 eV, −6.8 eV",
+    "solutionSteps": [
+      "[1 mark] Option (C): First excited state n = 2: E = −13.6/4 = −3.4 eV; K = −E = 3.4 eV; U = 2E = −6.8 eV."
+    ],
+    "finalAnswer": "3.4 eV, −6.8 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : An alpha particle is moving towards a gold nucleus. The impact parameter is maximum for the scattering angle of 180°.\nReason (R) : The impact parameter in an alpha particle scattering experiment does not depend upon the atomic number of the target nucleus.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is also false.",
+    "solutionSteps": [
+      "[1 mark] Option (D): b = (Ze²/4πε₀K) cot(θ/2): b is minimum (zero) for θ = 180°, so A is false; b depends on Z, so R is false."
+    ],
+    "finalAnswer": "Assertion (A) is false and Reason (R) is also false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q16"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(a) Two energy levels of an electron in hydrogen atom are separated by 2.55 eV. Find the wavelength of radiation emitted when the electron makes transition from the higher energy level to the lower energy level.\n(b) In which series of hydrogen spectrum this line shall fall ?",
+    "solutionSteps": [
+      "[½ mark] E₂ − E₁ = hc/λ",
+      "[½ mark] E₂ − E₁ = 2.55 × 1.6×10⁻¹⁹ J",
+      "[½ mark] λ = (6.63×10⁻³⁴ × 3×10⁸)/(2.55 × 1.6×10⁻¹⁹) = 487.5 nm",
+      "[½ mark] (b) The line falls in the Balmer series (visible region; transition from n = 4 to n = 2)"
+    ],
+    "finalAnswer": "(a) λ ≈ 487.5 nm; (b) Balmer series",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-1-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "The earth revolves around the sun in an orbit of radius 1.5 × 10¹¹ m with orbital speed 30 km/s. Find the quantum number that characterises its revolution using Bohr's model in this case (mass of earth = 6.0 × 10²⁴ kg).",
+    "solutionSteps": [
+      "[1 mark] Bohr quantisation: m v r = nh/2π",
+      "[½ mark] n = 2π m v r/h = (2π × 6.0×10²⁴ × 30×10³ × 1.5×10¹¹)/(6.63×10⁻³⁴)",
+      "[½ mark] n ≈ 2.558 × 10⁷⁴"
+    ],
+    "finalAnswer": "n ≈ 2.56 × 10⁷⁴",
+    "isCompetencyBased": true,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-2-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A proton of energy 1.6 MeV approaches a gold nucleus (Z = 79). Find the distance of its closest approach.",
+    "solutionSteps": [
+      "[½ mark] d₀ = kZe²/K_p (all the kinetic energy changes to electrostatic potential energy)",
+      "[1 mark] d₀ = (9×10⁹ × 79 × (1.6×10⁻¹⁹)²)/(1.6 × 1.6×10⁻¹⁹ × 10⁶)",
+      "[½ mark] d₀ ≈ 7.11 × 10⁻¹⁴ m"
+    ],
+    "finalAnswer": "d₀ ≈ 7.11 × 10⁻¹⁴ m",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2024 · 55/5/2 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2024-55-5-3-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The electron in hydrogen atom is revolving with the speed of 2.2 × 10⁶ m/s in an orbit of radius 0.53 Å. Calculate the initial frequency of light emitted by the electron using classical physics.",
+    "solutionSteps": [
+      "[1 mark] Classically the emitted frequency equals the orbital frequency: ν = v/(2πr)",
+      "[½ mark] ν = (2.2×10⁶)/(2π × 0.53×10⁻¹⁰)",
+      "[½ mark] ν ≈ 6.6 × 10¹⁵ Hz"
+    ],
+    "finalAnswer": "ν ≈ 6.6 × 10¹⁵ Hz",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2024 · 55/5/3 · Q21"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following statements is correct for alpha particle scattering experiment ?",
+    "options": [
+      "For angle of scattering θ ≈ 0, the impact parameter is small.",
+      "For angle of scattering θ ≈ π, the impact parameter is large.",
+      "The number of alpha particles undergoing head-on collision is small.",
+      "The experiment provides an estimate of the upper limit to the size of target atom."
+    ],
+    "answer": "The number of alpha particles undergoing head-on collision is small.",
+    "solutionSteps": [
+      "[1 mark] Option (C): Scattering by θ ≈ π needs a near-zero impact parameter, and very few α-particles undergo head-on collisions; the experiment gives an upper limit for the nuclear size (not the atom)."
+    ],
+    "finalAnswer": "The number of alpha particles undergoing head-on collision is small.",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "An electron makes a transition from orbit n = 2 to orbit n = 1, in Bohr's model of hydrogen atom. Consider change in magnitudes of its kinetic energy (K) and potential energy (U).",
+    "options": [
+      "K increases and U decreases",
+      "K decreases and U increases",
+      "Both K and U decrease",
+      "Both K and U increase"
+    ],
+    "answer": "Both K and U increase",
+    "solutionSteps": [
+      "[1 mark] Option (D): K = 13.6/n² eV and |U| = 2K; from n = 2 to n = 1, K rises from 3.4 eV to 13.6 eV and |U| from 6.8 eV to 27.2 eV, so both magnitudes increase."
+    ],
+    "finalAnswer": "Both K and U increase",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q10",
+    "keyNote": "Official CBSE key differs: (A) K increases and U decreases"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-1-31B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(b) (i) State Bohr's postulates and derive an expression for the energy of electron in nth orbit in Bohr's model of hydrogen atom.\n(ii) Calculate binding energy per nucleon (in MeV) of ¹²₆C.\nGiven : m(¹²₆C) = 12.000000 u, m(¹₀n) = 1.008665 u, m(¹₁H) = 1.007825 u",
+    "solutionSteps": [
+      "[½ mark] Postulate 1: the electron revolves in certain stable orbits without emission of radiant energy",
+      "[½ mark] Postulate 2: the angular momentum is an integral multiple of h/2π",
+      "[½ mark] Postulate 3: a photon of energy equal to the difference of energies is emitted in a transition to a lower orbit",
+      "[½ mark] Total energy E = −e²/(8πε₀rₙ)",
+      "[½ mark] rₙ = n²h²ε₀/(πme²)",
+      "[1 mark] Eₙ = −me⁴/(8n²ε₀²h²)",
+      "[½ mark] (ii) Δm = [6m(n) + 6m(H)] − m(C-12)",
+      "[½ mark] Δm = 0.09894 u, B.E. = Δm × 931.5 MeV = 92.16 MeV",
+      "[½ mark] B.E. per nucleon = 92.16/12 = 7.68 MeV"
+    ],
+    "finalAnswer": "Eₙ = −me⁴/(8n²ε₀²h²); B.E./A = 7.68 MeV",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q31B"
+  },
+  {
+    "id": "C12P-PYQ-2024-COMPTT-55-S-2-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The ionisation energy of the hydrogen atom, in Bohr model, is :",
+    "options": [
+      "– 3·4 eV",
+      "3·4 eV",
+      "– 13·6 eV",
+      "13·6 eV"
+    ],
+    "answer": "13·6 eV",
+    "solutionSteps": [
+      "[1 mark] Option (D): The ionisation energy is the energy needed to remove the electron from the ground state, 13.6 eV."
+    ],
+    "finalAnswer": "13·6 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2024",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2024 · 55/S/2 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-1-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assertion (A): The potential energy of an electron revolving in any stationary orbit in a hydrogen atom is positive.\nReason (R): The total energy of a charged particle is always positive.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is also false.",
+    "solutionSteps": [
+      "[1 mark] Option (D): Both are false: the potential energy of the electron in a hydrogen orbit is negative (–ke²/r), and the total energy of a bound charged particle is negative."
+    ],
+    "finalAnswer": "Assertion (A) is false and Reason (R) is also false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q16"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Prove that, in Bohr model of hydrogen atom, the time period of revolution of an electron in nth orbit is proportional to n³.",
+    "solutionSteps": [
+      "[½ mark] T = 2πr/v",
+      "[½ mark] Bohr quantisation mvr = nh/2π, so v = nh/(2πmr)",
+      "[½ mark] T = 4π²mr²/(nh)",
+      "[½ mark] Using r ∝ n²: T ∝ n⁴/n = n³ (alternatively r ∝ n² and v ∝ 1/n)"
+    ],
+    "finalAnswer": "T ∝ n³",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/1",
+    "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The energy of an electron in an orbit of Bohr hydrogen atom is –3.4 eV. Find its angular momentum.",
+    "solutionSteps": [
+      "[½ mark] Eₙ = –13.6/n² eV",
+      "[½ mark] n² = 13.6/3.4 = 4, so n = 2",
+      "[½ mark] L = nh/2π",
+      "[½ mark] L = h/π = 6.63×10⁻³⁴/3.14 = 2.11×10⁻³⁴ Js"
+    ],
+    "finalAnswer": "L = 2.11 × 10⁻³⁴ Js",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2025 · 55/1/2 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-1-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "An electron in Bohr model of hydrogen atom makes a transition from energy level –1.51 eV to –3.40 eV. Calculate the change in the radius of its orbit. The radius of orbit of electron in its ground state is 0.53 Å.",
+    "solutionSteps": [
+      "[½ mark] Eₙ = –13.6/n² eV",
+      "[½ mark] –1.51 eV gives n = 3 and –3.40 eV gives n = 2",
+      "[½ mark] rₙ = 0.53 n² Å",
+      "[½ mark] Δr = 0.53 (3² – 2²) = 2.65 Å (decrease)"
+    ],
+    "finalAnswer": "Δr = 2.65 Å",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Atomic spectral emission lines of hydrogen atom are incident on a zinc surface. The lines which can emit photoelectrons from the surface are members of",
+    "options": [
+      "Balmer series",
+      "Paschen series",
+      "Lyman series",
+      "Neither Balmer, nor Paschen nor Lyman series"
+    ],
+    "answer": "Lyman series",
+    "solutionSteps": [
+      "[1 mark] Option (C): Zinc's work function (≈ 4.3 eV) exceeds photon energies of Balmer and Paschen lines (≤ 3.4 eV), but Lyman lines have energies ≥ 10.2 eV, so only Lyman lines emit photoelectrons."
+    ],
+    "finalAnswer": "Lyman series",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The energy of an electron in a hydrogen atom in ground state is –13.6 eV. Its energy in an orbit corresponding to quantum number n is –0.544 eV. The value of n is",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "5",
+    "solutionSteps": [
+      "[1 mark] Option (D): Eₙ = –13.6/n² gives n² = 13.6/0.544 = 25, so n = 5."
+    ],
+    "finalAnswer": "5",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-2-1-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Assertion (A): In Bohr model of hydrogen atom, the angular momentum of an electron in nth orbit is proportional to the square root of its orbit radius rₙ.\nReason (R): According to Bohr model, electron can jump to its nearest orbits only.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Assertion (A) is true, but Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] Option (C): L = nh/2π and rₙ ∝ n², so L ∝ √rₙ (A true); electrons can make transitions between any orbits, so R is false."
+    ],
+    "finalAnswer": "Assertion (A) is true, but Reason (R) is false.",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q14"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-1-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A hydrogen atom consists of an electron revolving in a circular orbit of radius r with certain velocity v around a proton located at the nucleus of the atom. The electrostatic force of attraction between the revolving electron and the proton provides the requisite centripetal force to keep it in the orbit. According to Bohr's model, an electron can revolve only in certain stable orbits. The angular momentum of the electron in these orbits is some integral multiple of h/2π, where h is the Planck's constant. Further, when an electron makes a transition from one orbit of higher energy to that of lower energy, a photon is emitted having energy equal to the difference between energies of the initial and final states. Assuming the mass and charge of an electron as m and e respectively, answer the following questions.\n(i) The expression for the speed of electron v in terms of radius of the orbit (r) and physical constant (K = 1/4πε₀) is :\n(A) Ke²/mr (B) Ke²/mr² (C) √(Ke²/mr) (D) √(Ke²/mr²)\n(ii) The total energy of the atom in terms of r and physical constant K is :\n(A) Ke²/r (B) –Ke²/2r (C) Ke²/2r (D) (3/2)Ke²/r\n(iii) A photon of wavelength 500 nm is emitted when an electron makes a transition from one state to the other state in an atom. The change in the total energy of the electron and change in its kinetic energy in eV as per Bohr's model, respectively will be :\n(A) 2·48, –2·48 (B) –1·24, 1·24 (C) –2·48, 2·48 (D) 1·24, –1·24\n(iv)(a) In Bohr's model of hydrogen atom, the frequency of revolution of electron in its nth orbit is proportional to :\n(A) n (B) 1/n (C) 1/n² (D) 1/n³\nOR\n(iv)(b) An electron makes a transition from –3·4 eV state to the ground state in hydrogen atom. Its radius of orbit changes by : (radius of orbit of electron in ground state = 0·53 Å)\n(A) 0·53 Å (B) 1·06 Å (C) 1·59 Å (D) 2·12 Å",
+    "solutionSteps": [
+      "[1 mark] (i) Option (C): mv²/r = Ke²/r², so v = √(Ke²/mr)",
+      "[1 mark] (ii) Option (B): E = KE + PE = Ke²/2r – Ke²/r = –Ke²/2r",
+      "[1 mark] (iii) Option (C): E = hc/λ = 2.48 eV; total energy changes by –2.48 eV (emission) and kinetic energy by +2.48 eV",
+      "[1 mark] (iv)(a) Option (D): f ∝ 1/n³. OR (iv)(b) Option (C): n = 2 to n = 1, Δr = 0.53(4 – 1) = 1.59 Å"
+    ],
+    "finalAnswer": "(i) C, (ii) B, (iii) C, (iv)(a) D [OR (iv)(b) C]",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q30"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr's model of hydrogen atom, find the percentage change in the radius of its orbit when an electron makes a transition from n = 3 state to n = 2 state.",
+    "solutionSteps": [
+      "[½ mark] rₙ ∝ n²",
+      "[½ mark] r₂/r₃ = 4/9",
+      "[½ mark] Percentage change = (r₂ – r₃)/r₃ × 100 = (4 – 9)/9 × 100",
+      "[½ mark] = –55.55% (a decrease of 55.55%)"
+    ],
+    "finalAnswer": "Radius decreases by 55.55%",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/3",
+    "sourcePaper": "CBSE Board 2025 · 55/4/3 · Q20"
+  },
+  {
     "id": "C12P-PYQ-2025-55-5-1-15",
     "classLevel": "12",
     "subject": "Physics",
@@ -433,6 +2480,29 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2025 · 55/5/1 · Q16"
   },
   {
+    "id": "C12P-PYQ-2025-55-5-3-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Define the term, 'distance of closest approach'. A proton of 3·95 MeV energy approaches a target nucleus Z = 79 in head-on position. Calculate its distance of closest approach.",
+    "solutionSteps": [
+      "[1 mark] Distance of closest approach: the distance from the nucleus at which the particle stops momentarily (its entire initial kinetic energy is converted to electrostatic potential energy) and then retraces its path",
+      "[½ mark] r₀ = (1/4πε₀)(Ze·e)/K.E. = (9×10⁹ × 79 × (1.6×10⁻¹⁹)²)/(3.95×10⁶ × 1.6×10⁻¹⁹)",
+      "[½ mark] r₀ = 28.8 × 10⁻¹⁵ m"
+    ],
+    "finalAnswer": "r₀ ≈ 28.8 × 10⁻¹⁵ m (28.8 fm)",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/5/3",
+    "sourcePaper": "CBSE Board 2025 · 55/5/3 · Q19"
+  },
+  {
     "id": "C12P-PYQ-2025-55-6-1-27",
     "classLevel": "12",
     "subject": "Physics",
@@ -457,6 +2527,78 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/6/1",
     "sourcePaper": "CBSE Board 2025 · 55/6/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-6-2-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Describe briefly Geiger-Marsden scattering experiment. Depict the graph showing the variation of number of scattered particles detected with the scattering angle. How did this graph lead to the discovery of the nucleus ?",
+    "solutionSteps": [
+      "[1 mark] Experiment: a beam of α-particles from a radioactive source is directed at a thin gold foil, and the scattered particles are counted at different angles with a detector",
+      "[1 mark] Graph: the number of scattered particles is very large at small angles and falls steeply as the scattering angle increases, with a very small number at large angles",
+      "[1 mark] Conclusion: only a tiny fraction of α-particles rebounded back, so head-on collisions are rare; the positive charge and mass are concentrated in a very small volume, the nucleus"
+    ],
+    "finalAnswer": "Large-angle scattering is rare, so the positive charge is concentrated in a tiny nucleus",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/6/2",
+    "sourcePaper": "CBSE Board 2025 · 55/6/2 · Q25",
+    "solutionFigureSpec": "Graph of number of scattered α-particles (vertical) versus scattering angle θ (horizontal, 0 to 180°): a curve that is high at small θ and falls rapidly to near zero at large θ."
+  },
+  {
+    "id": "C12P-PYQ-2025-55-6-3-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "An alpha particle and a deuterium ion are accelerated through the same potential difference. These are then directed towards a target nucleus to make head-on collision. It is observed that their distance of closest approach is the same. Justify it theoretically.",
+    "solutionSteps": [
+      "[1 mark] Kinetic energy gained by a particle of charge q = qV; at closest approach all of it becomes potential energy: qV = (1/4πε₀)(Ze·q)/r₀",
+      "[1 mark] q cancels: r₀ = Ze/(4πε₀V), which depends only on the target nucleus and the accelerating potential, not on the mass or charge of the projectile; hence same for both"
+    ],
+    "finalAnswer": "r₀ = Ze/(4πε₀V), the same for both particles",
+    "isCompetencyBased": true,
+    "pyqYear": "2025",
+    "pyqSet": "55/6/3",
+    "sourcePaper": "CBSE Board 2025 · 55/6/3 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-6-3-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, an electron is revolving in second orbit. Find the value of :\n(i) angular momentum of electron,\n(ii) radius of the orbit, and\n(iii) kinetic energy of electron.\nTake radius of first orbit of hydrogen atom as 0·5 Å.",
+    "solutionSteps": [
+      "[½ mark] (i) L = nh/2π with n = 2",
+      "[½ mark] L = 2 × 6.63×10⁻³⁴/(2 × 3.14) = 2.11 × 10⁻³⁴ kg m² s⁻¹",
+      "[½ mark] (ii) rₙ = n²r₀",
+      "[½ mark] r₂ = 4 × 0.5 Å = 2 Å",
+      "[½ mark] (iii) Total energy E = –13.6/n² eV = –3.4 eV for n = 2",
+      "[½ mark] K = –E = 3.4 eV"
+    ],
+    "finalAnswer": "L = 2.11 × 10⁻³⁴ kg m² s⁻¹; r = 2 Å; K = 3.4 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/6/3",
+    "sourcePaper": "CBSE Board 2025 · 55/6/3 · Q27"
   },
   {
     "id": "C12P-PYQ-2025-55-7-1-10",
@@ -511,6 +2653,167 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Board 2025 · 55/7/1 · Q27"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-7-3-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The minimum energy required to free the electron from the ground state of the hydrogen atom :",
+    "options": [
+      "3·4 eV",
+      "less than 3·4 eV",
+      "13·6 eV",
+      "between 13·6 eV and 3·4 eV"
+    ],
+    "answer": "13·6 eV",
+    "solutionSteps": [
+      "[1 mark] Option (C): The ionisation energy of hydrogen from the ground state (n = 1) is 13.6 eV."
+    ],
+    "finalAnswer": "13·6 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/7/3",
+    "sourcePaper": "CBSE Board 2025 · 55/7/3 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-7-3-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Define the 'distance of closest approach'. An α-particle of kinetic energy K is bombarded on a thin gold foil. Derive an expression for the 'distance of closest approach'.",
+    "solutionSteps": [
+      "[½ mark] Distance of closest approach: the distance from the nucleus at which the α-particle stops momentarily (all its kinetic energy has become electrostatic potential energy) and then retraces its path",
+      "[½ mark] At the distance d: K = U = (1/4πε₀)(2e)(Ze)/d",
+      "[1 mark] d = 2Ze²/(4πε₀K) (for gold Z = 79)"
+    ],
+    "finalAnswer": "d = 2Ze²/(4πε₀K)",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/7/3",
+    "sourcePaper": "CBSE Board 2025 · 55/7/3 · Q19"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-1-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In a Rutherford scattering experiment, when an alpha particle of mass m₁ approaches a target nucleus of charge Ze and mass m₂, the distance of the closest approach is d₀. The energy of the particle is :",
+    "options": [
+      "directly proportional to Z",
+      "inversely proportional to Z",
+      "directly proportional to mass m₂",
+      "directly proportional to m₁m₂"
+    ],
+    "answer": "directly proportional to Z",
+    "solutionSteps": [
+      "[1 mark] Option (A): At closest approach all kinetic energy becomes potential energy: K = (1/4πε₀)(2e)(Ze)/d₀, so K ∝ Z."
+    ],
+    "finalAnswer": "directly proportional to Z",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q2"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-1-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Write the three postulates of Bohr model of hydrogen atom. Show that, in this model, the frequency of revolution of an electron in its nth orbit is proportional to (1/n³).",
+    "solutionSteps": [
+      "[½ mark] Postulate 1: an electron revolves in certain stable orbits without emission of radiant energy",
+      "[½ mark] Postulate 2: the angular momentum of the electron in these orbits is an integral multiple of h/2π",
+      "[½ mark] Postulate 3: on a transition between orbits a photon is emitted (or absorbed) with hν = E_i – E_f",
+      "[½ mark] Frequency of revolution ν = v/(2πr)",
+      "[½ mark] vₙ = e²/(2ε₀nh) ∝ 1/n and rₙ = n²h²ε₀/(πme²) ∝ n²",
+      "[½ mark] Hence ν ∝ (1/n)/(n²) = 1/n³"
+    ],
+    "finalAnswer": "ν ∝ 1/n³",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/1",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q24"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-2-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In Bohr model of the hydrogen atom, the potential energy of electron in the ground state is :",
+    "options": [
+      "13·6 eV",
+      "– 13·6 eV",
+      "27·2 eV",
+      "– 27·2 eV"
+    ],
+    "answer": "– 27·2 eV",
+    "solutionSteps": [
+      "[1 mark] Option (D): In the ground state total energy E = –13.6 eV, kinetic energy = +13.6 eV and potential energy = 2E = –27.2 eV."
+    ],
+    "finalAnswer": "– 27·2 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/2",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/2 · Q2"
+  },
+  {
+    "id": "C12P-PYQ-2025-COMPTT-55-S-3-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of the hydrogen atom, the kinetic energy of an electron in n = 2 orbit is :",
+    "options": [
+      "1·7 eV",
+      "3·4 eV",
+      "6·8 eV",
+      "10·2 eV"
+    ],
+    "answer": "3·4 eV",
+    "solutionSteps": [
+      "[1 mark] Option (B): Eₙ = –13.6/n² eV, so E₂ = –3.4 eV; kinetic energy = –E = +3.4 eV."
+    ],
+    "finalAnswer": "3·4 eV",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/S/3",
+    "sourcePaper": "CBSE Compartment 2025 · 55/S/3 · Q2"
   },
   {
     "id": "C12P-PYQ-2026-55-1-1-08",
@@ -573,5 +2876,711 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2026 · 55/1/1 · Q16"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-1-2-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "The distance-of-closest-approach for an alpha particle is ‘d’ when it moves head-on with speed v towards a target nucleus. If the alpha particle is replaced by a proton moving with the same speed, the new distance-of-closest-approach will be",
+    "options": [
+      "2d",
+      "d",
+      "d/2",
+      "d/√2"
+    ],
+    "answer": "2d",
+    "solutionSteps": [
+      "[1 mark] Option (A): Zqe/(4πε₀d) = ½mv² ⇒ d = Zqe/(2πε₀mv²) ∝ q/m. For the α particle q/m = 2e/4mₚ = e/2mₚ; for the proton q/m = e/mₚ, which is twice as large, so d′ = 2d."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "2d",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/1/2",
+    "sourcePaper": "CBSE Board 2026 · 55/1/2 · Q6"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-1-3-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The ratio of the potential energy to the kinetic energy of an electron in nᵗʰ orbit of Bohr model of hydrogen atom is",
+    "options": [
+      "–1/2",
+      "1/2",
+      "2",
+      "–2"
+    ],
+    "answer": "–2",
+    "solutionSteps": [
+      "[1 mark] Option (D): K = ke²/2r and U = –ke²/r, so U/K = –2."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "–2",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/1/3",
+    "sourcePaper": "CBSE Board 2026 · 55/1/3 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, for large values of n, the distance between the consecutive orbits is proportional to",
+    "options": [
+      "√n",
+      "n",
+      "n²",
+      "n³"
+    ],
+    "answer": "n",
+    "solutionSteps": [
+      "[1 mark] Option (B): rₙ ∝ n², so rₙ₊₁ – rₙ ∝ (2n + 1) ≈ 2n for large n, i.e. proportional to n."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "n",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q4"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, the electron makes a transition from n = 5 to n = 1 state. As a result, a photon of wavelength λ is emitted in the process. The wavelength of the photon emitted when an electron makes a transition from energy level n = 5 to n = 2 will be",
+    "options": [
+      "(8/7)λ",
+      "(24/7)λ",
+      "(16/7)λ",
+      "(32/7)λ"
+    ],
+    "answer": "(32/7)λ",
+    "solutionSteps": [
+      "[1 mark] Option (D): 1/λ ∝ (1 – 1/25) = 24/25 and 1/λ′ ∝ (1/4 – 1/25) = 21/100 ⇒ λ′/λ = (24/25)×(100/21) = 32/7."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "(32/7)λ",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q12"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-1-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) State Bohr’s second postulate and mention its significance.\n(b) Prove that, in Bohr model of hydrogen atom as principal quantum number n becomes large, the energy levels get closer and closer.",
+    "solutionSteps": [
+      "[½ mark] (a) Bohr’s second postulate: the electron revolves only in those orbits for which angular momentum L = nh/2π (n = 1, 2, 3, …)",
+      "[½ mark] Significance: angular momentum is quantised, so only discrete stable orbits/energies are allowed; it gives the radii and energy levels of hydrogen",
+      "[1 mark] (b) Eₙ = –13.6/n² eV, so Eₙ₊₁ – Eₙ = 13.6[1/n² – 1/(n+1)²] = 13.6(2n+1)/[n²(n+1)²]",
+      "[1 mark] For large n this ≈ 27.2/n³ → 0, so adjacent levels get closer and closer"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "(a) L = nh/2π, quantisation of orbits; (b) ΔE ≈ 27.2/n³ eV → 0 as n → ∞",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/1",
+    "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q26"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-2-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "In Bohr model of hydrogen atom, the value of potential energy of an electron in nᵗʰ orbit varies with ‘n’ as",
+    "options": [
+      "1/n²",
+      "1/n",
+      "n",
+      "n²"
+    ],
+    "answer": "1/n²",
+    "solutionSteps": [
+      "[1 mark] Option (A): Potential energy Uₙ = –2·(13.6/n²) eV, so it varies as 1/n² (in magnitude)."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1/n²",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q3"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-2-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, an electron makes a transition from n = 4 state to n = 1 state and a photon of frequency ν is emitted. The frequency of photon emitted when an electron makes a transition from n = 4 state to n = 2 state in the same model is",
+    "options": [
+      "ν/3",
+      "ν/4",
+      "ν/5",
+      "ν/6"
+    ],
+    "answer": "ν/5",
+    "solutionSteps": [
+      "[1 mark] Option (C): ν ∝ (1/n₁² – 1/n₂²): 4→1: (1 – 1/16) = 15/16; 4→2: (1/4 – 1/16) = 3/16, ratio = 1/5, so frequency = ν/5."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "ν/5",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q5"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-2-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the de Broglie wavelength associated with an electron revolving in the second excited state of hydrogen atom. The ground state energy of the hydrogen atom is – 13.6 eV. Take mₑ = 9 × 10⁻³¹ kg, h = 6.6 × 10⁻³⁴ J.s.",
+    "solutionSteps": [
+      "[½ mark] Second excited state: n = 3; E₃ = –13.6/9 = –1.51 eV, so kinetic energy K = +1.51 eV = 2.42×10⁻¹⁹ J",
+      "[1 mark] λ = h/√(2mK)",
+      "[1 mark] λ = 6.6×10⁻³⁴ / √(2 × 9×10⁻³¹ × 2.42×10⁻¹⁹) = 6.6×10⁻³⁴ / (6.6×10⁻²⁵ )",
+      "[½ mark] λ ≈ 1.0×10⁻⁹ m = 1 nm"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finalAnswer": "λ ≈ 1.0 nm",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/2",
+    "sourcePaper": "CBSE Board 2026 · 55/2/2 · Q23"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-3-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, an electron is moving in an orbit, with total energy –3.4 eV. Its angular momentum will be",
+    "options": [
+      "1.05 × 10⁻³⁴ J s",
+      "6.63 × 10⁻³⁴ J s",
+      "3.31 × 10⁻³⁴ J s",
+      "2.1 × 10⁻³⁴ J s"
+    ],
+    "answer": "2.1 × 10⁻³⁴ J s",
+    "solutionSteps": [
+      "[1 mark] Option (D): Eₙ = –13.6/n² = –3.4 eV ⇒ n = 2; L = nh/2π = 2 × 6.63×10⁻³⁴/(2π) = 2.1×10⁻³⁴ J s."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "2.1 × 10⁻³⁴ J s",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2026 · 55/2/3 · Q9"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-2-3-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "According to Bohr model of hydrogen atom, the time period of an electron in its nᵗʰ orbit is proportional to",
+    "options": [
+      "n",
+      "n²",
+      "n³",
+      "n⁴"
+    ],
+    "answer": "n³",
+    "solutionSteps": [
+      "[1 mark] Option (C): T = 2πr/v with rₙ ∝ n² and vₙ ∝ 1/n ⇒ T ∝ n³."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "n³",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/2/3",
+    "sourcePaper": "CBSE Board 2026 · 55/2/3 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-3-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The ratio of the de Broglie wavelengths associated with the electron revolving in the first and third orbits in hydrogen atom is :",
+    "options": [
+      "2",
+      "1/2",
+      "3",
+      "1/3"
+    ],
+    "answer": "1/3",
+    "solutionSteps": [
+      "[1 mark] Option (D): 2πrₙ = nλₙ ⇒ λₙ ∝ n, so λ₁/λ₃ = 1/3."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1/3",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2026 · 55/3/3 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-3-3-28",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A deuteron nucleus and an alpha particle approach a target nucleus separately in head-on position. Find the ratio of their distance of closest approach to the nucleus, when both have :\n(a) the same velocity, and\n(b) the same momentum.",
+    "solutionSteps": [
+      "[1 mark] At closest approach all kinetic energy becomes potential energy: d = Zqe/(4πε₀ K), so d ∝ q/K",
+      "[1 mark] (a) Same velocity: K = ½mv² ∝ m; d ∝ q/m; deuteron q = e, m = 2u; α q = 2e, m = 4u ⇒ d_D/d_α = (1/2)/(2/4) = 1 : 1",
+      "[1 mark] (b) Same momentum: K = p²/2m ∝ 1/m; d ∝ qm ⇒ d_D/d_α = (1×2)/(2×4) = 1 : 4"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "(a) 1 : 1; (b) 1 : 4",
+    "isCompetencyBased": true,
+    "pyqYear": "2026",
+    "pyqSet": "55/3/3",
+    "sourcePaper": "CBSE Board 2026 · 55/3/3 · Q28"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-1-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Paschen series in spectrum of hydrogen atom lies in :",
+    "options": [
+      "infrared region",
+      "ultraviolet region",
+      "visible region",
+      "partly in ultraviolet region and partly in visible region"
+    ],
+    "answer": "infrared region",
+    "solutionSteps": [
+      "[1 mark] Option (A): Paschen series (transitions to n = 3) lies in the infrared region."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "infrared region",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q11"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-1-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Draw the graph showing the variation of number of scattered alpha particles (N) detected with scattering angle (θ) in Geiger-Marsden experiment. Infer two conclusions from the graph.",
+    "solutionSteps": [
+      "[1 mark] Diagram: graph N versus θ – very large N at small θ falling steeply as θ increases, with very few particles at large θ (almost none near 180°)",
+      "[1 mark] Conclusions: (1) most alpha particles are scattered through small angles, so the atom is mostly empty space; (2) very few are scattered through large angles, so the positive charge and mass are concentrated in a very small nucleus"
+    ],
+    "authoredStepIdx": [
+      0,
+      1
+    ],
+    "finalAnswer": "Atom is mostly empty; positive charge is concentrated in a tiny nucleus",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/1",
+    "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q20",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/1/1 · Q2A"
+    ],
+    "solutionFigureSpec": "Graph of N (vertical) against θ (horizontal, 0 to 180°): a curve falling steeply from a very high value near θ = 0 to almost zero at large θ."
+  },
+  {
+    "id": "C12P-PYQ-2026-55-4-2-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In Bohr model of hydrogen atom, calculate :\n(a) the radius of the innermost electron orbit and\n(b) the speed of electron in this orbit.",
+    "solutionSteps": [
+      "[1 mark] Bohr quantisation mvr = nh/2π and Coulomb force = centripetal force: e²/(4πε₀r²) = mv²/r",
+      "[1 mark] (a) r₁ = ε₀h²/(πme²) = 0.53 Å (5.3×10⁻¹¹ m)",
+      "[1 mark] (b) v₁ = e²/(2ε₀h) ≈ 2.2×10⁶ m s⁻¹"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "r₁ ≈ 0.53 Å; v₁ ≈ 2.2 × 10⁶ m/s",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2026 · 55/4/2 · Q24"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The energy of an electron in an orbit in hydrogen atom is – 3·4 eV. Its angular momentum in the orbit will be :",
+    "options": [
+      "3h/2π",
+      "2h/π",
+      "h/π",
+      "h/2π"
+    ],
+    "answer": "h/π",
+    "solutionSteps": [
+      "[1 mark] Option (C): E = –13.6/n² = –3.4 eV ⇒ n = 2; L = nh/2π = h/π."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "h/π",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q10"
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-1-26B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(b) (i) Draw the number of scattered particles versus the scattering angle graph for scattering of alpha particles by a thin foil. Write two important conclusions that can be drawn from this plot.\n(ii) If Bohr’s quantization postulate (angular momentum = nh/2π) is a basic law of nature, it should be equally valid for the case of planetary motion also. Why, then, do we never speak of quantization of orbits of planets around the Sun ? Explain.",
+    "solutionSteps": [
+      "[1 mark] (i) Diagram: graph N versus θ – very large number at small θ, falling steeply towards almost zero at large angles",
+      "[1 mark] Conclusions: most of the atom is empty space; positive charge and mass are concentrated in a very small nucleus",
+      "[1 mark] (ii) For planets the quantum number is astronomically large (for Earth L ≈ 2.7×10⁴⁰ kg m² s⁻¹ gives n ≈ 10⁷⁴), so adjacent allowed orbits differ by an immeasurably small amount and the orbits appear continuous"
+    ],
+    "authoredStepIdx": [
+      0,
+      1,
+      2
+    ],
+    "finalAnswer": "Quantum numbers of planets are ~10⁷⁴, so quantisation is unobservable",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/1",
+    "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q26(b)",
+    "solutionFigureSpec": "Graph of N (vertical) against θ (horizontal): a steeply falling curve, very high at θ = 0 and almost zero near 180°."
+  },
+  {
+    "id": "C12P-PYQ-2026-55-5-2-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The energy of an electron revolving in the nth orbit in Bohr model of hydrogen atom is proportional to :",
+    "options": [
+      "n²",
+      "n",
+      "1/n",
+      "1/n²"
+    ],
+    "answer": "1/n²",
+    "solutionSteps": [
+      "[1 mark] Option (D): Eₙ = –13.6 eV/n², so the energy varies as 1/n²."
+    ],
+    "authoredStepIdx": [
+      0
+    ],
+    "finalAnswer": "1/n²",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/5/2",
+    "sourcePaper": "CBSE Board 2026 · 55/5/2 · Q12"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The energy of an electron in an orbit in a hydrogen atom (Bohr model) is – 3·4 eV. Its angular momentum in this orbit is :",
+    "options": [
+      "h/π",
+      "h/2π",
+      "h/4π",
+      "2h/π"
+    ],
+    "answer": "h/π",
+    "solutionSteps": [
+      "[1 mark] Option (A): E = –13.6/n² = –3.4 eV ⇒ n = 2; L = nh/2π = h/π."
+    ],
+    "finalAnswer": "h/π",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-1-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "For question numbers 13 to 16, two statements are given – one labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the options (A), (B), (C) and (D) as given below :\nAssertion (A) : The ratio of the speeds of the electron in the second to that in the third orbit in Bohr’s hydrogen atom is 3/2.\nReason (R) : The speed of the electron in nth permitted orbit in hydrogen atom varies proportional to 1/n i.e. vₙ ∝ 1/n.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+      "Assertion (A) is true, but Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is also false."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Option (A): vₙ ∝ 1/n ⇒ v₂/v₃ = 3/2; R explains A."
+    ],
+    "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/1",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q14"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-2-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The Balmer series of hydrogen atom lies in :",
+    "options": [
+      "UV region",
+      "Infrared region",
+      "Visible region",
+      "Microwave region"
+    ],
+    "answer": "Visible region",
+    "solutionSteps": [
+      "[1 mark] Option (C): The Balmer series (transitions to n = 2) lies in the visible region."
+    ],
+    "finalAnswer": "Visible region",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/2",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/2 · Q8"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Calculate the distance of closest approach when an alpha particle of 4·50 MeV approaches in head on position a nucleus (Z = 79), stops and reverses its direction.",
+    "solutionSteps": [
+      "[½ mark] r = (1/4πε₀)(2Ze²/K), with K = 4.50 MeV and Z = 79",
+      "[1 mark] r = [9×10⁹ × 2 × 79 × (1.6×10⁻¹⁹)²]/[4.50×10⁶ × 1.6×10⁻¹⁹]",
+      "[½ mark] r = 50.5 × 10⁻¹⁵ m = 50.5 fm"
+    ],
+    "finalAnswer": "r = 50.5 fm",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/2",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/2 · Q20"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-3-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The radius of the innermost electron orbit of a hydrogen atom is 0·53 Å. The radius of orbit in the second excited state is :",
+    "options": [
+      "3·5 Å",
+      "4·77 Å",
+      "0·747 Å",
+      "0·43 Å"
+    ],
+    "answer": "4·77 Å",
+    "solutionSteps": [
+      "[1 mark] Option (B): The second excited state is n = 3: rₙ = n²r₁ = 9 × 0.53 = 4.77 Å."
+    ],
+    "finalAnswer": "4·77 Å",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/3",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/3 · Q1"
+  },
+  {
+    "id": "C12P-PYQ-2026-COMPTT-55-7-3-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Find the ratio of energies of photons emitted during the transition of an electron in hydrogen atom from its (i) second permitted energy level to the first permitted energy level and (ii) the highest permitted energy level to the first permitted energy level.",
+    "solutionSteps": [
+      "[½ mark] Eₙ = –13.6/n² eV",
+      "[½ mark] ΔE₂₁ = E₂ – E₁ = 13.6 × 3/4 eV (1)",
+      "[½ mark] ΔE∞₁ = 13.6 eV (2)",
+      "[½ mark] ΔE₂₁/ΔE∞₁ = 3/4"
+    ],
+    "finalAnswer": "ΔE₂₁ : ΔE∞₁ = 3 : 4",
+    "isCompetencyBased": false,
+    "pyqYear": "2026",
+    "pyqSet": "55/7/3",
+    "sourcePaper": "CBSE Compartment 2026 · 55/7/3 · Q19"
   }
 ];

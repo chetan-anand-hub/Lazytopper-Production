@@ -2,6 +2,8 @@
 /** Solve-time minutes for every row of ../semiconductor-electronics.cbq.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-APQ-2021-22T2-03": 3,
+  "C12P-APQ-2021-22T2-06": 6,
   "C12P-APQ-2022-23-18": 1,
   "C12P-APQ-2022-23-25A": 3,
   "C12P-APQ-2022-23-25B": 2,

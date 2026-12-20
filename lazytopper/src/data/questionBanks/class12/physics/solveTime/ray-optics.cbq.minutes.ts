@@ -2,6 +2,10 @@
 /** Solve-time minutes for every row of ../ray-optics.cbq.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-APQ-2021-22T2-04": 5,
+  "C12P-APQ-2021-22T2-04B": 6,
+  "C12P-APQ-2021-22T2-10": 5,
+  "C12P-APQ-2021-22T2-12": 8,
   "C12P-APQ-2022-23-22": 2,
   "C12P-APQ-2022-23-33A": 8,
   "C12P-APQ-2022-23-34": 6,

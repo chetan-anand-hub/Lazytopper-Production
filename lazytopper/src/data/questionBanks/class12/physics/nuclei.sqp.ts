@@ -5,6 +5,163 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_NUCLEI_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Binding energy per nucleon",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Binding energy per nucleon versus mass number curve is as shown. ᴬ₂S, ᴬ¹₍Z₁₎W, ᴬ²₍Z₂₎X and ᴬ³₍Z₃₎Y are four nuclei indicated on the curve. Based on the graph:\n(a) Arrange X, W and S in the increasing order of stability.\n(b) Write the relation between the relevant A and Z values for the following nuclear reaction. S → X + W\n(c) Explain why binding energy for heavy nuclei is low.",
+    "solutionSteps": [
+      "[1 mark] (a) Increasing order of stability: S, W, X (higher binding energy per nucleon means more stable)",
+      "[½ mark] (b) Z = Z₁ + Z₂",
+      "[½ mark] A = A₁ + A₂",
+      "[1 mark] (c) In heavy nuclei the Coulomb repulsion among protons grows and can offset the attractive nuclear force, giving lower binding energy per nucleon and instability"
+    ],
+    "finalAnswer": "S < W < X; Z = Z₁ + Z₂, A = A₁ + A₂",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of binding energy per nucleon (MeV) versus mass number: rises steeply to a maximum at X, then decreases slowly through W to S at larger mass number; Y on the rising part."
+  },
+  {
+    "id": "C12P-SQP-2018-19-23B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "How are protons, which are positively charged, held together inside a nucleus? Explain the variation of potential energy of a pair of nucleons as a function of their separation. State the significance of negative potential energy in this region?",
+    "solutionSteps": [
+      "[½ mark] The strong nuclear force binds the protons inside the nucleus",
+      "[2 mark] Potential energy curve of a nucleon pair versus separation: large and positive (repulsive) below about 0.8 fm, minimum (about −40 MeV) near 0.8 fm, and rising to zero beyond a few fm",
+      "[½ mark] Negative potential energy means the force is attractive (the nucleons are bound)"
+    ],
+    "finalAnswer": "Strong force; PE minimum near 0.8 fm; negative PE implies attraction",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q23",
+    "solutionFigureSpec": "Potential energy U(r) versus separation r: positive repulsive core for r < 0.8 fm, deep minimum near 0.8 fm, rising towards zero beyond about 2–3 fm."
+  },
+  {
+    "id": "C12P-SQP-2019-20-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Which physical quantity in a nuclear reaction is considered equivalent to the Q-value of the reaction?",
+    "solutionSteps": [
+      "[1 mark] the Q-value is the difference between the mass-energy of the reactants and that of the products, i.e. the net kinetic energy released."
+    ],
+    "finalAnswer": "Difference between the initial and final mass energies (total kinetic energy gained)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q16",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2019-20-33",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Mass-energy relation and mass defect",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Show that ²³⁸₉₂U can not spontaneously emit a proton. Given: m(²³⁸₉₂U) = 238.05079 u, m(²³⁷₉₁Pa) = 237.05121 u, m(¹₁H) = 1.00783 u",
+    "solutionSteps": [
+      "[1 mark] Reaction ²³⁸₉₂U → ²³⁷₉₁Pa + ¹₁H + Q, with Q = [m(U) − m(Pa) − m(H)]c²",
+      "[1 mark] Q = (238.05079 − 237.05121 − 1.00783) u × 931.5 MeV/u = −0.00825 × 931.5",
+      "[1 mark] Q ≈ −7.68 MeV is negative, so the process cannot occur spontaneously (7.68 MeV must be supplied)"
+    ],
+    "finalAnswer": "Q = −7.68 MeV < 0",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q33"
+  },
+  {
+    "id": "C12P-SQP-2020-21-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear fission",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "a) Give one point of difference between nuclear fission and nuclear fusion.\nb) Suppose we consider fission of a ⁵⁶₂₆Fe into two equal fragments of ²⁸₁₃Al nucleus. Is the fission energetically possible? Justify your answer by working out Q value of the process. Given (m)⁵⁶₂₆Fe = 55.93494 u and (m)²⁸₁₃Al = 27.98191 u",
+    "solutionSteps": [
+      "[1 mark] (a) Fission is the splitting of a heavy nucleus into lighter nuclei; fusion is the joining of light nuclei into a heavier one (any one valid difference)",
+      "[1 mark] (b) Q = [m(Fe) − 2m(Al)]c² = (55.93494 − 55.96382) u × 931.5 MeV/u = −26.90 MeV",
+      "[1 mark] Q is negative, so the fission is not energetically possible"
+    ],
+    "finalAnswer": "Q = −26.90 MeV; fission not possible",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q30"
+  },
+  {
+    "id": "C12P-SQP-2022-23-13",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Nuclear force",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following statements about nuclear forces is not true?",
+    "options": [
+      "The nuclear force between two nucleons falls rapidly to zero as their distance is more than a few femtometres.",
+      "The nuclear force is much weaker than the Coulomb force.",
+      "The force is attractive for distances larger than 0.8 fm and repulsive if they are separated by distances less than 0.8 fm.",
+      "The nuclear force between neutron-neutron, proton-neutron and proton-proton is approximately the same."
+    ],
+    "answer": "The nuclear force is much weaker than the Coulomb force.",
+    "solutionSteps": [
+      "[1 mark] Option (B): the nuclear force is much stronger than the Coulomb force at short range, so statement (ii) is not true."
+    ],
+    "finalAnswer": "The nuclear force is much weaker than the Coulomb force.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q13"
+  },
+  {
+    "id": "C12P-SQP-2022-23-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-nuclei",
+    "subtopic": "Composition and size of the nucleus",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "What is the nuclear radius of ¹²⁵Fe, if that of ²⁷Al is 3.6 fermi?",
+    "solutionSteps": [
+      "[½ mark] R = R₀A^(1/3), where R₀ is a constant and A is the mass number",
+      "[½ mark] R_Fe/R_Al = (A_Fe/A_Al)^(1/3) = (125/27)^(1/3)",
+      "[½ mark] R_Fe = (5/3) R_Al = (5/3) × 3.6",
+      "[½ mark] R_Fe = 6 fermi"
+    ],
+    "finalAnswer": "6 fermi",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q21"
+  },
+  {
     "id": "C12P-SQP-2025-26-11",
     "classLevel": "12",
     "subject": "Physics",

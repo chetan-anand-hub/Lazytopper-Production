@@ -128,7 +128,10 @@ describe("PHYS-INFRA-1 generator", () => {
     };
     expect(structuralErrors(paper({ 1: 16, 2: 5, 3: 7, 4: 2, 5: 3 }), chapters)).toEqual([]);
     expect(structuralErrors(paper({ 1: 18, 2: 7, 3: 5, 4: 2, 5: 3 }, "2023"), chapters)).toEqual([]);
-    expect(structuralErrors(paper({ 1: 16, 2: 5, 3: 6, 4: 2, 5: 3 }), chapters).join("\n")).toMatch(/match no known 042 pattern/);
+    expect(structuralErrors(paper({ 1: 16, 2: 5, 3: 8, 4: 2, 5: 3 }), chapters).join("\n")).toMatch(/match no known 042 pattern/);
+    // PHYS-INGEST-3: a set the lane cut short (its reprints merged into set x/1) fits inside a pattern and passes; a pre-2023 paper is not checked.
+    expect(structuralErrors(paper({ 1: 16, 2: 5, 3: 6, 4: 2, 5: 3 }), chapters)).toEqual([]);
+    expect(structuralErrors(paper({ 1: 20, 2: 7, 3: 7, 4: 0, 5: 3 }, "2020"), chapters)).toEqual([]);
   });
   it("PHYS-INGEST-2: booklet / SQP provenance from the id, content-classified formats, off-pattern rows practice-only", () => {
     const { chapters } = readCurriculum(APP);

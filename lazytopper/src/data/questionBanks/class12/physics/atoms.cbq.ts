@@ -5,6 +5,30 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ATOMS_CBQ: C12PRow[] = [
   {
+    "id": "C12P-APQ-2021-22T2-02B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "The table below lists the different transitions of an electron in a hydrogen atom: i. n_i = 4 to n_f = 2; ii. n_i = 3 to n_f = 1; iii. n_i = 2 to n_f = 3; iv. n_i = 4 to n_f = 3. Among these, identify:\n(a) the transition that gives absorption spectra.\n(b) the transition that gives Lyman spectral line, Balmer spectral line, and Brackett spectral line.",
+    "solutionSteps": [
+      "[1 mark] (a) Transition (iii), n = 2 to n = 3, since the electron goes to a higher level by absorbing a photon",
+      "[1 mark] (b) Lyman line (final level n = 1): transition (ii); Balmer line (final level n = 2): transition (i); Brackett series needs final level n = 4, which none of the listed transitions has ((iv) ends at n = 3 and is a Paschen line)"
+    ],
+    "authoredStepIdx": [
+      0,
+      1
+    ],
+    "finalAnswer": "(a) iii; (b) Lyman: ii, Balmer: i; no listed Brackett transition",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q2"
+  },
+  {
     "id": "C12P-APQ-2022-23-16",
     "classLevel": "12",
     "subject": "Physics",

@@ -5,6 +5,179 @@ import type { C12PRow } from "./chapters";
 
 export const C12P_ELECTROMAGNETIC_WAVES_SQP: C12PRow[] = [
   {
+    "id": "C12P-SQP-2018-19-03",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the electromagnetic waves that are widely used as a diagnostic tool in medicine.",
+    "solutionSteps": [
+      "[1 mark] X-rays are widely used as a diagnostic tool in medicine."
+    ],
+    "finalAnswer": "X-rays",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q3",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2018-19-03B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Name the current which can flow even in the absence of electric charge.",
+    "solutionSteps": [
+      "[1 mark] Displacement current (ε₀ dΦ_E/dt) can exist without any flow of charge."
+    ],
+    "finalAnswer": "Displacement current",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q3",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2018-19-09",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Compare the following\n(i) Wavelengths of the incident solar radiation absorbed by the earth's surface and the radiation re-radiated by the earth.\n(ii) Tanning effect produced on the skin by UV radiation incident directly on the skin and that coming through glass window.",
+    "solutionSteps": [
+      "[1 mark] (i) The radiation re-radiated by the earth (infrared) has a greater wavelength than the incident solar radiation absorbed",
+      "[1 mark] (ii) Tanning effect is significant for direct UV radiation; it is negligible for UV passing through glass (glass absorbs UV)"
+    ],
+    "finalAnswer": "(i) re-radiated wavelength is longer; (ii) tanning is negligible through glass",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q9"
+  },
+  {
+    "id": "C12P-SQP-2020-21-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Mention one use of part of electromagnetic spectrum to which a wavelength of 21 cm (emitted by hydrogen in interstellar space) belongs.",
+    "solutionSteps": [
+      "[1 mark] The 21 cm wavelength lies in the microwave/short radio-wave region; microwaves are used in radar and in microwave ovens (any one use)"
+    ],
+    "finalAnswer": "Microwaves: e.g. radar systems / microwave ovens",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q2",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2020-21-02B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Give the ratio of velocity of the two light waves of wavelengths 4000Å and 8000Å travelling in vacuum.",
+    "solutionSteps": [
+      "[1 mark] All electromagnetic waves travel with the same speed c in vacuum, so the ratio is 1 : 1"
+    ],
+    "finalAnswer": "1 : 1",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q2",
+    "pinEligible": false,
+    "pinNote": "non-standard-pattern"
+  },
+  {
+    "id": "C12P-SQP-2021-22T2-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "(a) Name the e.m. waves which are suitable for radar systems used in aircraft navigation. Write the range of frequency of these waves.\n(b) If the Earth did not have atmosphere, would its average surface temperature be higher or lower than what it is now? Explain.\n(c) An e.m. wave exerts pressure on the surface on which it is incident. Justify.",
+    "solutionSteps": [
+      "[1 mark] (a) Microwaves; frequency range 10⁹ Hz to 10¹² Hz (scheme prints 10⁸ Hz to 10¹¹ Hz)",
+      "[1 mark] (b) Lower: without the atmosphere there would be no greenhouse effect",
+      "[1 mark] (c) An e.m. wave carries momentum p = U/c; when incident on a surface it transfers momentum and so exerts pressure"
+    ],
+    "finalAnswer": "(a) microwaves; (b) lower; (c) wave carries momentum",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 2 · Q11"
+  },
+  {
+    "id": "C12P-SQP-2022-23-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following statement is NOT true about the properties of electromagnetic waves?",
+    "options": [
+      "These waves do not require any material medium for their propagation",
+      "Both electric and magnetic field vectors attain the maxima and minima at the same time",
+      "The energy in electromagnetic wave is divided equally between electric and magnetic fields",
+      "Both electric and magnetic field vectors are parallel to each other"
+    ],
+    "answer": "Both electric and magnetic field vectors are parallel to each other",
+    "solutionSteps": [
+      "[1 mark] Option (D): E and B in an electromagnetic wave are perpendicular to each other (and to the direction of propagation), so statement (iv) is false."
+    ],
+    "finalAnswer": "Both electric and magnetic field vectors are parallel to each other",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q8"
+  },
+  {
+    "id": "C12P-SQP-2022-23-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Electromagnetic waves with wavelength\n(i) λ₁ is suitable for radar systems used in aircraft navigation.\n(ii) λ₂ is used to kill germs in water purifiers.\n(iii) λ₃ is used to improve visibility in runways during fog and mist conditions.\nIdentify and name the part of the electromagnetic spectrum to which these radiations belong. Also arrange these wavelengths in ascending order of their magnitude.",
+    "solutionSteps": [
+      "[½ mark] λ₁ – Microwave",
+      "[½ mark] λ₂ – Ultraviolet",
+      "[½ mark] λ₃ – Infrared",
+      "[½ mark] Ascending order: λ₂ < λ₃ < λ₁"
+    ],
+    "finalAnswer": "λ₁ microwave, λ₂ ultraviolet, λ₃ infrared; λ₂ < λ₃ < λ₁",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q19"
+  },
+  {
     "id": "C12P-SQP-2025-26-04",
     "classLevel": "12",
     "subject": "Physics",

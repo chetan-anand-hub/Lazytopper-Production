@@ -2,6 +2,22 @@
 /** Solve-time minutes for every row of ../moving-charges-and-magnetism.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2018-19-16": 6,
+  "C12P-SQP-2018-19-16B": 6,
+  "C12P-SQP-2018-19-25": 10,
+  "C12P-SQP-2019-20-05": 1,
+  "C12P-SQP-2019-20-29": 5,
+  "C12P-SQP-2020-21-03": 1,
+  "C12P-SQP-2020-21-17": 4,
+  "C12P-SQP-2021-22T1-15": 1,
+  "C12P-SQP-2021-22T1-17": 1,
+  "C12P-SQP-2021-22T1-38": 1,
+  "C12P-SQP-2021-22T1-39": 2,
+  "C12P-SQP-2021-22T1-40": 1,
+  "C12P-SQP-2021-22T1-45": 2,
+  "C12P-SQP-2021-22T1-48": 2,
+  "C12P-SQP-2022-23-04": 1,
+  "C12P-SQP-2022-23-26": 5,
   "C12P-SQP-2025-26-08": 1,
   "C12P-SQP-2025-26-20A": 2,
   "C12P-SQP-2025-26-27A": 5,

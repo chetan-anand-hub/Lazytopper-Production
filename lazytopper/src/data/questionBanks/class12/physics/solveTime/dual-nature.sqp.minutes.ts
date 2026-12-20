@@ -2,6 +2,23 @@
 /** Solve-time minutes for every row of ../dual-nature.sqp.ts. Rule: estimateSolveMinutes (src/lib/solveTime/estimate.ts); a value
  *  off the rule carries a one-line reason (row JSON field `minutesReason`). See ../README.md. */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12P-SQP-2018-19-05": 1,
+  "C12P-SQP-2018-19-05B": 1,
+  "C12P-SQP-2018-19-21": 5,
+  "C12P-SQP-2019-20-09": 1,
+  "C12P-SQP-2019-20-14": 1,
+  "C12P-SQP-2019-20-19": 1,
+  "C12P-SQP-2019-20-23": 3,
+  "C12P-SQP-2019-20-25": 3,
+  "C12P-SQP-2020-21-06": 1,
+  "C12P-SQP-2020-21-28": 5,
+  "C12P-SQP-2020-21-28B": 5,
+  "C12P-SQP-2021-22T2-02B": 3,
+  "C12P-SQP-2021-22T2-09": 5,
+  "C12P-SQP-2022-23-11": 1,
+  "C12P-SQP-2022-23-18": 2,
+  "C12P-SQP-2022-23-29": 5,
+  "C12P-SQP-2022-23-29B": 5,
   "C12P-SQP-2025-26-21B": 2,
   "C12P-SQP-2025-26-30": 6,
   "C12P-SQP-2026-27-30": 5,
