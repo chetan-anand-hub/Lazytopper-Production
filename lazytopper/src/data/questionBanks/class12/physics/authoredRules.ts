@@ -181,7 +181,7 @@ const SETUPS = [
 
 export interface PhysFeat {
   n: string; nm: string; nums: string[]; nl: number; nh: Map<string, number>; mh: Map<string, number>; ml: number;
-  q: string[]; dims: string; setups: Set<string>; axes: string | null; topicKey: string | null;
+  q: string[]; dims: string; setups: Set<string>; axes: string | null; chapter: string | null;
 }
 /** Every quantity of a text as "dim:|value| in SI to 4 s.f.", sorted (a multiset). */
 export function quantities(text: string): string[] {
@@ -216,13 +216,13 @@ function axesSwap(text: string): string | null {
   }
   return hit ? norm(s) : null;
 }
-export function physFeatures(text: string, topicKey: string | null = null, extra = ""): PhysFeat {
+export function physFeatures(text: string, chapter: string | null = null, extra = ""): PhysFeat {
   const n = norm(text), nm = maskOf(n);
   const q = quantities(`${text}\n${extra}`);
   const low = plainText(`${text} ${extra}`).toLowerCase();
   return {
     n, nm, nums: n.match(/\d+/g) ?? [], nl: Array.from(n).length, nh: hist(n), mh: hist(nm), ml: Array.from(nm).length,
-    q, dims: q.map((k) => k.split(":")[0]).sort().join(","), setups: new Set(SETUPS.filter((w) => low.includes(w))), axes: axesSwap(text), topicKey,
+    q, dims: q.map((k) => k.split(":")[0]).sort().join(","), setups: new Set(SETUPS.filter((w) => low.includes(w))), axes: axesSwap(text), chapter,
   };
 }
 
@@ -237,7 +237,7 @@ const multisetMinus = (a: readonly string[], b: readonly string[]) => {
   }
   return { rest, left };
 };
-const sameChapter = (a: PhysFeat, b: PhysFeat) => a.topicKey === null || b.topicKey === null || a.topicKey === b.topicKey;
+const sameChapter = (a: PhysFeat, b: PhysFeat) => a.chapter === null || b.chapter === null || a.chapter === b.chapter;
 const sharedSetup = (a: PhysFeat, b: PhysFeat) => [...a.setups].some((w) => b.setups.has(w));
 /** Angles alone (45°, 60°, 90°) are commonplace data: they never make a data atom on their own. */
 const onlyAngles = (f: PhysFeat) => f.dims.split(",").every((d) => d === "Ang");
