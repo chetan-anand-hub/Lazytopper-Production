@@ -1,0 +1,948 @@
+[
+ {
+  "id": "C12P-EXEMP-14-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.1 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Intrinsic and extrinsic semiconductors",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The conductivity of a semiconductor increases with increase in temperature because",
+  "options": [
+   "number density of free current carriers increases.",
+   "relaxation time increases.",
+   "both number density of carriers and relaxation time increase.",
+   "number density of current carriers increases, relaxation time decreases but effect of decrease in relaxation time is much less than increase in number density."
+  ],
+  "answer": "number density of current carriers increases, relaxation time decreases but effect of decrease in relaxation time is much less than increase in number density.",
+  "finalAnswer": "(d) number density of current carriers increases, relaxation time decreases but effect of decrease in relaxation time is much less than increase in number density.",
+  "solutionSteps": [
+   "[1 mark] σ = ne²τ/m: heating frees many more carriers (n rises steeply) while τ falls a little; the increase in n dominates."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.2 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode I-V characteristics in forward and reverse bias",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In Fig. 14.1, V₀ is the potential barrier across a p-n junction, when no battery is connected across the junction.",
+  "options": [
+   "1 and 3 both correspond to forward bias of junction",
+   "3 corresponds to forward bias of junction and 1 corresponds to reverse bias of junction",
+   "1 corresponds to forward bias and 3 corresponds to reverse bias of junction.",
+   "3 and 1 both correspond to reverse bias of junction."
+  ],
+  "answer": "3 corresponds to forward bias of junction and 1 corresponds to reverse bias of junction",
+  "finalAnswer": "(b) 3 corresponds to forward bias of junction and 1 corresponds to reverse bias of junction",
+  "solutionSteps": [
+   "[1 mark] Forward bias lowers the barrier (curve 3, below V₀) and reverse bias raises it (curve 1, above V₀)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Potential across a p-n junction against distance: curve 2 rises by the barrier V₀; curve 1 rises higher and curve 3 less.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.3 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode I-V characteristics in forward and reverse bias",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In Fig. 14.2, assuming the diodes to be ideal,",
+  "options": [
+   "D₁ is forward biased and D₂ is reverse biased and hence current flows from A to B",
+   "D₂ is forward biased and D₁ is reverse biased and hence no current flows from B to A and vice versa.",
+   "D₁ and D₂ are both forward biased and hence current flows from A to B.",
+   "D₁ and D₂ are both reverse biased and hence no current flows from A to B and vice versa."
+  ],
+  "answer": "D₂ is forward biased and D₁ is reverse biased and hence no current flows from B to A and vice versa.",
+  "finalAnswer": "(b) D₂ is forward biased and D₁ is reverse biased and hence no current flows from B to A and vice versa.",
+  "solutionSteps": [
+   "[1 mark] With A at −10 V and B at 0 V, D₂ is forward biased but D₁ is reverse biased, so no current flows between A and B in either direction."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Point A at −10 V connected through a resistor R and diode D₁ in series to diode D₂ going down to the earthed point B.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.4 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode as a rectifier",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A 220 V A.C. supply is connected between points A and B (Fig. 14.3). What will be the potential difference V across the capacitor?",
+  "options": [
+   "220 V.",
+   "110 V.",
+   "0 V.",
+   "220√2 V."
+  ],
+  "answer": "220√2 V.",
+  "finalAnswer": "(d) 220√2 V.",
+  "solutionSteps": [
+   "[1 mark] The diode lets the capacitor charge to the peak voltage and blocks its discharge, so V = 220√2 V."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A 220 V a.c. supply between A and B feeding a diode in series with a capacitor C.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.5 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Intrinsic and extrinsic semiconductors",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Hole is",
+  "options": [
+   "an anti-particle of electron.",
+   "a vacancy created when an electron leaves a covalent bond.",
+   "absence of free electrons.",
+   "an artificially created particle."
+  ],
+  "answer": "a vacancy created when an electron leaves a covalent bond.",
+  "finalAnswer": "(b) a vacancy created when an electron leaves a covalent bond.",
+  "solutionSteps": [
+   "[1 mark] A hole is the vacancy left in a covalent bond when an electron leaves it; it behaves as a positive charge."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.6 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode as a rectifier",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The output of the given circuit in Fig. 14.4",
+  "options": [
+   "would be zero at all times.",
+   "would be like a half wave rectifier with positive cycles in output.",
+   "would be like a half wave rectifier with negative cycles in output.",
+   "would be like that of a full wave rectifier."
+  ],
+  "answer": "would be like a half wave rectifier with negative cycles in output.",
+  "finalAnswer": "(c) would be like a half wave rectifier with negative cycles in output.",
+  "solutionSteps": [
+   "[1 mark] The diode across the output conducts and shorts the output during the half cycles that forward-bias it, so only the negative half cycles appear: a half-wave output of negative cycles."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "An a.c. source v_m sin ωt in series with a resistor, with a diode connected across the output terminals.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.7 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode I-V characteristics in forward and reverse bias",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In the circuit shown in Fig. 14.5, if the diode forward voltage drop is 0.3 V, the voltage difference between A and B is",
+  "options": [
+   "1.3 V",
+   "2.3 V",
+   "0",
+   "0.5 V"
+  ],
+  "answer": "2.3 V",
+  "finalAnswer": "(b) 2.3 V",
+  "solutionSteps": [
+   "[1 mark] V_AB = 0.2 mA × (5 kΩ + 5 kΩ) + 0.3 V = 2 + 0.3 = 2.3 V."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A current of 0.2 mA from A through a 5 kΩ resistor, a diode and another 5 kΩ resistor to B.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq1-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.8 (MCQ I)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Logic gates",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Truth table for the given circuit (Fig. 14.6) is (A, B → E for 00, 01, 10, 11)",
+  "options": [
+   "1, 0, 1, 0",
+   "1, 0, 0, 1",
+   "0, 1, 0, 1",
+   "0, 1, 1, 0"
+  ],
+  "answer": "0, 1, 0, 1",
+  "finalAnswer": "(c) 0, 1, 0, 1",
+  "solutionSteps": [
+   "[1 mark] Working through the gates of Fig. 14.6 gives E = 0, 1, 0, 1 (book key c)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Logic gates are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Logic gates)."
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.9 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Energy bands (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "When an electric field is applied across a semiconductor",
+  "options": [
+   "electrons move from lower energy level to higher energy level in the conduction band.",
+   "electrons move from higher energy level to lower energy level in the conduction band.",
+   "holes in the valence band move from higher energy level to lower energy level.",
+   "holes in the valence band move from lower energy level to higher energy level."
+  ],
+  "answer": "electrons move from lower energy level to higher energy level in the conduction band. | holes in the valence band move from higher energy level to lower energy level.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) electrons move from lower energy level to higher energy level in the conduction band., (c) holes in the valence band move from higher energy level to lower energy level.",
+  "solutionSteps": [
+   "[1 mark] The field gives energy to the carriers: conduction electrons move to higher levels in the conduction band (a), and holes in the valence band move to lower (electron) energy levels (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.10 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Consider an npn transistor with its base-emitter junction forward biased and collector base junction reverse biased. Which of the following statements are true?",
+  "options": [
+   "Electrons crossover from emitter to collector.",
+   "Holes move from base to collector.",
+   "Electrons move from emitter to base.",
+   "Electrons from emitter move out of base without going to the collector."
+  ],
+  "answer": "Electrons crossover from emitter to collector. | Electrons move from emitter to base.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) Electrons crossover from emitter to collector., (c) Electrons move from emitter to base.",
+  "solutionSteps": [
+   "[1 mark] Electrons are injected from emitter into base (c) and most cross on to the collector (a)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistors are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.11 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Figure 14.7 shows the transfer characteristics of a base biased CE transistor. Which of the following statements are true?",
+  "options": [
+   "At V_i = 0.4 V, transistor is in active state.",
+   "At V_i = 1 V, it can be used as an amplifier.",
+   "At V_i = 0.5 V, it can be used as a switch turned off.",
+   "At V_i = 2.5 V, it can be used as a switch turned on."
+  ],
+  "answer": "At V_i = 1 V, it can be used as an amplifier. | At V_i = 0.5 V, it can be used as a switch turned off. | At V_i = 2.5 V, it can be used as a switch turned on.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) At V_i = 1 V, it can be used as an amplifier., (c) At V_i = 0.5 V, it can be used as a switch turned off., (d) At V_i = 2.5 V, it can be used as a switch turned on.",
+  "solutionSteps": [
+   "[1 mark] Below 0.6 V the transistor is cut off (switch off), in the middle it is active (amplifier) and at high V_i it is saturated (switch on)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor characteristics are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.12 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a npn transistor circuit, the collector current is 10 mA. If 95 per cent of the electrons emitted reach the collector, which of the following statements are true?",
+  "options": [
+   "The emitter current will be 8 mA.",
+   "The emitter current will be 10.53 mA.",
+   "The base current will be 0.53 mA.",
+   "The base current will be 2 mA."
+  ],
+  "answer": "The emitter current will be 10.53 mA. | The base current will be 0.53 mA.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) The emitter current will be 10.53 mA., (c) The base current will be 0.53 mA.",
+  "solutionSteps": [
+   "[1 mark] I_E = 10/0.95 = 10.53 mA and I_B = I_E − I_C = 0.53 mA."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistors are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.13 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "p-n junction formation",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "In the depletion region of a diode",
+  "options": [
+   "there are no mobile charges.",
+   "equal number of holes and electrons exist, making the region neutral.",
+   "recombination of holes and electrons has taken place.",
+   "immobile charged ions exist."
+  ],
+  "answer": "there are no mobile charges. | equal number of holes and electrons exist, making the region neutral. | immobile charged ions exist.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) there are no mobile charges., (b) equal number of holes and electrons exist, making the region neutral., (d) immobile charged ions exist.",
+  "solutionSteps": [
+   "[1 mark] The depletion region has no mobile charges (a), only immobile ions (d); book key also takes (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.14 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Zener diode",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "What happens during regulation action of a Zener diode?",
+  "options": [
+   "The current in and voltage across the Zener remains fixed.",
+   "The current through the series resistance (R_s) changes.",
+   "The Zener resistance is constant.",
+   "The resistance offered by the Zener changes."
+  ],
+  "answer": "The current through the series resistance (R_s) changes. | The resistance offered by the Zener changes.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) The current through the series resistance (R_s) changes., (d) The resistance offered by the Zener changes.",
+  "solutionSteps": [
+   "[1 mark] The current through R_s changes (b) and the Zener's resistance adjusts (d) to keep the output voltage fixed."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The Zener diode is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Zener diode)."
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.15 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode as a rectifier",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "To reduce the ripples in a rectifier circuit with capacitor filter",
+  "options": [
+   "R_L should be increased.",
+   "input frequency should be decreased.",
+   "input frequency should be increased.",
+   "capacitors with high capacitance should be used."
+  ],
+  "answer": "R_L should be increased. | input frequency should be increased. | capacitors with high capacitance should be used.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) R_L should be increased., (c) input frequency should be increased., (d) capacitors with high capacitance should be used.",
+  "solutionSteps": [
+   "[1 mark] Ripple is smaller when the capacitor discharges little between peaks: a larger time constant R_LC (a, d) or a shorter gap between peaks, i.e. higher frequency (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-mcq2-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.16 (MCQ II)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Special purpose p-n junction diodes",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The breakdown in a reverse biased p-n junction diode is more likely to occur due to",
+  "options": [
+   "large velocity of the minority charge carriers if the doping concentration is small.",
+   "large velocity of the minority charge carriers if the doping concentration is large.",
+   "strong electric field in a depletion region if the doping concentration is small.",
+   "strong electric field in the depletion region if the doping concentration is large."
+  ],
+  "answer": "large velocity of the minority charge carriers if the doping concentration is small. | strong electric field in the depletion region if the doping concentration is large.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) large velocity of the minority charge carriers if the doping concentration is small., (d) strong electric field in the depletion region if the doping concentration is large.",
+  "solutionSteps": [
+   "[1 mark] Light doping: avalanche breakdown by fast minority carriers (a); heavy doping: Zener breakdown by the strong field in the thin depletion layer (d)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Reverse breakdown (Zener and avalanche) belongs to special-purpose diodes, not in the 2026-27 Class XII list (class12PhysicsBanned.ts)."
+ },
+ {
+  "id": "C12P-EXEMP-14-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.17 (VSA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Intrinsic and extrinsic semiconductors",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Why are elemental dopants for Silicon or Germanium usually chosen from group XIII or group XV?",
+  "finalAnswer": "Their atoms are of a size that does not distort the Si/Ge lattice, yet each easily contributes a charge carrier (a hole or an electron) on forming covalent bonds.",
+  "solutionSteps": [
+   "[1 mark] The dopant atoms should be of a size that fits the Si or Ge lattice without distorting it.",
+   "[1 mark] Having one electron fewer (XIII) or more (XV) than Si/Ge, each easily contributes a hole or a free electron when it forms the covalent bonds."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.18 (VSA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Energy bands (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Sn, C, and Si, Ge are all group XIV elements. Yet, Sn is a conductor, C is an insulator while Si and Ge are semiconductors. Why?",
+  "finalAnswer": "Their energy gaps differ: Sn 0 eV, C 5.4 eV, Si 1.1 eV, Ge 0.7 eV, related to atomic size.",
+  "solutionSteps": [
+   "[1 mark] The behaviour depends on the energy gap between valence and conduction bands, which depends on atomic size.",
+   "[1 mark] Sn: 0 eV (conductor); C: 5.4 eV (insulator); Si: 1.1 eV and Ge: 0.7 eV (semiconductors)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-vsa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.19 (VSA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "p-n junction formation",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Can the potential barrier across a p-n junction be measured by simply connecting a voltmeter across the junction?",
+  "finalAnswer": "No; a voltmeter must have a resistance much higher than the junction's, which is nearly infinite.",
+  "solutionSteps": [
+   "[1 mark] No.",
+   "[1 mark] A voltmeter measures properly only if its resistance is very high compared with the junction resistance, which is nearly infinite (no current flows through the depletion region)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-vsa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.20 (VSA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode as a rectifier",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Draw the output waveform across the resistor (Fig. 14.8).",
+  "finalAnswer": "Only the +1 V half cycles appear across the resistor; the output is 0 during the −1 V half cycles.",
+  "solutionSteps": [
+   "[1 mark] The diode conducts only when the input is +1 V; during −1 V it is reverse biased and no current flows.",
+   "[1 mark] Diagram: output against time - +1 V pulses during the positive half cycles and 0 V in between."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A square input waveform at A alternating between +1 V and −1 V, applied through a diode to a resistor.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-vsa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.21 (VSA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The amplifiers X, Y and Z are connected in series. If the voltage gains of X, Y and Z are 10, 20 and 30, respectively and the input signal is 1 mV peak value, then what is the output signal voltage (peak value) (i) if dc supply voltage is 10 V? (ii) if dc supply voltage is 5 V?",
+  "finalAnswer": "(i) 6 V (ii) 5 V",
+  "solutionSteps": [
+   "[1 mark] Gain = 10 × 20 × 30 = 6000: 6 V peak with a 10 V supply; with 5 V it cannot exceed 5 V."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor amplifiers are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-vsa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.22 (VSA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In a CE transistor amplifier there is a current and voltage gain associated with the circuit. In other words there is a power gain. Considering power a measure of energy, does the circuit violate conservation of energy?",
+  "finalAnswer": "No; the extra power comes from the dc source.",
+  "solutionSteps": [
+   "[1 mark] No: the extra power in the amplified output is supplied by the dc source."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor amplifiers are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.23 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Special purpose p-n junction diodes",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(i) Name the type of a diode whose characteristics are shown in Fig. 14.9 (A) and Fig. 14.9 (B). (ii) What does the point P in Fig. (A) represent? (iii) What does the points P and Q in Fig. (B) represent?",
+  "finalAnswer": "(i) Zener diode and solar cell (ii) Zener breakdown voltage (iii) P: open-circuit voltage, Q: short-circuit current",
+  "solutionSteps": [
+   "[1 mark] (A) is a Zener diode with breakdown voltage at P; (B) is a solar cell with open-circuit voltage P and short-circuit current Q."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Zener diodes and solar cells are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Zener diode, Optoelectronic junction devices)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.24 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Optoelectronic junction devices",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Three photo diodes D₁, D₂ and D₃ are made of semiconductors having band gaps of 2.5 eV, 2 eV and 3 eV, respectively. Which ones will be able to detect light of wavelength 6000 Å?",
+  "finalAnswer": "Only D₂",
+  "solutionSteps": [
+   "[1 mark] Photon energy = 6.6 × 10⁻³⁴ × 3 × 10⁸/(6 × 10⁻⁷ × 1.6 × 10⁻¹⁹) ≈ 2.06 eV, above only D₂'s band gap."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Photodiodes are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Optoelectronic junction devices)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.25 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "If the resistance R₁ is increased (Fig. 14.10), how will the readings of the ammeter and voltmeter change?",
+  "finalAnswer": "Both decrease.",
+  "solutionSteps": [
+   "[1 mark] I_B = (V_BB − V_BE)/R₁ falls as R₁ increases, so I_C = βI_B falls: both readings decrease."
+  ],
+  "isCompetencyBased": false,
+  "notes": "A transistor circuit (base current and collector current) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.26 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Logic gates",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "Two car garages have a common gate which needs to open automatically when a car enters either of the garages or cars enter both. Devise a circuit that resembles this situation using diodes for this situation.",
+  "finalAnswer": "A diode OR gate (C = 0, 1, 1, 1 for A, B = 00, 01, 10, 11).",
+  "solutionSteps": [
+   "[1 mark] The gate must open when A or B (or both) is 1: a diode OR gate."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Logic gates are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Logic gates)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.27 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Logic gates",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "How would you set up a circuit to obtain NOT gate using a transistor?",
+  "finalAnswer": "A CE transistor switch: input to the base, output from the collector; input 0 gives output 1 and input 1 gives output 0.",
+  "solutionSteps": [
+   "[1 mark] A transistor used as a switch in CE mode inverts the input: 0 → 1, 1 → 0."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Logic gates (a transistor NOT gate) are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Logic gates)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.28 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Optoelectronic junction devices",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain why elemental semiconductor cannot be used to make visible LEDs.",
+  "finalAnswer": "Their band gaps are such that the emission is in the infrared region.",
+  "solutionSteps": [
+   "[1 mark] The band gaps of Si and Ge correspond to emission in the infrared, not the visible."
+  ],
+  "isCompetencyBased": false,
+  "notes": "LEDs are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Optoelectronic junction devices)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.29 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Logic gates",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Write the truth table for the circuit shown in Fig. 14.11. Name the gate that the circuit resembles.",
+  "finalAnswer": "Y = 0, 0, 0, 1 for A, B = 00, 01, 10, 11: an AND gate.",
+  "solutionSteps": [
+   "[1 mark] The output is high only when both inputs are high: an AND gate."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Logic gates are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Logic gates)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-30",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.30 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Zener diode",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A Zener of power rating 1 W is to be used as a voltage regulator. If the Zener has a breakdown of 5 V and it has to regulate voltage which fluctuated between 3 V and 7 V, what should be the value of R_s for safe operation (Fig. 14.12)?",
+  "finalAnswer": "R_s = 10 Ω",
+  "solutionSteps": [
+   "[1 mark] I_max = P/V_Z = 0.2 A and R_s = (7 − 5)/0.2 = 10 Ω."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The Zener diode is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Zener diode)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.31 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode I-V characteristics in forward and reverse bias",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If each diode in Fig. 14.13 has a forward bias resistance of 25 Ω and infinite resistance in reverse bias, what will be the values of the current I₁, I₂, I₃ and I₄?",
+  "finalAnswer": "I₁ = 0.05 A, I₂ = I₄ = 0.025 A, I₃ = 0",
+  "solutionSteps": [
+   "[1 mark] The diode in the middle branch is reverse biased, so I₃ = 0; branches AB and EF each have 125 + 25 Ω (diode) = 150 Ω, in parallel 75 Ω.",
+   "[1 mark] With the 25 Ω series resistor the net resistance is 75 + 25 = 100 Ω, so I₁ = 5/100 = 0.05 A.",
+   "[1 mark] The two equal branches share it: I₂ = I₄ = 0.025 A."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A 5 V source with a 25 Ω resistor feeding three parallel branches AB, CD and EF, each a diode with a 125 Ω resistor; the diode in branch CD is reverse biased. I₁ is the source current and I₂, I₃, I₄ the branch currents.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-32",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.32 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In the circuit shown in Fig. 14.14, when the input voltage of the base resistance is 10 V, V_be is zero and V_ce is also zero. Find the values of I_b, I_c and β.",
+  "finalAnswer": "I_b = 25 μA, I_c = 3.33 mA, β = 133",
+  "solutionSteps": [
+   "[1 mark] I_b = 10/400 kΩ = 25 μA; I_c = 10/3 kΩ = 3.33 mA; β = I_c/I_b ≈ 133."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor circuits are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-sa-33",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.33 (SA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Logic gates",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Draw the output signals C₁ and C₂ in the given combination of gates (Fig. 14.15).",
+  "finalAnswer": "As in the book's answer figure (C₁ and C₂ against t for the given inputs A and B).",
+  "solutionSteps": [
+   "[1 mark] Work through the gates for each interval of the input waveforms A and B to obtain C₁ and C₂ (book's answer figure)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Logic gates are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Logic gates)."
+ },
+ {
+  "id": "C12P-EXEMP-14-la-34",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.34 (LA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Consider the circuit arrangement shown in Fig. 14.16 (a) for studying input and output characteristics of npn transistor in CE configuration. Select the values of R_B and R_C for a transistor whose V_BE = 0.7 V, so that the transistor is operating at point Q as shown in the characteristics shown in Fig. 14.16 (b). Given that the input impedance of the transistor is very small and V_CC = V_BB = 16 V, also find the voltage gain and power gain of circuit making appropriate assumptions.",
+  "finalAnswer": "R_C = 2 kΩ, R_B = 510 kΩ, β = 133, voltage gain ≈ 0.52, power gain ≈ 69",
+  "solutionSteps": [
+   "[1 mark] At Q: V_CE = 8 V, I_C = 4 mA, I_B = 30 μA, giving R_C = 2 kΩ, R_B = 510 kΩ, β = 133 and the gains 0.52 and 69."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor characteristics and amplifier gains are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-la-35",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.35 (LA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Diode as a rectifier",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Assuming the ideal diode, draw the output waveform for the circuit given in Fig. 14.17. Explain the waveform.",
+  "finalAnswer": "The output follows the input until it reaches 5 V and is clipped at 5 V: when the input exceeds 5 V the diode conducts, when it is below 5 V the diode is open.",
+  "solutionSteps": [
+   "[1 mark] When the input is greater than 5 V, the diode is forward biased and conducts, so the output is held at the battery voltage, 5 V.",
+   "[1 mark] When the input is less than 5 V, the diode is reverse biased (open circuit) and the output equals the input.",
+   "[1 mark] So the positive half cycles are clipped at 5 V, while the rest of the wave (including the negative half cycles down to −20 V) passes unchanged.",
+   "[1 mark] Diagram: voltage against time - a sine wave of amplitude 20 V with its tops flattened at +5 V.",
+   "[1 mark] Labels: input 20 sin ωt, clipping level 5 V, output equal to the input below 5 V."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "An input 20 sin ωt applied to a circuit of a resistor, an ideal diode and a 5 V battery in series with the diode, the output taken across the diode-battery branch.",
+   "page": null
+  },
+  "solutionFigure": "Output voltage against time: a 20 V sine wave whose parts above +5 V are cut off flat at 5 V."
+ },
+ {
+  "id": "C12P-EXEMP-14-la-36",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.36 (LA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Intrinsic and extrinsic semiconductors",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Suppose a 'n'-type wafer is created by doping Si crystal having 5 × 10²⁸ atoms/m³ with 1 ppm concentration of As. On the surface 200 ppm Boron is added to create 'P' region in this wafer. Considering nᵢ = 1.5 × 10¹⁶ m⁻³, (i) Calculate the densities of the charge carriers in the n and p regions. (ii) Comment which charge carriers would contribute largely for the reverse saturation current when diode is reverse biased.",
+  "finalAnswer": "(i) n region: n_e = 5 × 10²² m⁻³, n_h = 4.5 × 10⁹ m⁻³; p region: n_h = 1 × 10²⁵ m⁻³, n_e = 2.25 × 10⁷ m⁻³ (ii) the minority holes of the n region",
+  "solutionSteps": [
+   "[1 mark] n region: n_e = N_D = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³.",
+   "[1 mark] Minority holes: n_h = nᵢ²/n_e = (1.5 × 10¹⁶)²/(5 × 10²²) = 4.5 × 10⁹ m⁻³.",
+   "[1 mark] p region: n_h = N_A = 200 × 10⁻⁶ × 5 × 10²⁸ = 1 × 10²⁵ m⁻³ (far more than the electrons of the n-type wafer there).",
+   "[1 mark] Minority electrons: n_e = nᵢ²/n_h = 2.25 × 10³²/10²⁵ = 2.25 × 10⁷ m⁻³.",
+   "[1 mark] (ii) The reverse saturation current is carried by minority carriers: the holes of the n region (4.5 × 10⁹ m⁻³) contribute far more than the minority electrons of the p region."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-14-la-37",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.37 (LA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Logic gates",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Creating",
+  "questionText": "An X-OR gate has the truth table Y = 0, 1, 1, 0 for A, B = 00, 01, 10, 11. It is represented by the logic relation Y = A·B̄ + Ā·B. Build this gate using AND, OR and NOT gates.",
+  "finalAnswer": "Two NOT gates give Ā and B̄, two AND gates give A·B̄ and Ā·B, and an OR gate combines them.",
+  "solutionSteps": [
+   "[1 mark] NOT gates on A and B, AND gates for A·B̄ and Ā·B, and an OR gate on their outputs."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Logic gates are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Logic gates)."
+ },
+ {
+  "id": "C12P-EXEMP-14-la-39",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.39 (LA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "For the transistor circuit shown in Fig. 14.19, evaluate V_E, R_B, R_E given I_C = 1 mA, V_CE = 3 V, V_BE = 0.5 V and V_CC = 12 V, β = 100.",
+  "finalAnswer": "R_E = 1.2 kΩ, V_E = 1.2 V, R_B ≈ 108 kΩ",
+  "solutionSteps": [
+   "[1 mark] I_C(R_C + R_E) + V_CE = 12 V gives R_E = 1.2 kΩ, V_E = 1.2 V, V_B = 1.7 V and R_B = 10.3/0.095 mA ≈ 108 kΩ."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor circuits are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ },
+ {
+  "id": "C12P-EXEMP-14-la-40",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 14, Q14.40 (LA)",
+  "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+  "topicKey": "c12-phys-semiconductor-electronics",
+  "subtopic": "Junction transistor",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "In the circuit shown in Fig. 14.20, find the value of R_C.",
+  "finalAnswer": "R_C ≈ 0.56 kΩ",
+  "solutionSteps": [
+   "[1 mark] From V_CC = RI_B + V_BE + I_ER_E with I_E ≈ βI_B, find I_B, then R_C = (V_CC − V_CE)/I_C − R_E ≈ 0.56 kΩ (book)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Transistor circuits are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Junction transistor)."
+ }
+]

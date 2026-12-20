@@ -1,0 +1,800 @@
+[
+ {
+  "id": "C12P-EXEMP-2-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.1 (MCQ I)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Combination of capacitors in series and in parallel",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A capacitor of 4 μF is connected as shown in the circuit (Fig. 2.1). The internal resistance of the battery is 0.5 Ω. The amount of charge on the capacitor plates will be",
+  "options": [
+   "0",
+   "4 μC",
+   "16 μC",
+   "8 μC"
+  ],
+  "answer": "8 μC",
+  "finalAnswer": "(d) 8 μC",
+  "solutionSteps": [
+   "[1 mark] In the steady state no current flows in the capacitor branch: I = 2.5/(2 + 0.5) = 1 A, so the p.d. across 2 Ω (and the capacitor) is 2 V and Q = CV = 4 μF × 2 V = 8 μC."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Circuit: a 2.5 V battery with a 2 Ω resistor in one loop; the 4 μF capacitor in series with another resistor connected across the 2 Ω resistor.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.2 (MCQ I)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A positively charged particle is released from rest in a uniform electric field. The electric potential energy of the charge",
+  "options": [
+   "remains a constant because the electric field is uniform.",
+   "increases because the charge moves along the electric field.",
+   "decreases because the charge moves along the electric field.",
+   "decreases because the charge moves opposite to the electric field."
+  ],
+  "answer": "decreases because the charge moves along the electric field.",
+  "finalAnswer": "(c) decreases because the charge moves along the electric field.",
+  "solutionSteps": [
+   "[1 mark] A positive charge released from rest moves along E, towards lower potential; the field does positive work, so its potential energy qV decreases."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.3 (MCQ I)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Figure 2.2 shows some equipotential lines distributed in space. A charged object is moved from point A to point B. Which statement is correct?",
+  "options": [
+   "The work done in Fig. (i) is the greatest.",
+   "The work done in Fig. (ii) is least.",
+   "The work done is the same in Fig. (i), Fig. (ii) and Fig. (iii).",
+   "The work done in Fig. (iii) is greater than Fig. (ii) but equal to that in Fig. (i)."
+  ],
+  "answer": "The work done is the same in Fig. (i), Fig. (ii) and Fig. (iii).",
+  "finalAnswer": "(c) The work done is the same in Fig. (i), Fig. (ii) and Fig. (iii).",
+  "solutionSteps": [
+   "[1 mark] W = q(V_B − V_A) depends only on the potentials of A and B, which are the same in all three figures, so the work done is the same."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Three sets of equipotential lines, Fig. I, II and III, with different spacings and shapes; in each, A lies on the 20 V line and B on the 40 V line (the same end potentials).",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.4 (MCQ I)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Conductors, free charges and bound charges",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The electrostatic potential on the surface of a charged conducting sphere is 100 V. Two statements are made in this regard: S1: At any point inside the sphere, electric intensity is zero. S2: At any point inside the sphere, the electrostatic potential is 100 V. Which of the following is a correct statement?",
+  "options": [
+   "S1 is true but S2 is false.",
+   "Both S1 and S2 are false.",
+   "S1 is true, S2 is also true and S1 is the cause of S2.",
+   "S1 is true, S2 is also true but the statements are independent."
+  ],
+  "answer": "S1 is true, S2 is also true and S1 is the cause of S2.",
+  "finalAnswer": "(c) S1 is true, S2 is also true and S1 is the cause of S2.",
+  "solutionSteps": [
+   "[1 mark] Inside a conductor E = 0 (S1); since E = −dV/dr = 0, V does not change from its surface value, so V = 100 V everywhere inside (S2): S1 is the cause of S2."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.5 (MCQ I)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Equipotentials at a great distance from a collection of charges whose total sum is not zero are approximately",
+  "options": [
+   "spheres.",
+   "planes.",
+   "paraboloids.",
+   "ellipsoids."
+  ],
+  "answer": "spheres.",
+  "finalAnswer": "(a) spheres.",
+  "solutionSteps": [
+   "[1 mark] Far away the collection acts like a point charge equal to the net charge, whose equipotentials are spheres centred on it."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.6 (MCQ I)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Parallel plate capacitor with and without a dielectric",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A parallel plate capacitor is made of two dielectric blocks in series. One of the blocks has thickness d₁ and dielectric constant k₁ and the other has thickness d₂ and dielectric constant k₂ as shown in Fig. 2.3. This arrangement can be thought as a dielectric slab of thickness d (= d₁ + d₂) and effective dielectric constant k. The k is",
+  "options": [
+   "(k₁d₁ + k₂d₂)/(d₁ + d₂)",
+   "(k₁d₁ + k₂d₂)/(k₁ + k₂)",
+   "k₁k₂(d₁ + d₂)/(k₁d₂ + k₂d₁)",
+   "2k₁k₂/(k₁ + k₂)"
+  ],
+  "answer": "k₁k₂(d₁ + d₂)/(k₁d₂ + k₂d₁)",
+  "finalAnswer": "(c) k₁k₂(d₁ + d₂)/(k₁d₂ + k₂d₁)",
+  "solutionSteps": [
+   "[1 mark] The layers act as capacitors in series: d/(kε₀A) = d₁/(k₁ε₀A) + d₂/(k₂ε₀A), so k = k₁k₂(d₁ + d₂)/(k₁d₂ + k₂d₁)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A parallel plate capacitor with two dielectric layers stacked between the plates: thickness d₁ (constant k₁) on top of thickness d₂ (constant k₂).",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.7 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Consider a uniform electric field in the ẑ direction. The potential is a constant",
+  "options": [
+   "in all space.",
+   "for any x for a given z.",
+   "for any y for a given z.",
+   "on the x-y plane for a given z."
+  ],
+  "answer": "for any x for a given z. | for any y for a given z. | on the x-y plane for a given z.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) for any x for a given z., (c) for any y for a given z., (d) on the x-y plane for a given z.",
+  "solutionSteps": [
+   "[1 mark] V changes only along the field (z): for a given z it is the same for every x and y, i.e. over the plane z = constant, so (b), (c) and (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.8 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Equipotential surfaces",
+  "options": [
+   "are closer in regions of large electric fields compared to regions of lower electric fields.",
+   "will be more crowded near sharp edges of a conductor.",
+   "will be more crowded near regions of large charge densities.",
+   "will always be equally spaced."
+  ],
+  "answer": "are closer in regions of large electric fields compared to regions of lower electric fields. | will be more crowded near sharp edges of a conductor. | will be more crowded near regions of large charge densities.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) are closer in regions of large electric fields compared to regions of lower electric fields., (b) will be more crowded near sharp edges of a conductor., (c) will be more crowded near regions of large charge densities.",
+  "solutionSteps": [
+   "[1 mark] E = −dV/dr: a strong field means equipotentials close together; the field (and charge density) is large near sharp edges, so (a), (b), (c); they are equally spaced only in a uniform field."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.9 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The work done to move a charge along an equipotential from A to B",
+  "options": [
+   "cannot be defined as −∫ E · dl from A to B.",
+   "must be defined as −∫ E · dl from A to B.",
+   "is zero.",
+   "can have a non-zero value."
+  ],
+  "answer": "must be defined as −∫ E · dl from A to B. | is zero.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) must be defined as −∫ E · dl from A to B., (c) is zero.",
+  "solutionSteps": [
+   "[1 mark] Work per unit charge is −∫ E · dl from A to B = V_B − V_A, which is zero along an equipotential, so (b) and (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.10 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "In a region of constant potential",
+  "options": [
+   "the electric field is uniform.",
+   "the electric field is zero.",
+   "there can be no charge inside the region.",
+   "the electric field shall necessarily change if a charge is placed outside the region."
+  ],
+  "answer": "the electric field is zero. | there can be no charge inside the region.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) the electric field is zero., (c) there can be no charge inside the region.",
+  "solutionSteps": [
+   "[1 mark] E = −dV/dr = 0 where V is constant (b); with E = 0 everywhere in it, Gauss's law gives no charge inside the region (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.11 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Combination of capacitors in series and in parallel",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In the circuit shown in Fig. 2.4, initially key K₁ is closed and key K₂ is open. Then K₁ is opened and K₂ is closed (order is important). [Take Q₁′ and Q₂′ as charges on C₁ and C₂ and V₁ and V₂ as voltage respectively.] Then",
+  "options": [
+   "charge on C₁ gets redistributed such that V₁ = V₂",
+   "charge on C₁ gets redistributed such that Q₁′ = Q₂′",
+   "charge on C₁ gets redistributed such that C₁V₁ + C₂V₂ = C₁E",
+   "charge on C₁ gets redistributed such that Q₁′ + Q₂′ = Q"
+  ],
+  "answer": "charge on C₁ gets redistributed such that V₁ = V₂ | charge on C₁ gets redistributed such that Q₁′ + Q₂′ = Q",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) charge on C₁ gets redistributed such that V₁ = V₂, (d) charge on C₁ gets redistributed such that Q₁′ + Q₂′ = Q",
+  "solutionSteps": [
+   "[1 mark] C₁ (charge Q) then shares charge with C₂ until both are at one potential, V₁ = V₂ (a), and charge is conserved, Q₁′ + Q₂′ = Q (d)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Circuit: a cell of emf E connected through key K₁ to capacitor C₁; key K₂ connects C₁ across an uncharged capacitor C₂.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.12 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Conductors, free charges and bound charges",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "If a conductor has a potential V ≠ 0 and there are no charges anywhere else outside, then",
+  "options": [
+   "there must be charges on the surface or inside itself.",
+   "there cannot be any charge in the body of the conductor.",
+   "there must be charges only on the surface.",
+   "there must be charges inside the surface."
+  ],
+  "answer": "there must be charges on the surface or inside itself. | there cannot be any charge in the body of the conductor.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) there must be charges on the surface or inside itself., (b) there cannot be any charge in the body of the conductor.",
+  "solutionSteps": [
+   "[1 mark] A non-zero potential needs a charge, which can only be on the conductor itself (a); in equilibrium E = 0 inside, so there is no charge in its body (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-mcq2-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.13 (MCQ II)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Parallel plate capacitor with and without a dielectric",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A parallel plate capacitor is connected to a battery as shown in Fig. 2.5. Consider two situations: A: Key K is kept closed and plates of capacitors are moved apart using insulating handle. B: Key K is opened and plates of capacitors are moved apart using insulating handle. Choose the correct option(s).",
+  "options": [
+   "In A: Q remains same but C changes.",
+   "In B: V remains same but C changes.",
+   "In A: V remains same and hence Q changes.",
+   "In B: Q remains same and hence V changes."
+  ],
+  "answer": "In A: V remains same and hence Q changes. | In B: Q remains same and hence V changes.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(c) In A: V remains same and hence Q changes., (d) In B: Q remains same and hence V changes.",
+  "solutionSteps": [
+   "[1 mark] With K closed (A) the battery holds V fixed, so Q = CV changes as C falls (c); with K open (B) the charge is isolated, so Q stays and V = Q/C changes (d)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A parallel plate capacitor connected to a battery through a key K.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-2-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.14 (VSA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Conductors, free charges and bound charges",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider two conducting spheres of radii R₁ and R₂ with R₁ > R₂. If the two are at the same potential, the larger sphere has more charge than the smaller sphere. State whether the charge density of the smaller sphere is more or less than that of the larger one.",
+  "finalAnswer": "More",
+  "solutionSteps": [
+   "[1 mark] Equal potentials: Q₁/(4πε₀R₁) = Q₂/(4πε₀R₂), so Q₁/R₁ = Q₂/R₂.",
+   "[1 mark] σ = Q/(4πR²), so σ₁/σ₂ = R₂/R₁ < 1: the smaller sphere has the larger charge density."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.15 (VSA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Electric potential and potential difference",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Do free electrons travel to region of higher potential or lower potential?",
+  "finalAnswer": "Higher potential",
+  "solutionSteps": [
+   "[1 mark] The force on an electron is opposite to E, and E points from higher to lower potential, so free electrons move towards higher potential."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.16 (VSA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Capacitors and capacitance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Can there be a potential difference between two adjacent conductors carrying the same charge?",
+  "finalAnswer": "Yes, if the sizes are different.",
+  "solutionSteps": [
+   "[1 mark] The potential of a conductor is V = Q/C, and its capacitance depends on its size and shape.",
+   "[1 mark] So two conductors with the same charge but different sizes have different potentials: yes, a potential difference exists."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.17 (VSA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Can the potential function have a maximum or minimum in free space?",
+  "finalAnswer": "No",
+  "solutionSteps": [
+   "[1 mark] At a maximum (or minimum) of V the field −dV/dr would point outwards (or inwards) in every direction around the point.",
+   "[1 mark] That needs a net flux through a small surface round the point, i.e. a charge there, so in charge-free space V can have no maximum or minimum."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.18 (VSA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A test charge q is made to move in the electric field of a point charge Q along two different closed paths (Fig. 2.6). First path has sections along and perpendicular to lines of electric field. Second path is a rectangular loop of the same area as the first loop. How does the work done compare in the two cases?",
+  "finalAnswer": "Zero in both cases; the electrostatic field is conservative.",
+  "solutionSteps": [
+   "[1 mark] The electrostatic field is conservative: the work done depends only on the end points.",
+   "[1 mark] For any closed path the start and end coincide, so the work done is zero in both cases (they are equal)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two closed paths near a point charge Q: path (a) made of radial sections and circular arcs; path (b) a rectangular loop of the same area.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-2-sa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.19 (SA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Prove that a closed equipotential surface with no charge within itself must enclose an equipotential volume.",
+  "finalAnswer": "The whole volume inside is at the surface's potential.",
+  "solutionSteps": [
+   "[1 mark] Suppose not: then the potential just inside the surface differs from the surface value, so there is a potential gradient and field lines start or end on the surface, pointing inwards or outwards.",
+   "[1 mark] These lines cannot end again on the surface, since the surface is an equipotential (a line always runs from higher to lower potential).",
+   "[1 mark] They would have to end on charges inside, contradicting the premise; so the entire enclosed volume is at the same potential."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-sa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.20 (SA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Energy stored in a capacitor",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A capacitor has some dielectric between its plates, and the capacitor is connected to a DC source. The battery is now disconnected and then the dielectric is removed. State whether the capacitance, the energy stored in it, electric field, charge stored and the voltage will increase, decrease or remain constant.",
+  "finalAnswer": "C decreases; energy stored increases; electric field increases; charge remains the same; V increases.",
+  "solutionSteps": [
+   "[1 mark] After disconnection the charge Q is fixed (remains the same); removing the dielectric reduces C from KC₀ to C₀ (decreases).",
+   "[1 mark] V = Q/C increases, and the field E = V/d (or σ/ε₀ instead of σ/Kε₀) increases.",
+   "[1 mark] Energy U = Q²/(2C) increases (work is done pulling the dielectric out)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-sa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.21 (SA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Conductors, free charges and bound charges",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Prove that, if an insulated, uncharged conductor is placed near a charged conductor and no other conductors are present, the uncharged body must be intermediate in potential between that of the charged body and that of infinity.",
+  "finalAnswer": "The potential falls along a field line from the charged conductor to the uncharged one, and further along a line from it to infinity; so its potential lies in between.",
+  "solutionSteps": [
+   "[1 mark] Take the charged conductor positive. Field lines leave it; some end on induced negative charge on the uncharged body, and the potential continually decreases along such a path: V_charged > V_uncharged.",
+   "[1 mark] The uncharged body also has induced positive charge, from which lines go out to infinity; along them the potential decreases further: V_uncharged > V_∞.",
+   "[1 mark] Hence V_charged > V_uncharged > V_∞: the uncharged body is intermediate in potential (the argument reverses for a negative charge)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.22 (SA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Calculate the potential energy of a point charge −q placed along the axis due to a charge +Q uniformly distributed along a ring of radius R. Sketch P.E. as a function of axial distance z from the centre of the ring. Looking at the graph, can you see what would happen if −q is displaced slightly from the centre of the ring (along the axis)?",
+  "finalAnswer": "U = −qQ/(4πε₀√(R² + z²)); the curve has a minimum at z = 0, so −q displaced slightly along the axis would oscillate about the centre.",
+  "solutionSteps": [
+   "[1 mark] Every element of the ring is at distance √(R² + z²) from the point: V = Q/(4πε₀√(R² + z²)), so U = −qV = −qQ/(4πε₀√(R² + z²)).",
+   "[1 mark] Diagram: U against z - a symmetric curve with its minimum (most negative, −qQ/(4πε₀R)) at z = 0, rising towards zero on both sides as |z| increases.",
+   "[1 mark] The centre is a minimum of U (a stable point along the axis), so −q displaced slightly along the axis would oscillate about the centre."
+  ],
+  "isCompetencyBased": false,
+  "solutionFigure": "Graph of potential energy U (vertical) against axial distance z (horizontal): a symmetric well with minimum −qQ/(4πε₀R) at z = 0 approaching zero for large |z|."
+ },
+ {
+  "id": "C12P-EXEMP-2-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.23 (SA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Calculate potential on the axis of a ring due to charge Q uniformly distributed along the ring of radius R.",
+  "finalAnswer": "V = Q/(4πε₀√(R² + z²))",
+  "solutionSteps": [
+   "[1 mark] Take an element dq of the ring; its distance from a point P on the axis at distance z from the centre is r = √(R² + z²), the same for every element.",
+   "[1 mark] dV = dq/(4πε₀r), and potential is a scalar, so the contributions simply add.",
+   "[1 mark] V = (1/(4πε₀√(R² + z²))) ∫dq = Q/(4πε₀√(R² + z²))."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-la-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.24 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Find the equation of the equipotentials for an infinite cylinder of radius r₀, carrying charge of linear density λ.",
+  "finalAnswer": "V(r) − V(r₀) = −(λ/(2πε₀)) ln(r/r₀); the equipotentials are coaxial cylinders of radius r = r₀ e^(−2πε₀[V(r) − V(r₀)]/λ).",
+  "solutionSteps": [
+   "[1 mark] By symmetry the field is radial. A cylindrical Gaussian surface of radius r and length l: E · 2πrl = λl/ε₀.",
+   "[1 mark] So E = λ/(2πε₀r), radially outwards.",
+   "[1 mark] V(r) − V(r₀) = −∫ E dr from r₀ to r = −(λ/(2πε₀)) ln(r/r₀).",
+   "[1 mark] For a given V: ln(r/r₀) = −2πε₀[V(r) − V(r₀)]/λ.",
+   "[1 mark] The equipotentials are cylinders coaxial with the charged cylinder, of radius r = r₀ e^(−2πε₀[V(r) − V(r₀)]/λ)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-la-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.25 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Equipotential surfaces",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two point charges of magnitude +q and −q are placed at (−d/2, 0, 0) and (d/2, 0, 0), respectively. Find the equation of the equipotential surface where the potential is zero.",
+  "finalAnswer": "The plane x = 0.",
+  "solutionSteps": [
+   "[1 mark] Let P be a point at distance x from the origin along the x-axis and h from it (h² = y² + z²).",
+   "[1 mark] V_P = q/(4πε₀[(x + d/2)² + h²]^(1/2)) − q/(4πε₀[(x − d/2)² + h²]^(1/2)).",
+   "[1 mark] For V = 0: (x − d/2)² + h² = (x + d/2)² + h².",
+   "[1 mark] Expanding: x² − dx + d²/4 = x² + dx + d²/4, so 2dx = 0 and x = 0.",
+   "[1 mark] The zero-potential surface is the plane x = 0 (the perpendicular bisector plane of the line joining the charges)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-la-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.26 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Parallel plate capacitor with and without a dielectric",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A parallel plate capacitor is filled by a dielectric whose relative permittivity varies with the applied voltage (U) as ε = αU where α = 2 V⁻¹. A similar capacitor with no dielectric is charged to U₀ = 78 V. It is then connected to the uncharged capacitor with the dielectric. Find the final voltage on the capacitors.",
+  "finalAnswer": "6 V",
+  "solutionSteps": [
+   "[1 mark] Let C be the capacitance without dielectric and U the final common voltage. Charge on the first capacitor Q₁ = CU.",
+   "[1 mark] The second has capacitance εC = αUC, so Q₂ = αCU².",
+   "[1 mark] Charge conservation: Q₀ = CU₀ = CU + αCU², i.e. αU² + U − U₀ = 0.",
+   "[1 mark] U = [−1 ± √(1 + 4αU₀)]/(2α) = [−1 ± √(1 + 624)]/4 = (−1 ± 25)/4.",
+   "[1 mark] U is positive: U = 24/4 = 6 V."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies charge conservation to an unfamiliar dielectric whose permittivity depends on voltage."
+ },
+ {
+  "id": "C12P-EXEMP-2-la-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.27 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Parallel plate capacitor with and without a dielectric",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A capacitor is made of two circular plates of radius R each, separated by a distance d << R. The capacitor is connected to a constant voltage. A thin conducting disc of radius r << R and thickness t << r is placed at the centre of the bottom plate. Find the minimum voltage required to lift the disc if the mass of the disc is m.",
+  "finalAnswer": "V = √(mgd²/(πε₀r²))",
+  "solutionSteps": [
+   "[1 mark] While touching the bottom plate the disc is part of that equipotential plate; the field between the plates is E = V/d.",
+   "[1 mark] The disc takes the plate's surface charge density σ = ε₀E = ε₀V/d, so its charge is q′ = (ε₀V/d)πr².",
+   "[1 mark] Force on the disc (book's treatment, field V/d acting on q′): F = q′V/d = ε₀πr²V²/d².",
+   "[1 mark] The disc lifts when this force equals its weight: ε₀πr²V²/d² = mg.",
+   "[1 mark] V = √(mgd²/(πε₀r²))."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses an unfamiliar situation: the electrostatic force that lifts a conducting disc in a capacitor."
+ },
+ {
+  "id": "C12P-EXEMP-2-la-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.28 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "(a) In a quark model of elementary particles, a neutron is made of one up quark [charge (2/3)e] and two down quarks [charges −(1/3)e]. Assume that they have a triangle configuration with side length of the order of 10⁻¹⁵ m. Calculate the electrostatic potential energy of the neutron and compare it with its mass 939 MeV. (b) Repeat the above exercise for a proton which is made of two up and one down quark.",
+  "finalAnswer": "(a) U = −7.68 × 10⁻¹⁴ J = −0.48 MeV ≈ 5.11 × 10⁻⁴ of the neutron's rest energy (b) U = 0 for the proton",
+  "solutionSteps": [
+   "[1 mark] For three charges on an equilateral triangle of side r: U = (1/(4πε₀r))(q₁q₂ + q₂q₃ + q₃q₁).",
+   "[1 mark] (a) Neutron (u d d): sum of products = (2/3)(−1/3) + (2/3)(−1/3) + (−1/3)(−1/3) = −4/9 + 1/9 = −1/3 (in units of e²).",
+   "[1 mark] U = −9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(3 × 10⁻¹⁵) = −7.68 × 10⁻¹⁴ J.",
+   "[1 mark] = −4.8 × 10⁵ eV = −0.48 MeV, about 5.11 × 10⁻⁴ of the rest energy m_nc² = 939 MeV, a very small fraction.",
+   "[1 mark] (b) Proton (u u d): (2/3)(2/3) + (2/3)(−1/3) + (2/3)(−1/3) = 4/9 − 4/9 = 0, so U = 0."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the potential energy of a system of charges to a new situation (the quark model) and compares it with a rest energy."
+ },
+ {
+  "id": "C12P-EXEMP-2-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.29 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Conductors, free charges and bound charges",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two metal spheres, one of radius R and the other of radius 2R, both have the same surface charge density σ. They are brought in contact and separated. What will be the new surface charge densities on them?",
+  "finalAnswer": "σ₁′ = 5σ/3 (radius R), σ₂′ = 5σ/6 (radius 2R)",
+  "solutionSteps": [
+   "[1 mark] Before contact: Q₁ = σ·4πR² and Q₂ = σ·4π(2R)² = 4Q₁, so the total charge is 5Q₁ = 5σ·4πR².",
+   "[1 mark] After contact they are at one potential: Q₁′/R = Q₂′/(2R), so Q₂′ = 2Q₁′.",
+   "[1 mark] Charge conservation: Q₁′ + Q₂′ = 3Q₁′ = 5σ·4πR², so Q₁′ = (5/3)σ·4πR² and Q₂′ = (10/3)σ·4πR².",
+   "[1 mark] σ₁′ = Q₁′/(4πR²) = 5σ/3.",
+   "[1 mark] σ₂′ = Q₂′/(4π(2R)²) = (10/3)σ/4 = 5σ/6."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-la-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.31 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Calculate the potential on the axis of a disc of radius R due to a charge Q uniformly distributed on its surface.",
+  "finalAnswer": "V = (2Q/(4πε₀R²))[√(R² + z²) − z]",
+  "solutionSteps": [
+   "[1 mark] Surface charge density σ = Q/(πR²). Divide the disc into rings of radius r and width dr: charge dq = σ·2πr dr.",
+   "[1 mark] Each point of the ring is at distance √(r² + z²) from P on the axis: dV = σ·2πr dr/(4πε₀√(r² + z²)).",
+   "[1 mark] V = (2πσ/(4πε₀)) ∫₀ᴿ r dr/√(r² + z²).",
+   "[1 mark] = (2πσ/(4πε₀))[√(r² + z²)]₀ᴿ = (2πσ/(4πε₀))[√(R² + z²) − z].",
+   "[1 mark] With σ = Q/(πR²): V = (2Q/(4πε₀R²))[√(R² + z²) − z]."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-la-32",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.32 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Two charges q₁ and q₂ are placed at (0, 0, d) and (0, 0, −d) respectively. Find the locus of points where the potential is zero.",
+  "finalAnswer": "A sphere, (x² + y² + z²) + 2zd[(q₁/q₂)² + 1]/[(q₁/q₂)² − 1] + d² = 0, centred on the z-axis at (0, 0, −d[(q₁/q₂)² + 1]/[(q₁/q₂)² − 1]); q₁ and q₂ must have opposite signs; for q₁ = −q₂ the locus is the plane z = 0.",
+  "solutionSteps": [
+   "[1 mark] At P(x, y, z): q₁/√(x² + y² + (z − d)²) + q₂/√(x² + y² + (z + d)²) = 0, which needs q₁ and q₂ of opposite signs.",
+   "[1 mark] So q₁²[x² + y² + (z + d)²] = q₂²[x² + y² + (z − d)²].",
+   "[1 mark] Rearranging: (x² + y² + z² + d²)(q₁² − q₂²) + 2zd(q₁² + q₂²) = 0.",
+   "[1 mark] Dividing by q₂²: (x² + y² + z²) + 2zd[(q₁/q₂)² + 1]/[(q₁/q₂)² − 1] + d² = 0, the equation of a sphere with centre on the z-axis at (0, 0, −d[(q₁/q₂)² + 1]/[(q₁/q₂)² − 1]).",
+   "[1 mark] Special case q₁ = −q₂: the coefficient blows up and the locus is z = 0, the plane through the mid-point."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-2-la-33",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 2, Q2.33 (LA)",
+  "chapter": "Chapter-2: Electrostatic Potential and Capacitance",
+  "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+  "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Two charges −q each are separated by distance 2d. A third charge +q is kept at mid-point O. Find the potential energy of +q as a function of a small distance x from O due to the −q charges. Sketch P.E. v/s x and convince yourself that the charge at O is in an unstable equilibrium.",
+  "finalAnswer": "U(x) = −(q²/(4πε₀))·2d/(d² − x²); dU/dx = 0 at x = 0 and d²U/dx² < 0 there, so U is a maximum: unstable equilibrium.",
+  "solutionSteps": [
+   "[1 mark] With +q displaced by x along the line: U = (1/(4πε₀))[−q²/(d − x) − q²/(d + x)] = −(q²/(4πε₀))·2d/(d² − x²).",
+   "[1 mark] dU/dx = −(q²/(4πε₀))·2d·2x/(d² − x²)², which is zero at x = 0: O is an equilibrium point.",
+   "[1 mark] d²U/dx² at x = 0 = −(q²/(4πε₀))·4d/d⁴ = −q²/(πε₀d³) < 0, so U is a maximum at O.",
+   "[1 mark] Diagram: U against x for −d < x < d - an inverted curve with its highest point −2q²/(4πε₀d) at x = 0, falling to −∞ as x approaches ±d.",
+   "[1 mark] At a maximum of potential energy any small displacement lowers U and the force pushes +q further away: O is a point of unstable equilibrium."
+  ],
+  "isCompetencyBased": false,
+  "solutionFigure": "Graph of U (vertical) against x (horizontal) between −d and d: an inverted bowl with maximum −2q²/(4πε₀d) at x = 0, plunging towards −∞ near x = ±d."
+ }
+]

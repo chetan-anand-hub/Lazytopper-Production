@@ -1,0 +1,4 @@
+# LT1d log (20 Dec 2026)
+53 rows: ECF-144..151 (8), EPC-151..168 (18), CUR-158..184 (27). Quotas at 2200 with D doubled; remaining by section after LT1/b/c: ECF A6 B1 C1; EPC A11 B2 C5; CUR A13 B4 C6 D1 E3.
+First-draft rows dropped/rewritten after hand search + guard-adjacent reading (copies of NCERT/LT rows): CUR cube network (NCERT 3-eg-5), stretched wire 1% (PYQ 2024 stretch), max power (LT1 CUR-043), rotating ring current (LT1b CUR-068), loop-rule AR (LT1c CUR-128), 12 ohm power (LT1 CUR-038 topology), ECF dipole-flux AR (ECF-018), cos-density rod (ECF-005), EPC plate force (LT1c EPC-145), metal plate in capacitor (LT1 EPC-037), layered dielectric area changed (LT1 EPC-037 data).
+Guard: LT1+LT1b+LT1c+LT1d candidate mode 24/24 (authoredOriginality + authoredKeyBalance), trunk lt-trunk-LT1c-rev (includes #2208). Step marks, keys, Unicode minus checked by check.py.

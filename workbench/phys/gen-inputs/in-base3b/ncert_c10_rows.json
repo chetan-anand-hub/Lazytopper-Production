@@ -1,0 +1,145 @@
+[
+ {
+  "id": "C12P-NCERT-10-eg-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Example 10.1",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Reflection and refraction of a plane wave using wavefronts",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) When monochromatic light is incident on a surface separating two media, the reflected and refracted light both have the same frequency as the incident frequency. Explain why? (b) When light travels from a rarer to a denser medium, the speed decreases. Does the reduction in speed imply a reduction in the energy carried by the light wave? (c) In the wave picture of light, intensity of light is determined by the square of the amplitude of the wave. What determines the intensity of light in the photon picture of light?",
+  "finalAnswer": "(a) The atoms act as forced oscillators at the frequency of the incident light and re-emit at that frequency (b) No, the energy depends on the amplitude, not the speed (c) the number of photons crossing unit area per unit time (for a given frequency)",
+  "solutionSteps": [
+   "[1 mark] (a) Reflection and refraction come from the atoms of the medium, which oscillate (forced oscillations) at the frequency of the incident light and emit light of that same frequency.",
+   "[1 mark] (b) No: the energy carried by a wave depends on its amplitude, not on its speed of propagation.",
+   "[1 mark] (c) For a given frequency, the intensity is the number of photons crossing unit area per unit time."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-10-eg-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Example 10.2",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Polarisation",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Discuss the intensity of transmitted light when a polaroid sheet is rotated between two crossed polaroids.",
+  "finalAnswer": "I = (I₀/4) sin²2θ: zero when the middle polaroid is parallel to either outer one and maximum (I₀/4) at θ = π/4",
+  "solutionSteps": [
+   "[1 mark] After P₂ the intensity is I₀ cos²θ; after P₃ (at π/2 − θ to P₂) it is I₀ cos²θ sin²θ = (I₀/4) sin²2θ.",
+   "[1 mark] It is zero for θ = 0 or π/2 and maximum I₀/4 for θ = π/4."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Polaroids and polarisation are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation)."
+ },
+ {
+  "id": "C12P-NCERT-10-ex-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Exercise 10.1",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Reflection and refraction of a plane wave using wavefronts",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Monochromatic light of wavelength 589 nm is incident from air on a water surface. What are the wavelength, frequency and speed of (a) reflected, and (b) refracted light? Refractive index of water is 1.33.",
+  "finalAnswer": "(a) 589 nm, 5.09 × 10¹⁴ Hz, 3.00 × 10⁸ m s⁻¹ (b) 444 nm, 5.09 × 10¹⁴ Hz, 2.26 × 10⁸ m s⁻¹",
+  "solutionSteps": [
+   "[1 mark] (a) Reflected light is in the same medium (air): λ = 589 nm, ν = c/λ = 3 × 10⁸/589 × 10⁻⁹ = 5.09 × 10¹⁴ Hz, speed 3.00 × 10⁸ m s⁻¹.",
+   "[1 mark] (b) Refracted light keeps the frequency, 5.09 × 10¹⁴ Hz; v = c/n = 3 × 10⁸/1.33 = 2.26 × 10⁸ m s⁻¹.",
+   "[1 mark] λ = v/ν = 589/1.33 ≈ 444 nm."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-10-ex-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Exercise 10.2",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Wavefront and Huygens' principle",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "What is the shape of the wavefront in each of the following cases: (a) Light diverging from a point source. (b) Light emerging out of a convex lens when a point source is placed at its focus. (c) The portion of the wavefront of light from a distant star intercepted by the Earth.",
+  "finalAnswer": "(a) Spherical (b) Plane (c) Plane (a small area of a very large sphere is nearly planar)",
+  "solutionSteps": [
+   "[1 mark] (a) Spherical; (b) the lens makes the rays parallel, so the wavefront is plane.",
+   "[1 mark] (c) Plane: the part intercepted is a tiny area of a sphere of enormous radius, which is nearly planar."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-10-ex-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Exercise 10.3",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Reflection and refraction of a plane wave using wavefronts",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "(a) The refractive index of glass is 1.5. What is the speed of light in glass? (Speed of light in vacuum is 3.0 × 10⁸ m s⁻¹) (b) Is the speed of light in glass independent of the colour of light? If not, which of the two colours red and violet travels slower in a glass prism?",
+  "finalAnswer": "(a) 2.0 × 10⁸ m s⁻¹ (b) No; violet travels slower (n_violet > n_red)",
+  "solutionSteps": [
+   "[1 mark] (a) v = c/n = 3.0 × 10⁸/1.5 = 2.0 × 10⁸ m s⁻¹.",
+   "[1 mark] (b) No: the refractive index depends on wavelength; violet deviates more (n_v > n_r), so violet travels slower than red."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-10-ex-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Exercise 10.4",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Young's double slit experiment and fringe width",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "In a Young's double-slit experiment, the slits are separated by 0.28 mm and the screen is placed 1.4 m away. The distance between the central bright fringe and the fourth bright fringe is measured to be 1.2 cm. Determine the wavelength of light used in the experiment.",
+  "finalAnswer": "600 nm",
+  "solutionSteps": [
+   "[1 mark] The nth bright fringe is at x = nλD/d, so λ = xd/(nD).",
+   "[1 mark] λ = 1.2 × 10⁻² × 0.28 × 10⁻³/(4 × 1.4) = 6.0 × 10⁻⁷ m = 600 nm."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-10-ex-5",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 10, Exercise 10.5",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Young's double slit experiment and fringe width",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In Young's double-slit experiment using monochromatic light of wavelength λ, the intensity of light at a point on the screen where path difference is λ, is K units. What is the intensity of light at a point where path difference is λ/3?",
+  "finalAnswer": "K/4",
+  "solutionSteps": [
+   "[1 mark] I = I₀ cos²(φ/2), with φ = 2π × (path difference)/λ. Path difference λ: φ = 2π, so I = I₀ = K.",
+   "[1 mark] Path difference λ/3: φ = 2π/3, so I = K cos²(π/3) = K/4."
+  ],
+  "isCompetencyBased": false
+ }
+]

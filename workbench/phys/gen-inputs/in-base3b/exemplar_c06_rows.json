@@ -1,0 +1,844 @@
+[
+ {
+  "id": "C12P-EXEMP-6-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.1 (MCQ I)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Magnetic flux",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A square of side L metres lies in the x-y plane in a region, where the magnetic field is given by B = B₀(2î + 3ĵ + 4k̂) T, where B₀ is constant. The magnitude of flux passing through the square is",
+  "options": [
+   "2B₀L² Wb",
+   "3B₀L² Wb",
+   "4B₀L² Wb",
+   "√29 B₀L² Wb"
+  ],
+  "answer": "4B₀L² Wb",
+  "finalAnswer": "(c) 4B₀L² Wb",
+  "solutionSteps": [
+   "[1 mark] The area vector is L²k̂, so φ = B · A = B₀(2î + 3ĵ + 4k̂) · L²k̂ = 4B₀L² Wb."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.2 (MCQ I)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Magnetic flux",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A loop, made of straight edges, has six corners at A(0, 0, 0), B(L, 0, 0), C(L, L, 0), D(0, L, 0), E(0, L, L) and F(0, 0, L). A magnetic field B = B₀(î + k̂) T is present in the region. The flux passing through the loop ABCDEFA (in that order) is",
+  "options": [
+   "B₀L² Wb",
+   "2B₀L² Wb",
+   "√2 B₀L² Wb",
+   "4B₀L² Wb"
+  ],
+  "answer": "2B₀L² Wb",
+  "finalAnswer": "(b) 2B₀L² Wb",
+  "solutionSteps": [
+   "[1 mark] The loop is two squares: ABCD in the x-y plane (area L²k̂) and ADEF in the y-z plane (area L²î, for this sense of traversal); φ = B₀(î + k̂) · L²(î + k̂) = 2B₀L² Wb."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.3 (MCQ I)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A cylindrical bar magnet is rotated about its axis (Fig 6.1). A wire is connected from the axis and is made to touch the cylindrical surface through a contact. Then",
+  "options": [
+   "a direct current flows in the ammeter A.",
+   "no current flows through the ammeter A.",
+   "an alternating sinusoidal current flows through the ammeter A with a time period T = 2π/ω.",
+   "a time varying non-sinusoidal current flows through the ammeter A."
+  ],
+  "answer": "a direct current flows in the ammeter A.",
+  "finalAnswer": "(a) a direct current flows in the ammeter A.",
+  "solutionSteps": [
+   "[1 mark] The rotating conducting magnet acts like a Faraday disc: radial elements moving through the magnet's own field develop a steady motional emf between axis and rim, so a direct current flows through A."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A cylindrical bar magnet rotating about its own axis with angular velocity ω; a wire with an ammeter A joins the axis to a sliding contact on the curved surface.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.4 (MCQ I)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "There are two coils A and B as shown in Fig 6.2. A current starts flowing in B as shown, when A is moved towards B and stops when A stops moving. The current in A is counterclockwise. B is kept stationary when A moves. We can infer that",
+  "options": [
+   "there is a constant current in the clockwise direction in A.",
+   "there is a varying current in A.",
+   "there is no current in A.",
+   "there is a constant current in the counterclockwise direction in A."
+  ],
+  "answer": "there is a constant current in the counterclockwise direction in A.",
+  "finalAnswer": "(d) there is a constant current in the counterclockwise direction in A.",
+  "solutionSteps": [
+   "[1 mark] The current in B exists only while A moves, so the flux change is due to motion alone and the current in A is constant; Lenz's law (B's induced current opposes the approach) agrees with a constant counterclockwise current in A."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two coaxial coils A and B; the induced current in B is shown, opposite in sense to the current in A.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.5 (MCQ I)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Same as the previous problem (coils A and B) except the coil A is made to rotate about a vertical axis (Fig 6.3). No current flows in B if A is at rest. The current in coil A, when the current in B (at t = 0) is counterclockwise and the coil A is as shown at this instant, t = 0, is",
+  "options": [
+   "constant current clockwise.",
+   "varying current clockwise.",
+   "varying current counterclockwise.",
+   "constant current counterclockwise."
+  ],
+  "answer": "constant current clockwise.",
+  "finalAnswer": "(a) constant current clockwise.",
+  "solutionSteps": [
+   "[1 mark] No current in B when A is at rest means the current in A is constant; as A rotates the flux through B falls, and B's counterclockwise induced current (opposing the decrease) shows the current in A is clockwise: a constant clockwise current."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Coil A rotating about a vertical axis (a diameter) near the fixed coil B.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.6 (MCQ I)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The self inductance L of a solenoid of length l and area of cross-section A, with a fixed number of turns N increases as",
+  "options": [
+   "l and A increase.",
+   "l decreases and A increases.",
+   "l increases and A decreases.",
+   "both l and A decrease."
+  ],
+  "answer": "l decreases and A increases.",
+  "finalAnswer": "(b) l decreases and A increases.",
+  "solutionSteps": [
+   "[1 mark] L = μ₀N²A/l, so L increases when l decreases and A increases."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq2-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.7 (MCQ II)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Eddy currents",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A metal plate is getting heated. It can be because",
+  "options": [
+   "a direct current is passing through the plate.",
+   "it is placed in a time varying magnetic field.",
+   "it is placed in a space varying magnetic field, but does not vary with time.",
+   "a current (either direct or alternating) is passing through the plate."
+  ],
+  "answer": "a direct current is passing through the plate. | it is placed in a time varying magnetic field. | a current (either direct or alternating) is passing through the plate.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) a direct current is passing through the plate., (b) it is placed in a time varying magnetic field., (d) a current (either direct or alternating) is passing through the plate.",
+  "solutionSteps": [
+   "[1 mark] Joule heating by any current through the plate (a, d), or eddy currents induced by a time-varying field (b)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Heating by a time-varying field is eddy-current heating; eddy currents are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Eddy currents)."
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.8 (MCQ II)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "An e.m.f is produced in a coil, which is not connected to an external voltage source. This can be due to",
+  "options": [
+   "the coil being in a time varying magnetic field.",
+   "the coil moving in a time varying magnetic field.",
+   "the coil moving in a constant magnetic field.",
+   "the coil is stationary in external spatially varying magnetic field, which does not change with time."
+  ],
+  "answer": "the coil being in a time varying magnetic field. | the coil moving in a time varying magnetic field. | the coil moving in a constant magnetic field.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) the coil being in a time varying magnetic field., (b) the coil moving in a time varying magnetic field., (c) the coil moving in a constant magnetic field.",
+  "solutionSteps": [
+   "[1 mark] An emf needs a changing flux: a time-varying field (a, b) or motion of the coil through a field (c, rotating or moving to change the flux); a stationary coil in a static field has constant flux (d is wrong)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.9 (MCQ II)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The mutual inductance M₁₂ of coil 1 with respect to coil 2",
+  "options": [
+   "increases when they are brought nearer.",
+   "depends on the current passing through the coils.",
+   "increases when one of them is rotated about an axis.",
+   "is the same as M₂₁ of coil 2 with respect to coil 1."
+  ],
+  "answer": "increases when they are brought nearer. | is the same as M₂₁ of coil 2 with respect to coil 1.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) increases when they are brought nearer., (d) is the same as M₂₁ of coil 2 with respect to coil 1.",
+  "solutionSteps": [
+   "[1 mark] M depends only on geometry: it increases as the coils come closer (more flux linkage) (a), does not depend on the current, and M₁₂ = M₂₁ (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.10 (MCQ II)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A circular coil expands radially in a region of magnetic field and no electromotive force is produced in the coil. This can be because",
+  "options": [
+   "the magnetic field is constant.",
+   "the magnetic field is in the same plane as the circular coil and it may or may not vary.",
+   "the magnetic field has a perpendicular (to the plane of the coil) component whose magnitude is decreasing suitably.",
+   "there is a constant magnetic field in the perpendicular (to the plane of the coil) direction."
+  ],
+  "answer": "the magnetic field is in the same plane as the circular coil and it may or may not vary. | the magnetic field has a perpendicular (to the plane of the coil) component whose magnitude is decreasing suitably.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) the magnetic field is in the same plane as the circular coil and it may or may not vary., (c) the magnetic field has a perpendicular (to the plane of the coil) component whose magnitude is decreasing suitably.",
+  "solutionSteps": [
+   "[1 mark] No emf means the flux is constant: a field in the plane of the coil gives zero flux always (b), or a perpendicular component decreasing just enough to offset the growing area keeps BA constant (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-vsa-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.11 (VSA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Consider a magnet surrounded by a wire with an on/off switch S (Fig 6.4). If the switch is thrown from the off position (open circuit) to the on position (closed circuit), will a current flow in the circuit? Explain.",
+  "finalAnswer": "No. Nothing moves and the field does not change, so there is no change of flux and no emf.",
+  "solutionSteps": [
+   "[1 mark] No part of the wire moves, so there is no motional emf.",
+   "[1 mark] The magnet is stationary, so the field and the flux do not change with time: no emf is induced and no current flows."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A bar magnet with a loop of wire round it containing a switch, shown open and closed.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-vsa-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.12 (VSA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A wire in the form of a tightly wound solenoid is connected to a DC source, and carries a current. If the coil is stretched so that there are gaps between successive elements of the spiral coil, will the current increase or decrease? Explain.",
+  "finalAnswer": "The current will increase (momentarily) while the coil is being stretched.",
+  "solutionSteps": [
+   "[1 mark] As the turns are pulled apart, flux leaks through the gaps and the flux linkage decreases.",
+   "[1 mark] By Lenz's law the induced emf opposes this decrease, which it does by increasing the current."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-vsa-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.13 (VSA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A solenoid is connected to a battery so that a steady current flows through it. If an iron core is inserted into the solenoid, will the current increase or decrease? Explain.",
+  "finalAnswer": "The current will decrease (while the core is being inserted).",
+  "solutionSteps": [
+   "[1 mark] Inserting the iron core increases the magnetic field and the flux through the solenoid.",
+   "[1 mark] By Lenz's law the induced emf opposes this increase, which it does by decreasing the current."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.14 (VSA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a metal ring kept on top of a fixed solenoid (say on a cardboard) (Fig 6.5). The centre of the ring coincides with the axis of the solenoid. If the current is suddenly switched on, the metal ring jumps up. Explain.",
+  "finalAnswer": "Switching on makes flux pass through the ring; the induced current in the ring opposes the increase, flows opposite to the solenoid's current, and the two repel, so the ring jumps up.",
+  "solutionSteps": [
+   "[1 mark] Initially no flux passes through the ring; when the current is switched on, the flux through it increases suddenly.",
+   "[1 mark] By Lenz's law the induced current in the ring is opposite in sense to the solenoid current; opposite currents repel, so the ring moves up (jumps)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Explains an observed effect (the jumping ring) with Lenz's law.",
+  "figure": {
+   "needed": true,
+   "description": "A metal ring resting on a cardboard sheet on top of a vertical solenoid, coaxial with it.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.15 (VSA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a metal ring kept (supported by a cardboard) on top of a fixed solenoid carrying a current I (see Fig 6.5). The centre of the ring coincides with the axis of the solenoid. If the current in the solenoid is switched off, what will happen to the ring?",
+  "finalAnswer": "The induced current in the ring is in the same direction as in the solenoid; they attract, so the ring stays on the cardboard and the upward reaction of the cardboard increases.",
+  "solutionSteps": [
+   "[1 mark] As the solenoid current falls, the flux through the ring decreases; by Lenz's law the induced current in the ring flows in the same direction as in the solenoid.",
+   "[1 mark] Like currents attract: there is a downward force, so the ring stays on the cardboard (the cardboard's upward reaction increases)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A metal ring resting on a cardboard sheet on top of a vertical solenoid, coaxial with it.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.16 (VSA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Eddy currents",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a metallic pipe with an inner radius of 1 cm. If a cylindrical bar magnet of radius 0.8 cm is dropped through the pipe, it takes more time to come down than it takes for a similar unmagnetised cylindrical iron bar dropped through the metallic pipe. Explain.",
+  "finalAnswer": "The falling magnet induces eddy currents in the pipe that oppose its motion, so its acceleration is less than g; the unmagnetised bar induces none and falls with g.",
+  "solutionSteps": [
+   "[1 mark] The moving magnet changes the flux through the pipe and induces eddy currents in it that oppose its motion, so its acceleration is less than g.",
+   "[1 mark] An unmagnetised bar produces no eddy currents and falls with acceleration g, so the magnet takes more time."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The magnet falling through a metal pipe is slowed by eddy currents, which are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Eddy currents)."
+ },
+ {
+  "id": "C12P-EXEMP-6-sa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.17 (SA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A magnetic field in a certain region is given by B = B₀ cos(ωt) k̂ and a coil of radius a with resistance R is placed in the x-y plane with its centre at the origin in the magnetic field (see Fig 6.6). Find the magnitude and the direction of the current at (a, 0, 0) at t = π/(2ω), t = π/ω and t = 3π/(2ω).",
+  "finalAnswer": "t = π/(2ω): I = B₀πa²ω/R along ĵ; t = π/ω: I = 0; t = 3π/(2ω): I = B₀πa²ω/R along −ĵ",
+  "solutionSteps": [
+   "[1 mark] Flux φ = B₀πa² cos ωt, so ε = −dφ/dt = B₀πa²ω sin ωt and I = (B₀πa²ω/R) sin ωt.",
+   "[1 mark] At t = π/(2ω): I = B₀πa²ω/R, flowing along ĵ at (a, 0, 0); at t = π/ω: sin π = 0, so I = 0.",
+   "[1 mark] At t = 3π/(2ω): I = B₀πa²ω/R, flowing along −ĵ at (a, 0, 0)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A circular coil of radius a in the x-y plane centred at the origin, with the point (a, 0, 0) marked, in a field along z.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-sa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.18 (SA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Magnetic flux",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a closed loop C in a magnetic field (Fig 6.7). The flux passing through the loop is defined by choosing a surface whose edge coincides with the loop and using the formula φ = B₁·dA₁ + B₂·dA₂ + ... Now if we choose two different surfaces S₁ and S₂ having C as their edge, would we get the same answer for flux? Justify your answer.",
+  "finalAnswer": "Yes. Flux is the number of field lines through the surface; lines of B form closed loops and cannot start or end in space, so the same number crosses S₁ and S₂.",
+  "solutionSteps": [
+   "[1 mark] Yes, the same answer is obtained.",
+   "[1 mark] Flux can be thought of as the number of magnetic field lines crossing the surface (dN ∝ B ΔA lines through an area ΔA perpendicular to B).",
+   "[1 mark] Lines of B never start or end in space (they are closed loops), so every line crossing S₁ must also cross S₂: the number, and the flux, are the same."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A closed loop C with two different surfaces S₁ and S₂ both bounded by C, in a magnetic field.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-sa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.19 (SA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Find the current in the wire for the configuration shown in Fig 6.8. Wire PQ has negligible resistance. B, the magnetic field, is coming out of the paper. θ is a fixed angle made by PQ travelling smoothly over two conducting parallel wires separated by a distance d.",
+  "finalAnswer": "I = dvB/R, independent of θ",
+  "solutionSteps": [
+   "[1 mark] The motional electric field is vB along v × B, perpendicular to the rails (along the line CD).",
+   "[1 mark] The emf along PQ = (length of PQ) × (component of the field along PQ) = (d/cos θ) × vB cos θ = dvB.",
+   "[1 mark] I = dvB/R, independent of θ."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two parallel conducting rails a distance d apart joined by a resistance R; a slanted wire PQ at angle θ slides along them with velocity v; B out of the paper.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-sa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.20 (SA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A (current vs time) graph of the current passing through a solenoid is shown in Fig 6.9. For which time is the back electromotive force (u) a maximum? If the back emf at t = 3 s is e, find the back emf at t = 7 s, 15 s and 40 s. OA, AB and BC are straight line segments.",
+  "finalAnswer": "Maximum between 5 s and 10 s; at 7 s: −3e (book sign); at 15 s: e/2; at 40 s: 0",
+  "solutionSteps": [
+   "[1 mark] The back emf u = −L dI/dt is largest where the graph is steepest: segment AB, i.e. 5 s < t < 10 s.",
+   "[1 mark] At t = 3 s: u = L × (1/5) = e. For 5 s < t < 10 s the slope is 3/5, so u = −3L/5 = −3e (book's sign convention): at t = 7 s, u₁ = −3e.",
+   "[1 mark] For 10 s < t < 30 s the slope is 1/20: u₂ = L/20 = e/2 at t = 15 s; for t > 30 s the current is constant, so at 40 s u = 0."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Reads rates of change from a drawn current-time graph to compare back emfs.",
+  "figure": {
+   "needed": true,
+   "description": "Current-time graph of the solenoid current made of straight segments OA (0-5 s), AB (5-10 s) and BC (10-30 s), the current constant after 30 s.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-sa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.21 (SA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "There are two coils A and B separated by some distance. If a current of 2 A flows through A, a magnetic flux of 10⁻² Wb passes through B (no current through B). If no current passes through A and a current of 1 A passes through B, what is the flux through A?",
+  "finalAnswer": "5 × 10⁻³ Wb",
+  "solutionSteps": [
+   "[1 mark] Mutual inductance M = φ_B/I_A = 10⁻²/2 = 5 × 10⁻³ H = 5 mH.",
+   "[1 mark] M is the same both ways (M₁₂ = M₂₁).",
+   "[1 mark] Flux through A = M I_B = 5 × 10⁻³ × 1 = 5 × 10⁻³ Wb."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-la-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.22 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A magnetic field B = B₀ sin(ωt) k̂ covers a large region where a wire AB slides smoothly over two parallel conductors separated by a distance d (Fig. 6.10). The wires are in the x-y plane. The wire AB (of length d) has resistance R and the parallel wires have negligible resistance. If AB is moving with velocity v, what is the current in the circuit? What is the force needed to keep the wire moving at constant velocity?",
+  "finalAnswer": "I = (B₀d/R)(ωx cos ωt + v sin ωt) (book: x(t) = vt); force along î: F = (B₀²d²/R) sin ωt (ωx cos ωt + v sin ωt)",
+  "solutionSteps": [
+   "[1 mark] Let AB be at x(t) = vt from the closed end. Flux φ = B₀ sin(ωt) × d × x(t).",
+   "[1 mark] Motional emf (B constant at an instant): B₀ sin(ωt) vd; emf due to the changing field: B₀ω cos(ωt) x d.",
+   "[1 mark] Total emf ε = B₀d(ωx cos ωt + v sin ωt), so I = (B₀d/R)(ωx cos ωt + v sin ωt) (clockwise along OBAC in the book's figure).",
+   "[1 mark] The magnetic force on AB is IdB = I d B₀ sin ωt, opposing the motion.",
+   "[1 mark] Force needed along î: F = (B₀²d²/R) sin ωt (ωx cos ωt + v sin ωt)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two parallel conducting rails along x, a distance d apart, closed at x = 0; a wire AB at distance x(t) from the closed end slides with velocity v; B along z varies with time.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.23 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A conducting wire XY of mass m and negligible resistance slides smoothly on two parallel conducting wires as shown in Fig 6.11. The closed circuit has a resistance R due to AC. AB and CD are perfect conductors. There is a magnetic field B = B(t)k̂. (i) Write down the equation for the acceleration of the wire XY. (ii) If B is independent of time, obtain v(t), assuming v(0) = u₀. (iii) For (ii), show that the decrease in kinetic energy of XY equals the heat lost in R.",
+  "finalAnswer": "(i) m d²x/dt² = −(lB/R)(l x dB/dt + lB dx/dt) (ii) v(t) = u₀ exp(−l²B²t/(mR)) (iii) ∫I²R dt = ½mu₀² − ½mv(t)², the decrease in KE",
+  "solutionSteps": [
+   "[1 mark] (i) Flux φ = B(t) l x(t); emf E = −dφ/dt = −l x dB/dt − Bl v (second term: motional emf); I = E/R.",
+   "[1 mark] Force on XY: F = IlB, so m d²x/dt² = −(l²B/R) x dB/dt − (l²B²/R) dx/dt.",
+   "[1 mark] (ii) With dB/dt = 0: dv/dt + (l²B²/(mR))v = 0, so v = A exp(−l²B²t/(mR)); v(0) = u₀ gives v(t) = u₀ exp(−l²B²t/(mR)).",
+   "[1 mark] (iii) Power lost I²R = B²l²v²/R = (B²l²u₀²/R) exp(−2l²B²t/(mR)).",
+   "[1 mark] Heat lost up to t: ∫ I²R dt = (B²l²u₀²/R)(mR/(2l²B²))[1 − e^(−2l²B²t/(mR))] = ½mu₀² − ½mv(t)², the decrease in kinetic energy."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two parallel perfectly conducting rails AB and CD a distance l apart, closed by a resistance R (AC); a wire XY of mass m at distance x(t) slides along them; B along z.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.24 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "ODBAC is a fixed rectangular conductor of negligible resistance (CO is not connected) and OP is a conductor which rotates clockwise with an angular velocity ω (Fig 6.12). The entire system is in a uniform magnetic field B whose direction is along the normal to the surface of the rectangular conductor ABDC. The conductor OP is in electric contact with ABDC. The rotating conductor has a resistance of λ per unit length. Find the current in the rotating conductor, as it rotates by 180°.",
+  "finalAnswer": "0 < t < π/(4ω): I = Bωl/(2λ cos ωt); π/(4ω) < t < 3π/(4ω): I = Bωl/(2λ sin ωt); 3π/(4ω) < t < π/ω: I = Bωl/(2λ |cos ωt|) (book values)",
+  "solutionSteps": [
+   "[1 mark] 0 < t < π/(4ω): OP touches side BD at Q with OQ = x = l/cos ωt; flux through ODQ = ½Bl² tan ωt, so ε = ½Bl²ω sec²ωt.",
+   "[1 mark] The resistance in contact is λx = λl/cos ωt, so I = ε/(λx) = Bωl/(2λ cos ωt).",
+   "[1 mark] π/(4ω) < t < 3π/(4ω): OP touches AB at Q with x = l/sin ωt; the flux through OQBD is φ = ½Bl²(1 + cot ωt), so ε = ½Bl²ω cosec²ωt.",
+   "[1 mark] I = ε/(λx) = Bωl/(2λ sin ωt).",
+   "[1 mark] 3π/(4ω) < t < π/ω: OP touches AC; by the same steps ε = ½Bl²ω sec²ωt and x = l/|cos ωt|, so I = Bωl/(2λ |cos ωt|)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A rectangle ABDC of length 2l and width l with O at the middle of side CD (C and O not joined); a rod OP pivoted at O rotates clockwise, touching the rectangle at Q; B normal to the plane.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.25 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Consider an infinitely long wire carrying a current I(t), with dI/dt = λ = constant. Find the current produced in the rectangular loop of wire ABCD if its resistance is R (Fig. 6.13).",
+  "finalAnswer": "I = (μ₀λl/(2πR)) ln(x/x₀)",
+  "solutionSteps": [
+   "[1 mark] At a distance r from the wire the field is B(r) = μ₀I/(2πr), out of the paper on the loop's side.",
+   "[1 mark] Flux through a strip of width dr and length l: dφ = (μ₀I/(2πr)) l dr.",
+   "[1 mark] Total flux φ = (μ₀Il/(2π)) ∫ dr/r from x₀ to x = (μ₀Il/(2π)) ln(x/x₀).",
+   "[1 mark] ε = dφ/dt = (μ₀l/(2π)) ln(x/x₀) dI/dt = (μ₀λl/(2π)) ln(x/x₀).",
+   "[1 mark] Current I = ε/R = (μ₀λl/(2πR)) ln(x/x₀)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A long straight wire carrying current I(t) and, in its plane, a rectangular loop ABCD with sides of length l parallel to the wire, its near side at distance x₀ and far side at distance x.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.26 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "A rectangular loop of wire ABCD is kept close to an infinitely long wire carrying a current I(t) = I₀(1 − t/T) for 0 ≤ t ≤ T and I(t) = 0 for t > T (Fig. 6.14). Find the total charge passing through a given point in the loop, in time T. The resistance of the loop is R.",
+  "finalAnswer": "Q = (μ₀L₁I₀/(2πR)) ln((L₂ + x)/x)",
+  "solutionSteps": [
+   "[1 mark] Induced current I = (1/R) dφ/dt, and I = dQ/dt, so dQ = (1/R) dφ.",
+   "[1 mark] Integrating: Q = (1/R)[φ(t₁) − φ(t₂)], the change in flux divided by R.",
+   "[1 mark] Flux at time t: φ(t) = (μ₀L₁I(t)/(2π)) ∫ dx′/x′ from x to x + L₂ = (μ₀L₁I(t)/(2π)) ln((L₂ + x)/x).",
+   "[1 mark] Between t = 0 (I = I₀) and t = T (I = 0) the flux falls from (μ₀L₁I₀/(2π)) ln((L₂ + x)/x) to 0.",
+   "[1 mark] Q = (μ₀L₁I₀/(2πR)) ln((L₂ + x)/x)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A long straight wire with current I(t) and a rectangular loop ABCD beside it: sides of length L₁ parallel to the wire, the near side at distance x and the far side at x + L₂.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.27 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A magnetic field B is confined to a region r ≤ a and points out of the paper (the z-axis), r = 0 being the centre of the circular region. A charged ring (charge = Q) of radius b, b > a and mass m lies in the x-y plane with its centre at the origin. The ring is free to rotate and is at rest. The magnetic field is brought to zero in time Δt. Find the angular velocity ω of the ring after the field vanishes.",
+  "finalAnswer": "ω = QBa²/(2mb²)",
+  "solutionSteps": [
+   "[1 mark] The changing flux induces an electric field E round the ring: E × 2πb = Bπa²/Δt (emf = rate of change of flux), so E = Ba²/(2bΔt).",
+   "[1 mark] Force on the ring's charge = QE, tangential; torque about the centre = QEb = QBa²/(2Δt).",
+   "[1 mark] Change in angular momentum ΔL = torque × Δt = QBa²/2.",
+   "[1 mark] Initially the ring is at rest; finally its angular momentum is mb²ω.",
+   "[1 mark] mb²ω = QBa²/2, so ω = QBa²/(2mb²)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Faraday's law and the torque-angular momentum relation to an unfamiliar system (a charged ring outside a decaying field)."
+ },
+ {
+  "id": "C12P-EXEMP-6-la-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.28 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A rod of mass m and resistance R slides smoothly over two parallel perfectly conducting wires kept sloping at an angle θ with respect to the horizontal (Fig. 6.15). The circuit is closed through a perfect conductor at the top. There is a constant magnetic field B along the vertical direction. If the rod is initially at rest, find the velocity of the rod as a function of time.",
+  "finalAnswer": "v(t) = (mgR sin θ/(B²d² cos²θ))[1 − exp(−(B²d²/(mR)) cos²θ t)]",
+  "solutionSteps": [
+   "[1 mark] The emf is due to the component of velocity perpendicular to B: ε = Bd v cos θ, so I = Bdv cos θ/R.",
+   "[1 mark] The magnetic force IdB is horizontal; its component along the incline (up the slope) is IdB cos θ = (B²d²v cos²θ)/R.",
+   "[1 mark] m dv/dt = mg sin θ − (B²d² cos²θ/R)v, i.e. dv/dt + (B²d² cos²θ/(mR))v = g sin θ.",
+   "[1 mark] Solution: v = (gmR sin θ/(B²d² cos²θ)) + A exp(−(B²d²/(mR)) cos²θ t); v(0) = 0 fixes A.",
+   "[1 mark] v(t) = (mgR sin θ/(B²d² cos²θ))[1 − exp(−(B²d²/(mR)) cos²θ t)]."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two parallel rails a distance d apart sloping at angle θ to the horizontal, joined at the top; a rod slides down them; B vertical.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.29 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Find the current in the sliding rod AB (resistance = R) for the arrangement shown in Fig 6.16. B is constant and is out of the paper. Parallel wires have no resistance. v is constant. Switch S is closed at time t = 0.",
+  "finalAnswer": "I = (vBd/R) e^(−t/(RC))",
+  "solutionSteps": [
+   "[1 mark] The rod is a source of emf vBd; with charge Q on the capacitor: IR = vBd − Q/C (current flows from A to B).",
+   "[1 mark] With I = dQ/dt: R dQ/dt + Q/C = vBd.",
+   "[1 mark] Q = vBdC + Ae^(−t/(RC)).",
+   "[1 mark] At t = 0, Q = 0, so A = −vBdC: Q = vBdC(1 − e^(−t/(RC))).",
+   "[1 mark] Differentiating: I = (vBd/R) e^(−t/(RC))."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two parallel rails a distance d apart joined at one end through a capacitor C and a switch S; a rod AB of resistance R slides with constant velocity v; B out of the paper.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-30",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.30 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Find the current in the sliding rod AB (resistance = R) for the arrangement shown in Fig 6.17. B is constant and is out of the paper. Parallel wires have no resistance. v is constant. Switch S is closed at time t = 0.",
+  "finalAnswer": "I = (vBd/R)(1 − e^(−Rt/L))",
+  "solutionSteps": [
+   "[1 mark] The rod provides emf vBd; with the inductor in the circuit: −L dI/dt + vBd = IR.",
+   "[1 mark] L dI/dt + IR = vBd.",
+   "[1 mark] I = vBd/R + Ae^(−Rt/L).",
+   "[1 mark] At t = 0, I = 0, so A = −vBd/R.",
+   "[1 mark] I = (vBd/R)(1 − e^(−Rt/L))."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two parallel rails a distance d apart joined at one end through an inductor L and a switch S; a rod AB of resistance R slides with constant velocity v; B out of the paper.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-6-la-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.31 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A metallic ring of mass m and radius l (ring being horizontal) is falling under gravity in a region having a magnetic field. If z is the vertical direction, the z-component of magnetic field is B_z = B₀(1 + λz). If R is the resistance of the ring and if the ring falls with a velocity v, find the energy lost in the resistance. If the ring has reached a constant velocity, use the conservation of energy to determine v in terms of m, B, λ and acceleration due to gravity g.",
+  "finalAnswer": "Energy lost per second = (πl²λB₀v)²/R; terminal velocity v = mgR/(πl²λB₀)²",
+  "solutionSteps": [
+   "[1 mark] Flux φ = πl² B₀(1 + λz), so dφ/dt = πl²B₀λ dz/dt = πl²B₀λv.",
+   "[1 mark] Induced current I = πl²λB₀v/R.",
+   "[1 mark] Energy lost per second = I²R = (πl²λB₀)²v²/R.",
+   "[1 mark] At constant velocity the kinetic energy is constant, so this energy comes from the loss of potential energy per second, mgv.",
+   "[1 mark] mgv = (πl²λB₀)²v²/R, so v = mgR/(πl²λB₀)²."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-6-la-32",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 6, Q6.32 (LA)",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A long solenoid 'S' has 'n' turns per metre, with diameter 'a'. At the centre of this coil we place a smaller coil of 'N' turns and diameter 'b' (where b < a). If the current in the solenoid increases linearly with time, what is the induced emf appearing in the smaller coil? Plot a graph showing the nature of variation in emf, if the current varies as a function of mt² + C.",
+  "finalAnswer": "e = −μ₀nNπb² dI/dt (constant for a linear increase); for I = mt² + C, e = −2μ₀nNπb²mt, a straight line through the origin in magnitude.",
+  "solutionSteps": [
+   "[1 mark] Field of the solenoid B = μ₀nI; flux through the small coil φ = NBA = Nμ₀nI πb² (the book takes A = πb²).",
+   "[1 mark] e = −dφ/dt = −μ₀nNπb² dI/dt: a constant emf when I increases linearly with time.",
+   "[1 mark] For I = mt² + C: dI/dt = 2mt.",
+   "[1 mark] e = −2μ₀nNπb²mt (the negative sign shows the induced emf opposes the change); its magnitude grows linearly with t.",
+   "[1 mark] Diagram: |e| against t - a straight line through the origin with slope 2μ₀nNπb²m."
+  ],
+  "isCompetencyBased": false,
+  "solutionFigure": "Graph of the magnitude of induced emf e (vertical) against time t (horizontal): a straight line through the origin."
+ }
+]

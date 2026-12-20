@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 300" width="330" height="300" font-family="Arial, sans-serif" font-size="12">
+<rect width="330" height="300" fill="#ffffff"/>
+<line x1="110" y1="242.0" x2="250" y2="242.0" stroke="#111" stroke-width="2"/>
+<text x="100" y="246.0" text-anchor="end" font-size="12" fill="#111">n = 1</text>
+<text x="260" y="246.0" text-anchor="start" font-size="12" fill="#111">−8.0 eV</text>
+<line x1="110" y1="102.0" x2="250" y2="102.0" stroke="#111" stroke-width="2"/>
+<text x="100" y="106.0" text-anchor="end" font-size="12" fill="#111">n = 2</text>
+<text x="260" y="106.0" text-anchor="start" font-size="12" fill="#111">−3.0 eV</text>
+<line x1="110" y1="60.0" x2="250" y2="60.0" stroke="#111" stroke-width="2"/>
+<text x="100" y="64.0" text-anchor="end" font-size="12" fill="#111">n = 3</text>
+<text x="260" y="64.0" text-anchor="start" font-size="12" fill="#111">−1.5 eV</text>
+<line x1="110" y1="40.400000000000034" x2="250" y2="40.400000000000034" stroke="#111" stroke-width="2"/>
+<text x="100" y="44.400000000000034" text-anchor="end" font-size="12" fill="#111">n = 4</text>
+<text x="260" y="44.400000000000034" text-anchor="start" font-size="12" fill="#111">−0.8 eV</text>
+<line x1="135" y1="102.0" x2="135" y2="234.0" stroke="#c0392b" stroke-width="1.8"/><polygon points="135,242.0 131,233.0 139,233.0" fill="#c0392b"/><text x="141" y="172.0" text-anchor="start" font-size="13" fill="#c0392b">A</text>
+<line x1="175" y1="60.0" x2="175" y2="234.0" stroke="#c0392b" stroke-width="1.8"/><polygon points="175,242.0 171,233.0 179,233.0" fill="#c0392b"/><text x="181" y="151.0" text-anchor="start" font-size="13" fill="#c0392b">B</text>
+<line x1="215" y1="60.0" x2="215" y2="94.0" stroke="#c0392b" stroke-width="1.8"/><polygon points="215,102.0 211,93.0 219,93.0" fill="#c0392b"/><text x="221" y="81.0" text-anchor="start" font-size="13" fill="#c0392b">C</text>
+<text x="180" y="18" text-anchor="middle" font-size="13" fill="#111">Energy levels of a hypothetical atom</text>
+</svg>

@@ -1,0 +1,270 @@
+[
+ {
+  "id": "C12P-NCERT-12-eg-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Example 12.1",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Alpha-particle scattering and Rutherford's model",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In the Rutherford's nuclear model of the atom, the nucleus (radius about 10⁻¹⁵ m) is analogous to the sun about which the electron moves in orbit (radius ≈ 10⁻¹⁰ m) like the earth orbits around the sun. If the dimensions of the solar system had the same proportions as those of the atom, would the earth be closer to or farther away from the sun than actually it is? The radius of earth's orbit is about 1.5 × 10¹¹ m. The radius of sun is taken as 7 × 10⁸ m.",
+  "finalAnswer": "Farther away: the orbit would be 7 × 10¹³ m, more than 100 times its actual radius (the atom is mostly empty space)",
+  "solutionSteps": [
+   "[1 mark] In the atom the orbit radius is (10⁻¹⁰ m)/(10⁻¹⁵ m) = 10⁵ times the nuclear radius.",
+   "[1 mark] On that scale the earth's orbit would be 10⁵ × 7 × 10⁸ = 7 × 10¹³ m, more than 100 times its actual radius: the earth would be much farther away (the atom is mostly empty space)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Scales the atom up to the solar system to compare proportions."
+ },
+ {
+  "id": "C12P-NCERT-12-eg-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Example 12.2",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Alpha-particle scattering and Rutherford's model",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a Geiger-Marsden experiment, what is the distance of closest approach to the nucleus of a 7.7 MeV α-particle before it comes momentarily to rest and reverses its direction?",
+  "finalAnswer": "About 3.0 × 10⁻¹⁴ m (30 fm)",
+  "solutionSteps": [
+   "[1 mark] Energy is conserved: at closest approach d the kinetic energy K is all potential energy: K = (1/(4πε₀))(2e)(Ze)/d.",
+   "[1 mark] d = 2Ze²/(4πε₀K) with Z = 79 (gold) and K = 7.7 MeV = 7.7 × 1.6 × 10⁻¹³ J.",
+   "[1 mark] d = 2 × 9 × 10⁹ × 79 × (1.6 × 10⁻¹⁹)²/(7.7 × 1.6 × 10⁻¹³) ≈ 3.0 × 10⁻¹⁴ m."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-eg-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Example 12.3",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "It is found experimentally that 13.6 eV energy is required to separate a hydrogen atom into a proton and an electron. Compute the orbital radius and the velocity of the electron in a hydrogen atom.",
+  "finalAnswer": "r = 5.3 × 10⁻¹¹ m, v = 2.2 × 10⁶ m/s",
+  "solutionSteps": [
+   "[1 mark] Total energy E = −13.6 eV = −2.2 × 10⁻¹⁸ J = −e²/(8πε₀r).",
+   "[1 mark] r = −e²/(8πε₀E) = 9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(2 × 2.2 × 10⁻¹⁸) ≈ 5.3 × 10⁻¹¹ m.",
+   "[1 mark] v = e/√(4πε₀mr) = √(9 × 10⁹ × (1.6 × 10⁻¹⁹)²/(9.1 × 10⁻³¹ × 5.3 × 10⁻¹¹)) ≈ 2.2 × 10⁶ m/s."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-eg-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Example 12.4",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Alpha-particle scattering and Rutherford's model",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "According to the classical electromagnetic theory, calculate the initial frequency of the light emitted by the electron revolving around a proton in hydrogen atom.",
+  "finalAnswer": "About 6.6 × 10¹⁵ Hz",
+  "solutionSteps": [
+   "[1 mark] With v = 2.2 × 10⁶ m/s and r = 5.3 × 10⁻¹¹ m (Example 12.3), the frequency of revolution ν = v/(2πr) = 2.2 × 10⁶/(2π × 5.3 × 10⁻¹¹).",
+   "[1 mark] ν ≈ 6.6 × 10¹⁵ Hz; classically the emitted light has the frequency of revolution."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.1",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Alpha-particle scattering and Rutherford's model",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Choose the correct alternative from the clues given at the end of each statement: (a) The size of the atom in Thomson's model is .......... the atomic size in Rutherford's model. (much greater than/no different from/much less than.) (b) In the ground state of .......... electrons are in stable equilibrium, while in .......... electrons always experience a net force. (Thomson's model/Rutherford's model.) (c) A classical atom based on .......... is doomed to collapse. (Thomson's model/Rutherford's model.) (d) An atom has a nearly continuous mass distribution in a .......... but has a highly non-uniform mass distribution in .......... (Thomson's model/Rutherford's model.) (e) The positively charged part of the atom possesses most of the mass in .......... (Rutherford's model/both the models.)",
+  "finalAnswer": "(a) no different from (b) Thomson's model; Rutherford's model (c) Rutherford's model (d) Thomson's model; Rutherford's model (e) both the models",
+  "solutionSteps": [
+   "[1 mark] (a) No different from; (b) Thomson's model (electrons at rest in equilibrium); Rutherford's model (orbiting electrons need a centripetal force).",
+   "[1 mark] (c) Rutherford's model (an accelerated orbiting electron radiates and spirals in); (d) Thomson's model; Rutherford's model.",
+   "[1 mark] (e) Both the models."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.2",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Alpha-particle scattering and Rutherford's model",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Suppose you are given a chance to repeat the alpha-particle scattering experiment using a thin sheet of solid hydrogen in place of the gold foil. (Hydrogen is a solid at temperatures below 14 K.) What results do you expect?",
+  "finalAnswer": "No large-angle scattering: the α-particle (6.64 × 10⁻²⁷ kg) is heavier than the proton (1.67 × 10⁻²⁷ kg) and will not bounce back even in a head-on collision",
+  "solutionSteps": [
+   "[1 mark] The target nuclei are protons (1.67 × 10⁻²⁷ kg), lighter than the α-particle (6.64 × 10⁻²⁷ kg).",
+   "[1 mark] A heavier particle hitting a lighter one at rest is not turned back even head-on (like a football hitting a tennis ball), so there would be no large-angle scattering."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Predicts the outcome of the scattering experiment with a different target."
+ },
+ {
+  "id": "C12P-NCERT-12-ex-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.3",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A difference of 2.3 eV separates two energy levels in an atom. What is the frequency of radiation emitted when the atom makes a transition from the upper level to the lower level?",
+  "finalAnswer": "5.6 × 10¹⁴ Hz",
+  "solutionSteps": [
+   "[1 mark] hν = ΔE.",
+   "[1 mark] ν = 2.3 × 1.6 × 10⁻¹⁹/6.63 × 10⁻³⁴ ≈ 5.6 × 10¹⁴ Hz."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.4",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The ground state energy of hydrogen atom is −13.6 eV. What are the kinetic and potential energies of the electron in this state?",
+  "finalAnswer": "KE = 13.6 eV; PE = −27.2 eV",
+  "solutionSteps": [
+   "[1 mark] In a Bohr orbit KE = −E and PE = 2E.",
+   "[1 mark] KE = 13.6 eV and PE = −27.2 eV."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-5",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.5",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A hydrogen atom initially in the ground level absorbs a photon, which excites it to the n = 4 level. Determine the wavelength and frequency of photon.",
+  "finalAnswer": "λ = 9.7 × 10⁻⁸ m, ν = 3.1 × 10¹⁵ Hz",
+  "solutionSteps": [
+   "[1 mark] ΔE = 13.6(1 − 1/16) = 12.75 eV = 2.04 × 10⁻¹⁸ J.",
+   "[1 mark] ν = ΔE/h = 2.04 × 10⁻¹⁸/6.63 × 10⁻³⁴ ≈ 3.1 × 10¹⁵ Hz.",
+   "[1 mark] λ = c/ν = 3 × 10⁸/3.1 × 10¹⁵ ≈ 9.7 × 10⁻⁸ m."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-6",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.6",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(a) Using the Bohr's model calculate the speed of the electron in a hydrogen atom in the n = 1, 2, and 3 levels. (b) Calculate the orbital period in each of these levels.",
+  "finalAnswer": "(a) 2.18 × 10⁶ m/s, 1.09 × 10⁶ m/s, 7.27 × 10⁵ m/s (b) 1.52 × 10⁻¹⁶ s, 1.22 × 10⁻¹⁵ s, 4.11 × 10⁻¹⁵ s",
+  "solutionSteps": [
+   "[1 mark] (a) vₙ = e²/(2ε₀hn) = 2.18 × 10⁶/n m/s: 2.18 × 10⁶, 1.09 × 10⁶ and 7.27 × 10⁵ m/s.",
+   "[1 mark] (b) Tₙ = 2πrₙ/vₙ with rₙ = 0.53n² Å.",
+   "[1 mark] T₁ = 2π × 0.53 × 10⁻¹⁰/2.18 × 10⁶ ≈ 1.52 × 10⁻¹⁶ s; T ∝ n³: T₂ = 1.22 × 10⁻¹⁵ s, T₃ = 4.11 × 10⁻¹⁵ s."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-7",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.7",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The radius of the innermost electron orbit of a hydrogen atom is 5.3 × 10⁻¹¹ m. What are the radii of the n = 2 and n = 3 orbits?",
+  "finalAnswer": "2.12 × 10⁻¹⁰ m; 4.77 × 10⁻¹⁰ m",
+  "solutionSteps": [
+   "[1 mark] rₙ = n²r₁.",
+   "[1 mark] r₂ = 4 × 5.3 × 10⁻¹¹ = 2.12 × 10⁻¹⁰ m and r₃ = 9 × 5.3 × 10⁻¹¹ = 4.77 × 10⁻¹⁰ m."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-8",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.8",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A 12.5 eV electron beam is used to bombard gaseous hydrogen at room temperature. What series of wavelengths will be emitted?",
+  "finalAnswer": "Lyman series: 103 nm and 122 nm; Balmer series: 656 nm",
+  "solutionSteps": [
+   "[1 mark] From n = 1 (−13.6 eV) the beam can raise atoms up to n = 3 (−1.51 eV needs 12.09 eV); n = 4 needs 12.75 eV, more than 12.5 eV.",
+   "[1 mark] Transitions 3 → 1 and 2 → 1 (Lyman): λ = 1240/12.09 ≈ 103 nm and 1240/10.2 ≈ 122 nm.",
+   "[1 mark] Transition 3 → 2 (Balmer): λ = 1240/1.89 ≈ 656 nm."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-12-ex-9",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 2, Ch 12, Exercise 12.9",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In accordance with the Bohr's model, find the quantum number that characterises the earth's revolution around the sun in an orbit of radius 1.5 × 10¹¹ m with orbital speed 3 × 10⁴ m/s. (Mass of earth = 6.0 × 10²⁴ kg.)",
+  "finalAnswer": "n ≈ 2.6 × 10⁷⁴",
+  "solutionSteps": [
+   "[1 mark] mvr = nh/(2π), so n = 2πmvr/h.",
+   "[1 mark] n = 2π × 6.0 × 10²⁴ × 3 × 10⁴ × 1.5 × 10¹¹/6.63 × 10⁻³⁴ ≈ 2.6 × 10⁷⁴."
+  ],
+  "isCompetencyBased": false
+ }
+]

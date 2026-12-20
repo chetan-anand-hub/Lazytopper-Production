@@ -1,0 +1,757 @@
+[
+ {
+  "id": "C12P-EXEMP-3-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.1 (MCQ I)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Electric current and flow of charges in a conductor",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Consider a current carrying wire (current I) in the shape of a circle. Note that as the current progresses along the wire, the direction of j (current density) changes in an exact manner, while the current I remains unaffected. The agent that is essentially responsible for this is",
+  "options": [
+   "source of emf.",
+   "electric field produced by charges accumulated on the surface of wire.",
+   "the charges just behind a given segment of wire which push them just the right way by repulsion.",
+   "the charges ahead."
+  ],
+  "answer": "electric field produced by charges accumulated on the surface of wire.",
+  "finalAnswer": "(b) electric field produced by charges accumulated on the surface of wire.",
+  "solutionSteps": [
+   "[1 mark] Charges that accumulate on the surface of the wire set up the electric field that keeps the current density directed along the wire at every point as the wire bends."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.2 (MCQ I)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Combination of cells in series and in parallel",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two batteries of emf ε₁ and ε₂ (ε₂ > ε₁) and internal resistances r₁ and r₂ respectively are connected in parallel as shown in Fig 3.1.",
+  "options": [
+   "The equivalent emf ε_eq of the two cells is between ε₁ and ε₂, i.e. ε₁ < ε_eq < ε₂.",
+   "The equivalent emf ε_eq is smaller than ε₁.",
+   "The ε_eq is given by ε_eq = ε₁ + ε₂ always.",
+   "ε_eq is independent of internal resistances r₁ and r₂."
+  ],
+  "answer": "The equivalent emf ε_eq of the two cells is between ε₁ and ε₂, i.e. ε₁ < ε_eq < ε₂.",
+  "finalAnswer": "(a) The equivalent emf ε_eq of the two cells is between ε₁ and ε₂, i.e. ε₁ < ε_eq < ε₂.",
+  "solutionSteps": [
+   "[1 mark] For cells in parallel ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂), a weighted mean of ε₁ and ε₂, so ε₁ < ε_eq < ε₂."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two cells of emf ε₁ (internal resistance r₁) and ε₂ (internal resistance r₂) connected in parallel, like terminals together.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.3 (MCQ I)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Metre bridge",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A resistance R is to be measured using a meter bridge. Student chooses the standard resistance S to be 100 Ω. He finds the null point at l₁ = 2.9 cm. He is told to attempt to improve the accuracy. Which of the following is a useful way?",
+  "options": [
+   "He should measure l₁ more accurately.",
+   "He should change S to 1000 Ω and repeat the experiment.",
+   "He should change S to 3 Ω and repeat the experiment.",
+   "He should give up hope of a more accurate measurement with a meter bridge."
+  ],
+  "answer": "He should change S to 3 Ω and repeat the experiment.",
+  "finalAnswer": "(c) He should change S to 3 Ω and repeat the experiment.",
+  "solutionSteps": [
+   "[1 mark] R ≈ 3 Ω, so choosing S ≈ 3 Ω brings the null point near the middle of the wire, where the percentage error is least."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Metre bridge (theory) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Metre bridge)."
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.4 (MCQ I)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Potentiometer",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two cells of emfs approximately 5 V and 10 V are to be accurately compared using a potentiometer of length 400 cm.",
+  "options": [
+   "The battery that runs the potentiometer should have voltage of 8 V.",
+   "The battery of potentiometer can have a voltage of 15 V and R adjusted so that the potential drop across the wire slightly exceeds 10 V.",
+   "The first portion of 50 cm of wire itself should have a potential drop of 10 V.",
+   "Potentiometer is usually used for comparing resistances and not voltages."
+  ],
+  "answer": "The battery of potentiometer can have a voltage of 15 V and R adjusted so that the potential drop across the wire slightly exceeds 10 V.",
+  "finalAnswer": "(b) The battery of potentiometer can have a voltage of 15 V and R adjusted so that the potential drop across the wire slightly exceeds 10 V.",
+  "solutionSteps": [
+   "[1 mark] The drop across the whole wire must exceed the larger emf (10 V) but only slightly, so that both null points lie on the wire with long balancing lengths."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Potentiometer is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Potentiometer)."
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.5 (MCQ I)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Resistivity and conductivity",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A metal rod of length 10 cm and a rectangular cross-section of 1 cm × ½ cm is connected to a battery across opposite faces. The resistance will be",
+  "options": [
+   "maximum when the battery is connected across 1 cm × ½ cm faces.",
+   "maximum when the battery is connected across 10 cm × ½ cm faces.",
+   "maximum when the battery is connected across 10 cm × 1 cm faces.",
+   "same irrespective of the three faces."
+  ],
+  "answer": "maximum when the battery is connected across 1 cm × ½ cm faces.",
+  "finalAnswer": "(a) maximum when the battery is connected across 1 cm × ½ cm faces.",
+  "solutionSteps": [
+   "[1 mark] R = ρl/A is largest for the longest length and smallest area: l = 10 cm between the 1 cm × ½ cm faces."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.6 (MCQ I)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Drift velocity, mobility and their relation with current",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Which of the following characteristics of electrons determines the current in a conductor?",
+  "options": [
+   "Drift velocity alone.",
+   "Thermal velocity alone.",
+   "Both drift velocity and thermal velocity.",
+   "Neither drift nor thermal velocity."
+  ],
+  "answer": "Drift velocity alone.",
+  "finalAnswer": "(a) Drift velocity alone.",
+  "solutionSteps": [
+   "[1 mark] Thermal velocities are random and average to zero; only the drift velocity gives a net flow of charge, I = neAv_d."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq2-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.7 (MCQ II)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Kirchhoff's rules",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Kirchhoff's junction rule is a reflection of",
+  "options": [
+   "conservation of current density vector.",
+   "conservation of charge.",
+   "the fact that the momentum with which a charged particle approaches a junction is unchanged (as a vector) as the charged particle leaves the junction.",
+   "the fact that there is no accumulation of charges at a junction."
+  ],
+  "answer": "conservation of charge. | the fact that there is no accumulation of charges at a junction.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) conservation of charge., (d) the fact that there is no accumulation of charges at a junction.",
+  "solutionSteps": [
+   "[1 mark] The junction rule (current in = current out) expresses conservation of charge (b), since in the steady state no charge accumulates at a junction (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.8 (MCQ II)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Internal resistance, potential difference and emf of a cell",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a simple circuit shown in Fig 3.2, in which a variable resistance R′ is connected across a resistance R. R′ can vary from R₀ to infinity. r is the internal resistance of the battery (r << R << R₀).",
+  "options": [
+   "Potential drop across AB is nearly constant as R′ is varied.",
+   "Current through R′ is nearly a constant as R′ is varied.",
+   "Current I depends sensitively on R′.",
+   "I ≅ V/(r + R) always."
+  ],
+  "answer": "Potential drop across AB is nearly constant as R′ is varied. | I ≅ V/(r + R) always.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) Potential drop across AB is nearly constant as R′ is varied., (d) I ≅ V/(r + R) always.",
+  "solutionSteps": [
+   "[1 mark] As R′ ≥ R₀ >> R, the parallel combination stays ≈ R: I ≅ V/(r + R) always (d) and the drop across AB is nearly constant (a); the small current in R′ changes with R′."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A battery (internal resistance r) driving current I through a resistance R between A and B, with a variable resistance R′ connected in parallel across AB.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.9 (MCQ II)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Temperature dependence of resistivity ρ(T) of semiconductors, insulators and metals is significantly based on the following factors:",
+  "options": [
+   "number of charge carriers can change with temperature T.",
+   "time interval between two successive collisions can depend on T.",
+   "length of material can be a function of T.",
+   "mass of carriers is a function of T."
+  ],
+  "answer": "number of charge carriers can change with temperature T. | time interval between two successive collisions can depend on T.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) number of charge carriers can change with temperature T., (b) time interval between two successive collisions can depend on T.",
+  "solutionSteps": [
+   "[1 mark] ρ = m/(ne²τ): the carrier density n (semiconductors, insulators) and the relaxation time τ (metals) change with temperature, so (a) and (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.10 (MCQ II)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Wheatstone bridge",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The measurement of an unknown resistance R is to be carried out using a Wheatstone bridge. Two students perform an experiment in two ways. The first student takes R₂ = 10 Ω and R₁ = 5 Ω. The other student takes R₂ = 1000 Ω and R₁ = 500 Ω. In the standard arm, both take R₃ = 5 Ω. Both find R = (R₂/R₁)R₃ = 10 Ω within errors.",
+  "options": [
+   "The errors of measurement of the two students are the same.",
+   "Errors of measurement do depend on the accuracy with which R₂ and R₁ can be measured.",
+   "If the student uses large values of R₂ and R₁, the currents through the arms will be feeble. This will make determination of null point accurately more difficult.",
+   "Wheatstone bridge is a very accurate instrument and has no errors of measurement."
+  ],
+  "answer": "Errors of measurement do depend on the accuracy with which R₂ and R₁ can be measured. | If the student uses large values of R₂ and R₁, the currents through the arms will be feeble. This will make determination of null point accurately more difficult.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) Errors of measurement do depend on the accuracy with which R₂ and R₁ can be measured., (c) If the student uses large values of R₂ and R₁, the currents through the arms will be feeble. This will make determination of null point accurately more difficult.",
+  "solutionSteps": [
+   "[1 mark] R depends on R₂/R₁, so its error depends on how accurately R₂ and R₁ are known (b); with large R₂, R₁ the currents are feeble and the null point is hard to locate (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-mcq2-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.11 (MCQ II)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Metre bridge",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In a meter bridge the point D is a neutral point (Fig 3.3).",
+  "options": [
+   "The meter bridge can have no other neutral point for this set of resistances.",
+   "When the jockey contacts a point on meter wire left of D, current flows to B from the wire.",
+   "When the jockey contacts a point on the meter wire to the right of D, current flows from B to the wire through galvanometer.",
+   "When R is increased, the neutral point shifts to left."
+  ],
+  "answer": "The meter bridge can have no other neutral point for this set of resistances. | When the jockey contacts a point on the meter wire to the right of D, current flows from B to the wire through galvanometer.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) The meter bridge can have no other neutral point for this set of resistances., (c) When the jockey contacts a point on the meter wire to the right of D, current flows from B to the wire through galvanometer.",
+  "solutionSteps": [
+   "[1 mark] The balance point is unique for given resistances (a); to the right of D the wire is at lower potential than B, so current flows from B to the wire (c)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Metre bridge (theory) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Metre bridge)."
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.12 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Kirchhoff's rules",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Is the momentum conserved when charge crosses a junction in an electric circuit? Why or why not?",
+  "finalAnswer": "No. Charges accumulated on the surface of the wires at a junction produce electric fields that change the direction of the electrons' momentum.",
+  "solutionSteps": [
+   "[1 mark] No, the momentum of the charge carriers is not conserved (only charge is).",
+   "[1 mark] At a junction, charges accumulated on the surfaces of the wires produce electric fields (in addition to the uniform field that keeps v_d fixed); these fields change the direction of the electrons' momentum."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.13 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The relaxation time τ is nearly independent of applied E field whereas it changes significantly with temperature T. The first fact is (in part) responsible for Ohm's law whereas the second fact leads to variation of ρ with temperature. Elaborate why?",
+  "finalAnswer": "An applied field changes electron speeds by only ~1 mm/s, so τ (and ρ) is independent of E: Ohm's law; a change in T changes thermal speeds by ~10² m/s, which changes τ, so ρ varies with T.",
+  "solutionSteps": [
+   "[1 mark] τ depends on the speeds of electrons and ions. The applied field changes electron speeds by only about 1 mm/s (drift), an insignificant effect, so τ and ρ do not depend on E: V ∝ I (Ohm's law).",
+   "[1 mark] A change in temperature changes the thermal speeds by about 10² m/s and the ion vibrations, which changes τ significantly; hence ρ = m/(ne²τ) varies with T."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.14 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Wheatstone bridge",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "What are the advantages of the null-point method in a Wheatstone bridge? What additional measurements would be required to calculate R_unknown by any other method?",
+  "finalAnswer": "At balance no current flows through the galvanometer, so its resistance does not affect the result and currents need not be measured; any other method (Kirchhoff's rules) needs accurate measurement of all the currents and of the galvanometer's resistance.",
+  "solutionSteps": [
+   "[1 mark] Advantage: at the null point no current flows in the galvanometer, so its resistance does not affect the balance and no current needs to be measured.",
+   "[1 mark] Otherwise R_unknown would be found by applying Kirchhoff's rules, which needs accurate measurement of all the currents in the resistances and galvanometer and the galvanometer's internal resistance."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.15 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Potentiometer",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "What is the advantage of using thick metallic strips to join wires in a potentiometer?",
+  "finalAnswer": "The strips have negligible resistance, so they need not be counted in the balancing length.",
+  "solutionSteps": [
+   "[1 mark] Thick metal strips have very low resistance.",
+   "[1 mark] They need not be counted in the null-point length; only the straight 1 m segments are measured, which is accurate."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Potentiometer is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Potentiometer)."
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.16 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Resistivity and conductivity",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "For wiring in the home, one uses Cu wires or Al wires. What considerations are involved in this?",
+  "finalAnswer": "The cost of the metal and its conductivity: silver is too costly, and Cu and Al are the next best conductors.",
+  "solutionSteps": [
+   "[1 mark] Good conductivity (low resistivity), so that little energy is wasted as heat.",
+   "[1 mark] Low cost: silver conducts best but is too costly, so Cu and Al, the next best conductors, are used."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.17 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Why are alloys used for making standard resistance coils?",
+  "finalAnswer": "Alloys have a low temperature coefficient of resistance and a high resistivity.",
+  "solutionSteps": [
+   "[1 mark] Alloys (manganin, constantan) have a very low temperature coefficient of resistance, so their resistance hardly changes with temperature.",
+   "[1 mark] They also have a high resistivity, so a coil of convenient length gives a large resistance."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.18 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Electrical energy and power",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Power P is to be delivered to a device via transmission cables having resistance R_C. If V is the voltage across R and I the current through it, find the power wasted and how can it be reduced.",
+  "finalAnswer": "P_C = I²R_C = P²R_C/V²; it is reduced by transmitting the power at a high voltage.",
+  "solutionSteps": [
+   "[1 mark] Current I = P/V, so the power wasted in the cables P_C = I²R_C = P²R_C/V².",
+   "[1 mark] For a given P, P_C ∝ 1/V²: transmit the power at high voltage to reduce the loss."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the power formula to a transmission problem and reasons about how to reduce the loss."
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.19 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Potentiometer",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "AB is a potentiometer wire (Fig 3.4). If the value of R is increased, in which direction will the balance point J shift?",
+  "finalAnswer": "Towards B",
+  "solutionSteps": [
+   "[1 mark] Increasing R decreases the current in the wire and so the potential gradient.",
+   "[1 mark] A longer balancing length is needed for the same emf, so J shifts towards B."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Potentiometer is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Potentiometer)."
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.20 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Potentiometer",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "While doing an experiment with a potentiometer (Fig 3.5) it was found that the deflection is one sided and (i) the deflection decreased while moving from one end A of the wire to the end B; (ii) the deflection increased while the jockey was moved towards the end B. (i) Which terminal, +ve or −ve, of the cell E₁ is connected at X in case (i) and how is E₁ related to E? (ii) Which terminal of the cell E₁ is connected at X in case (ii)?",
+  "finalAnswer": "(i) Positive terminal, and E₁ > E (ii) Negative terminal",
+  "solutionSteps": [
+   "[1 mark] (i) The deflection falls along the wire but never reaches zero: the positive terminal of E₁ is at X and E₁ > E.",
+   "[1 mark] (ii) The deflection rises towards B: the negative terminal of E₁ is connected at X."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Potentiometer is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Potentiometer)."
+ },
+ {
+  "id": "C12P-EXEMP-3-vsa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.21 (VSA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Internal resistance, potential difference and emf of a cell",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A cell of emf E and internal resistance r is connected across an external resistance R. Plot a graph showing the variation of P.D. across R versus R.",
+  "finalAnswer": "V = ER/(R + r): V rises from zero at R = 0 and approaches E asymptotically as R → ∞.",
+  "solutionSteps": [
+   "[1 mark] V = IR = ER/(R + r): V = 0 at R = 0, V = E/2 at R = r, and V → E as R → ∞.",
+   "[1 mark] Diagram: V (vertical) against R (horizontal) - a curve rising from the origin, bending over and approaching the horizontal line V = E asymptotically."
+  ],
+  "isCompetencyBased": false,
+  "solutionFigure": "Graph of terminal p.d. V against external resistance R: starts at the origin, rises steeply then levels off towards a dashed asymptote V = E."
+ },
+ {
+  "id": "C12P-EXEMP-3-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.22 (SA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Combination of resistors",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "First a set of n equal resistors of R each are connected in series to a battery of emf E and internal resistance R. A current I is observed to flow. Then the n resistors are connected in parallel to the same battery. It is observed that the current is increased 10 times. What is 'n'?",
+  "finalAnswer": "n = 10",
+  "solutionSteps": [
+   "[1 mark] In series: I = E/(R + nR).",
+   "[1 mark] In parallel: 10I = E/(R + R/n).",
+   "[1 mark] Dividing: 10 = (1 + n)/(1 + 1/n) = n(1 + n)/(n + 1) = n, so n = 10."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.23 (SA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Combination of resistors",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Let there be n resistors R₁ ... Rₙ with R_max = max(R₁ ... Rₙ) and R_min = min(R₁ ... Rₙ). Show that when they are connected in parallel, the resultant resistance R_P < R_min and when they are connected in series, the resultant resistance R_S > R_max. Interpret the result physically.",
+  "finalAnswer": "1/R_P = Σ1/Rᵢ > 1/R_min, so R_P < R_min; R_S = ΣRᵢ > R_max. In parallel each extra resistor adds a path for current; in series each adds opposition.",
+  "solutionSteps": [
+   "[1 mark] Parallel: 1/R_P = 1/R₁ + ... + 1/Rₙ = 1/R_min + (other positive terms) > 1/R_min, so R_P < R_min.",
+   "[1 mark] Series: R_S = R₁ + ... + Rₙ = R_max + (other positive terms) > R_max.",
+   "[1 mark] Physically: in parallel, R_min alone offers one route and the other (n − 1) resistors add more routes, so more current flows than through R_min alone; in series every resistor adds to the opposition."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-sa-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.24 (SA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Combination of cells in series and in parallel",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The circuit in Fig 3.6 shows two cells connected in opposition to each other. Cell E₁ is of emf 6 V and internal resistance 2 Ω; the cell E₂ is of emf 4 V and internal resistance 8 Ω. Find the potential difference between the points A and B.",
+  "finalAnswer": "5.6 V, with B at a higher potential than A",
+  "solutionSteps": [
+   "[1 mark] Net emf in the loop = 6 − 4 = 2 V; total resistance = 2 + 8 = 10 Ω, so I = 0.2 A.",
+   "[1 mark] P.D. across E₁ (discharging): 6 − 0.2 × 2 = 5.6 V.",
+   "[1 mark] P.D. across E₂ (being charged): 4 + 0.2 × 8 = 5.6 V = V_AB; point B is at a higher potential than A."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two cells E₁ and E₂ connected in a single loop in opposition, between points A and B.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-3-sa-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.25 (SA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Combination of cells in series and in parallel",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two cells of same emf E but internal resistances r₁ and r₂ are connected in series to an external resistor R (Fig 3.7). What should be the value of R so that the potential difference across the terminals of the first cell becomes zero?",
+  "finalAnswer": "R = r₁ − r₂",
+  "solutionSteps": [
+   "[1 mark] Current I = 2E/(R + r₁ + r₂).",
+   "[1 mark] Terminal p.d. of the first cell: V₁ = E − Ir₁ = E − 2Er₁/(R + r₁ + r₂) = 0.",
+   "[1 mark] So R + r₁ + r₂ = 2r₁, giving R = r₁ − r₂."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Two cells of emf E (internal resistances r₁ and r₂) in series with an external resistor R.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-3-sa-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.26 (SA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Resistivity and conductivity",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two conductors are made of the same material and have the same length. Conductor A is a solid wire of diameter 1 mm. Conductor B is a hollow tube of outer diameter 2 mm and inner diameter 1 mm. Find the ratio of resistance R_A to R_B.",
+  "finalAnswer": "R_A : R_B = 3 : 1",
+  "solutionSteps": [
+   "[1 mark] R = ρl/A. Area of A = π(0.5 × 10⁻³)² m².",
+   "[1 mark] Area of B = π[(10⁻³)² − (0.5 × 10⁻³)²] m² = π × 0.75 × 10⁻⁶ m².",
+   "[1 mark] R_A/R_B = A_B/A_A = 0.75 × 10⁻⁶/0.25 × 10⁻⁶ = 3, so R_A : R_B = 3 : 1."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-sa-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.27 (SA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Kirchhoff's rules",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Suppose there is a circuit consisting of only resistances and batteries and we have to double (or increase it to n-times) all voltages and all resistances. Show that currents are unaltered. Do this for the circuit of Example 3.7 in the NCERT Textbook for Class XII.",
+  "finalAnswer": "For any branch I = V_eff/(R + R_eff); scaling every voltage and resistance by n scales V_eff and R_eff by n, so I is unchanged.",
+  "solutionSteps": [
+   "[1 mark] For any branch of resistance R, the rest of the network reduces to an equivalent source: I = V_eff/(R + R_eff).",
+   "[1 mark] V_eff depends linearly on the emfs (it has the dimension of voltage) and R_eff on the resistances, so if all are increased n-fold, V_eff → nV_eff and R_eff → nR_eff, while R → nR.",
+   "[1 mark] Then I_new = nV_eff/(nR + nR_eff) = I: the currents are unaltered (as Kirchhoff's equations of Example 3.7 show, where every term is multiplied by n)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-3-la-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.28 (LA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Combination of cells in series and in parallel",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Two cells of voltage 10 V and 2 V and internal resistances 10 Ω and 5 Ω respectively, are connected in parallel with the positive end of the 10 V battery connected to the negative pole of the 2 V battery (Fig 3.8). Find the effective voltage and effective resistance of the combination.",
+  "finalAnswer": "V_eff = 2 V, R_eff = 10/3 Ω",
+  "solutionSteps": [
+   "[1 mark] Let I flow through the external R, I₁ through the 10 V cell and I₂ through the 2 V cell; junction rule: I₁ = I + I₂.",
+   "[1 mark] Loop with the 10 V cell: 10 = IR + 10I₁ ... (i).",
+   "[1 mark] Loop with the 2 V cell: 2 = 5I₂ − RI = 5(I₁ − I) − RI, i.e. 4 = 10I₁ − 10I − 2RI ... (ii).",
+   "[1 mark] (i) − (ii): 6 = 3RI + 10I, or 2 = (R + 10/3)I.",
+   "[1 mark] Comparing with V_eff = (R + R_eff)I: V_eff = 2 V and R_eff = 10/3 Ω."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A 10 V cell (internal resistance 10 Ω) and a 2 V cell (internal resistance 5 Ω) connected in parallel in opposition, feeding an external resistance R.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-3-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.29 (LA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Electrical energy and power",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A room has AC run for 5 hours a day at a voltage of 220 V. The wiring of the room consists of Cu of 1 mm radius and a length of 10 m. Power consumption per day is 10 commercial units. What fraction of it goes in the joule heating in wires? What would happen if the wiring is made of aluminium of the same dimensions? [ρ_Cu = 1.7 × 10⁻⁸ Ω m, ρ_Al = 2.7 × 10⁻⁸ Ω m]",
+  "finalAnswer": "About 4 J/s, i.e. 0.2% in Cu; with Al about 6.4 J/s, i.e. 0.32%",
+  "solutionSteps": [
+   "[1 mark] Power = 10 units/5 h = 2 kWh per hour = 2 kW = 2000 J/s; I = P/V = 2000/220 ≈ 9 A.",
+   "[1 mark] Resistance of the Cu wiring R = ρl/(πr²) = 1.7 × 10⁻⁸ × 10/(π × 10⁻⁶) ≈ 5.4 × 10⁻² Ω.",
+   "[1 mark] Joule loss = I²R ≈ 81 × 5.4 × 10⁻² ≈ 4 J/s.",
+   "[1 mark] Fraction = 4/2000 = 0.2%.",
+   "[1 mark] For Al, the loss scales with ρ: 4 × (2.7/1.7) ≈ 4 × 1.6 = 6.4 J/s ≈ 0.32%; more energy is wasted."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Estimates the Joule loss in real house wiring and compares two wiring materials."
+ },
+ {
+  "id": "C12P-EXEMP-3-la-30",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.30 (LA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Potentiometer",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "In an experiment with a potentiometer, V_B = 10 V. R is adjusted to be 50 Ω (Fig. 3.9). A student wanting to measure voltage E₁ of a battery (approx. 8 V) finds no null point possible. He then diminishes R to 10 Ω and is able to locate the null point on the last (4th) segment of the potentiometer. Find the resistance of the potentiometer wire and potential drop per unit length across the wire in the second case.",
+  "finalAnswer": "160 Ω < R′ < 200 Ω; 2 V/m < potential gradient < 2⅔ V/m",
+  "solutionSteps": [
+   "[1 mark] With R = 50 Ω no null point: 10R′/(R′ + 50) < 8, so R′ < 200 Ω.",
+   "[1 mark] With R = 10 Ω the null point is on the wire: 10R′/(R′ + 10) > 8, so R′ > 40 Ω.",
+   "[1 mark] The null point is on the 4th segment: three segments give less than 8 V: (3/4) × 10R′/(R′ + 10) < 8, so R′ > 160 Ω.",
+   "[1 mark] Hence 160 Ω < R′ < 200 Ω.",
+   "[1 mark] The drop across 400 cm exceeds 8 V and across 300 cm is below 8 V: 2 V/m < φ < 2⅔ V/m."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Potentiometer is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Potentiometer)."
+ },
+ {
+  "id": "C12P-EXEMP-3-la-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 3, Q3.31 (LA)",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Drift velocity, mobility and their relation with current",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "(a) Consider the circuit in Fig 3.10. How much energy is absorbed by electrons from the initial state of no current (ignore thermal motion) to the state of drift velocity? (b) Electrons give up energy at the rate of RI² per second to the thermal energy. What time scale would one associate with energy in problem (a)? n = number of electrons per volume = 10²⁹ m⁻³, length of circuit = 10 cm, cross-section = A = (1 mm)².",
+  "finalAnswer": "(a) ≈ 2 × 10⁻¹⁷ J (b) ≈ 10⁻¹⁷ s",
+  "solutionSteps": [
+   "[1 mark] (a) I = 6 V/6 Ω = 1 A = nev_dA, so v_d = 1/(10²⁹ × 1.6 × 10⁻¹⁹ × 10⁻⁶) = (1/1.6) × 10⁻⁴ m/s.",
+   "[1 mark] Number of electrons = nAl = 10²⁹ × 10⁻⁶ × 10⁻¹ = 10²².",
+   "[1 mark] KE = ½mv_d² × nAl = ½ × 9.1 × 10⁻³¹ × (10⁻⁸/2.56) × 10²² ≈ 2 × 10⁻¹⁷ J.",
+   "[1 mark] (b) Ohmic loss rate = RI² = 6 × 1² = 6 J/s.",
+   "[1 mark] All this kinetic energy would be lost in about 2 × 10⁻¹⁷/6 ≈ 10⁻¹⁷ s."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Estimates the kinetic energy of drifting electrons in a real circuit and the time scale on which it is dissipated.",
+  "figure": {
+   "needed": true,
+   "description": "A 6 V battery connected across a 6 Ω resistor.",
+   "page": null
+  }
+ }
+]

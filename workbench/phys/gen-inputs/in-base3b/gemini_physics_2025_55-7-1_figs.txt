@@ -1,0 +1,74 @@
+[
+{
+"id": "C12P-PYQ-2025-55-7-1-02",
+"figurePage": 5,
+"figureBox": "middle, full width",
+"solutionFigure": "Simplified balanced Wheatstone bridge diagram between terminals A (left) and B (right): top-left arm labelled '2 Ω' (from (4+2) Ω || 3 Ω), top-right arm labelled '6 Ω' (from (3+6) Ω || 18 Ω), bottom-left arm labelled '4 Ω', bottom-right arm labelled '12 Ω', and central vertical resistor '7 Ω' shown with a cross/dashed line labelled 'I = 0 (balanced: 2/6 = 4/12)'."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-17",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Two side-by-side 2D Cartesian graphs: (a) x-axis labelled 'R' and y-axis labelled 'V' (terminal voltage), with a smooth concave-down curve starting at origin (0, 0) and rising asymptotically towards a horizontal dashed line labelled 'E' (or 'ε') on the y-axis; (b) x-axis labelled 'R' and y-axis labelled 'I' (current), with a smooth concave-up hyperbolic curve starting at y-intercept labelled 'E/r' at R = 0 and decreasing asymptotically towards the R-axis."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-20",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Two side-by-side energy band diagrams with a shared vertical upward arrow labelled 'Electron energy': (a) labelled 'n-type (T > 0 K)' showing lower shaded valence band (top edge E_v), upper conduction band (bottom edge E_c), band gap E_g, a dashed horizontal donor level E_D just below E_c with double-headed arrow labelled '≈ 0.01 eV', several solid dots (electrons) in conduction band and few open circles (holes) in valence band; (b) labelled 'p-type (T > 0 K)' showing valence band (E_v), conduction band (E_c), band gap E_g, a dashed horizontal acceptor level E_A just above E_v with double-headed arrow labelled '≈ 0.01–0.05 eV', several open circles (holes) in valence band and few solid dots (electrons) in conduction band."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-22",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Three-branch parallel circuit diagram with nodes labelled A, B, C along the top rail and F, E, D along the bottom rail: left branch AF has cell '5 V' (positive terminal at top) in series with '1 Ω' resistor and upward current arrow labelled 'I'; middle branch BE has cell '3 V' (positive terminal at top) in series with '5 Ω' resistor and downward current arrow labelled 'I₁'; right branch CD has cell '2 V' (positive terminal at top) in series with '5 Ω' resistor and downward current arrow labelled 'I − I₁'."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-23A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "2D orthogonal vector addition diagram at the common centre O: horizontal arrow to the right labelled 'B₂ = μ₀√3 I / (2R)' (along X-axis), vertical upward arrow labelled 'B₁ = μ₀I / (2R)' (along Z-axis), completed dashed rectangle, and diagonal resultant vector arrow from O labelled 'B = μ₀I / R' making angle 'θ = 30°' with B₂ (and '60°' with B₁)."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-23B",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Two diagrams: (i) Rectangular loop ABCD of length l (horizontal) and breadth b (vertical) with clockwise current arrows labelled 'I' on all four sides, and a circled cross (⊗) at the centre labelled 'm⃗ (into the plane)'; (ii) Top/cross-sectional view of the loop tilted in a uniform horizontal magnetic field B⃗ (parallel arrows left to right), showing normal/magnetic moment vector m⃗ making angle 'θ' with B⃗, force arrow 'F₁ = IbB' pointing down/into plane at one end and equal opposite force arrow 'F₂ = IbB' pointing up/out of plane at the other end, with dashed perpendicular distance between the lines of action labelled 'l sin θ'."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-24",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Illustration of Lenz's law: a horizontal bar magnet with poles 'N' (right) and 'S' (left) moving towards a vertical circular conducting coil on the right (velocity arrow pointing right); the facing side of the coil is labelled 'N-pole' with anticlockwise induced current arrows, showing repulsion opposing the magnet's motion."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-26",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "2D Cartesian graph with horizontal axis labelled 'Frequency (ν)' and vertical axis labelled 'Stopping potential (V₀)' extended into the negative y-region: a straight line with positive slope intersecting the x-axis at 'ν₀' (threshold frequency) and extrapolated as a dashed line to intersect the negative y-axis at '−φ₀/e'."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-28",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Cross-sectional schematic of an unbiased p-n junction: rectangular block split into 'p' region (left) and 'n' region (right) with a central vertical shaded band labelled 'Depletion region'; inside the depletion region, a column of immobile negative acceptor ions (⊖) on the p-side and immobile positive donor ions (⊕) on the n-side; an electric field arrow pointing from n to p across the junction; above the block, two opposing horizontal arrows labelled 'Electron diffusion' (n → p) and 'Electron drift' (p → n); below the block, two opposing arrows labelled 'Hole diffusion' (p → n) and 'Hole drift' (n → p)."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-31B",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Three small schematics: (i)(I) Horizontal dipole with '−q' at left and '+q' at right separated by '2a' with centre 'O', and axial point 'P' on the right at distance 'x' from O; (i)(II) Horizontal dipole '−q' (A) and '+q' (B) separated by '2a' with centre 'O', and equatorial point 'P' on the perpendicular bisector at distance 'x' from O with dashed lines PA and PB each labelled '√(x² + a²)'; (ii) Vector triangle in the x-y plane showing '+0.6î × 10⁻²²' along +x-axis, '−0.8ĵ × 10⁻²²' along −y-axis, and resultant torque 'τ⃗' of magnitude '10⁻²² N m' at angle 'α = 53°' below the +x-axis."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-32A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Labelled top/front schematic of a moving coil galvanometer: concave cylindrical permanent magnet poles 'N' (left) and 'S' (right) with radial field arrows converging towards the centre labelled 'Uniform radial magnetic field'; a central shaded circle labelled 'Soft-iron core' surrounded by a rectangular 'Coil' mounted on a central 'Pivot' with a spiral 'Spring (Sp)'; a long 'Pointer' extending upward from the pivot to a curved graduated 'Scale' at the top."
+},
+{
+"id": "C12P-PYQ-2025-55-7-1-33A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Labelled ray diagram of an astronomical telescope in normal adjustment: horizontal principal axis with a large-aperture convex lens on the left labelled 'Objective' (focal length f_o) and a small-aperture convex lens on the right labelled 'Eyepiece' (focal length f_e), separated by 'f_o + f_e'; three parallel oblique rays from a distant object entering the objective from the top-left (all rays marked with directional arrows), converging at the common focal plane F_o = F_e to form a real inverted intermediate image labelled 'A'B'' (with B' on the principal axis); rays continuing through the eyepiece and emerging parallel to each other towards the bottom-right (with directional arrows) to form a magnified virtual image at infinity."
+}
+]

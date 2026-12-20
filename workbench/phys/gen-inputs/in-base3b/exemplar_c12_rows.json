@@ -1,0 +1,680 @@
+[
+ {
+  "id": "C12P-EXEMP-12-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.1 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Taking the Bohr radius as a₀ = 53 pm, the radius of Li⁺⁺ ion in its ground state, on the basis of Bohr's model, will be about",
+  "options": [
+   "53 pm",
+   "27 pm",
+   "18 pm",
+   "13 pm"
+  ],
+  "answer": "18 pm",
+  "finalAnswer": "(c) 18 pm",
+  "solutionSteps": [
+   "[1 mark] r = a₀n²/Z; for Li⁺⁺ (Z = 3) in n = 1: r = 53/3 ≈ 18 pm."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.2 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The binding energy of a H-atom, considering an electron moving around a fixed nucleus (proton), is B = −me⁴/(8n²ε₀²h²) (m = electron mass). If one decides to work in a frame of reference where the electron is at rest, the proton would be moving around it. By similar arguments, the binding energy would be B = −Me⁴/(8n²ε₀²h²) (M = proton mass). This last expression is not correct because",
+  "options": [
+   "n would not be integral.",
+   "Bohr-quantisation applies only to electron.",
+   "the frame in which the electron is at rest is not inertial.",
+   "the motion of the proton would not be in circular orbits, even approximately."
+  ],
+  "answer": "the frame in which the electron is at rest is not inertial.",
+  "finalAnswer": "(c) the frame in which the electron is at rest is not inertial.",
+  "solutionSteps": [
+   "[1 mark] The electron is accelerated (it moves in a circle), so a frame in which it is at rest is not inertial, and the same arguments cannot be applied in it."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.3 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The simple Bohr model cannot be directly applied to calculate the energy levels of an atom with many electrons. This is because",
+  "options": [
+   "of the electrons not being subject to a central force.",
+   "of the electrons colliding with each other.",
+   "of screening effects.",
+   "the force between the nucleus and an electron will no longer be given by Coulomb's law."
+  ],
+  "answer": "of the electrons not being subject to a central force.",
+  "finalAnswer": "(a) of the electrons not being subject to a central force.",
+  "solutionSteps": [
+   "[1 mark] In a many-electron atom each electron also feels the repulsion of the other electrons, so the net force on it is not a central force directed to the nucleus."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.4 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "For the ground state, the electron in the H-atom has an angular momentum = h/(2π), according to the simple Bohr model. Angular momentum is a vector and hence there will be infinitely many orbits with the vector pointing in all possible directions. In actuality, this is not true,",
+  "options": [
+   "because Bohr model gives incorrect values of angular momentum.",
+   "because only one of these would have a minimum energy.",
+   "angular momentum must be in the direction of spin of electron.",
+   "because electrons go around only in horizontal orbits."
+  ],
+  "answer": "because Bohr model gives incorrect values of angular momentum.",
+  "finalAnswer": "(a) because Bohr model gives incorrect values of angular momentum.",
+  "solutionSteps": [
+   "[1 mark] The simple Bohr model gives incorrect values of angular momentum (quantum mechanics gives zero orbital angular momentum in the ground state)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.5 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Alpha-particle scattering and Rutherford's model",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "O₂ molecule consists of two oxygen atoms. In the molecule, nuclear force between the nuclei of the two atoms",
+  "options": [
+   "is not important because nuclear forces are short-ranged.",
+   "is as important as electrostatic force for binding the two atoms.",
+   "cancels the repulsive electrostatic force between the nuclei.",
+   "is not important because oxygen nucleus have equal number of neutrons and protons."
+  ],
+  "answer": "is not important because nuclear forces are short-ranged.",
+  "finalAnswer": "(a) is not important because nuclear forces are short-ranged.",
+  "solutionSteps": [
+   "[1 mark] Nuclear forces act only over a few femtometres, while the two nuclei in O₂ are about 10⁻¹⁰ m apart, so the nuclear force between them is unimportant."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.6 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two H atoms in the ground state collide inelastically. The maximum amount by which their combined kinetic energy is reduced is",
+  "options": [
+   "10.20 eV",
+   "20.40 eV",
+   "13.6 eV",
+   "27.2 eV"
+  ],
+  "answer": "10.20 eV",
+  "finalAnswer": "(a) 10.20 eV",
+  "solutionSteps": [
+   "[1 mark] Kinetic energy lost in the collision goes into exciting an atom; with both atoms bound, the book's key takes the excitation n = 1 → 2 of one atom: 13.6 − 3.4 = 10.20 eV."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq1-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.7 (MCQ I)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Hydrogen line spectra (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A set of atoms in an excited state decays",
+  "options": [
+   "in general to any of the states with lower energy.",
+   "into a lower state only when excited by an external electric field.",
+   "all together simultaneously into a lower state.",
+   "to emit photons only when they collide."
+  ],
+  "answer": "in general to any of the states with lower energy.",
+  "finalAnswer": "(a) in general to any of the states with lower energy.",
+  "solutionSteps": [
+   "[1 mark] An excited atom can make a transition to any lower energy state, emitting a photon."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.8 (MCQ II)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "An ionised H-molecule consists of an electron and two protons. The protons are separated by a small distance of the order of angstrom. In the ground state,",
+  "options": [
+   "the electron would not move in circular orbits.",
+   "the energy would be (2)⁴ times that of a H-atom.",
+   "the electron's orbit would go around the protons.",
+   "the molecule will soon decay in a proton and a H-atom."
+  ],
+  "answer": "the electron would not move in circular orbits. | the electron's orbit would go around the protons.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) the electron would not move in circular orbits., (c) the electron's orbit would go around the protons.",
+  "solutionSteps": [
+   "[1 mark] The electron is attracted by two separated protons, so the force is not central and its orbit is not circular (a); it moves round both protons (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.9 (MCQ II)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider aiming a beam of free electrons towards free protons. When they scatter, an electron and a proton cannot combine to produce a H-atom,",
+  "options": [
+   "because of energy conservation.",
+   "without simultaneously releasing energy in the form of radiation.",
+   "because of momentum conservation.",
+   "because of angular momentum conservation."
+  ],
+  "answer": "because of energy conservation. | without simultaneously releasing energy in the form of radiation.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) because of energy conservation., (b) without simultaneously releasing energy in the form of radiation.",
+  "solutionSteps": [
+   "[1 mark] A bound H-atom has less energy than the free pair; energy conservation forbids the combination (a) unless the excess energy is released, e.g. as radiation (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.10 (MCQ II)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The Bohr model for the spectra of a H-atom",
+  "options": [
+   "will not be applicable to hydrogen in the molecular form.",
+   "will not be applicable as it is for a He-atom.",
+   "is valid only at room temperature.",
+   "predicts continuous as well as discrete spectral lines."
+  ],
+  "answer": "will not be applicable to hydrogen in the molecular form. | will not be applicable as it is for a He-atom.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) will not be applicable to hydrogen in the molecular form., (b) will not be applicable as it is for a He-atom.",
+  "solutionSteps": [
+   "[1 mark] The model assumes one electron in a central Coulomb field of one nucleus: it does not apply to the H₂ molecule (a) or, as it is, to the two-electron He atom (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq2-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.11 (MCQ II)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Hydrogen line spectra (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The Balmer series for the H-atom can be observed",
+  "options": [
+   "if we measure the frequencies of light emitted when an excited atom falls to the ground state.",
+   "if we measure the frequencies of light emitted due to transitions between excited states and the first excited state.",
+   "in any transition in a H-atom.",
+   "as a sequence of frequencies with the higher frequencies getting closely packed."
+  ],
+  "answer": "if we measure the frequencies of light emitted due to transitions between excited states and the first excited state. | as a sequence of frequencies with the higher frequencies getting closely packed.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) if we measure the frequencies of light emitted due to transitions between excited states and the first excited state., (d) as a sequence of frequencies with the higher frequencies getting closely packed.",
+  "solutionSteps": [
+   "[1 mark] Balmer lines come from transitions ending on n = 2, the first excited state (b), and crowd together towards the series limit at higher frequencies (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq2-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.12 (MCQ II)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Let E_n = −me⁴/(8ε₀²n²h²) be the energy of the nth level of H-atom. If all the H-atoms are in the ground state and radiation of frequency (E₂ − E₁)/h falls on it,",
+  "options": [
+   "it will not be absorbed at all.",
+   "some of atoms will move to the first excited state.",
+   "all atoms will be excited to the n = 2 state.",
+   "no atoms will make a transition to the n = 3 state."
+  ],
+  "answer": "some of atoms will move to the first excited state. | no atoms will make a transition to the n = 3 state.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) some of atoms will move to the first excited state., (d) no atoms will make a transition to the n = 3 state.",
+  "solutionSteps": [
+   "[1 mark] The photon energy E₂ − E₁ exactly matches the n = 1 → 2 transition, so some atoms move to the first excited state (b); it cannot take any atom to n = 3 (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-mcq2-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.13 (MCQ II)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The simple Bohr model is not applicable to He⁴ atom because",
+  "options": [
+   "He⁴ is an inert gas.",
+   "He⁴ has neutrons in the nucleus.",
+   "He⁴ has one more electron.",
+   "electrons are not subject to central forces."
+  ],
+  "answer": "He⁴ has one more electron. | electrons are not subject to central forces.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(c) He⁴ has one more electron., (d) electrons are not subject to central forces.",
+  "solutionSteps": [
+   "[1 mark] He has two electrons (c); each feels the other's repulsion, so the force on it is not central (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.14 (VSA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The mass of a H-atom is less than the sum of the masses of a proton and electron. Why is this?",
+  "finalAnswer": "The binding energy B ≈ 13.6 eV is released when they combine; by E = mc², the atom's mass is m_p + m_e − B/c².",
+  "solutionSteps": [
+   "[1 mark] Energy B ≈ 13.6 eV (the binding energy) is released when the electron and proton form the atom.",
+   "[1 mark] By mass-energy equivalence E = mc², the mass of the atom is m_p + m_e − B/c²."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.15 (VSA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Imagine removing one electron from He⁴ and He³. Their energy levels, as worked out on the basis of Bohr model, will be very close. Explain why.",
+  "finalAnswer": "Both nuclei are very heavy compared with the electron, so the reduced mass, and hence the energy levels, are almost the same.",
+  "solutionSteps": [
+   "[1 mark] Each becomes a one-electron ion with Z = 2; the Bohr energies depend on Z and on the (reduced) electron mass.",
+   "[1 mark] Both nuclei are very heavy compared with the electron, so the reduced masses, and the levels, are almost the same."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.16 (VSA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Hydrogen line spectra (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "When an electron falls from a higher energy to a lower energy level, the difference in the energies appears in the form of electromagnetic radiation. Why cannot it be emitted as other forms of energy?",
+  "finalAnswer": "Because electrons interact only electromagnetically.",
+  "solutionSteps": [
+   "[1 mark] The electron in the atom interacts with its surroundings only through electromagnetic forces.",
+   "[1 mark] So the energy it gives up can only be carried away as electromagnetic radiation."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.17 (VSA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Would the Bohr formula for the H-atom remain unchanged if proton had a charge (+4/3)e and electron a charge (−3/4)e, where e = 1.6 × 10⁻¹⁹ C? Give reasons for your answer.",
+  "finalAnswer": "Yes, since the Bohr formula involves only the product of the charges, which is unchanged (−e²).",
+  "solutionSteps": [
+   "[1 mark] The Bohr energies E_n = −m(q₁q₂)²/(8ε₀²n²h²) involve the charges only through their product.",
+   "[1 mark] (4/3)e × (3/4)e = e², the same product, so the formula is unchanged."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.18 (VSA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider two different hydrogen atoms. The electron in each atom is in an excited state. Is it possible for the electrons to have different energies but the same orbital angular momentum according to the Bohr model?",
+  "finalAnswer": "No.",
+  "solutionSteps": [
+   "[1 mark] In the Bohr model E_n = −13.6/n² eV, so different energies mean different values of n.",
+   "[1 mark] The angular momentum is mvr = nh/(2π), so different n give different angular momenta: not possible."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-sa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.19 (SA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Positronium is just like a H-atom with the proton replaced by the positively charged anti-particle of the electron (called the positron which is as massive as the electron). What would be the ground state energy of positronium?",
+  "finalAnswer": "E₁ ≈ −6.8 eV",
+  "solutionSteps": [
+   "[1 mark] The mass m in the Bohr formula E_n = −me⁴/(8ε₀²n²h²) is the reduced mass; for H it is ≈ m_e.",
+   "[1 mark] For positronium the reduced mass is m_em_e/(m_e + m_e) = m_e/2.",
+   "[1 mark] So E₁ = −13.6/2 ≈ −6.8 eV."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Bohr formula to an unfamiliar system (positronium) with a reduced mass."
+ },
+ {
+  "id": "C12P-EXEMP-12-sa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.20 (SA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Assume that there is no repulsive force between the electrons in an atom but the force between positive and negative charges is given by Coulomb's law as usual. Under such circumstances, calculate the ground state energy of a He-atom.",
+  "finalAnswer": "Each electron has −4 × 13.6 eV, so the ground state energy is 2 × (−54.4) = −108.8 eV",
+  "solutionSteps": [
+   "[1 mark] For a nucleus of charge 2e, each electron's levels are E_n = −Z²(13.6 eV)/n² with Z = 2.",
+   "[1 mark] In the ground state each of the two electrons has E₁ = −4 × 13.6 = −54.4 eV.",
+   "[1 mark] With no repulsion, the total ground state energy is 2 × (−54.4) = −108.8 eV."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Bohr model to a hypothetical atom without electron-electron repulsion."
+ },
+ {
+  "id": "C12P-EXEMP-12-sa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.21 (SA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Using Bohr model, calculate the electric current created by the electron when the H-atom is in the ground state.",
+  "finalAnswer": "I = ev/(2πa₀) ≈ 1.05 × 10⁻³ A (v ≈ 2.2 × 10⁶ m/s, a₀ = 0.53 Å)",
+  "solutionSteps": [
+   "[1 mark] Number of revolutions per second = v/(2πa₀), where v is the electron's speed and a₀ the Bohr radius.",
+   "[1 mark] Current I = e × v/(2πa₀).",
+   "[1 mark] With v ≈ 2.2 × 10⁶ m/s and a₀ = 0.53 × 10⁻¹⁰ m: I = 1.6 × 10⁻¹⁹ × 2.2 × 10⁶/(2π × 0.53 × 10⁻¹⁰) ≈ 1.05 × 10⁻³ A."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.22 (SA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Hydrogen spectrum (quantitative)",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Show that the first few frequencies of light that is emitted when electrons fall to the nth level from levels higher than n, are approximate harmonics (i.e. in the ratio 1 : 2 : 3 ...) when n >> 1.",
+  "finalAnswer": "ν ≈ 2cRZ²p/n³ for p = 1, 2, 3 ... when p << n: in the ratio 1 : 2 : 3.",
+  "solutionSteps": [
+   "[1 mark] ν_mn = cRZ²(1/n² − 1/(n + p)²) with m = n + p.",
+   "[1 mark] For p << n: 1/(n + p)² ≈ (1/n²)(1 − 2p/n).",
+   "[1 mark] ν_mn ≈ 2cRZ²p/n³, proportional to p = 1, 2, 3: approximately harmonics."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Uses the Rydberg formula quantitatively; the 2026-27 list treats hydrogen line spectra qualitatively only (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-12-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.23 (SA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "What is the minimum energy that must be given to a H atom in ground state so that it can emit an H_γ line in Balmer series? If the angular momentum of the system is conserved, what would be the angular momentum of such H_γ photon?",
+  "finalAnswer": "13.06 eV; 3ħ = 3.18 × 10⁻³⁴ kg m² s⁻¹",
+  "solutionSteps": [
+   "[1 mark] H_γ is the transition n = 5 → n = 2, so the atom must first be raised to n = 5: energy = E₅ − E₁ = 13.6 − 0.54 = 13.06 eV.",
+   "[1 mark] Angular momentum of the photon = change in the electron's angular momentum = L₅ − L₂ = 5ħ − 2ħ = 3ħ.",
+   "[1 mark] = 3 × 1.06 × 10⁻³⁴ = 3.18 × 10⁻³⁴ kg m² s⁻¹."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-12-la-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.24 (LA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Hydrogen spectrum (quantitative, reduced mass)",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The first four spectral lines in the Lyman series of a H-atom are λ = 1218 Å, 1028 Å, 974.3 Å and 951.4 Å. If instead of Hydrogen, we consider Deuterium, calculate the shift in the wavelength of these lines.",
+  "finalAnswer": "λ_D = 0.99973 λ_H: 1217.7 Å, 1027.7 Å, 974.04 Å, 951.143 Å",
+  "solutionSteps": [
+   "[1 mark] The reduced mass for H is μ_H = m_e/(1 + m_e/M) and for D is μ_D = m_e/(1 + m_e/(2M)).",
+   "[1 mark] Line frequencies are proportional to μ, so λ ∝ 1/μ.",
+   "[1 mark] λ_D/λ_H = μ_H/μ_D = (1 + m_e/(2M))/(1 + m_e/M) ≈ 1 − 1/(2 × 1840).",
+   "[1 mark] λ_D ≈ 0.99973 λ_H.",
+   "[1 mark] The lines become 1217.7 Å, 1027.7 Å, 974.04 Å and 951.143 Å."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Isotope shift of hydrogen lines with the reduced mass: quantitative spectra, which the 2026-27 list treats qualitatively only (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-12-la-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.25 (LA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Hydrogen spectrum (quantitative, reduced mass)",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Deuterium was discovered in 1932 by Harold Urey by measuring the small change in wavelength for a particular transition in ¹H and ²H. This is because the wavelength of transition depends to a certain extent on the nuclear mass. If nuclear motion is taken into account then the electrons and nucleus revolve around their common centre of mass. Such a system is equivalent to a single particle with a reduced mass μ, revolving around the nucleus at a distance equal to the electron-nucleus separation. Here μ = m_eM/(m_e + M) where M is the nuclear mass and m_e is the electronic mass. Estimate the percentage difference in wavelength for the 1st line of the Lyman series in ¹H and ²H. (Mass of ¹H nucleus is 1.6725 × 10⁻²⁷ kg, mass of ²H nucleus is 3.3374 × 10⁻²⁷ kg, mass of electron = 9.109 × 10⁻³¹ kg.)",
+  "finalAnswer": "≈ 2.714 × 10⁻² %",
+  "solutionSteps": [
+   "[1 mark] E_n = −μZ²e⁴/(8ε₀²h²n²), so the wavelength of the first Lyman line λ = (8ε₀²h³c/(μe⁴)) × (4/3) ∝ 1/μ.",
+   "[1 mark] Percentage difference = (λ_H − λ_D)/λ_H × 100 = (μ_D − μ_H)/μ_D × 100.",
+   "[1 mark] = [(1 + m_e/M_H)/(1 + m_e/M_D) − 1] × 100 ≈ m_e(1/M_H − 1/M_D) × 100, since m_e << M_H < M_D.",
+   "[1 mark] = 9.1 × 10⁻³¹ × (1/1.6725 × 10⁻²⁷ − 1/3.3374 × 10⁻²⁷) × 100.",
+   "[1 mark] = 9.1 × 10⁻⁴ × (0.5979 − 0.2996) × 100 ≈ 2.714 × 10⁻² %."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Isotope shift with the reduced mass: quantitative spectra, which the 2026-27 list treats qualitatively only (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-12-la-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.26 (LA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "If a proton had a radius R and the charge was uniformly distributed, calculate using Bohr theory, the ground state energy of a H-atom when (i) R = 0.1 Å, and (ii) R = 10 Å.",
+  "finalAnswer": "(i) −13.6 eV, as for a point nucleus (R < r_B) (ii) about −3.83 eV",
+  "solutionSteps": [
+   "[1 mark] Point nucleus: r_B = 4πε₀ħ²/(me²) = 0.51 Å, PE = −27.2 eV, KE = 13.6 eV, total −13.6 eV.",
+   "[1 mark] (i) R = 0.1 Å < r_B: the electron orbits outside the charge, which acts as a point charge: E = −13.6 eV.",
+   "[1 mark] (ii) R = 10 Å >> r_B: the electron moves inside the sphere and sees only the charge e(r′/R)³: mv²/r′ = e²r′/(4πε₀R³) with mvr′ = ħ gives r′_B⁴ = (0.51 Å)R³, i.e. r′_B ≈ (510)^(1/4) Å ≈ 4.75 Å < R.",
+   "[1 mark] KE = ħ²/(2mr′_B²) = 13.6 eV × (0.51/4.75)² ≈ 0.16 eV.",
+   "[1 mark] PE inside a uniform sphere = −(e²/(8πε₀R))(3 − r′_B²/R²); with the book's numbers the total ground state energy ≈ −3.83 eV."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Bohr model to an unfamiliar nucleus (a charged sphere of finite radius)."
+ },
+ {
+  "id": "C12P-EXEMP-12-la-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.27 (LA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "In the Auger process an atom makes a transition to a lower state without emitting a photon. The excess energy is transferred to an outer electron which may be ejected by the atom. (This is called an Auger electron.) Assuming the nucleus to be massive, calculate the kinetic energy of an n = 4 Auger electron emitted by Chromium by absorbing the energy from a n = 2 to n = 1 transition.",
+  "finalAnswer": "5385.6 eV",
+  "solutionSteps": [
+   "[1 mark] The nucleus is massive, so the recoil is negligible and the whole transition energy goes to the Auger electron. Take Bohr levels E_n = −Z²R/n² with Z = 24 (R = 13.6 eV).",
+   "[1 mark] Energy released in n = 2 → 1: ΔE = Z²R(1 − 1/4) = (3/4)Z²R.",
+   "[1 mark] Energy needed to eject an n = 4 electron: Z²R/16.",
+   "[1 mark] KE = Z²R(3/4 − 1/16) = (11/16)Z²R.",
+   "[1 mark] = (11/16) × 24 × 24 × 13.6 eV = 5385.6 eV."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Bohr energy levels to an unfamiliar process (the Auger effect) in a heavy atom."
+ },
+ {
+  "id": "C12P-EXEMP-12-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 12, Q12.29 (LA)",
+  "chapter": "Chapter-12: Atoms",
+  "topicKey": "c12-phys-atoms",
+  "subtopic": "Bohr model of the hydrogen atom",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The Bohr model for the H-atom relies on the Coulomb's law of electrostatics. Coulomb's law has not directly been verified for very short distances of the order of angstroms. Supposing Coulomb's law between two opposite charges +q₁, −q₂ is modified to |F| = q₁q₂/(4πε₀r²) for r ≥ R₀ and |F| = (q₁q₂/(4πε₀))(1/R₀²)(R₀/r)^ε for r ≤ R₀. Calculate in such a case, the ground state energy of a H-atom, if ε = 0.1, R₀ = 1 Å.",
+  "finalAnswer": "About −11.4 eV (KE 5.9 eV, PE −17.3 eV; r₁ ≈ 0.08 nm < R₀)",
+  "solutionSteps": [
+   "[1 mark] For r ≤ R₀ write F = ΛR₀^δ/r^(2+δ) with δ = ε − 2 = −1.9 and Λ = e²/(4πε₀) = 23.04 × 10⁻²⁹ J m: mv²/r = ΛR₀^δ/r^(2+δ).",
+   "[1 mark] With mvr = nħ: r_n = [n²ħ²/(mΛR₀^δ)]^(1/(1−δ)); for n = 1, r₁ ≈ 8 × 10⁻¹¹ m = 0.08 nm (< R₀, so the modified law applies).",
+   "[1 mark] v₁ = ħ/(mr₁) ≈ 1.44 × 10⁶ m/s, so KE = ½mv₁² ≈ 9.43 × 10⁻¹⁹ J = 5.9 eV.",
+   "[1 mark] PE = −Λ/R₀ (from infinity to R₀) plus the work of the modified force from R₀ to r₁, which the book evaluates as (2.3 × 10⁻¹⁸/0.9)[(0.8)^(0.9) − 1.9] J = −17.3 eV.",
+   "[1 mark] Total energy = 5.9 − 17.3 = −11.4 eV."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Bohr model with a modified force law to test a hypothesis."
+ }
+]

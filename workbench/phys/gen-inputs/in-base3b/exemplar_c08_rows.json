@@ -1,0 +1,714 @@
+[
+ {
+  "id": "C12P-EXEMP-8-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.1 (MCQ I)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic spectrum and uses",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "One requires 11 eV of energy to dissociate a carbon monoxide molecule into carbon and oxygen atoms. The minimum frequency of the appropriate electromagnetic radiation to achieve the dissociation lies in",
+  "options": [
+   "visible region.",
+   "infrared region.",
+   "ultraviolet region.",
+   "microwave region."
+  ],
+  "answer": "ultraviolet region.",
+  "finalAnswer": "(c) ultraviolet region.",
+  "solutionSteps": [
+   "[1 mark] ν = E/h = 11 × 1.6 × 10⁻¹⁹/6.63 × 10⁻³⁴ ≈ 2.7 × 10¹⁵ Hz (λ ≈ 113 nm), which lies in the ultraviolet region."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.3 (MCQ I)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Light with an energy flux of 20 W/cm² falls on a non-reflecting surface at normal incidence. If the surface has an area of 30 cm², the total momentum delivered (for complete absorption) during 30 minutes is",
+  "options": [
+   "36 × 10⁻⁵ kg m/s.",
+   "36 × 10⁻⁴ kg m/s.",
+   "108 × 10⁴ kg m/s.",
+   "1.08 × 10⁷ kg m/s."
+  ],
+  "answer": "36 × 10⁻⁴ kg m/s.",
+  "finalAnswer": "(b) 36 × 10⁻⁴ kg m/s.",
+  "solutionSteps": [
+   "[1 mark] Energy U = 20 × 30 × 1800 = 1.08 × 10⁶ J; for complete absorption p = U/c = 1.08 × 10⁶/(3 × 10⁸) = 36 × 10⁻⁴ kg m/s."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.4 (MCQ I)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The electric field intensity produced by the radiations coming from a 100 W bulb at a 3 m distance is E. The electric field intensity produced by the radiations coming from a 50 W bulb at the same distance is",
+  "options": [
+   "E/2.",
+   "2E.",
+   "E/√2.",
+   "√2 E."
+  ],
+  "answer": "E/√2.",
+  "finalAnswer": "(c) E/√2.",
+  "solutionSteps": [
+   "[1 mark] Intensity ∝ E₀² and, at a fixed distance, ∝ P; so E ∝ √P and halving the power gives E/√2."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.5 (MCQ I)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "If E and B represent electric and magnetic field vectors of the electromagnetic wave, the direction of propagation of electromagnetic wave is along",
+  "options": [
+   "E.",
+   "B.",
+   "B × E.",
+   "E × B."
+  ],
+  "answer": "E × B.",
+  "finalAnswer": "(d) E × B.",
+  "solutionSteps": [
+   "[1 mark] An EM wave travels along E × B, perpendicular to both fields."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.6 (MCQ I)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The ratio of contributions made by the electric field and magnetic field components to the intensity of an EM wave is",
+  "options": [
+   "c : 1",
+   "c² : 1",
+   "1 : 1",
+   "√c : 1"
+  ],
+  "answer": "1 : 1",
+  "finalAnswer": "(c) 1 : 1",
+  "solutionSteps": [
+   "[1 mark] The energy densities ½ε₀E² and B²/(2μ₀) are equal since E = cB and c² = 1/(μ₀ε₀), so the ratio is 1 : 1."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq1-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.7 (MCQ I)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "An EM wave radiates outwards from a dipole antenna, with E₀ as the amplitude of its electric field vector. The electric field E₀ which transports significant energy from the source falls off as",
+  "options": [
+   "1/r³",
+   "1/r²",
+   "1/r",
+   "remains constant."
+  ],
+  "answer": "1/r",
+  "finalAnswer": "(c) 1/r",
+  "solutionSteps": [
+   "[1 mark] The radiated power spreads over a sphere of area 4πr², so the intensity ∝ 1/r² and the amplitude E₀ ∝ 1/r."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.9 (MCQ II)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "An electromagnetic wave travelling along z-axis is given as E = E₀ cos(kz − ωt). Choose the correct options from the following:",
+  "options": [
+   "The associated magnetic field is given as B = (1/c) k̂ × E = (1/ω)(k × E).",
+   "The electromagnetic field can be written in terms of the associated magnetic field as E = c (B × k̂).",
+   "k̂ · E = 0, k̂ · B = 0.",
+   "k̂ × E = 0."
+  ],
+  "answer": "The associated magnetic field is given as B = (1/c) k̂ × E = (1/ω)(k × E). | The electromagnetic field can be written in terms of the associated magnetic field as E = c (B × k̂). | k̂ · E = 0, k̂ · B = 0.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) The associated magnetic field is given as B = (1/c) k̂ × E = (1/ω)(k × E)., (b) The electromagnetic field can be written in terms of the associated magnetic field as E = c (B × k̂)., (c) k̂ · E = 0, k̂ · B = 0.",
+  "solutionSteps": [
+   "[1 mark] B = (1/c)k̂ × E (a), equivalently E = c(B × k̂) (b), and both fields are transverse: k̂ · E = k̂ · B = 0 (c); k̂ × E ≠ 0."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.10 (MCQ II)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A plane electromagnetic wave propagating along x direction can have the following pairs of E and B",
+  "options": [
+   "E_x, B_y.",
+   "E_y, B_z.",
+   "B_x, E_y.",
+   "E_z, B_y."
+  ],
+  "answer": "E_y, B_z. | E_z, B_y.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) E_y, B_z., (d) E_z, B_y.",
+  "solutionSteps": [
+   "[1 mark] E and B must both be perpendicular to x and to each other, with E × B along x: (E_y, B_z) and (E_z, B_y)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq2-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.11 (MCQ II)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic spectrum and uses",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A charged particle oscillates about its mean equilibrium position with a frequency of 10⁹ Hz. The electromagnetic waves produced:",
+  "options": [
+   "will have frequency of 10⁹ Hz.",
+   "will have frequency of 2 × 10⁹ Hz.",
+   "will have a wavelength of 0.3 m.",
+   "fall in the region of radiowaves."
+  ],
+  "answer": "will have frequency of 10⁹ Hz. | will have a wavelength of 0.3 m. | fall in the region of radiowaves.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) will have frequency of 10⁹ Hz., (c) will have a wavelength of 0.3 m., (d) fall in the region of radiowaves.",
+  "solutionSteps": [
+   "[1 mark] The wave has the oscillator's frequency, 10⁹ Hz (a); λ = c/ν = 3 × 10⁸/10⁹ = 0.3 m (c), in the radio-wave region (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq2-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.12 (MCQ II)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "The source of electromagnetic waves can be a charge",
+  "options": [
+   "moving with a constant velocity.",
+   "moving in a circular orbit.",
+   "at rest.",
+   "falling in an electric field."
+  ],
+  "answer": "moving in a circular orbit. | falling in an electric field.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) moving in a circular orbit., (d) falling in an electric field.",
+  "solutionSteps": [
+   "[1 mark] Only an accelerated charge radiates: one moving in a circle (b) or falling in an electric field (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-mcq2-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.13 (MCQ II)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "An EM wave of intensity I falls on a surface kept in vacuum and exerts radiation pressure p on it. Which of the following are true?",
+  "options": [
+   "Radiation pressure is I/c if the wave is totally absorbed.",
+   "Radiation pressure is I/c if the wave is totally reflected.",
+   "Radiation pressure is 2I/c if the wave is totally reflected.",
+   "Radiation pressure is in the range I/c < p < 2I/c for real surfaces."
+  ],
+  "answer": "Radiation pressure is I/c if the wave is totally absorbed. | Radiation pressure is 2I/c if the wave is totally reflected. | Radiation pressure is in the range I/c < p < 2I/c for real surfaces.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) Radiation pressure is I/c if the wave is totally absorbed., (c) Radiation pressure is 2I/c if the wave is totally reflected., (d) Radiation pressure is in the range I/c < p < 2I/c for real surfaces.",
+  "solutionSteps": [
+   "[1 mark] Total absorption: p = I/c (a); total reflection reverses the momentum: p = 2I/c (c); a real surface partly reflects: I/c < p < 2I/c (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.14 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Why is the orientation of the portable radio with respect to broadcasting station important?",
+  "finalAnswer": "EM waves are plane polarised, so the receiving antenna must be parallel to the electric (or magnetic) field of the wave.",
+  "solutionSteps": [
+   "[1 mark] The broadcast EM waves are plane polarised: E oscillates in a fixed direction.",
+   "[1 mark] The receiving antenna picks up the signal best when it is parallel to the electric (or magnetic) part of the wave, so its orientation matters."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Explains an everyday observation (radio orientation) from a property of EM waves."
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.15 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic spectrum and uses",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Why does a microwave oven heat up a food item containing water molecules most efficiently?",
+  "finalAnswer": "The frequency of the microwaves matches the resonant frequency of water molecules.",
+  "solutionSteps": [
+   "[1 mark] The microwave frequency matches the resonant frequency of the water molecules.",
+   "[1 mark] The molecules absorb energy efficiently, vibrate/rotate strongly and heat the food."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.16 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Displacement current",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The charge on a parallel plate capacitor varies as q = q₀ cos 2πνt. The plates are very large and close together (area = A, separation = d). Neglecting the edge effects, find the displacement current through the capacitor.",
+  "finalAnswer": "i_D = −2πνq₀ sin 2πνt",
+  "solutionSteps": [
+   "[1 mark] The displacement current between the plates equals the conduction current in the leads: i_D = i_C = dq/dt.",
+   "[1 mark] i_D = d(q₀ cos 2πνt)/dt = −2πνq₀ sin 2πνt."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.17 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Displacement current",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A variable frequency a.c. source is connected to a capacitor. How will the displacement current change with decrease in frequency?",
+  "finalAnswer": "It will decrease.",
+  "solutionSteps": [
+   "[1 mark] On decreasing the frequency the reactance X_C = 1/(ωC) increases, so the conduction current decreases.",
+   "[1 mark] The displacement current equals the conduction current (i_D = i_C), so it also decreases."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.18 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The magnetic field of a beam emerging from a filter facing a floodlight is given by B = 12 × 10⁻⁸ sin(1.20 × 10⁷ z − 3.60 × 10¹⁵ t) T. What is the average intensity of the beam?",
+  "finalAnswer": "1.71 W/m²",
+  "solutionSteps": [
+   "[1 mark] Average intensity I = cB₀²/(2μ₀).",
+   "[1 mark] I = 3 × 10⁸ × (12 × 10⁻⁸)²/(2 × 1.26 × 10⁻⁶) = 1.71 W/m²."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.19 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Poynting vector",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Poynting vector S is defined as a vector whose magnitude is equal to the wave intensity and whose direction is along the direction of wave propagation. Mathematically, it is given by S = (1/μ₀)E × B. Show the nature of S vs t graph.",
+  "finalAnswer": "S ∝ sin²(kz − ωt): a curve between zero and its maximum, repeating with period T/2 (never negative).",
+  "solutionSteps": [
+   "[1 mark] With E and B in phase, S = (1/μ₀)E₀B₀ sin²(kz − ωt) ≥ 0.",
+   "[1 mark] Diagram: S against t - a series of identical non-negative humps between 0 and E₀B₀/μ₀, two per period T."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The Poynting vector is not named in the 2026-27 Class XII list (EM waves: characteristics and transverse nature, qualitative idea only)."
+ },
+ {
+  "id": "C12P-EXEMP-8-vsa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.20 (VSA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Professor C.V. Raman surprised his students by suspending freely a tiny light ball in a transparent vacuum chamber by shining a laser beam on it. Which property of EM waves was he exhibiting? Give one more example of this property.",
+  "finalAnswer": "EM waves exert radiation pressure (carry momentum); e.g. the tails of comets point away from the Sun due to solar radiation.",
+  "solutionSteps": [
+   "[1 mark] He was showing that EM waves carry momentum and exert radiation pressure.",
+   "[1 mark] Another example: the tail of a comet points away from the Sun because of the pressure of solar radiation."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies the property behind a demonstration and transfers it to another phenomenon."
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.21 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Displacement current",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Show that the magnetic field B at a point in between the plates of a parallel-plate capacitor during charging is B = (μ₀ε₀r/2) dE/dt (symbols having usual meaning).",
+  "finalAnswer": "B = (μ₀ε₀r/2) dE/dt",
+  "solutionSteps": [
+   "[1 mark] Ampere-Maxwell law on a circle of radius r between the plates (no conduction current there): B × 2πr = μ₀i_D = μ₀ε₀ dφ_E/dt.",
+   "[1 mark] Flux through the circle φ_E = E × πr², so dφ_E/dt = πr² dE/dt.",
+   "[1 mark] B × 2πr = μ₀ε₀πr² dE/dt, so B = (μ₀ε₀r/2) dE/dt."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.22 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic spectrum and uses",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Electromagnetic waves with wavelength (i) λ₁ is used in satellite communication. (ii) λ₂ is used to kill germs in water purifiers. (iii) λ₃ is used to detect leakage of oil in underground pipelines. (iv) λ₄ is used to improve visibility in runways during fog and mist conditions. (a) Identify and name the part of electromagnetic spectrum to which these radiations belong. (b) Arrange these wavelengths in ascending order of their magnitude. (c) Write one more application of each.",
+  "finalAnswer": "(a) λ₁ microwave, λ₂ UV, λ₃ X-rays, λ₄ infrared (b) λ₃ < λ₂ < λ₄ < λ₁ (c) microwave: radar; UV: LASIK eye surgery; X-rays: detecting bone fractures; infrared: optical communication",
+  "solutionSteps": [
+   "[1 mark] (a) λ₁: microwaves; λ₂: ultraviolet; λ₃: X-rays; λ₄: infrared.",
+   "[1 mark] (b) λ₃ < λ₂ < λ₄ < λ₁.",
+   "[1 mark] (c) Microwaves: radar; UV: LASIK eye surgery; X-rays: detecting bone fractures; infrared: optical communication."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies spectral regions from their applications and extends to other uses."
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.23 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Poynting vector",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Show that the average value of radiant flux density 'S' over a single period 'T' is given by S = (1/(2cμ₀))E₀².",
+  "finalAnswer": "S_av = (1/(2cμ₀))E₀²",
+  "solutionSteps": [
+   "[1 mark] S = c²ε₀(E × B) = c²ε₀E₀B₀ cos²(kx − ωt).",
+   "[1 mark] Average of cos² over a period is ½: S_av = ½c²ε₀E₀B₀.",
+   "[1 mark] With B₀ = E₀/c and ε₀ = 1/(μ₀c²): S_av = ½cε₀E₀² = E₀²/(2cμ₀)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The Poynting vector (radiant flux density S = E × B/μ₀) is not named in the 2026-27 Class XII list."
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.24 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Displacement current",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "You are given a 2 μF parallel plate capacitor. How would you establish an instantaneous displacement current of 1 mA in the space between its plates?",
+  "finalAnswer": "Apply a varying potential difference changing at dV/dt = 5 × 10² V/s.",
+  "solutionSteps": [
+   "[1 mark] i_D = i_C = C dV/dt.",
+   "[1 mark] dV/dt = i_D/C = 1 × 10⁻³/(2 × 10⁻⁶) = 5 × 10² V/s.",
+   "[1 mark] So apply a potential difference that changes at the rate of 5 × 10² V/s across the capacitor."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Designs a way to produce a required displacement current."
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.25 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Show that the radiation pressure exerted by an EM wave of intensity I on a surface kept in vacuum is I/c.",
+  "finalAnswer": "P = I/c",
+  "solutionSteps": [
+   "[1 mark] Pressure P = F/A = (1/A)(Δp/Δt), the rate of change of momentum per unit area.",
+   "[1 mark] For complete absorption Δp = U/c, where U is the energy delivered in time Δt.",
+   "[1 mark] P = U/(AΔt c) = I/c, since intensity I = U/(AΔt)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.26 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "What happens to the intensity of light from a bulb if the distance from the bulb is doubled? As a laser beam travels across the length of a room, its intensity essentially remains constant. What geometrical characteristic of a LASER beam is responsible for the constant intensity which is missing in the case of light from the bulb?",
+  "finalAnswer": "It becomes one-fourth; a laser beam is highly parallel (does not spread), so its intensity stays constant.",
+  "solutionSteps": [
+   "[1 mark] Light from a bulb spreads over a sphere of area 4πr², so I ∝ 1/r².",
+   "[1 mark] Doubling the distance reduces the intensity to one-fourth.",
+   "[1 mark] A laser beam is highly directional (parallel) and does not spread, so its intensity stays essentially constant."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Explains a contrast between two sources (bulb and laser) by a geometric property."
+ },
+ {
+  "id": "C12P-EXEMP-8-sa-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.27 (SA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Even though an electric field E exerts a force qE on a charged particle, yet the electric field of an EM wave does not contribute to the radiation pressure (but transfers energy). Explain.",
+  "finalAnswer": "The electric field of the wave oscillates, so the electric force it exerts averages to zero over whole cycles; it cannot give a steady push.",
+  "solutionSteps": [
+   "[1 mark] The electric field of an EM wave is an oscillating field, and so is the electric force qE it exerts.",
+   "[1 mark] Its direction reverses every half cycle, so averaged over an integral number of cycles the force is zero.",
+   "[1 mark] Hence the electric field gives no net push (no radiation pressure), though it does transfer energy."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-la-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.28 (LA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Poynting vector",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "An infinitely long thin wire carrying a uniform linear static charge density λ is placed along the z-axis (Fig. 8.1). The wire is set into motion along its length with a uniform velocity v = v k̂. Calculate the Poynting vector S = (1/μ₀)(E × B).",
+  "finalAnswer": "S = −(λ²v/(4π²ε₀a²)) k̂",
+  "solutionSteps": [
+   "[1 mark] At distance a: E = (λ/(2πε₀a)) ê_s (radial).",
+   "[1 mark] The moving charge is a current i = λv: B = (μ₀λv/(2πa)) ê_φ.",
+   "[1 mark] S = (1/μ₀)(E × B).",
+   "[1 mark] = (1/μ₀)(λ/(2πε₀a))(μ₀λv/(2πa)) (ê_s × ê_φ) with the book's orientation of axes.",
+   "[1 mark] S = −(λ²v/(4π²ε₀a²)) k̂."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The Poynting vector is not named in the 2026-27 Class XII list."
+ },
+ {
+  "id": "C12P-EXEMP-8-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.29 (LA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Displacement current",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Sea water at frequency ν = 4 × 10⁸ Hz has permittivity ε ≈ 80ε₀, permeability μ ≈ μ₀ and resistivity ρ = 0.25 Ω m. Imagine a parallel plate capacitor immersed in sea water and driven by an alternating voltage source V(t) = V₀ sin(2πνt). What fraction of the conduction current density is the displacement current density?",
+  "finalAnswer": "J_d₀/J_c₀ = 2πνερ = 4/9",
+  "solutionSteps": [
+   "[1 mark] With plate separation d: E = (V₀/d) sin(2πνt).",
+   "[1 mark] Conduction current density (Ohm's law): J_c = E/ρ = (V₀/(ρd)) sin(2πνt), amplitude J_c₀ = V₀/(ρd).",
+   "[1 mark] Displacement current density: J_d = ε ∂E/∂t = (2πνεV₀/d) cos(2πνt), amplitude J_d₀ = 2πνεV₀/d.",
+   "[1 mark] J_d₀/J_c₀ = 2πνερ = 2π × 80ε₀ × 0.25 × 4 × 10⁸.",
+   "[1 mark] = 4/9 ≈ 0.44."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Compares displacement and conduction currents for a real medium (sea water) at a given frequency."
+ },
+ {
+  "id": "C12P-EXEMP-8-la-30",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.30 (LA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Displacement current",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A long straight cable of length l is placed symmetrically along z-axis and has radius a (<< l). The cable consists of a thin wire and a co-axial conducting tube. An alternating current I(t) = I₀ sin(2πνt) flows down the central thin wire and returns along the co-axial conducting tube. The induced electric field at a distance s from the wire inside the cable is E(s, t) = μ₀I₀ν cos(2πνt) ln(s/a) k̂. (i) Calculate the displacement current density inside the cable. (ii) Integrate the displacement current density across the cross-section of the cable to find the total displacement current I_d. (iii) Compare the conduction current I₀ with the displacement current I₀ᵈ.",
+  "finalAnswer": "(i) J_d = (2πI₀/λ²) ln(a/s) sin(2πνt) k̂ (ii) I_d = (πa/λ)² I₀ sin(2πνt) (iii) I₀ᵈ/I₀ = (πa/λ)², very small since a << λ",
+  "solutionSteps": [
+   "[1 mark] (i) J_d = ε₀ ∂E/∂t = −ε₀μ₀I₀ν × 2πν sin(2πνt) ln(s/a) k̂.",
+   "[1 mark] With ε₀μ₀ = 1/c² and c/ν = λ: J_d = (2πI₀/λ²) ln(a/s) sin(2πνt) k̂.",
+   "[1 mark] (ii) I_d = ∫₀ᵃ J_d 2πs ds = (4π²I₀/λ²) sin(2πνt) ∫₀ᵃ s ln(a/s) ds, and ∫₀ᵃ s ln(a/s) ds = a²/4.",
+   "[1 mark] I_d = (πa/λ)² I₀ sin(2πνt).",
+   "[1 mark] (iii) I₀ᵈ/I₀ = (πa/λ)²: since a << λ the displacement current is negligible compared with the conduction current."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-8-la-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.31 (LA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A plane EM wave travelling in vacuum along z direction is given by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. (i) Evaluate ∮ E · dl over the rectangular loop 1234 shown in Fig 8.2. (ii) Evaluate ∫ B · ds over the surface bounded by loop 1234. (iii) Use the equation ∮ E · dl = −dφ_B/dt to prove E₀/B₀ = c. (iv) By using a similar process and the equation ∮ B · dl = μ₀I + ε₀μ₀ dφ_E/dt, prove that c = 1/√(μ₀ε₀).",
+  "finalAnswer": "(i) E₀h[sin(kz₂ − ωt) − sin(kz₁ − ωt)] (ii) −(B₀h/k)[cos(kz₂ − ωt) − cos(kz₁ − ωt)] (iii) E₀/B₀ = ω/k = c (iv) c = 1/√(μ₀ε₀)",
+  "solutionSteps": [
+   "[1 mark] (i) Only the sides parallel to x contribute: ∮ E · dl = E₀h[sin(kz₂ − ωt) − sin(kz₁ − ωt)].",
+   "[1 mark] (ii) With strips ds = h dz: φ_B = ∫ B₀ sin(kz − ωt) h dz from z₁ to z₂ = −(B₀h/k)[cos(kz₂ − ωt) − cos(kz₁ − ωt)].",
+   "[1 mark] (iii) −dφ_B/dt = (B₀hω/k)[sin(kz₂ − ωt) − sin(kz₁ − ωt)]; equating with (i): E₀ = B₀ω/k, i.e. E₀/B₀ = c.",
+   "[1 mark] (iv) For a loop in the y-z plane: ∮ B · dl = B₀h[sin(kz₁ − ωt) − sin(kz₂ − ωt)] and dφ_E/dt = (E₀hω/k)[sin(kz₁ − ωt) − sin(kz₂ − ωt)].",
+   "[1 mark] In vacuum I = 0: B₀ = μ₀ε₀E₀ω/k = μ₀ε₀E₀c, so with E₀/B₀ = c: c² = 1/(μ₀ε₀), c = 1/√(μ₀ε₀)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A rectangular loop 1234 in the x-z plane between z₁ and z₂ with sides of height h along x, in a wave with E along x and B along y.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-8-la-32",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 8, Q8.32 (LA)",
+  "chapter": "Chapter-8: Electromagnetic Waves",
+  "topicKey": "c12-phys-electromagnetic-waves",
+  "subtopic": "Electromagnetic waves and their characteristics",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A plane EM wave travelling along z direction is described by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. Show that (i) the average energy density of the wave is given by u_av = ¼ε₀E₀² + (1/4)(B₀²/μ₀). (ii) The time averaged intensity of the wave is given by I_av = ½cε₀E₀².",
+  "finalAnswer": "(i) u_av = ¼ε₀E₀² + B₀²/(4μ₀) (ii) I_av = ½cε₀E₀²",
+  "solutionSteps": [
+   "[1 mark] (i) Energy density u = ½ε₀E² + B²/(2μ₀).",
+   "[1 mark] The time averages of sin² over whole cycles are ½: (E²)_av = E₀²/2 and (B²)_av = B₀²/2.",
+   "[1 mark] u_av = ¼ε₀E₀² + B₀²/(4μ₀).",
+   "[1 mark] (ii) With B₀ = E₀/c and c² = 1/(μ₀ε₀): B₀²/(4μ₀) = E₀²/(4μ₀c²) = ¼ε₀E₀², so u_av = ½ε₀E₀².",
+   "[1 mark] Intensity I_av = u_av c = ½cε₀E₀²."
+  ],
+  "isCompetencyBased": false
+ }
+]

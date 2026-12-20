@@ -1,0 +1,609 @@
+[
+ {
+  "id": "C12P-EXEMP-5-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.1 (MCQ I)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Toroid",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A toroid of n turns, mean radius R and cross-sectional radius a carries current I. It is placed on a horizontal table taken as x-y plane. Its magnetic moment m",
+  "options": [
+   "is non-zero and points in the z-direction by symmetry.",
+   "points along the axis of the toroid (m = mφ̂).",
+   "is zero, otherwise there would be a field falling as 1/r³ at large distances outside the toroid.",
+   "is pointing radially outwards."
+  ],
+  "answer": "is zero, otherwise there would be a field falling as 1/r³ at large distances outside the toroid.",
+  "finalAnswer": "(c) is zero, otherwise there would be a field falling as 1/r³ at large distances outside the toroid.",
+  "solutionSteps": [
+   "[1 mark] The field of a toroid is confined inside it; a non-zero moment would give a dipole field ∝ 1/r³ outside, so m = 0."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The toroid is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Toroid)."
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.2 (MCQ I)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Earth's magnetism",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The magnetic field of Earth can be modelled by that of a point dipole placed at the centre of the Earth. The dipole axis makes an angle of 11.3° with the axis of Earth. At Mumbai, declination is nearly zero. Then,",
+  "options": [
+   "the declination varies between 11.3° W to 11.3° E.",
+   "the least declination is 0°.",
+   "the plane defined by dipole axis and Earth axis passes through Greenwich.",
+   "declination averaged over Earth must be always negative."
+  ],
+  "answer": "the declination varies between 11.3° W to 11.3° E.",
+  "finalAnswer": "(a) the declination varies between 11.3° W to 11.3° E.",
+  "solutionSteps": [
+   "[1 mark] With the dipole axis tilted 11.3° from the rotation axis, the declination ranges from 11.3° W to 11.3° E."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Earth's magnetism is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Earth's magnetism)."
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.3 (MCQ I)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "In a permanent magnet at room temperature",
+  "options": [
+   "magnetic moment of each molecule is zero.",
+   "the individual molecules have non-zero magnetic moment which are all perfectly aligned.",
+   "domains are partially aligned.",
+   "domains are all perfectly aligned."
+  ],
+  "answer": "domains are partially aligned.",
+  "finalAnswer": "(c) domains are partially aligned.",
+  "solutionSteps": [
+   "[1 mark] A permanent magnet is a ferromagnet whose domains are partially aligned at room temperature (thermal agitation prevents perfect alignment)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.4 (MCQ I)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider the two idealised systems: (i) a parallel plate capacitor with large plates and small separation and (ii) a long solenoid of length L >> R, radius of cross-section. In (i) E is ideally treated as a constant between plates and zero outside. In (ii) magnetic field is constant inside the solenoid and zero outside. These idealised assumptions, however, contradict fundamental laws as below:",
+  "options": [
+   "case (i) contradicts Gauss's law for electrostatic fields.",
+   "case (ii) contradicts Gauss's law for magnetic fields.",
+   "case (i) agrees with ∮ E · dl = 0.",
+   "case (ii) contradicts ∮ H · dl = I_en."
+  ],
+  "answer": "case (ii) contradicts Gauss's law for magnetic fields.",
+  "finalAnswer": "(b) case (ii) contradicts Gauss's law for magnetic fields.",
+  "solutionSteps": [
+   "[1 mark] Lines of B never end; a field that is uniform inside and abruptly zero outside the ends of the solenoid would make lines of B end, contradicting Gauss's law for magnetism (∮ B · dS = 0). The capacitor field lines can end on charges."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.5 (MCQ I)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A paramagnetic sample shows a net magnetisation of 8 A m⁻¹ when placed in an external magnetic field of 0.6 T at a temperature of 4 K. When the same sample is placed in an external magnetic field of 0.2 T at a temperature of 16 K, the magnetisation will be",
+  "options": [
+   "32/3 A m⁻¹",
+   "2/3 A m⁻¹",
+   "6 A m⁻¹",
+   "2.4 A m⁻¹"
+  ],
+  "answer": "2/3 A m⁻¹",
+  "finalAnswer": "(b) 2/3 A m⁻¹",
+  "solutionSteps": [
+   "[1 mark] Curie's law: M ∝ B/T, so M₂ = 8 × (0.2/0.6) × (4/16) = 8 × (1/3) × (1/4) = 2/3 A m⁻¹."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq2-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.6 (MCQ II)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "S is the surface of a lump of magnetic material.",
+  "options": [
+   "Lines of B are necessarily continuous across S.",
+   "Some lines of B must be discontinuous across S.",
+   "Lines of H are necessarily continuous across S.",
+   "Lines of H cannot all be continuous across S."
+  ],
+  "answer": "Lines of B are necessarily continuous across S. | Lines of H cannot all be continuous across S.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) Lines of B are necessarily continuous across S., (d) Lines of H cannot all be continuous across S.",
+  "solutionSteps": [
+   "[1 mark] Lines of B are closed loops, so they are continuous across any surface (a); H = B/μ₀ − M changes abruptly where the magnetisation M starts, so lines of H cannot all be continuous (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq2-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.7 (MCQ II)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Remembering",
+  "questionText": "The primary origin(s) of magnetism lies in",
+  "options": [
+   "atomic currents.",
+   "Pauli exclusion principle.",
+   "polar nature of molecules.",
+   "intrinsic spin of electron."
+  ],
+  "answer": "atomic currents. | intrinsic spin of electron.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) atomic currents., (d) intrinsic spin of electron.",
+  "solutionSteps": [
+   "[1 mark] Magnetic moments come from the orbital motion of electrons (atomic currents) and their intrinsic spin."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.8 (MCQ II)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A long solenoid has 1000 turns per metre and carries a current of 1 A. It has a soft iron core of μ_r = 1000. The core is heated beyond the Curie temperature, T_c.",
+  "options": [
+   "The H field in the solenoid is (nearly) unchanged but the B field decreases drastically.",
+   "The H and B fields in the solenoid are nearly unchanged.",
+   "The magnetisation in the core reverses direction.",
+   "The magnetisation in the core diminishes by a factor of about 10⁸."
+  ],
+  "answer": "The H field in the solenoid is (nearly) unchanged but the B field decreases drastically. | The magnetisation in the core diminishes by a factor of about 10⁸.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) The H field in the solenoid is (nearly) unchanged but the B field decreases drastically., (d) The magnetisation in the core diminishes by a factor of about 10⁸.",
+  "solutionSteps": [
+   "[1 mark] H = nI is set by the current and stays the same; above T_c iron becomes paramagnetic (χ ~ 10⁻⁵ instead of ~10³), so M = χH, and B, fall drastically, M by a factor of about 10⁸, so (a) and (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.9 (MCQ II)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Essential difference between electrostatic shielding by a conducting shell and magnetostatic shielding is due to",
+  "options": [
+   "electrostatic field lines can end on charges and conductors have free charges.",
+   "lines of B can also end but conductors cannot end them.",
+   "lines of B cannot end on any material and perfect shielding is not possible.",
+   "shells of high permeability materials can be used to divert lines of B from the interior region."
+  ],
+  "answer": "electrostatic field lines can end on charges and conductors have free charges. | lines of B cannot end on any material and perfect shielding is not possible. | shells of high permeability materials can be used to divert lines of B from the interior region.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) electrostatic field lines can end on charges and conductors have free charges., (c) lines of B cannot end on any material and perfect shielding is not possible., (d) shells of high permeability materials can be used to divert lines of B from the interior region.",
+  "solutionSteps": [
+   "[1 mark] E lines end on the free charges of a conductor, giving perfect shielding (a); B lines never end, so perfect magnetic shielding is impossible (c), but high-permeability shells divert B lines round the interior (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.10 (MCQ II)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Earth's magnetism",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Let the magnetic field on earth be modelled by that of a point magnetic dipole at the centre of earth. The angle of dip at a point on the geographical equator",
+  "options": [
+   "is always zero.",
+   "can be zero at specific points.",
+   "can be positive or negative.",
+   "is bounded."
+  ],
+  "answer": "can be zero at specific points. | can be positive or negative. | is bounded.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) can be zero at specific points., (c) can be positive or negative., (d) is bounded.",
+  "solutionSteps": [
+   "[1 mark] The geographical and magnetic equators differ, so the dip on the geographical equator is zero only where they cross (b), can be of either sign (c) and stays bounded (d)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Earth's magnetism (angle of dip) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Earth's magnetism)."
+ },
+ {
+  "id": "C12P-EXEMP-5-vsa-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.11 (VSA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A proton has spin and magnetic moment just like an electron. Why then is its effect neglected in magnetism of materials?",
+  "finalAnswer": "μ_p ≈ eħ/(2m_p) while μ_e ≈ eħ/(2m_e); since m_p >> m_e, μ_e >> μ_p and the proton's contribution is negligible.",
+  "solutionSteps": [
+   "[1 mark] The magnetic moments are of order μ_e ≈ eh/(4πm_e) and μ_p ≈ eh/(4πm_p): inversely proportional to the mass.",
+   "[1 mark] m_p ≈ 1836 m_e, so μ_p is about 2000 times smaller than μ_e, and its effect on the magnetism of materials is negligible."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-vsa-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.12 (VSA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A permanent magnet in the shape of a thin cylinder of length 10 cm has M = 10⁶ A/m. Calculate the magnetisation current I_M.",
+  "finalAnswer": "I_M = 10⁵ A",
+  "solutionSteps": [
+   "[1 mark] Inside the magnet B = μ₀(H + M) with H = 0 (no free current), and the magnetisation acts like a surface current: M = I_M/l.",
+   "[1 mark] I_M = Ml = 10⁶ × 0.1 = 10⁵ A."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-vsa-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.13 (VSA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Explain quantitatively the order of magnitude difference between the diamagnetic susceptibility of N₂ (~5 × 10⁻⁹) (at STP) and Cu (~10⁻⁵).",
+  "finalAnswer": "χ ∝ density; ρ_N₂/ρ_Cu = (28 g/22.4 L)/(8 g cm⁻³) ≈ 1.6 × 10⁻⁴, close to χ_N₂/χ_Cu = 5 × 10⁻⁴: the difference is mainly due to density.",
+  "solutionSteps": [
+   "[1 mark] Diamagnetic susceptibility is proportional to the number of atoms per unit volume, i.e. to the density: ρ_N₂ = 28 g/22.4 L ≈ 1.25 × 10⁻³ g cm⁻³, ρ_Cu ≈ 8 g cm⁻³.",
+   "[1 mark] ρ_N₂/ρ_Cu ≈ 1.6 × 10⁻⁴, comparable to χ_N₂/χ_Cu = 5 × 10⁻⁴: the difference is mainly accounted for by the density."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Accounts for an observed difference between two materials by an order-of-magnitude estimate."
+ },
+ {
+  "id": "C12P-EXEMP-5-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.14 (VSA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "From the molecular view point, discuss the temperature dependence of susceptibility for diamagnetism, paramagnetism and ferromagnetism.",
+  "finalAnswer": "Diamagnetism (induced orbital moments opposing the field) is hardly affected by temperature; para- and ferromagnetism come from aligning atomic moments, which thermal agitation disturbs, so their susceptibilities decrease as temperature increases.",
+  "solutionSteps": [
+   "[1 mark] Diamagnetism arises from orbital motion of electrons developing moments opposite to the applied field; it does not depend on alignment and is hardly affected by temperature.",
+   "[1 mark] Paramagnetism and ferromagnetism come from aligning atomic moments along the field; higher temperature disturbs this alignment, so their susceptibilities decrease as T increases."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.15 (VSA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A ball of superconducting material is dipped in liquid nitrogen and placed near a bar magnet. (i) In which direction will it move? (ii) What will be the direction of its magnetic moment?",
+  "finalAnswer": "(i) Away from the magnet (ii) Opposite to the field of the magnet (book: from left to right in its figure)",
+  "solutionSteps": [
+   "[1 mark] (i) A superconductor is a perfect diamagnet (it expels the field), so it moves away from the magnet, towards the weaker field.",
+   "[1 mark] (ii) Its induced magnetic moment is opposite to the magnet's field at the ball."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-sa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.16 (SA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Gauss's law for magnetism (quantitative dipole field)",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Verify the Gauss's law for magnetic field of a point dipole of dipole moment m at the origin for the surface which is a sphere of radius R.",
+  "finalAnswer": "∮ B · dS = (μ₀m/(4πR³)) × 2R² × 2π ∫₀^π cos θ sin θ dθ = 0",
+  "solutionSteps": [
+   "[1 mark] B = (μ₀/(4π))(3(m·r̂)r̂ − m)/r³ with m = mk̂; on the sphere B · r̂ = μ₀ 2m cos θ/(4πR³).",
+   "[1 mark] dS = R² sin θ dθ dφ r̂, so ∮ B · dS = (μ₀m/(4πR³)) 2R² × 2π ∫₀^π cos θ sin θ dθ.",
+   "[1 mark] The θ integral is zero, so the net flux is zero: Gauss's law for magnetism holds."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Needs the quantitative field of a magnetic dipole; the 2026-27 list limits the dipole field to a qualitative treatment (class12Physics.ts limit) and does not name Gauss's law for magnetism."
+ },
+ {
+  "id": "C12P-EXEMP-5-sa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.17 (SA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Three identical bar magnets are rivetted together at centre in the same plane as shown in Fig. 5.1. This system is placed at rest in a slowly varying magnetic field. It is found that the system of magnets does not show any motion. The north-south poles of one magnet are shown in Fig. 5.1. Determine the poles of the remaining two.",
+  "finalAnswer": "The net magnetic moment must be zero: the other two magnets point so that the three moments are at 120° to one another (the book's figure shows the only possible arrangement).",
+  "solutionSteps": [
+   "[1 mark] No motion in any (slowly varying) field means no torque, so the net magnetic moment of the system is zero.",
+   "[1 mark] Three equal moments add to zero only when they are at 120° to one another.",
+   "[1 mark] So, going round, the poles alternate: each of the other two magnets has its N pole 120° from the given N pole (the arrangement shown in the book's answer figure)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Infers unknown poles from an observed equilibrium of an unfamiliar arrangement.",
+  "figure": {
+   "needed": true,
+   "description": "Three identical bar magnets crossing at a common centre at 60° to one another; the N and S poles of one magnet are marked.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-5-sa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.18 (SA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Suppose we want to verify the analogy between electrostatic and magnetostatic by an explicit experiment. Consider the motion of (i) electric dipole p in an electrostatic field E and (ii) magnetic dipole m in a magnetic field B. Write down a set of conditions on E, B, p, m so that the two motions are verified to be identical. (Assume identical initial conditions.)",
+  "finalAnswer": "E(r) = cB(r) everywhere and p = m/c, with equal masses and moments of inertia of the dipoles.",
+  "solutionSteps": [
+   "[1 mark] Torques p × E and m × B, and forces, must be identical at every point: choose E(r) = cB(r) everywhere (same shape of field).",
+   "[1 mark] Then p = m/c makes p × E = m × B (and the energies −p·E = −m·B).",
+   "[1 mark] The dipoles must also have equal masses and moments of inertia so that equal torques and forces give identical motions."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-sa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.19 (SA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Oscillation of a bar magnet in a magnetic field",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A bar magnet of magnetic moment m and moment of inertia I (about centre, perpendicular to length) is cut into two equal pieces, perpendicular to length. Let T be the period of oscillations of the original magnet about an axis through the mid point, perpendicular to length, in a magnetic field B. What would be the similar period T′ for each piece?",
+  "finalAnswer": "T′ = T/2",
+  "solutionSteps": [
+   "[1 mark] T = 2π√(I/(mB)).",
+   "[1 mark] Each piece has m′ = m/2 and I′ = (1/2)(1/4)I = I/8 (half the mass, half the length).",
+   "[1 mark] T′ = 2π√((I/8)/((m/2)B)) = 2π√(I/(4mB)) = T/2."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Period of oscillation of a magnet (T = 2π√(I/mB)): the 2026-27 list treats the torque on a bar magnet qualitatively only (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-5-sa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.20 (SA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Use (i) the Ampere's law for H and (ii) continuity of lines of B, to conclude that inside a bar magnet, (a) lines of H run from the N pole to S pole, while (b) lines of B must run from the S pole to N pole.",
+  "finalAnswer": "Outside, B and H point from N to S; with no free current ∮ H · dl = 0 round a closed line of B, so inside H must point from N to S, while the closed lines of B continue inside from S to N.",
+  "solutionSteps": [
+   "[1 mark] Take a line of B through the magnet; it must be closed. Outside the magnet (from N to S) B = μ₀H, so ∫ H · dl along the outside part (P to Q) is positive.",
+   "[1 mark] There is no free current, so Ampere's law gives ∮ H · dl = 0 round the closed curve; hence ∫ H · dl over the inside part (Q to P, from S to N) is negative: inside, H makes an obtuse angle with dl, i.e. lines of H run from N to S.",
+   "[1 mark] The same line of B is continuous and closed: having come from N to S outside, it must run from S to N inside the magnet."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-5-la-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.21 (LA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Ampere's law for a point dipole (quantitative dipole field)",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Verify the Ampere's law for magnetic field of a point dipole of dipole moment m = mk̂. Take C as the closed curve running clockwise along (i) the z-axis from z = a > 0 to z = R; (ii) along the quarter circle of radius R and centre at the origin, in the first quadrant of x-z plane; (iii) along the x-axis from x = R to x = a, and (iv) along the quarter circle of radius a and centre at the origin in the first quadrant of x-z plane.",
+  "finalAnswer": "The four contributions add to ∮ B · dl = 0.",
+  "solutionSteps": [
+   "[1 mark] (i) On the z-axis B = μ₀2m/(4πz³): ∫ₐᴿ B dz = (μ₀m/(4π))(1/a² − 1/R²).",
+   "[1 mark] (ii) On the quarter circle of radius R: B · dl = (μ₀m/(4πR²)) sin θ dθ, giving μ₀m/(4πR²).",
+   "[1 mark] (iii) On the x-axis B = −μ₀m k̂/(4πx³) is perpendicular to dl: contribution 0.",
+   "[1 mark] (iv) On the quarter circle of radius a (traversed back): −μ₀m/(4πa²).",
+   "[1 mark] Sum: (μ₀m/(4π))(1/a² − 1/R² + 1/R² − 1/a²) = 0, as Ampere's law requires (no current through C)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Needs the quantitative field of a magnetic dipole; the 2026-27 list limits the dipole field to a qualitative treatment (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-5-la-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.22 (LA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "What are the dimensions of χ, the magnetic susceptibility? Consider an H-atom. Guess an expression for χ, up to a constant, by constructing a quantity of dimensions of χ out of parameters of the atom: e, m, v, R and μ₀. Here, m is the electronic mass, v is electronic velocity, R is Bohr radius. Estimate the number so obtained and compare with the value of |χ| ~ 10⁻⁵ for many solid materials.",
+  "finalAnswer": "χ is dimensionless; χ ~ μ₀e²/(mR) ~ 10⁻⁴, comparable with |χ| ~ 10⁻⁵.",
+  "solutionSteps": [
+   "[1 mark] χ = M/H is a ratio of quantities of the same dimension: it is dimensionless.",
+   "[1 mark] The field couples to the electrons through e, and the induced moment involves another e, so χ ∝ μ₀e² (μ₀e² has no charge dimension): χ = μ₀e² m^α v^β R^γ.",
+   "[1 mark] μ₀e² has dimensions of energy × length/(velocity²) ~ [M L]: [χ] = [M L][M]^α[L T⁻¹]^β[L]^γ = dimensionless.",
+   "[1 mark] So α = −1, β = 0, γ = −1: χ ~ μ₀e²/(mR).",
+   "[1 mark] χ ~ (10⁻⁶ × 10⁻³⁸)/(10⁻³⁰ × 10⁻¹⁰) ~ 10⁻⁴, of the same order as |χ| ~ 10⁻⁵ for many solids."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Constructs an estimate of a material property from atomic parameters by dimensional reasoning."
+ },
+ {
+  "id": "C12P-EXEMP-5-la-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.23 (LA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Earth's magnetism",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Assume the dipole model for earth's magnetic field B which is given by B_V = vertical component of magnetic field = (μ₀/(4π))(2m cos θ/r³) and B_H = horizontal component of magnetic field = (μ₀/(4π))(m sin θ/r³), θ = 90° − latitude as measured from magnetic equator. Find loci of points for which (i) |B| is minimum; (ii) dip angle is zero; and (iii) dip angle is ±45°.",
+  "finalAnswer": "(i) the magnetic equator (ii) the magnetic equator (iii) θ = tan⁻¹ 2",
+  "solutionSteps": [
+   "[1 mark] |B| = (μ₀m/(4πR³))(3cos²θ + 1)^(1/2).",
+   "[1 mark] (i) This is least at θ = π/2: the magnetic equator.",
+   "[1 mark] (ii) tan(dip) = B_V/B_H = 2 cot θ = 0 at θ = π/2: again the magnetic equator.",
+   "[1 mark] (iii) Dip = ±45° when B_V/B_H = 1: 2 cot θ = 1.",
+   "[1 mark] θ = tan⁻¹ 2 is the locus."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Earth's magnetism (dip, components of the Earth's field) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Earth's magnetism)."
+ },
+ {
+  "id": "C12P-EXEMP-5-la-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.24 (LA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Earth's magnetism",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider the plane S formed by the dipole axis and the axis of earth. Let P be a point on the magnetic equator and in S. Let Q be the point of intersection of the geographical and magnetic equators. Obtain the declination and dip angles at P and Q.",
+  "finalAnswer": "P: declination 0, dip 0; Q: dip 0, declination 11.3°",
+  "solutionSteps": [
+   "[1 mark] P lies in the plane S containing both axes, so the needle points to both norths.",
+   "[1 mark] Declination at P = 0.",
+   "[1 mark] P is on the magnetic equator, so dip at P = 0.",
+   "[1 mark] Q is also on the magnetic equator: dip at Q = 0.",
+   "[1 mark] At Q the magnetic meridian makes the tilt angle with the geographic meridian: declination = 11.3°."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Earth's magnetism (declination and dip) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Earth's magnetism)."
+ },
+ {
+  "id": "C12P-EXEMP-5-la-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 5, Q5.25 (LA)",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Oscillation of a current coil in a magnetic field",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "There are two current carrying planar coils made each from identical wires of length L. C₁ is circular (radius R) and C₂ is square (side a). They are so constructed that they have same frequency of oscillation when they are placed in the same uniform B and carry the same current. Find a in terms of R.",
+  "finalAnswer": "a = 3R",
+  "solutionSteps": [
+   "[1 mark] Turns: n₁ = L/(2πR), n₂ = L/(4a); moments m₁ = n₁IπR² = LIR/2, m₂ = n₂Ia² = LIa/4.",
+   "[1 mark] Moments of inertia (same mass M): I₁ = MR²/2 about a diameter, I₂ = Ma²/12.",
+   "[1 mark] ω² = mB/I for each; equal frequencies need m₁/I₁ = m₂/I₂.",
+   "[1 mark] (LIR/2)/(MR²/2) = (LIa/4)/(Ma²/12), i.e. 1/R = 3/a.",
+   "[1 mark] a = 3R."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Frequency of oscillation of a dipole in a field (ω² = mB/I): the 2026-27 list treats the torque on a magnetic dipole qualitatively only in this chapter (class12Physics.ts limit)."
+ }
+]

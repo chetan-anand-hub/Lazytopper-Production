@@ -1,0 +1,272 @@
+[
+ {
+  "id": "C12P-NCERT-5-eg-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Example 5.1",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(a) What happens if a bar magnet is cut into two pieces: (i) transverse to its length, (ii) along its length? (b) A magnetised needle in a uniform magnetic field experiences a torque but no net force. An iron nail near a bar magnet, however, experiences a force of attraction in addition to a torque. Why? (c) Must every magnetic configuration have a north pole and a south pole? What about the field due to a toroid? (d) Two identical looking iron bars A and B are given, one of which is definitely known to be magnetised. (We do not know which one.) How would one ascertain whether or not both are magnetised? If only one is magnetised, how does one ascertain which one? [Use nothing else but the bars A and B.]",
+  "finalAnswer": "(a) Two magnets, each with a north and a south pole, in either case (b) the nail is in a non-uniform field and gets an induced moment, so it feels a net attraction as well as a torque (c) Not necessarily; only if the source has a net non-zero moment, not for a toroid (d) Repulsion in some position shows both are magnetised; if not, the bar that attracts the other equally at its middle and ends is the magnet (the magnet's field is strongest at its ends)",
+  "solutionSteps": [
+   "[1 mark] (a) In either case one gets two magnets, each with a north and a south pole.",
+   "[1 mark] (b) A uniform field gives no net force; the nail is in the non-uniform field of the magnet and gets an induced moment, its induced pole nearer the magnet's pole being opposite, so the net force is attractive.",
+   "[1 mark] (c) Not necessarily: only a source with a net non-zero magnetic moment has poles; a toroid (or an infinite straight wire) has none.",
+   "[1 mark] (d) Bring different ends together: repulsion in some arrangement shows both are magnetised; if there is always attraction, only one is.",
+   "[1 mark] To find which: lower an end of A first on an end of B, then on the middle of B; if A feels no force at B's middle, B is the magnet (its field is weakest at the centre); if nothing changes from end to middle, A is the magnet."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Reasons about magnets in unfamiliar situations and designs a test using only two bars."
+ },
+ {
+  "id": "C12P-NCERT-5-eg-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Example 5.2",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Figure 5.4 shows a small magnetised needle P placed at a point O. The arrow shows the direction of its magnetic moment. The other arrows show different positions (and orientations of the magnetic moment) of another identical magnetised needle Q. (a) In which configuration the system is not in equilibrium? (b) In which configuration is the system in (i) stable, and (ii) unstable equilibrium? (c) Which configuration corresponds to the lowest potential energy among all the configurations shown?",
+  "finalAnswer": "(a) PQ₁ and PQ₂ (b) (i) PQ₃, PQ₆ stable (ii) PQ₅, PQ₄ unstable (c) PQ₆",
+  "solutionSteps": [
+   "[1 mark] The potential energy is that of Q in P's field: B_P = −(μ₀/4π)m_P/r³ on the normal bisector and +(μ₀/4π)2m_P/r³ on the axis; equilibrium needs m_Q parallel or antiparallel to B_P.",
+   "[1 mark] (a) In PQ₁ and PQ₂ m_Q is not along B_P: no equilibrium. (b) Stable when m_Q is parallel to B_P: PQ₃ and PQ₆; unstable when antiparallel: PQ₅ and PQ₄.",
+   "[1 mark] (c) U = −m_Q·B_P is lowest where m_Q is parallel to the strongest field, on the axis: PQ₆."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Judges equilibrium and energy of dipole configurations from a drawn arrangement.",
+  "figure": {
+   "needed": true,
+   "description": "A magnetised needle P at O and six positions Q₁ to Q₆ of an identical needle Q around it, on P's axis and on its normal bisector, with their moments drawn.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-NCERT-5-eg-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Example 5.3",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Many of the diagrams given in Fig. 5.6 show magnetic field lines (thick lines in the figure) wrongly. Point out what is wrong with them. Some of them may describe electrostatic field lines correctly. Point out which ones.",
+  "finalAnswer": "(a) Wrong (lines cannot emanate from a point; it is the electric field of a charged wire) (b) Wrong (lines cannot cross; static B loops must enclose a current) (c) Right (toroid) (d) Wrong (solenoid lines must curve out at the ends) (e) Right (bar magnet) (f) Wrong (it is the electrostatic field of charged plates)",
+  "solutionSteps": [
+   "[1 mark] (a) Wrong: magnetic field lines can never emanate from a point (the net flux of B through a closed surface is zero); the figure shows the electric field of a positively charged wire.",
+   "[1 mark] (b) Wrong: field lines never cross, and a closed loop of static magnetic field must enclose a current, not empty space.",
+   "[1 mark] (c) Right: the field of a toroid is confined inside it, each loop enclosing the windings' current.",
+   "[1 mark] (d) Wrong: the lines of a solenoid cannot be straight and end abruptly; they curve out at the ends and close (Ampere's law).",
+   "[1 mark] (e) Right: the lines outside and inside a bar magnet form closed loops (net flux round each pole zero); (f) Wrong for B (all lines leave the shaded plate), but correct as the electrostatic field of charged plates."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Judges drawn field-line patterns against the laws of magnetism and electrostatics.",
+  "figure": {
+   "needed": true,
+   "description": "Six field-line sketches (a) to (f): lines radiating from a wire, crossing lines forming loops, a toroid, a solenoid with straight lines ending at its ends, a bar magnet, and lines from a charged plate.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-NCERT-5-eg-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Example 5.4",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "(a) Magnetic field lines show the direction (at every point) along which a small magnetised needle aligns (at the point). Do the magnetic field lines also represent the lines of force on a moving charged particle at every point? (b) If magnetic monopoles existed, how would the Gauss's law of magnetism be modified? (c) Does a bar magnet exert a torque on itself due to its own field? Does one element of a current-carrying wire exert a force on another element of the same wire? (d) Magnetic field arises due to charges in motion. Can a system have magnetic moments even though its net charge is zero?",
+  "finalAnswer": "(a) No, the force qv × B is normal to B (b) ∮ B · dS = μ₀q_m (c) No; yes, an element exerts a force on another element of the same wire (zero for a straight wire) (d) Yes, e.g. a current loop or atoms with net zero charge",
+  "solutionSteps": [
+   "[1 mark] (a) No: the magnetic force qv × B is always normal to B, so field lines are not lines of force.",
+   "[1 mark] (b) Gauss's law for magnetism, ∮ B · dS = 0, would become ∮ B · dS = μ₀q_m, q_m being the magnetic charge enclosed.",
+   "[1 mark] (c) No force or torque acts on an element due to its own field, so a bar magnet exerts no torque on itself.",
+   "[1 mark] But one element of a wire does exert a force on another element of the same wire (zero in the special case of a straight wire).",
+   "[1 mark] (d) Yes: a current loop, or an atom (as in paramagnetic substances), has a magnetic moment although its net charge is zero."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-eg-5",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Example 5.5",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A solenoid has a core of a material with relative permeability 400. The windings of the solenoid are insulated from the core and carry a current of 2 A. If the number of turns is 1000 per metre, calculate (a) H, (b) M, (c) B and (d) the magnetising current I_m.",
+  "finalAnswer": "(a) 2 × 10³ A/m (b) ≈ 8 × 10⁵ A/m (c) 1.0 T (d) 794 A",
+  "solutionSteps": [
+   "[1 mark] (a) H = nI = 1000 × 2 = 2 × 10³ A/m; (c) B = μ_rμ₀H = 400 × 4π × 10⁻⁷ × 2 × 10³ ≈ 1.0 T.",
+   "[1 mark] (b) M = (μ_r − 1)H = 399 × 2 × 10³ ≈ 8 × 10⁵ A/m.",
+   "[1 mark] (d) I_m is the extra current that would give this B without the core: B = μ₀n(I + I_m), so I_m = M/n = 794 A."
+  ],
+  "isCompetencyBased": false,
+  "pinEligible": false,
+  "pinNote": "syllabus-depth"
+ },
+ {
+  "id": "C12P-NCERT-5-ex-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.1",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A short bar magnet placed with its axis at 30° with a uniform external magnetic field of 0.25 T experiences a torque of magnitude equal to 4.5 × 10⁻² J. What is the magnitude of magnetic moment of the magnet?",
+  "finalAnswer": "0.36 J T⁻¹",
+  "solutionSteps": [
+   "[1 mark] τ = mB sin θ.",
+   "[1 mark] m = τ/(B sin θ) = 4.5 × 10⁻²/(0.25 × 0.5) = 0.36 J T⁻¹."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-ex-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.2",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A short bar magnet of magnetic moment m = 0.32 J T⁻¹ is placed in a uniform magnetic field of 0.15 T. If the bar is free to rotate in the plane of the field, which orientation would correspond to its (a) stable, and (b) unstable equilibrium? What is the potential energy of the magnet in each case?",
+  "finalAnswer": "(a) m parallel to B, U = −4.8 × 10⁻² J (stable) (b) m antiparallel to B, U = +4.8 × 10⁻² J (unstable)",
+  "solutionSteps": [
+   "[1 mark] U = −mB cos θ; mB = 0.32 × 0.15 = 4.8 × 10⁻² J.",
+   "[1 mark] (a) Stable: m parallel to B (θ = 0), U = −4.8 × 10⁻² J (minimum).",
+   "[1 mark] (b) Unstable: m antiparallel to B (θ = 180°), U = +4.8 × 10⁻² J (maximum)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-ex-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.3",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A closely wound solenoid of 800 turns and area of cross section 2.5 × 10⁻⁴ m² carries a current of 3.0 A. Explain the sense in which the solenoid acts like a bar magnet. What is its associated magnetic moment?",
+  "finalAnswer": "0.60 J T⁻¹, along the axis of the solenoid (sense fixed by the current)",
+  "solutionSteps": [
+   "[1 mark] Its field outside is like that of a bar magnet, with one end acting as a north pole and the other as a south pole; it has a magnetic moment along its axis.",
+   "[1 mark] m = NIA = 800 × 3.0 × 2.5 × 10⁻⁴ = 0.60 J T⁻¹, along the axis in the sense given by the right-hand rule."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-ex-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.4",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If the solenoid in Exercise 5.3 (800 turns, area of cross section 2.5 × 10⁻⁴ m², current 3.0 A) is free to turn about the vertical direction and a uniform horizontal magnetic field of 0.25 T is applied, what is the magnitude of torque on the solenoid when its axis makes an angle of 30° with the direction of applied field?",
+  "finalAnswer": "7.5 × 10⁻² J",
+  "solutionSteps": [
+   "[1 mark] m = 0.60 J T⁻¹ (Exercise 5.3) and τ = mB sin θ.",
+   "[1 mark] τ = 0.60 × 0.25 × sin 30° = 7.5 × 10⁻² J (N m)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-ex-5",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.5",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A bar magnet of magnetic moment 1.5 J T⁻¹ lies aligned with the direction of a uniform magnetic field of 0.22 T. (a) What is the amount of work required by an external torque to turn the magnet so as to align its magnetic moment: (i) normal to the field direction, (ii) opposite to the field direction? (b) What is the torque on the magnet in cases (i) and (ii)?",
+  "finalAnswer": "(a) (i) 0.33 J (ii) 0.66 J (b) (i) 0.33 J, tending to align m along B (ii) zero",
+  "solutionSteps": [
+   "[1 mark] W = mB(cos θ₁ − cos θ₂) with mB = 1.5 × 0.22 = 0.33 J.",
+   "[1 mark] (a)(i) 0° to 90°: W = 0.33 J; (ii) 0° to 180°: W = 2mB = 0.66 J.",
+   "[1 mark] (b) τ = mB sin θ: (i) 0.33 J (N m), tending to align m with B; (ii) sin 180° = 0, so zero."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-ex-6",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.6",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A closely wound solenoid of 2000 turns and area of cross-section 1.6 × 10⁻⁴ m², carrying a current of 4.0 A, is suspended through its centre allowing it to turn in a horizontal plane. (a) What is the magnetic moment associated with the solenoid? (b) What is the force and torque on the solenoid if a uniform horizontal magnetic field of 7.5 × 10⁻² T is set up at an angle of 30° with the axis of the solenoid?",
+  "finalAnswer": "(a) 1.28 A m² along the axis (b) force zero; torque 0.048 N m, tending to align the axis with B",
+  "solutionSteps": [
+   "[1 mark] (a) m = NIA = 2000 × 4.0 × 1.6 × 10⁻⁴ = 1.28 A m², along the axis (right-handed screw rule).",
+   "[1 mark] (b) In a uniform field the net force is zero.",
+   "[1 mark] τ = mB sin θ = 1.28 × 7.5 × 10⁻² × 0.5 = 0.048 N m, tending to align the axis with B."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-5-ex-7",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 5, Exercise 5.7",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field of a magnetic dipole (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A short bar magnet has a magnetic moment of 0.48 J T⁻¹. Give the direction and magnitude of the magnetic field produced by the magnet at a distance of 10 cm from the centre of the magnet on (a) the axis, (b) the equatorial lines (normal bisector) of the magnet.",
+  "finalAnswer": "(a) 0.96 G along S-N (b) 0.48 G along N-S",
+  "solutionSteps": [
+   "[1 mark] (a) On the axis: B = (μ₀/4π)(2m/r³) = 10⁻⁷ × 2 × 0.48/(0.1)³ = 0.96 × 10⁻⁴ T = 0.96 G, along S-N (the direction of m).",
+   "[1 mark] (b) On the equatorial line: B = (μ₀/4π)(m/r³) = 0.48 × 10⁻⁴ T = 0.48 G.",
+   "[1 mark] Directed along N-S (opposite to m)."
+  ],
+  "isCompetencyBased": false
+ }
+]

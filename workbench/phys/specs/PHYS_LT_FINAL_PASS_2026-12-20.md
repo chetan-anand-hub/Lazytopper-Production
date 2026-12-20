@@ -1,0 +1,13 @@
+# PHYS-LT final pass + ingest PR (per chapter group) — lane brief
+
+Trunk: re-derive base/approved-thru-437 (includes #2208 guard fix and #2209 board-paper ingest — the bank now has ~3,500 official rows). Work in your own worktree on branch lane/phys-lt-ingest-<group>. Read CLAUDE.md fully, AUTHORING_RULES.md, AUTHORING_LANE_SPEC.md, the syllabus files (class12Physics.ts limits!, class12PhysicsBanned.ts), and EVERY REVIEW.md of your group's lanes under /home/claude/phys-src/lt/<LANE>/. rows.json in each lane folder is the source of truth (do NOT rebuild from builder scripts).
+
+Steps:
+1. Merge your group's lane files into one candidate set; check id uniqueness.
+2. RE-GUARD against the current trunk (C12P_AUTHORED_ROWS, authoredOriginality + authoredKeyBalance). Rows written before #2209 were never checked against the newly ingested board rows. For every flag: hand-compare; a real copy (same set-up & ask, new numbers) → rewrite to a genuinely different situation or drop; a false match (unrelated topic) → change data and note it. Also hand-skim each row against the official rows of its chapter that came in with #2209.
+3. Syllabus limits (coordinator rulings, apply uniformly): straight-solenoid field B=μ₀nI/H=nI OUT (inductance OK); quality factor OUT; bar-magnet torque/oscillation qualitative only; single-slit diffraction QUALITATIVE ONLY (no numeric central-maximum width/minima positions) — convert to qualitative/ratio-free reasoning or drop; Fresnel distance OUT; hydrogen: Bohr-level transitions IN, Rydberg series formula OUT; quantitative Rutherford formula OUT; reactor physics OUT; quantitative capacitor ripple OUT; EM intensity capped (no 5-mark); everything in class12PhysicsBanned.ts OUT.
+4. Format: every numerical B/C/E (and numerical D parts) gives the formula its own ½-mark step; Section C (3-mark) rows ≤ 2 tasks — restructure, don't just delete; Unicode minus; no python-format numbers; step marks sum to marks.
+5. CBQ: honest by the strict rubric. Report the group's share. If < 55%, write NEW genuinely competency-based rows (python numerics, blind re-solve, hand-checked for copies) for the thinnest chapters until ≥ 55% — never relabel to meet the target.
+6. Generate the bank files with the generator (rowsToTs.mjs / authored path), figures via sanitiseSvg, and run ALL CLAUDE.md §6 gates (both typechecks, both matrices, build + verifier, mojibake, scope guard, diff --check).
+7. Open ONE PR for the group; do NOT merge. Report ≤ 10 lines: rows in PR per chapter/section, rows dropped/rewritten in this pass (and why), honest CBQ share, guard result, gates.
+If your budget runs low, push progress and write /home/claude/phys-src/lt/FINALPASS_<group>_PROGRESS.md with exact next steps.

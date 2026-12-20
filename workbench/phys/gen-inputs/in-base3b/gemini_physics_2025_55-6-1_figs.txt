@@ -1,0 +1,98 @@
+[
+{
+"id": "C12P-PYQ-2025-55-6-1-01",
+"figurePage": 5,
+"figureBox": "top, full width",
+"solutionFigure": null
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-03",
+"figurePage": 5,
+"figureBox": "bottom, full width",
+"solutionFigure": null
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-07",
+"figurePage": 7,
+"figureBox": "bottom, full width",
+"solutionFigure": null
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-17",
+"figurePage": 13,
+"figureBox": "top, full width",
+"solutionFigure": "Simplified equivalent circuit from left to right: terminal A connected to a 1 Ω resistor, leading to node C; between node C and terminal B, three parallel horizontal branches—top branch with 5 Ω and 10 Ω in series (15 Ω), middle branch with 25 Ω and 20 Ω in series (45 Ω), and bottom branch with 15 Ω and 30 Ω in series (45 Ω); note that the vertical 5 Ω and 10 Ω branch is omitted due to balanced Wheatstone bridge condition (5/10 = 15/30)."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-20",
+"figurePage": 15,
+"figureBox": "top, full width",
+"solutionFigure": "Right-angled isosceles prism ABC (vertical face AB, horizontal base BC, hypotenuse AC, ∠A = 45°, ∠B = 90°, ∠C = 45°) resting directly on equilateral prism DBC (sharing horizontal base BC, vertex D at bottom, ∠DBC = 60°, ∠DCB = 60°, ∠BDC = 60°). Ray MN with rightward arrow enters face AB normally at 90° and travels horizontally straight to hypotenuse AC; at AC draw a normal showing angle of incidence 45° and angle of reflection 45° (TIR, since i_c ≈ 38.7°). Ray reflects vertically downwards with downward arrow, crosses interface BC undeviated into prism DBC, and strikes slant face BD; at BD draw a normal showing angle of incidence 60° and angle of reflection 60° (TIR). Ray reflects towards face CD at 30° to the horizontal, striking face CD normally (90° right-angle symbol) and emerging straight out into air with an outward arrow."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-22",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Circuit diagram of two cells in parallel between two junction nodes: top branch contains a cell of emf E₁ (positive terminal on left) in series with internal resistance r₁ carrying current I₁ to the left; bottom branch contains a cell of emf E₂ (positive terminal on left) in series with internal resistance r₂ carrying current I₂ to the left; the two currents combine at the left junction into total current I flowing out to the left, and return as total current I entering the right junction."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-23",
+"figurePage": 17,
+"figureBox": "top, full width",
+"solutionFigure": "Long vertical straight wire on the left carrying 2 A upwards; rectangular loop (width 1 cm, height 5 cm) placed 1 cm to the right in the same plane carrying 1 A clockwise (upwards on left vertical arm at r₁ = 1 cm, downwards on right vertical arm at r₂ = 2 cm). Show magnetic field B⃗ directed into the page (⊗) across the loop, attractive force vector F₁ pointing left (towards the wire) on the closer vertical arm, and smaller repulsive force vector F₂ pointing right (away from the wire) on the farther vertical arm, with equal and opposite vertical forces on top and bottom arms cancelling out."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-24A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Uniform magnetic field B⃗ represented by evenly spaced crosses (⊗) directed into the page. A conducting rod MN of length L pivoted at its centre end M, rotating anticlockwise with constant angular velocity ω inside a dashed circular path of radius L. Mark a small radial element of length dr at distance r from M, with tangential velocity vector v = ωr perpendicular to the rod, and angle θ = ωt swept from a reference radius."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-26",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Concave mirror on the right with principal axis horizontal, pole P, focus F, and centre of curvature C (left of F). Vertical object arrow AB standing upright on principal axis between C and F. Ray 1 from A travels parallel to principal axis, strikes mirror at M, and reflects through F (with incident and reflected arrows). Ray 2 from A strikes pole P at angle i and reflects symmetrically at angle r below the axis. The two reflected rays intersect beyond C below the principal axis at A', forming a real, inverted, magnified image A'B' with B' on the principal axis. Mark distances u (PB), v (PB'), and f (PF)."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-29",
+"figurePage": 21,
+"figureBox": "bottom, full width (also page 23, bottom, full width for (iv)(a))",
+"solutionFigure": null
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-31A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Labelled 3D schematic of an AC generator: two magnetic poles N (left) and S (right) creating a horizontal magnetic field; a rectangular armature coil mounted on a central rotating axle (curved arrow showing rotation) between the poles; the two ends of the coil connected separately to two coaxial metallic slip rings; two stationary carbon brushes pressing against the slip rings, connected to external leads labelled 'Alternating emf'."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-31B",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Labelled diagram of a step-up transformer: rectangular laminated soft iron core in the centre; primary coil wound on the left limb with fewer turns (N_p) connected to an AC input source; secondary coil wound on the right limb with more turns (N_s > N_p) connected to output terminals. Labels: 'Soft iron-core', 'Primary', 'Secondary'."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-32A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Ray diagram of a compound microscope with final image at infinity: horizontal principal axis with small convex Objective lens (left, focal length f_o) and larger convex Eyepiece lens (right, focal length f_e). Small upright object AB placed just outside F_o on the left. Two rays from B (one parallel to axis passing through F_o', one through optical centre O) converge to form a real, inverted, magnified intermediate image A'B' located at the first focal point F_e of the eyepiece. From B', two rays pass through the eyepiece (one through its optical centre E, one parallel to axis bending through F_e') and emerge parallel to each other to the right; dashed backward extensions go to infinity on the left. Include directional arrows on all real rays and label Objective, Eyepiece, AB, A'B', F_o, F_e, and tube length L."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-32B",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Huygens' refraction diagram: horizontal plane interface PP' separating Medium 1 (air, top, speed v₁) and Medium 2 (glass, bottom, speed v₂ < v₁). Two parallel incident rays (with downward-right arrows) strike PP' at A and C; perpendicular line AB represents the incident plane wavefront making angle i with PP'. A circular secondary wavelet arc of radius AE = v₂τ is drawn from A into Medium 2, and a tangent CE is drawn from C to this arc to represent the refracted plane wavefront making angle r with PP'. Mark BC = v₁τ, AE = v₂τ, right angles at B and E, and refracted rays with arrows perpendicular to CE."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-33A",
+"figurePage": null,
+"figureBox": null,
+"solutionFigure": "Two concentric hollow spheres centred at O: inner sphere of radius r carrying charge q uniformly distributed on its surface, and outer sphere of radius R (> r) carrying charge Q − q uniformly distributed on its surface, with equal surface charge density σ on both shells."
+},
+{
+"id": "C12P-PYQ-2025-55-6-1-33B",
+"figurePage": 31,
+"figureBox": "bottom, full width",
+"solutionFigure": "Electric dipole on a horizontal axis with charge −q at A (left) and +q at B (right), separated by distance 2a with midpoint O and dipole moment vector p⃗ pointing from −q to +q (right). Point P on the vertical perpendicular bisector at distance r above O, forming an isosceles triangle with base angles θ and side lengths √(r² + a²). At P, draw vector E_+q pointing away from +q (up-left at angle θ above horizontal) and vector E_−q of equal length pointing towards −q (down-left at angle θ below horizontal). Resolve both into vertical components (cancelling) and horizontal components adding to resultant E⃗ pointing left (antiparallel to p⃗)."
+}
+]Thank you. Now output ONE more JSON array, nothing else, with one object for EVERY row that has a fi…

@@ -1,0 +1,498 @@
+[
+ {
+  "id": "C12P-EXEMP-10-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.1 (MCQ I)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Polarisation",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a light beam incident from air to a glass slab at Brewster's angle as shown in Fig. 10.1. A polaroid is placed in the path of the emergent ray at point P and rotated about an axis passing through the centre and perpendicular to the plane of the polaroid.",
+  "options": [
+   "For a particular orientation there shall be darkness as observed through the polaroid.",
+   "The intensity of light as seen through the polaroid shall be independent of the rotation.",
+   "The intensity of light as seen through the polaroid shall go through a minimum but not zero for two orientations of the polaroid.",
+   "The intensity of light as seen through the polaroid shall go through a minimum for four orientations of the polaroid."
+  ],
+  "answer": "The intensity of light as seen through the polaroid shall go through a minimum but not zero for two orientations of the polaroid.",
+  "finalAnswer": "(c) The intensity of light as seen through the polaroid shall go through a minimum but not zero for two orientations of the polaroid.",
+  "solutionSteps": [
+   "[1 mark] The transmitted beam is only partially polarised, so the intensity falls to a minimum (not zero) twice in a rotation."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Polarisation (Brewster's angle, polaroids) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation)."
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.3 (MCQ I)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Thin-film interference",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a ray of light incident from air onto a slab of glass (refractive index n) of width d, at an angle θ. The phase difference between the ray reflected by the top surface of the glass and the bottom surface is",
+  "options": [
+   "(4πd/λ)(1 − sin²θ/n²)^(1/2) + π",
+   "(4πd/λ)(1 − sin²θ/n²)^(1/2)",
+   "(4πd/λ)(1 − sin²θ/n²)^(1/2) + π/2",
+   "(4πd/λ)(1 − sin²θ/n²)^(1/2) + 2π"
+  ],
+  "answer": "(4πd/λ)(1 − sin²θ/n²)^(1/2) + π",
+  "finalAnswer": "(a) (4πd/λ)(1 − sin²θ/n²)^(1/2) + π",
+  "solutionSteps": [
+   "[1 mark] The optical path difference 2nd cos r = 2d(n² − sin²θ)^(1/2) plus a phase change of π on reflection at the top (denser) surface."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Interference in thin films is not in the 2026-27 Class XII list (Wave Optics: Huygens' principle, YDSE and single-slit diffraction, qualitative)."
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.4 (MCQ I)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Interference, coherent sources and sustained interference",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In a Young's double slit experiment, the source is white light. One of the holes is covered by a red filter and another by a blue filter. In this case",
+  "options": [
+   "there shall be alternate interference patterns of red and blue.",
+   "there shall be an interference pattern for red distinct from that for blue.",
+   "there shall be no interference fringes.",
+   "there shall be an interference pattern for red mixing with one for blue."
+  ],
+  "answer": "there shall be no interference fringes.",
+  "finalAnswer": "(c) there shall be no interference fringes.",
+  "solutionSteps": [
+   "[1 mark] Red and blue light have different frequencies, so the two holes are not coherent sources: there are no interference fringes."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.5 (MCQ I)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Young's double slit experiment and fringe width",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Figure 10.2 shows a standard two slit arrangement with slits S₁, S₂. P₁, P₂ are the two minima points on either side of P (Fig. 10.2). At P₂ on the screen, there is a hole and behind P₂ is a second 2-slit arrangement with slits S₃, S₄ and a second screen behind them.",
+  "options": [
+   "There would be no interference pattern on the second screen but it would be lighted.",
+   "The second screen would be totally dark.",
+   "There would be a single bright point on the second screen.",
+   "There would be a regular two slit pattern on the second screen."
+  ],
+  "answer": "There would be a regular two slit pattern on the second screen.",
+  "finalAnswer": "(d) There would be a regular two slit pattern on the second screen.",
+  "solutionSteps": [
+   "[1 mark] A minimum is not perfectly dark (the hole has a finite size), and the light through the hole acts as a coherent source for S₃ and S₄, so a regular two-slit pattern forms on the second screen."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A two-slit arrangement S₁S₂ with a screen showing the central point P and minima P₁, P₂; behind a hole at P₂, a second two-slit arrangement S₃S₄ and a second screen.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq2-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.6 (MCQ II)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Interference, coherent sources and sustained interference",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Two sources S₁ and S₂ of intensity I₁ and I₂ are placed in front of a screen [Fig. 10.3 (a)]. The pattern of intensity distribution seen in the central portion is given by Fig. 10.3 (b). In this case which of the following statements are true?",
+  "options": [
+   "S₁ and S₂ have the same intensities.",
+   "S₁ and S₂ have a constant phase difference.",
+   "S₁ and S₂ have the same phase.",
+   "S₁ and S₂ have the same wavelength."
+  ],
+  "answer": "S₁ and S₂ have the same intensities. | S₁ and S₂ have a constant phase difference. | S₁ and S₂ have the same wavelength.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) S₁ and S₂ have the same intensities., (b) S₁ and S₂ have a constant phase difference., (d) S₁ and S₂ have the same wavelength.",
+  "solutionSteps": [
+   "[1 mark] Sustained fringes need coherent sources: the same wavelength (d) and a constant phase difference (b); the minima reach zero, so the intensities are equal (a); being in the same phase is not required (book key: a, b, d)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Infers properties of two sources from a drawn intensity pattern.",
+  "figure": {
+   "needed": true,
+   "description": "(a) Two sources S₁ and S₂ in front of a screen; (b) the intensity on the screen against x: regular fringes whose minima fall to zero.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq2-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.7 (MCQ II)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Diffraction at a single slit (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider sunlight incident on a pinhole of width 10³ Å. The image of the pinhole seen on a screen shall be",
+  "options": [
+   "a sharp white ring.",
+   "different from a geometrical image.",
+   "a diffused central spot, white in colour.",
+   "diffused coloured region around a sharp central white spot."
+  ],
+  "answer": "different from a geometrical image. | diffused coloured region around a sharp central white spot.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) different from a geometrical image., (d) diffused coloured region around a sharp central white spot.",
+  "solutionSteps": [
+   "[1 mark] The pinhole (10³ Å) is comparable to the wavelength, so diffraction makes the image different from the geometrical one (b): a white central spot with diffused coloured regions around it (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.8 (MCQ II)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Diffraction at a single slit (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Consider the diffraction pattern for a small pinhole. As the size of the hole is increased",
+  "options": [
+   "the size decreases.",
+   "the intensity increases.",
+   "the size increases.",
+   "the intensity decreases."
+  ],
+  "answer": "the size decreases. | the intensity increases.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) the size decreases., (b) the intensity increases.",
+  "solutionSteps": [
+   "[1 mark] The angular spread ∝ λ/a falls as the hole widens, so the pattern shrinks (a), and more light passes into a smaller patch, so the intensity increases (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.9 (MCQ II)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Wavefront and Huygens' principle",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "For light diverging from a point source",
+  "options": [
+   "the wavefront is spherical.",
+   "the intensity decreases in proportion to the distance squared.",
+   "the wavefront is parabolic.",
+   "the intensity at the wavefront does not depend on the distance."
+  ],
+  "answer": "the wavefront is spherical. | the intensity decreases in proportion to the distance squared.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) the wavefront is spherical., (b) the intensity decreases in proportion to the distance squared.",
+  "solutionSteps": [
+   "[1 mark] Light from a point source spreads uniformly, so the wavefronts are spheres (a) and the intensity falls as 1/r² (b)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-vsa-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.10 (VSA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Wavefront and Huygens' principle",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Is Huygens' principle valid for longitudinal sound waves?",
+  "finalAnswer": "Yes.",
+  "solutionSteps": [
+   "[1 mark] Yes: Huygens' principle applies to any wave, including longitudinal sound waves."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-vsa-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.11 (VSA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Wavefront and Huygens' principle",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a point at the focal point of a convergent lens. Another convergent lens of short focal length is placed on the other side. What is the nature of the wavefronts emerging from the final image?",
+  "finalAnswer": "Spherical",
+  "solutionSteps": [
+   "[1 mark] Light from the point at the focus emerges from the first lens as a parallel beam (plane wavefronts).",
+   "[1 mark] The second lens converges it to a point image, from which spherical wavefronts emerge."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-vsa-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.12 (VSA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Wavefront and Huygens' principle",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "What is the shape of the wavefront on earth for sunlight?",
+  "finalAnswer": "Spherical, with a radius huge compared with the earth's radius, so that it is almost plane.",
+  "solutionSteps": [
+   "[1 mark] The Sun is effectively a point source far away, so its wavefronts are spherical.",
+   "[1 mark] At the earth the radius (~1.5 × 10¹¹ m) is huge compared with the earth's size, so the wavefront is almost plane."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-10-vsa-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.13 (VSA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Diffraction at a single slit (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Why is the diffraction of sound waves more evident in daily experience than that of light waves?",
+  "finalAnswer": "Sound (20 Hz to 20 kHz) has wavelengths 15 m to 15 mm, comparable to everyday openings, while light has λ ~ 10⁻⁷ m, so diffraction of light shows only for very small openings.",
+  "solutionSteps": [
+   "[1 mark] Diffraction is noticeable when the size a of the opening or obstacle is comparable to λ.",
+   "[1 mark] Sound of 20 Hz to 20 kHz has λ from about 15 m to 15 mm, the size of doors and windows; light has λ ~ 10⁻⁷ m, so its diffraction shows only for tiny openings."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Explains an everyday contrast by comparing wavelengths with the sizes of obstacles."
+ },
+ {
+  "id": "C12P-EXEMP-10-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.14 (VSA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Resolving power of optical instruments",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The human eye has an approximate angular resolution of φ = 5.8 × 10⁻⁴ rad and a typical photoprinter prints a minimum of 300 dpi (dots per inch, 1 inch = 2.54 cm). At what minimal distance z should a printed page be held so that one does not see the individual dots?",
+  "finalAnswer": "z ≈ 14.5 cm",
+  "solutionSteps": [
+   "[1 mark] Distance between dots l = 2.54/300 cm = 0.84 × 10⁻² cm.",
+   "[1 mark] The dots merge when l/z < φ: z = 0.84 × 10⁻²/(5.8 × 10⁻⁴) ≈ 14.5 cm."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Angular resolution of the eye is resolving power, not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Resolving power of optical instruments)."
+ },
+ {
+  "id": "C12P-EXEMP-10-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.15 (VSA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Polarisation",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A polaroid (I) is placed in front of a monochromatic source. Another polaroid (II) is placed in front of this polaroid (I) and rotated till no light passes. A third polaroid (III) is now placed in between (I) and (II). In this case, will light emerge from (II)? Explain.",
+  "finalAnswer": "Yes, except when the pass axis of (III) is parallel to that of (I) or (II).",
+  "solutionSteps": [
+   "[1 mark] Only when the pass axis of (III) is parallel to that of (I) or (II) will no light emerge.",
+   "[1 mark] Otherwise the light leaving (III) is not perpendicular to the pass axis of (II), so some light emerges."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Polaroids are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation)."
+ },
+ {
+  "id": "C12P-EXEMP-10-sa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.16 (SA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Polarisation",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Can reflection result in plane polarised light if the light is incident on the interface from the side with higher refractive index?",
+  "finalAnswer": "Yes: tan θ_B = n₂/n₁ gives θ_B < θ_c, so polarisation by reflection occurs before total internal reflection sets in.",
+  "solutionSteps": [
+   "[1 mark] Polarisation by reflection occurs at Brewster's angle, tan θ_B = n₂/n₁ (n₂ < n₁).",
+   "[1 mark] The critical angle is given by sin θ_c = n₂/n₁; since tan θ > sin θ, θ_B < θ_c.",
+   "[1 mark] So the Brewster angle is reached before total internal reflection: yes, plane polarised light results."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Polarisation by reflection (Brewster's angle) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation)."
+ },
+ {
+  "id": "C12P-EXEMP-10-sa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.17 (SA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Resolving power of optical instruments",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "For the same objective, find the ratio of the least separation between two points to be distinguished by a microscope for light of 5000 Å and electrons accelerated through 100 V used as the illuminating substance.",
+  "finalAnswer": "d′_min/d_min ≈ 0.2 × 10⁻³",
+  "solutionSteps": [
+   "[1 mark] d_min = 1.22λ/(2 sin β) for the same objective.",
+   "[1 mark] For electrons through 100 V: λ = 1.227/√100 nm = 0.13 nm.",
+   "[1 mark] d′_min/d_min = 1.3 × 10⁻¹⁰/5.5 × 10⁻⁷ ≈ 0.2 × 10⁻³ (book uses 5500 Å)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Resolving power of a microscope is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Resolving power of optical instruments)."
+ },
+ {
+  "id": "C12P-EXEMP-10-la-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.19 (LA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Polarisation",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Figure 10.5 shows a two slit arrangement with a source which emits unpolarised light. P is a polariser with axis whose direction is not given. If I₀ is the intensity of the principal maxima when no polariser is present, calculate in the present case, the intensity of the principal maxima as well as of the first minima.",
+  "finalAnswer": "Principal maxima: 5I₀/8; first minima: I₀/8",
+  "solutionSteps": [
+   "[1 mark] Resolve each beam into two perpendicular polarisations of amplitude A₀; without P each component interferes: I = 2A₀²(1 + cos φ) for each, so I₀ = 4A₀² at the maxima.",
+   "[1 mark] With P one component from one slit is blocked.",
+   "[1 mark] That component no longer interferes: intensity = A₀²(1 + cos φ) + A₀²/2.",
+   "[1 mark] Principal maxima (φ = 0): 2A₀² + A₀²/2 = (5/2)A₀² = 5I₀/8.",
+   "[1 mark] First minima (φ = π): A₀²/2 = I₀/8."
+  ],
+  "isCompetencyBased": false,
+  "notes": "A polariser in a two-slit arrangement (polarisation) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Polarisation)."
+ },
+ {
+  "id": "C12P-EXEMP-10-la-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.21 (LA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Interference, coherent sources and sustained interference",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Four identical monochromatic sources A, B, C, D as shown in Fig. 10.7 produce waves of the same wavelength λ and are coherent. Two receivers R₁ and R₂ are at great but equal distances from B. (i) Which of the two receivers picks up the larger signal? (ii) Which of the two receivers picks up the larger signal when B is turned off? (iii) Which of the two receivers picks up the larger signal when D is turned off? (iv) Which of the two receivers can distinguish which of the sources B or D has been turned off?",
+  "finalAnswer": "(i) R₂ (book: R₁ gets zero, R₂ gets 4a₁²) (ii) the same signal at both (iii) R₂ (iv) R₂: a signal at R₁ means B was switched off, an enhanced signal at R₂ means D was switched off",
+  "solutionSteps": [
+   "[1 mark] At R₁: the waves from A and C are in phase (path difference λ), B is out of phase by π, and D (for d >> λ) also by π: y = a cos ωt − a cos ωt + a cos ωt − a cos ωt = 0.",
+   "[1 mark] At R₂: D is out of phase with B (λ/2), while A and C are nearly in phase with B (path difference ≈ λ²/(8d) → 0): y = 2a₁ cos(ωt − φ), intensity ∝ 4a₁²: R₂ picks up the larger signal.",
+   "[1 mark] (ii) B off: R₁ gets a cos ωt and R₂ gets a cos ωt: the same signal at both.",
+   "[1 mark] (iii) D off: R₁ gets a cos ωt but R₂ gets 3a cos ωt: R₂ picks up the larger signal.",
+   "[1 mark] (iv) A signal appearing at R₁ indicates B was switched off; an enhanced signal at R₂ indicates D was switched off."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses an unfamiliar arrangement of four coherent sources and two receivers.",
+  "figure": {
+   "needed": true,
+   "description": "Sources A, B, C in a line with AB = BC = λ/2 and D at λ/2 from B perpendicular to the line; receivers R₁ along the line ABC and R₂ along BD, each at distance d from B.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-10-la-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.22 (LA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Reflection and refraction of a plane wave using wavefronts",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The optical properties of a medium are governed by the relative permittivity (ε_r) and relative permeability (μ_r). The refractive index is defined as n = √(ε_r μ_r). For ordinary material ε_r > 0 and μ_r > 0 and the positive sign is taken for the square root. In 1964, a Russian scientist V. Veselago postulated the existence of material with ε_r < 0 and μ_r < 0. Since then such 'metamaterials' have been produced in the laboratories and their optical properties studied. For such materials n = −√(ε_r μ_r). As light enters a medium of such refractive index the phases travel away from the direction of propagation. (i) According to the description above show that if rays of light enter such a medium from air (refractive index = 1) at an angle θ in 2nd quadrant, then the refracted beam is in the 3rd quadrant. (ii) Prove that Snell's law holds for such a medium.",
+  "finalAnswer": "(i) Equal phase along the wavefront ED needs −√(ε_rμ_r) BC = CD − AE, possible only with the refracted ray in the 3rd quadrant (ii) −n sin θ_r = sin θ_i",
+  "solutionSteps": [
+   "[1 mark] (i) Take two parallel rays meeting the surface at A and C; ED is a wavefront in the medium, so all points on it have the same phase, i.e. the same optical path.",
+   "[1 mark] With the refracted beam in the 3rd quadrant, equal phase on the wavefront needs the optical path in the medium, n·BC with n = −√(ε_rμ_r) < 0, to balance the path difference in air: √(ε_rμ_r)·BC = CD − AE, which is possible since BC > 0 and CD > AE.",
+   "[1 mark] If the light went into the 4th quadrant, as in an ordinary medium, then AE > CD and the same condition would need BC < 0, which is impossible; so the refracted beam is in the 3rd quadrant.",
+   "[1 mark] (ii) From the geometry: BC = AC sin θᵢ and CD − AE = AC sin θ_r.",
+   "[1 mark] Substituting: sin θᵢ = −n sin θ_r; measuring the refracted angle on the side where the ray actually goes (θ_r′ = −θ_r), sin θᵢ = n sin θ_r′: Snell's law holds."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies wavefront reasoning to an unfamiliar material (negative refractive index metamaterials)."
+ },
+ {
+  "id": "C12P-EXEMP-10-la-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 10, Q10.23 (LA)",
+  "chapter": "Chapter-10: Wave Optics",
+  "topicKey": "c12-phys-wave-optics",
+  "subtopic": "Thin-film interference",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "To ensure almost 100 per cent transmittivity, photographic lenses are often coated with a thin layer of dielectric material. The refractive index of this material is intermediate between that of air and glass (which makes the optical element of the lens). A typically used dielectric film is MgF₂ (n = 1.38). What should the thickness of the film be so that at the centre of the visible spectrum (5500 Å) there is maximum transmission?",
+  "finalAnswer": "d ≈ λ/(4n) = 5500/(4 × 1.38) Å ≈ 1000 Å",
+  "solutionSteps": [
+   "[1 mark] The two reflected rays r₁ and r₂ should interfere destructively; both reflections are from lower to higher index, so neither has a phase change.",
+   "[1 mark] Optical path difference = n(AD + CD) − AB = 2nd cos r.",
+   "[1 mark] Destructive interference: 2nd cos r = λ/2.",
+   "[1 mark] For near-normal incidence cos r ≈ 1: nd = λ/4.",
+   "[1 mark] d = 5500/(4 × 1.38) Å ≈ 1000 Å."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Interference in thin films (anti-reflection coating) is not in the 2026-27 Class XII list (Wave Optics, class12Physics.ts)."
+ }
+]

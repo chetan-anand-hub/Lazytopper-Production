@@ -1,0 +1,617 @@
+[
+ {
+  "id": "C12P-EXEMP-13-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.1 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Suppose we consider a large number of containers each containing initially 10000 atoms of a radioactive material with a half life of 1 year. After 1 year,",
+  "options": [
+   "all the containers will have 5000 atoms of the material.",
+   "all the containers will contain the same number of atoms of the material but that number will only be approximately 5000.",
+   "the containers will in general have different numbers of the atoms of the material but their average will be close to 5000.",
+   "none of the containers can have more than 5000 atoms."
+  ],
+  "answer": "the containers will in general have different numbers of the atoms of the material but their average will be close to 5000.",
+  "finalAnswer": "(c) the containers will in general have different numbers of the atoms of the material but their average will be close to 5000.",
+  "solutionSteps": [
+   "[1 mark] Decay is random, so the numbers differ from container to container; only their average is close to 5000."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Radioactive decay and half-life are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.2 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Mass-energy relation and mass defect",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The gravitational force between a H-atom and another particle of mass m will be given by Newton's law: F = GMm/r², where r is in km and",
+  "options": [
+   "M = m_proton + m_electron.",
+   "M = m_proton + m_electron − B/c² (B = 13.6 eV).",
+   "M is not related to the mass of the hydrogen atom.",
+   "M = m_proton + m_electron − |V|/c² (|V| = magnitude of the potential energy of electron in the H-atom)."
+  ],
+  "answer": "M = m_proton + m_electron − B/c² (B = 13.6 eV).",
+  "finalAnswer": "(b) M = m_proton + m_electron − B/c² (B = 13.6 eV).",
+  "solutionSteps": [
+   "[1 mark] The mass of the bound atom is reduced by its binding energy: M = m_p + m_e − B/c² with B = 13.6 eV."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.3 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Alpha, beta and gamma decay",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "When a nucleus in an atom undergoes a radioactive decay, the electronic energy levels of the atom",
+  "options": [
+   "do not change for any type of radioactivity.",
+   "change for α and β radioactivity but not for γ-radioactivity.",
+   "change for α-radioactivity but not for others.",
+   "change for β-radioactivity but not for others."
+  ],
+  "answer": "change for α and β radioactivity but not for γ-radioactivity.",
+  "finalAnswer": "(b) change for α and β radioactivity but not for γ-radioactivity.",
+  "solutionSteps": [
+   "[1 mark] α and β decay change Z (the nuclear charge), which changes the electronic levels; γ decay does not."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Radioactive decay (α, β, γ) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Alpha, beta and gamma decay)."
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.4 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Alpha, beta and gamma decay",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "M_x and M_y denote the atomic masses of the parent and the daughter nuclei respectively in a radioactive decay. The Q-value for a β⁻ decay is Q₁ and that for a β⁺ decay is Q₂. If m_e denotes the mass of an electron, then which of the following statements is correct?",
+  "options": [
+   "Q₁ = (M_x − M_y)c² and Q₂ = (M_x − M_y − 2m_e)c²",
+   "Q₁ = (M_x − M_y)c² and Q₂ = (M_x − M_y)c²",
+   "Q₁ = (M_x − M_y − 2m_e)c² and Q₂ = (M_x − M_y + 2m_e)c²",
+   "Q₁ = (M_x − M_y + 2m_e)c² and Q₂ = (M_x − M_y + 2m_e)c²"
+  ],
+  "answer": "Q₁ = (M_x − M_y)c² and Q₂ = (M_x − M_y − 2m_e)c²",
+  "finalAnswer": "(a) Q₁ = (M_x − M_y)c² and Q₂ = (M_x − M_y − 2m_e)c²",
+  "solutionSteps": [
+   "[1 mark] With atomic masses, the electron masses cancel in β⁻ decay, Q₁ = (M_x − M_y)c², while β⁺ decay leaves two electron masses over, Q₂ = (M_x − M_y − 2m_e)c²."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Q-values of β decay are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Alpha, beta and gamma decay)."
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.5 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Alpha, beta and gamma decay",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Tritium is an isotope of hydrogen whose nucleus Triton contains 2 neutrons and 1 proton. Free neutrons decay into p + ē + ν̄. If one of the neutrons in Triton decays, it would transform into He³ nucleus. This does not happen. This is because",
+  "options": [
+   "Triton energy is less than that of a He³ nucleus.",
+   "the electron created in the beta decay process cannot remain in the nucleus.",
+   "both the neutrons in triton have to decay simultaneously resulting in a nucleus with 3 protons, which is not a He³ nucleus.",
+   "because free neutrons decay due to external perturbations which is absent in a triton nucleus."
+  ],
+  "answer": "Triton energy is less than that of a He³ nucleus.",
+  "finalAnswer": "(a) Triton energy is less than that of a He³ nucleus.",
+  "solutionSteps": [
+   "[1 mark] The triton has a lower energy than a He³ nucleus, so the decay is not energetically allowed (book key)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "β decay of the triton is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Alpha, beta and gamma decay)."
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.6 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Nuclear force",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Heavy stable nuclei have more neutrons than protons. This is because of the fact that",
+  "options": [
+   "neutrons are heavier than protons.",
+   "electrostatic force between protons are repulsive.",
+   "neutrons decay into protons through beta decay.",
+   "nuclear forces between neutrons are weaker than that between protons."
+  ],
+  "answer": "electrostatic force between protons are repulsive.",
+  "finalAnswer": "(b) electrostatic force between protons are repulsive.",
+  "solutionSteps": [
+   "[1 mark] Protons repel one another electrically; extra neutrons add only attractive nuclear forces, so heavy nuclei need more neutrons to be stable."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq1-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.7 (MCQ I)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Nuclear fission",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In a nuclear reactor, moderators slow down the neutrons which come out in a fission process. The moderators used have light nuclei. Heavy nuclei will not serve the purpose because",
+  "options": [
+   "they will break up.",
+   "elastic collision of neutrons with heavy nuclei will not slow them down.",
+   "the net weight of the reactor would be unbearably high.",
+   "substances with heavy nuclei do not occur in liquid or gaseous state at room temperature."
+  ],
+  "answer": "elastic collision of neutrons with heavy nuclei will not slow them down.",
+  "finalAnswer": "(b) elastic collision of neutrons with heavy nuclei will not slow them down.",
+  "solutionSteps": [
+   "[1 mark] In an elastic collision a neutron loses most energy to a nucleus of similar mass; it bounces off a heavy nucleus with nearly the same speed, so heavy nuclei do not slow it down."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Reactor physics (moderators in a nuclear reactor) is not in the 2026-27 Class XII list: Nuclei covers fission and fusion only (PHYS-INGEST-3b, coordinator ruling 20 Dec 2026)."
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.8 (MCQ II)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Nuclear fusion",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Fusion processes, like combining two deuterons to form a He nucleus, are impossible at ordinary temperatures and pressure. The reasons for this can be traced to the fact:",
+  "options": [
+   "nuclear forces have short range.",
+   "nuclei are positively charged.",
+   "the original nuclei must be completely ionized before fusion can take place.",
+   "the original nuclei must first break up before combining with each other."
+  ],
+  "answer": "nuclear forces have short range. | nuclei are positively charged.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) nuclear forces have short range., (b) nuclei are positively charged.",
+  "solutionSteps": [
+   "[1 mark] The nuclei must come within the short range of nuclear forces (a), but being positively charged they repel (b); ordinary thermal energies cannot overcome this barrier."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.9 (MCQ II)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Samples of two radioactive nuclides A and B are taken. λ_A and λ_B are the disintegration constants of A and B respectively. In which of the following cases, the two samples can simultaneously have the same decay rate at any time?",
+  "options": [
+   "Initial rate of decay of A is twice the initial rate of decay of B and λ_A = λ_B.",
+   "Initial rate of decay of A is twice the initial rate of decay of B and λ_A > λ_B.",
+   "Initial rate of decay of B is twice the initial rate of decay of A and λ_A > λ_B.",
+   "Initial rate of decay of B is same as the rate of decay of A at t = 2 h and λ_B < λ_A."
+  ],
+  "answer": "Initial rate of decay of A is twice the initial rate of decay of B and λ_A > λ_B. | Initial rate of decay of B is same as the rate of decay of A at t = 2 h and λ_B < λ_A.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(b) Initial rate of decay of A is twice the initial rate of decay of B and λ_A > λ_B., (d) Initial rate of decay of B is same as the rate of decay of A at t = 2 h and λ_B < λ_A.",
+  "solutionSteps": [
+   "[1 mark] The faster-decaying sample (larger λ) can catch up only if it starts with the larger rate: (b); in (d) the rates become equal as stated."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Decay rates and decay constants are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.10 (MCQ II)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The variation of decay rate of two radioactive samples A and B with time is shown in Fig. 13.1. Which of the following statements are true?",
+  "options": [
+   "Decay constant of A is greater than that of B, hence A always decays faster than B.",
+   "Decay constant of B is greater than that of A but its decay rate is always smaller than that of A.",
+   "Decay constant of A is greater than that of B but it does not always decay faster than B.",
+   "Decay constant of B is smaller than that of A but still its decay rate becomes equal to that of A at a later instant."
+  ],
+  "answer": "Decay constant of A is greater than that of B but it does not always decay faster than B. | Decay constant of B is smaller than that of A but still its decay rate becomes equal to that of A at a later instant.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(c) Decay constant of A is greater than that of B but it does not always decay faster than B., (d) Decay constant of B is smaller than that of A but still its decay rate becomes equal to that of A at a later instant.",
+  "solutionSteps": [
+   "[1 mark] A's rate falls faster (larger λ), so the curves cross: A does not always decay faster (c), and B's rate becomes equal to A's later (d)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Decay rates of radioactive samples are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.11 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Binding energy per nucleon",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "³₁H and ³₂He nuclei have the same mass number. Do they have the same binding energy?",
+  "finalAnswer": "No, the binding energy of ³₁H is greater.",
+  "solutionSteps": [
+   "[1 mark] No.",
+   "[1 mark] ³₂He has two protons whose electrostatic repulsion reduces its binding, so ³₁H has the greater binding energy."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.12 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "Draw a graph showing the variation of decay rate with number of active nuclei.",
+  "finalAnswer": "A straight line through the origin, since dN/dt = −λN.",
+  "solutionSteps": [
+   "[1 mark] |dN/dt| = λN, proportional to N.",
+   "[1 mark] Diagram: |dN/dt| against N - a straight line through the origin with slope λ."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The decay law is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.13 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Which sample, A or B shown in Fig. 13.2, has shorter mean-life?",
+  "finalAnswer": "B, as λ is greater for B.",
+  "solutionSteps": [
+   "[1 mark] From the graph, B decays faster, so its decay constant λ is greater.",
+   "[1 mark] Mean life τ = 1/λ: B has the shorter mean life."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Mean life of radioactive samples is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.14 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Alpha, beta and gamma decay",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Which one of the following cannot emit γ-radiation and why? Excited nucleus, excited electron.",
+  "finalAnswer": "An excited electron, because electronic energy levels differ by eV, not MeV, while γ-radiation has energy in MeV.",
+  "solutionSteps": [
+   "[1 mark] An excited electron cannot.",
+   "[1 mark] Electronic levels differ by a few eV, whereas γ-rays carry MeV energies, which come from nuclear levels."
+  ],
+  "isCompetencyBased": false,
+  "notes": "γ radiation from nuclei is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Alpha, beta and gamma decay)."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.15 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Mass-energy relation and mass defect",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In pair annihilation, an electron and a positron destroy each other to produce gamma radiation. How is the momentum conserved?",
+  "finalAnswer": "Two γ photons are produced, moving in opposite directions, so the total momentum is conserved.",
+  "solutionSteps": [
+   "[1 mark] Two γ-photons (not one) are produced.",
+   "[1 mark] They move in opposite directions with equal momenta, so the total momentum stays zero (conserved)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.16 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Nuclear force",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Why do stable nuclei never have more protons than neutrons?",
+  "finalAnswer": "Protons repel one another electrically; beyond about 10 protons an excess of neutrons, which only attract, is needed for stability.",
+  "solutionSteps": [
+   "[1 mark] Protons are positively charged and repel one another electrically.",
+   "[1 mark] This repulsion is so great in nuclei with more than about 10 protons that an excess of neutrons, which produce only attractive forces, is needed for stability."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.17 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider a radioactive nucleus A which decays to a stable nucleus C through the following sequence: A → B → C. Here B is an intermediate nucleus which is also radioactive. Considering that there are N₀ atoms of A initially, plot the graph showing the variation of number of atoms of A and B versus time.",
+  "finalAnswer": "N_A falls exponentially from N₀; N_B rises from zero to a maximum and then falls to zero.",
+  "solutionSteps": [
+   "[1 mark] At t = 0, N_A = N₀ and N_B = 0; N_A falls off exponentially.",
+   "[1 mark] Diagram: N against t - N_A an exponential decay from N₀; N_B rising from zero, reaching a maximum, then decaying to zero."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Successive radioactive decay is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.18 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A piece of wood from the ruins of an ancient building was found to have a ¹⁴C activity of 12 disintegrations per minute per gram of its carbon content. The ¹⁴C activity of the living wood is 16 disintegrations per minute per gram. How long ago did the tree, from which the wooden sample came, die? Given half-life of ¹⁴C is 5760 years.",
+  "finalAnswer": "About 2391 years",
+  "solutionSteps": [
+   "[1 mark] t = (1/λ) ln(R₀/R) = (5760/0.693) ln(16/12).",
+   "[1 mark] = (5760/0.693) × 2.303 log(4/3) ≈ 2391 years."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Radiocarbon dating uses the decay law, not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.19 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Composition and size of the nucleus",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Are the nucleons fundamental particles, or do they consist of still smaller parts? One way to find out is to probe a nucleon just as Rutherford probed an atom. What should be the kinetic energy of an electron for it to be able to probe a nucleon? Assume the diameter of a nucleon to be approximately 10⁻¹⁵ m.",
+  "finalAnswer": "About 10⁹ eV = 1 GeV",
+  "solutionSteps": [
+   "[1 mark] To resolve parts inside a nucleon, the electron's wavelength must be less than 10⁻¹⁵ m; at such energies K ≈ pc = hc/λ.",
+   "[1 mark] K ≈ 6.63 × 10⁻³⁴ × 3 × 10⁸/(10⁻¹⁵ × 1.6 × 10⁻¹⁹) eV ≈ 10⁹ eV = 1 GeV."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Uses the de Broglie relation to design a probe of nucleon structure."
+ },
+ {
+  "id": "C12P-EXEMP-13-vsa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.20 (VSA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Binding energy per nucleon",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A nuclide 1 is said to be the mirror isobar of nuclide 2 if Z₁ = N₂ and Z₂ = N₁. (a) What nuclide is a mirror isobar of ²³₁₁Na? (b) Which nuclide out of the two mirror isobars has greater binding energy and why?",
+  "finalAnswer": "(a) ²³₁₂Mg (b) ²³₁₂Mg (book: since Z₂ > Z₁)",
+  "solutionSteps": [
+   "[1 mark] (a) ²³₁₁Na has Z₁ = 11, N₁ = 12, so its mirror isobar has Z₂ = 12, N₂ = 11: ²³₁₂Mg.",
+   "[1 mark] (b) The book takes Mg (Z₂ > Z₁) as having the greater binding energy."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-13-sa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.21 (SA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Sometimes a radioactive nucleus decays into a nucleus which itself is radioactive. An example is ³⁸S → ³⁸Cl → ³⁸Ar (stable), with half-lives 2.48 h and 0.62 h. Assume that we start with 1000 ³⁸S nuclei at time t = 0. The number of ³⁸Cl is of count zero at t = 0 and will again be zero at t = ∞. At what value of t would the number of counts be a maximum?",
+  "finalAnswer": "t = ln(λ₁/λ₂)/(λ₁ − λ₂); book value 0.745 (2.303 log 4/1.86)",
+  "solutionSteps": [
+   "[1 mark] N₂ = (N₀λ₁/(λ₂ − λ₁))(e^(−λ₁t) − e^(−λ₂t)).",
+   "[1 mark] dN₂/dt = 0 gives t = ln(λ₂/λ₁)/(λ₂ − λ₁).",
+   "[1 mark] With half-lives 2.48 h and 0.62 h, the book evaluates t = 2.303 log 4/1.86 = 0.745."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Successive radioactive decay is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.22 (SA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Mass-energy relation and mass defect",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Deuteron is a bound state of a neutron and a proton with a binding energy B = 2.2 MeV. A γ-ray of energy E is aimed at a deuteron nucleus to try to break it into a (neutron + proton) such that the n and p move in the direction of the incident γ-ray. If E = B, show that this cannot happen. Hence calculate how much bigger than B must E be for such a process to happen.",
+  "finalAnswer": "E = B leaves no kinetic energy, so p_n = p_p = 0 and the photon's momentum E/c cannot be conserved; E must exceed B by λ = E²/(4mc²) ≈ B²/(4mc²)",
+  "solutionSteps": [
+   "[1 mark] Energy: E − B = p_n²/(2m) + p_p²/(2m); momentum: p_n + p_p = E/c.",
+   "[1 mark] If E = B, both momenta are zero and momentum conservation (E/c ≠ 0) fails: the process cannot happen.",
+   "[1 mark] With E = B + λ, the quadratic for p_p has real roots only if λ ≥ E²/(4mc²) ≈ B²/(4mc²): E must exceed B by about B²/(4mc²)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Uses energy and momentum conservation to find a threshold in an unfamiliar process (photodisintegration)."
+ },
+ {
+  "id": "C12P-EXEMP-13-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.23 (SA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Nuclear force",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The deuteron is bound by nuclear forces just as H-atom is made up of p and e bound by electrostatic forces. If we consider the force between neutron and proton in deuteron as given in the form of a Coulomb potential but with an effective charge e′: F = (1/(4πε₀))(e′²/r²), estimate the value of (e′/e) given that the binding energy of a deuteron is 2.2 MeV.",
+  "finalAnswer": "e′/e ≈ 11",
+  "solutionSteps": [
+   "[1 mark] For H: me⁴/(8ε₀²h²) = 13.6 eV; for the deuteron the reduced mass m′ = M/2 = 918m and the charge e′: (918m)e′⁴/(8ε₀²h²) = 2.2 MeV.",
+   "[1 mark] Dividing: 918(e′/e)⁴ = 2.2 MeV/13.6 eV.",
+   "[1 mark] (e′/e)⁴ ≈ 1.76 × 10², so e′/e ≈ 11."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the Bohr model as an analogy to estimate the strength of the nuclear force."
+ },
+ {
+  "id": "C12P-EXEMP-13-sa-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.24 (SA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Alpha, beta and gamma decay",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Before the neutrino hypothesis, the beta decay process was thought to be the transition n → p + ē. If this was true, show that if the neutron was at rest, the proton and electron would emerge with fixed energies and calculate them. Experimentally, the electron energy was found to have a large range.",
+  "finalAnswer": "E_p ≈ 936 MeV, E_e ≈ 2.06 MeV (fixed values)",
+  "solutionSteps": [
+   "[1 mark] With the neutron at rest, p_p = −p_e (equal and opposite momenta p) and energy conservation fixes p.",
+   "[1 mark] To first order pc ≈ m_nc² − m_pc² ≈ 2 MeV.",
+   "[1 mark] E_p = √(m_p²c⁴ + p²c²) ≈ 936 MeV and E_e = √((0.51)² + 2²) ≈ 2.06 MeV: fixed values."
+  ],
+  "isCompetencyBased": false,
+  "notes": "β decay (and the neutrino hypothesis) is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Alpha, beta and gamma decay)."
+ },
+ {
+  "id": "C12P-EXEMP-13-la-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.25 (LA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Law of radioactive decay and half-life",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The activity R of an unknown radioactive nuclide is measured at hourly intervals. The results found are tabulated as follows: t (h): 0, 1, 2, 3, 4; R (MBq): 100, 35.36, 12.51, 4.42, 1.56. (i) Plot the graph of R versus t and calculate half-life from the graph. (ii) Plot the graph of ln(R/R₀) versus t and obtain the value of half-life from the graph.",
+  "finalAnswer": "t₁/₂ ≈ 40 min (both methods; λ ≈ 1.05 h⁻¹)",
+  "solutionSteps": [
+   "[1 mark] (i) Diagram: R against t - an exponential decay from 100 MBq.",
+   "[1 mark] Reading the time for R to halve from the graph: t₁/₂ ≈ 40 min.",
+   "[1 mark] (ii) ln(R/R₀) = −λt: 0, −1.04, −2.08, −3.11, −4.16 at t = 0-4 h; a straight line.",
+   "[1 mark] Slope = −λ = (−4.16 + 3.11)/1 = −1.05 h⁻¹.",
+   "[1 mark] t₁/₂ = 0.693/1.05 = 0.66 h ≈ 40 min."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Half-life from activity data is not in the 2026-27 Class XII list (class12PhysicsBanned.ts: Law of radioactive decay and half-life)."
+ },
+ {
+  "id": "C12P-EXEMP-13-la-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 13, Q13.26 (LA)",
+  "chapter": "Chapter-13: Nuclei",
+  "topicKey": "c12-phys-nuclei",
+  "subtopic": "Binding energy per nucleon",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Nuclei with magic no. of proton Z = 2, 8, 20, 28, 50, 82 and magic no. of neutrons N = 2, 8, 20, 28, 50, 82 and 126 are found to be very stable. (i) Verify this by calculating the proton separation energy S_p for ¹²⁰Sn (Z = 50) and ¹²¹Sb (Z = 51). The proton separation energy for a nuclide is the minimum energy required to separate the least tightly bound proton from a nucleus of that nuclide. It is given by S_p = (M_(Z−1,N) + M_H − M_(Z,N))c². Given ¹¹⁹In = 118.9058 u, ¹²⁰Sn = 119.902199 u, ¹²¹Sb = 120.903824 u, ¹H = 1.0078252 u. (ii) What does the existence of magic number indicate?",
+  "finalAnswer": "S_p(Sn) = 0.0114362 uc² > S_p(Sb) = 0.0059912 uc², so Sn is more stable; magic numbers indicate a shell structure of the nucleus.",
+  "solutionSteps": [
+   "[1 mark] (i) S_p(¹²⁰Sn) = (M(¹¹⁹In) + M_H − M(¹²⁰Sn))c² = (118.9058 + 1.0078252 − 119.902199)c².",
+   "[1 mark] = 0.0114362 uc² (about 10.7 MeV).",
+   "[1 mark] S_p(¹²¹Sb) = (M(¹²⁰Sn) + M_H − M(¹²¹Sb))c² = (119.902199 + 1.0078252 − 120.903824)c² = 0.0059912 uc².",
+   "[1 mark] S_p(Sn) > S_p(Sb): the magic-number nucleus Sn (Z = 50) holds its proton more tightly, so it is more stable.",
+   "[1 mark] (ii) Magic numbers indicate a shell structure of the nucleus, like the shell structure of an atom (they also explain peaks in the BE/nucleon curve)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Uses separation energies computed from masses to test a stability claim (magic numbers)."
+ }
+]

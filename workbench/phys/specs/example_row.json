@@ -1,0 +1,32 @@
+{
+ "id": "C12P-SQP-2024-25-22",
+ "pyqYear": null,
+ "pyqSet": "SQP 2024-25",
+ "qNo": "22",
+ "chapter": "Chapter-14: Semiconductor Electronics: Materials, Devices and Simple Circuits",
+ "subtopic": "Application of junction diode as a rectifier",
+ "inSyllabus2026_27": true,
+ "section": "C",
+ "marks": 3,
+ "format": "SA",
+ "difficulty": "Medium",
+ "bloomSkill": "Analyzing",
+ "questionText": "(I) Identify the circuit elements X and Y as shown in the given block diagram and draw the output waveforms of X and Y.\n(II) If the centre tapping is shifted towards Diode D1 as shown in the diagram, draw the output waveform of the given circuit.",
+ "options": null,
+ "answer": null,
+ "solutionSteps": [
+  "[½ mark] (I) X = Full wave rectifier",
+  "[½ mark] Y = Filter",
+  "[½ mark] Diagram: Output waveform for X showing unidirectional pulsating DC (continuous positive half-sine pulses).",
+  "[½ mark] Diagram: Output waveform for Y showing smoothed/steady DC output with small ripples (capacitor input filter output).",
+  "[1 mark] (II) Diagram: Full-wave rectified output waveform with unequal peak amplitudes—smaller positive half-cycles due to D₁ (fewer secondary turns) alternating with larger positive half-cycles due to D₂ (more secondary turns)."
+ ],
+ "finalAnswer": "(I) X = Full wave rectifier, Y = Filter; (II) Full-wave rectified waveform with alternating smaller (D₁) and larger (D₂) peaks",
+ "isCompetencyBased": true,
+ "competencyReason": "Requires predicting waveform changes when a centre-tap transformer is modified.",
+ "figure": "Block diagram showing AC input → X → Y → D.C. Appliance; and a centre-tap full-wave rectifier circuit with centre tap shifted closer to Diode 1 (D₁).",
+ "figurePage": 7,
+ "solutionFigure": "Three voltage-vs-time graphs: (1) Output of X: uniform positive half-sine pulses; (2) Output of Y: nearly flat horizontal DC line with small sawtooth ripple at top of pulses; (3) Shifted centre-tap output: positive half-sine pulses alternating between a shorter peak labelled 'Due to D₁' and a taller peak labelled 'Due to D₂'.",
+ "source": "sqp",
+ "notes": null
+}

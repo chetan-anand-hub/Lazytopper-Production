@@ -1,0 +1,3506 @@
+[
+ {
+  "id": "C12P-LT-MCM-001",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two parallel metal plates 4 mm apart are held at a potential difference of 2.4 kV. A uniform magnetic field of 0.3 T, parallel to the plates, is applied perpendicular to the electric field between them. A beam of ions passes through undeflected. The speed of the ions is",
+  "options": [
+   "(A) 8000 m s⁻¹",
+   "(B) 2 × 10⁶ m s⁻¹",
+   "(C) 1.8 × 10⁵ m s⁻¹",
+   "(D) 2 × 10⁵ m s⁻¹"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Undeflected: qE = qvB, with E = V/d = 6 × 10⁵ V m⁻¹, so v = V/(dB) = 2400/(0.004 × 0.3) = 2 × 10⁶ m s⁻¹. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 2 × 10⁶ m s⁻¹",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard velocity-selector numerical (v = E/B with E = V/d).",
+  "variantFamily": "MCM-crossed-fields-speed"
+ },
+ {
+  "id": "C12P-LT-MCM-002",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Biot-Savart law and the circular current loop",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A flexible wire of length 6.28 m carries a current of 5 A. It is first formed into a single circular turn and then re-formed into 2 turns of equal radius. The field at the centre of the 2-turn coil is",
+  "options": [
+   "(A) 3.14 μT",
+   "(B) 6.28 μT",
+   "(C) 25.1 μT",
+   "(D) 12.6 μT"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Radius of each turn R = l/(2πN) = 0.5 m; B = μ₀NI/(2R) = 1.26 × 10⁻⁵ T. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) 12.6 μT",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard re-shaped-coil numerical.",
+  "variantFamily": "MCM-reshaped-loop-field"
+ },
+ {
+  "id": "C12P-LT-MCM-003",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Ampere's law and the infinitely long straight wire",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Two long straight insulated wires lie one above the other, 24 cm apart, along perpendicular directions. They carry currents of 6 A and 8 A. The magnitude of the net magnetic field at the point midway between them on their common perpendicular is",
+  "options": [
+   "(A) 16.7 μT",
+   "(B) 23.3 μT",
+   "(C) 3.33 μT",
+   "(D) 8.33 μT"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] The point is 12 cm from each wire and the two fields are at right angles: B₁ = μ₀I₁/(2πr) = 10 μT, B₂ = 13.3 μT, so B = √(B₁² + B₂²) = 16.7 μT. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 16.7 μT",
+  "isCompetencyBased": true,
+  "competencyReason": "Combines perpendicular fields of two crossed wires in a 3-D arrangement."
+ },
+ {
+  "id": "C12P-LT-MCM-004",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a current-carrying conductor in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A straight conductor of length 0.5 m carries a current of 4 A in a uniform magnetic field of 0.25 T. The wire makes an angle of 53° with the field (take sin 53° = 0.8). The magnitude of the force on the wire is",
+  "options": [
+   "(A) 0.5 N",
+   "(B) 0.3 N",
+   "(C) 0.4 N",
+   "(D) 0.8 N"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] F = BIl sin θ = 0.25 × 4 × 0.5 × 0.8 = 0.4 N. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 0.4 N",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of F = BIl sin θ."
+ },
+ {
+  "id": "C12P-LT-MCM-005",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A deuteron (mass number 2, charge +e) and a helium-3 nucleus (mass number 3, charge +2e) are accelerated from rest through the same potential difference and then enter a uniform magnetic field perpendicular to their velocities. The ratio of the radius of the deuteron's path to that of the helium-3 nucleus is",
+  "options": [
+   "(A) √3/2",
+   "(B) 4/3",
+   "(C) 2/√3",
+   "(D) 3/4"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] r = (1/B)√(2mV/q) ∝ √(m/q). For the deuteron √(2/1) = √2; for helium-3 √(3/2); ratio = √2/√(3/2) = 2/√3. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 2/√3",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard ratio of radii after acceleration through one p.d.",
+  "variantFamily": "MCM-radius-ratio-same-pd"
+ },
+ {
+  "id": "C12P-LT-MCM-006",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Magnetic field and Oersted's experiment",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "The SI unit tesla, written in terms of the base units kilogram, second and ampere, is",
+  "options": [
+   "(A) kg s⁻² A⁻¹",
+   "(B) kg s⁻¹ A⁻²",
+   "(C) kg m s⁻² A⁻¹",
+   "(D) kg m⁻¹ s⁻² A"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] From F = BIl, B = F/(Il) = N A⁻¹ m⁻¹ = (kg m s⁻²)/(A m) = kg s⁻² A⁻¹. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) kg s⁻² A⁻¹",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of unit from F = BIl."
+ },
+ {
+  "id": "C12P-LT-MCM-007",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A): A proton projected at 60° to a uniform magnetic field moves along a helix.\nReason (R): The component of velocity parallel to the field is unchanged, while the component perpendicular to the field is turned continuously by the magnetic force.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] The perpendicular component gives circular motion and the parallel component gives uniform drift along B; together they trace a helix, so R correctly explains A. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall: helical path of a charge projected obliquely."
+ },
+ {
+  "id": "C12P-LT-MCM-008",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A): An ammeter should have a very small resistance.\nReason (R): An ammeter is made by connecting a shunt of very large resistance in parallel with a galvanometer.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A is true: the ammeter is placed in series and must not disturb the current. R is false: the shunt has a very small resistance, so that most of the current bypasses the coil. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall: ammeter and shunt resistance."
+ },
+ {
+  "id": "C12P-LT-MCM-009",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Magnetic field and Oersted's experiment",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A small compass needle rests directly above a straight horizontal wire that runs north–south, parallel to the needle. A steady current is now passed through the wire from south to north. The north pole of the needle",
+  "options": [
+   "(A) deflects towards the west",
+   "(B) tilts vertically upwards",
+   "(C) does not deflect",
+   "(D) deflects towards the east"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] For a current towards north, the field at a point above the wire points east (right-hand rule). The needle therefore turns so that its north pole swings towards the east. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) deflects towards the east",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard right-hand-rule application (Oersted's arrangement)."
+ },
+ {
+  "id": "C12P-LT-MCM-010",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Straight solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A long solenoid carrying a steady current has its turns stretched uniformly so that its length doubles, the number of turns and the current staying the same. The magnetic field at the centre of the solenoid",
+  "options": [
+   "(A) becomes double",
+   "(B) becomes half",
+   "(C) remains unchanged",
+   "(D) becomes one-fourth"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Inside a long solenoid B = μ₀nI, where n is turns per unit length. Doubling the length halves n, so the field is halved. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) becomes half",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard scaling of B = μ₀nI."
+ },
+ {
+  "id": "C12P-LT-MCM-011",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force between parallel currents and the ampere",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Two long parallel wires P and Q, 30 cm apart, carry currents of 4 A and 16 A in the same direction. A third long parallel wire R, lying in the plane of P and Q between them, experiences no net force. The distance of R from P is",
+  "options": [
+   "(A) 24 cm",
+   "(B) 15 cm",
+   "(C) 7.5 cm",
+   "(D) 6 cm"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] The net force vanishes where the two fields cancel: μ₀(4)/(2πx) = μ₀(16)/(2π(30 − x)), giving x = 30 × 4/20 = 6 cm. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) 6 cm",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard null-point numerical for two parallel currents."
+ },
+ {
+  "id": "C12P-LT-MCM-012",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Torque on a current loop in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A rectangular coil of 20 turns, each of size 5 cm × 8 cm, carries a current of 0.5 A. It is held with its plane parallel to a uniform magnetic field of 0.4 T. The torque on the coil is",
+  "options": [
+   "(A) 8 × 10⁻⁴ N m",
+   "(B) zero",
+   "(C) 0.016 N m",
+   "(D) 0.032 N m"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The torque is maximum in this position: τ = NIAB = 20 × 0.5 × 0.004 × 0.4 = 0.016 N m. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 0.016 N m",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard use of τ = NIAB."
+ },
+ {
+  "id": "C12P-LT-MCM-013",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Torque on a current loop in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A rectangular current loop is free to rotate about a vertical axis in a uniform horizontal magnetic field. The loop is released with its plane at 30° to the field lines. The loop finally settles in a position in which",
+  "options": [
+   "(A) its plane is parallel to the field",
+   "(B) its plane is perpendicular to the field",
+   "(C) its plane makes 45° with the field",
+   "(D) its plane stays at 30° to the field"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] The torque m × B turns the loop until its magnetic moment (normal to the plane) is along B; there the torque is zero and the equilibrium is stable. Its plane is then perpendicular to the field. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) its plane is perpendicular to the field",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard result on stable equilibrium of a loop."
+ },
+ {
+  "id": "C12P-LT-MCM-014",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A galvanometer of resistance 60 Ω gives full-scale deflection for 5 mA. The resistor that must be connected in series with it to make a voltmeter reading up to 3 V is",
+  "options": [
+   "(A) 540 Ω",
+   "(B) 600 Ω",
+   "(C) 660 Ω",
+   "(D) 0.1 Ω"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] V = Ig(G + R), so R = V/Ig − G = 3/0.005 − 60 = 540 Ω. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 540 Ω",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard conversion of a galvanometer into a voltmeter."
+ },
+ {
+  "id": "C12P-LT-MCM-015",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Evaluating",
+  "questionText": "An ammeter of resistance 0.50 Ω is connected in series with a 4.5 Ω resistor across a 5.0 V source of negligible internal resistance. Compared with the current that would flow with the ammeter absent, the ammeter reading is lower by about",
+  "options": [
+   "(A) 10%",
+   "(B) 5%",
+   "(C) 1%",
+   "(D) 50%"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Without the ammeter I = 5.0/4.5 = 1.11 A; with it I = 5.0/5.0 = 1.00 A. The reading is lower by 0.11/1.11 = 10%. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 10%",
+  "isCompetencyBased": true,
+  "competencyReason": "Judges the effect of meter resistance on a circuit reading."
+ },
+ {
+  "id": "C12P-LT-MCM-016",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two 2.0 kΩ resistors are connected in series across a 12 V cell of negligible internal resistance. A voltmeter of resistance 2.0 kΩ is connected across one of the resistors. The voltmeter reads",
+  "options": [
+   "(A) 6.0 V",
+   "(B) 3.0 V",
+   "(C) 4.0 V",
+   "(D) 8.0 V"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The voltmeter in parallel with 2.0 kΩ gives 1.0 kΩ; total = 3.0 kΩ. The reading is V = 12 × 1.0/3.0 = 4.0 V (not the 6.0 V present before connecting it). Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 4.0 V",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the loading effect of a non-ideal voltmeter."
+ },
+ {
+  "id": "C12P-LT-MCM-017",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "To raise the current sensitivity of a moving coil galvanometer, a student doubles the number of turns of the coil by using the same wire (so that the coil's resistance also doubles) and leaves everything else unchanged. Its voltage sensitivity then",
+  "options": [
+   "(A) doubles",
+   "(B) remains unchanged",
+   "(C) becomes half",
+   "(D) becomes four times"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Current sensitivity θ/I = NAB/k doubles with N. Voltage sensitivity θ/V = NAB/(kR) with R ∝ N, so the ratio stays the same. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) remains unchanged",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of the NCERT sensitivity discussion."
+ },
+ {
+  "id": "C12P-LT-MCM-018",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A proton is projected with a speed of 4 × 10⁵ m s⁻¹ at 60° to a uniform magnetic field of 0.2 T. Take m = 1.67 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C. The pitch of its helical path is about",
+  "options": [
+   "(A) 11 cm",
+   "(B) 13 cm",
+   "(C) 1.8 cm",
+   "(D) 6.6 cm"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] T = 2πm/(eB) = 3.28 × 10⁻⁷ s; pitch = (v cos 60°)T = 2 × 10⁵ × 3.28 × 10⁻⁷ = 6.6 cm. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) 6.6 cm",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard pitch-of-helix numerical."
+ },
+ {
+  "id": "C12P-LT-MCM-019",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "Electrons moving in a circle of radius 4.0 cm in a uniform magnetic field are then given twice the speed while the magnetic field strength is also doubled. The new radius of their circular path is",
+  "options": [
+   "(A) 2.0 cm",
+   "(B) 4.0 cm",
+   "(C) 8.0 cm",
+   "(D) 16 cm"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] r = mv/(eB). With v and B both doubled, r is unchanged and stays 4.0 cm. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 4.0 cm",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct proportion in r = mv/(qB)."
+ },
+ {
+  "id": "C12P-LT-MCM-020",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A beam of electrons travelling horizontally towards the north passes through a region where the magnetic field is vertically downward. The beam is deflected towards the",
+  "options": [
+   "(A) west",
+   "(B) upwards",
+   "(C) downwards",
+   "(D) east"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] For an electron F = −e(v × B). With v towards north and B downward, v × B points west, so the force on the electron points east. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) east",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard use of F = q(v × B) with a negative charge."
+ },
+ {
+  "id": "C12P-LT-MCM-021",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "An electron moves in a uniform magnetic field in a circular path. The work done by the magnetic force on the electron in one complete revolution is",
+  "options": [
+   "(A) zero",
+   "(B) 2πr × evB",
+   "(C) evB × r",
+   "(D) πr² eB"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] The magnetic force is always perpendicular to the velocity, so its power F·v is zero at every instant and the work done in any interval is zero. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) zero",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall that magnetic force does no work."
+ },
+ {
+  "id": "C12P-LT-MCM-022",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force between parallel currents and the ampere",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "In an experiment, the force per unit length F/l between two long parallel wires is measured for different separations d. The figure shows F/l plotted against 1/d, a straight line through the origin. One wire carries a steady current of 4.0 A. The current in the other wire is",
+  "options": [
+   "(A) 5.0 A",
+   "(B) 20 A",
+   "(C) 10 A",
+   "(D) 2.5 A"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] F/l = (μ₀I₁I₂/2π)(1/d), so the slope = 2 × 10⁻⁷ I₁I₂. Slope = 2.0 × 10⁻⁴/25 = 8.0 × 10⁻⁶ N; hence I₂ = 8.0 × 10⁻⁶/(2 × 10⁻⁷ × 4.0) = 10 A. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 10 A",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a graph of force per unit length against 1/d to find an unknown current.",
+  "figure": "Graph: horizontal axis 1/d in m⁻¹ (ticks 5 to 30), vertical axis F/l in 10⁻⁴ N m⁻¹ (ticks 0.5 to 2.5); straight line from the origin through the marked point (25, 2.0) with dashed guides to both axes.",
+  "figureSvg": "figs/mcm-a22.svg"
+ },
+ {
+  "id": "C12P-LT-MCM-023",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "In a bubble chamber with a uniform magnetic field perpendicular to the page, a singly charged particle leaves a spiral track whose radius decreases along its path. (a) Why does the radius decrease? (b) The radii of two successive turns are 8 cm and 6 cm. Find the ratio of the kinetic energy of the particle at the first turn to that at the second.",
+  "solutionSteps": [
+   "[1 mark] (a) The particle loses energy by ionising the liquid, so its speed falls; since r = mv/(qB), r decreases with v (B and q are fixed).",
+   "[1 mark] (b) KE = ½mv² with v = qBr/m, so KE ∝ r². Ratio = (8/6)² = 1.78 (= 16/9)."
+  ],
+  "finalAnswer": "(b) KE₁ : KE₂ = 16/9 ≈ 1.78",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets a bubble-chamber track and reasons from radius to energy."
+ },
+ {
+  "id": "C12P-LT-MCM-024",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a current-carrying conductor in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A copper rod of mass 60 g and length 25 cm lies across two long horizontal rails. The coefficient of static friction between the rod and the rails is 0.4. A uniform vertical magnetic field is applied and a current of 6 A is sent through the rod. Find the least magnetic field at which the rod just starts to slide. (g = 9.8 m s⁻²)",
+  "solutionSteps": [
+   "[1 mark] The magnetic force on the rod is horizontal, F = BIl (the field is perpendicular to the rod). Sliding begins when BIl = μmg.",
+   "[1 mark] B = μmg/(Il) = (0.4 × 0.06 × 9.8)/(6 × 0.25) = 0.157 T."
+  ],
+  "finalAnswer": "0.157 T",
+  "isCompetencyBased": true,
+  "competencyReason": "Balances magnetic force against friction in an unfamiliar rail set-up."
+ },
+ {
+  "id": "C12P-LT-MCM-025",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Biot-Savart law and the circular current loop",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A wire carrying a current of 5 A is bent so that it comes in along a straight radial line towards the centre O of a circle of radius 10 cm, turns at the rim and goes round three-quarters of the circumference, then leaves along another straight radial line. Both straight parts lie on lines passing through O. Find the magnitude of the magnetic field at O.",
+  "solutionSteps": [
+   "[1 mark] Each element of a straight radial part has dl parallel to r, so dl × r = 0: the straight parts give no field at O.",
+   "[1 mark] The arc is ¾ of a full loop: B = (3/4)(μ₀I/2R) = 0.75 × (4π × 10⁻⁷ × 5)/(2 × 0.1) = 2.36 × 10⁻⁵ T."
+  ],
+  "finalAnswer": "2.36 × 10⁻⁵ T",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard Biot-Savart arc numerical."
+ },
+ {
+  "id": "C12P-LT-MCM-026",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Current loop as a magnetic dipole",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A thin non-conducting ring of radius 5 cm carries a uniformly distributed charge of 2 μC and rotates about its axis at 300 revolutions per minute. Find (a) the equivalent current and (b) the magnetic moment of the ring.",
+  "solutionSteps": [
+   "[1 mark] (a) Frequency f = 300/60 = 5 Hz, so I = qf = 2 × 10⁻⁶ × 5 = 1 × 10⁻⁵ A.",
+   "[1 mark] (b) m = IA = I πR² = 1 × 10⁻⁵ × π × (0.05)² = 7.85 × 10⁻⁸ A m²."
+  ],
+  "finalAnswer": "(a) 1 × 10⁻⁵ A (b) 7.85 × 10⁻⁸ A m²",
+  "isCompetencyBased": true,
+  "competencyReason": "Treats a rotating charged ring as a current loop in a new context."
+ },
+ {
+  "id": "C12P-LT-MCM-027",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A student has made a voltmeter of range 0–10 V by connecting a 4.8 kΩ resistor in series with a galvanometer of resistance 200 Ω. She now wants to use the same galvanometer, without the series resistor, as an ammeter of range 0–0.5 A. Find (a) the full-scale current of the galvanometer and (b) the shunt resistance she needs.",
+  "solutionSteps": [
+   "[1 mark] (a) At full scale the voltmeter reads 10 V across G + R: Ig = V/(G + R) = 10/(200 + 4800) = 2.0 × 10⁻³ A = 2.0 mA.",
+   "[1 mark] (b) The shunt carries the rest of the current: IgG = (I − Ig)S, so S = (2.0 × 10⁻³ × 200)/(0.5 − 0.002) = 0.803 Ω."
+  ],
+  "finalAnswer": "(a) 2.0 mA (b) 0.803 Ω",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard galvanometer-conversion numerical (voltmeter data reused for an ammeter)."
+ },
+ {
+  "id": "C12P-LT-MCM-028",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Ampere's law and the infinitely long straight wire",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A circular loop of radius 8 cm is drawn in a plane perpendicular to a long straight wire A carrying 6 A, with the wire passing through the centre of the loop. A second long parallel wire B carrying 4 A in the opposite direction lies outside the loop. (a) Find ∮B·dl round the loop. (b) Does the field of B affect the value of B at points on the loop? Does it affect ∮B·dl?",
+  "solutionSteps": [
+   "[1 mark] (a) Only the enclosed current counts: ∮B·dl = μ₀I₁ = 4π × 10⁻⁷ × 6 = 7.54 × 10⁻⁶ T m.",
+   "[1 mark] (b) Wire B does change the field at points of the loop (the fields add as vectors), but it carries no current through the loop, so the line integral is unchanged."
+  ],
+  "finalAnswer": "(a) 7.54 × 10⁻⁶ T m (b) B at points changes; ∮B·dl does not",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Ampere's law to a two-wire situation and separates local field from the line integral."
+ },
+ {
+  "id": "C12P-LT-MCM-029",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Singly charged ions pass undeflected through a region having a uniform electric field of 20000 V m⁻¹ and a perpendicular magnetic field of 0.1 T. They then enter a second region with only a magnetic field of 0.5 T perpendicular to their velocity and move in a semicircle of radius 4 cm. Find the speed of the ions and their mass.",
+  "solutionSteps": [
+   "[1 mark] Undeflected in the first region: v = E/B = 20000/0.1 = 2 × 10⁵ m s⁻¹.",
+   "[1 mark] In the second region r = mv/(eB₂), so m = eB₂r/v = (1.6 × 10⁻¹⁹ × 0.5 × 0.04)/(2 × 10⁵) = 1.6 × 10⁻²⁶ kg."
+  ],
+  "finalAnswer": "v = 2 × 10⁵ m s⁻¹; m = 1.6 × 10⁻²⁶ kg",
+  "isCompetencyBased": true,
+  "competencyReason": "Two-stage analysis (speed selection, then circular path) with data."
+ },
+ {
+  "id": "C12P-LT-MCM-030",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Straight solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A student winds two solenoids on long identical pipes. Solenoid S₁ has 400 turns spread over 20 cm and S₂ has 600 turns spread over 50 cm. The same current passes through both. (a) Compare the magnitudes of the field at the centres of the two solenoids. (b) The student reverses the current in S₂. What changes in the field inside it?",
+  "solutionSteps": [
+   "[1 mark] (a) B = μ₀nI inside a long solenoid, so B₁/B₂ = n₁/n₂ = (400/0.20)/(600/0.50) = 2000/1200 = 5/3 ≈ 1.67.",
+   "[1 mark] (b) The magnitude stays the same; only the direction of the field inside S₂ reverses (the right-hand rule now gives the opposite axial direction)."
+  ],
+  "finalAnswer": "(a) B₁ : B₂ = 5 : 3 (b) magnitude unchanged, direction reversed",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard comparison of solenoid fields (B = μ₀nI)."
+ },
+ {
+  "id": "C12P-LT-MCM-031",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "An electron moving at 4.4 × 10⁶ m s⁻¹ enters, normal to its boundary, a region of uniform magnetic field of 1 mT that is 1.5 cm wide. (a) Find the radius of its circular path. (b) Find the angle through which the electron is deviated by the time it leaves the region. Take m = 9.1 × 10⁻³¹ kg, e = 1.6 × 10⁻¹⁹ C.",
+  "solutionSteps": [
+   "[1 mark] r = mv/(eB) = (9.1 × 10⁻³¹ × 4.4 × 10⁶)/(1.6 × 10⁻¹⁹ × 0.001) = 2.5 cm.",
+   "[1 mark] The electron enters along the normal and the field is 1.5 cm wide, so on leaving, the radius turned through θ satisfies sin θ = d/r = 1.5/2.5 = 0.599.",
+   "[1 mark] θ = sin⁻¹(0.599) ≈ 36.8°; the electron is deviated by about 37° from its original direction."
+  ],
+  "finalAnswer": "r ≈ 2.5 cm; deviation ≈ 37°",
+  "isCompetencyBased": true,
+  "competencyReason": "Geometry of a charged-particle path through a finite field region."
+ },
+ {
+  "id": "C12P-LT-MCM-032",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a current-carrying conductor in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A horizontal metal rod of mass 40 g and length 30 cm hangs from two identical vertical springs, each of force constant 25 N m⁻¹. A uniform horizontal magnetic field of 0.4 T, perpendicular to the rod, exists around it. When a current of 2.5 A is passed through the rod, the extension of the springs changes. Find the extension of each spring (a) before the current is switched on, (b) when the magnetic force on the rod acts downwards and (c) when the current is reversed. (g = 9.8 m s⁻²)",
+  "solutionSteps": [
+   "[1 mark] (a) 2kx₀ = mg, so x₀ = mg/(2k) = (0.04 × 9.8)/(2 × 25) = 7.84 mm.",
+   "[1 mark] (b) F = BIl = 0.4 × 2.5 × 0.3 = 0.3 N. Downward: 2kx = mg + F, so x = (0.392 + 0.3)/50 = 13.8 mm.",
+   "[1 mark] (c) Reversed current gives F upward: x = (mg − F)/(2k) = (0.392 − 0.3)/50 = 1.84 mm."
+  ],
+  "finalAnswer": "(a) 7.84 mm (b) 13.8 mm (c) 1.84 mm",
+  "isCompetencyBased": true,
+  "competencyReason": "Combines magnetic force with spring equilibrium in a new arrangement."
+ },
+ {
+  "id": "C12P-LT-MCM-033",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force between parallel currents and the ampere",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Three long straight parallel wires carry equal currents of 10 A in the same direction. In a cross-section they are at the corners of an equilateral triangle of side 5 cm. Find (a) the force per unit length between any two of the wires and (b) the magnitude and direction of the net force per unit length on one of the wires.",
+  "solutionSteps": [
+   "[1 mark] (a) F/l = μ₀I²/(2πa) = (2 × 10⁻⁷ × 100)/0.05 = 4 × 10⁻⁴ N m⁻¹ (attractive, since the currents are parallel).",
+   "[1 mark] (b) The wire is attracted towards each of the other two with this force; the two forces are 60° apart, along the sides of the triangle.",
+   "[1 mark] Resultant = 2F₀cos 30° = √3F₀ = 6.93 × 10⁻⁴ N m⁻¹, directed towards the centre of the triangle (along the median through that wire)."
+  ],
+  "finalAnswer": "(a) 4 × 10⁻⁴ N m⁻¹ (b) 6.93 × 10⁻⁴ N m⁻¹ towards the centroid",
+  "isCompetencyBased": true,
+  "competencyReason": "Vector addition of forces from two wires in a new arrangement."
+ },
+ {
+  "id": "C12P-LT-MCM-034",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Current loop as a magnetic dipole",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A closely wound circular coil of 100 turns and radius 2 cm carries a current of 1.5 A. It is placed in a uniform magnetic field of 0.4 T with its magnetic moment initially along the field. Find (a) its magnetic moment, (b) the torque on it when the moment is turned through 60° from the field, and (c) the work done by an external agent in turning it through that angle slowly.",
+  "solutionSteps": [
+   "[1 mark] (a) m = NIA = 100 × 1.5 × π × (0.02)² = 0.188 A m².",
+   "[1 mark] (b) τ = mB sin 60° = 0.188 × 0.4 × 0.866 = 0.0653 N m.",
+   "[1 mark] (c) W = mB(1 − cos 60°) = 0.188 × 0.4 × 0.5 = 0.0377 J."
+  ],
+  "finalAnswer": "(a) 0.188 A m² (b) 0.0653 N m (c) 0.0377 J",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard torque and work numerical for a current loop."
+ },
+ {
+  "id": "C12P-LT-MCM-035",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A galvanometer of resistance 40 Ω shows full-scale deflection for 5 mA and is converted into an ammeter of range 0–1 A. Find (a) the shunt resistance, (b) the resistance of the ammeter and (c) the current through the galvanometer coil when the ammeter reads 0.40 A.",
+  "solutionSteps": [
+   "[1 mark] (a) IgG = (I − Ig)S, so S = IgG/(I − Ig) = (0.005 × 40)/(1 − 0.005) = 0.201 Ω.",
+   "[1 mark] (b) The ammeter is G in parallel with S: R = GS/(G + S) = 0.2 Ω.",
+   "[1 mark] (c) The deflection is proportional to the reading, so the coil carries (0.40/1.0) × 5 mA = 2 mA."
+  ],
+  "finalAnswer": "(a) 0.201 Ω (b) 0.2 Ω (c) 2 mA",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard ammeter-conversion numerical."
+ },
+ {
+  "id": "C12P-LT-MCM-036",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A proton is projected with a speed of 2 × 10⁵ m s⁻¹ along the x-axis into a region where a uniform electric field of 3000 V m⁻¹ and a uniform magnetic field of 0.05 T both point along the z-axis. (a) Describe the path. (b) Find the radius of the circular projection of the path in the xy-plane. (c) Find how far along the z-axis the proton has moved when it has completed one revolution in that plane. (m = 1.67 × 10⁻²⁷ kg, e = 1.6 × 10⁻¹⁹ C)",
+  "solutionSteps": [
+   "[1 mark] (a) The magnetic force acts only on the velocity component in the xy-plane, giving circular motion there; the electric field gives constant acceleration along z. The path is a helix of steadily increasing pitch.",
+   "[1 mark] (b) r = mv/(eB) = (1.67 × 10⁻²⁷ × 2 × 10⁵)/(1.6 × 10⁻¹⁹ × 0.05) = 4.18 cm.",
+   "[1 mark] (c) a_z = eE/m = 2.87 × 10¹¹ m s⁻², T = 2πm/(eB) = 1.31 × 10⁻⁶ s, so z = ½a_zT² = 0.247 m."
+  ],
+  "finalAnswer": "Helix of increasing pitch; r = 4.18 cm; z = 0.247 m",
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses motion in combined parallel electric and magnetic fields."
+ },
+ {
+  "id": "C12P-LT-MCM-037",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Ampere's law and the infinitely long straight wire",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A long straight wire along the z-axis carries a current of 15 A in the +z direction. A uniform external magnetic field of 2 × 10⁻⁵ T acts along the +x direction. (a) At what point on the y-axis is the net field zero? (b) Find the magnitude and direction of the net field at the point y = −10 cm.",
+  "solutionSteps": [
+   "[1 mark] (a) At a point on +y the wire's field points along −x (right-hand rule), opposing the external field. Zero net field needs μ₀I/(2πy) = B₀, so y = (2 × 10⁻⁷ × 15)/2 × 10⁻⁵ = 15 cm, i.e. at y = +15 cm.",
+   "[1 mark] (b) At y = −10 cm the wire's field is along +x with magnitude (2 × 10⁻⁷ × 15)/0.1 = 3 × 10⁻⁵ T.",
+   "[1 mark] It adds to the external field: B = 2 × 10⁻⁵ + 3 × 10⁻⁵ = 5 × 10⁻⁵ T along +x."
+  ],
+  "finalAnswer": "(a) y = +15 cm (b) 5 × 10⁻⁵ T along +x",
+  "isCompetencyBased": true,
+  "competencyReason": "Superposes a wire's field and a uniform field in a new situation."
+ },
+ {
+  "id": "C12P-LT-MCM-038",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Current loop as a magnetic dipole",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a classical model an electron moves in a circular orbit of radius 0.53 Å with a period of 1.5 × 10⁻¹⁶ s. Find (a) the equivalent current, (b) the magnetic moment of the orbit and (c) the ratio of the magnetic moment to the orbital angular momentum. (e = 1.6 × 10⁻¹⁹ C, m = 9.1 × 10⁻³¹ kg)",
+  "solutionSteps": [
+   "[1 mark] (a) I = e/T = 1.6 × 10⁻¹⁹/1.5 × 10⁻¹⁶ = 0.00107 A.",
+   "[1 mark] (b) μ = IA = I πr² = 0.00107 × π × (5.3 × 10⁻¹¹)² = 9.41 × 10⁻²⁴ A m².",
+   "[1 mark] (c) L = mvr = m(2πr/T)r = 1.07 × 10⁻³⁴ kg m² s⁻¹, so μ/L = 8.79 × 10¹⁰ C kg⁻¹ (= e/2m)."
+  ],
+  "finalAnswer": "(a) 0.00107 A (b) 9.41 × 10⁻²⁴ A m² (c) 8.79 × 10¹⁰ C kg⁻¹",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard orbiting-electron current-loop numerical."
+ },
+ {
+  "id": "C12P-LT-MCM-039",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a current-carrying conductor in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A wire bent into a semicircle of radius 6 cm carries a current of 8 A and lies in a plane perpendicular to a uniform magnetic field of 0.25 T. (a) Find the magnitude of the net magnetic force on the semicircular wire. (b) What is the net force if the same wire, in the same plane, is turned so that the field lies in the plane of the wire and is parallel to the diameter joining its ends?",
+  "solutionSteps": [
+   "[1 mark] (a) The net force on a current-carrying curved wire between two points equals that on a straight wire between the same end points, so the effective length is the diameter 2R.",
+   "[1 mark] F = BI(2R) = 0.25 × 8 × 0.12 = 0.24 N, acting in the plane of the semicircle, perpendicular to the diameter.",
+   "[1 mark] (b) The effective length vector (the diameter) is now parallel to B, so F = I(L × B) = 0."
+  ],
+  "finalAnswer": "(a) 0.24 N (b) zero",
+  "isCompetencyBased": true,
+  "competencyReason": "Uses the effective-length idea for a curved conductor in two orientations."
+ },
+ {
+  "id": "C12P-LT-MCM-040",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The coil of a moving coil galvanometer has 200 turns, each of area 3 cm², and hangs in a radial magnetic field of 0.15 T. The torsional constant of its suspension is 6 × 10⁻⁶ N m rad⁻¹. Find (a) the current sensitivity, (b) the deflection (in radians and in degrees) for a current of 0.2 mA, and (c) the change needed in the torsional constant to double the current sensitivity.",
+  "solutionSteps": [
+   "[1 mark] (a) φ/I = NAB/k = (200 × 3 × 10⁻⁴ × 0.15)/6 × 10⁻⁶ = 1500 rad A⁻¹.",
+   "[1 mark] (b) φ = (φ/I)I = 1500 × 2 × 10⁻⁴ = 0.3 rad = 17.2°.",
+   "[1 mark] (c) Sensitivity ∝ 1/k, so k must be halved, to 3.0 × 10⁻⁶ N m rad⁻¹."
+  ],
+  "finalAnswer": "(a) 1500 rad A⁻¹ (b) 0.3 rad (17.2°) (c) halve k",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard galvanometer numerical."
+ },
+ {
+  "id": "C12P-LT-MCM-041",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Magnetic field and Oersted's experiment",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A long straight vertical wire carries a current of 7.5 A upwards. A small compass needle on a horizontal card at a point 5 cm due north of the wire initially points north under the earth's horizontal field of 3 × 10⁻⁵ T. (a) State the sense (as seen from above) of the field lines of the wire. (b) Find the field of the wire at the needle. (c) Find the angle through which the needle is turned from north.",
+  "solutionSteps": [
+   "[1 mark] (a) By the right-hand rule, the field lines are circles around the wire, anticlockwise as seen from above.",
+   "[1 mark] (b) B = μ₀I/(2πr) = (2 × 10⁻⁷ × 7.5)/0.05 = 3 × 10⁻⁵ T, tangent to the circle; at a point due north of the wire it points towards the west.",
+   "[1 mark] (c) The needle sets along the resultant of the earth's field (north) and the wire's field (west), which are perpendicular: tan θ = 3 × 10⁻⁵/3 × 10⁻⁵ = 1, so θ = 45°, turned from north towards the west."
+  ],
+  "finalAnswer": "(a) anticlockwise from above (b) 3 × 10⁻⁵ T, towards the west (c) 45° from north towards the west",
+  "isCompetencyBased": true,
+  "competencyReason": "Reproduces Oersted's compass experiment quantitatively with the earth's field as reference."
+ },
+ {
+  "id": "C12P-LT-MCM-042",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A laboratory separates the two isotopes of neon, of mass numbers 20 and 22, using a magnetic field. Singly ionised atoms start from rest, are accelerated through a potential difference of 2 kV and then enter a region of uniform magnetic field 0.2 T perpendicular to their velocity. They describe semicircles and strike a detector plate. Take 1 u = 1.66 × 10⁻²⁷ kg and e = 1.6 × 10⁻¹⁹ C.\n(i) Find the kinetic energy of each ion on entering the field, in keV.\n(ii) Find the speed of an ion of mass number 20.\n(iii) Find the radius of the path of the ion of mass number 20.\n(iv) Find the distance between the points where the two isotopes strike the plate.",
+  "solutionSteps": [
+   "[1 mark] (i) KE = eV = 2 keV for both isotopes (3.2 × 10⁻¹⁶ J).",
+   "[1 mark] (ii) v = √(2eV/m) = √(2 × 1.6 × 10⁻¹⁹ × 2000/3.32 × 10⁻²⁶) = 1.39 × 10⁵ m s⁻¹.",
+   "[1 mark] (iii) r = mv/(eB) = 14.4 cm.",
+   "[1 mark] (iv) r₂₂ = r₂₀√(22/20) = 15.1 cm; the landing points are 2(r₂₂ − r₂₀) = 1.41 cm apart."
+  ],
+  "finalAnswer": "(i) 2 keV (ii) 1.39 × 10⁵ m s⁻¹ (iii) 14.4 cm (iv) 1.41 cm",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on separating isotopes with a magnetic field."
+ },
+ {
+  "id": "C12P-LT-MCM-043",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force between parallel currents and the ampere",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A demonstration of magnetic levitation uses two long horizontal parallel wires. The lower wire is fixed and carries a current of 50 A. The upper wire, free to move only vertically, has a mass per unit length of 3 g m⁻¹ and floats 1 cm above the lower wire. (g = 9.8 m s⁻²)\n(i) Should the current in the upper wire be in the same or the opposite direction to that in the lower wire? Give a reason.\n(ii) Find the magnetic force per unit length required to hold the upper wire in equilibrium.\n(iii) Find the current in the upper wire.\n(iv) If the upper wire is displaced slightly upwards, does it return to its position? Give a reason.",
+  "solutionSteps": [
+   "[1 mark] (i) Opposite direction: only antiparallel currents repel, and the force must push the upper wire up against its weight.",
+   "[1 mark] (ii) F/l = λg = 0.003 × 9.8 = 0.0294 N m⁻¹.",
+   "[1 mark] (iii) μ₀I₁I₂/(2πd) = λg gives I₂ = λg d/(2 × 10⁻⁷ I₁) = (0.0294 × 0.01)/(2 × 10⁻⁷ × 50) = 29.4 A.",
+   "[1 mark] (iv) Yes: a larger separation weakens the repulsive force (∝ 1/d), so weight exceeds the force and the wire falls back; the equilibrium is stable."
+  ],
+  "finalAnswer": "(i) opposite (ii) 0.0294 N m⁻¹ (iii) 29.4 A (iv) returns (stable)",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on equilibrium of a levitated current-carrying wire."
+ },
+ {
+  "id": "C12P-LT-MCM-044",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A student builds a two-range ammeter from a galvanometer of resistance 100 Ω which gives full-scale deflection for 1 mA. A switch connects a suitable shunt resistor in parallel with the galvanometer: S₁ for the 0–10 mA range and S₂ for the 0–1 A range.\n(i) Find S₁.\n(ii) Find S₂.\n(iii) Find the resistance of the instrument on the 0–10 mA range.\n(iv) On the 0–1 A range the pointer reads 0.25 A. Find the current through the galvanometer coil.",
+  "solutionSteps": [
+   "[1 mark] (i) S₁ = IgG/(I − Ig) = (0.001 × 100)/(0.010 − 0.001) = 11.1 Ω.",
+   "[1 mark] (ii) S₂ = (0.001 × 100)/(1.0 − 0.001) = 0.1 Ω.",
+   "[1 mark] (iii) R = G S₁/(G + S₁) = 10 Ω.",
+   "[1 mark] (iv) Coil current is proportional to the reading: (0.25/1.0) × 1 mA = 0.25 mA."
+  ],
+  "finalAnswer": "(i) 11.1 Ω (ii) 0.1 Ω (iii) 10 Ω (iv) 0.25 mA",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on a multi-range ammeter."
+ },
+ {
+  "id": "C12P-LT-MCM-045",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Ampere's law and the infinitely long straight wire",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Two long straight horizontal conductors of an overhead line, 30 cm apart, carry a current of 120 A each, in opposite directions.\n(i) Find the magnitude of the net magnetic field at the point midway between the conductors.\n(ii) Find the magnitude of the net field at a point at a distance of 30 cm from each conductor (the three form an equilateral triangle).\n(iii) Find the force per unit length between the conductors and state whether it is attractive or repulsive.\n(iv) Find the total force on a 40 m span of one conductor due to the other.",
+  "solutionSteps": [
+   "[1 mark] (i) At the midpoint the two fields point the same way: B = 2 × μ₀I/(2π × 0.15) = 3.2 × 10⁻⁴ T.",
+   "[1 mark] (ii) Each wire gives B₀ = μ₀I/(2πd) = 8 × 10⁻⁵ T; for opposite currents the fields at this point are 120° apart, so the resultant is B₀ = 8 × 10⁻⁵ T.",
+   "[1 mark] (iii) F/l = μ₀I²/(2πd) = 0.0096 N m⁻¹; repulsive, since the currents are opposite.",
+   "[1 mark] (iv) F = (F/l) × 40 = 0.384 N."
+  ],
+  "finalAnswer": "(i) 3.2 × 10⁻⁴ T (ii) 8 × 10⁻⁵ T (iii) 0.0096 N m⁻¹ repulsive (iv) 0.384 N",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on fields and forces of two overhead conductors."
+ },
+ {
+  "id": "C12P-LT-MCM-046",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Torque on a current loop in a magnetic field",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The armature of a small DC motor is a rectangular coil of 50 turns, each measuring 8 cm × 5 cm, carrying a current of 3 A in a uniform magnetic field of 0.2 T. A commutator reverses the current in the coil every half revolution.\n(i) Find the magnetic moment of the coil.\n(ii) Find the maximum torque on the coil.\n(iii) Find the torque when the plane of the coil makes 30° with the field.\n(iv) Why is the commutator needed?",
+  "solutionSteps": [
+   "[1 mark] (i) m = NIA = 50 × 3 × 0.004 = 0.6 A m².",
+   "[1 mark] (ii) τ_max = mB = 0.6 × 0.2 = 0.12 N m (plane parallel to the field).",
+   "[1 mark] (iii) The normal makes 60° with B: τ = mB sin 60° = 0.104 N m.",
+   "[1 mark] (iv) Without reversal the torque would change sign once the plane passes the perpendicular position and the coil would oscillate; reversing the current each half turn keeps the torque in the same sense so the coil rotates continuously."
+  ],
+  "finalAnswer": "(i) 0.6 A m² (ii) 0.12 N m (iii) 0.104 N m (iv) keeps the torque in one sense",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on the torque on a motor armature."
+ },
+ {
+  "id": "C12P-LT-MCM-047",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "In a cathode-ray tube, electrons are accelerated from rest through 1800 V and enter, midway, the gap between two horizontal plates 2 cm apart and 5 cm long, with a potential difference of 400 V across them (upper plate positive). A uniform magnetic field can be applied perpendicular to the beam and parallel to the plates. (m = 9.1 × 10⁻³¹ kg, e = 1.6 × 10⁻¹⁹ C)\n(i) Find the speed of the electrons entering the plates.\n(ii) Find the magnetic field needed for the beam to travel straight through.\n(iii) Which way must this field point, if the beam moves to the right and the page is in the xy-plane with y upward?\n(iv) With the magnetic field switched off, find how far the beam is deflected by the time it leaves the plates.",
+  "solutionSteps": [
+   "[1 mark] (i) ½mv² = eV, so v = √(2eV/m) = 2.52 × 10⁷ m s⁻¹.",
+   "[1 mark] (ii) E = 400/0.02 = 20000 V m⁻¹ and B = E/v = 7.95 × 10⁻⁴ T.",
+   "[1 mark] (iii) The electric force on an electron is upward (towards the positive plate), so the magnetic force must be downward; F = −e(v × B) is downward for B directed into the page (−z).",
+   "[1 mark] (iv) a = eE/m = 3.52 × 10¹⁵ m s⁻², t = L/v = 1.99 × 10⁻⁹ s, so y = ½at² = 6.94 mm upward (towards the positive plate)."
+  ],
+  "finalAnswer": "(i) 2.52 × 10⁷ m s⁻¹ (ii) 7.95 × 10⁻⁴ T (iii) into the page (iv) 6.94 mm",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on crossed-field control of an electron beam."
+ },
+ {
+  "id": "C12P-LT-MCM-048",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Force on a moving charge in magnetic and electric fields",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analyzing",
+  "questionText": "A proton of kinetic energy 2.0 MeV moves in the xy-plane and enters, from below the x-axis, a region y > 0 that holds a uniform magnetic field of 0.25 T directed into the plane (−z). The proton crosses the x-axis at the origin with its velocity making 30° with the +x axis. (m = 1.67 × 10⁻²⁷ kg, e = 1.6 × 10⁻¹⁹ C)\n(a) Find the radius of its path in the field.\n(b) Find the distance from the origin at which it leaves the field and the side of the origin on which it does so.\n(c) Find the angle through which its velocity turns while in the field and the time it spends in the field.\n(d) An electron of the same kinetic energy enters the same way. Compare the radius of its path with the proton's and state the sense of its circulation relative to the proton's.",
+  "solutionSteps": [
+   "[1 mark] (a) p = √(2mK) = 3.27 × 10⁻²⁰ kg m s⁻¹ and r = p/(eB) = 0.817 m.",
+   "[1 mark] (b) F = qv × B with v at 30° above +x and B along −z gives a force towards the upper left, so the centre of the circle is at (−r sin 30°, r cos 30°), inside the field; the circle meets the x-axis again at x = −r.",
+   "[1 mark] The proton leaves at a distance 2r sin 30° = r = 0.817 m from the origin, on the −x side.",
+   "[1 mark] (c) The path in the field is the major arc, 300° (5π/3 rad), so the velocity turns through 300°; time = (300/360)T with T = 2πm/(eB) = 2.62 × 10⁻⁷ s, giving t = 2.19 × 10⁻⁷ s.",
+   "[1 mark] (d) r ∝ √m for equal kinetic energy: r_e/r_p = √(m_e/m_p) = 0.023 (19.1 mm); the electron circulates in the opposite sense (its charge is negative)."
+  ],
+  "finalAnswer": "(a) 0.817 m (b) 0.817 m on the −x side (c) 300°, 2.19 × 10⁻⁷ s (d) r_e/r_p = 0.023, opposite sense",
+  "isCompetencyBased": true,
+  "competencyReason": "Multi-step geometry of a charge entering a field region obliquely.",
+  "variantFamily": "MCM-oblique-entry"
+ },
+ {
+  "id": "C12P-LT-MCM-049",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Current loop as a magnetic dipole",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "A rectangular coil of 30 turns, each 4 cm × 6 cm, carries a current of 1.5 A. It is mounted on a light frame that is free to rotate about a vertical axis through its centre; the moment of inertia of the coil about this axis is 8 × 10⁻⁶ kg m². A uniform horizontal magnetic field of 0.2 T is applied.\n(a) Find the magnetic moment of the coil.\n(b) Find the maximum torque the field can exert on it.\n(c) The coil is displaced by 3° from its stable equilibrium position and released. Find its initial angular acceleration (use sin 3° = 0.0523).\n(d) Find the period of its small oscillations.\n(e) By what factor does the period change if the current is raised to four times its value?",
+  "solutionSteps": [
+   "[1 mark] (a) m = NIA = 30 × 1.5 × 0.0024 = 0.108 A m².",
+   "[1 mark] (b) τ_max = mB = 0.108 × 0.2 = 0.0216 N m.",
+   "[1 mark] (c) τ = mB sin 3° = 0.0216 × 0.0523 = 0.00113 N m, so α = τ/I = 141 rad s⁻².",
+   "[1 mark] (d) For small angles τ = −(mB)θ, so T = 2π√(I/(mB)) = 2π√(8 × 10⁻⁶/0.0216) = 0.121 s.",
+   "[1 mark] (e) m = NIA grows with the current, so T ∝ 1/√(current); with four times the current the period becomes half."
+  ],
+  "finalAnswer": "(a) 0.108 A m² (b) 0.0216 N m (c) 141 rad s⁻² (d) 0.121 s (e) halves",
+  "isCompetencyBased": true,
+  "competencyReason": "Treats a current coil in a field as an oscillator, with data."
+ },
+ {
+  "id": "C12P-LT-MCM-050",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Evaluating",
+  "questionText": "A galvanometer of resistance 80 Ω gives full-scale deflection for 1.5 mA. It is converted into a voltmeter of range 0–15 V. This voltmeter is then used to measure the potential difference across a 6 kΩ resistor that is in series with a 3 kΩ resistor across a 12 V battery of negligible internal resistance.\n(a) Find the series resistance needed to make the voltmeter.\n(b) Find the resistance of the voltmeter.\n(c) Find the true potential difference across the 6 kΩ resistor before the voltmeter is connected.\n(d) Find the reading of the voltmeter.\n(e) Find the percentage error and say how a voltmeter could be made to disturb the circuit less.",
+  "solutionSteps": [
+   "[1 mark] (a) V = Ig(G + R), so R = V/Ig − G = 15/0.0015 − 80 = 9920 Ω.",
+   "[1 mark] (b) R_V = G + R = V/Ig = 10000 Ω (10 kΩ).",
+   "[1 mark] (c) V_true = 12 × 6000/(3000 + 6000) = 8 V.",
+   "[1 mark] (d) The voltmeter is in parallel with 6 kΩ: R′ = (6000 × 10000)/(6000 + 10000) = 3750 Ω; reading = 12 × 3750/(3000 + 3750) = 6.67 V.",
+   "[1 mark] (e) Error = (8 − 6.67)/8 = 16.7%. A voltmeter of much higher resistance (a more sensitive galvanometer, smaller Ig, with a larger series resistor) draws less current and so disturbs the circuit less."
+  ],
+  "finalAnswer": "(a) 9920 Ω (b) 10000 Ω (c) 8 V (d) 6.67 V (e) 16.7%; use a higher-resistance voltmeter",
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates the loading error of a home-made voltmeter in a circuit."
+ },
+ {
+  "id": "C12P-LT-MCM-051",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Biot-Savart law and the circular current loop",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A circular coil of 10 turns and radius 12 cm is held with its plane vertical and along the north–south direction. A small compass needle is placed at its centre. The horizontal component of the earth's magnetic field there is 3 × 10⁻⁵ T. A current of 0.5 A is passed through the coil.\n(a) Find the magnetic field at the centre due to the coil, and state its direction relative to the earth's horizontal field.\n(b) Find the angle through which the needle is deflected.\n(c) Find the current for which the deflection is 45°.\n(d) Find the deflection when the current in (b) is doubled.\n(e) Is the deflection proportional to the current? Give a reason.",
+  "solutionSteps": [
+   "[1 mark] (a) B_c = μ₀NI/(2R) = (4π × 10⁻⁷ × 10 × 0.5)/(2 × 0.12) = 2.62 × 10⁻⁵ T, perpendicular to the plane of the coil, i.e. along east–west and at right angles to the earth's field.",
+   "[1 mark] (b) The needle sets along the resultant: tan θ = B_c/B_H = 2.62 × 10⁻⁵/3 × 10⁻⁵ = 0.873, so θ = 41.1°.",
+   "[1 mark] (c) At 45°, B_c = B_H, so I = B_H(2R)/(μ₀N) = (3 × 10⁻⁵ × 0.24)/(4π × 10⁻⁷ × 10) = 0.573 A.",
+   "[1 mark] (d) tan θ doubles to 1.75, so θ = 60.2°.",
+   "[1 mark] (e) No: B_c ∝ I, and tan θ = B_c/B_H is proportional to I, not θ itself (θ is nearly proportional only for small deflections)."
+  ],
+  "finalAnswer": "(a) 2.62 × 10⁻⁵ T, perpendicular to B_H (b) 41.1° (c) 0.573 A (d) 60.2° (e) tan θ ∝ I, not θ",
+  "isCompetencyBased": true,
+  "competencyReason": "Quantitative treatment of a compass at the centre of a current coil."
+ },
+ {
+  "id": "C12P-LT-MCM-052",
+  "source": "authored",
+  "chapter": "Chapter-4: Moving Charges and Magnetism",
+  "topicKey": "c12-phys-moving-charges-and-magnetism",
+  "subtopic": "Ampere's law and the infinitely long straight wire",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Two long straight parallel wires, 12 cm apart, carry currents of 10 A and 6 A in opposite directions.\n(a) Find the magnitude of the field at the point midway between them.\n(b) Find the force per unit length between the wires and say whether it is attractive or repulsive.\n(c) On the line joining the wires, find where the net field is zero and say on which side of the wires this point lies.\n(d) If the current in the 6 A wire is now reversed, so that both currents are in the same direction, find where the field is zero.",
+  "solutionSteps": [
+   "[1 mark] (a) With opposite currents the two fields point the same way between the wires: B = 2 × 10⁻⁷(10 + 6)/0.06 = 5.33 × 10⁻⁵ T.",
+   "[1 mark] (b) F/l = μ₀I₁I₂/(2πd) = 2 × 10⁻⁷ × 10 × 6/0.12 = 1 × 10⁻⁴ N m⁻¹; repulsive, since the currents are opposite.",
+   "[1 mark] (c) Between the wires the fields add, so a null is possible only outside, and it must lie nearer the wire with the smaller current (the 6 A wire), on the side away from the other wire.",
+   "[1 mark] With x measured from the 6 A wire: 6/x = 10/(x + 0.12), so x = 6 × 0.12/(10 − 6) = 18 cm.",
+   "[1 mark] (d) For equal-sense currents the null lies between the wires: 10/x = 6/(0.12 − x), so x = 10 × 0.12/(10 + 6) = 7.5 cm from the 10 A wire."
+  ],
+  "finalAnswer": "(a) 5.33 × 10⁻⁵ T (b) 1 × 10⁻⁴ N m⁻¹ repulsive (c) 18 cm beyond the 6 A wire (d) 7.5 cm from the 10 A wire",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard two-wire field, force and null-point numerical."
+ },
+ {
+  "id": "C12P-LT-MAM-001",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A bar magnet and a closely wound current-carrying solenoid of the same length have equal magnetic moments. Each is placed in turn in the same uniform magnetic field with its axis at 30° to the field. The torque on the solenoid is",
+  "options": [
+   "(A) larger than that on the magnet, because the field inside the solenoid is stronger",
+   "(B) equal to that on the magnet",
+   "(C) smaller than that on the magnet, because the solenoid has no real poles",
+   "(D) zero, because the field of the solenoid is confined inside it"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] Both behave as magnetic dipoles, and the torque τ = mB sin θ depends only on the magnetic moment, the field and the angle, which are the same for both. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) equal to that on the magnet",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of the equivalence of a solenoid and a bar magnet (τ = m × B)."
+ },
+ {
+  "id": "C12P-LT-MAM-002",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "Which one of the following statements about the magnetic field lines of a bar magnet is correct?",
+  "options": [
+   "(A) They start on the north pole and terminate on the south pole",
+   "(B) They cross each other at the neutral points",
+   "(C) They are straight lines parallel to the axis everywhere",
+   "(D) They form closed loops, continuing inside the magnet from the south pole to the north pole"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Magnetic field lines form continuous closed loops: outside the magnet they run from N to S and inside it from S to N; they never intersect. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) They form closed loops, continuing inside the magnet from the south pole to the north pole",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of properties of magnetic field lines."
+ },
+ {
+  "id": "C12P-LT-MAM-003",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A hemispherical bowl is placed near the north pole of a bar magnet. The magnetic flux through its curved surface is 5.0 mWb, directed outward from the closed surface formed by the bowl and its circular base. The outward flux through the circular base is",
+  "options": [
+   "(A) −5.0 mWb",
+   "(B) +5.0 mWb",
+   "(C) zero",
+   "(D) −10 mWb"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] For any closed surface the net magnetic flux is zero (no isolated poles), so the flux through the base is −5.0 mWb. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) −5.0 mWb",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Gauss's law for magnetism to a closed surface in a new set-up."
+ },
+ {
+  "id": "C12P-LT-MAM-004",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "Three samples X, Y and Z have relative permeabilities of 0.99998, 1.00002 and 2400 respectively. X, Y and Z are respectively",
+  "options": [
+   "(A) paramagnetic, diamagnetic, ferromagnetic",
+   "(B) ferromagnetic, paramagnetic, diamagnetic",
+   "(C) diamagnetic, paramagnetic, ferromagnetic",
+   "(D) diamagnetic, ferromagnetic, paramagnetic"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] μr < 1 (χ < 0 and tiny) means diamagnetic; μr slightly above 1 means paramagnetic; μr ≫ 1 means ferromagnetic. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) diamagnetic, paramagnetic, ferromagnetic",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of the μr ranges of the three classes."
+ },
+ {
+  "id": "C12P-LT-MAM-005",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A liquid in a U-tube has one limb between the poles of a strong electromagnet. When the magnet is switched on, the liquid level in that limb rises very slightly. The liquid is",
+  "options": [
+   "(A) diamagnetic",
+   "(B) non-magnetic",
+   "(C) paramagnetic",
+   "(D) diamagnetic, with a large negative susceptibility"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A rise shows the liquid is drawn into the region of strong field, which happens for paramagnetic substances (a diamagnetic liquid would be pushed down). Correct option: (C)"
+  ],
+  "finalAnswer": "(C) paramagnetic",
+  "isCompetencyBased": true,
+  "competencyReason": "Infers the type of magnetic material from an experiment."
+ },
+ {
+  "id": "C12P-LT-MAM-006",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The magnetic susceptibility of a paramagnetic sample at 200 K is 6.0 × 10⁻⁴. Assuming Curie's law, its susceptibility at 500 K is",
+  "options": [
+   "(A) 2.4 × 10⁻⁴",
+   "(B) 1.5 × 10⁻³",
+   "(C) 6.0 × 10⁻⁴",
+   "(D) 3.0 × 10⁻⁴"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] χ ∝ 1/T, so χ = 6.0 × 10⁻⁴ × (200/500) = 2.4 × 10⁻⁴. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 2.4 × 10⁻⁴",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of Curie law (standard)."
+ },
+ {
+  "id": "C12P-LT-MAM-007",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A current-carrying solenoid behaves like a bar magnet. If an observer looking at one end of the solenoid sees the current flowing clockwise, that end acts as the",
+  "options": [
+   "(A) north pole",
+   "(B) neither: the field there is zero",
+   "(C) north pole only if the core is iron",
+   "(D) south pole"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Clockwise current seen from an end makes that end a south pole (anticlockwise makes it a north pole). Correct option: (D)"
+  ],
+  "finalAnswer": "(D) south pole",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard polarity rule for a solenoid."
+ },
+ {
+  "id": "C12P-LT-MAM-008",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A small sample is weakly pulled towards the stronger-field region of a non-uniform magnetic field. Its magnetic susceptibility is measured to be 2.0 × 10⁻⁵ at 300 K and 1.0 × 10⁻⁵ at 600 K. The sample is",
+  "solutionSteps": [
+   "[1 mark] Weak attraction to the stronger field with χ > 0 rules out diamagnetism, and χ halving as T doubles is Curie's law χ ∝ 1/T of a paramagnet; a ferromagnet would be strongly attracted. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) paramagnetic, because its susceptibility falls as 1/T",
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies the kind of magnetic substance from measured susceptibility-temperature data.",
+  "options": [
+   "(A) diamagnetic, because its susceptibility is small",
+   "(B) paramagnetic, because its susceptibility falls as 1/T",
+   "(C) ferromagnetic, because it is attracted by the field",
+   "(D) diamagnetic, because its susceptibility is positive"
+  ],
+  "answer": "B"
+ },
+ {
+  "id": "C12P-LT-MAM-009",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A): A diamagnetic substance is repelled by a strong magnet.\nReason (R): In a diamagnetic substance the magnetic moment induced by the external field is opposite to the field.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] The induced moment opposes the applied field, so the substance is pushed towards the weaker-field region, i.e. repelled. Both statements are true and R explains A. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard link between induced moment and repulsion."
+ },
+ {
+  "id": "C12P-LT-MAM-010",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Assertion (A): The magnetic susceptibility of a paramagnetic substance decreases as its temperature rises.\nReason (R): Thermal agitation increases the alignment of the atomic magnetic moments with the applied field.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A is true (χ ∝ 1/T). R is false: thermal agitation disturbs the alignment of the moments, which is why χ falls. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall: effect of thermal agitation on paramagnets."
+ },
+ {
+  "id": "C12P-LT-MAM-011",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field of a magnetic dipole (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A short bar magnet has its magnetic moment pointing from its south pole to its north pole. At a point on the perpendicular bisector of the magnet (an equatorial point) the magnetic field of the magnet is",
+  "options": [
+   "(A) parallel to the axis and along the magnetic moment",
+   "(B) perpendicular to the axis, in the plane of the page",
+   "(C) zero",
+   "(D) parallel to the axis and opposite to the magnetic moment"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] On the equatorial line the dipole field is directed opposite to the magnetic moment (parallel to the axis, from N-pole side towards S-pole side), whereas on the axial line it is along the moment. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) parallel to the axis and opposite to the magnetic moment",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of the direction of a dipole field at an equatorial point."
+ },
+ {
+  "id": "C12P-LT-MAM-012",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A magnetised iron nail is heated until it is red hot (above its Curie temperature) and then allowed to cool in a region of zero magnetic field. After cooling, the nail",
+  "options": [
+   "(A) is more strongly magnetised than before",
+   "(B) is magnetised in the opposite direction",
+   "(C) has lost its magnetisation",
+   "(D) becomes diamagnetic"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] Above the Curie temperature the domains are randomised and the nail becomes paramagnetic. On cooling in zero field they freeze in random directions, so the nail is no longer magnetised. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) has lost its magnetisation",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the effect of temperature on a ferromagnet to a practical situation."
+ },
+ {
+  "id": "C12P-LT-MAM-013",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Torque on a bar magnet in a uniform field (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A small magnetic needle free to rotate in a horizontal plane is placed in a uniform magnetic field and displaced slightly from its equilibrium orientation. It will",
+  "options": [
+   "(A) rotate continuously",
+   "(B) oscillate about the direction of the field",
+   "(C) drift towards the stronger part of the field",
+   "(D) stay at rest in the displaced position"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] The torque m × B always acts to bring the moment into line with B, so the needle oscillates about this position. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) oscillate about the direction of the field",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard result about a dipole in a uniform field."
+ },
+ {
+  "id": "C12P-LT-MAM-014",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A bar magnet of length 10 cm has a magnetic moment of 6 A m². (a) Find its pole strength. (b) The magnet is cut into two equal halves by a plane perpendicular to its length. Find the pole strength and the magnetic moment of each half.",
+  "solutionSteps": [
+   "[1 mark] (a) Magnetic moment = pole strength × length, so p = m/l = 6/0.1 = 60 A m.",
+   "[1 mark] (b) Each half has fresh poles at its ends and the same pole strength 60 A m, but half the length: m′ = p(l/2) = 3 A m² = m/2."
+  ],
+  "finalAnswer": "(a) 60 A m (b) 60 A m and 3 A m² each",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard pole-strength numerical."
+ },
+ {
+  "id": "C12P-LT-MAM-015",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Evaluating",
+  "questionText": "A student says: \"Magnetic field lines of a bar magnet start on the north pole and end on the south pole, like electric field lines of a positive and a negative charge.\" (a) Is the student right? Give the correct picture. (b) What does the picture tell you about the net magnetic flux through a closed surface that encloses the whole magnet?",
+  "solutionSteps": [
+   "[1 mark] (a) No. Electric field lines end on charges, but magnetic field lines are continuous closed loops: outside the magnet from N to S, and inside it from S back to N. Isolated magnetic poles do not exist.",
+   "[1 mark] (b) Every line that leaves the closed surface also re-enters it, so the net magnetic flux through any closed surface is zero (Gauss's law for magnetism)."
+  ],
+  "finalAnswer": "(a) No: lines are closed loops (S to N inside the magnet) (b) net flux = 0",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of properties of magnetic field lines."
+ },
+ {
+  "id": "C12P-LT-MAM-016",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "The susceptibility of three samples is measured at two temperatures:\nSample P: χ = +1.2 × 10⁻⁴ at 300 K and +0.60 × 10⁻⁴ at 600 K\nSample Q: χ = −2.5 × 10⁻⁵ at 300 K and −2.5 × 10⁻⁵ at 600 K\nSample R: χ ≈ +2000 at 300 K and +4 × 10⁻⁴ at 1500 K\nIdentify the kind of magnetic material each sample is and give one reason for each.",
+  "solutionSteps": [
+   "[1 mark] P: paramagnetic — χ is small and positive and falls to half when T doubles (χ ∝ 1/T, Curie's law). Q: diamagnetic — χ is small and negative and independent of temperature.",
+   "[1 mark] R: ferromagnetic — a very large positive χ at 300 K that collapses to a small paramagnetic value above its Curie temperature."
+  ],
+  "finalAnswer": "P paramagnetic; Q diamagnetic; R ferromagnetic",
+  "isCompetencyBased": true,
+  "competencyReason": "Classifies materials from temperature-dependent data."
+ },
+ {
+  "id": "C12P-LT-MAM-017",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A paramagnetic salt placed in a magnetising field of 3600 A m⁻¹ acquires a magnetisation of 0.54 A m⁻¹ at 300 K. Find (a) its susceptibility at 300 K and (b) its magnetisation at 450 K in the same magnetising field.",
+  "solutionSteps": [
+   "[1 mark] (a) χ = M/H = 0.54/3600 = 1.5 × 10⁻⁴.",
+   "[1 mark] (b) χ ∝ 1/T, so M(450 K) = 0.54 × 300/450 = 0.36 A m⁻¹."
+  ],
+  "finalAnswer": "(a) 1.5 × 10⁻⁴ (b) 0.36 A m⁻¹",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard susceptibility and Curie-law numerical, with the field given directly."
+ },
+ {
+  "id": "C12P-LT-MAM-018",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A flat circular coil of 25 turns and radius 2 cm carries a current of 0.6 A, anticlockwise when seen from above. (a) Find its magnetic moment. (b) Which face of the coil, the upper or the lower, behaves as the north pole of the equivalent magnet?",
+  "solutionSteps": [
+   "[1 mark] (a) m = NIA = 25 × 0.6 × π × (0.02)² = 0.0188 A m².",
+   "[1 mark] (b) Anticlockwise current seen from above makes the upper face a north pole (the moment points upward, by the right-hand rule)."
+  ],
+  "finalAnswer": "(a) 0.0188 A m² (b) upper face",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard equivalence of a current loop and a magnet."
+ },
+ {
+  "id": "C12P-LT-MAM-019",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Three unlabelled rods X, Y and Z are suspended in turn between the poles of a strong electromagnet that makes a non-uniform field. X turns to lie along the field and moves slightly towards the stronger-field region. Y turns to lie across the field and moves slightly towards the weaker-field region. Z lines up along the field and is pulled strongly towards the stronger-field region. (a) Identify X, Y and Z. (b) State the sign of the magnetic susceptibility of Y and say how the field lines behave near Y. (c) The temperature of X is raised. How does its magnetisation in the same field change, and why?",
+  "solutionSteps": [
+   "[1 mark] (a) X is paramagnetic, Y is diamagnetic and Z is ferromagnetic (strong attraction, large positive χ).",
+   "[1 mark] (b) Y has a small negative susceptibility (relative permeability slightly less than 1), so the field lines are pushed slightly out of it.",
+   "[1 mark] (c) The magnetisation of X decreases: thermal agitation randomises the atomic dipoles more, so χ falls as 1/T (Curie's law)."
+  ],
+  "finalAnswer": "(a) X paramagnetic, Y diamagnetic, Z ferromagnetic (b) χ negative and small; lines expelled slightly (c) decreases, since χ ∝ 1/T",
+  "isCompetencyBased": true,
+  "competencyReason": "Reasons from observed behaviour of unknown rods in a non-uniform field."
+ },
+ {
+  "id": "C12P-LT-MAM-020",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Three rods P, Q and R have relative permeabilities μr = 1.0004, 0.99997 and 5000 respectively. (a) Name the kind of magnetic material each rod is made of. (b) Find the magnetic susceptibility of P and of Q. (c) Which rod would you choose for the core of an electromagnet, and why?",
+  "solutionSteps": [
+   "[1 mark] (a) P is paramagnetic (μr slightly above 1), Q is diamagnetic (μr slightly below 1) and R is ferromagnetic (μr ≫ 1).",
+   "[1 mark] (b) χ = μr − 1: χ(P) = +4.0 × 10⁻⁴ and χ(Q) = −3.0 × 10⁻⁵.",
+   "[1 mark] (c) R: its very large permeability gives a very strong field B = μ0μrH for a small magnetising current."
+  ],
+  "finalAnswer": "(a) P para, Q dia, R ferro (b) χ(P) = +4.0 × 10⁻⁴, χ(Q) = −3.0 × 10⁻⁵ (c) R",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard classification and χ = μr − 1 numerical."
+ },
+ {
+  "id": "C12P-LT-MAM-021",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A soft iron rod is placed in a region where the magnetising field is 320 A m⁻¹. A probe shows that the magnetic field inside the rod is 0.40 T. Find (a) the relative permeability of the iron, (b) its susceptibility and (c) the magnetisation of the rod.",
+  "solutionSteps": [
+   "[1 mark] (a) B = μ₀μᵣH, so μᵣ = B/(μ₀H) = 0.40/(4π × 10⁻⁷ × 320) ≈ 995.",
+   "[1 mark] (b) χ = μᵣ − 1 ≈ 994.",
+   "[1 mark] (c) M = χH = 994 × 320 = 3.18 × 10⁵ A m⁻¹ (the same as B/μ₀ − H)."
+  ],
+  "finalAnswer": "(a) μᵣ ≈ 995 (b) χ ≈ 994 (c) 3.18 × 10⁵ A m⁻¹",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard B, H, M numerical: the permeability is found from a measured field at a given magnetising field."
+ },
+ {
+  "id": "C12P-LT-MAM-022",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A closed cylinder is held near a bar magnet. The magnetic flux entering through its lower base is 3.0 × 10⁻⁴ Wb and the flux leaving through its curved surface is 1.0 × 10⁻⁴ Wb. (a) State the law that fixes the net flux through the closed cylinder. (b) Find the flux through its upper base and say whether it enters or leaves. (c) Would your answer change if the cylinder enclosed the north pole of the magnet? Explain.",
+  "solutionSteps": [
+   "[1 mark] (a) Gauss's law for magnetism: the net magnetic flux through any closed surface is zero.",
+   "[1 mark] (b) Taking outward flux as positive: −3.0 × 10⁻⁴ + 1.0 × 10⁻⁴ + φ_top = 0, so φ_top = +2.0 × 10⁻⁴ Wb, which leaves through the upper base.",
+   "[1 mark] (c) No. The north pole cannot be isolated from the south pole of the same magnet, so the field lines that leave the cylinder near the pole also re-enter, and the net flux remains zero."
+  ],
+  "finalAnswer": "(b) 2.0 × 10⁻⁴ Wb leaving (c) no change; net flux is always zero",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Gauss's law for magnetism to a closed surface with given flux data."
+ },
+ {
+  "id": "C12P-LT-MAM-023",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A solenoid 40 cm long, with 500 turns per metre and cross-sectional area 2 cm², hangs from a thread so that it can turn freely in a horizontal plane in a uniform horizontal magnetic field of 0.06 T. Seen from its right-hand end, the current in it flows clockwise. When its axis is held at 30° to the field, the torque on it is 1.5 × 10⁻³ N m. (a) Which end behaves as the north pole? (b) Find its magnetic moment. (c) Find the current in the solenoid.",
+  "solutionSteps": [
+   "[1 mark] (a) A clockwise current seen from an end makes that end a south pole, so the left-hand end is the north pole.",
+   "[1 mark] (b) τ = mB sin θ, so m = τ/(B sin 30°) = 1.5 × 10⁻³/(0.06 × 0.5) = 0.05 A m².",
+   "[1 mark] (c) N = 500 × 0.40 = 200 turns and m = NIA, so I = m/(NA) = 0.05/(200 × 2 × 10⁻⁴) = 1.25 A."
+  ],
+  "finalAnswer": "(a) left-hand end (b) 0.05 A m² (c) 1.25 A",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard solenoid-as-magnet numerical, worked back from a torque reading."
+ },
+ {
+  "id": "C12P-LT-MAM-024",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The susceptibility of a paramagnetic salt is 4.8 × 10⁻⁴ at 250 K. Assuming it obeys Curie's law, find (a) the Curie constant, (b) its susceptibility at 400 K and (c) the temperature at which the susceptibility is 1.2 × 10⁻⁴. Comment on what happens to the net alignment of the atomic moments as the temperature rises.",
+  "solutionSteps": [
+   "[1 mark] (a) χ = C/T, so C = χT = 4.8 × 10⁻⁴ × 250 = 0.12 K.",
+   "[1 mark] (b) χ(400 K) = C/T = 0.12/400 = 3 × 10⁻⁴; (c) T = C/χ = 0.12/(1.2 × 10⁻⁴) = 1000 K.",
+   "[1 mark] Higher temperature means more thermal agitation, which randomises the atomic moments, so the net alignment in a given field (and hence χ) falls."
+  ],
+  "finalAnswer": "(a) 0.12 K (b) 3 × 10⁻⁴ (c) 1000 K; alignment decreases with temperature",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard Curie's-law numerical."
+ },
+ {
+  "id": "C12P-LT-MAM-025",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A student measures the relative permeability of three rods in a weak magnetising field and records:\nRod X: μr = 1.00002   Rod Y: μr = 0.99999   Rod Z: μr = 3500\nShe then holds each rod, in turn, close to one pole of a strong bar magnet.\n(i) Classify X, Y and Z as dia-, para- or ferromagnetic.\n(ii) Find the susceptibility of X.\n(iii) How does each rod behave in the strong, non-uniform field near a pole of the bar magnet?\n(iv) Rod Z is heated above its Curie temperature. How does its magnetic behaviour change?",
+  "solutionSteps": [
+   "[1 mark] (i) X paramagnetic (μr > 1, close to 1), Y diamagnetic (μr < 1), Z ferromagnetic (μr ≫ 1).",
+   "[1 mark] (ii) χ = μr − 1 = 1.00002 − 1 = 2 × 10⁻⁵.",
+   "[1 mark] (iii) X is weakly attracted towards the stronger-field region, Y is weakly repelled, Z is strongly attracted.",
+   "[1 mark] (iv) Above the Curie temperature the domain alignment is destroyed and Z behaves as a paramagnetic substance (its susceptibility then falls with temperature as C/T)."
+  ],
+  "finalAnswer": "(i) X para, Y dia, Z ferro (ii) 2 × 10⁻⁵ (iii) X weak attraction, Y weak repulsion, Z strong attraction (iv) becomes paramagnetic",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on classifying magnetic materials from data and behaviour."
+ },
+ {
+  "id": "C12P-LT-MAM-026",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Bar magnet and its equivalent solenoid (qualitative)",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A student winds a coil into a long solenoid and passes a steady current through it. Looking at the end P, the current circulates anticlockwise. She sprinkles iron filings on a card around the solenoid and sees a pattern like that around a bar magnet. She then takes a small magnetic compass first to a point on the axis of the solenoid, outside it, and then to a point at the same distance from the centre on the perpendicular bisector (equatorial line).\n(i) Which end of the solenoid behaves as the north pole, P or the other end? Give the reason.\n(ii) Inside the solenoid, along which direction do the field lines run: from P to the other end, or the opposite? Why do they form closed loops?\n(iii) Is the compass needle on the axis aligned along or opposite to the magnetic moment of the solenoid? What about the needle on the equatorial line?\n(iv) At which of the two points is the field stronger?",
+  "solutionSteps": [
+   "[1 mark] (i) End P is the north pole: anticlockwise current as seen from an end makes that end a north pole, like the face of a current loop.",
+   "[1 mark] (ii) Inside the solenoid the lines run from the south end to the north end, i.e. from the far end towards P; magnetic field lines have no beginning or end, so they close on themselves because there are no isolated poles.",
+   "[1 mark] (iii) On the axis the needle points along the magnetic moment (from S to N of the solenoid); on the equatorial line it points opposite to the moment.",
+   "[1 mark] (iv) The field is stronger at the point on the axis than at the equatorial point at the same distance."
+  ],
+  "finalAnswer": "(i) P is the north pole (ii) from the far end towards P; lines are closed loops (iii) along the moment on the axis; opposite on the equator (iv) stronger on the axis",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study that links a solenoid, filings pattern and a compass to the dipole idea."
+ },
+ {
+  "id": "C12P-LT-MAM-027",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetic field lines",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Two identical bar magnets lie end to end along a line, with the north pole of the first facing the south pole of the second, close together. A student maps the field lines with iron filings and notes that the lines form closed loops that pass through the magnets. A small closed spherical surface is imagined around the gap between the magnets. The flux through the surface, taking outward flux as positive, is found to be −2.0 × 10⁻⁵ Wb through the left half of the sphere, where the field lines enter it.\n(i) What is the flux through the right half of the sphere?\n(ii) What does this tell you about isolated magnetic poles?\n(iii) Inside a bar magnet, in which direction do the field lines run?\n(iv) Why can the field lines of two magnets never cross?",
+  "solutionSteps": [
+   "[1 mark] (i) The net flux through a closed surface is zero, so the flux through the right half is +2.0 × 10⁻⁵ Wb (leaving).",
+   "[1 mark] (ii) The net flux is zero for every closed surface, so isolated magnetic monopoles do not exist: a magnet's N and S poles always occur together.",
+   "[1 mark] (iii) Inside the magnet the field lines run from the south pole to the north pole, completing the closed loops.",
+   "[1 mark] (iv) At a crossing point the field would have two directions at once; a compass needle there can set only one way, so the field has one direction at each point and lines cannot cross."
+  ],
+  "finalAnswer": "(i) +2.0 × 10⁻⁵ Wb (ii) no isolated poles (iii) S to N (iv) one field direction at each point",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on flux through a closed surface and field-line properties."
+ },
+ {
+  "id": "C12P-LT-MAM-028",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A student measures the susceptibility χ of a paramagnetic salt at different temperatures and finds that the product χT is constant:\nT = 200 K, χ = 9.0 × 10⁻⁴\nT = 300 K, χ = 6.0 × 10⁻⁴\nT = 600 K, χ = 3.0 × 10⁻⁴\n(i) State the relation between χ and T, and find the constant.\n(ii) Find the susceptibility at 450 K.\n(iii) At what temperature is the susceptibility 1.0 × 10⁻³?\n(iv) Explain why the susceptibility falls as the temperature rises.",
+  "solutionSteps": [
+   "[1 mark] (i) χ ∝ 1/T (Curie's law): χT = 9.0 × 10⁻⁴ × 200 = 0.18 K.",
+   "[1 mark] (ii) χ(450 K) = 0.18/450 = 4.0 × 10⁻⁴.",
+   "[1 mark] (iii) T = C/χ = 0.18/(1.0 × 10⁻³) = 180 K.",
+   "[1 mark] (iv) The atomic dipoles are partly aligned by the field; greater thermal agitation at higher temperature disturbs this alignment, so the magnetisation produced by the same field is smaller."
+  ],
+  "finalAnswer": "(i) χ = C/T, C = 0.18 K (ii) 4.0 × 10⁻⁴ (iii) 180 K (iv) thermal agitation reduces alignment",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on temperature dependence of paramagnetic susceptibility."
+ },
+ {
+  "id": "C12P-LT-MAM-029",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analyzing",
+  "questionText": "A student measures the magnetic susceptibility χ of a salt at different temperatures T:\nT = 100 K: χ = 9.0 × 10⁻⁴; T = 200 K: χ = 4.5 × 10⁻⁴; T = 300 K: χ = 3.0 × 10⁻⁴.\n(a) Show that the data follow Curie's law χ = C/T and find C.\n(b) What kind of magnetic substance is the salt? Give the reason.\n(c) Predict χ at 150 K and at 450 K.\n(d) Find the relative permeability of the salt at 300 K.\n(e) A diamagnetic sample is measured over the same range. How would its column of χ values look, and why?",
+  "solutionSteps": [
+   "[1 mark] (a) χT = 100 × 9.0 × 10⁻⁴ = 200 × 4.5 × 10⁻⁴ = 300 × 3.0 × 10⁻⁴ = 0.090 K at each temperature, so χ = C/T with C = 0.090 K.",
+   "[1 mark] (b) It is paramagnetic: χ is positive and small and varies as 1/T (Curie's law) because thermal motion disturbs the alignment of permanent atomic dipoles.",
+   "[1 mark] (c) χ(150 K) = 0.090/150 = 6.0 × 10⁻⁴ and χ(450 K) = 0.090/450 = 2.0 × 10⁻⁴.",
+   "[1 mark] (d) μr = 1 + χ = 1 + 3.0 × 10⁻⁴ = 1.0003.",
+   "[1 mark] (e) The values would be small, negative and nearly the same at all temperatures, because diamagnetism arises from induced dipoles and does not depend on thermal agitation."
+  ],
+  "finalAnswer": "(a) C = 0.090 K (b) paramagnetic (c) 6.0 × 10⁻⁴ at 150 K; 2.0 × 10⁻⁴ at 450 K (d) 1.0003 (e) small, negative, almost temperature independent",
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses a table of susceptibility-temperature data and predicts new values."
+ },
+ {
+  "id": "C12P-LT-MAM-030",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Magnetisation and the effect of temperature",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A rod of a paramagnetic salt, of susceptibility 2 × 10⁻⁴ at 300 K, is placed in a uniform magnetising field of 960 A m⁻¹.\n(a) Find the magnetisation of the rod at 300 K.\n(b) Find the magnetic field B inside the rod at 300 K and the field B₀ with no rod.\n(c) The rod is cooled to 100 K. Find its susceptibility, magnetisation and B.\n(d) The paramagnetic rod is replaced by a diamagnetic rod with χ = −1.7 × 10⁻⁴. State whether B inside is greater or less than B₀ and find it.\n(e) By what percentage does B inside the paramagnetic rod at 300 K exceed B₀?",
+  "solutionSteps": [
+   "[1 mark] (a) M = χH = 2 × 10⁻⁴ × 960 = 0.192 A m⁻¹.",
+   "[1 mark] (b) B = μ₀(1 + χ)H = 4π × 10⁻⁷ × (1 + 2 × 10⁻⁴) × 960 = 1.2066 mT; B₀ = μ₀H = 1.2064 mT.",
+   "[1 mark] (c) χ ∝ 1/T, so χ(100 K) = 2 × 10⁻⁴ × 300/100 = 6 × 10⁻⁴; M = 6 × 10⁻⁴ × 960 = 0.576 A m⁻¹; B = 1.2071 mT.",
+   "[1 mark] (d) For a diamagnetic rod B = μ₀(1 + χ)H = 1.2062 mT, slightly less than B₀ = 1.2064 mT.",
+   "[1 mark] (e) B/B₀ = 1 + χ, so the excess is χ × 100 % = 0.02 %."
+  ],
+  "finalAnswer": "(a) 0.192 A m⁻¹ (b) 1.2066 mT, 1.2064 mT (c) 6 × 10⁻⁴, 0.576 A m⁻¹, 1.2071 mT (d) 1.2062 mT, less than B₀ (e) 0.02 %",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard M, B numerical with a Curie-law step, the magnetising field given directly."
+ },
+ {
+  "id": "C12P-LT-MAM-031",
+  "source": "authored",
+  "chapter": "Chapter-5: Magnetism and Matter",
+  "topicKey": "c12-phys-magnetism-and-matter",
+  "subtopic": "Para-, dia- and ferromagnetic substances",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A laboratory has four rods: aluminium (paramagnetic), bismuth (diamagnetic), an iron alloy (ferromagnetic) and a plastic (nearly non-magnetic). Each is hung horizontally by a thread between the poles of a strong electromagnet so that it is free to turn.\n(a) State how each rod finally orients itself with respect to the field lines, giving the reason for the aluminium and the bismuth rods.\n(b) The aluminium rod has susceptibility 2.2 × 10⁻⁵ at 300 K. Find its relative permeability and its susceptibility at 330 K.\n(c) The iron alloy rod is magnetised, then heated to a high temperature and cooled in zero field. Describe its magnetisation at the beginning, in the heated state and after cooling, in terms of domains.",
+  "solutionSteps": [
+   "[1 mark] (a) Aluminium sets along the field lines (its induced moment is along B, so it is drawn towards the stronger field region); bismuth sets across the field lines, since its induced moment is opposite to B and it tends to move to the weaker-field region. The iron alloy sets strongly along the field; the plastic shows no preference.",
+   "[1 mark] (b) μr = 1 + χ = 1.000022.",
+   "[1 mark] χ ∝ 1/T, so χ(330 K) = 2.2 × 10⁻⁵ × 300/330 = 2.0 × 10⁻⁵.",
+   "[1 mark] (c) Initially most domains point along one direction, so the rod is strongly magnetised.",
+   "[1 mark] Above the Curie temperature the domain structure is destroyed and the rod is paramagnetic; on cooling in zero field the domains reform in random directions, so the rod ends up unmagnetised."
+  ],
+  "finalAnswer": "(a) Al along, Bi across the field (b) 1.000022; 2.0 × 10⁻⁵ (c) magnetised → paramagnetic → unmagnetised",
+  "isCompetencyBased": true,
+  "competencyReason": "Combines classification, Curie-law data and domain reasoning."
+ },
+ {
+  "id": "C12P-LT-EMI-001",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Magnetic flux",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A flat coil of area 50 cm² is placed in a uniform magnetic field of 0.4 T so that the normal to its plane makes an angle of 60° with the field. The magnetic flux through the coil is",
+  "options": [
+   "(A) 2 mWb",
+   "(B) 1 mWb",
+   "(C) 1.7 mWb",
+   "(D) zero"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] φ = BA cos θ = 0.4 × 0.005 × cos 60° = 0.001 Wb. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 1 mWb",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of φ = BA cos θ."
+ },
+ {
+  "id": "C12P-LT-EMI-002",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A straight rod of length 40 cm is moved with a velocity of 2.5 m s⁻¹ in a uniform magnetic field of 0.5 T. The velocity makes an angle of 30° with the field, and the rod is perpendicular to the plane containing the velocity and the field. The emf induced across the ends of the rod is",
+  "options": [
+   "(A) 0.5 V",
+   "(B) 0.433 V",
+   "(C) zero",
+   "(D) 0.25 V"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] Only the component of velocity perpendicular to the field cuts the lines: ε = Bl(v sin 30°) = 0.5 × 0.4 × 2.5 × 0.5 = 0.25 V. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) 0.25 V",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard motional-emf numerical with an angle."
+ },
+ {
+  "id": "C12P-LT-EMI-003",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A coil is wound on a long cylindrical former so that it has N turns spread uniformly over length l. It is then rewound with the same length of former and the same area, but with 2N turns of thinner wire. Its self-inductance becomes",
+  "options": [
+   "(A) four times",
+   "(B) two times",
+   "(C) half",
+   "(D) unchanged"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] For a long solenoid L = μ₀N²A/l, so doubling N with l and A unchanged makes L four times as large. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) four times",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard scaling of L = μ₀N²A/l."
+ },
+ {
+  "id": "C12P-LT-EMI-004",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "The figure shows how the current in a coil of self-inductance 40 mH varies with time. The magnitude of the largest emf induced in the coil is",
+  "options": [
+   "(A) 60 V",
+   "(B) 0.12 V",
+   "(C) 120 V",
+   "(D) 40 V"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The steepest segment is from 4 ms to 5 ms: dI/dt = 3.0/1.0 × 10⁻³ = 3.0 × 10³ A s⁻¹, so ε = L|dI/dt| = 40 × 10⁻³ × 3.0 × 10³ = 120 V. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 120 V",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a current-time graph to find the largest induced emf.",
+  "figure": "Graph: horizontal axis t in ms (0 to 6), vertical axis I in A (0 to 4); polyline from (0,0) rising to (2,3), flat to (4,3), then falling to (5,0), with points marked at (2,3), (4,3) and (5,0).",
+  "figureSvg": "figs/emi-a4.svg"
+ },
+ {
+  "id": "C12P-LT-EMI-005",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A): A magnet at rest near a closed conducting coil induces no current in the coil.\nReason (R): An emf is induced in a coil only when the magnetic flux linked with it changes.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] With the magnet at rest the flux through the coil is constant, so dφ/dt = 0 and there is no emf; R states the condition and explains A. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard statement of Faraday's law."
+ },
+ {
+  "id": "C12P-LT-EMI-006",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Assertion (A): A rigid loop moved without rotation through a uniform magnetic field, with its plane perpendicular to the field, has no induced emf.\nReason (R): The magnetic flux through the loop changes whenever the loop is displaced in a uniform field.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A is true: the flux BA stays constant while the loop translates in a uniform field. R is false for the same reason: the flux does not change. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall: no flux change on translation in a uniform field."
+ },
+ {
+  "id": "C12P-LT-EMI-007",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The current in one of two neighbouring coils changes at the rate of 4.0 A s⁻¹ and an emf of 0.10 V is induced in the other coil. The mutual inductance of the pair is",
+  "options": [
+   "(A) 0.40 H",
+   "(B) 2.5 mH",
+   "(C) 25 mH",
+   "(D) 250 mH"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] |ε| = M|dI/dt|, so M = 0.10/4.0 = 0.025 H = 25 mH. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 25 mH",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of ε = M dI/dt."
+ },
+ {
+  "id": "C12P-LT-EMI-008",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A coil of self-inductance 0.50 H carries a steady current of 2.0 A. The energy stored in its magnetic field is",
+  "options": [
+   "(A) 1.0 J",
+   "(B) 2.0 J",
+   "(C) 0.50 J",
+   "(D) 4.0 J"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] U = ½LI² = ½ × 0.50 × (2.0)² = 1.0 J. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 1.0 J",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of U = ½LI²."
+ },
+ {
+  "id": "C12P-LT-EMI-009",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A long straight wire carries a current that is steadily increasing. A rectangular conducting loop lies in the same plane, to the right of the wire. The induced current in the loop is",
+  "options": [
+   "(A) in the same sense as the wire's current in the nearer side, and the loop is attracted to the wire",
+   "(B) zero, because the field is non-uniform",
+   "(C) in the sense opposite to the wire's current in the nearer side, and the loop is attracted to the wire",
+   "(D) in the sense opposite to the wire's current in the nearer side, and the loop is repelled from the wire"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] The wire's field through the loop (into the page, say) is increasing; by Lenz's law the induced current opposes this by producing a field out of the page, i.e. it is anticlockwise. The near side (current antiparallel to the wire's) is repelled more strongly than the far side is attracted, so the loop is pushed away from the wire. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) in the sense opposite to the wire's current in the nearer side, and the loop is repelled from the wire",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Lenz's law and force reasoning to a loop beside a wire."
+ },
+ {
+  "id": "C12P-LT-EMI-010",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A rectangular coil rotates uniformly in a uniform magnetic field about an axis perpendicular to the field. At the instant when the plane of the coil is parallel to the field, the induced emf in it is",
+  "options": [
+   "(A) zero",
+   "(B) maximum",
+   "(C) half of the maximum value",
+   "(D) equal to its average value over a cycle"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] φ = BA cos ωt is zero when the plane is parallel to B, but its rate of change is greatest there, so the induced emf is maximum. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) maximum",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard result on emf of a rotating coil."
+ },
+ {
+  "id": "C12P-LT-EMI-011",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Two coils P and Q are placed close together on a common axis. When the switch in the circuit of P is closed, the current in P rises from zero to its steady value. During this time the induced current in Q flows",
+  "options": [
+   "(A) in the same sense as the current in P",
+   "(B) in either sense depending on the core",
+   "(C) not at all, as the current in P is steady",
+   "(D) in the sense opposite to that of the current in P"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] The rising current in P increases the flux linked with Q; Q's induced current opposes this increase, so it flows in the sense opposite to the current in P. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) in the sense opposite to that of the current in P",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard application of Lenz's law."
+ },
+ {
+  "id": "C12P-LT-EMI-012",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A search coil of 100 turns and area 2 cm² is placed with its plane perpendicular to a uniform field and then quickly flipped through 180°. The total resistance of the coil and the charge-measuring circuit is 10 Ω and the charge that flows is 4 μC. The field is",
+  "options": [
+   "(A) 2 mT",
+   "(B) 0.5 mT",
+   "(C) 1 mT",
+   "(D) 10 mT"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] The flux changes from +BAN to −BAN, so Δφ = 2NBA and Q = Δφ/R, giving B = QR/(2NA) = (4 × 10⁻⁶ × 10)/(2 × 100 × 2 × 10⁻⁴) = 1 mT. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 1 mT",
+  "isCompetencyBased": true,
+  "competencyReason": "Deduces a field from the charge in a flipped search-coil experiment."
+ },
+ {
+  "id": "C12P-LT-EMI-013",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A small coil is placed at the centre of a long solenoid with the axis of the coil perpendicular to the axis of the solenoid. The mutual inductance of the solenoid and the coil is",
+  "options": [
+   "(A) maximum",
+   "(B) zero",
+   "(C) half of the maximum",
+   "(D) negative"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] The solenoid's field is along its axis, so no flux passes through a coil whose plane contains that axis: the flux linked is zero for any current, so M = 0. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) zero",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall: zero mutual inductance for perpendicular axes."
+ },
+ {
+  "id": "C12P-LT-EMI-014",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A flat coil of 50 turns and area 400 cm² has its plane perpendicular to a uniform magnetic field. The field is measured at four instants: B = 0.20 T at t = 0, 0.50 T at t = 2.0 s, 0.50 T at t = 4.0 s and 0.10 T at t = 6.0 s, changing at a steady rate between readings. The resistance of the coil circuit is 2 Ω. (a) Find the induced emf in each of the three intervals. (b) Find the charge that flows in the first interval and say how the sense of the current in the third interval compares with that in the first.",
+  "solutionSteps": [
+   "[1 mark] (a) ε = NA|ΔB/Δt|: 0–2 s: 50 × 0.04 × 0.30/2.0 = 0.3 V; 2–4 s: 0 (no change in B); 4–6 s: 50 × 0.04 × 0.40/2.0 = 0.4 V.",
+   "[1 mark] (b) Q = NΔφ/R = 50 × 0.04 × 0.30/2 = 0.3 C. The field first increases and then decreases, so the induced current in the third interval is opposite in sense to that in the first (Lenz's law)."
+  ],
+  "finalAnswer": "(a) 0.3 V, 0, 0.4 V (b) 0.3 C; opposite sense",
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses tabulated field data to find emfs, charge and current sense."
+ },
+ {
+  "id": "C12P-LT-EMI-015",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A metal rod of length 25 cm slides at a constant speed of 8 m s⁻¹ along two long horizontal rails in a uniform vertical magnetic field of 0.4 T. The circuit formed has a total resistance of 2 Ω. Find (a) the induced emf and current, and (b) the force needed to keep the rod moving uniformly and the mechanical power supplied.",
+  "solutionSteps": [
+   "[1 mark] (a) ε = Blv = 0.4 × 0.25 × 8 = 0.8 V and I = ε/R = 0.8/2 = 0.4 A.",
+   "[1 mark] (b) F = BIl = 0.4 × 0.4 × 0.25 = 0.04 N, and P = Fv = 0.04 × 8 = 0.32 W (equal to the heating I²R)."
+  ],
+  "finalAnswer": "(a) 0.8 V, 0.4 A (b) 0.04 N, 0.32 W",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard sliding-rod numerical."
+ },
+ {
+  "id": "C12P-LT-EMI-016",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "While the current through a coil is rising at a steady rate of 25 A s⁻¹, a back emf of 12 V is observed across it. Find (a) the self-inductance of the coil and (b) the energy stored in the coil when the current has reached 3.0 A.",
+  "solutionSteps": [
+   "[1 mark] (a) |ε| = L|dI/dt|, so L = 12/25 = 0.48 H.",
+   "[1 mark] (b) U = ½LI² = ½ × 0.48 × (3.0)² = 2.16 J."
+  ],
+  "finalAnswer": "(a) 0.48 H (b) 2.16 J",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard self-inductance numerical."
+ },
+ {
+  "id": "C12P-LT-EMI-017",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A primary coil carrying 1.5 A produces a flux of 0.2 mWb through each turn of a coaxial secondary coil of 300 turns. (a) Find the mutual inductance of the pair. (b) If the primary current is reversed from +1.5 A to −1.5 A uniformly in 30 ms, find the average emf induced in the secondary.",
+  "solutionSteps": [
+   "[1 mark] (a) N₂φ₂ = MI₁, so M = 300 × 2 × 10⁻⁴/1.5 = 0.04 H.",
+   "[1 mark] (b) ΔI = 3 A, so |ε| = MΔI/Δt = 0.04 × 3/0.03 = 4 V."
+  ],
+  "finalAnswer": "(a) 0.04 H (b) 4 V",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard mutual-inductance numerical."
+ },
+ {
+  "id": "C12P-LT-EMI-018",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Two identical horizontal aluminium rings are used in turn: ring P is closed and ring Q has a narrow saw-cut through it. Each time, a strong bar magnet is dropped from the same height, north pole down, along the axis of the ring. (a) State and explain which ring slows down the falling magnet. (b) What is the sense of the induced current, seen from above, in the closed ring as the magnet approaches it?",
+  "solutionSteps": [
+   "[1 mark] (a) The closed ring P: as the magnet approaches the flux through it increases, so an induced current flows and its field opposes the approach (Lenz's law). In Q the cut prevents a current, so no opposing force acts.",
+   "[1 mark] (b) The downward flux increases, so the induced current produces an upward field: it flows anticlockwise as seen from above."
+  ],
+  "finalAnswer": "(a) closed ring P slows the magnet (b) anticlockwise from above",
+  "isCompetencyBased": true,
+  "competencyReason": "Contrasts closed and cut rings in a magnet-drop experiment."
+ },
+ {
+  "id": "C12P-LT-EMI-019",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A metal rod of mass 50 g and length 40 cm slides without friction down two long vertical conducting rails that are joined at the bottom by a 0.5 Ω resistor (the rails and rod have negligible resistance). A uniform horizontal magnetic field of 0.5 T is perpendicular to the plane of the rails. (g = 9.8 m s⁻²) (a) Explain why the rod reaches a constant speed. (b) Find this terminal speed. (c) Find the power dissipated in the resistor at that speed and compare it with the rate at which gravity does work.",
+  "solutionSteps": [
+   "[1 mark] (a) As the rod speeds up, the emf Blv and current I = Blv/R grow; the upward force BIl = B²l²v/R grows with v until it equals the weight, after which the speed is constant.",
+   "[1 mark] (b) mg = B²l²v_t/R, so v_t = mgR/(B²l²) = (0.05 × 9.8 × 0.5)/(0.5² × 0.4²) = 6.12 m s⁻¹.",
+   "[1 mark] (c) ε = Blv_t = 1.22 V, so P = ε²/R = 3 W, which equals mgv_t = 3 W: all the work done by gravity appears as heat."
+  ],
+  "finalAnswer": "(b) 6.12 m s⁻¹ (c) 3 W, equal to mgv",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies electromagnetic braking to a falling rod and checks energy conservation."
+ },
+ {
+  "id": "C12P-LT-EMI-020",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The magnetic flux through each turn of a coil of 50 turns varies with time as φ = 4 × 10⁻³ sin(100πt) weber, with t in seconds. Find (a) the frequency of the flux variation, (b) the peak emf induced in the coil and (c) the emf at t = 1/600 s.",
+  "solutionSteps": [
+   "[1 mark] (a) ω = 100π rad s⁻¹, so f = ω/2π = 50 Hz.",
+   "[1 mark] (b) ε = −N dφ/dt = −N φ₀ω cos ωt, so ε_max = 50 × 0.004 × 314.2 = 62.8 V.",
+   "[1 mark] (c) At t = 1/600 s, ωt = π/6 and cos(π/6) = 0.866, so |ε| = 62.8 × 0.866 = 54.4 V."
+  ],
+  "finalAnswer": "(a) 50 Hz (b) 62.8 V (c) 54.4 V",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard sinusoidal-flux emf numerical."
+ },
+ {
+  "id": "C12P-LT-EMI-021",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A long air-cored solenoid has 1000 turns per metre and a radius of 2 cm. A coil of 50 turns is wound tightly around the middle of the solenoid. (a) Find the mutual inductance of the arrangement. (b) Find the emf induced in the coil when the current in the solenoid changes at 5 A s⁻¹. (c) Would the mutual inductance change if the coil of the same turns were wound on the outside, of a larger radius? Give a reason.",
+  "solutionSteps": [
+   "[1 mark] (a) The flux through each turn is μ₀nIA with A = πr² = 0.00126 m²; M = μ₀nNA = 4π × 10⁻⁷ × 1000 × 50 × 0.00126 = 7.9 × 10⁻⁵ H.",
+   "[1 mark] (b) |ε| = M dI/dt = 7.9 × 10⁻⁵ × 5 = 3.95 × 10⁻⁴ V.",
+   "[1 mark] (c) No. The field of the long solenoid is confined to its interior, so the flux through a larger coil enclosing it is still B × (area of the solenoid), the same as before."
+  ],
+  "finalAnswer": "(a) 7.9 × 10⁻⁵ H (b) 3.95 × 10⁻⁴ V (c) no change",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard mutual-inductance numerical with a short reasoning part."
+ },
+ {
+  "id": "C12P-LT-EMI-022",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "The current through a coil of self-inductance 0.40 H changes with time as shown in the figure. Find (a) the magnitude of the emf induced during 0–0.3 s, (b) the energy stored in the coil at t = 0.3 s and (c) the emf during 0.5–0.6 s, stating whether it opposes or aids the change in current.",
+  "solutionSteps": [
+   "[1 mark] (a) dI/dt = (5 − 2)/0.3 = 10 A s⁻¹, so |ε| = L|dI/dt| = 0.40 × 10 = 4 V.",
+   "[1 mark] (b) U = ½LI² = ½ × 0.40 × (5)² = 5 J.",
+   "[1 mark] (c) dI/dt = −5/0.1 = −50 A s⁻¹, so |ε| = 0.40 × 50 = 20 V; the induced emf is directed to oppose the fall, i.e. it tends to keep the current flowing in the same sense."
+  ],
+  "finalAnswer": "(a) 4 V (b) 5 J (c) 20 V, opposes the fall",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a current-time graph in three segments and applies ε = −L dI/dt.",
+  "figure": "Graph: horizontal axis t in s (0 to 0.7), vertical axis I in A (0 to 6); polyline from (0, 2) rising to (0.3, 5), flat to (0.5, 5), then falling to (0.6, 0); points marked at the four corners.",
+  "figureSvg": "figs/emi-c4.svg"
+ },
+ {
+  "id": "C12P-LT-EMI-023",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A flat circular coil of 100 turns and radius 4 cm is placed with its plane perpendicular to a uniform magnetic field of 0.5 T and then turned through 90° in 0.1 s. The resistance of the coil is 5 Ω. Find (a) the average emf induced, (b) the average current and (c) the total charge that flows through the coil.",
+  "solutionSteps": [
+   "[1 mark] (a) Initial flux per turn = BA = 0.5 × 0.00503 = 0.00251 Wb; final flux = 0. |ε| = NΔφ/Δt = 100 × 0.00251/0.1 = 2.51 V.",
+   "[1 mark] (b) I = ε/R = 2.51/5 = 0.503 A.",
+   "[1 mark] (c) Q = I Δt = NΔφ/R = 0.0503 C."
+  ],
+  "finalAnswer": "(a) 2.51 V (b) 0.503 A (c) 0.0503 C",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard Faraday numerical."
+ },
+ {
+  "id": "C12P-LT-EMI-024",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "In an experiment on two coaxial coils P and Q, the current in P is changed at different steady rates and the emf in Q is measured:\nRate of change of current in P (A s⁻¹): 2.0, 4.0, 6.0\nEmf induced in Q (mV): 60, 120, 180\n(a) Use the data to find the mutual inductance of the coils. (b) Find the emf induced in Q when the current in P changes at 10 A s⁻¹. (c) Q is connected to a 15 Ω resistor of negligible inductance. Find the current in it for the 10 A s⁻¹ case.",
+  "solutionSteps": [
+   "[1 mark] (a) The emf is proportional to the rate of change, with ε/(dI/dt) = 60 mV/2.0 A s⁻¹ = 30 mH, the same in every row: M = 30 mH.",
+   "[1 mark] (b) ε = M dI/dt = 0.030 × 10 = 0.30 V.",
+   "[1 mark] (c) I = ε/R = 0.30/15 = 0.020 A = 20 mA."
+  ],
+  "finalAnswer": "(a) 30 mH (b) 0.30 V (c) 20 mA",
+  "isCompetencyBased": true,
+  "competencyReason": "Extracts M from tabulated measurements and applies it."
+ },
+ {
+  "id": "C12P-LT-EMI-025",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A metal rod of length 30 cm is pulled to the right at a steady speed of 5 m s⁻¹ along two parallel horizontal rails that are connected at their left ends by a resistor, so that the whole circuit has a resistance of 1.5 Ω. A uniform magnetic field of 0.6 T is directed into the plane of the page, perpendicular to the rails.\n(i) Find the emf induced in the rod.\n(ii) Find the current in the circuit and state whether it flows up or down the page in the rod.\n(iii) Find the force needed to keep the rod moving at constant speed.\n(iv) Find the power supplied by the agent pulling the rod and compare it with the heat produced per second in the circuit.",
+  "solutionSteps": [
+   "[1 mark] (i) ε = Blv = 0.6 × 0.3 × 5 = 0.9 V.",
+   "[1 mark] (ii) I = ε/R = 0.9/1.5 = 0.6 A; by Lenz's law (the enclosed inward flux grows), the current is anticlockwise and flows up the page in the moving rod.",
+   "[1 mark] (iii) F = BIl = 0.6 × 0.6 × 0.3 = 0.108 N, to the right (to balance the retarding magnetic force).",
+   "[1 mark] (iv) P = Fv = 0.108 × 5 = 0.54 W, equal to I²R = 0.54 W: the work done by the agent appears as heat."
+  ],
+  "finalAnswer": "(i) 0.9 V (ii) 0.6 A, up the page (iii) 0.108 N (iv) 0.54 W = I²R",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on energy conversion in a sliding-rod circuit."
+ },
+ {
+  "id": "C12P-LT-EMI-026",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A wireless charging pad contains a primary coil that is driven by a rapidly changing current. A neighbouring secondary coil in the phone has 200 turns. When a steady current of 1 A flows in the primary, a flux of 30 μWb passes through each turn of the secondary.\n(i) Find the mutual inductance of the two coils.\n(ii) The primary current is now changed at 250 A s⁻¹. Find the emf induced in the secondary.\n(iii) What happens to this emf if the rate of change of current is doubled?\n(iv) Why does a steady direct current in the primary induce no emf in the secondary?",
+  "solutionSteps": [
+   "[1 mark] (i) M = N₂φ₂/I₁ = 200 × 3 × 10⁻⁵/1 = 0.006 H.",
+   "[1 mark] (ii) |ε| = M dI/dt = 0.006 × 250 = 1.5 V.",
+   "[1 mark] (iii) ε is proportional to dI/dt, so doubling the rate doubles the emf to 3 V.",
+   "[1 mark] (iv) A steady current gives a constant flux through the secondary; no change of flux means dφ/dt = 0, so no emf is induced."
+  ],
+  "finalAnswer": "(i) 0.006 H (ii) 1.5 V (iii) doubles (iv) flux constant",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on mutual induction in a charging device."
+ },
+ {
+  "id": "C12P-LT-EMI-027",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Self-induction",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "In an ignition system a coil of self-inductance 0.5 H carries a steady current of 4 A from a 12 V battery. A switch suddenly cuts off the current, which falls to zero in 2 ms.\n(i) Find the energy stored in the magnetic field of the coil before the switch opens.\n(ii) Find the average emf induced in the coil while the current falls.\n(iii) How does this compare with the battery emf, and what visible effect might it cause across the switch contacts?\n(iv) What is the direction of the induced emf relative to the original current?",
+  "solutionSteps": [
+   "[1 mark] (i) U = ½LI² = ½ × 0.5 × 4² = 4 J.",
+   "[1 mark] (ii) |ε| = L|ΔI/Δt| = 0.5 × 4/0.002 = 1000 V.",
+   "[1 mark] (iii) It is about 83 times the 12 V battery emf; such a large emf can drive a spark across the opening contacts.",
+   "[1 mark] (iv) By Lenz's law the induced emf opposes the fall in current, so it acts in the same sense as the original current, trying to keep it flowing."
+  ],
+  "finalAnswer": "(i) 4 J (ii) 1000 V (iii) about 83 × battery emf; spark (iv) same sense as the original current",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on back emf when a current in an inductor is interrupted."
+ },
+ {
+  "id": "C12P-LT-EMI-028",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Lenz's law",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Two coils A and B are wound on separate cardboard tubes and placed with their axes in line. Coil A is connected to a battery through a switch and coil B is connected to a sensitive galvanometer. A student records: the needle kicks briefly one way when the switch is closed, kicks the opposite way when the switch is opened, and stays at zero while the current in A is steady.\n(i) Explain why the needle kicks in opposite directions.\n(ii) Why is there no deflection for a steady current?\n(iii) Coil B has 40 turns and the flux linked with each turn changes by 0.5 mWb in 5 ms when the switch is closed. Find the average emf induced.\n(iv) State the direction of the current induced in B at the instant of closing, relative to the current in A.",
+  "solutionSteps": [
+   "[1 mark] (i) On closing, the flux through B increases, and on opening it decreases. Lenz's law requires the induced current to oppose the change in each case, so the two kicks are in opposite senses.",
+   "[1 mark] (ii) For a steady current the flux through B is constant, dφ/dt = 0, so no emf is induced.",
+   "[1 mark] (iii) |ε| = NΔφ/Δt = 40 × 5 × 10⁻⁴/0.005 = 4 V.",
+   "[1 mark] (iv) At closing, the flux of A through B is increasing, so the current in B flows in the sense opposite to that in A."
+  ],
+  "finalAnswer": "(iii) 4 V (iv) opposite to the current in A",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on Lenz's law in a two-coil experiment."
+ },
+ {
+  "id": "C12P-LT-EMI-029",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Motional emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analyzing",
+  "questionText": "A metal rod of mass 100 g and length 50 cm rests across two long smooth horizontal rails in a uniform vertical magnetic field of 0.4 T. The rails are joined at one end by a 0.8 Ω resistor (the rod and rails have negligible resistance). A light string from the rod passes over a frictionless pulley and carries a mass of 20 g hanging freely. The mass is released from rest. (g = 9.8 m s⁻²)\n(a) Find the initial acceleration of the rod.\n(b) Find the terminal speed reached.\n(c) Find the emf and current at the terminal speed.\n(d) Find the power dissipated in the resistor at terminal speed and compare it with the rate at which the hanging mass loses potential energy.\n(e) State the effect on the terminal speed of doubling the field.",
+  "solutionSteps": [
+   "[1 mark] (a) At the start v = 0, so there is no magnetic force: (M + m)a = mg, a = (0.02 × 9.8)/(0.1 + 0.02) = 1.63 m s⁻².",
+   "[1 mark] (b) At terminal speed B²l²v/R = mg, so v_t = mgR/(B²l²) = (0.02 × 9.8 × 0.8)/(0.4² × 0.5²) = 3.92 m s⁻¹.",
+   "[1 mark] (c) ε = Blv_t = 0.4 × 0.5 × 3.92 = 0.784 V and I = ε/R = 0.98 A.",
+   "[1 mark] (d) P = I²R = 0.768 W, equal to mgv_t = 0.768 W: all the lost potential energy appears as heat.",
+   "[1 mark] (e) v_t ∝ 1/B², so doubling the field reduces the terminal speed to one-quarter."
+  ],
+  "finalAnswer": "(a) 1.63 m s⁻² (b) 3.92 m s⁻¹ (c) 0.784 V, 0.98 A (d) 0.768 W (e) one-quarter",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies motional emf, force balance and energy conservation to a rail-and-pulley arrangement."
+ },
+ {
+  "id": "C12P-LT-EMI-030",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Mutual induction",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A long air-cored solenoid S has 500 turns, length 50 cm and radius 1.5 cm. A coil C of 100 turns is wound tightly round its middle.\n(a) Find the self-inductance of S.\n(b) Find the mutual inductance of S and C.\n(c) The current in S, 4 A, is reduced to zero uniformly in 20 ms. Find the average emf induced in C.\n(d) Find the average emf induced in S itself over the same interval.\n(e) Find the energy released from the field of S as the current falls.",
+  "solutionSteps": [
+   "[1 mark] (a) L = μ₀N²A/l = (4π × 10⁻⁷ × 500² × 7.07 × 10⁻⁴)/0.5 = 4.44 × 10⁻⁴ H.",
+   "[1 mark] (b) M = μ₀N₁N₂A/l = (4π × 10⁻⁷ × 500 × 100 × 7.07 × 10⁻⁴)/0.5 = 8.88 × 10⁻⁵ H.",
+   "[1 mark] (c) |ε_C| = MΔI/Δt = 8.88 × 10⁻⁵ × 4/0.02 = 0.0178 V.",
+   "[1 mark] (d) |ε_S| = LΔI/Δt = 4.44 × 10⁻⁴ × 4/0.02 = 0.0888 V.",
+   "[1 mark] (e) U = ½LI² = ½ × 4.44 × 10⁻⁴ × 4² = 0.00355 J."
+  ],
+  "finalAnswer": "(a) 4.44 × 10⁻⁴ H (b) 8.88 × 10⁻⁵ H (c) 0.0178 V (d) 0.0888 V (e) 0.00355 J",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard solenoid L and M numericals."
+ },
+ {
+  "id": "C12P-LT-EMI-031",
+  "source": "authored",
+  "chapter": "Chapter-6: Electromagnetic Induction",
+  "topicKey": "c12-phys-electromagnetic-induction",
+  "subtopic": "Faraday's laws and induced emf",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "The magnetic flux through each turn of a coil of 50 turns varies with time as shown in the figure. The total resistance of the coil circuit is 2 Ω.\n(a) Find the induced emf during 0–2 s.\n(b) Find the induced emf during 2–4 s.\n(c) Find the induced emf during 4–7 s and compare its sense with that during 0–2 s.\n(d) Find the current during 0–2 s.\n(e) Find the net charge that has passed through the circuit in the whole 7 s.",
+  "solutionSteps": [
+   "[1 mark] (a) |ε| = N|Δφ/Δt| = 50 × (8 × 10⁻³/2) = 0.2 V.",
+   "[1 mark] (b) The flux is constant, so ε = 0.",
+   "[1 mark] (c) The flux falls by 6 mWb in 3 s: |ε| = 50 × (6 × 10⁻³/3) = 0.1 V, with the sense opposite to that during 0–2 s (flux then increasing, now decreasing).",
+   "[1 mark] (d) I = ε/R = 0.2/2 = 0.1 A.",
+   "[1 mark] (e) Q = NΔφ/R with Δφ = (2 − 0) mWb: Q = 50 × 2 × 10⁻³/2 = 0.05 C."
+  ],
+  "finalAnswer": "(a) 0.2 V (b) 0 (c) 0.1 V, opposite sense (d) 0.1 A (e) 0.05 C",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a flux-time graph in three stages and finds emfs, current and net charge.",
+  "figure": "Graph: horizontal axis t in s (0 to 7), vertical axis φ in mWb (0 to 9); polyline from the origin rising linearly to (2, 8), flat to (4, 8), then falling linearly to (7, 2); points marked at (2, 8), (4, 8) and (7, 2).",
+  "figureSvg": "figs/emi-e3.svg"
+ },
+ {
+  "id": "C12P-LT-ACC-001",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A heater is rated 1.0 kW at 220 V (rms). When it works from the mains, the peak value of the current through it is about",
+  "options": [
+   "(A) 4.55 A",
+   "(B) 6.43 A",
+   "(C) 3.21 A",
+   "(D) 9.09 A"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] I_rms = P/V = 1000/220 = 4.55 A, so I₀ = √2 I_rms = 6.43 A. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 6.43 A",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of P = V_rms I_rms and I₀ = √2 I_rms."
+ },
+ {
+  "id": "C12P-LT-ACC-002",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A capacitor is connected across an ac source. The capacitance is now doubled and the frequency of the source is also doubled, the voltage remaining the same. The current in the circuit",
+  "options": [
+   "(A) becomes half",
+   "(B) becomes twice",
+   "(C) remains unchanged",
+   "(D) becomes four times"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] I = V/X_C = V(2πfC); doubling both f and C multiplies I by 2 × 2 = 4. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) becomes four times",
+  "isCompetencyBased": false,
+  "competencyReason": "Proportional reasoning on capacitive reactance (standard)."
+ },
+ {
+  "id": "C12P-LT-ACC-003",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A coil of negligible resistance and inductance 0.2 H is connected to a 50 Hz supply. Its reactance is",
+  "options": [
+   "(A) 62.8 Ω",
+   "(B) 10 Ω",
+   "(C) 0.0159 Ω",
+   "(D) 31.4 Ω"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] X_L = 2πfL = 2π × 50 × 0.2 = 62.8 Ω. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 62.8 Ω",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of X_L = 2πfL."
+ },
+ {
+  "id": "C12P-LT-ACC-004",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Remembering",
+  "questionText": "A pure capacitor is connected to an alternating voltage source. The current in the circuit",
+  "options": [
+   "(A) lags the voltage by π/2",
+   "(B) is in phase with the voltage",
+   "(C) leads the voltage by π/2",
+   "(D) lags the voltage by π"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] In a purely capacitive circuit the current leads the applied voltage by π/2. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) leads the voltage by π/2",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of the phase relation for a capacitor."
+ },
+ {
+  "id": "C12P-LT-ACC-005",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A series LCR circuit has L = 2 mH and C = 0.5 μF. The frequency at which the current in the circuit is maximum is about",
+  "options": [
+   "(A) 0.80 kHz",
+   "(B) 32 kHz",
+   "(C) 5.0 kHz",
+   "(D) 1.6 kHz"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] f₀ = 1/(2π√(LC)) = 1/(2π√(0.002 × 5 × 10⁻⁷)) = 5033 Hz. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 5.0 kHz",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of the resonance frequency."
+ },
+ {
+  "id": "C12P-LT-ACC-006",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "The figure shows the current against the frequency of the source for two series LCR circuits 1 and 2 that have the same L and C and are connected to sources of the same rms voltage. The resistance of circuit 2 is",
+  "options": [
+   "(A) twice that of circuit 1",
+   "(B) half that of circuit 1",
+   "(C) equal to that of circuit 1",
+   "(D) four times that of circuit 1"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Both resonate at the same frequency and the resonant current is I = V/R. The peak current of 1 is 4.0 A and of 2 is 2.0 A, so R₂/R₁ = 4.0/2.0 = 2: the resistance of 2 is twice that of 1. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) twice that of circuit 1",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads resonance curves to compare resistances.",
+  "figure": "Graph: horizontal axis f in Hz (60 to 140), vertical axis I in A (0 to 4.5); two bell-shaped curves peaking at f = 100 Hz, curve 1 with peak value 4.0 A and curve 2 with peak value 2.0 A; curve 2 is broader and lies below curve 1; the curves are labelled 1 and 2.",
+  "figureSvg": "figs/acc-a6.svg"
+ },
+ {
+  "id": "C12P-LT-ACC-007",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A heater element of resistance 100 Ω is connected in series with a choke of inductance 0.40 H and negligible resistance across a 220 V, 50 Hz supply. The average power used by the heater is about",
+  "options": [
+   "(A) 484 W",
+   "(B) 302 W",
+   "(C) 95 W",
+   "(D) 188 W"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] X_L = 2πfL = 126 Ω, Z = √(R² + X_L²) = 161 Ω and I = 220/161 = 1.37 A, so P = I²R = (1.37)² × 100 ≈ 188 W (the choke itself uses no power). Correct option: (D)"
+  ],
+  "finalAnswer": "(D) 188 W",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard series R-L power numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-008",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A step-down transformer operates at 2200 V on the primary and delivers 10 A at 220 V from its secondary. Its efficiency is 90%. The current in the primary is",
+  "options": [
+   "(A) 1 A",
+   "(B) 1.11 A",
+   "(C) 0.9 A",
+   "(D) 100 A"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] P_out = 220 × 10 = 2200 W; P_in = P_out/0.90 = 2444 W; I_p = P_in/V_p = 1.11 A. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 1.11 A",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard transformer efficiency numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-009",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "AC generator",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A coil of 100 turns and area 500 cm² rotates at 300 revolutions per minute in a uniform magnetic field of 0.2 T about an axis perpendicular to the field. The peak emf generated is",
+  "options": [
+   "(A) 22.2 V",
+   "(B) 62.8 V",
+   "(C) 3.14 V",
+   "(D) 31.4 V"
+  ],
+  "answer": "D",
+  "solutionSteps": [
+   "[1 mark] ω = 2π × 300/60 = 31.4 rad s⁻¹; ε₀ = NBAω = 100 × 0.2 × 0.05 × 31.4 = 31.4 V. Correct option: (D)"
+  ],
+  "finalAnswer": "(D) 31.4 V",
+  "isCompetencyBased": false,
+  "competencyReason": "Direct use of ε₀ = NBAω."
+ },
+ {
+  "id": "C12P-LT-ACC-010",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Assertion (A): A choke coil is preferred to a resistor for reducing the current in an ac circuit.\nReason (R): A choke coil has a large inductive reactance and very small resistance, so almost no power is dissipated in it.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] The current is reduced by reactance X_L (voltage and current are nearly 90° apart), so the average power P = VI cos φ ≈ 0; a resistor would waste I²R. Both are true and R explains A. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard reasoning on a choke."
+ },
+ {
+  "id": "C12P-LT-ACC-011",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "Assertion-Reasoning",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "Assertion (A): The average power consumed by an ideal inductor connected to an ac source over a complete cycle is zero.\nReason (R): The current in an ideal inductor is in phase with the applied voltage.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true, but Reason (R) is false.",
+   "Assertion (A) is false and Reason (R) is also false."
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] A is true: the current lags the voltage by π/2, so the instantaneous power v·i is positive in one quarter-cycle and negative in the next, and its average over a cycle is zero. R is false: the current lags the voltage by π/2; it is not in phase with it. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) Assertion (A) is true, but Reason (R) is false.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of the phase relation in a pure inductor."
+ },
+ {
+  "id": "C12P-LT-ACC-012",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a series LCR circuit driven at its resonant frequency, a student measures rms voltages of 80 V across the inductor, 80 V across the capacitor and 50 V across the resistor, and an rms current of 2.0 A. The average power drawn from the source is",
+  "options": [
+   "(A) 160 W",
+   "(B) 420 W",
+   "(C) 100 W",
+   "(D) zero"
+  ],
+  "answer": "C",
+  "solutionSteps": [
+   "[1 mark] At resonance V_L and V_C are equal and opposite in phase, so they cancel: the source voltage equals V_R = 50 V and the power factor is 1, so P = V_R I = 50 × 2.0 = 100 W. Correct option: (C)"
+  ],
+  "finalAnswer": "(C) 100 W",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets measured rms voltages in a circuit at resonance."
+ },
+ {
+  "id": "C12P-LT-ACC-013",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The voltage across a resistor is v = 141 sin(628t) volts, with t in seconds. The rms value and the frequency of the voltage are about",
+  "options": [
+   "(A) 141 V and 100 Hz",
+   "(B) 100 V and 100 Hz",
+   "(C) 100 V and 628 Hz",
+   "(D) 141 V and 628 Hz"
+  ],
+  "answer": "B",
+  "solutionSteps": [
+   "[1 mark] V_rms = V₀/√2 = 141/1.41 ≈ 100 V and f = ω/2π = 628/(2π) ≈ 100 Hz. Correct option: (B)"
+  ],
+  "finalAnswer": "(B) 100 V and 100 Hz",
+  "isCompetencyBased": false,
+  "competencyReason": "Reads rms value and frequency from the equation of an ac voltage."
+ },
+ {
+  "id": "C12P-LT-ACC-014",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A resistor dissipates heat at the same average rate when it carries a steady current of 2.0 A or a sinusoidal alternating current. The peak value of the alternating current is",
+  "options": [
+   "(A) 2.83 A",
+   "(B) 1.41 A",
+   "(C) 2.0 A",
+   "(D) 4.0 A"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] Equal heating means I_rms = 2.0 A, so I₀ = √2 × 2.0 = 2.83 A. Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 2.83 A",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard rms-dc heating equivalence."
+ },
+ {
+  "id": "C12P-LT-ACC-015",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A student connects the primary of a step-up transformer, of turns ratio 1 : 10, to a 12 V battery and measures the voltage across the secondary with a voltmeter after the current has become steady. She will read",
+  "options": [
+   "(A) 0 V",
+   "(B) 120 V",
+   "(C) 1.2 V",
+   "(D) 12 V"
+  ],
+  "answer": "A",
+  "solutionSteps": [
+   "[1 mark] A steady dc current produces a constant flux in the core, so there is no change of flux through the secondary and no induced emf. She reads zero (a momentary emf appears only while the switch is closed). Correct option: (A)"
+  ],
+  "finalAnswer": "(A) 0 V",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the working principle of a transformer to a dc situation."
+ },
+ {
+  "id": "C12P-LT-ACC-016",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "In a series circuit a resistor of 24 Ω, an inductor of reactance 50 Ω and a capacitor of reactance 18 Ω are connected across a 120 V (rms) ac source. Find (a) the impedance and the rms current, and (b) the phase angle between the source voltage and the current, saying which one leads.",
+  "solutionSteps": [
+   "[1 mark] (a) Z = √(R² + (X_L − X_C)²) = √(24² + 32²) = 40 Ω, and I = V/Z = 120/40 = 3 A.",
+   "[1 mark] (b) tan φ = (X_L − X_C)/R = 32/24 = 1.33, so φ = 53.1°; since X_L > X_C the circuit is inductive and the voltage leads the current."
+  ],
+  "finalAnswer": "(a) 40 Ω, 3 A (b) 53.1°, voltage leads",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard series LCR numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-017",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A phone charger contains a transformer that converts the 230 V mains supply to 5.0 V. The phone draws 2.0 A from the secondary and the transformer is 90% efficient. (a) Find the ratio of the number of turns in the secondary to that in the primary and say whether the transformer steps up or steps down. (b) Find the current drawn from the mains.",
+  "solutionSteps": [
+   "[1 mark] (a) N_s/N_p = V_s/V_p = 5.0/230 = 0.0217 (about 1 : 46): a step-down transformer.",
+   "[1 mark] (b) P_out = 5.0 × 2.0 = 10 W, P_in = 10/0.90 = 11.1 W, so I_p = P_in/V_p = 11.1/230 = 48.3 mA."
+  ],
+  "finalAnswer": "(a) 0.0217 (step-down) (b) 48.3 mA",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard transformer numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-018",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "AC generator",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A generator coil has 200 turns, each of area 300 cm², and rotates at 50 revolutions per second in a uniform magnetic field of 0.15 T. Find (a) the peak emf and (b) the rms emf and the frequency of the output.",
+  "solutionSteps": [
+   "[1 mark] (a) ω = 2π × 50 = 314.2 rad s⁻¹; ε₀ = NBAω = 200 × 0.15 × 0.03 × 314.2 = 283 V.",
+   "[1 mark] (b) ε_rms = ε₀/√2 = 200 V and the output frequency equals the rotation frequency, 50 Hz."
+  ],
+  "finalAnswer": "(a) 283 V (b) 200 V, 50 Hz",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard ac generator numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-019",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A coil of negligible resistance draws a current of 0.50 A (rms) from a 100 V (rms), 50 Hz supply. (a) Find its inductance. (b) The supply frequency is raised to 200 Hz at the same voltage. Find the new current and the average power drawn, and say why a current flows although no power is consumed.",
+  "solutionSteps": [
+   "[1 mark] (a) X_L = V/I = 100/0.50 = 200 Ω, so L = X_L/(2πf) = 200/(2π × 50) = 0.637 H.",
+   "[1 mark] (b) X_L ∝ f, so at 200 Hz X_L = 800 Ω and I = 100/800 = 0.125 A. The average power is zero: the current lags the voltage by 90°, and the energy stored in the field in one quarter-cycle is returned to the source in the next (wattless current)."
+  ],
+  "finalAnswer": "(a) 0.637 H (b) 0.125 A; zero average power",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard pure-inductor numerical with the wattless-current idea."
+ },
+ {
+  "id": "C12P-LT-ACC-020",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A series circuit contains a 10 Ω resistor, a 5 mH inductor of negligible resistance and a 2 μF capacitor, and is connected to a 20 V (rms) source whose frequency is varied. At the frequency of resonance, find (a) the frequency and the current, and (b) the rms voltage across the inductor. Comment on its value compared with the source voltage.",
+  "solutionSteps": [
+   "[1 mark] (a) f₀ = 1/(2π√(LC)) = 1592 Hz; at resonance Z = R, so I = V/R = 20/10 = 2 A.",
+   "[1 mark] (b) X_L = ω₀L = 50 Ω, so V_L = I X_L = 100 V. This is 5 times the source voltage: the inductor and capacitor voltages are opposite and cancel, so the supply sees only R, but each can exceed the supply voltage."
+  ],
+  "finalAnswer": "(a) 1592 Hz, 2 A (b) 100 V (5 × source)",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard resonance numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-021",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A resistor of 40 Ω, an inductor of 0.15 H and a capacitor of 50 μF are connected in series to a 200 V (rms), 50 Hz supply. Find (a) the impedance of the circuit, (b) the rms current and the phase angle, stating whether the current leads or lags the voltage, and (c) the average power consumed.",
+  "solutionSteps": [
+   "[1 mark] (a) X_L = 2πfL = 47.12 Ω, X_C = 1/(2πfC) = 63.66 Ω, Z = √(R² + (X_L − X_C)²) = 43.28 Ω.",
+   "[1 mark] (b) I = V/Z = 200/43.28 = 4.62 A; tan φ = (X_L − X_C)/R = -0.413, φ = -22.5° (negative: X_C > X_L), so the current leads the voltage by 22.5°.",
+   "[1 mark] (c) P = I²R = (4.62)² × 40 = 854 W (equal to VI cos φ with cos φ = R/Z = 0.924)."
+  ],
+  "finalAnswer": "(a) 43.28 Ω (b) 4.62 A, current leads by 22.5° (c) 854 W",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard series LCR numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-022",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A student connects an inductor of unknown L, a capacitor of 2.0 μF and a resistor in series with a 6.0 V (rms) variable-frequency source and records the rms current:\nf = 400 Hz: 20 mA; f = 450 Hz: 45 mA; f = 500 Hz: 120 mA; f = 550 Hz: 45 mA; f = 600 Hz: 20 mA.\n(a) At what frequency is the circuit in resonance? (b) Find L. (c) Find the resistance of the circuit and the power dissipated at resonance.",
+  "solutionSteps": [
+   "[1 mark] (a) The current is largest, 120 mA, at 500 Hz, and the readings are symmetric about it, so resonance occurs at f₀ = 500 Hz.",
+   "[1 mark] (b) L = 1/(4π²f₀²C) = 1/(4π² × (500)² × 2.0 × 10⁻⁶) = 0.0507 H.",
+   "[1 mark] (c) At resonance Z = R, so R = V/I = 6.0/0.120 = 50 Ω and P = VI = 6.0 × 0.120 = 0.72 W."
+  ],
+  "finalAnswer": "(a) 500 Hz (b) 0.0507 H (c) 50 Ω, 0.72 W",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a measured current-frequency table to locate resonance and find unknowns."
+ },
+ {
+  "id": "C12P-LT-ACC-023",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A workshop load draws 2 kW from a 230 V, 50 Hz supply at a power factor of 0.6 (lagging). (a) Find the current drawn. (b) Find the wattless (reactive) component of this current. (c) A capacitor is connected in parallel with the load to bring the supply current to its minimum value. Find the capacitance needed.",
+  "solutionSteps": [
+   "[1 mark] (a) I = P/(V cos φ) = 2000/(230 × 0.6) = 14.5 A.",
+   "[1 mark] (b) The wattless component is I sin φ = 14.5 × 0.8 = 11.6 A.",
+   "[1 mark] (c) The capacitor must supply this reactive current: I_C = 11.6 A = V ωC, so C = 11.6/(230 × 314.2) = 160 μF; the supply current then falls to 8.7 A."
+  ],
+  "finalAnswer": "(a) 14.5 A (b) 11.6 A (c) 160 μF",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies power factor and reactive current to correct a load."
+ },
+ {
+  "id": "C12P-LT-ACC-024",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A load takes 10 kW at 400 V (rms) through a supply line of total resistance 0.5 Ω. (a) Find the line current if the load has a power factor of 0.50. (b) Find the power lost in the line in that case. (c) A capacitor bank raises the power factor of the load to 1.0 without changing the power it uses. Find the new line current and line loss, and the factor by which the loss is reduced.",
+  "solutionSteps": [
+   "[1 mark] (a) P = VI cos φ, so I = P/(V cos φ) = 10000/(400 × 0.50) = 50 A.",
+   "[1 mark] (b) Line loss = I²R = (50)² × 0.5 = 1250 W.",
+   "[1 mark] (c) At cos φ = 1, I = P/V = 25 A and the loss = 312.5 W. Since the loss ∝ I² ∝ 1/cos²φ, it falls by a factor of 4."
+  ],
+  "finalAnswer": "(a) 50 A (b) 1250 W (c) 25 A, 312.5 W; loss reduced 4 times",
+  "isCompetencyBased": true,
+  "competencyReason": "Quantifies the cost of a low power factor on a supply line."
+ },
+ {
+  "id": "C12P-LT-ACC-025",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "AC generator",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A coil of 100 turns and area 600 cm² rotates at 600 revolutions per minute in a uniform magnetic field of 0.25 T. Time is measured from the instant when the plane of the coil is perpendicular to the field. (a) Find the angular speed and the peak emf. (b) Write the expression for the instantaneous emf. (c) Find the emf 8.33 ms after the start.",
+  "solutionSteps": [
+   "[1 mark] (a) ω = 2π × 600/60 = 62.83 rad s⁻¹; ε₀ = NBAω = 100 × 0.25 × 0.06 × 62.83 = 94.2 V.",
+   "[1 mark] (b) Starting from the perpendicular position the flux is maximum and the emf is zero, so ε = ε₀ sin ωt = 94.2 sin(62.83t) volts.",
+   "[1 mark] (c) At t = 8.33 ms, ωt = π/6 = 30°, so ε = 94.2 × 0.5 = 47.1 V."
+  ],
+  "finalAnswer": "(a) 62.83 rad s⁻¹, 94.2 V (b) ε = 94.2 sin(62.83t) V (c) 47.1 V",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard generator numerical with instantaneous emf."
+ },
+ {
+  "id": "C12P-LT-ACC-026",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A current i = 3.0 + 4.0 sin ωt (in amperes) flows through a resistor of 5.0 Ω, the sinusoidal part having zero average. (a) Find the average value of the current over a full cycle. (b) Find the rms value of the current. (c) Find the average power dissipated in the resistor.",
+  "solutionSteps": [
+   "[1 mark] (a) The sine term averages to zero over a cycle, so the average current is 3.0 A.",
+   "[1 mark] (b) i² = 9 + 24 sin ωt + 16 sin²ωt; the average of sin ωt is 0 and that of sin²ωt is ½, so ⟨i²⟩ = 9 + 8 = 17 A², giving I_rms = √17 = 4.12 A.",
+   "[1 mark] (c) P = I_rms²R = 17 × 5.0 = 85 W."
+  ],
+  "finalAnswer": "(a) 3.0 A (b) 4.12 A (c) 85 W",
+  "isCompetencyBased": true,
+  "competencyReason": "Computes rms value and power for a current with dc and ac parts."
+ },
+ {
+  "id": "C12P-LT-ACC-027",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "In an experiment on a series R–L circuit supplied at 50 Hz, a student measures rms voltages of 60 V across the resistor and 80 V across the inductor (of negligible resistance), and the current is 2 A. (a) Find the supply voltage she should measure and explain why it is not 140 V. (b) Find R and L. (c) Find the phase angle between the supply voltage and the current.",
+  "solutionSteps": [
+   "[1 mark] (a) V_R and V_L are 90° out of phase (phasors), so V = √(V_R² + V_L²) = √(60² + 80²) = 100 V, not the arithmetic sum 140 V.",
+   "[1 mark] (b) R = V_R/I = 60/2 = 30 Ω; X_L = V_L/I = 40 Ω and L = X_L/(2π × 50) = 0.127 H.",
+   "[1 mark] (c) tan φ = V_L/V_R = 1.33, so φ = 53.1°, the voltage leading the current."
+  ],
+  "finalAnswer": "(a) 100 V (b) 30 Ω, 0.127 H (c) 53.1°",
+  "isCompetencyBased": true,
+  "competencyReason": "Interprets measured phasor voltages in an R-L experiment."
+ },
+ {
+  "id": "C12P-LT-ACC-028",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "SA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A resistor of 100 Ω and a capacitor of 20 μF are connected in series across a variable-frequency source. (a) Find the impedance of the circuit at 50 Hz. (b) Find the phase angle between the current and the source voltage at 50 Hz and say which leads. (c) Find the frequency at which the phase angle is 45°, and the impedance at that frequency.",
+  "solutionSteps": [
+   "[1 mark] (a) X_C = 1/(2πfC) = 1/(2π × 50 × 2 × 10⁻⁵) = 159 Ω, and Z = √(R² + X_C²) = 188 Ω.",
+   "[1 mark] (b) tan φ = X_C/R = 1.59, so φ = 57.9°; in a capacitive circuit the current leads the source voltage by this angle.",
+   "[1 mark] (c) φ = 45° requires X_C = R, i.e. 1/(ωC) = R: ω = 1/(RC) = 500 rad s⁻¹, f = 79.6 Hz, and then Z = √2 R = 141 Ω."
+  ],
+  "finalAnswer": "(a) 188 Ω (b) 57.9°, current leads (c) 79.6 Hz, 141 Ω",
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the phasor diagram of an R-C circuit to find a frequency for a given phase angle."
+ },
+ {
+  "id": "C12P-LT-ACC-029",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A workshop motor is connected to a 230 V, 50 Hz supply. An ammeter reads 15 A and a wattmeter reads 2070 W. The electricity board charges the workshop for a poor power factor, so the owner plans to connect a capacitor across the motor, which cancels the lagging part of the current without using any power.\n(i) Find the apparent power and the power factor of the motor.\n(ii) Find the wattless (reactive) component of the current.\n(iii) After the capacitor is connected the power factor becomes 1 and the motor still takes 2070 W. Find the current drawn from the supply.\n(iv) Why is the energy loss in the supply wires smaller now?",
+  "solutionSteps": [
+   "[1 mark] (i) Apparent power = VI = 230 × 15 = 3450 V A, so cos φ = 2070/3450 = 0.60.",
+   "[1 mark] (ii) sin φ = √(1 − 0.36) = 0.80, so the wattless current is I sin φ = 15 × 0.80 = 12 A.",
+   "[1 mark] (iii) At unit power factor I = P/V = 2070/230 = 9.0 A.",
+   "[1 mark] (iv) The supply current falls from 15 A to 9.0 A, so the heat loss I²r in the wires falls to (9/15)² = 36% of its earlier value."
+  ],
+  "finalAnswer": "(i) 3450 V A, 0.60 (ii) 12 A (iii) 9.0 A (iv) smaller current, so smaller I²r loss",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on correcting the power factor of a motor from meter readings."
+ },
+ {
+  "id": "C12P-LT-ACC-030",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The winding of an electric motor behaves like a resistance of 12 Ω in series with an inductive reactance of 16 Ω when connected to a 230 V (rms), 50 Hz supply.\n(i) Find the impedance and the rms current.\n(ii) Find the power factor.\n(iii) Find the average power consumed.\n(iv) Find the wattless component of the current.",
+  "solutionSteps": [
+   "[1 mark] (i) Z = √(R² + X_L²) = √(12² + 16²) = 20 Ω and I = V/Z = 230/20 = 11.5 A.",
+   "[1 mark] (ii) cos φ = R/Z = 12/20 = 0.6.",
+   "[1 mark] (iii) P = I²R = (11.5)² × 12 = 1587 W (= VI cos φ).",
+   "[1 mark] (iv) The wattless component is I sin φ = 11.5 × 0.8 = 9.2 A."
+  ],
+  "finalAnswer": "(i) 20 Ω, 11.5 A (ii) 0.6 (iii) 1587 W (iv) 9.2 A",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study: a motor winding modelled as an R-L load."
+ },
+ {
+  "id": "C12P-LT-ACC-031",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The screen of an oscilloscope shows the voltage across a resistor as a sinusoidal trace. The vertical scale is 50 V per division and the horizontal scale is 5 ms per division. The trace has a peak height of 4.2 divisions above the centre line and one complete cycle spans 4.0 divisions horizontally.\n(i) Find the peak voltage.\n(ii) Find the period and frequency.\n(iii) Find the rms voltage and write the voltage as a function of time.\n(iv) Find the average power dissipated if the resistor is 100 Ω.",
+  "solutionSteps": [
+   "[1 mark] (i) V₀ = 4.2 × 50 = 210 V.",
+   "[1 mark] (ii) T = 4.0 × 5 ms = 20 ms, so f = 1/T = 50 Hz.",
+   "[1 mark] (iii) V_rms = V₀/√2 = 148.5 V; v = 210 sin(2π × 50t) = 210 sin(314.2t) volts.",
+   "[1 mark] (iv) P = V_rms²/R = (148.5)²/100 = 220 W."
+  ],
+  "finalAnswer": "(i) 210 V (ii) 20 ms, 50 Hz (iii) 148.5 V; v = 210 sin(314.2t) (iv) 220 W",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on reading an oscilloscope trace of an ac voltage."
+ },
+ {
+  "id": "C12P-LT-ACC-032",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A hill village receives power from a micro-hydro generator that produces 44 kW at 220 V. A step-up transformer raises the voltage to 22 kV for transmission along a line of total resistance 15 Ω. Near the village a step-down transformer of turns ratio 100 : 1 supplies the houses. Assume ideal transformers.\n(i) Find the turns ratio of the step-up transformer.\n(ii) Find the current in the transmission line.\n(iii) Find the voltage drop along the line and the voltage across the primary of the step-down transformer.\n(iv) Find the voltage supplied to the houses and the power lost in the line.",
+  "solutionSteps": [
+   "[1 mark] (i) N_s/N_p = V_s/V_p = 22000/220 = 100.",
+   "[1 mark] (ii) I = P/V = 44000/22000 = 2 A.",
+   "[1 mark] (iii) Drop = IR = 2 × 15 = 30 V, so the step-down primary receives 22000 − 30 = 21970 V.",
+   "[1 mark] (iv) V_houses = 21970/100 = 219.7 V (slightly below 220 V because of the line drop); power lost = I²R = 60 W."
+  ],
+  "finalAnswer": "(i) 100 (ii) 2 A (iii) 30 V; 21970 V (iv) 219.7 V; 60 W",
+  "isCompetencyBased": true,
+  "competencyReason": "Case study on voltage drop and loss on a high-voltage line."
+ },
+ {
+  "id": "C12P-LT-ACC-033",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analyzing",
+  "questionText": "A source of emf e = 311 sin(100πt) volts is connected to a series combination of a 24 Ω resistor, a 0.2 H inductor and a 100 μF capacitor.\n(a) Find the rms voltage and the frequency of the source.\n(b) Find the reactances of the inductor and the capacitor and the impedance.\n(c) Find the rms current and the phase angle between voltage and current, and say which leads.\n(d) Find the rms voltages across R, L and C and show that they do not add arithmetically to the source voltage.\n(e) Find the average power consumed and the power factor.",
+  "solutionSteps": [
+   "[1 mark] (a) V_rms = 311/√2 = 220 V and f = 100π/2π = 50 Hz.",
+   "[1 mark] (b) X_L = ωL = 62.83 Ω, X_C = 1/(ωC) = 31.83 Ω, Z = √(R² + (X_L − X_C)²) = 39.21 Ω.",
+   "[1 mark] (c) I = 220/39.21 = 5.61 A; tan φ = (X_L − X_C)/R = 1.29, φ = 52.3°; X_L > X_C, so the voltage leads the current.",
+   "[1 mark] (d) V_R = IR = 135 V, V_L = IX_L = 353 V, V_C = IX_C = 179 V. Their arithmetic sum is 666 V, but the phasor sum √(V_R² + (V_L − V_C)²) = 220 V, the source voltage.",
+   "[1 mark] (e) P = I²R = 755 W and cos φ = R/Z = 0.612."
+  ],
+  "finalAnswer": "(a) 220 V, 50 Hz (b) 62.83 Ω, 31.83 Ω, 39.21 Ω (c) 5.61 A, 52.3° voltage leads (d) 135 V, 353 V, 179 V (e) 755 W, 0.612",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard complete series LCR numerical."
+ },
+ {
+  "id": "C12P-LT-ACC-034",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Evaluating",
+  "questionText": "A power plant generates 50 kW at 500 V. A step-up transformer raises the voltage to 20 kV for transmission along a line of total resistance 8 Ω. At the other end a step-down transformer with a turns ratio of 80 : 1 supplies a town. Treat the transformers as ideal.\n(a) Find the turns ratio of the step-up transformer and the current in the generator output.\n(b) Find the current in the line and the power lost in it.\n(c) Find the voltage across the primary of the step-down transformer.\n(d) Find the voltage supplied to the town and the current drawn by the town.\n(e) State why this system cannot be operated with direct current.",
+  "solutionSteps": [
+   "[1 mark] (a) N_s/N_p = 20000/500 = 40; generator current = P/V = 50000/500 = 100 A.",
+   "[1 mark] (b) I = P/V = 50000/20000 = 2.5 A; loss = I²R = (2.5)² × 8 = 50 W (0.1% of the power).",
+   "[1 mark] (c) The line drop is IR = 2.5 × 8 = 20 V, so the primary receives 20000 − 20 = 19980 V.",
+   "[1 mark] (d) V_town = 19980/80 = 249.75 V; the power delivered is 49950 W, so the current drawn is 49950/249.75 = 200 A.",
+   "[1 mark] (e) Transformers work by mutual induction and need a changing flux; a steady dc current gives a constant flux, so no emf is induced in the secondary."
+  ],
+  "finalAnswer": "(a) 40; 100 A (b) 2.5 A; 50 W (c) 19980 V (d) 249.75 V; 200 A (e) no flux change with dc",
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses a complete distribution chain with line drop and loss."
+ },
+ {
+  "id": "C12P-LT-ACC-035",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "AC generator",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "An ac generator has a rectangular coil of 250 turns and area 400 cm² rotating at 25 revolutions per second in a uniform magnetic field of 0.2 T. The coil starts from the position in which its plane is perpendicular to the field.\n(a) Find the maximum flux through one turn.\n(b) Find the peak emf and the rms emf.\n(c) Find the emf when the coil has turned through 60° from the start.\n(d) Find the frequency of the output.\n(e) By what factor do the peak emf and the frequency change if the speed of rotation is doubled?",
+  "solutionSteps": [
+   "[1 mark] (a) φ_max = BA = 0.2 × 0.04 = 8 mWb.",
+   "[1 mark] (b) ω = 2π × 25 = 157.1 rad s⁻¹; ε₀ = NBAω = 250 × 0.008 × 157.1 = 314 V; ε_rms = ε₀/√2 = 222 V.",
+   "[1 mark] (c) ε = ε₀ sin 60° = 314 × 0.866 = 272 V.",
+   "[1 mark] (d) The frequency of the output equals the rotation frequency: 25 Hz.",
+   "[1 mark] (e) ε₀ ∝ ω and f ∝ ω, so both are doubled."
+  ],
+  "finalAnswer": "(a) 8 mWb (b) 314 V, 222 V (c) 272 V (d) 25 Hz (e) both double",
+  "isCompetencyBased": false,
+  "competencyReason": "Standard ac generator numericals."
+ },
+ {
+  "id": "C12P-LT-ACC-036",
+  "source": "authored",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "LA",
+  "difficulty": "Hard",
+  "bloomSkill": "Analyzing",
+  "questionText": "In a series circuit of a resistor, an inductor and a capacitor driven at 50 Hz, a student measures a current of 2.0 A and these rms voltages: across the resistor 120 V, across the inductor 200 V and across the capacitor 120 V.\n(a) Find R, the inductive reactance and the capacitive reactance.\n(b) Find the source voltage from the phasor diagram.\n(c) Find the phase angle and say whether the current leads or lags the voltage.\n(d) Find the power factor and the average power dissipated.\n(e) Keeping the source voltage and frequency, the capacitor is replaced by one that makes the circuit resonant. Find its capacitance and the new power.",
+  "solutionSteps": [
+   "[1 mark] (a) R = 120/2.0 = 60 Ω, X_L = 200/2.0 = 100 Ω and X_C = 120/2.0 = 60 Ω.",
+   "[1 mark] (b) V = √(V_R² + (V_L − V_C)²) = √(120² + 80²) = 144 V.",
+   "[1 mark] (c) tan φ = (V_L − V_C)/V_R = 80/120, so φ = 33.7°; the circuit is inductive, so the current lags the voltage.",
+   "[1 mark] (d) cos φ = 0.832 and P = VI cos φ = 144.2 × 2.0 × 0.832 = 240 W (= I²R).",
+   "[1 mark] (e) Resonance needs X_C = X_L = 100 Ω, so C = 1/(2π × 50 × 100) = 31.8 μF; then I = V/R = 144.2/60 = 2.40 A and P = I²R = 347 W."
+  ],
+  "finalAnswer": "(a) 60 Ω, 100 Ω, 60 Ω (b) 144 V (c) 33.7°, current lags (d) 0.832, 240 W (e) 31.8 μF, 347 W",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads measured voltages across each element and reasons with a phasor diagram."
+ }
+]

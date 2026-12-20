@@ -1,0 +1,812 @@
+[
+ {
+  "id": "C12P-EXEMP-9-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.1 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction through a prism",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A ray of light incident at an angle θ on a refracting face of a prism emerges from the other face normally. If the angle of the prism is 5° and the prism is made of a material of refractive index 1.5, the angle of incidence is",
+  "options": [
+   "7.5°.",
+   "5°.",
+   "15°.",
+   "2.5°."
+  ],
+  "answer": "7.5°.",
+  "finalAnswer": "(a) 7.5°.",
+  "solutionSteps": [
+   "[1 mark] Normal emergence means r₂ = 0, so r₁ = A = 5°; for small angles i = μr₁ = 1.5 × 5° = 7.5°."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.2 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "A short pulse of white light is incident from air to a glass slab at normal incidence. After travelling through the slab, the first colour to emerge is",
+  "options": [
+   "blue.",
+   "green.",
+   "violet.",
+   "red."
+  ],
+  "answer": "red.",
+  "finalAnswer": "(d) red.",
+  "solutionSteps": [
+   "[1 mark] Red has the smallest refractive index in glass, so it travels fastest (v = c/μ) and emerges first."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.3 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Lenses, thin lens formula and lens maker's formula",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "An object approaches a convergent lens from the left of the lens with a uniform speed 5 m/s and stops at the focus. The image",
+  "options": [
+   "moves away from the lens with an uniform speed 5 m/s.",
+   "moves away from the lens with an uniform acceleration.",
+   "moves away from the lens with a non-uniform acceleration.",
+   "moves towards the lens with a non-uniform acceleration."
+  ],
+  "answer": "moves away from the lens with a non-uniform acceleration.",
+  "finalAnswer": "(c) moves away from the lens with a non-uniform acceleration.",
+  "solutionSteps": [
+   "[1 mark] v = uf/(u + f) changes non-linearly with u: as the object moves in towards F the real image moves away from the lens ever faster (to infinity), i.e. with a non-uniform acceleration."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.4 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Rainbow (natural phenomena due to sunlight)",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A passenger in an aeroplane shall",
+  "options": [
+   "never see a rainbow.",
+   "may see a primary and a secondary rainbow as concentric circles.",
+   "may see a primary and a secondary rainbow as concentric arcs.",
+   "shall never see a secondary rainbow."
+  ],
+  "answer": "may see a primary and a secondary rainbow as concentric circles.",
+  "finalAnswer": "(b) may see a primary and a secondary rainbow as concentric circles.",
+  "solutionSteps": [
+   "[1 mark] From high above, the ground does not cut off the cone of rainbow rays, so the primary and secondary rainbows can be seen as complete concentric circles."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The rainbow is part of the natural phenomena due to sunlight, not in the 2026-27 Class XII list (Ray Optics, class12Physics.ts)."
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.5 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Total internal reflection and optical fibres",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "You are given four sources of light each one providing a light of a single colour - red, blue, green and yellow. Suppose the angle of refraction for a beam of yellow light corresponding to a particular angle of incidence at the interface of two media is 90°. Which of the following statements is correct if the source of yellow light is replaced with that of other lights without changing the angle of incidence?",
+  "options": [
+   "The beam of red light would undergo total internal reflection.",
+   "The beam of red light would bend towards normal while it gets refracted through the second medium.",
+   "The beam of blue light would undergo total internal reflection.",
+   "The beam of green light would bend away from the normal as it gets refracted through the second medium."
+  ],
+  "answer": "The beam of blue light would undergo total internal reflection.",
+  "finalAnswer": "(c) The beam of blue light would undergo total internal reflection.",
+  "solutionSteps": [
+   "[1 mark] The angle of incidence equals the critical angle for yellow; blue has a larger refractive index and hence a smaller critical angle, so for blue the angle of incidence exceeds its critical angle: total internal reflection."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.6 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Lenses, thin lens formula and lens maker's formula",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The radius of curvature of the curved surface of a plano-convex lens is 20 cm. If the refractive index of the material of the lens be 1.5, it will",
+  "options": [
+   "act as a convex lens only for the objects that lie on its curved side.",
+   "act as a concave lens for the objects that lie on its curved side.",
+   "act as a convex lens irrespective of the side on which the object lies.",
+   "act as a concave lens irrespective of side on which the object lies."
+  ],
+  "answer": "act as a convex lens irrespective of the side on which the object lies.",
+  "finalAnswer": "(c) act as a convex lens irrespective of the side on which the object lies.",
+  "solutionSteps": [
+   "[1 mark] 1/f = (μ − 1)(1/R₁ − 1/R₂) = 0.5/20 gives f = +40 cm whichever face the light meets first, so it is a converging lens from either side."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.7 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Total internal reflection and optical fibres",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "The phenomenon involved in the reflection of radiowaves by ionosphere is similar to",
+  "options": [
+   "reflection of light by a plane mirror.",
+   "total internal reflection of light in air during a mirage.",
+   "dispersion of light by water molecules during the formation of a rainbow.",
+   "scattering of light by the particles of air."
+  ],
+  "answer": "total internal reflection of light in air during a mirage.",
+  "finalAnswer": "(b) total internal reflection of light in air during a mirage.",
+  "solutionSteps": [
+   "[1 mark] The ionosphere's refractive index decreases upwards, bending the waves back gradually, like the total internal reflection of light in layers of air in a mirage."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.8 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Reflection by spherical mirrors and the mirror formula",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The direction of ray of light incident on a concave mirror is shown by PQ while directions in which the ray would travel after reflection is shown by four rays marked 1, 2, 3 and 4 (Fig 9.1). Which of the four rays correctly shows the direction of reflected ray?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": "2",
+  "finalAnswer": "(b) 2",
+  "solutionSteps": [
+   "[1 mark] The incident ray PQ passes through the focus F, so after reflection it travels parallel to the principal axis: ray 2."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A concave mirror with centre C and focus F; the incident ray PQ passes through F, and four candidate reflected rays 1, 2, 3 and 4 are drawn from Q.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.9 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The optical density of turpentine is higher than that of water while its mass density is lower. Fig 9.2 shows a layer of turpentine floating over water in a container. For which one of the four rays incident on turpentine in Fig 9.2, the path shown is correct?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": "2",
+  "finalAnswer": "(b) 2",
+  "solutionSteps": [
+   "[1 mark] Air to turpentine (optically denser): the ray bends towards the normal; turpentine to water (optically rarer): it bends away from the normal but less than in air; only ray 2 shows this."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Layers of air, turpentine and water in a container, with four rays 1-4 drawn passing from air through turpentine into water.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.10 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Reflection by spherical mirrors and the mirror formula",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A car is moving at a constant speed of 60 km h⁻¹ on a straight road. Looking at the rear view mirror, the driver finds that the car following him is at a distance of 100 m and is approaching with a speed of 5 km h⁻¹. In order to keep track of the car in the rear, the driver begins to glance alternatively at the rear and side mirror of his car after every 2 s till the other car overtakes. If the two cars were maintaining their speeds, which of the following statement(s) is/are correct?",
+  "options": [
+   "The speed of the car in the rear is 65 km h⁻¹.",
+   "In the side mirror the car in the rear would appear to approach with a speed of 5 km h⁻¹ to the driver of the leading car.",
+   "In the rear view mirror the speed of the approaching car would appear to decrease as the distance between the cars decreases.",
+   "In the side mirror, the speed of the approaching car would appear to increase as the distance between the cars decreases."
+  ],
+  "answer": "In the side mirror, the speed of the approaching car would appear to increase as the distance between the cars decreases.",
+  "finalAnswer": "(d) In the side mirror, the speed of the approaching car would appear to increase as the distance between the cars decreases.",
+  "solutionSteps": [
+   "[1 mark] The side mirror is convex: as the car comes closer its image moves faster (image speed ∝ (f/(u − f))² × object speed), so its apparent speed increases as the distance decreases."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies mirror image speeds to a real driving situation."
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq1-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.11 (MCQ I)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "There are certain materials developed in laboratories which have a negative refractive index (Fig. 9.3). A ray incident from air (medium 1) into such a medium (medium 2) shall follow a path given by",
+  "options": [
+   "(a) in Fig. 9.3",
+   "(b) in Fig. 9.3",
+   "(c) in Fig. 9.3",
+   "(d) in Fig. 9.3"
+  ],
+  "answer": "(a) in Fig. 9.3",
+  "finalAnswer": "(a) (a) in Fig. 9.3",
+  "solutionSteps": [
+   "[1 mark] Snell's law sin i = n sin r with n negative gives a negative r: the refracted ray lies on the same side of the normal as the incident ray, as in (a)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Snell's law to an unfamiliar material (negative refractive index).",
+  "figure": {
+   "needed": true,
+   "description": "Four diagrams (a)-(d) of a ray passing from air (medium 1) into medium 2, refracted on the same or the opposite side of the normal.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq2-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.12 (MCQ II)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider an extended object immersed in water contained in a plane trough. When seen from close to the edge of the trough the object looks distorted because",
+  "options": [
+   "the apparent depth of the points close to the edge are nearer the surface of the water compared to the points away from the edge.",
+   "the angle subtended by the image of the object at the eye is smaller than the actual angle subtended by the object in air.",
+   "some of the points of the object far away from the edge may not be visible because of total internal reflection.",
+   "water in a trough acts as a lens and magnifies the object."
+  ],
+  "answer": "the apparent depth of the points close to the edge are nearer the surface of the water compared to the points away from the edge. | the angle subtended by the image of the object at the eye is smaller than the actual angle subtended by the object in air. | some of the points of the object far away from the edge may not be visible because of total internal reflection.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) the apparent depth of the points close to the edge are nearer the surface of the water compared to the points away from the edge., (b) the angle subtended by the image of the object at the eye is smaller than the actual angle subtended by the object in air., (c) some of the points of the object far away from the edge may not be visible because of total internal reflection.",
+  "solutionSteps": [
+   "[1 mark] Viewed obliquely, the apparent depth varies along the object (a), the image subtends a smaller angle (b), and light from far points meets the surface beyond the critical angle and is totally reflected (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq2-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.13 (MCQ II)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Total internal reflection and optical fibres",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A rectangular block of glass ABCD has a refractive index 1.6. A pin is placed midway on the face AB (Fig. 9.4). When observed from the face AD, the pin shall",
+  "options": [
+   "appear to be near A.",
+   "appear to be near D.",
+   "appear to be at the centre of AD.",
+   "not be seen at all."
+  ],
+  "answer": "not be seen at all.",
+  "finalAnswer": "(d) not be seen at all.",
+  "solutionSteps": [
+   "[1 mark] Rays from the pin reach AD at angles of incidence above the critical angle (sin C = 1/1.6, C ≈ 39°), so they are totally reflected and the pin is not seen at all."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A rectangular glass block ABCD with a pin at the middle of face AB; the eye looks through face AD.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq2-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.14 (MCQ II)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Rainbow (natural phenomena due to sunlight)",
+  "inSyllabus2026_27": false,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Between the primary and secondary rainbows, there is a dark band known as Alexander's dark band. This is because",
+  "options": [
+   "light scattered into this region interfere destructively.",
+   "there is no light scattered into this region.",
+   "light is absorbed in this region.",
+   "angle made at the eye by the scattered rays with respect to the incident light of the sun lies between approximately 42° and 50°."
+  ],
+  "answer": "light scattered into this region interfere destructively. | angle made at the eye by the scattered rays with respect to the incident light of the sun lies between approximately 42° and 50°.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) light scattered into this region interfere destructively., (d) angle made at the eye by the scattered rays with respect to the incident light of the sun lies between approximately 42° and 50°.",
+  "solutionSteps": [
+   "[1 mark] The band lies between about 42° and 50° from the antisolar direction, where scattered light interferes destructively (book key: a, d)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The rainbow (Alexander's dark band) is part of the natural phenomena due to sunlight, not in the 2026-27 Class XII list."
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq2-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.15 (MCQ II)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Microscopes",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "A magnifying glass is used, as the object to be viewed can be brought closer to the eye than the normal near point. This results in",
+  "options": [
+   "a larger angle to be subtended by the object at the eye and hence viewed in greater detail.",
+   "the formation of a virtual erect image.",
+   "increase in the field of view.",
+   "infinite magnification at the near point."
+  ],
+  "answer": "a larger angle to be subtended by the object at the eye and hence viewed in greater detail. | the formation of a virtual erect image.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) a larger angle to be subtended by the object at the eye and hence viewed in greater detail., (b) the formation of a virtual erect image.",
+  "solutionSteps": [
+   "[1 mark] With the object inside the focus, the lens gives a virtual erect image (b) that subtends a larger angle at the eye, so more detail is seen (a)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-mcq2-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.16 (MCQ II)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Astronomical telescopes (refracting and reflecting)",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "An astronomical refractive telescope has an objective of focal length 20 m and an eyepiece of focal length 2 cm.",
+  "options": [
+   "The length of the telescope tube is 20.02 m.",
+   "The magnification is 1000.",
+   "The image formed is inverted.",
+   "An objective of a larger aperture will increase the brightness and reduce chromatic aberration of the image."
+  ],
+  "answer": "The length of the telescope tube is 20.02 m. | The magnification is 1000. | The image formed is inverted.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) The length of the telescope tube is 20.02 m., (b) The magnification is 1000., (c) The image formed is inverted.",
+  "solutionSteps": [
+   "[1 mark] Normal adjustment: L = f₀ + fₑ = 20.02 m (a); m = f₀/fₑ = 2000/2 = 1000 (b); the final image is inverted (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.17 (VSA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Lenses, thin lens formula and lens maker's formula",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Will the focal length of a lens for red light be more, same or less than that for blue light?",
+  "finalAnswer": "More: the focal length for red light is greater than that for blue light.",
+  "solutionSteps": [
+   "[1 mark] The refractive index for red is less than for blue, and 1/f = (μ − 1)(1/R₁ − 1/R₂).",
+   "[1 mark] So blue is bent more towards the axis, and the focal length for red light is larger."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.18 (VSA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Microscopes",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The near vision of an average person is 25 cm. To view an object with an angular magnification of 10, what should be the power of the microscope?",
+  "finalAnswer": "40 D",
+  "solutionSteps": [
+   "[1 mark] m = D/f, so f = D/m = 25/10 = 2.5 cm = 0.025 m.",
+   "[1 mark] P = 1/f = 1/0.025 = 40 dioptres."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-vsa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.19 (VSA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Lenses, thin lens formula and lens maker's formula",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "An unsymmetrical double convex thin lens forms the image of a point object on its axis. Will the position of the image change if the lens is reversed?",
+  "finalAnswer": "No.",
+  "solutionSteps": [
+   "[1 mark] Reversing the lens interchanges R₁ and R₂ with their signs, which leaves (1/R₁ − 1/R₂) and hence f unchanged.",
+   "[1 mark] So, for a thin lens, the image position does not change (reversibility of the lens equation)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-vsa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.20 (VSA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Three immiscible liquids of densities d₁ > d₂ > d₃ and refractive indices μ₁ > μ₂ > μ₃ are put in a beaker. The height of each liquid column is h/3. A dot is made at the bottom of the beaker. For near normal vision, find the apparent depth of the dot.",
+  "finalAnswer": "(h/3)(1/μ₁ + 1/μ₂ + 1/μ₃)",
+  "solutionSteps": [
+   "[1 mark] Each layer of real thickness h/3 and index μ appears to have thickness (h/3)/μ when viewed from air (successive refractions add).",
+   "[1 mark] Apparent depth = (h/3)(1/μ₁ + 1/μ₂ + 1/μ₃)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-vsa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.21 (VSA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction through a prism",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "For a glass prism (μ = √3) the angle of minimum deviation is equal to the angle of the prism. Find the angle of the prism.",
+  "finalAnswer": "A = 60°",
+  "solutionSteps": [
+   "[1 mark] μ = sin((A + D_m)/2)/sin(A/2) = sin A/sin(A/2) = 2 cos(A/2) when D_m = A.",
+   "[1 mark] √3 = 2 cos(A/2), so A/2 = 30° and A = 60°."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.22 (SA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Reflection by spherical mirrors and the mirror formula",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A short object of length L is placed along the principal axis of a concave mirror away from focus. The object distance is u. If the mirror has a focal length f, what will be the length of the image? You may take L << |v − f|.",
+  "finalAnswer": "L′ = f²L/(u − f)²",
+  "solutionSteps": [
+   "[1 mark] Let the ends be at u₁ = u − L/2 and u₂ = u + L/2; from 1/v + 1/u = 1/f, v = fu/(u − f).",
+   "[1 mark] v₁ = f(u − L/2)/(u − f − L/2), v₂ = f(u + L/2)/(u − f + L/2), so |v₁ − v₂| = f²L/((u − f)² − L²/4).",
+   "[1 mark] For a short object L²/4 << (u − f)²: L′ = f²L/(u − f)²."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.23 (SA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A circular disc of radius 'R' is placed co-axially and horizontally inside an opaque hemispherical bowl of radius 'a' (Fig. 9.5). The far edge of the disc is just visible when viewed from the edge of the bowl. The bowl is filled with transparent liquid of refractive index μ and the near edge of the disc becomes just visible. How far below the top of the bowl is the disc placed?",
+  "finalAnswer": "d = μ(a − R)(a + R)/√((a + R)² − μ²(a − R)²)",
+  "solutionSteps": [
+   "[1 mark] Before filling, the line of sight from the rim to the far edge makes angle α with the vertical; after filling, light from the near edge reaches the eye along the same line: μ = sin α/sin i.",
+   "[1 mark] From the geometry: sin i = (a − R)/√(d² + (a − R)²) and sin α = (a + R)/√(d² + (a + R)²).",
+   "[1 mark] Substituting and solving: d = μ(a − R)(a + R)/√((a + R)² − μ²(a − R)²)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Uses refraction to locate a hidden object from an observation in an unfamiliar arrangement.",
+  "figure": {
+   "needed": true,
+   "description": "A hemispherical bowl of radius a with a horizontal disc of radius R inside it at depth d; lines of sight from the rim of the bowl to the far and near edges of the disc.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-sa-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.24 (SA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Lenses, thin lens formula and lens maker's formula",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A thin convex lens of focal length 25 cm is cut into two pieces 0.5 cm above the principal axis. The top part is placed at (0, 0) and an object placed at (−50 cm, 0). Find the coordinates of the image.",
+  "finalAnswer": "(50 cm, −1 cm)",
+  "solutionSteps": [
+   "[1 mark] The principal axis OO′ of the full lens lies 0.5 cm below the cut edge, so relative to it the object is at a height of 0.5 cm.",
+   "[1 mark] 1/v = 1/u + 1/f = −1/50 + 1/25 = 1/50, so v = 50 cm and m = v/u = −1: the image is 0.5 cm on the other side of the principal axis.",
+   "[1 mark] So the image is 1 cm below the x-axis through the cut edge: coordinates (50 cm, −1 cm)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the lens formula to a cut lens with a shifted axis."
+ },
+ {
+  "id": "C12P-EXEMP-9-sa-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.25 (SA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Lenses, thin lens formula and lens maker's formula",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "In many experimental set-ups the source and screen are fixed at a distance say D and the lens is movable. Show that there are two positions for the lens for which an image is formed on the screen. Find the distance between these points and the ratio of the image sizes for these two points.",
+  "finalAnswer": "Two positions, a distance d = √(D² − 4Df) apart; ratio of image sizes m₂/m₁ = ((D + d)/(D − d))²",
+  "solutionSteps": [
+   "[1 mark] With −u + v = D, the lens formula 1/v − 1/u = 1/f gives v² − Dv + Df = 0, so v = D/2 ± √(D² − 4Df)/2: two positions (u and v interchange, by reversibility).",
+   "[1 mark] The distance between the two lens positions is d = √(D² − 4Df).",
+   "[1 mark] For u = (D + d)/2, v = (D − d)/2: m₁ = (D − d)/(D + d); for the other, m₂ = (D + d)/(D − d); so m₂/m₁ = ((D + d)/(D − d))²."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-sa-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.26 (SA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Total internal reflection and optical fibres",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A jar of height h is filled with a transparent liquid of refractive index μ (Fig. 9.6). At the centre of the jar on the bottom surface is a dot. Find the minimum diameter of a disc, such that when placed on the top surface symmetrically about the centre, the dot is invisible.",
+  "finalAnswer": "d = 2h/√(μ² − 1)",
+  "solutionSteps": [
+   "[1 mark] The dot is invisible if every ray reaching the uncovered surface meets it at or beyond the critical angle: sin i = 1/μ at the edge of the disc.",
+   "[1 mark] tan i = (d/2)/h, and tan i = 1/√(μ² − 1).",
+   "[1 mark] d = 2h/√(μ² − 1)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A jar of height h filled with liquid, a dot at the centre of the bottom and rays from it meeting the top surface at angle i.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-sa-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.27 (SA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "The human eye (defects of vision)",
+  "inSyllabus2026_27": false,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "A myopic adult has a far point at 0.1 m. His power of accommodation is 4 diopters. (i) What power lenses are required to see distant objects? (ii) What is his near point without glasses? (iii) What is his near point with glasses? (Take the image distance from the lens of the eye to the retina to be 2 cm.)",
+  "finalAnswer": "(i) −10 D (ii) about 0.07 m (iii) 0.25 m",
+  "solutionSteps": [
+   "[1 mark] (i) Relaxed eye: P_f = 1/0.1 + 1/0.02 = 60 D; to see infinity it needs 50 D, so P_g = −10 D.",
+   "[1 mark] (ii) Near-vision power P_n = 60 + 4 = 64 D: 1/x_n + 50 = 64, so x_n = 1/14 m ≈ 0.07 m.",
+   "[1 mark] (iii) With glasses: 64 − 10 = 54 D = 1/x_n′ + 50, so x_n′ = 0.25 m."
+  ],
+  "isCompetencyBased": false,
+  "notes": "The human eye and its defects are not in the 2026-27 Class XII list (Ray Optics: microscopes and astronomical telescopes only)."
+ },
+ {
+  "id": "C12P-EXEMP-9-la-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.28 (LA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Total internal reflection and optical fibres",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Show that for a material with refractive index μ ≥ √2, light incident at any angle shall be guided along a length perpendicular to the incident face.",
+  "finalAnswer": "The condition sin²i ≤ μ² − 1 must hold for all i up to π/2, which needs μ ≥ √2.",
+  "solutionSteps": [
+   "[1 mark] A ray entering the face at angle i is refracted at angle r (sin i = μ sin r) and meets the side face at angle φ = 90° − r.",
+   "[1 mark] It is guided (totally reflected) if sin φ ≥ 1/μ, i.e. cos r ≥ 1/μ, i.e. sin²r ≤ 1 − 1/μ².",
+   "[1 mark] With sin r = sin i/μ: sin²i/μ² ≤ 1 − 1/μ², i.e. sin²i ≤ μ² − 1.",
+   "[1 mark] The hardest case is i = π/2: then 1 ≤ μ² − 1.",
+   "[1 mark] So μ² ≥ 2, μ ≥ √2: all rays are then guided."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.29 (LA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "The mixture of a pure liquid and a solution in a long vertical column (i.e., horizontal dimensions << vertical dimensions) produces diffusion of solute particles and hence a refractive index gradient along the vertical dimension. A ray of light entering the column at right angles to the vertical is deviated from its original path. Find the deviation in travelling a horizontal distance d << h, the height of the column.",
+  "finalAnswer": "θ = (1/μ)(dμ/dy) d",
+  "solutionSteps": [
+   "[1 mark] Between x and x + dx the ray goes from height y to y + dy and its angle from θ to θ + dθ; Snell's law: μ(y) sin θ = μ(y + dy) sin(θ + dθ).",
+   "[1 mark] Expanding to first order: μ(y) cos θ dθ ≈ −sin θ (dμ/dy) dy.",
+   "[1 mark] So dθ = −(1/μ)(dμ/dy) tan θ dy, and tan θ = dx/dy from the geometry.",
+   "[1 mark] dθ = −(1/μ)(dμ/dy) dx.",
+   "[1 mark] Over a horizontal distance d: deviation θ = (1/μ)(dμ/dy) d (in magnitude)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-9-la-30",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.30 (LA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "If light passes near a massive object, the gravitational interaction causes a bending of the ray. This can be thought of as happening due to a change in the effective refractive index of the medium given by n(r) = 1 + 2GM/(rc²), where r is the distance of the point of consideration from the centre of the mass of the massive body, G is the universal gravitational constant, M the mass of the body and c the speed of light in vacuum. Considering a spherical object find the deviation of the ray from the original path as it grazes the object.",
+  "finalAnswer": "θ = 4GM/(Rc²)",
+  "solutionSteps": [
+   "[1 mark] Between planes at r and r + dr: n(r) sin θ = n(r + dr) sin(θ + dθ), which gives dθ = −(1/n)(dn/dr) tan θ dr.",
+   "[1 mark] With n ≈ 1 and dn/dr = −2GM/(r²c²): dθ = (2GM/(r²c²)) tan θ dr.",
+   "[1 mark] For a grazing ray, r² = x² + R² and tan θ = R/x, with 2r dr = 2x dx: θ = (2GM/c²) ∫ R dx/(x² + R²)^(3/2) over the whole path.",
+   "[1 mark] With x = R tan φ: θ = (2GM/(Rc²)) ∫ from −π/2 to π/2 of cos φ dφ.",
+   "[1 mark] θ = 4GM/(Rc²)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies refraction in a medium of varying index to an unfamiliar situation (gravitational bending of light)."
+ },
+ {
+  "id": "C12P-EXEMP-9-la-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.31 (LA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Refraction of light",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "An infinitely long cylinder of radius R is made of an unusual exotic material with refractive index −1 (Fig. 9.7). The cylinder is placed between two planes whose normals are along the y direction. The centre of the cylinder O lies along the y-axis. A narrow laser beam is directed along the y direction from the lower plate. The laser source is at a horizontal distance x from the diameter in the y direction. Find the range of x such that light emitted from the lower plane does not reach the upper plane.",
+  "finalAnswer": "R sin(π/8) ≤ x ≤ R sin(3π/8)",
+  "solutionSteps": [
+   "[1 mark] With n = −1, the refracted angle is the negative of the incidence angle at each surface (θ_r = −θ_i, θ_r′ = θ_i).",
+   "[1 mark] Following the ray through the cylinder, its total deviation from the incident direction is 4θᵢ.",
+   "[1 mark] The ray does not reach the upper plate if π/2 ≤ 4θᵢ ≤ 3π/2, i.e. π/8 ≤ θᵢ ≤ 3π/8.",
+   "[1 mark] For a vertical ray at distance x from the axis, sin θᵢ = x/R.",
+   "[1 mark] So R sin(π/8) ≤ x ≤ R sin(3π/8)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies Snell's law to an unfamiliar material (refractive index −1) and a curved boundary.",
+  "figure": {
+   "needed": true,
+   "description": "A cylinder of radius R between two horizontal plates, centre O on the y-axis, and a vertical laser beam from the lower plate at horizontal distance x from the y-axis.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-9-la-32",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 9, Q9.32 (LA)",
+  "chapter": "Chapter-9: Ray Optics and Optical Instruments",
+  "topicKey": "c12-phys-ray-optics",
+  "subtopic": "Fermat's principle and gravitational lensing",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "(i) Consider a thin lens placed between a source (S) and an observer (O) (Fig. 9.8). Let the thickness of the lens vary as w(b) = w₀ − b²/α, where b is the vertical distance from the pole. w₀ is a constant. Using Fermat's principle, i.e. the time of transit for a ray between the source and observer is an extremum, find the condition that all paraxial rays starting from the source will converge at a point O on the axis. Find the focal length. (ii) A gravitational lens may be assumed to have a varying width of the form w(b) = k₁ ln(K/b) for b_min < b < b_max and w(b) = k₁ ln(K/b_min) for b < b_min. Show that an observer will see an image of a point object as a ring about the centre of the lens with an angular radius β = √((n − 1)k₁u/(v(u + v))).",
+  "finalAnswer": "(i) α = 2(n − 1)D with 1/D = 1/u + 1/v; focal length D (ii) b = √((n − 1)k₁D), so β = √((n − 1)k₁u/(v(u + v)))",
+  "solutionSteps": [
+   "[1 mark] (i) t = (1/c)[u + v + (b²/2)(1/u + 1/v) + (n − 1)w(b)].",
+   "[1 mark] With 1/D = 1/u + 1/v: t = (1/c)[u + v + b²/(2D) + (n − 1)(w₀ − b²/α)].",
+   "[1 mark] Fermat: dt/db = 0 for all b needs 1/D = 2(n − 1)/α, i.e. α = 2(n − 1)D, independent of b: all paraxial rays meet at O and the focal length is D.",
+   "[1 mark] (ii) Now dt/db = b/D − (n − 1)k₁/b = 0, so b² = (n − 1)k₁D: rays at this height b form the image.",
+   "[1 mark] These rays reach O at angle β = b/v = √((n − 1)k₁uv/(u + v))/v = √((n − 1)k₁u/(v(u + v))), a ring."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Fermat's principle and gravitational lenses are not in the 2026-27 Class XII list (Ray Optics, class12Physics.ts)."
+ }
+]

@@ -1,0 +1,369 @@
+[
+ {
+  "id": "C12P-NCERT-3-eg-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.1",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Drift velocity, mobility and their relation with current",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "(a) Estimate the average drift speed of conduction electrons in a copper wire of cross-sectional area 1.0 × 10⁻⁷ m² carrying a current of 1.5 A. Assume that each copper atom contributes roughly one conduction electron. The density of copper is 9.0 × 10³ kg/m³, and its atomic mass is 63.5 u. (b) Compare the drift speed obtained above with, (i) thermal speeds of copper atoms at ordinary temperatures, (ii) speed of propagation of electric field along the conductor which causes the drift motion.",
+  "finalAnswer": "(a) v_d ≈ 1.1 × 10⁻³ m s⁻¹ = 1.1 mm s⁻¹ (b) (i) about 10⁻⁵ times the thermal speed (~10² m s⁻¹) (ii) about 10⁻¹¹ times the speed of the electric field (≈ 3 × 10⁸ m s⁻¹)",
+  "solutionSteps": [
+   "[1 mark] n = number of atoms per m³ = (6.0 × 10²³/63.5 g) × 9.0 × 10⁶ g = 8.5 × 10²⁸ m⁻³.",
+   "[1 mark] v_d = I/(neA).",
+   "[1 mark] v_d = 1.5/(8.5 × 10²⁸ × 1.6 × 10⁻¹⁹ × 1.0 × 10⁻⁷) ≈ 1.1 × 10⁻³ m s⁻¹ = 1.1 mm s⁻¹.",
+   "[1 mark] (b)(i) Thermal speeds of Cu atoms at 300 K: √(kT/M) ≈ 2 × 10² m s⁻¹, so the drift speed is about 10⁻⁵ times it.",
+   "[1 mark] (ii) The field travels at about the speed of light, 3 × 10⁸ m s⁻¹, so the drift speed is about 10⁻¹¹ times it."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Estimates a microscopic speed from real data and compares it with other speeds to interpret it."
+ },
+ {
+  "id": "C12P-NCERT-3-eg-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.2",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Drift velocity, mobility and their relation with current",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "(a) In Example 3.1, the electron drift speed is estimated to be only a few mm s⁻¹ for currents in the range of a few amperes. How then is current established almost the instant a circuit is closed? (b) The electron drift arises due to the force experienced by electrons in the electric field inside the conductor. But force should cause acceleration. Why then do the electrons acquire a steady average drift speed? (c) If the electron drift speed is so small, and the electron's charge is small, how can we still obtain large amounts of current in a conductor? (d) When electrons drift in a metal from lower to higher potential, does it mean that all the 'free' electrons of the metal are moving in the same direction? (e) Are the paths of electrons straight lines between successive collisions (with the positive ions of the metal) in the (i) absence of electric field, (ii) presence of electric field?",
+  "finalAnswer": "(a) The field is set up almost instantly throughout the circuit, causing local drift everywhere (b) electrons accelerate between collisions and lose the drift on collision, so only an average drift results (c) the number density of electrons is enormous (~10²⁹ m⁻³) (d) no, the drift is superposed on large random velocities (e) (i) straight lines (ii) curved paths",
+  "solutionSteps": [
+   "[1 mark] (a) The electric field is established throughout the circuit almost instantly (at about the speed of light), causing a local drift at every point; the current does not wait for electrons to travel round.",
+   "[1 mark] (b) Each electron accelerates until it collides with an ion and loses its drift; repeated collisions give only an average (steady) drift speed.",
+   "[1 mark] (c) The number density of free electrons is enormous (~10²⁹ m⁻³), so even a small drift speed gives a large current.",
+   "[1 mark] (d) No: the drift velocity is superposed on the large random thermal velocities of the electrons.",
+   "[1 mark] (e) (i) In the absence of a field the paths are straight lines; (ii) in a field they are curved."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Reasons out apparent paradoxes about current from the drift model."
+ },
+ {
+  "id": "C12P-NCERT-3-eg-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.3",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "An electric toaster uses nichrome for its heating element. When a negligibly small current passes through it, its resistance at room temperature (27.0 °C) is found to be 75.3 Ω. When the toaster is connected to a 230 V supply, the current settles, after a few seconds, to a steady value of 2.68 A. What is the steady temperature of the nichrome element? The temperature coefficient of resistance of nichrome averaged over the temperature range involved, is 1.70 × 10⁻⁴ °C⁻¹.",
+  "finalAnswer": "About 847 °C",
+  "solutionSteps": [
+   "[1 mark] Steady resistance R₂ = 230/2.68 = 85.8 Ω.",
+   "[1 mark] R₂ = R₁[1 + α(T₂ − T₁)], so T₂ − T₁ = (R₂ − R₁)/(αR₁) = (85.8 − 75.3)/(1.70 × 10⁻⁴ × 75.3).",
+   "[1 mark] T₂ − T₁ ≈ 820 °C, so T₂ ≈ 847 °C."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Applies the temperature dependence of resistance to find the working temperature of a real appliance."
+ },
+ {
+  "id": "C12P-NCERT-3-eg-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.4",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The resistance of the platinum wire of a platinum resistance thermometer at the ice point is 5 Ω and at steam point is 5.23 Ω. When the thermometer is inserted in a hot bath, the resistance of the platinum wire is 5.795 Ω. Calculate the temperature of the bath.",
+  "finalAnswer": "345.65 °C",
+  "solutionSteps": [
+   "[1 mark] R_t = R₀(1 + αt), so t = ((R_t − R₀)/(R₁₀₀ − R₀)) × 100.",
+   "[1 mark] t = (0.795/0.23) × 100 = 345.65 °C."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-3-eg-5",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.5",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Kirchhoff's rules",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "A battery of 10 V and negligible internal resistance is connected across the diagonally opposite corners of a cubical network consisting of 12 resistors each of resistance 1 Ω (Fig. 3.16). Determine the equivalent resistance of the network and the current along each edge of the cube.",
+  "finalAnswer": "R_eq = (5/6) Ω; total current 12 A: 4 A in each of the three edges at each end, 2 A in each of the six middle edges",
+  "solutionSteps": [
+   "[1 mark] By symmetry the three edges from A carry equal currents I, and at each next corner I splits equally into two edges of I/2; the three edges into C′ again carry I each.",
+   "[1 mark] Kirchhoff's loop rule on a path from A to C′ through the battery: −IR − (I/2)R − IR + ε = 0.",
+   "[1 mark] So ε = (5/2)IR, with total current 3I: R_eq = ε/(3I) = (5/6)R = (5/6) Ω.",
+   "[1 mark] With R = 1 Ω and ε = 10 V: 3I = 10/(5/6) = 12 A, so I = 4 A.",
+   "[1 mark] Currents: 4 A in each of the three edges at A and at C′, and 2 A in each of the six other edges."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Uses symmetry with Kirchhoff's rules on a network that is not series-parallel reducible.",
+  "figure": {
+   "needed": true,
+   "description": "A cube of twelve 1 Ω resistors with a 10 V battery joined across the diagonally opposite corners A and C′ (corners A, B, C, D, A′, B′, C′, D′).",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-NCERT-3-eg-6",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.6",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Kirchhoff's rules",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Determine the current in each branch of the network shown in Fig. 3.17.",
+  "finalAnswer": "I₁ = 2.5 A, I₂ = 5/8 A, I₃ = 1⅞ A; currents: AB 5/8 A, CA 2.5 A, DEB 1⅞ A, AD 1⅞ A, CD 0 A, BC 2.5 A",
+  "solutionSteps": [
+   "[1 mark] Use the junction rule to write all branch currents in terms of three unknowns I₁, I₂, I₃.",
+   "[1 mark] Loop ADCA: 10 − 4(I₁ − I₂) + 2(I₂ + I₃ − I₁) − I₁ = 0, i.e. 7I₁ − 6I₂ − 2I₃ = 10.",
+   "[1 mark] Loop ABCA: 10 − 4I₂ − 2(I₂ + I₃) − I₁ = 0, i.e. I₁ + 6I₂ + 2I₃ = 10; loop BCDEB: 5 − 2(I₂ + I₃) − 2(I₂ + I₃ − I₁) = 0, i.e. 2I₁ − 4I₂ − 4I₃ = −5.",
+   "[1 mark] Solving: I₁ = 2.5 A, I₂ = 5/8 A, I₃ = 1⅞ A.",
+   "[1 mark] Branch currents: AB 5/8 A, CA 2.5 A, DEB 1⅞ A, AD 1⅞ A, CD 0 A, BC 2.5 A."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A network with a 10 V cell between A and C, a 5 V cell in branch DEB, and resistors of 4 Ω, 2 Ω and 1 Ω in its branches AB, BC, CA, AD, CD and DEB.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-NCERT-3-eg-7",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Example 3.7",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Wheatstone bridge",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "The four arms of a Wheatstone bridge (Fig. 3.19) have the following resistances: AB = 100 Ω, BC = 10 Ω, CD = 5 Ω, and DA = 60 Ω. A galvanometer of 15 Ω resistance is connected across BD. Calculate the current through the galvanometer when a potential difference of 10 V is maintained across AC.",
+  "finalAnswer": "I_g ≈ 4.87 mA",
+  "solutionSteps": [
+   "[1 mark] Mesh BADB: 100I₁ + 15I_g − 60I₂ = 0, i.e. 20I₁ + 3I_g − 12I₂ = 0.",
+   "[1 mark] Mesh BCDB: 10(I₁ − I_g) − 15I_g − 5(I₂ + I_g) = 0, i.e. 2I₁ − 6I_g − I₂ = 0.",
+   "[1 mark] Mesh ADCEA: 60I₂ + 5(I₂ + I_g) = 10, i.e. 13I₂ + I_g = 2.",
+   "[1 mark] Eliminating I₁: 63I_g − 2I₂ = 0, so I₂ = 31.5 I_g.",
+   "[1 mark] 13 × 31.5 I_g + I_g = 2, so I_g = 2/410.5 ≈ 4.87 mA."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A Wheatstone bridge ABCD with AB = 100 Ω, BC = 10 Ω, CD = 5 Ω, DA = 60 Ω, a 15 Ω galvanometer across BD and a 10 V source across AC.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-NCERT-3-ex-1",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.1",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Internal resistance, potential difference and emf of a cell",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "The storage battery of a car has an emf of 12 V. If the internal resistance of the battery is 0.4 Ω, what is the maximum current that can be drawn from the battery?",
+  "finalAnswer": "30 A",
+  "solutionSteps": [
+   "[1 mark] The current is largest when the external resistance is zero: I_max = ε/r.",
+   "[1 mark] I_max = 12/0.4 = 30 A."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-3-ex-2",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.2",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Internal resistance, potential difference and emf of a cell",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A battery of emf 10 V and internal resistance 3 Ω is connected to a resistor. If the current in the circuit is 0.5 A, what is the resistance of the resistor? What is the terminal voltage of the battery when the circuit is closed?",
+  "finalAnswer": "17 Ω, 8.5 V",
+  "solutionSteps": [
+   "[1 mark] I = ε/(R + r): R = 10/0.5 − 3 = 17 Ω.",
+   "[1 mark] Terminal voltage V = IR = 0.5 × 17 = 8.5 V."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-3-ex-3",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.3",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "At room temperature (27.0 °C) the resistance of a heating element is 100 Ω. What is the temperature of the element if the resistance is found to be 117 Ω, given that the temperature coefficient of the material of the resistor is 1.70 × 10⁻⁴ °C⁻¹?",
+  "finalAnswer": "1027 °C",
+  "solutionSteps": [
+   "[1 mark] R₂ = R₁[1 + α(T₂ − T₁)]: T₂ − T₁ = (117 − 100)/(100 × 1.70 × 10⁻⁴) = 1000 °C.",
+   "[1 mark] T₂ = 27 + 1000 = 1027 °C."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-3-ex-4",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.4",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Resistivity and conductivity",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "A negligibly small current is passed through a wire of length 15 m and uniform cross-section 6.0 × 10⁻⁷ m², and its resistance is measured to be 5.0 Ω. What is the resistivity of the material at the temperature of the experiment?",
+  "finalAnswer": "2.0 × 10⁻⁷ Ω m",
+  "solutionSteps": [
+   "[1 mark] ρ = RA/l.",
+   "[1 mark] ρ = 5.0 × 6.0 × 10⁻⁷/15 = 2.0 × 10⁻⁷ Ω m."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-3-ex-5",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.5",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A silver wire has a resistance of 2.1 Ω at 27.5 °C, and a resistance of 2.7 Ω at 100 °C. Determine the temperature coefficient of resistivity of silver.",
+  "finalAnswer": "0.0039 °C⁻¹",
+  "solutionSteps": [
+   "[1 mark] α = (R₂ − R₁)/(R₁(T₂ − T₁)).",
+   "[1 mark] α = (2.7 − 2.1)/(2.1 × 72.5) ≈ 0.0039 °C⁻¹."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-NCERT-3-ex-6",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.6",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Temperature dependence of resistance",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A heating element using nichrome connected to a 230 V supply draws an initial current of 3.2 A which settles after a few seconds to a steady value of 2.8 A. What is the steady temperature of the heating element if the room temperature is 27.0 °C? Temperature coefficient of resistance of nichrome averaged over the temperature range involved is 1.70 × 10⁻⁴ °C⁻¹.",
+  "finalAnswer": "About 867 °C",
+  "solutionSteps": [
+   "[1 mark] Resistance at room temperature R₁ = 230/3.2 = 71.9 Ω; at the steady temperature R₂ = 230/2.8 = 82.1 Ω.",
+   "[1 mark] T₂ − T₁ = (R₂ − R₁)/(αR₁) = (82.1 − 71.9)/(1.70 × 10⁻⁴ × 71.9) ≈ 840 °C.",
+   "[1 mark] T₂ ≈ 27 + 840 = 867 °C."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Uses the drop in current of a real heater to find its working temperature."
+ },
+ {
+  "id": "C12P-NCERT-3-ex-7",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.7",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Kirchhoff's rules",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "Determine the current in each branch of the network shown in Fig. 3.20.",
+  "finalAnswer": "AB = 4/17 A, BC = 6/17 A, CD = −4/17 A, AD = 6/17 A, BD = −2/17 A; total current = 10/17 A",
+  "solutionSteps": [
+   "[1 mark] Assign currents with the junction rule: let I flow from the cell into A, I₁ in AB and I − I₁ in AD, with I₂ in BD.",
+   "[1 mark] Apply the loop rule to loop ABDA, loop BCDB and the loop through the cell (with the resistances of Fig. 3.20).",
+   "[1 mark] Solving the three equations gives the total current I = 10/17 A.",
+   "[1 mark] Branch currents: AB = 4/17 A, BC = 6/17 A, AD = 6/17 A.",
+   "[1 mark] CD = −4/17 A and BD = −2/17 A (the minus signs: opposite to the directions assumed)."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "A network ABCD with resistors in branches AB, BC, CD, AD and BD and a 10 V cell (with internal resistance) feeding A and C.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-NCERT-3-ex-8",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.8",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Internal resistance, potential difference and emf of a cell",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A storage battery of emf 8.0 V and internal resistance 0.5 Ω is being charged by a 120 V dc supply using a series resistor of 15.5 Ω. What is the terminal voltage of the battery during charging? What is the purpose of having a series resistor in the charging circuit?",
+  "finalAnswer": "11.5 V; the series resistor limits the current drawn from the external source (without it the current would be dangerously high)",
+  "solutionSteps": [
+   "[1 mark] Charging current I = (120 − 8)/(15.5 + 0.5) = 7 A.",
+   "[1 mark] While charging, terminal voltage V = ε + Ir = 8 + 7 × 0.5 = 11.5 V.",
+   "[1 mark] The series resistor limits the current drawn from the supply; without it the current would be dangerously high."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Analyses a real battery-charging circuit and explains the role of a component."
+ },
+ {
+  "id": "C12P-NCERT-3-ex-9",
+  "source": "ncert",
+  "sourceDoc": "NCERT Physics Part 1, Ch 3, Exercise 3.9",
+  "chapter": "Chapter-3: Current Electricity",
+  "topicKey": "c12-phys-current-electricity",
+  "subtopic": "Drift velocity, mobility and their relation with current",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The number density of free electrons in a copper conductor estimated in Example 3.1 is 8.5 × 10²⁸ m⁻³. How long does an electron take to drift from one end of a wire 3.0 m long to its other end? The area of cross-section of the wire is 2.0 × 10⁻⁶ m² and it is carrying a current of 3.0 A.",
+  "finalAnswer": "2.7 × 10⁴ s (7.5 h)",
+  "solutionSteps": [
+   "[1 mark] v_d = I/(neA) = 3.0/(8.5 × 10²⁸ × 1.6 × 10⁻¹⁹ × 2.0 × 10⁻⁶) ≈ 1.1 × 10⁻⁴ m s⁻¹.",
+   "[1 mark] t = l/v_d = 3.0/(1.1 × 10⁻⁴) ≈ 2.7 × 10⁴ s ≈ 7.5 h."
+  ],
+  "isCompetencyBased": false
+ }
+]

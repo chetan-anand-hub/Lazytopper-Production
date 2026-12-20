@@ -1,0 +1,768 @@
+[
+ {
+  "id": "C12P-EXEMP-7-mcq1-1",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.1 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "If the rms current in a 50 Hz ac circuit is 5 A, the value of the current 1/300 seconds after its value becomes zero is",
+  "options": [
+   "5√2 A",
+   "5√(3/2) A",
+   "5/6 A",
+   "5/√2 A"
+  ],
+  "answer": "5√(3/2) A",
+  "finalAnswer": "(b) 5√(3/2) A",
+  "solutionSteps": [
+   "[1 mark] i = i₀ sin ωt with i₀ = 5√2 A; at t = 1/300 s, ωt = 2π × 50/300 = π/3, so i = 5√2 × (√3/2) = 5√(3/2) A."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq1-2",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.2 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "An alternating current generator has an internal resistance R_g and an internal reactance X_g. It is used to supply power to a passive load consisting of a resistance R_g and a reactance X_L. For maximum power to be delivered from the generator to the load, the value of X_L is equal to",
+  "options": [
+   "zero.",
+   "X_g.",
+   "−X_g.",
+   "R_g."
+  ],
+  "answer": "−X_g.",
+  "finalAnswer": "(c) −X_g.",
+  "solutionSteps": [
+   "[1 mark] Maximum power transfer needs the total reactance to vanish (resonance): X_g + X_L = 0, so X_L = −X_g."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq1-3",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.3 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "When a voltage measuring device is connected to AC mains, the meter shows the steady input voltage of 220 V. This means",
+  "options": [
+   "input voltage cannot be AC voltage, but a DC voltage.",
+   "maximum input voltage is 220 V.",
+   "the meter reads not v but ⟨v²⟩ and is calibrated to read √⟨v²⟩.",
+   "the pointer of the meter is stuck by some mechanical defect."
+  ],
+  "answer": "the meter reads not v but ⟨v²⟩ and is calibrated to read √⟨v²⟩.",
+  "finalAnswer": "(c) the meter reads not v but ⟨v²⟩ and is calibrated to read √⟨v²⟩.",
+  "solutionSteps": [
+   "[1 mark] AC meters respond to the mean square value ⟨v²⟩ (heating effect) and are calibrated to show the rms value √⟨v²⟩, which is steady."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq1-4",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.4 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "To reduce the resonant frequency in an LCR series circuit with a generator",
+  "options": [
+   "the generator frequency should be reduced.",
+   "another capacitor should be added in parallel to the first.",
+   "the iron core of the inductor should be removed.",
+   "dielectric in the capacitor should be removed."
+  ],
+  "answer": "another capacitor should be added in parallel to the first.",
+  "finalAnswer": "(b) another capacitor should be added in parallel to the first.",
+  "solutionSteps": [
+   "[1 mark] ω₀ = 1/√(LC); a capacitor in parallel increases C and so lowers ω₀ (removing the core or the dielectric would raise it)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq1-5",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.5 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Which of the following combinations should be selected for better tuning of an LCR circuit used for communication?",
+  "options": [
+   "R = 20 Ω, L = 1.5 H, C = 35 μF.",
+   "R = 25 Ω, L = 2.5 H, C = 45 μF.",
+   "R = 15 Ω, L = 3.5 H, C = 30 μF.",
+   "R = 25 Ω, L = 1.5 H, C = 45 μF."
+  ],
+  "answer": "R = 15 Ω, L = 3.5 H, C = 30 μF.",
+  "finalAnswer": "(c) R = 15 Ω, L = 3.5 H, C = 30 μF.",
+  "solutionSteps": [
+   "[1 mark] Better tuning needs a sharper resonance, i.e. a larger quality factor Q = (1/R)√(L/C): (c) has the smallest R and largest L/C, giving the largest Q."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Chooses component values for a communication circuit by judging sharpness of resonance."
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq1-6",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.6 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Applying",
+  "questionText": "An inductor of reactance 1 Ω and a resistor of 2 Ω are connected in series to the terminals of a 6 V (rms) a.c. source. The power dissipated in the circuit is",
+  "options": [
+   "8 W.",
+   "12 W.",
+   "14.4 W.",
+   "18 W."
+  ],
+  "answer": "14.4 W.",
+  "finalAnswer": "(c) 14.4 W.",
+  "solutionSteps": [
+   "[1 mark] Z = √(2² + 1²) = √5 Ω, I_rms = 6/√5 A; P = I²R = (36/5) × 2 = 14.4 W."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq1-7",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.7 (MCQ I)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "The output of a step-down transformer is measured to be 24 V when connected to a 12 watt light bulb. The value of the peak current is",
+  "options": [
+   "1/√2 A.",
+   "√2 A.",
+   "2 A.",
+   "2√2 A."
+  ],
+  "answer": "1/√2 A.",
+  "finalAnswer": "(a) 1/√2 A.",
+  "solutionSteps": [
+   "[1 mark] I_rms = P/V = 12/24 = 0.5 A, so the peak current = √2 × 0.5 = 1/√2 A."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq2-8",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.8 (MCQ II)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "As the frequency of an ac circuit increases, the current first increases and then decreases. What combination of circuit elements is most likely to comprise the circuit?",
+  "options": [
+   "Inductor and capacitor.",
+   "Resistor and inductor.",
+   "Resistor and capacitor.",
+   "Resistor, inductor and capacitor."
+  ],
+  "answer": "Inductor and capacitor. | Resistor, inductor and capacitor.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) Inductor and capacitor., (d) Resistor, inductor and capacitor.",
+  "solutionSteps": [
+   "[1 mark] A current that rises to a maximum and then falls shows resonance, which needs both L and C: an LC (a) or LCR (d) circuit."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq2-9",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.9 (MCQ II)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In an alternating current circuit consisting of elements in series, the current increases on increasing the frequency of supply. Which of the following elements are likely to constitute the circuit?",
+  "options": [
+   "Only resistor.",
+   "Resistor and an inductor.",
+   "Resistor and a capacitor.",
+   "Only a capacitor."
+  ],
+  "answer": "Resistor and a capacitor. | Only a capacitor.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(c) Resistor and a capacitor., (d) Only a capacitor.",
+  "solutionSteps": [
+   "[1 mark] The current rises with frequency when the impedance falls with frequency: capacitive reactance 1/(ωC) does so, so a capacitor alone (d) or with a resistor (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq2-10",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.10 (MCQ II)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Easy",
+  "bloomSkill": "Understanding",
+  "questionText": "Electrical energy is transmitted over large distances at high alternating voltages. Which of the following statements is (are) correct?",
+  "options": [
+   "For a given power level, there is a lower current.",
+   "Lower current implies less power loss.",
+   "Transmission lines can be made thinner.",
+   "It is easy to reduce the voltage at the receiving end using step-down transformers."
+  ],
+  "answer": "For a given power level, there is a lower current. | Lower current implies less power loss. | It is easy to reduce the voltage at the receiving end using step-down transformers.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) For a given power level, there is a lower current., (b) Lower current implies less power loss., (d) It is easy to reduce the voltage at the receiving end using step-down transformers.",
+  "solutionSteps": [
+   "[1 mark] P = VI, so a high V means a low I (a) and a small I²R loss (b); step-down transformers easily reduce the voltage at the receiving end (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq2-11",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.11 (MCQ II)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "For an LCR circuit, the power transferred from the driving source to the driven oscillator is P = I²Z cos φ.",
+  "options": [
+   "Here, the power factor cos φ ≥ 0, P ≥ 0.",
+   "The driving force can give no energy to the oscillator (P = 0) in some cases.",
+   "The driving force cannot syphon out (P < 0) the energy out of oscillator.",
+   "The driving force can take away energy out of the oscillator."
+  ],
+  "answer": "Here, the power factor cos φ ≥ 0, P ≥ 0. | The driving force can give no energy to the oscillator (P = 0) in some cases. | The driving force cannot syphon out (P < 0) the energy out of oscillator.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) Here, the power factor cos φ ≥ 0, P ≥ 0., (b) The driving force can give no energy to the oscillator (P = 0) in some cases., (c) The driving force cannot syphon out (P < 0) the energy out of oscillator.",
+  "solutionSteps": [
+   "[1 mark] In an LCR circuit |φ| ≤ π/2, so cos φ ≥ 0 and P ≥ 0 (a); P = 0 when cos φ = 0 (no resistance) (b); the source can never draw energy out on average (c)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq2-12",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.12 (MCQ II)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "When an AC voltage of 220 V is applied to the capacitor C",
+  "options": [
+   "the maximum voltage between plates is 220 V.",
+   "the current is in phase with the applied voltage.",
+   "the charge on the plates is in phase with the applied voltage.",
+   "power delivered to the capacitor is zero."
+  ],
+  "answer": "the charge on the plates is in phase with the applied voltage. | power delivered to the capacitor is zero.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(c) the charge on the plates is in phase with the applied voltage., (d) power delivered to the capacitor is zero.",
+  "solutionSteps": [
+   "[1 mark] q = Cv is in phase with the applied voltage (c), while the current leads by π/2, so the average power delivered is zero (d); the peak voltage is 220√2 V."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-mcq2-13",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.13 (MCQ II)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 1,
+  "format": "MCQ",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The line that draws power supply to your house from street has",
+  "options": [
+   "zero average current.",
+   "220 V average voltage.",
+   "voltage and current out of phase by 90°.",
+   "voltage and current possibly differing in phase φ such that |φ| < π/2."
+  ],
+  "answer": "zero average current. | voltage and current possibly differing in phase φ such that |φ| < π/2.",
+  "pinEligible": false,
+  "pinNote": "multiple-correct",
+  "finalAnswer": "(a) zero average current., (d) voltage and current possibly differing in phase φ such that |φ| < π/2.",
+  "solutionSteps": [
+   "[1 mark] An alternating current averages to zero over a cycle (a); the household load takes real power, so the phase difference satisfies |φ| < π/2 (d)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-14",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.14 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "LC oscillations",
+  "inSyllabus2026_27": false,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "If a LC circuit is considered analogous to a harmonically oscillating spring block system, which energy of the LC circuit would be analogous to potential energy and which one analogous to kinetic energy?",
+  "finalAnswer": "Magnetic energy (of L) is analogous to kinetic energy and electrical energy (of C) to potential energy.",
+  "solutionSteps": [
+   "[1 mark] The magnetic energy ½Li² of the inductor is analogous to the kinetic energy ½mv².",
+   "[1 mark] The electrical energy q²/(2C) of the capacitor is analogous to the potential energy ½kx²."
+  ],
+  "isCompetencyBased": false,
+  "notes": "LC oscillations are not in the 2026-27 Class XII list (class12PhysicsBanned.ts: LC oscillations)."
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-15",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.15 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Draw the effective equivalent circuit of the circuit shown in Fig 7.1, at very high frequencies and find the effective impedance.",
+  "finalAnswer": "At very high frequencies the capacitors act as short circuits and the inductor as an open circuit: Z ≈ R₁ + R₃.",
+  "solutionSteps": [
+   "[1 mark] At very high frequency X_C = 1/(ωC) → 0 (capacitor ≈ short circuit) and X_L = ωL → ∞ (inductor ≈ open circuit).",
+   "[1 mark] Diagram: the source in series with R₁ and R₃ only, so the effective impedance Z ≈ R₁ + R₃."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "An ac circuit of resistors R₁, R₂, R₃ with an inductor and capacitors.",
+   "page": null
+  },
+  "solutionFigure": "Equivalent circuit: an ac source in series with R₁ and R₃ (the capacitors replaced by wires and the inductor branch removed)."
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-16",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.16 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Study the circuits (a) and (b) shown in Fig 7.2 and answer the following questions. (a) Under which conditions would the rms currents in the two circuits be the same? (b) Can the rms current in circuit (b) be larger than that in (a)?",
+  "finalAnswer": "(a) Yes, at resonance (same rms voltage) the LCR circuit's current equals that of the R circuit (b) No, since Z ≥ R, I_b ≤ I_a",
+  "solutionSteps": [
+   "[1 mark] (a) If the rms voltages are the same, at resonance Z = R in circuit (b), so the rms currents are the same.",
+   "[1 mark] (b) No: the impedance of (b) is Z = √(R² + (X_L − X_C)²) ≥ R, so I_b ≤ I_a."
+  ],
+  "isCompetencyBased": false,
+  "figure": {
+   "needed": true,
+   "description": "Circuit (a): an ac source with a resistor R alone; circuit (b): the same source with R, L and C in series.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-17",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.17 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "Can the instantaneous power output of an ac source ever be negative? Can the average power output be negative?",
+  "finalAnswer": "Yes; no.",
+  "solutionSteps": [
+   "[1 mark] Yes: p = vi is negative during the parts of the cycle when v and i have opposite signs (when they are out of phase).",
+   "[1 mark] No: the average power V_rms I_rms cos φ ≥ 0 since |φ| ≤ π/2."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-18",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.18 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Resonance",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "In a series LCR circuit, the plot of I_max vs ω is shown in Fig 7.3. Find the bandwidth and mark in the figure.",
+  "finalAnswer": "Δω = 1.2 − 0.8 = 0.4 rad/s",
+  "solutionSteps": [
+   "[1 mark] The bandwidth is between the frequencies at which I_m = I_max/√2 ≈ 0.7 I_max.",
+   "[1 mark] From the curve these are 0.8 rad/s and 1.2 rad/s: Δω = 1.2 − 0.8 = 0.4 rad/s (marked between the two points on the curve)."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Reads the bandwidth off a resonance curve.",
+  "figure": {
+   "needed": true,
+   "description": "Resonance curve of a series LCR circuit: current amplitude I (A) against ω (rad/s), peaking at about 1 A near ω = 1 rad/s.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-19",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.19 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The alternating current in a circuit is described by the graph shown in Fig 7.4. Show rms current in this graph.",
+  "finalAnswer": "I_rms = 1.6 A (shown by a dotted horizontal line on the graph)",
+  "solutionSteps": [
+   "[1 mark] I_rms = √⟨I²⟩: average the square of the current over one period from the graph.",
+   "[1 mark] This gives I_rms ≈ 1.6 A, drawn as a dotted horizontal line at 1.6 A on the graph."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a non-sinusoidal current graph to find its rms value.",
+  "figure": {
+   "needed": true,
+   "description": "Graph of a square-wave alternating current I (A) against time t over two periods T and 2T.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-7-vsa-20",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.20 (VSA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Series LCR circuit (phasors)",
+  "inSyllabus2026_27": true,
+  "marks": 2,
+  "format": "VSA",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "How does the sign of the phase angle φ, by which the supply voltage leads the current in an LCR series circuit, change as the supply frequency is gradually increased from very low to very high values?",
+  "finalAnswer": "From negative to zero to positive; zero at the resonant frequency.",
+  "solutionSteps": [
+   "[1 mark] tan φ = (X_L − X_C)/R: at low frequency X_C > X_L, so φ is negative (capacitive); at resonance X_L = X_C, so φ = 0.",
+   "[1 mark] At high frequency X_L > X_C, so φ is positive: the sign changes from negative to zero to positive."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-sa-21",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.21 (SA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "A device 'X' is connected to an a.c. source. The variation of voltage, current and power in one complete cycle is shown in Fig 7.5. (a) Which curve shows power consumption over a full cycle? (b) What is the average power consumption over a cycle? (c) Identify the device 'X'.",
+  "finalAnswer": "(a) A (b) Zero (c) L or C or LC",
+  "solutionSteps": [
+   "[1 mark] (a) Power p = vi oscillates at twice the frequency of v and i: curve A.",
+   "[1 mark] (b) Curve A is symmetric about zero, so the average power over a cycle is zero.",
+   "[1 mark] (c) Zero average power means v and i differ in phase by π/2: X is an inductor, a capacitor or an LC combination."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Identifies a device from the graphs of v, i and p over a cycle.",
+  "figure": {
+   "needed": true,
+   "description": "Three curves A, B and C of v, i and P against time over one cycle; curve A oscillates at twice the frequency, symmetric about zero.",
+   "page": null
+  }
+ },
+ {
+  "id": "C12P-EXEMP-7-sa-22",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.22 (SA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Peak and rms values",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Both alternating current and direct current are measured in amperes. But how is the ampere defined for an alternating current?",
+  "finalAnswer": "By the heating effect: the rms value, the steady current that produces the same Joule heating as the a.c.",
+  "solutionSteps": [
+   "[1 mark] An a.c. changes direction with the source frequency, so the force between currents (used for the d.c. ampere) averages to zero.",
+   "[1 mark] The a.c. ampere must use a property independent of the direction of the current: Joule heating (∝ i²).",
+   "[1 mark] One ampere a.c. (rms) produces the same heat in a resistor as 1 A d.c.: I_rms = √⟨i²⟩."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-sa-23",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.23 (SA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A coil of 0.01 henry inductance and 1 ohm resistance is connected to 200 volt, 50 Hz ac supply. Find the impedance of the circuit and time lag between max. alternating voltage and current.",
+  "finalAnswer": "Z ≈ 3.3 Ω; time lag = 1/250 s",
+  "solutionSteps": [
+   "[1 mark] X_L = 2πfL = 2π × 50 × 0.01 = 3.14 Ω; Z = √(R² + X_L²) = √(1 + 3.14²) = √10.86 ≈ 3.3 Ω.",
+   "[1 mark] tan φ = X_L/R = 3.14, so φ ≈ 72° = 72π/180 rad.",
+   "[1 mark] Time lag Δt = φ/ω = (72π/180)/(2π × 50) = 1/250 s."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-sa-24",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.24 (SA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "A 60 W load is connected to the secondary of a transformer whose primary draws line voltage. If a current of 0.54 A flows in the load, what is the current in the primary coil? Comment on the type of transformer being used.",
+  "finalAnswer": "0.27 A; a step-down transformer (220 V to about 110 V)",
+  "solutionSteps": [
+   "[1 mark] Secondary voltage V_L = P/I = 60/0.54 ≈ 110 V, while the primary draws 220 V line voltage.",
+   "[1 mark] The transformer is step-down, with output = ½ input voltage.",
+   "[1 mark] For an ideal transformer V_pI_p = V_sI_s: I_p = ½ × 0.54 = 0.27 A."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-sa-25",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.25 (SA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain why the reactance provided by a capacitor to an alternating current decreases with increasing frequency.",
+  "finalAnswer": "The current through a capacitor is due to its charging and discharging, which is faster at higher frequency, so more current flows: X_C = 1/(ωC) decreases.",
+  "solutionSteps": [
+   "[1 mark] A capacitor blocks d.c.; with a.c. its plates are alternately charged and discharged, and this changing charge is the current.",
+   "[1 mark] The faster the voltage changes, i.e. the higher the frequency, the larger the current for the same voltage.",
+   "[1 mark] So the reactance decreases with frequency: X_C = 1/(ωC)."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-sa-26",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.26 (SA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Reactance and impedance",
+  "inSyllabus2026_27": true,
+  "marks": 3,
+  "format": "Short",
+  "difficulty": "Medium",
+  "bloomSkill": "Understanding",
+  "questionText": "Explain why the reactance offered by an inductor increases with increasing frequency of an alternating voltage.",
+  "finalAnswer": "The back emf, which opposes the change of current (Lenz's law), is proportional to the rate of change of current, which is larger at higher frequency: X_L = ωL increases.",
+  "solutionSteps": [
+   "[1 mark] An inductor opposes a change of current by developing a back emf (Lenz's law).",
+   "[1 mark] The back emf is proportional to the rate of change of current, which is faster at higher frequency.",
+   "[1 mark] So the opposition increases with frequency: X_L = ωL."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-la-27",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.27 (LA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Power in ac circuits, power factor and wattless current",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Applying",
+  "questionText": "An electrical device draws 2 kW power from AC mains (voltage 223 V (rms) = √50,000 V). The current differs (lags) in phase by φ (tan φ = −3/4) as compared to voltage. Find (i) R, (ii) X_C − X_L, and (iii) I_M. Another device has twice the values for R, X_C and X_L. How are the answers affected?",
+  "finalAnswer": "(i) R = 20 Ω (ii) X_C − X_L = −15 Ω (iii) I_M = 12.6 A; with doubled values tan φ is unchanged, Z doubles, the current and the power drawn are halved.",
+  "solutionSteps": [
+   "[1 mark] P = V²/Z (book's treatment): Z = 50000/2000 = 25 Ω, so Z² = R² + (X_C − X_L)² = 625.",
+   "[1 mark] tan φ = (X_C − X_L)/R = −3/4, so R² + (9/16)R² = 625, R² = 400 and R = 20 Ω.",
+   "[1 mark] X_C − X_L = −(3/4) × 20 = −15 Ω.",
+   "[1 mark] I = V/Z = 223/25 ≈ 9 A (rms), so I_M = √2 × 9 ≈ 12.6 A.",
+   "[1 mark] With R, X_C and X_L doubled, tan φ is unchanged; Z doubles, so the current is halved and the power drawn is halved."
+  ],
+  "isCompetencyBased": false
+ },
+ {
+  "id": "C12P-EXEMP-7-la-28",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.28 (LA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "Transformer",
+  "inSyllabus2026_27": true,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Medium",
+  "bloomSkill": "Applying",
+  "questionText": "1 MW power is to be delivered from a power station to a town 10 km away. One uses a pair of Cu wires of radius 0.5 cm for this purpose. Calculate the fraction of ohmic losses to power transmitted if (i) power is transmitted at 220 V. Comment on the feasibility of doing this. (ii) a step-up transformer is used to boost the voltage to 11000 V, power transmitted, then a step-down transformer is used to bring voltage to 220 V. (ρ_Cu = 1.7 × 10⁻⁸ SI unit)",
+  "finalAnswer": "(i) The loss (about 4 × (0.45)² × 10⁸ W) exceeds 10⁶ W: not feasible (ii) about 3.3 × 10⁴ W, i.e. 3.3%",
+  "solutionSteps": [
+   "[1 mark] Total length of the pair = 20 km: R = ρl/A = 1.7 × 10⁻⁸ × 20000/(π × (0.5 × 10⁻²)²) ≈ 4 Ω.",
+   "[1 mark] (i) At 220 V: I = 10⁶/220 = 0.45 × 10⁴ A.",
+   "[1 mark] Loss RI² = 4 × (0.45)² × 10⁸ W, which is more than 10⁶ W: this method cannot be used for transmission.",
+   "[1 mark] (ii) At 11000 V: I′ = 10⁶/11000 = (1/1.1) × 10² A.",
+   "[1 mark] Loss RI′² = 4 × 10⁴/1.21 ≈ 3.3 × 10⁴ W, a fraction 3.3 × 10⁴/10⁶ = 3.3%."
+  ],
+  "isCompetencyBased": true,
+  "competencyReason": "Evaluates the feasibility of a real power-transmission scheme with numbers."
+ },
+ {
+  "id": "C12P-EXEMP-7-la-29",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.29 (LA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "LCR circuits by differential equations (parallel branches)",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "Consider the LCR circuit shown in Fig 7.6. Find the net current i and the phase of i. Show that i = v/Z. Find the impedance Z for this circuit.",
+  "finalAnswer": "i = v_m [1/R² + (ωC − 1/(ωL))²]^(1/2) sin(ωt + φ) (book form with tan φ from the two branch currents); 1/Z = [1/R² + (1/(ωL) − ωC)²]^(1/2)",
+  "solutionSteps": [
+   "[1 mark] Branch with R: i₁ = (v_m/R) sin ωt.",
+   "[1 mark] Branch with L and C: L d²q₂/dt² + q₂/C = v_m sin ωt; with q₂ = q_m sin(ωt + φ): q_m = v_m/(1/C − Lω²), φ = 0 (or π).",
+   "[1 mark] i₂ = dq₂/dt = q_mω cos ωt, out of phase with i₁ by π/2.",
+   "[1 mark] i = i₁ + i₂ = C sin(ωt + φ) with C = v_m[1/R² + 1/(ωL − 1/(ωC))²]^(1/2) and tan φ = R/(X_L − X_C).",
+   "[1 mark] So 1/Z = [1/R² + 1/(ωL − 1/(ωC))²]^(1/2)."
+  ],
+  "isCompetencyBased": false,
+  "notes": "A parallel R and LC circuit solved through its differential equations: the 2026-27 list takes the LCR circuit as a series circuit with phasors only (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-7-la-30",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.30 (LA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "LCR circuits by differential equations (energy equation)",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "For an LCR circuit driven at frequency ω, the equation reads L di/dt + Ri + q/C = v = v_m sin ωt. (i) Multiply the equation by i and simplify where possible. (ii) Interpret each term physically. (iii) Cast the equation in the form of a conservation of energy statement. (iv) Integrate the equation over one cycle to find that the phase difference between v and i must be acute.",
+  "finalAnswer": "d/dt(½Li²) + Ri² + d/dt(q²/(2C)) = vi; over a cycle ∫vi dt = ∫Ri² dt > 0, so the phase difference is acute.",
+  "solutionSteps": [
+   "[1 mark] (i) Li di/dt + Ri² + qi/C = vi, i.e. d/dt(½Li²) + Ri² + d/dt(q²/(2C)) = vi.",
+   "[1 mark] (ii) d/dt(½Li²): rate of change of energy in the inductor; Ri²: Joule heating; d/dt(q²/(2C)): rate of change of energy in the capacitor; vi: rate at which the source supplies energy.",
+   "[1 mark] (iii) Energy supplied by the source = ohmic loss + increase of stored energy.",
+   "[1 mark] (iv) Over one cycle the stored energies return to their values: ∫₀ᵀ vi dt = ∫₀ᵀ Ri² dt > 0.",
+   "[1 mark] ∫vi dt = (v_mi_m T/2) cos φ > 0 needs cos φ > 0: the phase difference is acute."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Works with the LCR differential equation; the 2026-27 list takes the LCR circuit as a series circuit with phasors only (class12Physics.ts limit)."
+ },
+ {
+  "id": "C12P-EXEMP-7-la-31",
+  "source": "ncert-exemplar",
+  "sourceDoc": "NCERT Exemplar Physics Class 12, Ch 7, Q7.31 (LA)",
+  "chapter": "Chapter-7: Alternating Current",
+  "topicKey": "c12-phys-alternating-current",
+  "subtopic": "LC oscillations",
+  "inSyllabus2026_27": false,
+  "marks": 5,
+  "format": "Long",
+  "difficulty": "Hard",
+  "bloomSkill": "Analysing",
+  "questionText": "In the LCR circuit shown in Fig 7.7, the ac driving voltage is v = v_m sin ωt. (i) Write down the equation of motion for q(t). (ii) At t = t₀, the voltage source stops and R is short circuited. Now write down how much energy is stored in each of L and C. (iii) Describe subsequent motion of charges.",
+  "finalAnswer": "(i) L d²q/dt² + R dq/dt + q/C = v_m sin ωt (ii) U_L = ½L i_m² sin²(ωt₀ + φ), U_C = (1/(2C)) q_m² cos²(ωt₀ + φ) (iii) the circuit becomes an LC oscillator; energy shuttles between L and C",
+  "solutionSteps": [
+   "[1 mark] (i) L d²q/dt² + R dq/dt + q/C = v_m sin ωt.",
+   "[1 mark] With q = −q_m cos(ωt + φ): i = i_m sin(ωt + φ), i_m = v_m/√(R² + (X_C − X_L)²), tan φ = (X_C − X_L)/R.",
+   "[1 mark] (ii) U_L = ½Li² = ½L(v_m²/(R² + (X_C − X_L)²)) sin²(ωt₀ + φ).",
+   "[1 mark] U_C = q²/(2C) = (1/(2C))(v_m²/(ω²(R² + (X_C − X_L)²))) cos²(ωt₀ + φ).",
+   "[1 mark] (iii) Left to itself it is an LC oscillator: the energy goes back and forth between C and L."
+  ],
+  "isCompetencyBased": false,
+  "notes": "Part (iii) is an LC oscillation (class12PhysicsBanned.ts: LC oscillations) and parts (i)-(ii) solve the LCR differential equation, outside the series-phasor treatment of the 2026-27 list."
+ }
+]
