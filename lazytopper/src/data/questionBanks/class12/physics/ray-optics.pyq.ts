@@ -1853,9 +1853,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q8B",
     "requiresDiagram": true,
     "diagramDescription": "Point object O on the axis at a distance 3r to the left of the centre C of a glass sphere of radius r.",
-    "solutionFigureSpec": "Glass sphere with ray from O refracting at the front surface, travelling through the sphere and refracting at the rear surface to meet the axis at image I beyond the sphere.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "solutionFigureSpec": "Glass sphere with ray from O refracting at the front surface, travelling through the sphere and refracting at the rear surface to meet the axis at image I beyond the sphere."
   },
   {
     "id": "C12P-PYQ-2022-55-3-1-12",
@@ -1882,6 +1880,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2022 · 55/3/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/3/2 · Q12",
+      "CBSE Board 2022 · 55/3/3 · Q12"
+    ],
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -2014,6 +2016,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2022 · 55/4/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/4/2 · Q12",
+      "CBSE Board 2022 · 55/4/3 · Q12"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "(a) Two media n₁ (left) and n₂ (right) separated by a concave spherical surface with centre of curvature C, radius R and object at B; (e) equiconcave lens with dotted horizontal line through its middle.",
     "pinEligible": false,
@@ -2172,6 +2178,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/5/2 · Q12",
+      "CBSE Board 2022 · 55/5/3 · Q12"
+    ],
     "requiresDiagram": true,
     "diagramDescription": "Four panels (A)-(D) showing a ray from a medium into water at 18° with different paths (refracted away from normal, reflected, refracted towards normal, along the interface).",
     "pinEligible": false,
@@ -3002,9 +3012,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q34",
     "requiresDiagram": true,
-    "diagramDescription": "Object AB in front of a double convex lens divided horizontally into an upper half of refractive index n₁ and a lower half of n₂.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Object AB in front of a double convex lens divided horizontally into an upper half of refractive index n₁ and a lower half of n₂."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-01",
@@ -3135,7 +3143,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A prism is a solid transparent medium bounded by three rectangular faces and a triangular base and a top. A ray of light incident at angle i on one face of a prism suffers two refractions on passing through a prism. Hence it deviates through a certain angle δ from its original path. The angle of deviation becomes minimum (δ = δ_m) for a certain value of angle i. In such a condition, the refracted ray inside the prism becomes parallel to its base. An expression for refractive index μ of the material of the prism can be obtained in terms of angle A and angle δ_m.\n(a) Show in a figure the variation of angle δ with angle of incidence i.\n(b) Show that for a prism of small angle A, the refractive index μ of its material can be written as μ = 1 + δ_m/A.\n(c) A ray of light passes through an equilateral prism such that both the angle of incidence and the angle of emergence are equal to the angle of prism A. Find the refractive index of the material of the prism, in terms of A.\nOR\n(c) A ray of light passes through a prism of angle 75°, as shown in the figure. The refractive index of the material of the prism, with respect to its surrounding is √2. Find the angle of incidence i.",
     "solutionSteps": [
-      "[1 mark] (a) δ versus i curve: a U-shaped curve with a minimum deviation δ_m",
+      "[1 mark] (a) Diagram: δ versus i curve, a U-shaped curve with a minimum deviation δ_m",
       "[1 mark] (b) μ = sin[(A + δ_m)/2]/sin(A/2) ≈ (A + δ_m)/A for small angles, so μ = 1 + δ_m/A",
       "[1 mark] (c) i = e = A gives r = A/2 and μ = sin A/sin(A/2)",
       "[1 mark] μ = 2 sin(A/2)cos(A/2)/sin(A/2) = 2cos(A/2)"
@@ -3729,9 +3737,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "Part (iv)(a): convex lens L (f = 10 cm) and concave mirror M (f = 15 cm) coaxial, 40 cm apart, with parallel rays incident on L.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Part (iv)(a): convex lens L (f = 10 cm) and concave mirror M (f = 15 cm) coaxial, 40 cm apart, with parallel rays incident on L."
   },
   {
     "id": "C12P-PYQ-2024-55-4-1-31A",
@@ -3834,9 +3840,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "Right-angled prism ABC (angle B = 90°, angle A = 60°); a ray enters normally on face AB and then strikes the hypotenuse AC.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Right-angled prism ABC (angle B = 90°, angle A = 60°); a ray enters normally on face AB and then strikes the hypotenuse AC."
   },
   {
     "id": "C12P-PYQ-2024-55-5-2-19",
@@ -4096,9 +4100,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q19",
     "requiresDiagram": true,
-    "diagramDescription": "A transparent cylindrical rod in air; a ray enters through the left circular face at angle θ to the axis (dashed line) and travels inside to strike the curved surface at critical incidence.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "A transparent cylindrical rod in air; a ray enters through the left circular face at angle θ to the axis (dashed line) and travels inside to strike the curved surface at critical incidence."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-30",
@@ -4124,9 +4126,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "Optical bench: a light box with a plate (arrow and line with a ball on a glass plate) on the right, a convex lens in the middle and a screen on the left; three alternative image pictures (A), (B), (C) as options.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Optical bench: a light box with a plate (arrow and line with a ball on a glass plate) on the right, a convex lens in the middle and a screen on the left; three alternative image pictures (A), (B), (C) as options."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-33B",
@@ -4311,9 +4311,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q19",
     "requiresDiagram": true,
-    "diagramDescription": "Object point P on the axis to the left of two biconcave lenses A and B placed coaxially 16 cm apart.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Object point P on the axis to the left of two biconcave lenses A and B placed coaxially 16 cm apart."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-26",

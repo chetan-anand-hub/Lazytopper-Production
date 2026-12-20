@@ -746,9 +746,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2020 · 55/2/3 · Q28B",
     "requiresDiagram": true,
-    "diagramDescription": "Dipole AB along the y-axis (A = +q on top, B = −q below); dipole CD along the x-axis (D = −q on the left, C = +q on the right); uniform field E along +x; z-axis drawn out of page.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Dipole AB along the y-axis (A = +q on top, B = −q below); dipole CD along the x-axis (D = −q on the left, C = +q on the right); uniform field E along +x; z-axis drawn out of page."
   },
   {
     "id": "C12P-PYQ-2020-55-3-1-02",
@@ -1737,9 +1735,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/3",
     "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q22",
     "requiresDiagram": true,
-    "diagramDescription": "Equilateral triangle ABC of side L with Q at A (top), −q at B and q at C (bottom); D is the midpoint of BC with CD = L/2.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Equilateral triangle ABC of side L with Q at A (top), −q at B and q at C (bottom); D is the midpoint of BC with CD = L/2."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-22",
@@ -2182,9 +2178,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q32B",
     "requiresDiagram": true,
     "diagramDescription": "Cube of side 10 cm with one corner at the origin O, edges along x, y, z; electric field E along +x.",
-    "solutionFigureSpec": "Gaussian pill-box (cylinder) piercing a uniformly charged infinite plane sheet, with area A on each side and E drawn normal to the sheet.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "solutionFigureSpec": "Gaussian pill-box (cylinder) piercing a uniformly charged infinite plane sheet, with area A on each side and E drawn normal to the sheet."
   },
   {
     "id": "C12P-PYQ-2024-55-4-2-02",
@@ -2214,9 +2208,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q2",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of F (y-axis, + above and − below the axis) versus 1/r² (x-axis): line (q₁, q₂) rising above the axis and line (q₂, q₃) falling below the axis.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Graph of F (y-axis, + above and − below the axis) versus 1/r² (x-axis): line (q₁, q₂) rising above the axis and line (q₂, q₃) falling below the axis."
   },
   {
     "id": "C12P-PYQ-2024-55-4-3-01",
@@ -2302,9 +2294,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q13",
     "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Figure printed on the question paper"
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-17A",
@@ -2460,9 +2450,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/S/1",
     "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q24B",
     "requiresDiagram": true,
-    "diagramDescription": "Two parallel vertical sheets P₁ (+σ) and P₂ (−3σ); point A is at distance r to the left of P₁, B lies between the sheets (r from each in the figure labelling), C is at 2r to the right of P₂; unit vectors î (right) and ĵ (up) marked.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two parallel vertical sheets P₁ (+σ) and P₂ (−3σ); point A is at distance r to the left of P₁, B lies between the sheets (r from each in the figure labelling), C is at 2r to the right of P₂; unit vectors î (right) and ĵ (up) marked."
   },
   {
     "id": "C12P-PYQ-2024-COMPTT-55-S-1-29",
@@ -2517,9 +2505,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q1",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of F (vertical) versus 1/r² (horizontal): one straight line from the origin rising, labelled (q₁, q₂), and one line falling below the axis, labelled (q₂, q₃).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Graph of F (vertical) versus 1/r² (horizontal): one straight line from the origin rising, labelled (q₁, q₂), and one line falling below the axis, labelled (q₂, q₃)."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-31B",
@@ -2549,9 +2535,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q31B",
     "requiresDiagram": true,
-    "diagramDescription": "Diameter line D–C–B–A with +6q at D, –6q at B (centre) and a semicircular arc from C to A of radius 5 cm; DC = 5 cm.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Diameter line D–C–B–A with +6q at D, –6q at B (centre) and a semicircular arc from C to A of radius 5 cm; DC = 5 cm."
   },
   {
     "id": "C12P-PYQ-2025-55-1-3-01",
@@ -2581,9 +2565,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ: C12PRow[] = [
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q1",
     "requiresDiagram": true,
-    "diagramDescription": "Four graphs of a (vertical) against r (horizontal): (A) decreasing hyperbolic curve, (B) curve flat then dropping sharply, (C) straight descending line, (D) bell-shaped curve.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four graphs of a (vertical) against r (horizontal): (A) decreasing hyperbolic curve, (B) curve flat then dropping sharply, (C) straight descending line, (D) bell-shaped curve."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-01",

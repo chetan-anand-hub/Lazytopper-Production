@@ -870,6 +870,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2022 · 55/1/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/1/2 · Q12",
+      "CBSE Board 2022 · 55/1/3 · Q12"
+    ],
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -948,6 +952,10 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2022 · 55/2/1 · Q12",
+    "alsoIn": [
+      "CBSE Board 2022 · 55/2/2 · Q12",
+      "CBSE Board 2022 · 55/2/3 · Q12"
+    ],
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -2499,9 +2507,7 @@ export const C12P_WAVE_OPTICS_PYQ: C12PRow[] = [
     "pyqSet": "55/S/1",
     "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q33B",
     "requiresDiagram": true,
-    "diagramDescription": "Equiconvex lens resting on a thin liquid layer on a plane mirror with a needle P on the principal axis above it.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Equiconvex lens resting on a thin liquid layer on a plane mirror with a needle P on the principal axis above it."
   },
   {
     "id": "C12P-PYQ-2024-COMPTT-55-S-3-28",

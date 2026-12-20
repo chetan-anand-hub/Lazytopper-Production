@@ -51,9 +51,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2018-19 · Q16",
     "requiresDiagram": true,
-    "diagramDescription": "Long straight conductor carrying current I along +x with a particle at distance r moving with velocity v parallel to it; axes X, Y shown.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Long straight conductor carrying current I along +x with a particle at distance r moving with velocity v parallel to it; axes X, Y shown."
   },
   {
     "id": "C12P-SQP-2018-19-25",
@@ -357,6 +355,32 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q48"
   },
   {
+    "id": "C12P-SQP-2021-22T1-49",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): On increasing the current sensitivity of a galvanometer by increasing the number of turns, may not necessarily increase its voltage sensitivity. Reason (R): The resistance of the coil of the galvanometer increases on increasing the number of turns.",
+    "options": [
+      "Both A and R are true and R is the correct explanation of A",
+      "Both A and R are true and R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false and R is also false"
+    ],
+    "answer": "Both A and R are true and R is the correct explanation of A",
+    "solutionSteps": [
+      "[1 mark] Option (A): increasing the turns raises the coil resistance as well, so V_g = I_g/R may not increase; R explains A."
+    ],
+    "finalAnswer": "Both A and R are true and R is the correct explanation of A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q49"
+  },
+  {
     "id": "C12P-SQP-2022-23-04",
     "classLevel": "12",
     "subject": "Physics",
@@ -381,6 +405,32 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "finalAnswer": "6 A in the clockwise direction.",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2022-23-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Ampere's law and the infinitely long straight wire",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Hard",
+    "bloomSkill": "Applying",
+    "questionText": "A long straight wire of circular cross section of radius a carries a steady current I. The current is uniformly distributed across its cross section. The ratio of the magnitudes of magnetic field at a point distant a/2 above the surface of wire to that at a point distant a/2 below its surface is",
+    "options": [
+      "4 :1",
+      "1:1",
+      "4: 3",
+      "3 :4"
+    ],
+    "answer": "4: 3",
+    "solutionSteps": [
+      "[1 mark] Option (C): outside at r = 3a/2: B₁ = μ₀I/(2π·3a/2); inside at r = a/2: B₂ = μ₀I(a/2)/(2πa²); B₁/B₂ = 4/3."
+    ],
+    "finalAnswer": "4: 3",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q5"
   },
   {
     "id": "C12P-SQP-2022-23-26",

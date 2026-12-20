@@ -102,7 +102,7 @@ export const SOURCE_GROUP = { board: "pyq", comptt: "pyq", sqp: "sqp", "cbse-pra
 export const GROUPS = ["pyq", "sqp", "cbq", "ncert", "exemplar", "authored"];
 const PAPER_SOURCES = new Set(["board", "comptt", "sqp"]);
 /** Why a row is kept off board-pattern papers. Pinned equal to chapters.ts by index.test.ts. The generator sets the last three. */
-export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct", "key-doubtful"];
+export const PIN_NOTES = ["internal-choice", "two-correct-options", "figure-missing", "diagram-step-missing", "non-standard-pattern", "multiple-correct", "key-doubtful", "syllabus-depth"];
 /** PHYS-INGEST-3: a board paper printed before the 2023 pattern (2018-2022; SQPs before 2022-23). Its 1-mark written answers, 4-mark
  *  long answers and 5-mark case studies are real official shapes that the 2026-27 slots cannot hold, so such a row is kept for practice
  *  (pinNote non-standard-pattern); its standard-shaped rows (MCQ, 2-mark, 3-mark, 5-mark long) are pinnable. */
@@ -135,9 +135,9 @@ const GROUP_NOTE = {
 
 // ── Content rules (guards.ts imports these, so the generator and the CI guard can never disagree) ──
 /** A stem that points at a printed figure (R5). */
-export const FIGURE_REF = /\bfigures?\b|\bfig\s*\.|\bshown\s+(?:in|below|above|here|alongside)\b|\b(?:given|following|adjoining)\s+(?:graphs?|diagrams?|circuits?|networks?)\b|\bgraphs?\s+(?:shows?|below|given)\b/i;
+export const FIGURE_REF = /(?<!\b(?:draw(?:ing)?\s+a|show(?:\s+it)?\s+in(?:\s+a)?)\s+)\bfigures?\b|\bfig\s*\.|\bshown\s+(?:in|below|above|here|alongside)\b|(?<!\ba\s+)\b(?:given|following|adjoining)\s+(?:graphs?|diagrams?|circuits?|networks?)\b|\bgraphs?\s+(?:shows?|below|given)\b/i;
 /** A stem that asks the student to draw (R3). */
-export const DRAW_ASK = /\b(?:draw|sketch|plot|redraw|trace the path)\b|\bshow graphically\b|\b(?:with the help of|using|on the basis of)\s+(?:a\s+|an\s+)?(?:neat\s+|labell?ed\s+|circuit\s+|ray\s+|energy\s+band\s+|suitable\s+)*(?:diagrams?|graphs?)\b|\blabell?ed\s+(?:ray\s+)?diagram\b/i;
+export const DRAW_ASK = /\b(?:draw|sketch|plot|redraw|trace the path)\b|\bshow graphically\b|\b(?:with the help of|using|on the basis of)\s+(?:a\s+|an\s+)?(?:neat\s+|labell?ed\s+|circuit\s+|ray\s+|energy\s+band\s+|suitable\s+)*(?:diagrams?|graphs?)\b|\blabell?ed\s+(?:ray\s+)?diagram\b|\bdrawing\s+a\s+(?:figure|diagram)\b|\bshow(?:\s+it)?\s+in\s+(?:a\s+)?figure\b/i;
 /** A "[N mark] Diagram: ..." step; part labels may stand before "Diagram:" ("[1 mark] (i) Diagram: ..."). */
 export const DIAGRAM_STEP = /^\s*\[[^\]]+\]\s*(?:\([^)]*\)\s*)*Diagram\s*:/i;
 const N = String.raw`(?:one|two|three|four|five|six|\d)`;
@@ -632,6 +632,8 @@ export function plan(rows, ctx) {
     if (DRAW_ASK.test(r.questionText) && !r.solutionSteps.some((s) => DIAGRAM_STEP.test(s))) reasons.push("diagram-step-missing");
     if (INTERNAL_CHOICE.test(r.questionText)) reasons.push("internal-choice");
     if (r.pinNote === "multiple-correct") reasons.unshift("multiple-correct");
+    // PHYS-INGEST-3b: an official question that computes what the 2026-27 list treats qualitatively only stays off papers first.
+    if (r.pinNote === "syllabus-depth") reasons.unshift("syllabus-depth");
     if (reasons.length) {
       r.pinEligible = false;
       r.pinNote = reasons[0];

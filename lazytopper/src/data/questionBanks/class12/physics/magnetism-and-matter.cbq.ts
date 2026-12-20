@@ -177,7 +177,9 @@ export const C12P_MAGNETISM_AND_MATTER_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "a. 10⁴ A/m; b. Paramagnetic, 50 A/m; c. Ferromagnetic; d. (i) Ferromagnetic, (ii) Paramagnetic",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q73"
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q73",
+    "pinEligible": false,
+    "pinNote": "syllabus-depth"
   },
   {
     "id": "C12P-CFPQ1-074",

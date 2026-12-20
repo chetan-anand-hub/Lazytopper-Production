@@ -80,32 +80,6 @@ export const C12P_NUCLEI_EXEMPLAR: C12PRow[] = [
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 13, Q13.6 (MCQ I)"
   },
   {
-    "id": "C12P-EXEMP-13-mcq1-7",
-    "classLevel": "12",
-    "subject": "Physics",
-    "topicKey": "c12-phys-nuclei",
-    "subtopic": "Nuclear fission",
-    "section": "A",
-    "marks": 1,
-    "format": "MCQ",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "In a nuclear reactor, moderators slow down the neutrons which come out in a fission process. The moderators used have light nuclei. Heavy nuclei will not serve the purpose because",
-    "options": [
-      "they will break up.",
-      "elastic collision of neutrons with heavy nuclei will not slow them down.",
-      "the net weight of the reactor would be unbearably high.",
-      "substances with heavy nuclei do not occur in liquid or gaseous state at room temperature."
-    ],
-    "answer": "elastic collision of neutrons with heavy nuclei will not slow them down.",
-    "solutionSteps": [
-      "[1 mark] In an elastic collision a neutron loses most energy to a nucleus of similar mass; it bounces off a heavy nucleus with nearly the same speed, so heavy nuclei do not slow it down."
-    ],
-    "finalAnswer": "(b) elastic collision of neutrons with heavy nuclei will not slow them down.",
-    "isCompetencyBased": false,
-    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 13, Q13.7 (MCQ I)"
-  },
-  {
     "id": "C12P-EXEMP-13-mcq2-8",
     "classLevel": "12",
     "subject": "Physics",

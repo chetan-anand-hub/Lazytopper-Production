@@ -1990,9 +1990,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqSet": "55/C/1",
     "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q15",
     "requiresDiagram": true,
-    "diagramDescription": "Four half-wave rectifier circuits (source, diode, load resistor) with capacitor C placed (a) in series before the diode, (b) across the source, (c) across the load after the diode, (d) in series with the load.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four half-wave rectifier circuits (source, diode, load resistor) with capacitor C placed (a) in series before the diode, (b) across the source, (c) across the load after the diode, (d) in series with the load."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-18",
@@ -2933,9 +2931,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q28",
     "requiresDiagram": true,
-    "diagramDescription": "I (mA) versus V (volts) graph of a p-n junction diode: reverse bias on the left (V down to –12 V, tiny current), forward bias on the right with current rising steeply near 0.6–0.8 V up to 30 mA.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "I (mA) versus V (volts) graph of a p-n junction diode: reverse bias on the left (V down to –12 V, tiny current), forward bias on the right with current rising steeply near 0.6–0.8 V up to 30 mA."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-11",
@@ -3760,9 +3756,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqSet": "55/3/2",
     "sourcePaper": "CBSE Board 2026 · 55/3/2 · Q8",
     "requiresDiagram": true,
-    "diagramDescription": "Four diode symbols, each with the p-side (triangle base) on the left and the n-side on the right, with potentials: (A) +5 V and +10 V; (B) –1.0 V and –1.5 V; (C) 0 V and 1 V; (D) –2 V and 0 V.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four diode symbols, each with the p-side (triangle base) on the left and the n-side on the right, with potentials: (A) +5 V and +10 V; (B) –1.0 V and –1.5 V; (C) 0 V and 1 V; (D) –2 V and 0 V."
   },
   {
     "id": "C12P-PYQ-2026-55-3-2-18",

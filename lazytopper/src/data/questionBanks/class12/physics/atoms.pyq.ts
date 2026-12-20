@@ -1400,9 +1400,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q10",
     "requiresDiagram": true,
-    "diagramDescription": "Energy level diagram with levels n = 4, 3, 2, 1; arrow II: n = 4 → 3, arrow IV: n = 3 → 2, arrow I: n = 3 → 1 (long arrow at the left), arrow III: n = 2 → 1.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Energy level diagram with levels n = 4, 3, 2, 1; arrow II: n = 4 → 3, arrow IV: n = 3 → 2, arrow I: n = 3 → 1 (long arrow at the left), arrow III: n = 2 → 1."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-30A",
@@ -2398,6 +2396,30 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q30"
+  },
+  {
+    "id": "C12P-PYQ-2025-55-4-2-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Find the ratio of minimum to maximum wavelength of radiations emitted when electron jumps from higher energy state into ground state of hydrogen atom.",
+    "solutionSteps": [
+      "[½ mark] 1/λ = R(1/n_f² – 1/n_i²) with n_f = 1",
+      "[½ mark] λ_max (n_i = 2): 1/λ_max = 3R/4, so λ_max = 4/3R",
+      "[½ mark] λ_min (n_i = ∞): 1/λ_min = R, so λ_min = 1/R",
+      "[½ mark] λ_min/λ_max = 3/4"
+    ],
+    "finalAnswer": "λ_min/λ_max = 3/4",
+    "isCompetencyBased": false,
+    "pyqYear": "2025",
+    "pyqSet": "55/4/2",
+    "sourcePaper": "CBSE Board 2025 · 55/4/2 · Q20"
   },
   {
     "id": "C12P-PYQ-2025-55-4-3-20",

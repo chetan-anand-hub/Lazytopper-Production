@@ -216,6 +216,32 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "solutionFigureSpec": "Vertical Z axis with arrow +Z showing field direction; horizontal planes (equipotentials) drawn with progressively smaller spacing as one moves along −Z."
   },
   {
+    "id": "C12P-SQP-2021-22T1-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Which of the following is NOT the property of equipotential surface?",
+    "options": [
+      "They do not cross each other.",
+      "The rate of change of potential with distance on them is zero.",
+      "For a uniform electric field they are concentric spheres.",
+      "They can be imaginary spheres."
+    ],
+    "answer": "For a uniform electric field they are concentric spheres.",
+    "solutionSteps": [
+      "[1 mark] Option (C): all other statements are correct; in a uniform electric field the equipotential surfaces are planes perpendicular to the field lines, never concentric spheres."
+    ],
+    "finalAnswer": "For a uniform electric field they are concentric spheres.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q1"
+  },
+  {
     "id": "C12P-SQP-2021-22T1-03",
     "classLevel": "12",
     "subject": "Physics",
@@ -371,9 +397,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q33",
     "requiresDiagram": true,
-    "diagramDescription": "Solid sphere (radius R) at the centre, surrounded by a concentric thick shell (inner radius 2R, outer radius 3R); points A, B, C, D marked at the centre, the surface of the inner sphere, a point in the gap region and the outer surface; scale showing R, 2R, 3R.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Solid sphere (radius R) at the centre, surrounded by a concentric thick shell (inner radius 2R, outer radius 3R); points A, B, C, D marked at the centre, the surface of the inner sphere, a point in the gap region and the outer surface; scale showing R, 2R, 3R."
   },
   {
     "id": "C12P-SQP-2021-22T1-46",

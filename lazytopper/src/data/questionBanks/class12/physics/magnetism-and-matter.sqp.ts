@@ -143,7 +143,9 @@ export const C12P_MAGNETISM_AND_MATTER_SQP: C12PRow[] = [
     ],
     "finalAnswer": "(A) 2 × 10³ A/m; (B) 0.50 T; (C) 3.98 × 10⁵ A/m (MS: 1.99 × 10⁵ A/m)",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q27(II)"
+    "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q27(II)",
+    "pinEligible": false,
+    "pinNote": "syllabus-depth"
   },
   {
     "id": "C12P-SQP-2026-27-08",

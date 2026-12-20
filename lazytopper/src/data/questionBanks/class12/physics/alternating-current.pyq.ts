@@ -445,9 +445,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q36B",
     "requiresDiagram": true,
-    "diagramDescription": "Conducting rod PQ sliding on two parallel rails AA′ and CC′ (shorted at A and C) between the poles of a permanent magnet.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Conducting rod PQ sliding on two parallel rails AA′ and CC′ (shorted at A and C) between the poles of a permanent magnet."
   },
   {
     "id": "C12P-PYQ-2020-55-1-2-30",
@@ -2653,9 +2651,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q6",
     "requiresDiagram": true,
-    "diagramDescription": "Triangular current waveform I versus t (peak at T/2, back to zero at T); four voltage-time graphs (A) triangle, (B) triangular up-down, (C) rectangular wave positive then negative, (D) sine-like.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Triangular current waveform I versus t (peak at T/2, back to zero at T); four voltage-time graphs (A) triangle, (B) triangular up-down, (C) rectangular wave positive then negative, (D) sine-like."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-07",
@@ -2795,9 +2791,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q7",
     "requiresDiagram": true,
-    "diagramDescription": "Transformer on a core: primary terminals A, B with 20 turns; secondary tapped at P, Q, R, S with 20, 40 and 60 turns between successive terminals.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Transformer on a core: primary terminals A, B with 20 turns; secondary tapped at P, Q, R, S with 20, 40 and 60 turns between successive terminals."
   },
   {
     "id": "C12P-PYQ-2025-55-2-3-24",

@@ -366,9 +366,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q14",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit between terminals A and B containing resistors 3 Ω, 6 Ω, 8 Ω and 30 Ω arranged in series-parallel combination.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit between terminals A and B containing resistors 3 Ω, 6 Ω, 8 Ω and 30 Ω arranged in series-parallel combination."
   },
   {
     "id": "C12P-SQP-2021-22T1-34",

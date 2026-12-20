@@ -2449,9 +2449,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q11",
     "requiresDiagram": true,
-    "diagramDescription": "Four p-versus-λ graphs: (A) rising straight line, (B) rising convex curve, (C) falling straight line, (D) falling hyperbola.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four p-versus-λ graphs: (A) rising straight line, (B) rising convex curve, (C) falling straight line, (D) falling hyperbola."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-20A",
@@ -2531,7 +2529,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "requiresDiagram": true,
     "diagramDescription": "Graph of V₀ (vertical) versus 1/λ (horizontal): a straight line AB rising steeply from an intercept B on the 1/λ axis.",
     "pinEligible": false,
-    "pinNote": "figure-missing"
+    "pinNote": "diagram-step-missing"
   },
   {
     "id": "C12P-PYQ-2023-55-5-2-30B",
@@ -2639,9 +2637,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/C/1",
     "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q7",
     "requiresDiagram": true,
-    "diagramDescription": "Four P-versus-λ graphs: (a) a rising straight line, (b) a falling hyperbola, (c) a falling straight line, (d) a rising concave-upward curve.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four P-versus-λ graphs: (a) a rising straight line, (b) a falling hyperbola, (c) a falling straight line, (d) a rising concave-upward curve."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-10",
@@ -2762,19 +2758,15 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Einstein's photoelectric equation: hν = φ₀ + ½mv_max² and with φ₀ negligible E = K_max",
       "[½ mark] K_max = p²/2m so p = √(2mE)",
-      "[½ mark] de Broglie relation λ = h/p",
-      "[½ mark] λ = h/√(2mE) and the graph of λ versus E is a decreasing curve (λ ∝ E^(−1/2))"
+      "[½ mark] de Broglie relation λ = h/p, so λ = h/√(2mE)",
+      "[½ mark] Diagram: graph of λ versus E, a decreasing curve (λ ∝ E^(−1/2))"
     ],
     "finalAnswer": "λ = h/√(2mE)",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/C/3",
     "sourcePaper": "CBSE Compartment 2023 · 55/C/3 · Q23",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "solutionFigureSpec": "λ versus E graph: a decreasing curve, falling like E^(−1/2) from large λ at small E towards zero at large E.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "solutionFigureSpec": "λ versus E graph: a decreasing curve, falling like E^(−1/2) from large λ at small E towards zero at large E."
   },
   {
     "id": "C12P-PYQ-2024-55-1-1-11",
@@ -3390,9 +3382,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q8",
     "requiresDiagram": true,
-    "diagramDescription": "V₀ versus υ graph with four parallel, equally inclined straight lines labelled A, B, C, D, cutting the υ-axis at increasing values from A (smallest intercept) to D (largest).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "V₀ versus υ graph with four parallel, equally inclined straight lines labelled A, B, C, D, cutting the υ-axis at increasing values from A (smallest intercept) to D (largest)."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-22",
@@ -3816,9 +3806,7 @@ export const C12P_DUAL_NATURE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of stopping potential V₀ (vertical) versus frequency ν (horizontal): straight line rising from the ν-axis at ν₀ with its extension (dashed) meeting the V₀-axis below origin.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Graph of stopping potential V₀ (vertical) versus frequency ν (horizontal): straight line rising from the ν-axis at ν₀ with its extension (dashed) meeting the V₀-axis below origin."
   },
   {
     "id": "C12P-PYQ-2025-55-2-2-20",

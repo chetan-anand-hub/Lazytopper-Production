@@ -223,6 +223,13 @@ describe("Class 12 Physics (042) bank guards", () => {
     expect(checkC12PRows([good({ keyNote: "Official CBSE key differs: (A) attract each other" })])).toEqual([]);
     expect(checkC12PRows([good({ keyNote: "scheme says A" })])).toHaveLength(1);
     expect(checkC12PRows([good({ pinEligible: false, pinNote: "key-doubtful" })])).toEqual([]);
+    // PHYS-INGEST-3b: official content beyond the 2026-27 depth is kept for practice; a stem that asks the student to draw a
+    // figure, or names "a given circuit" in general, refers to no printed figure (and "show it in figure" is a draw ask)
+    expect(checkC12PRows([good({ pinEligible: false, pinNote: "syllabus-depth" })])).toEqual([]);
+    expect(checkC12PRows([good({ questionText: "Find the field midway between them (drawing a figure)." })])).toHaveLength(1);
+    expect(checkC12PRows([good({ questionText: "Why can a galvanometer not measure the current in a given circuit?" })])).toEqual([]);
+    expect(checkC12PRows([good({ questionText: "Deduce the force and show it in figure.", solutionSteps: ["[1 mark] Diagram: the wires", "[2 marks] b"] })])).toEqual([]);
+    expect(checkC12PRows([good({ questionText: "Find the current in the given circuit." })])).toHaveLength(1);
   });
   it("PHYS-INGEST-3: a changed number is a new question (never merged); the lanes' reprints are named in alsoIn", () => {
     const a = { id: "C12P-PYQ-2020-55-4-1-22", source: "board", pyqYear: "2020", pyqSet: "55/4/1", marks: 3, format: "Short", questionText: "The self inductance of a coil is L0 and resistance R0. When the length is made 2 L0, find the new resistance." };

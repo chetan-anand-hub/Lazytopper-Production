@@ -126,11 +126,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/2",
-    "sourcePaper": "CBSE Board 2019 · 55/1/2 · Q13",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "sourcePaper": "CBSE Board 2019 · 55/1/2 · Q13"
   },
   {
     "id": "C12P-PYQ-2019-55-1-3-12",
@@ -500,11 +496,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/2",
-    "sourcePaper": "CBSE Board 2019 · 55/4/2 · Q13",
-    "requiresDiagram": true,
-    "diagramDescription": "Particle moving along +x with B along –z and E along y.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "sourcePaper": "CBSE Board 2019 · 55/4/2 · Q13"
   },
   {
     "id": "C12P-PYQ-2019-55-4-3-06",
@@ -1040,7 +1032,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Derive the expression for the force acting per unit length between two long straight parallel current carrying conductors. Hence define one ampere.\n(b) Two long parallel straight conductors are placed 12 cm apart in air. They carry equal currents of 3 A each. Find the magnitude and direction of the magnetic field at a point midway between them (drawing a figure) when the currents in them flow in opposite directions.",
     "solutionSteps": [
-      "[½ mark] (a) Diagram showing the two conductors and the directions of fields and forces.",
+      "[½ mark] (a) Diagram: the two conductors with the directions of their magnetic fields and of the forces on them.",
       "[½ mark] Field of conductor 1 at conductor 2: B₁ = μ₀I₁/2πd",
       "[½ mark] F₂₁ = I₂ l₂ B₁ sin 90° = I₂l₂ μ₀I₁/2πd",
       "[½ mark] Force per unit length f = μ₀I₁I₂/2πd",
@@ -1054,11 +1046,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2020",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2020 · 55/3/1 · Q36A",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "solutionFigureSpec": "Two long parallel wires 12 cm apart carrying currents in opposite directions; midpoint P at 6 cm from each; both fields at P shown in the same direction perpendicular to the plane of the wires.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "solutionFigureSpec": "Two long parallel wires 12 cm apart carrying currents in opposite directions; midpoint P at 6 cm from each; both fields at P shown in the same direction perpendicular to the plane of the wires."
   },
   {
     "id": "C12P-PYQ-2020-55-4-1-03",
@@ -2114,9 +2102,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q23B",
     "requiresDiagram": true,
-    "diagramDescription": "Vertical wire BA carrying current I upward; a positively charged particle at distance d to the right of the wire moving downwards with velocity v.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Vertical wire BA carrying current I upward; a positively charged particle at distance d to the right of the wire moving downwards with velocity v."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-29",
@@ -2167,9 +2153,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/5/3",
     "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q23A",
     "requiresDiagram": true,
-    "diagramDescription": "Two identical circular loops of radius R in perpendicular planes (one horizontal P, one vertical Q) sharing the centre O, with the current directions marked by arrows.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two identical circular loops of radius R in perpendicular planes (one horizontal P, one vertical Q) sharing the centre O, with the current directions marked by arrows."
   },
   {
     "id": "C12P-PYQ-2023-55-5-3-23B",
@@ -2193,11 +2177,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/5/3",
-    "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q23B",
-    "requiresDiagram": true,
-    "diagramDescription": "Straight conductor along the x axis carrying current I in the +x direction; the particle at (x, y) moves along +y.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "sourcePaper": "CBSE Board 2023 · 55/5/3 · Q23B"
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-02",
@@ -3046,9 +3026,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q26",
     "requiresDiagram": true,
-    "diagramDescription": "Circular loop (radius 10 cm, centre O, current 1.0 A) in the x-y plane; long straight wire parallel to the x-axis at a distance 20 cm; axes x, y, z shown.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circular loop (radius 10 cm, centre O, current 1.0 A) in the x-y plane; long straight wire parallel to the x-axis at a distance 20 cm; axes x, y, z shown."
   },
   {
     "id": "C12P-PYQ-2024-55-4-2-05",
@@ -3104,9 +3082,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2024 · 55/4/2 · Q25",
     "requiresDiagram": true,
-    "diagramDescription": "Two long insulated wires in the XY plane crossing at origin O: 5 A along +y axis and 3 A along +x axis; points P₁(2 m, 2 m) and P₂(−1 m, 1 m) marked; axes x, y, z shown.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Two long insulated wires in the XY plane crossing at origin O: 5 A along +y axis and 3 A along +x axis; points P₁(2 m, 2 m) and P₂(−1 m, 1 m) marked; axes x, y, z shown."
   },
   {
     "id": "C12P-PYQ-2024-55-4-3-26",
@@ -3132,9 +3108,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2024 · 55/4/3 · Q26",
     "requiresDiagram": true,
-    "diagramDescription": "Straight conductor along X′X carrying current I along +X; point P(0, r) on the Y-axis with charge q moving along +Y with velocity v.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Straight conductor along X′X carrying current I along +X; point P(0, r) on the Y-axis with charge q moving along +Y with velocity v."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-02",
@@ -3783,9 +3757,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q32A",
     "requiresDiagram": true,
-    "diagramDescription": "A proton with velocity V entering from the left, moving along a curved path through points P, Q and R (a hump rising to R).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "A proton with velocity V entering from the left, moving along a curved path through points P, Q and R (a hump rising to R)."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-32B",
@@ -3863,9 +3835,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q23",
     "requiresDiagram": true,
-    "diagramDescription": "Long horizontal wire along x carrying current I towards –x, a positive charge q moving with velocity v towards –x at distance d above it; coordinate axes x (right), y (up), z (out of page).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Long horizontal wire along x carrying current I towards –x, a positive charge q moving with velocity v towards –x at distance d above it; coordinate axes x (right), y (up), z (out of page)."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-03",
@@ -5230,11 +5200,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q25(b)",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "solutionFigureSpec": "Two parallel vertical wires A (left) and B (right), both with current arrows pointing up, separated by d; arrow F_BA on B pointing left towards A and arrow F_AB on A pointing right towards B.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "solutionFigureSpec": "Two parallel vertical wires A (left) and B (right), both with current arrows pointing up, separated by d; arrow F_BA on B pointing left towards A and arrow F_AB on A pointing right towards B."
   },
   {
     "id": "C12P-PYQ-2026-55-2-1-28",
@@ -5704,9 +5670,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q32(b)",
     "requiresDiagram": true,
-    "diagramDescription": "Wire carrying 2.0 A enters a rectangular region (50 cm wide) with B into the page (×), runs along x, turns down 20 cm, then continues along x and leaves the region; axes ĵ up, î to the right, k̂ out of the page.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Wire carrying 2.0 A enters a rectangular region (50 cm wide) with B into the page (×), runs along x, turns down 20 cm, then continues along x and leaves the region; axes ĵ up, î to the right, k̂ out of the page."
   },
   {
     "id": "C12P-PYQ-2026-55-5-2-07",
@@ -5880,7 +5844,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q26(a)",
-    "solutionFigureSpec": "Long solenoid with a rectangular Amperian loop abcd (side cd outside, ab inside) of length h."
+    "solutionFigureSpec": "Long solenoid with a rectangular Amperian loop abcd (side cd outside, ab inside) of length h.",
+    "pinEligible": false,
+    "pinNote": "syllabus-depth"
   },
   {
     "id": "C12P-PYQ-2026-COMPTT-55-7-1-29",

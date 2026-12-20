@@ -382,9 +382,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/3/3",
     "sourcePaper": "CBSE Board 2019 · 55/3/3 · Q9",
     "requiresDiagram": true,
-    "diagramDescription": "Five-capacitor network (15, 5, 10, 10, 20 μF) across a 10 V battery.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Five-capacitor network (15, 5, 10, 10, 20 μF) across a 10 V battery."
   },
   {
     "id": "C12P-PYQ-2019-55-4-1-01B",
@@ -446,9 +444,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/4/3 · Q27A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Potential V versus distance x: straight line rising from 0 at x = 0 to a maximum at x = 1, horizontal from x = 1 to x = 2, straight line falling back to 0 at x = 3",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Potential V versus distance x: straight line rising from 0 at x = 0 to a maximum at x = 1, horizontal from x = 1 to x = 2, straight line falling back to 0 at x = 3"
   },
   {
     "id": "C12P-PYQ-2019-55-4-1-25B",
@@ -840,9 +836,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q35B",
     "requiresDiagram": true,
-    "diagramDescription": "Cube of side 20 cm with one corner at the origin O of the x, y, z axes, faces parallel to the coordinate planes.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Cube of side 20 cm with one corner at the origin O of the x, y, z axes, faces parallel to the coordinate planes."
   },
   {
     "id": "C12P-PYQ-2020-55-2-2-28B",
@@ -867,9 +861,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/2",
     "sourcePaper": "CBSE Board 2020 · 55/2/2 · Q28B",
     "requiresDiagram": true,
-    "diagramDescription": "Capacitors C₁, C₂ in series from A, shorted by a wire; C₃; then C₄, C₅ in series shorted by a wire, reaching B; 5 V battery across A and B.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Capacitors C₁, C₂ in series from A, shorted by a wire; C₃; then C₄, C₅ in series shorted by a wire, reaching B; 5 V battery across A and B."
   },
   {
     "id": "C12P-PYQ-2020-55-2-3-11",
@@ -1549,9 +1541,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q31B",
     "requiresDiagram": true,
-    "diagramDescription": "Equilateral triangle ABC of side 2.0 m with +4.0 µC at A (top), −4.0 µC at B (bottom left) and +2.0 µC at C (bottom right).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Equilateral triangle ABC of side 2.0 m with +4.0 µC at A (top), −4.0 µC at B (bottom left) and +2.0 µC at C (bottom right)."
   },
   {
     "id": "C12P-PYQ-2023-55-3-1-31B",
@@ -1711,9 +1701,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q35",
     "requiresDiagram": true,
-    "diagramDescription": "Network of five capacitors C between points A and B (a bridge-like arrangement with a bottom capacitor); and for the OR part, a parallel plate capacitor with two dielectric slabs, 2K of thickness d/3 and K of thickness 2d/3, in series.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Network of five capacitors C between points A and B (a bridge-like arrangement with a bottom capacitor); and for the OR part, a parallel plate capacitor with two dielectric slabs, 2K of thickness d/3 and K of thickness 2d/3, in series."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-25A",
@@ -2490,9 +2478,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2025 · 55/1/1 · Q29",
     "requiresDiagram": true,
-    "diagramDescription": "RC series circuit: capacitor C and resistor R in series with a battery of emf V through two keys S₁ and S₂ (S₂ connects the capacitor branch for discharge).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "RC series circuit: capacitor C and resistor R in series with a battery of emf V through two keys S₁ and S₂ (S₂ connects the capacitor branch for discharge)."
   },
   {
     "id": "C12P-PYQ-2025-55-1-1-31A",
@@ -2551,9 +2537,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/1/2",
     "sourcePaper": "CBSE Board 2025 · 55/1/2 · Q1",
     "requiresDiagram": true,
-    "diagramDescription": "Four curved equipotential lines labelled 25 V, 20 V, 15 V, 10 V; a charge Q at the lower end with four straight paths A, B, C, D reaching different equipotentials.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Four curved equipotential lines labelled 25 V, 20 V, 15 V, 10 V; a charge Q at the lower end with four straight paths A, B, C, D reaching different equipotentials."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-17B",
@@ -2579,9 +2563,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q17B",
     "requiresDiagram": true,
-    "diagramDescription": "Circuit with three branches between P and Q: top branch cell V in series with R; middle branch cell V in series with capacitor C; bottom branch cell 2V in series with 2R.",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "Circuit with three branches between P and Q: top branch cell V in series with R; middle branch cell V in series with capacitor C; bottom branch cell 2V in series with 2R."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-29",
@@ -2607,9 +2589,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q29",
     "requiresDiagram": true,
-    "diagramDescription": "(ii) Four V-d graphs: (A) concave rising curve, (B) falling straight line, (C) convex rising curve, (D) straight line through origin rising; (iii) parallel plates P (top) and Q (bottom) with line MN and four E-versus-position graphs (A)-(D).",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "diagramDescription": "(ii) Four V-d graphs: (A) concave rising curve, (B) falling straight line, (C) convex rising curve, (D) straight line through origin rising; (iii) parallel plates P (top) and Q (bottom) with line MN and four E-versus-position graphs (A)-(D)."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-31A",

@@ -680,7 +680,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "requiresDiagram": true,
     "diagramDescription": "External magnetic field lines drawn bending around a rectangular sample and passing above and below it, i.e. the lines avoid the sample.",
     "pinEligible": false,
-    "pinNote": "figure-missing"
+    "pinNote": "key-doubtful"
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-1-03",
