@@ -12,9 +12,12 @@ import { c12FullPapers, type C12Product } from "./c12Catalogue";
 export const C12_MATHS_BOARD_DATE = "2027-03-09";
 /** CHEM-PRODUCT-1: the same date sheet puts Chemistry (043) on Sat 27 Feb 2027, 10:30 am - 1:30 pm (careers360 / adda247 copies of it). */
 export const C12_CHEM_BOARD_DATE = "2027-02-27";
+/** PHYS-PRODUCT-1: the same date sheet puts Physics (042) on Tue 16 Feb 2027, 10:30 am - 1:30 pm, the first day of the Class 12 theory
+ *  exams (careers360 / adda247 copies of it, read 21 Dec 2026). */
+export const C12_PHYS_BOARD_DATE = "2027-02-16";
 /** A product's board date. */
 export function c12BoardDate(product: C12Product): string {
-  return product === "chemistry" ? C12_CHEM_BOARD_DATE : C12_MATHS_BOARD_DATE;
+  return product === "chemistry" ? C12_CHEM_BOARD_DATE : product === "physics" ? C12_PHYS_BOARD_DATE : C12_MATHS_BOARD_DATE;
 }
 
 export interface C12ScheduleRow {

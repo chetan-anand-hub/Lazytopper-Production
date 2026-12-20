@@ -40,6 +40,10 @@ const PACK_PRODUCTS = Object.freeze({
   // packId `test_series_c12_chem:all`, valid till 31 Mar 2027. Never covered by (and never covering) a Maths series or any Class 10 SKU.
   // NOT on sale until TS_C12_ENABLED=1 AND TS_C12_CHEM_ENABLED=1 (c12SeriesOnSale).
   test_series_c12_chem: Object.freeze({ priceInr: 1499, needsTarget: null }),
+  // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): Class 12 Physics Test Series (042), a FOURTH separate Class 12 product, exactly as
+  // Chemistry: Rs 1,499 + GST, packId `test_series_c12_phys:all`, valid till 31 Mar 2027. Never covered by (and never covering) another
+  // series or any Class 10 SKU. NOT on sale until TS_C12_ENABLED=1 AND TS_C12_PHYS_ENABLED=1 AND a Physics paper is pinned.
+  test_series_c12_phys: Object.freeze({ priceInr: 1499, needsTarget: null }),
 });
 
 /** C12-TS-SERVER-1: the two Class 12 Maths Test Series SKUs, and the manifest `family` each one's papers carry. */
@@ -47,6 +51,7 @@ const C12_SERIES = Object.freeze({
   test_series_c12_std: Object.freeze({ family: 'c12-std', label: 'Class 12 Maths Test Series \u2014 Standard' }),
   test_series_c12_app: Object.freeze({ family: 'c12-app', label: 'Class 12 Maths Test Series \u2014 Applied' }),
   test_series_c12_chem: Object.freeze({ family: 'c12-chem', label: 'Class 12 Chemistry Test Series (043)' }), // CHEM-PRODUCT-1
+  test_series_c12_phys: Object.freeze({ family: 'c12-phys', label: 'Class 12 Physics Test Series (042)' }), // PHYS-PRODUCT-1
 });
 const isC12SeriesSku = (sku) => typeof sku === 'string' && Object.prototype.hasOwnProperty.call(C12_SERIES, sku);
 /** The one packId of a Class 12 series SKU (`<sku>:all`). */
@@ -143,7 +148,15 @@ function c12SeriesOnSale(sku, env = process.env, opts = {}) {
     const pinned = typeof opts.chemPinned === 'number' ? opts.chemPinned : c12ChemPapersPinned();
     if (!(pinned > 0)) return false;
   }
-  const sw = sku === 'test_series_c12_std' ? 'TS_C12_STD_DISABLED' : sku === 'test_series_c12_app' ? 'TS_C12_APP_DISABLED' : 'TS_C12_CHEM_DISABLED';
+  // PHYS-PRODUCT-1: Physics (042), the same three locks as Chemistry: TS_C12_PHYS_ENABLED=1 (default OFF) and at least one Physics paper
+  // pinned in server/data/testSeriesPapersC12Phys.json (`opts.physPinned` in tests). Until PHYS-PAPERS-1 lands that file, never on sale.
+  if (sku === 'test_series_c12_phys') {
+    if (String((env && env.TS_C12_PHYS_ENABLED) || '').trim() !== '1') return false;
+    const pinned = typeof opts.physPinned === 'number' ? opts.physPinned : c12PhysPapersPinned();
+    if (!(pinned > 0)) return false;
+  }
+  const sw = sku === 'test_series_c12_std' ? 'TS_C12_STD_DISABLED' : sku === 'test_series_c12_app' ? 'TS_C12_APP_DISABLED'
+    : sku === 'test_series_c12_phys' ? 'TS_C12_PHYS_DISABLED' : 'TS_C12_CHEM_DISABLED';
   return !/^(1|true|on|yes)$/i.test(String((env && env[sw]) || '').trim());
 }
 
@@ -158,6 +171,19 @@ function c12ChemPapersPinned() {
     chemPinnedCache = 0;
   }
   return chemPinnedCache;
+}
+
+/** PHYS-PRODUCT-1: how many Class 12 Physics papers the server manifest pins (family c12-phys). Absent / unreadable file = 0. Read once. */
+let physPinnedCache = null;
+function c12PhysPapersPinned() {
+  if (physPinnedCache !== null) return physPinnedCache;
+  try {
+    const raw = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', 'data', 'testSeriesPapersC12Phys.json'), 'utf8'));
+    physPinnedCache = Array.isArray(raw) ? raw.filter((p) => p && p.family === 'c12-phys' && Array.isArray(p.questionIds) && p.questionIds.length > 0).length : 0;
+  } catch {
+    physPinnedCache = 0;
+  }
+  return physPinnedCache;
 }
 
 /**
@@ -293,4 +319,5 @@ module.exports = {
   c12PackIdOf,
   c12SeriesOnSale,
   c12ChemPapersPinned,
+  c12PhysPapersPinned,
 };

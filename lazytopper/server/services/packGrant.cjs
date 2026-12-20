@@ -60,7 +60,7 @@ function coveringPackIds(sku, target) {
   // TS-PACK-1: the Test Series Pack is covered by nothing but itself (it is NOT the bundle's fallback below).
   if (sku === 'test_series') return ['test_series:all'];
   // C12-TS-SERVER-1: a Class 12 series is covered by nothing but its own packId (Board Pass / Class 10 series / the other family never cover it).
-  if (sku === 'test_series_c12_std' || sku === 'test_series_c12_app' || sku === 'test_series_c12_chem') return [`${sku}:all`]; // CHEM-PRODUCT-1: + Chemistry
+  if (sku === 'test_series_c12_std' || sku === 'test_series_c12_app' || sku === 'test_series_c12_chem' || sku === 'test_series_c12_phys') return [`${sku}:all`]; // CHEM-PRODUCT-1: + Chemistry; PHYS-PRODUCT-1: + Physics
   if (sku === 'pack_subject') return [...subjectIds(target), bundle];
   return [bundle, ...PACK_SUBJECTS.flatMap(subjectIds)];
 }

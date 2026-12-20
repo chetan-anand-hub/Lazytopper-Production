@@ -170,12 +170,15 @@ const FAMILIES = Object.freeze({
   'c12-app': Object.freeze({ sku: 'test_series_c12_app', packId: c12PackIdOf('test_series_c12_app'), freeField: 'testSeriesFreeTestC12App', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12, productId: 'c12_test_series_241' }),
   // CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): Class 12 Chemistry (043), its own pack, free-test pin and product - never a Maths family's.
   'c12-chem': Object.freeze({ sku: 'test_series_c12_chem', packId: c12PackIdOf('test_series_c12_chem'), freeField: 'testSeriesFreeTestC12Chem', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12, examSubject: 'chemistry', productId: 'c12_test_series_043' }),
+  // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): Class 12 Physics (042), its own pack, free-test pin and product - never another family's.
+  // Registering it here is what makes examSubjectOfPaper stamp its papers 'physics' (PHYS-GRADER-1's rules reach Chapter Test + Full Mock).
+  'c12-phys': Object.freeze({ sku: 'test_series_c12_phys', packId: c12PackIdOf('test_series_c12_phys'), freeField: 'testSeriesFreeTestC12Phys', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12, examSubject: 'physics', productId: 'c12_test_series_042' }),
 });
 const DEFAULT_FAMILY = 'test_series';
 const familyOfPaper = (paper) => (paper && typeof paper.family === 'string' && Object.prototype.hasOwnProperty.call(FAMILIES, paper.family) ? paper.family : DEFAULT_FAMILY);
 const isC12Paper = (paper) => FAMILIES[familyOfPaper(paper)].examClass === 12;
 /** CHEM-PRODUCT-1: the family each Class 12 product tag requires (key "TS12<T>-", worksheet prefix "<ct|fm>-c12<t>-"). */
-const FAMILY_OF_C12_TAG = Object.freeze({ S: 'c12-std', A: 'c12-app', C: 'c12-chem' });
+const FAMILY_OF_C12_TAG = Object.freeze({ S: 'c12-std', A: 'c12-app', C: 'c12-chem', P: 'c12-phys' }); // PHYS-PRODUCT-1: + P
 /** True unless the key or prefix names a Class 12 product tag whose family differs from `family` (a tagless paper: true). PURE. */
 function familyMatchesTag(key, prefix, family) {
   const tags = [];
@@ -225,6 +228,8 @@ const C12_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC1
 const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH]);
 /** CHEM-PRODUCT-1: the Class 12 Chemistry manifest (lane CHEM-PAPERS, family "c12-chem"). ABSENT = no Chemistry papers (skipped quietly). */
 const C12_CHEM_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12Chem.json');
+/** PHYS-PRODUCT-1: the Class 12 Physics manifest (lane PHYS-PAPERS-1, family "c12-phys"). ABSENT = no Physics papers (skipped quietly). */
+const C12_PHYS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12Phys.json');
 /**
  * C12-PAPER-VERSION-1: the Class 12 RETIRED paper versions. A Class 12 paper is re-pinned by regenerating its manifest in place (same
  * key, same prefix, no version marker in the worksheet id), so a sitting minted on the OLD pins would submit ids the new entry no
@@ -234,8 +239,8 @@ const C12_CHEM_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPap
  * WHICH ids are admitted, never how they are graded. ABSENT = no retired versions.
  */
 const C12_HISTORY_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12History.json');
-const OPTIONAL_MANIFEST_FILES = Object.freeze([C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH, C12_HISTORY_MANIFEST_PATH]);
-const ALL_MANIFEST_FILES = Object.freeze([...MANIFEST_FILES, C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH, C12_HISTORY_MANIFEST_PATH]);
+const OPTIONAL_MANIFEST_FILES = Object.freeze([C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH, C12_PHYS_MANIFEST_PATH, C12_HISTORY_MANIFEST_PATH]);
+const ALL_MANIFEST_FILES = Object.freeze([...MANIFEST_FILES, C12_MANIFEST_PATH, C12_CHEM_MANIFEST_PATH, C12_PHYS_MANIFEST_PATH, C12_HISTORY_MANIFEST_PATH]);
 
 /** ★ THE MANIFEST FIELD NAMES - in ONE place. */
 const F = Object.freeze({
@@ -1598,6 +1603,7 @@ module.exports = {
   C12_PHYS_FAMILY,
   C12_MANIFEST_PATH,
   C12_CHEM_MANIFEST_PATH,
+  C12_PHYS_MANIFEST_PATH,
   C12_HISTORY_MANIFEST_PATH,
   CHECKS_PER_PAPER,
   CHECKS_FIELD,
