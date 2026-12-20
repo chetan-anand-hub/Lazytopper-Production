@@ -11,6 +11,7 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| authored | 502 | 1152 | 870 | 76% |
 | CBSE 2018 55/1 | 23 | 64 | 12 | 19% |
 | CBSE 2019 55/1/1 | 24 | 64 | 10 | 16% |
 | CBSE 2019 55/1/2 | 10 | 21 | 0 | 0% |
@@ -156,17 +157,17 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 1354 | 256 | 256 | 245 |
-| B (2 marks) | 793 | 209 | 418 | 20 |
-| C (3 marks) | 922 | 281 | 843 | 42 |
-| D (4 marks) | 88 | 79 | 316 | 29 |
-| E (5 marks) | 350 | 109 | 545 | 30 |
+| A (1 mark) | 1568 | 346 | 346 | 245 |
+| B (2 marks) | 869 | 259 | 518 | 20 |
+| C (3 marks) | 1029 | 361 | 1083 | 42 |
+| D (4 marks) | 148 | 139 | 556 | 29 |
+| E (5 marks) | 395 | 149 | 745 | 30 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Electric Charges and Fields | I-II | 232 | 71 | 170 |
-| Electrostatic Potential and Capacitance | I-II | 280 | 90 | 261 |
-| Current Electricity | I-II | 339 | 104 | 271 |
+| Electric Charges and Fields | I-II | 383 | 164 | 434 |
+| Electrostatic Potential and Capacitance | I-II | 448 | 193 | 539 |
+| Current Electricity | I-II | 522 | 228 | 599 |
 | Moving Charges and Magnetism | III-IV | 326 | 98 | 221 |
 | Magnetism and Matter | III-IV | 106 | 18 | 44 |
 | Electromagnetic Induction | III-IV | 225 | 74 | 173 |
@@ -185,13 +186,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 1109 | 224 | 224 |
-| B (2 marks) | 5 | 716 | 188 | 376 |
-| C (3 marks) | 7 | 810 | 254 | 762 |
-| D (4 marks) | 2 | 58 | 57 | 228 |
-| E (5 marks) | 3 | 217 | 81 | 405 |
+| A (1 mark) | 16 | 1323 | 314 | 314 |
+| B (2 marks) | 5 | 792 | 238 | 476 |
+| C (3 marks) | 7 | 917 | 334 | 1002 |
+| D (4 marks) | 2 | 118 | 117 | 468 |
+| E (5 marks) | 3 | 262 | 121 | 605 |
 
-Pinnable families (an OR pair is one): 2910; CBQ families: 804 (1995 marks).
+Pinnable families (an OR pair is one): 3412; CBQ families: 1124 (2865 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
-The same conditions hold up to 348 papers (headroom).
+The same conditions hold up to 500 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
