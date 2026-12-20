@@ -11,6 +11,7 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| authored | 469 | 1107 | 729 | 66% |
 | CBSE 2018 55/1 | 23 | 64 | 12 | 19% |
 | CBSE 2019 55/1/1 | 24 | 64 | 10 | 16% |
 | CBSE 2019 55/1/2 | 10 | 21 | 0 | 0% |
@@ -156,11 +157,11 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 1354 | 256 | 256 | 245 |
-| B (2 marks) | 793 | 209 | 418 | 20 |
-| C (3 marks) | 922 | 281 | 843 | 42 |
-| D (4 marks) | 88 | 79 | 316 | 29 |
-| E (5 marks) | 350 | 109 | 545 | 30 |
+| A (1 mark) | 1539 | 320 | 320 | 245 |
+| B (2 marks) | 876 | 251 | 502 | 20 |
+| C (3 marks) | 1016 | 345 | 1035 | 42 |
+| D (4 marks) | 149 | 140 | 560 | 29 |
+| E (5 marks) | 396 | 138 | 690 | 30 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
@@ -171,9 +172,9 @@ delivered. No label is changed to reach a target. Owner ruling
 | Magnetism and Matter | III-IV | 106 | 18 | 44 |
 | Electromagnetic Induction | III-IV | 225 | 74 | 173 |
 | Alternating Current | III-IV | 245 | 69 | 147 |
-| Electromagnetic Waves | V-VI | 209 | 27 | 58 |
-| Ray Optics and Optical Instruments | V-VI | 401 | 140 | 419 |
-| Wave Optics | V-VI | 223 | 46 | 133 |
+| Electromagnetic Waves | V-VI | 300 | 74 | 210 |
+| Ray Optics and Optical Instruments | V-VI | 654 | 279 | 788 |
+| Wave Optics | V-VI | 348 | 120 | 341 |
 | Dual Nature of Radiation and Matter | VII-VIII | 298 | 67 | 158 |
 | Atoms | VII-VIII | 224 | 48 | 117 |
 | Nuclei | VII-VIII | 155 | 29 | 72 |
@@ -185,13 +186,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 1109 | 224 | 224 |
-| B (2 marks) | 5 | 716 | 188 | 376 |
-| C (3 marks) | 7 | 810 | 254 | 762 |
-| D (4 marks) | 2 | 58 | 57 | 228 |
-| E (5 marks) | 3 | 217 | 81 | 405 |
+| A (1 mark) | 16 | 1294 | 288 | 288 |
+| B (2 marks) | 5 | 799 | 230 | 460 |
+| C (3 marks) | 7 | 904 | 318 | 954 |
+| D (4 marks) | 2 | 119 | 118 | 472 |
+| E (5 marks) | 3 | 263 | 110 | 550 |
 
-Pinnable families (an OR pair is one): 2910; CBQ families: 804 (1995 marks).
+Pinnable families (an OR pair is one): 3379; CBQ families: 1064 (2724 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
-The same conditions hold up to 348 papers (headroom).
+The same conditions hold up to 500 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
