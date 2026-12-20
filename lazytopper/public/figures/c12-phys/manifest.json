@@ -4286,6 +4286,41 @@
       "sha256": "23bd4f4c217f5fc4944388e5f56867e86b1fe303e5e4bfa29f9c2ac576857807"
     },
     {
+      "rowId": "C12P-LT-CUR-034",
+      "kind": "svg",
+      "file": "/figures/c12-phys/C12P-LT-CUR-034.svg",
+      "sourceSvg": "figs/cur-c3.svg",
+      "sha256": "10f01fab6e8b19b392de46cbd3d386622bb45f21e8b6a358fcba352ba8e596a2"
+    },
+    {
+      "rowId": "C12P-LT-CUR-038",
+      "kind": "svg",
+      "file": "/figures/c12-phys/C12P-LT-CUR-038.svg",
+      "sourceSvg": "figs/cur-c7.svg",
+      "sha256": "a4e0373da15e697f289cf189f5bdc9d0c21ac407549188a76c9fc3edf1ffeb13"
+    },
+    {
+      "rowId": "C12P-LT-CUR-041",
+      "kind": "svg",
+      "file": "/figures/c12-phys/C12P-LT-CUR-041.svg",
+      "sourceSvg": "figs/cur-c10.svg",
+      "sha256": "9a39e5c999d70657e3df1fb32b3eb7e6e883978b80c7dd1cfe5b475278f02cef"
+    },
+    {
+      "rowId": "C12P-LT-ECF-028",
+      "kind": "svg",
+      "file": "/figures/c12-phys/C12P-LT-ECF-028.svg",
+      "sourceSvg": "figs/ecf-c2.svg",
+      "sha256": "f38033047328b1a5f20d0950ab3153df4dbcae1cf7fe44c4909ef22187e7ea22"
+    },
+    {
+      "rowId": "C12P-LT-EPC-035",
+      "kind": "svg",
+      "file": "/figures/c12-phys/C12P-LT-EPC-035.svg",
+      "sourceSvg": "figs/epc-c7.svg",
+      "sha256": "6f828ed50cbda4f251f355217d914f6857eb71a1b0cac98c90cc7b65deedb75e"
+    },
+    {
       "rowId": "C12P-NCERT-1-eg-4",
       "kind": "page-crop",
       "file": "/figures/c12-phys/C12P-NCERT-1-eg-4.webp",
