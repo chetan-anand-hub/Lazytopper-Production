@@ -324,19 +324,16 @@ test('golden fixture: ≥ 12 Physics answers on real bank rows (fields verbatim)
   const req = E.buildRequest(spec, spec.items, null);
   assert.deepEqual(req.lazytopperTestSeriesCheck, { paperKey: 'TS12P-FM-EVAL', examClass: 12, examSubject: 'physics' });
   assert.ok(req.__payload.questions.some((q) => q.solutionFigureSpec), 'figure specs travel as the app sends them');
-  // every question field is copied verbatim from the Class 12 Physics bank (src/data/questionBanks/class12/physics/*.ts, JSON literals)
-  const dir = path.join(__dirname, '..', '..', 'src', 'data', 'questionBanks', 'class12', 'physics');
-  const bank = new Map();
-  for (const f of fs.readdirSync(dir).filter((x) => /\.(pyq|sqp|ncert|exemplar|cbq)\.ts$/.test(x))) {
-    const m = fs.readFileSync(path.join(dir, f), 'utf8').match(/=\s*(\[[\s\S]*\])\s*(?:as const)?\s*;?\s*$/);
-    for (const r of JSON.parse(m[1])) bank.set(r.id, r);
-  }
+  // every question is filled at load from the CURRENT Class 12 Physics bank row (fixture "bank": "c12-physics"), so a later fix to a
+  // row (symbols, scheme) reaches the eval with no fixture edit; the fixture itself carries no question text to go stale.
+  const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'scripts', 'grading', 'c12Eval.physics.typed.json'), 'utf8'));
+  assert.equal(raw.bank, 'c12-physics');
+  assert.ok(raw.items.every((it) => it.question === undefined), 'no copied question fields in the fixture');
+  const bank = E.physicsBankRows();
   for (const it of spec.items) {
     const row = bank.get(it.questionId);
     assert.ok(row, it.questionId + ' is a bank row');
-    for (const k of ['questionText', 'marks', 'solutionSteps', 'finalAnswer', 'options', 'answer', 'solutionFigureSpec']) {
-      assert.deepEqual(it.question[k], row[k], it.questionId + '.' + k);
-    }
+    for (const k of E.BANK_QUESTION_FIELDS) assert.deepEqual(it.question[k], row[k] == null ? undefined : row[k], it.questionId + '.' + k);
     assert.ok(typeof it.expected.marks === 'number' && it.expected.marks <= row.marks, it.questionId + ' expected marks');
   }
   const notes = spec.items.map((it) => it.note).join('\n');

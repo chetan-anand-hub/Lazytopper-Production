@@ -1,7 +1,8 @@
 {
- "_about": "PHYS-GRADER-1 typed fixture: 22 Class 12 Physics (042) answers to real bank questions (question fields copied verbatim from src/data/questionBanks/class12/physics, solutionFigureSpec included) — correct answers, a consistent alternative sign convention, a mixed-convention sign error, missing units, significant figures, a ray diagram without arrows, an ECF case, wrong formulae, a wrong circuit, a missing and a wrong direction, a graph with unnamed axes, an MCQ right and wrong, and the P13 physical-sense cases (an absurd magnitude, a dimensionally wrong formula, a wrong-physics statement, a valid alternative method, correct everyday wording). Figures are DESCRIBED in brackets in the typed answer (a photographed run is the stronger test of P7/P9/P10). expected = examiner-derived marks from each row's stored scheme and server/grading/c12PhysConventions.md; range = the band an examiner could defensibly award. Each item is graded as its own Class 12 Physics Test Series paper of one question (examSubject physics, the admission of the c12-phys family).",
+ "_about": "PHYS-GRADER-1 typed fixture: 22 Class 12 Physics (042) answers to real bank questions (each question is filled at load from the CURRENT src/data/questionBanks/class12/physics row named by questionId — \"bank\": \"c12-physics\", c12Eval.mjs loadInput — so a later fix to a row needs no fixture edit) — correct answers, a consistent alternative sign convention, a mixed-convention sign error, missing units, significant figures, a ray diagram without arrows, an ECF case, wrong formulae, a wrong circuit, a missing and a wrong direction, a graph with unnamed axes, an MCQ right and wrong, and the P13 physical-sense cases (an absurd magnitude, a dimensionally wrong formula, a wrong-physics statement, a valid alternative method, correct everyday wording). Figures are DESCRIBED in brackets in the typed answer (a photographed run is the stronger test of P7/P9/P10). expected = examiner-derived marks from each row's stored scheme and server/grading/c12PhysConventions.md; range = the band an examiner could defensibly award. Each item is graded as its own Class 12 Physics Test Series paper of one question (examSubject physics, the admission of the c12-phys family).",
  "kind": "typed",
  "name": "phys22",
+ "bank": "c12-physics",
  "paperKey": "TS12P-FM-EVAL",
  "worksheetId": "fm-tsc12p-eval--phys22",
  "subject": "Physics",
@@ -9,22 +10,6 @@
  "items": [
   {
    "questionId": "C12P-PYQ-2019-55-4-1-09B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-ray-optics",
-    "subtopic": "Reflection by spherical mirrors and the mirror formula",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
-    "solutionSteps": [
-     "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm",
-     "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-     "[½ mark] 1/(–15) = 1/(3u) + 1/u",
-     "[½ mark] u = –20 cm (object 20 cm from the mirror)"
-    ],
-    "finalAnswer": "Object distance = 20 cm in front of the mirror"
-   },
    "studentAnswer": "The image is real, so it is inverted: m = −v/u = −3, so v = 3u.\nf = −15 cm (concave mirror).\nMirror formula: 1/f = 1/v + 1/u\n−1/15 = 1/(3u) + 1/u = 4/(3u)\n3u = −60, u = −20 cm.\nThe object is 20 cm in front of the mirror.",
    "expected": {
     "marks": 2
@@ -34,22 +19,6 @@
   },
   {
    "questionId": "C12P-PYQ-2019-55-4-1-09B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-ray-optics",
-    "subtopic": "Reflection by spherical mirrors and the mirror formula",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
-    "solutionSteps": [
-     "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm",
-     "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-     "[½ mark] 1/(–15) = 1/(3u) + 1/u",
-     "[½ mark] u = –20 cm (object 20 cm from the mirror)"
-    ],
-    "finalAnswer": "Object distance = 20 cm in front of the mirror"
-   },
    "studentAnswer": "Real image three times the size, so v = 3u.\nf = +15 cm.\n1/f = 1/v + 1/u\n1/15 = 1/(3u) + 1/u = 4/(3u)\n3u = 60, u = +20 cm.\nThe object distance is 20 cm.",
    "expected": {
     "marks": 2
@@ -59,22 +28,6 @@
   },
   {
    "questionId": "C12P-PYQ-2019-55-4-1-09B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-ray-optics",
-    "subtopic": "Reflection by spherical mirrors and the mirror formula",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
-    "solutionSteps": [
-     "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm",
-     "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-     "[½ mark] 1/(–15) = 1/(3u) + 1/u",
-     "[½ mark] u = –20 cm (object 20 cm from the mirror)"
-    ],
-    "finalAnswer": "Object distance = 20 cm in front of the mirror"
-   },
    "studentAnswer": "f = −15 cm (concave mirror).\nm = −v/u = 3, so v = −3u.\n1/f = 1/v + 1/u\n−1/15 = 1/(−3u) + 1/u = 2/(3u)\nu = −10 cm.\nThe object is 10 cm from the mirror.",
    "expected": {
     "marks": 0.5,
@@ -88,22 +41,6 @@
   },
   {
    "questionId": "C12P-PYQ-2019-55-4-1-09B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-ray-optics",
-    "subtopic": "Reflection by spherical mirrors and the mirror formula",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
-    "solutionSteps": [
-     "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm",
-     "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-     "[½ mark] 1/(–15) = 1/(3u) + 1/u",
-     "[½ mark] u = –20 cm (object 20 cm from the mirror)"
-    ],
-    "finalAnswer": "Object distance = 20 cm in front of the mirror"
-   },
    "studentAnswer": "m = −3 (real image), so v = 3u. f = −15 cm.\n1/f = 1/v + 1/u\n−1/15 = 1/(3u) + 1/u = 4/(3u)\nu = −20",
    "expected": {
     "marks": 1.5
@@ -113,22 +50,6 @@
   },
   {
    "questionId": "C12P-PYQ-2023-55-1-3-22",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-atoms",
-    "subtopic": "Hydrogen line spectra (qualitative)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "The ground state energy of hydrogen atom is −13.6 eV in Bohr model. An electron makes a transition from an energy level of −1.51 eV to that of −3.4 eV. Calculate the wavelength of the spectral line emitted.",
-    "solutionSteps": [
-     "[½ mark] ΔE = E₂ − E₁ = (−1.51) − (−3.4) eV",
-     "[½ mark] ΔE = 1.89 eV = 1.89 × 1.6×10⁻¹⁹ J",
-     "[½ mark] ΔE = hc/λ",
-     "[½ mark] λ = hc/ΔE = (6.63×10⁻³⁴ × 3×10⁸)/(1.89 × 1.6×10⁻¹⁹) = 6.58 × 10⁻⁷ m = 658 nm"
-    ],
-    "finalAnswer": "λ ≈ 658 nm"
-   },
    "studentAnswer": "ΔE = (−1.51) − (−3.4) = 1.89 eV = 1.89 × 1.6 × 10⁻¹⁹ J = 3.024 × 10⁻¹⁹ J\nΔE = hc/λ\nλ = hc/ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(3.024 × 10⁻¹⁹) = 6.6 × 10⁻⁷ m",
    "expected": {
     "marks": 2
@@ -138,22 +59,6 @@
   },
   {
    "questionId": "C12P-PYQ-2023-55-1-3-22",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-atoms",
-    "subtopic": "Hydrogen line spectra (qualitative)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "The ground state energy of hydrogen atom is −13.6 eV in Bohr model. An electron makes a transition from an energy level of −1.51 eV to that of −3.4 eV. Calculate the wavelength of the spectral line emitted.",
-    "solutionSteps": [
-     "[½ mark] ΔE = E₂ − E₁ = (−1.51) − (−3.4) eV",
-     "[½ mark] ΔE = 1.89 eV = 1.89 × 1.6×10⁻¹⁹ J",
-     "[½ mark] ΔE = hc/λ",
-     "[½ mark] λ = hc/ΔE = (6.63×10⁻³⁴ × 3×10⁸)/(1.89 × 1.6×10⁻¹⁹) = 6.58 × 10⁻⁷ m = 658 nm"
-    ],
-    "finalAnswer": "λ ≈ 658 nm"
-   },
    "studentAnswer": "ΔE = −1.51 − (−3.4) = 1.89 eV\nΔE = 1.89 × 1.6 × 10⁻¹⁹ J\nE = hc/λ so λ = hc/ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(1.89 × 1.6 × 10⁻¹⁹)\nλ = 658",
    "expected": {
     "marks": 1.5
@@ -163,21 +68,6 @@
   },
   {
    "questionId": "C12P-PYQ-2019-55-2-1-09A",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-ray-optics",
-    "subtopic": "Astronomical telescopes (refracting and reflecting)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "Draw the ray diagram of an astronomical telescope showing image formation in the normal adjustment position. Write the expression for its magnifying power.",
-    "solutionSteps": [
-     "[1½ marks] Diagram: ray diagram in normal adjustment with arrows and labels (objective, eyepiece, final image at infinity)",
-     "[½ mark] Magnifying power m = f0/fe"
-    ],
-    "finalAnswer": "m = f0/fe",
-    "solutionFigureSpec": "Objective and eyepiece lenses separated by f0 + fe; parallel rays from a distant object converge at the common focal point and emerge parallel from the eyepiece."
-   },
    "studentAnswer": "[Ray diagram drawn: an objective lens and an eyepiece on a common principal axis, separated by f₀ + fₑ. Parallel rays from the distant object pass through the objective and converge at the common focal point, then emerge parallel from the eyepiece; the final image is at infinity. Objective, eyepiece, f₀ and fₑ are labelled. NO arrowheads are drawn on any of the rays.]\nMagnifying power m = f₀/fₑ",
    "expected": {
     "marks": 1.5
@@ -187,23 +77,6 @@
   },
   {
    "questionId": "C12P-PYQ-2023-55-4-1-28A",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-alternating-current",
-    "subtopic": "Reactance and impedance",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "questionText": "(a) A resistor of 30 Ω and a capacitor of (250/π) μF are connected in series to a 200 V, 50 Hz ac source. Calculate (i) the current in the circuit, and (ii) voltage drops across the resistor and the capacitor. (iii) Is the algebraic sum of these voltages more than the source voltage ? If yes, solve the paradox.",
-    "solutionSteps": [
-     "[1 mark] (i) ω = 2πν = 100π rad/s; X_C = 1/(ωC) = 1/(100π × (250/π)×10⁻⁶) = 40 Ω; Z = √(R² + X_C²) = √(30² + 40²) = 50 Ω; I_rms = V_rms / Z = 200 / 50 = 4 A.",
-     "[½ mark] (ii) Voltage drop across capacitor: V_C = I_rms X_C = 4 × 40 = 160 V.",
-     "[½ mark] Voltage drop across resistor: V_R = I_rms R = 4 × 30 = 120 V.",
-     "[½ mark] (iii) Yes, the algebraic sum V_R + V_C = 280 V is more than the source voltage of 200 V. This paradox is resolved because V_R and V_C are out of phase by 90°.",
-     "[½ mark] Using phasor addition: V = √(V_R² + V_C²) = √(120² + 160²) = √(14400 + 25600) = 200 V, which equals the source voltage."
-    ],
-    "finalAnswer": "(i) 4 A; (ii) V_R = 120 V, V_C = 160 V; (iii) Yes (280 V > 200 V), resolved by phasor sum √(V_R² + V_C²) = 200 V"
-   },
    "studentAnswer": "(i) ω = 2πν = 100π rad/s\nX_C = 1/(ωC) = 1/(100π × (250/π) × 10⁻⁶) = 1/(25000 × 10⁻⁶) = 4 Ω\nZ = √(R² + X_C²) = √(30² + 4²) = √916 ≈ 30.3 Ω\nI = V/Z = 200/30.3 ≈ 6.6 A\n(ii) V_C = I X_C = 6.6 × 4 = 26.4 V; V_R = I R = 6.6 × 30 = 198 V\n(iii) V_R + V_C = 224.4 V, which is more than 200 V. Yes. The paradox: V_R is in phase with the current while V_C lags it by 90°, so the voltages add as phasors: V = √(V_R² + V_C²) = √(198² + 26.4²) ≈ 200 V, the source voltage.",
    "expected": {
     "marks": 2,
@@ -217,23 +90,6 @@
   },
   {
    "questionId": "C12P-PYQ-2023-55-4-1-28A",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-alternating-current",
-    "subtopic": "Reactance and impedance",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "questionText": "(a) A resistor of 30 Ω and a capacitor of (250/π) μF are connected in series to a 200 V, 50 Hz ac source. Calculate (i) the current in the circuit, and (ii) voltage drops across the resistor and the capacitor. (iii) Is the algebraic sum of these voltages more than the source voltage ? If yes, solve the paradox.",
-    "solutionSteps": [
-     "[1 mark] (i) ω = 2πν = 100π rad/s; X_C = 1/(ωC) = 1/(100π × (250/π)×10⁻⁶) = 40 Ω; Z = √(R² + X_C²) = √(30² + 40²) = 50 Ω; I_rms = V_rms / Z = 200 / 50 = 4 A.",
-     "[½ mark] (ii) Voltage drop across capacitor: V_C = I_rms X_C = 4 × 40 = 160 V.",
-     "[½ mark] Voltage drop across resistor: V_R = I_rms R = 4 × 30 = 120 V.",
-     "[½ mark] (iii) Yes, the algebraic sum V_R + V_C = 280 V is more than the source voltage of 200 V. This paradox is resolved because V_R and V_C are out of phase by 90°.",
-     "[½ mark] Using phasor addition: V = √(V_R² + V_C²) = √(120² + 160²) = √(14400 + 25600) = 200 V, which equals the source voltage."
-    ],
-    "finalAnswer": "(i) 4 A; (ii) V_R = 120 V, V_C = 160 V; (iii) Yes (280 V > 200 V), resolved by phasor sum √(V_R² + V_C²) = 200 V"
-   },
    "studentAnswer": "(i) ω = 100π rad/s, X_C = 1/(ωC) = 1/(100π × 250/π × 10⁻⁶) = 40 Ω\nZ = R + X_C = 30 + 40 = 70 Ω\nI = 200/70 = 2.86 A\n(ii) V_R = 2.86 × 30 = 85.7 V; V_C = 2.86 × 40 = 114.3 V\n(iii) V_R + V_C = 200 V, which equals the source voltage, so there is no paradox.",
    "expected": {
     "marks": 0.5,
@@ -247,26 +103,6 @@
   },
   {
    "questionId": "C12P-PYQ-2023-55-3-1-06",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-alternating-current",
-    "subtopic": "Reactance and impedance",
-    "section": "A",
-    "marks": 1,
-    "format": "MCQ",
-    "questionText": "An inductor, a capacitor and a resistor are connected in series across an ac source of voltage. If the frequency of the source is decreased gradually, the reactance of :",
-    "options": [
-     "both the inductor and the capacitor decreases.",
-     "inductor decreases and the capacitor increases.",
-     "both the inductor and the capacitor increases.",
-     "inductor increases and the capacitor decreases."
-    ],
-    "solutionSteps": [
-     "[1 mark] Option (B): X_L = ωL decreases and X_C = 1/ωC increases as the frequency decreases."
-    ],
-    "finalAnswer": "inductor decreases and the capacitor increases.",
-    "answer": "inductor decreases and the capacitor increases."
-   },
    "studentAnswer": "(B) inductor decreases and the capacitor increases.\nX_L = ωL falls with frequency; X_C = 1/(ωC) rises.",
    "expected": {
     "marks": 1
@@ -276,26 +112,6 @@
   },
   {
    "questionId": "C12P-PYQ-2023-55-3-1-06",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-alternating-current",
-    "subtopic": "Reactance and impedance",
-    "section": "A",
-    "marks": 1,
-    "format": "MCQ",
-    "questionText": "An inductor, a capacitor and a resistor are connected in series across an ac source of voltage. If the frequency of the source is decreased gradually, the reactance of :",
-    "options": [
-     "both the inductor and the capacitor decreases.",
-     "inductor decreases and the capacitor increases.",
-     "both the inductor and the capacitor increases.",
-     "inductor increases and the capacitor decreases."
-    ],
-    "solutionSteps": [
-     "[1 mark] Option (B): X_L = ωL decreases and X_C = 1/ωC increases as the frequency decreases."
-    ],
-    "finalAnswer": "inductor decreases and the capacitor increases.",
-    "answer": "inductor decreases and the capacitor increases."
-   },
    "studentAnswer": "(D) inductor increases and the capacitor decreases.\nX_L = ωL and X_C = 1/(ωC).",
    "expected": {
     "marks": 0
@@ -305,23 +121,6 @@
   },
   {
    "questionId": "C12P-PYQ-2024-55-3-1-17B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-current-electricity",
-    "subtopic": "Wheatstone bridge",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "(b) Draw the circuit diagram of a Wheatstone bridge. Obtain the condition when no current flows through the galvanometer in it.",
-    "solutionSteps": [
-     "[½ mark] Diagram: Wheatstone bridge with four resistors R₁, R₂, R₃, R₄ forming a diamond ABCD, galvanometer G across BD with current I_g, and cell across AC with branch currents I₁ and I₂.",
-     "[½ mark] Applying Kirchhoff's loop rule to closed loops ADBA and CBDC with I_g = 0: −I₁R₁ + 0 + I₂R₂ = 0 ---(i) and I₂R₄ + 0 − I₁R₃ = 0 ---(ii)",
-     "[½ mark] From eq. (i): I₁/I₂ = R₂/R₁; from eq. (ii): I₁/I₂ = R₄/R₃",
-     "[½ mark] Hence, R₂/R₁ = R₄/R₃"
-    ],
-    "finalAnswer": "R₂/R₁ = R₄/R₃",
-    "solutionFigureSpec": "Diamond circuit ABCD with resistors R₁ in AB, R₂ in AD, R₃ in BC, R₄ in DC; galvanometer G connected between B and D with current I_g marked; battery connected across A and C with total current splitting into I₁ along AB and I₂ along AD."
-   },
    "studentAnswer": "[Circuit drawn: resistors R₁ in AB, R₂ in AD, R₃ in BC and R₄ in DC form the diamond ABCD; the GALVANOMETER is drawn IN SERIES WITH THE CELL between A and C, and B and D are joined by a plain wire.]\nWith no current in the galvanometer arm (I_g = 0):\nLoop ADBA: −I₁R₁ + I₂R₂ = 0, so I₁/I₂ = R₂/R₁\nLoop CBDC: I₂R₄ − I₁R₃ = 0, so I₁/I₂ = R₄/R₃\nHence R₂/R₁ = R₄/R₃.",
    "expected": {
     "marks": 1.5,
@@ -335,20 +134,6 @@
   },
   {
    "questionId": "C12P-NCERT-4-ex-3",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-moving-charges-and-magnetism",
-    "subtopic": "Ampere's law and the infinitely long straight wire",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "A long straight wire in the horizontal plane carries a current of 50 A in north to south direction. Give the magnitude and direction of B at a point 2.5 m east of the wire.",
-    "solutionSteps": [
-     "[1 mark] B = μ₀I/(2πr) = 2 × 10⁻⁷ × 50/2.5 = 4 × 10⁻⁶ T.",
-     "[1 mark] By the right-hand rule (current towards south), at a point to the east the field is vertically upward."
-    ],
-    "finalAnswer": "4 × 10⁻⁶ T, vertically upward"
-   },
    "studentAnswer": "B = μ₀I/(2πr) = 2 × 10⁻⁷ × 50/2.5 = 4 × 10⁻⁶ T",
    "expected": {
     "marks": 1
@@ -358,20 +143,6 @@
   },
   {
    "questionId": "C12P-NCERT-4-ex-3",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-moving-charges-and-magnetism",
-    "subtopic": "Ampere's law and the infinitely long straight wire",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "A long straight wire in the horizontal plane carries a current of 50 A in north to south direction. Give the magnitude and direction of B at a point 2.5 m east of the wire.",
-    "solutionSteps": [
-     "[1 mark] B = μ₀I/(2πr) = 2 × 10⁻⁷ × 50/2.5 = 4 × 10⁻⁶ T.",
-     "[1 mark] By the right-hand rule (current towards south), at a point to the east the field is vertically upward."
-    ],
-    "finalAnswer": "4 × 10⁻⁶ T, vertically upward"
-   },
    "studentAnswer": "B = μ₀I/(2πr) = (4π × 10⁻⁷ × 50)/(2π × 2.5) = 4 × 10⁻⁶ T.\nBy the right-hand thumb rule the field at the point east of the wire is vertically downward.",
    "expected": {
     "marks": 1
@@ -381,23 +152,6 @@
   },
   {
    "questionId": "C12P-PYQ-2020-55-2-1-23B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-alternating-current",
-    "subtopic": "Reactance and impedance",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "An ac source of emf V = V₀ sin ωt is connected to a capacitor of capacitance C. Deduce the expression for the current (I) flowing in it. Plot the graph of (i) V vs. ωt, and (ii) I vs. ωt.",
-    "solutionSteps": [
-     "[½ mark] I = dq/dt = C dV/dt = ωCV₀ cos ωt = I₀ cos ωt",
-     "[½ mark] I = I₀ sin(ωt + π/2) with I₀ = V₀/(1/ωC)",
-     "[½ mark] Diagram: graph of V vs ωt (sine curve).",
-     "[½ mark] Diagram: graph of I vs ωt (sine curve leading V by π/2)."
-    ],
-    "finalAnswer": "I = I₀ sin(ωt + π/2), I₀ = V₀ωC",
-    "solutionFigureSpec": "Two co-plotted sinusoids against ωt: V = V₀ sin ωt, and I = I₀ sin(ωt + π/2) (cosine curve) which reaches its peak a quarter-cycle before V."
-   },
    "studentAnswer": "q = CV = CV₀ sin ωt\nI = dq/dt = ωCV₀ cos ωt = I₀ sin(ωt + π/2), where I₀ = ωCV₀ = V₀/(1/ωC)\n[Graph drawn: two sine curves on the same pair of axes, the current curve reaching its peak a quarter cycle before the voltage curve. The axes are NOT labelled and the two curves are NOT named.]",
    "expected": {
     "marks": 1.5,
@@ -411,20 +165,6 @@
   },
   {
    "questionId": "C12P-NCERT-2-ex-6",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
-    "subtopic": "Combination of capacitors in series and in parallel",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "Three capacitors each of capacitance 9 pF are connected in series. (a) What is the total capacitance of the combination? (b) What is the potential difference across each capacitor if the combination is connected to a 120 V supply?",
-    "solutionSteps": [
-     "[1 mark] (a) 1/C = 3/9, so C = 3 pF.",
-     "[1 mark] (b) Equal capacitors in series share the voltage equally: 120/3 = 40 V each."
-    ],
-    "finalAnswer": "(a) 3 pF (b) 40 V"
-   },
    "studentAnswer": "(a) In series the capacitances add: C = 9 + 9 + 9 = 27 pF.\n(b) The three capacitors are equal, so they share the 120 V equally: 120/3 = 40 V across each.",
    "expected": {
     "marks": 1
@@ -434,21 +174,6 @@
   },
   {
    "questionId": "C12P-PYQ-2026-55-5-3-25",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-electric-charges-and-fields",
-    "subtopic": "Electric dipole and the field due to a dipole",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "questionText": "Two point charges q₁ = 2·5 × 10⁻⁷ C and q₂ = –2·5 × 10⁻⁷ C are located at points (0, 0, –15 cm) and (0, 0, 15 cm) respectively. Find :\n(a) the electric dipole moment of the system, and\n(b) the magnitude and direction of electric field at the origin (0, 0, 0).",
-    "solutionSteps": [
-     "[1 mark] (a) p = q × 2a = 2.5×10⁻⁷ × 0.30 = 7.5×10⁻⁸ C m, directed from the negative charge to the positive charge, i.e. along –z",
-     "[1 mark] (b) Each charge is at 0.15 m: E₁ = E₂ = 9×10⁹ × 2.5×10⁻⁷/(0.15)² = 1.0×10⁵ N C⁻¹",
-     "[1 mark] Both fields point along +z (away from q₁ and towards q₂), so E = 2.0 × 10⁵ N C⁻¹ along +z (opposite to p)"
-    ],
-    "finalAnswer": "(a) 7.5 × 10⁻⁸ C m along –z; (b) 2.0 × 10⁵ N/C along +z"
-   },
    "studentAnswer": "(a) p = q × 2a = 2.5 × 10⁻⁷ × 0.30 = 7.5 × 10⁻⁸ C m, directed from the negative charge to the positive charge, i.e. along −z.\n(b) Each charge is 0.15 m from O: E₁ = E₂ = 9 × 10⁹ × 2.5 × 10⁻⁷/(0.15)² = 1.0 × 10⁵ N/C.\nThe field of q₁ points away from it (+z) and the field of q₂ points towards it (+z), so E = 2.0 × 10⁵ N/C along +z.",
    "expected": {
     "marks": 3
@@ -458,20 +183,6 @@
   },
   {
    "questionId": "C12P-CFPQ1-153",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-dual-nature",
-    "subtopic": "Einstein's photoelectric equation and the photon",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "A monochromatic light of wavelength 240 nm falls on sodium metal surface that has threshold wavelength value as 360 nm. Determine the speed of the photoelectrons emitted from the sodium metal surface. Take hc ~ 2×10⁻¹⁶ J-nm and mass of photoelectron = 9×10⁻³¹ kg",
-    "solutionSteps": [
-     "[1 mark] Given λ₀ = 360 nm and λ = 240 nm. KE of the emitted photoelectrons: K = ½mv² = E − φ₀, where E is the energy of the incident light.",
-     "[1 mark] ½mv² = hc/λ − hc/λ₀ = hc(1/240 − 1/360) = hc/720 ⇒ v = √[(2 × hc)/(m × 720)] = √[(2 × 2×10⁻¹⁶)/(9×10⁻³¹ × 720)] = 7.8×10⁵ m/s."
-    ],
-    "finalAnswer": "7.8×10⁵ m/s"
-   },
    "studentAnswer": "K = ½mv² = hc/λ − hc/λ₀\n½mv² = hc(1/240 − 1/360) = hc/720\nv = √(2hc/(m × 720)) = √((2 × 2 × 10⁻¹⁶)/(9 × 10⁻³¹ × 720 × 10⁻⁹))\n= √(6.17 × 10²⁰)\nv = 2.5 × 10¹⁰ m/s",
    "expected": {
     "marks": 1,
@@ -485,20 +196,6 @@
   },
   {
    "questionId": "C12P-NCERT-4-ex-3",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-moving-charges-and-magnetism",
-    "subtopic": "Ampere's law and the infinitely long straight wire",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "A long straight wire in the horizontal plane carries a current of 50 A in north to south direction. Give the magnitude and direction of B at a point 2.5 m east of the wire.",
-    "solutionSteps": [
-     "[1 mark] B = μ₀I/(2πr) = 2 × 10⁻⁷ × 50/2.5 = 4 × 10⁻⁶ T.",
-     "[1 mark] By the right-hand rule (current towards south), at a point to the east the field is vertically upward."
-    ],
-    "finalAnswer": "4 × 10⁻⁶ T, vertically upward"
-   },
    "studentAnswer": "B = μ₀I/(2πr²) = (4π × 10⁻⁷ × 50)/(2π × 2.5²) = 1.6 × 10⁻⁶ T\nBy the right-hand thumb rule the field at the point east of the wire is vertically upward.",
    "expected": {
     "marks": 1
@@ -508,20 +205,6 @@
   },
   {
    "questionId": "C12P-EXEMP-3-vsa-17",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-current-electricity",
-    "subtopic": "Temperature dependence of resistance",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "Why are alloys used for making standard resistance coils?",
-    "solutionSteps": [
-     "[1 mark] Alloys (manganin, constantan) have a very low temperature coefficient of resistance, so their resistance hardly changes with temperature.",
-     "[1 mark] They also have a high resistivity, so a coil of convenient length gives a large resistance."
-    ],
-    "finalAnswer": "Alloys have a low temperature coefficient of resistance and a high resistivity."
-   },
    "studentAnswer": "Alloys are used because current is consumed less in an alloy wire, so its resistance stays the same. They also have high resistivity, so a coil of convenient length gives a large resistance.",
    "expected": {
     "marks": 1
@@ -531,22 +214,6 @@
   },
   {
    "questionId": "C12P-PYQ-2019-55-4-1-09B",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-ray-optics",
-    "subtopic": "Reflection by spherical mirrors and the mirror formula",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
-    "solutionSteps": [
-     "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm",
-     "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-     "[½ mark] 1/(–15) = 1/(3u) + 1/u",
-     "[½ mark] u = –20 cm (object 20 cm from the mirror)"
-    ],
-    "finalAnswer": "Object distance = 20 cm in front of the mirror"
-   },
    "studentAnswer": "The image is real, so m = −3.\nFor a spherical mirror, m = f/(f − u).\n−3 = (−15)/(−15 − u)\n45 + 3u = −15\n3u = −60, u = −20 cm.\nThe object is 20 cm in front of the mirror.",
    "expected": {
     "marks": 2
@@ -556,20 +223,6 @@
   },
   {
    "questionId": "C12P-EXEMP-3-vsa-17",
-   "question": {
-    "subject": "Physics",
-    "topicKey": "c12-phys-current-electricity",
-    "subtopic": "Temperature dependence of resistance",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "questionText": "Why are alloys used for making standard resistance coils?",
-    "solutionSteps": [
-     "[1 mark] Alloys (manganin, constantan) have a very low temperature coefficient of resistance, so their resistance hardly changes with temperature.",
-     "[1 mark] They also have a high resistivity, so a coil of convenient length gives a large resistance."
-    ],
-    "finalAnswer": "Alloys have a low temperature coefficient of resistance and a high resistivity."
-   },
    "studentAnswer": "Their resistance hardly changes when the wire gets hot (the temperature coefficient is very small), and they have a high resistivity, so a short length of wire gives a big resistance.",
    "expected": {
     "marks": 2
