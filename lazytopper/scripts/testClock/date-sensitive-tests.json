@@ -1255,6 +1255,7 @@
     "src/services/checkoutTiming.test.ts",
     "src/services/checkoutWho.test.ts",
     "src/services/ciRecordBuilders.test.ts",
+    "src/services/downloadFile.test.ts",
     "src/services/durableRecordPlan.test.ts",
     "src/services/freeCheckClient.test.ts",
     "src/services/geminiThinkingConfig.test.ts",
