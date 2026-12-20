@@ -17,7 +17,7 @@ import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { NoteFigureLightbox } from "../components/notes/NoteFigureLightbox";
 import { buildComputedFigure, getSolutionFigures } from "./registry";
-import type { ComputedFigureBinding, CropFigureBinding, FigureSlot } from "./registry/computedFigureTypes";
+import type { AssetFigureBinding, ComputedFigureBinding, CropFigureBinding, FigureSlot } from "./registry/computedFigureTypes";
 import type { FigureSpec } from "./figureSpec";
 import { FigureSvg } from "./render/FigureSvg";
 import "./SolutionFigure.css";
@@ -27,6 +27,20 @@ export const SOLUTION_FIGURE_CAPTION = "Figure drawn from this question's number
 export const SOLUTION_CROP_CAPTION = "Official figure";
 /** An optics.case figure: the row states an object POSITION, not numbers (DIAGRAMS-1 PR-2b). */
 export const SOLUTION_CASE_CAPTION = "Standard ray diagram for the position this question states";
+
+/** SOLUTION-DIAGRAMS-1 — a reference diagram file's caption names where it came from (never passes an authored figure off
+ *  as an official one), what it shows, and the step it illustrates. Shared by the screen card and the PDF. */
+export const SOLUTION_AUTHORED_CAPTION = "Reference diagram, drawn exactly from this question's data";
+export function assetFigureCaption(b: AssetFigureBinding): { main: string; extra: string } {
+  const main =
+    b.source.kind === "ncert"
+      ? `Source figure: ${b.source.ref}`
+      : b.source.kind === "cbse-ms"
+        ? `CBSE marking scheme figure: ${b.source.ref}`
+        : SOLUTION_AUTHORED_CAPTION;
+  const extra = [b.caption, b.step ? `(step ${b.step})` : ""].filter(Boolean).join(" ");
+  return { main, extra };
+}
 
 const BASE = (import.meta.env.BASE_URL ?? "/").replace(/\/$/, "");
 
@@ -42,7 +56,8 @@ interface Props {
 
 type Built =
   | { kind: "computed"; binding: ComputedFigureBinding; spec: FigureSpec }
-  | { kind: "crop"; binding: CropFigureBinding };
+  | { kind: "crop"; binding: CropFigureBinding }
+  | { kind: "asset"; binding: AssetFigureBinding };
 
 /**
  * The enlarge overlay is position:fixed. Inside a transformed ancestor (the Practice
@@ -109,6 +124,26 @@ function CropFigure({ binding }: { binding: CropFigureBinding }) {
   );
 }
 
+/** SOLUTION-DIAGRAMS-1 — a reference diagram file (source figure or kit-authored SVG), lazy-loaded, enlargeable. */
+function AssetFigure({ binding }: { binding: AssetFigureBinding }) {
+  const [open, setOpen] = useState(false);
+  const src = cropSrc(binding.filePath);
+  const cap = assetFigureCaption(binding);
+  return (
+    <figure className="lt-solfig" data-question-id={binding.questionId} data-figure-kind="asset" data-figure-source={binding.source.kind}>
+      <button type="button" className="lt-solfig__btn" aria-label={`Enlarge figure: ${binding.alt}`} onClick={() => setOpen(true)}>
+        <img className="lt-solfig__img" src={src} alt={binding.alt} loading="lazy" decoding="async" />
+      </button>
+      <Caption main={cap.main} part={binding.part} extra={cap.extra} />
+      {open ? (
+        <ToBody>
+          <NoteFigureLightbox src={src} alt={binding.alt} label={binding.alt} onClose={() => setOpen(false)} />
+        </ToBody>
+      ) : null}
+    </figure>
+  );
+}
+
 export function SolutionFigure({ questionId, slot = "solution" }: Props) {
   const uid = useId().replace(/[^\w-]/g, "");
   const built = useMemo<Built[]>(() => {
@@ -116,6 +151,10 @@ export function SolutionFigure({ questionId, slot = "solution" }: Props) {
     for (const binding of getSolutionFigures(questionId, slot)) {
       if (binding.kind === "crop") {
         out.push({ kind: "crop", binding });
+        continue;
+      }
+      if (binding.kind === "asset") {
+        out.push({ kind: "asset", binding });
         continue;
       }
       const res = buildComputedFigure(binding);
@@ -129,6 +168,8 @@ export function SolutionFigure({ questionId, slot = "solution" }: Props) {
       {built.map((b, i) =>
         b.kind === "crop" ? (
           <CropFigure key={`crop-${b.binding.part ?? i}`} binding={b.binding} />
+        ) : b.kind === "asset" ? (
+          <AssetFigure key={`asset-${b.binding.part ?? i}`} binding={b.binding} />
         ) : (
           <ComputedFigure key={`computed-${b.binding.part ?? i}`} binding={b.binding} spec={b.spec} idPrefix={`ltsf-${uid}-${i}`} />
         ),

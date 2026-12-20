@@ -144,4 +144,44 @@ export interface CropFigureBinding {
   confirmedBy: string;
 }
 
-export type SolutionFigureBinding = ComputedFigureBinding | CropFigureBinding;
+/**
+ * SOLUTION-DIAGRAMS-1 (owner rulings 20 Dec 2026) — where a REFERENCE DIAGRAM in a model solution came from.
+ *   - "ncert":    the NCERT textbook / exemplar figure itself (ref names it, e.g. "NCERT Physics XII Part 1, Fig 4.3").
+ *   - "cbse-ms":  the figure in an official CBSE marking scheme / sample-paper solution (ref names the paper and question).
+ *   - "authored": drawn EXACTLY by LazyTopper with the diagram kit (src/diagrams/kit) from the row's own data — a generator
+ *                 regenerates the file byte-for-byte in solutionFigureAssets.guard.test.ts and checks it against the row
+ *                 (`kit` names the kit module, e.g. "lpp"). Never an image-model drawing.
+ * A source figure is used wherever one exists; "authored" only when none does.
+ */
+export type SolutionFigureSource =
+  | { kind: "ncert"; ref: string }
+  | { kind: "cbse-ms"; ref: string }
+  | { kind: "authored"; kit: string };
+
+/**
+ * SOLUTION-DIAGRAMS-1 — a reference diagram FILE bound to one question's model solution, for any class and subject
+ * (Class 10 and Class 12; Maths, Science, Physics, Chemistry, ...). Id-keyed like every other binding: no bank row is edited.
+ * File rules (solutionFigureAssets.guard.test.ts): under /figures/solutions/, .svg / .png / .webp, at most 80 KB; an SVG has
+ * width, height and viewBox and no script or external reference.
+ */
+export interface AssetFigureBinding {
+  kind: "asset";
+  /** Exact bank row id. */
+  questionId: string;
+  slot: FigureSlot;
+  /** Public path, e.g. "/figures/solutions/c12-maths/linear-programming/C12M-NCERT-12-1-5.svg". */
+  filePath: string;
+  /** Alt text: what the figure shows, in words (screen readers; the PDF's text layer). */
+  alt: string;
+  /** One line under the figure, e.g. "Feasible region and corner points". */
+  caption: string;
+  source: SolutionFigureSource;
+  /** 1-based index into the row's solutionSteps of the step the figure illustrates (a "Diagram:" step). */
+  step?: number;
+  /** Set when the figure covers one part / one alternative of the row. */
+  part?: string;
+  /** What was checked, by whom, when (e.g. "kit:lpp corners recomputed = row's Diagram step, 2026-12-20"). */
+  verifiedBy: string;
+}
+
+export type SolutionFigureBinding = ComputedFigureBinding | CropFigureBinding | AssetFigureBinding;

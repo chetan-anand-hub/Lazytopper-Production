@@ -35,6 +35,9 @@ export interface RevealedModel {
   options?: Array<{ letter: string; text: string; correct: boolean }> | null;
   /** True when the solution is LazyTopper's own (Answer Checker), not a bank answer. */
   generated?: boolean;
+  /** SOLUTION-DIAGRAMS-1 — the bank row id the answer came from, so the reveal shows that row's reference diagram. Absent on
+   *  older saved reveals and on the Answer Checker's own solutions (no figure is then shown, never a guessed one). */
+  questionId?: string;
 }
 
 /** A question whose page was never uploaded at all (the "⏳ Awaiting sheet" state). */
