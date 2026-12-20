@@ -251,11 +251,11 @@ export const C12P_RAY_OPTICS_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Figures 9.27(a) and (b) show refraction of a ray in air incident at 60° with the normal to a glass-air and water-air interface, respectively. Predict the angle of refraction in glass when the angle of incidence in water is 45° with the normal to a water-glass interface [Fig. 9.27(c)].",
     "solutionSteps": [
-      "[1 mark] From (a) and (b): n_ga = sin 60°/sin 35° ≈ 1.51 and n_wa = sin 60°/sin 41° ≈ 1.32.",
-      "[1 mark] n_gw = n_ga/n_wa ≈ 1.144.",
+      "[1 mark] From (a) and (b): \\(n_{\\mathrm{ga}}\\) = sin 60°/sin 35° ≈ 1.51 and \\(n_{\\mathrm{wa}}\\) = sin 60°/sin 41° ≈ 1.32.",
+      "[1 mark] \\(n_{\\mathrm{gw}}\\) = \\(n_{\\mathrm{ga}}\\)/\\(n_{\\mathrm{wa}}\\) ≈ 1.144.",
       "[1 mark] sin r = sin 45°/1.144 ≈ 0.6181, so r ≈ 38°."
     ],
-    "finalAnswer": "r ≈ 38° (n_ga = 1.51, n_wa = 1.32, n_gw = 1.144, sin r = 0.6181)",
+    "finalAnswer": "r ≈ 38° (\\(n_{\\mathrm{ga}}\\) = 1.51, \\(n_{\\mathrm{wa}}\\) = 1.32, \\(n_{\\mathrm{gw}}\\) = 1.144, sin r = 0.6181)",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 2, Ch 9, Exercise 9.4",
     "requiresDiagram": true,
@@ -528,10 +528,10 @@ export const C12P_RAY_OPTICS_NCERT: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "(a) Figure 9.28 shows a cross-section of a 'light pipe' made of a glass fibre of refractive index 1.68. The outer covering of the pipe is made of a material of refractive index 1.44. What is the range of the angles of the incident rays with the axis of the pipe for which total reflections inside the pipe take place, as shown in the figure. (b) What is the answer if there is no outer covering of the pipe?",
     "solutionSteps": [
-      "[1 mark] (a) Critical angle at the fibre-covering surface: sin i′_c = 1.44/1.68, so i′_c ≈ 59°.",
-      "[1 mark] Total reflection needs i′ > 59°, i.e. the refraction angle at the end face r < r_max = 31°.",
-      "[1 mark] sin i_max = 1.68 sin 31° ≈ 0.87, so i_max ≈ 60°: rays with 0 < i < 60° are totally reflected.",
-      "[1 mark] (b) Without covering: i′_c = sin⁻¹(1/1.68) = 36.5°.",
+      "[1 mark] (a) Critical angle at the fibre-covering surface: sin \\(i^{\\prime}_{c}\\) = 1.44/1.68, so \\(i^{\\prime}_{c}\\) ≈ 59°.",
+      "[1 mark] Total reflection needs i′ > 59°, i.e. the refraction angle at the end face r < \\(r_{\\mathrm{max}}\\) = 31°.",
+      "[1 mark] sin \\(i_{\\mathrm{max}}\\) = 1.68 sin 31° ≈ 0.87, so \\(i_{\\mathrm{max}}\\) ≈ 60°: rays with 0 < i < 60° are totally reflected.",
+      "[1 mark] (b) Without covering: \\(i^{\\prime}_{c}\\) = sin⁻¹(1/1.68) = 36.5°.",
       "[1 mark] Even for i = 90°, r = 36.5° and i′ = 53.5° > 36.5°: all incident rays are totally reflected."
     ],
     "finalAnswer": "(a) 0 < i < 60° (b) all incident rays (i up to 90°) are totally reflected",
@@ -554,7 +554,7 @@ export const C12P_RAY_OPTICS_NCERT: C12PRow[] = [
     "questionText": "The image of a small electric bulb fixed on the wall of a room is to be obtained on the opposite wall 3 m away by means of a large convex lens. What is the maximum possible focal length of the lens required for the purpose?",
     "solutionSteps": [
       "[1 mark] For a fixed object-screen distance s, the lens equation has a real solution only if s ≥ 4f.",
-      "[1 mark] f_max = s/4 = 3/4 = 0.75 m."
+      "[1 mark] \\(f_{\\mathrm{max}}\\) = s/4 = 3/4 = 0.75 m."
     ],
     "finalAnswer": "0.75 m",
     "isCompetencyBased": false,

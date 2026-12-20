@@ -60,6 +60,7 @@ import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ruleMinutes, sanitiseSvg, SOLVE_RULE } from "../c12chem/rowsToTs.mjs";
 import { authoredErrors } from "./authored.mjs";
+import { fixRowSymbols } from "./symbols.mjs";
 
 export { SOLVE_RULE };
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -215,7 +216,8 @@ const OPT_PREFIX = /^\s*\(([A-D])\)\s*/;
 /** The extraction's provenance marker on a step it wrote itself (removed from the text; see normaliseRow). */
 export const AUTHORED_MARK = /\s*\(authored\)/i;
 export function normaliseRow(r, aliases = {}) {
-  const q = { ...r };
+  // PHYS-SYMBOLS-1: every symbol is written the house way on the way in (scripts/c12phys/symbols.mjs); guards.symbols.test.tsx pins it.
+  const q = fixRowSymbols({ ...r });
   // C12P-PYQ-2026-55-1-1-1 -> ...-01: every paper the same width (sorting, the guard's id pattern).
   q.id = String(q.id ?? "").replace(/^(C12P-(?:PYQ|SQP)-.*-)(\d)([AB]?)$/, "$10$2$3");
   if (!present(q.topicKey) && typeof q.chapter === "string") {

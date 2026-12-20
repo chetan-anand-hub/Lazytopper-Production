@@ -41,12 +41,12 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a 'n'-type wafer is created by doping Si crystal having 5 × 10²⁸ atoms/m³ with 1 ppm concentration of As. On the surface 200 ppm Boron is added to create 'P' region in this wafer. Considering nᵢ = 1.5 × 10¹⁶ m⁻³, (i) Calculate the densities of the charge carriers in the n and p regions. (ii) Comment which charge carriers would contribute largely for the reverse saturation current when diode is reverse biased.",
+    "questionText": "Suppose a 'n'-type wafer is created by doping Si crystal having 5 × 10²⁸ atoms/m³ with 1 ppm concentration of As. On the surface 200 ppm Boron is added to create 'P' region in this wafer. Considering n_i = 1.5 × 10¹⁶ m⁻³, (i) Calculate the densities of the charge carriers in the n and p regions. (ii) Comment which charge carriers would contribute largely for the reverse saturation current when diode is reverse biased.",
     "solutionSteps": [
-      "[1 mark] n region: n_e = N_D = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³.",
-      "[1 mark] Minority holes: n_h = nᵢ²/n_e = (1.5 × 10¹⁶)²/(5 × 10²²) = 4.5 × 10⁹ m⁻³.",
-      "[1 mark] p region: n_h = N_A = 200 × 10⁻⁶ × 5 × 10²⁸ = 1 × 10²⁵ m⁻³ (far more than the electrons of the n-type wafer there).",
-      "[1 mark] Minority electrons: n_e = nᵢ²/n_h = 2.25 × 10³²/10²⁵ = 2.25 × 10⁷ m⁻³.",
+      "[1 mark] n region: n_e = \\(N_{D}\\) = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³.",
+      "[1 mark] Minority holes: n_h = n_i²/n_e = (1.5 × 10¹⁶)²/(5 × 10²²) = 4.5 × 10⁹ m⁻³.",
+      "[1 mark] p region: n_h = \\(N_{A}\\) = 200 × 10⁻⁶ × 5 × 10²⁸ = 1 × 10²⁵ m⁻³ (far more than the electrons of the n-type wafer there).",
+      "[1 mark] Minority electrons: n_e = n_i²/n_h = 2.25 × 10³²/10²⁵ = 2.25 × 10⁷ m⁻³.",
       "[1 mark] (ii) The reverse saturation current is carried by minority carriers: the holes of the n region (4.5 × 10⁹ m⁻³) contribute far more than the minority electrons of the p region."
     ],
     "finalAnswer": "(i) n region: n_e = 5 × 10²² m⁻³, n_h = 4.5 × 10⁹ m⁻³; p region: n_h = 1 × 10²⁵ m⁻³, n_e = 2.25 × 10⁷ m⁻³ (ii) the minority holes of the n region",
@@ -237,7 +237,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR: C12PRow[] = [
     ],
     "answer": "2.3 V",
     "solutionSteps": [
-      "[1 mark] V_AB = 0.2 mA × (5 kΩ + 5 kΩ) + 0.3 V = 2 + 0.3 = 2.3 V."
+      "[1 mark] \\(V_{\\mathrm{AB}}\\) = 0.2 mA × (5 kΩ + 5 kΩ) + 0.3 V = 2 + 0.3 = 2.3 V."
     ],
     "finalAnswer": "(b) 2.3 V",
     "isCompetencyBased": false,
@@ -314,16 +314,16 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "To reduce the ripples in a rectifier circuit with capacitor filter",
     "options": [
-      "R_L should be increased.",
+      "\\(R_{L}\\) should be increased.",
       "input frequency should be decreased.",
       "input frequency should be increased.",
       "capacitors with high capacitance should be used."
     ],
-    "answer": "R_L should be increased. | input frequency should be increased. | capacitors with high capacitance should be used.",
+    "answer": "\\(R_{L}\\) should be increased. | input frequency should be increased. | capacitors with high capacitance should be used.",
     "solutionSteps": [
-      "[1 mark] Ripple is smaller when the capacitor discharges little between peaks: a larger time constant R_LC (a, d) or a shorter gap between peaks, i.e. higher frequency (c)."
+      "[1 mark] Ripple is smaller when the capacitor discharges little between peaks: a larger time constant \\(R_{\\mathrm{LC}}\\) (a, d) or a shorter gap between peaks, i.e. higher frequency (c)."
     ],
-    "finalAnswer": "(a) R_L should be increased., (c) input frequency should be increased., (d) capacitors with high capacitance should be used.",
+    "finalAnswer": "(a) \\(R_{L}\\) should be increased., (c) input frequency should be increased., (d) capacitors with high capacitance should be used.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 14, Q14.15 (MCQ II)",
     "pinEligible": false,

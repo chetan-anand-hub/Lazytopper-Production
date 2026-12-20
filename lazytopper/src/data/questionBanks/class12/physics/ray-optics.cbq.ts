@@ -17,8 +17,8 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A ray of light of wavelength λ falls normally on a right-angled isosceles prism ABC of refractive index n. Find the minimum value of refractive index n of the prism required for the total internal reflection of the light to occur on the face BC of the prism.\n(b) For any given thin prism of small angle A, refractive index n, and an incident blue light, answer the following questions.\ni. Write the formula for angle of minimum deviation for a thin prism. If the whole arrangement is immersed in a liquid of refractive index n' < n, how will the angle of minimum deviation change?\nii. For some angle of incidence on the second face of the prism, the incident blue light undergoes total internal reflection. However, a red incident light for the same angle of incidence on the second face of the prism does not undergo total internal reflection. Give reason.",
     "solutionSteps": [
-      "[1 mark] (a) The ray meets BC at 45°; TIR needs 45° ≥ critical angle C, sin C = 1/n ≤ sin 45°, so n_min = √2",
-      "[½ mark] (b)(i) δ_m = (n − 1)A; in a liquid of index n' it becomes δ_m = (n/n' − 1)A",
+      "[1 mark] (a) The ray meets BC at 45°; TIR needs 45° ≥ critical angle C, sin C = 1/n ≤ sin 45°, so \\(n_{\\mathrm{min}}\\) = √2",
+      "[½ mark] (b)(i) \\(δ_{m}\\) = (n − 1)A; in a liquid of index n' it becomes \\(δ_{m}\\) = (n/n' − 1)A",
       "[½ mark] The angle of minimum deviation decreases",
       "[1 mark] (b)(ii) Blue light has a larger refractive index than red, hence a smaller critical angle; for the same angle of incidence blue exceeds its critical angle (TIR) while red does not"
     ],
@@ -28,7 +28,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
       2,
       3
     ],
-    "finalAnswer": "n_min = √2; δ_m = (n − 1)A decreases in a liquid; blue has smaller critical angle",
+    "finalAnswer": "\\(n_{\\mathrm{min}}\\) = √2; \\(δ_{m}\\) = (n − 1)A decreases in a liquid; blue has smaller critical angle",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2021-22 (Term 2) · Q4",
     "requiresDiagram": true,
@@ -161,14 +161,14 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "(a) In reference to the picture given here, a convex lens of focal length f (in air), is immersed in the water to view a small black stone that is placed at the bottom of the container is at a depth d from the lens.\nWill the stone in the water be visible as seen from above, for d = f or d < f or d > f? Give reason for your answer.\n(b) In the given combination of three triangular prisms, a ray of light enters the first prism on the left and exits from prism on the right after refraction. Consider the angles of the prisms to be small and the ratio A₀/A = 2.\nProve that for a net deviation produced in the light ray to be zero, μ = μ₀ in the given combination.\n(c) A glass prism of absolute refractive index of 1.52 is surrounded by a medium. The emergent rays are bent either upwards or downwards.\nSelect the suitable surrounding mediums from the given table of refractive indices here for each of the above refractions through the prisms P and Q. Give reason for the choice of the mediums.\nMedium | Refractive index\nBenzene | 1.50\nCarbon disulphide | 1.63\nEthyl alcohol | 1.36\nAqueous sodium chloride | 1.54",
     "solutionSteps": [
-      "[½ mark] (a) Focal length of the lens is more in water than in air (f_water > f_air); the virtual image of the stone is visible from above only if it is placed at a distance less than the focal length of the lens in water.",
-      "[1 mark] Since f_water > f_air, the stone is visible from above when d < f_water (which holds for d < f_air, d = f_air, and even slightly greater than f_air; marking scheme concludes d < f_water and d < f_air).",
-      "[½ mark] (b) Deviation by each thin prism is δ = (μ − 1)A, so net deviation δ_net = δ − δ₀ + δ = 2δ − δ₀.",
-      "[1 mark] For δ_net = 0: 2δ = δ₀ ⇒ 2(μ − 1)A = (μ₀ − 1)A₀. Since A₀/A = 2, 2(μ − 1) = 2(μ₀ − 1) ⇒ μ = μ₀.",
+      "[½ mark] (a) Focal length of the lens is more in water than in air (\\(f_{\\mathrm{water}}\\) > \\(f_{\\mathrm{air}}\\)); the virtual image of the stone is visible from above only if it is placed at a distance less than the focal length of the lens in water.",
+      "[1 mark] Since \\(f_{\\mathrm{water}}\\) > \\(f_{\\mathrm{air}}\\), the stone is visible from above when d < \\(f_{\\mathrm{water}}\\) (which holds for d < \\(f_{\\mathrm{air}}\\), d = \\(f_{\\mathrm{air}}\\), and even slightly greater than \\(f_{\\mathrm{air}}\\); marking scheme concludes d < \\(f_{\\mathrm{water}}\\) and d < \\(f_{\\mathrm{air}}\\)).",
+      "[½ mark] (b) Deviation by each thin prism is δ = (μ − 1)A, so net deviation \\(δ_{\\mathrm{net}}\\) = δ − δ₀ + δ = 2δ − δ₀.",
+      "[1 mark] For \\(δ_{\\mathrm{net}}\\) = 0: 2δ = δ₀ ⇒ 2(μ − 1)A = (μ₀ − 1)A₀. Since A₀/A = 2, 2(μ − 1) = 2(μ₀ − 1) ⇒ μ = μ₀.",
       "[1 mark] (c) For downward bending towards the base (prism P), surrounding medium must have refractive index less than 1.52; for upward bending away from the base (prism Q), surrounding medium must have refractive index greater than 1.52.",
       "[1 mark] Suitable mediums: for P — Benzene (1.50) and Ethyl alcohol (1.36); for Q — Carbon disulphide (1.63) and Aqueous sodium chloride (1.54)."
     ],
-    "finalAnswer": "(a) d < f_water (so visible for d < f); (b) Proved μ = μ₀; (c) P: Benzene, Ethyl alcohol; Q: Carbon disulphide, Aqueous sodium chloride.",
+    "finalAnswer": "(a) d < \\(f_{\\mathrm{water}}\\) (so visible for d < f); (b) Proved μ = μ₀; (c) P: Benzene, Ethyl alcohol; Q: Carbon disulphide, Aqueous sodium chloride.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q33",
     "requiresDiagram": true,
@@ -807,8 +807,8 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Wide aromatic liquid containers with bulbs glowing at the bottom are used for decoration purposes in a garden. At night, instead of switching off the bulbs, the caretaker chooses to place a floating opaque disc at the center of each of the containers. In doing so, the bulbs become invisible from the surface!\nDetermine the minimum diameter of the circular opaque disc that the caretaker should place on surface of the liquid in each of the containers. The height of liquid in each container is 4√3 cm and the refractive index of the liquid is 2/√3.",
     "solutionSteps": [
-      "[½ mark] Light will not emerge from the liquid if at the edge of the disc, i > θ_c ⇒ sin i > sin θ_c.",
-      "[½ mark] If R is the radius of the opaque disc and h is the depth of the bulb, sin i = R/√(R² + h²) and sin θ_c = 1/n ⇒ R/√(R² + h²) > 1/n.",
+      "[½ mark] Light will not emerge from the liquid if at the edge of the disc, i > \\(θ_{c}\\) ⇒ sin i > sin \\(θ_{c}\\).",
+      "[½ mark] If R is the radius of the opaque disc and h is the depth of the bulb, sin i = R/√(R² + h²) and sin \\(θ_{c}\\) = 1/n ⇒ R/√(R² + h²) > 1/n.",
       "[1 mark] R_min = h/√(n² − 1) = 4√3 / √((2/√3)² − 1) = 12 cm; minimum diameter of the opaque disc = 24 cm."
     ],
     "finalAnswer": "24 cm",
@@ -854,8 +854,8 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A biconvex lens of glass (n = 3/2) is shifted from air (n = 1) to water (n = 4/3). Determine the factor by which the focal length of the lens changes.",
     "solutionSteps": [
-      "[1 mark] Using 1/f = (n₂/n₁ − 1)K: 1/f_A = (3/2 − 1)K = (1/2)K and 1/f_W = ((3/2)/(4/3) − 1)K = (1/8)K, so (1/f_A)/(1/f_W) = (1/2)/(1/8).",
-      "[1 mark] f_W/f_A = 4; the focal length of the lens increases by a factor of 4 as it is shifted from air into water."
+      "[1 mark] Using 1/f = (n₂/n₁ − 1)K: 1/\\(f_{A}\\) = (3/2 − 1)K = (1/2)K and 1/\\(f_{W}\\) = ((3/2)/(4/3) − 1)K = (1/8)K, so (1/\\(f_{A}\\))/(1/\\(f_{W}\\)) = (1/2)/(1/8).",
+      "[1 mark] \\(f_{W}\\)/\\(f_{A}\\) = 4; the focal length of the lens increases by a factor of 4 as it is shifted from air into water."
     ],
     "finalAnswer": "Increases by a factor of 4",
     "isCompetencyBased": false,
@@ -927,7 +927,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     ],
     "answer": "Both assertion and reason are true and reason is the correct explanation for assertion.",
     "solutionSteps": [
-      "[1 mark] Option A: Since n_glass/n_water < n_glass/n_air, the lens power (1/f ∝ n_rel − 1) decreases in water, reducing its degree of convergence."
+      "[1 mark] Option A: Since \\(n_{\\mathrm{glass}}\\)/\\(n_{\\mathrm{water}}\\) < \\(n_{\\mathrm{glass}}\\)/\\(n_{\\mathrm{air}}\\), the lens power (1/f ∝ \\(n_{\\mathrm{rel}}\\) − 1) decreases in water, reducing its degree of convergence."
     ],
     "finalAnswer": "A. Both assertion and reason are true and reason is the correct explanation for assertion.",
     "isCompetencyBased": false,
@@ -1005,7 +1005,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     ],
     "answer": "Statements II and III are correct.",
     "solutionSteps": [
-      "[1 mark] Option C: A spherical inclusion behaves as a converging lens if n_inside > n_outside (II: water in air, glass in water) and as a diverging lens if n_inside < n_outside (III: air in water, water in glass)."
+      "[1 mark] Option C: A spherical inclusion behaves as a converging lens if \\(n_{\\mathrm{inside}}\\) > \\(n_{\\mathrm{outside}}\\) (II: water in air, glass in water) and as a diverging lens if \\(n_{\\mathrm{inside}}\\) < \\(n_{\\mathrm{outside}}\\) (III: air in water, water in glass)."
     ],
     "finalAnswer": "C. Statements II and III are correct.",
     "isCompetencyBased": true,
@@ -1083,7 +1083,7 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     ],
     "answer": "Angle of incidence is equal to angle of emergence",
     "solutionSteps": [
-      "[1 mark] Option B: When i = e, the prism produces minimum deviation (which is non-zero for n ≠ n_surrounding and A ≠ 0), whereas options A, C, and D give δ = 0."
+      "[1 mark] Option B: When i = e, the prism produces minimum deviation (which is non-zero for n ≠ \\(n_{\\mathrm{surroundi}}\\)ng and A ≠ 0), whereas options A, C, and D give δ = 0."
     ],
     "finalAnswer": "B. Angle of incidence is equal to angle of emergence",
     "isCompetencyBased": false,
@@ -1203,9 +1203,9 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "questionText": "A beam of yellow light falls with a certain angle of incidence at the interface of the two media and experiences an angle of refraction of 90°. Red and blue light beams then replace the yellow light successively, keeping all other conditions same. One of the two colours, red or blue, undergoes total internal reflection. (a) Identify the colour of light that undergoes TIR. Give reason for your choice. (b) Also give reason why the other colour doesn't undergo TIR.",
     "solutionSteps": [
       "[½ mark] (a) Blue colour undergoes TIR.",
-      "[1 mark] Since n ∝ 1/λ and sin C = 1/n, as λ_b < λ_y, n_b > n_y and therefore critical angle C_b < C_y. At the given angle of incidence i (= C_y), i > C_b, so blue light undergoes total internal reflection.",
+      "[1 mark] Since n ∝ 1/λ and sin C = 1/n, as \\(λ_{b}\\) < \\(λ_{y}\\), n_b > n_y and therefore critical angle C_b < C_y. At the given angle of incidence i (= C_y), i > C_b, so blue light undergoes total internal reflection.",
       "[½ mark] (b) Red colour does not undergo TIR; it passes through the interface with an angle of refraction < 90°.",
-      "[1 mark] Since λ_r > λ_y, n_r < n_y and critical angle C_r > C_y. At the same angle of incidence i (= C_y), i < C_r, so red light refracts into the rarer medium at an angle of refraction < 90°."
+      "[1 mark] Since \\(λ_{r}\\) > \\(λ_{y}\\), n_r < n_y and critical angle C_r > C_y. At the same angle of incidence i (= C_y), i < C_r, so red light refracts into the rarer medium at an angle of refraction < 90°."
     ],
     "finalAnswer": "(a) Blue light undergoes TIR; (b) Red light refracts into the rarer medium because its critical angle is greater than that of yellow light.",
     "isCompetencyBased": true,
@@ -1225,12 +1225,12 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "questionText": "A thin convex and a thin concave lens are placed along the same axis on an optical bench. A parallel beam of light falls on the convex lens. The distance d between the two lens is adjusted by moving the concave lens so that the light emerging out of the concave lens is parallel.\n(a) Draw a suitable ray diagram to represent the flow of light through the lens system.\n(b) State the condition that ensures that the emergent beam is parallel. If the focal length (convex) = 20 cm and focal length (concave) = 8 cm, find d.",
     "solutionSteps": [
       "[1 mark] (a) Diagram & (b) Condition: Draw a convex lens and a concave lens coaxially separated by distance d, with parallel rays incident on the convex lens converging towards its focus (dashed extensions meeting at the common focus F behind the concave lens) and emerging parallel from the concave lens; for the emergent beam to be parallel, the rays coming from the convex lens must virtually meet at the focus of the concave lens.",
-      "[1 mark] Distance d = f_convex − f_concave = 20 − 8 = 12 cm."
+      "[1 mark] Distance d = \\(f_{\\mathrm{convex}}\\) − \\(f_{\\mathrm{concave}}\\) = 20 − 8 = 12 cm."
     ],
     "finalAnswer": "12 cm",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q161",
-    "solutionFigureSpec": "Horizontal principal axis with a thin convex lens on the left and a thin concave lens on the right separated by distance d. Two rays parallel to the principal axis enter the convex lens from the left, refract towards the axis, strike the concave lens, and emerge parallel to the principal axis on the right. Dashed extensions of the converging rays between the lenses meet at a point F on the principal axis to the right of the concave lens. Label distance from convex lens to F as f_convex, distance from concave lens to F as f_concave, and distance between the two lenses as d.",
+    "solutionFigureSpec": "Horizontal principal axis with a thin convex lens on the left and a thin concave lens on the right separated by distance d. Two rays parallel to the principal axis enter the convex lens from the left, refract towards the axis, strike the concave lens, and emerge parallel to the principal axis on the right. Dashed extensions of the converging rays between the lenses meet at a point F on the principal axis to the right of the concave lens. Label distance from convex lens to F as \\(f_{\\mathrm{convex}}\\), distance from concave lens to F as \\(f_{\\mathrm{concave}}\\), and distance between the two lenses as d.",
     "pinEligible": false,
     "pinNote": "diagram-step-missing"
   },
@@ -1247,9 +1247,9 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Lens Q when placed in contact with a converging lens P of focal length = 20 cm makes a combination that behaves as a converging lens system of focal length 30 cm. Lens Q when placed in contact with another lens R makes a combination that behaves as a diverging lens system of focal length 10 cm. Identify the nature of lens Q and R and determine their focal lengths.",
     "solutionSteps": [
-      "[1 mark] For P & Q combination: 1/f = 1/f₁ + 1/f₂ ⇒ 1/30 = 1/20 + 1/f_Q ⇒ f_Q = −60 cm.",
+      "[1 mark] For P & Q combination: 1/f = 1/f₁ + 1/f₂ ⇒ 1/30 = 1/20 + 1/\\(f_{Q}\\) ⇒ \\(f_{Q}\\) = −60 cm.",
       "[½ mark] Lens Q is a diverging lens.",
-      "[1 mark] For Q & R combination: 1/f = 1/f₁ + 1/f₂ ⇒ 1/(−10) = 1/(−60) + 1/f_R ⇒ f_R = −12 cm.",
+      "[1 mark] For Q & R combination: 1/f = 1/f₁ + 1/f₂ ⇒ 1/(−10) = 1/(−60) + 1/\\(f_{R}\\) ⇒ \\(f_{R}\\) = −12 cm.",
       "[½ mark] Lens R is also a diverging lens."
     ],
     "finalAnswer": "Lens Q: diverging, f = −60 cm; Lens R: diverging, f = −12 cm.",

@@ -17,7 +17,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A bar magnet of magnetic moment 6 J/T is aligned at 60° with a uniform external magnetic field of 0·44 T. Calculate (a) the work done in turning the magnet to align its magnetic moment (i) normal to the magnetic field, (ii) opposite to the magnetic field, and (b) the torque on the magnet in the final orientation in case (ii).",
     "solutionSteps": [
-      "[½ mark] W = mB(cos θ1 – cos θ2)",
+      "[½ mark] W = mB(cos θ₁ – cos θ₂)",
       "[½ mark] (i) W = mB(cos 60° – cos 90°) = ½ × 6 × 0.44 = 1.32 J",
       "[1 mark] (ii) W = mB(cos 60° – cos 180°) = (3/2) × 6 × 0.44 = 3.96 J",
       "[1 mark] (b) τ = mB sin 180° = 0"
@@ -45,12 +45,12 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) An iron ring of relative permeability μr has windings of insulated copper wire of n turns per metre. When the current in the windings is I, find the expression for the magnetic field in the ring.\n(b) The susceptibility of a magnetic material is 0·9853. Identify the type of magnetic material. Draw the modification of the field pattern on keeping a piece of this material in a uniform magnetic field.",
     "solutionSteps": [
-      "[½ mark] (a) Ampere's circuital law: ∮B·dl = μ0μr I(enclosed)",
-      "[1 mark] B·2πr = μ0μr (n·2πr) I, so B = μ0μr nI",
+      "[½ mark] (a) Ampere's circuital law: ∮B·dl = μ₀μr I(enclosed)",
+      "[1 mark] B·2πr = μ₀μr (n·2πr) I, so B = μ₀μr nI",
       "[½ mark] (b) The material is paramagnetic",
       "[1 mark] Field lines are drawn slightly crowded into (concentrated in) the material"
     ],
-    "finalAnswer": "B = μ0μr nI; paramagnetic",
+    "finalAnswer": "B = μ₀μr nI; paramagnetic",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -103,10 +103,10 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Write three points of differences between para-, dia- and ferro- magnetic materials, giving one example for each.",
     "solutionSteps": [
-      "[1½ marks] Three points of difference, e.g. susceptibility: diamagnetic –1 ≤ χ < 0, paramagnetic 0 < χ < ε, ferromagnetic χ ≫ 1; relative permeability μr < 1, slightly > 1, ≫ 1; behaviour in a non-uniform field: repelled, weakly attracted, strongly attracted (½ mark each)",
+      "[1½ marks] Three points of difference, e.g. susceptibility: diamagnetic −1 ≤ χ < 0, paramagnetic 0 < χ < ε, ferromagnetic χ ≫ 1; relative permeability μr < 1, slightly > 1, ≫ 1; behaviour in a non-uniform field: repelled, weakly attracted, strongly attracted (½ mark each)",
       "[1½ marks] One example of each: diamagnetic – bismuth/copper/water; paramagnetic – aluminium/sodium/calcium; ferromagnetic – iron/nickel/cobalt (½ mark each)"
     ],
-    "finalAnswer": "As tabulated: para (small +ve χ), dia (small –ve χ), ferro (large +ve χ).",
+    "finalAnswer": "As tabulated: para (small +ve χ), dia (small −ve χ), ferro (large +ve χ).",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -130,7 +130,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "questionText": "The magnetic susceptibility of magnesium at 300 K is 1·2 × 10⁻⁵. At what temperature will its magnetic susceptibility become 1·44 × 10⁻⁵ ?",
     "solutionSteps": [
       "[½ mark] Curie's law: χm ∝ 1/T",
-      "[½ mark] T2 = T1 χ1/χ2 = 300 × (1.2 × 10⁻⁵)/(1.44 × 10⁻⁵) = 250 K"
+      "[½ mark] T₂ = T₁ χ₁/χ₂ = 300 × (1.2 × 10⁻⁵)/(1.44 × 10⁻⁵) = 250 K"
     ],
     "finalAnswer": "T = 250 K",
     "isCompetencyBased": false,
@@ -614,7 +614,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     ],
     "answer": "Water",
     "solutionSteps": [
-      "[1 mark] Option (C): Diamagnetic substances such as water have μ_r slightly less than 1; aluminium and sodium are paramagnetic and alnico is ferromagnetic."
+      "[1 mark] Option (C): Diamagnetic substances such as water have \\(μ_{r}\\) slightly less than 1; aluminium and sodium are paramagnetic and alnico is ferromagnetic."
     ],
     "finalAnswer": "Water",
     "isCompetencyBased": false,
@@ -1020,7 +1020,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Which of the following substances has relative magnetic permeability μ_r >> 1 ?",
+    "questionText": "Which of the following substances has relative magnetic permeability \\(μ_{r}\\) >> 1 ?",
     "options": [
       "Aluminium",
       "Copper chloride",
@@ -1029,7 +1029,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     ],
     "answer": "Nickel",
     "solutionSteps": [
-      "[1 mark] Option (C): Only a ferromagnetic material such as nickel has μ_r much greater than 1."
+      "[1 mark] Option (C): Only a ferromagnetic material such as nickel has \\(μ_{r}\\) much greater than 1."
     ],
     "finalAnswer": "Nickel",
     "isCompetencyBased": false,
@@ -1057,7 +1057,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     ],
     "answer": "− 0.925",
     "solutionSteps": [
-      "[1 mark] Option (B): χ = μ_r − 1 = 0.075 − 1 = −0.925."
+      "[1 mark] Option (B): χ = \\(μ_{r}\\) − 1 = 0.075 − 1 = −0.925."
     ],
     "finalAnswer": "− 0.925",
     "isCompetencyBased": false,
@@ -1078,11 +1078,11 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Differentiate between magnetisation and the susceptibility of a material. What can you say about the susceptibility of paramagnetic and diamagnetic materials ?",
     "solutionSteps": [
-      "[1 mark] Magnetisation M is the net magnetic moment per unit volume (M = m_net/V); susceptibility χ (M = χH) is a measure of how a magnetic material responds to an external field",
+      "[1 mark] Magnetisation M is the net magnetic moment per unit volume (M = \\(m_{\\mathrm{net}}\\)/V); susceptibility χ (M = χH) is a measure of how a magnetic material responds to an external field",
       "[½ mark] For paramagnetic materials χ is small and positive (0 < χ < 1)",
       "[½ mark] For diamagnetic materials χ is negative (−1 ≤ χ < 0)"
     ],
-    "finalAnswer": "M = m_net/V and M = χH; χ small positive for paramagnetic and negative for diamagnetic",
+    "finalAnswer": "M = \\(m_{\\mathrm{net}}\\)/V and M = χH; χ small positive for paramagnetic and negative for diamagnetic",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/S/2",
@@ -1325,13 +1325,13 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The magnetic moment (5 J/T) of a bar magnet points along a uniform magnetic field 0·4 T.\n(a) Calculate (i) the potential energy of the bar magnet, and (ii) the work done in turning the magnet by 180°.\n(b) In which case is the potential energy of the magnet minimum ?",
     "solutionSteps": [
-      "[½ mark] (a)(i) U = –MB cos θ",
-      "[½ mark] U = –5 × 0.4 × cos 0° = –2 J",
+      "[½ mark] (a)(i) U = −MB cos θ",
+      "[½ mark] U = −5 × 0.4 × cos 0° = −2 J",
       "[½ mark] (ii) W = MB(cos θ₁ – cos θ₂)",
-      "[1 mark] W = 5 × 0.4 × (1 – (–1)) = 4 J",
+      "[1 mark] W = 5 × 0.4 × (1 − (−1)) = 4 J",
       "[½ mark] (b) The potential energy is minimum when the moment is aligned parallel to the field (θ = 0°), i.e. the initial orientation"
     ],
-    "finalAnswer": "(i) –2 J; (ii) 4 J; (b) minimum when M is parallel to B",
+    "finalAnswer": "(i) −2 J; (ii) 4 J; (b) minimum when M is parallel to B",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/5/3",
@@ -1407,7 +1407,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Which of the following substance has relative magnetic permeability μ_r >> 1 ?",
+    "questionText": "Which of the following substance has relative magnetic permeability \\(μ_{r}\\) >> 1 ?",
     "options": [
       "Aluminium",
       "Copper",
@@ -1416,7 +1416,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     ],
     "answer": "Nickel",
     "solutionSteps": [
-      "[1 mark] Option (D): Nickel is ferromagnetic (μ_r >> 1); aluminium is paramagnetic (μ_r slightly > 1); copper and lead are diamagnetic (μ_r slightly < 1)."
+      "[1 mark] Option (D): Nickel is ferromagnetic (\\(μ_{r}\\) >> 1); aluminium is paramagnetic (\\(μ_{r}\\) slightly > 1); copper and lead are diamagnetic (\\(μ_{r}\\) slightly < 1)."
     ],
     "authoredStepIdx": [
       0
@@ -1438,7 +1438,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "Which one of the following materials has magnetic susceptibility χ in the range –1 ≤ χ < 0 ?",
+    "questionText": "Which one of the following materials has magnetic susceptibility χ in the range −1 ≤ χ < 0 ?",
     "options": [
       "Aluminium",
       "Copper chloride",
@@ -1447,7 +1447,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
     ],
     "answer": "Copper",
     "solutionSteps": [
-      "[1 mark] Option (C): Diamagnetic substances have –1 ≤ χ < 0; copper is diamagnetic, whereas aluminium and copper chloride are paramagnetic and nickel is ferromagnetic."
+      "[1 mark] Option (C): Diamagnetic substances have −1 ≤ χ < 0; copper is diamagnetic, whereas aluminium and copper chloride are paramagnetic and nickel is ferromagnetic."
     ],
     "authoredStepIdx": [
       0

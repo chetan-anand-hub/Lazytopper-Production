@@ -18,9 +18,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "A symmetric biconvex lens of radius of curvature R and made of glass of refractive index 1·5, is placed on a layer of liquid placed on top of a plane mirror as shown in the figure. An optical needle with its tip on the principal axis of the lens is moved along the axis until its real, inverted image coincides with the needle itself. The distance of the needle from the lens is measured to be x. On removing the liquid layer and repeating the experiment, the distance is found to be y. Obtain the expression for the refractive index of the liquid in terms of x and y.",
     "solutionSteps": [
       "[½ mark] When the image coincides with the needle, the needle distance equals the relevant focal length of the system",
-      "[½ mark] Lens maker's formula 1/f = (μ – 1)(1/R1 – 1/R2) and combination 1/F = 1/f1 + 1/f2",
-      "[1 mark] Without liquid: 1/y = (1.5 – 1)(1/R + 1/R) = 1/R, so y = R",
-      "[1 mark] With liquid (plano-concave liquid lens): 1/x = 1/y – (μl – 1)/R = (2 – μl)/y, giving μl = 2 – y/x = (2x – y)/x"
+      "[½ mark] Lens maker's formula 1/f = (μ – 1)(1/R1 − 1/R2) and combination 1/F = 1/f1 + 1/f2",
+      "[1 mark] Without liquid: 1/y = (1.5 − 1)(1/R + 1/R) = 1/R, so y = R",
+      "[1 mark] With liquid (plano-concave liquid lens): 1/x = 1/y – (μl – 1)/R = (2 − μl)/y, giving μl = 2 − y/x = (2x – y)/x"
     ],
     "finalAnswer": "μl = (2x – y)/x",
     "isCompetencyBased": true,
@@ -49,10 +49,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Diagram: ray diagram object between F and C gives a real, inverted, magnified image beyond C",
       "[2½ marks] (b) Similar triangles BAP ~ B'A'P and MNF ~ B'A'F give PA/PA' = PF/(PA' – PF); with sign convention 1/f = 1/v + 1/u",
-      "[½ mark] Linear magnification m = –v/u = hi/ho",
+      "[½ mark] Linear magnification m = −v/u = hi/ho",
       "[1 mark] (c) Any two: easier mechanical support; larger magnifying power; larger resolving power; reduced spherical aberration; free from chromatic aberration"
     ],
-    "finalAnswer": "1/f = 1/v + 1/u; m = –v/u",
+    "finalAnswer": "1/f = 1/v + 1/u; m = −v/u",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -74,11 +74,11 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Calculate the radius of curvature of an equi-concave lens of refractive index 1.5, when it is kept in a medium of refractive index 1.4, to have a power of –5D ?",
+    "questionText": "Calculate the radius of curvature of an equi-concave lens of refractive index 1.5, when it is kept in a medium of refractive index 1.4, to have a power of −5D ?",
     "solutionSteps": [
-      "[½ mark] f = 1/P = 1/(–5) m = –20 cm",
-      "[½ mark] Lens maker's formula: 1/f = (μ2/μ1 – 1)(1/R1 – 1/R2) with R1 = –R, R2 = +R",
-      "[1 mark] 1/(–20) = (1.5/1.4 – 1)(–2/R) ⇒ R = 20/7 cm ≈ 2.86 cm"
+      "[½ mark] f = 1/P = 1/(−5) m = −20 cm",
+      "[½ mark] Lens maker's formula: 1/f = (μ₂/μ₁ − 1)(1/R1 − 1/R2) with R₁ = −R, R₂ = +R",
+      "[1 mark] 1/(−20) = (1.5/1.4 − 1)(−2/R) ⇒ R = 20/7 cm ≈ 2.86 cm"
     ],
     "finalAnswer": "R = 20/7 cm ≈ 2.86 cm",
     "isCompetencyBased": false,
@@ -129,7 +129,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1½ marks] Diagram: labelled ray diagram for near-point (image at D = 25 cm) adjustment with objective, eyepiece, intermediate image and final virtual image (½ mark deducted if arrows missing)",
       "[½ mark] Angle subtended by the Moon at the objective: tan α = 3.48 × 10⁶ / 3.8 × 10⁸",
-      "[½ mark] The objective forms the image in its focal plane: hi = f0 × (Moon's diameter / distance)",
+      "[½ mark] The objective forms the image in its focal plane: hi = f₀ × (Moon's diameter / distance)",
       "[½ mark] hi = 15 × 3.48 × 10⁶/(3.8 × 10⁸) m ≈ 13.73 cm"
     ],
     "finalAnswer": "Diameter of the image ≈ 13.73 cm.",
@@ -153,13 +153,13 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Under what conditions is the phenomenon of total internal reflection of light observed ? Obtain the relation between the critical angle of incidence and the refractive index of the medium.\n(b) Three lenses of focal lengths +10 cm, –10 cm and +30 cm are arranged coaxially as in the figure given below. Find the position of the final image formed by the combination.",
+    "questionText": "(a) Under what conditions is the phenomenon of total internal reflection of light observed ? Obtain the relation between the critical angle of incidence and the refractive index of the medium.\n(b) Three lenses of focal lengths +10 cm, −10 cm and +30 cm are arranged coaxially as in the figure given below. Find the position of the final image formed by the combination.",
     "solutionSteps": [
       "[1 mark] (a) Two conditions: light travels from a denser to a rarer medium; angle of incidence exceeds the critical angle",
       "[1 mark] At grazing emergence μ sin ic = 1 × sin 90°, so μ = 1/sin ic",
-      "[1½ marks] (b) First lens: 1/10 = 1/v1 + 1/30 ⇒ v1 = 15 cm; object distance for the second lens u2 = 10 cm",
-      "[½ mark] Second lens: 1/(–10) = 1/v2 – 1/10 ⇒ v2 = ∞ (parallel rays on the third lens)",
-      "[1 mark] Third lens: v3 = f3 = 30 cm"
+      "[1½ marks] (b) First lens: 1/10 = 1/v1 + 1/30 ⇒ v₁ = 15 cm; object distance for the second lens u₂ = 10 cm",
+      "[½ mark] Second lens: 1/(−10) = 1/v2 − 1/10 ⇒ v₂ = ∞ (parallel rays on the third lens)",
+      "[1 mark] Third lens: v₃ = f₃ = 30 cm"
     ],
     "finalAnswer": "(a) μ = 1/sin ic; (b) final image at 30 cm from the third lens.",
     "isCompetencyBased": false,
@@ -171,7 +171,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/1/3 · Q27B"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Three coaxial lenses (f = +10 cm, –10 cm, +30 cm) with an object at 30 cm from the first lens and 5 cm separation between the first two."
+    "diagramDescription": "Three coaxial lenses (f = +10 cm, −10 cm, +30 cm) with an object at 30 cm from the first lens and 5 cm separation between the first two."
   },
   {
     "id": "C12P-PYQ-2019-55-2-1-09A",
@@ -187,9 +187,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "Draw the ray diagram of an astronomical telescope showing image formation in the normal adjustment position. Write the expression for its magnifying power.",
     "solutionSteps": [
       "[1½ marks] Diagram: ray diagram in normal adjustment with arrows and labels (objective, eyepiece, final image at infinity)",
-      "[½ mark] Magnifying power m = f0/fe"
+      "[½ mark] Magnifying power m = f₀/fe"
     ],
-    "finalAnswer": "m = f0/fe",
+    "finalAnswer": "m = f₀/fe",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
@@ -198,7 +198,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/2/2 · Q10A",
       "CBSE Board 2019 · 55/2/3 · Q10A"
     ],
-    "solutionFigureSpec": "Objective and eyepiece lenses separated by f0 + fe; parallel rays from a distant object converge at the common focal point and emerge parallel from the eyepiece."
+    "solutionFigureSpec": "Objective and eyepiece lenses separated by f₀ + fe; parallel rays from a distant object converge at the common focal point and emerge parallel from the eyepiece."
   },
   {
     "id": "C12P-PYQ-2019-55-2-1-22",
@@ -285,11 +285,11 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A ray of light incident on the face AB of an isosceles triangular prism makes an angle of incidence (i) and deviates by angle β as shown in the figure. Show that in the position of minimum deviation ∠β = ∠α. Also find out the condition when the refracted ray QR suffers total internal reflection.",
     "solutionSteps": [
-      "[1½ marks] At minimum deviation the ray QR inside the prism is parallel to the base BC (r1 = r2 = A/2), so the angle β equals the base angle α (corresponding angles)",
-      "[½ mark] Light inside the prism meets face AC at angle r2 = A – r1",
-      "[1 mark] TIR at R if r2 exceeds the critical angle: A – r1 > ic, where sin ic = 1/μ"
+      "[1½ marks] At minimum deviation the ray QR inside the prism is parallel to the base BC (r₁ = r₂ = A/2), so the angle β equals the base angle α (corresponding angles)",
+      "[½ mark] Light inside the prism meets face AC at angle r₂ = A – r₁",
+      "[1 mark] TIR at R if r₂ exceeds the critical angle: A – r₁ > ic, where sin ic = 1/μ"
     ],
-    "finalAnswer": "β = α at minimum deviation; TIR when (A – r1) > sin⁻¹(1/μ).",
+    "finalAnswer": "β = α at minimum deviation; TIR when (A – r₁) > sin⁻¹(1/μ).",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/2",
@@ -335,13 +335,13 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) When a convex lens of focal length 30 cm is in contact with a concave lens of focal length 20 cm, find out if the system is converging or diverging.\n(b) Obtain the expression for the angle of incidence of a ray of light which is incident on the face of a prism of refracting angle A so that it suffers total internal reflection at the other face. (Given the refractive index of the glass of the prism is μ.)",
     "solutionSteps": [
-      "[½ mark] (a) 1/f = 1/30 – 1/20 = –1/60 ⇒ f = –60 cm",
+      "[½ mark] (a) 1/f = 1/30 − 1/20 = −1/60 ⇒ f = −60 cm",
       "[½ mark] Negative focal length: the system is diverging",
-      "[½ mark] (b) Diagram of the prism with the ray refracted at the first face at angle r1 and meeting the second face at r2 = A – r1",
-      "[1 mark] TIR when r2 ≥ ic: sin ic = 1/μ, so r1 ≤ A – ic",
-      "[½ mark] sin i = μ sin r1 ⇒ i ≤ sin⁻¹[μ sin(A – sin⁻¹(1/μ))]"
+      "[½ mark] (b) Diagram of the prism with the ray refracted at the first face at angle r₁ and meeting the second face at r₂ = A – r₁",
+      "[1 mark] TIR when r₂ ≥ ic: sin ic = 1/μ, so r₁ ≤ A – ic",
+      "[½ mark] sin i = μ sin r₁ ⇒ i ≤ sin⁻¹[μ sin(A – sin⁻¹(1/μ))]"
     ],
-    "finalAnswer": "(a) f = –60 cm (diverging); (b) i ≤ sin⁻¹[μ sin(A – sin⁻¹(1/μ))] for TIR.",
+    "finalAnswer": "(a) f = −60 cm (diverging); (b) i ≤ sin⁻¹[μ sin(A – sin⁻¹(1/μ))] for TIR.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/3",
@@ -362,7 +362,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] f₀ ≫ fₑ: the focal length of the objective must be much greater than the focal length of the eyepiece"
     ],
-    "finalAnswer": "f0 ≫ fe",
+    "finalAnswer": "f₀ ≫ fe",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/1",
@@ -438,8 +438,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A converging beam of light travelling in air converges at a point P as shown in the figure. When a glass sphere of refractive index 1·5 is introduced in between the path of the beam, calculate the new position of the image. Also draw the ray diagram for the image formed.",
     "solutionSteps": [
-      "[½ mark] Using n₂/v – n₁/u = (n₂ – n₁)/R with u = 20 cm, n₂ = 1.5, n₁ = 1, R = 5 cm (the 10 cm in the figure is the diameter of the sphere)",
-      "[1 mark] 1.5/v – 1/20 = (1.5 – 1)/5",
+      "[½ mark] Using n₂/v – n₁/u = (n₂ − n₁)/R with u = 20 cm, n₂ = 1.5, n₁ = 1, R = 5 cm (the 10 cm in the figure is the diameter of the sphere)",
+      "[1 mark] 1.5/v – 1/20 = (1.5 − 1)/5",
       "[½ mark] v = 10 cm (image formed 10 cm from the first surface, inside the sphere)",
       "[1 mark] Diagram: ray diagram converging beam refracted at the sphere, rays meeting at the new image point I inside the sphere"
     ],
@@ -468,9 +468,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A point ‘O’ marked on the surface of a glass sphere of diameter 20 cm is viewed through glass from the position directly opposite to the point O. If the refractive index of the glass is 1·5, find the position of the image formed. Also, draw the ray diagram for the formation of the image.",
     "solutionSteps": [
-      "[1 mark] Formula: n₁/(–u) + n₂/v = (n₂ – n₁)/R (refraction at the spherical surface; here refractive index 1.5 → 1)",
-      "[½ mark] Substitution: 1.5/20 + 1/v = (1 – 1.5)/(–10)",
-      "[½ mark] v = –40 cm (virtual image, 40 cm from the viewing surface P on the same side as O, i.e. 20 cm beyond O)",
+      "[1 mark] Formula: n₁/(−u) + n₂/v = (n₂ − n₁)/R (refraction at the spherical surface; here refractive index 1.5 → 1)",
+      "[½ mark] Substitution: 1.5/20 + 1/v = (1 − 1.5)/(−10)",
+      "[½ mark] v = −40 cm (virtual image, 40 cm from the viewing surface P on the same side as O, i.e. 20 cm beyond O)",
       "[1 mark] Diagram: ray diagram ray from O refracts at the surface and appears to come from the image I, 40 cm from the viewing surface"
     ],
     "finalAnswer": "Image at 40 cm from the viewing surface (virtual, beyond O)",
@@ -499,7 +499,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "Show that the image formed by a convex mirror of an object is always virtual.",
     "solutionSteps": [
       "[1½ marks] Ray diagram: object AB in front of the convex mirror; the ray parallel to the axis appears to come from F and the ray directed towards C retraces its path; the reflected rays diverge and appear to meet behind the mirror at A′B′",
-      "[½ mark] Since the reflected rays diverge, the image is virtual (alternatively: from the mirror formula 1/f = 1/v + 1/u, m = –v/u = 1 – v/f... since v < f the magnification is always positive and less than 1, so the image is always virtual)"
+      "[½ mark] Since the reflected rays diverge, the image is virtual (alternatively: from the mirror formula 1/f = 1/v + 1/u, m = −v/u = 1 − v/f... since v < f the magnification is always positive and less than 1, so the image is always virtual)"
     ],
     "finalAnswer": "The image is always virtual, erect and diminished",
     "isCompetencyBased": false,
@@ -520,8 +520,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "In the case of a concave mirror of focal length f, when an object is kept between f and 2f, show that its image is formed beyond 2f.",
     "solutionSteps": [
-      "[1 mark] Let the object distance be u = –(2F – x) with 0 < x < F (object between f and 2f; F = |f|, concave mirror f = –F). Mirror equation 1/v = 1/f – 1/u = –1/F + 1/(2F – x) = –(F – x)/[F(2F – x)]",
-      "[1 mark] v = –F(2F – x)/(F – x); since x > 0, |v| = F(2F – x)/(F – x) > 2F: the image is formed beyond 2f, real and enlarged (a ray diagram, or specific values of u and f, are also accepted)"
+      "[1 mark] Let the object distance be u = −(2F – x) with 0 < x < F (object between f and 2f; F = |f|, concave mirror f = −F). Mirror equation 1/v = 1/f – 1/u = −1/F + 1/(2F – x) = −(F – x)/[F(2F – x)]",
+      "[1 mark] v = −F(2F – x)/(F – x); since x > 0, |v| = F(2F – x)/(F – x) > 2F: the image is formed beyond 2f, real and enlarged (a ray diagram, or specific values of u and f, are also accepted)"
     ],
     "finalAnswer": "v > 2f: the image is real, enlarged and beyond 2f",
     "isCompetencyBased": false,
@@ -570,10 +570,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.",
     "solutionSteps": [
-      "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm",
+      "[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = −15 cm",
       "[½ mark] Mirror formula: 1/f = 1/v + 1/u",
-      "[½ mark] 1/(–15) = 1/(3u) + 1/u",
-      "[½ mark] u = –20 cm (object 20 cm from the mirror)"
+      "[½ mark] 1/(−15) = 1/(3u) + 1/u",
+      "[½ mark] u = −20 cm (object 20 cm from the mirror)"
     ],
     "finalAnswer": "Object distance = 20 cm in front of the mirror",
     "isCompetencyBased": false,
@@ -598,13 +598,13 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Plot a graph for angle of deviation as a function of angle of incidence for a triangular prism.\n(b) Derive the relation for the refractive index of the prism in terms of the angle of minimum deviation and angle of prism.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: graph of angle of deviation δ versus angle of incidence i: U-shaped curve with a minimum δ_m at i = e",
+      "[1 mark] (a) Diagram: graph of angle of deviation δ versus angle of incidence i: U-shaped curve with a minimum \\(δ_{m}\\) at i = e",
       "[½ mark] (b) Ray diagram of the prism with angles i, r₁, r₂, e and deviation δ",
       "[½ mark] n₂₁ = sin i/sin r; r₁ + r₂ = A; at minimum deviation i = e and r₁ = r₂ = r, so r = A/2",
-      "[½ mark] δ = (i – r₁) + (e – r₂), so δ_m = (i + e) – (r₁ + r₂) = 2i – A and i = (A + δ_m)/2",
-      "[½ mark] n₂₁ = sin[(A + δ_m)/2]/sin(A/2)"
+      "[½ mark] δ = (i – r₁) + (e – r₂), so \\(δ_{m}\\) = (i + e) − (r₁ + r₂) = 2i – A and i = (A + \\(δ_{m}\\))/2",
+      "[½ mark] n₂₁ = sin[(A + \\(δ_{m}\\))/2]/sin(A/2)"
     ],
-    "finalAnswer": "μ = sin[(A + δ_m)/2]/sin(A/2)",
+    "finalAnswer": "μ = sin[(A + \\(δ_{m}\\))/2]/sin(A/2)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/1",
@@ -626,16 +626,16 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Using the ray diagram for a system of two lenses of focal lengths f1 and f2 in contact with each other, show that the two lens system can be regarded as equivalent to a single lens of focal length f, where 1/f = 1/f1 + 1/f2. Also write the relation for the equivalent power of the lens combination.\n(b) Determine the position of the image formed by the lens combination given in the figure.",
+    "questionText": "(a) Using the ray diagram for a system of two lenses of focal lengths f₁ and f₂ in contact with each other, show that the two lens system can be regarded as equivalent to a single lens of focal length f, where 1/f = 1/f1 + 1/f2. Also write the relation for the equivalent power of the lens combination.\n(b) Determine the position of the image formed by the lens combination given in the figure.",
     "solutionSteps": [
       "[½ mark] (a) Ray diagram for two thin lenses A (f₁) and B (f₂) in contact: object O, intermediate image I at v₁, final image I₁ at v",
-      "[½ mark] Lens A: 1/f₁ = 1/v₁ – 1/u (i)",
+      "[½ mark] Lens A: 1/f₁ = 1/v₁ − 1/u (i)",
       "[½ mark] Lens B: 1/f₂ = 1/v – 1/v₁ (ii)",
       "[½ mark] Adding (i) and (ii): 1/f₁ + 1/f₂ = 1/v – 1/u",
       "[½ mark] 1/f₁ + 1/f₂ = 1/F (equivalent focal length)",
       "[½ mark] Equivalent power P = P₁ + P₂",
-      "[½ mark] (b) Lens 1 (f = +10 cm, u₁ = –30 cm): 1/v₁ – 1/(–30) = 1/10, so v₁ = 15 cm",
-      "[½ mark] Image I₁ acts as object for the concave lens: u₂ = 15 – 5 = 10 cm; 1/(–10) = 1/v₂ – 1/10, so v₂ = ∞ (rays emerge parallel)",
+      "[½ mark] (b) Lens 1 (f = +10 cm, u₁ = −30 cm): 1/v₁ − 1/(−30) = 1/10, so v₁ = 15 cm",
+      "[½ mark] Image I₁ acts as object for the concave lens: u₂ = 15 − 5 = 10 cm; 1/(−10) = 1/v₂ − 1/10, so v₂ = ∞ (rays emerge parallel)",
       "[½ mark] Image at infinity acts as object for the third lens (f = +30 cm): u₃ = ∞",
       "[½ mark] 1/v₃ = 1/∞ + 1/30, so v₃ = 30 cm from the third lens (full marks if the student calculates up to v = ∞)"
     ],
@@ -649,7 +649,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/4/3 · Q26A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Three coaxial lenses (f = +10, –10, +30 cm), object 30 cm from the first, separations 5 cm and 10 cm."
+    "diagramDescription": "Three coaxial lenses (f = +10, −10, +30 cm), object 30 cm from the first, separations 5 cm and 10 cm."
   },
   {
     "id": "C12P-PYQ-2019-55-4-2-07",
@@ -688,8 +688,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A convex lens of focal length 20 cm and a concave lens of focal length 15 cm are kept 30 cm apart with their principal axes coincident. When an object is placed 30 cm in front of the convex lens, calculate the position of the final image formed by the combination. Would this result change if the object were placed 30 cm in front of the concave lens ? Give reason.",
     "solutionSteps": [
-      "[1 mark] Convex lens: 1/v1 = 1/20 – 1/30 ⇒ v1 = 60 cm",
-      "[1 mark] Concave lens: u2 = –(60 – 30) = –30 cm (real object); 1/v2 = 1/f + 1/u2 = –1/15 – 1/30 ⇒ v2 = –10 cm (virtual image 10 cm in front of the concave lens)",
+      "[1 mark] Convex lens: 1/v1 = 1/20 − 1/30 ⇒ v₁ = 60 cm",
+      "[1 mark] Concave lens: u₂ = −(60 − 30) = −30 cm (real object); 1/v2 = 1/f + 1/u2 = −1/15 − 1/30 ⇒ v₂ = −10 cm (virtual image 10 cm in front of the concave lens)",
       "[1 mark] The result would change: the sequence of the lenses matters, since the first image formed and the object for the second lens differ"
     ],
     "finalAnswer": "Final image 10 cm in front of the concave lens (virtual); yes, the result changes if the order of the lenses is reversed.",
@@ -716,9 +716,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) Draw a labelled ray diagram of compound microscope, when final image forms at the least distance of distinct vision.\n(b) Why is its objective of short focal length and of short aperture, compared to its eyepiece ? Explain.\n(c) The focal length of the objective is 4 cm while that of eyepiece is 10 cm. The object is placed at a distance of 6 cm from the objective lens. (i) Calculate the magnifying power of the compound microscope, if its final image is formed at the near point. (ii) Also calculate length of the compound microscope.",
     "solutionSteps": [
       "[1½ marks] (a) Diagram: labelled ray diagram objective, eyepiece, real inverted intermediate image, virtual final image at 25 cm",
-      "[1 mark] (b) A short objective focal length gives a large magnification (m0 ≈ L/f0); a small aperture is used so that the object lies close to the objective and lens aberrations are small",
-      "[1½ marks] (c)(i) Objective: v0 = 12 cm (1/v0 = 1/4 – 1/6), m0 = v0/|u0| = 2; eyepiece: me = 1 + D/fe = 1 + 25/10 = 3.5; m = m0me = 7",
-      "[1 mark] (ii) Eyepiece: v = –25 cm: 1/ue = –1/25 – 1/10 ⇒ ue = –50/7 ≈ –7.1 cm; length L = v0 + |ue| ≈ 12 + 7.1 = 19.1 cm"
+      "[1 mark] (b) A short objective focal length gives a large magnification (m₀ ≈ L/f0); a small aperture is used so that the object lies close to the objective and lens aberrations are small",
+      "[1½ marks] (c)(i) Objective: v₀ = 12 cm (1/v0 = 1/4 − 1/6), m₀ = v₀/|u₀| = 2; eyepiece: me = 1 + D/fe = 1 + 25/10 = 3.5; m = m0me = 7",
+      "[1 mark] (ii) Eyepiece: v = −25 cm: 1/ue = −1/25 − 1/10 ⇒ ue = −50/7 ≈ −7.1 cm; length L = v₀ + |ue| ≈ 12 + 7.1 = 19.1 cm"
     ],
     "finalAnswer": "(i) m = 7; (ii) L ≈ 19.1 cm",
     "isCompetencyBased": false,
@@ -746,7 +746,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1½ marks] (a) Diagram: labelled ray diagram of the Cassegrain telescope (concave primary, convex secondary, eyepiece)",
       "[1 mark] Working: the primary concave mirror focuses the light, the secondary convex mirror reflects it back through a hole in the primary into the eyepiece",
-      "[1 mark] (b) Eyepiece forms a real image at v = 40 cm: 1/u = 1/40 – 1/10 ⇒ u = –13.3 cm; magnification = 3",
+      "[1 mark] (b) Eyepiece forms a real image at v = 40 cm: 1/u = 1/40 − 1/10 ⇒ u = −13.3 cm; magnification = 3",
       "[1 mark] Image formed by the objective: 6.0/3 = 2.0 cm; angular size θ = 2.0/200 = 0.01 rad",
       "[½ mark] Sun's diameter = θ × distance = 0.01 × 1.5 × 10¹¹ = 1.5 × 10⁹ m"
     ],
@@ -830,7 +830,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A ray of light on passing through an equilateral glass prism, suffers a minimum deviation equal to the angle of the prism. The value of refractive index of the material of the prism is ___________ .",
     "solutionSteps": [
-      "[1 mark] μ = sin((A+δ_m)/2)/sin(A/2) = sin 60°/sin 30° = √3."
+      "[1 mark] μ = sin((A+\\(δ_{m}\\))/2)/sin(A/2) = sin 60°/sin 30° = √3."
     ],
     "finalAnswer": "√3",
     "isCompetencyBased": false,
@@ -1086,7 +1086,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The refractive index of the material of a converging lens is 1·5. If air is replaced by a medium of refractive index 1·6, then the lens will now behave as a __________ lens.",
     "solutionSteps": [
-      "[1 mark] Since the medium's index (1.6) exceeds that of the lens (1.5), 1/f = (n_lens/n_medium − 1)(...) changes sign and the lens behaves as a diverging lens."
+      "[1 mark] Since the medium's index (1.6) exceeds that of the lens (1.5), 1/f = (\\(n_{\\mathrm{lens}}\\)/\\(n_{\\mathrm{medium}}\\) − 1)(...) changes sign and the lens behaves as a diverging lens."
     ],
     "finalAnswer": "Divergent (concave)",
     "isCompetencyBased": false,
@@ -1250,7 +1250,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] 10/(−2) = (1.5 − 1)/(1.5/μₗ − 1)",
       "[½ mark] μₗ = 5/3"
     ],
-    "finalAnswer": "1/F = 1/f₁ + 1/f₂; μ_liquid = 5/3",
+    "finalAnswer": "1/F = 1/f₁ + 1/f₂; \\(μ_{\\mathrm{liquid}}\\) = 5/3",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/4/1",
@@ -1563,7 +1563,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] δ = i + e − A",
       "[½ mark] (ii) When the ray passes symmetrically (parallel to the base), the deviation is minimum, with i = e and r₁ = r₂."
     ],
-    "finalAnswer": "δ = i + e − A; δ is minimum (δ_m) when i = e and r₁ = r₂.",
+    "finalAnswer": "δ = i + e − A; δ is minimum (\\(δ_{m}\\)) when i = e and r₁ = r₂.",
     "isCompetencyBased": false,
     "pyqYear": "2022",
     "pyqSet": "55/1/1",
@@ -1607,7 +1607,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "For a glass prism of refractive index √3, the value of angle of minimum deviation δ is equal to the angle of prism A. Find the angle of prism A. How will the angle δ be affected if the prism were immersed in water ?",
     "solutionSteps": [
-      "[½ mark] μ = sin((A + δ_m)/2)/sin(A/2) with δ_m = A",
+      "[½ mark] μ = sin((A + \\(δ_{m}\\))/2)/sin(A/2) with \\(δ_{m}\\) = A",
       "[½ mark] √3 = sin A/sin(A/2)",
       "[½ mark] √3 = 2 sin(A/2)cos(A/2)/sin(A/2) = 2cos(A/2)",
       "[½ mark] cos(A/2) = √3/2 ⇒ A/2 = 30°",
@@ -1687,7 +1687,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] (a) 1/f = (μ − 1)(1/R₁ − 1/R₂)",
       "[½ mark] R₁ = +10 cm, R₂ = −20 cm, μ = 1.5",
       "[½ mark] 1/f_a = 0.5 (1/10 + 1/20) ⇒ f_a = 40/3 = 13.3 cm",
-      "[½ mark] (b) 1/f_l = (μ_g/μ_l − 1)(1/R₁ − 1/R₂)",
+      "[½ mark] (b) 1/f_l = (\\(μ_{g}\\)/\\(μ_{l}\\) − 1)(1/R₁ − 1/R₂)",
       "[½ mark] 1/f_l = (1.5/1.25 − 1)(1/10 + 1/20)",
       "[½ mark] f_l = 100/3 = 33.3 cm"
     ],
@@ -1736,14 +1736,14 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The refractive index of an equilateral triangular prism kept in air is √2. Calculate :\n(a) the angle of minimum deviation.\n(b) the critical angle for the prism.",
     "solutionSteps": [
-      "[½ mark] (a) μ = sin((A+δ_m)/2)/sin(A/2)",
-      "[½ mark] √2 = sin((60°+δ_m)/2)/sin 30°",
-      "[½ mark] sin((60°+δ_m)/2) = √2 × ½ = 1/√2 ⇒ (60° + δ_m)/2 = 45°",
-      "[½ mark] δ_m = 30°",
+      "[½ mark] (a) μ = sin((A+\\(δ_{m}\\))/2)/sin(A/2)",
+      "[½ mark] √2 = sin((60°+\\(δ_{m}\\))/2)/sin 30°",
+      "[½ mark] sin((60°+\\(δ_{m}\\))/2) = √2 × ½ = 1/√2 ⇒ (60° + \\(δ_{m}\\))/2 = 45°",
+      "[½ mark] \\(δ_{m}\\) = 30°",
       "[½ mark] (b) sin i_c = 1/μ = 1/√2",
       "[½ mark] i_c = 45°"
     ],
-    "finalAnswer": "(a) δ_m = 30°; (b) i_c = 45°",
+    "finalAnswer": "(a) \\(δ_{m}\\) = 30°; (b) i_c = 45°",
     "isCompetencyBased": false,
     "pyqYear": "2022",
     "pyqSet": "55/2/2",
@@ -1976,9 +1976,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A ray of light is incident on a prism at an angle of 45° and passes symmetrically as shown in the figure. Calculate :\n(a) the angle of minimum deviation,\n(b) the refractive index of the material of the prism, and\n(c) the angle of refraction at the point P.",
     "solutionSteps": [
-      "[½ mark] (a) Symmetric passage: i = e, δ = δ_m; i + e − A = δ_m ⇒ 2i − A = δ_m",
-      "[½ mark] δ_m = 90° − 60° = 30°",
-      "[½ mark] (b) μ = sin((A + δ_m)/2)/sin(A/2) = sin 45°/sin 30°",
+      "[½ mark] (a) Symmetric passage: i = e, δ = \\(δ_{m}\\); i + e − A = \\(δ_{m}\\) ⇒ 2i − A = \\(δ_{m}\\)",
+      "[½ mark] \\(δ_{m}\\) = 90° − 60° = 30°",
+      "[½ mark] (b) μ = sin((A + \\(δ_{m}\\))/2)/sin(A/2) = sin 45°/sin 30°",
       "[½ mark] μ = √2",
       "[½ mark] (c) At minimum deviation r₁ = r₂ = A/2; 1 × sin 45° = √2 sin r₁",
       "[½ mark] r₁ = 30°"
@@ -2116,9 +2116,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) The emergent ray grazes along face AC, so 1/√2 = sin r₂/sin 90°",
       "[½ mark] r₂ = 45°",
-      "[½ mark] (ii) μ = sin((A + δ_m)/2)/sin(A/2)",
-      "[½ mark] √2 = sin((60° + δ_m)/2)/sin 30°",
-      "[½ mark] δ_m = 30°"
+      "[½ mark] (ii) μ = sin((A + \\(δ_{m}\\))/2)/sin(A/2)",
+      "[½ mark] √2 = sin((60° + \\(δ_{m}\\))/2)/sin 30°",
+      "[½ mark] \\(δ_{m}\\) = 30°"
     ],
     "finalAnswer": "(i) 45°; (ii) 30°",
     "isCompetencyBased": true,
@@ -2472,7 +2472,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "Diamond to air",
     "solutionSteps": [
-      "[1 mark] Option (D): sin θ_c = n_rarer/n_denser is smallest for the largest relative refractive index: diamond (2.42) to air."
+      "[1 mark] Option (D): sin \\(θ_{c}\\) = \\(n_{\\mathrm{rarer}}\\)/\\(n_{\\mathrm{denser}}\\) is smallest for the largest relative refractive index: diamond (2.42) to air."
     ],
     "finalAnswer": "Diamond to air",
     "isCompetencyBased": false,
@@ -2552,7 +2552,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "460 nm",
     "solutionSteps": [
-      "[1 mark] Option (C): μ = c/v = 3×10⁸/1.5×10⁸ = 2 and λ_air = μλ_medium = 2 × 230 = 460 nm."
+      "[1 mark] Option (C): μ = c/v = 3×10⁸/1.5×10⁸ = 2 and \\(λ_{\\mathrm{air}}\\) = μ\\(λ_{\\mathrm{medium}}\\) = 2 × 230 = 460 nm."
     ],
     "finalAnswer": "460 nm",
     "isCompetencyBased": false,
@@ -2601,8 +2601,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Critical angle: the angle of incidence in the denser medium for which the angle of refraction in the rarer medium is 90°",
       "[1 mark] Total internal reflection: when light passes from a denser to a rarer medium at an angle of incidence greater than the critical angle, it is completely reflected back into the denser medium",
-      "[½ mark] Snell's law: sin i/sin r = ₐμ_d relation; at i = i_c, r = 90°",
-      "[½ mark] sin i_c/sin 90° = 1/μ_dr ⇒ μ_dr = 1/sin i_c"
+      "[½ mark] Snell's law: sin i/sin r = ₐ\\(μ_{d}\\) relation; at i = i_c, r = 90°",
+      "[½ mark] sin i_c/sin 90° = 1/\\(μ_{\\mathrm{dr}}\\) ⇒ \\(μ_{\\mathrm{dr}}\\) = 1/sin i_c"
     ],
     "finalAnswer": "μ = 1/sin i_c",
     "isCompetencyBased": false,
@@ -2728,12 +2728,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The power of a thin lens is +5 D. When it is immersed in a liquid, it behaves like a concave lens of focal length 100 cm. Calculate the refractive index of the liquid. Given refractive index of glass = 1.5.",
     "solutionSteps": [
-      "[½ mark] f_a = 1/P = 20 cm; f_l = −100 cm; μ_g = 1.5",
+      "[½ mark] f_a = 1/P = 20 cm; f_l = −100 cm; \\(μ_{g}\\) = 1.5",
       "[½ mark] In air: 1/20 = (1.5 − 1)(1/R₁ − 1/R₂)  ... (1)",
-      "[½ mark] In liquid: 1/(−100) = (1.5/μ_l − 1)(1/R₁ − 1/R₂)  ... (2)",
-      "[½ mark] Dividing (1) by (2) and solving: μ_l = 5/3 ≈ 1.67"
+      "[½ mark] In liquid: 1/(−100) = (1.5/\\(μ_{l}\\) − 1)(1/R₁ − 1/R₂)  ... (2)",
+      "[½ mark] Dividing (1) by (2) and solving: \\(μ_{l}\\) = 5/3 ≈ 1.67"
     ],
-    "finalAnswer": "μ_liquid = 5/3 ≈ 1.67",
+    "finalAnswer": "\\(μ_{\\mathrm{liquid}}\\) = 5/3 ≈ 1.67",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/2/3",
@@ -2779,7 +2779,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The refractive indices of two media A and B are 2 and √2 respectively. What is the critical angle for their interface ?",
     "solutionSteps": [
-      "[½ mark] Snell's law at the critical angle: μ_A sin i_c = μ_B sin 90°",
+      "[½ mark] Snell's law at the critical angle: \\(μ_{A}\\) sin i_c = \\(μ_{B}\\) sin 90°",
       "[½ mark] 2 × sin i_c = √2 × 1",
       "[½ mark] sin i_c = 1/√2",
       "[½ mark] i_c = 45°"
@@ -3111,19 +3111,19 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(b) (i) Draw a ray diagram showing refraction of light through a prism of angle A and obtain the relation between μ, A and the angle of minimum deviation δ_m.\n(ii) An equiconvex lens of radius R and made of glass of refractive index μ is cut into two identical plano-convex lenses. Find the focal length of the plano-convex lenses.",
+    "questionText": "(b) (i) Draw a ray diagram showing refraction of light through a prism of angle A and obtain the relation between μ, A and the angle of minimum deviation \\(δ_{m}\\).\n(ii) An equiconvex lens of radius R and made of glass of refractive index μ is cut into two identical plano-convex lenses. Find the focal length of the plano-convex lenses.",
     "solutionSteps": [
       "[1 mark] Diagram: ray diagram of refraction through a prism",
       "[½ mark] r₁ + r₂ = A",
       "[½ mark] δ = i + e − A",
-      "[½ mark] At minimum deviation i = e and r₁ = r₂ = A/2, so δ_m = 2i − A",
-      "[½ mark] μ = sin[(A + δ_m)/2]/sin(A/2)",
+      "[½ mark] At minimum deviation i = e and r₁ = r₂ = A/2, so \\(δ_{m}\\) = 2i − A",
+      "[½ mark] μ = sin[(A + \\(δ_{m}\\))/2]/sin(A/2)",
       "[½ mark] (ii) Equiconvex lens: 1/f₁ = (μ − 1)(2/R)",
       "[½ mark] f₁ = R/[2(μ − 1)]",
       "[½ mark] Plano-convex half: 1/f₂ = (μ − 1)(1/R)",
       "[½ mark] f₂ = 2f₁ = R/(μ − 1)"
     ],
-    "finalAnswer": "μ = sin[(A+δ_m)/2]/sin(A/2); f = R/(μ − 1)",
+    "finalAnswer": "μ = sin[(A+\\(δ_{m}\\))/2]/sin(A/2); f = R/(μ − 1)",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/C/1",
@@ -3141,10 +3141,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A prism is a solid transparent medium bounded by three rectangular faces and a triangular base and a top. A ray of light incident at angle i on one face of a prism suffers two refractions on passing through a prism. Hence it deviates through a certain angle δ from its original path. The angle of deviation becomes minimum (δ = δ_m) for a certain value of angle i. In such a condition, the refracted ray inside the prism becomes parallel to its base. An expression for refractive index μ of the material of the prism can be obtained in terms of angle A and angle δ_m.\n(a) Show in a figure the variation of angle δ with angle of incidence i.\n(b) Show that for a prism of small angle A, the refractive index μ of its material can be written as μ = 1 + δ_m/A.\n(c) A ray of light passes through an equilateral prism such that both the angle of incidence and the angle of emergence are equal to the angle of prism A. Find the refractive index of the material of the prism, in terms of A.\nOR\n(c) A ray of light passes through a prism of angle 75°, as shown in the figure. The refractive index of the material of the prism, with respect to its surrounding is √2. Find the angle of incidence i.",
+    "questionText": "A prism is a solid transparent medium bounded by three rectangular faces and a triangular base and a top. A ray of light incident at angle i on one face of a prism suffers two refractions on passing through a prism. Hence it deviates through a certain angle δ from its original path. The angle of deviation becomes minimum (δ = \\(δ_{m}\\)) for a certain value of angle i. In such a condition, the refracted ray inside the prism becomes parallel to its base. An expression for refractive index μ of the material of the prism can be obtained in terms of angle A and angle \\(δ_{m}\\).\n(a) Show in a figure the variation of angle δ with angle of incidence i.\n(b) Show that for a prism of small angle A, the refractive index μ of its material can be written as μ = 1 + \\(δ_{m}\\)/A.\n(c) A ray of light passes through an equilateral prism such that both the angle of incidence and the angle of emergence are equal to the angle of prism A. Find the refractive index of the material of the prism, in terms of A.\nOR\n(c) A ray of light passes through a prism of angle 75°, as shown in the figure. The refractive index of the material of the prism, with respect to its surrounding is √2. Find the angle of incidence i.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: δ versus i curve, a U-shaped curve with a minimum deviation δ_m",
-      "[1 mark] (b) μ = sin[(A + δ_m)/2]/sin(A/2) ≈ (A + δ_m)/A for small angles, so μ = 1 + δ_m/A",
+      "[1 mark] (a) Diagram: δ versus i curve, a U-shaped curve with a minimum deviation \\(δ_{m}\\)",
+      "[1 mark] (b) μ = sin[(A + \\(δ_{m}\\))/2]/sin(A/2) ≈ (A + \\(δ_{m}\\))/A for small angles, so μ = 1 + \\(δ_{m}\\)/A",
       "[1 mark] (c) i = e = A gives r = A/2 and μ = sin A/sin(A/2)",
       "[1 mark] μ = 2 sin(A/2)cos(A/2)/sin(A/2) = 2cos(A/2)"
     ],
@@ -3155,7 +3155,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Compartment 2023 · 55/C/1 · Q35",
     "requiresDiagram": true,
     "diagramDescription": "For the OR part: prism of angle 75° with a ray passing horizontally through it inside the prism (refractive index √2).",
-    "solutionFigureSpec": "δ versus i graph: U-shaped curve with the minimum deviation δ_m at the symmetric incidence i = e."
+    "solutionFigureSpec": "δ versus i graph: U-shaped curve with the minimum deviation \\(δ_{m}\\) at the symmetric incidence i = e."
   },
   {
     "id": "C12P-PYQ-2023-COMPTT-55-C-2-19",
@@ -3413,21 +3413,21 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) A ray of light passes through a triangular prism. Show graphically, how the angle of deviation varies with the angle of incidence ? Hence define the angle of minimum deviation.\n(ii) A ray of light is incident normally on a refracting face of a prism of prism angle A and suffers a deviation of angle δ. Prove that the refractive index n of the material of the prism is given by n = sin(A + δ) / sin A.\n(iii) The refractive index of the material of a prism is √2. If the refracting angle of the prism is 60°, find the\n(1) Angle of minimum deviation, and\n(2) Angle of incidence.",
     "solutionSteps": [
-      "[1 mark] (i) Diagram: Graph of Angle of deviation (δ) on y-axis vs Angle of incidence (i) on x-axis, showing a U-shaped asymmetric curve with minimum value δ_m at i = e.",
+      "[1 mark] (i) Diagram: Graph of Angle of deviation (δ) on y-axis vs Angle of incidence (i) on x-axis, showing a U-shaped asymmetric curve with minimum value \\(δ_{m}\\) at i = e.",
       "[1 mark] Minimum deviation angle is defined as the angle of deviation at which the angle of incidence equals the angle of emergence (alternatively, when the refracted ray inside the prism is parallel to the base of the prism).",
       "[½ mark] (ii) At the second refracting face XZ: μ sin i = 1 × sin r ... (1), and r = i + δ ... (2); in ΔXMN, A + (90° − i) + 90° = 180° ⇒ i = A ... (3).",
       "[½ mark] Substituting (2) and (3) into (1): μ sin A = sin(A + δ) ⇒ n = sin(A + δ) / sin A.",
-      "[½ mark] (iii)(1) μ = sin((A + δ_m)/2) / sin(A/2) ⇒ √2 = sin((60° + δ_m)/2) / sin 30°.",
-      "[½ mark] sin((60° + δ_m)/2) = 1/√2 = sin 45° ⇒ (60° + δ_m)/2 = 45° ⇒ δ_m = 30°.",
-      "[½ mark] (iii)(2) i = (A + δ_m) / 2 = (60° + 30°) / 2.",
+      "[½ mark] (iii)(1) μ = sin((A + \\(δ_{m}\\))/2) / sin(A/2) ⇒ √2 = sin((60° + \\(δ_{m}\\))/2) / sin 30°.",
+      "[½ mark] sin((60° + \\(δ_{m}\\))/2) = 1/√2 = sin 45° ⇒ (60° + \\(δ_{m}\\))/2 = 45° ⇒ \\(δ_{m}\\) = 30°.",
+      "[½ mark] (iii)(2) i = (A + \\(δ_{m}\\)) / 2 = (60° + 30°) / 2.",
       "[½ mark] i = 45°."
     ],
-    "finalAnswer": "(iii)(1) δ_m = 30°, (2) i = 45°",
+    "finalAnswer": "(iii)(1) \\(δ_{m}\\) = 30°, (2) i = 45°",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q33A",
-    "solutionFigureSpec": "Two diagrams: (1) Graph with 'Angle of incidence (i)' on x-axis and 'Angle of deviation (δ)' on y-axis showing asymmetric U-curve with minimum at (i = e, δ_m). (2) Triangular prism XYZ with apex angle A at X; ray enters normally at M on face XY, strikes face XZ at N with internal incidence angle i, and emerges bent away from normal at angle r = i + δ with deviation angle δ marked."
+    "solutionFigureSpec": "Two diagrams: (1) Graph with 'Angle of incidence (i)' on x-axis and 'Angle of deviation (δ)' on y-axis showing asymmetric U-curve with minimum at (i = e, \\(δ_{m}\\)). (2) Triangular prism XYZ with apex angle A at X; ray enters normally at M on face XY, strikes face XZ at N with internal incidence angle i, and emerges bent away from normal at angle r = i + δ with deviation angle δ marked."
   },
   {
     "id": "C12P-PYQ-2024-55-2-1-16",
@@ -3495,8 +3495,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "When a ray of light propagates from a denser medium to a rarer medium, it bends away from the normal. When the incident angle is increased, the refracted ray deviates more from the normal. For a particular angle of incidence in the denser medium, the refracted ray just grazes the interface of the two surfaces. This angle of incidence is called the critical angle for the pair of media involved.\n(i) For a ray incident at the critical angle, the angle of reflection is :\n(A) 0°  (B) < 90°  (C) > 90°  (D) 90°\n(ii) A ray of light of wavelength 600 nm is incident in water (n = 4/3) on the water-air interface at an angle less than the critical angle. The wavelength associated with the refracted ray is :\n(A) 400 nm  (B) 450 nm  (C) 600 nm  (D) 800 nm\n(iii)(a) The interface AB between the two media A and B is shown in the figure. In the denser medium A, the incident ray PQ makes an angle of 30° with the horizontal. The refracted ray is parallel to the interface. The refractive index of medium B w.r.t. medium A is :\n(A) √3 / 2  (B) √5 / 2  (C) 4 / √3  (D) 2 / √3\nOR\n(iii)(b) Two media A and B are separated by a plane boundary. The speed of light in medium A and B is 2×10⁸ m s⁻¹ and 2.5×10⁸ m s⁻¹ respectively. The critical angle for a ray of light going from medium A to medium B is :\n(A) sin⁻¹(1/2)  (B) sin⁻¹(4/5)  (C) sin⁻¹(3/5)  (D) sin⁻¹(2/5)\n(iv) The figure shows the path of a light ray through a triangular prism. In this phenomenon, the angle θ is given by :\n(A) sin⁻¹√(n² − 1)  (B) sin⁻¹(n² − 1)  (C) sin⁻¹[1 / √(n² − 1)]  (D) sin⁻¹[1 / (n² − 1)]",
     "solutionSteps": [
       "[1 mark] (i) Since no option is correct (official marking scheme bonus), award 1 mark to all students.",
-      "[1 mark] (ii) Option D: λ_air = n × λ_water = (4/3) × 600 nm = 800 nm.",
-      "[1 mark] (iii)(a) Option A: Angle of incidence i_c = 90° − 30° = 60°; n_B / n_A = sin i_c / sin 90° = sin 60° = √3 / 2. / (iii)(b) Option B: sin i_c = n_B / n_A = v_A / v_B = (2×10⁸)/(2.5×10⁸) = 4/5 ⇒ i_c = sin⁻¹(4/5).",
+      "[1 mark] (ii) Option D: \\(λ_{\\mathrm{air}}\\) = n × \\(λ_{\\mathrm{water}}\\) = (4/3) × 600 nm = 800 nm.",
+      "[1 mark] (iii)(a) Option A: Angle of incidence i_c = 90° − 30° = 60°; \\(n_{B}\\) / \\(n_{A}\\) = sin i_c / sin 90° = sin 60° = √3 / 2. / (iii)(b) Option B: sin i_c = \\(n_{B}\\) / \\(n_{A}\\) = \\(v_{A}\\) / \\(v_{B}\\) = (2×10⁸)/(2.5×10⁸) = 4/5 ⇒ i_c = sin⁻¹(4/5).",
       "[1 mark] (iv) Option A: At the second face, grazing emergence gives r₂ = i_c = sin⁻¹(1/n); since A = 90°, r₁ = 90° − i_c, so sin θ = n sin r₁ = n cos i_c = √(n² − 1) ⇒ θ = sin⁻¹√(n² − 1)."
     ],
     "finalAnswer": "(i) Bonus 1 mark, (ii) D (800 nm), (iii)(a) A (√3/2) / (iii)(b) B (sin⁻¹(4/5)), (iv) A (sin⁻¹√(n² − 1))",
@@ -3628,7 +3628,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] For quadrilateral AQNR: ∠A + ∠QNR = 180° ---(i); for triangle QNR: r₁ + r₂ + ∠QNR = 180° ---(ii).",
       "[½ mark] Comparing (i) and (ii): r₁ + r₂ = A ---(iii); angle of deviation δ = (i − r₁) + (e − r₂) ---(iv).",
       "[½ mark] From (iii) and (iv): δ = i + e − A.",
-      "[1 mark] Diagram: Graph of Angle of deviation (δ) on y-axis vs Angle of incidence (i) on x-axis, showing a U-shaped curve with minimum deviation δ_m at i = e.",
+      "[1 mark] Diagram: Graph of Angle of deviation (δ) on y-axis vs Angle of incidence (i) on x-axis, showing a U-shaped curve with minimum deviation \\(δ_{m}\\) at i = e.",
       "[½ mark] (ii) At first surface: sin 45° / sin θ = μ ⇒ 1/√2 = μ sin θ.",
       "[½ mark] At second surface (grazing emergence): sin(90° − θ) / sin 90° = 1/μ ⇒ μ cos θ = 1.",
       "[½ mark] Dividing the two equations: tan θ = 1/√2.",
@@ -3641,7 +3641,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2024 · 55/3/1 · Q33(a)",
     "requiresDiagram": true,
     "diagramDescription": "Rectangular glass box ABCD filled with liquid; a ray enters top face AD at 45° to the face (45° to normal), hits vertical face AB, and emerges grazing along AB",
-    "solutionFigureSpec": "Two diagrams: (1) Triangular prism ABC with incident ray PQ, refracted ray QR, emergent ray RS, normals meeting at N, angles i, e, r₁, r₂, A, and δ marked; (2) Graph of Angle of deviation (δ) vs Angle of incidence (i) showing asymmetric U-curve with minimum δ_m at i = e."
+    "solutionFigureSpec": "Two diagrams: (1) Triangular prism ABC with incident ray PQ, refracted ray QR, emergent ray RS, normals meeting at N, angles i, e, r₁, r₂, A, and δ marked; (2) Graph of Angle of deviation (δ) vs Angle of incidence (i) showing asymmetric U-curve with minimum \\(δ_{m}\\) at i = e."
   },
   {
     "id": "C12P-PYQ-2024-55-4-1-19",
@@ -3656,10 +3656,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A ray of light is incident normally on one face of an equilateral glass prism of refractive index μ. When the prism is completely immersed in a transparent medium, it is observed that the emergent ray just grazes the adjacent face. Find the refractive index of the medium.",
     "solutionSteps": [
-      "[1 mark] At the adjacent face the angle of incidence is 60° and the emergent ray grazes the face, so the angle of refraction is 90°: μ sin 60° = μ_m sin 90°",
-      "[1 mark] μ_m = μ sin 60° = (√3/2) μ"
+      "[1 mark] At the adjacent face the angle of incidence is 60° and the emergent ray grazes the face, so the angle of refraction is 90°: μ sin 60° = \\(μ_{m}\\) sin 90°",
+      "[1 mark] \\(μ_{m}\\) = μ sin 60° = (√3/2) μ"
     ],
-    "finalAnswer": "μ_m = (√3/2) μ",
+    "finalAnswer": "\\(μ_{m}\\) = (√3/2) μ",
     "isCompetencyBased": true,
     "pyqYear": "2024",
     "pyqSet": "55/4/1",
@@ -3827,11 +3827,11 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A prism is an optical medium bounded by three refracting plane surfaces. A ray of light suffers successive refractions on passing through its two surfaces and deviates by a certain angle from its original path. The refractive index of the material of the prism is given by μ = sin((A + δm)/2)/sin(A/2). If the angle of incidence on the second surface is greater than an angle called critical angle, the ray will not be refracted from the second surface and is totally internally reflected.\n(i) The critical angle for glass is θ₁ and that for water is θ₂. The critical angle for glass-water surface would be (given ₐμ_g = 1.5, ₐμ_w = 1.33)\n(A) less than θ₂  (B) between θ₁ and θ₂  (C) greater than θ₂  (D) less than θ₁\n(ii) When a ray of light of wavelength λ and frequency υ is refracted into a denser medium\n(A) λ and υ both increase.  (B) λ increases but υ is unchanged.  (C) λ decreases but υ is unchanged.  (D) λ and υ both decrease.\n(iii) (a) The critical angle for a ray of light passing from glass to water is minimum for\n(A) red colour  (B) blue colour  (C) yellow colour  (D) violet colour\nOR\n(iii) (b) Three beams of red, yellow and violet colours are passed through a prism, one by one under the same condition. When the prism is in the position of minimum deviation, the angles of refraction from the second surface are r_R, r_Y and r_V respectively. Then\n(A) r_V < r_Y < r_R  (B) r_Y < r_R < r_V  (C) r_R < r_Y < r_V  (D) r_R = r_Y = r_V\n(iv) A ray of light is incident normally on a prism ABC of refractive index √2, as shown in figure. After it strikes face AC, it will\n(A) go straight undeviated  (B) just graze along the face AC  (C) refract and go out of the prism  (D) undergo total internal reflection",
+    "questionText": "A prism is an optical medium bounded by three refracting plane surfaces. A ray of light suffers successive refractions on passing through its two surfaces and deviates by a certain angle from its original path. The refractive index of the material of the prism is given by μ = sin((A + δm)/2)/sin(A/2). If the angle of incidence on the second surface is greater than an angle called critical angle, the ray will not be refracted from the second surface and is totally internally reflected.\n(i) The critical angle for glass is θ₁ and that for water is θ₂. The critical angle for glass-water surface would be (given ₐ\\(μ_{g}\\) = 1.5, ₐ\\(μ_{w}\\) = 1.33)\n(A) less than θ₂  (B) between θ₁ and θ₂  (C) greater than θ₂  (D) less than θ₁\n(ii) When a ray of light of wavelength λ and frequency υ is refracted into a denser medium\n(A) λ and υ both increase.  (B) λ increases but υ is unchanged.  (C) λ decreases but υ is unchanged.  (D) λ and υ both decrease.\n(iii) (a) The critical angle for a ray of light passing from glass to water is minimum for\n(A) red colour  (B) blue colour  (C) yellow colour  (D) violet colour\nOR\n(iii) (b) Three beams of red, yellow and violet colours are passed through a prism, one by one under the same condition. When the prism is in the position of minimum deviation, the angles of refraction from the second surface are \\(r_{R}\\), \\(r_{Y}\\) and \\(r_{V}\\) respectively. Then\n(A) \\(r_{V}\\) < \\(r_{Y}\\) < \\(r_{R}\\)  (B) \\(r_{Y}\\) < \\(r_{R}\\) < \\(r_{V}\\)  (C) \\(r_{R}\\) < \\(r_{Y}\\) < \\(r_{V}\\)  (D) \\(r_{R}\\) = \\(r_{Y}\\) = \\(r_{V}\\)\n(iv) A ray of light is incident normally on a prism ABC of refractive index √2, as shown in figure. After it strikes face AC, it will\n(A) go straight undeviated  (B) just graze along the face AC  (C) refract and go out of the prism  (D) undergo total internal reflection",
     "solutionSteps": [
-      "[1 mark] (i) Option (C) greater than θ₂: sin θ_gw = 1.33/1.5 = 0.887 (θ ≈ 62°), which exceeds θ₂ (sin θ₂ = 1/1.33, θ₂ ≈ 49°) and θ₁ (≈ 42°)",
+      "[1 mark] (i) Option (C) greater than θ₂: sin \\(θ_{\\mathrm{gw}}\\) = 1.33/1.5 = 0.887 (θ ≈ 62°), which exceeds θ₂ (sin θ₂ = 1/1.33, θ₂ ≈ 49°) and θ₁ (≈ 42°)",
       "[1 mark] (ii) Option (C): on entering a denser medium the speed and wavelength decrease, the frequency is unchanged",
-      "[1 mark] (iii)(a) Option (D) violet colour: violet has the largest refractive index, hence the smallest critical angle [OR (b) Option (C) r_R < r_Y < r_V: at minimum deviation the angle of emergence satisfies sin e = μ sin(A/2), larger for violet (larger μ)]",
+      "[1 mark] (iii)(a) Option (D) violet colour: violet has the largest refractive index, hence the smallest critical angle [OR (b) Option (C) \\(r_{R}\\) < \\(r_{Y}\\) < \\(r_{V}\\): at minimum deviation the angle of emergence satisfies sin e = μ sin(A/2), larger for violet (larger μ)]",
       "[1 mark] (iv) Option (D): critical angle = sin⁻¹(1/√2) = 45°; the ray meets face AC at an angle of incidence of 60° > 45°, so it undergoes total internal reflection"
     ],
     "finalAnswer": "(i) C; (ii) C; (iii) (a) D / (b) C; (iv) D",
@@ -3855,7 +3855,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The radius of curvature of a convex mirror is 30 cm. It forms an image of an object which is half the size of the object. Find the separation between the object and the image.",
     "solutionSteps": [
-      "[½ mark] Magnification m = −v/u = h_I/h_O = 1/2 ⇒ u = −2v",
+      "[½ mark] Magnification m = −v/u = \\(h_{I}\\)/\\(h_{O}\\) = 1/2 ⇒ u = −2v",
       "[½ mark] Mirror formula with f = +15 cm: 1/f = 1/v + 1/u ⇒ 1/15 = 1/v − 1/(2v)",
       "[½ mark] Solving: |v| = 7.5 cm and |u| = 15.0 cm",
       "[½ mark] Separation between object and image = 15.0 + 7.5 = 22.5 cm"
@@ -4117,7 +4117,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Option (C): a real image through a convex lens is inverted both vertically and horizontally (lateral and vertical inversion)",
       "[1 mark] (ii) Option (A): for a convex mirror the magnification is always positive (virtual, erect image), so the statement is incorrect",
-      "[1 mark] (iii) Option (B): cutting perpendicular to the principal axis gives two thin lenses each of power P/2, so focal length 2f. OR Option (B): u = –20 cm, v = 30 cm; 1/f = 1/30 + 1/20 gives f = 12 cm",
+      "[1 mark] (iii) Option (B): cutting perpendicular to the principal axis gives two thin lenses each of power P/2, so focal length 2f. OR Option (B): u = −20 cm, v = 30 cm; 1/f = 1/30 + 1/20 gives f = 12 cm",
       "[1 mark] (iv) Option (C): Newton's formula x₁x₂ = f², so f = √(X₁X₂)"
     ],
     "finalAnswer": "(i) C, (ii) A, (iii) B [OR B: 12 cm], (iv) C",
@@ -4145,8 +4145,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] Diagram: incident plane wavefront",
       "[½ mark] Diagram: refracted (converging spherical) wavefront",
       "[1 mark] (ii) Diagram: ray diagram for refraction through the glass ball",
-      "[1 mark] First surface (u = ∞, R = +15 cm): 1.5/v – 1/∞ = (1.5 – 1)/15, so v = 45 cm",
-      "[1 mark] Second surface (u = +15 cm, R = –15 cm): 1/v – 1.5/15 = (1 – 1.5)/(–15), so v = 7.5 cm from the second surface"
+      "[1 mark] First surface (u = ∞, R = +15 cm): 1.5/v – 1/∞ = (1.5 − 1)/15, so v = 45 cm",
+      "[1 mark] Second surface (u = +15 cm, R = −15 cm): 1/v – 1.5/15 = (1 − 1.5)/(−15), so v = 7.5 cm from the second surface"
     ],
     "finalAnswer": "Final image at 7.5 cm from the second surface (outside the ball)",
     "isCompetencyBased": false,
@@ -4196,12 +4196,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A spherical convex surface of radius of curvature R separates glass (refractive index 1.5) from air. Light from a point source placed in air at distance R/2 from the surface falls on it. Find the position and nature of the image formed.",
     "solutionSteps": [
-      "[½ mark] Refraction from rarer to denser medium: n₂/v – n₁/u = (n₂ – n₁)/R",
-      "[½ mark] u = –R/2, n₁ = 1, n₂ = 1.5: 1.5/v + 2/R = 0.5/R",
-      "[½ mark] 1.5/v = –1.5/R, so v = –R",
+      "[½ mark] Refraction from rarer to denser medium: n₂/v – n₁/u = (n₂ − n₁)/R",
+      "[½ mark] u = −R/2, n₁ = 1, n₂ = 1.5: 1.5/v + 2/R = 0.5/R",
+      "[½ mark] 1.5/v = −1.5/R, so v = −R",
       "[½ mark] The image is virtual, formed in air at distance R from the surface"
     ],
-    "finalAnswer": "v = –R: virtual image at distance R in air",
+    "finalAnswer": "v = −R: virtual image at distance R in air",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/2",
@@ -4221,15 +4221,15 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "A point source is placed at the bottom of a tank containing a transparent liquid (refractive index n) to a depth H. The area of the surface of the liquid through which light from the source can emerge out is",
     "options": [
       "πH²/(n – 1)",
-      "πH²/(n² – 1)",
-      "πH²/√(n² – 1)",
+      "πH²/(n² − 1)",
+      "πH²/√(n² − 1)",
       "πH²/(n² + 1)"
     ],
-    "answer": "πH²/(n² – 1)",
+    "answer": "πH²/(n² − 1)",
     "solutionSteps": [
-      "[1 mark] Option (B): Light emerges within the critical cone: r = H tan c with sin c = 1/n, so r² = H²/(n² – 1) and area = πH²/(n² – 1)."
+      "[1 mark] Option (B): Light emerges within the critical cone: r = H tan c with sin c = 1/n, so r² = H²/(n² − 1) and area = πH²/(n² − 1)."
     ],
-    "finalAnswer": "πH²/(n² – 1)",
+    "finalAnswer": "πH²/(n² − 1)",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/1/3",
@@ -4248,9 +4248,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A double convex lens of glass has both faces of the same radius of curvature 17 cm. Find its focal length if it is immersed in water. The refractive indices of glass and water are 1.5 and 1.33 respectively.",
     "solutionSteps": [
-      "[½ mark] 1/f = (n_g/n_w – 1)(1/R₁ – 1/R₂)",
-      "[½ mark] R₁ = R, R₂ = –R: 1/f = (1.5/1.33 – 1)(2/R)",
-      "[½ mark] 1/f = [(1.5 – 1.33)/1.33](2/17)",
+      "[½ mark] 1/f = (n_g/n_w – 1)(1/R₁ − 1/R₂)",
+      "[½ mark] R₁ = R, R₂ = −R: 1/f = (1.5/1.33 − 1)(2/R)",
+      "[½ mark] 1/f = [(1.5 − 1.33)/1.33](2/17)",
       "[½ mark] f = 66.5 cm"
     ],
     "finalAnswer": "f = 66.5 cm",
@@ -4300,12 +4300,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two concave lenses A and B, each of focal length 8.0 cm are arranged coaxially 16 cm apart as shown in figure. An object P is placed at a distance of 4.0 cm from A. Find the position and nature of the final image formed.",
     "solutionSteps": [
-      "[½ mark] First lens: 1/v₁ – 1/u₁ = 1/f₁ with u₁ = –4, f₁ = –8",
-      "[½ mark] v₁ = –8/3 cm",
-      "[½ mark] Second lens: u₂ = –(16 + 8/3) = –56/3 cm, 1/v₂ + 3/56 = –1/8, v₂ = –5.6 cm",
+      "[½ mark] First lens: 1/v₁ − 1/u₁ = 1/f₁ with u₁ = −4, f₁ = −8",
+      "[½ mark] v₁ = −8/3 cm",
+      "[½ mark] Second lens: u₂ = −(16 + 8/3) = −56/3 cm, 1/v₂ + 3/56 = −1/8, v₂ = −5.6 cm",
       "[½ mark] Final image is virtual (5.6 cm from B on the object side)"
     ],
-    "finalAnswer": "v₂ = –5.6 cm (virtual image)",
+    "finalAnswer": "v₂ = −5.6 cm (virtual image)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -4350,16 +4350,16 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(i) A thin pencil of length (f/4) is placed coinciding with the principal axis of a mirror of focal length f. The image of the pencil is real and enlarged, just touches the pencil. Calculate the magnification produced by the mirror.\n(ii) A ray of light is incident on a refracting face AB of a prism ABC at an angle of 45°. The ray emerges from face AC and the angle of deviation is 15°. The angle of prism is 30°. Show that the emergent ray is normal to the face AC from which it emerges out. Find the refraction index of the material of the prism.",
     "solutionSteps": [
-      "[½ mark] (i) The pencil lies between f and 2f with one end at 2f, so the other end is at u = –(2f – f/4) = –7f/4",
+      "[½ mark] (i) The pencil lies between f and 2f with one end at 2f, so the other end is at u = −(2f – f/4) = −7f/4",
       "[½ mark] Mirror formula 1/v + 1/u = 1/f",
       "[½ mark] m = f/(f – u)",
-      "[1 mark] m = –f/(–f + 7f/4) = –4/3",
+      "[1 mark] m = −f/(−f + 7f/4) = −4/3",
       "[½ mark] (ii) i + e = A + δ",
       "[½ mark] 45° + e = 30° + 15° so e = 0°",
       "[½ mark] So r₂ = 0, the emergent ray is normal to face AC; r₁ + r₂ = A gives r₁ = 30°",
       "[1 mark] n = sin i/sin r₁ = sin 45°/sin 30° = √2"
     ],
-    "finalAnswer": "m = –4/3; e = 0°; n = √2",
+    "finalAnswer": "m = −4/3; e = 0°; n = √2",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -4406,12 +4406,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two convex lenses A and B, each of focal length 10.0 cm, are mounted on an optical bench at 50.0 cm and 70.0 cm respectively. An object is mounted at 20.0 cm. Find the nature and position of the final image formed by the combination.",
     "solutionSteps": [
-      "[½ mark] Lens A: 1/v₁ – 1/u₁ = 1/f with u₁ = –30 cm, f = 10 cm",
+      "[½ mark] Lens A: 1/v₁ − 1/u₁ = 1/f with u₁ = −30 cm, f = 10 cm",
       "[½ mark] v₁ = 15 cm (image 65 cm mark)",
-      "[½ mark] Lens B: u₂ = –(20 – 15) = –5 cm, 1/v₂ + 1/5 = 1/10, so v₂ = –10 cm",
+      "[½ mark] Lens B: u₂ = −(20 − 15) = −5 cm, 1/v₂ + 1/5 = 1/10, so v₂ = −10 cm",
       "[½ mark] The final image is virtual, 10 cm from B on the same side as the object"
     ],
-    "finalAnswer": "v₂ = –10 cm: virtual image",
+    "finalAnswer": "v₂ = −10 cm: virtual image",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/2",
@@ -4458,9 +4458,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A light beam converges at a point O. In the path of this beam, a concave lens of focal length 15 cm is placed at a distance of 10 cm before point O. The beam now converges at a point O'. Find the magnitude and the direction of shift OO'.",
     "solutionSteps": [
-      "[½ mark] Lens formula 1/v – 1/u = 1/f with virtual object u = +10 cm, f = –15 cm",
-      "[½ mark] 1/v = –1/15 + 1/10, v = 30 cm",
-      "[½ mark] Magnitude OO' = 30 – 10 = 20 cm",
+      "[½ mark] Lens formula 1/v – 1/u = 1/f with virtual object u = +10 cm, f = −15 cm",
+      "[½ mark] 1/v = −1/15 + 1/10, v = 30 cm",
+      "[½ mark] Magnitude OO' = 30 − 10 = 20 cm",
       "[½ mark] Direction: away from the lens"
     ],
     "finalAnswer": "OO' = 20 cm, away from the lens",
@@ -4480,7 +4480,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The magnification produced by a spherical mirror is –2·0. The mirror used and the nature of the image formed will be",
+    "questionText": "The magnification produced by a spherical mirror is −2·0. The mirror used and the nature of the image formed will be",
     "options": [
       "Convex and virtual",
       "Concave and real",
@@ -4510,9 +4510,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An equiconvex lens is made of glass of refractive index 1·55. If the focal length of the lens is 15·0 cm, calculate the radius of curvature of its surfaces.",
     "solutionSteps": [
-      "[½ mark] 1/f = (n – 1)(1/R₁ – 1/R₂)",
-      "[½ mark] R₁ = R, R₂ = –R",
-      "[½ mark] 1/15 = (1.55 – 1)(2/R)",
+      "[½ mark] 1/f = (n – 1)(1/R₁ − 1/R₂)",
+      "[½ mark] R₁ = R, R₂ = −R",
+      "[½ mark] 1/15 = (1.55 − 1)(2/R)",
       "[½ mark] R = 16.5 cm"
     ],
     "finalAnswer": "R = 16.5 cm",
@@ -4536,13 +4536,13 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) Convex lens alone: 1/10 = 1/v₁ + 1/30, so v₁ = 15 cm",
       "[½ mark] Screen moved by 45 cm: v₃ = 60 cm",
-      "[1 mark] Combination: 1/f₃ = 1/v₃ – 1/u₃ = 1/60 + 1/30 gives f₃ = 20 cm",
+      "[1 mark] Combination: 1/f₃ = 1/v₃ − 1/u₃ = 1/60 + 1/30 gives f₃ = 20 cm",
       "[½ mark] 1/f₃ = 1/f₁ + 1/f₂",
-      "[½ mark] 1/f₂ = 1/20 – 1/10, so f₂ = –20 cm",
-      "[1 mark] (ii) μ = sin[(A + δ_m)/2]/sin(A/2): √3 = sin[(60° + δ_m)/2]/sin 30° gives δ_m = 60°",
-      "[1 mark] At minimum deviation i = (A + δ_m)/2 = 60°"
+      "[½ mark] 1/f₂ = 1/20 − 1/10, so f₂ = −20 cm",
+      "[1 mark] (ii) μ = sin[(A + \\(δ_{m}\\))/2]/sin(A/2): √3 = sin[(60° + \\(δ_{m}\\))/2]/sin 30° gives \\(δ_{m}\\) = 60°",
+      "[1 mark] At minimum deviation i = (A + \\(δ_{m}\\))/2 = 60°"
     ],
-    "finalAnswer": "f = –20 cm; δ_m = 60°; i = 60°",
+    "finalAnswer": "f = −20 cm; \\(δ_{m}\\) = 60°; i = 60°",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
@@ -4561,9 +4561,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Find the focal length of plano-convex lens of refractive index 1·5 and radius of curvature 10 cm when it is immersed in a liquid of refractive index 1·25.",
     "solutionSteps": [
-      "[½ mark] 1/f = (n₂/n₁ – 1)(1/R₁ – 1/R₂)",
+      "[½ mark] 1/f = (n₂/n₁ − 1)(1/R₁ − 1/R₂)",
       "[½ mark] For plano-convex: R₁ = R, R₂ = ∞",
-      "[½ mark] 1/f = (1.5/1.25 – 1)(1/10) = 1/50",
+      "[½ mark] 1/f = (1.5/1.25 − 1)(1/10) = 1/50",
       "[½ mark] f = 50 cm"
     ],
     "finalAnswer": "f = 50 cm",
@@ -4585,7 +4585,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The two surfaces of a biconvex lens are of radius of curvature 'R' each. Obtain the condition under which its focal length 'f' be equal to 'R'. If one of the two surfaces of this lens is made plane, what will be the new focal length of the lens ?",
     "solutionSteps": [
-      "[½ mark] 1/f = (n – 1)(1/R₁ – 1/R₂) with R₁ = R, R₂ = –R",
+      "[½ mark] 1/f = (n – 1)(1/R₁ − 1/R₂) with R₁ = R, R₂ = −R",
       "[½ mark] f = R requires (n – 1)(2/R) = 1/R, so n = 3/2",
       "[½ mark] Plano-convex: R₁ = R, R₂ = ∞, 1/f_p = (n – 1)/R",
       "[½ mark] f_p = 2f"
@@ -4749,7 +4749,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "2 cm",
     "solutionSteps": [
-      "[1 mark] Option (A): Normal shift = t(1 – 1/μ) = 6(1 – 1/1.5) = 6 × 1/3 = 2 cm."
+      "[1 mark] Option (A): Normal shift = t(1 − 1/μ) = 6(1 − 1/1.5) = 6 × 1/3 = 2 cm."
     ],
     "finalAnswer": "2 cm",
     "isCompetencyBased": false,
@@ -4770,13 +4770,13 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An air bubble is trapped at point P (CP = 1·75 cm) in a spherical glass ball (n = 1·5) of radius 7 cm as shown in the figure. Find the nature and position of the image when viewed from side B. Show the image formation by drawing a ray diagram.",
     "solutionSteps": [
-      "[½ mark] Light goes from denser to rarer medium; for surface at B: n₂/v – n₁/u = (n₂ – n₁)/R with u = –(7 + 1.75) = –8.75 cm, R = –7 cm",
-      "[½ mark] 1/v = 1.5/(–8.75) + (–0.5)/(–7)",
-      "[½ mark] 1/v = –1/10, so v = –10 cm",
+      "[½ mark] Light goes from denser to rarer medium; for surface at B: n₂/v – n₁/u = (n₂ − n₁)/R with u = −(7 + 1.75) = −8.75 cm, R = −7 cm",
+      "[½ mark] 1/v = 1.5/(−8.75) + (−0.5)/(−7)",
+      "[½ mark] 1/v = −1/10, so v = −10 cm",
       "[½ mark] The image is virtual, formed 10 cm from B inside the ball on the same side as P",
       "[1 mark] Diagram: rays from P refract at surface B and bend away from the normal; produced backward they meet at the virtual image I on the same side as P"
     ],
-    "finalAnswer": "v = –10 cm (virtual image, 10 cm from B inside the ball, further than P)",
+    "finalAnswer": "v = −10 cm (virtual image, 10 cm from B inside the ball, further than P)",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/5/2",
@@ -5034,13 +5034,13 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A concave mirror has radius of curvature 20 cm. Calculate the distance of an object from the mirror so as to form an image of magnification – 2. Also find the location of the image.\n(b) If the silver coating around the centre of a concave mirror is removed, will the mirror still form the image of an object ? Justify your answer.",
     "solutionSteps": [
-      "[½ mark] (a) m = –v/u = –2, so v = 2u",
-      "[½ mark] Mirror formula with f = –10 cm: 1/f = 1/v + 1/u, so –1/10 = 1/2u + 1/u",
-      "[½ mark] u = –15 cm",
-      "[½ mark] v = –30 cm (real image, 30 cm in front of the mirror)",
+      "[½ mark] (a) m = −v/u = −2, so v = 2u",
+      "[½ mark] Mirror formula with f = −10 cm: 1/f = 1/v + 1/u, so −1/10 = 1/2u + 1/u",
+      "[½ mark] u = −15 cm",
+      "[½ mark] v = −30 cm (real image, 30 cm in front of the mirror)",
       "[1 mark] (b) Yes, the mirror still forms the same image, but with reduced intensity, because the reflecting area is reduced while the laws of reflection still hold for the remaining part"
     ],
-    "finalAnswer": "u = –15 cm; v = –30 cm; (b) same image with lower intensity",
+    "finalAnswer": "u = −15 cm; v = −30 cm; (b) same image with lower intensity",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/6/3",
@@ -5215,12 +5215,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A plano-convex lens of refractive index μ₁ is placed coaxially in contact with a biconcave lens of refractive index μ₂ as shown in the figure. All curved faces are of radius of curvature R each. Obtain the expression for the focal length of the combined lens.",
     "solutionSteps": [
-      "[½ mark] Lens maker's formula: 1/f = (μ – 1)(1/R₁ – 1/R₂)",
-      "[½ mark] Plano-convex lens: 1/f₁ = (μ₁ – 1)/R",
-      "[½ mark] Biconcave lens: 1/f₂ = –2(μ₂ – 1)/R; 1/f = 1/f₁ + 1/f₂",
-      "[½ mark] 1/f = (μ₁ – 2μ₂ + 1)/R, so f = R/(μ₁ – 2μ₂ + 1)"
+      "[½ mark] Lens maker's formula: 1/f = (μ – 1)(1/R₁ − 1/R₂)",
+      "[½ mark] Plano-convex lens: 1/f₁ = (μ₁ − 1)/R",
+      "[½ mark] Biconcave lens: 1/f₂ = −2(μ₂ − 1)/R; 1/f = 1/f₁ + 1/f₂",
+      "[½ mark] 1/f = (μ₁ − 2μ₂ + 1)/R, so f = R/(μ₁ − 2μ₂ + 1)"
     ],
-    "finalAnswer": "f = R/(μ₁ – 2μ₂ + 1)",
+    "finalAnswer": "f = R/(μ₁ − 2μ₂ + 1)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
@@ -5242,8 +5242,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(b) A convex lens is kept coaxially on the left side of a concave mirror at a distance of 5f from it where f is focal length of each of them. An object is kept at a distance of 2f on the left side of the convex lens. Draw the ray diagram showing the formation of the image by the combination. Find the distance of the final image from the mirror.",
     "solutionSteps": [
       "[1 mark] Diagram: object at 2f in front of the lens forms an image at 2f on the other side of the lens, which acts as the object for the concave mirror; ray diagram drawn",
-      "[½ mark] Distance of the image formed by the lens from the mirror: u = –(5f – 2f) = –3f",
-      "[½ mark] Mirror formula 1/v + 1/u = 1/f gives 1/v = –1/f + 1/(3f) = –2/(3f), so v = –3f/2, i.e. the final image is at 3f/2 in front of the mirror"
+      "[½ mark] Distance of the image formed by the lens from the mirror: u = −(5f – 2f) = −3f",
+      "[½ mark] Mirror formula 1/v + 1/u = 1/f gives 1/v = −1/f + 1/(3f) = −2/(3f), so v = −3f/2, i.e. the final image is at 3f/2 in front of the mirror"
     ],
     "finalAnswer": "Final image at 3f/2 in front of the mirror",
     "isCompetencyBased": true,
@@ -5265,8 +5265,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A compound microscope is an optical instrument used for observing highly magnified images of tiny objects. It consists of two convex lenses. The lens near the object is called the objective and the lens near the eye is called the eyepiece. The magnifying power of a compound microscope is given by m = m_o m_e, where m_o is the magnification produced by objective lens and m_e is the magnification produced by eyepiece. The expression for m_e depends on whether the final image is formed at the near point or at infinity (normal adjustment).\n(i) (a) A compound microscope consists of an objective lens of focal length f_o = 2·0 cm and an eyepiece of focal length f_e = 6·25 cm separated by a distance of 15 cm. How far should an object be placed from the objective so that the final image is formed at infinity ?\n(A) 3·45 cm (B) 5 cm (C) 1·29 cm (D) 2·59 cm\nOR\n(b) A person with normal near point 25 cm, using a compound microscope with an objective of focal length 0·8 cm and eyepiece of focal length 2·5 cm can bring an object placed at 0·9 cm from the objective in sharp focus. If the image formed by the objective is at a distance of 2·27 cm from the eyepiece, the separation between the lenses is :\n(A) 7·47 cm (B) 8·47 cm (C) 9·47 cm (D) 10·47 cm\n(ii) A compound microscope consists of an objective of focal length 2 cm and an eyepiece of focal length 10 cm. The eyepiece is kept 20 cm away from the objective. Find the magnifying power of the microscope if the final image is formed at infinity.\n(A) 7 (B) 10 (C) 14 (D) 16\n(iii) The intermediate image formed in a compound microscope is :\n(A) real, inverted and magnified (B) real, erect and magnified (C) virtual, erect and magnified (D) virtual, inverted and magnified\n(iv) The focal lengths of the objective and the eyepiece of a compound microscope are f_o and f_e respectively. Which of the following statements is correct, in normal adjustment ?\n(A) The object is at a distance less than f_o from the objective.\n(B) The object is at a distance more than f_o and less than 2f_o from the objective.\n(C) The intermediate image is formed at a distance slightly more than f_e from the eyepiece.\n(D) The intermediate image is formed at 2f_e from the eyepiece.",
     "solutionSteps": [
-      "[1 mark] (i)(a) Option (D): final image at infinity needs the intermediate image at f_e = 6.25 cm from the eyepiece, so v_o = 15 – 6.25 = 8.75 cm; 1/u = 1/v – 1/f gives u ≈ –2.59 cm. OR (b) Option (C): separation = 2.27 + v_o with v_o = 0.9 × 0.8/(0.9 – 0.8) = 7.2 cm, giving 9.47 cm",
-      "[1 mark] (ii) Option (B): v_o = 20 – 10 = 10 cm, 1/u = 1/10 – 1/2 gives u = –2.5 cm, m_o = v_o/u = 4; for the final image at infinity m_e = D/f_e = 25/10 = 2.5, so m = 4 × 2.5 = 10",
+      "[1 mark] (i)(a) Option (D): final image at infinity needs the intermediate image at f_e = 6.25 cm from the eyepiece, so v_o = 15 − 6.25 = 8.75 cm; 1/u = 1/v – 1/f gives u ≈ −2.59 cm. OR (b) Option (C): separation = 2.27 + v_o with v_o = 0.9 × 0.8/(0.9 − 0.8) = 7.2 cm, giving 9.47 cm",
+      "[1 mark] (ii) Option (B): v_o = 20 − 10 = 10 cm, 1/u = 1/10 − 1/2 gives u = −2.5 cm, m_o = v_o/u = 4; for the final image at infinity m_e = D/f_e = 25/10 = 2.5, so m = 4 × 2.5 = 10",
       "[1 mark] (iii) Option (A): the intermediate image is real, inverted and magnified",
       "[1 mark] (iv) Option (B): the objective forms a magnified real image, so the object lies between f_o and 2f_o"
     ],
@@ -5460,12 +5460,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "options": [
       "zero",
       "20/3 cm",
-      "–20/3 cm",
+      "−20/3 cm",
       "40/3 cm"
     ],
     "answer": "40/3 cm",
     "solutionSteps": [
-      "[1 mark] Option (D): 1/f = 1/20 + 1/20 – 1/40 = 3/40 ⇒ f = 40/3 cm."
+      "[1 mark] Option (D): 1/f = 1/20 + 1/20 − 1/40 = 3/40 ⇒ f = 40/3 cm."
     ],
     "authoredStepIdx": [
       0
@@ -5491,8 +5491,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Diagram: objective (f₀) and eyepiece (fₑ); object just beyond f₀; real, inverted, magnified intermediate image within the focal length of the eyepiece; final virtual image at least distance of distinct vision D",
       "[½ mark] Labels: objective, eyepiece, object, intermediate image, final image, angles",
-      "[1 mark] m = mₒmₑ; mₒ = –vₒ/uₒ ≈ –L/f₀ (L = tube length) and mₑ = 1 + D/fₑ",
-      "[½ mark] m = –(L/f₀)(1 + D/fₑ)"
+      "[1 mark] m = mₒmₑ; mₒ = −vₒ/uₒ ≈ −L/f₀ (L = tube length) and mₑ = 1 + D/fₑ",
+      "[½ mark] m = −(L/f₀)(1 + D/fₑ)"
     ],
     "authoredStepIdx": [
       0,
@@ -5500,7 +5500,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       2,
       3
     ],
-    "finalAnswer": "m = –(L/f₀)(1 + D/fₑ)",
+    "finalAnswer": "m = −(L/f₀)(1 + D/fₑ)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/1/2",
@@ -5527,7 +5527,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "u > 2R",
     "solutionSteps": [
-      "[1 mark] Option (D): refraction at a spherical surface: 1.5/v – 1/(–u) = (1.5 – 1)/R with object distance –u, so 1.5/v = 0.5/R – 1/u; a real image (v > 0) needs 0.5/R > 1/u, i.e. u > 2R."
+      "[1 mark] Option (D): refraction at a spherical surface: 1.5/v – 1/(−u) = (1.5 − 1)/R with object distance −u, so 1.5/v = 0.5/R – 1/u; a real image (v > 0) needs 0.5/R > 1/u, i.e. u > 2R."
     ],
     "authoredStepIdx": [
       0
@@ -5609,10 +5609,10 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 5 cm long pencil is placed along the principal axis of a concave mirror of focal length 20 cm such that its nearest end is at a distance of 25 cm from the mirror. Calculate the length of the image of the pencil.",
     "solutionSteps": [
-      "[½ mark] f = –20 cm; nearest end u₁ = –25 cm: 1/v₁ = 1/f – 1/u = –1/20 + 1/25",
-      "[½ mark] v₁ = –100 cm",
-      "[½ mark] Farthest end u₂ = –30 cm: 1/v₂ = –1/20 + 1/30 ⇒ v₂ = –60 cm",
-      "[½ mark] Length of image = 100 – 60 = 40 cm"
+      "[½ mark] f = −20 cm; nearest end u₁ = −25 cm: 1/v₁ = 1/f – 1/u = −1/20 + 1/25",
+      "[½ mark] v₁ = −100 cm",
+      "[½ mark] Farthest end u₂ = −30 cm: 1/v₂ = −1/20 + 1/30 ⇒ v₂ = −60 cm",
+      "[½ mark] Length of image = 100 − 60 = 40 cm"
     ],
     "authoredStepIdx": [
       0,
@@ -5637,12 +5637,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "In an experiment with convex lens of focal length f, the screen is fixed at a distance D from the object. A student slowly moves the lens away from the object towards the screen and finds that she is able to form sharp image of the object for two positions of the lens. The distance between these two positions of the lens is d.\n(i) The value of d is\n(A) √(D(D – 4f)) (B) √(D(D – 2f)) (C) 2√(Df) (D) √(D(D – f))\n(ii) Compared to the size of the object, the images formed in the two positions of the lens are respectively\n(A) reduced, enlarged (B) reduced, reduced (C) enlarged, enlarged (D) enlarged, reduced\n(iii) If the distance between object and screen is 80.00 cm and the lens forms sharp images at two positions separated by 20.00 cm., the focal length of convex lens is\n(A) 15.50 cm (B) 18.75 cm (C) 20.50 cm (D) 22.75 cm\n(iv) Consider a convex lens of focal length 15 cms. For which of the following values of object-screen distance, two positions of the object can be found to obtain sharp image on the screen ?\n(A) 45 cm (B) 50 cm (C) 55 cm (D) 65 cm\nOR\n(iv) A thin convex lens of focal length 10 cm and another thin lens of focal length ‘f’ are placed coaxially in contact. If the power of their combination is 10/3 D, the value of ‘f’ is\n(A) –15 cm (B) –10 cm (C) –20 cm (D) –30 cm",
+    "questionText": "In an experiment with convex lens of focal length f, the screen is fixed at a distance D from the object. A student slowly moves the lens away from the object towards the screen and finds that she is able to form sharp image of the object for two positions of the lens. The distance between these two positions of the lens is d.\n(i) The value of d is\n(A) √(D(D – 4f)) (B) √(D(D – 2f)) (C) 2√(Df) (D) √(D(D – f))\n(ii) Compared to the size of the object, the images formed in the two positions of the lens are respectively\n(A) reduced, enlarged (B) reduced, reduced (C) enlarged, enlarged (D) enlarged, reduced\n(iii) If the distance between object and screen is 80.00 cm and the lens forms sharp images at two positions separated by 20.00 cm., the focal length of convex lens is\n(A) 15.50 cm (B) 18.75 cm (C) 20.50 cm (D) 22.75 cm\n(iv) Consider a convex lens of focal length 15 cms. For which of the following values of object-screen distance, two positions of the object can be found to obtain sharp image on the screen ?\n(A) 45 cm (B) 50 cm (C) 55 cm (D) 65 cm\nOR\n(iv) A thin convex lens of focal length 10 cm and another thin lens of focal length ‘f’ are placed coaxially in contact. If the power of their combination is 10/3 D, the value of ‘f’ is\n(A) −15 cm (B) −10 cm (C) −20 cm (D) −30 cm",
     "solutionSteps": [
-      "[1 mark] (i) (A) d = √(D(D – 4f)) [from lens formula: D² – 4Df = d²]",
+      "[1 mark] (i) (A) d = √(D(D – 4f)) [from lens formula: D² − 4Df = d²]",
       "[1 mark] (ii) (D) enlarged (lens near object), then reduced (lens near screen)",
-      "[1 mark] (iii) (B) 18.75 cm [f = (D² – d²)/4D = (6400 – 400)/320 = 18.75 cm]",
-      "[1 mark] (iv) (D) 65 cm [need D > 4f = 60 cm] OR (A) –15 cm [P₂ = 10/3 – 10 = –20/3 D ⇒ f = –15 cm]"
+      "[1 mark] (iii) (B) 18.75 cm [f = (D² − d²)/4D = (6400 − 400)/320 = 18.75 cm]",
+      "[1 mark] (iv) (D) 65 cm [need D > 4f = 60 cm] OR (A) −15 cm [P₂ = 10/3 − 10 = −20/3 D ⇒ f = −15 cm]"
     ],
     "authoredStepIdx": [
       0,
@@ -5762,18 +5762,18 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "A thin plano-convex lens and a thin equi-concave lens are kept coaxially in contact as shown in the figure. Assuming both the lenses are made of glass of refractive index μ, and R is the radius of curvature of each curved surface, the focal length of the combination is :",
     "options": [
       "R/(μ – 1)",
-      "–R/(μ – 1)",
+      "−R/(μ – 1)",
       "2R/(μ – 1)",
-      "–2R/(μ – 1)"
+      "−2R/(μ – 1)"
     ],
-    "answer": "–R/(μ – 1)",
+    "answer": "−R/(μ – 1)",
     "solutionSteps": [
-      "[1 mark] Option (B): Plano-convex: 1/f₁ = (μ – 1)/R; equi-concave: 1/f₂ = –2(μ – 1)/R; 1/f = 1/f₁ + 1/f₂ = –(μ – 1)/R ⇒ f = –R/(μ – 1)."
+      "[1 mark] Option (B): Plano-convex: 1/f₁ = (μ – 1)/R; equi-concave: 1/f₂ = −2(μ – 1)/R; 1/f = 1/f₁ + 1/f₂ = −(μ – 1)/R ⇒ f = −R/(μ – 1)."
     ],
     "authoredStepIdx": [
       0
     ],
-    "finalAnswer": "–R/(μ – 1)",
+    "finalAnswer": "−R/(μ – 1)",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/3/1",
@@ -5856,8 +5856,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A ray of light is travelling through a rectangular glass slab (refractive index 3/2) and is incident on the horizontal glass-air surface at the critical angle for the two media. The slab is then brought in contact with water (refractive index 4/3) such that a thin horizontal layer of water is formed on the surface of the slab. Find the angle at which the ray will emerge into air from the water-air surface.",
     "solutionSteps": [
-      "[1 mark] At glass–air surface critical angle C: sin C = 1/μ_g = 2/3",
-      "[1 mark] Snell’s law across parallel layers: μ_g sin C = μ_w sin r = sin e (air)",
+      "[1 mark] At glass–air surface critical angle C: sin C = 1/\\(μ_{g}\\) = 2/3",
+      "[1 mark] Snell’s law across parallel layers: \\(μ_{g}\\) sin C = \\(μ_{w}\\) sin r = sin e (air)",
       "[1 mark] (3/2)(2/3) = 1 = sin e ⇒ e = 90°; the ray emerges grazing along the water–air surface"
     ],
     "authoredStepIdx": [
@@ -5886,9 +5886,9 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a)(i) Diagram: point object O on the principal axis in rarer medium n₁, real image I formed in denser medium n₂ by a convex spherical surface of radius R with centre C; angles α, β, γ, i, r marked",
       "[1 mark] Using small angles: i = α + γ, r = γ – β with tan α = AM/MO etc., and Snell’s law n₁i = n₂r",
-      "[1 mark] Result: n₂/v – n₁/u = (n₂ – n₁)/R (with sign convention; for air n₁ = 1 and medium n: n/v – 1/u = (n – 1)/R)",
-      "[1 mark] (ii) 1/v – 1/u = 1/f with f = +20 cm, u = –30 cm: 1/v = 1/20 – 1/30 = 1/60",
-      "[1 mark] v = +60 cm: real, inverted and magnified image (m = v/u = –2) on the other side of the lens, 60 cm from it"
+      "[1 mark] Result: n₂/v – n₁/u = (n₂ − n₁)/R (with sign convention; for air n₁ = 1 and medium n: n/v – 1/u = (n – 1)/R)",
+      "[1 mark] (ii) 1/v – 1/u = 1/f with f = +20 cm, u = −30 cm: 1/v = 1/20 − 1/30 = 1/60",
+      "[1 mark] v = +60 cm: real, inverted and magnified image (m = v/u = −2) on the other side of the lens, 60 cm from it"
     ],
     "authoredStepIdx": [
       0,
@@ -5897,7 +5897,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       3,
       4
     ],
-    "finalAnswer": "(i) n₂/v – n₁/u = (n₂ – n₁)/R; (ii) image at 60 cm, real, inverted, magnified (m = –2)",
+    "finalAnswer": "(i) n₂/v – n₁/u = (n₂ − n₁)/R; (ii) image at 60 cm, real, inverted, magnified (m = −2)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/3/1",
@@ -5917,7 +5917,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) (i) Two thin converging lenses of focal length f₁ and f₂ are placed coaxially in contact. Derive expression for the focal length of the combination.\n(ii) A beam of coherent light of wavelength 550 nm is incident normal to the plane of a pair of two slits S₁ and S₂ each of width 1·2 × 10⁻⁶ m separated by 1·1 mm. Dark and bright fringes are observed on a screen 2·2 m away from the plane of the slits. Calculate :\n(I) fringe width.\n(II) distance of the second dark fringe from the central maximum.\n(III) what will happen when the entire apparatus is immersed in water.",
     "solutionSteps": [
-      "[1 mark] (i) Object O at u; first lens forms image I₁ at v₁: 1/v₁ – 1/u = 1/f₁; the image I₁ acts as virtual object for the second lens (thin, in contact): 1/v – 1/v₁ = 1/f₂",
+      "[1 mark] (i) Object O at u; first lens forms image I₁ at v₁: 1/v₁ − 1/u = 1/f₁; the image I₁ acts as virtual object for the second lens (thin, in contact): 1/v – 1/v₁ = 1/f₂",
       "[1 mark] Adding: 1/v – 1/u = 1/f₁ + 1/f₂ = 1/f ⇒ 1/f = 1/f₁ + 1/f₂",
       "[1 mark] (ii)(I) β = λD/d = 550×10⁻⁹ × 2.2 / 1.1×10⁻³ = 1.1×10⁻³ m = 1.1 mm",
       "[1 mark] (II) Second dark fringe: y = (3/2)β = 1.65 mm",
@@ -6043,7 +6043,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       "[½ mark] Critical angle: the angle of incidence in the denser medium for which the angle of refraction in the rarer medium is 90°",
       "[1 mark] Diagram: bulb at depth H; rays reaching the surface at the critical angle C form the edge of the illuminated circle of radius r",
       "[½ mark] sin C = 1/μ and tan C = r/H",
-      "[1 mark] r = H tan C = H/√(μ² – 1)"
+      "[1 mark] r = H tan C = H/√(μ² − 1)"
     ],
     "authoredStepIdx": [
       0,
@@ -6051,7 +6051,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
       2,
       3
     ],
-    "finalAnswer": "r = H/√(μ² – 1)",
+    "finalAnswer": "r = H/√(μ² − 1)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/3/2",
@@ -6134,7 +6134,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "A ray of light is incident at angle of 45° on one face of a prism with an equilateral triangular base. If it passes symmetrically through the prism, find the :\n(a) angle of minimum deviation for the prism, and\n(b) refractive index of the material of the prism.",
     "solutionSteps": [
       "[1 mark] Symmetric passage means minimum deviation: i = e = 45°, r₁ = r₂ = A/2 = 30°",
-      "[1 mark] (a) δ_min = i + e – A = 45° + 45° – 60° = 30°",
+      "[1 mark] (a) \\(δ_{\\mathrm{min}}\\) = i + e – A = 45° + 45° – 60° = 30°",
       "[1 mark] (b) μ = sin 45° / sin 30° = √2 (= 1.41)"
     ],
     "authoredStepIdx": [
@@ -6220,7 +6220,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) (B) real, virtual",
       "[1 mark] (ii) (D) apertures of the objective lens and eyepiece [m = f₀/fₑ]",
-      "[1 mark] (iii) (C) – in normal adjustment the separation equals f₀ + fₑ, it is not more than that; the other statements are correct",
+      "[1 mark] (iii) (C) − in normal adjustment the separation equals f₀ + fₑ, it is not more than that; the other statements are correct",
       "[1 mark] (iv)(a) (A) 84 cm [L = f₀ + fₑ = 80 + 4] OR (b) (D) 20 [m = f₀/fₑ = 80/4]"
     ],
     "authoredStepIdx": [
@@ -6285,8 +6285,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A concave mirror of radius of curvature 16 cm produces two times enlarged real image of an object kept in front of it. Find the position of the object.",
     "solutionSteps": [
-      "[1 mark] f = –R/2 = –8 cm; real image is inverted: m = –v/u = –2 ⇒ v = 2u",
-      "[1 mark] 1/v + 1/u = 1/f ⇒ 3/(2u) = –1/8 ⇒ u = –12 cm; the object is 12 cm in front of the mirror"
+      "[1 mark] f = −R/2 = −8 cm; real image is inverted: m = −v/u = −2 ⇒ v = 2u",
+      "[1 mark] 1/v + 1/u = 1/f ⇒ 3/(2u) = −1/8 ⇒ u = −12 cm; the object is 12 cm in front of the mirror"
     ],
     "authoredStepIdx": [
       0,
@@ -6311,8 +6311,8 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A convex lens of refractive index 1·5 has a focal length of 20 cm in air. Find its nature and focal length when it is immersed in a transparent liquid of refractive index 1·25.",
     "solutionSteps": [
-      "[1 mark] 1/f_air = (1.5 – 1)(1/R₁ – 1/R₂) and 1/f_liq = (1.5/1.25 – 1)(1/R₁ – 1/R₂) ⇒ f_liq/f_air = 0.5/0.2",
-      "[1 mark] f_liq = 20 × 2.5 = 50 cm; since (n_lens/n_liq) > 1 the lens remains convex (converging)"
+      "[1 mark] 1/\\(f_{\\mathrm{air}}\\) = (1.5 − 1)(1/R₁ − 1/R₂) and 1/\\(f_{\\mathrm{liq}}\\) = (1.5/1.25 − 1)(1/R₁ − 1/R₂) ⇒ \\(f_{\\mathrm{liq}}\\)/\\(f_{\\mathrm{air}}\\) = 0.5/0.2",
+      "[1 mark] \\(f_{\\mathrm{liq}}\\) = 20 × 2.5 = 50 cm; since (\\(n_{\\mathrm{lens}}\\)/\\(n_{\\mathrm{liq}}\\)) > 1 the lens remains convex (converging)"
     ],
     "authoredStepIdx": [
       0,
@@ -6363,7 +6363,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Two thin lenses of focal length f₁ and f₂ are placed in contact with each other coaxially. Prove that the focal length f of the combination is given by f = f₁f₂/(f₁ + f₂).",
     "solutionSteps": [
-      "[1 mark] Object O at distance u from the first lens gives image I₁ at v₁: 1/v₁ – 1/u = 1/f₁ (I₁ acts as a virtual/real object for the second lens)",
+      "[1 mark] Object O at distance u from the first lens gives image I₁ at v₁: 1/v₁ − 1/u = 1/f₁ (I₁ acts as a virtual/real object for the second lens)",
       "[1 mark] For the second lens: 1/v – 1/v₁ = 1/f₂; adding: 1/v – 1/u = 1/f₁ + 1/f₂ = 1/f ⇒ f = f₁f₂/(f₁ + f₂)"
     ],
     "authoredStepIdx": [
@@ -6390,7 +6390,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(b) (i) With the help of a ray diagram, describe the construction and working of a compound microscope.\n(ii) (I) The real image of an object placed between f and 2f from a convex lens can be seen on a screen placed at the image location. If the screen is removed, is the image still there ? Explain.\n(II) Plane and convex mirrors produce virtual images of objects. Can they produce real images under some circumstances ? Explain.",
     "solutionSteps": [
-      "[1 mark] (i) Construction: two convex lenses of short focal lengths – the objective (short focal length, small aperture) and the eyepiece (larger focal length and aperture) – at the ends of a tube",
+      "[1 mark] (i) Construction: two convex lenses of short focal lengths – the objective (short focal length, small aperture) and the eyepiece (larger focal length and aperture) − at the ends of a tube",
       "[1 mark] Diagram: ray diagram object just beyond f₀ of the objective, real, inverted, magnified image I₁ formed within the focal length of the eyepiece, which acts as a simple magnifier to give a final virtual, inverted, highly magnified image",
       "[1 mark] Magnifying power m = (v₀/|u₀|)(1 + D/fₑ) (≈ (L/f₀)(D/fₑ))",
       "[1 mark] (ii)(I) Yes; the image forms where the rays actually meet in space whether or not the screen is present, the screen only makes it visible by scattering light",
@@ -6423,14 +6423,14 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A point source in air is placed at a distance of 6 cm in front of a convex spherical surface (n = 1·5) and radius of curvature 24 cm. Find the position and nature of the image formed.",
     "solutionSteps": [
-      "[1 mark] n₂/v – n₁/u = (n₂ – n₁)/R with u = –6 cm, R = +24 cm: 1.5/v + 1/6 = 0.5/24",
-      "[1 mark] 1.5/v = 1/48 – 8/48 = –7/48 ⇒ v = –10.3 cm: a virtual (and erect) image on the same side as the object, 10.3 cm from the surface"
+      "[1 mark] n₂/v – n₁/u = (n₂ − n₁)/R with u = −6 cm, R = +24 cm: 1.5/v + 1/6 = 0.5/24",
+      "[1 mark] 1.5/v = 1/48 − 8/48 = −7/48 ⇒ v = −10.3 cm: a virtual (and erect) image on the same side as the object, 10.3 cm from the surface"
     ],
     "authoredStepIdx": [
       0,
       1
     ],
-    "finalAnswer": "v ≈ –10.3 cm: virtual image on the object side",
+    "finalAnswer": "v ≈ −10.3 cm: virtual image on the object side",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/2",
@@ -6515,7 +6515,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "50 cm",
     "solutionSteps": [
-      "[1 mark] Option (B): With u = –d and v = +d: 1.5/d + 1/d = 0.5/10 ⇒ 2.5/d = 0.05 ⇒ d = 50 cm."
+      "[1 mark] Option (B): With u = −d and v = +d: 1.5/d + 1/d = 0.5/10 ⇒ 2.5/d = 0.05 ⇒ d = 50 cm."
     ],
     "finalAnswer": "50 cm",
     "isCompetencyBased": false,
@@ -6610,12 +6610,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "(a) A small bulb is placed at the bottom of a tank containing water to a depth of 1·00 m. Find the area of the surface of water through which light from the bulb can emerge from. The refractive index of water is (4/3).\n(b) An object is placed at a distance of 15 cm from a convex lens of focal length 10 cm. On the other side of the lens, a convex mirror is placed coaxially at a distance of 10 cm from the lens. If the image formed by this combination coincides with the object itself, draw the ray diagram and find the focal length of the convex mirror.",
     "solutionSteps": [
       "[1 mark] (a) Critical angle i_c with sin i_c = 1/n",
-      "[½ mark] r = h tan i_c and tan i_c = 1/√(n² – 1)",
-      "[½ mark] A = πr² = πh²/(n² – 1) = π × 1/(16/9 – 1)",
+      "[½ mark] r = h tan i_c and tan i_c = 1/√(n² − 1)",
+      "[½ mark] A = πr² = πh²/(n² − 1) = π × 1/(16/9 − 1)",
       "[1 mark] A = 9π/7 m² ≈ 4.04 m²",
       "[1 mark] (b) Diagram: ray diagram the final image coincides with the object, so the rays fall normally on the convex mirror",
-      "[½ mark] Lens: 1/v – 1/u = 1/f ⇒ 1/v = 1/10 – 1/15 = 1/30 ⇒ v = 30 cm",
-      "[½ mark] The mirror at 10 cm from the lens has R = 30 – 10 = 20 cm, so f = R/2 = 10 cm"
+      "[½ mark] Lens: 1/v – 1/u = 1/f ⇒ 1/v = 1/10 − 1/15 = 1/30 ⇒ v = 30 cm",
+      "[½ mark] The mirror at 10 cm from the lens has R = 30 − 10 = 20 cm, so f = R/2 = 10 cm"
     ],
     "finalAnswer": "(a) A ≈ 4.04 m²; (b) f = 10 cm",
     "isCompetencyBased": true,
@@ -6644,7 +6644,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     ],
     "answer": "20 cm",
     "solutionSteps": [
-      "[1 mark] Option (C): Tube length = separation between the focal points = 25 – (2 + 3) = 20 cm (official key)."
+      "[1 mark] Option (C): Tube length = separation between the focal points = 25 − (2 + 3) = 20 cm (official key)."
     ],
     "finalAnswer": "20 cm",
     "isCompetencyBased": false,
@@ -6665,14 +6665,14 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) The distance of an object from a concave mirror is increased from 12 cm to 15 cm. It is observed that the new image becomes 2/5 the size of the initial image. Calculate the focal length of the mirror.\n(b) A light ray is incident on the horizontal upper face of a glass cube making an angle of 45° with the face. While emerging, the ray just grazes the vertical face of the cube. Find the refractive index of the glass.",
     "solutionSteps": [
-      "[½ mark] (a) For u = –12 cm: m₁ = h₁/h₀ = f/(f + 12)",
-      "[½ mark] For u = –15 cm: m₂ = h₂/h₀ = f/(f + 15), with h₂ = (2/5)h₁",
-      "[½ mark] Dividing m₁/m₂ = (f + 15)/(f + 12) = 5/2 ⇒ f = –10 cm",
+      "[½ mark] (a) For u = −12 cm: m₁ = h₁/h₀ = f/(f + 12)",
+      "[½ mark] For u = −15 cm: m₂ = h₂/h₀ = f/(f + 15), with h₂ = (2/5)h₁",
+      "[½ mark] Dividing m₁/m₂ = (f + 15)/(f + 12) = 5/2 ⇒ f = −10 cm",
       "[½ mark] (b) At the air–glass face: n = sin 45°/sin r ⇒ sin r = 1/(√2 n) (1)",
       "[½ mark] At the vertical face the ray is at the critical angle i_c = 90° – r: n = 1/sin i_c = 1/cos r ⇒ cos r = 1/n (2)",
       "[½ mark] Squaring and adding: 1 = 1/(2n²) + 1/n² ⇒ n = √(3/2)"
     ],
-    "finalAnswer": "(a) f = –10 cm (10 cm concave); (b) n = √(3/2) ≈ 1.22",
+    "finalAnswer": "(a) f = −10 cm (10 cm concave); (b) n = √(3/2) ≈ 1.22",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/7/2",
@@ -6692,12 +6692,12 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "A thin convex lens with its two surfaces of radii of curvature R₁ and R₂ is made of a material of refractive μ₂. A medium of refractive index μ₁ surrounds it. Using a ray diagram, derive the lens maker’s formula when a point object placed on the principal axis in front of the surface of radius of curvature R₁ produces an image I on the other side of the lens.",
     "solutionSteps": [
       "[1 mark] Diagram: ray diagram the first surface ABC forms the image I₁ of O; the second surface ADC forms the final image I",
-      "[½ mark] First surface: μ₂/v₁ – μ₁/u = (μ₂ – μ₁)/R₁ (1); second surface (I₁ acts as a virtual object): μ₁/v – μ₂/v₁ = (μ₁ – μ₂)/R₂ (2)",
-      "[½ mark] Adding: μ₁/v – μ₁/u = (μ₂ – μ₁)(1/R₁ – 1/R₂)",
-      "[½ mark] For u = ∞ and image at f: μ₁/f = (μ₂ – μ₁)(1/R₁ – 1/R₂)",
-      "[½ mark] 1/f = (μ₂/μ₁ – 1)(1/R₁ – 1/R₂)"
+      "[½ mark] First surface: μ₂/v₁ − μ₁/u = (μ₂ − μ₁)/R₁ (1); second surface (I₁ acts as a virtual object): μ₁/v – μ₂/v₁ = (μ₁ − μ₂)/R₂ (2)",
+      "[½ mark] Adding: μ₁/v – μ₁/u = (μ₂ − μ₁)(1/R₁ − 1/R₂)",
+      "[½ mark] For u = ∞ and image at f: μ₁/f = (μ₂ − μ₁)(1/R₁ − 1/R₂)",
+      "[½ mark] 1/f = (μ₂/μ₁ − 1)(1/R₁ − 1/R₂)"
     ],
-    "finalAnswer": "1/f = (μ₂/μ₁ – 1)(1/R₁ – 1/R₂)",
+    "finalAnswer": "1/f = (μ₂/μ₁ − 1)(1/R₁ − 1/R₂)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/2",
@@ -6746,7 +6746,7 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "Two thin converging lenses of focal lengths f₁ and f₂ are placed coaxially in contact. Draw a ray diagram to show the image formation by the combination. Hence derive the expression for the focal length of the combination.",
     "solutionSteps": [
       "[1 mark] Diagram: ray diagram showing the image formation by the two lenses in contact",
-      "[1 mark] First lens: 1/v₁ – 1/u = 1/f₁ (1); second lens: 1/v – 1/v₁ = 1/f₂ (2); adding: 1/v – 1/u = 1/f₁ + 1/f₂ (3)",
+      "[1 mark] First lens: 1/v₁ − 1/u = 1/f₁ (1); second lens: 1/v – 1/v₁ = 1/f₂ (2); adding: 1/v – 1/u = 1/f₁ + 1/f₂ (3)",
       "[½ mark] The combination acts as a single lens of focal length f: 1/v – 1/u = 1/f (4)",
       "[½ mark] Comparing (3) and (4): 1/f = 1/f₁ + 1/f₂"
     ],
@@ -6771,11 +6771,11 @@ export const C12P_RAY_OPTICS_PYQ: C12PRow[] = [
     "questionText": "Two converging lenses L₁ and L₂ of focal lengths 144 cm and 6 cm respectively are arranged coaxially in a tube 147 cm apart. The arrangement is used to view a far off tree keeping the eye close to L₂.\n(i) Draw the ray diagram depicting image formation by the combination.\n(ii) How far from L₂ will the final image be formed ?\n(iii) Calculate the magnification produced by the combination.",
     "solutionSteps": [
       "[1 mark] (i) Diagram: ray diagram L₁ forms a real image at its focal point (144 cm); this image lies between L₂ and its focus and acts as the object for L₂, which forms a magnified virtual image",
-      "[½ mark] (ii) L = 147 cm < f₁ + f₂ = 150 cm so u₂ = L – f₁ = 147 – 144 = 3 cm (u₂ < f₂)",
-      "[½ mark] For L₂: u₂ = –3 cm, f₂ = 6 cm ⇒ v₂ = u₂f₂/(u₂ + f₂) = (–3 × 6)/(–3 + 6) = –6 cm: the final image is formed 6 cm from L₂ on the same side as the first image",
-      "[1 mark] (iii) Magnification m = tan β/tan α = f₁(1/v₂ – 1/f₂) = 144(–1/6 – 1/6) = –48"
+      "[½ mark] (ii) L = 147 cm < f₁ + f₂ = 150 cm so u₂ = L – f₁ = 147 − 144 = 3 cm (u₂ < f₂)",
+      "[½ mark] For L₂: u₂ = −3 cm, f₂ = 6 cm ⇒ v₂ = u₂f₂/(u₂ + f₂) = (−3 × 6)/(−3 + 6) = −6 cm: the final image is formed 6 cm from L₂ on the same side as the first image",
+      "[1 mark] (iii) Magnification m = tan β/tan α = f₁(1/v₂ − 1/f₂) = 144(−1/6 − 1/6) = −48"
     ],
-    "finalAnswer": "(ii) 6 cm from L₂ (virtual); (iii) m = –48 (as per the official scheme)",
+    "finalAnswer": "(ii) 6 cm from L₂ (virtual); (iii) m = −48 (as per the official scheme)",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/7/3",

@@ -148,9 +148,9 @@ export const C12P_ATOMS_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The radius of the innermost electron orbit of a hydrogen atom is 5.3×10⁻¹¹ m. The radius of the n =3 orbit is",
     "options": [
-      "1.01 x 10⁻¹⁰ m",
+      "1.01 × 10⁻¹⁰ m",
       "1.59 X 10⁻¹⁰ m",
-      "2.12 x 10⁻¹⁰ m",
+      "2.12 × 10⁻¹⁰ m",
       "4.77 X 10⁻¹⁰ m"
     ],
     "answer": "4.77 X 10⁻¹⁰ m",
@@ -177,7 +177,7 @@ export const C12P_ATOMS_SQP: C12PRow[] = [
       "[1 mark] hν = E₃ − E₁ = 13.6(1 − 1/9) eV = 12.1 eV",
       "[½ mark] Einstein's equation: hν = K_max + W₀",
       "[½ mark] W₀ = 12.1 − 9 = 3.1 eV",
-      "[1 mark] λ_th = hc/W₀ = 12400 eV·Å / 3.1 eV = 4 × 10⁻⁷ m"
+      "[1 mark] \\(λ_{\\mathrm{th}}\\) = hc/W₀ = 12400 eV·Å / 3.1 eV = 4 × 10⁻⁷ m"
     ],
     "finalAnswer": "4 × 10⁻⁷ m (4000 Å)",
     "isCompetencyBased": false,
@@ -203,7 +203,7 @@ export const C12P_ATOMS_SQP: C12PRow[] = [
     ],
     "answer": "IV",
     "solutionSteps": [
-      "[1 mark] Option C: Transitions III, V, and VI correspond to absorption; among emission transitions, maximum emitted wavelength corresponds to minimum energy difference (ΔE_I > ΔE_II > ΔE_IV), which is transition IV (n = 3 to n = 2)."
+      "[1 mark] Option C: Transitions III, V, and VI correspond to absorption; among emission transitions, maximum emitted wavelength corresponds to minimum energy difference (Δ\\(E_{I}\\) > Δ\\(E_{\\mathrm{II}}\\) > Δ\\(E_{\\mathrm{IV}}\\)), which is transition IV (n = 3 to n = 2)."
     ],
     "finalAnswer": "IV",
     "isCompetencyBased": false,

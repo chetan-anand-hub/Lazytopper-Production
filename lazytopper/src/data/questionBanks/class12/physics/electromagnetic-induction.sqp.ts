@@ -59,10 +59,10 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_SQP: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In the following diagram, the arm PQ of the rectangular conductor is moved from x = 0 outwards. The uniform magnetic field is perpendicular to the plane and extends from x = 0 to x = b and is zero for x > b. Only the arm PQ possesses substantial resistance 'r'. Consider the situation when the arm PQ is pulled outwards from x = 0 to x = 2b, and is then moved back to x = 0 with constant speed 'v'. Obtain expressions for the (i) electric flux, (ii) the induced emf, (iii) the force necessary to pull the arm and (iv) the power dissipated as Joule heat. Sketch the variation of these quantities with distance.",
     "solutionSteps": [
-      "[1 mark] (i) Flux φ_B = Blx for 0 ≤ x < b and Blb for b ≤ x < 2b (and similarly on the return)",
+      "[1 mark] (i) Flux \\(φ_{B}\\) = Blx for 0 ≤ x < b and Blb for b ≤ x < 2b (and similarly on the return)",
       "[1 mark] (ii) Induced emf e = −Blv for 0 ≤ x < b and 0 for b ≤ x < 2b; current I = Blv/r when emf is non-zero",
       "[1 mark] (iii) Force F = IlB = B²l²v/r for 0 ≤ x < b, 0 for b ≤ x < 2b",
-      "[1 mark] (iv) Joule heating P_J = I²r = B²l²v²/r for 0 ≤ x < b, 0 for b ≤ x < 2b",
+      "[1 mark] (iv) Joule heating \\(P_{J}\\) = I²r = B²l²v²/r for 0 ≤ x < b, 0 for b ≤ x < 2b",
       "[1 mark] Diagram: sketches of flux, emf, force and power versus x for the outward and return motion"
     ],
     "finalAnswer": "φ = Blx (0≤x<b); e = −Blv; F = B²l²v/r; P = B²l²v²/r; all zero for b ≤ x < 2b",
@@ -229,16 +229,16 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The magnetic flux linked with the coil (in Weber) is given by the equation Φ = 5t² + 3t + 16. The induced EMF in the coil at time, t=4 will be-",
     "options": [
-      "-27 V",
-      "-43 V",
-      "-108 V",
+      "−27 V",
+      "−43 V",
+      "−108 V",
       "210 V"
     ],
-    "answer": "-43 V",
+    "answer": "−43 V",
     "solutionSteps": [
       "[1 mark] Option (B): e = −dΦ/dt = −(10t + 3); at t = 4 s, e = −43 V."
     ],
-    "finalAnswer": "-43 V",
+    "finalAnswer": "−43 V",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q22"
   },
@@ -438,8 +438,8 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_SQP: C12PRow[] = [
     "questionText": "A conducting coil of 50 turns and area 5/π cm² is rotating along the axis of solenoid of length 50 cm and 2000 turns, carrying current of 5 A. What will be the value of maximum emf generated?",
     "solutionSteps": [
       "[1 mark] Number of turns per unit length of solenoid n = N_s/L = 2000/0.5 = 4000 turns/m. Magnetic field due to solenoid B = μ₀ n I = 4π × 10⁻⁷ × 4000 × 5 = 8π × 10⁻² T.",
-      "[1 mark] Flux linked with coil φ_B = N_c B A cos ωt; induced emf ε = −dφ_B/dt = N_c B A ω sin ωt.",
-      "[1 mark] As per MS, ε_max = N_c B A = 50 × 8π × 10⁻² × (5/π) × 10⁻⁴ = 2 × 10⁻³ V = 2 mV."
+      "[1 mark] Flux linked with coil \\(φ_{B}\\) = N_c B A cos ωt; induced emf ε = −d\\(φ_{B}\\)/dt = N_c B A ω sin ωt.",
+      "[1 mark] As per MS, \\(ε_{\\mathrm{max}}\\) = N_c B A = 50 × 8π × 10⁻² × (5/π) × 10⁻⁴ = 2 × 10⁻³ V = 2 mV."
     ],
     "finalAnswer": "2 mV",
     "isCompetencyBased": false,

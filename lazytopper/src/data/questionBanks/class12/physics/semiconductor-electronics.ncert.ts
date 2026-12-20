@@ -35,10 +35,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of pentavalent As. Calculate the number of electrons and holes. Given that nᵢ = 1.5 × 10¹⁶ m⁻³.",
+    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of pentavalent As. Calculate the number of electrons and holes. Given that n_i = 1.5 × 10¹⁶ m⁻³.",
     "solutionSteps": [
-      "[1 mark] Donor density N_D = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³; thermally generated electrons (~10¹⁶ m⁻³) are negligible, so n_e ≈ N_D = 5 × 10²² m⁻³.",
-      "[1 mark] Using n_e n_h = nᵢ²: n_h = (1.5 × 10¹⁶)²/(5 × 10²²).",
+      "[1 mark] Donor density \\(N_{D}\\) = 10⁻⁶ × 5 × 10²⁸ = 5 × 10²² m⁻³; thermally generated electrons (~10¹⁶ m⁻³) are negligible, so n_e ≈ \\(N_{D}\\) = 5 × 10²² m⁻³.",
+      "[1 mark] Using n_e n_h = n_i²: n_h = (1.5 × 10¹⁶)²/(5 × 10²²).",
       "[1 mark] n_h = 2.25 × 10³²/5 × 10²² ≈ 4.5 × 10⁹ m⁻³."
     ],
     "finalAnswer": "n_e ≈ 5 × 10²² m⁻³, n_h ≈ 4.5 × 10⁹ m⁻³",
@@ -76,11 +76,11 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The V-I characteristic of a silicon diode is shown in the Fig. 14.17. Calculate the resistance of the diode at (a) I_D = 15 mA and (b) V_D = –10 V.",
+    "questionText": "The V-I characteristic of a silicon diode is shown in the Fig. 14.17. Calculate the resistance of the diode at (a) \\(I_{D}\\) = 15 mA and (b) \\(V_{D}\\) = −10 V.",
     "solutionSteps": [
       "[1 mark] (a) Treat the curve between 10 mA and 20 mA as straight: at I = 20 mA, V = 0.8 V; at I = 10 mA, V = 0.7 V.",
-      "[1 mark] r_fb = ΔV/ΔI = 0.1 V/10 mA = 10 Ω.",
-      "[1 mark] (b) At V = −10 V the curve gives I = −1 μA, so r_rb = 10 V/1 μA = 1.0 × 10⁷ Ω."
+      "[1 mark] \\(r_{\\mathrm{fb}}\\) = ΔV/ΔI = 0.1 V/10 mA = 10 Ω.",
+      "[1 mark] (b) At V = −10 V the curve gives I = −1 μA, so \\(r_{\\mathrm{rb}}\\) = 10 V/1 μA = 1.0 × 10⁷ Ω."
     ],
     "finalAnswer": "(a) 10 Ω (b) 1.0 × 10⁷ Ω",
     "isCompetencyBased": false,

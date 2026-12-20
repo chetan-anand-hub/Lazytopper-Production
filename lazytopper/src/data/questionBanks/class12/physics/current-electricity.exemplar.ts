@@ -40,7 +40,7 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A room has AC run for 5 hours a day at a voltage of 220 V. The wiring of the room consists of Cu of 1 mm radius and a length of 10 m. Power consumption per day is 10 commercial units. What fraction of it goes in the joule heating in wires? What would happen if the wiring is made of aluminium of the same dimensions? [ρ_Cu = 1.7 × 10⁻⁸ Ω m, ρ_Al = 2.7 × 10⁻⁸ Ω m]",
+    "questionText": "A room has AC run for 5 hours a day at a voltage of 220 V. The wiring of the room consists of Cu of 1 mm radius and a length of 10 m. Power consumption per day is 10 commercial units. What fraction of it goes in the joule heating in wires? What would happen if the wiring is made of aluminium of the same dimensions? [\\(ρ_{\\mathrm{Cu}}\\) = 1.7 × 10⁻⁸ Ω m, \\(ρ_{\\mathrm{Al}}\\) = 2.7 × 10⁻⁸ Ω m]",
     "solutionSteps": [
       "[1 mark] Power = 10 units/5 h = 2 kWh per hour = 2 kW = 2000 J/s; I = P/V = 2000/220 ≈ 9 A.",
       "[1 mark] Resistance of the Cu wiring R = ρl/(πr²) = 1.7 × 10⁻⁸ × 10/(π × 10⁻⁶) ≈ 5.4 × 10⁻² Ω.",
@@ -65,9 +65,9 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "(a) Consider the circuit in Fig 3.10. How much energy is absorbed by electrons from the initial state of no current (ignore thermal motion) to the state of drift velocity? (b) Electrons give up energy at the rate of RI² per second to the thermal energy. What time scale would one associate with energy in problem (a)? n = number of electrons per volume = 10²⁹ m⁻³, length of circuit = 10 cm, cross-section = A = (1 mm)².",
     "solutionSteps": [
-      "[1 mark] (a) I = 6 V/6 Ω = 1 A = nev_dA, so v_d = 1/(10²⁹ × 1.6 × 10⁻¹⁹ × 10⁻⁶) = (1/1.6) × 10⁻⁴ m/s.",
+      "[1 mark] (a) I = 6 V/6 Ω = 1 A = ne\\(v_{d}\\)A, so v_d = 1/(10²⁹ × 1.6 × 10⁻¹⁹ × 10⁻⁶) = (1/1.6) × 10⁻⁴ m/s.",
       "[1 mark] Number of electrons = nAl = 10²⁹ × 10⁻⁶ × 10⁻¹ = 10²².",
-      "[1 mark] KE = ½mv_d² × nAl = ½ × 9.1 × 10⁻³¹ × (10⁻⁸/2.56) × 10²² ≈ 2 × 10⁻¹⁷ J.",
+      "[1 mark] KE = ½m\\(v_{d}\\)² × nAl = ½ × 9.1 × 10⁻³¹ × (10⁻⁸/2.56) × 10²² ≈ 2 × 10⁻¹⁷ J.",
       "[1 mark] (b) Ohmic loss rate = RI² = 6 × 1² = 6 J/s.",
       "[1 mark] All this kinetic energy would be lost in about 2 × 10⁻¹⁷/6 ≈ 10⁻¹⁷ s."
     ],
@@ -116,16 +116,16 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Two batteries of emf ε₁ and ε₂ (ε₂ > ε₁) and internal resistances r₁ and r₂ respectively are connected in parallel as shown in Fig 3.1.",
     "options": [
-      "The equivalent emf ε_eq of the two cells is between ε₁ and ε₂, i.e. ε₁ < ε_eq < ε₂.",
-      "The equivalent emf ε_eq is smaller than ε₁.",
-      "The ε_eq is given by ε_eq = ε₁ + ε₂ always.",
-      "ε_eq is independent of internal resistances r₁ and r₂."
+      "The equivalent emf \\(ε_{\\mathrm{eq}}\\) of the two cells is between ε₁ and ε₂, i.e. ε₁ < \\(ε_{\\mathrm{eq}}\\) < ε₂.",
+      "The equivalent emf \\(ε_{\\mathrm{eq}}\\) is smaller than ε₁.",
+      "The \\(ε_{\\mathrm{eq}}\\) is given by \\(ε_{\\mathrm{eq}}\\) = ε₁ + ε₂ always.",
+      "\\(ε_{\\mathrm{eq}}\\) is independent of internal resistances r₁ and r₂."
     ],
-    "answer": "The equivalent emf ε_eq of the two cells is between ε₁ and ε₂, i.e. ε₁ < ε_eq < ε₂.",
+    "answer": "The equivalent emf \\(ε_{\\mathrm{eq}}\\) of the two cells is between ε₁ and ε₂, i.e. ε₁ < \\(ε_{\\mathrm{eq}}\\) < ε₂.",
     "solutionSteps": [
-      "[1 mark] For cells in parallel ε_eq = (ε₁r₂ + ε₂r₁)/(r₁ + r₂), a weighted mean of ε₁ and ε₂, so ε₁ < ε_eq < ε₂."
+      "[1 mark] For cells in parallel \\(ε_{\\mathrm{eq}}\\) = (ε₁r₂ + ε₂r₁)/(r₁ + r₂), a weighted mean of ε₁ and ε₂, so ε₁ < \\(ε_{\\mathrm{eq}}\\) < ε₂."
     ],
-    "finalAnswer": "(a) The equivalent emf ε_eq of the two cells is between ε₁ and ε₂, i.e. ε₁ < ε_eq < ε₂.",
+    "finalAnswer": "(a) The equivalent emf \\(ε_{\\mathrm{eq}}\\) of the two cells is between ε₁ and ε₂, i.e. ε₁ < \\(ε_{\\mathrm{eq}}\\) < ε₂.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 3, Q3.2 (MCQ I)",
     "requiresDiagram": true,
@@ -177,7 +177,7 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     ],
     "answer": "Drift velocity alone.",
     "solutionSteps": [
-      "[1 mark] Thermal velocities are random and average to zero; only the drift velocity gives a net flow of charge, I = neAv_d."
+      "[1 mark] Thermal velocities are random and average to zero; only the drift velocity gives a net flow of charge, I = neA\\(v_{d}\\)."
     ],
     "finalAnswer": "(a) Drift velocity alone.",
     "isCompetencyBased": false,
@@ -329,13 +329,13 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Let there be n resistors R₁ ... Rₙ with R_max = max(R₁ ... Rₙ) and R_min = min(R₁ ... Rₙ). Show that when they are connected in parallel, the resultant resistance R_P < R_min and when they are connected in series, the resultant resistance R_S > R_max. Interpret the result physically.",
+    "questionText": "Let there be n resistors R₁ ... Rₙ with R_max = max(R₁ ... Rₙ) and R_min = min(R₁ ... Rₙ). Show that when they are connected in parallel, the resultant resistance \\(R_{P}\\) < R_min and when they are connected in series, the resultant resistance \\(R_{S}\\) > R_max. Interpret the result physically.",
     "solutionSteps": [
-      "[1 mark] Parallel: 1/R_P = 1/R₁ + ... + 1/Rₙ = 1/R_min + (other positive terms) > 1/R_min, so R_P < R_min.",
-      "[1 mark] Series: R_S = R₁ + ... + Rₙ = R_max + (other positive terms) > R_max.",
+      "[1 mark] Parallel: 1/\\(R_{P}\\) = 1/R₁ + ... + 1/Rₙ = 1/\\(R_{\\mathrm{min}}\\) + (other positive terms) > 1/\\(R_{\\mathrm{min}}\\), so \\(R_{P}\\) < R_min.",
+      "[1 mark] Series: \\(R_{S}\\) = R₁ + ... + Rₙ = R_max + (other positive terms) > R_max.",
       "[1 mark] Physically: in parallel, R_min alone offers one route and the other (n − 1) resistors add more routes, so more current flows than through R_min alone; in series every resistor adds to the opposition."
     ],
-    "finalAnswer": "1/R_P = Σ1/Rᵢ > 1/R_min, so R_P < R_min; R_S = ΣRᵢ > R_max. In parallel each extra resistor adds a path for current; in series each adds opposition.",
+    "finalAnswer": "1/\\(R_{P}\\) = Σ1/R_i > 1/\\(R_{\\mathrm{min}}\\), so \\(R_{P}\\) < R_min; \\(R_{S}\\) = ΣR_i > R_max. In parallel each extra resistor adds a path for current; in series each adds opposition.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 3, Q3.23 (SA)"
   },
@@ -354,7 +354,7 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Net emf in the loop = 6 − 4 = 2 V; total resistance = 2 + 8 = 10 Ω, so I = 0.2 A.",
       "[1 mark] P.D. across E₁ (discharging): 6 − 0.2 × 2 = 5.6 V.",
-      "[1 mark] P.D. across E₂ (being charged): 4 + 0.2 × 8 = 5.6 V = V_AB; point B is at a higher potential than A."
+      "[1 mark] P.D. across E₂ (being charged): 4 + 0.2 × 8 = 5.6 V = \\(V_{\\mathrm{AB}}\\); point B is at a higher potential than A."
     ],
     "finalAnswer": "5.6 V, with B at a higher potential than A",
     "isCompetencyBased": false,
@@ -396,13 +396,13 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two conductors are made of the same material and have the same length. Conductor A is a solid wire of diameter 1 mm. Conductor B is a hollow tube of outer diameter 2 mm and inner diameter 1 mm. Find the ratio of resistance R_A to R_B.",
+    "questionText": "Two conductors are made of the same material and have the same length. Conductor A is a solid wire of diameter 1 mm. Conductor B is a hollow tube of outer diameter 2 mm and inner diameter 1 mm. Find the ratio of resistance \\(R_{A}\\) to \\(R_{B}\\).",
     "solutionSteps": [
       "[1 mark] R = ρl/A. Area of A = π(0.5 × 10⁻³)² m².",
       "[1 mark] Area of B = π[(10⁻³)² − (0.5 × 10⁻³)²] m² = π × 0.75 × 10⁻⁶ m².",
-      "[1 mark] R_A/R_B = A_B/A_A = 0.75 × 10⁻⁶/0.25 × 10⁻⁶ = 3, so R_A : R_B = 3 : 1."
+      "[1 mark] \\(R_{A}\\)/\\(R_{B}\\) = \\(A_{B}\\)/\\(A_{A}\\) = 0.75 × 10⁻⁶/0.25 × 10⁻⁶ = 3, so \\(R_{A}\\) : \\(R_{B}\\) = 3 : 1."
     ],
-    "finalAnswer": "R_A : R_B = 3 : 1",
+    "finalAnswer": "\\(R_{A}\\) : \\(R_{B}\\) = 3 : 1",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 3, Q3.26 (SA)"
   },
@@ -420,8 +420,8 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "questionText": "Suppose there is a circuit consisting of only resistances and batteries and we have to double (or increase it to n-times) all voltages and all resistances. Show that currents are unaltered. Do this for the circuit of Example 3.7 in the NCERT Textbook for Class XII.",
     "solutionSteps": [
       "[1 mark] For any branch of resistance R, the rest of the network reduces to an equivalent source: I = V_eff/(R + R_eff).",
-      "[1 mark] V_eff depends linearly on the emfs (it has the dimension of voltage) and R_eff on the resistances, so if all are increased n-fold, V_eff → nV_eff and R_eff → nR_eff, while R → nR.",
-      "[1 mark] Then I_new = nV_eff/(nR + nR_eff) = I: the currents are unaltered (as Kirchhoff's equations of Example 3.7 show, where every term is multiplied by n)."
+      "[1 mark] V_eff depends linearly on the emfs (it has the dimension of voltage) and R_eff on the resistances, so if all are increased n-fold, V_eff → n\\(V_{\\mathrm{eff}}\\) and R_eff → n\\(R_{\\mathrm{eff}}\\), while R → nR.",
+      "[1 mark] Then I_new = n\\(V_{\\mathrm{eff}}\\)/(nR + n\\(R_{\\mathrm{eff}}\\)) = I: the currents are unaltered (as Kirchhoff's equations of Example 3.7 show, where every term is multiplied by n)."
     ],
     "finalAnswer": "For any branch I = V_eff/(R + R_eff); scaling every voltage and resistance by n scales V_eff and R_eff by n, so I is unchanged.",
     "isCompetencyBased": false,
@@ -538,12 +538,12 @@ export const C12P_CURRENT_ELECTRICITY_EXEMPLAR: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Power P is to be delivered to a device via transmission cables having resistance R_C. If V is the voltage across R and I the current through it, find the power wasted and how can it be reduced.",
+    "questionText": "Power P is to be delivered to a device via transmission cables having resistance \\(R_{C}\\). If V is the voltage across R and I the current through it, find the power wasted and how can it be reduced.",
     "solutionSteps": [
-      "[1 mark] Current I = P/V, so the power wasted in the cables P_C = I²R_C = P²R_C/V².",
-      "[1 mark] For a given P, P_C ∝ 1/V²: transmit the power at high voltage to reduce the loss."
+      "[1 mark] Current I = P/V, so the power wasted in the cables \\(P_{C}\\) = I²\\(R_{C}\\) = P²\\(R_{C}\\)/V².",
+      "[1 mark] For a given P, \\(P_{C}\\) ∝ 1/V²: transmit the power at high voltage to reduce the loss."
     ],
-    "finalAnswer": "P_C = I²R_C = P²R_C/V²; it is reduced by transmitting the power at a high voltage.",
+    "finalAnswer": "\\(P_{C}\\) = I²\\(R_{C}\\) = P²\\(R_{C}\\)/V²; it is reduced by transmitting the power at a high voltage.",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 3, Q3.18 (VSA)"
   },

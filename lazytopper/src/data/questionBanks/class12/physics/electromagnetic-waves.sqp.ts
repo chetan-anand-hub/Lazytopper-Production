@@ -38,7 +38,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_SQP: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Name the current which can flow even in the absence of electric charge.",
     "solutionSteps": [
-      "[1 mark] Displacement current (ε₀ dΦ_E/dt) can exist without any flow of charge."
+      "[1 mark] Displacement current (ε₀ d\\(Φ_{E}\\)/dt) can exist without any flow of charge."
     ],
     "finalAnswer": "Displacement current",
     "isCompetencyBased": false,
@@ -262,8 +262,8 @@ export const C12P_ELECTROMAGNETIC_WAVES_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The electric and magnetic fields associated with an electromagnetic radiation in a medium are given as follows:\nE = 30 sin(2π×10¹⁸ rad s⁻¹ t + π×10¹⁰ m⁻¹ x) V m⁻¹\nB = 10⁻⁷ sin(2π×10¹⁸ rad s⁻¹ t + π×10¹⁰ m⁻¹ x) T\nI. What is the refractive index of the medium through which the wave is propagating?\nII. Find the frequency of the wave and identify the electromagnetic wave.",
     "solutionSteps": [
-      "[½ mark] I. v_medium = ω/k = (2π×10¹⁸)/(π×10¹⁰) = 2×10⁸ m/s",
-      "[½ mark] μ = c/v_medium = (3×10⁸)/(2×10⁸) = 1.5",
+      "[½ mark] I. \\(v_{\\mathrm{medium}}\\) = ω/k = (2π×10¹⁸)/(π×10¹⁰) = 2×10⁸ m/s",
+      "[½ mark] μ = c/\\(v_{\\mathrm{medium}}\\) = (3×10⁸)/(2×10⁸) = 1.5",
       "[½ mark] II. ω = 2πν = 2π×10¹⁸ rad s⁻¹ ⇒ ν = 10¹⁸ s⁻¹ (or 10¹⁸ Hz)",
       "[½ mark] This frequency corresponds to X-rays."
     ],

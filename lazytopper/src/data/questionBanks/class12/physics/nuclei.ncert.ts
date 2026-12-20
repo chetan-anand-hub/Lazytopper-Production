@@ -98,9 +98,9 @@ export const C12P_NUCLEI_NCERT: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Obtain the binding energy (in MeV) of a nitrogen nucleus (¹⁴₇N), given m(¹⁴₇N) = 14.00307 u. (m_H = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c².)",
+    "questionText": "Obtain the binding energy (in MeV) of a nitrogen nucleus (¹⁴₇N), given m(¹⁴₇N) = 14.00307 u. (\\(m_{H}\\) = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c².)",
     "solutionSteps": [
-      "[1 mark] Mass defect Δm = 7m_H + 7m_n − m(N) = 7 × 1.007825 + 7 × 1.008665 − 14.00307 = 0.11236 u.",
+      "[1 mark] Mass defect Δm = 7\\(m_{H}\\) + 7m_n − m(N) = 7 × 1.007825 + 7 × 1.008665 − 14.00307 = 0.11236 u.",
       "[1 mark] BE = 0.11236 × 931.5 ≈ 104.7 MeV."
     ],
     "finalAnswer": "104.7 MeV",
@@ -118,7 +118,7 @@ export const C12P_NUCLEI_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Obtain the binding energy of the nuclei ⁵⁶₂₆Fe and ²⁰⁹₈₃Bi in units of MeV from the following data: m(⁵⁶₂₆Fe) = 55.934939 u, m(²⁰⁹₈₃Bi) = 208.980388 u. (m_H = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c².)",
+    "questionText": "Obtain the binding energy of the nuclei ⁵⁶₂₆Fe and ²⁰⁹₈₃Bi in units of MeV from the following data: m(⁵⁶₂₆Fe) = 55.934939 u, m(²⁰⁹₈₃Bi) = 208.980388 u. (\\(m_{H}\\) = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c².)",
     "solutionSteps": [
       "[1 mark] Fe: Δm = 26 × 1.007825 + 30 × 1.008665 − 55.934939 = 0.528461 u, BE = 492.3 MeV, i.e. 8.79 MeV per nucleon.",
       "[1 mark] Bi: Δm = 83 × 1.007825 + 126 × 1.008665 − 208.980388 = 1.760877 u, BE = 1640 MeV, i.e. 7.84 MeV per nucleon.",
@@ -139,7 +139,7 @@ export const C12P_NUCLEI_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A given coin has a mass of 3.0 g. Calculate the nuclear energy that would be required to separate all the neutrons and protons from each other. For simplicity assume that the coin is entirely made of ⁶³₂₉Cu atoms (of mass 62.92960 u). (m_H = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c², N_A = 6.023 × 10²³ per mole.)",
+    "questionText": "A given coin has a mass of 3.0 g. Calculate the nuclear energy that would be required to separate all the neutrons and protons from each other. For simplicity assume that the coin is entirely made of ⁶³₂₉Cu atoms (of mass 62.92960 u). (\\(m_{H}\\) = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c², \\(N_{A}\\) = 6.023 × 10²³ per mole.)",
     "solutionSteps": [
       "[1 mark] Δm per atom = 29 × 1.007825 + 34 × 1.008665 − 62.92960 = 0.591935 u, i.e. 551.4 MeV.",
       "[1 mark] Number of atoms = 3.0 × 6.023 × 10²³/63 ≈ 2.87 × 10²².",
@@ -162,7 +162,7 @@ export const C12P_NUCLEI_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Obtain approximately the ratio of the nuclear radii of the gold isotope ¹⁹⁷₇₉Au and the silver isotope ¹⁰⁷₄₇Ag.",
     "solutionSteps": [
-      "[1 mark] R = R₀A^(1/3), so R_Au/R_Ag = (197/107)^(1/3).",
+      "[1 mark] R = R₀A^(1/3), so \\(R_{\\mathrm{Au}}\\)/\\(R_{\\mathrm{Ag}}\\) = (197/107)^(1/3).",
       "[1 mark] = (1.84)^(1/3) ≈ 1.23."
     ],
     "finalAnswer": "About 1.23",
@@ -180,7 +180,7 @@ export const C12P_NUCLEI_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The Q value of a nuclear reaction A + b → C + d is defined by Q = [m_A + m_b − m_C − m_d]c², where the masses refer to the respective nuclei. Determine from the given data the Q-value of the following reactions and state whether the reactions are exothermic or endothermic. (i) ¹₁H + ³₁H → ²₁H + ²₁H (ii) ¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He. Atomic masses are given to be m(²₁H) = 2.014102 u, m(³₁H) = 3.016049 u, m(¹²₆C) = 12.000000 u, m(²⁰₁₀Ne) = 19.992439 u. (m_H = 1.007825 u, m(⁴₂He) = 4.002603 u, 1 u = 931.5 MeV/c².)",
+    "questionText": "The Q value of a nuclear reaction A + b → C + d is defined by Q = [\\(m_{A}\\) + m_b − \\(m_{C}\\) − m_d]c², where the masses refer to the respective nuclei. Determine from the given data the Q-value of the following reactions and state whether the reactions are exothermic or endothermic. (i) ¹₁H + ³₁H → ²₁H + ²₁H (ii) ¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He. Atomic masses are given to be m(²₁H) = 2.014102 u, m(³₁H) = 3.016049 u, m(¹²₆C) = 12.000000 u, m(²⁰₁₀Ne) = 19.992439 u. (\\(m_{H}\\) = 1.007825 u, m(⁴₂He) = 4.002603 u, 1 u = 931.5 MeV/c².)",
     "solutionSteps": [
       "[1 mark] (i) Q = (1.007825 + 3.016049 − 2 × 2.014102) u × 931.5 = −0.00433 × 931.5 ≈ −4.03 MeV: endothermic.",
       "[1 mark] (ii) Q = (2 × 12.000000 − 19.992439 − 4.002603) u × 931.5 = 0.004958 × 931.5 ≈ 4.62 MeV.",

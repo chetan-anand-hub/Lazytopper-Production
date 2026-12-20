@@ -19,7 +19,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Postulate: the electron revolves only in orbits where its angular momentum is an integral multiple of h/2π (mvr = nh/2π)",
       "[½ mark] de Broglie: a stable orbit must fit an integral number of wavelengths, 2πr = nλ = nh/mv, i.e. mvr = nh/2π (stationary pattern)",
-      "[1 mark] (b) E4 = –E0/16, so photon energy = E0(1 – 1/16) = (15/16) × 13.6 eV",
+      "[1 mark] (b) E₄ = −E₀/16, so photon energy = E₀(1 − 1/16) = (15/16) × 13.6 eV",
       "[½ mark] hν = (15/16) × 13.6 × 1.6 × 10⁻¹⁹ J, so ν ≈ 3.1 × 10¹⁵ Hz"
     ],
     "finalAnswer": "ν ≈ 3.1 × 10¹⁵ Hz",
@@ -45,10 +45,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Calculate the orbital period of the electron in the first excited state of hydrogen atom.",
     "solutionSteps": [
-      "[½ mark] Radius rn = ε0h²n²/(πme²)",
+      "[½ mark] Radius rn = ε₀h²n²/(πme²)",
       "[½ mark] Speed vn = e²/(2ε0hn)",
-      "[½ mark] Tn = 2πrn/vn = 4ε0²h³n³/(me⁴)",
-      "[½ mark] For n = 2: T2 = 32ε0²h³/(me⁴) ≈ 1.22 × 10⁻¹⁵ s"
+      "[½ mark] Tn = 2πrn/vn = 4ε₀²h³n³/(me⁴)",
+      "[½ mark] For n = 2: T₂ = 32ε₀²h³/(me⁴) ≈ 1.22 × 10⁻¹⁵ s"
     ],
     "finalAnswer": "T ≈ 1.22 × 10⁻¹⁵ s",
     "isCompetencyBased": false,
@@ -75,7 +75,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] de Broglie condition 2πrn = nλn, so λn = 2πrn/n ∝ n²/n = n (since rn ∝ n²)",
       "[½ mark] Second excited state n = 3, third excited state n = 4",
-      "[½ mark] λ3/λ4 = 3/4"
+      "[½ mark] λ₃/λ4 = 3/4"
     ],
     "finalAnswer": "λ(second excited) : λ(third excited) = 3 : 4",
     "isCompetencyBased": false,
@@ -96,9 +96,9 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A photon emitted during the de-excitation of electron from a state n to the first excited state in a hydrogen atom, irradiates a metallic cathode of work function 2 eV, in a photo cell, with a stopping potential of 0·55 V. Obtain the value of the quantum number of the state n.",
     "solutionSteps": [
-      "[½ mark] Einstein's equation: hν = φ0 + eVs = 2 + 0.55 = 2.55 eV",
-      "[½ mark] En = –13.6/n² eV",
-      "[1 mark] Energy difference: –13.6/n² – (–13.6/4) = 2.55 ⇒ 13.6/n² = 0.85 ⇒ n = 4"
+      "[½ mark] Einstein's equation: hν = φ₀ + eVs = 2 + 0.55 = 2.55 eV",
+      "[½ mark] En = −13.6/n² eV",
+      "[1 mark] Energy difference: −13.6/n² − (−13.6/4) = 2.55 ⇒ 13.6/n² = 0.85 ⇒ n = 4"
     ],
     "finalAnswer": "n = 4",
     "isCompetencyBased": true,
@@ -123,8 +123,8 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A hydrogen atom in the ground state is excited by an electron beam of 12·5 eV energy. Find out the maximum number of lines emitted by the atom from its excited state.",
     "solutionSteps": [
-      "[½ mark] Energy of excited state = –13.6 + 12.5 = –1.1 eV",
-      "[½ mark] En = –13.6/n² = –1.1 ⇒ n = 3",
+      "[½ mark] Energy of excited state = −13.6 + 12.5 = −1.1 eV",
+      "[½ mark] En = −13.6/n² = −1.1 ⇒ n = 3",
       "[1 mark] Maximum number of lines = 3 (3→2, 3→1, 2→1)"
     ],
     "finalAnswer": "3 lines",
@@ -224,9 +224,9 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An electron in a hydrogen atom in the second excited state jumps to the first and ground state of the atom. Find the ratio of the wavelengths emitted during this process.",
     "solutionSteps": [
-      "[½ mark] Formula: 1/λ = R(1/n₁² – 1/n₂²)",
-      "[½ mark] Transition from the second excited state (n = 3) to the first excited state (n = 2): 1/λ₁ = R(1/2² – 1/3²)",
-      "[½ mark] Transition from n = 3 to the ground state (n = 1): 1/λ₂ = R(1/1² – 1/3²)",
+      "[½ mark] Formula: 1/λ = R(1/n₁² − 1/n₂²)",
+      "[½ mark] Transition from the second excited state (n = 3) to the first excited state (n = 2): 1/λ₁ = R(1/2² − 1/3²)",
+      "[½ mark] Transition from n = 3 to the ground state (n = 1): 1/λ₂ = R(1/1² − 1/3²)",
       "[½ mark] λ₁/λ₂ = (8/9)/(5/36) = 32/5"
     ],
     "finalAnswer": "λ(3→2) : λ(3→1) = 32 : 5",
@@ -276,12 +276,12 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Velocity of the electron in the nth orbit vₙ = e²/(2ε₀nh)",
       "[½ mark] Kinetic energy K = ½mv² = me⁴/(8n²h²ε₀²)",
-      "[½ mark] Potential energy U = –me⁴/(4n²h²ε₀²) (= –2K)",
-      "[½ mark] Total energy E = K + U = me⁴/(8n²h²ε₀²) – me⁴/(4n²h²ε₀²) = –me⁴/(8n²h²ε₀²)",
-      "[½ mark] Total energy E = –K.E.",
+      "[½ mark] Potential energy U = −me⁴/(4n²h²ε₀²) (= −2K)",
+      "[½ mark] Total energy E = K + U = me⁴/(8n²h²ε₀²) − me⁴/(4n²h²ε₀²) = −me⁴/(8n²h²ε₀²)",
+      "[½ mark] Total energy E = −K.E.",
       "[½ mark] Total energy E = P.E./2"
     ],
-    "finalAnswer": "K = me⁴/(8n²h²ε₀²); U = –me⁴/(4n²h²ε₀²); E = –K = U/2 = –13.6/n² eV",
+    "finalAnswer": "K = me⁴/(8n²h²ε₀²); U = −me⁴/(4n²h²ε₀²); E = −K = U/2 = −13.6/n² eV",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/3",
@@ -298,13 +298,13 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Obtain the first Bohr’s radius and the ground state energy of a muonic hydrogen atom i.e. an atom where the electron is replaced by a negatively charged muon (μ⁻) of mass about 207 me that orbits around a proton. (Given for hydrogen atom, radius of first orbit and ground state energy are 0·53 × 10⁻¹⁰ m and –13·6 eV respectively)",
+    "questionText": "Obtain the first Bohr’s radius and the ground state energy of a muonic hydrogen atom i.e. an atom where the electron is replaced by a negatively charged muon (μ⁻) of mass about 207 me that orbits around a proton. (Given for hydrogen atom, radius of first orbit and ground state energy are 0·53 × 10⁻¹⁰ m and −13·6 eV respectively)",
     "solutionSteps": [
       "[1 mark] Bohr radius r ∝ 1/m: r = 0.53 × 10⁻¹⁰/207 ≈ 2.56 × 10⁻¹³ m",
-      "[1 mark] Energy E ∝ m: E = –13.6 × 207 eV ≈ –2.8 keV",
-      "[1 mark] Result: first radius ≈ 2.6 × 10⁻¹³ m, ground-state energy ≈ –2.8 keV"
+      "[1 mark] Energy E ∝ m: E = −13.6 × 207 eV ≈ −2.8 keV",
+      "[1 mark] Result: first radius ≈ 2.6 × 10⁻¹³ m, ground-state energy ≈ −2.8 keV"
     ],
-    "finalAnswer": "r ≈ 2.6 × 10⁻¹³ m; E ≈ –2.8 keV",
+    "finalAnswer": "r ≈ 2.6 × 10⁻¹³ m; E ≈ −2.8 keV",
     "isCompetencyBased": true,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -323,9 +323,9 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Hydrogen atom in third excited state de-excites to the first excited state. Obtain the expressions for the frequency of radiation emitted in this process. Also determine the ratio of the wavelengths of the emitted radiations when the atom de-excites from the third excited state to the second excited state and from the third excited state to the first excited state.",
     "solutionSteps": [
-      "[1 mark] ν42 = cR(1/2² – 1/4²) = 3Rc/16",
-      "[½ mark] 1/λ43 = R(1/3² – 1/4²) = 7R/144",
-      "[½ mark] 1/λ42 = R(1/2² – 1/4²) = 3R/16",
+      "[1 mark] ν42 = cR(1/2² − 1/4²) = 3Rc/16",
+      "[½ mark] 1/λ43 = R(1/3² − 1/4²) = 7R/144",
+      "[½ mark] 1/λ42 = R(1/2² − 1/4²) = 3R/16",
       "[1 mark] λ43/λ42 = (3 × 144)/(16 × 7) = 27/7"
     ],
     "finalAnswer": "ν = 3Rc/16; λ43 : λ42 = 27 : 7",
@@ -626,7 +626,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Calculate the de-Broglie wavelength associated with the electron revolving in the first excited state of hydrogen atom. The ground state energy of the hydrogen atom is –13.6 eV.",
+    "questionText": "Calculate the de-Broglie wavelength associated with the electron revolving in the first excited state of hydrogen atom. The ground state energy of the hydrogen atom is −13.6 eV.",
     "solutionSteps": [
       "[½ mark] Energy in the first excited state (n = 2): E₂ = −13.6/2² = −3.4 eV",
       "[½ mark] = −3.4 × 1.6 × 10⁻¹⁹ = −5.44 × 10⁻¹⁹ J",
@@ -676,7 +676,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Calculate the de-Broglie wavelength associated with the electron in the 2ⁿᵈ excited state of hydrogen atom. The ground state energy of the hydrogen atom is 13.6 eV.",
+    "questionText": "Calculate the de-Broglie wavelength associated with the electron in the 2nd excited state of hydrogen atom. The ground state energy of the hydrogen atom is 13.6 eV.",
     "solutionSteps": [
       "[½ mark] Second excited state is n = 3: E₃ = −13.6/3²",
       "[½ mark] = −1.51 eV",
@@ -775,10 +775,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "questionText": "(a) State Bohr's quantization condition for defining stationary orbits.\n(b) Use the energy level diagram shown below to obtain the relation between three wavelengths λ₁, λ₂ and λ₃ emitted due to the transition of electron from the energy states C and B.",
     "solutionSteps": [
       "[1 mark] (a) The electron revolves only in those orbits for which the angular momentum is an integral multiple of h/2π: mvr = nh/2π.",
-      "[½ mark] (b) Transition C → A: hc/λ₃ = E_C − E_A",
-      "[½ mark] Transition C → B: hc/λ₁ = E_C − E_B",
-      "[½ mark] Transition B → A: hc/λ₂ = E_B − E_A",
-      "[½ mark] E_C − E_A = (E_C − E_B) + (E_B − E_A) ⇒ 1/λ₃ = 1/λ₁ + 1/λ₂"
+      "[½ mark] (b) Transition C → A: hc/λ₃ = \\(E_{C}\\) − \\(E_{A}\\)",
+      "[½ mark] Transition C → B: hc/λ₁ = \\(E_{C}\\) − \\(E_{B}\\)",
+      "[½ mark] Transition B → A: hc/λ₂ = \\(E_{B}\\) − \\(E_{A}\\)",
+      "[½ mark] \\(E_{C}\\) − \\(E_{A}\\) = (\\(E_{C}\\) − \\(E_{B}\\)) + (\\(E_{B}\\) − \\(E_{A}\\)) ⇒ 1/λ₃ = 1/λ₁ + 1/λ₂"
     ],
     "finalAnswer": "mvr = nh/2π; 1/λ₃ = 1/λ₁ + 1/λ₂",
     "isCompetencyBased": true,
@@ -807,7 +807,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
       "[½ mark] λ = hc/ΔE = (6.63×10⁻³⁴ × 3×10⁸)/(12.75 × 1.6×10⁻¹⁹)",
       "[½ mark] λ ≈ 9.75×10⁻⁸ m (≈ 975 Å)"
     ],
-    "finalAnswer": "(a) 6 lines; (b) λ_min ≈ 9.75×10⁻⁸ m",
+    "finalAnswer": "(a) 6 lines; (b) \\(λ_{\\mathrm{min}}\\) ≈ 9.75×10⁻⁸ m",
     "isCompetencyBased": false,
     "pyqYear": "2022",
     "pyqSet": "55/2/3",
@@ -824,7 +824,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "State Bohr's postulate to explain stable orbits in a hydrogen atom. Prove that the speed with which the electron revolves in nᵗʰ orbit is proportional to (1/n).",
+    "questionText": "State Bohr's postulate to explain stable orbits in a hydrogen atom. Prove that the speed with which the electron revolves in nth orbit is proportional to (1/n).",
     "solutionSteps": [
       "[1 mark] Bohr's postulate: the electron revolves only in those orbits in which its angular momentum is an integral multiple of h/2π.",
       "[½ mark] Centripetal force = electrostatic force: mv²/r = (1/4πε₀) e²/r²",
@@ -879,7 +879,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) K = −E = 1.51 eV",
       "[½ mark] U = 2E = −3.02 eV",
-      "[½ mark] (b) Fraction = (r_nucleus/r_atom)³",
+      "[½ mark] (b) Fraction = (\\(r_{\\mathrm{nucleus}}\\)/\\(r_{\\mathrm{atom}}\\))³",
       "[½ mark] = (0.5×10⁻¹⁵/5.3×10⁻¹¹)³",
       "[1 mark] ≈ 8.3×10⁻¹⁶"
     ],
@@ -973,7 +973,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Use Bohr's postulate to prove that the radius of nᵗʰ orbit in a hydrogen atom is proportional to n².\n(b) How will the energy of a hydrogen atom change if n increases from 1 to ∞ ?",
+    "questionText": "(a) Use Bohr's postulate to prove that the radius of nth orbit in a hydrogen atom is proportional to n².\n(b) How will the energy of a hydrogen atom change if n increases from 1 to ∞ ?",
     "solutionSteps": [
       "[½ mark] (a) Centripetal force = electrostatic force: mv²/r = e²/(4πε₀r²)",
       "[½ mark] Bohr's quantisation: mvr = nh/2π",
@@ -1027,7 +1027,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
       "[½ mark] (a) For the nth circular orbit the electron wave must fit the circumference: 2πr_n = nλ (n = 1, 2, 3 ...)",
       "[½ mark] de Broglie wavelength λ = h/mv",
       "[½ mark] Hence 2πr_n = nh/mv",
-      "[½ mark] mvr_n = nh/2π, which is Bohr's quantum condition.",
+      "[½ mark] mv\\(r_{n}\\) = nh/2π, which is Bohr's quantum condition.",
       "[½ mark] (b)(i) Maximum wavelength: transition n = 3 to n = 2.",
       "[½ mark] (ii) Minimum wavelength: transition n = ∞ to n = 2."
     ],
@@ -1048,7 +1048,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "The radius of the nᵗʰ orbit in Bohr model of hydrogen atom is proportional to :",
+    "questionText": "The radius of the nth orbit in Bohr model of hydrogen atom is proportional to :",
     "options": [
       "1/n²",
       "1/n",
@@ -1057,7 +1057,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "n²",
     "solutionSteps": [
-      "[1 mark] Option C: In Bohr's model, the radius of the nᵗʰ orbit is r_n = (n² h² ε₀)/(π m e²), so r_n ∝ n²."
+      "[1 mark] Option C: In Bohr's model, the radius of the nth orbit is r_n = (n² h² ε₀)/(π m e²), so r_n ∝ n²."
     ],
     "finalAnswer": "n²",
     "isCompetencyBased": false,
@@ -1415,9 +1415,9 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) Differentiate between 'distance of closest approach' and 'impact parameter'.\n(ii) Determine the distance of closest approach when an alpha particle of kinetic energy 3.95 MeV approaches a nucleus of Z = 79, stops and reverses its directions.",
     "solutionSteps": [
-      "[1 mark] Distance of closest approach: the minimum distance of the α-particle from the centre of the nucleus at which its total kinetic energy gets converted into electrostatic potential energy, r₀ = (1/4πε₀)(2Ze²/E_K)",
+      "[1 mark] Distance of closest approach: the minimum distance of the α-particle from the centre of the nucleus at which its total kinetic energy gets converted into electrostatic potential energy, r₀ = (1/4πε₀)(2Ze²/\\(E_{K}\\))",
       "[1 mark] Impact parameter: the perpendicular distance of the initial velocity vector of the α-particle from the centre of the nucleus",
-      "[½ mark] (ii) r₀ = (1/4πε₀)(2Ze²/E_K)",
+      "[½ mark] (ii) r₀ = (1/4πε₀)(2Ze²/\\(E_{K}\\))",
       "[½ mark] r₀ = (9 × 10⁹ × 2 × 79 × (1.6 × 10⁻¹⁹)²)/(3.95 × 1.6 × 10⁻¹³) = 57.6 × 10⁻¹⁵ m"
     ],
     "finalAnswer": "r₀ = 57.6 × 10⁻¹⁵ m",
@@ -1496,10 +1496,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
       "[½ mark] At the distance of closest approach K = (Ze)(2e)/(4πε₀d)",
       "[1 mark] d = 2Ze²/(4πε₀K)",
       "[½ mark] With K = ½mv²: d = (Ze)q/(πε₀mv²)·(1/2)... i.e. d ∝ q/m for equal velocities",
-      "[½ mark] d_p/d_α = (e/m)/(2e/4m)",
-      "[½ mark] d_p : d_α = 2 : 1"
+      "[½ mark] d_p/\\(d_{α}\\) = (e/m)/(2e/4m)",
+      "[½ mark] d_p : \\(d_{α}\\) = 2 : 1"
     ],
-    "finalAnswer": "d = Ze²·2/(4πε₀K); d_p : d_α = 2 : 1",
+    "finalAnswer": "d = Ze²·2/(4πε₀K); d_p : \\(d_{α}\\) = 2 : 1",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/C/1",
@@ -1598,7 +1598,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Energy levels A, B and C of an atom correspond to increasing values of energy i.e. E_A < E_B < E_C. Let λ₁, λ₂ and λ₃ be the wavelengths of radiation corresponding to the transitions C to B, B to A and C to A, respectively. The correct relation between λ₁, λ₂ and λ₃ is :",
+    "questionText": "Energy levels A, B and C of an atom correspond to increasing values of energy i.e. \\(E_{A}\\) < \\(E_{B}\\) < \\(E_{C}\\). Let λ₁, λ₂ and λ₃ be the wavelengths of radiation corresponding to the transitions C to B, B to A and C to A, respectively. The correct relation between λ₁, λ₂ and λ₃ is :",
     "options": [
       "λ₁² + λ₂² = λ₃²",
       "1/λ₁ + 1/λ₂ = 1/λ₃",
@@ -1607,7 +1607,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "1/λ₁ + 1/λ₂ = 1/λ₃",
     "solutionSteps": [
-      "[1 mark] Option B: Since (E_C − E_A) = (E_C − E_B) + (E_B − E_A), hc/λ₃ = hc/λ₁ + hc/λ₂, giving 1/λ₁ + 1/λ₂ = 1/λ₃."
+      "[1 mark] Option B: Since (\\(E_{C}\\) − \\(E_{A}\\)) = (\\(E_{C}\\) − \\(E_{B}\\)) + (\\(E_{B}\\) − \\(E_{A}\\)), hc/λ₃ = hc/λ₁ + hc/λ₂, giving 1/λ₁ + 1/λ₂ = 1/λ₃."
     ],
     "finalAnswer": "1/λ₁ + 1/λ₂ = 1/λ₃",
     "isCompetencyBased": true,
@@ -1654,7 +1654,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using Bohr's postulates, derive the expression for the radius of the nᵗʰ orbit of an electron in a hydrogen atom. Also find the numerical value of Bohr's radius a₀.",
+    "questionText": "Using Bohr's postulates, derive the expression for the radius of the nth orbit of an electron in a hydrogen atom. Also find the numerical value of Bohr's radius a₀.",
     "solutionSteps": [
       "[½ mark] From Bohr's second postulate: mvr = nh / (2π) ... (1).",
       "[½ mark] Centripetal force equals electrostatic force (Z = 1): mv²/r = e² / (4πε₀r²).",
@@ -1737,7 +1737,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] Option B: Since ½mv² = kZeq/r₀, r₀ ∝ q/m for equal velocities; hence r_p/r_α = (e/m)/(2e/4m) = 2."
+      "[1 mark] Option B: Since ½mv² = kZeq/r₀, r₀ ∝ q/m for equal velocities; hence r_p/\\(r_{α}\\) = (e/m)/(2e/4m) = 2."
     ],
     "finalAnswer": "2",
     "isCompetencyBased": true,
@@ -1835,10 +1835,10 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "State Bohr's second postulate for his theory of hydrogen atom. Prove that the radius of the nth orbit of a hydrogen atom is directly proportional to n², where n is the principal quantum number.",
     "solutionSteps": [
-      "[½ mark] Second postulate: the electron revolves only in those orbits for which the angular momentum is an integral multiple of h/2π, mv_nr_n = nh/2π",
-      "[½ mark] Electrostatic force supplies the centripetal force: mv_n²/r_n = e²/(4πε₀r_n²)",
+      "[½ mark] Second postulate: the electron revolves only in those orbits for which the angular momentum is an integral multiple of h/2π, m\\(v_{n}\\)\\(r_{n}\\) = nh/2π",
+      "[½ mark] Electrostatic force supplies the centripetal force: m\\(v_{n}\\)²/r_n = e²/(4πε₀r_n²)",
       "[1 mark] From this v_n² = e²/(4πε₀ m r_n)",
-      "[1 mark] Substituting v_n = nh/(2πmr_n): r_n = n²h²ε₀/(πme²) ⇒ r_n ∝ n²"
+      "[1 mark] Substituting v_n = nh/(2πm\\(r_{n}\\)): r_n = n²h²ε₀/(πme²) ⇒ r_n ∝ n²"
     ],
     "finalAnswer": "r_n = n²h²ε₀/(πme²) ∝ n²",
     "isCompetencyBased": false,
@@ -2209,7 +2209,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is also false.",
     "solutionSteps": [
-      "[1 mark] Option (D): Both are false: the potential energy of the electron in a hydrogen orbit is negative (–ke²/r), and the total energy of a bound charged particle is negative."
+      "[1 mark] Option (D): Both are false: the potential energy of the electron in a hydrogen orbit is negative (−ke²/r), and the total energy of a bound charged particle is negative."
     ],
     "finalAnswer": "Assertion (A) is false and Reason (R) is also false.",
     "isCompetencyBased": false,
@@ -2252,9 +2252,9 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The energy of an electron in an orbit of Bohr hydrogen atom is –3.4 eV. Find its angular momentum.",
+    "questionText": "The energy of an electron in an orbit of Bohr hydrogen atom is −3.4 eV. Find its angular momentum.",
     "solutionSteps": [
-      "[½ mark] Eₙ = –13.6/n² eV",
+      "[½ mark] Eₙ = −13.6/n² eV",
       "[½ mark] n² = 13.6/3.4 = 4, so n = 2",
       "[½ mark] L = nh/2π",
       "[½ mark] L = h/π = 6.63×10⁻³⁴/3.14 = 2.11×10⁻³⁴ Js"
@@ -2276,12 +2276,12 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electron in Bohr model of hydrogen atom makes a transition from energy level –1.51 eV to –3.40 eV. Calculate the change in the radius of its orbit. The radius of orbit of electron in its ground state is 0.53 Å.",
+    "questionText": "An electron in Bohr model of hydrogen atom makes a transition from energy level −1.51 eV to −3.40 eV. Calculate the change in the radius of its orbit. The radius of orbit of electron in its ground state is 0.53 Å.",
     "solutionSteps": [
-      "[½ mark] Eₙ = –13.6/n² eV",
-      "[½ mark] –1.51 eV gives n = 3 and –3.40 eV gives n = 2",
+      "[½ mark] Eₙ = −13.6/n² eV",
+      "[½ mark] −1.51 eV gives n = 3 and −3.40 eV gives n = 2",
       "[½ mark] rₙ = 0.53 n² Å",
-      "[½ mark] Δr = 0.53 (3² – 2²) = 2.65 Å (decrease)"
+      "[½ mark] Δr = 0.53 (3² − 2²) = 2.65 Å (decrease)"
     ],
     "finalAnswer": "Δr = 2.65 Å",
     "isCompetencyBased": false,
@@ -2328,7 +2328,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The energy of an electron in a hydrogen atom in ground state is –13.6 eV. Its energy in an orbit corresponding to quantum number n is –0.544 eV. The value of n is",
+    "questionText": "The energy of an electron in a hydrogen atom in ground state is −13.6 eV. Its energy in an orbit corresponding to quantum number n is −0.544 eV. The value of n is",
     "options": [
       "2",
       "3",
@@ -2337,7 +2337,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "5",
     "solutionSteps": [
-      "[1 mark] Option (D): Eₙ = –13.6/n² gives n² = 13.6/0.544 = 25, so n = 5."
+      "[1 mark] Option (D): Eₙ = −13.6/n² gives n² = 13.6/0.544 = 25, so n = 5."
     ],
     "finalAnswer": "5",
     "isCompetencyBased": false,
@@ -2384,12 +2384,12 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A hydrogen atom consists of an electron revolving in a circular orbit of radius r with certain velocity v around a proton located at the nucleus of the atom. The electrostatic force of attraction between the revolving electron and the proton provides the requisite centripetal force to keep it in the orbit. According to Bohr's model, an electron can revolve only in certain stable orbits. The angular momentum of the electron in these orbits is some integral multiple of h/2π, where h is the Planck's constant. Further, when an electron makes a transition from one orbit of higher energy to that of lower energy, a photon is emitted having energy equal to the difference between energies of the initial and final states. Assuming the mass and charge of an electron as m and e respectively, answer the following questions.\n(i) The expression for the speed of electron v in terms of radius of the orbit (r) and physical constant (K = 1/4πε₀) is :\n(A) Ke²/mr (B) Ke²/mr² (C) √(Ke²/mr) (D) √(Ke²/mr²)\n(ii) The total energy of the atom in terms of r and physical constant K is :\n(A) Ke²/r (B) –Ke²/2r (C) Ke²/2r (D) (3/2)Ke²/r\n(iii) A photon of wavelength 500 nm is emitted when an electron makes a transition from one state to the other state in an atom. The change in the total energy of the electron and change in its kinetic energy in eV as per Bohr's model, respectively will be :\n(A) 2·48, –2·48 (B) –1·24, 1·24 (C) –2·48, 2·48 (D) 1·24, –1·24\n(iv)(a) In Bohr's model of hydrogen atom, the frequency of revolution of electron in its nth orbit is proportional to :\n(A) n (B) 1/n (C) 1/n² (D) 1/n³\nOR\n(iv)(b) An electron makes a transition from –3·4 eV state to the ground state in hydrogen atom. Its radius of orbit changes by : (radius of orbit of electron in ground state = 0·53 Å)\n(A) 0·53 Å (B) 1·06 Å (C) 1·59 Å (D) 2·12 Å",
+    "questionText": "A hydrogen atom consists of an electron revolving in a circular orbit of radius r with certain velocity v around a proton located at the nucleus of the atom. The electrostatic force of attraction between the revolving electron and the proton provides the requisite centripetal force to keep it in the orbit. According to Bohr's model, an electron can revolve only in certain stable orbits. The angular momentum of the electron in these orbits is some integral multiple of h/2π, where h is the Planck's constant. Further, when an electron makes a transition from one orbit of higher energy to that of lower energy, a photon is emitted having energy equal to the difference between energies of the initial and final states. Assuming the mass and charge of an electron as m and e respectively, answer the following questions.\n(i) The expression for the speed of electron v in terms of radius of the orbit (r) and physical constant (K = 1/4πε₀) is :\n(A) Ke²/mr (B) Ke²/mr² (C) √(Ke²/mr) (D) √(Ke²/mr²)\n(ii) The total energy of the atom in terms of r and physical constant K is :\n(A) Ke²/r (B) −Ke²/2r (C) Ke²/2r (D) (3/2)Ke²/r\n(iii) A photon of wavelength 500 nm is emitted when an electron makes a transition from one state to the other state in an atom. The change in the total energy of the electron and change in its kinetic energy in eV as per Bohr's model, respectively will be :\n(A) 2·48, −2·48 (B) −1·24, 1·24 (C) −2·48, 2·48 (D) 1·24, −1·24\n(iv)(a) In Bohr's model of hydrogen atom, the frequency of revolution of electron in its nth orbit is proportional to :\n(A) n (B) 1/n (C) 1/n² (D) 1/n³\nOR\n(iv)(b) An electron makes a transition from −3·4 eV state to the ground state in hydrogen atom. Its radius of orbit changes by : (radius of orbit of electron in ground state = 0·53 Å)\n(A) 0·53 Å (B) 1·06 Å (C) 1·59 Å (D) 2·12 Å",
     "solutionSteps": [
       "[1 mark] (i) Option (C): mv²/r = Ke²/r², so v = √(Ke²/mr)",
-      "[1 mark] (ii) Option (B): E = KE + PE = Ke²/2r – Ke²/r = –Ke²/2r",
-      "[1 mark] (iii) Option (C): E = hc/λ = 2.48 eV; total energy changes by –2.48 eV (emission) and kinetic energy by +2.48 eV",
-      "[1 mark] (iv)(a) Option (D): f ∝ 1/n³. OR (iv)(b) Option (C): n = 2 to n = 1, Δr = 0.53(4 – 1) = 1.59 Å"
+      "[1 mark] (ii) Option (B): E = KE + PE = Ke²/2r – Ke²/r = −Ke²/2r",
+      "[1 mark] (iii) Option (C): E = hc/λ = 2.48 eV; total energy changes by −2.48 eV (emission) and kinetic energy by +2.48 eV",
+      "[1 mark] (iv)(a) Option (D): f ∝ 1/n³. OR (iv)(b) Option (C): n = 2 to n = 1, Δr = 0.53(4 − 1) = 1.59 Å"
     ],
     "finalAnswer": "(i) C, (ii) B, (iii) C, (iv)(a) D [OR (iv)(b) C]",
     "isCompetencyBased": true,
@@ -2410,12 +2410,12 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Find the ratio of minimum to maximum wavelength of radiations emitted when electron jumps from higher energy state into ground state of hydrogen atom.",
     "solutionSteps": [
-      "[½ mark] 1/λ = R(1/n_f² – 1/n_i²) with n_f = 1",
-      "[½ mark] λ_max (n_i = 2): 1/λ_max = 3R/4, so λ_max = 4/3R",
-      "[½ mark] λ_min (n_i = ∞): 1/λ_min = R, so λ_min = 1/R",
-      "[½ mark] λ_min/λ_max = 3/4"
+      "[½ mark] 1/λ = R(1/n_f² − 1/n_i²) with n_f = 1",
+      "[½ mark] \\(λ_{\\mathrm{max}}\\) (n_i = 2): 1/\\(λ_{\\mathrm{max}}\\) = 3R/4, so \\(λ_{\\mathrm{max}}\\) = 4/3R",
+      "[½ mark] \\(λ_{\\mathrm{min}}\\) (n_i = ∞): 1/\\(λ_{\\mathrm{min}}\\) = R, so \\(λ_{\\mathrm{min}}\\) = 1/R",
+      "[½ mark] \\(λ_{\\mathrm{min}}\\)/\\(λ_{\\mathrm{max}}\\) = 3/4"
     ],
-    "finalAnswer": "λ_min/λ_max = 3/4",
+    "finalAnswer": "\\(λ_{\\mathrm{min}}\\)/\\(λ_{\\mathrm{max}}\\) = 3/4",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/2",
@@ -2436,8 +2436,8 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] rₙ ∝ n²",
       "[½ mark] r₂/r₃ = 4/9",
-      "[½ mark] Percentage change = (r₂ – r₃)/r₃ × 100 = (4 – 9)/9 × 100",
-      "[½ mark] = –55.55% (a decrease of 55.55%)"
+      "[½ mark] Percentage change = (r₂ − r₃)/r₃ × 100 = (4 − 9)/9 × 100",
+      "[½ mark] = −55.55% (a decrease of 55.55%)"
     ],
     "finalAnswer": "Radius decreases by 55.55%",
     "isCompetencyBased": false,
@@ -2613,8 +2613,8 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
       "[½ mark] L = 2 × 6.63×10⁻³⁴/(2 × 3.14) = 2.11 × 10⁻³⁴ kg m² s⁻¹",
       "[½ mark] (ii) rₙ = n²r₀",
       "[½ mark] r₂ = 4 × 0.5 Å = 2 Å",
-      "[½ mark] (iii) Total energy E = –13.6/n² eV = –3.4 eV for n = 2",
-      "[½ mark] K = –E = 3.4 eV"
+      "[½ mark] (iii) Total energy E = −13.6/n² eV = −3.4 eV for n = 2",
+      "[½ mark] K = −E = 3.4 eV"
     ],
     "finalAnswer": "L = 2.11 × 10⁻³⁴ kg m² s⁻¹; r = 2 Å; K = 3.4 eV",
     "isCompetencyBased": false,
@@ -2801,7 +2801,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "– 27·2 eV",
     "solutionSteps": [
-      "[1 mark] Option (D): In the ground state total energy E = –13.6 eV, kinetic energy = +13.6 eV and potential energy = 2E = –27.2 eV."
+      "[1 mark] Option (D): In the ground state total energy E = −13.6 eV, kinetic energy = +13.6 eV and potential energy = 2E = −27.2 eV."
     ],
     "finalAnswer": "– 27·2 eV",
     "isCompetencyBased": false,
@@ -2829,7 +2829,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "3·4 eV",
     "solutionSteps": [
-      "[1 mark] Option (B): Eₙ = –13.6/n² eV, so E₂ = –3.4 eV; kinetic energy = –E = +3.4 eV."
+      "[1 mark] Option (B): Eₙ = −13.6/n² eV, so E₂ = −3.4 eV; kinetic energy = −E = +3.4 eV."
     ],
     "finalAnswer": "3·4 eV",
     "isCompetencyBased": false,
@@ -2941,21 +2941,21 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "The ratio of the potential energy to the kinetic energy of an electron in nᵗʰ orbit of Bohr model of hydrogen atom is",
+    "questionText": "The ratio of the potential energy to the kinetic energy of an electron in nth orbit of Bohr model of hydrogen atom is",
     "options": [
-      "–1/2",
+      "−1/2",
       "1/2",
       "2",
-      "–2"
+      "−2"
     ],
-    "answer": "–2",
+    "answer": "−2",
     "solutionSteps": [
-      "[1 mark] Option (D): K = ke²/2r and U = –ke²/r, so U/K = –2."
+      "[1 mark] Option (D): K = ke²/2r and U = −ke²/r, so U/K = −2."
     ],
     "authoredStepIdx": [
       0
     ],
-    "finalAnswer": "–2",
+    "finalAnswer": "−2",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/1/3",
@@ -2981,7 +2981,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "n",
     "solutionSteps": [
-      "[1 mark] Option (B): rₙ ∝ n², so rₙ₊₁ – rₙ ∝ (2n + 1) ≈ 2n for large n, i.e. proportional to n."
+      "[1 mark] Option (B): rₙ ∝ n², so rₙ₊₁ − rₙ ∝ (2n + 1) ≈ 2n for large n, i.e. proportional to n."
     ],
     "authoredStepIdx": [
       0
@@ -3012,7 +3012,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "(32/7)λ",
     "solutionSteps": [
-      "[1 mark] Option (D): 1/λ ∝ (1 – 1/25) = 24/25 and 1/λ′ ∝ (1/4 – 1/25) = 21/100 ⇒ λ′/λ = (24/25)×(100/21) = 32/7."
+      "[1 mark] Option (D): 1/λ ∝ (1 − 1/25) = 24/25 and 1/λ′ ∝ (1/4 − 1/25) = 21/100 ⇒ λ′/λ = (24/25)×(100/21) = 32/7."
     ],
     "authoredStepIdx": [
       0
@@ -3038,7 +3038,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Bohr’s second postulate: the electron revolves only in those orbits for which angular momentum L = nh/2π (n = 1, 2, 3, …)",
       "[½ mark] Significance: angular momentum is quantised, so only discrete stable orbits/energies are allowed; it gives the radii and energy levels of hydrogen",
-      "[1 mark] (b) Eₙ = –13.6/n² eV, so Eₙ₊₁ – Eₙ = 13.6[1/n² – 1/(n+1)²] = 13.6(2n+1)/[n²(n+1)²]",
+      "[1 mark] (b) Eₙ = −13.6/n² eV, so Eₙ₊₁ − Eₙ = 13.6[1/n² − 1/(n+1)²] = 13.6(2n+1)/[n²(n+1)²]",
       "[1 mark] For large n this ≈ 27.2/n³ → 0, so adjacent levels get closer and closer"
     ],
     "authoredStepIdx": [
@@ -3064,7 +3064,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "In Bohr model of hydrogen atom, the value of potential energy of an electron in nᵗʰ orbit varies with ‘n’ as",
+    "questionText": "In Bohr model of hydrogen atom, the value of potential energy of an electron in nth orbit varies with ‘n’ as",
     "options": [
       "1/n²",
       "1/n",
@@ -3073,7 +3073,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "1/n²",
     "solutionSteps": [
-      "[1 mark] Option (A): Potential energy Uₙ = –2·(13.6/n²) eV, so it varies as 1/n² (in magnitude)."
+      "[1 mark] Option (A): Potential energy Uₙ = −2·(13.6/n²) eV, so it varies as 1/n² (in magnitude)."
     ],
     "authoredStepIdx": [
       0
@@ -3104,7 +3104,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "ν/5",
     "solutionSteps": [
-      "[1 mark] Option (C): ν ∝ (1/n₁² – 1/n₂²): 4→1: (1 – 1/16) = 15/16; 4→2: (1/4 – 1/16) = 3/16, ratio = 1/5, so frequency = ν/5."
+      "[1 mark] Option (C): ν ∝ (1/n₁² − 1/n₂²): 4→1: (1 − 1/16) = 15/16; 4→2: (1/4 − 1/16) = 3/16, ratio = 1/5, so frequency = ν/5."
     ],
     "authoredStepIdx": [
       0
@@ -3128,7 +3128,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Calculate the de Broglie wavelength associated with an electron revolving in the second excited state of hydrogen atom. The ground state energy of the hydrogen atom is – 13.6 eV. Take mₑ = 9 × 10⁻³¹ kg, h = 6.6 × 10⁻³⁴ J.s.",
     "solutionSteps": [
-      "[½ mark] Second excited state: n = 3; E₃ = –13.6/9 = –1.51 eV, so kinetic energy K = +1.51 eV = 2.42×10⁻¹⁹ J",
+      "[½ mark] Second excited state: n = 3; E₃ = −13.6/9 = −1.51 eV, so kinetic energy K = +1.51 eV = 2.42×10⁻¹⁹ J",
       "[1 mark] λ = h/√(2mK)",
       "[1 mark] λ = 6.6×10⁻³⁴ / √(2 × 9×10⁻³¹ × 2.42×10⁻¹⁹) = 6.6×10⁻³⁴ / (6.6×10⁻²⁵ )",
       "[½ mark] λ ≈ 1.0×10⁻⁹ m = 1 nm"
@@ -3156,7 +3156,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In Bohr model of hydrogen atom, an electron is moving in an orbit, with total energy –3.4 eV. Its angular momentum will be",
+    "questionText": "In Bohr model of hydrogen atom, an electron is moving in an orbit, with total energy −3.4 eV. Its angular momentum will be",
     "options": [
       "1.05 × 10⁻³⁴ J s",
       "6.63 × 10⁻³⁴ J s",
@@ -3165,7 +3165,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "2.1 × 10⁻³⁴ J s",
     "solutionSteps": [
-      "[1 mark] Option (D): Eₙ = –13.6/n² = –3.4 eV ⇒ n = 2; L = nh/2π = 2 × 6.63×10⁻³⁴/(2π) = 2.1×10⁻³⁴ J s."
+      "[1 mark] Option (D): Eₙ = −13.6/n² = −3.4 eV ⇒ n = 2; L = nh/2π = 2 × 6.63×10⁻³⁴/(2π) = 2.1×10⁻³⁴ J s."
     ],
     "authoredStepIdx": [
       0
@@ -3187,7 +3187,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "According to Bohr model of hydrogen atom, the time period of an electron in its nᵗʰ orbit is proportional to",
+    "questionText": "According to Bohr model of hydrogen atom, the time period of an electron in its nth orbit is proportional to",
     "options": [
       "n",
       "n²",
@@ -3252,8 +3252,8 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "questionText": "A deuteron nucleus and an alpha particle approach a target nucleus separately in head-on position. Find the ratio of their distance of closest approach to the nucleus, when both have :\n(a) the same velocity, and\n(b) the same momentum.",
     "solutionSteps": [
       "[1 mark] At closest approach all kinetic energy becomes potential energy: d = Zqe/(4πε₀ K), so d ∝ q/K",
-      "[1 mark] (a) Same velocity: K = ½mv² ∝ m; d ∝ q/m; deuteron q = e, m = 2u; α q = 2e, m = 4u ⇒ d_D/d_α = (1/2)/(2/4) = 1 : 1",
-      "[1 mark] (b) Same momentum: K = p²/2m ∝ 1/m; d ∝ qm ⇒ d_D/d_α = (1×2)/(2×4) = 1 : 4"
+      "[1 mark] (a) Same velocity: K = ½mv² ∝ m; d ∝ q/m; deuteron q = e, m = 2u; α q = 2e, m = 4u ⇒ \\(d_{D}\\)/\\(d_{α}\\) = (1/2)/(2/4) = 1 : 1",
+      "[1 mark] (b) Same momentum: K = p²/2m ∝ 1/m; d ∝ qm ⇒ \\(d_{D}\\)/\\(d_{α}\\) = (1×2)/(2×4) = 1 : 4"
     ],
     "authoredStepIdx": [
       0,
@@ -3375,7 +3375,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "h/π",
     "solutionSteps": [
-      "[1 mark] Option (C): E = –13.6/n² = –3.4 eV ⇒ n = 2; L = nh/2π = h/π."
+      "[1 mark] Option (C): E = −13.6/n² = −3.4 eV ⇒ n = 2; L = nh/2π = h/π."
     ],
     "authoredStepIdx": [
       0
@@ -3435,7 +3435,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "1/n²",
     "solutionSteps": [
-      "[1 mark] Option (D): Eₙ = –13.6 eV/n², so the energy varies as 1/n²."
+      "[1 mark] Option (D): Eₙ = −13.6 eV/n², so the energy varies as 1/n²."
     ],
     "authoredStepIdx": [
       0
@@ -3466,7 +3466,7 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     ],
     "answer": "h/π",
     "solutionSteps": [
-      "[1 mark] Option (A): E = –13.6/n² = –3.4 eV ⇒ n = 2; L = nh/2π = h/π."
+      "[1 mark] Option (A): E = −13.6/n² = −3.4 eV ⇒ n = 2; L = nh/2π = h/π."
     ],
     "finalAnswer": "h/π",
     "isCompetencyBased": false,
@@ -3594,8 +3594,8 @@ export const C12P_ATOMS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Find the ratio of energies of photons emitted during the transition of an electron in hydrogen atom from its (i) second permitted energy level to the first permitted energy level and (ii) the highest permitted energy level to the first permitted energy level.",
     "solutionSteps": [
-      "[½ mark] Eₙ = –13.6/n² eV",
-      "[½ mark] ΔE₂₁ = E₂ – E₁ = 13.6 × 3/4 eV (1)",
+      "[½ mark] Eₙ = −13.6/n² eV",
+      "[½ mark] ΔE₂₁ = E₂ − E₁ = 13.6 × 3/4 eV (1)",
       "[½ mark] ΔE∞₁ = 13.6 eV (2)",
       "[½ mark] ΔE₂₁/ΔE∞₁ = 3/4"
     ],

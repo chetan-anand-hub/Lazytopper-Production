@@ -73,8 +73,8 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) (i) Radar: microwaves; (ii) eye surgery: ultraviolet rays (½ mark each)",
       "[1 mark] Frequency ranges: microwaves ≈ 10¹⁰ to 10¹² Hz; ultraviolet ≈ 10¹⁵ to 10¹⁷ Hz (½ mark each)",
-      "[½ mark] (b) Average energy density of the electric field uE = ½ε0E²; with E = cB, uE = ½ε0c²B²",
-      "[½ mark] = ½ε0(1/μ0ε0)B² = B²/2μ0 = uB (average energy density of the magnetic field)"
+      "[½ mark] (b) Average energy density of the electric field uE = ½ε₀E²; with E = cB, uE = ½ε₀c²B²",
+      "[½ mark] = ½ε₀(1/μ₀ε₀)B² = B²/2μ₀ = uB (average energy density of the magnetic field)"
     ],
     "finalAnswer": "(a) Microwaves; ultraviolet. (b) uE = uB = B²/2μ0.",
     "isCompetencyBased": false,
@@ -177,10 +177,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "How is the equation for Ampere’s circuital law modified in the presence of displacement current ? Explain.",
     "solutionSteps": [
-      "[1 mark] Ampere–Maxwell law: ∮B·dl = μ0(ic + id) = μ0ic + μ0ε0 dΦE/dt",
-      "[1 mark] Explanation: ic is the conduction current and id = ε0 dΦE/dt is the displacement current due to a changing electric flux, which is needed where there is no conduction current (e.g. between capacitor plates)"
+      "[1 mark] Ampere–Maxwell law: ∮B·dl = μ₀(ic + id) = μ0ic + μ₀ε₀ dΦE/dt",
+      "[1 mark] Explanation: ic is the conduction current and id = ε₀ dΦE/dt is the displacement current due to a changing electric flux, which is needed where there is no conduction current (e.g. between capacitor plates)"
     ],
-    "finalAnswer": "∮B·dl = μ0(ic + ε0 dΦE/dt)",
+    "finalAnswer": "∮B·dl = μ₀(ic + ε₀ dΦE/dt)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/2",
@@ -248,10 +248,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "questionText": "When a parallel plate capacitor is being charged by a dc battery, why does a galvanometer show a momentary deflection ? Obtain the expression for the displacement current and show how it is related to conduction current in a steady state.",
     "solutionSteps": [
       "[1 mark] While the capacitor is being charged, electrons flow from the battery into the capacitor until it is completely charged; as a result the galvanometer shows a (momentary) deflection",
-      "[1 mark] Between the plates Φ_E = EA = (Q/Aε₀)A = Q/ε₀",
-      "[1 mark] Q changes with time, so dΦ_E/dt = (1/ε₀) dQ/dt, i.e. i_d = ε₀ dΦ_E/dt = dQ/dt = i_c: the displacement current equals the conduction current (outside the plates the conduction current is the flow of charge; in the steady state the current is zero)"
+      "[1 mark] Between the plates \\(Φ_{E}\\) = EA = (Q/Aε₀)A = Q/ε₀",
+      "[1 mark] Q changes with time, so d\\(Φ_{E}\\)/dt = (1/ε₀) dQ/dt, i.e. i_d = ε₀ d\\(Φ_{E}\\)/dt = dQ/dt = i_c: the displacement current equals the conduction current (outside the plates the conduction current is the flow of charge; in the steady state the current is zero)"
     ],
-    "finalAnswer": "i_d = ε₀ dΦ_E/dt = dQ/dt = i_c",
+    "finalAnswer": "i_d = ε₀ d\\(Φ_{E}\\)/dt = dQ/dt = i_c",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/3/2",
@@ -350,12 +350,12 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "A parallel plate capacitor of plate area A each and separation d, is being charged by an ac source. Show that the displacement current inside the capacitor is the same as the current charging the capacitor.",
     "solutionSteps": [
-      "[½ mark] Electric flux Φ_E(t) = Q(t)/ε₀, with Q(t) = CV(t) = CV₀ sinωt (capacitor charged by V = V₀ sinωt)",
-      "[½ mark] Displacement current i_d = ε₀ dΦ_E/dt = ωCV₀ cosωt = ωCV₀ sin(ωt + π/2)",
+      "[½ mark] Electric flux \\(Φ_{E}\\)(t) = Q(t)/ε₀, with Q(t) = CV(t) = CV₀ sinωt (capacitor charged by V = V₀ sinωt)",
+      "[½ mark] Displacement current i_d = ε₀ d\\(Φ_{E}\\)/dt = ωCV₀ cosωt = ωCV₀ sin(ωt + π/2)",
       "[½ mark] Conduction current i_c leads the voltage by π/2: i_c = V₀/(1/ωC) sin(ωt + π/2)",
       "[½ mark] = ωCV₀ cosωt; hence i_d = i_c (full marks also if the student states Maxwell’s explanation that instantaneous displacement current = conduction current)"
     ],
-    "finalAnswer": "i_d = ε₀ dΦ_E/dt = ωCV₀ cosωt = i_c",
+    "finalAnswer": "i_d = ε₀ d\\(Φ_{E}\\)/dt = ωCV₀ cosωt = i_c",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/1",
@@ -378,11 +378,11 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Define displacement current. What role does it play while charging a capacitor by dc source. Is the value of displacement current same as that of the conduction current ? Explain.",
     "solutionSteps": [
-      "[1 mark] Displacement current id = ε0 dΦE/dt: the current due to a time-varying electric flux",
+      "[1 mark] Displacement current id = ε₀ dΦE/dt: the current due to a time-varying electric flux",
       "[1 mark] While charging, between the plates there is no conduction current but a changing electric field; id keeps the current continuous through the circuit",
       "[1 mark] Yes, id = ic (= dq/dt) at every instant, so the total current is continuous"
     ],
-    "finalAnswer": "id = ε0 dΦE/dt = ic",
+    "finalAnswer": "id = ε₀ dΦE/dt = ic",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -405,7 +405,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Write the mathematical form of Ampere-Maxwell circuital law.",
     "solutionSteps": [
-      "[1 mark] ∮B·dl = μ₀(i_c + i_d) where i_d = ε₀ dΦ_E/dt."
+      "[1 mark] ∮B·dl = μ₀(i_c + i_d) where i_d = ε₀ d\\(Φ_{E}\\)/dt."
     ],
     "finalAnswer": "∮B·dl = μ₀(i_c + i_d)",
     "isCompetencyBased": false,
@@ -426,15 +426,15 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Remembering",
-    "questionText": "(a) Write the expression for the speed of light in a material medium of relative permittivity ε_r and relative magnetic permeability μ_r.\n(b) Write the wavelength range and name of the electromagnetic waves which are used in (i) radar systems for aircraft navigation, and (ii) Earth satellites to observe the growth of the crops.",
+    "questionText": "(a) Write the expression for the speed of light in a material medium of relative permittivity \\(ε_{r}\\) and relative magnetic permeability \\(μ_{r}\\).\n(b) Write the wavelength range and name of the electromagnetic waves which are used in (i) radar systems for aircraft navigation, and (ii) Earth satellites to observe the growth of the crops.",
     "solutionSteps": [
-      "[1 mark] (a) v = 1/√(μ ε) = 1/√(μ₀μ_r ε₀ε_r)",
+      "[1 mark] (a) v = 1/√(μ ε) = 1/√(μ₀\\(μ_{r}\\) ε₀\\(ε_{r}\\))",
       "[½ mark] (b)(i) Microwaves",
       "[½ mark] wavelength range 0.1 m – 1 mm",
       "[½ mark] (ii) Infrared waves",
       "[½ mark] wavelength range 1 mm – 700 nm"
     ],
-    "finalAnswer": "v = c/√(μ_rε_r); microwaves (0.1 m–1 mm); infrared (1 mm–700 nm).",
+    "finalAnswer": "v = c/√(\\(μ_{r}\\)\\(ε_{r}\\)); microwaves (0.1 m–1 mm); infrared (1 mm–700 nm).",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
@@ -453,7 +453,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "How is displacement current produced between the plates of a parallel plate capacitor during charging ?",
     "solutionSteps": [
-      "[1 mark] As the charge on the plates changes, the electric field/flux between the plates changes, which produces the displacement current i_d = ε₀ dΦ_E/dt."
+      "[1 mark] As the charge on the plates changes, the electric field/flux between the plates changes, which produces the displacement current i_d = ε₀ d\\(Φ_{E}\\)/dt."
     ],
     "finalAnswer": "By the changing electric field (flux) between the plates.",
     "isCompetencyBased": false,
@@ -506,7 +506,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     ],
     "answer": "electric field is changing.",
     "solutionSteps": [
-      "[1 mark] Option (A): i_d = ε₀ dΦ_E/dt exists only when the electric field changes."
+      "[1 mark] Option (A): i_d = ε₀ d\\(Φ_{E}\\)/dt exists only when the electric field changes."
     ],
     "finalAnswer": "A. electric field is changing.",
     "isCompetencyBased": false,
@@ -771,7 +771,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An A.C. source with variable frequency is connected to a parallel plate capacitor. How will the displacement current be affected with the decrease in frequency of the source ?",
     "solutionSteps": [
-      "[1 mark] I_C = V/X_C = ωCV decreases as ω decreases (the rate of change of electric flux decreases)."
+      "[1 mark] \\(I_{C}\\) = V/\\(X_{C}\\) = ωCV decreases as ω decreases (the rate of change of electric flux decreases)."
     ],
     "finalAnswer": "The displacement current decreases.",
     "isCompetencyBased": false,
@@ -996,7 +996,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
       "[½ mark] (ii) X-rays (alternatively gamma rays)",
       "[½ mark] Frequency range 10¹⁶ Hz – 10²⁰ Hz (gamma rays: 10²⁰ – 10²⁴ Hz)",
       "[½ mark] (iii) Gamma rays (alternatively infrared radiation)",
-      "[½ mark] Frequency range 10²⁰ Hz – 10²⁴ Hz (infrared: 10¹² – 10¹⁴ Hz)"
+      "[½ mark] Frequency range 10²⁰ Hz – 10²⁴ Hz (infrared: 10¹² − 10¹⁴ Hz)"
     ],
     "finalAnswer": "Microwaves (10¹⁰–10¹² Hz); X-rays (10¹⁶–10²⁰ Hz); gamma rays (10²⁰–10²⁴ Hz).",
     "isCompetencyBased": false,
@@ -1088,16 +1088,16 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "In the process of charging of a capacitor, the current produced between the plates of the capacitor is : (where symbols have their usual meanings.)",
     "options": [
-      "μ₀ dφ_E/dt",
-      "(1/μ₀) dφ_E/dt",
-      "ε₀ dφ_E/dt",
-      "(1/ε₀) dφ_E/dt"
+      "μ₀ d\\(φ_{E}\\)/dt",
+      "(1/μ₀) d\\(φ_{E}\\)/dt",
+      "ε₀ d\\(φ_{E}\\)/dt",
+      "(1/ε₀) d\\(φ_{E}\\)/dt"
     ],
-    "answer": "ε₀ dφ_E/dt",
+    "answer": "ε₀ d\\(φ_{E}\\)/dt",
     "solutionSteps": [
-      "[1 mark] Option C: The displacement current between the plates of a charging capacitor is i_d = ε₀ dφ_E/dt."
+      "[1 mark] Option C: The displacement current between the plates of a charging capacitor is i_d = ε₀ d\\(φ_{E}\\)/dt."
     ],
-    "finalAnswer": "ε₀ dφ_E/dt",
+    "finalAnswer": "ε₀ d\\(φ_{E}\\)/dt",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/1/1",
@@ -1139,10 +1139,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "questionText": "A plane electromagnetic wave propagates in vacuum along x-axis.\n(a) Give the direction of electric field and magnetic field vectors.\n(b) E₀ and B₀ are the magnitudes of electric and magnetic fields respectively in a plane electromagnetic wave. Find the ratio of energy densities of electric field and magnetic field.",
     "solutionSteps": [
       "[1 mark] (a) The electric field vector is along the y-axis and the magnetic field vector along the z-axis (or vice versa), perpendicular to each other and to the direction of propagation",
-      "[½ mark] (b) u_E = ½ε₀E₀² and u_B = B₀²/(2μ₀), so u_E/u_B = μ₀ε₀E₀²/B₀²",
-      "[½ mark] Using E₀/B₀ = c and c = 1/√(μ₀ε₀): u_E/u_B = μ₀ε₀c² = 1"
+      "[½ mark] (b) \\(u_{E}\\) = ½ε₀E₀² and \\(u_{B}\\) = B₀²/(2μ₀), so \\(u_{E}\\)/\\(u_{B}\\) = μ₀ε₀E₀²/B₀²",
+      "[½ mark] Using E₀/B₀ = c and c = 1/√(μ₀ε₀): \\(u_{E}\\)/\\(u_{B}\\) = μ₀ε₀c² = 1"
     ],
-    "finalAnswer": "(a) E along y, B along z; (b) u_E : u_B = 1 : 1",
+    "finalAnswer": "(a) E along y, B along z; (b) \\(u_{E}\\) : \\(u_{B}\\) = 1 : 1",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/1/2",
@@ -1316,10 +1316,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "What is meant by the term 'displacement current' ? Briefly explain how this current is different from a conduction current.",
     "solutionSteps": [
-      "[1 mark] Displacement current is the current that arises due to the rate of change of electric field/flux: I_d = ε₀ dΦ_E/dt",
+      "[1 mark] Displacement current is the current that arises due to the rate of change of electric field/flux: I_d = ε₀ d\\(Φ_{E}\\)/dt",
       "[1 mark] Difference: displacement current is due to a changing electric flux (exists even in vacuum), whereas conduction current is due to the flow of charges (I_c = dq/dt)"
     ],
-    "finalAnswer": "I_d = ε₀ dΦ_E/dt; arises from changing electric flux, not charge flow",
+    "finalAnswer": "I_d = ε₀ d\\(Φ_{E}\\)/dt; arises from changing electric flux, not charge flow",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/3/1",
@@ -1422,10 +1422,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "(a) What is a displacement current? How is it different from a conduction current ?",
     "solutionSteps": [
-      "[1 mark] Displacement current is the current produced due to a changing electric field or changing electric flux in a region (i_d = ε₀ dφ_E/dt).",
+      "[1 mark] Displacement current is the current produced due to a changing electric field or changing electric flux in a region (i_d = ε₀ d\\(φ_{E}\\)/dt).",
       "[1 mark] Difference: Conduction current is carried by a conductor due to the actual flow of charges (I = dq/dt), whereas displacement current is not due to flow of charges but due to a changing electric field/electric flux."
     ],
-    "finalAnswer": "i_d = ε₀ dφ_E/dt; unlike conduction current (flow of charges), it arises from changing electric flux.",
+    "finalAnswer": "i_d = ε₀ d\\(φ_{E}\\)/dt; unlike conduction current (flow of charges), it arises from changing electric flux.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/4/1",
@@ -1680,7 +1680,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     ],
     "answer": "I",
     "solutionSteps": [
-      "[1 mark] Option A: Displacement current I_d = ε₀ dΦ_E/dt exists only where the electric field varies with time, which is Region I."
+      "[1 mark] Option A: Displacement current I_d = ε₀ d\\(Φ_{E}\\)/dt exists only where the electric field varies with time, which is Region I."
     ],
     "finalAnswer": "I",
     "isCompetencyBased": true,
@@ -1981,7 +1981,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     ],
     "answer": "+z direction and in phase with E",
     "solutionSteps": [
-      "[1 mark] Option (A): E × B must point along the propagation direction (+x): ŷ × ẑ = x̂, so B is along +z; E and B are in phase."
+      "[1 mark] Option (A): E × B must point along the propagation direction (+x): ŷ × ẑ = x̂, so B is along +z; E and B are in phase."
     ],
     "finalAnswer": "+z direction and in phase with E",
     "isCompetencyBased": true,
@@ -2057,7 +2057,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
       "[1 mark] Difference: displacement current is due to a varying electric field, while conduction current is due to the motion of charges (electrons) in an electric field",
       "[1 mark] While a capacitor charges, the electric field between its plates changes with time, producing a displacement current equal in magnitude to the conduction current in the wires, so the total current is continuous"
     ],
-    "finalAnswer": "i_d = ε₀ dΦ_E/dt equals the conduction current i_c, so current is continuous.",
+    "finalAnswer": "i_d = ε₀ d\\(Φ_{E}\\)/dt equals the conduction current i_c, so current is continuous.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/4/2",
@@ -2182,7 +2182,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
       "The wave is propagating along +x-axis.",
       "The wave is propagating along +z-axis.",
       "The magnetic field B of the wave is acting along +y-axis.",
-      "The magnetic field B of the wave is acting along –x-axis."
+      "The magnetic field B of the wave is acting along −x-axis."
     ],
     "answer": "The wave is propagating along +x-axis.",
     "solutionSteps": [
@@ -2207,7 +2207,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Explain the following, giving proper reason :\n(a) During charging of a capacitor, displacement current exists in the capacitor. But there is no displacement current when it gets fully charged.\n(b) The frequency of microwaves in ovens matches with the resonant frequency of water molecules.\n(c) Infrared waves are also known as heat waves.",
     "solutionSteps": [
-      "[1 mark] (a) i_d = ε₀ dφ_E/dt; during charging the electric flux changes, so displacement current exists; when fully charged the field and flux are constant, so there is no displacement current",
+      "[1 mark] (a) i_d = ε₀ d\\(φ_{E}\\)/dt; during charging the electric flux changes, so displacement current exists; when fully charged the field and flux are constant, so there is no displacement current",
       "[1 mark] (b) The frequency is matched with the resonant frequency of water molecules so that the energy of the waves is transferred efficiently to the kinetic energy of the molecules",
       "[1 mark] (c) Water molecules present in most materials readily absorb infrared waves, their thermal motion increases and they heat up"
     ],
@@ -2290,7 +2290,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Outside the capacitor I_d = 0, so I = I_c",
       "[½ mark] Inside the capacitor I_c = 0, so I = I_d",
-      "[½ mark] I_d = ε₀ dΦ_E/dt = ε₀ d(EA)/dt",
+      "[½ mark] I_d = ε₀ d\\(Φ_{E}\\)/dt = ε₀ d(EA)/dt",
       "[½ mark] E = Q/(ε₀A), so I_d = dQ/dt = I_c, hence I_c + I_d is the same everywhere",
       "[1 mark] (b) Yes: current entering the plate is I_c and the current between the plates is I_d = I_c, so the junction rule holds when displacement current is included"
     ],
@@ -2744,7 +2744,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Similarity: Both conduction current and displacement current give rise to a magnetic field.",
       "[1 mark] Dissimilarity: Conduction current is due to the flow of charges in a conductor, whereas displacement current arises due to a change in electric field / time-varying electric flux.",
-      "[1 mark] (b) A time-varying magnetic field gives rise to an electric field, and a time-varying electric field gives rise to a magnetic field because displacement current acts as a source of magnetic field. Thus time-dependent electric and magnetic fields sustain each other and an electromagnetic wave propagates in free space. (½ mark if only Ampere-Maxwell equation ∮B⃗·dl⃗ = μ₀I_c + μ₀ε₀ dΦ_E/dt is written.)"
+      "[1 mark] (b) A time-varying magnetic field gives rise to an electric field, and a time-varying electric field gives rise to a magnetic field because displacement current acts as a source of magnetic field. Thus time-dependent electric and magnetic fields sustain each other and an electromagnetic wave propagates in free space. (½ mark if only Ampere-Maxwell equation ∮B⃗·dl⃗ = μ₀I_c + μ₀ε₀ d\\(Φ_{E}\\)/dt is written.)"
     ],
     "finalAnswer": "Both produce magnetic fields; conduction is due to charge flow while displacement is due to changing electric flux; mutually sustaining E and B fields form EM waves.",
     "isCompetencyBased": false,
@@ -2793,7 +2793,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
       "[½ mark] (a) X-rays",
       "[½ mark] Frequency range about 10¹⁶ – 10²⁰ Hz",
       "[½ mark] (b) Infrared radiation",
-      "[½ mark] Frequency range about 10¹² – 10¹⁴ Hz",
+      "[½ mark] Frequency range about 10¹² − 10¹⁴ Hz",
       "[½ mark] (c) Radio waves",
       "[½ mark] Frequency range about 10⁵ – 10⁹ Hz"
     ],
@@ -2936,7 +2936,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     ],
     "answer": "wavelength is halved and frequency remains unchanged.",
     "solutionSteps": [
-      "[1 mark] Refractive index n = √(ε_r μ_r) = √((3/2) × (8/3)) = √4 = 2; frequency remains unchanged and wavelength becomes λ/n = λ/2."
+      "[1 mark] Refractive index n = √(\\(ε_{r}\\) \\(μ_{r}\\)) = √((3/2) × (8/3)) = √4 = 2; frequency remains unchanged and wavelength becomes λ/n = λ/2."
     ],
     "authoredStepIdx": [
       0
@@ -3408,18 +3408,18 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "What is displacement current (i_d) ? Considering the case of charging of a capacitor, show that i_d = ε₀ dφ_E/dt. What is the value of i_d for a conductor across which a constant voltage is applied ?",
+    "questionText": "What is displacement current (i_d) ? Considering the case of charging of a capacitor, show that i_d = ε₀ d\\(φ_{E}\\)/dt. What is the value of i_d for a conductor across which a constant voltage is applied ?",
     "solutionSteps": [
       "[1 mark] Displacement current: the current that arises from a time-varying electric field (changing electric flux) between the capacitor plates",
-      "[1 mark] During charging q = CV with E = q/(ε₀A): φ_E = EA = q/ε₀ ⇒ i = dq/dt = ε₀ dφ_E/dt = i_d (continuity of current)",
-      "[1 mark] For a constant voltage the electric field is constant, so dφ_E/dt = 0 and i_d = 0"
+      "[1 mark] During charging q = CV with E = q/(ε₀A): \\(φ_{E}\\) = EA = q/ε₀ ⇒ i = dq/dt = ε₀ d\\(φ_{E}\\)/dt = i_d (continuity of current)",
+      "[1 mark] For a constant voltage the electric field is constant, so d\\(φ_{E}\\)/dt = 0 and i_d = 0"
     ],
     "authoredStepIdx": [
       0,
       1,
       2
     ],
-    "finalAnswer": "i_d = ε₀ dφ_E/dt; i_d = 0 for a constant voltage",
+    "finalAnswer": "i_d = ε₀ d\\(φ_{E}\\)/dt; i_d = 0 for a constant voltage",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/1",
@@ -3440,14 +3440,14 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Conduction current is due to the flow of free charges in a conductor; displacement current arises from a time-varying electric field (changing flux) and exists even in vacuum or a dielectric",
       "[1 mark] In the wires, the conduction current i_c = dq/dt charges the plates; between the plates there is no conduction current but the field E = q/(ε₀A) changes",
-      "[1 mark] i_d = ε₀ dφ_E/dt = dq/dt = i_c, so the total current i = i_c + i_d is continuous (equal to i_c in the wires and i_d between the plates) at every instant"
+      "[1 mark] i_d = ε₀ d\\(φ_{E}\\)/dt = dq/dt = i_c, so the total current i = i_c + i_d is continuous (equal to i_c in the wires and i_d between the plates) at every instant"
     ],
     "authoredStepIdx": [
       0,
       1,
       2
     ],
-    "finalAnswer": "i = i_c + i_d, with i_d = ε₀ dφ_E/dt",
+    "finalAnswer": "i = i_c + i_d, with i_d = ε₀ d\\(φ_{E}\\)/dt",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/2",
@@ -3466,9 +3466,9 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "What is meant by displacement current ? A capacitor is being charged by a battery. Show that Ampere-Maxwell law justifies continuity and constancy of the current flowing in the circuit.",
     "solutionSteps": [
-      "[1 mark] Displacement current i_d = ε₀ dφ_E/dt, the current associated with a time-varying electric flux",
+      "[1 mark] Displacement current i_d = ε₀ d\\(φ_{E}\\)/dt, the current associated with a time-varying electric flux",
       "[1 mark] Ampère–Maxwell law: ∮B·dl = μ₀(i_c + i_d); take a loop in the wire and a loop of the same radius between the plates with the same surface",
-      "[1 mark] Through a surface in the wire i_c = i and i_d = 0; through the surface between the plates i_c = 0 and i_d = ε₀ dφ_E/dt = dq/dt = i, so the B field (and the current) is the same: the current is continuous"
+      "[1 mark] Through a surface in the wire i_c = i and i_d = 0; through the surface between the plates i_c = 0 and i_d = ε₀ d\\(φ_{E}\\)/dt = dq/dt = i, so the B field (and the current) is the same: the current is continuous"
     ],
     "authoredStepIdx": [
       0,
@@ -3548,18 +3548,18 @@ export const C12P_ELECTROMAGNETIC_WAVES_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "If ν_X, ν_G and ν_U are frequencies of X-rays, Gamma-rays and UV rays respectively, then :",
+    "questionText": "If \\(ν_{X}\\), \\(ν_{G}\\) and \\(ν_{U}\\) are frequencies of X-rays, Gamma-rays and UV rays respectively, then :",
     "options": [
-      "ν_X > ν_G > ν_U",
-      "ν_G > ν_X > ν_U",
-      "ν_U > ν_X > ν_G",
-      "ν_X > ν_U > ν_G"
+      "\\(ν_{X}\\) > \\(ν_{G}\\) > \\(ν_{U}\\)",
+      "\\(ν_{G}\\) > \\(ν_{X}\\) > \\(ν_{U}\\)",
+      "\\(ν_{U}\\) > \\(ν_{X}\\) > \\(ν_{G}\\)",
+      "\\(ν_{X}\\) > \\(ν_{U}\\) > \\(ν_{G}\\)"
     ],
-    "answer": "ν_G > ν_X > ν_U",
+    "answer": "\\(ν_{G}\\) > \\(ν_{X}\\) > \\(ν_{U}\\)",
     "solutionSteps": [
       "[1 mark] Option (B): Frequency order in the spectrum: gamma rays > X-rays > ultraviolet."
     ],
-    "finalAnswer": "ν_G > ν_X > ν_U",
+    "finalAnswer": "\\(ν_{G}\\) > \\(ν_{X}\\) > \\(ν_{U}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",

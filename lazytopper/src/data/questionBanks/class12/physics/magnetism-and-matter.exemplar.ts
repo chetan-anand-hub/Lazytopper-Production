@@ -172,7 +172,7 @@ export const C12P_MAGNETISM_AND_MATTER_EXEMPLAR: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A long solenoid has 1000 turns per metre and carries a current of 1 A. It has a soft iron core of μ_r = 1000. The core is heated beyond the Curie temperature, T_c.",
+    "questionText": "A long solenoid has 1000 turns per metre and carries a current of 1 A. It has a soft iron core of \\(μ_{r}\\) = 1000. The core is heated beyond the Curie temperature, T_c.",
     "options": [
       "The H field in the solenoid is (nearly) unchanged but the B field decreases drastically.",
       "The H and B fields in the solenoid are nearly unchanged.",
@@ -295,10 +295,10 @@ export const C12P_MAGNETISM_AND_MATTER_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A proton has spin and magnetic moment just like an electron. Why then is its effect neglected in magnetism of materials?",
     "solutionSteps": [
-      "[1 mark] The magnetic moments are of order μ_e ≈ eh/(4πm_e) and μ_p ≈ eh/(4πm_p): inversely proportional to the mass.",
-      "[1 mark] m_p ≈ 1836 m_e, so μ_p is about 2000 times smaller than μ_e, and its effect on the magnetism of materials is negligible."
+      "[1 mark] The magnetic moments are of order \\(μ_{e}\\) ≈ eh/(4πm_e) and \\(μ_{p}\\) ≈ eh/(4πm_p): inversely proportional to the mass.",
+      "[1 mark] m_p ≈ 1836 m_e, so \\(μ_{p}\\) is about 2000 times smaller than \\(μ_{e}\\), and its effect on the magnetism of materials is negligible."
     ],
-    "finalAnswer": "μ_p ≈ eħ/(2m_p) while μ_e ≈ eħ/(2m_e); since m_p >> m_e, μ_e >> μ_p and the proton's contribution is negligible.",
+    "finalAnswer": "\\(μ_{p}\\) ≈ eħ/(2m_p) while \\(μ_{e}\\) ≈ eħ/(2m_e); since m_p >> m_e, \\(μ_{e}\\) >> \\(μ_{p}\\) and the proton's contribution is negligible.",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 5, Q5.11 (VSA)"
   },
@@ -313,12 +313,12 @@ export const C12P_MAGNETISM_AND_MATTER_EXEMPLAR: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A permanent magnet in the shape of a thin cylinder of length 10 cm has M = 10⁶ A/m. Calculate the magnetisation current I_M.",
+    "questionText": "A permanent magnet in the shape of a thin cylinder of length 10 cm has M = 10⁶ A/m. Calculate the magnetisation current \\(I_{M}\\).",
     "solutionSteps": [
-      "[1 mark] Inside the magnet B = μ₀(H + M) with H = 0 (no free current), and the magnetisation acts like a surface current: M = I_M/l.",
-      "[1 mark] I_M = Ml = 10⁶ × 0.1 = 10⁵ A."
+      "[1 mark] Inside the magnet B = μ₀(H + M) with H = 0 (no free current), and the magnetisation acts like a surface current: M = \\(I_{M}\\)/l.",
+      "[1 mark] \\(I_{M}\\) = Ml = 10⁶ × 0.1 = 10⁵ A."
     ],
-    "finalAnswer": "I_M = 10⁵ A",
+    "finalAnswer": "\\(I_{M}\\) = 10⁵ A",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 5, Q5.12 (VSA)"
   },
@@ -335,10 +335,10 @@ export const C12P_MAGNETISM_AND_MATTER_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Explain quantitatively the order of magnitude difference between the diamagnetic susceptibility of N₂ (~5 × 10⁻⁹) (at STP) and Cu (~10⁻⁵).",
     "solutionSteps": [
-      "[1 mark] Diamagnetic susceptibility is proportional to the number of atoms per unit volume, i.e. to the density: ρ_N₂ = 28 g/22.4 L ≈ 1.25 × 10⁻³ g cm⁻³, ρ_Cu ≈ 8 g cm⁻³.",
-      "[1 mark] ρ_N₂/ρ_Cu ≈ 1.6 × 10⁻⁴, comparable to χ_N₂/χ_Cu = 5 × 10⁻⁴: the difference is mainly accounted for by the density."
+      "[1 mark] Diamagnetic susceptibility is proportional to the number of atoms per unit volume, i.e. to the density: \\(ρ_{N}\\)₂ = 28 g/22.4 L ≈ 1.25 × 10⁻³ g cm⁻³, \\(ρ_{\\mathrm{Cu}}\\) ≈ 8 g cm⁻³.",
+      "[1 mark] \\(ρ_{N}\\)₂/\\(ρ_{\\mathrm{Cu}}\\) ≈ 1.6 × 10⁻⁴, comparable to \\(χ_{N}\\)₂/\\(χ_{\\mathrm{Cu}}\\) = 5 × 10⁻⁴: the difference is mainly accounted for by the density."
     ],
-    "finalAnswer": "χ ∝ density; ρ_N₂/ρ_Cu = (28 g/22.4 L)/(8 g cm⁻³) ≈ 1.6 × 10⁻⁴, close to χ_N₂/χ_Cu = 5 × 10⁻⁴: the difference is mainly due to density.",
+    "finalAnswer": "χ ∝ density; \\(ρ_{N}\\)₂/\\(ρ_{\\mathrm{Cu}}\\) = (28 g/22.4 L)/(8 g cm⁻³) ≈ 1.6 × 10⁻⁴, close to \\(χ_{N}\\)₂/\\(χ_{\\mathrm{Cu}}\\) = 5 × 10⁻⁴: the difference is mainly due to density.",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 5, Q5.13 (VSA)"
   },
