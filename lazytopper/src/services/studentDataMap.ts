@@ -845,12 +845,13 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     path: "studentClasses/{uid}",
     holds:
       "Which CBSE class the student is preparing for (Class 10 or Class 12), the class they signed up in, whether it " +
-      "was set at sign-up or changed by the student, and when.",
+      "was set at sign-up, changed by the student or corrected by an admin, and when.",
     mechanism: "admin-sdk-required",
     exportable: true,
     notes:
       "★★ Written ONLY by server/routes/studentClass.cjs (POST /api/student-class) through the Admin SDK, keyed on the " +
-      "VERIFIED uid: set once at sign-up (create-only, account <= 15 minutes old) or by an explicit class switch. Read " +
+      "VERIFIED uid: set once at sign-up (create-only, account <= 15 minutes old) or by an explicit class switch; and by " +
+      "server/routes/adminSetStudentClass.cjs (ADMIN-SET-CLASS-1, admin-only, setBy \"admin\", audited in adminMoves). Read " +
       "by the student's own GET, the lifecycle emails (to skip Class 12 students where no Class 12 email exists) and " +
       "the admin Students page. NOT declared in firestore.rules — browsers fall through to the deny-all catch-all. " +
       "Erased with the account and included in the export. The device keeps a copy of the class (not of any " +
@@ -1343,7 +1344,8 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
 // toUid, reason }. SIGNED-IN-MOVE-1: a BUYER's own move (a signed-in buyer moving a purchase to their child's account) writes the same
 // record with `byUid` in place of `adminUid`, reason "buyer move". UIDS ONLY - no phone, no email, no name - so it holds no student content,
 // and it is an accounting provenance record (who moved which paid order, when), kept like the order itself. Written only by
-// server/services/adminMovePurchase.cjs and server/services/moveToOther.cjs; no client rule.
+// server/services/adminMovePurchase.cjs and server/services/moveToOther.cjs; no client rule. ADMIN-SET-CLASS-1: an admin setting a
+// student's class adds { at, kind: "set-class", adminUid, uid, fromClass, toClass, signupClassSet, reason } (server/routes/adminSetStudentClass.cjs) - uids only.
 // QUICK-LEAVE-1: `visitDaily/{IST yyyy-mm-dd}` holds anonymous visit COUNTERS only ({ counts: { "source|path|engaged|inApp": n } }): no uid,
 // no IP, no user agent, nothing per visitor. Written only by server/routes/visitMetrics.cjs; read by server/routes/adminVisitQuality.cjs.
 // COST-TRUTH-1: `aiCostDaily/{IST day}` holds ONLY global per-day totals of Gemini calls (counts, token sums, micro-INR cost) split by
