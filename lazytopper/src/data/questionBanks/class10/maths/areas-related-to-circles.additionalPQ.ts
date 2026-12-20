@@ -98,7 +98,7 @@ export const AREAS_RELATED_TO_CIRCLES_APQ: CanonicalQuestion[] = [
   { id: "APQ-M-ARC-010", subject: "Maths", topicKey: "areas-related-to-circles", subtopic: "Segment Area — Semicircle in Semicircle", section: "B", marks: 2, format: "Short", difficulty: "Hard", bloomSkill: "Analysing",
     questionText: "A semicircle MON is inscribed in another semicircle. Radius OL of the larger semicircle is 6 cm. Find the area of the shaded segment in terms of π. Draw a rough figure and show your steps.",
     answer: "Area = 9(π − 2) cm^2.",
-    solutionSteps: ["[0.5 mark] Rough figure: join O to M and N. MN is a diameter of the smaller semicircle and O lies on that semicircle, so ∠MON = 90°; OM = ON = OL = 6 cm (radii of the larger semicircle).", "[0.5 mark] Area of sector MON = (90°/360°) × π × 6² = 9π cm².", "[0.5 mark] Area of △MON = (1/2) × 6 × 6 = 18 cm².", "[0.5 mark] Area of shaded segment = 9π − 18 = 9(π − 2) cm²."],
+    solutionSteps: ["[0.5 mark] Diagram (rough figure): join O to M and N. MN is a diameter of the smaller semicircle and O lies on that semicircle, so ∠MON = 90°; OM = ON = OL = 6 cm (radii of the larger semicircle).", "[0.5 mark] Area of sector MON = (90°/360°) × π × 6² = 9π cm².", "[0.5 mark] Area of △MON = (1/2) × 6 × 6 = 18 cm².", "[0.5 mark] Area of shaded segment = 9π − 18 = 9(π − 2) cm²."],
     finalAnswer: "9(π − 2) cm^2.",
     ncertRef: "APQ PQ_2022 Q25 (OR variant)", isCompetencyBased: true,
  },

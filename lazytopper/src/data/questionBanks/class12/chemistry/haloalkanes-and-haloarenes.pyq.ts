@@ -3140,8 +3140,8 @@ export const C12C_HALOALKANES_AND_HALOARENES_PYQ: C12CRow[] = [
     "questionText": "Draw the structures of major monohalo products in each of the following reactions : (a) 1-methylcyclohexene + HI → ? (b) cyclohexene + Br₂ (heat or UV light) → ?",
     "answer": "(a) 1-iodo-1-methylcyclohexane; (b) 3-bromocyclohexene",
     "solutionSteps": [
-      "[1 mark] (a) 1-Methylcyclohexene + HI → 1-iodo-1-methylcyclohexane (Markovnikov addition).",
-      "[1 mark] (b) Cyclohexene + Br₂ (heat or UV) → 3-bromocyclohexene (allylic substitution)."
+      "[1 mark] (a) Structure: 1-iodo-1-methylcyclohexane - a cyclohexane ring with I and CH₃ both on C-1 (Markovnikov addition of HI).",
+      "[1 mark] (b) Structure: 3-bromocyclohexene - a cyclohexene ring with Br on C-3, the carbon next to the C=C (allylic substitution)."
     ],
     "finalAnswer": "(a) 1-iodo-1-methylcyclohexane; (b) 3-bromocyclohexene",
     "isCompetencyBased": false,

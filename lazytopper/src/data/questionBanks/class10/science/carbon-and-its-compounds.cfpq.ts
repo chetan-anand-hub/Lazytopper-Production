@@ -161,7 +161,8 @@ export const CARB_CFPQ: CanonicalQuestion[] = [
       "(i) The compound being unsaturated will burn with a sooty or smoky flame. (ii) CH₂=C=CH₂ and H–C≡C–CH₃",
     solutionSteps: [
       "[1 mark] (i) The compound being unsaturated will burn with a sooty or smoky flame.",
-      "[2 marks] (ii) CH₂=C=CH₂ (each terminal carbon carrying two H atoms, with two C=C double bonds); H–C≡C–CH₃ (a C≡C triple bond with a terminal CH₃ group).",
+      "[1 mark] (ii) Structure 1: propadiene, CH₂=C=CH₂ - the middle carbon forms two C=C double bonds and each end carbon carries two H atoms.",
+      "[1 mark] (ii) Structure 2: propyne, H–C≡C–CH₃ - a C≡C triple bond between C-1 and C-2 with a terminal CH₃ group."
     ],
     finalAnswer:
       "(i) a sooty/smoky flame, because it is unsaturated; (ii) CH₂=C=CH₂ and H–C≡C–CH₃",

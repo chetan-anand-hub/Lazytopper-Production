@@ -1868,7 +1868,7 @@ export const C12C_AMINES_PYQ: C12CRow[] = [
     "questionText": "(i) Draw the zwitter ion structure for sulphanilic acid.\n(ii) How can the activating effect of –NH₂ group in aniline be controlled ?",
     "answer": "(i) p-⁺H₃N–C₆H₄–SO₃⁻; (ii) acetylation",
     "solutionSteps": [
-      "[1 mark] (i) Zwitter ion: ⁺H₃N–C₆H₄–SO₃⁻ (para-substituted benzene with –NH₃⁺ and –SO₃⁻).",
+      "[1 mark] (i) Structure: zwitter ion ⁺H₃N–C₆H₄–SO₃⁻ - a benzene ring with –NH₃⁺ and –SO₃⁻ para to each other.",
       "[1 mark] (ii) By protecting (deactivating) the –NH₂ group by acetylation (acylation)."
     ],
     "finalAnswer": "(i) p-⁺H₃N–C₆H₄–SO₃⁻; (ii) acetylation",

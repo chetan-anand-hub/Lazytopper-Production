@@ -995,8 +995,8 @@ export const C12C_ALCOHOLS_PHENOLS_ETHERS_NCERT: C12CRow[] = [
     "questionText": "Ortho and para nitrophenols are more acidic than phenol. Draw (or describe) the resonance structures of the corresponding nitrophenoxide ions and use them to explain the greater acidity.",
     "answer": "The negative charge of the o- and p-nitrophenoxide ions is delocalised onto the oxygen atoms of the –NO₂ group (extra resonance structures with the nitro group as =N(O⁻)O⁻), so these anions are more stable than phenoxide and the parent phenols are stronger acids.",
     "solutionSteps": [
-      "[1 mark] The phenoxide ion has resonance structures with the negative charge on oxygen and on the ortho and para ring carbons.",
-      "[1 mark] In o- and p-nitrophenoxide the carbon bearing negative charge is conjugated with –NO₂, so further structures place the charge on the nitro-group oxygen (a quinoid structure with the nitro group written as =N⁺(O⁻)–O⁻); these are extra, stable contributors.",
+      "[1 mark] Structures: the phenoxide ion C₆H₅–O⁻ and its resonance forms in which the C–O bond becomes C=O and the negative charge sits on the two ortho ring carbons and on the para ring carbon (curved arrows from the lone pair on O⁻).",
+      "[1 mark] Structures: in o- and p-nitrophenoxide an extra resonance form places the negative charge on an oxygen of the nitro group - the ring carbon bearing –NO₂ forms C=N⁺ and N=O becomes N–O⁻ (quinonoid ring) - so the charge is delocalised onto –NO₂; this form is not possible for the meta isomer.",
       "[1 mark] More delocalisation (and the –M and –I effects of NO₂) stabilises the nitrophenoxide ion relative to phenoxide, so the o- and p-nitrophenols lose H⁺ more readily and are more acidic than phenol."
     ],
     "finalAnswer": "The negative charge of the o- and p-nitrophenoxide ions is delocalised onto the oxygen atoms of the –NO₂ group (extra resonance structures with the nitro group as =N(O⁻)O⁻), so these anions are more stable than phenoxide and the parent phenols are stronger acids.",

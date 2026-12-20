@@ -492,8 +492,10 @@ export const LGHT_GDR: CanonicalQuestion[] = [
   { id: "GDR-L-NUM-057", subject: "Science", topicKey: "light-reflection-and-refraction",
     subtopic: "Spherical Lenses", section: "B", marks: 2, format: "Short", difficulty: "Easy",
     bloomSkill: "Understanding", questionText: "Draw ray diagrams to represent the nature, position and relative size of the image formed by a convex lens for the object placed: (a) at 2F1 (b) between F1 and the optical centre O of the lens.",
-    solutionSteps: ["[1 mark] (a) Object at 2F1: image at 2F2 on the other side of the lens, real, inverted and of the same size",
-      "[1 mark] (b) Object between F1 and O: image on the same side as the object, virtual, erect and magnified"],
+    solutionSteps: [
+      "[1 mark] (a) Ray diagram: object AB at 2F₁; a ray from A parallel to the principal axis refracts through F₂ and a ray from A through O goes undeviated; they meet at 2F₂ - image A′B′ at 2F₂, real, inverted and of the same size as the object (principal axis, O, F₁, 2F₁, F₂, 2F₂ labelled, arrows on the rays).",
+      "[1 mark] (b) Ray diagram: object AB between F₁ and O; a ray from A parallel to the axis refracts through F₂ and a ray through O goes undeviated; the refracted rays diverge and, produced backwards (dotted), meet on the same side as the object - image A′B′ virtual, erect and magnified (O, F₁, F₂ labelled, arrows on the rays)."
+    ],
     finalAnswer: "(a) Real, inverted, same size at 2F2; (b) virtual, erect, magnified on the object side",
     isCompetencyBased: false, requiresDiagram: false,
     diagramDescription: "Two convex-lens ray diagrams: (a) object at 2F1 with ray parallel to axis refracting through F2 and ray through O undeviated, meeting at 2F2 (inverted, same size); (b) object between F1 and O with the two refracted rays diverging and their backward extensions meeting on the object side in an enlarged erect virtual image" },
@@ -994,7 +996,7 @@ export const LGHT_GDR: CanonicalQuestion[] = [
     subtopic: "Lens Formula and Magnification", section: "C", marks: 3, format: "Short", difficulty: "Medium",
     bloomSkill: "Applying",
     questionText: "An object is situated at 8 cm from a convex lens of focal length 10 cm. Find the position and nature of the image. Draw a ray diagram to illustrate the formation of the image (not to scale).",
-    solutionSteps: ["[1 mark] Given u = -8 cm, f = +10 cm. Lens formula: 1/v - 1/u = 1/f gives 1/v = 1/10 - 1/8 = -1/40.","[1 mark] v = -40 cm: the image is formed 40 cm from the lens on the same side as the object; m = v/u = (-40)/(-8) = +5.","[1 mark] Since the object lies within the focal length, the image is virtual, erect and magnified (five times), as shown in the ray diagram."],
+    solutionSteps: ["[1 mark] Given u = -8 cm, f = +10 cm. Lens formula: 1/v - 1/u = 1/f gives 1/v = 1/10 - 1/8 = -1/40.", "[0.5 mark] v = -40 cm: the image is formed 40 cm from the lens on the same side as the object; m = v/u = (-40)/(-8) = +5.", "[0.5 mark] Since the object lies within the focal length, the image is virtual, erect and magnified (five times).", "[1 mark] Ray diagram (not to scale): object AB between F₁ and O; a ray from A parallel to the principal axis refracts through F₂, and a ray from A through O goes undeviated; the refracted rays diverge and, produced backwards (dotted), meet at A′ on the object's side, giving a virtual, erect, enlarged image A′B′; O, F₁, F₂ and arrows on the rays marked."],
     finalAnswer: "Image 40 cm from the lens on the object side; virtual, erect and magnified (m = +5).",
     isCompetencyBased: false, requiresDiagram: false,
     diagramDescription: "Convex lens with object placed 8 cm from the lens, between the optical centre O and focus F1 (f = 10 cm); ray parallel to the axis refracting through F2 and ray through O undeviated; the diverging refracted rays produced backwards meet 40 cm from the lens on the object side, forming a virtual, erect, magnified image." },

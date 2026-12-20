@@ -30,7 +30,7 @@ export const PAIR_LINEAR_EQUATIONS_PYQ_2026: CanonicalQuestion[] = [
   { id: "PYQ-M-2026-PLE-003", subject: "Maths", topicKey: "pair-of-linear-equations", subtopic: "Graphical Method", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve the system of linear equations : x = 4 and 3x – 2y = 6 graphically.",
     answer: "The lines x = 4 and 3x − 2y = 6 intersect at (4, 3). Solution: x = 4, y = 3.",
-    solutionSteps: ["[1 mark] Table for 3x − 2y = 6 (y = (3x − 6)/2): (0, −3), (2, 0), (4, 3); plot and join to get the line.", "[1 mark] x = 4 is the vertical line through (4, 0), parallel to the y-axis; draw it on the same axes.", "[1 mark] The two lines intersect at (4, 3). Hence x = 4, y = 3 (check: 3(4) − 2(3) = 6 ✓)."],
+    solutionSteps: ["[1 mark] Table for 3x − 2y = 6 (y = (3x − 6)/2): (0, −3), (2, 0), (4, 3); plot and join to get the line.", "[1 mark] x = 4 is the vertical line through (4, 0), parallel to the y-axis; draw it on the same axes.", "[1 mark] Diagram: both lines drawn on the same graph with labelled x- and y-axes and a suitable scale; they intersect at (4, 3). Hence x = 4, y = 3 (check: 3(4) − 2(3) = 6 ✓)."],
     finalAnswer: "x = 4, y = 3",
     ncertRef: "PYQ 30/5/1 Q30", isCompetencyBased: true,
     pyqYear: "2026", pyqSet: "1",

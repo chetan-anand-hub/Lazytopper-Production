@@ -1408,7 +1408,7 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Acetaldehyde (less steric hindrance, more electrophilic carbonyl carbon).",
       "[1 mark] (ii) Fehling’s solution A (aqueous CuSO₄) and Fehling’s solution B (alkaline sodium potassium tartrate, Rochelle salt).",
-      "[1 mark] (iii) CH₃CH=N–NH–CO–NH₂."
+      "[1 mark] (iii) Structure: CH₃–CH=N–NH–C(=O)–NH₂ (semicarbazone of ethanal: the C=O of ethanal replaced by C=N–NH–CO–NH₂)."
     ],
     "finalAnswer": "acetaldehyde; CuSO₄ + alkaline Rochelle salt; CH₃CH=NNHCONH₂",
     "isCompetencyBased": false,
@@ -3611,10 +3611,10 @@ export const C12C_ALDEHYDES_KETONES_CARBOXYLIC_ACIDS_PYQ: C12CRow[] = [
     "questionText": "Draw the structures of major product(s) in each of the following reactions : (a) 4-oxocyclohexanecarbaldehyde with [Ag(NH₃)₂]⁺ OH⁻ ; (b) CH₃CH=C(CH₃)–CO–CH₃ with NaOI ; (c) 2-formylbenzoic acid (benzene ring with –CHO and –COOH on adjacent carbons) with NaCN/HCl.",
     "answer": "(a) 4-oxocyclohexanecarboxylate; (b) sodium carboxylate + CHI₃; (c) cyanohydrin",
     "solutionSteps": [
-      "[1 mark] (a) 4-Oxocyclohexanecarboxylate ion (the –CHO is oxidised to –COO⁻; the ring ketone is unaffected).",
-      "[½ mark] (b) CH₃CH=C(CH₃)–COONa (sodium salt of the acid)",
+      "[1 mark] (a) Structure: 4-oxocyclohexane-1-carboxylate ion - a cyclohexane ring with C=O at C-4 and –COO⁻ at C-1 (the –CHO is oxidised by Tollens' reagent; the ring ketone is unaffected).",
+      "[½ mark] (b) Structure: CH₃–CH=C(CH₃)–COO⁻Na⁺ (sodium 2-methylbut-2-enoate)",
       "[½ mark] and CHI₃ (iodoform).",
-      "[1 mark] (c) The cyanohydrin: the –CHO group changes to –CH(OH)CN, with the –COOH retained."
+      "[1 mark] (c) Structure: the cyanohydrin - a benzene ring carrying –CH(OH)CN and –COOH on adjacent carbons (the –CHO changes to –CH(OH)CN; the –COOH is retained)."
     ],
     "finalAnswer": "(a) 4-oxocyclohexanecarboxylate; (b) sodium carboxylate + CHI₃; (c) cyanohydrin",
     "isCompetencyBased": false,
