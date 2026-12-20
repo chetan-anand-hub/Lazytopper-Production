@@ -42,18 +42,18 @@ export const C12P_RAY_OPTICS_AUTHORED: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A convex mirror of focal length 0.50 m is used as a rear-view mirror. A vehicle 2.0 m behind it is seen as an image whose distance behind the mirror and size relative to the vehicle are",
+    "questionText": "A convex mirror of focal length 0.60 m is used as a rear-view mirror. A vehicle 2.4 m behind it is seen as an image whose distance behind the mirror and size relative to the vehicle are",
     "options": [
-      "0.40 m behind; 5.0 times",
-      "0.33 m behind; 0.20 times",
-      "0.67 m in front; 0.20 times",
-      "0.40 m behind; 0.20 times"
+      "0.48 m behind; 5.0 times",
+      "0.40 m behind; 0.20 times",
+      "0.80 m in front; 0.20 times",
+      "0.48 m behind; 0.20 times"
     ],
-    "answer": "0.40 m behind; 0.20 times",
+    "answer": "0.48 m behind; 0.20 times",
     "solutionSteps": [
-      "[1 mark] 1/v = 1/f − 1/u = 1/0.50 + 1/2.0 = 2.5 m⁻¹, so v = +0.40 m (behind the mirror); m = −v/u = 0.40/2.0 = 0.20. Correct option: (D)"
+      "[1 mark] 1/v = 1/f − 1/u = 1/0.60 + 1/2.4 = 2.08 m⁻¹, so v = +0.48 m (behind the mirror); m = −v/u = 0.48/2.4 = 0.20. Correct option: (D)"
     ],
-    "finalAnswer": "0.40 m behind; 0.20 times",
+    "finalAnswer": "0.48 m behind; 0.20 times",
     "isCompetencyBased": false,
     "sourcePaper": "LazyTopper",
     "variantFamily": "ROP-convex-mirror-rearview"
