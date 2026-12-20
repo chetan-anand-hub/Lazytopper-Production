@@ -1326,6 +1326,7 @@
     "src/services/sessionRecordsOutbox.quota.test.ts",
     "src/services/sessionRecordsOutbox.test.ts",
     "src/services/signinIntent.test.ts",
+    "src/services/storedPaperGradedSheet.repin.test.ts",
     "src/services/storedPaperGradedSheet.test.ts",
     "src/services/studentProgressStore.uidOnly.test.ts",
     "src/services/subscriptionService.clockSkew.test.ts",

@@ -139,7 +139,7 @@ describe("/test-series — signed out", () => {
     expect(screen.queryAllByTestId(/^ts-test-/)).toHaveLength(0);
     expect(screen.getAllByTestId("ts-start")).toHaveLength(1);
     // TS-FREE-PICKER: the signed-out hero's "Take 1 test free" adds exactly the 4 sample links (2 of them chapter tests); still no grid.
-    expect(document.querySelectorAll('.lt-ts a[href*="series=1"]:not(.lt-ts-free__pick)').length).toBeLessThanOrEqual(1);
+    expect(document.querySelectorAll('.lt-ts a[href*="series=1"]:not(.lt-ts-free__pick):not(.lt-tsc-tile):not(.lt-tsc-row)').length).toBeLessThanOrEqual(1);
     expect(document.querySelectorAll(".lt-ts a.lt-ts-free__pick")).toHaveLength(4);
     const picker = screen.getByTestId("ts-picker");
     expect(picker.getAttribute("data-layout")).toBe("tiles");
@@ -157,10 +157,13 @@ describe("/test-series — signed out", () => {
     // paper 3 of the second Maths chapter
     const second = cts.filter((c) => c.subject === "Maths" && c.paper === 1)[1];
     await press(`ts-pick-chapter-${second.baseCode}`);
-    await press("ts-pick-paper-3");
     const want = cts.find((c) => c.topicKey === second.topicKey && c.paper === 3)!;
-    expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(want.href);
-    expect(screen.getByTestId("ts-start").getAttribute("data-code")).toBe(want.code);
+    // TS-TILE-OPEN-1: a leaf tile is a link that opens the test itself, with the same href the Start link would use.
+    expect(screen.getByTestId("ts-pick-paper-3").getAttribute("href")).toBe(want.href);
+    expect(screen.getByTestId("ts-pick-paper-3").getAttribute("aria-label")).toContain("opens the test");
+    // a multi-paper chapter row still only selects (aria-pressed), it does not navigate
+    expect(screen.getByTestId(`ts-pick-chapter-${second.baseCode}`).tagName).toBe("BUTTON");
+    expect(screen.getByTestId(`ts-pick-chapter-${second.baseCode}`).getAttribute("aria-pressed")).toBe("true");
     // Science
     await press("ts-pick-subject-Science");
     const sci = cts.find((c) => c.subject === "Science")!;
@@ -169,9 +172,10 @@ describe("/test-series — signed out", () => {
     await press("ts-pick-type-full");
     const mocks = seriesFullMocks().filter((m) => m.subject === "Science");
     expect(screen.getAllByTestId(/^ts-pick-mock-\d+$/)).toHaveLength(mocks.length);
-    await press(`ts-pick-mock-${mocks.length}`);
-    expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(mocks[mocks.length - 1].href);
-    expect(screen.getByTestId("ts-start").textContent).toBe(`Start Science · Full-Length Test ${mocks.length} →`);
+    const lastTile = screen.getByTestId(`ts-pick-mock-${mocks.length}`);
+    expect(lastTile.tagName).toBe("A");
+    expect(lastTile.getAttribute("href")).toBe(mocks[mocks.length - 1].href);
+    expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(mocks[0].href);
   });
   it("shows a sign-in prompt and no progress — nothing is read, nothing invented", async () => {
     await mount();
@@ -378,7 +382,7 @@ describe("/test-series — signed in", () => {
     const p1 = screen.getByTestId("ts-pick-paper-1");
     expect(p1.textContent).toBe("124/30");
     expect(p1.className).toContain("lt-tsc-tile--done");
-    expect(p1.getAttribute("aria-label")).toBe("Paper 1, done, 24 of 30 marks");
+    expect(p1.getAttribute("aria-label")).toBe("Paper 1, done, 24 of 30 marks, opens the test");
     expect(screen.getByTestId("ts-pick-paper-2").textContent).toBe("2New");
     await press(`ts-pick-chapter-${ct2.baseCode}`);
     expect(screen.getByTestId("ts-pick-paper-1").className).toContain("lt-tsc-tile--prog");

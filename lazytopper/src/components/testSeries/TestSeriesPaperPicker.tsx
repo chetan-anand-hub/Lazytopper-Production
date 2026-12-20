@@ -238,6 +238,7 @@ export default function TestSeriesPaperPicker({
   // The student's own choice always wins: the "next test" suggestion seeds the pickers once, and never after they touched one.
   const touched = useRef(memory !== null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const papersRef = useRef<HTMLDivElement>(null);
   const seeded = useRef(false);
   // TS-DIFF-1: the labels arrive after mount (lazy chunk); null = not loaded, killed, or failed -> no chip, no filter.
   const [diff, setDiff] = useState<PaperDifficultyMap | null>(difficulty ?? null);
@@ -396,6 +397,14 @@ export default function TestSeriesPaperPicker({
       setFocusTheme("");
       setFocusN(1);
     };
+    // TS-TILE-OPEN-1: a leaf tile opens its test (same href as the Start link); the remembered pick is written with the tile's own values, since state has not caught up yet.
+    const openMemory = (over: Partial<PickerMemory>) => () => {
+      touch();
+      writeMemory({ ...memoryNow(true), ...over });
+    };
+    const scrollTiles = () => {
+      window.setTimeout(() => papersRef.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" }), 0);
+    };
     const tileLabel = (code: string) => {
       const l = labelOf(code);
       return showsChip("chapter", l) ? l : undefined;
@@ -486,27 +495,24 @@ export default function TestSeriesPaperPicker({
                 </p>
               ) : null}
               {many ? (
-                <div className={`lt-tsc-papers lt-tsc-papers--top${diff ? " lt-tsc-tiles--diff" : ""}`} role="group" aria-label="Paper" data-testid="ts-pick-papers">
+                <div ref={papersRef} className={`lt-tsc-papers lt-tsc-papers--top${diff ? " lt-tsc-tiles--diff" : ""}`} role="group" aria-label="Paper" data-testid="ts-pick-papers">
                   {(papersShown ?? []).map((p) => {
                     const st = status(p.code);
                     const l = tileLabel(p.code);
                     return (
-                      <button
+                      <Link
                         key={p.code}
-                        type="button"
+                        to={p.href}
                         className={`lt-tsc-tile${progress ? stateClass("lt-tsc-tile", paperStateOf(st?.status)) : ""}`}
                         aria-pressed={p.paper === chTile?.paper}
-                        aria-label={`Paper ${p.paper}, ${l ? `${l}, ` : ""}${stateWords(st?.status, st?.score)}`}
-                        onClick={() => {
-                          touch();
-                          setPaper(p.paper);
-                        }}
+                        aria-label={`Paper ${p.paper}, ${l ? `${l}, ` : ""}${stateWords(st?.status, st?.score)}, opens the test`}
+                        onClick={openMemory({ paper: p.paper })}
                         data-testid={`ts-pick-paper-${p.paper}`}
                       >
                         <span className="lt-tsc-tile__n">{p.paper}</span>
                         <span className="lt-tsc-tile__s">{tileStatusText(st?.status, st?.score, signedIn ? "New" : "")}</span>
                         {l ? <span className={`lt-tsc-tile__d lt-tsc-tile__d--${l.toLowerCase()}`}>{l}</span> : null}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
@@ -526,24 +532,43 @@ export default function TestSeriesPaperPicker({
                         ? "Not started"
                         : `${done} of ${g.length} done`;
                   const num = String(c.index).padStart(2, "0");
+                  const rowInner = (
+                    <>
+                      <span className="lt-tsc-num">{num}</span>
+                      <span className="lt-tsc-name">{c.label}</span>
+                      <span className="lt-tsc-prog">{words}</span>
+                    </>
+                  );
                   return (
                     <li key={c.baseCode}>
-                      <button
-                        type="button"
-                        className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
-                        aria-pressed={c.baseCode === group?.[0].baseCode}
-                        aria-label={`${num} ${c.label}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}`}
-                        onClick={() => {
-                          touch();
-                          setChapterKey(c.baseCode);
-                          setPaper(1);
-                        }}
-                        data-testid={`ts-pick-chapter-${c.baseCode}`}
-                      >
-                        <span className="lt-tsc-num">{num}</span>
-                        <span className="lt-tsc-name">{c.label}</span>
-                        <span className="lt-tsc-prog">{words}</span>
-                      </button>
+                      {g.length === 1 ? (
+                        <Link
+                          to={c.href}
+                          className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
+                          aria-pressed={c.baseCode === group?.[0].baseCode}
+                          aria-label={`${num} ${c.label}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}, opens the test`}
+                          onClick={openMemory({ chapterKey: c.baseCode, paper: 1 })}
+                          data-testid={`ts-pick-chapter-${c.baseCode}`}
+                        >
+                          {rowInner}
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
+                          aria-pressed={c.baseCode === group?.[0].baseCode}
+                          aria-label={`${num} ${c.label}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}`}
+                          onClick={() => {
+                            touch();
+                            setChapterKey(c.baseCode);
+                            setPaper(1);
+                            scrollTiles();
+                          }}
+                          data-testid={`ts-pick-chapter-${c.baseCode}`}
+                        >
+                          {rowInner}
+                        </button>
+                      )}
                     </li>
                   );
                 })}
@@ -558,25 +583,22 @@ export default function TestSeriesPaperPicker({
                 </span>
               </p>
               {themeSets.length > 1 ? (
-                <div className="lt-tsc-papers lt-tsc-papers--top" role="group" aria-label="Set" data-testid="ts-pick-focus-sets">
+                <div ref={papersRef} className="lt-tsc-papers lt-tsc-papers--top" role="group" aria-label="Set" data-testid="ts-pick-focus-sets">
                   {themeSets.map((f) => {
                     const st = focusStatus(f.code);
                     return (
-                      <button
+                      <Link
                         key={f.code}
-                        type="button"
+                        to={f.href}
                         className={`lt-tsc-tile${focusProgress ? stateClass("lt-tsc-tile", paperStateOf(st?.status)) : ""}`}
                         aria-pressed={f.n === focusTest?.n}
-                        aria-label={`Set ${f.n}${metaWords(f.code).replace(/ · /g, ", ")}, ${stateWords(st?.status, st?.score)}`}
-                        onClick={() => {
-                          touch();
-                          setFocusN(f.n);
-                        }}
+                        aria-label={`Set ${f.n}${metaWords(f.code).replace(/ · /g, ", ")}, ${stateWords(st?.status, st?.score)}, opens the test`}
+                        onClick={openMemory({ focusN: f.n })}
                         data-testid={`ts-pick-focus-set-${f.n}`}
                       >
                         <span className="lt-tsc-tile__n">{f.n}</span>
                         <span className="lt-tsc-tile__s">{tileStatusText(st?.status, st?.score, focusProgress ? "New" : "")}</span>
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
@@ -589,24 +611,43 @@ export default function TestSeriesPaperPicker({
                   const done = sts.filter((x) => x === "graded" || x === "attempted").length;
                   const words = !focusProgress ? "" : done === 0 ? "Not started" : `${done} of ${sets.length} done`;
                   const num = String(i + 1).padStart(2, "0");
+                  const rowInner = (
+                    <>
+                      <span className="lt-tsc-num">{num}</span>
+                      <span className="lt-tsc-name">{t.title}</span>
+                      <span className="lt-tsc-prog">{words}</span>
+                    </>
+                  );
                   return (
                     <li key={t.id}>
-                      <button
-                        type="button"
-                        className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
-                        aria-pressed={t.id === theme?.id}
-                        aria-label={`${num} ${t.title}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}`}
-                        onClick={() => {
-                          touch();
-                          setFocusTheme(t.id);
-                          setFocusN(1);
-                        }}
-                        data-testid={`ts-pick-focus-theme-${t.id}`}
-                      >
-                        <span className="lt-tsc-num">{num}</span>
-                        <span className="lt-tsc-name">{t.title}</span>
-                        <span className="lt-tsc-prog">{words}</span>
-                      </button>
+                      {sets.length === 1 ? (
+                        <Link
+                          to={sets[0].href}
+                          className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
+                          aria-pressed={t.id === theme?.id}
+                          aria-label={`${num} ${t.title}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}, opens the test`}
+                          onClick={openMemory({ focusTheme: t.id, focusN: sets[0].n })}
+                          data-testid={`ts-pick-focus-theme-${t.id}`}
+                        >
+                          {rowInner}
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className={`lt-tsc-row${stateClass("lt-tsc-row", rs)}`}
+                          aria-pressed={t.id === theme?.id}
+                          aria-label={`${num} ${t.title}${words ? `, ${rowStateWords(rs)}, ${words}` : ""}`}
+                          onClick={() => {
+                            touch();
+                            setFocusTheme(t.id);
+                            setFocusN(1);
+                            scrollTiles();
+                          }}
+                          data-testid={`ts-pick-focus-theme-${t.id}`}
+                        >
+                          {rowInner}
+                        </button>
+                      )}
                     </li>
                   );
                 })}
@@ -649,23 +690,20 @@ export default function TestSeriesPaperPicker({
                         const l = tileLabel(m.code);
                         const isNext = nextMockN === m.n;
                         return (
-                          <button
+                          <Link
                             key={m.code}
-                            type="button"
+                            to={m.href}
                             className={`lt-tsc-tile${progress ? stateClass("lt-tsc-tile", paperStateOf(st?.status)) : ""}`}
                             aria-pressed={m.n === fullTest?.n}
-                            aria-label={`Full-Length Test ${m.n}, ${subject}, ${fullPaperMarks} marks, ${l ? `${l}, ` : ""}${isNext ? "next, " : ""}${stateWords(st?.status, st?.score)}`}
+                            aria-label={`Full-Length Test ${m.n}, ${subject}, ${fullPaperMarks} marks, ${l ? `${l}, ` : ""}${isNext ? "next, " : ""}${stateWords(st?.status, st?.score)}, opens the test`}
                             data-status={st?.status ?? "not-started"}
-                            onClick={() => {
-                              touch();
-                              setFullN(m.n);
-                            }}
+                            onClick={openMemory({ fullN: m.n })}
                             data-testid={`ts-pick-mock-${m.n}`}
                           >
                             <span className="lt-tsc-tile__n">{m.n}</span>
                             <span className="lt-tsc-tile__s">{tileStatusText(st?.status, st?.score, isNext ? "Next" : "")}</span>
                             {l ? <span className={`lt-tsc-tile__d lt-tsc-tile__d--${l.toLowerCase()}`}>{l}</span> : null}
-                          </button>
+                          </Link>
                         );
                       })}
                   </div>

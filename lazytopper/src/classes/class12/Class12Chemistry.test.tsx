@@ -152,9 +152,8 @@ describe("CHEM-PRODUCT-1 · flag on", () => {
     expect(screen.getAllByTestId(/^ts-pick-paper-\d$/)).toHaveLength(3);
     const ch1 = picker.querySelector(".lt-tsc-row .lt-tsc-name")?.textContent ?? "";
     expect(screen.getByTestId("ts-start").textContent).toBe(`Start ${ch1} · Paper 1 →`);
-    fireEvent.click(screen.getByTestId("ts-pick-paper-3"));
-    expect(screen.getByTestId("ts-start").textContent).toBe(`Start ${ch1} · Paper 3 →`);
-    expect(screen.getByTestId("ts-start").getAttribute("href")).toBe("/class-12/chemistry/test-series/ct/3");
+    // TS-TILE-OPEN-1: the paper tile is a link that opens the test (no select-then-Start).
+    expect(screen.getByTestId("ts-pick-paper-3").getAttribute("href")).toBe("/class-12/chemistry/test-series/ct/3");
     fireEvent.click(screen.getByTestId("ts-pick-type-full"));
     expect(screen.getByTestId("ts-start").textContent).toBe("Start Chemistry · Full-Length Test 1 →");
     expect(screen.getByTestId("ts-pick-mock-1").getAttribute("aria-label")).toContain("70 marks");

@@ -46,13 +46,21 @@ import {
   type C12Product,
 } from "./c12Catalogue";
 import { C12_CHEM_PRINTED_SECTION_OF_STORED, c12RowSection, familyIndex, ineligibleReason, isNearDup, nearDupKey } from "./c12Eligibility";
-import { buildC12Manifest, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds } from "./c12Manifest";
+import { buildC12Manifest, c12RetiredVersions, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
 const CLIENT_FILE = resolve(__dirname, "c12PaperIds.json");
 // CHEM-PRODUCT-1: the Chemistry (043) pins - lane CHEM-PAPERS writes both (same shapes, family "c12-chem"); checked by the SAME rules.
 const CHEM_SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12Chem.json");
 const CHEM_CLIENT_FILE = resolve(__dirname, "c12ChemPaperIds.json");
+// C12-PAPER-VERSION-1: the retired versions every re-pin appends to (the server admits old sittings against them).
+const HISTORY_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12History.json");
+const readHistory = () => (existsSync(HISTORY_FILE) ? (JSON.parse(readFileSync(HISTORY_FILE, "utf8")) as C12RetiredVersion[]) : []);
+/** Keep the versions this rebuild replaces (written BEFORE the new manifest, so a re-pin can never drop them). */
+const retire = (prevFile: string, next: readonly C12ManifestEntry[]) => {
+  const prev = existsSync(prevFile) ? (JSON.parse(readFileSync(prevFile, "utf8")) as C12ManifestEntry[]) : [];
+  writeFileSync(HISTORY_FILE, `${JSON.stringify(c12RetiredVersions(prev, next, readHistory()), null, 2)}\n`);
+};
 const CLASS10_FILES = [
   resolve(__dirname, "../../../server/data/testSeriesPapers.json"),
   resolve(__dirname, "../../../server/data/testSeriesFocusSets.json"),
@@ -63,7 +71,8 @@ const CLASS10_FILES = [
 
 const serverChecks = createRequire(import.meta.url)("../../../server/services/testSeriesChecks.cjs") as {
   canonicalQuestionTextHash: (t: unknown) => string;
-  loadManifest: (file: string | string[], logger: { error: (m: string) => void }) => { count: number; dropped: number };
+  loadManifest: (file: string | string[], logger: { error: (m: string) => void }) => { count: number; dropped: number; byKey: Map<string, { retired?: Map<number, unknown> }> };
+  ALL_MANIFEST_FILES: string[];
 };
 const quietLogger = { error: () => undefined };
 
@@ -249,9 +258,37 @@ describe("C12 Test Series papers", () => {
     if (process.env.LT_WRITE_C12_TEST_SERIES_MANIFEST !== "1") return;
     const before = CLASS10_FILES.map(sha);
     const b = buildC12Manifest(BANKS, serverChecks.canonicalQuestionTextHash);
+    retire(SERVER_FILE, b.entries);
     writeFileSync(SERVER_FILE, serializeC12Manifest(b.entries));
     writeFileSync(CLIENT_FILE, serializeC12PaperIds(b.paperIds));
     expect(CLASS10_FILES.map(sha)).toEqual(before);
+  });
+
+  it("C12-PAPER-VERSION-1: every retired version names a pinned Class 12 paper (same prefix + family) and the server admits it", () => {
+    const history = readHistory();
+    const live = new Map([...readServer(), ...readChemServer()].map((e) => [e.key, e]));
+    for (const h of history) {
+      const e = live.get(h.key);
+      expect(e, h.key).toBeTruthy();
+      expect([h.worksheetIdPrefix, h.family]).toEqual([e!.worksheetIdPrefix, e!.family]);
+    }
+    const idx = serverChecks.loadManifest(serverChecks.ALL_MANIFEST_FILES, { error: () => {} });
+    expect(idx.dropped).toBe(0);
+    const retiredCount = [...idx.byKey.values()].reduce((s, p) => s + (p.retired?.size ?? 0), 0);
+    expect(retiredCount).toBe(history.length);
+  });
+
+  it("C12-PAPER-VERSION-1: a rebuild that changes a paper's written ids retires the old entry (once); an unchanged paper retires nothing", () => {
+    const prev = readChemServer().slice(0, 2);
+    if (prev.length < 2) return;
+    const [a, b] = prev;
+    const swapped = { ...a, sectionBEQuestionIds: ["NEW", ...a.sectionBEQuestionIds.slice(1)], textHashes: { ...a.textHashes, NEW: "0".repeat(64) } };
+    const h1 = c12RetiredVersions(prev, [swapped, b], []);
+    expect(h1.map((h) => [h.key, h.retiredVersion])).toEqual([[a.key, 1]]);
+    expect(h1[0].sectionBEQuestionIds).toEqual(a.sectionBEQuestionIds);
+    expect(c12RetiredVersions(prev, [swapped, b], h1)).toEqual(h1);
+    expect(c12RetiredVersions([swapped, b], [a, b], h1).map((h) => h.retiredVersion)).toEqual([1, 2]);
+    expect(c12RetiredVersions(prev, prev, [])).toEqual([]);
   });
 
   it("catalogue: 30 chapter tests + 50 full-length papers per product, unique keys and prefixes", () => {
@@ -316,6 +353,7 @@ describe("C12 Test Series papers", () => {
     if (process.env.LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST !== "1") return;
     const before = [SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha);
     const b = buildC12Manifest({ chemistry: CHEM_BANK }, serverChecks.canonicalQuestionTextHash, ["chemistry"]);
+    retire(CHEM_SERVER_FILE, b.entries);
     writeFileSync(CHEM_SERVER_FILE, serializeC12Manifest(b.entries));
     writeFileSync(CHEM_CLIENT_FILE, serializeC12PaperIds(b.paperIds));
     expect([SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha), "the Maths and Class 10 files are never touched").toEqual(before);

@@ -86,3 +86,52 @@ export function serializeC12PaperIds(ids: C12PaperIds): string {
 export function serializeC12Manifest(entries: readonly C12ManifestEntry[]): string {
   return `${JSON.stringify(entries, null, 2)}\n`;
 }
+
+/**
+ * C12-PAPER-VERSION-1 - a RETIRED version of a Class 12 paper (server/data/testSeriesPapersC12History.json). A re-pin rewrites a
+ * paper's manifest entry in place (same key and prefix); the entry it replaces is kept here so a sitting minted on the old pins can
+ * still be checked and graded (server: testSeriesChecks verifySubmission). Append-only; never a paper of its own.
+ */
+export interface C12RetiredVersion {
+  key: string;
+  worksheetIdPrefix: string;
+  family: C12Family;
+  retiredVersion: number;
+  questionIds: string[];
+  sectionBEQuestionIds: string[];
+  textHashes: Record<string, string>;
+}
+
+const sameWritten = (a: { sectionBEQuestionIds: readonly string[]; textHashes: Record<string, string> }, b: typeof a) =>
+  a.sectionBEQuestionIds.length === b.sectionBEQuestionIds.length &&
+  a.sectionBEQuestionIds.every((id, i) => id === b.sectionBEQuestionIds[i] && a.textHashes[id] === b.textHashes[id]);
+
+/**
+ * The history after a rebuild from `prev` to `next`: every paper whose written ids or hashes changed gets its `prev` entry appended
+ * (version = 1 + the highest already retired for that key), unless that exact written set is already retired. PURE, deterministic.
+ * The generator's WRITE steps call it, so no re-pin can land without keeping the version it replaces.
+ */
+export function c12RetiredVersions(
+  prev: readonly C12ManifestEntry[],
+  next: readonly C12ManifestEntry[],
+  history: readonly C12RetiredVersion[],
+): C12RetiredVersion[] {
+  const out = [...history];
+  const nextByKey = new Map(next.map((e) => [e.key, e]));
+  for (const old of prev) {
+    const now = nextByKey.get(old.key);
+    if (!now || sameWritten(old, now)) continue;
+    const mine = out.filter((h) => h.key === old.key);
+    if (mine.some((h) => sameWritten(h, old))) continue;
+    out.push({
+      key: old.key,
+      worksheetIdPrefix: old.worksheetIdPrefix,
+      family: old.family,
+      retiredVersion: mine.reduce((m, h) => Math.max(m, h.retiredVersion), 0) + 1,
+      questionIds: [...old.questionIds],
+      sectionBEQuestionIds: [...old.sectionBEQuestionIds],
+      textHashes: Object.fromEntries(old.sectionBEQuestionIds.map((id) => [id, old.textHashes[id]])),
+    });
+  }
+  return out;
+}
