@@ -234,7 +234,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[1½ marks] (b) Given Z(f₁) = Z(f₂) with same R ⇒ (X_L − X_C)_f₁ = (X_C − X_L)_f₂ ⇒ 2πL(f₁ + f₂) = [1/(2πC)](1/f₁ + 1/f₂) = [1/(2πC)](f₁ + f₂)/(f₁f₂) ⇒ 4π²LC = 1/(f₁f₂) ⇒ f_r = 1/(2π√(LC)) = √(f₁f₂)."
     ],
     "finalAnswer": "(a) i = e / √(R² + (X_L − X_C)²), tan φ = (X_L − X_C)/R, f = 1/(2π√(LC)); (b) f_r = √(f₁f₂)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q33",
     "solutionFigureSpec": "Two diagrams: (1) Series circuit of L, C, R with voltages V_L, V_C, V_R across an AC source e = e₀ sin ωt; (2) Phasor diagram with horizontal axis i and V_R (OA), vertical upward V_L (OB) and downward V_C (OG), net vertical (V_L − V_C) (OD), and resultant diagonal vector e (OF) making angle φ with OA."
   },
@@ -317,7 +317,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[1 mark] Option A: Removing the dielectric reduces capacitance to C/6, which increases capacitive reactance X_C = 1/(ωC) by 6 times, reducing the current to I/6."
     ],
     "finalAnswer": "A. I/6",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q98"
   },
   {
@@ -481,7 +481,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[1 mark] Option C: Resonant frequency ω₀ = 1/√(LC) depends on the product LC (so different L and C with the same LC product give the same ω₀), making A true and R false."
     ],
     "finalAnswer": "C. A is true but R is false",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q104"
   },
   {
@@ -507,7 +507,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[1 mark] Option C: Adding an inductor increases impedance Z = √(R² + X_L²) > R and reduces both current and power factor, so average power in an RL circuit is less than in a resistor-only circuit (A is true, R is false)."
     ],
     "finalAnswer": "C. A is true but R is false",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q105"
   },
   {
@@ -578,7 +578,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[½ mark] Increase in angular frequency increases the inductive reactance that further results in the decrease in I_rms current flowing through the bulb. Hence the bulb glows dimmer."
     ],
     "finalAnswer": "a. 99.9% decrease; b. Bulb glows dimmer.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q108",
     "requiresDiagram": true,
     "diagramDescription": "AC circuit with a small bulb in series with an inductor L = 10 mH connected to an ac source of V_rms = 100 V, ν = 50 Hz"
@@ -794,7 +794,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[½ mark] The voltages across each element must be added considering their phase angles; the maximum values across L, C, and R are attained at different instants of time, so 493 V is never achievable at any instant."
     ],
     "finalAnswer": "(a) 100√5 Ω; (b) 1/√5 A; (c) 100/√5 V, 400/√5 V, 600/√5 V; (d) 493 V; (e) No, voltages are out of phase and do not peak simultaneously.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q105",
     "requiresDiagram": true,
     "diagramDescription": "Figure printed on the question paper",

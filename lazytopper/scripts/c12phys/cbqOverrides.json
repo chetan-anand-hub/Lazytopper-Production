@@ -1,0 +1,500 @@
+{
+ "lane": "PHYS-CBQ-AUDIT-1 (20 Dec 2026). Applied by rowsToTs.mjs (applyCbqOverrides); not student-visible.",
+ "rubric": {
+  "source": "C12-CHEM-CBQ-1, PR #2195 (Chemistry honest CBQ labels), applied unchanged to Physics.",
+  "true": "Applies concepts to an unfamiliar situation; interprets data, a graph, a table, a figure or a passage; identifies unknowns from observations; reasons or predicts in a new context; designs or analyses an experiment; case- or source-based.",
+  "false": "State, define, list, name or recall; a standard NCERT reaction, mechanism, structure or name; a routine derivation, or a standard numerical done exactly as in NCERT; \"give reasons\" for a textbook fact.",
+  "physicsReading": "Physics reading of the same rubric: a standard NCERT-style numerical with no novel context, a textbook assertion-reason, and recall / definition / derivation are false. A real-world label on a plug-in formula is not a new context. A one-step textbook rule applied to a drawn figure (E x B, longest wavelength = smallest gap) is false. A row with at least one part that meets a TRUE criterion stays true. All case-based rows stay true. Board rows are not reviewed (left as delivered)."
+ },
+ "reviewed": "Every non-board row labelled true at b2b0fc4 (416 rows). Per source: C12P-APQ-2022-23 31 reviewed / 7 set false; C12P-APQ-2023-24-S1 19 reviewed / 3 set false; C12P-APQ-2023-24-S2 16 reviewed / 8 set false; C12P-CFPQ1 212 reviewed / 66 set false; C12P-CFPQ2 105 reviewed / 28 set false; C12P-SQP-2025-26 18 reviewed / 4 set false; C12P-SQP-2026-27 15 reviewed / 6 set false.",
+ "overrides": {
+  "C12P-APQ-2022-23-07": {
+   "cbq": false,
+   "reason": "Recall: identifies dia/para materials from the textbook field-line figure and states the sign of χ."
+  },
+  "C12P-APQ-2022-23-08": {
+   "cbq": false,
+   "reason": "Recall of the NCERT result for mutual inductance of coaxial coplanar loops (M ∝ R2²/R1)."
+  },
+  "C12P-APQ-2022-23-11": {
+   "cbq": false,
+   "reason": "One-step textbook rule: direction of propagation is along E × B for a given E and B."
+  },
+  "C12P-APQ-2022-23-16": {
+   "cbq": false,
+   "reason": "Recall: picks the Bohr-model statement (angular momentum, PE sign, radius, ionisation) — textbook facts."
+  },
+  "C12P-APQ-2022-23-19": {
+   "cbq": false,
+   "reason": "Textbook facts: zero field does not mean zero potential; field/potential at the mid-point of two point charges."
+  },
+  "C12P-APQ-2022-23-20": {
+   "cbq": false,
+   "reason": "One-step textbook rule: torque mB sinθ and energy −mB cosθ for three drawn orientations."
+  },
+  "C12P-APQ-2022-23-25B": {
+   "cbq": false,
+   "reason": "Recall: classify drawn diodes as forward or reverse biased from terminal potentials."
+  },
+  "C12P-APQ-2023-24-S1-03": {
+   "cbq": false,
+   "reason": "Recall: the work function is read off the intercept of the textbook K_max–ν graph."
+  },
+  "C12P-APQ-2023-24-S1-23": {
+   "cbq": false,
+   "reason": "Standard numerical: V = Ed between equipotentials; work is path-independent (textbook fact)."
+  },
+  "C12P-APQ-2023-24-S1-28B": {
+   "cbq": false,
+   "reason": "Standard numerical: L = μr μ0 N²A/l scaled between two solenoids."
+  },
+  "C12P-APQ-2023-24-S2-07": {
+   "cbq": false,
+   "reason": "Standard numerical: refraction at a single spherical surface (object at the centre)."
+  },
+  "C12P-APQ-2023-24-S2-10": {
+   "cbq": false,
+   "reason": "Standard numerical: V_A − V_B = IR + L di/dt + E across a drawn branch."
+  },
+  "C12P-APQ-2023-24-S2-21": {
+   "cbq": false,
+   "reason": "Standard NCERT exemplar numerical: R for zero terminal p.d. of one of two series cells."
+  },
+  "C12P-APQ-2023-24-S2-22": {
+   "cbq": false,
+   "reason": "Standard: E = V/d in the depletion layer, textbook half-wave output, name the device."
+  },
+  "C12P-APQ-2023-24-S2-23": {
+   "cbq": false,
+   "reason": "Standard circuit numerical with two cells and internal resistances (Kirchhoff, plug-in)."
+  },
+  "C12P-APQ-2023-24-S2-28": {
+   "cbq": false,
+   "reason": "Standard textbook graph of V against R and a routine internal-resistance numerical."
+  },
+  "C12P-APQ-2023-24-S2-31A": {
+   "cbq": false,
+   "reason": "State Gauss's theorem, derive the plane-sheet field, and the textbook flux-through-a-cone result."
+  },
+  "C12P-APQ-2023-24-S2-33B": {
+   "cbq": false,
+   "reason": "Derivation of the series LCR current and the standard result f0 = √(f1 f2)."
+  },
+  "C12P-CFPQ1-004": {
+   "cbq": false,
+   "reason": "Textbook fact: no work is done along an equipotential circle around a point charge."
+  },
+  "C12P-CFPQ1-006": {
+   "cbq": false,
+   "reason": "Textbook A-R: stable and unstable equilibrium of a dipole in a uniform field."
+  },
+  "C12P-CFPQ1-012": {
+   "cbq": false,
+   "reason": "Standard NCERT null-point numerical between two charges, with a recall follow-up."
+  },
+  "C12P-CFPQ1-014": {
+   "cbq": false,
+   "reason": "Textbook facts: flux through a closed surface depends only on the enclosed charge."
+  },
+  "C12P-CFPQ1-022": {
+   "cbq": false,
+   "reason": "Textbook fact: electrostatic work is path-independent and zero on a closed path."
+  },
+  "C12P-CFPQ1-023": {
+   "cbq": false,
+   "reason": "Standard numerical: charges on capacitors in a series-parallel combination."
+  },
+  "C12P-CFPQ1-024": {
+   "cbq": false,
+   "reason": "Textbook A-R: a dielectric raises the capacitance (Q/V)."
+  },
+  "C12P-CFPQ1-026": {
+   "cbq": false,
+   "reason": "Textbook fact: the field does positive work and the potential energy falls."
+  },
+  "C12P-CFPQ1-027": {
+   "cbq": false,
+   "reason": "Textbook A-R: potential versus potential energy."
+  },
+  "C12P-CFPQ1-028": {
+   "cbq": false,
+   "reason": "Textbook A-R: the potential is constant inside a conductor."
+  },
+  "C12P-CFPQ1-032": {
+   "cbq": false,
+   "reason": "Standard NCERT result: E ∝ 1/R for two connected spheres."
+  },
+  "C12P-CFPQ1-033": {
+   "cbq": false,
+   "reason": "Textbook: C, Q, V, E and U when the plate gap grows with the battery disconnected."
+  },
+  "C12P-CFPQ1-041": {
+   "cbq": false,
+   "reason": "Standard textbook result: P_parallel = n² P_series for n identical resistors."
+  },
+  "C12P-CFPQ1-042": {
+   "cbq": false,
+   "reason": "Textbook A-R: no steady current in an isolated conductor in electrostatic equilibrium."
+  },
+  "C12P-CFPQ1-043": {
+   "cbq": false,
+   "reason": "Textbook A-R: resistivity rises with temperature (relaxation time, not drift speed)."
+  },
+  "C12P-CFPQ1-044": {
+   "cbq": false,
+   "reason": "Recall: terminal voltage V = E − Ir falls linearly with current."
+  },
+  "C12P-CFPQ1-047": {
+   "cbq": false,
+   "reason": "Textbook A-R: power is transmitted at high voltage to cut I²R loss."
+  },
+  "C12P-CFPQ1-048": {
+   "cbq": false,
+   "reason": "Textbook A-R: electrostatic equilibrium versus steady current in a conductor."
+  },
+  "C12P-CFPQ1-050": {
+   "cbq": false,
+   "reason": "Standard numerical: power delivered by a cell with internal resistance to a load."
+  },
+  "C12P-CFPQ1-052": {
+   "cbq": false,
+   "reason": "Standard plug-in: energy = VIt at two currents."
+  },
+  "C12P-CFPQ1-053": {
+   "cbq": false,
+   "reason": "Standard numerical: series-parallel reduction and power drawn from a cell."
+  },
+  "C12P-CFPQ1-061": {
+   "cbq": false,
+   "reason": "Textbook A-R: the magnetic force does no work."
+  },
+  "C12P-CFPQ1-062": {
+   "cbq": false,
+   "reason": "Textbook A-R: KE is constant in uniform circular motion in B."
+  },
+  "C12P-CFPQ1-063": {
+   "cbq": false,
+   "reason": "Textbook A-R: not every atom has a net magnetic moment."
+  },
+  "C12P-CFPQ1-064": {
+   "cbq": false,
+   "reason": "Standard plug-in: m = IA for an equilateral-triangle coil."
+  },
+  "C12P-CFPQ1-065": {
+   "cbq": false,
+   "reason": "Textbook A-R: velocity selector v = E/B."
+  },
+  "C12P-CFPQ1-069": {
+   "cbq": false,
+   "reason": "Standard numerical: W = mB(1 − cosθ) then τ = mB sinθ."
+  },
+  "C12P-CFPQ1-072": {
+   "cbq": false,
+   "reason": "Standard numerical: W = mB(1 − cosθ), τ = mB sinθ, then F = τ/r."
+  },
+  "C12P-CFPQ1-073": {
+   "cbq": false,
+   "reason": "Standard numerical: H = nI and M = χH, and classify by χ (recall)."
+  },
+  "C12P-CFPQ1-074": {
+   "cbq": false,
+   "reason": "Textbook A-R: paramagnetic atoms have permanent dipole moments."
+  },
+  "C12P-CFPQ1-076": {
+   "cbq": false,
+   "reason": "Textbook A-R: there are no magnetic monopoles (Gauss's law for magnetism)."
+  },
+  "C12P-CFPQ1-081": {
+   "cbq": false,
+   "reason": "Textbook A-R: induced emf does not depend on the coil's resistance."
+  },
+  "C12P-CFPQ1-084": {
+   "cbq": false,
+   "reason": "Textbook A-R: work done by the external agent sustains motional emf."
+  },
+  "C12P-CFPQ1-085": {
+   "cbq": false,
+   "reason": "Standard: write ε = Blv for drawn orientations and show it as a battery."
+  },
+  "C12P-CFPQ1-092": {
+   "cbq": false,
+   "reason": "Standard numerical: rate of change of flux NBSω sin ωt for a coil turning in B."
+  },
+  "C12P-CFPQ1-098": {
+   "cbq": false,
+   "reason": "One-step: capacitive reactance ∝ 1/K, so the current scales by the dielectric constant."
+  },
+  "C12P-CFPQ1-104": {
+   "cbq": false,
+   "reason": "Textbook A-R: resonant frequency depends only on LC."
+  },
+  "C12P-CFPQ1-105": {
+   "cbq": false,
+   "reason": "Textbook A-R: average power and power factor of R versus RL circuits."
+  },
+  "C12P-CFPQ1-108": {
+   "cbq": false,
+   "reason": "Standard numerical: X_L = 2πfL at two frequencies and the resulting current change."
+  },
+  "C12P-CFPQ1-111": {
+   "cbq": false,
+   "reason": "Textbook A-R: a ray at normal incidence does not bend."
+  },
+  "C12P-CFPQ1-114": {
+   "cbq": false,
+   "reason": "Standard numerical: refraction at a spherical surface, from both sides."
+  },
+  "C12P-CFPQ1-118": {
+   "cbq": false,
+   "reason": "Textbook sign convention: signs of R1, R2 and f for four standard lens shapes."
+  },
+  "C12P-CFPQ1-124": {
+   "cbq": false,
+   "reason": "Standard numerical: two successive reflections with the mirror formula."
+  },
+  "C12P-CFPQ1-127": {
+   "cbq": false,
+   "reason": "Standard numerical: refraction at a spherical surface (paper viewed through a glass sphere)."
+  },
+  "C12P-CFPQ1-131": {
+   "cbq": false,
+   "reason": "Textbook A-R: a convex lens converges less in water (relative refractive index)."
+  },
+  "C12P-CFPQ1-132": {
+   "cbq": false,
+   "reason": "Textbook A-R: diffraction at a single slit (Huygens' secondary wavelets)."
+  },
+  "C12P-CFPQ1-135": {
+   "cbq": false,
+   "reason": "Standard numerical: positions of the first secondary maxima for two wavelengths."
+  },
+  "C12P-CFPQ1-141": {
+   "cbq": false,
+   "reason": "Textbook A-R: the photoelectric effect does not support the wave picture; threshold wavelength."
+  },
+  "C12P-CFPQ1-142": {
+   "cbq": false,
+   "reason": "Textbook A-R: electrons show interference because of wave-particle duality."
+  },
+  "C12P-CFPQ1-145": {
+   "cbq": false,
+   "reason": "Textbook A-R: intensity changes the number of photons, not the energy of each."
+  },
+  "C12P-CFPQ1-147": {
+   "cbq": false,
+   "reason": "Textbook A-R: the wave picture cannot explain the photoelectric effect."
+  },
+  "C12P-CFPQ1-150": {
+   "cbq": false,
+   "reason": "Real-world label on a plug-in: ν = E/h at two energies."
+  },
+  "C12P-CFPQ1-154": {
+   "cbq": false,
+   "reason": "Textbook A-R: mass defect and binding energy."
+  },
+  "C12P-CFPQ1-155": {
+   "cbq": false,
+   "reason": "Standard Bohr numerical: n from L = nh/2π, then E_n − E_1."
+  },
+  "C12P-CFPQ1-157": {
+   "cbq": false,
+   "reason": "Standard numerical: hydrogen-like atom energies scale as Z²."
+  },
+  "C12P-CFPQ1-159": {
+   "cbq": false,
+   "reason": "Standard Bohr numerical: v ∝ 1/n between two levels."
+  },
+  "C12P-CFPQ1-163": {
+   "cbq": false,
+   "reason": "Standard Bohr numerical: n from angular momentum, then the Balmer wavelength in terms of R."
+  },
+  "C12P-CFPQ1-164": {
+   "cbq": false,
+   "reason": "Textbook conclusions from the standard Rutherford scattering graph."
+  },
+  "C12P-CFPQ1-178": {
+   "cbq": false,
+   "reason": "Standard numerical: distance of closest approach ∝ 1/KE."
+  },
+  "C12P-CFPQ1-179": {
+   "cbq": false,
+   "reason": "Textbook A-R: a filled valence shell says nothing about nuclear stability."
+  },
+  "C12P-CFPQ1-188": {
+   "cbq": false,
+   "reason": "Textbook A-R: electrons are more mobile than holes, so n-type Si conducts more."
+  },
+  "C12P-CFPQ1-189": {
+   "cbq": false,
+   "reason": "Textbook A-R: an n-type semiconductor is electrically neutral."
+  },
+  "C12P-CFPQ1-202": {
+   "cbq": false,
+   "reason": "Standard numerical: n_e n_h = n_i², and identify the dopant (textbook)."
+  },
+  "C12P-CFPQ1-208": {
+   "cbq": false,
+   "reason": "Textbook fact: a full-wave rectifier doubles the ripple frequency."
+  },
+  "C12P-CFPQ1-221": {
+   "cbq": false,
+   "reason": "Textbook A-R: an oscillating charge radiates and loses energy."
+  },
+  "C12P-CFPQ1-225": {
+   "cbq": false,
+   "reason": "Recall (direction along E × B) and a one-step choice of field components for −z travel."
+  },
+  "C12P-CFPQ2-004": {
+   "cbq": false,
+   "reason": "Textbook fact: the force on a charge is the same everywhere in a uniform field."
+  },
+  "C12P-CFPQ2-005": {
+   "cbq": false,
+   "reason": "Textbook fact: zero net flux through a closed surface with no enclosed charge."
+  },
+  "C12P-CFPQ2-015": {
+   "cbq": false,
+   "reason": "Standard result: the inner sphere takes the shell's potential when connected."
+  },
+  "C12P-CFPQ2-018": {
+   "cbq": false,
+   "reason": "Standard \"show that\": series and parallel models of a half-filled dielectric."
+  },
+  "C12P-CFPQ2-022": {
+   "cbq": false,
+   "reason": "Textbook: U and V of an isolated capacitor when the dielectric is withdrawn."
+  },
+  "C12P-CFPQ2-024": {
+   "cbq": false,
+   "reason": "Standard numerical: charge sharing between two capacitors in parallel."
+  },
+  "C12P-CFPQ2-025": {
+   "cbq": false,
+   "reason": "Textbook fact: all the charge settles on the outer of two connected shells."
+  },
+  "C12P-CFPQ2-032": {
+   "cbq": false,
+   "reason": "Standard circuit numerical: voltmeter resistance from a reading."
+  },
+  "C12P-CFPQ2-034": {
+   "cbq": false,
+   "reason": "Standard numerical: balanced Wheatstone bridge (zero ammeter reading)."
+  },
+  "C12P-CFPQ2-041": {
+   "cbq": false,
+   "reason": "Standard numerical: series cells with internal resistance, current and power."
+  },
+  "C12P-CFPQ2-046": {
+   "cbq": false,
+   "reason": "Standard numerical: equivalent resistance of a drawn network."
+  },
+  "C12P-CFPQ2-048": {
+   "cbq": false,
+   "reason": "Standard Kirchhoff numerical: R from a given potential difference."
+  },
+  "C12P-CFPQ2-056": {
+   "cbq": false,
+   "reason": "Recall: statements about a magnetic dipole in a field."
+  },
+  "C12P-CFPQ2-071": {
+   "cbq": false,
+   "reason": "Recall: direction of the torque on a loop, the τ–θ graph and stable equilibrium."
+  },
+  "C12P-CFPQ2-086": {
+   "cbq": false,
+   "reason": "Standard NCERT result: flux linkage via mutual inductance of coaxial solenoids."
+  },
+  "C12P-CFPQ2-105": {
+   "cbq": false,
+   "reason": "Standard series-LCR numerical (Z, I, voltages) with the textbook phase point."
+  },
+  "C12P-CFPQ2-118": {
+   "cbq": false,
+   "reason": "Recall: statements about Bohr's postulates and the energies of an orbit."
+  },
+  "C12P-CFPQ2-122": {
+   "cbq": false,
+   "reason": "Recall: statements about nuclear density, Z/N and BE per nucleon."
+  },
+  "C12P-CFPQ2-127": {
+   "cbq": false,
+   "reason": "Textbook A-R: photon energy and rest mass."
+  },
+  "C12P-CFPQ2-134": {
+   "cbq": false,
+   "reason": "Recall: statements about the properties of a plane EM wave."
+  },
+  "C12P-CFPQ2-135": {
+   "cbq": false,
+   "reason": "Recall: statements about displacement current and EM-wave properties."
+  },
+  "C12P-CFPQ2-136": {
+   "cbq": false,
+   "reason": "One-step textbook rule: direction of propagation along E × B for drawn fields."
+  },
+  "C12P-CFPQ2-139": {
+   "cbq": false,
+   "reason": "Real-world label on a plug-in: u = ε0 E_rms² and E/B = c."
+  },
+  "C12P-CFPQ2-140": {
+   "cbq": false,
+   "reason": "Real-world label on a plug-in: energy = I A t and u = I/c."
+  },
+  "C12P-CFPQ2-144": {
+   "cbq": false,
+   "reason": "Recall: shapes of the textbook u–v and 1/u–1/v graphs."
+  },
+  "C12P-CFPQ2-152": {
+   "cbq": false,
+   "reason": "One-step textbook rule: path difference nλ or phase 2nπ gives constructive interference."
+  },
+  "C12P-CFPQ2-176": {
+   "cbq": false,
+   "reason": "One-step scaling: fringe width ∝ λ/w."
+  },
+  "C12P-CFPQ2-179": {
+   "cbq": false,
+   "reason": "Standard numerical: lenses in contact, 1/F = Σ1/f, then the lens formula."
+  },
+  "C12P-SQP-2025-26-07": {
+   "cbq": false,
+   "reason": "One-step textbook rule: longest wavelength = smallest energy gap on a level diagram."
+  },
+  "C12P-SQP-2025-26-28": {
+   "cbq": false,
+   "reason": "Standard numerical: emf = NBAω with B = μ0 n I of a solenoid."
+  },
+  "C12P-SQP-2025-26-31B": {
+   "cbq": false,
+   "reason": "NCERT-example variant (two charges in an external field) plus two textbook facts (path independence, constant potential in a conductor). Found by the blind re-check sample."
+  },
+  "C12P-SQP-2025-26-33B": {
+   "cbq": false,
+   "reason": "Standard transformer and series-LCR numerical plus \"state the working principle\"."
+  },
+  "C12P-SQP-2026-27-09": {
+   "cbq": false,
+   "reason": "Standard numerical: balanced Wheatstone bridge equivalent resistance and current."
+  },
+  "C12P-SQP-2026-27-12": {
+   "cbq": false,
+   "reason": "Standard numerical: field at the centre of a semicircular loop, μ0 I/4R."
+  },
+  "C12P-SQP-2026-27-13": {
+   "cbq": false,
+   "reason": "Textbook A-R on Rutherford scattering (most α pass undeflected)."
+  },
+  "C12P-SQP-2026-27-14": {
+   "cbq": false,
+   "reason": "Textbook A-R: lens-maker's formula, focal length increases in water."
+  },
+  "C12P-SQP-2026-27-15": {
+   "cbq": false,
+   "reason": "Textbook A-R with a plug-in fringe-width numerical (β = λD/d)."
+  },
+  "C12P-SQP-2026-27-25": {
+   "cbq": false,
+   "reason": "Standard: critical angle of diamond and the textbook reason diamonds sparkle."
+  }
+ }
+}

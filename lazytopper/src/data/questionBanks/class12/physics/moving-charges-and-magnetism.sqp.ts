@@ -119,7 +119,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
       "[1 mark] Option C: B = μ₀I/(4R) = (4π×10⁻⁷ × 5)/(4 × 0.10) = 5π×10⁻⁶ T = 5π μT."
     ],
     "finalAnswer": "C. 5π μT",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2026-27 · Q12",
     "requiresDiagram": true,
     "diagramDescription": "Long straight wire with a semicircular loop of radius 10 cm carrying current 5 A"

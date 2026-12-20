@@ -95,7 +95,7 @@ export const C12P_NUCLEI_CBQ: C12PRow[] = [
       "[1 mark] Option C: The mass of a nucleus is less than the sum of the masses of its constituent nucleons (mass defect), so A is true; however, energy is released (not absorbed) when nucleons bind together to form a nucleus, so R is false."
     ],
     "finalAnswer": "C",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q154"
   },
   {
@@ -149,7 +149,7 @@ export const C12P_NUCLEI_CBQ: C12PRow[] = [
       "[1 mark] Option D: Nuclear stability depends on the neutron-to-proton ratio and nuclear forces, not on the electronic valence shell (e.g., radon has a filled valence shell yet is radioactive), so Assertion is false while Reason is true."
     ],
     "finalAnswer": "D. Assertion is false but reason is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q179"
   },
   {
@@ -403,7 +403,7 @@ export const C12P_NUCLEI_CBQ: C12PRow[] = [
       "[1 mark] Option B: Heavier nuclei have a smaller Z/N ratio (more neutrons than protons) to overcome long-range Coulomb repulsion between protons."
     ],
     "finalAnswer": "B. Heavier nuclei tend to have larger Z/N ratio as Coulomb forces have longer range compared to nuclear forces.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q122"
   },
   {
