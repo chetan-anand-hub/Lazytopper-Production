@@ -207,8 +207,8 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "questionText": "X and Y are two equipotential surfaces separated by a distance of 2 m in a uniform electric field of 10 V/m. Surface X has a potential of 10 V.\n(a) Calculate the potential of surface Y.\n(b) What is the work done in moving a +2 C charge from surface Y to surface X along path 1? How will this work change when the charge is moved along Path 2? Give a reason for your answer.",
     "solutionSteps": [
       "[½ mark] (a) |ΔV| = E · Δr = 10 × 2 = 20 V.",
-      "[½ mark] Since potential decreases in the direction of the electric field, V_Y > V_X ⇒ V_Y = 20 + 10 = 30 V.",
-      "[1 mark] (b) Work done in moving +2 C from Y to X along Path 1: W = (V_X − V_Y)q = (10 − 30) × 2 = −40 J.",
+      "[½ mark] Since potential decreases in the direction of the electric field, \\(V_{Y}\\) > \\(V_{X}\\) ⇒ \\(V_{Y}\\) = 20 + 10 = 30 V.",
+      "[1 mark] (b) Work done in moving +2 C from Y to X along Path 1: W = (\\(V_{X}\\) − \\(V_{Y}\\))q = (10 − 30) × 2 = −40 J.",
       "[½ mark] Work done in moving the charge along Path 2 will be the same as along Path 1.",
       "[½ mark] Reason: Work done between two surfaces is independent of the path since the electrostatic force is conservative in nature."
     ],
@@ -216,7 +216,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q23",
     "requiresDiagram": true,
-    "diagramDescription": "diagram: two parallel equipotential surfaces Y (V_Y) and X (10 V) separated by 2 m in uniform electric field E directed from Y to X, with Path 1 and Path 2 between them"
+    "diagramDescription": "diagram: two parallel equipotential surfaces Y (\\(V_{Y}\\)) and X (10 V) separated by 2 m in uniform electric field E directed from Y to X, with Path 1 and Path 2 between them"
   },
   {
     "id": "C12P-APQ-2023-24-S1-32A",
@@ -296,7 +296,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     ],
     "answer": "2:1",
     "solutionSteps": [
-      "[1 mark] Option C: In series, charge Q is the same on both capacitors, so U = Q²/(2C) ∝ 1/C; hence U_X/U_Y = C_Y/C_X = K = 2:1."
+      "[1 mark] Option C: In series, charge Q is the same on both capacitors, so U = Q²/(2C) ∝ 1/C; hence \\(U_{X}\\)/\\(U_{Y}\\) = \\(C_{Y}\\)/\\(C_{X}\\) = K = 2:1."
     ],
     "finalAnswer": "2:1",
     "isCompetencyBased": false,
@@ -443,10 +443,10 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "questionText": "A charge of 10 C each is given to two spherical conductors A and B. The volumes of A and B are in ratio of 1:3. When A and B are connected by a conducting wire, show that it is impossible for the charge to flow from B to A.",
     "solutionSteps": [
       "[1 mark] Potential on the surface of a spherical conductor is V = Q/C = Q/(4πε₀R).",
-      "[1 mark] Since volume of B is greater than volume of A, radius R_B > R_A (R_A < R_B). For the same charge Q, the conductor with the larger radius (B) is at a lower potential, so V_A > V_B.",
-      "[1 mark] Positive charge always flows from higher potential to lower potential; hence it is impossible for charge to flow from B to A as V_B < V_A."
+      "[1 mark] Since volume of B is greater than volume of A, radius \\(R_{B}\\) > \\(R_{A}\\) (\\(R_{A}\\) < \\(R_{B}\\)). For the same charge Q, the conductor with the larger radius (B) is at a lower potential, so \\(V_{A}\\) > \\(V_{B}\\).",
+      "[1 mark] Positive charge always flows from higher potential to lower potential; hence it is impossible for charge to flow from B to A as \\(V_{B}\\) < \\(V_{A}\\)."
     ],
-    "finalAnswer": "Since R_A < R_B and Q is the same, V_A > V_B, so charge cannot flow from B to A.",
+    "finalAnswer": "Since \\(R_{A}\\) < \\(R_{B}\\) and Q is the same, \\(V_{A}\\) > \\(V_{B}\\), so charge cannot flow from B to A.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q17"
   },
@@ -738,7 +738,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     ],
     "answer": "Both A and R are true and R is the correct explanation of A",
     "solutionSteps": [
-      "[1 mark] Option A: Since 1/C_eq = d₁/(ε₀A) + d₂/(ε₀A) = (d₁ + d₂)/(ε₀A) = d/(ε₀A), shifting the thin metal plate keeps d₁ + d₂ = d constant, so both A and R are true and R explains A."
+      "[1 mark] Option A: Since 1/\\(C_{\\mathrm{eq}}\\) = d₁/(ε₀A) + d₂/(ε₀A) = (d₁ + d₂)/(ε₀A) = d/(ε₀A), shifting the thin metal plate keeps d₁ + d₂ = d constant, so both A and R are true and R explains A."
     ],
     "finalAnswer": "A. Both A and R are true and R is the correct explanation of A",
     "isCompetencyBased": true,
@@ -1130,9 +1130,9 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A metal sphere A of radius a is charged to a potential V. It is enclosed inside a hollow metal shell B of radius b. What will be the potential of A if it is connected to shell B by a conducting wire? Show the working.",
     "solutionSteps": [
-      "[½ mark] Potential on the surface of sphere A: V_A = q / (4πε₀a) = V.",
-      "[½ mark] On connecting sphere A with shell B, the charge will now reside on the surface of the shell. Potential on the surface of shell B: V_B = q / (4πε₀b).",
-      "[1 mark] Comparing the two equations: V_B = (a/b)V. Since sphere A is inside the shell B, its potential now becomes the same as that of B, that is, V_A' = (a/b)V."
+      "[½ mark] Potential on the surface of sphere A: \\(V_{A}\\) = q / (4πε₀a) = V.",
+      "[½ mark] On connecting sphere A with shell B, the charge will now reside on the surface of the shell. Potential on the surface of shell B: \\(V_{B}\\) = q / (4πε₀b).",
+      "[1 mark] Comparing the two equations: \\(V_{B}\\) = (a/b)V. Since sphere A is inside the shell B, its potential now becomes the same as that of B, that is, \\(V_{A}\\)' = (a/b)V."
     ],
     "finalAnswer": "(a/b)V",
     "isCompetencyBased": false,

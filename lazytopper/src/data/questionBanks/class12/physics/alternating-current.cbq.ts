@@ -15,7 +15,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A 5 ohm resistor, a 5 mH inductor and a 5 μF capacitor, joined in series resonate with an ac source of frequency ω₀. If only the resistance is changed to 10 ohm, the circuit resonates at a frequency ω₁. If only the inductor is changed to 20 mH, the circuit resonates at a frequency ω₂. Find the ratio ω₁/ω₂.",
+    "questionText": "A 5 Ω resistor, a 5 mH inductor and a 5 μF capacitor, joined in series resonate with an ac source of frequency ω₀. If only the resistance is changed to 10 Ω, the circuit resonates at a frequency ω₁. If only the inductor is changed to 20 mH, the circuit resonates at a frequency ω₂. Find the ratio ω₁/ω₂.",
     "options": [
       "0.5",
       "1",
@@ -75,11 +75,11 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A bulb is connected through a capacitor in an ac circuit as in the circuit (i). The bulb in the circuit glows when the frequency of the input ac voltage is ω.\nA circuit (ii) is constructed by including an inductor L as shown, keeping all other components the same as in circuit (i). The bulb continues to glow when the frequency of the input ac voltage is ω.\nNow the frequency ω of the ac supply is changed in both the circuits while keeping the voltage amplitude constant and same in both the circuits.\nExplain the effect on the brightness of the bulb in each circuit if\n(a) the frequency of input ac voltage is lowered\n(b) the frequency of input ac voltage is increased\n(c) the frequency of input ac voltage approaches zero",
     "solutionSteps": [
-      "[½ mark] (a) Circuit (i): If ω is lowered, X_C = 1/(Cω) increases, so I_rms = V_rms/√(R² + X_C²) is lowered and the bulb glows dimmer.",
-      "[½ mark] (a) Circuit (ii): For lower ω, X_C is more so very little current flows through the capacitor arm, while X_L = Lω is small so most of the current flows through the inductor arm; the bulb in the inductor arm glows brighter.",
-      "[½ mark] (b) Circuit (i): If ω increases, X_C = 1/(Cω) decreases, so I_rms increases and the bulb glows brighter.",
+      "[½ mark] (a) Circuit (i): If ω is lowered, \\(X_{C}\\) = 1/(Cω) increases, so I_rms = V_rms/√(R² + \\(X_{C}\\)²) is lowered and the bulb glows dimmer.",
+      "[½ mark] (a) Circuit (ii): For lower ω, \\(X_{C}\\) is more so very little current flows through the capacitor arm, while \\(X_{L}\\) = Lω is small so most of the current flows through the inductor arm; the bulb in the inductor arm glows brighter.",
+      "[½ mark] (b) Circuit (i): If ω increases, \\(X_{C}\\) = 1/(Cω) decreases, so I_rms increases and the bulb glows brighter.",
       "[½ mark] (b) Circuit (ii): If ω increases, capacitive reactance decreases and inductive reactance increases, so more current flows through the capacitive arm than the inductive arm; the bulb glows dimmer.",
-      "[½ mark] (c) Circuit (i): If ω → 0 (almost dc), X_C → ∞ and I_rms → 0; the bulb doesn't glow at all.",
+      "[½ mark] (c) Circuit (i): If ω → 0 (almost dc), \\(X_{C}\\) → ∞ and I_rms → 0; the bulb doesn't glow at all.",
       "[½ mark] (c) Circuit (ii): No current flows through the capacitive arm and maximum current flows through the inductor arm; the bulb glows the brightest."
     ],
     "finalAnswer": "(a) Circuit (i) dimmer, Circuit (ii) brighter; (b) Circuit (i) brighter, Circuit (ii) dimmer; (c) Circuit (i) does not glow, Circuit (ii) glows brightest.",
@@ -101,9 +101,9 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A series LCR circuit as shown in the diagram is connected to an input ac voltage. The voltage across the capacitor lags the applied input voltage by 45°.\n(a) Represent the phase relationship for the voltages across the three elements L, C and R using a phasor diagram.\n(b) Determine the phase angle φ in the given circuit.\n(c) Determine the value of inductor L.",
     "solutionSteps": [
-      "[1 mark] Diagram: Phasor diagram with V_R along the positive x-axis, V_L along the positive y-axis, V_C along the negative y-axis (longer than V_L), and resultant V_max in the fourth quadrant at angle φ = 45° below V_R (and 45° ahead of V_C).",
+      "[1 mark] Diagram: Phasor diagram with \\(V_{R}\\) along the positive x-axis, \\(V_{L}\\) along the positive y-axis, \\(V_{C}\\) along the negative y-axis (longer than \\(V_{L}\\)), and resultant V_max in the fourth quadrant at angle φ = 45° below \\(V_{R}\\) (and 45° ahead of \\(V_{C}\\)).",
       "[½ mark] (b) Phase angle is 90° − 45° = 45°; since V_max is below the x-axis, φ = −45°.",
-      "[1 mark] (c) tan φ = (X_L − X_C)/R = (Lω − 1/(Cω))/R and tan(−45°) = −1, so −1 = (Lω − 1/(Cω))/R.",
+      "[1 mark] (c) tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R = (Lω − 1/(Cω))/R and tan(−45°) = −1, so −1 = (Lω − 1/(Cω))/R.",
       "[½ mark] Substituting R = 100 Ω, C = 1 μF, ω = 300 rad/s gives L = 97/9 ≈ 10.7 H."
     ],
     "finalAnswer": "(b) φ = −45°; (c) L = 10.7 H",
@@ -111,7 +111,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q28",
     "requiresDiagram": true,
     "diagramDescription": "series LCR circuit with C = 1 μF, R = 100 Ω, inductor L, connected to AC supply with V_max = 100 V and ω = 300 rad/s",
-    "solutionFigureSpec": "Phasor diagram with origin O: arrow V_R pointing right (+x-axis), arrow V_L pointing up (+y-axis), longer arrow V_C pointing down (−y-axis), resultant arrow V_max in the fourth quadrant making angle φ below V_R and 45° above V_C."
+    "solutionFigureSpec": "Phasor diagram with origin O: arrow \\(V_{R}\\) pointing right (+x-axis), arrow \\(V_{L}\\) pointing up (+y-axis), longer arrow \\(V_{C}\\) pointing down (−y-axis), resultant arrow V_max in the fourth quadrant making angle φ below \\(V_{R}\\) and 45° above \\(V_{C}\\)."
   },
   {
     "id": "C12P-APQ-2023-24-S1-09",
@@ -152,22 +152,22 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An inductor of inductance 'L' is connected to an AC source, V = 100 sin ωt. The graph below represents the variation of inductive reactance (X_L) of the inductor with the frequency of an alternating source.\n(a) What is the self-inductance of the inductor?\n(b) If the ac source is replaced by a battery such that V = 100 V, then what is the inductive reactance of the inductor? Give reason.\n(c) When the frequency is 50 Hz, what is the average power dissipated by the inductor over a complete cycle in the circuit? Justify your answer.\n(d) This inductor is connected in series with a resistance of 15 Ω and a capacitor of 5 μF. The frequency of the alternating source is varied such that the power dissipated in the circuit becomes maximum. Calculate the frequency and the phase difference between alternating voltage and current when the power dissipated is the maximum.",
+    "questionText": "An inductor of inductance 'L' is connected to an AC source, V = 100 sin ωt. The graph below represents the variation of inductive reactance (\\(X_{L}\\)) of the inductor with the frequency of an alternating source.\n(a) What is the self-inductance of the inductor?\n(b) If the ac source is replaced by a battery such that V = 100 V, then what is the inductive reactance of the inductor? Give reason.\n(c) When the frequency is 50 Hz, what is the average power dissipated by the inductor over a complete cycle in the circuit? Justify your answer.\n(d) This inductor is connected in series with a resistance of 15 Ω and a capacitor of 5 μF. The frequency of the alternating source is varied such that the power dissipated in the circuit becomes maximum. Calculate the frequency and the phase difference between alternating voltage and current when the power dissipated is the maximum.",
     "solutionSteps": [
-      "[½ mark] (a) X_L = 2πfL ⇒ L = X_L / (2πf).",
-      "[½ mark] From graph (X_L = 20 Ω at f = 100 Hz): L = 20 / (2 × 3.14 × 100) = 0.032 H.",
+      "[½ mark] (a) \\(X_{L}\\) = 2πfL ⇒ L = \\(X_{L}\\) / (2πf).",
+      "[½ mark] From graph (\\(X_{L}\\) = 20 Ω at f = 100 Hz): L = 20 / (2 × 3.14 × 100) = 0.032 H.",
       "[½ mark] (b) A battery is a source of DC, so f = 0 Hz.",
-      "[½ mark] Since X_L = 2πfL, the inductive reactance becomes zero.",
+      "[½ mark] Since \\(X_{L}\\) = 2πfL, the inductive reactance becomes zero.",
       "[½ mark] (c) P_avg = V_rms I_rms cos φ; for a pure inductive circuit, phase difference φ = 90°.",
       "[½ mark] Therefore, P_avg = 0.",
-      "[1 mark] (d) Power is maximum at resonance (X_L = X_C): f = 1 / (2π√(LC)) = 398 Hz.",
+      "[1 mark] (d) Power is maximum at resonance (\\(X_{L}\\) = \\(X_{C}\\)): f = 1 / (2π√(LC)) = 398 Hz.",
       "[1 mark] At resonance the circuit behaves as a pure resistive circuit, so phase difference between voltage and current is 0°."
     ],
     "finalAnswer": "(a) 0.032 H; (b) 0 Ω; (c) 0 W; (d) 398 Hz, 0°",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 1 · Q33A",
     "requiresDiagram": true,
-    "diagramDescription": "graph: X_L (Ω) on y-axis (10, 20, 30) vs frequency f (Hz) on x-axis (50, 100, 150), straight line through origin passing through (100, 20)"
+    "diagramDescription": "graph: \\(X_{L}\\) (Ω) on y-axis (10, 20, 30) vs frequency f (Hz) on x-axis (50, 100, 150), straight line through origin passing through (100, 20)"
   },
   {
     "id": "C12P-APQ-2023-24-S1-33B",
@@ -180,7 +180,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "An ideal transformer having a ferromagnetic core consists of two coils having 500 turns (primary) and 50 turns (secondary) respectively.\n(a) What is the voltage across the secondary coil, if the rms voltage across the primary coil is 240 V?\n(b) What will be the individual currents in the two coils (primary and secondary), if the secondary has a resistive load of 20 ohms?",
+    "questionText": "An ideal transformer having a ferromagnetic core consists of two coils having 500 turns (primary) and 50 turns (secondary) respectively.\n(a) What is the voltage across the secondary coil, if the rms voltage across the primary coil is 240 V?\n(b) What will be the individual currents in the two coils (primary and secondary), if the secondary has a resistive load of 20 Ω?",
     "solutionSteps": [
       "[1 mark] (a) Voltage ratio: N_p / N_s = V_p / V_s.",
       "[1 mark] V_s = V_p × (N_s / N_p) = 240 × (50 / 500) = 24 V.",
@@ -204,11 +204,11 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) A voltage e = e₀ sin ωt applied to a series LCR circuit drives a current i = i₀ sin (ωt + φ) in the circuit. Deduce the expression for the average power dissipated in the circuit.\n(b) For circuits used for transporting electric power, a low power factor implies large power loss in transmission. Explain.\n(c) In a series LR circuit, X_L = R and the power factor of the circuit is P₁. When a capacitor of capacitance C such that X_L = X_C is put in series, the power factor becomes P₂. Find P₁/P₂.",
+    "questionText": "(a) A voltage e = e₀ sin ωt applied to a series LCR circuit drives a current i = i₀ sin (ωt + φ) in the circuit. Deduce the expression for the average power dissipated in the circuit.\n(b) For circuits used for transporting electric power, a low power factor implies large power loss in transmission. Explain.\n(c) In a series LR circuit, \\(X_{L}\\) = R and the power factor of the circuit is P₁. When a capacitor of capacitance C such that \\(X_{L}\\) = \\(X_{C}\\) is put in series, the power factor becomes P₂. Find P₁/P₂.",
     "solutionSteps": [
-      "[3 marks] (a) dW = e i dt = e₀ i₀ sin ωt sin(ωt + φ) dt; integrating over one cycle T: W = (e₀ i₀ cos φ / 2) ∫₀ᵀ (1 − cos 2ωt) dt + (e₀ i₀ sin φ / 2) ∫₀ᵀ sin 2ωt dt = (e₀ i₀ / 2) T cos φ; hence P_av = W/T = (e₀/√2)(i₀/√2) cos φ = E_rms I_rms cos φ.",
+      "[3 marks] (a) dW = e i dt = e₀ i₀ sin ωt sin(ωt + φ) dt; integrating over one cycle T: W = (e₀ i₀ cos φ / 2) \\(\\int_{0}^{T}\\) (1 − cos 2ωt) dt + (e₀ i₀ sin φ / 2) \\(\\int_{0}^{T}\\) sin 2ωt dt = (e₀ i₀ / 2) T cos φ; hence P_av = W/T = (e₀/√2)(i₀/√2) cos φ = E_rms I_rms cos φ.",
       "[1 mark] (b) To transport a given power P = V I cos φ, a low power factor cos φ requires a large current I through the transmission line, resulting in large I²R power loss.",
-      "[1 mark] (c) Case 1 (X_L = R): P₁ = R / √(R² + X_L²) = 1/√2. Case 2 (X_L = X_C): Z = R, so P₂ = R/Z = 1. Therefore P₁/P₂ = 1/√2."
+      "[1 mark] (c) Case 1 (\\(X_{L}\\) = R): P₁ = R / √(R² + \\(X_{L}\\)²) = 1/√2. Case 2 (\\(X_{L}\\) = \\(X_{C}\\)): Z = R, so P₂ = R/Z = 1. Therefore P₁/P₂ = 1/√2."
     ],
     "finalAnswer": "(a) P_av = E_rms I_rms cos φ; (c) P₁/P₂ = 1/√2",
     "isCompetencyBased": false,
@@ -227,16 +227,16 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A series LCR circuit is connected to an ac source having voltage e = e₀ sin ωt. Derive the expression for the instantaneous current and its phase relationship to the applied voltage. Obtain the condition for resonance to occur.\n(b) In a series LCR circuit, impedance is the same at two frequencies f₁ and f₂. Show, that the resonant frequency is √(f₁f₂).",
     "solutionSteps": [
-      "[½ mark] Diagram: Series LCR circuit connected to AC source e = e₀ sin ωt and its phasor diagram showing V_R along current i (OA), V_L leading by 90° (OB), V_C lagging by 90° (OG), resultant (V_L − V_C) along OD, and resultant emf e along OF at phase angle φ with i.",
-      "[1 mark] Expression for current: e = √(V_R² + (V_L − V_C)²) = i √(R² + (X_L − X_C)²) ⇒ i = e / √(R² + (X_L − X_C)²), where Z = √(R² + (ωL − 1/(ωC))²).",
-      "[1 mark] Phase angle: tan φ = (V_L − V_C)/V_R = (X_L − X_C)/R = (ωL − 1/(ωC))/R (emf leads if X_L > X_C, lags if X_L < X_C, in phase if X_L = X_C).",
-      "[1 mark] Condition for resonance: X_L = X_C ⇒ ωL = 1/(ωC) ⇒ ω = 1/√(LC), or f = 1/(2π√(LC)).",
-      "[1½ marks] (b) Given Z(f₁) = Z(f₂) with same R ⇒ (X_L − X_C)_f₁ = (X_C − X_L)_f₂ ⇒ 2πL(f₁ + f₂) = [1/(2πC)](1/f₁ + 1/f₂) = [1/(2πC)](f₁ + f₂)/(f₁f₂) ⇒ 4π²LC = 1/(f₁f₂) ⇒ f_r = 1/(2π√(LC)) = √(f₁f₂)."
+      "[½ mark] Diagram: Series LCR circuit connected to AC source e = e₀ sin ωt and its phasor diagram showing \\(V_{R}\\) along current i (OA), \\(V_{L}\\) leading by 90° (OB), \\(V_{C}\\) lagging by 90° (OG), resultant (\\(V_{L}\\) − \\(V_{C}\\)) along OD, and resultant emf e along OF at phase angle φ with i.",
+      "[1 mark] Expression for current: e = √(\\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))²) = i √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) ⇒ i = e / √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²), where Z = √(R² + (ωL − 1/(ωC))²).",
+      "[1 mark] Phase angle: tan φ = (\\(V_{L}\\) − \\(V_{C}\\))/\\(V_{R}\\) = (\\(X_{L}\\) − \\(X_{C}\\))/R = (ωL − 1/(ωC))/R (emf leads if \\(X_{L}\\) > \\(X_{C}\\), lags if \\(X_{L}\\) < \\(X_{C}\\), in phase if \\(X_{L}\\) = \\(X_{C}\\)).",
+      "[1 mark] Condition for resonance: \\(X_{L}\\) = \\(X_{C}\\) ⇒ ωL = 1/(ωC) ⇒ ω = 1/√(LC), or f = 1/(2π√(LC)).",
+      "[1½ marks] (b) Given Z(f₁) = Z(f₂) with same R ⇒ (\\(X_{L}\\) − \\(X_{C}\\))_f₁ = (\\(X_{C}\\) − \\(X_{L}\\))_f₂ ⇒ 2πL(f₁ + f₂) = [1/(2πC)](1/f₁ + 1/f₂) = [1/(2πC)](f₁ + f₂)/(f₁f₂) ⇒ 4π²LC = 1/(f₁f₂) ⇒ f_r = 1/(2π√(LC)) = √(f₁f₂)."
     ],
-    "finalAnswer": "(a) i = e / √(R² + (X_L − X_C)²), tan φ = (X_L − X_C)/R, f = 1/(2π√(LC)); (b) f_r = √(f₁f₂)",
+    "finalAnswer": "(a) i = e / √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²), tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R, f = 1/(2π√(LC)); (b) f_r = √(f₁f₂)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q33",
-    "solutionFigureSpec": "Two diagrams: (1) Series circuit of L, C, R with voltages V_L, V_C, V_R across an AC source e = e₀ sin ωt; (2) Phasor diagram with horizontal axis i and V_R (OA), vertical upward V_L (OB) and downward V_C (OG), net vertical (V_L − V_C) (OD), and resultant diagonal vector e (OF) making angle φ with OA."
+    "solutionFigureSpec": "Two diagrams: (1) Series circuit of L, C, R with voltages \\(V_{L}\\), \\(V_{C}\\), \\(V_{R}\\) across an AC source e = e₀ sin ωt; (2) Phasor diagram with horizontal axis i and \\(V_{R}\\) (OA), vertical upward \\(V_{L}\\) (OB) and downward \\(V_{C}\\) (OG), net vertical (\\(V_{L}\\) − \\(V_{C}\\)) (OD), and resultant diagonal vector e (OF) making angle φ with OA."
   },
   {
     "id": "C12P-CFPQ1-096",
@@ -258,7 +258,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "The voltage across the LC combination will remain the same.",
     "solutionSteps": [
-      "[1 mark] Option D: Since V_L = V_C = 20 V, the circuit is at resonance and the net voltage across the LC combination is |V_L − V_C| = 0 V; doubling R halves both V_L and V_C equally, so the voltage across the LC combination remains 0 V."
+      "[1 mark] Option D: Since \\(V_{L}\\) = \\(V_{C}\\) = 20 V, the circuit is at resonance and the net voltage across the LC combination is |\\(V_{L}\\) − \\(V_{C}\\)| = 0 V; doubling R halves both \\(V_{L}\\) and \\(V_{C}\\) equally, so the voltage across the LC combination remains 0 V."
     ],
     "finalAnswer": "D. The voltage across the LC combination will remain the same.",
     "isCompetencyBased": true,
@@ -277,7 +277,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A very high frequency AC source of peak EMF 200 V is connected across a circuit as shown in the figure. The components of the circuit are L = 1 mH, C = 1 µF, R₁ = 10 ohm, R₂ = 40 ohm, R₃ = 30 ohm. What is the approximate value of the peak current flowing through this circuit?",
+    "questionText": "A very high frequency AC source of peak EMF 200 V is connected across a circuit as shown in the figure. The components of the circuit are L = 1 mH, C = 1 μF, R₁ = 10 Ω, R₂ = 40 Ω, R₃ = 30 Ω. What is the approximate value of the peak current flowing through this circuit?",
     "options": [
       "0 A",
       "2.5 A",
@@ -286,7 +286,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "5 A",
     "solutionSteps": [
-      "[1 mark] Option C: At very high frequency, X_L → ∞ (open branch with R₂ and L) and X_C → 0 (shorted capacitor), so total resistance is R₁ + R₃ = 10 + 30 = 40 Ω and peak current I₀ = 200 / 40 = 5 A."
+      "[1 mark] Option C: At very high frequency, \\(X_{L}\\) → ∞ (open branch with R₂ and L) and \\(X_{C}\\) → 0 (shorted capacitor), so total resistance is R₁ + R₃ = 10 + 30 = 40 Ω and peak current I₀ = 200 / 40 = 5 A."
     ],
     "finalAnswer": "C. 5 A",
     "isCompetencyBased": true,
@@ -314,7 +314,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "I/6",
     "solutionSteps": [
-      "[1 mark] Option A: Removing the dielectric reduces capacitance to C/6, which increases capacitive reactance X_C = 1/(ωC) by 6 times, reducing the current to I/6."
+      "[1 mark] Option A: Removing the dielectric reduces capacitance to C/6, which increases capacitive reactance \\(X_{C}\\) = 1/(ωC) by 6 times, reducing the current to I/6."
     ],
     "finalAnswer": "A. I/6",
     "isCompetencyBased": false,
@@ -430,7 +430,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q102",
     "requiresDiagram": true,
-    "diagramDescription": "frequency response graph of i_rms versus ω with peak i₀ at ω₀, followed by four option graphs A, B, C, and D"
+    "diagramDescription": "frequency response graph of \\(i_{\\mathrm{rms}}\\) versus ω with peak i₀ at ω₀, followed by four option graphs A, B, C, and D"
   },
   {
     "id": "C12P-CFPQ1-103",
@@ -504,7 +504,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "A is true but R is false",
     "solutionSteps": [
-      "[1 mark] Option C: Adding an inductor increases impedance Z = √(R² + X_L²) > R and reduces both current and power factor, so average power in an RL circuit is less than in a resistor-only circuit (A is true, R is false)."
+      "[1 mark] Option C: Adding an inductor increases impedance Z = √(R² + \\(X_{L}\\)²) > R and reduces both current and power factor, so average power in an RL circuit is less than in a resistor-only circuit (A is true, R is false)."
     ],
     "finalAnswer": "C. A is true but R is false",
     "isCompetencyBased": false,
@@ -548,7 +548,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[½ mark] (a) Radio P will allow the person to hear the radio channel of frequency f₀, without the interference of other frequencies.",
       "[½ mark] Both f₁ and f₂ do not lie in the bandwidth of the radio P while frequency f₁ lies in the bandwidth of radio Q.",
       "[½ mark] (b) The resistance of circuit used in radio P is less than the resistance of the circuit used in radio Q.",
-      "[½ mark] The maximum current at resonance in an LCR circuit is given by i_max = V/R; since i_P > i_Q, R_P < R_Q.",
+      "[½ mark] The maximum current at resonance in an LCR circuit is given by \\(i_{\\mathrm{max}}\\) = V/R; since \\(i_{P}\\) > \\(i_{Q}\\), \\(R_{P}\\) < \\(R_{Q}\\).",
       "[½ mark] The capacitance of both circuits will be the same.",
       "[½ mark] The resonance frequency f₀ = 1/(2π√(LC)); as L and f₀ are the same for both circuits, the capacitance of both circuits will be the same."
     ],
@@ -556,7 +556,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q107",
     "requiresDiagram": true,
-    "diagramDescription": "resonance curves of i_rms versus frequency f for Radio P (higher peak i_P) and Radio Q (lower peak i_Q) both peaking at f₀, with i_P/√2, i_Q/√2, f₁, and f₂ marked"
+    "diagramDescription": "resonance curves of \\(i_{\\mathrm{rms}}\\) versus frequency f for Radio P (higher peak \\(i_{P}\\)) and Radio Q (lower peak \\(i_{Q}\\)) both peaking at f₀, with \\(i_{P}\\)/√2, \\(i_{Q}\\)/√2, f₁, and f₂ marked"
   },
   {
     "id": "C12P-CFPQ1-108",
@@ -571,7 +571,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Consider a small bulb with negligible resistance connected to an inductor L = 10 mH in an ac circuit with an input rms voltage of 100 V.\nIf the frequency of input ac voltage is increased from 50 Hz to 50 kHz,\na. What is the percentage change in the rms current in the ac circuit?\nb. Will the bulb glow brighter or dimmer? Explain your answer.",
     "solutionSteps": [
-      "[½ mark] a. For frequency ν = 50 Hz: Inductive reactance X_L = ωL = 2π × 50 × 10 × 10⁻³ = π Ω; I_rms = V_rms / X_L = 100/π A.",
+      "[½ mark] a. For frequency ν = 50 Hz: Inductive reactance \\(X_{L}\\) = ωL = 2π × 50 × 10 × 10⁻³ = π Ω; I_rms = V_rms / \\(X_{L}\\) = 100/π A.",
       "[½ mark] For frequency ν = 50 kHz: Inductive reactance X'_L = ω'L = 2π × 50 × 10³ × 10 × 10⁻³ = 1000π Ω; I'_rms = V_rms / X'_L = 1/(10π) A.",
       "[1 mark] % decrease in I_rms = |ΔI_rms| / I_rms × 100 = 999π / (10π × 100) × 100 = 99.9%.",
       "[½ mark] b. Bulb glows dimmer.",
@@ -594,14 +594,14 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The output emf of an ac generator is 10sin100πt. The ac generator is connected to the following circuit elements individually:\na. 100-ohm Resistor b. 10µF Capacitor c. 10mH Inductor.\nDetermine the instantaneous voltage and current through each one of them.",
+    "questionText": "The output emf of an ac generator is 10sin100πt. The ac generator is connected to the following circuit elements individually:\na. 100-Ω Resistor b. 10μF Capacitor c. 10mH Inductor.\nDetermine the instantaneous voltage and current through each one of them.",
     "solutionSteps": [
-      "[½ mark] a. 100 ohm Resistor: Voltage across R = 10 sin 100πt.",
+      "[½ mark] a. 100 Ω Resistor: Voltage across R = 10 sin 100πt.",
       "[½ mark] Current i = V/R = (10 sin 100πt)/100 = 0.1 sin 100πt.",
-      "[½ mark] b. 10 µF Capacitor: Voltage across C = 10 sin 100πt.",
-      "[1 mark] X_C = 1/(Cω) = 1000/π Ω; Current through C, i = 10 sin(100πt + π/2) / (1000/π) = (π/100) sin(100πt + π/2).",
+      "[½ mark] b. 10 μF Capacitor: Voltage across C = 10 sin 100πt.",
+      "[1 mark] \\(X_{C}\\) = 1/(Cω) = 1000/π Ω; Current through C, i = 10 sin(100πt + π/2) / (1000/π) = (π/100) sin(100πt + π/2).",
       "[½ mark] c. 10 mH Inductor: Voltage across L = 10 sin 100πt.",
-      "[1 mark] X_L = Lω = 10 × 10⁻³ × 100π = π Ω; Current through inductor, i = (10/π) sin(100πt − π/2)."
+      "[1 mark] \\(X_{L}\\) = Lω = 10 × 10⁻³ × 100π = π Ω; Current through inductor, i = (10/π) sin(100πt − π/2)."
     ],
     "finalAnswer": "a. V = 10 sin 100πt, i = 0.1 sin 100πt; b. V = 10 sin 100πt, i = (π/100) sin(100πt + π/2); c. V = 10 sin 100πt, i = (10/π) sin(100πt − π/2)",
     "isCompetencyBased": false,
@@ -625,11 +625,11 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "questionText": "Given are two ac circuits, each connected to identical power supplies.\nThe ac source is of angular frequency ω in both the circuits (i) and (ii) initially. If the frequency is changed to ω/3, maintaining the same voltage, the current in the circuit (i) is halved whereas the current in the circuit (ii) is doubled.\nDetermine the initial ratio of capacitive reactance in a circuit (i) to the inductive reactance in the circuit (ii), that is, when the angular frequency in both the circuits was ω.",
     "solutionSteps": [
       "[1 mark] In circuit (i): I = V/Z = V / √(R² + (1/Cω)²) and I/2 = V/Z' = V / √(R² + (3/Cω)²). Substituting for I: V / √(R² + (1/Cω)²) = 2V / √(R² + (3/Cω)²).",
-      "[½ mark] Transposing and solving: 3R² = 5(1/Cω)² = 5X_C², so X_C / R = √3 / √5.",
+      "[½ mark] Transposing and solving: 3R² = 5(1/Cω)² = 5\\(X_{C}\\)², so \\(X_{C}\\) / R = √3 / √5.",
       "[1 mark] In circuit (ii): I = V/Z = V / √(R² + (Lω)²) and 2I = V/Z' = V / √(R² + L²ω²/9). Substituting for I: 2V / √(R² + (Lω)²) = V / √(R² + L²ω²/9).",
-      "[½ mark] Transposing and solving: X_L / R = 3√3 / √5. So the ratio X_C / X_L = 1/3."
+      "[½ mark] Transposing and solving: \\(X_{L}\\) / R = 3√3 / √5. So the ratio \\(X_{C}\\) / \\(X_{L}\\) = 1/3."
     ],
-    "finalAnswer": "X_C / X_L = 1/3",
+    "finalAnswer": "\\(X_{C}\\) / \\(X_{L}\\) = 1/3",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q110",
     "requiresDiagram": true,
@@ -646,18 +646,18 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "If P_av represents average power dissipated and i_av is the average current through a resistor over one cycle of the input sinusoidal voltage, which of the following statements is correct for an ac circuit with resistor only?",
+    "questionText": "If P_av represents average power dissipated and \\(i_{\\mathrm{av}}\\) is the average current through a resistor over one cycle of the input sinusoidal voltage, which of the following statements is correct for an ac circuit with resistor only?",
     "options": [
-      "P_av = 0 & i_av > 0",
-      "P_av > 0 & i_av = 0",
-      "P_av > 0 & i_av > 0",
-      "P_av = 0 & i_av = 0"
+      "P_av = 0 & \\(i_{\\mathrm{av}}\\) > 0",
+      "P_av > 0 & \\(i_{\\mathrm{av}}\\) = 0",
+      "P_av > 0 & \\(i_{\\mathrm{av}}\\) > 0",
+      "P_av = 0 & \\(i_{\\mathrm{av}}\\) = 0"
     ],
-    "answer": "P_av > 0 & i_av = 0",
+    "answer": "P_av > 0 & \\(i_{\\mathrm{av}}\\) = 0",
     "solutionSteps": [
-      "[1 mark] Option B: Over a full cycle, average sinusoidal current i_av = 0, whereas average power P_av = I_rms²R > 0."
+      "[1 mark] Option B: Over a full cycle, average sinusoidal current \\(i_{\\mathrm{av}}\\) = 0, whereas average power P_av = I_rms²R > 0."
     ],
-    "finalAnswer": "P_av > 0 & i_av = 0",
+    "finalAnswer": "P_av > 0 & \\(i_{\\mathrm{av}}\\) = 0",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q91"
   },
@@ -672,7 +672,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "An LCR series circuit is connected to an ac supply of ω = 100 rad/s. Given the values as R = 100-ohm, L = 500 mH, C = 5 μF study the following statements carefully.\nI. The given circuit (LCR) is dominantly capacitive\nII. The instantaneous current in the circuit leads V_max.\nIII. If ω greater than 200√10 rad/s, the circuit becomes dominantly inductive\nIV. The LCR circuit can be made capacitive or inductive by simply changing the angular frequency of the input ac supply, keeping the voltage V_max constant.\nIdentify the correct option.",
+    "questionText": "An LCR series circuit is connected to an ac supply of ω = 100 rad/s. Given the values as R = 100-Ω, L = 500 mH, C = 5 μF study the following statements carefully.\nI. The given circuit (LCR) is dominantly capacitive\nII. The instantaneous current in the circuit leads V_max.\nIII. If ω greater than 200√10 rad/s, the circuit becomes dominantly inductive\nIV. The LCR circuit can be made capacitive or inductive by simply changing the angular frequency of the input ac supply, keeping the voltage V_max constant.\nIdentify the correct option.",
     "options": [
       "Only statement IV is correct",
       "Only statements I and II are correct",
@@ -681,7 +681,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "All statements are correct",
     "solutionSteps": [
-      "[1 mark] Option D: At ω = 100 rad/s, X_L = 50 Ω and X_C = 2000 Ω (X_C > X_L, so capacitive and current leads voltage); resonant frequency ω₀ = 1/√(LC) = 200√10 rad/s, above which it is inductive; thus all four statements are correct."
+      "[1 mark] Option D: At ω = 100 rad/s, \\(X_{L}\\) = 50 Ω and \\(X_{C}\\) = 2000 Ω (\\(X_{C}\\) > \\(X_{L}\\), so capacitive and current leads voltage); resonant frequency ω₀ = 1/√(LC) = 200√10 rad/s, above which it is inductive; thus all four statements are correct."
     ],
     "finalAnswer": "All statements are correct",
     "isCompetencyBased": true,
@@ -711,7 +711,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "P₁ > [P₂ = P₃]",
     "solutionSteps": [
-      "[1 mark] Option D: Adding C or L increases impedance from R to √(R² + X²), reducing current and power equally since X_C = X_L; hence P₁ > P₂ = P₃."
+      "[1 mark] Option D: Adding C or L increases impedance from R to √(R² + X²), reducing current and power equally since \\(X_{C}\\) = \\(X_{L}\\); hence P₁ > P₂ = P₃."
     ],
     "finalAnswer": "P₁ > [P₂ = P₃]",
     "isCompetencyBased": true,
@@ -756,7 +756,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "In a circuit, a resistor of 1 kilo-ohm is connected to an element X as shown. An ac input voltage of V_i = 10 mV is applied at variable frequencies. Given below is the data observed for output voltage V_o and total impedance Z of the circuit as a function of input voltage frequency ν.\n[Table: ν = 10 kHz, Z = 3 × 10³ ohm, V_o = 16.1 mV; ν = 100 kHz, Z = 1.04 × 10³ ohm, V_o = 1.6 mV; ν = 1 MHz, Z = 1.003 × 10³ ohm, V_o = 0.16 mV; ν = 10 MHz, Z = 10³ ohm, V_o = 16 μV]\nStudy the following statements carefully and select the correct option given below.\nI. The output current is expected to increase with the increase in input frequency.\nII. The reactance offered by X increases with the increase in input frequency.\nIII. If the ac input is replaced by dc input of the same voltage, the output voltage V_o becomes zero.\nIV. The circuit element X could be either a capacitor or an inductor.",
+    "questionText": "In a circuit, a resistor of 1 kΩ is connected to an element X as shown. An ac input voltage of V_i = 10 mV is applied at variable frequencies. Given below is the data observed for output voltage V_o and total impedance Z of the circuit as a function of input voltage frequency ν.\n[Table: ν = 10 kHz, Z = 3 × 10³ ohm, V_o = 16.1 mV; ν = 100 kHz, Z = 1.04 × 10³ ohm, V_o = 1.6 mV; ν = 1 MHz, Z = 1.003 × 10³ ohm, V_o = 0.16 mV; ν = 10 MHz, Z = 10³ ohm, V_o = 16 μV]\nStudy the following statements carefully and select the correct option given below.\nI. The output current is expected to increase with the increase in input frequency.\nII. The reactance offered by X increases with the increase in input frequency.\nIII. If the ac input is replaced by dc input of the same voltage, the output voltage V_o becomes zero.\nIV. The circuit element X could be either a capacitor or an inductor.",
     "options": [
       "Only statements I & II are correct",
       "Only statements III & IV are correct",
@@ -765,7 +765,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "answer": "Only statements I & III are correct",
     "solutionSteps": [
-      "[1 mark] Option C: As frequency increases, Z decreases toward R = 1 kΩ, so X is a capacitor (X_C decreases with ν); thus current increases with ν (I) and for DC (ν = 0) no current flows through R so output voltage across R/circuit behavior matches III."
+      "[1 mark] Option C: As frequency increases, Z decreases toward R = 1 kΩ, so X is a capacitor (\\(X_{C}\\) decreases with ν); thus current increases with ν (I) and for DC (ν = 0) no current flows through R so output voltage across R/circuit behavior matches III."
     ],
     "finalAnswer": "Only statements I & III are correct",
     "isCompetencyBased": true,
@@ -784,12 +784,12 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a given LCR series ac circuit, the inductive and capacitive reactance are given as 400 ohm and 600 ohm respectively. If resistance R in the circuit is 100 ohm and the maximum input voltage of the ac supply is 100 V, then determine the following:\n(a) net impedance of the circuit.\n(b) the maximum current in the circuit.\n(c) the maximum voltages across each of the elements.\n(d) the sum of the maximum voltages across the three elements.\n(e) Is it possible to attain the value as obtained in part (d) in the given circuit? Give a reason for your answer.",
+    "questionText": "In a given LCR series ac circuit, the inductive and capacitive reactance are given as 400 Ω and 600 Ω respectively. If resistance R in the circuit is 100 Ω and the maximum input voltage of the ac supply is 100 V, then determine the following:\n(a) net impedance of the circuit.\n(b) the maximum current in the circuit.\n(c) the maximum voltages across each of the elements.\n(d) the sum of the maximum voltages across the three elements.\n(e) Is it possible to attain the value as obtained in part (d) in the given circuit? Give a reason for your answer.",
     "solutionSteps": [
-      "[1 mark] (a) Impedance Z = √(R² + (X_L − X_C)²) = √(100² + (400 − 600)²) = 100√5 Ω.",
-      "[1 mark] (b) i_max = V_max / Z = 100 / (100√5) = 1/√5 A.",
-      "[1½ marks] (c) [½ mark each] V_R,max = i_max × R = 100/√5 V; V_L,max = i_max × X_L = 400/√5 V; V_C,max = i_max × X_C = 600/√5 V.",
-      "[½ mark] (d) Sum = V_R,max + V_L,max + V_C,max = 100/√5 + 400/√5 + 600/√5 = 1100/√5 ≈ 493 V.",
+      "[1 mark] (a) Impedance Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) = √(100² + (400 − 600)²) = 100√5 Ω.",
+      "[1 mark] (b) \\(i_{\\mathrm{max}}\\) = V_max / Z = 100 / (100√5) = 1/√5 A.",
+      "[1½ marks] (c) [½ mark each] \\(V_{R}\\),max = \\(i_{\\mathrm{max}}\\) × R = 100/√5 V; \\(V_{L}\\),max = \\(i_{\\mathrm{max}}\\) × \\(X_{L}\\) = 400/√5 V; \\(V_{C}\\),max = \\(i_{\\mathrm{max}}\\) × \\(X_{C}\\) = 600/√5 V.",
+      "[½ mark] (d) Sum = \\(V_{R}\\),max + \\(V_{L}\\),max + \\(V_{C}\\),max = 100/√5 + 400/√5 + 600/√5 = 1100/√5 ≈ 493 V.",
       "[½ mark] (e) No, this is physically impossible since the sum (493 V) exceeds the maximum input voltage (100 V).",
       "[½ mark] The voltages across each element must be added considering their phase angles; the maximum values across L, C, and R are attained at different instants of time, so 493 V is never achievable at any instant."
     ],
@@ -817,7 +817,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
       "[½ mark] Power dissipated in the circuit remains unchanged (change in power = 0).",
       "[1 mark] As P_av = I_rms·V_rms·cos φ, when φ changes from −30° to +30°, cos(−φ) = cos φ, so the power factor remains unchanged.",
       "[½ mark] V_rms remains unchanged as the source voltage is constant.",
-      "[1 mark] When φ = ±30°, tan(±30°) = (X_L − X_C)/R ⇒ X_L − X_C = ±R/√3. Thus impedance Z = √(R² + (X_L − X_C)²) = 2R/√3 in both cases, so I_rms = V_rms/Z remains unchanged. Hence P_av remains unchanged."
+      "[1 mark] When φ = ±30°, tan(±30°) = (\\(X_{L}\\) − \\(X_{C}\\))/R ⇒ \\(X_{L}\\) − \\(X_{C}\\) = ±R/√3. Thus impedance Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) = 2R/√3 in both cases, so I_rms = V_rms/Z remains unchanged. Hence P_av remains unchanged."
     ],
     "finalAnswer": "Zero (power delivered remains unchanged)",
     "isCompetencyBased": true,
@@ -834,12 +834,12 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "An LCR circuit is connected to an ac voltage of fixed V_max and angular frequency. Current through the circuit is I_max and the resistance R equals the inductive reactance X_L in the circuit. Now if the distance of separation between the capacitor plates is doubled, the current I_max in the circuit is reduced to half. Determine the initial relation between resistance R and capacitive reactance X_C.",
+    "questionText": "An LCR circuit is connected to an ac voltage of fixed V_max and angular frequency. Current through the circuit is I_max and the resistance R equals the inductive reactance \\(X_{L}\\) in the circuit. Now if the distance of separation between the capacitor plates is doubled, the current I_max in the circuit is reduced to half. Determine the initial relation between resistance R and capacitive reactance \\(X_{C}\\).",
     "solutionSteps": [
-      "[1 mark] When plate separation is doubled, C' = C/2, so capacitive reactance X'_C = 2X_C.",
-      "[1 mark] For I_max to halve, Z' = 2Z ⇒ R² + (X_L − 2X_C)² = 4[R² + (X_L − X_C)²]. Substituting R = X_L and solving gives X_C = 3R/2."
+      "[1 mark] When plate separation is doubled, C' = C/2, so capacitive reactance X'_C = 2\\(X_{C}\\).",
+      "[1 mark] For I_max to halve, Z' = 2Z ⇒ R² + (\\(X_{L}\\) − 2\\(X_{C}\\))² = 4[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]. Substituting R = \\(X_{L}\\) and solving gives \\(X_{C}\\) = 3R/2."
     ],
-    "finalAnswer": "X_C = 3R/2",
+    "finalAnswer": "\\(X_{C}\\) = 3R/2",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q107"
   },
@@ -856,9 +856,9 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An ac source with V_max = 100 V and frequency 50 Hz is connected across a 1 μF capacitor. Assuming that at time t = 0, the energy stored in the capacitor is zero, determine the following:\n(a) the current in the capacitor at time t = 1/100 s.\n(b) maximum current in the circuit.",
     "solutionSteps": [
-      "[½ mark] (a) X_C = 1/(ωC) = 1/(2π × 50 × 10⁻⁶) = 10⁴/π Ω; i_c = [V_max sin(ωt + π/2)] / X_C.",
+      "[½ mark] (a) \\(X_{C}\\) = 1/(ωC) = 1/(2π × 50 × 10⁻⁶) = 10⁴/π Ω; i_c = [V_max sin(ωt + π/2)] / \\(X_{C}\\).",
       "[1 mark] i_c = [100 sin(2π × 50 × 1/100 + π/2)] / (10⁴/π) = (π/100) sin(π + π/2) = −π/100 A.",
-      "[½ mark] (b) i_max = V_max / X_C = V_max·ωC = 100 × 2π × 50 × 10⁻⁶ = π/100 A."
+      "[½ mark] (b) \\(i_{\\mathrm{max}}\\) = V_max / \\(X_{C}\\) = V_max·ωC = 100 × 2π × 50 × 10⁻⁶ = π/100 A."
     ],
     "finalAnswer": "(a) −π/100 A; (b) π/100 A",
     "isCompetencyBased": false,
@@ -918,7 +918,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The household power supply is at 200 V and 60 Hz. Find the time required for:\na. the value of current to change from 0 to its rms value\nb. the value of voltage to change from its rms value to 0.",
     "solutionSteps": [
-      "[½ mark] a. Current i = i₀ sin(2πνt). At t = 0, i = 0; at time t, i = i_rms = i₀/√2 ⇒ sin(2πνt) = 1/√2 ⇒ 2πνt = π/4.",
+      "[½ mark] a. Current i = i₀ sin(2πνt). At t = 0, i = 0; at time t, i = \\(i_{\\mathrm{rms}}\\) = i₀/√2 ⇒ sin(2πνt) = 1/√2 ⇒ 2πνt = π/4.",
       "[½ mark] Solving for t: t = 1/(8ν) = 1/480 ≈ 2 × 10⁻³ s.",
       "[½ mark] b. By symmetry of the sinusoidal wave, time taken by voltage to change from rms value to 0 equals time taken to change from 0 to rms value.",
       "[½ mark] Therefore, t = 2 × 10⁻³ s (or 1/480 s)."
@@ -940,7 +940,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An alternating current is sent through a 100 km long telephone wire of capacitance 0.01 μF/km at a frequency of 8 kHz. Find out what value of an inductor that must be connected in series to this wire, so that the current through the wire is maximum.",
     "solutionSteps": [
-      "[½ mark] In an LC circuit, current is maximum when impedance Z is minimum, i.e., at resonance X_L = X_C ⇒ ωL = 1/(ωC) ⇒ L = 1/(Cω²).",
+      "[½ mark] In an LC circuit, current is maximum when impedance Z is minimum, i.e., at resonance \\(X_{L}\\) = \\(X_{C}\\) ⇒ ωL = 1/(ωC) ⇒ L = 1/(Cω²).",
       "[½ mark] Here C = 100 × 0.01 × 10⁻⁶ F = 10⁻⁶ F and ω = 2π × 8000 rad/s.",
       "[1 mark] L = 1 / [10⁻⁶ × (2π × 8000)²] = 125/(32π²) mH."
     ],

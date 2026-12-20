@@ -138,8 +138,8 @@ export const C12P_MAGNETISM_AND_MATTER_SQP: C12PRow[] = [
     "questionText": "A solenoid has a core of material with relative permeability 200. The windings of the solenoid are insulated from the core and carry a current of 1 A. If the number of turns is 2000 per metre, calculate\n(A) magnetic intensity,\n(B) magnetic field &\n(C) magnetisation",
     "solutionSteps": [
       "[1 mark] (A) Magnetic intensity H = nI = 2000 m⁻¹ × 1 A = 2 × 10³ A/m.",
-      "[1 mark] (B) Magnetic field B = μ₀ μ_r H = 4π × 10⁻⁷ × 200 × 2 × 10³ = 0.50 T.",
-      "[1 mark] (C) Magnetisation M = (μ_r − 1)H = 199 × 2 × 10³ = 3.98 × 10⁵ A/m (MS prints 199 × 10³ = 1.99 × 10⁵ A/m)."
+      "[1 mark] (B) Magnetic field B = μ₀ \\(μ_{r}\\) H = 4π × 10⁻⁷ × 200 × 2 × 10³ = 0.50 T.",
+      "[1 mark] (C) Magnetisation M = (\\(μ_{r}\\) − 1)H = 199 × 2 × 10³ = 3.98 × 10⁵ A/m (MS prints 199 × 10³ = 1.99 × 10⁵ A/m)."
     ],
     "finalAnswer": "(A) 2 × 10³ A/m; (B) 0.50 T; (C) 3.98 × 10⁵ A/m (MS: 1.99 × 10⁵ A/m)",
     "isCompetencyBased": false,
@@ -186,7 +186,7 @@ export const C12P_MAGNETISM_AND_MATTER_SQP: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "A certain magnetic substance is found to have a relative permeability of 800. What type of magnetic material is it? Write any two characteristics that such a material exhibits.",
     "solutionSteps": [
-      "[1 mark] Since relative permeability μ_r = 800 >> 1, the material is a ferromagnetic material.",
+      "[1 mark] Since relative permeability \\(μ_{r}\\) = 800 >> 1, the material is a ferromagnetic material.",
       "[½ mark] Characteristic 1: Ferromagnetic materials are strongly attracted by a magnetic field due to their very high magnetic permeability.",
       "[½ mark] Characteristic 2: They can retain magnetism even after the external magnetic field is removed (show hysteresis / can be made into permanent magnets)."
     ],
@@ -207,7 +207,7 @@ export const C12P_MAGNETISM_AND_MATTER_SQP: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "State Gauss's law of magnetism. Also discuss its significance.",
     "solutionSteps": [
-      "[1 mark] Gauss's law for magnetism states that the net magnetic flux through any closed surface is always zero: Φ_B = ∮ B·dS = 0.",
+      "[1 mark] Gauss's law for magnetism states that the net magnetic flux through any closed surface is always zero: \\(Φ_{B}\\) = ∮ B·dS = 0.",
       "[½ mark] Significance 1: Isolated magnetic monopoles do not exist.",
       "[½ mark] Significance 2: Magnetic field lines always form continuous closed loops (neither begin nor end at any point)."
     ],

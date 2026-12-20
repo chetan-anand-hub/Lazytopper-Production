@@ -40,9 +40,9 @@ export const C12P_MAGNETISM_AND_MATTER_NCERT: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Figure 5.4 shows a small magnetised needle P placed at a point O. The arrow shows the direction of its magnetic moment. The other arrows show different positions (and orientations of the magnetic moment) of another identical magnetised needle Q. (a) In which configuration the system is not in equilibrium? (b) In which configuration is the system in (i) stable, and (ii) unstable equilibrium? (c) Which configuration corresponds to the lowest potential energy among all the configurations shown?",
     "solutionSteps": [
-      "[1 mark] The potential energy is that of Q in P's field: B_P = −(μ₀/4π)m_P/r³ on the normal bisector and +(μ₀/4π)2m_P/r³ on the axis; equilibrium needs m_Q parallel or antiparallel to B_P.",
-      "[1 mark] (a) In PQ₁ and PQ₂ m_Q is not along B_P: no equilibrium. (b) Stable when m_Q is parallel to B_P: PQ₃ and PQ₆; unstable when antiparallel: PQ₅ and PQ₄.",
-      "[1 mark] (c) U = −m_Q·B_P is lowest where m_Q is parallel to the strongest field, on the axis: PQ₆."
+      "[1 mark] The potential energy is that of Q in P's field: \\(B_{P}\\) = −(μ₀/4π)\\(m_{P}\\)/r³ on the normal bisector and +(μ₀/4π)2\\(m_{P}\\)/r³ on the axis; equilibrium needs \\(m_{Q}\\) parallel or antiparallel to \\(B_{P}\\).",
+      "[1 mark] (a) In PQ₁ and PQ₂ \\(m_{Q}\\) is not along \\(B_{P}\\): no equilibrium. (b) Stable when \\(m_{Q}\\) is parallel to \\(B_{P}\\): PQ₃ and PQ₆; unstable when antiparallel: PQ₅ and PQ₄.",
+      "[1 mark] (c) U = −\\(m_{Q}\\)·\\(B_{P}\\) is lowest where \\(m_{Q}\\) is parallel to the strongest field, on the axis: PQ₆."
     ],
     "finalAnswer": "(a) PQ₁ and PQ₂ (b) (i) PQ₃, PQ₆ stable (ii) PQ₅, PQ₄ unstable (c) PQ₆",
     "isCompetencyBased": true,
@@ -111,8 +111,8 @@ export const C12P_MAGNETISM_AND_MATTER_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A solenoid has a core of a material with relative permeability 400. The windings of the solenoid are insulated from the core and carry a current of 2 A. If the number of turns is 1000 per metre, calculate (a) H, (b) M, (c) B and (d) the magnetising current I_m.",
     "solutionSteps": [
-      "[1 mark] (a) H = nI = 1000 × 2 = 2 × 10³ A/m; (c) B = μ_rμ₀H = 400 × 4π × 10⁻⁷ × 2 × 10³ ≈ 1.0 T.",
-      "[1 mark] (b) M = (μ_r − 1)H = 399 × 2 × 10³ ≈ 8 × 10⁵ A/m.",
+      "[1 mark] (a) H = nI = 1000 × 2 = 2 × 10³ A/m; (c) B = \\(μ_{r}\\)μ₀H = 400 × 4π × 10⁻⁷ × 2 × 10³ ≈ 1.0 T.",
+      "[1 mark] (b) M = (\\(μ_{r}\\) − 1)H = 399 × 2 × 10³ ≈ 8 × 10⁵ A/m.",
       "[1 mark] (d) I_m is the extra current that would give this B without the core: B = μ₀n(I + I_m), so I_m = M/n = 794 A."
     ],
     "finalAnswer": "(a) 2 × 10³ A/m (b) ≈ 8 × 10⁵ A/m (c) 1.0 T (d) 794 A",

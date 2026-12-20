@@ -50,7 +50,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
       "[1 mark] (b) Current I = 2E/(R + r₁ + r₂); potential drops across the cells are V₁ = E − Ir₁ and V₂ = E − Ir₂.",
       "[1 mark] For V₁ = 0: E − Ir₁ = 0 ⇒ I = E/r₁. Equating E/r₁ = 2E/(R + r₁ + r₂) gives R = r₁ − r₂."
     ],
-    "finalAnswer": "(a) I_AC = I_CE = 4I/7; (b) R = r₁ − r₂",
+    "finalAnswer": "(a) \\(I_{\\mathrm{AC}}\\) = \\(I_{\\mathrm{CE}}\\) = 4I/7; (b) R = r₁ − r₂",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q32",
     "requiresDiagram": true,
@@ -68,13 +68,13 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) In the given dc circuit, a voltmeter whose resistance is 6000 ohm is used to measure the voltage drop across the 3000 ohm resistor. Determine the % difference in the voltmeter reading that is observed when compared to the true voltage across 3000 ohm resistor when the voltmeter is not connected.\n(b) In the circuit given, consider R₁ = r, R₂ = 2r and power supply of voltage V.\nDetermine the power consumed by the circuit in each of the following instances:\ni. when the switch is open\nii. when the switch is closed\niii. while the switch is closed, the resistor R₂ is heated so that its resistance is doubled.",
+    "questionText": "(a) In the given dc circuit, a voltmeter whose resistance is 6000 Ω is used to measure the voltage drop across the 3000 Ω resistor. Determine the % difference in the voltmeter reading that is observed when compared to the true voltage across 3000 Ω resistor when the voltmeter is not connected.\n(b) In the circuit given, consider R₁ = r, R₂ = 2r and power supply of voltage V.\nDetermine the power consumed by the circuit in each of the following instances:\ni. when the switch is open\nii. when the switch is closed\niii. while the switch is closed, the resistor R₂ is heated so that its resistance is doubled.",
     "solutionSteps": [
       "[1 mark] (a) True voltage across 3000 Ω resistor without voltmeter: V = [3000/(1000 + 3000 + 1000)] × 50 = 30 V.",
       "[1½ marks] With 6000 Ω voltmeter in parallel with 3000 Ω, effective resistance = (6000×3000)/(6000+3000) = 2000 Ω; voltmeter reading V' = [2000/(1000 + 2000 + 1000)] × 50 = 25 V.",
       "[1 mark] Percentage difference = [(V' − V)/V] × 100 = [(25 − 30)/30] × 100 = −16.6% (16.6% lesser than true voltage).",
       "[½ mark] (b)(i) Switch open: Power₁ = V²/R₁ = V²/r.",
-      "[½ mark] (b)(ii) Switch closed: Power₂ = V²/R_eq = 3V²/(2r).",
+      "[½ mark] (b)(ii) Switch closed: Power₂ = V²/\\(R_{\\mathrm{eq}}\\) = 3V²/(2r).",
       "[½ mark] (b)(iii) When R₂ is heated to 4r: Power₃ = 5V²/(4r)."
     ],
     "finalAnswer": "(a) −16.6% (16.6% lesser); (b)(i) V²/r; (b)(ii) 3V²/(2r); (b)(iii) 5V²/(4r)",
@@ -96,10 +96,10 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Two copper wires, P and Q of the same area of cross-section are joined in parallel. The combination of wires is connected across a battery of potential difference V. If the length of the wires, P and Q are in the ratio 1:2, find the ratio of drift velocities of electrons in wires P and Q.",
     "solutionSteps": [
-      "[½ mark] Since wires are in parallel, V is the same across both; using I = neAv_d and V = RI = (ρL/A)I.",
-      "[½ mark] For wire P: V = (ρL₁/A)(neAv_d1) ... (i).",
-      "[½ mark] For wire Q: V = (ρL₂/A)(neAv_d2) ... (ii).",
-      "[½ mark] Equating (i) and (ii): L₁ v_d1 = L₂ v_d2 ⇒ v_d1 / v_d2 = L₂ / L₁ = 2 / 1 (ratio is 2 : 1)."
+      "[½ mark] Since wires are in parallel, V is the same across both; using I = neA\\(v_{d}\\) and V = RI = (ρL/A)I.",
+      "[½ mark] For wire P: V = (ρL₁/A)(neA\\(v_{\\mathrm{d1}}\\)) ... (i).",
+      "[½ mark] For wire Q: V = (ρL₂/A)(neA\\(v_{\\mathrm{d2}}\\)) ... (ii).",
+      "[½ mark] Equating (i) and (ii): L₁ \\(v_{\\mathrm{d1}}\\) = L₂ \\(v_{\\mathrm{d2}}\\) ⇒ \\(v_{\\mathrm{d1}}\\) / \\(v_{\\mathrm{d2}}\\) = L₂ / L₁ = 2 / 1 (ratio is 2 : 1)."
     ],
     "finalAnswer": "2 : 1",
     "isCompetencyBased": false,
@@ -524,7 +524,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Two batteries B₁ and B₂ of the same emfs are used to light up a 10 ohm bulb independently. The bulb glows brighter when connected to battery B₂ than when connected to battery B₁. Internal resistances of B₁ and B₂ are 2 ohm and 1 ohm respectively. Determine the ratio of the power delivered to the bulb by B₁ to the power delivered by B₂.",
+    "questionText": "Two batteries B₁ and B₂ of the same emfs are used to light up a 10 Ω bulb independently. The bulb glows brighter when connected to battery B₂ than when connected to battery B₁. Internal resistances of B₁ and B₂ are 2 Ω and 1 Ω respectively. Determine the ratio of the power delivered to the bulb by B₁ to the power delivered by B₂.",
     "solutionSteps": [
       "[½ mark] P₁ / P₂ = (I₁²R) / (I₂²R), where R is the resistance of the bulb and I₁, I₂ are the currents flowing through the bulb when connected to B₁ and B₂ respectively.",
       "[½ mark] I₁ = V / (R + r₁) = V / (10 + 2) = V / 12",
@@ -549,9 +549,9 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "questionText": "In the circuit containing two cells of emfs 30 V and 10 V, determine which of the two points, P or Q is at higher potential.",
     "solutionSteps": [
       "[1 mark] Applying Kirchhoff's rule (in clockwise direction): 30 − 30I − 10 − 15I − 5I − 10I = 0 ⇒ I = 1/3 A",
-      "[1 mark] Calculating across points P and Q: V_P − V_Q = −30 + 30 × (1/3) = −20 V ⇒ V_Q = V_P + 20 ⇒ V_Q > V_P (point Q is at higher potential)"
+      "[1 mark] Calculating across points P and Q: \\(V_{P}\\) − \\(V_{Q}\\) = −30 + 30 × (1/3) = −20 V ⇒ \\(V_{Q}\\) = \\(V_{P}\\) + 20 ⇒ \\(V_{Q}\\) > \\(V_{P}\\) (point Q is at higher potential)"
     ],
-    "finalAnswer": "Point Q is at higher potential (V_Q > V_P).",
+    "finalAnswer": "Point Q is at higher potential (\\(V_{Q}\\) > \\(V_{P}\\)).",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q51",
     "requiresDiagram": true,
@@ -589,7 +589,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "In an electric circuit shown, a network of resistors is connected across a cell of emf 2V and internal resistance 0.5 ohm\n(a) What is the total current drawn from the battery by the circuit?\n(b) What is the power consumed by the circuit from the battery?",
+    "questionText": "In an electric circuit shown, a network of resistors is connected across a cell of emf 2V and internal resistance 0.5 Ω\n(a) What is the total current drawn from the battery by the circuit?\n(b) What is the power consumed by the circuit from the battery?",
     "solutionSteps": [
       "[1 mark] (a) Equivalent network simplifies to three parallel branches of 4 Ω, (4 Ω + 4 Ω) in parallel with (4 Ω + 4 Ω) giving 4 Ω, and 4 Ω, so R_eq = 4/3 Ω; Total resistance = 4/3 Ω + 0.5 Ω = 11/6 Ω",
       "[1 mark] V = RI ⇒ current drawn from the cell I = 2 × 6 / 11 = 12/11 A ≈ 1.1 A",
@@ -798,7 +798,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     ],
     "answer": "420 Ω",
     "solutionSteps": [
-      "[1 mark] Option C: The two 10 Ω resistors in parallel give 5 Ω, which in series with 55 Ω gives 60 Ω; since the 16 V supply splits equally (8 V across 60 Ω and 8 V across the parallel combination of 70 Ω and R_V), 70R_V/(70 + R_V) = 60 Ω, giving R_V = 420 Ω."
+      "[1 mark] Option C: The two 10 Ω resistors in parallel give 5 Ω, which in series with 55 Ω gives 60 Ω; since the 16 V supply splits equally (8 V across 60 Ω and 8 V across the parallel combination of 70 Ω and \\(R_{V}\\)), 70\\(R_{V}\\)/(70 + \\(R_{V}\\)) = 60 Ω, giving \\(R_{V}\\) = 420 Ω."
     ],
     "finalAnswer": "420 Ω",
     "isCompetencyBased": false,
@@ -826,7 +826,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     ],
     "answer": "I",
     "solutionSteps": [
-      "[1 mark] Option A: Since P = V²/R_eq for a constant 10 V battery, power dissipated is maximum when equivalent resistance R_eq is minimum, which occurs in combination I (all three resistors in parallel)."
+      "[1 mark] Option A: Since P = V²/\\(R_{\\mathrm{eq}}\\) for a constant 10 V battery, power dissipated is maximum when equivalent resistance R_eq is minimum, which occurs in combination I (all three resistors in parallel)."
     ],
     "finalAnswer": "I",
     "isCompetencyBased": true,
@@ -847,16 +847,16 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "If the ammeter reading in the given circuit is zero, find the value of the resistance R.",
     "options": [
-      "50 ohm",
-      "100 ohm",
-      "150 ohm",
-      "200 ohm"
+      "50 Ω",
+      "100 Ω",
+      "150 Ω",
+      "200 Ω"
     ],
-    "answer": "150 ohm",
+    "answer": "150 Ω",
     "solutionSteps": [
       "[1 mark] Option C: Zero ammeter reading implies the potential difference across the 100 Ω resistor equals 4 V, so current through the main loop is 4/100 = 0.04 A, and R = (10 − 4)/0.04 = 150 Ω."
     ],
-    "finalAnswer": "150 ohm",
+    "finalAnswer": "150 Ω",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q34",
     "requiresDiagram": true,
@@ -958,7 +958,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Eva needs a 3 V power supply for her electronic circuit experiment. There is a 10 V battery in the lab that she can use. Eva decides to make a voltage divider using this battery and two different resistors, the larger value resistor being 300 ohm.\nWhat value of the smaller resistor should Eva use to make the desired voltage divider?",
+    "questionText": "Eva needs a 3 V power supply for her electronic circuit experiment. There is a 10 V battery in the lab that she can use. Eva decides to make a voltage divider using this battery and two different resistors, the larger value resistor being 300 Ω.\nWhat value of the smaller resistor should Eva use to make the desired voltage divider?",
     "solutionSteps": [
       "[½ mark] Two resistors R₁ (= 300 Ω) and R₂ are connected in series; across the larger resistor, V₁ = IR₁ ⇒ 7 = 300I ... (1)",
       "[½ mark] Across the combination of two resistors, 10 = (R₁ + R₂)I ... (2)",
@@ -979,7 +979,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A flashlight uses two batteries, each of emf 2 V and internal resistance 0.1 ohm, in series. The flashlight bulb has a resistance of 10 ohm.\n(a) What is the current drawn by the flashlight bulb?\n(b) How much power is dissipated through the flashlight bulb?\n(c) If the two batteries have zero internal resistances, will the power dissipated through the flashlight bulb be more or less? Calculate the difference.",
+    "questionText": "A flashlight uses two batteries, each of emf 2 V and internal resistance 0.1 Ω, in series. The flashlight bulb has a resistance of 10 Ω.\n(a) What is the current drawn by the flashlight bulb?\n(b) How much power is dissipated through the flashlight bulb?\n(c) If the two batteries have zero internal resistances, will the power dissipated through the flashlight bulb be more or less? Calculate the difference.",
     "solutionSteps": [
       "[1 mark] (a) Total emf = 2 + 2 = 4 V; total resistance = 0.1 + 0.1 + 10 = 10.2 Ω; current I = V/R = 4/10.2 A (≈ 0.39 A).",
       "[1 mark] (b) Power dissipated through the flashlight bulb = I²R = (4/10.2)² × 10 = 1.52 W (accept 1.52 W to 1.54 W depending on rounding).",
@@ -1047,7 +1047,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Rene uses a portable electric lamp to light up her keyboard when working on her computer at night. The lamp consists of two small bulbs each of resistance 2 ohm connected in series and is powered by a 20 V battery.\n(a) How much current is drawn by the portable lamp?\n(b) Each of the two bulbs in the portable lamp is rated for continuous use of 10 hours only before they burn out. If the battery can supply total energy of 4000 kJ, which of the two occurs first: the lamp burns out or the battery drains out? Show the working.",
+    "questionText": "Rene uses a portable electric lamp to light up her keyboard when working on her computer at night. The lamp consists of two small bulbs each of resistance 2 Ω connected in series and is powered by a 20 V battery.\n(a) How much current is drawn by the portable lamp?\n(b) Each of the two bulbs in the portable lamp is rated for continuous use of 10 hours only before they burn out. If the battery can supply total energy of 4000 kJ, which of the two occurs first: the lamp burns out or the battery drains out? Show the working.",
     "solutionSteps": [
       "[1 mark] (a) Resistance of the lamp R = 2 + 2 = 4 Ω; current I = V/R = 20/4 = 5 A.",
       "[1 mark] (b) Energy consumed by the lamp in one second = VI = 20 × 5 = 100 J; 4000 kJ of battery energy will last for 4000000/100 = 40000 s ≈ 11 hours, so the bulbs burn out before the battery drains out."
@@ -1067,7 +1067,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "In the given network of resistors, the 16-ohm resistor burns out as soon as it begins to dissipate 100 W of power.\nWhat MAXIMUM voltage can be applied across terminals A and B, in order to avoid the burn out of the 16-ohm resistor?",
+    "questionText": "In the given network of resistors, the 16-Ω resistor burns out as soon as it begins to dissipate 100 W of power.\nWhat MAXIMUM voltage can be applied across terminals A and B, in order to avoid the burn out of the 16-Ω resistor?",
     "solutionSteps": [
       "[½ mark] Maximum voltage across 16 Ω resistor: P = V₁²/R₁ ⇒ V₁ = √(PR₁) = √(100 × 16) = 40 V.",
       "[1 mark] Equivalent resistance R₂ across C and D: R₂ = 5/8 Ω.",
@@ -1094,7 +1094,7 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "questionText": "Determine the equivalent resistance of the following combination of resistors. Show the working (include diagrams if required).",
     "solutionSteps": [
       "[1 mark] Diagram: From symmetry, terminals C and D are at the same potential, so the network reduces to four parallel branches between A and B: 5 Ω, 6 Ω (3 Ω + 3 Ω), 4 Ω (2 Ω + 2 Ω), and 4 Ω (2 Ω + 2 Ω).",
-      "[1 mark] 1/R_eq = 1/5 + 1/6 + 1/4 + 1/4 = 13/15 ⇒ R_eq = 15/13 Ω."
+      "[1 mark] 1/\\(R_{\\mathrm{eq}}\\) = 1/5 + 1/6 + 1/4 + 1/4 = 13/15 ⇒ R_eq = 15/13 Ω."
     ],
     "finalAnswer": "15/13 Ω",
     "isCompetencyBased": false,
@@ -1116,8 +1116,8 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A Wheatstone's bridge employs 5 resistors as shown. Find the value of n that will ensure that the bridge is always in a balanced condition, irrespective of the value of r.",
     "solutionSteps": [
-      "[1 mark] For the parallel combination of r and r/n in one arm: 1/r_eq = 1/r + n/r = (1 + n)/r ⇒ r_eq = r/(1 + n).",
-      "[1 mark] For balanced condition: 12/8 = 3/2 = r/r_eq = r(1 + n)/r ⇒ 3/2 = 1 + n ⇒ n = 1/2."
+      "[1 mark] For the parallel combination of r and r/n in one arm: 1/\\(r_{\\mathrm{eq}}\\) = 1/r + n/r = (1 + n)/r ⇒ \\(r_{\\mathrm{eq}}\\) = r/(1 + n).",
+      "[1 mark] For balanced condition: 12/8 = 3/2 = r/\\(r_{\\mathrm{eq}}\\) = r(1 + n)/r ⇒ 3/2 = 1 + n ⇒ n = 1/2."
     ],
     "finalAnswer": "n = 1/2",
     "isCompetencyBased": true,
@@ -1136,11 +1136,11 @@ export const C12P_CURRENT_ELECTRICITY_CBQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Determine the value of R in the given network for each of the conditions separately.\ni. If V_B − V_D = 8 V\nii. If V_A − V_C = 8 V",
+    "questionText": "Determine the value of R in the given network for each of the conditions separately.\ni. If \\(V_{B}\\) − \\(V_{D}\\) = 8 V\nii. If \\(V_{A}\\) − \\(V_{C}\\) = 8 V",
     "solutionSteps": [
-      "[1 mark] i. For V_B − V_D = 8 V: let i be the current in the anticlockwise direction; applying voltage rule along arm BAD: −3i − 5 = −8 ⇒ i = 1 A.",
+      "[1 mark] i. For \\(V_{B}\\) − \\(V_{D}\\) = 8 V: let i be the current in the anticlockwise direction; applying voltage rule along arm BAD: −3i − 5 = −8 ⇒ i = 1 A.",
       "[1 mark] Applying voltage rule along arm BCD: −10 + iR = −8 ⇒ −10 + R = −8 ⇒ R = 2 Ω.",
-      "[1 mark] ii. For V_A − V_C = 8 V: let i' be the current in the anticlockwise direction; applying voltage rule along arm ABC: 3i' − 10 = −8 ⇒ i' = 2/3 A.",
+      "[1 mark] ii. For \\(V_{A}\\) − \\(V_{C}\\) = 8 V: let i' be the current in the anticlockwise direction; applying voltage rule along arm ABC: 3i' − 10 = −8 ⇒ i' = 2/3 A.",
       "[1 mark] Applying voltage rule along arm ADC: −5 − i'R = −8 ⇒ −5 − 2R/3 = −8 ⇒ R = 9/2 Ω."
     ],
     "finalAnswer": "i. R = 2 Ω; ii. R = 9/2 Ω (4.5 Ω)",

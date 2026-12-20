@@ -147,10 +147,10 @@ export const C12P_DUAL_NATURE_SQP: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An α-particle and a proton are accelerated through same potential difference. Find the ratio (v_α/v_p) of velocities acquired by two particles.",
+    "questionText": "An α-particle and a proton are accelerated through same potential difference. Find the ratio (\\(v_{α}\\)/v_p) of velocities acquired by two particles.",
     "solutionSteps": [
-      "[1 mark] Gain in kinetic energy = qV: ½m_pv_p² = q_pV and ½m_αv_α² = q_αV",
-      "[1 mark] v_α/v_p = √[(q_α/q_p)(m_p/m_α)] = √[(2)(1/4)] = 1/√2, so v_α : v_p = 1 : √2"
+      "[1 mark] Gain in kinetic energy = qV: ½\\(m_{p}\\)\\(v_{p}\\)² = \\(q_{p}\\)V and ½\\(m_{α}\\)\\(v_{α}\\)² = \\(q_{α}\\)V",
+      "[1 mark] \\(v_{α}\\)/v_p = √[(\\(q_{α}\\)/q_p)(m_p/\\(m_{α}\\))] = √[(2)(1/4)] = 1/√2, so \\(v_{α}\\) : v_p = 1 : √2"
     ],
     "finalAnswer": "1 : √2",
     "isCompetencyBased": false,
@@ -211,10 +211,10 @@ export const C12P_DUAL_NATURE_SQP: C12PRow[] = [
     "questionText": "a) Explain de-Broglie argument to propose his hypothesis. Show that de-Broglie wavelength of photon equals electromagnetic radiation.\nb) If, deuterons and alpha particle are accelerated through same potential, find the ratio of the associated de-Broglie wavelengths of two.",
     "solutionSteps": [
       "[1 mark] (a) De Broglie reasoned that nature is symmetrical: if radiation shows a dual (wave and particle) nature, matter should also do so",
-      "[1 mark] λ = h/p; for a photon p = E/c = hν/c = h/λ_EM, so h/p = c/ν = λ_EM, the wavelength of the electromagnetic radiation",
-      "[1 mark] (b) λ = h/√(2mqV): λ_d/λ_α = √(m_αq_α/m_dq_d) = √(8/2) = 2, i.e. 2 : 1 (alpha particle has the shorter wavelength)"
+      "[1 mark] λ = h/p; for a photon p = E/c = hν/c = h/\\(λ_{\\mathrm{EM}}\\), so h/p = c/ν = \\(λ_{\\mathrm{EM}}\\), the wavelength of the electromagnetic radiation",
+      "[1 mark] (b) λ = h/√(2mqV): \\(λ_{d}\\)/\\(λ_{α}\\) = √(\\(m_{α}\\)\\(q_{α}\\)/\\(m_{d}\\)\\(q_{d}\\)) = √(8/2) = 2, i.e. 2 : 1 (alpha particle has the shorter wavelength)"
     ],
-    "finalAnswer": "λ_d : λ_α = 2 : 1",
+    "finalAnswer": "\\(λ_{d}\\) : \\(λ_{α}\\) = 2 : 1",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2020-21 · Q28"
   },

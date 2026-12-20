@@ -86,10 +86,10 @@ export const C12P_RAY_OPTICS_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "An infinitely long cylinder of radius R is made of an unusual exotic material with refractive index −1 (Fig. 9.7). The cylinder is placed between two planes whose normals are along the y direction. The centre of the cylinder O lies along the y-axis. A narrow laser beam is directed along the y direction from the lower plate. The laser source is at a horizontal distance x from the diameter in the y direction. Find the range of x such that light emitted from the lower plane does not reach the upper plane.",
     "solutionSteps": [
-      "[1 mark] With n = −1, the refracted angle is the negative of the incidence angle at each surface (θ_r = −θ_i, θ_r′ = θ_i).",
-      "[1 mark] Following the ray through the cylinder, its total deviation from the incident direction is 4θᵢ.",
-      "[1 mark] The ray does not reach the upper plate if π/2 ≤ 4θᵢ ≤ 3π/2, i.e. π/8 ≤ θᵢ ≤ 3π/8.",
-      "[1 mark] For a vertical ray at distance x from the axis, sin θᵢ = x/R.",
+      "[1 mark] With n = −1, the refracted angle is the negative of the incidence angle at each surface (\\(θ_{r}\\) = −\\(θ_{i}\\), \\(θ_{r}\\)′ = \\(θ_{i}\\)).",
+      "[1 mark] Following the ray through the cylinder, its total deviation from the incident direction is 4\\(θ_{i}\\).",
+      "[1 mark] The ray does not reach the upper plate if π/2 ≤ 4\\(θ_{i}\\) ≤ 3π/2, i.e. π/8 ≤ \\(θ_{i}\\) ≤ 3π/8.",
+      "[1 mark] For a vertical ray at distance x from the axis, sin \\(θ_{i}\\) = x/R.",
       "[1 mark] So R sin(π/8) ≤ x ≤ R sin(3π/8)."
     ],
     "finalAnswer": "R sin(π/8) ≤ x ≤ R sin(3π/8)",

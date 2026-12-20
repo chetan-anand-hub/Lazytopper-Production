@@ -38,10 +38,10 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A pure inductor of 25.0 mH is connected to a source of 220 V. Find the inductive reactance and rms current in the circuit if the frequency of the source is 50 Hz.",
     "solutionSteps": [
-      "[1 mark] X_L = 2πνL = 2 × 3.14 × 50 × 25 × 10⁻³ = 7.85 Ω.",
-      "[1 mark] I = V/X_L = 220/7.85 ≈ 28 A."
+      "[1 mark] \\(X_{L}\\) = 2πνL = 2 × 3.14 × 50 × 25 × 10⁻³ = 7.85 Ω.",
+      "[1 mark] I = V/\\(X_{L}\\) = 220/7.85 ≈ 28 A."
     ],
-    "finalAnswer": "X_L = 7.85 Ω, I = 28 A",
+    "finalAnswer": "\\(X_{L}\\) = 7.85 Ω, I = 28 A",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 7, Example 7.2"
   },
@@ -78,11 +78,11 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 15.0 μF capacitor is connected to a 220 V, 50 Hz source. Find the capacitive reactance and the current (rms and peak) in the circuit. If the frequency is doubled, what happens to the capacitive reactance and the current?",
     "solutionSteps": [
-      "[1 mark] X_C = 1/(2πνC) = 1/(2π × 50 × 15.0 × 10⁻⁶) ≈ 212 Ω.",
-      "[1 mark] I_rms = V/X_C = 220/212 = 1.04 A; I_peak = √2 × 1.04 = 1.47 A (leading the voltage by π/2).",
-      "[1 mark] If the frequency is doubled, X_C is halved and the current is doubled."
+      "[1 mark] \\(X_{C}\\) = 1/(2πνC) = 1/(2π × 50 × 15.0 × 10⁻⁶) ≈ 212 Ω.",
+      "[1 mark] I_rms = V/\\(X_{C}\\) = 220/212 = 1.04 A; I_peak = √2 × 1.04 = 1.47 A (leading the voltage by π/2).",
+      "[1 mark] If the frequency is doubled, \\(X_{C}\\) is halved and the current is doubled."
     ],
-    "finalAnswer": "X_C = 212 Ω, I_rms = 1.04 A, I_peak = 1.47 A; doubling the frequency halves X_C and doubles the current",
+    "finalAnswer": "\\(X_{C}\\) = 212 Ω, I_rms = 1.04 A, I_peak = 1.47 A; doubling the frequency halves \\(X_{C}\\) and doubles the current",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 7, Example 7.4"
   },
@@ -99,7 +99,7 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A light bulb and an open coil inductor are connected to an ac source through a key as shown in Fig. 7.9. The switch is closed and after sometime, an iron rod is inserted into the interior of the inductor. The glow of the light bulb (a) increases; (b) decreases; (c) is unchanged, as the iron rod is inserted. Give your answer with reasons.",
     "solutionSteps": [
-      "[1 mark] The iron rod is magnetised and increases the field inside the coil, so L and the reactance X_L = ωL increase.",
+      "[1 mark] The iron rod is magnetised and increases the field inside the coil, so L and the reactance \\(X_{L}\\) = ωL increase.",
       "[1 mark] A larger share of the applied voltage appears across the inductor, so the voltage across the bulb falls and its glow decreases."
     ],
     "finalAnswer": "(b) decreases",
@@ -121,13 +121,13 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistor of 200 Ω and a capacitor of 15.0 μF are connected in series to a 220 V, 50 Hz ac source. (a) Calculate the current in the circuit; (b) Calculate the voltage (rms) across the resistor and the capacitor. Is the algebraic sum of these voltages more than the source voltage? If yes, resolve the paradox.",
     "solutionSteps": [
-      "[1 mark] X_C = 1/(2πνC) = 212.3 Ω, so Z = √(200² + 212.3²) ≈ 291.5 Ω.",
+      "[1 mark] \\(X_{C}\\) = 1/(2πνC) = 212.3 Ω, so Z = √(200² + 212.3²) ≈ 291.5 Ω.",
       "[1 mark] (a) I = V/Z = 220/291.5 ≈ 0.755 A.",
-      "[1 mark] (b) V_R = IR = 0.755 × 200 = 151 V; V_C = IX_C = 0.755 × 212.3 = 160.3 V.",
+      "[1 mark] (b) \\(V_{R}\\) = IR = 0.755 × 200 = 151 V; \\(V_{C}\\) = I\\(X_{C}\\) = 0.755 × 212.3 = 160.3 V.",
       "[1 mark] Their algebraic sum, 311.3 V, is more than the source voltage of 220 V.",
       "[1 mark] The two voltages are 90° out of phase and must be added as phasors: √(151² + 160.3²) = 220 V, which resolves the paradox."
     ],
-    "finalAnswer": "(a) 0.755 A (b) V_R = 151 V, V_C = 160.3 V; their sum (311.3 V) exceeds 220 V because the voltages are out of phase by 90°; their phasor sum is 220 V",
+    "finalAnswer": "(a) 0.755 A (b) \\(V_{R}\\) = 151 V, \\(V_{C}\\) = 160.3 V; their sum (311.3 V) exceeds 220 V because the voltages are out of phase by 90°; their phasor sum is 220 V",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 7, Example 7.6"
   },
@@ -165,9 +165,9 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A sinusoidal voltage of peak value 283 V and frequency 50 Hz is applied to a series LCR circuit in which R = 3 Ω, L = 25.48 mH, and C = 796 μF. Find (a) the impedance of the circuit; (b) the phase difference between the voltage across the source and the current; (c) the power dissipated in the circuit; and (d) the power factor.",
     "solutionSteps": [
-      "[1 mark] X_L = 2πνL = 2 × 3.14 × 50 × 25.48 × 10⁻³ ≈ 8 Ω; X_C = 1/(2πνC) ≈ 4 Ω.",
-      "[1 mark] (a) Z = √(R² + (X_L − X_C)²) = √(3² + 4²) = 5 Ω.",
-      "[1 mark] (b) φ = tan⁻¹((X_C − X_L)/R) = tan⁻¹(−4/3) = −53.1°: the current lags the voltage.",
+      "[1 mark] \\(X_{L}\\) = 2πνL = 2 × 3.14 × 50 × 25.48 × 10⁻³ ≈ 8 Ω; \\(X_{C}\\) = 1/(2πνC) ≈ 4 Ω.",
+      "[1 mark] (a) Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) = √(3² + 4²) = 5 Ω.",
+      "[1 mark] (b) φ = tan⁻¹((\\(X_{C}\\) − \\(X_{L}\\))/R) = tan⁻¹(−4/3) = −53.1°: the current lags the voltage.",
       "[1 mark] (c) I = v_m/(√2 Z) = 283/(1.414 × 5) ≈ 40 A; P = I²R = 40² × 3 = 4800 W.",
       "[1 mark] (d) Power factor cos φ = cos 53.1° = 0.6."
     ],
@@ -269,8 +269,8 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 44 mH inductor is connected to 220 V, 50 Hz ac supply. Determine the rms value of the current in the circuit.",
     "solutionSteps": [
-      "[1 mark] X_L = 2πνL = 2π × 50 × 44 × 10⁻³ ≈ 13.8 Ω.",
-      "[1 mark] I = V/X_L = 220/13.8 ≈ 15.9 A."
+      "[1 mark] \\(X_{L}\\) = 2πνL = 2π × 50 × 44 × 10⁻³ ≈ 13.8 Ω.",
+      "[1 mark] I = V/\\(X_{L}\\) = 220/13.8 ≈ 15.9 A."
     ],
     "finalAnswer": "15.9 A",
     "isCompetencyBased": false,
@@ -289,8 +289,8 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 60 μF capacitor is connected to a 110 V, 60 Hz ac supply. Determine the rms value of the current in the circuit.",
     "solutionSteps": [
-      "[1 mark] X_C = 1/(2πνC) = 1/(2π × 60 × 60 × 10⁻⁶) ≈ 44.2 Ω.",
-      "[1 mark] I = V/X_C = 110/44.2 ≈ 2.49 A."
+      "[1 mark] \\(X_{C}\\) = 1/(2πνC) = 1/(2π × 60 × 60 × 10⁻⁶) ≈ 44.2 Ω.",
+      "[1 mark] I = V/\\(X_{C}\\) = 110/44.2 ≈ 2.49 A."
     ],
     "finalAnswer": "2.49 A",
     "isCompetencyBased": false,
@@ -351,11 +351,11 @@ export const C12P_ALTERNATING_CURRENT_NCERT: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) ω₀ = 1/√(LC) = 1/√(5.0 × 80 × 10⁻⁶) = 50 rad s⁻¹.",
       "[1 mark] (b) At resonance Z = R = 40 Ω; I_rms = 230/40 = 5.75 A, amplitude = √2 × 5.75 ≈ 8.1 A.",
-      "[1 mark] (c) V_L = I_rmsω₀L = 5.75 × 50 × 5 = 1437.5 V.",
-      "[1 mark] V_C = I_rms/(ω₀C) = 5.75/(50 × 80 × 10⁻⁶) = 1437.5 V; V_R = I_rmsR = 230 V.",
-      "[1 mark] Across the LC combination: V_LC = I_rms(ω₀L − 1/(ω₀C)) = 0, since ω₀L = 1/(ω₀C) at resonance."
+      "[1 mark] (c) \\(V_{L}\\) = I_rmsω₀L = 5.75 × 50 × 5 = 1437.5 V.",
+      "[1 mark] \\(V_{C}\\) = I_rms/(ω₀C) = 5.75/(50 × 80 × 10⁻⁶) = 1437.5 V; \\(V_{R}\\) = \\(I_{\\mathrm{rms}}\\)R = 230 V.",
+      "[1 mark] Across the LC combination: \\(V_{\\mathrm{LC}}\\) = I_rms(ω₀L − 1/(ω₀C)) = 0, since ω₀L = 1/(ω₀C) at resonance."
     ],
-    "finalAnswer": "(a) 50 rad s⁻¹ (b) 40 Ω, 8.1 A (c) V_L = 1437.5 V, V_C = 1437.5 V, V_R = 230 V; V_LC = I(ω₀L − 1/(ω₀C)) = 0",
+    "finalAnswer": "(a) 50 rad s⁻¹ (b) 40 Ω, 8.1 A (c) \\(V_{L}\\) = 1437.5 V, \\(V_{C}\\) = 1437.5 V, \\(V_{R}\\) = 230 V; \\(V_{\\mathrm{LC}}\\) = I(ω₀L − 1/(ω₀C)) = 0",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 7, Exercise 7.8",
     "requiresDiagram": true,

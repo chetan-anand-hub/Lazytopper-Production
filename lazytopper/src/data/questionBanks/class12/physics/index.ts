@@ -19,6 +19,7 @@ import { C12P_CURRENT_ELECTRICITY_SQP } from "./current-electricity.sqp";
 import { C12P_CURRENT_ELECTRICITY_CBQ } from "./current-electricity.cbq";
 import { C12P_CURRENT_ELECTRICITY_NCERT } from "./current-electricity.ncert";
 import { C12P_CURRENT_ELECTRICITY_EXEMPLAR } from "./current-electricity.exemplar";
+import { C12P_CURRENT_ELECTRICITY_AUTHORED } from "./current-electricity.authored";
 import { C12P_DUAL_NATURE_PYQ } from "./dual-nature.pyq";
 import { C12P_DUAL_NATURE_SQP } from "./dual-nature.sqp";
 import { C12P_DUAL_NATURE_CBQ } from "./dual-nature.cbq";
@@ -29,6 +30,7 @@ import { C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP } from "./electric-charges-and-fie
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ } from "./electric-charges-and-fields.cbq";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT } from "./electric-charges-and-fields.ncert";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR } from "./electric-charges-and-fields.exemplar";
+import { C12P_ELECTRIC_CHARGES_AND_FIELDS_AUTHORED } from "./electric-charges-and-fields.authored";
 import { C12P_ELECTROMAGNETIC_INDUCTION_PYQ } from "./electromagnetic-induction.pyq";
 import { C12P_ELECTROMAGNETIC_INDUCTION_SQP } from "./electromagnetic-induction.sqp";
 import { C12P_ELECTROMAGNETIC_INDUCTION_CBQ } from "./electromagnetic-induction.cbq";
@@ -44,6 +46,7 @@ import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP } from "./electrostati
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ } from "./electrostatic-potential-and-capacitance.cbq";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_NCERT } from "./electrostatic-potential-and-capacitance.ncert";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR } from "./electrostatic-potential-and-capacitance.exemplar";
+import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_AUTHORED } from "./electrostatic-potential-and-capacitance.authored";
 import { C12P_MAGNETISM_AND_MATTER_PYQ } from "./magnetism-and-matter.pyq";
 import { C12P_MAGNETISM_AND_MATTER_SQP } from "./magnetism-and-matter.sqp";
 import { C12P_MAGNETISM_AND_MATTER_CBQ } from "./magnetism-and-matter.cbq";
@@ -91,6 +94,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_CURRENT_ELECTRICITY_CBQ,
   ...C12P_CURRENT_ELECTRICITY_NCERT,
   ...C12P_CURRENT_ELECTRICITY_EXEMPLAR,
+  ...C12P_CURRENT_ELECTRICITY_AUTHORED,
   ...C12P_DUAL_NATURE_PYQ,
   ...C12P_DUAL_NATURE_SQP,
   ...C12P_DUAL_NATURE_CBQ,
@@ -101,6 +105,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_NCERT,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR,
+  ...C12P_ELECTRIC_CHARGES_AND_FIELDS_AUTHORED,
   ...C12P_ELECTROMAGNETIC_INDUCTION_PYQ,
   ...C12P_ELECTROMAGNETIC_INDUCTION_SQP,
   ...C12P_ELECTROMAGNETIC_INDUCTION_CBQ,
@@ -116,6 +121,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_NCERT,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_EXEMPLAR,
+  ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_AUTHORED,
   ...C12P_MAGNETISM_AND_MATTER_PYQ,
   ...C12P_MAGNETISM_AND_MATTER_SQP,
   ...C12P_MAGNETISM_AND_MATTER_CBQ,

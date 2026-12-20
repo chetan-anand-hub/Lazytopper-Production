@@ -256,10 +256,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_NCERT: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In the circuit (Fig. 4.23) the current is to be measured. What is the value of the current if the ammeter shown (a) is a galvanometer with a resistance R_G = 60.00 Ω; (b) is a galvanometer described in (a) but converted to an ammeter by a shunt resistance r_s = 0.02 Ω; (c) is an ideal ammeter with zero resistance?",
+    "questionText": "In the circuit (Fig. 4.23) the current is to be measured. What is the value of the current if the ammeter shown (a) is a galvanometer with a resistance \\(R_{G}\\) = 60.00 Ω; (b) is a galvanometer described in (a) but converted to an ammeter by a shunt resistance r_s = 0.02 Ω; (c) is an ideal ammeter with zero resistance?",
     "solutionSteps": [
       "[1 mark] (a) Total resistance = 3 + 60 = 63 Ω, so I = 3/63 = 0.048 A.",
-      "[1 mark] (b) The shunted galvanometer has R_Gr_s/(R_G + r_s) ≈ 0.02 Ω; total 3.02 Ω, so I = 3/3.02 = 0.99 A.",
+      "[1 mark] (b) The shunted galvanometer has \\(R_{G}\\)\\(r_{s}\\)/(\\(R_{G}\\) + r_s) ≈ 0.02 Ω; total 3.02 Ω, so I = 3/3.02 = 0.99 A.",
       "[1 mark] (c) Ideal ammeter: I = 3/3 = 1.00 A."
     ],
     "finalAnswer": "(a) 0.048 A (b) 0.99 A (c) 1.00 A",
@@ -401,7 +401,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two long and parallel straight wires A and B carrying currents of 8.0 A and 5.0 A in the same direction are separated by a distance of 4.0 cm. Estimate the force on a 10 cm section of wire A.",
     "solutionSteps": [
-      "[1 mark] F = μ₀I_AI_Bl/(2πd) = 2 × 10⁻⁷ × 8 × 5 × 0.1/0.04.",
+      "[1 mark] F = μ₀\\(I_{A}\\)\\(I_{B}\\)l/(2πd) = 2 × 10⁻⁷ × 8 × 5 × 0.1/0.04.",
       "[1 mark] F = 2 × 10⁻⁵ N, attractive (currents in the same direction), normal to A towards B."
     ],
     "finalAnswer": "2 × 10⁻⁵ N; attractive, normal to A towards B",

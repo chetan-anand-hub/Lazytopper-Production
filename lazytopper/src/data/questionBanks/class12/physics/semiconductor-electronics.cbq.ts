@@ -144,19 +144,19 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Case study: Clipper circuits\nA half wave rectifier circuit is also known as a clipper. A clipper circuit removes either the positive half or negative half or a part of the input positive or negative cycles of the input AC signal.\nIn a typical half wave rectifier circuit, as shown in the circuit diagram, only the positive half cycles are completely removed. This circuit is also known as the Series Positive Clipper.\nSimilarly, just by reversing the diode, only the negative half cycles are removed. This is Series Negative Clipper circuit.\nNow a Series Positive Clipper circuit can be modified by including a battery as shown here.\nDuring the positive input half cycle, the diode is reverse biased by the input supply voltage V_i. But since the positive terminal of the battery is connected to p-side and the negative terminal of the battery is connected to n-side of the diode, the diode is forward biased by the battery voltage V_B.\nThat means the diode is reverse biased by the input supply voltage (V_i) and forward biased by the battery voltage (V_B). Initially, the input supply voltage V_i < V_B, so V_B dominates over the V_i. Hence, the diode is forward biased by the V_B and allows electric current through it. As a result, the signal appears at the output.\nAs soon as V_i becomes greater than V_B, the diode is reverse biased. So no current flows through the diode. As a result, input signal does not appear at the output. Instead a constant voltage = V_B appears across the output. So the clipping takes place during the positive half cycle, at the time the input V_i is greater than the V_B.\nNow consider the negative input half cycle. The diode is forward biased by both V_B and V_i. That means, during the negative half cycle, it doesn't matter whether the V_i is greater or less than the V_B, the diode remains forward biased. So the complete negative half cycle appears at the output.\nThus, the series positive clipper with positive bias clips a small portion of the positive half cycles in the output.\nAnswer the following questions:\n(a) Draw the circuit diagram to represent the series clipper circuit with a negative bias.\n(b) Which part of the input ac cycle will get clipped in the case of series clipper circuit with a negative bias? Represent the clipped output waveform through this circuit.\n(c) Explain the output waveform during the positive input cycle in the series clipper circuit with a negative bias.\nOR\nExplain the output waveform during the negative input cycle in the series clipper circuit with a negative bias.",
+    "questionText": "Case study: Clipper circuits\nA half wave rectifier circuit is also known as a clipper. A clipper circuit removes either the positive half or negative half or a part of the input positive or negative cycles of the input AC signal.\nIn a typical half wave rectifier circuit, as shown in the circuit diagram, only the positive half cycles are completely removed. This circuit is also known as the Series Positive Clipper.\nSimilarly, just by reversing the diode, only the negative half cycles are removed. This is Series Negative Clipper circuit.\nNow a Series Positive Clipper circuit can be modified by including a battery as shown here.\nDuring the positive input half cycle, the diode is reverse biased by the input supply voltage V_i. But since the positive terminal of the battery is connected to p-side and the negative terminal of the battery is connected to n-side of the diode, the diode is forward biased by the battery voltage \\(V_{B}\\).\nThat means the diode is reverse biased by the input supply voltage (V_i) and forward biased by the battery voltage (\\(V_{B}\\)). Initially, the input supply voltage V_i < \\(V_{B}\\), so \\(V_{B}\\) dominates over the V_i. Hence, the diode is forward biased by the \\(V_{B}\\) and allows electric current through it. As a result, the signal appears at the output.\nAs soon as V_i becomes greater than \\(V_{B}\\), the diode is reverse biased. So no current flows through the diode. As a result, input signal does not appear at the output. Instead a constant voltage = \\(V_{B}\\) appears across the output. So the clipping takes place during the positive half cycle, at the time the input V_i is greater than the \\(V_{B}\\).\nNow consider the negative input half cycle. The diode is forward biased by both \\(V_{B}\\) and V_i. That means, during the negative half cycle, it doesn't matter whether the V_i is greater or less than the \\(V_{B}\\), the diode remains forward biased. So the complete negative half cycle appears at the output.\nThus, the series positive clipper with positive bias clips a small portion of the positive half cycles in the output.\nAnswer the following questions:\n(a) Draw the circuit diagram to represent the series clipper circuit with a negative bias.\n(b) Which part of the input ac cycle will get clipped in the case of series clipper circuit with a negative bias? Represent the clipped output waveform through this circuit.\n(c) Explain the output waveform during the positive input cycle in the series clipper circuit with a negative bias.\nOR\nExplain the output waveform during the negative input cycle in the series clipper circuit with a negative bias.",
     "solutionSteps": [
-      "[1½ marks] (a) Diagram: Series negative clipper with negative bias showing AC input V_i, diode D pointing towards load resistor R_L, battery V_B in series with R_L (negative terminal connected to R_L and positive terminal to ground/return), and output V_0 across R_L and V_B, with + and − voltage labels.",
+      "[1½ marks] (a) Diagram: Series negative clipper with negative bias showing AC input V_i, diode D pointing towards load resistor \\(R_{L}\\), battery \\(V_{B}\\) in series with \\(R_{L}\\) (negative terminal connected to \\(R_{L}\\) and positive terminal to ground/return), and output \\(V_{0}\\) across \\(R_{L}\\) and \\(V_{B}\\), with + and − voltage labels.",
       "[½ mark] (b) The negative cycle of the input signal gets clipped.",
-      "[½ mark] Diagram: Output waveform showing complete positive half cycle up to +V_max and negative half cycle clipped flat at −V_B.",
-      "[1½ marks] (c) During the positive half cycle, diode D is forward biased by both V_i and V_B (½ mark). Regardless of whether V_i is greater or less than V_B, the diode remains forward biased, so the complete positive half cycle appears at the output (1 mark). (OR: During the negative half cycle, diode D is reverse biased by V_i and forward biased by V_B (½ mark). Initially when |V_i| < V_B, the diode is forward biased by V_B so the signal appears at the output; when |V_i| > V_B, the diode becomes reverse biased and no input signal appears at the output, clipping it at −V_B (1 mark).)"
+      "[½ mark] Diagram: Output waveform showing complete positive half cycle up to +V_max and negative half cycle clipped flat at −\\(V_{B}\\).",
+      "[1½ marks] (c) During the positive half cycle, diode D is forward biased by both V_i and \\(V_{B}\\) (½ mark). Regardless of whether V_i is greater or less than \\(V_{B}\\), the diode remains forward biased, so the complete positive half cycle appears at the output (1 mark). (OR: During the negative half cycle, diode D is reverse biased by V_i and forward biased by \\(V_{B}\\) (½ mark). Initially when |V_i| < \\(V_{B}\\), the diode is forward biased by \\(V_{B}\\) so the signal appears at the output; when |V_i| > \\(V_{B}\\), the diode becomes reverse biased and no input signal appears at the output, clipping it at −\\(V_{B}\\) (1 mark).)"
     ],
-    "finalAnswer": "(b) Negative half cycle gets clipped at −V_B; (c) Full positive half cycle appears at output (OR: negative half cycle appears until |V_i| > V_B, then clips).",
+    "finalAnswer": "(b) Negative half cycle gets clipped at −\\(V_{B}\\); (c) Full positive half cycle appears at output (OR: negative half cycle appears until |V_i| > \\(V_{B}\\), then clips).",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Additional Practice Questions 2022-23 · Q35",
     "requiresDiagram": true,
-    "diagramDescription": "three circuit-and-waveform sets: Series positive clipper (page 17), Series negative clipper (page 18), and Series positive clipper with positive bias V_B (page 18)",
-    "solutionFigureSpec": "Two diagrams: (1) Circuit of series negative clipper with negative bias: AC input V_i (+V_max to −V_max) connected to p-side of diode D, n-side to top of load resistor R_L, bottom of R_L to negative terminal of battery V_B, positive terminal of V_B to lower input line, output V_0 across R_L+V_B; (2) Output waveform: full positive sine half-cycle peaking at +V_max, negative half-cycle clipped horizontally at −V_B."
+    "diagramDescription": "three circuit-and-waveform sets: Series positive clipper (page 17), Series negative clipper (page 18), and Series positive clipper with positive bias \\(V_{B}\\) (page 18)",
+    "solutionFigureSpec": "Two diagrams: (1) Circuit of series negative clipper with negative bias: AC input V_i (+V_max to −V_max) connected to p-side of diode D, n-side to top of load resistor \\(R_{L}\\), bottom of \\(R_{L}\\) to negative terminal of battery \\(V_{B}\\), positive terminal of \\(V_{B}\\) to lower input line, output \\(V_{0}\\) across \\(R_{L}\\)+\\(V_{B}\\); (2) Output waveform: full positive sine half-cycle peaking at +V_max, negative half-cycle clipped horizontally at −\\(V_{B}\\)."
   },
   {
     "id": "C12P-APQ-2023-24-S1-14",
@@ -296,14 +296,14 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the energy band diagram when intrinsic semiconductor (Ge₃₂) is doped with impurity atoms of Antimony (Sb₅₁). Name the extrinsic semiconductor so obtained and majority charge carriers in it. Also what will be the ratio n_e : n_h for the semiconductor so obtained where n_e is the number density of electrons and n_h is the number density of holes?",
     "solutionSteps": [
-      "[1 mark] Diagram: Energy band diagram of an n-type semiconductor at T > 0 K showing conduction band (E_C), valence band (E_V), band gap (E_g), and donor energy level (E_D) just below E_C (~0.01 eV) with electrons in E_C.",
+      "[1 mark] Diagram: Energy band diagram of an n-type semiconductor at T > 0 K showing conduction band (\\(E_{C}\\)), valence band (\\(E_{V}\\)), band gap (E_g), and donor energy level (\\(E_{D}\\)) just below \\(E_{C}\\) (~0.01 eV) with electrons in \\(E_{C}\\).",
       "[1 mark] n-type semiconductor; majority charge carriers are electrons.",
       "[1 mark] The ratio n_e : n_h is much greater than 1 (n_e / n_h >> 1)."
     ],
     "finalAnswer": "n-type semiconductor; majority carriers: electrons; n_e : n_h >> 1",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q25",
-    "solutionFigureSpec": "Energy band diagram for n-type semiconductor at T > 0 K: vertical axis labelled Electron energy, upper conduction band with bottom edge E_C, lower valence band with top edge E_V, band gap E_g between them, dashed donor level E_D just below E_C (gap ≈ 0.01 eV), multiple filled dots (electrons) in conduction band and a few open circles (holes) in valence band."
+    "solutionFigureSpec": "Energy band diagram for n-type semiconductor at T > 0 K: vertical axis labelled Electron energy, upper conduction band with bottom edge \\(E_{C}\\), lower valence band with top edge \\(E_{V}\\), band gap E_g between them, dashed donor level \\(E_{D}\\) just below \\(E_{C}\\) (gap ≈ 0.01 eV), multiple filled dots (electrons) in conduction band and a few open circles (holes) in valence band."
   },
   {
     "id": "C12P-APQ-2023-24-S2-25B",
@@ -318,14 +318,14 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the energy band diagram when intrinsic semiconductor (Si₁₄) is doped with impurity atoms of Boron (B₅).\nName the extrinsic semiconductor so obtained and majority charge carriers in it. Also what will be the ratio n_e:n_h for the semiconductor so obtained where n_e is the number density of electrons and n_h is the number density of holes?",
     "solutionSteps": [
-      "[1 mark] Diagram: Energy band diagram of a p-type semiconductor at T > 0 K showing conduction band (E_C), valence band (E_V), band gap (E_g), and acceptor energy level (E_A) just above E_V (~0.01–0.05 eV) with holes in E_V.",
+      "[1 mark] Diagram: Energy band diagram of a p-type semiconductor at T > 0 K showing conduction band (\\(E_{C}\\)), valence band (\\(E_{V}\\)), band gap (E_g), and acceptor energy level (\\(E_{A}\\)) just above \\(E_{V}\\) (~0.01–0.05 eV) with holes in \\(E_{V}\\).",
       "[1 mark] p-type semiconductor; majority charge carriers are holes.",
       "[1 mark] The ratio n_e : n_h is much smaller than 1 (n_e / n_h << 1)."
     ],
     "finalAnswer": "p-type semiconductor; majority carriers: holes; n_e : n_h << 1",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q25",
-    "solutionFigureSpec": "Energy band diagram for p-type semiconductor at T > 0 K: upper conduction band with bottom edge E_C, lower valence band with top edge E_V, band gap E_g between them, dashed acceptor level E_A just above E_V (gap ≈ 0.01–0.05 eV), multiple open circles (holes) in valence band and a single electron in conduction band."
+    "solutionFigureSpec": "Energy band diagram for p-type semiconductor at T > 0 K: upper conduction band with bottom edge \\(E_{C}\\), lower valence band with top edge \\(E_{V}\\), band gap E_g between them, dashed acceptor level \\(E_{A}\\) just above \\(E_{V}\\) (gap ≈ 0.01–0.05 eV), multiple open circles (holes) in valence band and a single electron in conduction band."
   },
   {
     "id": "C12P-CFPQ1-188",
@@ -431,7 +431,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q191",
     "requiresDiagram": true,
-    "diagramDescription": "transformer with sinusoidal V_input on primary, secondary connected to D1 (pointing right) on top rail, D2 (pointing right) on bottom rail, and load resistor across output terminals V_output; four V-t waveform options A (half-wave), B (full AC), C (full-wave), D (zero flat line)"
+    "diagramDescription": "transformer with sinusoidal V_input on primary, secondary connected to D₁ (pointing right) on top rail, D₂ (pointing right) on bottom rail, and load resistor across output terminals V_output; four V-t waveform options A (half-wave), B (full AC), C (full-wave), D (zero flat line)"
   },
   {
     "id": "C12P-CFPQ1-192",
@@ -472,7 +472,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph below represents the variation of n/N_D with temperature for an extrinsic n-type semiconductor. The temperature range indicated on the X-axis is divided into three regions, Regions I, II and III.\nn: number of majority carriers\nN_D: number of donor electrons\nStudy the graph and answer the following question.\nWhich region(s) has the maximum number of unionized donor atoms?",
+    "questionText": "The graph below represents the variation of n/\\(N_{D}\\) with temperature for an extrinsic n-type semiconductor. The temperature range indicated on the X-axis is divided into three regions, Regions I, II and III.\nn: number of majority carriers\n\\(N_{D}\\): number of donor electrons\nStudy the graph and answer the following question.\nWhich region(s) has the maximum number of unionized donor atoms?",
     "options": [
       "Only region I",
       "Only region II",
@@ -481,13 +481,13 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     ],
     "answer": "Only region I",
     "solutionSteps": [
-      "[1 mark] Option A: In region I (low temperature), n/N_D < 1, meaning thermal energy is insufficient to ionize all donor atoms, so it has the maximum number of unionized donor atoms."
+      "[1 mark] Option A: In region I (low temperature), n/\\(N_{D}\\) < 1, meaning thermal energy is insufficient to ionize all donor atoms, so it has the maximum number of unionized donor atoms."
     ],
     "finalAnswer": "A",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q193",
     "requiresDiagram": true,
-    "diagramDescription": "graph of n/N_D (0 to 2.0) vs T(K) (0 to 600) divided into Region I (0–100 K, rising from 0 to 1.0), Region II (100–450 K, flat at 1.0), and Region III (>450 K, rising steeply above 1.0)"
+    "diagramDescription": "graph of n/\\(N_{D}\\) (0 to 2.0) vs T(K) (0 to 600) divided into Region I (0–100 K, rising from 0 to 1.0), Region II (100–450 K, flat at 1.0), and Region III (>450 K, rising steeply above 1.0)"
   },
   {
     "id": "C12P-CFPQ1-194",
@@ -500,7 +500,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "The graph below represents the variation of n/N_D with temperature for an extrinsic n-type semiconductor. The temperature range indicated on the X-axis is divided into three regions, Regions I, II and III.\nn: number of majority carriers\nN_D: number of donor electrons\nStudy the graph and answer the following question.\nWhich of the following relation is definitely TRUE for the semiconductor in region II? (n_e - concentration of free electrons; n_h - concentration of holes)",
+    "questionText": "The graph below represents the variation of n/\\(N_{D}\\) with temperature for an extrinsic n-type semiconductor. The temperature range indicated on the X-axis is divided into three regions, Regions I, II and III.\nn: number of majority carriers\n\\(N_{D}\\): number of donor electrons\nStudy the graph and answer the following question.\nWhich of the following relation is definitely TRUE for the semiconductor in region II? (n_e - concentration of free electrons; n_h - concentration of holes)",
     "options": [
       "n_e > n_h",
       "n_e < n_h",
@@ -509,13 +509,13 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     ],
     "answer": "n_e > n_h",
     "solutionSteps": [
-      "[1 mark] Option A: In region II (extrinsic region), donor atoms are fully ionized so n_e ≈ N_D >> n_h (with n_h = n_i²/n_e ≠ 0), hence n_e > n_h."
+      "[1 mark] Option A: In region II (extrinsic region), donor atoms are fully ionized so n_e ≈ \\(N_{D}\\) >> n_h (with n_h = n_i²/n_e ≠ 0), hence n_e > n_h."
     ],
     "finalAnswer": "A",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q194",
     "requiresDiagram": true,
-    "diagramDescription": "graph of n/N_D (0 to 2.0) vs T(K) (0 to 600) divided into Region I, Region II, and Region III"
+    "diagramDescription": "graph of n/\\(N_{D}\\) (0 to 2.0) vs T(K) (0 to 600) divided into Region I, Region II, and Region III"
   },
   {
     "id": "C12P-CFPQ1-195",
@@ -528,7 +528,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph below represents the variation of n/N_D with temperature for an extrinsic n-type semiconductor. The temperature range indicated on the X-axis is divided into three regions, Regions I, II and III.\nn: number of majority carriers\nN_D: number of donor electrons\nStudy the graph and answer the following question.\nIn which region(s) are thermally generated electrons comparable to donor electrons?",
+    "questionText": "The graph below represents the variation of n/\\(N_{D}\\) with temperature for an extrinsic n-type semiconductor. The temperature range indicated on the X-axis is divided into three regions, Regions I, II and III.\nn: number of majority carriers\n\\(N_{D}\\): number of donor electrons\nStudy the graph and answer the following question.\nIn which region(s) are thermally generated electrons comparable to donor electrons?",
     "options": [
       "Only region I",
       "Only region II",
@@ -537,13 +537,13 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     ],
     "answer": "Only region III",
     "solutionSteps": [
-      "[1 mark] Option C: In region III (high temperature intrinsic region), n/N_D rises sharply above 1 because thermally generated electron-hole pairs become comparable to or exceed donor electrons."
+      "[1 mark] Option C: In region III (high temperature intrinsic region), n/\\(N_{D}\\) rises sharply above 1 because thermally generated electron-hole pairs become comparable to or exceed donor electrons."
     ],
     "finalAnswer": "C",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q195",
     "requiresDiagram": true,
-    "diagramDescription": "graph of n/N_D (0 to 2.0) vs T(K) (0 to 600) divided into Region I, Region II, and Region III"
+    "diagramDescription": "graph of n/\\(N_{D}\\) (0 to 2.0) vs T(K) (0 to 600) divided into Region I, Region II, and Region III"
   },
   {
     "id": "C12P-CFPQ1-196",
@@ -622,7 +622,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q198",
     "requiresDiagram": true,
-    "diagramDescription": "sinusoidal input V_i (±12 V) connected across nodes Q (+) and S (−) of a diamond bridge PQRS: D1 pointing from P to Q, D2 pointing from Q to R, 1 kΩ between P and R, 2 kΩ between P and S, 3 kΩ between R and S",
+    "diagramDescription": "sinusoidal input V_i (±12 V) connected across nodes Q (+) and S (−) of a diamond bridge PQRS: D₁ pointing from P to Q, D₂ pointing from Q to R, 1 kΩ between P and R, 2 kΩ between P and S, 3 kΩ between R and S",
     "solutionFigureSpec": "Equivalent circuit with input V_i (+ at top, − at bottom) connected across top node R and bottom node S; left vertical branch from R to S has 1 kΩ resistor, node P, and 2 kΩ resistor in series; right vertical branch from R to S has 3 kΩ resistor."
   },
   {
@@ -638,8 +638,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A germanium sample at T = 300 K is doped with pentavalent impurity. If the concentration of the pentavalent impurity is 12 × 10¹⁷ cm⁻³, calculate the number of electrons and holes.\nAssume, complete ionisation of the impurity atom. Given, intrinsic carrier concentration = 2.4 × 10¹³ cm⁻³.",
     "solutionSteps": [
-      "[½ mark] Intrinsic carrier concentration n_i = 2.4 × 10¹³ cm⁻³, donor concentration N_D = 12 × 10¹⁷ cm⁻³; number of electrons n_e = 12 × 10¹⁷ cm⁻³.",
-      "[½ mark] Number of holes n_h = n_i² / N_D.",
+      "[½ mark] Intrinsic carrier concentration n_i = 2.4 × 10¹³ cm⁻³, donor concentration \\(N_{D}\\) = 12 × 10¹⁷ cm⁻³; number of electrons n_e = 12 × 10¹⁷ cm⁻³.",
+      "[½ mark] Number of holes n_h = n_i² / \\(N_{D}\\).",
       "[1 mark] n_h = (2.4 × 10¹³)² / (12 × 10¹⁷) = 0.48 × 10⁹ cm⁻³."
     ],
     "finalAnswer": "n_e = 12 × 10¹⁷ cm⁻³, n_h = 0.48 × 10⁹ cm⁻³",
@@ -659,10 +659,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "The image below shows a circuit with three diodes and three resistors connected to an AC source with an rms voltage V.\nWhat is the average power delivered over one full cycle of AC in the above circuit? Show your calculations and arrive at the final answer in terms of V and R. (Assume the diode is ideal.)",
     "solutionSteps": [
-      "[½ mark] Diagram: During the positive half cycle, diodes D1 and D3 conduct while D2 does not; equivalent circuit shows 2R in parallel with (R + R = 2R) across the AC source.",
+      "[½ mark] Diagram: During the positive half cycle, diodes D₁ and D₃ conduct while D₂ does not; equivalent circuit shows 2R in parallel with (R + R = 2R) across the AC source.",
       "[1 mark] Total resistance during positive half cycle = R.",
       "[½ mark] Power delivered during positive half cycle = ½(V²/R).",
-      "[½ mark] Diagram: During the negative half cycle, diodes D1 and D3 do not conduct while D2 conducts; equivalent circuit shows 2R and R in series across the AC source.",
+      "[½ mark] Diagram: During the negative half cycle, diodes D₁ and D₃ do not conduct while D₂ conducts; equivalent circuit shows 2R and R in series across the AC source.",
       "[1 mark] Total resistance during negative half cycle = 3R.",
       "[½ mark] Power delivered during negative half cycle = ½(V²/3R).",
       "[1 mark] Total average power delivered = ½(V²/R) + ½(V²/3R) = 2V²/3R."
@@ -671,7 +671,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q200",
     "requiresDiagram": true,
-    "diagramDescription": "AC source V connected to a network with 2R on top-left, D3 pointing right on top-right, vertical resistor R between top-middle and bottom-middle, D1 pointing right and R in series on bottom-left, and D2 pointing left on bottom-right",
+    "diagramDescription": "AC source V connected to a network with 2R on top-left, D₃ pointing right on top-right, vertical resistor R between top-middle and bottom-middle, D₁ pointing right and R in series on bottom-left, and D₂ pointing left on bottom-right",
     "solutionFigureSpec": "Two equivalent circuits across the AC source: (1) Positive half cycle: top branch 2R in parallel with lower branch containing two resistors R in series (total resistance R); (2) Negative half cycle: single series path of 2R and R (total resistance 3R)."
   },
   {
@@ -694,8 +694,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q201",
     "requiresDiagram": true,
-    "diagramDescription": "circuit with 10 V battery (positive on left), 2 Ω resistor and ammeter A on bottom branch, connected to two parallel branches each containing a blank box (D1, D2) in series with a 3 Ω resistor",
-    "solutionFigureSpec": "Two circuit diagrams identical to the question circuit: Orientation 1 has D1 pointing left and D2 pointing right; Orientation 2 has D1 pointing right and D2 pointing left."
+    "diagramDescription": "circuit with 10 V battery (positive on left), 2 Ω resistor and ammeter A on bottom branch, connected to two parallel branches each containing a blank box (D₁, D₂) in series with a 3 Ω resistor",
+    "solutionFigureSpec": "Two circuit diagrams identical to the question circuit: Orientation 1 has D₁ pointing left and D₂ pointing right; Orientation 2 has D₁ pointing right and D₂ pointing left."
   },
   {
     "id": "C12P-CFPQ1-202",
@@ -750,8 +750,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Shown below is the V-I characteristics curve for a forward-biased Si diode.\nA Si diode along with a resistor R is connected in series to a battery of 2 V. If the value of R is 1000 Ω, will the diode now operate above its cut-in voltage? Justify your answer by showing the necessary mathematical calculations.",
     "solutionSteps": [
-      "[½ mark] Since the diode and resistor are connected in series, V = V_R + V_D ⇒ V_R = 2 − 0.7 = 1.3 V.",
-      "[1 mark] At cut-in voltage (0.7 V), the current through the diode from the graph is 1 mA, so R_max = V_R / I = 1.3 / (1 × 10⁻³) = 1300 Ω.",
+      "[½ mark] Since the diode and resistor are connected in series, V = \\(V_{R}\\) + \\(V_{D}\\) ⇒ \\(V_{R}\\) = 2 − 0.7 = 1.3 V.",
+      "[1 mark] At cut-in voltage (0.7 V), the current through the diode from the graph is 1 mA, so R_max = \\(V_{R}\\) / I = 1.3 / (1 × 10⁻³) = 1300 Ω.",
       "[½ mark] Hence, at 1000 Ω (< 1300 Ω), the diode will operate above its cut-in voltage."
     ],
     "finalAnswer": "Yes, the diode will operate above its cut-in voltage (since R = 1000 Ω < R_max = 1300 Ω).",
@@ -805,7 +805,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q206",
     "requiresDiagram": true,
-    "diagramDescription": "simplified wireless charger circuit: primary coil in charging plate coupled to centre-tapped secondary coil in device, connected via diodes D1 and D2 in a full-wave rectifier to the phone's battery"
+    "diagramDescription": "simplified wireless charger circuit: primary coil in charging plate coupled to centre-tapped secondary coil in device, connected via diodes D₁ and D₂ in a full-wave rectifier to the phone's battery"
   },
   {
     "id": "C12P-CFPQ1-207",
@@ -827,7 +827,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q207",
     "requiresDiagram": true,
-    "diagramDescription": "simplified wireless charger circuit with primary coil, secondary coil, full-wave rectifier (D1, D2), and phone's battery"
+    "diagramDescription": "simplified wireless charger circuit with primary coil, secondary coil, full-wave rectifier (D₁, D₂), and phone's battery"
   },
   {
     "id": "C12P-CFPQ1-208",
@@ -849,7 +849,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q208",
     "requiresDiagram": true,
-    "diagramDescription": "simplified wireless charger circuit with primary coil, secondary coil, full-wave rectifier (D1, D2), and phone's battery",
+    "diagramDescription": "simplified wireless charger circuit with primary coil, secondary coil, full-wave rectifier (D₁, D₂), and phone's battery",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -919,15 +919,15 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "questionText": "In a forward biased, ideal pn diode, the applied forward potential is opposite to the potential barrier of the depletion region. A small forward voltage is sufficient to overcome the potential barrier. Once eliminated, the junction resistance is reduced to zero and an ideal pn junction has zero ohmic potential drop across itself. The voltage at which the current starts to increase rapidly is called threshold voltage or cut in voltage or knee voltage of the pn diode. If the diode voltage is more than knee voltage, it conducts easily otherwise it conducts poorly. For a silicon diode, V_(threshold) = 0.7 V.\na. In the circuit given here, determine the voltage across an ideal silicon diode D and resistor R and the current through the diode and resistor, if E = 3 V and R = 2 k-ohm.\nb. How will the values in part (a) change in case E is made 0.3 V? OR How will the values in part (a) change in case the terminals of E are reversed?",
     "solutionSteps": [
       "[½ mark] a. For E = 3 V and R = 2 kΩ, the pn diode is forward-biased.",
-      "[½ mark] V_D = 0.7 V.",
-      "[½ mark] V_R = 3 − 0.7 = 2.3 V.",
-      "[½ mark] I_D = I_R = V_R / R = 2.3 / (2 × 10³) = 1.15 mA.",
+      "[½ mark] \\(V_{D}\\) = 0.7 V.",
+      "[½ mark] \\(V_{R}\\) = 3 − 0.7 = 2.3 V.",
+      "[½ mark] \\(I_{D}\\) = \\(I_{R}\\) = \\(V_{R}\\) / R = 2.3 / (2 × 10³) = 1.15 mA.",
       "[½ mark] b. For E = 0.3 V and R = 2 kΩ, the pn diode does not reach its threshold voltage value (OR if terminals of E are reversed at E = 3 V, the pn diode is in reverse bias).",
-      "[½ mark] V_D = 0.3 V, so the pn diode is in open condition and will not conduct (OR V_D = 3 V in open-circuit reverse-bias condition).",
-      "[½ mark] I_D = I_R = 0 (same for OR case).",
-      "[½ mark] V_R = 0 (same for OR case)."
+      "[½ mark] \\(V_{D}\\) = 0.3 V, so the pn diode is in open condition and will not conduct (OR \\(V_{D}\\) = 3 V in open-circuit reverse-bias condition).",
+      "[½ mark] \\(I_{D}\\) = \\(I_{R}\\) = 0 (same for OR case).",
+      "[½ mark] \\(V_{R}\\) = 0 (same for OR case)."
     ],
-    "finalAnswer": "a. V_D = 0.7 V, V_R = 2.3 V, I_D = I_R = 1.15 mA; b. For E = 0.3 V: V_D = 0.3 V, V_R = 0, I_D = I_R = 0 (OR reversed: V_D = 3 V, V_R = 0, I_D = I_R = 0)",
+    "finalAnswer": "a. \\(V_{D}\\) = 0.7 V, \\(V_{R}\\) = 2.3 V, \\(I_{D}\\) = \\(I_{R}\\) = 1.15 mA; b. For E = 0.3 V: \\(V_{D}\\) = 0.3 V, \\(V_{R}\\) = 0, \\(I_{D}\\) = \\(I_{R}\\) = 0 (OR reversed: \\(V_{D}\\) = 3 V, \\(V_{R}\\) = 0, \\(I_{D}\\) = \\(I_{R}\\) = 0)",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q211",
     "requiresDiagram": true,
@@ -944,18 +944,18 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_CBQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The threshold voltage for diodes D₁ and D₂ are 0.3 V and 0.7 V respectively.\nIn circuit I, both the diodes D₁ and D₂ are forward biased. In circuit II, D₁ is forward biased whereas D₂ is reverse biased. Determine current through the diodes in series, I_D and voltage V_0 in each of the two given circuits.",
+    "questionText": "The threshold voltage for diodes D₁ and D₂ are 0.3 V and 0.7 V respectively.\nIn circuit I, both the diodes D₁ and D₂ are forward biased. In circuit II, D₁ is forward biased whereas D₂ is reverse biased. Determine current through the diodes in series, \\(I_{D}\\) and voltage \\(V_{0}\\) in each of the two given circuits.",
     "solutionSteps": [
-      "[½ mark] In circuit I: V_{D1} = 0.3 V, V_{D2} = 0.7 V, so V_0 = 10 − 0.3 − 0.7 = 9 V.",
-      "[½ mark] I_D = V_0 / R = 9 / (4 × 10³) = 2.25 mA.",
-      "[½ mark] In circuit II: D₁ is forward-biased whereas D₂ is reverse-biased, so the overall circuit is an open circuit and I_D = 0.",
-      "[½ mark] V_0 = 0."
+      "[½ mark] In circuit I: V_{D1} = 0.3 V, V_{D2} = 0.7 V, so \\(V_{0}\\) = 10 − 0.3 − 0.7 = 9 V.",
+      "[½ mark] \\(I_{D}\\) = \\(V_{0}\\) / R = 9 / (4 × 10³) = 2.25 mA.",
+      "[½ mark] In circuit II: D₁ is forward-biased whereas D₂ is reverse-biased, so the overall circuit is an open circuit and \\(I_{D}\\) = 0.",
+      "[½ mark] \\(V_{0}\\) = 0."
     ],
-    "finalAnswer": "Circuit I: V_0 = 9 V, I_D = 2.25 mA; Circuit II: V_0 = 0, I_D = 0",
+    "finalAnswer": "Circuit I: \\(V_{0}\\) = 9 V, \\(I_{D}\\) = 2.25 mA; Circuit II: \\(V_{0}\\) = 0, \\(I_{D}\\) = 0",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q212",
     "requiresDiagram": true,
-    "diagramDescription": "two circuits from +10 V to ground via a 4 kΩ resistor with output V_0 across the resistor: Circuit I has D1 and D2 both forward-biased in series; Circuit II has D1 forward-biased and D2 reverse-biased in series"
+    "diagramDescription": "two circuits from +10 V to ground via a 4 kΩ resistor with output \\(V_{0}\\) across the resistor: Circuit I has D₁ and D₂ both forward-biased in series; Circuit II has D₁ forward-biased and D₂ reverse-biased in series"
   },
   {
     "id": "C12P-CFPQ1-213",
