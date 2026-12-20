@@ -261,6 +261,14 @@ function answerSourceOf(v) {
   return v === 'printed' || v === 'derived' ? v : null;
 }
 
+/** PHYS-GRADER-1: `{ solutionFigureSpec }` for a non-empty string spec (whitespace collapsed, capped), else `{}` — so a request
+ *  without one builds the same question object as before. prompt.cjs renders it only on a Class 12 Physics question. */
+function solutionFigureSpecOf(v) {
+  if (typeof v !== 'string') return {};
+  const spec = v.replace(/\s+/g, ' ').trim().slice(0, grading.PHYS_REFERENCE_DIAGRAM_MAX_CHARS);
+  return spec ? { solutionFigureSpec: spec } : {};
+}
+
 function createCheckSolutionRoute(deps) {
   const {
     sendJson,
@@ -569,6 +577,9 @@ function createCheckSolutionRoute(deps) {
         objective: detectedObjective,
         solutionSteps,
         finalAnswer,
+        // PHYS-GRADER-1: the model answer's figure spec, carried like solutionSteps on BOTH paths (prompt.cjs renders it only on a
+        // question stamped Class 12 Physics, which this path never is). Absent: byte-identical.
+        ...solutionFigureSpecOf(payload.solutionFigureSpec),
         textAnswer: hasImage ? '' : textAnswer,
         pickedOption: '',
       };
@@ -1426,6 +1437,8 @@ function createCheckSolutionRoute(deps) {
     const examClass12 = !!(req && req.lazytopperTestSeriesCheck && req.lazytopperTestSeriesCheck.examClass === 12);
     // CHEM-GRADER-1: the Class 12 subject, from the same admission (manifest family 'c12-chem'); never from the request body.
     const examSubjectChem = examClass12 && req.lazytopperTestSeriesCheck.examSubject === 'chemistry';
+    // PHYS-GRADER-1: likewise Physics (manifest family 'c12-phys'); never from the request body.
+    const examSubjectPhys = examClass12 && !examSubjectChem && req.lazytopperTestSeriesCheck.examSubject === 'physics';
     const questions = (Array.isArray(payload.questions) ? payload.questions : [])
       .map((q) => ({
         qNumber: Number(q && q.qNumber) || 0,
@@ -1447,6 +1460,8 @@ function createCheckSolutionRoute(deps) {
         objective: q && (q.objective === true || q.objective === 'true') ? true : false,
         solutionSteps: Array.isArray(q && q.solutionSteps) ? q.solutionSteps.map(String) : null,
         finalAnswer: q && q.finalAnswer ? String(q.finalAnswer).trim() : null,
+        // PHYS-GRADER-1: the model answer's figure spec (a Physics bank row's solutionFigureSpec), as on the single path.
+        ...solutionFigureSpecOf(q && q.solutionFigureSpec),
         correctOption: q && q.correctOption ? String(q.correctOption).trim() : null,
         // TYPED-1: the student's TYPED working for this question ('' when photographed).
         textAnswer: String((q && q.textAnswer) || '').trim(),
@@ -1469,7 +1484,7 @@ function createCheckSolutionRoute(deps) {
       // GRADE-MARKS-1 · §13: an MCQ sent with marks > 1 is graded as its 1 mark (see guardedObjectiveMarks).
       .map((q) => { const m = guardedObjectiveMarks(q, q.marks); return m === q.marks ? q : { ...q, marks: m }; })
       // C12-TS-SERVER-1: a Class 12 series paper grades as Class 12 (wording + LaTeX-aware key comparison); Class 10 questions are untouched.
-      .map((q) => (examClass12 ? { ...q, examClass: 12, ...(examSubjectChem ? { examSubject: 'chemistry' } : {}) } : q))
+      .map((q) => (examClass12 ? { ...q, examClass: 12, ...(examSubjectChem ? { examSubject: 'chemistry' } : examSubjectPhys ? { examSubject: 'physics' } : {}) } : q))
       .filter((q) => q.qNumber > 0 && q.questionText);
     // C12-GRADER-CONSENSUS-1 (owner ruling 12 Dec 2026 ~17:15 IST): the photo-quality check's flagged pages ([{ page, small, blurry }]),
     // read ONLY on a Class 12 series paper (examClass12 comes from the manifest, never the body). Class 10: ignored, byte-identical.

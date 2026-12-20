@@ -49,6 +49,13 @@ function roleSentence(transport, documentMime, autoDetect, examClass = 10) {
     'Respond ONLY with valid JSON, no markdown fences.';
 }
 
+/** PHYS-GRADER-1: the reference figure spec of a Class 12 Physics question, one line and capped; '' for every other question. */
+function physReferenceDiagram(q) {
+  if (!(q && q.examClass === 12 && q.examSubject === 'physics' && R.CLASS12_PHYS_RULES_ENABLED)) return '';
+  const spec = String(q.solutionFigureSpec || '').replace(/\s+/g, ' ').trim();
+  return spec.length > R.PHYS_REFERENCE_DIAGRAM_MAX_CHARS ? spec.slice(0, R.PHYS_REFERENCE_DIAGRAM_MAX_CHARS - 1) + '…' : spec;
+}
+
 function questionBlock(q, nonce) {
   const marks = Number(q.marks) || 1;
   const label = q.topicLabel || q.topic;
@@ -57,6 +64,11 @@ function questionBlock(q, nonce) {
       q.solutionSteps.map((s, i) => INDENT + '  Step ' + (i + 1) + ': ' + String(s)).join('\n') +
       (q.finalAnswer ? '\n' + INDENT + '  Final answer: ' + String(q.finalAnswer) : '')
     : '';
+  // PHYS-GRADER-1 (P8): a Class 12 PHYSICS question (examClass 12 + examSubject 'physics', stamped server-side) shows the model
+  // answer's figure spec (the bank row's solutionFigureSpec) — where a Chemistry row shows its structures in its steps. Every
+  // other question renders exactly as before.
+  const figure = physReferenceDiagram(q);
+  const figureLine = figure ? '\n' + INDENT + '  ' + R.PHYS_REFERENCE_DIAGRAM_LABEL + ': ' + figure : '';
   const picked = String((q && q.pickedOption) || '').trim();
   const pickedBlock = picked
     ? '\n' + INDENT + 'The option the student chose is:\n' + fence(OPTION_FENCE, picked, nonce, INDENT)
@@ -68,7 +80,7 @@ function questionBlock(q, nonce) {
   return (
     '  Q' + q.qNumber + '. [' + marks + ' mark(s)' + (label ? ' · ' + String(label) : '') + ']\n' +
     fence(QUESTION_FENCE, String(q.questionText || ''), nonce, INDENT) +
-    scheme + pickedBlock + typedBlock
+    scheme + figureLine + pickedBlock + typedBlock
   );
 }
 
@@ -141,6 +153,8 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
       : 'HONEST READ — anti-fabrication: if you CANNOT confidently locate or read a question\'s answer in the upload, set "couldNotRead": true for that question and OMIT a grade.';
   // CHEM-GRADER-1: a Class 12 CHEMISTRY paper (examSubject 'chemistry', stamped server-side from the manifest family 'c12-chem').
   const chem12 = examClass === 12 && examSubject === 'chemistry';
+  // PHYS-GRADER-1: a Class 12 PHYSICS paper (examSubject 'physics', stamped server-side from the manifest family 'c12-phys').
+  const phys12 = examClass === 12 && examSubject === 'physics';
   const rules = [
     rule1,
     'MARKS: marksAwarded (per question) = the sum of that question\'s annotatedSteps[].marksAwarded, never more than the question\'s stated marks.',
@@ -194,9 +208,12 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
   // Class 10 request is byte-identical and a Class 12 one differs only by the class word(s) and this block.
   // CHEM-GRADER-1 (19 Dec 2026): a Class 12 CHEMISTRY paper (examSubject 'chemistry', stamped server-side from the manifest family
   // 'c12-chem') carries the Chemistry conventions INSTEAD of the Maths ones. Every other Class 12 paper renders exactly as before.
+  // PHYS-GRADER-1 (20 Dec 2026): a Class 12 PHYSICS paper carries the Physics conventions INSTEAD of the Maths ones, likewise.
   const class12 = chem12
     ? (R.CLASS12_CHEM_RULES_ENABLED ? '\n\n' + R.CLASS12_CHEM_RULES : '')
-    : (examClass === 12 && R.CLASS12_RULES_ENABLED ? '\n\n' + R.CLASS12_MATHS_RULES : '');
+    : phys12
+      ? (R.CLASS12_PHYS_RULES_ENABLED ? '\n\n' + R.CLASS12_PHYS_RULES : '')
+      : (examClass === 12 && R.CLASS12_RULES_ENABLED ? '\n\n' + R.CLASS12_MATHS_RULES : '');
   return 'GRADING RULES:\n' + rules.map((r, i) => (i + 1) + '. ' + r).join('\n') + class12;
 }
 
@@ -295,7 +312,7 @@ function buildGradingContents(input) {
   const anyScheme = typeof input.paperAnyScheme === 'boolean' ? input.paperAnyScheme
     : questions.some((q) => Array.isArray(q.solutionSteps) && q.solutionSteps.length > 0);
   const s = String(subject || '').trim();
-  const subjectMode = !s ? 'auto' : /math/i.test(s) ? 'maths' : 'science';
+  const requestMode = !s ? 'auto' : /math/i.test(s) ? 'maths' : 'science';
   const docMime = document ? String(document.imageMimeType || '') : '';
 
   // ★ PR-3 (controller decision D31) — THE SHARED PREFIX FIRST, so the provider's implicit prompt
@@ -307,7 +324,12 @@ function buildGradingContents(input) {
   // C12-TS-SERVER-1 / C12-GRADER-RULES-1: examClass 12 only when the server stamped the paper's questions (checkSolution.cjs).
   const examClass = questions.some((q) => q && q.examClass === 12) ? 12 : 10;
   // CHEM-GRADER-1: the Class 12 subject, ONLY from the server's stamp (checkSolution.cjs, manifest family 'c12-chem'); else null.
-  const examSubject = examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'chemistry') ? 'chemistry' : null;
+  // PHYS-GRADER-1: likewise 'physics' (manifest family 'c12-phys'). A paper is one family, so its questions carry one subject.
+  const examSubject = examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'chemistry') ? 'chemistry'
+    : examClass === 12 && questions.some((q) => q && q.examClass === 12 && q.examSubject === 'physics') ? 'physics' : null;
+  // PHYS-GRADER-1: a Class 12 Physics paper is SCIENCE whatever subject string the request carries (the Science fact check and
+  // checklist always apply — P13), so a client that labels it "Maths" cannot drop them. Every other request keeps its mode.
+  const subjectMode = examSubject === 'physics' && requestMode === 'maths' ? 'science' : requestMode;
   const rulebook =
     roleSentence(transport, docMime, Boolean(autoDetect), examClass) + '\n\n' +
     R.DERIVE_RUBRIC_FIRST_PROMPT + '\n\n' +

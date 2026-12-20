@@ -1459,6 +1459,18 @@ function stateSymbolsSoleFault(annotation) {
   if ((body.match(/[.!?](?=\s|$)/g) || []).length > 1) return false; // more than one sentence: another remark
   return !OTHER_FAULT_CUE.test(body.replace(/\bstate[\s-]+symbols?\b/gi, 'STATESYM'));
 }
+/* PHYS-GRADER-1 (P5): a step's remark whose ONLY fault is the precision the answer is written to — significant figures / digits,
+   decimal places, "rounding off" — with no other fault named. The Physics 042 schemes print rounded keys ("≈ 7.71 MeV") and
+   never pay a significant-figure mark, so on a Class 12 Physics question that does not ask for a precision such a loss is
+   given back (below). A remark naming any other fault (a wrong value, a unit, a formula …) is never this. PURE. */
+const PRECISION_FAULT = /\bsignificant\s+(?:figures?|digits?)\b|\bsig\.?\s*figs?\b|\bdecimal\s+places?\b|\bround(?:ed|ing)?(?:\s+off)?\b/i;
+const PRECISION_OTHER_FAULT_CUE = /\b(?:wrong\w*|incorrect\w*|not correct|error|mistake|formula|unit|sign|value of|substitut\w*|calculat\w*|also|but|however)\b|[;]/i;
+function precisionSoleFault(annotation) {
+  const body = String(annotation || '').replace(/^\s*(?:½|×|✗|\u2212\u00BD:?|-½:?)\s*/, '').trim();
+  if (!body || !PRECISION_FAULT.test(body)) return false;
+  if ((body.match(/[.!?](?=\s|$)/g) || []).length > 1) return false; // more than one sentence: another remark
+  return !PRECISION_OTHER_FAULT_CUE.test(body);
+}
 function typeStateSymbolSteps(steps, { totalMarks, subject }) {
   // review N3: at ANY size — on a 1-mark question the owner's rule is "never a cost", and a presentation-only ½ is what
   // lets R1 round it up to 1; on 2+ marks it is the ½ once (R2).
@@ -1493,6 +1505,7 @@ function typeStateSymbolSteps(steps, { totalMarks, subject }) {
   }
   return n;
 }
+const C12_PHYS_PRECISION_ANNOTATION = '✓ Significant figures are not marked in Class 12 Physics unless the question asks for them.';
 const C12_CHEM_STATESYM_ANNOTATION = '✓ State symbols are not marked in Class 12 Chemistry unless the question asks for them.';
 const FORMAT_ONCE_ANNOTATION = 'This was already charged once in this question, so no further mark is lost here.';
 const FUDGED_LATER_ANNOTATION = 'This follows from a factorisation that does not multiply out to your own equation, so it cannot earn marks.';
@@ -2494,6 +2507,20 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer, c12Opt(q));
       if (keyCheck === 'mismatch') { noFullMarks = true; finalAnswerCorrect = false; }
     }
+    // PHYS-GRADER-1 (P5, c12PhysConventions.md) — after the key comparison, never on an objective question. On a Class 12 Physics
+    // question (examClass 12 + examSubject 'physics', stamped server-side) that does not itself ask for significant figures or
+    // decimal places, a loss whose SOLE fault is the precision the answer is written to is given back (up to ½) — unless the final
+    // answer's key comparison is a mismatch or the answer was judged wrong (then the value is wrong, not merely rounded). Class 10, Class 12 Maths and Chemistry never reach this. GRADER_C12_PHYS_RULES_DISABLED=1 (or
+    // GRADER_C12_RULES_DISABLED=1) leaves it off with the prompt block.
+    const physNoPrecision = R.CLASS12_PHYS_RULES_ENABLED && Boolean(q && q.examClass === 12 && q.examSubject === 'physics')
+      && !R.questionAsksPrecision(q.questionText) && keyCheck !== 'mismatch' && finalAnswerCorrect !== false;
+    if (physNoPrecision) {
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged || s._restore) return;
+        const lostHere = half(s._available - s.marksAwarded);
+        if (lostHere > 0 && precisionSoleFault(s.teacherAnnotation)) s._restore = { amount: Math.min(0.5, lostHere), why: 'physPrecision' };
+      });
+    }
     if (finalAnswerCorrect === false) noFullMarks = true;
     // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): a WRONG final answer that no recorded copied / performed slip explains
     // earns 0 on the step that states it (its answer marks), not only the −½ cap below.
@@ -2524,6 +2551,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           // CHEM-GRADER-1: nothing was wrong under the CBSE 043 scheme — the state-symbol remark is replaced, and a step now at
           // full marks carries no mistake type.
           s.teacherAnnotation = C12_CHEM_STATESYM_ANNOTATION;
+          if (s.marksAwarded >= s._available) { s.mistakeType = null; s.correctedWorking = null; }
+        }
+        if (s._restore.why === 'physPrecision') {
+          // PHYS-GRADER-1: nothing was wrong under the CBSE 042 scheme — the precision remark is replaced, and a step now at full
+          // marks carries no mistake type.
+          s.teacherAnnotation = C12_PHYS_PRECISION_ANNOTATION;
           if (s.marksAwarded >= s._available) { s.mistakeType = null; s.correctedWorking = null; }
         }
         if (s._restore.why === 'formatOnce') {
@@ -2703,6 +2736,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   // A17 ruling 1: a unit deduction given back in full (a pure number / an unnamed unit) leaves no
   // note sentence claiming it.
   if (unitRuling.charged === 0 && unitRuling.restored > 0) note = scrubSentences(note, UNIT_LOSS);
+  // PHYS-GRADER-1 (P5): a significant-figure loss given back leaves no note sentence about significant figures / rounding.
+  if (steps.some((s) => s._restore && s._restore.why === 'physPrecision' && s.marksAwarded >= s._available)) note = scrubSentences(note, PRECISION_FAULT);
   let rubric = validRubric(raw.rubric, totalMarks);
   if (rubric && arithmeticWrong.some((b) => rubric.some((it) => rubricStatesValue(it.point, b.right)))) rubric = null;
   if (primaryDeparture) {

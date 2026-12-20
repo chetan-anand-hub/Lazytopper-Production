@@ -25,7 +25,7 @@
 // The key is read from API_KEY in the environment (AI_PROVIDER is forced to gemini). It is never printed or written.
 
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve, dirname, join, isAbsolute } from 'node:path';
 import { createHash } from 'node:crypto';
 
@@ -71,11 +71,43 @@ function parseArgs(argv) {
 }
 
 /** Validate the input file; returns it normalised (qNumber defaulted to position). Throws on a malformed file. */
+/**
+ * PHYS-GRADER-1: the Class 12 Physics bank rows by id, read from the bank's JSON-literal files
+ * (src/data/questionBanks/class12/physics/<chapter>.<source>.ts, `export const … = [ … ];`). A fixture that names
+ * `"bank": "c12-physics"` carries only each item's `questionId`; its question is filled from here at load, so the fixture
+ * always grades the CURRENT bank text (a later symbol or scheme fix to a row needs no fixture edit).
+ */
+export function physicsBankRows() {
+  const dir = join(ROOT, 'src', 'data', 'questionBanks', 'class12', 'physics');
+  const rows = new Map();
+  for (const f of readdirSync(dir).filter((x) => /\.(?:pyq|sqp|ncert|exemplar|cbq|authored)\.ts$/.test(x))) {
+    const m = readFileSync(join(dir, f), 'utf8').match(/=\s*(\[[\s\S]*\])\s*(?:as const)?\s*;?\s*$/);
+    if (!m) throw new Error('physics bank file is not a JSON literal: ' + f);
+    for (const r of JSON.parse(m[1])) rows.set(r.id, r);
+  }
+  return rows;
+}
+/** The question fields a fixture item takes from a bank row (what chapterTestQuestionInput sends, plus labels). */
+export const BANK_QUESTION_FIELDS = Object.freeze(['topicKey', 'subtopic', 'section', 'marks', 'format', 'questionText', 'options', 'solutionSteps', 'finalAnswer', 'answer', 'solutionFigureSpec']);
+function questionFromBank(row) {
+  const q = { subject: 'Physics' };
+  for (const k of BANK_QUESTION_FIELDS) if (row[k] !== undefined && row[k] !== null) q[k] = row[k];
+  return q;
+}
+
 export function loadInput(file) {
   const spec = JSON.parse(readFileSync(file, 'utf8'));
   if (spec.kind !== 'typed' && spec.kind !== 'paper') throw new Error('input.kind must be "typed" or "paper"');
   if (!Array.isArray(spec.items) || spec.items.length === 0) throw new Error('input.items must be a non-empty array');
+  if (spec.bank !== undefined && spec.bank !== 'c12-physics') throw new Error('input.bank must be "c12-physics" when given');
+  const bank = spec.bank === 'c12-physics' ? physicsBankRows() : null;
   spec.items = spec.items.map((it, i) => {
+    if (bank) {
+      if (it.question) throw new Error('item ' + (i + 1) + ': a "bank" fixture takes its question from the bank — remove item.question');
+      const row = bank.get(String(it.questionId || ''));
+      if (!row) throw new Error('item ' + (i + 1) + ': ' + it.questionId + ' is not a Class 12 Physics bank row');
+      it = { ...it, question: questionFromBank(row) };
+    }
     const q = it.question || {};
     for (const f of ['questionText', 'marks']) if (q[f] === undefined) throw new Error('item ' + (i + 1) + ': question.' + f + ' missing');
     if (!it.expected || typeof it.expected.marks !== 'number') throw new Error('item ' + (i + 1) + ': expected.marks (number) missing');
@@ -97,6 +129,8 @@ export function questionInput(it) {
     marks: q.marks, topic: label, topicLabel: label, questionText: q.questionText,
     section: q.section, answer: q.answer ?? null, options: q.options ?? null,
     solutionSteps: q.solutionSteps, finalAnswer: q.finalAnswer,
+    // PHYS-GRADER-1: a Physics row's model-answer figure spec, as the app sends it (chapterTestQuestionInput).
+    ...(typeof q.solutionFigureSpec === 'string' && q.solutionFigureSpec.trim() ? { solutionFigureSpec: q.solutionFigureSpec } : {}),
   };
 }
 
@@ -229,7 +263,9 @@ export function buildRequest(spec, items, doc, { pageQuality = null } = {}) {
     // C12-GRADER-CONSENSUS-1: the tray's flagged pages ([{ page, small, blurry }]), as the Class 12 runner sends them.
     ...(Array.isArray(pageQuality) && pageQuality.length ? { pageQuality } : {}),
   };
-  return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12 } };
+  // PHYS-GRADER-1: `examSubject` ('chemistry' | 'physics') stands for the subject the admission carries for that family's paper.
+  const examSubject = spec.examClass !== 10 && (spec.examSubject === 'chemistry' || spec.examSubject === 'physics') ? { examSubject: spec.examSubject } : {};
+  return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12, ...examSubject } };
 }
 
 let jobSeq = 0;
@@ -398,7 +434,7 @@ function printContents(i, contents, full) {
   const parts = (contents && contents[0] && contents[0].parts) || [];
   const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
   const kind = /Do NOT grade anything\. Only find the answers\./.test(text) ? 'LOCATE (finds each answer on the pages)' : 'GRADE';
-  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${text.includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS') ? 'yes' : 'NO'}` : ''));
+  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${/CLASS 12 (?:CHEMISTRY |PHYSICS )?PAPER — CBSE CLASS XII (?:CHEMISTRY \(043\) |PHYSICS \(042\) )?MARKING-SCHEME CONVENTIONS/.test(text) ? 'yes' : 'NO'}` : ''));
   for (const p of parts) {
     if (typeof p.text === 'string') console.log(full ? p.text : p.text.length > 4000 ? p.text.slice(0, 1500) + `\n   … [${p.text.length - 3000} chars omitted; --full prints all] …\n` + p.text.slice(-1500) : p.text);
     else if (p.inlineData || p.inline_data) { const d = p.inlineData || p.inline_data; console.log(`<inline image/document part ${d.mimeType || d.mime_type} · ${Buffer.from(String(d.data || ''), 'base64').length} bytes>`); }

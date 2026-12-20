@@ -69,6 +69,12 @@ export interface C12ResolvedPaper {
   missingIds: string[];
 }
 
+/** PHYS-GRADER-1: `{ solutionFigureSpec }` for a row that carries a non-empty one (Class 12 Physics), else `{}`. */
+function figureSpecOf(q: CanonicalQuestion): { solutionFigureSpec?: string } {
+  const spec = (q as CanonicalQuestion & { solutionFigureSpec?: unknown }).solutionFigureSpec;
+  return typeof spec === "string" && spec.trim() ? { solutionFigureSpec: spec } : {};
+}
+
 /**
  * C12-PAPER-VERSION-1 - ONE bank row as a question of a paper of `product`, filed in `section` (the pinned slot). Shared by the live
  * build (resolveC12Paper) and the reopened sheet of a sitting whose id a later re-pin swapped out (storedPaperGradedSheet), so an
@@ -94,6 +100,8 @@ export function c12PaperQuestion(
     ...(Array.isArray(q.solutionSteps) ? { solutionSteps: [...q.solutionSteps] } : {}),
     ...(q.finalAnswer !== undefined ? { finalAnswer: q.finalAnswer } : {}),
     ...(q.answer !== undefined ? { answer: q.answer } : {}),
+    // PHYS-GRADER-1: a Physics row's model-answer figure spec travels to the grader (chapterTestQuestionInput); no other row has one.
+    ...figureSpecOf(q),
     // CHIPS-2027-1: a board row's own paper (year + set code) travels with it, only where the bank has it, so the printed
     // paper and the "Asked in" chip can name the set ("Asked in 2023 (Set 56/1/1) · 2024").
     ...(q.pyqYear ? { pyqYear: q.pyqYear } : {}),

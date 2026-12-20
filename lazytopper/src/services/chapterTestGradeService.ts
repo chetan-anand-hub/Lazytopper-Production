@@ -229,6 +229,8 @@ export function chapterTestQuestionInput(q: PersistedWorksheetQuestion) {
     options: q.options,
     solutionSteps: q.solutionSteps,
     finalAnswer: q.finalAnswer,
+    // PHYS-GRADER-1: the model answer's figure spec, only where the paper's question carries one (a Class 12 Physics row).
+    ...(q.solutionFigureSpec ? { solutionFigureSpec: q.solutionFigureSpec } : {}),
   };
 }
 
