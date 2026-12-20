@@ -30,6 +30,7 @@ import {
 import {
   MAX_UPLOAD_PAGES,
   MAX_UPLOAD_PDF_BYTES,
+  allPagesBeforeSendLine,
   checkUploadFile,
   formatUploadLimit,
 } from "../services/uploadLimits";
@@ -59,7 +60,11 @@ type Phase =
  * page here — "Add another page" — and the pages travel together as ONE PDF, so the hint
  * now says so instead of warning that one photo sends only one page.
  */
-const MULTI_PAGE_HINT = `Several pages? Photograph each one and tap "Add another page" — up to ${MAX_UPLOAD_PAGES}, sent together as one PDF. Or pick a PDF up to ${formatUploadLimit(MAX_UPLOAD_PDF_BYTES)}.`;
+/** PAPER-UPLOAD-24-1: the page count follows the SLOT (24 for a full paper minted by a Chapter Test / Full Mock, else 8). */
+export function multiPageHint(maxPages: number): string {
+  return `Several pages? Photograph each one and tap "Add another page" — up to ${maxPages}, sent together as one PDF. Or pick a PDF up to ${formatUploadLimit(MAX_UPLOAD_PDF_BYTES)}.`;
+}
+const MULTI_PAGE_HINT = multiPageHint(MAX_UPLOAD_PAGES);
 
 const COPY: Record<QrHandoffMode, { head: string; lead: string; cta: string; hint: string }> = {
   document: {
@@ -117,6 +122,9 @@ export default function QrAnswerUploadPage() {
 function QrAnswerUploadFlow({ token }: { token: string | undefined }) {
   const [phase, setPhase] = useState<Phase>("checking");
   const [mode, setMode] = useState<QrHandoffMode>("document");
+  // PAPER-UPLOAD-24-1 (incident 20 Dec 2026): the tray takes as many pages as the desktop's slot says (server-validated) - a full
+  // paper's 24, never a hard-coded 8.
+  const [slotMaxPages, setSlotMaxPages] = useState<number>(MAX_UPLOAD_PAGES);
   const [error, setError] = useState<string | null>(null);
   const [payload, setPayload] = useState<TrayPayload | null>(null);
   const [sendFailed, setSendFailed] = useState(false);
@@ -131,9 +139,10 @@ function QrAnswerUploadFlow({ token }: { token: string | undefined }) {
         setPhase("expired");
         return;
       }
-      const { state, mode: slotMode } = await peekQrSlot(token);
+      const { state, mode: slotMode, maxPages } = await peekQrSlot(token);
       if (cancelled) return;
       setMode(slotMode);
+      setSlotMaxPages(maxPages);
       if (state === "pending") setPhase("ready");
       else if (state === "used") setPhase("used");
       else if (state === "unavailable") setPhase("unavailable");
@@ -193,6 +202,7 @@ function QrAnswerUploadFlow({ token }: { token: string | undefined }) {
       if (message) setPhase("failed");
     },
     allowMultiPage: true,
+    maxPages: slotMaxPages,
   });
 
   const pick = useCallback(() => fileInputRef.current?.click(), []);
@@ -244,7 +254,7 @@ function QrAnswerUploadFlow({ token }: { token: string | undefined }) {
                     {tray.busy ? "Opening your photo…" : phase === "failed" ? "Try again" : COPY[mode].cta}
                   </button>
                 )}
-                <p className="lt-qru__hint">{COPY[mode].hint}</p>
+                <p className="lt-qru__hint">{mode === "photo" ? COPY[mode].hint : multiPageHint(slotMaxPages)}</p>
               </>
             )}
 
@@ -254,6 +264,10 @@ function QrAnswerUploadFlow({ token }: { token: string | undefined }) {
 
             {tray.pages.length > 0 && !tray.cropSession && (
               <>
+                {/* PAPER-UPLOAD-24-1: a full paper goes in ONE upload - say so before the send (never "then the rest"). */}
+                {slotMaxPages > MAX_UPLOAD_PAGES && (
+                  <p className="lt-qru__hint" data-testid="qru-all-pages">{allPagesBeforeSendLine(slotMaxPages)}</p>
+                )}
                 {phase === "failed" && error && <p className="lt-qru__err">{error}</p>}
                 <button
                   type="button"

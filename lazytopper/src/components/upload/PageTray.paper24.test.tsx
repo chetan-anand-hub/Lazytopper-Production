@@ -81,7 +81,8 @@ describe("GRADE-INTERRUPT-1 §D · the page cap", () => {
     expect(MAX_UPLOAD_PAGES).toBe(8);
     expect(TOO_MANY_PAGES_MESSAGE).toBe("That's a lot — check these 8 first, then the rest");
     expect(tooManyPagesMessage()).toBe(TOO_MANY_PAGES_MESSAGE);
-    expect(tooManyPagesMessage(24)).toBe("That's a lot — check these 24 first, then the rest");
+    // PAPER-UPLOAD-24-1: a paper is ONE check - its full tray never says "then the rest".
+    expect(tooManyPagesMessage(24)).toBe("That's the 24-page limit for one paper — check every answer page is in, then send them all together");
   });
 
   it("★ a paper tray (maxPages 24) keeps 24 photos and builds ONE PDF of all 24", async () => {
@@ -101,7 +102,7 @@ describe("GRADE-INTERRUPT-1 §D · the page cap", () => {
     });
     await waitFor(() => expect(screen.getAllByTestId("page-tray-item")).toHaveLength(24));
     fireEvent.click(screen.getByTestId("page-tray-add"));
-    expect(await screen.findByText("That's a lot — check these 24 first, then the rest")).toBeTruthy();
+    expect(await screen.findByText("That's the 24-page limit for one paper — check every answer page is in, then send them all together")).toBeTruthy();
     expect(screen.getAllByTestId("page-tray-item")).toHaveLength(24);
   });
 
@@ -111,7 +112,7 @@ describe("GRADE-INTERRUPT-1 §D · the page cap", () => {
       pick(photos(30));
     });
     await waitFor(() => expect(screen.getAllByTestId("page-tray-item")).toHaveLength(24));
-    expect(screen.getByText("That's a lot — check these 24 first, then the rest")).toBeTruthy();
+    expect(screen.getByText("That's the 24-page limit for one paper — check every answer page is in, then send them all together")).toBeTruthy();
   });
 
   it("★ every OTHER tray (no maxPages) still stops at 8, with the original line, and assembles with no page-cap argument", async () => {
@@ -125,14 +126,15 @@ describe("GRADE-INTERRUPT-1 §D · the page cap", () => {
     expect(assembleCalls.at(-1)).toEqual({ n: 8, maxPages: undefined });
   });
 
-  it("only the Chapter Test / Full Mock upload panel opts into 24; no other host passes maxPages", () => {
+  it("only the Chapter Test / Full Mock upload panel opts into 24 (and the QR phone page, from its server-validated slot); no other host passes maxPages", () => {
     const root = path.resolve(__dirname, "..", "..");
     const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
     expect(read("components/chaptertest/ChapterTestUploadPanel.tsx")).toMatch(/maxPages:\s*paperUploadPages\(\)/);
+    // PAPER-UPLOAD-24-1: the QR phone page's tray is sized by the slot the desktop minted (8 unless the server allowed 24).
+    expect(read("pages/QrAnswerUploadPage.tsx")).toMatch(/maxPages:\s*slotMaxPages/);
     for (const rel of [
       "components/worksheet/WorksheetGradePanel.tsx",
       "components/question/SolutionChecker.tsx",
-      "pages/QrAnswerUploadPage.tsx",
       "pages/desktop/DesktopCheckImprovePage.tsx",
       "pages/tutor/TutorPage.tsx",
     ]) {

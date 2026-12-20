@@ -89,7 +89,7 @@ function taggedJpeg(tag: string, bytes = 300 * 1024): string {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.mocked(peekQrSlot).mockResolvedValue({ state: "pending", mode: "photo" });
+  vi.mocked(peekQrSlot).mockResolvedValue({ state: "pending", mode: "photo", maxPages: 8 });
   vi.mocked(sendQrImage).mockResolvedValue({ ok: true });
   vi.mocked(decodePhoto).mockImplementation(async (file: File) => ({
     file,
@@ -321,7 +321,7 @@ describe("(F4) QR phone page on a touch device — Take photo / Choose from gall
   for (const mode of ["photo", "document", "question"] as const) {
     it(`★ ${mode} mode: a camera input with capture and NO multiple; the gallery input keeps multiple, no capture`, async () => {
       stubPointer(true);
-      vi.mocked(peekQrSlot).mockResolvedValue({ state: "pending", mode });
+      vi.mocked(peekQrSlot).mockResolvedValue({ state: "pending", mode, maxPages: 8 });
       const { container } = renderPage();
       await screen.findByRole("button", { name: "Take photo" });
       // LOW-END-1 PR-2: this page's input takes a PDF too, so the button says so.
@@ -359,5 +359,21 @@ describe("(F4) QR phone page on a touch device — Take photo / Choose from gall
     expect((container.querySelector("input.lt-qru__file") as HTMLInputElement).getAttribute("capture")).toBe(
       "environment",
     );
+  });
+});
+
+// PAPER-UPLOAD-24-1 (incident 20 Dec 2026): a Full Mock sent by QR stopped at 8 pages. The phone's tray takes what the SLOT says.
+describe("QrAnswerUploadPage — the slot's page cap (PAPER-UPLOAD-24-1)", () => {
+  it("a full paper's slot (24) promises 24 pages, never 8", async () => {
+    vi.mocked(peekQrSlot).mockResolvedValue({ state: "pending", mode: "document", maxPages: 24 });
+    renderPage();
+    expect(await screen.findByText(/up to 24, sent together as one PDF/)).toBeTruthy();
+    expect(screen.queryByText(/up to 8,/)).toBeNull();
+  });
+
+  it("any other slot keeps 8, exactly as before", async () => {
+    vi.mocked(peekQrSlot).mockResolvedValue({ state: "pending", mode: "document", maxPages: 8 });
+    renderPage();
+    expect(await screen.findByText(/up to 8, sent together as one PDF/)).toBeTruthy();
   });
 });

@@ -367,6 +367,9 @@ export function isDailyLimitError(err: unknown): err is DailyLimitError {
  * (No Object.setPrototypeOf, for the same reason DailyLimitError omits it:
  * tsconfig.app.json targets ES2022, so `instanceof` already works.)
  */
+/** PAPER-UPLOAD-24-1 - the words when the server's 409 check_in_progress carries none. */
+export const CHECK_IN_PROGRESS_FALLBACK = "Your last upload of this paper is still being checked. Wait for its result, then try again.";
+
 /** REVEAL-ANSWER-1 - the server refused to mark a question the student revealed on this paper (409 `answer_revealed`). */
 export class AnswerRevealedError extends Error {
   constructor(message: string) {
@@ -494,6 +497,11 @@ async function handleJsonResponse<T>(res: Pick<Response, "ok" | "status" | "text
     // operation, not a fault: the server's own plain sentence, no console.error, never the upgrade sheet (the student has the pass).
     if (res.status === 409 && details?.code === "paper_checks_used") {
       throw new Error(typeof details.error === "string" && details.error ? details.error : "You've used the checks on this paper.");
+    }
+    // PAPER-UPLOAD-24-1: this paper's own last upload is still being checked (server 'settling'): a plain retry sentence, never
+    //    "checks used" and never the upgrade sheet.
+    if (res.status === 409 && (details as { code?: unknown })?.code === "check_in_progress") {
+      throw new Error(typeof details?.error === "string" && details.error ? details.error : CHECK_IN_PROGRESS_FALLBACK);
     }
     if (res.status === 409 && details?.error === "trial_limit") {
       throw new FairUseLimitError(
