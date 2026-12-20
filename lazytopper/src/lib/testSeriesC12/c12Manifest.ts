@@ -4,7 +4,8 @@
  *   client  src/lib/testSeriesC12/c12PaperIds.json - SeriesPinnedSpec { ids, sections } (paperManifest.ts:101-104) + family
  * Text hashes are computed by the caller-supplied hasher, which MUST be the server's own `canonicalQuestionTextHash`
  * (server/services/testSeriesChecks.cjs:154) - the generator and the guard pass exactly that function; nothing here re-implements it.
- * Regenerate: `pnpm --filter lazytopper run gen:c12-test-series-manifest` (full, deterministic rebuild; re-runnable until launch).
+ * Regenerate: `pnpm --filter lazytopper run gen:c12-test-series-manifest`. C12-CHEM-SAFEGUARD-1: the WRITE steps go through
+ * c12WritePlan, which keeps every PUBLISHED paper exactly as committed; a deliberate re-pin needs LT_ALLOW_RESHUFFLE (below).
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { SeriesPaperManifestEntry, SeriesPinnedSpec } from "../testSeries/paperManifest";
@@ -134,4 +135,47 @@ export function c12RetiredVersions(
     });
   }
   return out;
+}
+
+/**
+ * C12-CHEM-SAFEGUARD-1 - what a WRITE step may write. The assembler re-draws every paper from TODAY's bank, so any bank change
+ * (a relabel, an eligibility flip, a new row) reshuffles papers students have already sat: on 20 Dec 2026 a fresh Chemistry build
+ * changed 68 of the 80 pinned papers (18 chapter tests, all 50 full papers). So a paper already in the committed manifest
+ * (PUBLISHED) keeps its committed questions and slots; only its text hashes are re-read from the bank (`hashOf`, null = row gone:
+ * keep the committed hash), so a text edit is a same-ids re-pin whose old version c12RetiredVersions keeps. Papers not yet
+ * published take the fresh build. `allowReshuffle` is a deliberate re-pin: true (LT_ALLOW_RESHUFFLE=1) takes the fresh build for
+ * every paper, a key list (LT_ALLOW_RESHUFFLE=TS12C-FM-03,TS12C-FM-07) for those papers only; the WRITE step then retires every
+ * replaced version first (server/data/testSeriesPapersC12History.json).
+ * `reshuffled`: the published keys whose fresh draw differs from the committed one (kept unless allowReshuffle). PURE.
+ */
+export function c12WritePlan(
+  fresh: Pick<C12Build, "entries" | "paperIds">,
+  committed: readonly C12ManifestEntry[],
+  committedIds: C12PaperIds,
+  hashOf: (id: string) => string | null,
+  allowReshuffle: boolean | readonly string[],
+): { entries: C12ManifestEntry[]; paperIds: C12PaperIds; reshuffled: string[] } {
+  const published = new Map(committed.map((e) => [e.key, e]));
+  const reshuffled = fresh.entries
+    .filter((e) => published.has(e.key) && JSON.stringify(fresh.paperIds[e.key]) !== JSON.stringify(committedIds[e.key]))
+    .map((e) => e.key);
+  if (allowReshuffle === true) return { entries: [...fresh.entries], paperIds: { ...fresh.paperIds }, reshuffled };
+  // Published and not named for a re-pin: frozen.
+  const redraw = new Set(Array.isArray(allowReshuffle) ? allowReshuffle : []);
+  const frozen = (key: string) => published.has(key) && !redraw.has(key);
+  const keep = (e: C12ManifestEntry): C12ManifestEntry => {
+    if (!committedIds[e.key]) throw new Error(`c12WritePlan: ${e.key} is in the committed server manifest but not in the client pins`);
+    const textHashes: Record<string, string> = {};
+    for (const id of e.sectionBEQuestionIds) textHashes[id] = hashOf(id) ?? e.textHashes[id];
+    return { ...e, textHashes };
+  };
+  const freshKeys = new Set(fresh.entries.map((e) => e.key));
+  const entries = [
+    ...fresh.entries.map((e) => (frozen(e.key) ? keep(published.get(e.key)!) : e)),
+    // A published paper the fresh build no longer produces stays too (never dropped by a rebuild).
+    ...committed.filter((e) => !freshKeys.has(e.key)).map(keep),
+  ];
+  const paperIds: C12PaperIds = {};
+  for (const e of entries) paperIds[e.key] = frozen(e.key) || !fresh.paperIds[e.key] ? committedIds[e.key] : fresh.paperIds[e.key];
+  return { entries, paperIds, reshuffled };
 }

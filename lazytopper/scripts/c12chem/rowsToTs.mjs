@@ -18,6 +18,14 @@
  * Rows with `duplicateOf` are dropped. The printed section letter is converted to the stored slot letter (D <-> E; see README.md).
  * Output is deterministic: rows sorted by id (numeric-aware), keys in a fixed order, files in a fixed order.
  * --no-figures skips rendering (bindings and manifest are still written; sha256 is read from any asset already on disk).
+ * --force overwrites rows the committed bank holds differently (C12-CHEM-SAFEGUARD-1, below); without it such a run writes nothing.
+ *
+ * C12-CHEM-SAFEGUARD-1 (20 Dec 2026): THE COMMITTED BANK .ts FILES ARE THE SOURCE OF TRUTH. The lane rows.json files are not in
+ * the repo, and reviewed fixes have since been made in the .ts files (C12-CHEM-CBQ-1's isCompetencyBased relabels, TS-DIAGRAM-STEP
+ * solutionSteps). A run from old rows would silently revert them, so before writing anything this script compares every row the
+ * bank already holds with the row the inputs would write: a row that would CHANGE or DISAPPEAR stops the run (nothing written) and
+ * is listed. New rows are written as before. To change an existing row, edit the .ts file (a hand edit is now allowed); --force
+ * only when the inputs are known to be newer than the bank.
  * Exit code 1 on a structural error (the list is printed). Content rules (steps sum, notation, sub-topics) are the vitest guards'.
  */
 import { spawnSync } from "node:child_process";
@@ -402,8 +410,38 @@ export function figuresTs(figs) {
   );
 }
 
+/** The rows of one generated bank file (`export const X: C12CRow[] = [...];`), or null if `text` is not one. */
+export function bankFileRows(text) {
+  if (!text.startsWith(MARKER)) return null;
+  const m = /: C12CRow\[\] = ([\s\S]*);\n?$/.exec(text);
+  return m ? JSON.parse(m[1]) : null;
+}
+
+const canon = (v) => (Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(",")}}` : JSON.stringify(v));
+const ROW_FILE = new RegExp(`^[^/\\\\]+\\.(?:${GROUPS.join("|")})\\.ts$`);
+
+/**
+ * C12-CHEM-SAFEGUARD-1 - every row the bank in `outDir` already holds that `files` (the planned output) would change or drop:
+ * [{ id, file, change: "changed" | "removed" }]. Rows are compared key-order-free. Empty = the run only adds rows (or is a no-op).
+ */
+export function bankOverwrites(outDir, files) {
+  const planned = new Map();
+  for (const [rel, text] of files) if (ROW_FILE.test(rel)) for (const r of bankFileRows(text) ?? []) planned.set(r.id, canon(r));
+  const out = [];
+  if (!existsSync(outDir)) return out;
+  for (const n of readdirSync(outDir).filter((x) => ROW_FILE.test(x)).sort()) {
+    const rows = bankFileRows(readFileSync(join(outDir, n), "utf8"));
+    for (const r of rows ?? []) {
+      const next = planned.get(r.id);
+      if (next === undefined) out.push({ id: r.id, file: n, change: "removed" });
+      else if (next !== canon(r)) out.push({ id: r.id, file: n, change: "changed" });
+    }
+  }
+  return out;
+}
+
 function parseArgs(argv) {
-  const a = { inputs: [], out: join(APP, "src/data/questionBanks/class12/chemistry"), pub: join(APP, "public"), figuresTs: null, srcRoot: null, figures: true };
+  const a = { inputs: [], out: join(APP, "src/data/questionBanks/class12/chemistry"), pub: join(APP, "public"), figuresTs: null, srcRoot: null, figures: true, force: false };
   for (let i = 0; i < argv.length; i++) {
     const x = argv[i];
     if (x === "--out") a.out = resolve(argv[++i]);
@@ -411,6 +449,7 @@ function parseArgs(argv) {
     else if (x === "--figures-ts") a.figuresTs = resolve(argv[++i]);
     else if (x === "--src-root") a.srcRoot = resolve(argv[++i]);
     else if (x === "--no-figures") a.figures = false;
+    else if (x === "--force") a.force = true;
     else a.inputs.push(resolve(x));
   }
   // The figure bindings default beside Class 12 Maths (src/data/figures/); a run with its own --out (tests) keeps them in that folder.
@@ -451,6 +490,18 @@ export function run(argv) {
     throw e;
   }
   const p = plan(rows);
+  // C12-CHEM-SAFEGUARD-1: never silently revert a row the committed bank holds differently (see the header). Nothing is written.
+  const over = a.force ? [] : bankOverwrites(a.out, p.files);
+  if (over.length) {
+    const list = over.slice(0, 40).map((o) => `  ${o.id} (${o.file}): ${o.change}`);
+    const e = new Error(
+      `rowsToTs: ${over.length} row(s) the bank already holds would be changed or removed - nothing written. The bank .ts files are the ` +
+      `source of truth (reviewed fixes were made there); edit them by hand, or pass --force if these inputs are newer:\n` +
+      `${list.join("\n")}${over.length > 40 ? `\n  ... and ${over.length - 40} more` : ""}`,
+    );
+    e.overwrites = over;
+    throw e;
+  }
 
   // 1. Figures into staging; nothing in the bank or public/ is touched yet.
   const stage = mkdtempSync(join(tmpdir(), "c12chem-figs-"));

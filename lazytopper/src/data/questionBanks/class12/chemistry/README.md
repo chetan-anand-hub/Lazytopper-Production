@@ -33,7 +33,14 @@ The 043 paper prints **D = 2 × 4-mark case-based** and **E = 3 × 5-mark long a
 letters: a case-based row is `section: "E"`, a 5-mark long answer `section: "D"`. Content JSON uses the PRINTED letters; the
 generator converts. A paper renderer maps back with `C12_CHEM_PRINTED_SECTION` (`chapters.ts`).
 
-## Files: generated, never hand-edited
+## Files: generated, then the source of truth
+
+**C12-CHEM-SAFEGUARD-1 (20 Dec 2026): the committed bank `.ts` files are the source of truth.** The lane `rows.json` inputs are not
+in the repo, and reviewed fixes have since been made in the `.ts` files (C12-CHEM-CBQ-1's `isCompetencyBased` relabels,
+TS-DIAGRAM-STEP `solutionSteps`). Fix an existing row by editing its `.ts` file (keep the JSON shape); the `GENERATED ... do not
+edit by hand` first line is historical. `rowsToTs.mjs` refuses a run that would change or drop any row the bank already holds
+(nothing written; the rows are listed) and only adds new rows; `--force` overrides, for inputs known to be newer than the bank.
+
 
 ```
 node lazytopper/scripts/c12chem/rowsToTs.mjs <every lane's rows.json> --src-root <folder of the source PDFs>

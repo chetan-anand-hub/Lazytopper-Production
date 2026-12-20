@@ -12,6 +12,8 @@
  *                bank text; the server loader admits all 160 papers alone and together with the Class 10 files (no key / prefix
  *                collision); Class 10 worksheet-id parsing never claims a C12 prefix; the generator leaves the Class 10 files untouched.
  * Regenerate: `pnpm --filter lazytopper run gen:c12-test-series-manifest` (sets LT_WRITE_C12_TEST_SERIES_MANIFEST=1 for this file).
+ * C12-CHEM-SAFEGUARD-1: both WRITE steps keep every PUBLISHED paper as committed (c12WritePlan); LT_ALLOW_RESHUFFLE (=1 every paper, or a comma list of keys) is the only
+ * way to re-draw one, and then every replaced version is retired to server/data/testSeriesPapersC12History.json first.
  */
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
@@ -46,7 +48,7 @@ import {
   type C12Product,
 } from "./c12Catalogue";
 import { C12_CHEM_PRINTED_SECTION_OF_STORED, c12RowSection, familyIndex, ineligibleReason, isNearDup, nearDupKey } from "./c12Eligibility";
-import { buildC12Manifest, c12RetiredVersions, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
+import { buildC12Manifest, c12RetiredVersions, c12WritePlan, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
 const CLIENT_FILE = resolve(__dirname, "c12PaperIds.json");
@@ -60,6 +62,18 @@ const readHistory = () => (existsSync(HISTORY_FILE) ? (JSON.parse(readFileSync(H
 const retire = (prevFile: string, next: readonly C12ManifestEntry[]) => {
   const prev = existsSync(prevFile) ? (JSON.parse(readFileSync(prevFile, "utf8")) as C12ManifestEntry[]) : [];
   writeFileSync(HISTORY_FILE, `${JSON.stringify(c12RetiredVersions(prev, next, readHistory()), null, 2)}\n`);
+};
+/** C12-CHEM-SAFEGUARD-1: what the WRITE step for `products` writes (published papers kept; see c12WritePlan). */
+const RESHUFFLE_ENV = (process.env.LT_ALLOW_RESHUFFLE ?? "").trim();
+const ALLOW_RESHUFFLE: boolean | string[] = RESHUFFLE_ENV === "1" ? true : RESHUFFLE_ENV ? RESHUFFLE_ENV.split(",").map((k) => k.trim()).filter(Boolean) : false;
+const writePlan = (products: readonly C12Product[], serverFile: string, clientFile: string, allowReshuffle: boolean | readonly string[] = ALLOW_RESHUFFLE) => {
+  const banks: Partial<Record<C12Product, readonly CanonicalQuestion[]>> = Object.fromEntries(products.map((p) => [p, ALL_BANKS[p]]));
+  const fresh = buildC12Manifest(banks, serverChecks.canonicalQuestionTextHash, products);
+  const committed = existsSync(serverFile) ? (JSON.parse(readFileSync(serverFile, "utf8")) as C12ManifestEntry[]) : [];
+  const committedIds = existsSync(clientFile) ? (JSON.parse(readFileSync(clientFile, "utf8")) as C12PaperIds) : {};
+  const byId = new Map(products.flatMap((p) => ALL_BANKS[p].map((q) => [String(q.id), q] as const)));
+  const hashOf = (id: string) => (byId.has(id) ? serverChecks.canonicalQuestionTextHash(byId.get(id)!.questionText) : null);
+  return c12WritePlan(fresh, committed, committedIds, hashOf, allowReshuffle);
 };
 const CLASS10_FILES = [
   resolve(__dirname, "../../../server/data/testSeriesPapers.json"),
@@ -257,11 +271,53 @@ describe("C12 Test Series papers", () => {
   it("WRITE (LT_WRITE_C12_TEST_SERIES_MANIFEST=1 only): rebuilds both C12 files and never touches a Class 10 file", () => {
     if (process.env.LT_WRITE_C12_TEST_SERIES_MANIFEST !== "1") return;
     const before = CLASS10_FILES.map(sha);
-    const b = buildC12Manifest(BANKS, serverChecks.canonicalQuestionTextHash);
+    const b = writePlan(C12_MATHS_PRODUCTS, SERVER_FILE, CLIENT_FILE);
+    if (b.reshuffled.length) console.warn(`C12 Maths: ${b.reshuffled.length} published paper(s) ${ALLOW_RESHUFFLE === true ? "RE-DRAWN (LT_ALLOW_RESHUFFLE=1)" : `kept as committed unless named in LT_ALLOW_RESHUFFLE`}: ${b.reshuffled.join(" ")}`);
     retire(SERVER_FILE, b.entries);
     writeFileSync(SERVER_FILE, serializeC12Manifest(b.entries));
     writeFileSync(CLIENT_FILE, serializeC12PaperIds(b.paperIds));
     expect(CLASS10_FILES.map(sha)).toEqual(before);
+  });
+
+  it("C12-CHEM-SAFEGUARD-1: the WRITE steps, run now, reproduce every published paper byte-for-byte (Maths 160, Chemistry 80)", () => {
+    // RED before this lane: the write path was the bare fresh build, which re-draws 68 of the 80 committed Chemistry papers.
+    for (const [products, server, client] of [[C12_MATHS_PRODUCTS, SERVER_FILE, CLIENT_FILE], [["chemistry"], CHEM_SERVER_FILE, CHEM_CLIENT_FILE]] as const) {
+      if (!existsSync(server)) continue;
+      const b = writePlan(products, server, client, false);
+      expect(serializeC12Manifest(b.entries), `${server}: the write step would change a published paper`).toBe(readFileSync(server, "utf8"));
+      expect(serializeC12PaperIds(b.paperIds), `${client}: the write step would change a published paper`).toBe(readFileSync(client, "utf8"));
+      expect(c12RetiredVersions(JSON.parse(readFileSync(server, "utf8")), b.entries, [])).toEqual([]);
+    }
+  }, 120_000);
+
+  it("C12-CHEM-SAFEGUARD-1: c12WritePlan keeps a published paper whose fresh draw differs, re-reads its hashes, fills unpublished keys, and re-draws only with allowReshuffle", () => {
+    const prev = readChemServer().slice(0, 3);
+    if (prev.length < 3) return;
+    const ids = readChemClient();
+    const [a, b, c] = prev;
+    const committedIds = { [a.key]: ids[a.key], [b.key]: ids[b.key] };
+    const redrawn = { ...a, questionIds: ["NEW", ...a.questionIds.slice(1)], sectionBEQuestionIds: ["NEW", ...a.sectionBEQuestionIds.slice(1)], textHashes: { NEW: "0".repeat(64) } };
+    const fresh = { entries: [redrawn, b, c], paperIds: { [a.key]: { ...ids[a.key], ids: ["NEW", ...ids[a.key].ids.slice(1)] }, [b.key]: ids[b.key], [c.key]: ids[c.key] } };
+    const edited = a.sectionBEQuestionIds[0];
+    const hashOf = (id: string) => (id === edited ? "e".repeat(64) : null);
+    const kept = c12WritePlan(fresh, [a, b], committedIds, hashOf, false);
+    expect(kept.reshuffled).toEqual([a.key]);
+    expect(kept.entries.map((e) => e.key)).toEqual([a.key, b.key, c.key]);
+    expect(kept.entries[0].questionIds).toEqual(a.questionIds);
+    expect(kept.paperIds[a.key]).toEqual(ids[a.key]);
+    expect(kept.entries[0].textHashes[edited], "a text edit re-reads the hash (a same-ids re-pin)").toBe("e".repeat(64));
+    expect(c12RetiredVersions([a, b], kept.entries, []).map((h) => h.key), "...and retires the old version").toEqual([a.key]);
+    expect(kept.entries[2]).toBe(c);
+    expect(c12WritePlan(fresh, [a, b, c], { ...committedIds, [c.key]: ids[c.key] }, () => null, false).entries.slice(1), "a published paper the fresh build drops is kept").toEqual([b, c]);
+    expect(c12WritePlan({ entries: [b], paperIds: { [b.key]: ids[b.key] } }, [a, b], committedIds, () => null, false).entries.map((e) => e.key)).toEqual([b.key, a.key]);
+    const one = c12WritePlan(fresh, [a, b], committedIds, hashOf, [a.key]);
+    expect(one.entries[0], "a named key is re-drawn").toBe(redrawn);
+    expect(one.paperIds[a.key]).toEqual(fresh.paperIds[a.key]);
+    expect(one.entries[1].questionIds, "an unnamed published key stays").toEqual(b.questionIds);
+    const re = c12WritePlan(fresh, [a, b], committedIds, hashOf, true);
+    expect(re.entries[0]).toBe(redrawn);
+    expect(re.reshuffled).toEqual([a.key]);
+    expect(() => c12WritePlan(fresh, [a, b], { [b.key]: ids[b.key] }, () => null, false)).toThrow(/not in the client pins/);
   });
 
   it("C12-PAPER-VERSION-1: every retired version names a pinned Class 12 paper (same prefix + family) and the server admits it", () => {
@@ -352,7 +408,8 @@ describe("C12 Test Series papers", () => {
   it("WRITE CHEMISTRY (LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST=1 only): builds the 80 Chemistry papers from the Chemistry bank by the same assembler", () => {
     if (process.env.LT_WRITE_C12_CHEM_TEST_SERIES_MANIFEST !== "1") return;
     const before = [SERVER_FILE, CLIENT_FILE, ...CLASS10_FILES].map(sha);
-    const b = buildC12Manifest({ chemistry: CHEM_BANK }, serverChecks.canonicalQuestionTextHash, ["chemistry"]);
+    const b = writePlan(["chemistry"], CHEM_SERVER_FILE, CHEM_CLIENT_FILE);
+    if (b.reshuffled.length) console.warn(`C12 Chemistry: ${b.reshuffled.length} published paper(s) ${ALLOW_RESHUFFLE === true ? "RE-DRAWN (LT_ALLOW_RESHUFFLE=1)" : `kept as committed unless named in LT_ALLOW_RESHUFFLE`}: ${b.reshuffled.join(" ")}`);
     retire(CHEM_SERVER_FILE, b.entries);
     writeFileSync(CHEM_SERVER_FILE, serializeC12Manifest(b.entries));
     writeFileSync(CHEM_CLIENT_FILE, serializeC12PaperIds(b.paperIds));

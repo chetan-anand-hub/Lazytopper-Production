@@ -1,11 +1,11 @@
 // @vitest-environment node
 // CHEM-INFRA-1: the JSON -> TS pipeline, proven on four hand-made rows (scripts/c12chem/fixtures/rows.fixture.json: an MCQ, a
 // Nernst numerical, a phenol row with a SMILES structure, a kinetics row with an app-drawn SVG graph) plus one duplicateOf row.
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { normaliseRow, run, sanitiseSvg, structuralErrors, toUnicodeCharges, toUnicodeFormulas } from "../../../../../scripts/c12chem/rowsToTs.mjs";
+import { bankFileRows, bankOverwrites, normaliseRow, run, sanitiseSvg, structuralErrors, toUnicodeCharges, toUnicodeFormulas } from "../../../../../scripts/c12chem/rowsToTs.mjs";
 import { estimateSolveMinutes } from "../../../../lib/solveTime/estimate";
 import type { C12CRow } from "./chapters";
 import { checkC12CRows, N_CHARGE, N_SUB, notationErrors, rowNotationErrors } from "./guards";
@@ -148,6 +148,49 @@ describe("CHEM-INFRA-1 generator", () => {
     expect(() => run([j, "--out", outB, "--public", join(tmp, "atomicPub"), "--no-figures"])).toThrow(/--src-root/);
     expect(existsSync(outB)).toBe(false);
   });
+  it("C12-CHEM-SAFEGUARD-1: a re-run never reverts a row the bank holds differently (hand-edited); it only adds rows, unless --force", () => {
+    // RED before this lane: the second run below silently rewrote the hand-edited steps back to the fixture's.
+    const bank = join(tmp, "guarded");
+    const pubG = join(tmp, "guarded-public");
+    cpSync(out, bank, { recursive: true });
+    const file = join(bank, "electrochemistry.authored.ts");
+    const text = readFileSync(file, "utf8");
+    const rows = bankFileRows(text) as C12CRow[];
+    const id = String(rows[0].id);
+    const step = String(rows[0].solutionSteps?.[0]);
+    const edited = text.replace(JSON.stringify(step), JSON.stringify(`${step} (reviewed)`));
+    expect(edited).not.toBe(text);
+    writeFileSync(file, edited);
+    // Same inputs: the edited row would be reverted -> refused, nothing written.
+    expect(() => run([FIXTURE, "--out", bank, "--public", pubG, "--no-figures"])).toThrow(new RegExp(`${id} \\(electrochemistry\\.authored\\.ts\\): changed`));
+    expect(readFileSync(file, "utf8")).toBe(edited);
+    expect(existsSync(pubG), "atomic: not even the figures folder").toBe(false);
+    // A run that would drop a row the bank holds is refused too.
+    // Derived inputs live in tmp: an app-drawn SVG path is made absolute (it is relative to the fixture's own folder).
+    const fixture = (JSON.parse(readFileSync(FIXTURE, "utf8")) as { id: string; figure?: { kind: string; file?: string } }[]).map((r) =>
+      r.figure?.kind === "svg" && r.figure.file ? { ...r, figure: { ...r.figure, file: resolve(dirname(FIXTURE), r.figure.file) } } : r);
+    const fewer = join(tmp, "fewer.rows.json");
+    writeFileSync(fewer, JSON.stringify(fixture.filter((r) => r.id !== "C12C-LT-KIN-001")));
+    writeFileSync(file, text);
+    expect(() => run([fewer, "--out", bank, "--public", pubG, "--no-figures"])).toThrow(/C12C-LT-KIN-001 \(chemical-kinetics\.authored\.ts\): removed/);
+    // Unchanged rows plus a NEW row: allowed (adding is what the generator is for).
+    const more = join(tmp, "more.rows.json");
+    const sol = fixture.find((r) => r.id === "C12C-LT-SOL-001") as { id: string; questionText: string };
+    writeFileSync(more, JSON.stringify([...fixture, { ...sol, id: "C12C-LT-SOL-003", variantFamily: "SOL-safeguard-new", questionText: `${sol.questionText} Give one reason.` }]));
+    expect(bankOverwrites(bank, run([more, "--out", bank, "--public", pubG, "--no-figures"]).files)).toEqual([]);
+    expect((bankFileRows(readFileSync(join(bank, "solutions.authored.ts"), "utf8")) as C12CRow[]).map((r) => r.id)).toEqual(["C12C-LT-SOL-001", "C12C-LT-SOL-003"]);
+    // --force overwrites a hand edit.
+    writeFileSync(file, edited);
+    run([more, "--out", bank, "--public", pubG, "--no-figures", "--force"]);
+    expect(readFileSync(file, "utf8")).toBe(text);
+  });
+
+  it("C12-CHEM-SAFEGUARD-1: every committed bank file parses, so the overwrite check sees every row", () => {
+    const files = readdirSync(__dirname).filter((n) => /\.(?:pyq|sqp|cbq|ncert|exemplar|authored)\.ts$/.test(n));
+    expect(files.length).toBeGreaterThan(0);
+    for (const n of files) expect(Array.isArray(bankFileRows(readFileSync(join(__dirname, n), "utf8"))), n).toBe(true);
+  });
+
   it("structural errors are reported, not written", () => {
     const r = { id: "C12C-LT-SOL-009", topicKey: "c12-chem-solid-state", section: "D", marks: 5, format: "Long", source: "web", solutionSteps: [], __file: "x" };
     const errs = structuralErrors([r, { ...r }, { ...r, id: "C12C-LT-SOL-010", duplicateOf: "C12C-NOPE" }]);
