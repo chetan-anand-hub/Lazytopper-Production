@@ -90,6 +90,14 @@ test('reference diagram: a Class 12 Physics question shows its figure spec after
   const long = questionBlock({ ...Q, ...C12_PHYS, solutionFigureSpec: 'ray\n\n' + 'x'.repeat(2000) }, 'n');
   const line = long.split('\n').find((l) => l.includes(R.PHYS_REFERENCE_DIAGRAM_LABEL + ': '));
   assert.ok(line && line.length < R.PHYS_REFERENCE_DIAGRAM_MAX_CHARS + 60 && line.endsWith('…'), 'capped, one line');
+  // the cap is above every spec in the bank, so no real spec is cut (bounds pinned, not the number)
+  const dir = path.join(__dirname, '..', '..', 'src', 'data', 'questionBanks', 'class12', 'physics');
+  let longest = 0;
+  for (const f of fs.readdirSync(dir).filter((x) => /\.(pyq|sqp|ncert|exemplar|cbq)\.ts$/.test(x))) {
+    const m = fs.readFileSync(path.join(dir, f), 'utf8').match(/=\s*(\[[\s\S]*\])\s*(?:as const)?\s*;?\s*$/);
+    for (const r of JSON.parse(m[1])) longest = Math.max(longest, String(r.solutionFigureSpec || '').replace(/\s+/g, ' ').trim().length);
+  }
+  assert.ok(longest > 0 && longest <= R.PHYS_REFERENCE_DIAGRAM_MAX_CHARS, 'longest bank spec ' + longest + ' fits under the cap');
 });
 
 test('BOTH grading paths build the prompt with the SAME rulebook and question block: a one-question set (handleCheckSolution shape) and a structured set render the Physics block and the reference line alike', () => {
@@ -241,6 +249,12 @@ test('replay P5: a right wavelength written to fewer significant figures gets it
   assert.match(out.annotatedSteps[3].teacherAnnotation, /Significant figures are not marked in Class 12 Physics/);
   const raw = precisionRaw(); raw.annotatedSteps[3].mistakeType = 'calculation';
   assert.equal(norm(QL, raw).marksAwarded, 2, 'typed calculation, same sole fault');
+  // the summary note no longer mentions the deduction that was given back
+  const noted = precisionRaw(); noted.teacherNote = 'Good working. Write your final answer to three significant figures.';
+  const n = norm(QL, noted);
+  assert.equal(n.marksAwarded, 2);
+  assert.doesNotMatch(n.teacherNote, /significant figures/i, 'note: ' + n.teacherNote);
+  assert.match(n.teacherNote, /Good working/);
 });
 
 test('replay P5: the precision ½ stands where the question asks for it, where another fault is named, and off a Class 12 Physics question', () => {
@@ -271,12 +285,12 @@ const QM = { qNumber: 1, marks: 2, subject: 'Physics', ...C12_PHYS, finalAnswer:
   questionText: 'An object is kept in front of a concave mirror of focal length 15 cm. The image formed is real and three times the size of the object. Calculate the distance of the object from the mirror.',
   solutionSteps: ['[½ mark] m = +3? Real image: m = v/u = 3 (magnitude), so v = 3u; f = –15 cm', '[½ mark] Mirror formula: 1/f = 1/v + 1/u', '[½ mark] 1/(–15) = 1/(3u) + 1/u', '[½ mark] u = –20 cm (object 20 cm from the mirror)'] };
 
-test('replay P6 + set-up ruling: a sign against the Cartesian convention (f = +15 cm for a concave mirror) zeroes the steps built on it; the formula keeps its ½', () => {
-  const raw = { qNumber: 1, couldNotRead: false, addressesQuestion: 'yes', studentFinalAnswer: 'u = +20 cm', finalAnswerCorrect: false, annotatedSteps: [
-    step(1, 'signs', 'v = 3u, f = +15 cm', 'incorrect', 0.5, 0, '× Wrong sign convention: f is −15 cm for a concave mirror', 'conceptual', 'f = −15 cm'),
+test('replay P6 + set-up ruling: MIXED conventions (Cartesian f = −15 cm with v = −3u for a real image) zero the steps built on the sign; the formula keeps its ½', () => {
+  const raw = { qNumber: 1, couldNotRead: false, addressesQuestion: 'yes', studentFinalAnswer: 'u = −10 cm', finalAnswerCorrect: false, annotatedSteps: [
+    step(1, 'signs', 'f = −15 cm, v = −3u', 'incorrect', 0.5, 0, '× Conventions mixed: for a real image v and u have the same sign, so v = 3u', 'conceptual', 'v = 3u'),
     step(2, 'mirror formula', '1/f = 1/v + 1/u', 'correct', 0.5, 0.5, '✓ Mirror formula'),
-    step(3, 'substitution', '1/15 = 1/(3u) + 1/u', 'correct', 0.5, 0.5, '✓ Worked correctly from your sign (error carried forward)'),
-    step(4, 'answer', 'u = +20 cm', 'correct', 0.5, 0.5, '✓ ECF'),
+    step(3, 'substitution', '−1/15 = 1/(−3u) + 1/u', 'correct', 0.5, 0.5, '✓ Worked correctly from your sign (error carried forward)'),
+    step(4, 'answer', 'u = −10 cm', 'correct', 0.5, 0.5, '✓ ECF'),
   ], mistakeSummary: { conceptual: 1, calculation: 0, silly: 0, presentation: 0 }, teacherNote: 'Use the sign convention.' };
   const out = norm(QM, raw);
   assert.ok(out.marksAwarded <= 0.5, 'steps built on the wrong sign earn nothing (got ' + out.marksAwarded + ')');
@@ -326,7 +340,7 @@ test('golden fixture: ≥ 12 Physics answers on real bank rows (fields verbatim)
     assert.ok(typeof it.expected.marks === 'number' && it.expected.marks <= row.marks, it.questionId + ' expected marks');
   }
   const notes = spec.items.map((it) => it.note).join('\n');
-  for (const c of [/CORRECT/, /SIGN-CONVENTION ERROR/, /MISSING UNIT/, /RAY DIAGRAM WITHOUT ARROWS/, /ECF/, /WRONG FORMULA/, /MCQ RIGHT/, /MCQ WRONG/,
+  for (const c of [/CORRECT/, /SIGN-CONVENTION ERROR/, /ALTERNATIVE SIGN CONVENTION/, /MISSING UNIT/, /RAY DIAGRAM WITHOUT ARROWS/, /ECF/, /WRONG FORMULA/, /MCQ RIGHT/, /MCQ WRONG/,
     /SIGNIFICANT FIGURES/, /WRONG CIRCUIT/, /DIRECTION MISSING/, /GRAPH WITH UNNAMED AXES/,
     /ABSURD MAGNITUDE/, /WRONG DIRECTION/, /DIMENSIONALLY WRONG FORMULA/, /WRONG-PHYSICS STATEMENT/, /VALID ALTERNATIVE METHOD/, /CORRECT EVERYDAY WORDING/]) assert.match(notes, c);
 });
@@ -338,7 +352,10 @@ const C12_LEVEL = 'Judge truth at the NCERT Class 12 level';
 
 test('P13: a Class 12 Physics paper carries READING FIDELITY, the Science fact check at the Class 12 level and the PHYSICAL SENSE rule — on every transport, whatever subject string the request carries', () => {
   assert.match(PHYS, /P13\. PHYSICAL SENSE/);
-  for (const needle of ['dimensionally consistent', 'a speed above c', '|sin θ| or |cos θ| > 1', 'n < 1 for an ordinary medium', 'Lenz', 'does NOT earn the final-answer step', 'earlier steps keep what their method earns (ECF)', '"current is consumed in a resistor"', 'NEVER a fault: a valid alternative method']) {
+  assert.match(PHYS, /Correct physics in everyday words is never a physical-sense or "conceptual" fault \(a missing NCERT term still costs its ½/, 'P13(d) agrees with the terminology rule');
+  assert.match(PHYS, /applied CONSISTENTLY earns full credit \(P1\)/, 'P6: a consistent alternative convention earns full credit');
+  assert.match(PHYS, /MIXING conventions in one solution/);
+  for (const needle of ['dimensionally consistent', 'a speed above c', '|sin θ| or |cos θ| > 1', 'n < 1 for an ordinary medium', 'Lenz', 'does NOT earn the final-answer step', 'earlier steps keep what their method earns (ECF)', '"current is consumed in a resistor"', 'nor is a valid alternative method (P1)']) {
     assert.ok(PHYS.includes(needle), 'P13 says: ' + needle);
   }
   for (const [name, extra] of Object.entries(TRANSPORTS)) {

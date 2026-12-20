@@ -2736,6 +2736,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   // A17 ruling 1: a unit deduction given back in full (a pure number / an unnamed unit) leaves no
   // note sentence claiming it.
   if (unitRuling.charged === 0 && unitRuling.restored > 0) note = scrubSentences(note, UNIT_LOSS);
+  // PHYS-GRADER-1 (P5): a significant-figure loss given back leaves no note sentence about significant figures / rounding.
+  if (steps.some((s) => s._restore && s._restore.why === 'physPrecision' && s.marksAwarded >= s._available)) note = scrubSentences(note, PRECISION_FAULT);
   let rubric = validRubric(raw.rubric, totalMarks);
   if (rubric && arithmeticWrong.some((b) => rubric.some((it) => rubricStatesValue(it.point, b.right)))) rubric = null;
   if (primaryDeparture) {
