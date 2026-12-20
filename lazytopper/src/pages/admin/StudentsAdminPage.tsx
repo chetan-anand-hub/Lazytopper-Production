@@ -604,6 +604,7 @@ export default function StudentsAdminPage() {
                                 uid={row.uid}
                                 studentLabel={`${row.email ? maskEmail(row.email) : maskPhone(row.phone)} (uid ${row.uid})`}
                                 currentClass={row.studentClass}
+                                signupClassSaved={row.signupClassSaved === true}
                                 source={(row as { source?: RowSource | null }).source}
                                 getToken={stableGetToken}
                                 onChanged={() => setReloadKey((k) => k + 1)}

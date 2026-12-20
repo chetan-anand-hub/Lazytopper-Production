@@ -92,8 +92,11 @@ async function trialEmailGate(adminFirestore, uid) {
   }
 }
 
-/** Many uids at once (admin): { uid: "10" | "12" | null } — null = no document OR a failed read. */
-async function readStudentClasses(adminFirestore, uids) {
+/**
+ * Many uids at once (admin, ADMIN-SET-CLASS-1): { uid: { studentClass, signupClassSaved } | null } — null = no document OR a
+ * failed read. `signupClassSaved` = the record already carries a sign-up class (which is permanent).
+ */
+async function readStudentClassRecords(adminFirestore, uids) {
   const out = Object.create(null);
   const list = Array.isArray(uids) ? uids : [];
   for (let i = 0; i < list.length; i += GET_ALL_CHUNK) {
@@ -101,12 +104,21 @@ async function readStudentClasses(adminFirestore, uids) {
     try {
       const snaps = await adminFirestore.getAll(...chunk.map((uid) => adminFirestore.collection(STUDENT_CLASSES_COLLECTION).doc(uid)));
       chunk.forEach((uid, j) => {
-        out[uid] = snaps[j] && snaps[j].exists ? classOfDoc(snaps[j].data()) : null;
+        const data = snaps[j] && snaps[j].exists ? snaps[j].data() : null;
+        out[uid] = data ? { studentClass: classOfDoc(data), signupClassSaved: isStudentClass(data.signupClass) } : null;
       });
     } catch {
       for (const uid of chunk) out[uid] = null;
     }
   }
+  return out;
+}
+
+/** Many uids at once (admin): { uid: "10" | "12" | null } — null = no document OR a failed read. */
+async function readStudentClasses(adminFirestore, uids) {
+  const records = await readStudentClassRecords(adminFirestore, uids);
+  const out = Object.create(null);
+  for (const uid of Object.keys(records)) out[uid] = records[uid] ? records[uid].studentClass : null;
   return out;
 }
 
@@ -120,6 +132,7 @@ module.exports = {
   classOrDefault,
   readStudentClass,
   readStudentClasses,
+  readStudentClassRecords,
   classTenEmailGate,
   isNoTrialRecord,
   readNoTrial,

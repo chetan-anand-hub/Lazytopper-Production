@@ -26,7 +26,7 @@ describe("SetClassControl", () => {
     const rowClick = vi.fn();
     render(
       <div onClick={rowClick}>
-        <SetClassControl uid="u1" studentLabel="ri•••@gmail.com (uid u1)" currentClass={null} source={SOURCE} getToken={async () => "tok"} onChanged={onChanged} />
+        <SetClassControl uid="u1" studentLabel="ri•••@gmail.com (uid u1)" currentClass={null} signupClassSaved={false} source={SOURCE} getToken={async () => "tok"} onChanged={onChanged} />
       </div>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Set class" }));
@@ -56,10 +56,10 @@ describe("SetClassControl", () => {
       okResponse({ ok: true, uid: "u1", changed: true, fromClass: null, toClass: "12", signupClassSet: true }),
     );
     vi.stubGlobal("fetch", fetchMock);
-    render(<SetClassControl uid="u1" studentLabel="x (uid u1)" currentClass={null} source={SOURCE} getToken={async () => "tok"} onChanged={() => {}} />);
+    render(<SetClassControl uid="u1" studentLabel="x (uid u1)" currentClass={null} signupClassSaved={false} source={SOURCE} getToken={async () => "tok"} onChanged={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Set class" }));
     fireEvent.click(screen.getByRole("checkbox"));
-    expect(screen.getByTestId("sa-setclass-trial").textContent).toContain("can never come back");
+    expect(screen.getByTestId("sa-setclass-trial").textContent).toContain("within a minute and can never come back");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "owner approved" } });
     fireEvent.click(screen.getByRole("button", { name: "Confirm" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
@@ -67,11 +67,18 @@ describe("SetClassControl", () => {
     expect(JSON.parse(String(init.body)).correctSignupClass).toBe(true);
   });
 
-  it("an account with a class already saved cannot correct the sign-up class; a server refusal is shown, no refresh", async () => {
+  it("an admin-set record with no sign-up class keeps the checkbox enabled", () => {
+    vi.stubGlobal("fetch", vi.fn());
+    render(<SetClassControl uid="u3" studentLabel="z" currentClass="12" signupClassSaved={false} source={null} getToken={async () => "tok"} onChanged={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Set class" }));
+    expect((screen.getByRole("checkbox") as HTMLInputElement).disabled).toBe(false);
+  });
+
+  it("a record that already has a sign-up class cannot correct it; a server refusal is shown, no refresh", async () => {
     const fetchMock = vi.fn((..._args: unknown[]) => Promise.resolve({ ok: false, status: 409, json: async () => ({ ok: false, error: "refused" }) }));
     vi.stubGlobal("fetch", fetchMock);
     const onChanged = vi.fn();
-    render(<SetClassControl uid="u2" studentLabel="y (uid u2)" currentClass="10" source={null} getToken={async () => "tok"} onChanged={onChanged} />);
+    render(<SetClassControl uid="u2" studentLabel="y (uid u2)" currentClass="10" signupClassSaved source={null} getToken={async () => "tok"} onChanged={onChanged} />);
     fireEvent.click(screen.getByRole("button", { name: "Set class" }));
     expect((screen.getByRole("checkbox") as HTMLInputElement).disabled).toBe(true);
     expect(screen.getByTestId("sa-setclass-source").textContent).toContain("No sign-up source recorded");
@@ -84,7 +91,7 @@ describe("SetClassControl", () => {
   it("Cancel closes the dialog without sending anything", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    render(<SetClassControl uid="u1" studentLabel="x" currentClass={null} source={SOURCE} getToken={async () => "tok"} onChanged={() => {}} />);
+    render(<SetClassControl uid="u1" studentLabel="x" currentClass={null} signupClassSaved={false} source={SOURCE} getToken={async () => "tok"} onChanged={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Set class" }));
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByTestId("sa-setclass-dialog")).toBeNull();

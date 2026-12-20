@@ -70,7 +70,7 @@ const {
 } = require('../services/usageLedger.cjs');
 const { AI_TRIAL_COUNTER_FIELDS } = require('../services/fairUse.cjs');
 const { SIGNUP_SOURCES_COLLECTION } = require('./signupSource.cjs');
-const { readStudentClasses } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
+const { readStudentClassRecords } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1 / ADMIN-SET-CLASS-1
 const { APPROX_CITIES_COLLECTION } = require('./visitorGeo.cjs'); // VISITOR-GEO-1
 
 /** VISITOR-GEO-1 — PURE. approxCities/{uid} -> { first, last } of { city, region, country, atMs }; anything malformed is null. */
@@ -364,6 +364,11 @@ function c12SourceNoClass(source, studentClass) {
 }
 
 const CLASS_CHECKS = Object.freeze(['all', 'c12-no-class']);
+
+/** A readStudentClassRecords entry's class, or null (no document / failed read). */
+function classOfRecord(rec) {
+  return rec && rec.studentClass ? rec.studentClass : null;
+}
 
 function parseListQuery(searchParams) {
   const period = searchParams.get('period') || 'all';
@@ -719,8 +724,8 @@ function createAdminStudentsRoutes(deps = {}) {
       }
       const uids = candidates.map((r) => r.uid);
       preSources = await readSignupSources(uids);
-      preClasses = await readStudentClasses(db(), uids);
-      candidates = candidates.filter((r) => c12SourceNoClass(preSources[r.uid], preClasses[r.uid]));
+      preClasses = await readStudentClassRecords(db(), uids);
+      candidates = candidates.filter((r) => c12SourceNoClass(preSources[r.uid], classOfRecord(preClasses[r.uid])));
     }
 
     const total = candidates.length;
@@ -734,7 +739,7 @@ function createAdminStudentsRoutes(deps = {}) {
     const sources = preSources || (await readSignupSources(pageRows.map((r) => r.uid)));
     const cities = await readApproxCities(pageRows.map((r) => r.uid)); // VISITOR-GEO-1
     // C12-SIGNUP-FLOW-1: the student's class (studentClasses/{uid}); null = none recorded (a Class 10 account from before) or a failed read.
-    const classes = preClasses || (await readStudentClasses(db(), pageRows.map((r) => r.uid)));
+    const classes = preClasses || (await readStudentClassRecords(db(), pageRows.map((r) => r.uid)));
 
     // COST-1: each row's AI cost over the last ROW_COST_DAYS IST days, by day key.
     const todayKey = istDayKey(nowMs);
@@ -751,8 +756,9 @@ function createAdminStudentsRoutes(deps = {}) {
           plan: planOf(subs[r.uid], nowMs),
           source: sources[r.uid] || null,
           approxCity: cities[r.uid] || null, // VISITOR-GEO-1
-          studentClass: classes[r.uid] || null, // C12-SIGNUP-FLOW-1
-          c12SourceNoClass: c12SourceNoClass(sources[r.uid], classes[r.uid]), // ADMIN-SET-CLASS-1
+          studentClass: classOfRecord(classes[r.uid]), // C12-SIGNUP-FLOW-1
+          signupClassSaved: !!(classes[r.uid] && classes[r.uid].signupClassSaved), // ADMIN-SET-CLASS-1
+          c12SourceNoClass: c12SourceNoClass(sources[r.uid], classOfRecord(classes[r.uid])), // ADMIN-SET-CLASS-1
           // BUYER-SCORE-1: omitted entirely when BUYER_SCORE_ADMIN_DISABLED=1; null = no source recorded.
           ...(buyerScore.isDisabled() ? {} : { buyerScore: buyerScore.buyerScoreForRow(sources[r.uid], r.createdMs) }),
           ...(await rowActivity(r)),

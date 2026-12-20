@@ -49,7 +49,7 @@ function fakeDb(seed = {}) {
   };
 }
 
-function fakeFirebaseAdmin(knownUids = [STUDENT, 'u-has-12', 'u-has-10']) {
+function fakeFirebaseAdmin(knownUids = [STUDENT, 'u-has-12', 'u-has-10', 'u-admin-set']) {
   return {
     auth: () => ({
       async verifyIdToken(token) {
@@ -59,6 +59,11 @@ function fakeFirebaseAdmin(knownUids = [STUDENT, 'u-has-12', 'u-has-10']) {
       },
       async getUser(uid) {
         if (knownUids.includes(uid)) return { uid };
+        if (uid === 'x'.repeat(128)) {
+          const bad = new Error('invalid uid');
+          bad.code = 'auth/invalid-uid';
+          throw bad;
+        }
         const e = new Error('no user');
         e.code = 'auth/user-not-found';
         throw e;
@@ -142,13 +147,40 @@ test('★ the checkbox is OFF by default: no signupClass written, so a later set
   assert.equal(store.isNoTrialRecord({ ...doc, studentClass: '10' }), false);
 });
 
-test('★ signupClass is permanent: correcting it on an account that already has a doc is refused 409, nothing written', async () => {
+test('★ signupClass is permanent: correcting it on a record that already HAS a signupClass is refused 409, nothing written', async () => {
   const seed = { 'studentClasses/u-has-10': { studentClass: '10', signupClass: '10', setBy: 'signup' } };
   const h = harness({ seed });
   const res = await h.post('admin-token', { uid: 'u-has-10', studentClass: '12', reason: 'test reason', correctSignupClass: true });
   assert.equal(res.status, 409);
   assert.deepEqual(h.db.docs.get('studentClasses/u-has-10'), seed['studentClasses/u-has-10']);
   assert.equal(h.audits().length, 0);
+});
+
+test('★ an admin-set record WITHOUT signupClass can still have it corrected later (box on -> 200, signupClass written)', async () => {
+  const h = harness();
+  await h.post('admin-token', { uid: 'u-admin-set', studentClass: '12', reason: 'first pass, box off' });
+  assert.equal('signupClass' in h.db.docs.get('studentClasses/u-admin-set'), false);
+  const res = await h.post('admin-token', { uid: 'u-admin-set', studentClass: '12', reason: 'make it permanent', correctSignupClass: true });
+  assert.equal(res.status, 200, JSON.stringify(res.body));
+  assert.equal(res.body.changed, true);
+  assert.equal(res.body.fromClass, '12');
+  assert.equal(res.body.signupClassSet, true);
+  const doc = h.db.docs.get('studentClasses/u-admin-set');
+  assert.equal(doc.signupClass, '12');
+  assert.equal(store.isNoTrialRecord({ ...doc, studentClass: '10' }), true);
+  assert.equal(h.audits().length, 2);
+  assert.equal(h.audits()[1].signupClassSet, true);
+  // and now it is permanent: a second correction is refused
+  const again = await h.post('admin-token', { uid: 'u-admin-set', studentClass: '10', reason: 'try to undo', correctSignupClass: true });
+  assert.equal(again.status, 409);
+  assert.equal(h.db.docs.get('studentClasses/u-admin-set').studentClass, '12');
+});
+
+test('a uid that Auth rejects as malformed (not user-not-found) is 400, not 500', async () => {
+  const h = harness();
+  const res = await h.post('admin-token', { ...BODY, uid: 'x'.repeat(128) });
+  assert.equal(res.status, 400);
+  assert.equal(h.db.docs.size, 0);
 });
 
 test('changing an existing class keeps signupClass and records from -> to', async () => {

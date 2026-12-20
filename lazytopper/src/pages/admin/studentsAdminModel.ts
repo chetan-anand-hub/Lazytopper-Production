@@ -54,6 +54,8 @@ export interface StudentRow {
   studentClass?: "10" | "12" | null;
   /** ADMIN-SET-CLASS-1: came from a Class 12 ad / page but has no class saved (so is treated as Class 10). Absent = older server. */
   c12SourceNoClass?: boolean;
+  /** ADMIN-SET-CLASS-1: the class record already carries a (permanent) sign-up class. Absent = older server. */
+  signupClassSaved?: boolean;
 }
 
 /** ADMIN-SET-CLASS-1 — the "Class 12 source, no class saved" list filter. */

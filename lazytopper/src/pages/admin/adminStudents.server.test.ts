@@ -575,6 +575,9 @@ describe.each(INSTANTS)("adminStudents @ now=%s", (NOW) => {
       const all = await w.get("/api/admin/students", "admin-token");
       const flagged = all.body.rows.filter((x: { c12SourceNoClass?: boolean }) => x.c12SourceNoClass === true).map((x: { uid: string }) => x.uid);
       expect(flagged).toEqual(["stu000"]);
+      const byUid = (u: string) => all.body.rows.find((x: { uid: string }) => x.uid === u);
+      expect(byUid("stu001").signupClassSaved).toBe(true);
+      expect(byUid("stu000").signupClassSaved).toBe(false);
       const only = await w.get("/api/admin/students?classCheck=c12-no-class", "admin-token");
       expect(only.status).toBe(200);
       expect(only.body.classCheck).toBe("c12-no-class");

@@ -25,6 +25,7 @@ export default function SetClassControl({
   uid,
   studentLabel,
   currentClass,
+  signupClassSaved,
   source,
   getToken,
   onChanged,
@@ -34,6 +35,8 @@ export default function SetClassControl({
   studentLabel: string;
   /** The stored class; null = no class saved (treated as Class 10). */
   currentClass: ClassValue | null;
+  /** The record already carries a sign-up class (permanent): the checkbox is disabled. */
+  signupClassSaved: boolean;
   source: AdSourceFields | null | undefined;
   getToken: () => Promise<string | null>;
   onChanged: () => void;
@@ -46,8 +49,8 @@ export default function SetClassControl({
   const inFlight = useRef(false);
 
   const clean = cleanSetClassReason(reason);
-  // The sign-up class can only be recorded on an account with no class document yet (the server refuses otherwise).
-  const canCorrectSignup = currentClass === null;
+  // The sign-up class can only be recorded while the record has none (it is permanent; the server refuses otherwise).
+  const canCorrectSignup = !signupClassSaved;
 
   async function confirm() {
     if (inFlight.current || !clean) return;

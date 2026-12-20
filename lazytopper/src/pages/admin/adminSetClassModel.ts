@@ -46,10 +46,10 @@ export function setClassConfirmLine(student: string, current: ClassValue | null,
 /** What setting the class does to a trial — shown under the checkbox (owner ruling 19 Dec 2026: Class 12 gets no trial). */
 export function trialNote(to: ClassValue, correctSignup: boolean): string {
   if (to === "12" && correctSignup) {
-    return "Class 12 has no trial: any trial on this account stops now and can never come back, even if the class is set back to 10.";
+    return "Class 12 has no trial: any trial on this account stops within a minute and can never come back, even if the class is set back to 10.";
   }
   if (to === "12") {
-    return "Class 12 has no trial: any trial on this account is paused while the class is 12 (it would return if the class is set back to 10 before it ends).";
+    return "Class 12 has no trial: any trial on this account is paused within a minute, for as long as the class is 12 (it would return if the class is set back to 10 before it ends).";
   }
   if (correctSignup) return "Recording the sign-up class as 10 does not start a trial.";
   return "Setting Class 10 does not start a trial. If this account signed up as Class 12, it still gets no trial.";

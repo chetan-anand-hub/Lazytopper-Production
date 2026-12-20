@@ -15,12 +15,13 @@
  * is a 503, so the route cannot fall open by being mounted wrong.
  *
  * WRITE (studentClasses/{uid}, merge):  { studentClass, setBy: "admin", setAt: serverTimestamp() }
- *   + signupClass: studentClass  ONLY when the admin ticked "correct the sign-up class" AND no class document exists yet.
- *   `signupClass` is permanent once written (studentClassStore.cjs): a request to correct it on an account that already
- *   has a document is refused (409), never applied.
+ *   + signupClass: studentClass  ONLY when the admin ticked "correct the sign-up class" AND the record has no signupClass
+ *   yet (no document, or an admin-set record written with the box off). `signupClass` is permanent once written
+ *   (studentClassStore.cjs): a request to correct it on a record that already carries one is refused (409), never applied.
  *
  * TRIALS (studentClassStore.isNoTrialRecord, owner ruling 19 Dec 2026 12:13 — a Class 12 sign-up gets no trial):
- *   studentClass "12" alone already serves any trial as Free (entitlement.cjs) and stops trial emails, for as long as the
+ *   studentClass "12" alone already serves any trial as Free (entitlement.cjs; its cache can hold the old answer for up to
+ *   a minute) and stops trial emails, for as long as the
  *   class is 12. signupClass "12" makes that PERMANENT: setting the class back to "10" later would not bring a trial back.
  *
  * AUDIT: adminMoves/{auto-id} { at, kind: "set-class", adminUid, uid, fromClass, toClass, signupClassSet, reason } in the
@@ -75,11 +76,13 @@ async function applySetClass({ db, FieldValue, adminUid, uid, studentClass, reas
   return db.runTransaction(async (tx) => {
     const snap = await tx.get(ref);
     const exists = !!(snap && snap.exists);
-    const fromClass = exists ? classOfDoc(snap.data()) : null;
-    if (correctSignupClass && exists) {
+    const data = exists ? snap.data() : null;
+    const fromClass = exists ? classOfDoc(data) : null;
+    const hasSignupClass = !!data && isStudentClass(data.signupClass);
+    if (correctSignupClass && hasSignupClass) {
       throw new SetClassRefused(409, 'this account already has a recorded sign-up class; it cannot be corrected');
     }
-    const signupClassSet = correctSignupClass && !exists;
+    const signupClassSet = correctSignupClass && !hasSignupClass;
     if (fromClass === studentClass && !signupClassSet) {
       return { changed: false, fromClass, toClass: studentClass, signupClassSet: false };
     }
@@ -150,6 +153,9 @@ function createAdminSetStudentClassRoutes(deps = {}) {
         await firebaseAdmin.auth().getUser(uid);
       } catch (e) {
         if (e && e.code === 'auth/user-not-found') return send(res, 404, { ok: false, error: 'no such account' });
+        if (e && typeof e.code === 'string' && /^auth\/(invalid-uid|argument-error)$/.test(e.code)) {
+          return send(res, 400, { ok: false, error: 'uid is invalid' });
+        }
         throw e;
       }
       const FieldValue = firebaseAdmin.firestore && firebaseAdmin.firestore.FieldValue;
