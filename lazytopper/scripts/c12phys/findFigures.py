@@ -395,7 +395,7 @@ def caption_rects(page, ch, n):
             continue
         for l in b["lines"]:
             t = "".join(s["text"] for s in l["spans"]).strip()
-            if pat.match(t) and len(t) < 80:
+            if pat.match(t) and len(t) < 24:  # the caption itself ("FIGURE 1.30", "Fig. 2.4 (a)"), not a sentence naming it
                 out.append(pymupdf.Rect(l["bbox"]))
     return out
 
@@ -421,6 +421,46 @@ def _lines(page):
             if t:
                 out.append((pymupdf.Rect(l["bbox"]), t))
     return out
+
+
+def _book_graphics(page):
+    """Graphics of a book page, as `graphics` but without the page furniture: NCERT prints each worked example on a tinted box with
+    a coloured side bar, and those fills (wide, tall or thin full-height strips) would swallow the whole example."""
+    W, H = page.rect.width, page.rect.height
+    rects = []
+    for d in page.get_drawings():
+        r = pymupdf.Rect(d["rect"])
+        if r.width > 0.55 * W or r.height > 0.45 * H or (r.width < 25 and r.height > 0.3 * H):
+            continue
+        if r.y1 < HEADER_Y or r.y0 > H - 40:
+            continue
+        rects.append(r)
+    for im in page.get_images(full=True):
+        for r in page.get_image_rects(im[0]):
+            if r.width >= 25 or r.height >= 25:
+                rects.append(pymupdf.Rect(r))
+    clusters = []
+    for r in rects:
+        rr = r + (-4, -4, 4, 4)
+        hit = [c for c in clusters if c[0].intersects(rr)]
+        for c in hit:
+            clusters.remove(c)
+            rr |= c[0]
+        clusters.append((rr, 1 + sum(c[1] for c in hit)))
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(clusters)):
+            for j in range(i + 1, len(clusters)):
+                if clusters[i][0].intersects(clusters[j][0]):
+                    a, b = clusters[i], clusters[j]
+                    clusters[i] = (a[0] | b[0], a[1] + b[1])
+                    del clusters[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return [r + (4, 4, -4, -4) for r, n in clusters if (n >= 3 and r.height >= 20 and r.width >= 30) or (r.width >= 40 and r.height >= 40)]
 
 
 def _cap_score(r, cap):
@@ -458,7 +498,7 @@ def locate_book(doc, job):
             return {"error": f"caption Fig. {ch}.{n} not found"}
         pi, cap = hit
         page = doc[pi]
-        g = [pymupdf.Rect(r) for _, r in graphics(page, 0, page.rect.height)]
+        g = _book_graphics(page)
         # Every caption on the page; a graphic belongs to the caption that labels it best.
         allcaps = []
         for b in page.get_text("dict")["blocks"]:
@@ -466,7 +506,7 @@ def locate_book(doc, job):
                 continue
             for l in b["lines"]:
                 t = "".join(s["text"] for s in l["spans"]).strip()
-                if caption_rects_match(t) and len(t) < 80:
+                if caption_rects_match(t) and len(t) < 24:
                     allcaps.append(pymupdf.Rect(l["bbox"]))
         mine = [r for r in g if _cap_score(r, cap) < 200 and min(allcaps, key=lambda c: _cap_score(r, c)) == cap]
         if mine:
@@ -480,7 +520,7 @@ def locate_book(doc, job):
             top = max(prose + [HEADER_Y])
             cx = (cap.x0 + cap.x1) / 2
             dr = [pymupdf.Rect(d["rect"]) for d in page.get_drawings()]
-            dr = [r for r in dr if r.y0 >= top - 1 and r.y1 <= cap.y0 + 1 and abs((r.x0 + r.x1) / 2 - cx) < 200 and r.width < 0.9 * page.rect.width]
+            dr = [r for r in dr if r.y0 >= top - 1 and r.y1 <= cap.y0 + 1 and abs((r.x0 + r.x1) / 2 - cx) < 200 and r.width < 0.55 * page.rect.width and r.height < 0.45 * page.rect.height]
             if not dr:
                 return {"error": f"no graphics labelled by Fig. {ch}.{n} on page {pi + 1}"}
             best = dr[0]

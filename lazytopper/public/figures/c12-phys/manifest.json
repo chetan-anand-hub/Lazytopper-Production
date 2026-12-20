@@ -4160,6 +4160,482 @@
       "sha256": "23bd4f4c217f5fc4944388e5f56867e86b1fe303e5e4bfa29f9c2ac576857807"
     },
     {
+      "rowId": "C12P-NCERT-1-eg-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-4.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 10,
+      "bbox": [
+        244,
+        373,
+        538,
+        690
+      ],
+      "sha256": "bfae874877d59cc5b1e37071d86fc5079942f80a89e08b2e7f3d9b74c34c8b00"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-5.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 12,
+      "bbox": [
+        278.6,
+        508.2,
+        464.5,
+        660.7
+      ],
+      "sha256": "c79c2148747fe389e9bdc42b19b83a21e50c9feb4f32df2f4ead8ebb9fb1156a"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-6.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 13,
+      "bbox": [
+        136.1,
+        388.1,
+        364.7,
+        562.4
+      ],
+      "sha256": "3e980dad251e903521aaa7946efea6920f0e09f25e1ac4d2ced6ff808827cec6"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-7",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-7.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 17,
+      "bbox": [
+        133.6,
+        380.6,
+        357.2,
+        454.7
+      ],
+      "sha256": "f3cbac51aa18019eb4e13eb93dfdb5248c9ec137d77841171a73afb0bd1427b3"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-8",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-8.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 18,
+      "bbox": [
+        266.9,
+        422.7,
+        473.7,
+        578
+      ],
+      "sha256": "6206d8ee264bf1fad7f8b2ec4847a3e0a05da37eab3baefd1ce8d718c70d0860"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-9",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-9.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 25,
+      "bbox": [
+        70,
+        436,
+        372,
+        666
+      ],
+      "sha256": "d9ec0ec097860ba5ea370bbdd5d62a3d62e4dd792accaa190657f31cdefe57ad"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-10",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-10.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 31,
+      "bbox": [
+        129.7,
+        355.1,
+        357.8,
+        507.4
+      ],
+      "sha256": "f594090d713fb5f9e4651039a194f4d02c264f54d346327b87602e0485181e3b"
+    },
+    {
+      "rowId": "C12P-NCERT-1-eg-11",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-eg-11.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 32,
+      "bbox": [
+        271.7,
+        524.7,
+        470.6,
+        644.2
+      ],
+      "sha256": "053c50e7803039ac0f0bb7d40158b5cfef4f0f13c9f1caa66e912087d4422676"
+    },
+    {
+      "rowId": "C12P-NCERT-1-ex-13",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-1-ex-13.webp",
+      "sourcePdf": "leph101.pdf",
+      "page": 43,
+      "bbox": [
+        65,
+        95,
+        365,
+        198
+      ],
+      "sha256": "430d5e671f4760b7a8870855d92ae4a936063747d518d9adafabbe73b3921c09"
+    },
+    {
+      "rowId": "C12P-NCERT-2-eg-3",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-2-eg-3.webp",
+      "sourcePdf": "leph102.pdf",
+      "page": 9,
+      "bbox": [
+        112.6,
+        224.1,
+        367.7,
+        369.5
+      ],
+      "sha256": "685abbcea3060b8a55e58bdffcee995c06020cdffb8d2ae2dd2b8a0f0a4888be"
+    },
+    {
+      "rowId": "C12P-NCERT-2-eg-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-2-eg-4.webp",
+      "sourcePdf": "leph102.pdf",
+      "page": 13,
+      "bbox": [
+        158.7,
+        197,
+        333.1,
+        367.2
+      ],
+      "sha256": "e7977fe419794e7e7529dd0e1114ba8d8de7bafcedd1c628fd00a74599f41774"
+    },
+    {
+      "rowId": "C12P-NCERT-2-eg-9",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-2-eg-9.webp",
+      "sourcePdf": "leph102.pdf",
+      "page": 29,
+      "bbox": [
+        135,
+        167,
+        358,
+        342
+      ],
+      "sha256": "d9eeda7d7f8b0afdf4eba2d812ede7b1776e5ff59bf6687d5b2c644a5dcd3fae"
+    },
+    {
+      "rowId": "C12P-NCERT-2-eg-10",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-2-eg-10.webp",
+      "sourcePdf": "leph102.pdf",
+      "page": 31,
+      "bbox": [
+        147.2,
+        321.9,
+        386.2,
+        520.7
+      ],
+      "sha256": "7d2606312cd8855d59d454179cf95639ddc0a93a7529bfae650c541abca9ca3d"
+    },
+    {
+      "rowId": "C12P-NCERT-3-eg-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-3-eg-5.webp",
+      "sourcePdf": "leph103.pdf",
+      "page": 18,
+      "bbox": [
+        266.6,
+        431.7,
+        456.5,
+        692.8
+      ],
+      "sha256": "1f76e9030ffe90212aa62ae5cf2800efd667bbd8dc1c0fb3b0eed6d41369d0a8"
+    },
+    {
+      "rowId": "C12P-NCERT-3-eg-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-3-eg-6.webp",
+      "sourcePdf": "leph103.pdf",
+      "page": 19,
+      "bbox": [
+        139.8,
+        542.1,
+        348.7,
+        707.5
+      ],
+      "sha256": "177a1d7ac96a1338464500f3366d5f0567fc17bb7ea07b074fe3bd3cae8efe5c"
+    },
+    {
+      "rowId": "C12P-NCERT-3-eg-7",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-3-eg-7.webp",
+      "sourcePdf": "leph103.pdf",
+      "page": 21,
+      "bbox": [
+        151.1,
+        535.3,
+        333.6,
+        714.6
+      ],
+      "sha256": "660353d5654253b212a521a356d122ab66a58611d76b04726bc141068b57168c"
+    },
+    {
+      "rowId": "C12P-NCERT-3-ex-7",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-3-ex-7.webp",
+      "sourcePdf": "leph103.pdf",
+      "page": 26,
+      "bbox": [
+        72,
+        0,
+        437,
+        444
+      ],
+      "sha256": "2b1acb60363cbb15019ce26e9a2df87880321ae8698521f9a207914de6460b35"
+    },
+    {
+      "rowId": "C12P-NCERT-4-eg-1",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-4-eg-1.webp",
+      "sourcePdf": "leph104.pdf",
+      "page": 5,
+      "bbox": [
+        148.2,
+        165.4,
+        331.2,
+        236.4
+      ],
+      "sha256": "10d9ecda63c887375a2b7e48c858b858e5d497d14a0ca4433ba09476e78b4d72"
+    },
+    {
+      "rowId": "C12P-NCERT-4-eg-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-4-eg-2.webp",
+      "sourcePdf": "leph104.pdf",
+      "page": 5,
+      "bbox": [
+        169.2,
+        485.5,
+        302.1,
+        623.4
+      ],
+      "sha256": "5efeae5d8eeb6e9d93e5f9d709db57cc91e253bc80c2c810a146b840d621bf37"
+    },
+    {
+      "rowId": "C12P-NCERT-4-eg-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-4-eg-4.webp",
+      "sourcePdf": "leph104.pdf",
+      "page": 8,
+      "bbox": [
+        297.4,
+        622.8,
+        429.5,
+        716.8
+      ],
+      "sha256": "cd9ac9872bd2d357f34fb41d918dbc0cba7e512afab9b04011676fdbfefbec59"
+    },
+    {
+      "rowId": "C12P-NCERT-4-eg-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-4-eg-5.webp",
+      "sourcePdf": "leph104.pdf",
+      "page": 11,
+      "bbox": [
+        104.1,
+        210.4,
+        375.9,
+        302.6
+      ],
+      "sha256": "bcf1e0bd9880e91e2acb89285720da77fe4f0b835062fbf59e11ec89c5fe09a9"
+    },
+    {
+      "rowId": "C12P-NCERT-4-eg-7",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-4-eg-7.webp",
+      "sourcePdf": "leph104.pdf",
+      "page": 13,
+      "bbox": [
+        149.4,
+        556,
+        331.5,
+        665.8
+      ],
+      "sha256": "4ea41e39063a82d66ff715f8ec3ce0211cc5e7e8a0dfa35a231b49f475dda5f4"
+    },
+    {
+      "rowId": "C12P-NCERT-4-eg-12",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-4-eg-12.webp",
+      "sourcePdf": "leph104.pdf",
+      "page": 25,
+      "bbox": [
+        151.6,
+        589.2,
+        328.2,
+        708.8
+      ],
+      "sha256": "055df3d0adf51bf7ff9192153211e6fb8ab5d2846d53d11942c470d10ad5b0d5"
+    },
+    {
+      "rowId": "C12P-NCERT-5-eg-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-5-eg-2.webp",
+      "sourcePdf": "leph105.pdf",
+      "page": 6,
+      "bbox": [
+        167.7,
+        414.4,
+        320.7,
+        568.2
+      ],
+      "sha256": "a415083b77f343b1f485f10b39a6de8d51c16139cef565d02c70e3c5257fe684"
+    },
+    {
+      "rowId": "C12P-NCERT-5-eg-3",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-5-eg-3.webp",
+      "sourcePdf": "leph105.pdf",
+      "page": 8,
+      "bbox": [
+        90,
+        300,
+        380,
+        728
+      ],
+      "sha256": "9efdb20b8fc5a6d4b19314f4829a531267e49ddf067763d1a4f513461915c12c"
+    },
+    {
+      "rowId": "C12P-NCERT-6-eg-4",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-6-eg-4.webp",
+      "sourcePdf": "leph106.pdf",
+      "page": 8,
+      "bbox": [
+        130.7,
+        163.1,
+        346.4,
+        376
+      ],
+      "sha256": "85e85353c8250a4cf2a09d2fd799f7c0440d5687cfe30b294707f8d60009d0cb"
+    },
+    {
+      "rowId": "C12P-NCERT-6-eg-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-6-eg-5.webp",
+      "sourcePdf": "leph106.pdf",
+      "page": 9,
+      "bbox": [
+        196,
+        95,
+        530,
+        186
+      ],
+      "sha256": "5441dd88ca1c79715deaf34571e77c164dbeaf7389cbaa498729320f79a63069"
+    },
+    {
+      "rowId": "C12P-NCERT-6-eg-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-6-eg-5-2.webp",
+      "sourcePdf": "leph106.pdf",
+      "page": 9,
+      "bbox": [
+        205,
+        222,
+        480,
+        302
+      ],
+      "sha256": "c88d503d58aa6f33e2993b16e6e6552ef71b6c639646329f8add0f84614b1ba0"
+    },
+    {
+      "rowId": "C12P-NCERT-6-eg-6",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-6-eg-6.webp",
+      "sourcePdf": "leph106.pdf",
+      "page": 11,
+      "bbox": [
+        299.1,
+        127.9,
+        478.6,
+        264.8
+      ],
+      "sha256": "3c8252ad6ca4260734b5aaacda894a1d49ddbe3d13679ce92be5c710ec078864"
+    },
+    {
+      "rowId": "C12P-NCERT-6-ex-1",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-6-ex-1.webp",
+      "sourcePdf": "leph106.pdf",
+      "page": 22,
+      "bbox": [
+        45,
+        95,
+        560,
+        552
+      ],
+      "sha256": "678bf6df8bff68b01b5181a4c00df0e307db0aa7cd8f6030d16bb65b0d295a6b"
+    },
+    {
+      "rowId": "C12P-NCERT-7-eg-5",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-7-eg-5.webp",
+      "sourcePdf": "leph107.pdf",
+      "page": 10,
+      "bbox": [
+        312.5,
+        270.2,
+        423.6,
+        365.6
+      ],
+      "sha256": "feeb1c06c822f904712d2009f014023b7fedb9fc1611ef832fce808d22aa07cf"
+    },
+    {
+      "rowId": "C12P-NCERT-7-ex-8",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-7-ex-8.webp",
+      "sourcePdf": "leph107.pdf",
+      "page": 24,
+      "bbox": [
+        289,
+        383,
+        446.7,
+        479.1
+      ],
+      "sha256": "0ae3a08a6ce322f78a35de650f70912dc94197cb03929e0e672061989099fdd4"
+    },
+    {
+      "rowId": "C12P-NCERT-8-ex-1",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-8-ex-1.webp",
+      "sourcePdf": "leph108.pdf",
+      "page": 13,
+      "bbox": [
+        168.4,
+        609,
+        312,
+        681.3
+      ],
+      "sha256": "525b2d482eec3e79b46590268a71ae7ae39dc201824fb3f637e8721e99ee5b1e"
+    },
+    {
+      "rowId": "C12P-NCERT-8-ex-2",
+      "kind": "page-crop",
+      "file": "/figures/c12-phys/C12P-NCERT-8-ex-2.webp",
+      "sourcePdf": "leph108.pdf",
+      "page": 14,
+      "bbox": [
+        314.7,
+        152.9,
+        429.8,
+        237.6
+      ],
+      "sha256": "07b5a1ecc88e270772f52d9fa1d2e5f7037689799cd24a6d2af21aa57f1f8075"
+    },
+    {
       "rowId": "C12P-PYQ-2023-55-1-1-02",
       "kind": "page-crop",
       "file": "/figures/c12-phys/C12P-PYQ-2023-55-1-1-02.webp",
