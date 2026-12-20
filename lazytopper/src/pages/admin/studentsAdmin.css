@@ -795,3 +795,65 @@
   border-radius: 8px;
   font: inherit;
 }
+
+/* ADMIN-SET-CLASS-1 — the Class cell's mismatch badge and the per-row "Set class" dialog. */
+.sa-class-mismatch {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: var(--sa-amber);
+  border: 1px solid var(--sa-amber);
+}
+.sa-setclass {
+  margin-top: 0.4rem;
+}
+.sa-setclass-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 18rem;
+  padding: 0.75rem;
+  background: var(--sa-navy-800);
+  border: 1px solid var(--sa-line);
+  border-radius: 8px;
+  cursor: default;
+}
+.sa-setclass-title {
+  margin: 0;
+  font-weight: 600;
+}
+.sa-setclass-source {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--sa-white-2);
+  font-size: 0.85rem;
+}
+.sa-setclass-choice {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sa-setclass-option,
+.sa-setclass-reason {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.9rem;
+}
+.sa-setclass-reason {
+  flex-direction: column;
+  align-items: stretch;
+}
+.sa-setclass-confirm {
+  margin: 0;
+  color: var(--sa-white);
+}
+.sa-setclass-done {
+  margin: 0;
+  color: var(--sa-green);
+}
+.sa-setclass-actions {
+  display: flex;
+  gap: 0.5rem;
+}

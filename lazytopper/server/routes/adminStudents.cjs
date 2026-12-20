@@ -70,7 +70,7 @@ const {
 } = require('../services/usageLedger.cjs');
 const { AI_TRIAL_COUNTER_FIELDS } = require('../services/fairUse.cjs');
 const { SIGNUP_SOURCES_COLLECTION } = require('./signupSource.cjs');
-const { readStudentClasses } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1
+const { readStudentClassRecords } = require('../services/studentClassStore.cjs'); // C12-SIGNUP-FLOW-1 / ADMIN-SET-CLASS-1
 const { APPROX_CITIES_COLLECTION } = require('./visitorGeo.cjs'); // VISITOR-GEO-1
 
 /** VISITOR-GEO-1 — PURE. approxCities/{uid} -> { first, last } of { city, region, country, atMs }; anything malformed is null. */
@@ -343,6 +343,33 @@ function medianOf(values) {
   return v.length % 2 === 1 ? v[mid] : Math.round((v[mid - 1] + v[mid]) / 2);
 }
 
+/**
+ * ADMIN-SET-CLASS-1 — PURE. True when a stored sign-up source points at Class 12: the landing page (or the first page
+ * after sign-up) is under /class-12, or the ad campaign is a Class 12 one (utm_campaign c12_* / class12 / class_12).
+ * Used to flag "Class 12 source, no class saved": accounts that came from a Class 12 ad before C12-SIGNUP-FLOW-1
+ * (#2177) and so have no studentClasses document (treated as Class 10).
+ */
+const CLASS12_PATH = /^\/class-12(?:[/?#]|$)/i;
+const CLASS12_CAMPAIGN = /^(?:c12(?:[_-]|$)|class[_-]?12(?:[_-]|$))/i;
+function isClass12Source(source) {
+  if (!source || typeof source !== 'object') return false;
+  const path = (v) => typeof v === 'string' && CLASS12_PATH.test(v.trim());
+  if (path(source.landing) || path(source.postSignupLanding)) return true;
+  return typeof source.utm_campaign === 'string' && CLASS12_CAMPAIGN.test(source.utm_campaign.trim());
+}
+
+/** PURE. The mismatch flag: a Class 12 source and NO class saved (null = no document, or a failed read). */
+function c12SourceNoClass(source, studentClass) {
+  return isClass12Source(source) && !studentClass;
+}
+
+const CLASS_CHECKS = Object.freeze(['all', 'c12-no-class']);
+
+/** A readStudentClassRecords entry's class, or null (no document / failed read). */
+function classOfRecord(rec) {
+  return rec && rec.studentClass ? rec.studentClass : null;
+}
+
 function parseListQuery(searchParams) {
   const period = searchParams.get('period') || 'all';
   if (!Object.prototype.hasOwnProperty.call(PERIODS, period)) return { error: 'invalid period' };
@@ -350,7 +377,9 @@ function parseListQuery(searchParams) {
   if (!PLAN_FILTERS.includes(plan)) return { error: 'invalid plan' };
   const pageRaw = searchParams.get('page') || '1';
   if (!/^[1-9][0-9]{0,4}$/.test(pageRaw)) return { error: 'invalid page' };
-  return { period, periodDays: PERIODS[period], plan, page: Number(pageRaw) };
+  const classCheck = searchParams.get('classCheck') || 'all'; // ADMIN-SET-CLASS-1
+  if (!CLASS_CHECKS.includes(classCheck)) return { error: 'invalid classCheck' };
+  return { period, periodDays: PERIODS[period], plan, page: Number(pageRaw), classCheck };
 }
 
 /* ── The routes ───────────────────────────────────────────────────────────── */
@@ -685,6 +714,20 @@ function createAdminStudentsRoutes(deps = {}) {
       candidates = candidates.filter((r) => planOf(subs[r.uid], nowMs).kind === q.plan);
     }
 
+    // ADMIN-SET-CLASS-1: "Class 12 source, no class saved" — read source + class for the newest MAX_PLAN_SCAN candidates.
+    let preSources = null;
+    let preClasses = null;
+    if (q.classCheck === 'c12-no-class') {
+      if (candidates.length > MAX_PLAN_SCAN) {
+        planScanTruncated = true;
+        candidates = candidates.slice(0, MAX_PLAN_SCAN);
+      }
+      const uids = candidates.map((r) => r.uid);
+      preSources = await readSignupSources(uids);
+      preClasses = await readStudentClassRecords(db(), uids);
+      candidates = candidates.filter((r) => c12SourceNoClass(preSources[r.uid], classOfRecord(preClasses[r.uid])));
+    }
+
     const total = candidates.length;
     const pageRows = candidates.slice((q.page - 1) * PAGE_SIZE, q.page * PAGE_SIZE);
     const missing = pageRows.map((r) => r.uid).filter((uid) => !(uid in subs));
@@ -693,10 +736,10 @@ function createAdminStudentsRoutes(deps = {}) {
       Object.assign(subs, more);
     }
 
-    const sources = await readSignupSources(pageRows.map((r) => r.uid));
+    const sources = preSources || (await readSignupSources(pageRows.map((r) => r.uid)));
     const cities = await readApproxCities(pageRows.map((r) => r.uid)); // VISITOR-GEO-1
     // C12-SIGNUP-FLOW-1: the student's class (studentClasses/{uid}); null = none recorded (a Class 10 account from before) or a failed read.
-    const classes = await readStudentClasses(db(), pageRows.map((r) => r.uid));
+    const classes = preClasses || (await readStudentClassRecords(db(), pageRows.map((r) => r.uid)));
 
     // COST-1: each row's AI cost over the last ROW_COST_DAYS IST days, by day key.
     const todayKey = istDayKey(nowMs);
@@ -713,7 +756,9 @@ function createAdminStudentsRoutes(deps = {}) {
           plan: planOf(subs[r.uid], nowMs),
           source: sources[r.uid] || null,
           approxCity: cities[r.uid] || null, // VISITOR-GEO-1
-          studentClass: classes[r.uid] || null, // C12-SIGNUP-FLOW-1
+          studentClass: classOfRecord(classes[r.uid]), // C12-SIGNUP-FLOW-1
+          signupClassSaved: !!(classes[r.uid] && classes[r.uid].signupClassSaved), // ADMIN-SET-CLASS-1
+          c12SourceNoClass: c12SourceNoClass(sources[r.uid], classOfRecord(classes[r.uid])), // ADMIN-SET-CLASS-1
           // BUYER-SCORE-1: omitted entirely when BUYER_SCORE_ADMIN_DISABLED=1; null = no source recorded.
           ...(buyerScore.isDisabled() ? {} : { buyerScore: buyerScore.buyerScoreForRow(sources[r.uid], r.createdMs) }),
           ...(await rowActivity(r)),
@@ -733,6 +778,7 @@ function createAdminStudentsRoutes(deps = {}) {
       generatedAtMs: nowMs,
       period: q.period,
       plan: q.plan,
+      classCheck: q.classCheck,
       page: q.page,
       pageSize: PAGE_SIZE,
       total,
@@ -1241,6 +1287,9 @@ function handleAdminStudents(req, res, deps) {
 module.exports = {
   createAdminStudentsRoutes,
   approxCityFields, // VISITOR-GEO-1
+  isClass12Source, // ADMIN-SET-CLASS-1
+  c12SourceNoClass, // ADMIN-SET-CLASS-1
+  CLASS_CHECKS, // ADMIN-SET-CLASS-1
   handleAdminStudents,
   authRow,
   planOf,

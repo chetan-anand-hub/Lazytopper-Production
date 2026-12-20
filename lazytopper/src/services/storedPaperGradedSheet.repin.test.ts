@@ -53,7 +53,7 @@ describe("C12-PAPER-VERSION-1 - a re-pinned Class 12 paper still reopens the ver
       });
       swapped.set(c.key, { at, old, row: byId.get(old)!, oldIds });
     }
-  });
+  }, 60_000); // loading three Class 12 banks takes ~7 s alone; under a loaded CI shard it overran the default 10 s hook timeout
   afterAll(() => restore.forEach((f) => f()));
   beforeEach(() => exp.run.mockClear());
 
