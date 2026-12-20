@@ -5,6 +5,4018 @@
 import type { PhysReferenceEntry } from "../authoredRules";
 
 /** Entries per chapter and kind: a clean guard result for a chapter with no entries means "not found", never "original". */
-export const NCERT_EXEMPLAR_COVERAGE: Readonly<Record<string, { ncert: number; exemplar: number }>> = {};
+export const NCERT_EXEMPLAR_COVERAGE: Readonly<Record<string, { ncert: number; exemplar: number }>> = {
+  "c12-phys-electric-charges-and-fields": {
+    "ncert": 32,
+    "exemplar": 31
+  },
+  "c12-phys-electrostatic-potential-and-capacitance": {
+    "ncert": 21,
+    "exemplar": 32
+  },
+  "c12-phys-current-electricity": {
+    "ncert": 16,
+    "exemplar": 31
+  },
+  "c12-phys-moving-charges-and-magnetism": {
+    "ncert": 25,
+    "exemplar": 29
+  },
+  "c12-phys-magnetism-and-matter": {
+    "ncert": 12,
+    "exemplar": 25
+  },
+  "c12-phys-electromagnetic-induction": {
+    "ncert": 17,
+    "exemplar": 32
+  },
+  "c12-phys-alternating-current": {
+    "ncert": 18,
+    "exemplar": 31
+  },
+  "c12-phys-electromagnetic-waves": {
+    "ncert": 12,
+    "exemplar": 30
+  },
+  "c12-phys-ray-optics": {
+    "ncert": 36,
+    "exemplar": 32
+  },
+  "c12-phys-wave-optics": {
+    "ncert": 7,
+    "exemplar": 20
+  },
+  "c12-phys-dual-nature": {
+    "ncert": 13,
+    "exemplar": 27
+  },
+  "c12-phys-atoms": {
+    "ncert": 13,
+    "exemplar": 28
+  },
+  "c12-phys-nuclei": {
+    "ncert": 14,
+    "exemplar": 26
+  },
+  "c12-phys-semiconductor-electronics": {
+    "ncert": 10,
+    "exemplar": 39
+  }
+};
 
-export const NCERT_EXEMPLAR_REFERENCE: ReadonlyArray<PhysReferenceEntry> = [];
+export const NCERT_EXEMPLAR_REFERENCE: ReadonlyArray<PhysReferenceEntry> = [
+  {
+    "src": "C12P-EXEMP-1-la-26",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "In 1959 Lyttleton and Bondi suggested that the expansion of the Universe could be explained if matter carried a net charge. Suppose that the Universe is made up of hydrogen atoms with a number density N, which is maintained a constant. Let the charge on the proton be eₚ = −(1 + y)e where e is the electronic charge. (a) Find the critical value of y such that expansion may start. (b) Show that the velocity of expansion is proportional to the distance from the centre."
+  },
+  {
+    "src": "C12P-EXEMP-1-la-27",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Consider a sphere of radius R with charge density distributed as ρ(r) = kr for r ≤ R, and ρ(r) = 0 for r > R. (a) Find the electric field at all points r. (b) Suppose the total charge on the sphere is 2e where e is the electron charge. Where can two protons be embedded such that the force on each of them is zero? Assume that the introduction of the proton does not alter the negative charge distribution."
+  },
+  {
+    "src": "C12P-EXEMP-1-la-28",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Two fixed, identical conducting plates (α and β), each of surface area S, are charged to −Q and q, respectively, where Q > q > 0. A third identical plate (γ), free to move, is located on the other side of the plate with charge q at a distance d (Fig. 1.13; the figure marks a charge Q on γ). The third plate is released and collides with the plate β. Assume the collision is elastic and the time of collision is sufficient to redistribute charge amongst β and γ. (a) Find the electric field acting on the plate γ before collision. (b) Find the charges on β and γ after the collision. (c) Find the velocity of the plate γ after the collision and at a distance d from the plate β."
+  },
+  {
+    "src": "C12P-EXEMP-1-la-29",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "There is another useful system of units, besides the SI/mks system, called the cgs (centimetre-gram-second) system. In this system Coulomb's law is given by F = (Qq/r²) r̂, where the distance r is measured in cm (= 10⁻² m), F in dynes (= 10⁻⁵ N) and the charges in electrostatic units (es units), where 1 es unit of charge = (1/[3]) × 10⁻⁹ C. The number [3] actually arises from the speed of light in vacuum which is now taken to be exactly given by c = 2.99792458 × 10⁸ m/s. An approximate value of c then is c = [3] × 10⁸ m/s. (i) Show that the Coulomb law in cgs units yields 1 esu of charge = 1 (dyne)^(1/2) cm. Obtain the dimensions of units of charge in terms of mass M, length L and time T. Show that it is given in terms of fractional powers of M and L. (ii) Write 1 esu of charge = x C, where x is a dimensionless number. Show that this gives 1/(4πε₀) = (10⁻⁹/x²) N m² C⁻². With x = (1/[3]) × 10⁻⁹, we have 1/(4πε₀) = [3]² × 10⁹ N m² C⁻², or 1/(4πε₀) = (2.99792458)² × 10⁹ N m² C⁻² (exactly)."
+  },
+  {
+    "src": "C12P-EXEMP-1-la-30",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Two charges −q each are fixed separated by distance 2d. A third charge q of mass m placed at the mid-point is displaced slightly by x (x << d) perpendicular to the line joining the two fixed charges as shown in Fig. 1.14. Show that q will perform simple harmonic oscillation of time period T = [8π³ε₀md³/q²]^(1/2)."
+  },
+  {
+    "src": "C12P-EXEMP-1-la-31",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Total charge −Q is uniformly spread along the length of a ring of radius R. A small test charge +q of mass m is kept at the centre of the ring and is given a gentle push along the axis of the ring. (a) Show that the particle executes a simple harmonic oscillation. (b) Obtain its time period."
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-1",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "In Fig. 1.1, two positive charges q₂ and q₃ fixed along the y axis exert a net electric force in the +x direction on a charge q₁ fixed along the x axis. If a positive charge Q is added at (x, 0), the force on q₁"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-2",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "A point positive charge is brought near an isolated conducting sphere (Fig. 1.2). The electric field is best given by"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-3",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "The electric flux through the surface (Fig. 1.3)"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-4",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Five charges q₁, q₂, q₃, q₄ and q₅ are fixed at their positions as shown in Fig. 1.4. S is a Gaussian surface. Gauss's law is given by ∮ E · dS = q/ε₀. Which of the following statements is correct?"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-5",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Figure 1.5 shows electric field lines in which an electric dipole p is placed as shown. Which of the following statements is correct?"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-6",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "A point charge +q is placed at a distance d from an isolated conducting plane. The field at a point P on the other side of the plane is"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq1-7",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "A hemisphere is uniformly charged positively. The electric field at a point on a diameter away from the centre is directed"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq2-8",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "If ∮ E · dS = 0 over a surface, then"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq2-9",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "The electric field at a point is"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq2-10",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "If there were only one type of charge in the universe, then"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq2-11",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Consider a region inside which there are various types of charges but the total charge is zero. At points outside the region"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq2-12",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Refer to the arrangement of charges in Fig. 1.6 and a Gaussian surface of radius R with Q at the centre. Then"
+  },
+  {
+    "src": "C12P-EXEMP-1-mcq2-13",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "A positive charge Q is uniformly distributed along a circular ring of radius R. A small test charge q is placed at the centre of the ring (Fig. 1.7). Then"
+  },
+  {
+    "src": "C12P-EXEMP-1-sa-20",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "A paisa coin is made up of Al-Mg alloy and weighs 0.75 g. It has a square shape and its diagonal measures 17 mm. It is electrically neutral and contains equal amounts of positive and negative charges. Treating the paisa coin as made up of only Al, find the magnitude of the equal number of positive and negative charges. What conclusion do you draw from this magnitude?"
+  },
+  {
+    "src": "C12P-EXEMP-1-sa-21",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Consider the coin of Question 1.20. It is electrically neutral and contains equal amounts of positive and negative charge of magnitude 34.8 kC. Suppose that these equal charges were concentrated in two point charges separated by (i) 1 cm (~ ½ × diagonal of the one paisa coin), (ii) 100 m (~ length of a long building), and (iii) 10⁶ m (radius of the earth). Find the force on each such point charge in each of the three cases. What do you conclude from these results?"
+  },
+  {
+    "src": "C12P-EXEMP-1-sa-22",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Fig. 1.10 represents a crystal unit of cesium chloride, CsCl. The cesium atoms, represented by open circles, are situated at the corners of a cube of side 0.40 nm, whereas a Cl atom is situated at the centre of the cube. The Cs atoms are deficient in one electron while the Cl atom carries an excess electron. (i) What is the net electric field on the Cl atom due to the eight Cs atoms? (ii) Suppose that the Cs atom at the corner A is missing. What is the net force now on the Cl atom due to the seven remaining Cs atoms?"
+  },
+  {
+    "src": "C12P-EXEMP-1-sa-23",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Two charges q and −3q are placed fixed on the x-axis separated by distance d. Where should a third charge 2q be placed such that it will not experience any force?"
+  },
+  {
+    "src": "C12P-EXEMP-1-sa-24",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Fig. 1.11 shows the electric field lines around three point charges A, B and C. (a) Which charges are positive? (b) Which charge has the largest magnitude? Why? (c) In which region or regions of the picture could the electric field be zero? Justify your answer. (i) near A, (ii) near B, (iii) near C, (iv) nowhere."
+  },
+  {
+    "src": "C12P-EXEMP-1-sa-25",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Five charges, q each, are placed at the corners of a regular pentagon of side 'a' (Fig. 1.12). (a) (i) What will be the electric field at O, the centre of the pentagon? (ii) What will be the electric field at O if the charge from one of the corners (say A) is removed? (iii) What will be the electric field at O if the charge q at A is replaced by −q? (b) How would your answer to (a) be affected if the pentagon is replaced by an n-sided regular polygon with a charge q at each of its corners?"
+  },
+  {
+    "src": "C12P-EXEMP-1-vsa-14",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "An arbitrary surface encloses a dipole. What is the electric flux through this surface?"
+  },
+  {
+    "src": "C12P-EXEMP-1-vsa-15",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "A metallic spherical shell has an inner radius R₁ and outer radius R₂. A charge Q is placed at the centre of the spherical cavity. What will be the surface charge density on (i) the inner surface, and (ii) the outer surface?"
+  },
+  {
+    "src": "C12P-EXEMP-1-vsa-16",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "The dimensions of an atom are of the order of an Angstrom. Thus there must be large electric fields between the protons and electrons. Why, then, is the electrostatic field inside a conductor zero?"
+  },
+  {
+    "src": "C12P-EXEMP-1-vsa-17",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "If the total charge enclosed by a surface is zero, does it imply that the electric field everywhere on the surface is zero? Conversely, if the electric field everywhere on a surface is zero, does it imply that the net charge inside is zero?"
+  },
+  {
+    "src": "C12P-EXEMP-1-vsa-18",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "Sketch the electric field lines for a uniformly charged hollow cylinder shown in Fig. 1.8."
+  },
+  {
+    "src": "C12P-EXEMP-1-vsa-19",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "exemplar",
+    "text": "What will be the total flux through the faces of the cube (Fig. 1.9) with side of length a if a charge q is placed at (a) A: a corner of the cube, (b) B: mid-point of an edge of the cube, (c) C: centre of a face of the cube, (d) D: mid-point of B and C?"
+  },
+  {
+    "src": "C12P-EXEMP-2-la-24",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Find the equation of the equipotentials for an infinite cylinder of radius r₀, carrying charge of linear density λ."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-25",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Two point charges of magnitude +q and −q are placed at (−d/2, 0, 0) and (d/2, 0, 0), respectively. Find the equation of the equipotential surface where the potential is zero."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-26",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A parallel plate capacitor is filled by a dielectric whose relative permittivity varies with the applied voltage (U) as ε = αU where α = 2 V⁻¹. A similar capacitor with no dielectric is charged to U₀ = 78 V. It is then connected to the uncharged capacitor with the dielectric. Find the final voltage on the capacitors."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-27",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A capacitor is made of two circular plates of radius R each, separated by a distance d << R. The capacitor is connected to a constant voltage. A thin conducting disc of radius r << R and thickness t << r is placed at the centre of the bottom plate. Find the minimum voltage required to lift the disc if the mass of the disc is m."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-28",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "(a) In a quark model of elementary particles, a neutron is made of one up quark [charge (2/3)e] and two down quarks [charges −(1/3)e]. Assume that they have a triangle configuration with side length of the order of 10⁻¹⁵ m. Calculate the electrostatic potential energy of the neutron and compare it with its mass 939 MeV. (b) Repeat the above exercise for a proton which is made of two up and one down quark."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-29",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Two metal spheres, one of radius R and the other of radius 2R, both have the same surface charge density σ. They are brought in contact and separated. What will be the new surface charge densities on them?"
+  },
+  {
+    "src": "C12P-EXEMP-2-la-31",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Calculate the potential on the axis of a disc of radius R due to a charge Q uniformly distributed on its surface."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-32",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Two charges q₁ and q₂ are placed at (0, 0, d) and (0, 0, −d) respectively. Find the locus of points where the potential is zero."
+  },
+  {
+    "src": "C12P-EXEMP-2-la-33",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Two charges −q each are separated by distance 2d. A third charge +q is kept at mid-point O. Find the potential energy of +q as a function of a small distance x from O due to the −q charges. Sketch P.E. v/s x and convince yourself that the charge at O is in an unstable equilibrium."
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq1-1",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A capacitor of 4 μF is connected as shown in the circuit (Fig. 2.1). The internal resistance of the battery is 0.5 Ω. The amount of charge on the capacitor plates will be"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq1-2",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A positively charged particle is released from rest in a uniform electric field. The electric potential energy of the charge"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq1-3",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Figure 2.2 shows some equipotential lines distributed in space. A charged object is moved from point A to point B. Which statement is correct?"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq1-4",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "The electrostatic potential on the surface of a charged conducting sphere is 100 V. Two statements are made in this regard: S1: At any point inside the sphere, electric intensity is zero. S2: At any point inside the sphere, the electrostatic potential is 100 V. Which of the following is a correct statement?"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq1-5",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Equipotentials at a great distance from a collection of charges whose total sum is not zero are approximately"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq1-6",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A parallel plate capacitor is made of two dielectric blocks in series. One of the blocks has thickness d₁ and dielectric constant k₁ and the other has thickness d₂ and dielectric constant k₂ as shown in Fig. 2.3. This arrangement can be thought as a dielectric slab of thickness d (= d₁ + d₂) and effective dielectric constant k. The k is"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-7",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Consider a uniform electric field in the ẑ direction. The potential is a constant"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-8",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Equipotential surfaces"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-9",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "The work done to move a charge along an equipotential from A to B"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-10",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "In a region of constant potential"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-11",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "In the circuit shown in Fig. 2.4, initially key K₁ is closed and key K₂ is open. Then K₁ is opened and K₂ is closed (order is important). [Take Q₁′ and Q₂′ as charges on C₁ and C₂ and V₁ and V₂ as voltage respectively.] Then"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-12",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "If a conductor has a potential V ≠ 0 and there are no charges anywhere else outside, then"
+  },
+  {
+    "src": "C12P-EXEMP-2-mcq2-13",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A parallel plate capacitor is connected to a battery as shown in Fig. 2.5. Consider two situations: A: Key K is kept closed and plates of capacitors are moved apart using insulating handle. B: Key K is opened and plates of capacitors are moved apart using insulating handle. Choose the correct option(s)."
+  },
+  {
+    "src": "C12P-EXEMP-2-sa-19",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Prove that a closed equipotential surface with no charge within itself must enclose an equipotential volume."
+  },
+  {
+    "src": "C12P-EXEMP-2-sa-20",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A capacitor has some dielectric between its plates, and the capacitor is connected to a DC source. The battery is now disconnected and then the dielectric is removed. State whether the capacitance, the energy stored in it, electric field, charge stored and the voltage will increase, decrease or remain constant."
+  },
+  {
+    "src": "C12P-EXEMP-2-sa-21",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Prove that, if an insulated, uncharged conductor is placed near a charged conductor and no other conductors are present, the uncharged body must be intermediate in potential between that of the charged body and that of infinity."
+  },
+  {
+    "src": "C12P-EXEMP-2-sa-22",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Calculate the potential energy of a point charge −q placed along the axis due to a charge +Q uniformly distributed along a ring of radius R. Sketch P.E. as a function of axial distance z from the centre of the ring. Looking at the graph, can you see what would happen if −q is displaced slightly from the centre of the ring (along the axis)?"
+  },
+  {
+    "src": "C12P-EXEMP-2-sa-23",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Calculate potential on the axis of a ring due to charge Q uniformly distributed along the ring of radius R."
+  },
+  {
+    "src": "C12P-EXEMP-2-vsa-14",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Consider two conducting spheres of radii R₁ and R₂ with R₁ > R₂. If the two are at the same potential, the larger sphere has more charge than the smaller sphere. State whether the charge density of the smaller sphere is more or less than that of the larger one."
+  },
+  {
+    "src": "C12P-EXEMP-2-vsa-15",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Do free electrons travel to region of higher potential or lower potential?"
+  },
+  {
+    "src": "C12P-EXEMP-2-vsa-16",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Can there be a potential difference between two adjacent conductors carrying the same charge?"
+  },
+  {
+    "src": "C12P-EXEMP-2-vsa-17",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "Can the potential function have a maximum or minimum in free space?"
+  },
+  {
+    "src": "C12P-EXEMP-2-vsa-18",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "exemplar",
+    "text": "A test charge q is made to move in the electric field of a point charge Q along two different closed paths (Fig. 2.6). First path has sections along and perpendicular to lines of electric field. Second path is a rectangular loop of the same area as the first loop. How does the work done compare in the two cases?"
+  },
+  {
+    "src": "C12P-EXEMP-3-la-28",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Two cells of voltage 10 V and 2 V and internal resistances 10 Ω and 5 Ω respectively, are connected in parallel with the positive end of the 10 V battery connected to the negative pole of the 2 V battery (Fig 3.8). Find the effective voltage and effective resistance of the combination."
+  },
+  {
+    "src": "C12P-EXEMP-3-la-29",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "A room has AC run for 5 hours a day at a voltage of 220 V. The wiring of the room consists of Cu of 1 mm radius and a length of 10 m. Power consumption per day is 10 commercial units. What fraction of it goes in the joule heating in wires? What would happen if the wiring is made of aluminium of the same dimensions? [ρ_Cu = 1.7 × 10⁻⁸ Ω m, ρ_Al = 2.7 × 10⁻⁸ Ω m]"
+  },
+  {
+    "src": "C12P-EXEMP-3-la-30",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "In an experiment with a potentiometer, V_B = 10 V. R is adjusted to be 50 Ω (Fig. 3.9). A student wanting to measure voltage E₁ of a battery (approx. 8 V) finds no null point possible. He then diminishes R to 10 Ω and is able to locate the null point on the last (4th) segment of the potentiometer. Find the resistance of the potentiometer wire and potential drop per unit length across the wire in the second case."
+  },
+  {
+    "src": "C12P-EXEMP-3-la-31",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "(a) Consider the circuit in Fig 3.10. How much energy is absorbed by electrons from the initial state of no current (ignore thermal motion) to the state of drift velocity? (b) Electrons give up energy at the rate of RI² per second to the thermal energy. What time scale would one associate with energy in problem (a)? n = number of electrons per volume = 10²⁹ m⁻³, length of circuit = 10 cm, cross-section = A = (1 mm)²."
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq1-1",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Consider a current carrying wire (current I) in the shape of a circle. Note that as the current progresses along the wire, the direction of j (current density) changes in an exact manner, while the current I remains unaffected. The agent that is essentially responsible for this is"
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq1-2",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Two batteries of emf ε₁ and ε₂ (ε₂ > ε₁) and internal resistances r₁ and r₂ respectively are connected in parallel as shown in Fig 3.1."
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq1-3",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "A resistance R is to be measured using a meter bridge. Student chooses the standard resistance S to be 100 Ω. He finds the null point at l₁ = 2.9 cm. He is told to attempt to improve the accuracy. Which of the following is a useful way?"
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq1-4",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Two cells of emfs approximately 5 V and 10 V are to be accurately compared using a potentiometer of length 400 cm."
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq1-5",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "A metal rod of length 10 cm and a rectangular cross-section of 1 cm × ½ cm is connected to a battery across opposite faces. The resistance will be"
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq1-6",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Which of the following characteristics of electrons determines the current in a conductor?"
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq2-7",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Kirchhoff's junction rule is a reflection of"
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq2-8",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Consider a simple circuit shown in Fig 3.2, in which a variable resistance R′ is connected across a resistance R. R′ can vary from R₀ to infinity. r is the internal resistance of the battery (r << R << R₀)."
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq2-9",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Temperature dependence of resistivity ρ(T) of semiconductors, insulators and metals is significantly based on the following factors:"
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq2-10",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "The measurement of an unknown resistance R is to be carried out using a Wheatstone bridge. Two students perform an experiment in two ways. The first student takes R₂ = 10 Ω and R₁ = 5 Ω. The other student takes R₂ = 1000 Ω and R₁ = 500 Ω. In the standard arm, both take R₃ = 5 Ω. Both find R = (R₂/R₁)R₃ = 10 Ω within errors."
+  },
+  {
+    "src": "C12P-EXEMP-3-mcq2-11",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "In a meter bridge the point D is a neutral point (Fig 3.3)."
+  },
+  {
+    "src": "C12P-EXEMP-3-sa-22",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "First a set of n equal resistors of R each are connected in series to a battery of emf E and internal resistance R. A current I is observed to flow. Then the n resistors are connected in parallel to the same battery. It is observed that the current is increased 10 times. What is 'n'?"
+  },
+  {
+    "src": "C12P-EXEMP-3-sa-23",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Let there be n resistors R₁ ... Rₙ with R_max = max(R₁ ... Rₙ) and R_min = min(R₁ ... Rₙ). Show that when they are connected in parallel, the resultant resistance R_P < R_min and when they are connected in series, the resultant resistance R_S > R_max. Interpret the result physically."
+  },
+  {
+    "src": "C12P-EXEMP-3-sa-24",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "The circuit in Fig 3.6 shows two cells connected in opposition to each other. Cell E₁ is of emf 6 V and internal resistance 2 Ω; the cell E₂ is of emf 4 V and internal resistance 8 Ω. Find the potential difference between the points A and B."
+  },
+  {
+    "src": "C12P-EXEMP-3-sa-25",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Two cells of same emf E but internal resistances r₁ and r₂ are connected in series to an external resistor R (Fig 3.7). What should be the value of R so that the potential difference across the terminals of the first cell becomes zero?"
+  },
+  {
+    "src": "C12P-EXEMP-3-sa-26",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Two conductors are made of the same material and have the same length. Conductor A is a solid wire of diameter 1 mm. Conductor B is a hollow tube of outer diameter 2 mm and inner diameter 1 mm. Find the ratio of resistance R_A to R_B."
+  },
+  {
+    "src": "C12P-EXEMP-3-sa-27",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Suppose there is a circuit consisting of only resistances and batteries and we have to double (or increase it to n-times) all voltages and all resistances. Show that currents are unaltered. Do this for the circuit of Example 3.7 in the NCERT Textbook for Class XII."
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-12",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Is the momentum conserved when charge crosses a junction in an electric circuit? Why or why not?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-13",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "The relaxation time τ is nearly independent of applied E field whereas it changes significantly with temperature T. The first fact is (in part) responsible for Ohm's law whereas the second fact leads to variation of ρ with temperature. Elaborate why?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-14",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "What are the advantages of the null-point method in a Wheatstone bridge? What additional measurements would be required to calculate R_unknown by any other method?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-15",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "What is the advantage of using thick metallic strips to join wires in a potentiometer?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-16",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "For wiring in the home, one uses Cu wires or Al wires. What considerations are involved in this?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-17",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Why are alloys used for making standard resistance coils?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-18",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "Power P is to be delivered to a device via transmission cables having resistance R_C. If V is the voltage across R and I the current through it, find the power wasted and how can it be reduced."
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-19",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "AB is a potentiometer wire (Fig 3.4). If the value of R is increased, in which direction will the balance point J shift?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-20",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "While doing an experiment with a potentiometer (Fig 3.5) it was found that the deflection is one sided and (i) the deflection decreased while moving from one end A of the wire to the end B; (ii) the deflection increased while the jockey was moved towards the end B. (i) Which terminal, +ve or −ve, of the cell E₁ is connected at X in case (i) and how is E₁ related to E? (ii) Which terminal of the cell E₁ is connected at X in case (ii)?"
+  },
+  {
+    "src": "C12P-EXEMP-3-vsa-21",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "exemplar",
+    "text": "A cell of emf E and internal resistance r is connected across an external resistance R. Plot a graph showing the variation of P.D. across R versus R."
+  },
+  {
+    "src": "C12P-EXEMP-4-la-23",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A 100 turn rectangular coil ABCD (in XY plane) is hung from one arm of a balance (Fig. 4.4). A mass 500 g is added to the other arm to balance the weight of the coil. A current 4.9 A passes through the coil and a constant magnetic field of 0.2 T acting inward (in xz plane) is switched on such that only arm CD of length 1 cm lies in the field. How much additional mass 'm' must be added to regain the balance?"
+  },
+  {
+    "src": "C12P-EXEMP-4-la-24",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A rectangular conducting loop consists of two wires on two opposite sides of length l joined together by rods of length d. The wires are each of the same material but with cross-sections differing by a factor of 2. The thicker wire has a resistance R and the rods are of low resistance, which in turn are connected to a constant voltage source V₀. The loop is placed in a uniform magnetic field B at 45° to its plane. Find τ, the torque exerted by the magnetic field on the loop about an axis through the centres of rods."
+  },
+  {
+    "src": "C12P-EXEMP-4-la-25",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "An electron and a positron are released from (0, 0, 0) and (0, 0, 1.5R) respectively, in a uniform magnetic field B = B₀î, each with an equal momentum of magnitude p = eBR. Under what conditions on the direction of momentum will the orbits be non-intersecting circles?"
+  },
+  {
+    "src": "C12P-EXEMP-4-la-26",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A uniform conducting wire of length 12a and resistance R is wound up as a current carrying coil in the shape of (i) an equilateral triangle of side a; (ii) a square of sides a and, (iii) a regular hexagon of sides a. The coil is connected to a voltage source V₀. Find the magnetic moment of the coils in each case."
+  },
+  {
+    "src": "C12P-EXEMP-4-la-27",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Consider a circular current-carrying loop of radius R in the x-y plane with centre at origin. Consider the line integral ℑ(L) = ∫ B · dl from −L to L taken along the z-axis. (a) Show that ℑ(L) monotonically increases with L. (b) Use an appropriate Amperian loop to show that ℑ(∞) = μ₀I, where I is the current in the wire. (c) Verify directly the above result. (d) Suppose we replace the circular coil by a square coil of sides R carrying the same current I. What can you say about ℑ(L) and ℑ(∞)?"
+  },
+  {
+    "src": "C12P-EXEMP-4-la-28",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A multirange current meter can be constructed by using a galvanometer circuit as shown in Fig. 4.5. We want a current meter that can measure 10 mA, 100 mA and 1 A using a galvanometer of resistance 10 Ω and that produces maximum deflection for current of 1 mA. Find S₁, S₂ and S₃ that have to be used."
+  },
+  {
+    "src": "C12P-EXEMP-4-la-29",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Five long wires A, B, C, D and E, each carrying current I, are arranged to form edges of a pentagonal prism as shown in Fig. 4.6. Each carries current out of the plane of paper. (a) What will be magnetic induction at a point on the axis O? Axis is at a distance R from each wire. (b) What will be the field if current in one of the wires (say A) is switched off? (c) What if current in one of the wires (say) A is reversed?"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq1-1",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Two charged particles traverse identical helical paths in a completely opposite sense in a uniform magnetic field B = B₀k̂."
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq1-2",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Biot-Savart law indicates that the moving electrons (velocity v) produce a magnetic field B such that"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq1-3",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A current carrying circular loop of radius R is placed in the x-y plane with centre at the origin. Half of the loop with x > 0 is now bent so that it now lies in the y-z plane."
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq1-4",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "An electron is projected with uniform velocity along the axis of a current carrying long solenoid. Which of the following is true?"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq1-5",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "In a cyclotron, a charged particle"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq1-6",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A circular current loop of magnetic moment M is in an arbitrary orientation in an external magnetic field B. The work done to rotate the loop by 30° about an axis perpendicular to its plane is"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq2-7",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "The gyro-magnetic ratio of an electron in an H-atom, according to Bohr model, is"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq2-8",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Consider a wire carrying a steady current, I placed in a uniform magnetic field B perpendicular to its length. Consider the charges inside the wire. It is known that magnetic forces do no work. This implies that,"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq2-9",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Two identical current carrying coaxial loops carry current I in an opposite sense. A simple amperian loop passes through both of them once. Calling the loop as C,"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq2-10",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A cubical region of space is filled with some uniform electric and magnetic fields. An electron enters the cube across one of its faces with velocity v and a positron enters via opposite face with velocity −v. At this instant,"
+  },
+  {
+    "src": "C12P-EXEMP-4-mcq2-11",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A charged particle would continue to move with a constant velocity in a region wherein,"
+  },
+  {
+    "src": "C12P-EXEMP-4-sa-17",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A current carrying loop consists of 3 identical quarter circles of radius R, lying in the positive quadrants of the x-y, y-z and z-x planes with their centres at the origin, joined together. Find the direction and magnitude of B at the origin."
+  },
+  {
+    "src": "C12P-EXEMP-4-sa-18",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A charged particle of charge e and mass m is moving in an electric field E and magnetic field B. Construct dimensionless quantities and quantities of dimension [T]⁻¹."
+  },
+  {
+    "src": "C12P-EXEMP-4-sa-19",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "An electron enters with a velocity v = v₀î into a cubical region (faces parallel to coordinate planes) in which there are uniform electric and magnetic fields. The orbit of the electron is found to spiral down inside the cube in a plane parallel to the x-y plane. Suggest a configuration of fields E and B that can lead to it."
+  },
+  {
+    "src": "C12P-EXEMP-4-sa-20",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Do magnetic forces obey Newton's third law? Verify for two current elements dl₁ = dl î located at the origin and dl₂ = dl ĵ located at (0, R, 0). Both carry current I."
+  },
+  {
+    "src": "C12P-EXEMP-4-sa-21",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A multirange voltmeter can be constructed by using a galvanometer circuit as shown in Fig. 4.2. We want to construct a voltmeter that can measure 2 V, 20 V and 200 V using a galvanometer of resistance 10 Ω and that produces maximum deflection for current of 1 mA. Find R₁, R₂ and R₃ that have to be used."
+  },
+  {
+    "src": "C12P-EXEMP-4-sa-22",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "A long straight wire carrying current of 25 A rests on a table as shown in Fig. 4.3. Another wire PQ of length 1 m, mass 2.5 g carries the same current but in the opposite direction. The wire PQ is free to slide up and down. To what height will PQ rise?"
+  },
+  {
+    "src": "C12P-EXEMP-4-vsa-12",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Verify that the cyclotron frequency ω = eB/m has the correct dimensions of [T]⁻¹."
+  },
+  {
+    "src": "C12P-EXEMP-4-vsa-13",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Show that a force that does no work must be a velocity dependent force."
+  },
+  {
+    "src": "C12P-EXEMP-4-vsa-14",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "The magnetic force depends on v which depends on the inertial frame of reference. Does then the magnetic force differ from inertial frame to frame? Is it reasonable that the net acceleration has a different value in different frames of reference?"
+  },
+  {
+    "src": "C12P-EXEMP-4-vsa-15",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Describe the motion of a charged particle in a cyclotron if the frequency of the radio frequency (rf) field were doubled."
+  },
+  {
+    "src": "C12P-EXEMP-4-vsa-16",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "exemplar",
+    "text": "Two long wires carrying current I₁ and I₂ are arranged as shown in Fig. 4.1. The one carrying current I₁ is along the x-axis. The other carrying current I₂ is along a line parallel to the y-axis given by x = 0 and z = d. Find the force exerted at O₂ because of the wire along the x-axis."
+  },
+  {
+    "src": "C12P-EXEMP-5-la-21",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Verify the Ampere's law for magnetic field of a point dipole of dipole moment m = mk̂. Take C as the closed curve running clockwise along (i) the z-axis from z = a > 0 to z = R; (ii) along the quarter circle of radius R and centre at the origin, in the first quadrant of x-z plane; (iii) along the x-axis from x = R to x = a, and (iv) along the quarter circle of radius a and centre at the origin in the first quadrant of x-z plane."
+  },
+  {
+    "src": "C12P-EXEMP-5-la-22",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "What are the dimensions of χ, the magnetic susceptibility? Consider an H-atom. Guess an expression for χ, up to a constant, by constructing a quantity of dimensions of χ out of parameters of the atom: e, m, v, R and μ₀. Here, m is the electronic mass, v is electronic velocity, R is Bohr radius. Estimate the number so obtained and compare with the value of |χ| ~ 10⁻⁵ for many solid materials."
+  },
+  {
+    "src": "C12P-EXEMP-5-la-23",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Assume the dipole model for earth's magnetic field B which is given by B_V = vertical component of magnetic field = (μ₀/(4π))(2m cos θ/r³) and B_H = horizontal component of magnetic field = (μ₀/(4π))(m sin θ/r³), θ = 90° − latitude as measured from magnetic equator. Find loci of points for which (i) |B| is minimum; (ii) dip angle is zero; and (iii) dip angle is ±45°."
+  },
+  {
+    "src": "C12P-EXEMP-5-la-24",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Consider the plane S formed by the dipole axis and the axis of earth. Let P be a point on the magnetic equator and in S. Let Q be the point of intersection of the geographical and magnetic equators. Obtain the declination and dip angles at P and Q."
+  },
+  {
+    "src": "C12P-EXEMP-5-la-25",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "There are two current carrying planar coils made each from identical wires of length L. C₁ is circular (radius R) and C₂ is square (side a). They are so constructed that they have same frequency of oscillation when they are placed in the same uniform B and carry the same current. Find a in terms of R."
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq1-1",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A toroid of n turns, mean radius R and cross-sectional radius a carries current I. It is placed on a horizontal table taken as x-y plane. Its magnetic moment m"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq1-2",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "The magnetic field of Earth can be modelled by that of a point dipole placed at the centre of the Earth. The dipole axis makes an angle of 11.3° with the axis of Earth. At Mumbai, declination is nearly zero. Then,"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq1-3",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "In a permanent magnet at room temperature"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq1-4",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Consider the two idealised systems: (i) a parallel plate capacitor with large plates and small separation and (ii) a long solenoid of length L >> R, radius of cross-section. In (i) E is ideally treated as a constant between plates and zero outside. In (ii) magnetic field is constant inside the solenoid and zero outside. These idealised assumptions, however, contradict fundamental laws as below:"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq1-5",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A paramagnetic sample shows a net magnetisation of 8 A m⁻¹ when placed in an external magnetic field of 0.6 T at a temperature of 4 K. When the same sample is placed in an external magnetic field of 0.2 T at a temperature of 16 K, the magnetisation will be"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq2-6",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "S is the surface of a lump of magnetic material."
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq2-7",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "The primary origin(s) of magnetism lies in"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq2-8",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A long solenoid has 1000 turns per metre and carries a current of 1 A. It has a soft iron core of μ_r = 1000. The core is heated beyond the Curie temperature, T_c."
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq2-9",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Essential difference between electrostatic shielding by a conducting shell and magnetostatic shielding is due to"
+  },
+  {
+    "src": "C12P-EXEMP-5-mcq2-10",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Let the magnetic field on earth be modelled by that of a point magnetic dipole at the centre of earth. The angle of dip at a point on the geographical equator"
+  },
+  {
+    "src": "C12P-EXEMP-5-sa-16",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Verify the Gauss's law for magnetic field of a point dipole of dipole moment m at the origin for the surface which is a sphere of radius R."
+  },
+  {
+    "src": "C12P-EXEMP-5-sa-17",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Three identical bar magnets are rivetted together at centre in the same plane as shown in Fig. 5.1. This system is placed at rest in a slowly varying magnetic field. It is found that the system of magnets does not show any motion. The north-south poles of one magnet are shown in Fig. 5.1. Determine the poles of the remaining two."
+  },
+  {
+    "src": "C12P-EXEMP-5-sa-18",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Suppose we want to verify the analogy between electrostatic and magnetostatic by an explicit experiment. Consider the motion of (i) electric dipole p in an electrostatic field E and (ii) magnetic dipole m in a magnetic field B. Write down a set of conditions on E, B, p, m so that the two motions are verified to be identical. (Assume identical initial conditions.)"
+  },
+  {
+    "src": "C12P-EXEMP-5-sa-19",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A bar magnet of magnetic moment m and moment of inertia I (about centre, perpendicular to length) is cut into two equal pieces, perpendicular to length. Let T be the period of oscillations of the original magnet about an axis through the mid point, perpendicular to length, in a magnetic field B. What would be the similar period T′ for each piece?"
+  },
+  {
+    "src": "C12P-EXEMP-5-sa-20",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Use (i) the Ampere's law for H and (ii) continuity of lines of B, to conclude that inside a bar magnet, (a) lines of H run from the N pole to S pole, while (b) lines of B must run from the S pole to N pole."
+  },
+  {
+    "src": "C12P-EXEMP-5-vsa-11",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A proton has spin and magnetic moment just like an electron. Why then is its effect neglected in magnetism of materials?"
+  },
+  {
+    "src": "C12P-EXEMP-5-vsa-12",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A permanent magnet in the shape of a thin cylinder of length 10 cm has M = 10⁶ A/m. Calculate the magnetisation current I_M."
+  },
+  {
+    "src": "C12P-EXEMP-5-vsa-13",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "Explain quantitatively the order of magnitude difference between the diamagnetic susceptibility of N₂ (~5 × 10⁻⁹) (at STP) and Cu (~10⁻⁵)."
+  },
+  {
+    "src": "C12P-EXEMP-5-vsa-14",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "From the molecular view point, discuss the temperature dependence of susceptibility for diamagnetism, paramagnetism and ferromagnetism."
+  },
+  {
+    "src": "C12P-EXEMP-5-vsa-15",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "exemplar",
+    "text": "A ball of superconducting material is dipped in liquid nitrogen and placed near a bar magnet. (i) In which direction will it move? (ii) What will be the direction of its magnetic moment?"
+  },
+  {
+    "src": "C12P-EXEMP-6-la-22",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A magnetic field B = B₀ sin(ωt) k̂ covers a large region where a wire AB slides smoothly over two parallel conductors separated by a distance d (Fig. 6.10). The wires are in the x-y plane. The wire AB (of length d) has resistance R and the parallel wires have negligible resistance. If AB is moving with velocity v, what is the current in the circuit? What is the force needed to keep the wire moving at constant velocity?"
+  },
+  {
+    "src": "C12P-EXEMP-6-la-23",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A conducting wire XY of mass m and negligible resistance slides smoothly on two parallel conducting wires as shown in Fig 6.11. The closed circuit has a resistance R due to AC. AB and CD are perfect conductors. There is a magnetic field B = B(t)k̂. (i) Write down the equation for the acceleration of the wire XY. (ii) If B is independent of time, obtain v(t), assuming v(0) = u₀. (iii) For (ii), show that the decrease in kinetic energy of XY equals the heat lost in R."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-24",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "ODBAC is a fixed rectangular conductor of negligible resistance (CO is not connected) and OP is a conductor which rotates clockwise with an angular velocity ω (Fig 6.12). The entire system is in a uniform magnetic field B whose direction is along the normal to the surface of the rectangular conductor ABDC. The conductor OP is in electric contact with ABDC. The rotating conductor has a resistance of λ per unit length. Find the current in the rotating conductor, as it rotates by 180°."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-25",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Consider an infinitely long wire carrying a current I(t), with dI/dt = λ = constant. Find the current produced in the rectangular loop of wire ABCD if its resistance is R (Fig. 6.13)."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-26",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A rectangular loop of wire ABCD is kept close to an infinitely long wire carrying a current I(t) = I₀(1 − t/T) for 0 ≤ t ≤ T and I(t) = 0 for t > T (Fig. 6.14). Find the total charge passing through a given point in the loop, in time T. The resistance of the loop is R."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-27",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A magnetic field B is confined to a region r ≤ a and points out of the paper (the z-axis), r = 0 being the centre of the circular region. A charged ring (charge = Q) of radius b, b > a and mass m lies in the x-y plane with its centre at the origin. The ring is free to rotate and is at rest. The magnetic field is brought to zero in time Δt. Find the angular velocity ω of the ring after the field vanishes."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-28",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A rod of mass m and resistance R slides smoothly over two parallel perfectly conducting wires kept sloping at an angle θ with respect to the horizontal (Fig. 6.15). The circuit is closed through a perfect conductor at the top. There is a constant magnetic field B along the vertical direction. If the rod is initially at rest, find the velocity of the rod as a function of time."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-29",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Find the current in the sliding rod AB (resistance = R) for the arrangement shown in Fig 6.16. B is constant and is out of the paper. Parallel wires have no resistance. v is constant. Switch S is closed at time t = 0."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-30",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Find the current in the sliding rod AB (resistance = R) for the arrangement shown in Fig 6.17. B is constant and is out of the paper. Parallel wires have no resistance. v is constant. Switch S is closed at time t = 0."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-31",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A metallic ring of mass m and radius l (ring being horizontal) is falling under gravity in a region having a magnetic field. If z is the vertical direction, the z-component of magnetic field is B_z = B₀(1 + λz). If R is the resistance of the ring and if the ring falls with a velocity v, find the energy lost in the resistance. If the ring has reached a constant velocity, use the conservation of energy to determine v in terms of m, B, λ and acceleration due to gravity g."
+  },
+  {
+    "src": "C12P-EXEMP-6-la-32",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A long solenoid 'S' has 'n' turns per metre, with diameter 'a'. At the centre of this coil we place a smaller coil of 'N' turns and diameter 'b' (where b < a). If the current in the solenoid increases linearly with time, what is the induced emf appearing in the smaller coil? Plot a graph showing the nature of variation in emf, if the current varies as a function of mt² + C."
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq1-1",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A square of side L metres lies in the x-y plane in a region, where the magnetic field is given by B = B₀(2î + 3ĵ + 4k̂) T, where B₀ is constant. The magnitude of flux passing through the square is"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq1-2",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A loop, made of straight edges, has six corners at A(0, 0, 0), B(L, 0, 0), C(L, L, 0), D(0, L, 0), E(0, L, L) and F(0, 0, L). A magnetic field B = B₀(î + k̂) T is present in the region. The flux passing through the loop ABCDEFA (in that order) is"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq1-3",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A cylindrical bar magnet is rotated about its axis (Fig 6.1). A wire is connected from the axis and is made to touch the cylindrical surface through a contact. Then"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq1-4",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "There are two coils A and B as shown in Fig 6.2. A current starts flowing in B as shown, when A is moved towards B and stops when A stops moving. The current in A is counterclockwise. B is kept stationary when A moves. We can infer that"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq1-5",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Same as the previous problem (coils A and B) except the coil A is made to rotate about a vertical axis (Fig 6.3). No current flows in B if A is at rest. The current in coil A, when the current in B (at t = 0) is counterclockwise and the coil A is as shown at this instant, t = 0, is"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq1-6",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "The self inductance L of a solenoid of length l and area of cross-section A, with a fixed number of turns N increases as"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq2-7",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A metal plate is getting heated. It can be because"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq2-8",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "An e.m.f is produced in a coil, which is not connected to an external voltage source. This can be due to"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq2-9",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "The mutual inductance M₁₂ of coil 1 with respect to coil 2"
+  },
+  {
+    "src": "C12P-EXEMP-6-mcq2-10",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A circular coil expands radially in a region of magnetic field and no electromotive force is produced in the coil. This can be because"
+  },
+  {
+    "src": "C12P-EXEMP-6-sa-17",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A magnetic field in a certain region is given by B = B₀ cos(ωt) k̂ and a coil of radius a with resistance R is placed in the x-y plane with its centre at the origin in the magnetic field (see Fig 6.6). Find the magnitude and the direction of the current at (a, 0, 0) at t = π/(2ω), t = π/ω and t = 3π/(2ω)."
+  },
+  {
+    "src": "C12P-EXEMP-6-sa-18",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Consider a closed loop C in a magnetic field (Fig 6.7). The flux passing through the loop is defined by choosing a surface whose edge coincides with the loop and using the formula φ = B₁·dA₁ + B₂·dA₂ + ... Now if we choose two different surfaces S₁ and S₂ having C as their edge, would we get the same answer for flux? Justify your answer."
+  },
+  {
+    "src": "C12P-EXEMP-6-sa-19",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Find the current in the wire for the configuration shown in Fig 6.8. Wire PQ has negligible resistance. B, the magnetic field, is coming out of the paper. θ is a fixed angle made by PQ travelling smoothly over two conducting parallel wires separated by a distance d."
+  },
+  {
+    "src": "C12P-EXEMP-6-sa-20",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A (current vs time) graph of the current passing through a solenoid is shown in Fig 6.9. For which time is the back electromotive force (u) a maximum? If the back emf at t = 3 s is e, find the back emf at t = 7 s, 15 s and 40 s. OA, AB and BC are straight line segments."
+  },
+  {
+    "src": "C12P-EXEMP-6-sa-21",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "There are two coils A and B separated by some distance. If a current of 2 A flows through A, a magnetic flux of 10⁻² Wb passes through B (no current through B). If no current passes through A and a current of 1 A passes through B, what is the flux through A?"
+  },
+  {
+    "src": "C12P-EXEMP-6-vsa-11",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Consider a magnet surrounded by a wire with an on/off switch S (Fig 6.4). If the switch is thrown from the off position (open circuit) to the on position (closed circuit), will a current flow in the circuit? Explain."
+  },
+  {
+    "src": "C12P-EXEMP-6-vsa-12",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A wire in the form of a tightly wound solenoid is connected to a DC source, and carries a current. If the coil is stretched so that there are gaps between successive elements of the spiral coil, will the current increase or decrease? Explain."
+  },
+  {
+    "src": "C12P-EXEMP-6-vsa-13",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "A solenoid is connected to a battery so that a steady current flows through it. If an iron core is inserted into the solenoid, will the current increase or decrease? Explain."
+  },
+  {
+    "src": "C12P-EXEMP-6-vsa-14",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Consider a metal ring kept on top of a fixed solenoid (say on a cardboard) (Fig 6.5). The centre of the ring coincides with the axis of the solenoid. If the current is suddenly switched on, the metal ring jumps up. Explain."
+  },
+  {
+    "src": "C12P-EXEMP-6-vsa-15",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Consider a metal ring kept (supported by a cardboard) on top of a fixed solenoid carrying a current I (see Fig 6.5). The centre of the ring coincides with the axis of the solenoid. If the current in the solenoid is switched off, what will happen to the ring?"
+  },
+  {
+    "src": "C12P-EXEMP-6-vsa-16",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "exemplar",
+    "text": "Consider a metallic pipe with an inner radius of 1 cm. If a cylindrical bar magnet of radius 0.8 cm is dropped through the pipe, it takes more time to come down than it takes for a similar unmagnetised cylindrical iron bar dropped through the metallic pipe. Explain."
+  },
+  {
+    "src": "C12P-EXEMP-7-la-27",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "An electrical device draws 2 kW power from AC mains (voltage 223 V (rms) = √50,000 V). The current differs (lags) in phase by φ (tan φ = −3/4) as compared to voltage. Find (i) R, (ii) X_C − X_L, and (iii) I_M. Another device has twice the values for R, X_C and X_L. How are the answers affected?"
+  },
+  {
+    "src": "C12P-EXEMP-7-la-28",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "1 MW power is to be delivered from a power station to a town 10 km away. One uses a pair of Cu wires of radius 0.5 cm for this purpose. Calculate the fraction of ohmic losses to power transmitted if (i) power is transmitted at 220 V. Comment on the feasibility of doing this. (ii) a step-up transformer is used to boost the voltage to 11000 V, power transmitted, then a step-down transformer is used to bring voltage to 220 V. (ρ_Cu = 1.7 × 10⁻⁸ SI unit)"
+  },
+  {
+    "src": "C12P-EXEMP-7-la-29",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Consider the LCR circuit shown in Fig 7.6. Find the net current i and the phase of i. Show that i = v/Z. Find the impedance Z for this circuit."
+  },
+  {
+    "src": "C12P-EXEMP-7-la-30",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "For an LCR circuit driven at frequency ω, the equation reads L di/dt + Ri + q/C = v = v_m sin ωt. (i) Multiply the equation by i and simplify where possible. (ii) Interpret each term physically. (iii) Cast the equation in the form of a conservation of energy statement. (iv) Integrate the equation over one cycle to find that the phase difference between v and i must be acute."
+  },
+  {
+    "src": "C12P-EXEMP-7-la-31",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "In the LCR circuit shown in Fig 7.7, the ac driving voltage is v = v_m sin ωt. (i) Write down the equation of motion for q(t). (ii) At t = t₀, the voltage source stops and R is short circuited. Now write down how much energy is stored in each of L and C. (iii) Describe subsequent motion of charges."
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-1",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "If the rms current in a 50 Hz ac circuit is 5 A, the value of the current 1/300 seconds after its value becomes zero is"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-2",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "An alternating current generator has an internal resistance R_g and an internal reactance X_g. It is used to supply power to a passive load consisting of a resistance R_g and a reactance X_L. For maximum power to be delivered from the generator to the load, the value of X_L is equal to"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-3",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "When a voltage measuring device is connected to AC mains, the meter shows the steady input voltage of 220 V. This means"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-4",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "To reduce the resonant frequency in an LCR series circuit with a generator"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-5",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Which of the following combinations should be selected for better tuning of an LCR circuit used for communication?"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-6",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "An inductor of reactance 1 Ω and a resistor of 2 Ω are connected in series to the terminals of a 6 V (rms) a.c. source. The power dissipated in the circuit is"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq1-7",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "The output of a step-down transformer is measured to be 24 V when connected to a 12 watt light bulb. The value of the peak current is"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq2-8",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "As the frequency of an ac circuit increases, the current first increases and then decreases. What combination of circuit elements is most likely to comprise the circuit?"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq2-9",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "In an alternating current circuit consisting of elements in series, the current increases on increasing the frequency of supply. Which of the following elements are likely to constitute the circuit?"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq2-10",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Electrical energy is transmitted over large distances at high alternating voltages. Which of the following statements is (are) correct?"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq2-11",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "For an LCR circuit, the power transferred from the driving source to the driven oscillator is P = I²Z cos φ."
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq2-12",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "When an AC voltage of 220 V is applied to the capacitor C"
+  },
+  {
+    "src": "C12P-EXEMP-7-mcq2-13",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "The line that draws power supply to your house from street has"
+  },
+  {
+    "src": "C12P-EXEMP-7-sa-21",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "A device 'X' is connected to an a.c. source. The variation of voltage, current and power in one complete cycle is shown in Fig 7.5. (a) Which curve shows power consumption over a full cycle? (b) What is the average power consumption over a cycle? (c) Identify the device 'X'."
+  },
+  {
+    "src": "C12P-EXEMP-7-sa-22",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Both alternating current and direct current are measured in amperes. But how is the ampere defined for an alternating current?"
+  },
+  {
+    "src": "C12P-EXEMP-7-sa-23",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "A coil of 0.01 henry inductance and 1 ohm resistance is connected to 200 volt, 50 Hz ac supply. Find the impedance of the circuit and time lag between max. alternating voltage and current."
+  },
+  {
+    "src": "C12P-EXEMP-7-sa-24",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "A 60 W load is connected to the secondary of a transformer whose primary draws line voltage. If a current of 0.54 A flows in the load, what is the current in the primary coil? Comment on the type of transformer being used."
+  },
+  {
+    "src": "C12P-EXEMP-7-sa-25",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Explain why the reactance provided by a capacitor to an alternating current decreases with increasing frequency."
+  },
+  {
+    "src": "C12P-EXEMP-7-sa-26",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Explain why the reactance offered by an inductor increases with increasing frequency of an alternating voltage."
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-14",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "If a LC circuit is considered analogous to a harmonically oscillating spring block system, which energy of the LC circuit would be analogous to potential energy and which one analogous to kinetic energy?"
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-15",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Draw the effective equivalent circuit of the circuit shown in Fig 7.1, at very high frequencies and find the effective impedance."
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-16",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Study the circuits (a) and (b) shown in Fig 7.2 and answer the following questions. (a) Under which conditions would the rms currents in the two circuits be the same? (b) Can the rms current in circuit (b) be larger than that in (a)?"
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-17",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "Can the instantaneous power output of an ac source ever be negative? Can the average power output be negative?"
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-18",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "In a series LCR circuit, the plot of I_max vs ω is shown in Fig 7.3. Find the bandwidth and mark in the figure."
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-19",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "The alternating current in a circuit is described by the graph shown in Fig 7.4. Show rms current in this graph."
+  },
+  {
+    "src": "C12P-EXEMP-7-vsa-20",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "exemplar",
+    "text": "How does the sign of the phase angle φ, by which the supply voltage leads the current in an LCR series circuit, change as the supply frequency is gradually increased from very low to very high values?"
+  },
+  {
+    "src": "C12P-EXEMP-8-la-28",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "An infinitely long thin wire carrying a uniform linear static charge density λ is placed along the z-axis (Fig. 8.1). The wire is set into motion along its length with a uniform velocity v = v k̂. Calculate the Poynting vector S = (1/μ₀)(E × B)."
+  },
+  {
+    "src": "C12P-EXEMP-8-la-29",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Sea water at frequency ν = 4 × 10⁸ Hz has permittivity ε ≈ 80ε₀, permeability μ ≈ μ₀ and resistivity ρ = 0.25 Ω m. Imagine a parallel plate capacitor immersed in sea water and driven by an alternating voltage source V(t) = V₀ sin(2πνt). What fraction of the conduction current density is the displacement current density?"
+  },
+  {
+    "src": "C12P-EXEMP-8-la-30",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "A long straight cable of length l is placed symmetrically along z-axis and has radius a (<< l). The cable consists of a thin wire and a co-axial conducting tube. An alternating current I(t) = I₀ sin(2πνt) flows down the central thin wire and returns along the co-axial conducting tube. The induced electric field at a distance s from the wire inside the cable is E(s, t) = μ₀I₀ν cos(2πνt) ln(s/a) k̂. (i) Calculate the displacement current density inside the cable. (ii) Integrate the displacement current density across the cross-section of the cable to find the total displacement current I_d. (iii) Compare the conduction current I₀ with the displacement current I₀ᵈ."
+  },
+  {
+    "src": "C12P-EXEMP-8-la-31",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "A plane EM wave travelling in vacuum along z direction is given by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. (i) Evaluate ∮ E · dl over the rectangular loop 1234 shown in Fig 8.2. (ii) Evaluate ∫ B · ds over the surface bounded by loop 1234. (iii) Use the equation ∮ E · dl = −dφ_B/dt to prove E₀/B₀ = c. (iv) By using a similar process and the equation ∮ B · dl = μ₀I + ε₀μ₀ dφ_E/dt, prove that c = 1/√(μ₀ε₀)."
+  },
+  {
+    "src": "C12P-EXEMP-8-la-32",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "A plane EM wave travelling along z direction is described by E = E₀ sin(kz − ωt) î and B = B₀ sin(kz − ωt) ĵ. Show that (i) the average energy density of the wave is given by u_av = ¼ε₀E₀² + (1/4)(B₀²/μ₀). (ii) The time averaged intensity of the wave is given by I_av = ½cε₀E₀²."
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq1-1",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "One requires 11 eV of energy to dissociate a carbon monoxide molecule into carbon and oxygen atoms. The minimum frequency of the appropriate electromagnetic radiation to achieve the dissociation lies in"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq1-3",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Light with an energy flux of 20 W/cm² falls on a non-reflecting surface at normal incidence. If the surface has an area of 30 cm², the total momentum delivered (for complete absorption) during 30 minutes is"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq1-4",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "The electric field intensity produced by the radiations coming from a 100 W bulb at a 3 m distance is E. The electric field intensity produced by the radiations coming from a 50 W bulb at the same distance is"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq1-5",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "If E and B represent electric and magnetic field vectors of the electromagnetic wave, the direction of propagation of electromagnetic wave is along"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq1-6",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "The ratio of contributions made by the electric field and magnetic field components to the intensity of an EM wave is"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq1-7",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "An EM wave radiates outwards from a dipole antenna, with E₀ as the amplitude of its electric field vector. The electric field E₀ which transports significant energy from the source falls off as"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq2-9",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "An electromagnetic wave travelling along z-axis is given as E = E₀ cos(kz − ωt). Choose the correct options from the following:"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq2-10",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "A plane electromagnetic wave propagating along x direction can have the following pairs of E and B"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq2-11",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "A charged particle oscillates about its mean equilibrium position with a frequency of 10⁹ Hz. The electromagnetic waves produced:"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq2-12",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "The source of electromagnetic waves can be a charge"
+  },
+  {
+    "src": "C12P-EXEMP-8-mcq2-13",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "An EM wave of intensity I falls on a surface kept in vacuum and exerts radiation pressure p on it. Which of the following are true?"
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-21",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Show that the magnetic field B at a point in between the plates of a parallel-plate capacitor during charging is B = (μ₀ε₀r/2) dE/dt (symbols having usual meaning)."
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-22",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Electromagnetic waves with wavelength (i) λ₁ is used in satellite communication. (ii) λ₂ is used to kill germs in water purifiers. (iii) λ₃ is used to detect leakage of oil in underground pipelines. (iv) λ₄ is used to improve visibility in runways during fog and mist conditions. (a) Identify and name the part of electromagnetic spectrum to which these radiations belong. (b) Arrange these wavelengths in ascending order of their magnitude. (c) Write one more application of each."
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-23",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Show that the average value of radiant flux density 'S' over a single period 'T' is given by S = (1/(2cμ₀))E₀²."
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-24",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "You are given a 2 μF parallel plate capacitor. How would you establish an instantaneous displacement current of 1 mA in the space between its plates?"
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-25",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Show that the radiation pressure exerted by an EM wave of intensity I on a surface kept in vacuum is I/c."
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-26",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "What happens to the intensity of light from a bulb if the distance from the bulb is doubled? As a laser beam travels across the length of a room, its intensity essentially remains constant. What geometrical characteristic of a LASER beam is responsible for the constant intensity which is missing in the case of light from the bulb?"
+  },
+  {
+    "src": "C12P-EXEMP-8-sa-27",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Even though an electric field E exerts a force qE on a charged particle, yet the electric field of an EM wave does not contribute to the radiation pressure (but transfers energy). Explain."
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-14",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Why is the orientation of the portable radio with respect to broadcasting station important?"
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-15",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Why does a microwave oven heat up a food item containing water molecules most efficiently?"
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-16",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "The charge on a parallel plate capacitor varies as q = q₀ cos 2πνt. The plates are very large and close together (area = A, separation = d). Neglecting the edge effects, find the displacement current through the capacitor."
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-17",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "A variable frequency a.c. source is connected to a capacitor. How will the displacement current change with decrease in frequency?"
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-18",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "The magnetic field of a beam emerging from a filter facing a floodlight is given by B = 12 × 10⁻⁸ sin(1.20 × 10⁷ z − 3.60 × 10¹⁵ t) T. What is the average intensity of the beam?"
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-19",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Poynting vector S is defined as a vector whose magnitude is equal to the wave intensity and whose direction is along the direction of wave propagation. Mathematically, it is given by S = (1/μ₀)E × B. Show the nature of S vs t graph."
+  },
+  {
+    "src": "C12P-EXEMP-8-vsa-20",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "exemplar",
+    "text": "Professor C.V. Raman surprised his students by suspending freely a tiny light ball in a transparent vacuum chamber by shining a laser beam on it. Which property of EM waves was he exhibiting? Give one more example of this property."
+  },
+  {
+    "src": "C12P-EXEMP-9-la-28",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "Show that for a material with refractive index μ ≥ √2, light incident at any angle shall be guided along a length perpendicular to the incident face."
+  },
+  {
+    "src": "C12P-EXEMP-9-la-29",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "The mixture of a pure liquid and a solution in a long vertical column (i.e., horizontal dimensions << vertical dimensions) produces diffusion of solute particles and hence a refractive index gradient along the vertical dimension. A ray of light entering the column at right angles to the vertical is deviated from its original path. Find the deviation in travelling a horizontal distance d << h, the height of the column."
+  },
+  {
+    "src": "C12P-EXEMP-9-la-30",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "If light passes near a massive object, the gravitational interaction causes a bending of the ray. This can be thought of as happening due to a change in the effective refractive index of the medium given by n(r) = 1 + 2GM/(rc²), where r is the distance of the point of consideration from the centre of the mass of the massive body, G is the universal gravitational constant, M the mass of the body and c the speed of light in vacuum. Considering a spherical object find the deviation of the ray from the original path as it grazes the object."
+  },
+  {
+    "src": "C12P-EXEMP-9-la-31",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "An infinitely long cylinder of radius R is made of an unusual exotic material with refractive index −1 (Fig. 9.7). The cylinder is placed between two planes whose normals are along the y direction. The centre of the cylinder O lies along the y-axis. A narrow laser beam is directed along the y direction from the lower plate. The laser source is at a horizontal distance x from the diameter in the y direction. Find the range of x such that light emitted from the lower plane does not reach the upper plane."
+  },
+  {
+    "src": "C12P-EXEMP-9-la-32",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "(i) Consider a thin lens placed between a source (S) and an observer (O) (Fig. 9.8). Let the thickness of the lens vary as w(b) = w₀ − b²/α, where b is the vertical distance from the pole. w₀ is a constant. Using Fermat's principle, i.e. the time of transit for a ray between the source and observer is an extremum, find the condition that all paraxial rays starting from the source will converge at a point O on the axis. Find the focal length. (ii) A gravitational lens may be assumed to have a varying width of the form w(b) = k₁ ln(K/b) for b_min < b < b_max and w(b) = k₁ ln(K/b_min) for b < b_min. Show that an observer will see an image of a point object as a ring about the centre of the lens with an angular radius β = √((n − 1)k₁u/(v(u + v)))."
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-1",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A ray of light incident at an angle θ on a refracting face of a prism emerges from the other face normally. If the angle of the prism is 5° and the prism is made of a material of refractive index 1.5, the angle of incidence is"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-2",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A short pulse of white light is incident from air to a glass slab at normal incidence. After travelling through the slab, the first colour to emerge is"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-3",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "An object approaches a convergent lens from the left of the lens with a uniform speed 5 m/s and stops at the focus. The image"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-4",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A passenger in an aeroplane shall"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-5",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "You are given four sources of light each one providing a light of a single colour - red, blue, green and yellow. Suppose the angle of refraction for a beam of yellow light corresponding to a particular angle of incidence at the interface of two media is 90°. Which of the following statements is correct if the source of yellow light is replaced with that of other lights without changing the angle of incidence?"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-6",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "The radius of curvature of the curved surface of a plano-convex lens is 20 cm. If the refractive index of the material of the lens be 1.5, it will"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-7",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "The phenomenon involved in the reflection of radiowaves by ionosphere is similar to"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-8",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "The direction of ray of light incident on a concave mirror is shown by PQ while directions in which the ray would travel after reflection is shown by four rays marked 1, 2, 3 and 4 (Fig 9.1). Which of the four rays correctly shows the direction of reflected ray?"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-9",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "The optical density of turpentine is higher than that of water while its mass density is lower. Fig 9.2 shows a layer of turpentine floating over water in a container. For which one of the four rays incident on turpentine in Fig 9.2, the path shown is correct?"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-10",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A car is moving at a constant speed of 60 km h⁻¹ on a straight road. Looking at the rear view mirror, the driver finds that the car following him is at a distance of 100 m and is approaching with a speed of 5 km h⁻¹. In order to keep track of the car in the rear, the driver begins to glance alternatively at the rear and side mirror of his car after every 2 s till the other car overtakes. If the two cars were maintaining their speeds, which of the following statement(s) is/are correct?"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq1-11",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "There are certain materials developed in laboratories which have a negative refractive index (Fig. 9.3). A ray incident from air (medium 1) into such a medium (medium 2) shall follow a path given by"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq2-12",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "Consider an extended object immersed in water contained in a plane trough. When seen from close to the edge of the trough the object looks distorted because"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq2-13",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A rectangular block of glass ABCD has a refractive index 1.6. A pin is placed midway on the face AB (Fig. 9.4). When observed from the face AD, the pin shall"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq2-14",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "Between the primary and secondary rainbows, there is a dark band known as Alexander's dark band. This is because"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq2-15",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A magnifying glass is used, as the object to be viewed can be brought closer to the eye than the normal near point. This results in"
+  },
+  {
+    "src": "C12P-EXEMP-9-mcq2-16",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "An astronomical refractive telescope has an objective of focal length 20 m and an eyepiece of focal length 2 cm."
+  },
+  {
+    "src": "C12P-EXEMP-9-sa-22",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A short object of length L is placed along the principal axis of a concave mirror away from focus. The object distance is u. If the mirror has a focal length f, what will be the length of the image? You may take L << |v − f|."
+  },
+  {
+    "src": "C12P-EXEMP-9-sa-23",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A circular disc of radius 'R' is placed co-axially and horizontally inside an opaque hemispherical bowl of radius 'a' (Fig. 9.5). The far edge of the disc is just visible when viewed from the edge of the bowl. The bowl is filled with transparent liquid of refractive index μ and the near edge of the disc becomes just visible. How far below the top of the bowl is the disc placed?"
+  },
+  {
+    "src": "C12P-EXEMP-9-sa-24",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A thin convex lens of focal length 25 cm is cut into two pieces 0.5 cm above the principal axis. The top part is placed at (0, 0) and an object placed at (−50 cm, 0). Find the coordinates of the image."
+  },
+  {
+    "src": "C12P-EXEMP-9-sa-25",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "In many experimental set-ups the source and screen are fixed at a distance say D and the lens is movable. Show that there are two positions for the lens for which an image is formed on the screen. Find the distance between these points and the ratio of the image sizes for these two points."
+  },
+  {
+    "src": "C12P-EXEMP-9-sa-26",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A jar of height h is filled with a transparent liquid of refractive index μ (Fig. 9.6). At the centre of the jar on the bottom surface is a dot. Find the minimum diameter of a disc, such that when placed on the top surface symmetrically about the centre, the dot is invisible."
+  },
+  {
+    "src": "C12P-EXEMP-9-sa-27",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "A myopic adult has a far point at 0.1 m. His power of accommodation is 4 diopters. (i) What power lenses are required to see distant objects? (ii) What is his near point without glasses? (iii) What is his near point with glasses? (Take the image distance from the lens of the eye to the retina to be 2 cm.)"
+  },
+  {
+    "src": "C12P-EXEMP-9-vsa-17",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "Will the focal length of a lens for red light be more, same or less than that for blue light?"
+  },
+  {
+    "src": "C12P-EXEMP-9-vsa-18",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "The near vision of an average person is 25 cm. To view an object with an angular magnification of 10, what should be the power of the microscope?"
+  },
+  {
+    "src": "C12P-EXEMP-9-vsa-19",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "An unsymmetrical double convex thin lens forms the image of a point object on its axis. Will the position of the image change if the lens is reversed?"
+  },
+  {
+    "src": "C12P-EXEMP-9-vsa-20",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "Three immiscible liquids of densities d₁ > d₂ > d₃ and refractive indices μ₁ > μ₂ > μ₃ are put in a beaker. The height of each liquid column is h/3. A dot is made at the bottom of the beaker. For near normal vision, find the apparent depth of the dot."
+  },
+  {
+    "src": "C12P-EXEMP-9-vsa-21",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "exemplar",
+    "text": "For a glass prism (μ = √3) the angle of minimum deviation is equal to the angle of the prism. Find the angle of the prism."
+  },
+  {
+    "src": "C12P-EXEMP-10-la-19",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Figure 10.5 shows a two slit arrangement with a source which emits unpolarised light. P is a polariser with axis whose direction is not given. If I₀ is the intensity of the principal maxima when no polariser is present, calculate in the present case, the intensity of the principal maxima as well as of the first minima."
+  },
+  {
+    "src": "C12P-EXEMP-10-la-21",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Four identical monochromatic sources A, B, C, D as shown in Fig. 10.7 produce waves of the same wavelength λ and are coherent. Two receivers R₁ and R₂ are at great but equal distances from B. (i) Which of the two receivers picks up the larger signal? (ii) Which of the two receivers picks up the larger signal when B is turned off? (iii) Which of the two receivers picks up the larger signal when D is turned off? (iv) Which of the two receivers can distinguish which of the sources B or D has been turned off?"
+  },
+  {
+    "src": "C12P-EXEMP-10-la-22",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "The optical properties of a medium are governed by the relative permittivity (ε_r) and relative permeability (μ_r). The refractive index is defined as n = √(ε_r μ_r). For ordinary material ε_r > 0 and μ_r > 0 and the positive sign is taken for the square root. In 1964, a Russian scientist V. Veselago postulated the existence of material with ε_r < 0 and μ_r < 0. Since then such 'metamaterials' have been produced in the laboratories and their optical properties studied. For such materials n = −√(ε_r μ_r). As light enters a medium of such refractive index the phases travel away from the direction of propagation. (i) According to the description above show that if rays of light enter such a medium from air (refractive index = 1) at an angle θ in 2nd quadrant, then the refracted beam is in the 3rd quadrant. (ii) Prove that Snell's law holds for such a medium."
+  },
+  {
+    "src": "C12P-EXEMP-10-la-23",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "To ensure almost 100 per cent transmittivity, photographic lenses are often coated with a thin layer of dielectric material. The refractive index of this material is intermediate between that of air and glass (which makes the optical element of the lens). A typically used dielectric film is MgF₂ (n = 1.38). What should the thickness of the film be so that at the centre of the visible spectrum (5500 Å) there is maximum transmission?"
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq1-1",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Consider a light beam incident from air to a glass slab at Brewster's angle as shown in Fig. 10.1. A polaroid is placed in the path of the emergent ray at point P and rotated about an axis passing through the centre and perpendicular to the plane of the polaroid."
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq1-3",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Consider a ray of light incident from air onto a slab of glass (refractive index n) of width d, at an angle θ. The phase difference between the ray reflected by the top surface of the glass and the bottom surface is"
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq1-4",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "In a Young's double slit experiment, the source is white light. One of the holes is covered by a red filter and another by a blue filter. In this case"
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq1-5",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Figure 10.2 shows a standard two slit arrangement with slits S₁, S₂. P₁, P₂ are the two minima points on either side of P (Fig. 10.2). At P₂ on the screen, there is a hole and behind P₂ is a second 2-slit arrangement with slits S₃, S₄ and a second screen behind them."
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq2-6",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Two sources S₁ and S₂ of intensity I₁ and I₂ are placed in front of a screen [Fig. 10.3 (a)]. The pattern of intensity distribution seen in the central portion is given by Fig. 10.3 (b). In this case which of the following statements are true?"
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq2-7",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Consider sunlight incident on a pinhole of width 10³ Å. The image of the pinhole seen on a screen shall be"
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq2-8",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Consider the diffraction pattern for a small pinhole. As the size of the hole is increased"
+  },
+  {
+    "src": "C12P-EXEMP-10-mcq2-9",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "For light diverging from a point source"
+  },
+  {
+    "src": "C12P-EXEMP-10-sa-16",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Can reflection result in plane polarised light if the light is incident on the interface from the side with higher refractive index?"
+  },
+  {
+    "src": "C12P-EXEMP-10-sa-17",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "For the same objective, find the ratio of the least separation between two points to be distinguished by a microscope for light of 5000 Å and electrons accelerated through 100 V used as the illuminating substance."
+  },
+  {
+    "src": "C12P-EXEMP-10-vsa-10",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Is Huygens' principle valid for longitudinal sound waves?"
+  },
+  {
+    "src": "C12P-EXEMP-10-vsa-11",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Consider a point at the focal point of a convergent lens. Another convergent lens of short focal length is placed on the other side. What is the nature of the wavefronts emerging from the final image?"
+  },
+  {
+    "src": "C12P-EXEMP-10-vsa-12",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "What is the shape of the wavefront on earth for sunlight?"
+  },
+  {
+    "src": "C12P-EXEMP-10-vsa-13",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "Why is the diffraction of sound waves more evident in daily experience than that of light waves?"
+  },
+  {
+    "src": "C12P-EXEMP-10-vsa-14",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "The human eye has an approximate angular resolution of φ = 5.8 × 10⁻⁴ rad and a typical photoprinter prints a minimum of 300 dpi (dots per inch, 1 inch = 2.54 cm). At what minimal distance z should a printed page be held so that one does not see the individual dots?"
+  },
+  {
+    "src": "C12P-EXEMP-10-vsa-15",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "exemplar",
+    "text": "A polaroid (I) is placed in front of a monochromatic source. Another polaroid (II) is placed in front of this polaroid (I) and rotated till no light passes. A third polaroid (III) is now placed in between (I) and (II). In this case, will light emerge from (II)? Explain."
+  },
+  {
+    "src": "C12P-EXEMP-11-la-25",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Consider a thin target (10⁻² m square, 10⁻³ m thickness) of sodium, which produces a photocurrent of 100 μA when a light of intensity 100 W/m² (λ = 660 nm) falls on it. Find the probability that a photoelectron is produced when a photon strikes a sodium atom. [Take density of Na = 0.97 kg/m³.]"
+  },
+  {
+    "src": "C12P-EXEMP-11-la-26",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Consider an electron in front of a metallic surface at a distance d (treated as an infinite plane surface). Assume the force of attraction by the plate is given as F = (1/4)(q²/(4πε₀d²)). Calculate the work in taking the charge to an infinite distance from the plate. Taking d = 0.1 nm, find the work done in electron volts. [Such a force law is not valid for d < 0.1 nm.]"
+  },
+  {
+    "src": "C12P-EXEMP-11-la-27",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "A student performs an experiment on photoelectric effect, using two materials A and B. A plot of V_stop vs ν is given in Fig. 11.2. (i) Which material A or B has a higher work function? (ii) Given the electric charge of an electron = 1.6 × 10⁻¹⁹ C, find the value of h obtained from the experiment for both A and B. Comment on whether it is consistent with Einstein's theory."
+  },
+  {
+    "src": "C12P-EXEMP-11-la-28",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "A particle A with a mass m_A is moving with a velocity v and hits a particle B (mass m_B) at rest (one dimensional motion). Find the change in the de Broglie wavelength of the particle A. Treat the collision as elastic."
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-1",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "A particle is dropped from a height H. The de Broglie wavelength of the particle as a function of height is proportional to"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-2",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "The wavelength of a photon needed to remove a proton from a nucleus which is bound to the nucleus with 1 MeV energy is nearly"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-3",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Consider a beam of electrons (each electron with energy E₀) incident on a metal surface kept in an evacuated chamber. Then"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-4",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Consider Fig. 11.7 in the NCERT text book of physics for Class XII (the Davisson-Germer set-up). Suppose the voltage applied to A is increased. The diffracted beam will have the maximum at a value of θ that"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-6",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "An electron is moving with an initial velocity v = v₀î and is in a magnetic field B = B₀ĵ. Then its de Broglie wavelength"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-7",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "An electron (mass m) with an initial velocity v = v₀î (v₀ > 0) is in an electric field E = −E₀î (E₀ = constant > 0). Its de Broglie wavelength at time t is given by"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq1-8",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "An electron (mass m) with an initial velocity v = v₀î is in an electric field E = E₀ĵ. If λ₀ = h/(mv₀), its de Broglie wavelength at time t is given by"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq2-9",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Relativistic corrections become necessary when the expression for the kinetic energy ½mv² becomes comparable with mc², where m is the mass of the particle. At what de Broglie wavelength will relativistic corrections become important for an electron?"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq2-10",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Two particles A₁ and A₂ of masses m₁, m₂ (m₁ > m₂) have the same de Broglie wavelength. Then"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq2-11",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "The de Broglie wavelength of a photon is twice the de Broglie wavelength of an electron. The speed of the electron is v_e = c/100. Then"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq2-12",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Photons absorbed in matter are converted to heat. A source emitting n photon/sec of frequency ν is used to convert 1 kg of ice at 0°C to water at 0°C. Then, the time T taken for the conversion"
+  },
+  {
+    "src": "C12P-EXEMP-11-mcq2-13",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "A particle moves in a closed orbit around the origin, due to a force which is directed towards the origin. The de Broglie wavelength of the particle varies cyclically between two values λ₁, λ₂ with λ₁ > λ₂. Which of the following statements are true?"
+  },
+  {
+    "src": "C12P-EXEMP-11-sa-19",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Consider Fig. 11.1 for photoemission. How would you reconcile with momentum-conservation? Note light (photons) have momentum in a different direction than the emitted electrons."
+  },
+  {
+    "src": "C12P-EXEMP-11-sa-20",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Consider a metal exposed to light of wavelength 600 nm. The maximum energy of the electron doubles when light of wavelength 400 nm is used. Find the work function in eV."
+  },
+  {
+    "src": "C12P-EXEMP-11-sa-21",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Assuming an electron is confined to a 1 nm wide region, find the uncertainty in momentum using Heisenberg Uncertainty principle. You can assume the uncertainty in position Δx as 1 nm. Assuming p ≈ Δp, find the energy of the electron in electron volts."
+  },
+  {
+    "src": "C12P-EXEMP-11-sa-22",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Two monochromatic beams A and B of equal intensity I hit a screen. The number of photons hitting the screen by beam A is twice that by beam B. Then what inference can you make about their frequencies?"
+  },
+  {
+    "src": "C12P-EXEMP-11-sa-23",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Two particles A and B of de Broglie wavelengths λ₁ and λ₂ combine to form a particle C. The process conserves momentum. Find the de Broglie wavelength of the particle C. (The motion is one dimensional.)"
+  },
+  {
+    "src": "C12P-EXEMP-11-sa-24",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "A neutron beam of energy E scatters from atoms on a surface with a spacing d = 0.1 nm. The first maximum of intensity in the reflected beam occurs at θ = 30°. What is the kinetic energy E of the beam in eV?"
+  },
+  {
+    "src": "C12P-EXEMP-11-vsa-14",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "A proton and an α-particle are accelerated, using the same potential difference. How are the de Broglie wavelengths λ_p and λ_α related to each other?"
+  },
+  {
+    "src": "C12P-EXEMP-11-vsa-15",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "(i) In the explanation of photoelectric effect, we assume one photon of frequency ν collides with an electron and transfers its energy. This leads to the equation for the maximum energy E_max of the emitted electron as E_max = hν − φ₀ where φ₀ is the work function of the metal. If an electron absorbs 2 photons (each of frequency ν) what will be the maximum energy for the emitted electron? (ii) Why is this fact (two photon absorption) not taken into consideration in our discussion of the stopping potential?"
+  },
+  {
+    "src": "C12P-EXEMP-11-vsa-16",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "There are materials which absorb photons of shorter wavelength and emit photons of longer wavelength. Can there be stable substances which absorb photons of larger wavelength and emit light of shorter wavelength?"
+  },
+  {
+    "src": "C12P-EXEMP-11-vsa-17",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "Do all the electrons that absorb a photon come out as photoelectrons?"
+  },
+  {
+    "src": "C12P-EXEMP-11-vsa-18",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "exemplar",
+    "text": "There are two sources of light, each emitting with a power of 100 W. One emits X-rays of wavelength 1 nm and the other visible light at 500 nm. Find the ratio of number of photons of X-rays to the photons of visible light of the given wavelength."
+  },
+  {
+    "src": "C12P-EXEMP-12-la-24",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The first four spectral lines in the Lyman series of a H-atom are λ = 1218 Å, 1028 Å, 974.3 Å and 951.4 Å. If instead of Hydrogen, we consider Deuterium, calculate the shift in the wavelength of these lines."
+  },
+  {
+    "src": "C12P-EXEMP-12-la-25",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Deuterium was discovered in 1932 by Harold Urey by measuring the small change in wavelength for a particular transition in ¹H and ²H. This is because the wavelength of transition depends to a certain extent on the nuclear mass. If nuclear motion is taken into account then the electrons and nucleus revolve around their common centre of mass. Such a system is equivalent to a single particle with a reduced mass μ, revolving around the nucleus at a distance equal to the electron-nucleus separation. Here μ = m_eM/(m_e + M) where M is the nuclear mass and m_e is the electronic mass. Estimate the percentage difference in wavelength for the 1st line of the Lyman series in ¹H and ²H. (Mass of ¹H nucleus is 1.6725 × 10⁻²⁷ kg, mass of ²H nucleus is 3.3374 × 10⁻²⁷ kg, mass of electron = 9.109 × 10⁻³¹ kg.)"
+  },
+  {
+    "src": "C12P-EXEMP-12-la-26",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "If a proton had a radius R and the charge was uniformly distributed, calculate using Bohr theory, the ground state energy of a H-atom when (i) R = 0.1 Å, and (ii) R = 10 Å."
+  },
+  {
+    "src": "C12P-EXEMP-12-la-27",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "In the Auger process an atom makes a transition to a lower state without emitting a photon. The excess energy is transferred to an outer electron which may be ejected by the atom. (This is called an Auger electron.) Assuming the nucleus to be massive, calculate the kinetic energy of an n = 4 Auger electron emitted by Chromium by absorbing the energy from a n = 2 to n = 1 transition."
+  },
+  {
+    "src": "C12P-EXEMP-12-la-29",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The Bohr model for the H-atom relies on the Coulomb's law of electrostatics. Coulomb's law has not directly been verified for very short distances of the order of angstroms. Supposing Coulomb's law between two opposite charges +q₁, −q₂ is modified to |F| = q₁q₂/(4πε₀r²) for r ≥ R₀ and |F| = (q₁q₂/(4πε₀))(1/R₀²)(R₀/r)^ε for r ≤ R₀. Calculate in such a case, the ground state energy of a H-atom, if ε = 0.1, R₀ = 1 Å."
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-1",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Taking the Bohr radius as a₀ = 53 pm, the radius of Li⁺⁺ ion in its ground state, on the basis of Bohr's model, will be about"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-2",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The binding energy of a H-atom, considering an electron moving around a fixed nucleus (proton), is B = −me⁴/(8n²ε₀²h²) (m = electron mass). If one decides to work in a frame of reference where the electron is at rest, the proton would be moving around it. By similar arguments, the binding energy would be B = −Me⁴/(8n²ε₀²h²) (M = proton mass). This last expression is not correct because"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-3",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The simple Bohr model cannot be directly applied to calculate the energy levels of an atom with many electrons. This is because"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-4",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "For the ground state, the electron in the H-atom has an angular momentum = h/(2π), according to the simple Bohr model. Angular momentum is a vector and hence there will be infinitely many orbits with the vector pointing in all possible directions. In actuality, this is not true,"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-5",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "O₂ molecule consists of two oxygen atoms. In the molecule, nuclear force between the nuclei of the two atoms"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-6",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Two H atoms in the ground state collide inelastically. The maximum amount by which their combined kinetic energy is reduced is"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq1-7",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "A set of atoms in an excited state decays"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq2-8",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "An ionised H-molecule consists of an electron and two protons. The protons are separated by a small distance of the order of angstrom. In the ground state,"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq2-9",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Consider aiming a beam of free electrons towards free protons. When they scatter, an electron and a proton cannot combine to produce a H-atom,"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq2-10",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The Bohr model for the spectra of a H-atom"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq2-11",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The Balmer series for the H-atom can be observed"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq2-12",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Let E_n = −me⁴/(8ε₀²n²h²) be the energy of the nth level of H-atom. If all the H-atoms are in the ground state and radiation of frequency (E₂ − E₁)/h falls on it,"
+  },
+  {
+    "src": "C12P-EXEMP-12-mcq2-13",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The simple Bohr model is not applicable to He⁴ atom because"
+  },
+  {
+    "src": "C12P-EXEMP-12-sa-19",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Positronium is just like a H-atom with the proton replaced by the positively charged anti-particle of the electron (called the positron which is as massive as the electron). What would be the ground state energy of positronium?"
+  },
+  {
+    "src": "C12P-EXEMP-12-sa-20",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Assume that there is no repulsive force between the electrons in an atom but the force between positive and negative charges is given by Coulomb's law as usual. Under such circumstances, calculate the ground state energy of a He-atom."
+  },
+  {
+    "src": "C12P-EXEMP-12-sa-21",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Using Bohr model, calculate the electric current created by the electron when the H-atom is in the ground state."
+  },
+  {
+    "src": "C12P-EXEMP-12-sa-22",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Show that the first few frequencies of light that is emitted when electrons fall to the nth level from levels higher than n, are approximate harmonics (i.e. in the ratio 1 : 2 : 3 ...) when n >> 1."
+  },
+  {
+    "src": "C12P-EXEMP-12-sa-23",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "What is the minimum energy that must be given to a H atom in ground state so that it can emit an H_γ line in Balmer series? If the angular momentum of the system is conserved, what would be the angular momentum of such H_γ photon?"
+  },
+  {
+    "src": "C12P-EXEMP-12-vsa-14",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "The mass of a H-atom is less than the sum of the masses of a proton and electron. Why is this?"
+  },
+  {
+    "src": "C12P-EXEMP-12-vsa-15",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Imagine removing one electron from He⁴ and He³. Their energy levels, as worked out on the basis of Bohr model, will be very close. Explain why."
+  },
+  {
+    "src": "C12P-EXEMP-12-vsa-16",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "When an electron falls from a higher energy to a lower energy level, the difference in the energies appears in the form of electromagnetic radiation. Why cannot it be emitted as other forms of energy?"
+  },
+  {
+    "src": "C12P-EXEMP-12-vsa-17",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Would the Bohr formula for the H-atom remain unchanged if proton had a charge (+4/3)e and electron a charge (−3/4)e, where e = 1.6 × 10⁻¹⁹ C? Give reasons for your answer."
+  },
+  {
+    "src": "C12P-EXEMP-12-vsa-18",
+    "topicKey": "c12-phys-atoms",
+    "kind": "exemplar",
+    "text": "Consider two different hydrogen atoms. The electron in each atom is in an excited state. Is it possible for the electrons to have different energies but the same orbital angular momentum according to the Bohr model?"
+  },
+  {
+    "src": "C12P-EXEMP-13-la-25",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "The activity R of an unknown radioactive nuclide is measured at hourly intervals. The results found are tabulated as follows: t (h): 0, 1, 2, 3, 4; R (MBq): 100, 35.36, 12.51, 4.42, 1.56. (i) Plot the graph of R versus t and calculate half-life from the graph. (ii) Plot the graph of ln(R/R₀) versus t and obtain the value of half-life from the graph."
+  },
+  {
+    "src": "C12P-EXEMP-13-la-26",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Nuclei with magic no. of proton Z = 2, 8, 20, 28, 50, 82 and magic no. of neutrons N = 2, 8, 20, 28, 50, 82 and 126 are found to be very stable. (i) Verify this by calculating the proton separation energy S_p for ¹²⁰Sn (Z = 50) and ¹²¹Sb (Z = 51). The proton separation energy for a nuclide is the minimum energy required to separate the least tightly bound proton from a nucleus of that nuclide. It is given by S_p = (M_(Z−1,N) + M_H − M_(Z,N))c². Given ¹¹⁹In = 118.9058 u, ¹²⁰Sn = 119.902199 u, ¹²¹Sb = 120.903824 u, ¹H = 1.0078252 u. (ii) What does the existence of magic number indicate?"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-1",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Suppose we consider a large number of containers each containing initially 10000 atoms of a radioactive material with a half life of 1 year. After 1 year,"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-2",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "The gravitational force between a H-atom and another particle of mass m will be given by Newton's law: F = GMm/r², where r is in km and"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-3",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "When a nucleus in an atom undergoes a radioactive decay, the electronic energy levels of the atom"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-4",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "M_x and M_y denote the atomic masses of the parent and the daughter nuclei respectively in a radioactive decay. The Q-value for a β⁻ decay is Q₁ and that for a β⁺ decay is Q₂. If m_e denotes the mass of an electron, then which of the following statements is correct?"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-5",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Tritium is an isotope of hydrogen whose nucleus Triton contains 2 neutrons and 1 proton. Free neutrons decay into p + ē + ν̄. If one of the neutrons in Triton decays, it would transform into He³ nucleus. This does not happen. This is because"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-6",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Heavy stable nuclei have more neutrons than protons. This is because of the fact that"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq1-7",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "In a nuclear reactor, moderators slow down the neutrons which come out in a fission process. The moderators used have light nuclei. Heavy nuclei will not serve the purpose because"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq2-8",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Fusion processes, like combining two deuterons to form a He nucleus, are impossible at ordinary temperatures and pressure. The reasons for this can be traced to the fact:"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq2-9",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Samples of two radioactive nuclides A and B are taken. λ_A and λ_B are the disintegration constants of A and B respectively. In which of the following cases, the two samples can simultaneously have the same decay rate at any time?"
+  },
+  {
+    "src": "C12P-EXEMP-13-mcq2-10",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "The variation of decay rate of two radioactive samples A and B with time is shown in Fig. 13.1. Which of the following statements are true?"
+  },
+  {
+    "src": "C12P-EXEMP-13-sa-21",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Sometimes a radioactive nucleus decays into a nucleus which itself is radioactive. An example is ³⁸S → ³⁸Cl → ³⁸Ar (stable), with half-lives 2.48 h and 0.62 h. Assume that we start with 1000 ³⁸S nuclei at time t = 0. The number of ³⁸Cl is of count zero at t = 0 and will again be zero at t = ∞. At what value of t would the number of counts be a maximum?"
+  },
+  {
+    "src": "C12P-EXEMP-13-sa-22",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Deuteron is a bound state of a neutron and a proton with a binding energy B = 2.2 MeV. A γ-ray of energy E is aimed at a deuteron nucleus to try to break it into a (neutron + proton) such that the n and p move in the direction of the incident γ-ray. If E = B, show that this cannot happen. Hence calculate how much bigger than B must E be for such a process to happen."
+  },
+  {
+    "src": "C12P-EXEMP-13-sa-23",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "The deuteron is bound by nuclear forces just as H-atom is made up of p and e bound by electrostatic forces. If we consider the force between neutron and proton in deuteron as given in the form of a Coulomb potential but with an effective charge e′: F = (1/(4πε₀))(e′²/r²), estimate the value of (e′/e) given that the binding energy of a deuteron is 2.2 MeV."
+  },
+  {
+    "src": "C12P-EXEMP-13-sa-24",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Before the neutrino hypothesis, the beta decay process was thought to be the transition n → p + ē. If this was true, show that if the neutron was at rest, the proton and electron would emerge with fixed energies and calculate them. Experimentally, the electron energy was found to have a large range."
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-11",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "³₁H and ³₂He nuclei have the same mass number. Do they have the same binding energy?"
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-12",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Draw a graph showing the variation of decay rate with number of active nuclei."
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-13",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Which sample, A or B shown in Fig. 13.2, has shorter mean-life?"
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-14",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Which one of the following cannot emit γ-radiation and why? Excited nucleus, excited electron."
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-15",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "In pair annihilation, an electron and a positron destroy each other to produce gamma radiation. How is the momentum conserved?"
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-16",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Why do stable nuclei never have more protons than neutrons?"
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-17",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Consider a radioactive nucleus A which decays to a stable nucleus C through the following sequence: A → B → C. Here B is an intermediate nucleus which is also radioactive. Considering that there are N₀ atoms of A initially, plot the graph showing the variation of number of atoms of A and B versus time."
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-18",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "A piece of wood from the ruins of an ancient building was found to have a ¹⁴C activity of 12 disintegrations per minute per gram of its carbon content. The ¹⁴C activity of the living wood is 16 disintegrations per minute per gram. How long ago did the tree, from which the wooden sample came, die? Given half-life of ¹⁴C is 5760 years."
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-19",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "Are the nucleons fundamental particles, or do they consist of still smaller parts? One way to find out is to probe a nucleon just as Rutherford probed an atom. What should be the kinetic energy of an electron for it to be able to probe a nucleon? Assume the diameter of a nucleon to be approximately 10⁻¹⁵ m."
+  },
+  {
+    "src": "C12P-EXEMP-13-vsa-20",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "exemplar",
+    "text": "A nuclide 1 is said to be the mirror isobar of nuclide 2 if Z₁ = N₂ and Z₂ = N₁. (a) What nuclide is a mirror isobar of ²³₁₁Na? (b) Which nuclide out of the two mirror isobars has greater binding energy and why?"
+  },
+  {
+    "src": "C12P-EXEMP-14-la-34",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Consider the circuit arrangement shown in Fig. 14.16 (a) for studying input and output characteristics of npn transistor in CE configuration. Select the values of R_B and R_C for a transistor whose V_BE = 0.7 V, so that the transistor is operating at point Q as shown in the characteristics shown in Fig. 14.16 (b). Given that the input impedance of the transistor is very small and V_CC = V_BB = 16 V, also find the voltage gain and power gain of circuit making appropriate assumptions."
+  },
+  {
+    "src": "C12P-EXEMP-14-la-35",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Assuming the ideal diode, draw the output waveform for the circuit given in Fig. 14.17. Explain the waveform."
+  },
+  {
+    "src": "C12P-EXEMP-14-la-36",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Suppose a 'n'-type wafer is created by doping Si crystal having 5 × 10²⁸ atoms/m³ with 1 ppm concentration of As. On the surface 200 ppm Boron is added to create 'P' region in this wafer. Considering nᵢ = 1.5 × 10¹⁶ m⁻³, (i) Calculate the densities of the charge carriers in the n and p regions. (ii) Comment which charge carriers would contribute largely for the reverse saturation current when diode is reverse biased."
+  },
+  {
+    "src": "C12P-EXEMP-14-la-37",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "An X-OR gate has the truth table Y = 0, 1, 1, 0 for A, B = 00, 01, 10, 11. It is represented by the logic relation Y = A·B̄ + Ā·B. Build this gate using AND, OR and NOT gates."
+  },
+  {
+    "src": "C12P-EXEMP-14-la-39",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "For the transistor circuit shown in Fig. 14.19, evaluate V_E, R_B, R_E given I_C = 1 mA, V_CE = 3 V, V_BE = 0.5 V and V_CC = 12 V, β = 100."
+  },
+  {
+    "src": "C12P-EXEMP-14-la-40",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In the circuit shown in Fig. 14.20, find the value of R_C."
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-1",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "The conductivity of a semiconductor increases with increase in temperature because"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-2",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In Fig. 14.1, V₀ is the potential barrier across a p-n junction, when no battery is connected across the junction."
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-3",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In Fig. 14.2, assuming the diodes to be ideal,"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-4",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "A 220 V A.C. supply is connected between points A and B (Fig. 14.3). What will be the potential difference V across the capacitor?"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-5",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Hole is"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-6",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "The output of the given circuit in Fig. 14.4"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-7",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In the circuit shown in Fig. 14.5, if the diode forward voltage drop is 0.3 V, the voltage difference between A and B is"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq1-8",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Truth table for the given circuit (Fig. 14.6) is (A, B → E for 00, 01, 10, 11)"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-9",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "When an electric field is applied across a semiconductor"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-10",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Consider an npn transistor with its base-emitter junction forward biased and collector base junction reverse biased. Which of the following statements are true?"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-11",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Figure 14.7 shows the transfer characteristics of a base biased CE transistor. Which of the following statements are true?"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-12",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In a npn transistor circuit, the collector current is 10 mA. If 95 per cent of the electrons emitted reach the collector, which of the following statements are true?"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-13",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In the depletion region of a diode"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-14",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "What happens during regulation action of a Zener diode?"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-15",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "To reduce the ripples in a rectifier circuit with capacitor filter"
+  },
+  {
+    "src": "C12P-EXEMP-14-mcq2-16",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "The breakdown in a reverse biased p-n junction diode is more likely to occur due to"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-23",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "(i) Name the type of a diode whose characteristics are shown in Fig. 14.9 (A) and Fig. 14.9 (B). (ii) What does the point P in Fig. (A) represent? (iii) What does the points P and Q in Fig. (B) represent?"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-24",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Three photo diodes D₁, D₂ and D₃ are made of semiconductors having band gaps of 2.5 eV, 2 eV and 3 eV, respectively. Which ones will be able to detect light of wavelength 6000 Å?"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-25",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "If the resistance R₁ is increased (Fig. 14.10), how will the readings of the ammeter and voltmeter change?"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-26",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Two car garages have a common gate which needs to open automatically when a car enters either of the garages or cars enter both. Devise a circuit that resembles this situation using diodes for this situation."
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-27",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "How would you set up a circuit to obtain NOT gate using a transistor?"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-28",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Explain why elemental semiconductor cannot be used to make visible LEDs."
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-29",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Write the truth table for the circuit shown in Fig. 14.11. Name the gate that the circuit resembles."
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-30",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "A Zener of power rating 1 W is to be used as a voltage regulator. If the Zener has a breakdown of 5 V and it has to regulate voltage which fluctuated between 3 V and 7 V, what should be the value of R_s for safe operation (Fig. 14.12)?"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-31",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "If each diode in Fig. 14.13 has a forward bias resistance of 25 Ω and infinite resistance in reverse bias, what will be the values of the current I₁, I₂, I₃ and I₄?"
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-32",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In the circuit shown in Fig. 14.14, when the input voltage of the base resistance is 10 V, V_be is zero and V_ce is also zero. Find the values of I_b, I_c and β."
+  },
+  {
+    "src": "C12P-EXEMP-14-sa-33",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Draw the output signals C₁ and C₂ in the given combination of gates (Fig. 14.15)."
+  },
+  {
+    "src": "C12P-EXEMP-14-vsa-17",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Why are elemental dopants for Silicon or Germanium usually chosen from group XIII or group XV?"
+  },
+  {
+    "src": "C12P-EXEMP-14-vsa-18",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Sn, C, and Si, Ge are all group XIV elements. Yet, Sn is a conductor, C is an insulator while Si and Ge are semiconductors. Why?"
+  },
+  {
+    "src": "C12P-EXEMP-14-vsa-19",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Can the potential barrier across a p-n junction be measured by simply connecting a voltmeter across the junction?"
+  },
+  {
+    "src": "C12P-EXEMP-14-vsa-20",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "Draw the output waveform across the resistor (Fig. 14.8)."
+  },
+  {
+    "src": "C12P-EXEMP-14-vsa-21",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "The amplifiers X, Y and Z are connected in series. If the voltage gains of X, Y and Z are 10, 20 and 30, respectively and the input signal is 1 mV peak value, then what is the output signal voltage (peak value) (i) if dc supply voltage is 10 V? (ii) if dc supply voltage is 5 V?"
+  },
+  {
+    "src": "C12P-EXEMP-14-vsa-22",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "exemplar",
+    "text": "In a CE transistor amplifier there is a current and voltage gain associated with the circuit. In other words there is a power gain. Considering power a measure of energy, does the circuit violate conservation of energy?"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-1",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "If 10⁹ electrons move out of a body to another body every second, how much time is required to get a total charge of 1 C on the other body?"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-2",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "How much positive and negative charge is there in a cup of water?"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-3",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Coulomb's law for electrostatic force between two point charges and Newton's law for gravitational force between two stationary point masses, both have inverse-square dependence on the distance between the charges and masses respectively. (a) Compare the strength of these forces by determining the ratio of their magnitudes (i) for an electron and a proton and (ii) for two protons. (b) Estimate the accelerations of electron and proton due to the electrical force of their mutual attraction when they are 1 Å (= 10⁻¹⁰ m) apart. (m_p = 1.67 × 10⁻²⁷ kg, m_e = 9.11 × 10⁻³¹ kg)"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-4",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "A charged metallic sphere A is suspended by a nylon thread. Another charged metallic sphere B held by an insulating handle is brought close to A such that the distance between their centres is 10 cm, as shown in Fig. 1.4(a). The resulting repulsion of A is noted (for example, by shining a beam of light and measuring the deflection of its shadow on a screen). Spheres A and B are touched by uncharged spheres C and D respectively, as shown in Fig. 1.4(b). C and D are then removed and B is brought closer to A to a distance of 5.0 cm between their centres, as shown in Fig. 1.4(c). What is the expected repulsion of A on the basis of Coulomb's law? Spheres A and C and spheres B and D have identical sizes. Ignore the sizes of A and B in comparison to the separation between their centres."
+  },
+  {
+    "src": "C12P-NCERT-1-eg-5",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Consider three charges q₁, q₂, q₃ each equal to q at the vertices of an equilateral triangle of side l. What is the force on a charge Q (with the same sign as q) placed at the centroid of the triangle, as shown in Fig. 1.6?"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-6",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Consider the charges q, q, and −q placed at the vertices of an equilateral triangle, as shown in Fig. 1.7. What is the force on each charge?"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-7",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "An electron falls through a distance of 1.5 cm in a uniform electric field of magnitude 2.0 × 10⁴ N C⁻¹ [Fig. 1.10(a)]. The direction of the field is reversed keeping its magnitude unchanged and a proton falls through the same distance [Fig. 1.10(b)]. Compute the time of fall in each case. Contrast the situation with that of 'free fall under gravity'."
+  },
+  {
+    "src": "C12P-NCERT-1-eg-8",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Two point charges q₁ and q₂, of magnitude +10⁻⁸ C and −10⁻⁸ C, respectively, are placed 0.1 m apart. Calculate the electric fields at points A, B and C shown in Fig. 1.11."
+  },
+  {
+    "src": "C12P-NCERT-1-eg-9",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Two charges ±10 μC are placed 5.0 mm apart. Determine the electric field at (a) a point P on the axis of the dipole 15 cm away from its centre O on the side of the positive charge, as shown in Fig. 1.18(a), and (b) a point Q, 15 cm away from O on a line passing through O and normal to the axis of the dipole, as shown in Fig. 1.18(b)."
+  },
+  {
+    "src": "C12P-NCERT-1-eg-10",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "The electric field components in Fig. 1.24 are Ex = αx^(1/2), Ey = Ez = 0, in which α = 800 N/C m^(1/2). Calculate (a) the flux through the cube, and (b) the charge within the cube. Assume that a = 0.1 m."
+  },
+  {
+    "src": "C12P-NCERT-1-eg-11",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "An electric field is uniform, and in the positive x direction for positive x, and uniform with the same magnitude but in the negative x direction for negative x. It is given that E = 200 î N/C for x > 0 and E = −200 î N/C for x < 0. A right circular cylinder of length 20 cm and radius 5 cm has its centre at the origin and its axis along the x-axis so that one face is at x = +10 cm and the other is at x = −10 cm (Fig. 1.25). (a) What is the net outward flux through each flat face? (b) What is the flux through the side of the cylinder? (c) What is the net outward flux through the cylinder? (d) What is the net charge inside the cylinder?"
+  },
+  {
+    "src": "C12P-NCERT-1-eg-12",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "An early model for an atom considered it to have a positively charged point nucleus of charge Ze, surrounded by a uniform density of negative charge up to a radius R. The atom as a whole is neutral. For this model, what is the electric field at a distance r from the nucleus?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-1",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "What is the force between two small charged spheres having charges of 2 × 10⁻⁷ C and 3 × 10⁻⁷ C placed 30 cm apart in air?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-2",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "The electrostatic force on a small sphere of charge 0.4 μC due to another small sphere of charge −0.8 μC in air is 0.2 N. (a) What is the distance between the two spheres? (b) What is the force on the second sphere due to the first?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-3",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Check that the ratio ke²/(Gm_em_p) is dimensionless. Look up a Table of Physical Constants and determine the value of this ratio. What does the ratio signify?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-4",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "(a) Explain the meaning of the statement 'electric charge of a body is quantised'. (b) Why can one ignore quantisation of electric charge when dealing with macroscopic i.e., large scale charges?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-5",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "When a glass rod is rubbed with a silk cloth, charges appear on both. A similar phenomenon is observed with many other pairs of bodies. Explain how this observation is consistent with the law of conservation of charge."
+  },
+  {
+    "src": "C12P-NCERT-1-ex-6",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Four point charges q_A = 2 μC, q_B = −5 μC, q_C = 2 μC, and q_D = −5 μC are located at the corners of a square ABCD of side 10 cm. What is the force on a charge of 1 μC placed at the centre of the square?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-7",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "(a) An electrostatic field line is a continuous curve. That is, a field line cannot have sudden breaks. Why not? (b) Explain why two field lines never cross each other at any point."
+  },
+  {
+    "src": "C12P-NCERT-1-ex-8",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Two point charges q_A = 3 μC and q_B = −3 μC are located 20 cm apart in vacuum. (a) What is the electric field at the midpoint O of the line AB joining the two charges? (b) If a negative test charge of magnitude 1.5 × 10⁻⁹ C is placed at this point, what is the force experienced by the test charge?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-9",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "A system has two charges q_A = 2.5 × 10⁻⁷ C and q_B = −2.5 × 10⁻⁷ C located at points A: (0, 0, −15 cm) and B: (0, 0, +15 cm), respectively. What are the total charge and electric dipole moment of the system?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-10",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "An electric dipole with dipole moment 4 × 10⁻⁹ C m is aligned at 30° with the direction of a uniform electric field of magnitude 5 × 10⁴ N C⁻¹. Calculate the magnitude of the torque acting on the dipole."
+  },
+  {
+    "src": "C12P-NCERT-1-ex-11",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "A polythene piece rubbed with wool is found to have a negative charge of 3 × 10⁻⁷ C. (a) Estimate the number of electrons transferred (from which to which?) (b) Is there a transfer of mass from wool to polythene?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-12",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "(a) Two insulated charged copper spheres A and B have their centres separated by a distance of 50 cm. What is the mutual force of electrostatic repulsion if the charge on each is 6.5 × 10⁻⁷ C? The radii of A and B are negligible compared to the distance of separation. (b) What is the force of repulsion if each sphere is charged double the above amount, and the distance between them is halved?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-13",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Figure 1.30 shows tracks of three charged particles in a uniform electrostatic field. Give the signs of the three charges. Which particle has the highest charge to mass ratio?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-14",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Consider a uniform electric field E = 3 × 10³ î N/C. (a) What is the flux of this field through a square of 10 cm on a side whose plane is parallel to the yz plane? (b) What is the flux through the same square if the normal to its plane makes a 60° angle with the x-axis?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-15",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "What is the net flux of the uniform electric field of Exercise 1.14 through a cube of side 20 cm oriented so that its faces are parallel to the coordinate planes?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-16",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Careful measurement of the electric field at the surface of a black box indicates that the net outward flux through the surface of the box is 8.0 × 10³ N m²/C. (a) What is the net charge inside the box? (b) If the net outward flux through the surface of the box were zero, could you conclude that there were no charges inside the box? Why or why not?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-19",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "A point charge causes an electric flux of −1.0 × 10³ N m²/C to pass through a spherical Gaussian surface of 10.0 cm radius centred on the charge. (a) If the radius of the Gaussian surface were doubled, how much flux would pass through the surface? (b) What is the value of the point charge?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-20",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "A conducting sphere of radius 10 cm has an unknown charge. If the electric field 20 cm from the centre of the sphere is 1.5 × 10³ N/C and points radially inward, what is the net charge on the sphere?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-21",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "A uniformly charged conducting sphere of 2.4 m diameter has a surface charge density of 80.0 μC/m². (a) Find the charge on the sphere. (b) What is the total electric flux leaving the surface of the sphere?"
+  },
+  {
+    "src": "C12P-NCERT-1-ex-23",
+    "topicKey": "c12-phys-electric-charges-and-fields",
+    "kind": "ncert",
+    "text": "Two large, thin metal plates are parallel and close to each other. On their inner faces, the plates have surface charge densities of opposite signs and of magnitude 17.0 × 10⁻²² C/m². What is E: (a) in the outer region of the first plate, (b) in the outer region of the second plate, and (c) between the plates?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-1",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "(a) Calculate the potential at a point P due to a charge of 4 × 10⁻⁷ C located 9 cm away. (b) Hence obtain the work done in bringing a charge of 2 × 10⁻⁹ C from infinity to the point P. Does the answer depend on the path along which the charge is brought?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-2",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Two charges 3 × 10⁻⁸ C and −2 × 10⁻⁸ C are located 15 cm apart. At what point on the line joining the two charges is the electric potential zero? Take the potential at infinity to be zero."
+  },
+  {
+    "src": "C12P-NCERT-2-eg-3",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Figures 2.8 (a) and (b) show the field lines of a positive and negative point charge respectively. (a) Give the signs of the potential difference V_P − V_Q; V_B − V_A. (b) Give the sign of the potential energy difference of a small negative charge between the points Q and P; A and B. (c) Give the sign of the work done by the field in moving a small positive charge from Q to P. (d) Give the sign of the work done by the external agency in moving a small negative charge from B to A. (e) Does the kinetic energy of a small negative charge increase or decrease in going from B to A?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-4",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Four charges are arranged at the corners of a square ABCD of side d, as shown in Fig. 2.15. (a) Find the work required to put together this arrangement. (b) A charge q₀ is brought to the centre E of the square, the four charges being held fixed at its corners. How much extra work is needed to do this?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-5",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "(a) Determine the electrostatic potential energy of a system consisting of two charges 7 μC and −2 μC (and with no external field) placed at (−9 cm, 0, 0) and (9 cm, 0, 0) respectively. (b) How much work is required to separate the two charges infinitely away from each other? (c) Suppose that the same system of charges is now placed in an external electric field E = A(1/r²); A = 9 × 10⁵ N C⁻¹ m². What would the electrostatic energy of the configuration be?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-6",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A molecule of a substance has a permanent electric dipole moment of magnitude 10⁻²⁹ C m. A mole of this substance is polarised (at low temperature) by applying a strong electrostatic field of magnitude 10⁶ V m⁻¹. The direction of the field is suddenly changed by an angle of 60°. Estimate the heat released by the substance in aligning its dipoles along the new direction of the field. For simplicity, assume 100% polarisation of the sample."
+  },
+  {
+    "src": "C12P-NCERT-2-eg-7",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "(a) A comb run through one's dry hair attracts small bits of paper. Why? What happens if the hair is wet or if it is a rainy day? (Remember, a paper does not conduct electricity.) (b) Ordinary rubber is an insulator. But special rubber tyres of aircraft are made slightly conducting. Why is this necessary? (c) Vehicles carrying inflammable materials usually have metallic ropes touching the ground during motion. Why? (d) A bird perches on a bare high power line, and nothing happens to the bird. A man standing on the ground touches the same line and gets a fatal shock. Why?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-8",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A slab of material of dielectric constant K has the same area as the plates of a parallel-plate capacitor but has a thickness (3/4)d, where d is the separation of the plates. How is the capacitance changed when the slab is inserted between the plates?"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-9",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A network of four 10 μF capacitors is connected to a 500 V supply, as shown in Fig. 2.29. Determine (a) the equivalent capacitance of the network and (b) the charge on each capacitor. (Note, the charge on a capacitor is the charge on the plate with higher potential, equal and opposite to the charge on the plate with lower potential.)"
+  },
+  {
+    "src": "C12P-NCERT-2-eg-10",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "(a) A 900 pF capacitor is charged by 100 V battery [Fig. 2.31(a)]. How much electrostatic energy is stored by the capacitor? (b) The capacitor is disconnected from the battery and connected to another 900 pF capacitor [Fig. 2.31(b)]. What is the electrostatic energy stored by the system?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-1",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Two charges 5 × 10⁻⁸ C and −3 × 10⁻⁸ C are located 16 cm apart. At what point(s) on the line joining the two charges is the electric potential zero? Take the potential at infinity to be zero."
+  },
+  {
+    "src": "C12P-NCERT-2-ex-2",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A regular hexagon of side 10 cm has a charge 5 μC at each of its vertices. Calculate the potential at the centre of the hexagon."
+  },
+  {
+    "src": "C12P-NCERT-2-ex-3",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Two charges 2 μC and −2 μC are placed at points A and B 6 cm apart. (a) Identify an equipotential surface of the system. (b) What is the direction of the electric field at every point on this surface?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-4",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A spherical conductor of radius 12 cm has a charge of 1.6 × 10⁻⁷ C distributed uniformly on its surface. What is the electric field (a) inside the sphere (b) just outside the sphere (c) at a point 18 cm from the centre of the sphere?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-5",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A parallel plate capacitor with air between the plates has a capacitance of 8 pF (1 pF = 10⁻¹² F). What will be the capacitance if the distance between the plates is reduced by half, and the space between them is filled with a substance of dielectric constant 6?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-6",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Three capacitors each of capacitance 9 pF are connected in series. (a) What is the total capacitance of the combination? (b) What is the potential difference across each capacitor if the combination is connected to a 120 V supply?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-7",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Three capacitors of capacitances 2 pF, 3 pF and 4 pF are connected in parallel. (a) What is the total capacitance of the combination? (b) Determine the charge on each capacitor if the combination is connected to a 100 V supply."
+  },
+  {
+    "src": "C12P-NCERT-2-ex-8",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "In a parallel plate capacitor with air between the plates, each plate has an area of 6 × 10⁻³ m² and the distance between the plates is 3 mm. Calculate the capacitance of the capacitor. If this capacitor is connected to a 100 V supply, what is the charge on each plate of the capacitor?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-9",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "Explain what would happen if in the capacitor given in Exercise 2.8 (plate area 6 × 10⁻³ m², separation 3 mm, 100 V supply), a 3 mm thick mica sheet (of dielectric constant = 6) were inserted between the plates, (a) while the voltage supply remained connected. (b) after the supply was disconnected."
+  },
+  {
+    "src": "C12P-NCERT-2-ex-10",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A 12 pF capacitor is connected to a 50 V battery. How much electrostatic energy is stored in the capacitor?"
+  },
+  {
+    "src": "C12P-NCERT-2-ex-11",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "kind": "ncert",
+    "text": "A 600 pF capacitor is charged by a 200 V supply. It is then disconnected from the supply and is connected to another uncharged 600 pF capacitor. How much electrostatic energy is lost in the process?"
+  },
+  {
+    "src": "C12P-NCERT-3-eg-1",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "(a) Estimate the average drift speed of conduction electrons in a copper wire of cross-sectional area 1.0 × 10⁻⁷ m² carrying a current of 1.5 A. Assume that each copper atom contributes roughly one conduction electron. The density of copper is 9.0 × 10³ kg/m³, and its atomic mass is 63.5 u. (b) Compare the drift speed obtained above with, (i) thermal speeds of copper atoms at ordinary temperatures, (ii) speed of propagation of electric field along the conductor which causes the drift motion."
+  },
+  {
+    "src": "C12P-NCERT-3-eg-2",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "(a) In Example 3.1, the electron drift speed is estimated to be only a few mm s⁻¹ for currents in the range of a few amperes. How then is current established almost the instant a circuit is closed? (b) The electron drift arises due to the force experienced by electrons in the electric field inside the conductor. But force should cause acceleration. Why then do the electrons acquire a steady average drift speed? (c) If the electron drift speed is so small, and the electron's charge is small, how can we still obtain large amounts of current in a conductor? (d) When electrons drift in a metal from lower to higher potential, does it mean that all the 'free' electrons of the metal are moving in the same direction? (e) Are the paths of electrons straight lines between successive collisions (with the positive ions of the metal) in the (i) absence of electric field, (ii) presence of electric field?"
+  },
+  {
+    "src": "C12P-NCERT-3-eg-3",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "An electric toaster uses nichrome for its heating element. When a negligibly small current passes through it, its resistance at room temperature (27.0 °C) is found to be 75.3 Ω. When the toaster is connected to a 230 V supply, the current settles, after a few seconds, to a steady value of 2.68 A. What is the steady temperature of the nichrome element? The temperature coefficient of resistance of nichrome averaged over the temperature range involved, is 1.70 × 10⁻⁴ °C⁻¹."
+  },
+  {
+    "src": "C12P-NCERT-3-eg-4",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "The resistance of the platinum wire of a platinum resistance thermometer at the ice point is 5 Ω and at steam point is 5.23 Ω. When the thermometer is inserted in a hot bath, the resistance of the platinum wire is 5.795 Ω. Calculate the temperature of the bath."
+  },
+  {
+    "src": "C12P-NCERT-3-eg-5",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "A battery of 10 V and negligible internal resistance is connected across the diagonally opposite corners of a cubical network consisting of 12 resistors each of resistance 1 Ω (Fig. 3.16). Determine the equivalent resistance of the network and the current along each edge of the cube."
+  },
+  {
+    "src": "C12P-NCERT-3-eg-6",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "Determine the current in each branch of the network shown in Fig. 3.17."
+  },
+  {
+    "src": "C12P-NCERT-3-eg-7",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "The four arms of a Wheatstone bridge (Fig. 3.19) have the following resistances: AB = 100 Ω, BC = 10 Ω, CD = 5 Ω, and DA = 60 Ω. A galvanometer of 15 Ω resistance is connected across BD. Calculate the current through the galvanometer when a potential difference of 10 V is maintained across AC."
+  },
+  {
+    "src": "C12P-NCERT-3-ex-1",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "The storage battery of a car has an emf of 12 V. If the internal resistance of the battery is 0.4 Ω, what is the maximum current that can be drawn from the battery?"
+  },
+  {
+    "src": "C12P-NCERT-3-ex-2",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "A battery of emf 10 V and internal resistance 3 Ω is connected to a resistor. If the current in the circuit is 0.5 A, what is the resistance of the resistor? What is the terminal voltage of the battery when the circuit is closed?"
+  },
+  {
+    "src": "C12P-NCERT-3-ex-3",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "At room temperature (27.0 °C) the resistance of a heating element is 100 Ω. What is the temperature of the element if the resistance is found to be 117 Ω, given that the temperature coefficient of the material of the resistor is 1.70 × 10⁻⁴ °C⁻¹?"
+  },
+  {
+    "src": "C12P-NCERT-3-ex-4",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "A negligibly small current is passed through a wire of length 15 m and uniform cross-section 6.0 × 10⁻⁷ m², and its resistance is measured to be 5.0 Ω. What is the resistivity of the material at the temperature of the experiment?"
+  },
+  {
+    "src": "C12P-NCERT-3-ex-5",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "A silver wire has a resistance of 2.1 Ω at 27.5 °C, and a resistance of 2.7 Ω at 100 °C. Determine the temperature coefficient of resistivity of silver."
+  },
+  {
+    "src": "C12P-NCERT-3-ex-6",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "A heating element using nichrome connected to a 230 V supply draws an initial current of 3.2 A which settles after a few seconds to a steady value of 2.8 A. What is the steady temperature of the heating element if the room temperature is 27.0 °C? Temperature coefficient of resistance of nichrome averaged over the temperature range involved is 1.70 × 10⁻⁴ °C⁻¹."
+  },
+  {
+    "src": "C12P-NCERT-3-ex-7",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "Determine the current in each branch of the network shown in Fig. 3.20."
+  },
+  {
+    "src": "C12P-NCERT-3-ex-8",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "A storage battery of emf 8.0 V and internal resistance 0.5 Ω is being charged by a 120 V dc supply using a series resistor of 15.5 Ω. What is the terminal voltage of the battery during charging? What is the purpose of having a series resistor in the charging circuit?"
+  },
+  {
+    "src": "C12P-NCERT-3-ex-9",
+    "topicKey": "c12-phys-current-electricity",
+    "kind": "ncert",
+    "text": "The number density of free electrons in a copper conductor estimated in Example 3.1 is 8.5 × 10²⁸ m⁻³. How long does an electron take to drift from one end of a wire 3.0 m long to its other end? The area of cross-section of the wire is 2.0 × 10⁻⁶ m² and it is carrying a current of 3.0 A."
+  },
+  {
+    "src": "C12P-NCERT-4-eg-1",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A straight wire of mass 200 g and length 1.5 m carries a current of 2 A. It is suspended in mid-air by a uniform horizontal magnetic field B (Fig. 4.3). What is the magnitude of the magnetic field?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-2",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "If the magnetic field is parallel to the positive y-axis and the charged particle is moving along the positive x-axis (Fig. 4.4), which way would the Lorentz force be for (a) an electron (negative charge), (b) a proton (positive charge)?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-3",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "What is the radius of the path of an electron (mass 9 × 10⁻³¹ kg and charge 1.6 × 10⁻¹⁹ C) moving at a speed of 3 × 10⁷ m/s in a magnetic field of 6 × 10⁻⁴ T perpendicular to it? What is its frequency? Calculate its energy in keV. (1 eV = 1.6 × 10⁻¹⁹ J)"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-4",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "An element Δl = Δx î is placed at the origin and carries a large current I = 10 A (Fig. 4.8). What is the magnetic field on the y-axis at a distance of 0.5 m? Δx = 1 cm."
+  },
+  {
+    "src": "C12P-NCERT-4-eg-5",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A straight wire carrying a current of 12 A is bent into a semi-circular arc of radius 2.0 cm as shown in Fig. 4.11(a). Consider the magnetic field B at the centre of the arc. (a) What is the magnetic field due to the straight segments? (b) In what way the contribution to B from the semicircle differs from that of a circular loop and in what way does it resemble? (c) Would your answer be different if the wire were bent into a semi-circular arc of the same radius but in the opposite way as shown in Fig. 4.11(b)?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-6",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "Consider a tightly wound 100 turn coil of radius 10 cm, carrying a current of 1 A. What is the magnitude of the magnetic field at the centre of the coil?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-7",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "Figure 4.13 shows a long straight wire of a circular cross-section (radius a) carrying steady current I. The current I is uniformly distributed across this cross-section. Calculate the magnetic field in the region r < a and r > a."
+  },
+  {
+    "src": "C12P-NCERT-4-eg-8",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A solenoid of length 0.5 m has a radius of 1 cm and is made up of 500 turns. It carries a current of 5 A. What is the magnitude of the magnetic field inside the solenoid?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-9",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "The horizontal component of the earth's magnetic field at a certain place is 3.0 × 10⁻⁵ T and the direction of the field is from the geographic south to the geographic north. A very long straight conductor is carrying a steady current of 1 A. What is the force per unit length on it when it is placed on a horizontal table and the direction of the current is (a) east to west; (b) south to north?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-10",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A 100 turn closely wound circular coil of radius 10 cm carries a current of 3.2 A. (a) What is the field at the centre of the coil? (b) What is the magnetic moment of this coil? The coil is placed in a vertical plane and is free to rotate about a horizontal axis which coincides with its diameter. A uniform magnetic field of 2 T in the horizontal direction exists such that initially the axis of the coil is in the direction of the field. The coil rotates through an angle of 90° under the influence of the magnetic field. (c) What are the magnitudes of the torques on the coil in the initial and final position? (d) What is the angular speed acquired by the coil when it has rotated by 90°? The moment of inertia of the coil is 0.1 kg m²."
+  },
+  {
+    "src": "C12P-NCERT-4-eg-11",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "(a) A current-carrying circular loop lies on a smooth horizontal plane. Can a uniform magnetic field be set up in such a manner that the loop turns around itself (i.e., turns about the vertical axis)? (b) A current-carrying circular loop is located in a uniform external magnetic field. If the loop is free to turn, what is its orientation of stable equilibrium? Show that in this orientation, the flux of the total field (external field + field produced by the loop) is maximum. (c) A loop of irregular shape carrying current is located in an external magnetic field. If the wire is flexible, why does it change to a circular shape?"
+  },
+  {
+    "src": "C12P-NCERT-4-eg-12",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "In the circuit (Fig. 4.23) the current is to be measured. What is the value of the current if the ammeter shown (a) is a galvanometer with a resistance R_G = 60.00 Ω; (b) is a galvanometer described in (a) but converted to an ammeter by a shunt resistance r_s = 0.02 Ω; (c) is an ideal ammeter with zero resistance?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-1",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A circular coil of wire consisting of 100 turns, each of radius 8.0 cm carries a current of 0.40 A. What is the magnitude of the magnetic field B at the centre of the coil?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-2",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A long straight wire carries a current of 35 A. What is the magnitude of the field B at a point 20 cm from the wire?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-3",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A long straight wire in the horizontal plane carries a current of 50 A in north to south direction. Give the magnitude and direction of B at a point 2.5 m east of the wire."
+  },
+  {
+    "src": "C12P-NCERT-4-ex-4",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A horizontal overhead power line carries a current of 90 A in east to west direction. What is the magnitude and direction of the magnetic field due to the current 1.5 m below the line?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-5",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "What is the magnitude of magnetic force per unit length on a wire carrying a current of 8 A and making an angle of 30° with the direction of a uniform magnetic field of 0.15 T?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-6",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A 3.0 cm wire carrying a current of 10 A is placed inside a solenoid perpendicular to its axis. The magnetic field inside the solenoid is given to be 0.27 T. What is the magnetic force on the wire?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-7",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "Two long and parallel straight wires A and B carrying currents of 8.0 A and 5.0 A in the same direction are separated by a distance of 4.0 cm. Estimate the force on a 10 cm section of wire A."
+  },
+  {
+    "src": "C12P-NCERT-4-ex-8",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A closely wound solenoid 80 cm long has 5 layers of windings of 400 turns each. The diameter of the solenoid is 1.8 cm. If the current carried is 8.0 A, estimate the magnitude of B inside the solenoid near its centre."
+  },
+  {
+    "src": "C12P-NCERT-4-ex-9",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "A square coil of side 10 cm consists of 20 turns and carries a current of 12 A. The coil is suspended vertically and the normal to the plane of the coil makes an angle of 30° with the direction of a uniform horizontal magnetic field of magnitude 0.80 T. What is the magnitude of torque experienced by the coil?"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-10",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "Two moving coil meters, M₁ and M₂ have the following particulars: R₁ = 10 Ω, N₁ = 30, A₁ = 3.6 × 10⁻³ m², B₁ = 0.25 T; R₂ = 14 Ω, N₂ = 42, A₂ = 1.8 × 10⁻³ m², B₂ = 0.50 T. (The spring constants are identical for the two meters.) Determine the ratio of (a) current sensitivity and (b) voltage sensitivity of M₂ and M₁."
+  },
+  {
+    "src": "C12P-NCERT-4-ex-11",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "In a chamber, a uniform magnetic field of 6.5 G (1 G = 10⁻⁴ T) is maintained. An electron is shot into the field with a speed of 4.8 × 10⁶ m s⁻¹ normal to the field. Explain why the path of the electron is a circle. Determine the radius of the circular orbit. (e = 1.5 × 10⁻¹⁹ C, m_e = 9.1 × 10⁻³¹ kg)"
+  },
+  {
+    "src": "C12P-NCERT-4-ex-12",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "In Exercise 4.11 (B = 6.5 G, electron speed 4.8 × 10⁶ m s⁻¹, e = 1.5 × 10⁻¹⁹ C, m_e = 9.1 × 10⁻³¹ kg) obtain the frequency of revolution of the electron in its circular orbit. Does the answer depend on the speed of the electron? Explain."
+  },
+  {
+    "src": "C12P-NCERT-4-ex-13",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "kind": "ncert",
+    "text": "(a) A circular coil of 30 turns and radius 8.0 cm carrying a current of 6.0 A is suspended vertically in a uniform horizontal magnetic field of magnitude 1.0 T. The field lines make an angle of 60° with the normal of the coil. Calculate the magnitude of the counter torque that must be applied to prevent the coil from turning. (b) Would your answer change, if the circular coil in (a) were replaced by a planar coil of some irregular shape that encloses the same area? (All other particulars are also unaltered.)"
+  },
+  {
+    "src": "C12P-NCERT-5-eg-1",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "(a) What happens if a bar magnet is cut into two pieces: (i) transverse to its length, (ii) along its length? (b) A magnetised needle in a uniform magnetic field experiences a torque but no net force. An iron nail near a bar magnet, however, experiences a force of attraction in addition to a torque. Why? (c) Must every magnetic configuration have a north pole and a south pole? What about the field due to a toroid? (d) Two identical looking iron bars A and B are given, one of which is definitely known to be magnetised. (We do not know which one.) How would one ascertain whether or not both are magnetised? If only one is magnetised, how does one ascertain which one? [Use nothing else but the bars A and B.]"
+  },
+  {
+    "src": "C12P-NCERT-5-eg-2",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "Figure 5.4 shows a small magnetised needle P placed at a point O. The arrow shows the direction of its magnetic moment. The other arrows show different positions (and orientations of the magnetic moment) of another identical magnetised needle Q. (a) In which configuration the system is not in equilibrium? (b) In which configuration is the system in (i) stable, and (ii) unstable equilibrium? (c) Which configuration corresponds to the lowest potential energy among all the configurations shown?"
+  },
+  {
+    "src": "C12P-NCERT-5-eg-3",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "Many of the diagrams given in Fig. 5.6 show magnetic field lines (thick lines in the figure) wrongly. Point out what is wrong with them. Some of them may describe electrostatic field lines correctly. Point out which ones."
+  },
+  {
+    "src": "C12P-NCERT-5-eg-4",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "(a) Magnetic field lines show the direction (at every point) along which a small magnetised needle aligns (at the point). Do the magnetic field lines also represent the lines of force on a moving charged particle at every point? (b) If magnetic monopoles existed, how would the Gauss's law of magnetism be modified? (c) Does a bar magnet exert a torque on itself due to its own field? Does one element of a current-carrying wire exert a force on another element of the same wire? (d) Magnetic field arises due to charges in motion. Can a system have magnetic moments even though its net charge is zero?"
+  },
+  {
+    "src": "C12P-NCERT-5-eg-5",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A solenoid has a core of a material with relative permeability 400. The windings of the solenoid are insulated from the core and carry a current of 2 A. If the number of turns is 1000 per metre, calculate (a) H, (b) M, (c) B and (d) the magnetising current I_m."
+  },
+  {
+    "src": "C12P-NCERT-5-ex-1",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A short bar magnet placed with its axis at 30° with a uniform external magnetic field of 0.25 T experiences a torque of magnitude equal to 4.5 × 10⁻² J. What is the magnitude of magnetic moment of the magnet?"
+  },
+  {
+    "src": "C12P-NCERT-5-ex-2",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A short bar magnet of magnetic moment m = 0.32 J T⁻¹ is placed in a uniform magnetic field of 0.15 T. If the bar is free to rotate in the plane of the field, which orientation would correspond to its (a) stable, and (b) unstable equilibrium? What is the potential energy of the magnet in each case?"
+  },
+  {
+    "src": "C12P-NCERT-5-ex-3",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A closely wound solenoid of 800 turns and area of cross section 2.5 × 10⁻⁴ m² carries a current of 3.0 A. Explain the sense in which the solenoid acts like a bar magnet. What is its associated magnetic moment?"
+  },
+  {
+    "src": "C12P-NCERT-5-ex-4",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "If the solenoid in Exercise 5.3 (800 turns, area of cross section 2.5 × 10⁻⁴ m², current 3.0 A) is free to turn about the vertical direction and a uniform horizontal magnetic field of 0.25 T is applied, what is the magnitude of torque on the solenoid when its axis makes an angle of 30° with the direction of applied field?"
+  },
+  {
+    "src": "C12P-NCERT-5-ex-5",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A bar magnet of magnetic moment 1.5 J T⁻¹ lies aligned with the direction of a uniform magnetic field of 0.22 T. (a) What is the amount of work required by an external torque to turn the magnet so as to align its magnetic moment: (i) normal to the field direction, (ii) opposite to the field direction? (b) What is the torque on the magnet in cases (i) and (ii)?"
+  },
+  {
+    "src": "C12P-NCERT-5-ex-6",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A closely wound solenoid of 2000 turns and area of cross-section 1.6 × 10⁻⁴ m², carrying a current of 4.0 A, is suspended through its centre allowing it to turn in a horizontal plane. (a) What is the magnetic moment associated with the solenoid? (b) What is the force and torque on the solenoid if a uniform horizontal magnetic field of 7.5 × 10⁻² T is set up at an angle of 30° with the axis of the solenoid?"
+  },
+  {
+    "src": "C12P-NCERT-5-ex-7",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "kind": "ncert",
+    "text": "A short bar magnet has a magnetic moment of 0.48 J T⁻¹. Give the direction and magnitude of the magnetic field produced by the magnet at a distance of 10 cm from the centre of the magnet on (a) the axis, (b) the equatorial lines (normal bisector) of the magnet."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-1",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "Consider Experiment 6.2 (a coil C₂ carrying current from a battery moved towards a coil C₁ connected to a galvanometer). (a) What would you do to obtain a large deflection of the galvanometer? (b) How would you demonstrate the presence of an induced current in the absence of a galvanometer?"
+  },
+  {
+    "src": "C12P-NCERT-6-eg-2",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A square loop of side 10 cm and resistance 0.5 Ω is placed vertically in the east-west plane. A uniform magnetic field of 0.10 T is set up across the plane in the north-east direction. The magnetic field is decreased to zero in 0.70 s at a steady rate. Determine the magnitudes of induced emf and current during this time-interval."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-3",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A circular coil of radius 10 cm, 500 turns and resistance 2 Ω is placed with its plane perpendicular to the horizontal component of the earth's magnetic field. It is rotated about its vertical diameter through 180° in 0.25 s. Estimate the magnitudes of the emf and current induced in the coil. Horizontal component of the earth's magnetic field at the place is 3.0 × 10⁻⁵ T."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-4",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "Figure 6.7 shows planar loops of different shapes moving out of or into a region of a magnetic field which is directed normal to the plane of the loop away from the reader. Determine the direction of induced current in each loop using Lenz's law."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-5",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "(a) A closed loop is held stationary in the magnetic field between the north and south poles of two permanent magnets held fixed. Can we hope to generate current in the loop by using very strong magnets? (b) A closed loop moves normal to the constant electric field between the plates of a large capacitor. Is a current induced in the loop (i) when it is wholly inside the region between the capacitor plates (ii) when it is partially outside the plates of the capacitor? The electric field is normal to the plane of the loop. (c) A rectangular loop and a circular loop are moving out of a uniform magnetic field region (Fig. 6.8) to a field-free region with a constant velocity v. In which loop do you expect the induced emf to be constant during the passage out of the field region? The field is normal to the loops. (d) Predict the polarity of the capacitor in the situation described by Fig. 6.9."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-6",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A metallic rod of 1 m length is rotated with a frequency of 50 rev/s, with one end hinged at the centre and the other end at the circumference of a circular metallic ring of radius 1 m, about an axis passing through the centre and perpendicular to the plane of the ring (Fig. 6.11). A constant and uniform magnetic field of 1 T parallel to the axis is present everywhere. What is the emf between the centre and the metallic ring?"
+  },
+  {
+    "src": "C12P-NCERT-6-eg-7",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A wheel with 10 metallic spokes each 0.5 m long is rotated with a speed of 120 rev/min in a plane normal to the horizontal component of earth's magnetic field H_E at a place. If H_E = 0.4 G at the place, what is the induced emf between the axle and the rim of the wheel? Note that 1 G = 10⁻⁴ T."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-8",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "Two concentric circular coils, one of small radius r₁ and the other of large radius r₂, such that r₁ << r₂, are placed co-axially with centres coinciding. Obtain the mutual inductance of the arrangement."
+  },
+  {
+    "src": "C12P-NCERT-6-eg-9",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "(a) Obtain the expression for the magnetic energy stored in a solenoid in terms of magnetic field B, area A and length l of the solenoid. (b) How does this magnetic energy compare with the electrostatic energy stored in a capacitor?"
+  },
+  {
+    "src": "C12P-NCERT-6-eg-10",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "Kamla peddles a stationary bicycle. The pedals of the bicycle are attached to a 100 turn coil of area 0.10 m². The coil rotates at half a revolution per second and it is placed in a uniform magnetic field of 0.01 T perpendicular to the axis of rotation of the coil. What is the maximum voltage generated in the coil?"
+  },
+  {
+    "src": "C12P-NCERT-6-ex-1",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "Predict the direction of induced current in the situations described by the following Figs. 6.15(a) to (f)."
+  },
+  {
+    "src": "C12P-NCERT-6-ex-3",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A long solenoid with 15 turns per cm has a small loop of area 2.0 cm² placed inside the solenoid normal to its axis. If the current carried by the solenoid changes steadily from 2.0 A to 4.0 A in 0.1 s, what is the induced emf in the loop while the current is changing?"
+  },
+  {
+    "src": "C12P-NCERT-6-ex-4",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A rectangular wire loop of sides 8 cm and 2 cm with a small cut is moving out of a region of uniform magnetic field of magnitude 0.3 T directed normal to the loop. What is the emf developed across the cut if the velocity of the loop is 1 cm s⁻¹ in a direction normal to the (a) longer side, (b) shorter side of the loop? For how long does the induced voltage last in each case?"
+  },
+  {
+    "src": "C12P-NCERT-6-ex-5",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A 1.0 m long metallic rod is rotated with an angular frequency of 400 rad s⁻¹ about an axis normal to the rod passing through its one end. The other end of the rod is in contact with a circular metallic ring. A constant and uniform magnetic field of 0.5 T parallel to the axis exists everywhere. Calculate the emf developed between the centre and the ring."
+  },
+  {
+    "src": "C12P-NCERT-6-ex-6",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A horizontal straight wire 10 m long extending from east to west is falling with a speed of 5.0 m s⁻¹, at right angles to the horizontal component of the earth's magnetic field, 0.30 × 10⁻⁴ Wb m⁻². (a) What is the instantaneous value of the emf induced in the wire? (b) What is the direction of the emf? (c) Which end of the wire is at the higher electrical potential?"
+  },
+  {
+    "src": "C12P-NCERT-6-ex-7",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "Current in a circuit falls from 5.0 A to 0.0 A in 0.1 s. If an average emf of 200 V induced, give an estimate of the self-inductance of the circuit."
+  },
+  {
+    "src": "C12P-NCERT-6-ex-8",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "kind": "ncert",
+    "text": "A pair of adjacent coils has a mutual inductance of 1.5 H. If the current in one coil changes from 0 to 20 A in 0.5 s, what is the change of flux linkage with the other coil?"
+  },
+  {
+    "src": "C12P-NCERT-7-eg-1",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A light bulb is rated at 100 W for a 220 V supply. Find (a) the resistance of the bulb; (b) the peak voltage of the source; and (c) the rms current through the bulb."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-2",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A pure inductor of 25.0 mH is connected to a source of 220 V. Find the inductive reactance and rms current in the circuit if the frequency of the source is 50 Hz."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-3",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A lamp is connected in series with a capacitor. Predict your observations for dc and ac connections. What happens in each case if the capacitance of the capacitor is reduced?"
+  },
+  {
+    "src": "C12P-NCERT-7-eg-4",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A 15.0 μF capacitor is connected to a 220 V, 50 Hz source. Find the capacitive reactance and the current (rms and peak) in the circuit. If the frequency is doubled, what happens to the capacitive reactance and the current?"
+  },
+  {
+    "src": "C12P-NCERT-7-eg-5",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A light bulb and an open coil inductor are connected to an ac source through a key as shown in Fig. 7.9. The switch is closed and after sometime, an iron rod is inserted into the interior of the inductor. The glow of the light bulb (a) increases; (b) decreases; (c) is unchanged, as the iron rod is inserted. Give your answer with reasons."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-6",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A resistor of 200 Ω and a capacitor of 15.0 μF are connected in series to a 220 V, 50 Hz ac source. (a) Calculate the current in the circuit; (b) Calculate the voltage (rms) across the resistor and the capacitor. Is the algebraic sum of these voltages more than the source voltage? If yes, resolve the paradox."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-7",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "(a) For circuits used for transporting electric power, a low power factor implies large power loss in transmission. Explain. (b) Power factor can often be improved by the use of a capacitor of appropriate capacitance in the circuit. Explain."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-8",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A sinusoidal voltage of peak value 283 V and frequency 50 Hz is applied to a series LCR circuit in which R = 3 Ω, L = 25.48 mH, and C = 796 μF. Find (a) the impedance of the circuit; (b) the phase difference between the voltage across the source and the current; (c) the power dissipated in the circuit; and (d) the power factor."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-9",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "Suppose the frequency of the source in the previous example (283 V peak, series LCR with R = 3 Ω, L = 25.48 mH, C = 796 μF) can be varied. (a) What is the frequency of the source at which resonance occurs? (b) Calculate the impedance, the current, and the power dissipated at the resonant condition."
+  },
+  {
+    "src": "C12P-NCERT-7-eg-10",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "At an airport, a person is made to walk through the doorway of a metal detector, for security reasons. If she/he is carrying anything made of metal, the metal detector emits a sound. On what principle does this detector work?"
+  },
+  {
+    "src": "C12P-NCERT-7-ex-1",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A 100 Ω resistor is connected to a 220 V, 50 Hz ac supply. (a) What is the rms value of current in the circuit? (b) What is the net power consumed over a full cycle?"
+  },
+  {
+    "src": "C12P-NCERT-7-ex-2",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "(a) The peak voltage of an ac supply is 300 V. What is the rms voltage? (b) The rms value of current in an ac circuit is 10 A. What is the peak current?"
+  },
+  {
+    "src": "C12P-NCERT-7-ex-3",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A 44 mH inductor is connected to 220 V, 50 Hz ac supply. Determine the rms value of the current in the circuit."
+  },
+  {
+    "src": "C12P-NCERT-7-ex-4",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A 60 μF capacitor is connected to a 110 V, 60 Hz ac supply. Determine the rms value of the current in the circuit."
+  },
+  {
+    "src": "C12P-NCERT-7-ex-5",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "In Exercises 7.3 and 7.4 (a 44 mH inductor on 220 V, 50 Hz and a 60 μF capacitor on 110 V, 60 Hz), what is the net power absorbed by each circuit over a complete cycle? Explain your answer."
+  },
+  {
+    "src": "C12P-NCERT-7-ex-6",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A charged 30 μF capacitor is connected to a 27 mH inductor. What is the angular frequency of free oscillations of the circuit?"
+  },
+  {
+    "src": "C12P-NCERT-7-ex-7",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "A series LCR circuit with R = 20 Ω, L = 1.5 H and C = 35 μF is connected to a variable-frequency 200 V ac supply. When the frequency of the supply equals the natural frequency of the circuit, what is the average power transferred to the circuit in one complete cycle?"
+  },
+  {
+    "src": "C12P-NCERT-7-ex-8",
+    "topicKey": "c12-phys-alternating-current",
+    "kind": "ncert",
+    "text": "Figure 7.17 shows a series LCR circuit connected to a variable frequency 230 V source. L = 5.0 H, C = 80 μF, R = 40 Ω. (a) Determine the source frequency which drives the circuit in resonance. (b) Obtain the impedance of the circuit and the amplitude of current at the resonating frequency. (c) Determine the rms potential drops across the three elements of the circuit. Show that the potential drop across the LC combination is zero at the resonating frequency."
+  },
+  {
+    "src": "C12P-NCERT-8-eg-1",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "A plane electromagnetic wave of frequency 25 MHz travels in free space along the x-direction. At a particular point in space and time, E = 6.3 ĵ V/m. What is B at this point?"
+  },
+  {
+    "src": "C12P-NCERT-8-eg-2",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "The magnetic field in a plane electromagnetic wave is given by B_y = (2 × 10⁻⁷) T sin(0.5 × 10³x + 1.5 × 10¹¹t). (a) What is the wavelength and frequency of the wave? (b) Write an expression for the electric field."
+  },
+  {
+    "src": "C12P-NCERT-8-ex-1",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "Figure 8.5 shows a capacitor made of two circular plates each of radius 12 cm, and separated by 5.0 cm. The capacitor is being charged by an external source (not shown in the figure). The charging current is constant and equal to 0.15 A. (a) Calculate the capacitance and the rate of change of potential difference between the plates. (b) Obtain the displacement current across the plates. (c) Is Kirchhoff's first rule (junction rule) valid at each plate of the capacitor? Explain."
+  },
+  {
+    "src": "C12P-NCERT-8-ex-2",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "A parallel plate capacitor (Fig. 8.6) made of circular plates each of radius R = 6.0 cm has a capacitance C = 100 pF. The capacitor is connected to a 230 V ac supply with an (angular) frequency of 300 rad s⁻¹. (a) What is the rms value of the conduction current? (b) Is the conduction current equal to the displacement current? (c) Determine the amplitude of B at a point 3.0 cm from the axis between the plates."
+  },
+  {
+    "src": "C12P-NCERT-8-ex-3",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "What physical quantity is the same for X-rays of wavelength 10⁻¹⁰ m, red light of wavelength 6800 Å and radiowaves of wavelength 500 m?"
+  },
+  {
+    "src": "C12P-NCERT-8-ex-4",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "A plane electromagnetic wave travels in vacuum along z-direction. What can you say about the directions of its electric and magnetic field vectors? If the frequency of the wave is 30 MHz, what is its wavelength?"
+  },
+  {
+    "src": "C12P-NCERT-8-ex-5",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "A radio can tune in to any station in the 7.5 MHz to 12 MHz band. What is the corresponding wavelength band?"
+  },
+  {
+    "src": "C12P-NCERT-8-ex-6",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "A charged particle oscillates about its mean equilibrium position with a frequency of 10⁹ Hz. What is the frequency of the electromagnetic waves produced by the oscillator?"
+  },
+  {
+    "src": "C12P-NCERT-8-ex-7",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "The amplitude of the magnetic field part of a harmonic electromagnetic wave in vacuum is B₀ = 510 nT. What is the amplitude of the electric field part of the wave?"
+  },
+  {
+    "src": "C12P-NCERT-8-ex-8",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "Suppose that the electric field amplitude of an electromagnetic wave is E₀ = 120 N/C and that its frequency is ν = 50.0 MHz. (a) Determine B₀, ω, k, and λ. (b) Find expressions for E and B."
+  },
+  {
+    "src": "C12P-NCERT-8-ex-9",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "The terminology of different parts of the electromagnetic spectrum is given in the text. Use the formula E = hν (for energy of a quantum of radiation: photon) and obtain the photon energy in units of eV for different parts of the electromagnetic spectrum. In what way are the different scales of photon energies that you obtain related to the sources of electromagnetic radiation?"
+  },
+  {
+    "src": "C12P-NCERT-8-ex-10",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "kind": "ncert",
+    "text": "In a plane electromagnetic wave, the electric field oscillates sinusoidally at a frequency of 2.0 × 10¹⁰ Hz and amplitude 48 V m⁻¹. (a) What is the wavelength of the wave? (b) What is the amplitude of the oscillating magnetic field? (c) Show that the average energy density of the E field equals the average energy density of the B field. [c = 3 × 10⁸ m s⁻¹.]"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-1",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Suppose that the lower half of the concave mirror's reflecting surface in Fig. 9.6 is covered with an opaque (non-reflective) material. What effect will this have on the image of an object placed in front of the mirror?"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-2",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A mobile phone lies along the principal axis of a concave mirror, as shown in Fig. 9.7. Show by suitable diagram, the formation of its image. Explain why the magnification is not uniform. Will the distortion of image depend on the location of the phone with respect to the mirror?"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-3",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "An object is placed at (i) 10 cm, (ii) 5 cm in front of a concave mirror of radius of curvature 15 cm. Find the position, nature, and magnification of the image in each case."
+  },
+  {
+    "src": "C12P-NCERT-9-eg-4",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Suppose while sitting in a parked car, you notice a jogger approaching towards you in the side view mirror of R = 2 m. If the jogger is running at a speed of 5 m s⁻¹, how fast the image of the jogger appear to move when the jogger is (a) 39 m, (b) 29 m, (c) 19 m, and (d) 9 m away?"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-5",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Light from a point source in air falls on a spherical glass surface (n = 1.5 and radius of curvature = 20 cm). The distance of the light source from the glass surface is 100 cm. At what position the image is formed?"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-6",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A magician during a show makes a glass lens with n = 1.47 disappear in a trough of liquid. What is the refractive index of the liquid? Could the liquid be water?"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-7",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "(i) If f = 0.5 m for a glass lens, what is the power of the lens? (ii) The radii of curvature of the faces of a double convex lens are 10 cm and 15 cm. Its focal length is 12 cm. What is the refractive index of glass? (iii) A convex lens has 20 cm focal length in air. What is focal length in water? (Refractive index of air-water = 1.33, refractive index for air-glass = 1.5.)"
+  },
+  {
+    "src": "C12P-NCERT-9-eg-8",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Find the position of the image formed by the lens combination given in the Fig. 9.20."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-1",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A small candle, 2.5 cm in size is placed at 27 cm in front of a concave mirror of radius of curvature 36 cm. At what distance from the mirror should a screen be placed in order to obtain a sharp image? Describe the nature and size of the image. If the candle is moved closer to the mirror, how would the screen have to be moved?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-2",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A 4.5 cm needle is placed 12 cm away from a convex mirror of focal length 15 cm. Give the location of the image and the magnification. Describe what happens as the needle is moved farther from the mirror."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-3",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A tank is filled with water to a height of 12.5 cm. The apparent depth of a needle lying at the bottom of the tank is measured by a microscope to be 9.4 cm. What is the refractive index of water? If water is replaced by a liquid of refractive index 1.63 up to the same height, by what distance would the microscope have to be moved to focus on the needle again?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-4",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Figures 9.27(a) and (b) show refraction of a ray in air incident at 60° with the normal to a glass-air and water-air interface, respectively. Predict the angle of refraction in glass when the angle of incidence in water is 45° with the normal to a water-glass interface [Fig. 9.27(c)]."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-5",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A small bulb is placed at the bottom of a tank containing water to a depth of 80 cm. What is the area of the surface of water through which light from the bulb can emerge out? Refractive index of water is 1.33. (Consider the bulb to be a point source.)"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-6",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A prism is made of glass of unknown refractive index. A parallel beam of light is incident on a face of the prism. The angle of minimum deviation is measured to be 40°. What is the refractive index of the material of the prism? The refracting angle of the prism is 60°. If the prism is placed in water (refractive index 1.33), predict the new angle of minimum deviation of a parallel beam of light."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-7",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Double-convex lenses are to be manufactured from a glass of refractive index 1.55, with both faces of the same radius of curvature. What is the radius of curvature required if the focal length is to be 20 cm?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-8",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A beam of light converges at a point P. Now a lens is placed in the path of the convergent beam 12 cm from P. At what point does the beam converge if the lens is (a) a convex lens of focal length 20 cm, and (b) a concave lens of focal length 16 cm?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-9",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "An object of size 3.0 cm is placed 14 cm in front of a concave lens of focal length 21 cm. Describe the image produced by the lens. What happens if the object is moved further away from the lens?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-10",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "What is the focal length of a convex lens of focal length 30 cm in contact with a concave lens of focal length 20 cm? Is the system a converging or a diverging lens? Ignore thickness of the lenses."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-11",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A compound microscope consists of an objective lens of focal length 2.0 cm and an eyepiece of focal length 6.25 cm separated by a distance of 15 cm. How far from the objective should an object be placed in order to obtain the final image at (a) the least distance of distinct vision (25 cm), and (b) at infinity? What is the magnifying power of the microscope in each case?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-12",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A person with a normal near point (25 cm) using a compound microscope with objective of focal length 8.0 mm and an eyepiece of focal length 2.5 cm can bring an object placed at 9.0 mm from the objective in sharp focus. What is the separation between the two lenses? Calculate the magnifying power of the microscope."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-13",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A small telescope has an objective lens of focal length 144 cm and an eyepiece of focal length 6.0 cm. What is the magnifying power of the telescope? What is the separation between the objective and the eyepiece?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-14",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "(a) A giant refracting telescope at an observatory has an objective lens of focal length 15 m. If an eyepiece of focal length 1.0 cm is used, what is the angular magnification of the telescope? (b) If this telescope is used to view the moon, what is the diameter of the image of the moon formed by the objective lens? The diameter of the moon is 3.48 × 10⁶ m, and the radius of lunar orbit is 3.8 × 10⁸ m."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-15",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Use the mirror equation to deduce that: (a) an object placed between f and 2f of a concave mirror produces a real image beyond 2f. (b) a convex mirror always produces a virtual image independent of the location of the object. (c) the virtual image produced by a convex mirror is always diminished in size and is located between the focus and the pole. (d) an object placed between the pole and focus of a concave mirror produces a virtual and enlarged image. [Note: This exercise helps you deduce algebraically properties of images that one obtains from explicit ray diagrams.]"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-16",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A small pin fixed on a table top is viewed from above from a distance of 50 cm. By what distance would the pin appear to be raised if it is viewed from the same point through a 15 cm thick glass slab held parallel to the table? Refractive index of glass = 1.5. Does the answer depend on the location of the slab?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-17",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "(a) Figure 9.28 shows a cross-section of a 'light pipe' made of a glass fibre of refractive index 1.68. The outer covering of the pipe is made of a material of refractive index 1.44. What is the range of the angles of the incident rays with the axis of the pipe for which total reflections inside the pipe take place, as shown in the figure. (b) What is the answer if there is no outer covering of the pipe?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-18",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "The image of a small electric bulb fixed on the wall of a room is to be obtained on the opposite wall 3 m away by means of a large convex lens. What is the maximum possible focal length of the lens required for the purpose?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-19",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A screen is placed 90 cm from an object. The image of the object on the screen is formed by a convex lens at two different locations separated by 20 cm. Determine the focal length of the lens."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-20",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "(a) Determine the 'effective focal length' of the combination of the two lenses in Exercise 9.10 (a convex lens of focal length 30 cm and a concave lens of focal length 20 cm), if they are placed 8.0 cm apart with their principal axes coincident. Does the answer depend on which side of the combination a beam of parallel light is incident? Is the notion of effective focal length of this system useful at all? (b) An object 1.5 cm in size is placed on the side of the convex lens in the arrangement (a) above. The distance between the object and the convex lens is 40 cm. Determine the magnification produced by the two-lens system, and the size of the image."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-21",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "At what angle should a ray of light be incident on the face of a prism of refracting angle 60° so that it just suffers total internal reflection at the other face? The refractive index of the material of the prism is 1.524."
+  },
+  {
+    "src": "C12P-NCERT-9-ex-25",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Answer the following questions: (a) The angle subtended at the eye by an object is equal to the angle subtended at the eye by the virtual image produced by a magnifying glass. In what sense then does a magnifying glass provide angular magnification? (b) In viewing through a magnifying glass, one usually positions one's eyes very close to the lens. Does angular magnification change if the eye is moved back? (c) Magnifying power of a simple microscope is inversely proportional to the focal length of the lens. What then stops us from using a convex lens of smaller and smaller focal length and achieving greater and greater magnifying power? (d) Why must both the objective and the eyepiece of a compound microscope have short focal lengths? (e) When viewing through a compound microscope, our eyes should be positioned not on the eyepiece but a short distance away from it for best viewing. Why? How much should be that short distance between the eye and eyepiece?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-26",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "An angular magnification (magnifying power) of 30X is desired using an objective of focal length 1.25 cm and an eyepiece of focal length 5 cm. How will you set up the compound microscope?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-27",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A small telescope has an objective lens of focal length 140 cm and an eyepiece of focal length 5.0 cm. What is the magnifying power of the telescope for viewing distant objects when (a) the telescope is in normal adjustment (i.e., when the final image is at infinity)? (b) the final image is formed at the least distance of distinct vision (25 cm)?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-28",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "(a) For the telescope described in Exercise 9.27 (a) (objective 140 cm, eyepiece 5.0 cm, normal adjustment), what is the separation between the objective lens and the eyepiece? (b) If this telescope is used to view a 100 m tall tower 3 km away, what is the height of the image of the tower formed by the objective lens? (c) What is the height of the final image of the tower if it is formed at 25 cm?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-29",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "A Cassegrain telescope uses two mirrors as shown in Fig. 9.26. Such a telescope is built with the mirrors 20 mm apart. If the radius of curvature of the large mirror is 220 mm and the small mirror is 140 mm, where will the final image of an object at infinity be?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-30",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Light incident normally on a plane mirror attached to a galvanometer coil retraces backwards as shown in Fig. 9.29. A current in the coil produces a deflection of 3.5° of the mirror. What is the displacement of the reflected spot of light on a screen placed 1.5 m away?"
+  },
+  {
+    "src": "C12P-NCERT-9-ex-31",
+    "topicKey": "c12-phys-ray-optics",
+    "kind": "ncert",
+    "text": "Figure 9.30 shows an equiconvex lens (of refractive index 1.50) in contact with a liquid layer on top of a plane mirror. A small needle with its tip on the principal axis is moved along the axis until its inverted image is found at the position of the needle. The distance of the needle from the lens is measured to be 45.0 cm. The liquid is removed and the experiment is repeated. The new distance is measured to be 30.0 cm. What is the refractive index of the liquid?"
+  },
+  {
+    "src": "C12P-NCERT-10-eg-1",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "(a) When monochromatic light is incident on a surface separating two media, the reflected and refracted light both have the same frequency as the incident frequency. Explain why? (b) When light travels from a rarer to a denser medium, the speed decreases. Does the reduction in speed imply a reduction in the energy carried by the light wave? (c) In the wave picture of light, intensity of light is determined by the square of the amplitude of the wave. What determines the intensity of light in the photon picture of light?"
+  },
+  {
+    "src": "C12P-NCERT-10-eg-2",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "Discuss the intensity of transmitted light when a polaroid sheet is rotated between two crossed polaroids."
+  },
+  {
+    "src": "C12P-NCERT-10-ex-1",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "Monochromatic light of wavelength 589 nm is incident from air on a water surface. What are the wavelength, frequency and speed of (a) reflected, and (b) refracted light? Refractive index of water is 1.33."
+  },
+  {
+    "src": "C12P-NCERT-10-ex-2",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "What is the shape of the wavefront in each of the following cases: (a) Light diverging from a point source. (b) Light emerging out of a convex lens when a point source is placed at its focus. (c) The portion of the wavefront of light from a distant star intercepted by the Earth."
+  },
+  {
+    "src": "C12P-NCERT-10-ex-3",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "(a) The refractive index of glass is 1.5. What is the speed of light in glass? (Speed of light in vacuum is 3.0 × 10⁸ m s⁻¹) (b) Is the speed of light in glass independent of the colour of light? If not, which of the two colours red and violet travels slower in a glass prism?"
+  },
+  {
+    "src": "C12P-NCERT-10-ex-4",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "In a Young's double-slit experiment, the slits are separated by 0.28 mm and the screen is placed 1.4 m away. The distance between the central bright fringe and the fourth bright fringe is measured to be 1.2 cm. Determine the wavelength of light used in the experiment."
+  },
+  {
+    "src": "C12P-NCERT-10-ex-5",
+    "topicKey": "c12-phys-wave-optics",
+    "kind": "ncert",
+    "text": "In Young's double-slit experiment using monochromatic light of wavelength λ, the intensity of light at a point on the screen where path difference is λ, is K units. What is the intensity of light at a point where path difference is λ/3?"
+  },
+  {
+    "src": "C12P-NCERT-11-eg-1",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "Monochromatic light of frequency 6.0 × 10¹⁴ Hz is produced by a laser. The power emitted is 2.0 × 10⁻³ W. (a) What is the energy of a photon in the light beam? (b) How many photons per second, on an average, are emitted by the source?"
+  },
+  {
+    "src": "C12P-NCERT-11-eg-2",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "The work function of caesium is 2.14 eV. Find (a) the threshold frequency for caesium, and (b) the wavelength of the incident light if the photocurrent is brought to zero by a stopping potential of 0.60 V."
+  },
+  {
+    "src": "C12P-NCERT-11-eg-3",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "What is the de Broglie wavelength associated with (a) an electron moving with a speed of 5.4 × 10⁶ m/s, and (b) a ball of mass 150 g travelling at 30.0 m/s?"
+  },
+  {
+    "src": "C12P-NCERT-11-ex-1",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "Find the (a) maximum frequency, and (b) minimum wavelength of X-rays produced by 30 kV electrons."
+  },
+  {
+    "src": "C12P-NCERT-11-ex-2",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "The work function of caesium metal is 2.14 eV. When light of frequency 6 × 10¹⁴ Hz is incident on the metal surface, photoemission of electrons occurs. What is the (a) maximum kinetic energy of the emitted electrons, (b) Stopping potential, and (c) maximum speed of the emitted photoelectrons?"
+  },
+  {
+    "src": "C12P-NCERT-11-ex-3",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "The photoelectric cut-off voltage in a certain experiment is 1.5 V. What is the maximum kinetic energy of photoelectrons emitted?"
+  },
+  {
+    "src": "C12P-NCERT-11-ex-4",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "Monochromatic light of wavelength 632.8 nm is produced by a helium-neon laser. The power emitted is 9.42 mW. (a) Find the energy and momentum of each photon in the light beam, (b) How many photons per second, on the average, arrive at a target irradiated by this beam? (Assume the beam to have uniform cross-section which is less than the target area), and (c) How fast does a hydrogen atom have to travel in order to have the same momentum as that of the photon?"
+  },
+  {
+    "src": "C12P-NCERT-11-ex-5",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "In an experiment on photoelectric effect, the slope of the cut-off voltage versus frequency of incident light is found to be 4.12 × 10⁻¹⁵ V s. Calculate the value of Planck's constant."
+  },
+  {
+    "src": "C12P-NCERT-11-ex-6",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "The threshold frequency for a certain metal is 3.3 × 10¹⁴ Hz. If light of frequency 8.2 × 10¹⁴ Hz is incident on the metal, predict the cut-off voltage for the photoelectric emission."
+  },
+  {
+    "src": "C12P-NCERT-11-ex-7",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "The work function for a certain metal is 4.2 eV. Will this metal give photoelectric emission for incident radiation of wavelength 330 nm?"
+  },
+  {
+    "src": "C12P-NCERT-11-ex-8",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "Light of frequency 7.21 × 10¹⁴ Hz is incident on a metal surface. Electrons with a maximum speed of 6.0 × 10⁵ m/s are ejected from the surface. What is the threshold frequency for photoemission of electrons?"
+  },
+  {
+    "src": "C12P-NCERT-11-ex-9",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "Light of wavelength 488 nm is produced by an argon laser which is used in the photoelectric effect. When light from this spectral line is incident on the emitter, the stopping (cut-off) potential of photoelectrons is 0.38 V. Find the work function of the material from which the emitter is made."
+  },
+  {
+    "src": "C12P-NCERT-11-ex-11",
+    "topicKey": "c12-phys-dual-nature",
+    "kind": "ncert",
+    "text": "Show that the wavelength of electromagnetic radiation is equal to the de Broglie wavelength of its quantum (photon)."
+  },
+  {
+    "src": "C12P-NCERT-12-eg-1",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "In the Rutherford's nuclear model of the atom, the nucleus (radius about 10⁻¹⁵ m) is analogous to the sun about which the electron moves in orbit (radius ≈ 10⁻¹⁰ m) like the earth orbits around the sun. If the dimensions of the solar system had the same proportions as those of the atom, would the earth be closer to or farther away from the sun than actually it is? The radius of earth's orbit is about 1.5 × 10¹¹ m. The radius of sun is taken as 7 × 10⁸ m."
+  },
+  {
+    "src": "C12P-NCERT-12-eg-2",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "In a Geiger-Marsden experiment, what is the distance of closest approach to the nucleus of a 7.7 MeV α-particle before it comes momentarily to rest and reverses its direction?"
+  },
+  {
+    "src": "C12P-NCERT-12-eg-3",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "It is found experimentally that 13.6 eV energy is required to separate a hydrogen atom into a proton and an electron. Compute the orbital radius and the velocity of the electron in a hydrogen atom."
+  },
+  {
+    "src": "C12P-NCERT-12-eg-4",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "According to the classical electromagnetic theory, calculate the initial frequency of the light emitted by the electron revolving around a proton in hydrogen atom."
+  },
+  {
+    "src": "C12P-NCERT-12-ex-1",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "Choose the correct alternative from the clues given at the end of each statement: (a) The size of the atom in Thomson's model is .......... the atomic size in Rutherford's model. (much greater than/no different from/much less than.) (b) In the ground state of .......... electrons are in stable equilibrium, while in .......... electrons always experience a net force. (Thomson's model/Rutherford's model.) (c) A classical atom based on .......... is doomed to collapse. (Thomson's model/Rutherford's model.) (d) An atom has a nearly continuous mass distribution in a .......... but has a highly non-uniform mass distribution in .......... (Thomson's model/Rutherford's model.) (e) The positively charged part of the atom possesses most of the mass in .......... (Rutherford's model/both the models.)"
+  },
+  {
+    "src": "C12P-NCERT-12-ex-2",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "Suppose you are given a chance to repeat the alpha-particle scattering experiment using a thin sheet of solid hydrogen in place of the gold foil. (Hydrogen is a solid at temperatures below 14 K.) What results do you expect?"
+  },
+  {
+    "src": "C12P-NCERT-12-ex-3",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "A difference of 2.3 eV separates two energy levels in an atom. What is the frequency of radiation emitted when the atom makes a transition from the upper level to the lower level?"
+  },
+  {
+    "src": "C12P-NCERT-12-ex-4",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "The ground state energy of hydrogen atom is −13.6 eV. What are the kinetic and potential energies of the electron in this state?"
+  },
+  {
+    "src": "C12P-NCERT-12-ex-5",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "A hydrogen atom initially in the ground level absorbs a photon, which excites it to the n = 4 level. Determine the wavelength and frequency of photon."
+  },
+  {
+    "src": "C12P-NCERT-12-ex-6",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "(a) Using the Bohr's model calculate the speed of the electron in a hydrogen atom in the n = 1, 2, and 3 levels. (b) Calculate the orbital period in each of these levels."
+  },
+  {
+    "src": "C12P-NCERT-12-ex-7",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "The radius of the innermost electron orbit of a hydrogen atom is 5.3 × 10⁻¹¹ m. What are the radii of the n = 2 and n = 3 orbits?"
+  },
+  {
+    "src": "C12P-NCERT-12-ex-8",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "A 12.5 eV electron beam is used to bombard gaseous hydrogen at room temperature. What series of wavelengths will be emitted?"
+  },
+  {
+    "src": "C12P-NCERT-12-ex-9",
+    "topicKey": "c12-phys-atoms",
+    "kind": "ncert",
+    "text": "In accordance with the Bohr's model, find the quantum number that characterises the earth's revolution around the sun in an orbit of radius 1.5 × 10¹¹ m with orbital speed 3 × 10⁴ m/s. (Mass of earth = 6.0 × 10²⁴ kg.)"
+  },
+  {
+    "src": "C12P-NCERT-13-eg-1",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Given the mass of iron nucleus as 55.85 u and A = 56, find the nuclear density."
+  },
+  {
+    "src": "C12P-NCERT-13-eg-2",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Calculate the energy equivalent of 1 g of substance."
+  },
+  {
+    "src": "C12P-NCERT-13-eg-3",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Find the energy equivalent of one atomic mass unit, first in Joules and then in MeV. Using this, express the mass defect of ¹⁶₈O in MeV/c²."
+  },
+  {
+    "src": "C12P-NCERT-13-eg-4",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Answer the following questions: (a) Are the equations of nuclear reactions (such as those given in Section 13.7) 'balanced' in the sense a chemical equation (e.g., 2H₂ + O₂ → 2H₂O) is? If not, in what sense are they balanced on both sides? (b) If both the number of protons and the number of neutrons are conserved in each nuclear reaction, in what way is mass converted into energy (or vice-versa) in a nuclear reaction? (c) A general impression exists that mass-energy interconversion takes place only in nuclear reaction and never in chemical reaction. This is, strictly speaking, incorrect. Explain."
+  },
+  {
+    "src": "C12P-NCERT-13-ex-1",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Obtain the binding energy (in MeV) of a nitrogen nucleus (¹⁴₇N), given m(¹⁴₇N) = 14.00307 u. (m_H = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c².)"
+  },
+  {
+    "src": "C12P-NCERT-13-ex-2",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Obtain the binding energy of the nuclei ⁵⁶₂₆Fe and ²⁰⁹₈₃Bi in units of MeV from the following data: m(⁵⁶₂₆Fe) = 55.934939 u, m(²⁰⁹₈₃Bi) = 208.980388 u. (m_H = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c².)"
+  },
+  {
+    "src": "C12P-NCERT-13-ex-3",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "A given coin has a mass of 3.0 g. Calculate the nuclear energy that would be required to separate all the neutrons and protons from each other. For simplicity assume that the coin is entirely made of ⁶³₂₉Cu atoms (of mass 62.92960 u). (m_H = 1.007825 u, m_n = 1.008665 u, 1 u = 931.5 MeV/c², N_A = 6.023 × 10²³ per mole.)"
+  },
+  {
+    "src": "C12P-NCERT-13-ex-4",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Obtain approximately the ratio of the nuclear radii of the gold isotope ¹⁹⁷₇₉Au and the silver isotope ¹⁰⁷₄₇Ag."
+  },
+  {
+    "src": "C12P-NCERT-13-ex-5",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "The Q value of a nuclear reaction A + b → C + d is defined by Q = [m_A + m_b − m_C − m_d]c², where the masses refer to the respective nuclei. Determine from the given data the Q-value of the following reactions and state whether the reactions are exothermic or endothermic. (i) ¹₁H + ³₁H → ²₁H + ²₁H (ii) ¹²₆C + ¹²₆C → ²⁰₁₀Ne + ⁴₂He. Atomic masses are given to be m(²₁H) = 2.014102 u, m(³₁H) = 3.016049 u, m(¹²₆C) = 12.000000 u, m(²⁰₁₀Ne) = 19.992439 u. (m_H = 1.007825 u, m(⁴₂He) = 4.002603 u, 1 u = 931.5 MeV/c².)"
+  },
+  {
+    "src": "C12P-NCERT-13-ex-6",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Suppose, we think of fission of a ⁵⁶₂₆Fe nucleus into two equal fragments, ²⁸₁₃Al. Is the fission energetically possible? Argue by working out Q of the process. Given m(⁵⁶₂₆Fe) = 55.93494 u and m(²⁸₁₃Al) = 27.98191 u."
+  },
+  {
+    "src": "C12P-NCERT-13-ex-7",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "The fission properties of ²³⁹₉₄Pu are very similar to those of ²³⁵₉₂U. The average energy released per fission is 180 MeV. How much energy, in MeV, is released if all the atoms in 1 kg of pure ²³⁹₉₄Pu undergo fission?"
+  },
+  {
+    "src": "C12P-NCERT-13-ex-8",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "How long can an electric lamp of 100 W be kept glowing by fusion of 2.0 kg of deuterium? Take the fusion reaction as ²₁H + ²₁H → ³₂He + n + 3.27 MeV."
+  },
+  {
+    "src": "C12P-NCERT-13-ex-9",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "Calculate the height of the potential barrier for a head on collision of two deuterons. (Hint: The height of the potential barrier is given by the Coulomb repulsion between the two deuterons when they just touch each other. Assume that they can be taken as hard spheres of radius 2.0 fm.)"
+  },
+  {
+    "src": "C12P-NCERT-13-ex-10",
+    "topicKey": "c12-phys-nuclei",
+    "kind": "ncert",
+    "text": "From the relation R = R₀A^(1/3), where R₀ is a constant and A is the mass number of a nucleus, show that the nuclear matter density is nearly constant (i.e. independent of A)."
+  },
+  {
+    "src": "C12P-NCERT-14-eg-1",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "C, Si and Ge have same lattice structure. Why is C insulator while Si and Ge intrinsic semiconductors?"
+  },
+  {
+    "src": "C12P-NCERT-14-eg-2",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of pentavalent As. Calculate the number of electrons and holes. Given that nᵢ = 1.5 × 10¹⁶ m⁻³."
+  },
+  {
+    "src": "C12P-NCERT-14-eg-3",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "Can we take one slab of p-type semiconductor and physically join it to another n-type semiconductor to get p-n junction?"
+  },
+  {
+    "src": "C12P-NCERT-14-eg-4",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "The V-I characteristic of a silicon diode is shown in the Fig. 14.17. Calculate the resistance of the diode at (a) I_D = 15 mA and (b) V_D = –10 V."
+  },
+  {
+    "src": "C12P-NCERT-14-ex-1",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "In an n-type silicon, which of the following statement is true:"
+  },
+  {
+    "src": "C12P-NCERT-14-ex-2",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "In a p-type silicon, which of the following statement is true:"
+  },
+  {
+    "src": "C12P-NCERT-14-ex-3",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "Carbon, silicon and germanium have four valence electrons each. These are characterised by valence and conduction bands separated by energy band gap respectively equal to (Eg)C, (Eg)Si and (Eg)Ge. Which of the following statements is true?"
+  },
+  {
+    "src": "C12P-NCERT-14-ex-4",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "In an unbiased p-n junction, holes diffuse from the p-region to n-region because"
+  },
+  {
+    "src": "C12P-NCERT-14-ex-5",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "When a forward bias is applied to a p-n junction, it"
+  },
+  {
+    "src": "C12P-NCERT-14-ex-6",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "kind": "ncert",
+    "text": "In half-wave rectification, what is the output frequency if the input frequency is 50 Hz. What is the output frequency of a full-wave rectifier for the same input frequency."
+  }
+];

@@ -13,6 +13,7 @@
 // microscope numerical reused with one length changed (2025 55/6/1 Q32 ~ APQ 2023-24 Set 2 Q32), a glass-sphere numerical (radius
 // 6 cm vs 10 cm, n = 1.5), and the diode network of CFPQ Vol 1 printed again in the 2026 board paper (55/1/1 Q25). Each is a real
 // one-constant or same-data pair: the rules are calibrated to what the owner rule calls a copy.
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -25,6 +26,7 @@ import {
   RAY_ASK as GEN_RAY_ASK,
   STEP_MINIMUM as GEN_STEP_MINIMUM,
   authoredQuotas,
+  parseReferenceArgs,
   referenceEntries,
   referenceFixtureTs,
 } from "../../../../../scripts/c12phys/authored.mjs";
@@ -40,7 +42,9 @@ import {
   STEP_MINIMUM,
   authoredRowErrors,
   findCopies,
+  fullReference,
   isAuthored,
+  referenceFromBank,
   keyReferenceErrors,
   quantities,
   type PhysHit,
@@ -50,10 +54,16 @@ import type { C12PRow } from "./chapters";
 import { AUTHORED_ID as GUARD_AUTHORED_ID, checkC12PRows } from "./guards";
 import { class12PhysicsBank } from "./index";
 
+/**
+ * The reference set the guard compares against: the bank's NCERT / Exemplar rows read off the bank itself (never stale) plus the
+ * committed fixture's entries the bank does not hold (rows out of the 2026-27 syllabus or merged as duplicates, EXCLUDED_ROWS.md).
+ */
+const REFERENCE = fullReference(class12PhysicsBank, NCERT_EXEMPLAR_REFERENCE);
+
 /** Pairs a rule flags that are NOT copies, each with the reason, after reading both rows. Exact ids; both orders accepted. */
 export const ALLOWLIST: ReadonlyArray<{ authored: string; other: string; reason: string }> = [];
 const allowed = (h: PhysHit) => ALLOWLIST.some((e) => (e.authored === h.authored && e.other === h.other) || (e.authored === h.other && e.other === h.authored));
-const show = (hs: PhysHit[]) => hs.map((h) => `${h.authored} ~ ${h.other} [${h.rules.join(", ")}]`);
+const show = (hs: PhysHit[]) => [...new Set(hs.map((h) => `${h.authored} ~ ${h.other} [${h.rules.join(", ")}]`))];
 
 const APP = resolve(__dirname, "../../../../..");
 const FIX = join(APP, "scripts/c12phys/fixtures/authored");
@@ -78,7 +88,7 @@ const rulesFor = (o: string, a: string, oKey = CUR, aKey = oKey) => findCopies([
 
 describe("Class 12 Physics authored rows: originality and completeness", () => {
   it("the bank: no authored row copies an official row, the reference fixture, or another authored row", () => {
-    const bad = findCopies(class12PhysicsBank, NCERT_EXEMPLAR_REFERENCE).filter((h) => !allowed(h));
+    const bad = findCopies(class12PhysicsBank, REFERENCE).filter((h) => !allowed(h));
     expect(show(bad), show(bad).join("\n")).toEqual([]);
   });
   it("the bank: every authored row is complete (worked solution, step minimum, no derivation ask, Diagram / Labels, its own figure) and keys are consistent", () => {
@@ -87,8 +97,8 @@ describe("Class 12 Physics authored rows: originality and completeness", () => {
     expect(class12PhysicsBank.filter(isAuthored).every((q) => GUARD_AUTHORED_ID.test(q.id))).toBe(true);
   });
   it("every allowlist entry names real rows, has a reason, and is still flagged", () => {
-    const hits = findCopies(class12PhysicsBank, NCERT_EXEMPLAR_REFERENCE);
-    const ids = new Set([...class12PhysicsBank.map((q) => q.id), ...NCERT_EXEMPLAR_REFERENCE.map((r) => r.src)]);
+    const hits = findCopies(class12PhysicsBank, REFERENCE);
+    const ids = new Set([...class12PhysicsBank.map((q) => q.id), ...REFERENCE.map((r) => r.src)]);
     for (const e of ALLOWLIST) {
       expect(ids.has(e.authored) && ids.has(e.other), `${e.authored} / ${e.other}`).toBe(true);
       expect(e.reason.length).toBeGreaterThan(20);
@@ -133,7 +143,7 @@ describe("Class 12 Physics authored rows: originality and completeness", () => {
     });
     it("genuinely new questions pass against the WHOLE committed bank and each other", async () => {
       const rows = await load();
-      expect(show(findCopies([...class12PhysicsBank, ...rows], NCERT_EXEMPLAR_REFERENCE))).toEqual([]);
+      expect(show(findCopies([...class12PhysicsBank, ...rows], REFERENCE))).toEqual([]);
     });
     it("NEGATIVE CONTROLS against the real bank: a one-constant copy and a re-dressed copy of committed rows fail", async () => {
       const rows = await load();
@@ -230,6 +240,63 @@ describe("Class 12 Physics authored rows: originality and completeness", () => {
     expect(committed).toBe(referenceFixtureTs([...NCERT_EXEMPLAR_REFERENCE]));
   });
 
+  it("reference set: non-empty, derived from the bank's NCERT / Exemplar rows, covers both kinds and every chapter, and the fixture is not empty", () => {
+    const bankNcert = class12PhysicsBank.filter((q) => q.id.startsWith("C12P-NCERT-"));
+    const bankExemp = class12PhysicsBank.filter((q) => q.id.startsWith("C12P-EXEMP-"));
+    expect(bankNcert.length).toBeGreaterThan(0);
+    expect(bankExemp.length).toBeGreaterThan(0);
+    const fromBank = referenceFromBank(class12PhysicsBank);
+    expect(fromBank).toHaveLength(bankNcert.length + bankExemp.length);
+    expect(REFERENCE.length).toBeGreaterThanOrEqual(fromBank.length);
+    expect(new Set(REFERENCE.map((e) => e.src)).size).toBe(REFERENCE.length);
+    const ids = new Set(REFERENCE.map((e) => e.src));
+    for (const q of [...bankNcert, ...bankExemp]) expect(ids.has(q.id), q.id).toBe(true);
+    for (const kind of ["ncert", "exemplar"] as const) expect(REFERENCE.some((e) => e.kind === kind), kind).toBe(true);
+    const chapters = new Set(class12PhysicsBank.map((q) => q.topicKey));
+    for (const k of chapters) for (const kind of ["ncert", "exemplar"] as const) expect(REFERENCE.some((e) => e.topicKey === k && e.kind === kind), `${k} ${kind}`).toBe(true);
+    // the committed fixture (rows incl. the out-of-syllabus / merged ones the bank does not hold) is never empty either
+    expect(NCERT_EXEMPLAR_REFERENCE.length).toBeGreaterThan(0);
+    expect(Object.keys(NCERT_EXEMPLAR_COVERAGE).length).toBeGreaterThan(0);
+    for (const kind of ["ncert", "exemplar"] as const) expect(NCERT_EXEMPLAR_REFERENCE.some((e) => e.kind === kind), `fixture ${kind}`).toBe(true);
+  });
+
+  it("NEGATIVE CONTROL against the NCERT text: Example 12.2 (alpha closest approach) with only the energy changed is flagged", () => {
+    const eg = class12PhysicsBank.find((q) => q.id === "C12P-NCERT-12-eg-2");
+    expect(eg, "NCERT Example 12.2 in the bank").toBeDefined();
+    expect(eg!.questionText).toContain("7.7 MeV");
+    const copy = lt("C12P-LT-ATM-990", eg!.topicKey, eg!.questionText.replace("7.7 MeV", "5.5 MeV"));
+    const viaBank = findCopies([...class12PhysicsBank, copy]).filter((h) => h.authored === copy.id);
+    expect(viaBank.map((h) => h.other)).toContain(eg!.id);
+    expect(viaBank.flatMap((h) => h.rules)).toContain("oneconst");
+    // and through the reference set alone (no bank rows): the fixture / derived reference catches it too
+    const viaRef = findCopies([copy], REFERENCE).filter((h) => h.other === eg!.id);
+    expect(viaRef.flatMap((h) => h.rules)).toContain("oneconst");
+    // same example, energy changed AND a lightly re-worded stem: still the NCERT story
+    const reworded = lt("C12P-LT-ATM-991", eg!.topicKey, "In a Geiger-Marsden experiment, find the distance of closest approach to the nucleus of a 5.5 MeV α-particle before it comes momentarily to rest and reverses its direction.");
+    expect(findCopies([reworded], REFERENCE).filter((h) => h.other === eg!.id).length, "re-worded NCERT example").toBeGreaterThan(0);
+  });
+
+  it("authored.mjs reference: every input path is kept (the first too), --out is optional, and an empty result fails loudly", () => {
+    expect(parseReferenceArgs(["a", "b"])).toEqual({ inputs: ["a", "b"], out: null });
+    expect(parseReferenceArgs(["a", "--out", "o.ts", "b"])).toEqual({ inputs: ["a", "b"], out: "o.ts" });
+    expect(parseReferenceArgs(["--out=o.ts", "a"])).toEqual({ inputs: ["a"], out: "o.ts" });
+    expect(() => parseReferenceArgs([])).toThrow(/at least one/);
+    expect(() => parseReferenceArgs(["--out", "o.ts"])).toThrow(/at least one/);
+    expect(() => parseReferenceArgs(["a", "--out"])).toThrow(/--out needs/);
+    expect(() => parseReferenceArgs(["a", "--oot", "x"])).toThrow(/unknown option/);
+    const cli = (...a: string[]) => spawnSync(process.execPath, [join(APP, "scripts/c12phys/authored.mjs"), "reference", ...a], { encoding: "utf8" });
+    // a folder that holds no NCERT / Exemplar rows: non-zero exit, nothing written
+    const none = join(tmp, "no-ncert");
+    mkdirSync(none, { recursive: true });
+    writeFileSync(join(none, "x_rows.json"), "[]");
+    const out = join(tmp, "empty-ref.ts");
+    const r = cli(none, "--out", out);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/0 NCERT \/ Exemplar entries/);
+    expect(() => readFileSync(out)).toThrow();
+    expect(cli().status).toBe(2);
+  });
+
   it("the generator refuses an incomplete or mis-filed authored row (nothing written)", () => {
     const good = JSON.parse(readFileSync(join(FIX, "ray-optics_authored_rows.json"), "utf8"));
     const dir = join(tmp, "bad");
@@ -272,7 +339,7 @@ describe("Class 12 Physics authored rows: originality and completeness", () => {
     expect(authoredRowErrors(rows.map((r) => ({ ...r, requiresDiagram: false })))).toEqual([]);
     expect(keyReferenceErrors(rows)).toEqual([]);
     const ids = new Set(rows.map((r) => r.id));
-    const hits = findCopies([...class12PhysicsBank.filter((q) => !ids.has(q.id)), ...rows], NCERT_EXEMPLAR_REFERENCE).filter((h) => !allowed(h) && ids.has(h.authored));
+    const hits = findCopies([...class12PhysicsBank.filter((q) => !ids.has(q.id)), ...rows], REFERENCE).filter((h) => !allowed(h) && ids.has(h.authored));
     expect(show(hits), show(hits).join("\n")).toEqual([]);
   });
 });
