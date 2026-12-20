@@ -24,7 +24,8 @@ const fieldsOf = (r: Record<string, unknown>): Field[] => {
 };
 const ALL = (class12PhysicsBank as unknown as Record<string, unknown>[]).flatMap(fieldsOf);
 
-const MOJIBAKE = /Ã|Â|â€|Ð|ï¿½|â‚|â†|âˆ|\\u00[0-9a-f]{2}/;
+// escapes only: the repo mojibake checker must not see mojibake sequences in this file
+const MOJIBAKE = /\u00c3|\u00c2|\u00e2\u20ac|\u00d0|\u00ef\u00bf\u00bd|\u00e2\u201a|\u00e2\u2020|\u00e2\u02c6|\\u00[0-9a-f]{2}/;
 // eslint-disable-next-line no-control-regex
 const BAD_CHAR = /[\ufffd\u25a1\u200b\u00ad\ufeff\u00b5\u2126\u212b\x00-\x08\x0b\x0c\x0e-\x1f]/;
 
