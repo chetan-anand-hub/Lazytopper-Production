@@ -1,3 +1,17 @@
+## [CURRENT - 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`)]
+
+*(Third docs PR for 21 Dec, small: it closes the owed live checks of the block below. Trunk at writing: **`9c57f0f7`** (`#2230`) [git].)*
+
+**PROVENANCE.** PR facts [PR body, independent review]; live checks [coordinator, production, owner's account]; rulings [owner].
+
+- **`#2230` ADMIN-GRANT-SERIES-1 (`9c57f0f7`) MERGED and live.** `/admin/students` > a student > "Give a Test Series (free)": Class 10 series and the four Class 12 series. Admin gate only; price 0; no order, invoice or conversion; audited at `subscriptions/{uid}/adminGrants`. There is no take-back button. Independent review: MERGE-AFTER-FIXES, its one must-fix (Confirm inherited the keyboard focus) fixed with a test.
+- **Used once live:** the owner's own account was given Physics (042), valid till 31 Mar 2027.
+- **Live Physics Full Mock, `C12P-FM-01`, 4 pages:** objective 14/16 as intended; written 22.5 against an expected 24 (harness 23); total 36.5/70, in under two minutes. Ten unanswered questions read as Not attempted. Every deliberate error was caught.
+- **PDFs live, as an owner of the series:** graded sheet (19 pages), answer key (12 pages, ticks right on all 16 objective questions, solution drawings present) and mistake notebook (5 pages) all downloaded.
+- **Two faults found:** `[FU-PHYS-ECF-INDEPENDENT]`, `[FU-NOTEBOOK-FIGURES]`.
+- **Physics ads:** ad group "C12 Physics (042)" added to the Class 12 Science campaign; under Google review at 16:45. Google indexing requested for the 3 Physics pages.
+- OPEN PR: `#2179` only (draft, conflicts with trunk, no independent review).
+
 ## [CURRENT - 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)]
 
 *(Second daily docs PR for 21 Dec under CLAUDE.md section 10; the first (`#2221`) stops at `f3cfd3d4`. Trunk at writing: **`6b24e1de`** (`#2224`) [git: `git rev-parse origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*

@@ -1,3 +1,20 @@
+## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`)
+
+### [FU-PHYS-ECF-INDEPENDENT]
+OPEN, grading. Live FM-01 Q31(b)(ii), 1 mark: the student wrote the field's speed (3 x 10^8 m/s, right) without the ratio. It scored 0 with "Uses the wrong set-up from step 4", but part (ii) does not use part (i). The later-step rule (`postprocess.cjs`, `C12_SETUP_LATER_ANNOTATION`) should not reach an independent sub-part. Expected 0.5. [coordinator, live]
+
+### [FU-NOTEBOOK-FIGURES]
+OPEN. The mistake-notebook PDF prints no question figures: "as shown in the figure" (Physics CT Ray Optics Q4) appears with none. The graded sheet and answer key do print figures. Checked on Physics only; check Maths and Chemistry. [coordinator, live PDF]
+
+### [FU-PDF-SECOND-TAP]
+OPEN, small. Tapping "Solution key" while the graded sheet is still being made does nothing and says nothing; a second tap later works. [coordinator, live]
+
+### [FU-KEY-PROMO-OWNER]
+OPEN, small. The answer key ends with "Upload your answers ... your first one is free", also for a buyer. [coordinator, live PDF]
+
+### [FU-ADMIN-GRANT-REVOKE]
+OPEN, small. No way to take back a free series in the admin panel. A free series also blocks a later merge or move of a paid copy onto that account (409). [`#2230` review]
+
 ## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)
 
 **New (each has its own heading below):** `[FU-PHYS-HELD-ROWS]`, `[FU-PHYS-TRENDS-PIN]`, `[FU-SOLUTION-REGISTRY-SPLIT]`, `[FU-PHYS-OR-CHOICE]`, `[FU-FLAKE-PAYRESCUE]`, `[FU-FLAKE-FM-INTERRUPTED]`, `[FU-CBQ-COPY-35]`, `[FU-C12EVAL-WINDOWS]`. **Partly addressed:** `[FU-PHYS-GRADER-EVALS]` (paid eval run, 24 of 24 in range, `#2222`; live Chapter Test CT-18 checked, live Full Mock not; stays OPEN until it is).
