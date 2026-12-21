@@ -116,7 +116,7 @@ export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[
   const rows: CanonicalQuestion[] = [];
   const excluded: Record<string, string[]> = {};
   for (const q of bank) {
-    const why = ineligibleReason(q, product) ?? (units.has(q.topicKey) ? null : "unknown-chapter") ?? (lacksSolutionFigure(q, product) ? "no-solution-figure" : null);
+    const why = ineligibleReason(q, product, true) ?? (units.has(q.topicKey) ? null : "unknown-chapter") ?? (lacksSolutionFigure(q, product) ? "no-solution-figure" : null);
     if (why) (excluded[why] ??= []).push(String(q.id));
     else rows.push(q);
   }
@@ -496,4 +496,43 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
     papers.push({ def, paper: done });
   }
   return { papers, rowUse };
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// Swaps after the draw (PHYS-PAPERS-1)
+// ------------------------------------------------------------------------------------------------------------------------------
+
+export interface C12Swap {
+  paper: string;
+  out: string;
+  in: string;
+  reason: string;
+}
+
+/**
+ * Replace single rows of drawn papers in place (c12PhysSwaps.json), so a hold found in review never re-draws the other questions. The new
+ * row takes the old one's position; it must be eligible and match its section, kind, marks and chapter. Throws on a swap that no longer
+ * fits; the papers guard then checks every paper rule on the result. Updates `r.papers` and `r.rowUse`.
+ */
+export function applySwaps(
+  pool: C12Pool,
+  r: { papers: Array<{ def: { key: string }; paper: C12DrawnPaper }>; rowUse: Map<string, number> },
+  swaps: readonly C12Swap[],
+): void {
+  for (const { def, paper } of r.papers)
+    for (const s of swaps) {
+      if (s.paper !== def.key) continue;
+      const at = paper.questions.findIndex((q) => q.id === s.out);
+      const row = pool.byId.get(s.in);
+      if (at < 0) throw new Error(`C12 swap: ${s.out} is not on ${s.paper}`);
+      if (!row || ineligibleReason(row, pool.product)) throw new Error(`C12 swap: ${s.in} may not be pinned`);
+      const old = paper.questions[at];
+      const next = toDrawn(pool, row, old.section);
+      if (next.kind !== old.kind || next.marks !== old.marks || next.topicKey !== old.topicKey) throw new Error(`C12 swap: ${s.in} does not fit the slot of ${s.out}`);
+      paper.questions[at] = next;
+      const left = (r.rowUse.get(s.out) ?? 1) - 1;
+      if (left > 0) r.rowUse.set(s.out, left);
+      else r.rowUse.delete(s.out);
+      r.rowUse.set(s.in, (r.rowUse.get(s.in) ?? 0) + 1);
+    }
 }

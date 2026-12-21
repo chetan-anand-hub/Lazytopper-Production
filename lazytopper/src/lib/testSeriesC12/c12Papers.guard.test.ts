@@ -61,6 +61,7 @@ import {
   C12_PHYS_FM_MIN_DRAWING_CHAPTERS,
   C12_PHYS_FM_MIN_DRAWING_QUESTIONS,
   C12_PHYS_FM_MIN_SOURCES,
+  C12_PHYS_HELD_AFTER_DRAW,
   C12_PHYS_HELD_ROWS,
   c12PhysSourceKind,
   c12RowSection,
@@ -73,7 +74,8 @@ import {
   nearDupKey,
   sameIdeaIndex,
 } from "./c12Eligibility";
-import { buildPool, difficultyMixOk, lacksSolutionFigure } from "./c12Assemble";
+import physSwaps from "./c12PhysSwaps.json";
+import { assembleChapterTests, assembleFullPapers, buildPool, difficultyMixOk, lacksSolutionFigure } from "./c12Assemble";
 import { buildC12Manifest, c12RetiredVersions, c12WritePlan, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
@@ -568,6 +570,26 @@ describe("C12 Test Series papers", () => {
     expect(serializeC12Manifest(x.entries)).toBe(serializeC12Manifest(y.entries));
     expect(serializeC12PaperIds(x.paperIds)).toBe(serializeC12PaperIds(y.paperIds));
     expect(violations(x.entries, x.paperIds)).toEqual([]);
+  }, 120_000);
+
+  it("PHYSICS: every reviewed-out row is swapped, in place, and nothing else moves", () => {
+    const pins = readPhysClient();
+    const on = new Set(Object.values(pins).flatMap((p) => p.ids));
+    for (const id of C12_PHYS_HELD_AFTER_DRAW) expect(on.has(id), `${id} is held`).toBe(false);
+    for (const s of physSwaps) {
+      expect(pins[s.paper].ids, `${s.paper} has ${s.in}`).toContain(s.in);
+      expect(pins[s.paper].ids, `${s.paper} no longer has ${s.out}`).not.toContain(s.out);
+    }
+    // The bare draw (no swaps) differs from the pins only in the swapped slots.
+    const pool = buildPool("physics", class12PhysicsBank);
+    let moved = 0;
+    for (const { def, paper } of [...assembleChapterTests(pool).papers, ...assembleFullPapers(pool).papers])
+      paper.questions.forEach((q, i) => {
+        if (q.id === pins[def.key].ids[i]) return;
+        moved += 1;
+        expect(physSwaps.some((s) => s.paper === def.key && s.out === q.id && s.in === pins[def.key].ids[i]), `${def.key} ${q.id}`).toBe(true);
+      });
+    expect(moved).toBe(physSwaps.length);
   }, 120_000);
 
   it("PHYSICS: a stem that points at a question the paper does not print, and a held row, never reach a paper", () => {

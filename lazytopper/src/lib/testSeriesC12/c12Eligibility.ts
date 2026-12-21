@@ -61,7 +61,7 @@ function visibleText(q: CanonicalQuestion): string {
  *   held-row        - (Physics) C12_PHYS_HELD_ROWS: the printed question or its official key is not sound.
  *   pin-ineligible  - the bank vetoes the row for pinned papers (`pinEligible: false`, CHEM-CONTENT-2).
  */
-export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "standard"): string | null {
+export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "standard", atDraw = false): string | null {
   const marksOf = c12SectionMarks(product);
   if (isChallengeRow(q)) return "challenge";
   // CHEM-PAPERS-1: the bank's own pin veto (CHEM-CONTENT-2: "any N" internal choice inside one slot, 5-mark case studies with no
@@ -71,7 +71,7 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
   if (/\[Figure/i.test(visibleText(q))) return "figure-tag";
   if (needsMissingFigure(q)) return "figure-missing";
   if (product === "physics") {
-    if (Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id))) return "held-row";
+    if (Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id)) && !(atDraw && C12_PHYS_HELD_AFTER_DRAW.has(String(q.id)))) return "held-row";
     if (C12_PHYS_CROSS_REF.test(String(q.questionText))) return "cross-reference";
     if (C12_PHYS_STRAY_LABEL.test(String(q.questionText))) return "stray-label";
     if (opensWithLonePart(String(q.questionText))) return "lone-part";
@@ -225,7 +225,103 @@ export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
   "C12P-NCERT-3-eg-5": "the figure prints the edge currents asked for",
   "C12P-NCERT-9-eg-2": "the figure is the ray diagram asked for",
   "C12P-EXEMP-9-sa-23": "the figure is the worked solution's (angles marked)",
+  // Second independent review (21 Dec 2026, all 1,840 pinned rows). Drawn, then swapped out (C12_PHYS_HELD_AFTER_DRAW, c12PhysSwaps.json).
+  "C12P-SQP-2025-26-27A": "q(v x B) points up (+y), so the particle never crosses the x-axis the key sends it to",
+  "C12P-EXEMP-4-la-23": "the coil has 100 turns; the key uses one (1 g instead of 100 g)",
+  "C12P-EXEMP-12-la-26": "(ii) the key gives -3.83 eV; its own formula gives about -1.8 eV",
+  "C12P-LT-CUR-055": "the balance-condition step is garbled ('so P S', 'P/Q = Q R')",
+  "C12P-CFPQ1-070": "the step says the induced current is opposite to A's; for coplanar loops side by side it is in the same sense",
+  "C12P-CFPQ2-033": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-EXEMP-10-la-21": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2026-55-5-1-03": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2024-55-4-1-07": "asks the ammeter's full-scale current (1 A); the key gives the galvanometer's (1 mA)",
+  "C12P-PYQ-2020-55-3-1-28": "random (thermal) speed keyed 10^2 m/s; it is about 10^5 m/s",
+  "C12P-CFPQ1-136": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2019-55-4-1-13": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2023-55-2-2-02": "the stem is garbled ('transition of electron in the wavelength of the line')",
+  "C12P-LT-MCM-097": "(d) says the proton leaves the field, (e) asks about it after a full turn",
+  "C12P-CFPQ1-001": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-CFPQ2-030": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2026-COMPTT-55-7-1-22": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2020-55-4-1-27": "part (a) is asked but no step marks it",
+  "C12P-CFPQ1-191": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-LT-MAM-095": "the susceptibilities do not follow from the printed 1.257 mT",
+  "C12P-PYQ-2023-COMPTT-55-C-1-09": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2026-55-1-2-27": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-SQP-2025-26-33B": "the official scheme's power (50 W) and phase sign are wrong and both versions are printed",
+  "C12P-PYQ-2026-55-1-1-24": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-SQP-2021-22T1-29": "the centroid is equidistant only in an equilateral triangle, which the stem does not say",
+  "C12P-EXEMP-1-la-28": "the charge Q on the third plate is not in the stem, only in the figure",
+  "C12P-EXEMP-1-sa-22": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2020-55-2-1-30": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-CFPQ1-015": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-APQ-2022-23-18": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-LT-ACC-071": "a step prints V_R = V_R/Z",
+  "C12P-APQ-2022-23-28B": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-SQP-2025-26-05": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-EXEMP-13-sa-23": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-EXEMP-13-la-26": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-EXEMP-11-la-25": "sodium's density is printed as 0.97 kg/m^3 (it is 970)",
+  "C12P-LT-NUC-006": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-SQP-2026-27-24": "subtracts an ATOMIC mass from bare proton and neutron masses; the oxygen symbol is printed upside down",
+  "C12P-LT-ROP-141": "a step equates n sin(theta) = sin r and then uses sin r = sin(theta)/n",
+  "C12P-PYQ-2025-55-5-1-18A": "the key's |v| > R holds only for n > 2",
+  "C12P-PYQ-2022-55-3-1-08B": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-PYQ-2026-55-4-1-08": "two options are right: the saturation current also decreases",
+  "C12P-SQP-2025-26-30": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-EXEMP-9-mcq2-13": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
 };
+/**
+ * Rows held AFTER the 80 papers were reviewed (6fe849b4): the draw still sees them, so every other pin stays where the reviewers read it, and
+ * c12PhysSwaps.json then replaces them. Adding a hold here needs a swap for each paper that has the row; a new hold on a row that is not
+ * pinned needs neither.
+ */
+export const C12_PHYS_HELD_AFTER_DRAW: ReadonlySet<string> = new Set([
+  "C12P-SQP-2025-26-27A",
+  "C12P-EXEMP-4-la-23",
+  "C12P-EXEMP-12-la-26",
+  "C12P-LT-CUR-055",
+  "C12P-CFPQ1-070",
+  "C12P-CFPQ2-033",
+  "C12P-EXEMP-10-la-21",
+  "C12P-PYQ-2026-55-5-1-03",
+  "C12P-PYQ-2024-55-4-1-07",
+  "C12P-PYQ-2020-55-3-1-28",
+  "C12P-CFPQ1-136",
+  "C12P-PYQ-2019-55-4-1-13",
+  "C12P-PYQ-2023-55-2-2-02",
+  "C12P-LT-MCM-097",
+  "C12P-CFPQ1-001",
+  "C12P-CFPQ2-030",
+  "C12P-PYQ-2026-COMPTT-55-7-1-22",
+  "C12P-PYQ-2020-55-4-1-27",
+  "C12P-CFPQ1-191",
+  "C12P-LT-MAM-095",
+  "C12P-PYQ-2023-COMPTT-55-C-1-09",
+  "C12P-PYQ-2026-55-1-2-27",
+  "C12P-SQP-2025-26-33B",
+  "C12P-PYQ-2026-55-1-1-24",
+  "C12P-SQP-2021-22T1-29",
+  "C12P-EXEMP-1-la-28",
+  "C12P-EXEMP-1-sa-22",
+  "C12P-PYQ-2020-55-2-1-30",
+  "C12P-CFPQ1-015",
+  "C12P-APQ-2022-23-18",
+  "C12P-LT-ACC-071",
+  "C12P-APQ-2022-23-28B",
+  "C12P-SQP-2025-26-05",
+  "C12P-EXEMP-13-sa-23",
+  "C12P-EXEMP-13-la-26",
+  "C12P-EXEMP-11-la-25",
+  "C12P-LT-NUC-006",
+  "C12P-SQP-2026-27-24",
+  "C12P-LT-ROP-141",
+  "C12P-PYQ-2025-55-5-1-18A",
+  "C12P-PYQ-2022-55-3-1-08B",
+  "C12P-PYQ-2026-55-4-1-08",
+  "C12P-SQP-2025-26-30",
+  "C12P-EXEMP-9-mcq2-13",
+]);
 
 /** CHEM-PAPERS-1: a standalone "OR" between two alternatives in a stem (an internal choice printed inside one question). */
 export const C12_CHEM_OR_CHOICE = /(^|\s)OR(\s|$)/;
