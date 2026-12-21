@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Path of the ray PQ through the prism</title>
+<desc>Prism ABC with an angle of 60° at A. The ray PQ enters AB normally, undeviated, and meets AC at 60°, equal to the critical angle, so it emerges along the face AC.</desc>
+<rect width="420" height="232" fill="#ffffff"/>
+<polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="303.44" y1="107.84" x2="234.16" y2="147.84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="102.66" y1="31.92" x2="180.6" y2="76.92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="148.99,58.67 140.26,57.79 143.86,51.55" fill="#111111"/>
+<line x1="180.6" y1="76.92" x2="268.8" y2="127.84" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="232.57,106.93 223.85,106.05 227.45,99.81" fill="#111111"/>
+<line x1="270.53" y1="126.84" x2="312.53" y2="199.59" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="301.93,181.23 294.81,176.1 301.05,172.5" fill="#111111"/>
+<polyline points="184.6,69.99 191.53,73.99 187.53,80.92" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 248.02 115.84 A 24 24 0 0 0 248.02 139.84" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 202 39.86 A 16 16 0 0 0 218 39.86" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="268.8" y1="127.84" x2="332.89" y2="164.84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 291.8 167.68 A 46 46 0 0 0 308.64 150.84" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="229.8" y="132.34" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="323.95" y="187.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">δ = 30°</text>
+<text x="102.66" y="25.92" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="178.6" y="94.92" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Q</text>
+<text x="210" y="18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="104" y="208.74" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="317" y="208.74" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="350" y="70" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">e = 90°</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Paths of positive ions in crossed fields</title>
+<desc>Crossed fields E along +y and B out of the page. An ion with v = vC = E/B goes straight on. An ion with v less than vC bends towards E.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<circle cx="140" cy="46" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="140" cy="46" r="2" fill="#111111"/>
+<circle cx="140" cy="96" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="140" cy="96" r="2" fill="#111111"/>
+<circle cx="140" cy="146" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="140" cy="146" r="2" fill="#111111"/>
+<circle cx="186" cy="46" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="186" cy="46" r="2" fill="#111111"/>
+<circle cx="186" cy="96" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="186" cy="96" r="2" fill="#111111"/>
+<circle cx="186" cy="146" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="186" cy="146" r="2" fill="#111111"/>
+<circle cx="232" cy="46" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="232" cy="46" r="2" fill="#111111"/>
+<circle cx="232" cy="96" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="232" cy="96" r="2" fill="#111111"/>
+<circle cx="232" cy="146" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="232" cy="146" r="2" fill="#111111"/>
+<circle cx="278" cy="46" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="278" cy="46" r="2" fill="#111111"/>
+<circle cx="278" cy="96" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="278" cy="96" r="2" fill="#111111"/>
+<circle cx="278" cy="146" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="278" cy="146" r="2" fill="#111111"/>
+<circle cx="324" cy="46" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="324" cy="46" r="2" fill="#111111"/>
+<circle cx="324" cy="96" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="324" cy="96" r="2" fill="#111111"/>
+<circle cx="324" cy="146" r="5" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<circle cx="324" cy="146" r="2" fill="#111111"/>
+<polyline points="112,24 350,24 350,168 112,168 112,24" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<line x1="376" y1="150" x2="376" y2="60" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="376,60 379.6,68 372.4,68" fill="#111111"/>
+<line x1="30" y1="120" x2="112" y2="120" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="79.1,120 71.1,123.6 71.1,116.4" fill="#111111"/>
+<line x1="112" y1="120" x2="362" y2="120" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="316,120 308,123.6 308,116.4" fill="#111111"/>
+<polyline points="112,120 115.97,119.98 119.94,119.91 123.91,119.79 127.88,119.63 131.85,119.42 135.82,119.16 139.79,118.86 143.76,118.51 147.73,118.11 151.7,117.67 155.67,117.18 159.64,116.64 163.61,116.06 167.58,115.43 171.55,114.75 175.52,114.03 179.49,113.26 183.46,112.44 187.43,111.58 191.4,110.67 195.37,109.71 199.34,108.71 203.31,107.66 207.28,106.56 211.25,105.42 215.22,104.23 219.19,102.99 223.16,101.71 227.13,100.38 231.1,99 235.07,97.58 239.04,96.11 243.01,94.59 246.98,93.03 250.95,91.42 254.92,89.76 258.89,88.06 262.86,86.31 266.83,84.51 270.8,82.67 274.77,80.78 278.74,78.84 282.71,76.86 286.68,74.83 290.65,72.75 294.62,70.63 298.59,68.46 302.56,66.24 306.53,63.98 310.5,61.67 314.47,59.31 318.44,56.91 322.41,54.46 326.38,51.96 330.35,49.42 334.32,46.83 338.29,44.19 342.26,41.51 346.23,38.78 350.2,36" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polygon points="342.26,41.51 336.83,49.75 332.49,42.91" fill="#111111"/>
+<circle cx="34" cy="120" r="4" fill="#111111"/>
+<text x="383" y="106" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="36" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+ ion</text>
+<text x="272" y="137" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v = v<tspan dy="3.12" font-size="9.62">C</tspan><tspan dy="-3.12"> = E/B</tspan></text>
+<text x="196" y="72" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v &lt; v<tspan dy="3.12" font-size="9.62">C</tspan></text>
+<text x="210" y="196" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B out of the page (+z), E along +y</text>
+<text x="210" y="214" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v &lt; v<tspan dy="2.88" font-size="8.88">C</tspan><tspan dy="-2.88">: qE &gt; qvB, so the ion bends towards E</tspan></text>
+</svg>

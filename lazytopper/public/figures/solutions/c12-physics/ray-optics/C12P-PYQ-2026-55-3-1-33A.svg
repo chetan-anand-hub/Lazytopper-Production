@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="214" viewBox="0 0 420 214" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Refraction at a convex spherical surface</title>
+<desc>Convex spherical surface with pole P and centre of curvature C between a rarer medium n₁ and a denser medium n₂. A ray from the point object O meets the surface at A at angle i to the normal, is refracted at angle r towards the normal and meets the axis at the real image I. The angles α, β and γ and the distances u, v and R are marked.</desc>
+<rect width="420" height="214" fill="#ffffff"/>
+<polygon points="185.26,52.66 183,53.91 180.79,55.24 178.62,56.65 176.5,58.13 174.44,59.69 172.43,61.31 170.48,63.01 168.6,64.77 166.77,66.6 165.01,68.48 163.31,70.43 161.69,72.44 160.13,74.5 158.65,76.62 157.24,78.79 155.91,81 154.66,83.26 153.49,85.56 152.4,87.9 151.39,90.28 150.46,92.69 149.62,95.13 148.87,97.6 148.2,100.1 147.62,102.61 147.12,105.15 146.72,107.7 146.41,110.26 146.18,112.84 146.05,115.42 146,118 146.05,120.58 146.18,123.16 146.41,125.74 146.72,128.3 147.12,130.85 147.62,133.39 148.2,135.9 148.87,138.4 149.62,140.87 150.46,143.31 151.39,145.72 152.4,148.1 153.49,150.44 154.66,152.74 155.91,155 157.24,157.21 158.65,159.38 160.13,161.5 161.69,163.56 163.31,165.57 165.01,167.52 166.77,169.4 168.6,171.23 170.48,172.99 172.43,174.69 174.44,176.31 176.5,177.87 178.62,179.35 180.79,180.76 183,182.09 185.26,183.34 410,183.34 410,52.66" fill="#f1f3f5" fill-opacity="1" stroke="none"/>
+<polyline points="185.26,52.66 183,53.91 180.79,55.24 178.62,56.65 176.5,58.13 174.44,59.69 172.43,61.31 170.48,63.01 168.6,64.77 166.77,66.6 165.01,68.48 163.31,70.43 161.69,72.44 160.13,74.5 158.65,76.62 157.24,78.79 155.91,81 154.66,83.26 153.49,85.56 152.4,87.9 151.39,90.28 150.46,92.69 149.62,95.13 148.87,97.6 148.2,100.1 147.62,102.61 147.12,105.15 146.72,107.7 146.41,110.26 146.18,112.84 146.05,115.42 146,118 146.05,120.58 146.18,123.16 146.41,125.74 146.72,128.3 147.12,130.85 147.62,133.39 148.2,135.9 148.87,138.4 149.62,140.87 150.46,143.31 151.39,145.72 152.4,148.1 153.49,150.44 154.66,152.74 155.91,155 157.24,157.21 158.65,159.38 160.13,161.5 161.69,163.56 163.31,165.57 165.01,167.52 166.77,169.4 168.6,171.23 170.48,172.99 172.43,174.69 174.44,176.31 176.5,177.87 178.62,179.35 180.79,180.76 183,182.09 185.26,183.34" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<line x1="6" y1="118" x2="414" y2="118" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="127.57" y1="44.65" x2="220" y2="118" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="26" y1="118" x2="162.03" y2="72" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="104.61,91.42 98.18,97.39 95.88,90.57" fill="#111111"/>
+<line x1="162.03" y1="72" x2="312.31" y2="118" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="248.51,98.47 239.81,99.57 241.92,92.69" fill="#111111"/>
+<line x1="26" y1="118" x2="146" y2="118" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="90,118 82,121.6 82,114.4" fill="#111111"/>
+<line x1="166" y1="118" x2="312.31" y2="118" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="260.71,118 252.71,121.6 252.71,114.4" fill="#111111"/>
+<path d="M 144.8 58.32 A 22 22 0 0 0 141.19 79.05" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 185.53 90.65 A 30 30 0 0 0 190.72 80.78" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64 118 A 38 38 0 0 0 62 105.83" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 204.33 105.57 A 20 20 0 0 0 200 118" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 268.33 104.54 A 46 46 0 0 0 266.31 118" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="26" cy="118" r="2.4" fill="#111111"/>
+<circle cx="220" cy="118" r="2.4" fill="#111111"/>
+<circle cx="312.31" cy="118" r="2.4" fill="#111111"/>
+<line x1="26" y1="192" x2="146" y2="192" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="146,192 138,195.6 138,188.4" fill="#111111"/>
+<polygon points="26,192 34,188.4 34,195.6" fill="#111111"/>
+<line x1="146" y1="192" x2="312.31" y2="192" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="312.31,192 304.31,195.6 304.31,188.4" fill="#111111"/>
+<polygon points="146,192 154,188.4 154,195.6" fill="#111111"/>
+<line x1="146" y1="168" x2="220" y2="168" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="220,168 212,171.6 212,164.4" fill="#111111"/>
+<polygon points="146,168 154,164.4 154,171.6" fill="#111111"/>
+<line x1="146" y1="140" x2="146" y2="196" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="131.49" y="71.18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="196.56" y="94.65" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="72.38" y="114.87" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">α</text>
+<text x="191.67" y="112.63" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">γ</text>
+<text x="256.93" y="114.21" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">β</text>
+<text x="26" y="135" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="220" y="135" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="312.31" y="135" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="137" y="135" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="164.03" y="62" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="30" y="34" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="396" y="48" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="86" y="187" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u</text>
+<text x="259.16" y="187" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v</text>
+<text x="183" y="163" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+</svg>

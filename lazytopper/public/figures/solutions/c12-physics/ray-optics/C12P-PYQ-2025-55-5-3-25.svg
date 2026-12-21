@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Path of the ray through the prism on the plane mirror</title>
+<desc>Right-angled prism ABC, 60° at A and 90° at B, with CB on a plane mirror. The ray enters AC normally, meets AB at 60° and is totally internally reflected, goes down to the plane mirror, is reflected and leaves AC normally, antiparallel to the incident ray.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<polygon points="340,50 80.19,200 340,200" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="306" y1="128" x2="374" y2="128" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 330 110.68 A 20 20 0 0 0 320 128" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 320 128 A 20 20 0 0 0 330 145.32" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="286.23" y1="34.86" x2="306.23" y2="69.5" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="299.23,57.38 292.11,52.25 298.34,48.65" fill="#111111"/>
+<line x1="306.23" y1="69.5" x2="340" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="326.8,105.14 319.68,100.01 325.92,96.41" fill="#111111"/>
+<line x1="340" y1="128" x2="298.43" y2="200" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="315.14,171.06 316.02,162.34 322.25,165.94" fill="#111111"/>
+<line x1="298.43" y1="200" x2="243.87" y2="105.5" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="266.42,144.56 273.54,149.69 267.31,153.29" fill="#111111"/>
+<line x1="243.87" y1="105.5" x2="206.87" y2="41.41" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="221.52,66.79 228.64,71.92 222.4,75.52" fill="#111111"/>
+<line x1="84.19" y1="200" x2="80.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="92.19" y1="200" x2="88.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="100.19" y1="200" x2="96.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="108.19" y1="200" x2="104.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="116.19" y1="200" x2="112.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="124.19" y1="200" x2="120.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="132.19" y1="200" x2="128.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="140.19" y1="200" x2="136.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="148.19" y1="200" x2="144.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="156.19" y1="200" x2="152.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="164.19" y1="200" x2="160.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="172.19" y1="200" x2="168.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="180.19" y1="200" x2="176.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="188.19" y1="200" x2="184.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="196.19" y1="200" x2="192.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="204.19" y1="200" x2="200.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="212.19" y1="200" x2="208.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="220.19" y1="200" x2="216.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="228.19" y1="200" x2="224.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="236.19" y1="200" x2="232.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="244.19" y1="200" x2="240.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="252.19" y1="200" x2="248.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="260.19" y1="200" x2="256.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="268.19" y1="200" x2="264.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="276.19" y1="200" x2="272.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="284.19" y1="200" x2="280.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="292.19" y1="200" x2="288.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="300.19" y1="200" x2="296.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="308.19" y1="200" x2="304.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="316.19" y1="200" x2="312.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="324.19" y1="200" x2="320.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="332.19" y1="200" x2="328.19" y2="206" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polyline points="313.15,65.5 317.15,72.43 310.23,76.43" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="250.8,101.5 246.8,94.57 239.87,98.57" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<text x="310.56" y="115.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="310.56" y="149.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="340" y="42" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="354" y="206" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="70.19" y="204" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="350" y="114" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+<text x="200" y="226" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">plane mirror</text>
+</svg>

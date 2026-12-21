@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Conductivity of a semiconductor against temperature</title>
+<desc>Graph of conductivity σ against temperature T: a curve that rises more and more steeply.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="66" y1="178" x2="368" y2="178" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,178 360,181.6 360,174.4" fill="#111111"/>
+<line x1="66" y1="178" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="66,172.89 68.9,172.71 71.8,172.53 74.7,172.34 77.6,172.15 80.5,171.95 83.4,171.74 86.3,171.52 89.2,171.3 92.1,171.07 95,170.83 97.9,170.58 100.8,170.32 103.7,170.06 106.6,169.79 109.5,169.5 112.4,169.21 115.3,168.91 118.2,168.59 121.1,168.27 124,167.93 126.9,167.59 129.8,167.23 132.7,166.86 135.6,166.47 138.5,166.07 141.4,165.66 144.3,165.24 147.2,164.8 150.1,164.34 153,163.87 155.9,163.39 158.8,162.88 161.7,162.36 164.6,161.82 167.5,161.26 170.4,160.69 173.3,160.09 176.2,159.47 179.1,158.83 182,158.17 184.9,157.49 187.8,156.78 190.7,156.05 193.6,155.29 196.5,154.51 199.4,153.7 202.3,152.86 205.2,151.99 208.1,151.1 211,150.17 213.9,149.21 216.8,148.22 219.7,147.19 222.6,146.13 225.5,145.03 228.4,143.89 231.3,142.72 234.2,141.5 237.1,140.24 240,138.94 242.9,137.59 245.8,136.2 248.7,134.76 251.6,133.27 254.5,131.73 257.4,130.13 260.3,128.48 263.2,126.77 266.1,125.01 269,123.18 271.9,121.29 274.8,119.33 277.7,117.31 280.6,115.22 283.5,113.05 286.4,110.81 289.3,108.5 292.2,106.1 295.1,103.62 298,101.06 300.9,98.4 303.8,95.66 306.7,92.82 309.6,89.88 312.5,86.85 315.4,83.7 318.3,80.45 321.2,77.09 324.1,73.61 327,70.01 329.9,66.29 332.8,62.43 335.7,58.45 338.6,54.33 341.5,50.06 344.4,45.65" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="368" y="195" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Temperature T</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Conductivity σ</text>
+<text x="60" y="192" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+</svg>

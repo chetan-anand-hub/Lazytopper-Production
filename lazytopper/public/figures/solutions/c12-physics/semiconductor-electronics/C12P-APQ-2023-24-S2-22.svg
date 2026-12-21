@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="214" viewBox="0 0 420 214" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Output waveform across R</title>
+<desc>Graph of voltage across R against time: square pulses of +5 V during the positive half-cycles and 0 V during the negative half-cycles.</desc>
+<rect width="420" height="214" fill="#ffffff"/>
+<line x1="66" y1="162" x2="370" y2="162" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="370,162 362,165.6 362,158.4" fill="#111111"/>
+<line x1="66" y1="162" x2="66" y2="22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,22 69.6,30 62.4,30" fill="#111111"/>
+<polyline points="66,50.7 132.36,50.7 132.36,162 198.73,162 198.73,50.7 265.09,50.7 265.09,162 331.45,162" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="66" y1="50.7" x2="67.33" y2="50.7" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="370" y="179" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">t</text>
+<text x="75" y="27" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Voltage across R</text>
+<text x="60" y="176" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="60" y="54.7" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+5 V</text>
+<text x="60" y="161" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">0 V</text>
+</svg>

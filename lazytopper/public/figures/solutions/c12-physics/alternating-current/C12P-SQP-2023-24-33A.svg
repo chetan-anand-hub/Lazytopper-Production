@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="196" viewBox="0 0 420 196" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Inductive and capacitive reactance against frequency</title>
+<desc>Two graphs against frequency f: XL is a straight line through the origin and XC is a falling hyperbola.</desc>
+<rect width="420" height="196" fill="#ffffff"/>
+<line x1="38" y1="138" x2="188" y2="138" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="188,138 180,141.6 180,134.4" fill="#111111"/>
+<line x1="38" y1="138" x2="38" y2="22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="38,22 41.6,30 34.4,30" fill="#111111"/>
+<polyline points="38,138 104.24,95.57 170.48,53.14" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="252" y1="138" x2="402" y2="138" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="402,138 394,141.6 394,134.4" fill="#111111"/>
+<line x1="252" y1="138" x2="252" y2="22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="252,22 255.6,30 248.4,30" fill="#111111"/>
+<polyline points="263.87,41.26 265.12,50.52 266.38,58.16 267.64,64.57 268.89,70.04 270.15,74.74 271.41,78.84 272.66,82.43 273.92,85.62 275.18,88.46 276.43,91.01 277.69,93.3 278.94,95.39 280.2,97.29 281.46,99.02 282.71,100.62 283.97,102.09 285.23,103.44 286.48,104.7 287.74,105.87 289,106.96 290.25,107.98 291.51,108.94 292.76,109.83 294.02,110.68 295.28,111.47 296.53,112.22 297.79,112.93 299.05,113.6 300.3,114.23 301.56,114.83 302.82,115.41 304.07,115.95 305.33,116.47 306.58,116.97 307.84,117.44 309.1,117.89 310.35,118.32 311.61,118.74 312.87,119.14 314.12,119.52 315.38,119.88 316.64,120.24 317.89,120.58 319.15,120.9 320.4,121.22 321.66,121.52 322.92,121.81 324.17,122.09 325.43,122.36 326.69,122.63 327.94,122.88 329.2,123.13 330.46,123.37 331.71,123.6 332.97,123.82 334.23,124.04 335.48,124.25 336.74,124.45 337.99,124.65 339.25,124.84 340.51,125.03 341.76,125.21 343.02,125.39 344.28,125.56 345.53,125.72 346.79,125.89 348.05,126.05 349.3,126.2 350.56,126.35 351.81,126.5 353.07,126.64 354.33,126.78 355.58,126.92 356.84,127.05 358.1,127.18 359.35,127.3 360.61,127.43 361.87,127.55 363.12,127.67 364.38,127.78 365.63,127.9 366.89,128.01 368.15,128.11 369.4,128.22 370.66,128.32 371.92,128.43 373.17,128.52 374.43,128.62 375.69,128.72 376.94,128.81 378.2,128.9 379.45,128.99 380.71,129.08 381.97,129.17 383.22,129.25 384.48,129.33" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="188" y="155" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f</text>
+<text x="47" y="27" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">X<tspan dy="3.12" font-size="9.62">L</tspan></text>
+<text x="32" y="152" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="107" y="184" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">inductive reactance</text>
+<text x="402" y="155" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f</text>
+<text x="261" y="27" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">X<tspan dy="3.12" font-size="9.62">C</tspan></text>
+<text x="246" y="152" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="321" y="184" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">capacitive reactance</text>
+</svg>

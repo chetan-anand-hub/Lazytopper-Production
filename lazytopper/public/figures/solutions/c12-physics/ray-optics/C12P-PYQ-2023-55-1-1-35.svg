@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Ray entering an equilateral prism normally: total internal reflection at AC</title>
+<desc>Equilateral prism ABC. The ray enters face AB normally and is not bent. It meets face AC at an angle of incidence of 60°, more than the critical angle, is totally internally reflected at 60° and leaves the base BC normally.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<polygon points="210,26 110,199.21 310,199.21" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="240.56" y1="146.92" x2="299.44" y2="112.92" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 252.68 119.92 A 20 20 0 0 0 252.68 139.92" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 252.68 139.92 A 20 20 0 0 0 270 149.92" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="110.72" y1="37.96" x2="180" y2="77.96" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="152.29,61.96 143.56,61.08 147.16,54.84" fill="#111111"/>
+<line x1="180" y1="77.96" x2="270" y2="129.92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="232.96,108.54 224.24,107.66 227.84,101.42" fill="#111111"/>
+<line x1="270" y1="129.92" x2="270" y2="199.21" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="270,172.03 266.4,164.03 273.6,164.03" fill="#111111"/>
+<line x1="270" y1="199.21" x2="270" y2="247.21" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="270,229.61 266.4,221.61 273.6,221.61" fill="#111111"/>
+<polyline points="184,71.03 190.93,75.03 186.93,81.96" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="262,199.21 262,191.21 270,191.21" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<text x="236" y="134.42" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="253" y="163.87" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="210" y="19" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="102" y="212.21" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="319" y="212.21" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="308" y="131.92" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Plane wavefront refracted by a convex lens</title>
+<desc>Plane wavefronts fall on a convex lens. The refracted wavefronts are spherical and converge to the focus F.</desc>
+<rect width="420" height="190" fill="#ffffff"/>
+<line x1="8" y1="92" x2="412" y2="92" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 170 26 Q 196 92 170 158 Q 144 92 170 26 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="44" y1="36" x2="44" y2="148" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="74" y1="36" x2="74" y2="148" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="104" y1="36" x2="104" y2="148" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="14" y1="46" x2="170" y2="46" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="74.16,46 66.16,49.6 66.16,42.4" fill="#111111"/>
+<line x1="170" y1="46" x2="364" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="294.17,75.44 285.56,77.1 287.22,70.09" fill="#111111"/>
+<line x1="14" y1="138" x2="170" y2="138" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="74.16,138 66.16,141.6 66.16,134.4" fill="#111111"/>
+<line x1="170" y1="138" x2="364" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="294.17,108.56 287.22,113.91 285.56,106.9" fill="#111111"/>
+<polyline points="209.06,52.07 208.11,55.99 207.25,59.93 206.49,63.9 205.83,67.88 205.27,71.87 204.81,75.88 204.46,79.9 204.2,83.93 204.05,87.96 204,92 204.05,96.04 204.2,100.07 204.46,104.1 204.81,108.12 205.27,112.13 205.83,116.12 206.49,120.1 207.25,124.07 208.11,128.01 209.06,131.93" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="249.73,62.55 249.03,65.44 248.39,68.35 247.83,71.27 247.35,74.21 246.94,77.16 246.6,80.11 246.34,83.08 246.15,86.05 246.04,89.02 246,92 246.04,94.98 246.15,97.95 246.34,100.92 246.6,103.89 246.94,106.84 247.35,109.79 247.83,112.73 248.39,115.65 249.03,118.56 249.73,121.45" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="290.41,73.03 289.95,74.89 289.54,76.77 289.18,78.65 288.87,80.54 288.6,82.44 288.39,84.34 288.22,86.25 288.1,88.17 288.02,90.08 288,92 288.02,93.92 288.1,95.83 288.22,97.75 288.39,99.66 288.6,101.56 288.87,103.46 289.18,105.35 289.54,107.23 289.95,109.11 290.41,110.97" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="327.2,82.52 326.98,83.45 326.77,84.38 326.59,85.33 326.43,86.27 326.3,87.22 326.19,88.17 326.11,89.13 326.05,90.08 326.01,91.04 326,92 326.01,92.96 326.05,93.92 326.11,94.87 326.19,95.83 326.3,96.78 326.43,97.73 326.59,98.67 326.77,99.62 326.98,100.55 327.2,101.48" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="364" cy="92" r="2.6" fill="#111111"/>
+<line x1="170" y1="152" x2="364" y2="152" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="364,152 356,155.6 356,148.4" fill="#111111"/>
+<polygon points="170,152 178,148.4 178,155.6" fill="#111111"/>
+<line x1="364" y1="116" x2="364" y2="156" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="368" y="110" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F</text>
+<text x="267" y="147" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f</text>
+<text x="74" y="22" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">plane wavefronts</text>
+<text x="292" y="22" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">spherical wavefronts</text>
+<text x="170" y="178" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">convex lens</text>
+</svg>

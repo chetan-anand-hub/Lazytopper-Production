@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Apparent depth against real depth</title>
+<desc>Graph with real depth on the horizontal axis and apparent depth on the vertical axis: a straight line through the origin with slope 1/μ, less than 1.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="60" y1="180" x2="342" y2="180" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="342,180 334,183.6 334,176.4" fill="#111111"/>
+<line x1="60" y1="180" x2="60" y2="18" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="60,18 63.6,26 56.4,26" fill="#111111"/>
+<polyline points="60,180 62.7,178.57 65.4,177.14 68.1,175.71 70.8,174.29 73.5,172.86 76.2,171.43 78.9,170 81.6,168.57 84.3,167.14 87,165.71 89.7,164.29 92.4,162.86 95.1,161.43 97.8,160 100.5,158.57 103.2,157.14 105.9,155.71 108.6,154.29 111.3,152.86 114,151.43 116.7,150 119.4,148.57 122.1,147.14 124.8,145.71 127.5,144.29 130.2,142.86 132.9,141.43 135.6,140 138.3,138.57 141,137.14 143.7,135.71 146.4,134.29 149.1,132.86 151.8,131.43 154.5,130 157.2,128.57 159.9,127.14 162.6,125.71 165.3,124.29 168,122.86 170.7,121.43 173.4,120 176.1,118.57 178.8,117.14 181.5,115.71 184.2,114.29 186.9,112.86 189.6,111.43 192.3,110 195,108.57 197.7,107.14 200.4,105.71 203.1,104.29 205.8,102.86 208.5,101.43 211.2,100 213.9,98.57 216.6,97.14 219.3,95.71 222,94.29 224.7,92.86 227.4,91.43 230.1,90 232.8,88.57 235.5,87.14 238.2,85.71 240.9,84.29 243.6,82.86 246.3,81.43 249,80 251.7,78.57 254.4,77.14 257.1,75.71 259.8,74.29 262.5,72.86 265.2,71.43 267.9,70 270.6,68.57 273.3,67.14 276,65.71 278.7,64.29 281.4,62.86 284.1,61.43 286.8,60 289.5,58.57 292.2,57.14 294.9,55.71 297.6,54.29 300.3,52.86 303,51.43 305.7,50 308.4,48.57 311.1,47.14 313.8,45.71 316.5,44.29 319.2,42.86" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="342" y="197" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Real depth</text>
+<text x="69" y="23" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Apparent depth</text>
+<text x="54" y="194" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="265.8" y="94" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">slope = 1/μ</text>
+</svg>

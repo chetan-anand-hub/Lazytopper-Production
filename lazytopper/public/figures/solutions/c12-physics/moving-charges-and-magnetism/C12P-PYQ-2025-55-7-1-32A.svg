@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Moving coil galvanometer</title>
+<desc>A rectangular coil on a pivot round a soft-iron core between the concave poles N and S of a permanent magnet. The field lines are radial. A spring Sp is below the coil and a pointer moves over a scale.</desc>
+<rect width="420" height="300" fill="#ffffff"/>
+<path d="M 40 104 L 132 104 A 100 100 0 0 0 132 232 L 40 232 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 380 104 L 288 104 A 100 100 0 0 1 288 232 L 380 232 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="125.95" y1="130.58" x2="173.46" y2="151.73" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="158.11,144.9 149.34,144.93 152.27,138.35" fill="#111111"/>
+<line x1="246.54" y1="184.27" x2="294.05" y2="205.42" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="278.7,198.59 269.93,198.62 272.85,192.04" fill="#111111"/>
+<line x1="118.9" y1="155.2" x2="170.39" y2="162.43" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="153.75,160.09 145.33,162.55 146.33,155.42" fill="#111111"/>
+<line x1="249.61" y1="173.57" x2="301.1" y2="180.8" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="284.47,178.47 276.04,180.92 277.05,173.79" fill="#111111"/>
+<line x1="118.9" y1="180.8" x2="170.39" y2="173.57" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="153.75,175.91 146.33,180.58 145.33,173.45" fill="#111111"/>
+<line x1="249.61" y1="162.43" x2="301.1" y2="155.2" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="284.47,157.53 277.05,162.21 276.04,155.08" fill="#111111"/>
+<line x1="125.95" y1="205.42" x2="173.46" y2="184.27" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="158.11,191.1 152.27,197.65 149.34,191.07" fill="#111111"/>
+<line x1="246.54" y1="151.73" x2="294.05" y2="130.58" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="278.7,137.41 272.85,143.96 269.93,137.38" fill="#111111"/>
+<circle cx="210" cy="168" r="34" fill="#aeb5bf" stroke="#111111" stroke-width="1.8"/>
+<polyline points="166,114 254,114 254,222 166,222 166,114" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="210" y1="114" x2="210" y2="84" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="210" y1="222" x2="210" y2="246" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<circle cx="210" cy="84" r="3.6" fill="#111111"/>
+<path d="M 196 246 L 224 251 L 196 256 L 224 261 L 196 266" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 159.77 55 A 58 58 0 0 1 260.23 55" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="260.23" y1="55" x2="266.29" y2="51.5" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="251.01" y1="42.99" x2="255.96" y2="38.04" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="239" y1="33.77" x2="242.5" y2="27.71" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="225.01" y1="27.98" x2="226.82" y2="21.21" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="210" y1="26" x2="210" y2="19" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="194.99" y1="27.98" x2="193.18" y2="21.21" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="181" y1="33.77" x2="177.5" y2="27.71" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="168.99" y1="42.99" x2="164.04" y2="38.04" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="159.77" y1="55" x2="153.71" y2="51.5" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="210" y1="84" x2="231.96" y2="34.67" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="231.96,34.67 232,43.44 225.42,40.51" fill="#111111"/>
+<line x1="148" y1="74" x2="214" y2="70" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="214,70 206.23,74.08 205.8,66.89" fill="#111111"/>
+<line x1="272" y1="92" x2="250" y2="112" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="250,112 253.5,103.95 258.34,109.28" fill="#111111"/>
+<line x1="288" y1="256" x2="228" y2="192" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="228,192 236.1,195.37 230.85,200.3" fill="#111111"/>
+<line x1="180" y1="258" x2="196" y2="256" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="196,256 188.51,260.56 187.62,253.42" fill="#111111"/>
+<line x1="170" y1="95" x2="205" y2="88" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="205,88 197.86,93.1 196.45,86.04" fill="#111111"/>
+<text x="74" y="174" font-size="20" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N</text>
+<text x="346" y="174" font-size="20" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S</text>
+<text x="276" y="44" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Scale</text>
+<text x="146" y="76" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pointer</text>
+<text x="274" y="92" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Coil</text>
+<text x="290" y="262" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Soft-iron core</text>
+<text x="178" y="262" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Spring (Sp)</text>
+<text x="120" y="96" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Permanent magnet</text>
+<text x="168" y="98" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pivot</text>
+<text x="210" y="292" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">uniform radial magnetic field</text>
+</svg>

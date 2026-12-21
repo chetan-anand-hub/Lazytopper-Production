@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Gaussian cylinder through a charged plane sheet</title>
+<desc>An infinite plane sheet of surface charge density σ with a cylinder of cross-section A passing through it. The field E points away from the sheet on both sides, normal to the end faces.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<polygon points="186,46 234,14 234,176 186,208" fill="#dfe3e9" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<path d="M 106 78 L 190 78 M 106 146 L 190 146 M 230 78 L 314 78 M 230 146 L 314 146" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 78 L 230 78 M 190 146 L 230 146" fill="none" stroke="#555555" stroke-width="1.1" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 106 78 A 11 34 0 0 0 106 146 A 11 34 0 0 0 106 78" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 314 78 A 11 34 0 0 0 314 146 A 11 34 0 0 0 314 78" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 210 78 A 11 34 0 0 0 210 146 A 11 34 0 0 0 210 78" fill="#b9c0ca" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="316" y1="112" x2="376" y2="112" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="376,112 368,115.6 368,108.4" fill="#111111"/>
+<line x1="104" y1="112" x2="44" y2="112" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="44,112 52,108.4 52,115.6" fill="#111111"/>
+<text x="198" y="64" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="222" y="46" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="198" y="176" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="222" y="160" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="222" y="74" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="198" y="158" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="348" y="104" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="72" y="104" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="106" y="163" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="314" y="163" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="240" y="200" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">σ</text>
+<text x="210" y="230" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">uniformly charged infinite plane sheet</text>
+</svg>

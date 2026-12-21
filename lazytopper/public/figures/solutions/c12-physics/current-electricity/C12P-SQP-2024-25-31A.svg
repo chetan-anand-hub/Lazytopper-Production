@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>V against I bending away from the ohmic line</title>
+<desc>Graph of V against I. The curve follows a dashed straight line at small I and bends below it at large I.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="66" y1="178" x2="368" y2="178" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,178 360,181.6 360,174.4" fill="#111111"/>
+<line x1="66" y1="178" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="66,178 205.2,118.43 344.4,58.86" fill="none" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polyline points="66,178 68.84,176.78 71.68,175.57 74.52,174.36 77.36,173.14 80.2,171.93 83.04,170.72 85.88,169.51 88.72,168.3 91.56,167.09 94.4,165.88 97.24,164.68 100.08,163.48 102.91,162.28 105.75,161.08 108.59,159.89 111.43,158.7 114.27,157.51 117.11,156.33 119.95,155.15 122.79,153.97 125.63,152.8 128.47,151.63 131.31,150.47 134.15,149.31 136.99,148.16 139.83,147.01 142.67,145.87 145.51,144.73 148.35,143.6 151.19,142.47 154.03,141.35 156.87,140.24 159.71,139.13 162.55,138.03 165.39,136.94 168.23,135.85 171.06,134.78 173.9,133.7 176.74,132.64 179.58,131.59 182.42,130.54 185.26,129.5 188.1,128.47 190.94,127.45 193.78,126.44 196.62,125.44 199.46,124.45 202.3,123.46 205.14,122.49 207.98,121.53 210.82,120.57 213.66,119.63 216.5,118.7 219.34,117.78 222.18,116.87 225.02,115.97 227.86,115.08 230.7,114.21 233.54,113.34 236.38,112.49 239.21,111.65 242.05,110.83 244.89,110.01 247.73,109.21 250.57,108.43 253.41,107.65 256.25,106.89 259.09,106.14 261.93,105.41 264.77,104.69 267.61,103.99 270.45,103.3 273.29,102.62 276.13,101.96 278.97,101.32 281.81,100.69 284.65,100.08 287.49,99.48 290.33,98.9 293.17,98.33 296.01,97.78 298.85,97.25 301.69,96.74 304.52,96.24 307.36,95.76 310.2,95.29 313.04,94.85 315.88,94.42 318.72,94.01 321.56,93.62 324.4,93.24 327.24,92.89 330.08,92.55 332.92,92.24 335.76,91.94 338.6,91.66" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="368" y="195" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V</text>
+<text x="60" y="192" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="228.4" y="87.48" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">straight (ohmic) line</text>
+</svg>

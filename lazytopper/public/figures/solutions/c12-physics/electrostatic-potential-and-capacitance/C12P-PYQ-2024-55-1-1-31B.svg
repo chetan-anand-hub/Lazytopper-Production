@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="130" viewBox="0 0 420 130" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Dipole along the x-axis and the point P</title>
+<desc>Charge −q at x = −a and +q at x = +a, with the origin O midway and the dipole moment p along +x. P is at distance x from O on the x-axis. The unit vector î points along +x.</desc>
+<rect width="420" height="130" fill="#ffffff"/>
+<line x1="20" y1="56" x2="404" y2="56" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="404,56 396,59.6 396,52.4" fill="#111111"/>
+<circle cx="70" cy="56" r="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle cx="150" cy="56" r="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle cx="110" cy="56" r="2.6" fill="#111111"/>
+<circle cx="330" cy="56" r="3.4" fill="#111111"/>
+<line x1="70" y1="104" x2="150" y2="104" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="150,104 142,107.6 142,100.4" fill="#111111"/>
+<polygon points="70,104 78,100.4 78,107.6" fill="#111111"/>
+<line x1="110" y1="124" x2="330" y2="124" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="330,124 322,127.6 322,120.4" fill="#111111"/>
+<polygon points="110,124 118,120.4 118,127.6" fill="#111111"/>
+<line x1="200" y1="28" x2="240" y2="28" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="240,28 232,31.6 232,24.4" fill="#111111"/>
+<line x1="84" y1="82" x2="136" y2="82" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="136,82 128,85.6 128,78.4" fill="#111111"/>
+<text x="404" y="74" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x</text>
+<text x="70" y="60.5" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−q</text>
+<text x="150" y="60.5" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+q</text>
+<text x="110" y="74" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="330" y="46" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="70" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x = −a</text>
+<text x="150" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x = +a</text>
+<text x="110" y="99" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2a</text>
+<text x="260" y="119" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x</text>
+<text x="246" y="33" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">î</text>
+<text x="142" y="87" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+</svg>

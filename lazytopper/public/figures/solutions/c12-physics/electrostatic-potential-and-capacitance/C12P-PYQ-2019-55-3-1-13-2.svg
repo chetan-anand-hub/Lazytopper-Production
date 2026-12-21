@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="224" viewBox="0 0 420 224" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Dielectric in an external field</title>
+<desc>A dielectric slab in an external field E. Its atomic dipoles line up along E, giving a polarisation P along E.</desc>
+<rect width="420" height="224" fill="#ffffff"/>
+<polygon points="130,28 290,28 290,180 130,180" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="36" y1="44" x2="130" y2="44" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="91.7,44 83.7,47.6 83.7,40.4" fill="#111111"/>
+<line x1="290" y1="44" x2="384" y2="44" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="345.7,44 337.7,47.6 337.7,40.4" fill="#111111"/>
+<path d="M 152 37 L 176 37 A 7 7 0 0 1 176 51 L 152 51 A 7 7 0 0 1 152 37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 198 37 L 222 37 A 7 7 0 0 1 222 51 L 198 51 A 7 7 0 0 1 198 37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244 37 L 268 37 A 7 7 0 0 1 268 51 L 244 51 A 7 7 0 0 1 244 37 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="36" y1="74" x2="130" y2="74" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="91.7,74 83.7,77.6 83.7,70.4" fill="#111111"/>
+<line x1="290" y1="74" x2="384" y2="74" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="345.7,74 337.7,77.6 337.7,70.4" fill="#111111"/>
+<path d="M 152 67 L 176 67 A 7 7 0 0 1 176 81 L 152 81 A 7 7 0 0 1 152 67 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 198 67 L 222 67 A 7 7 0 0 1 222 81 L 198 81 A 7 7 0 0 1 198 67 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244 67 L 268 67 A 7 7 0 0 1 268 81 L 244 81 A 7 7 0 0 1 244 67 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="36" y1="104" x2="130" y2="104" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="91.7,104 83.7,107.6 83.7,100.4" fill="#111111"/>
+<line x1="290" y1="104" x2="384" y2="104" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="345.7,104 337.7,107.6 337.7,100.4" fill="#111111"/>
+<path d="M 152 97 L 176 97 A 7 7 0 0 1 176 111 L 152 111 A 7 7 0 0 1 152 97 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 198 97 L 222 97 A 7 7 0 0 1 222 111 L 198 111 A 7 7 0 0 1 198 97 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244 97 L 268 97 A 7 7 0 0 1 268 111 L 244 111 A 7 7 0 0 1 244 97 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="36" y1="134" x2="130" y2="134" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="91.7,134 83.7,137.6 83.7,130.4" fill="#111111"/>
+<line x1="290" y1="134" x2="384" y2="134" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="345.7,134 337.7,137.6 337.7,130.4" fill="#111111"/>
+<path d="M 152 127 L 176 127 A 7 7 0 0 1 176 141 L 152 141 A 7 7 0 0 1 152 127 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 198 127 L 222 127 A 7 7 0 0 1 222 141 L 198 141 A 7 7 0 0 1 198 127 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244 127 L 268 127 A 7 7 0 0 1 268 141 L 244 141 A 7 7 0 0 1 244 127 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="36" y1="164" x2="130" y2="164" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="91.7,164 83.7,167.6 83.7,160.4" fill="#111111"/>
+<line x1="290" y1="164" x2="384" y2="164" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="345.7,164 337.7,167.6 337.7,160.4" fill="#111111"/>
+<path d="M 152 157 L 176 157 A 7 7 0 0 1 176 171 L 152 171 A 7 7 0 0 1 152 157 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 198 157 L 222 157 A 7 7 0 0 1 222 171 L 198 171 A 7 7 0 0 1 198 157 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244 157 L 268 157 A 7 7 0 0 1 268 171 L 244 171 A 7 7 0 0 1 244 157 Z" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="170" y1="194" x2="250" y2="194" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="250,194 242,197.6 242,190.4" fill="#111111"/>
+<text x="154" y="48" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="174" y="48" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="200" y="48" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="220" y="48" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="246" y="48" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="266" y="48" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="154" y="78" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="174" y="78" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="200" y="78" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="220" y="78" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="246" y="78" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="266" y="78" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="154" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="174" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="200" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="220" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="246" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="266" y="108" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="154" y="138" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="174" y="138" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="200" y="138" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="220" y="138" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="246" y="138" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="266" y="138" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="154" y="168" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="174" y="168" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="200" y="168" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="220" y="168" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="246" y="168" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="266" y="168" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="82" y="22" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">external field E</text>
+<text x="258" y="198" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="210" y="216" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dielectric: dipoles aligned along E</text>
+</svg>

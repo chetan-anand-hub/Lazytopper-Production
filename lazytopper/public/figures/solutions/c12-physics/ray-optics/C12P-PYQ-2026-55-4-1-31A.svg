@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Path of the ray QP through the equilateral prism</title>
+<desc>Equilateral prism ABC with base BC horizontal. The ray QP enters BC normally at P, meets AC at an angle of incidence of 60°, is totally internally reflected and leaves face AB normally.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<polygon points="210,26 110,199.21 310,199.21" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="216.56" y1="105.35" x2="275.44" y2="71.35" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 228.68 98.35 A 20 20 0 0 0 246 108.35" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 228.68 78.35 A 20 20 0 0 0 228.68 98.35" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="246" y1="254" x2="246" y2="199.21" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="246,219.86 249.6,227.86 242.4,227.86" fill="#111111"/>
+<line x1="246" y1="199.21" x2="246" y2="88.35" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="246,134.24 249.6,142.24 242.4,142.24" fill="#111111"/>
+<line x1="246" y1="88.35" x2="192" y2="57.18" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="212.84,69.21 221.56,70.09 217.96,76.32" fill="#111111"/>
+<line x1="192" y1="57.18" x2="131.38" y2="22.18" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="155.19,35.93 163.92,36.81 160.32,43.04" fill="#111111"/>
+<polyline points="238,199.21 238,191.21 246,191.21" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="188,64.11 194.93,68.11 198.93,61.18" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<text x="229" y="122.3" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="212" y="92.85" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="210" y="19" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="102" y="212.21" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="319" y="212.21" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="236" y="254" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Q</text>
+<text x="236" y="213.21" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="282" y="90.35" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+</svg>

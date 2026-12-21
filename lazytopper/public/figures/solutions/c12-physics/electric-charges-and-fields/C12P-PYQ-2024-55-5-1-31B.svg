@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Gaussian surface outside a charged shell (r &gt; R)</title>
+<desc>A thin spherical shell of radius R, centre O and surface charge density σ, with a dashed concentric Gaussian sphere of radius r &gt; R through the point P. E at P is radially outwards.</desc>
+<rect width="420" height="240" fill="#ffffff"/>
+<circle cx="200" cy="118" r="62" fill="none" stroke="#111111" stroke-width="3"/>
+<circle cx="200" cy="118" r="2.6" fill="#111111"/>
+<line x1="200" y1="118" x2="152.51" y2="78.15" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="152.51,78.15 160.95,80.53 156.32,86.05" fill="#111111"/>
+<circle cx="200" cy="118" r="100" fill="none" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="200" y1="118" x2="293.97" y2="83.8" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="293.97,83.8 287.68,89.92 285.22,83.15" fill="#111111"/>
+<circle cx="293.97" cy="83.8" r="3" fill="#111111"/>
+<line x1="293.97" y1="83.8" x2="339.07" y2="67.38" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="339.07,67.38 332.79,73.5 330.33,66.73" fill="#111111"/>
+<line x1="300" y1="187" x2="285.65" y2="171.52" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="285.65,171.52 293.73,174.94 288.45,179.84" fill="#111111"/>
+<text x="269.45" y="107.24" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="256.18" y="78.58" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="231.79" y="58.52" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="201.12" y="51.01" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="170.22" y="57.55" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="145.21" y="76.84" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="131.05" y="105.06" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="130.53" y="136.64" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="143.75" y="165.32" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="168.1" y="185.43" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="198.76" y="192.99" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="229.67" y="186.5" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="254.71" y="167.26" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="268.92" y="139.06" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="192" y="132" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="162.91" y="103.02" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+<text x="273.7" y="80.05" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="297.97" y="101.8" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="344.07" y="71.38" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="324" y="200" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Gaussian surface</text>
+<text x="324" y="215" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(r &gt; R)</text>
+<text x="185.41" y="37.28" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">σ</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Three equipotential surfaces of the field E = E₀ along x</title>
+<desc>Three parallel planes at right angles to the x-axis at x₁, x₂ and x₃, seen edge-on. The field points along +x and the potentials fall: V₁ &gt; V₂ &gt; V₃.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="60" y1="48" x2="356" y2="48" stroke="#555555" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="356,48 348,51.6 348,44.4" fill="#555555"/>
+<line x1="60" y1="78" x2="356" y2="78" stroke="#555555" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="356,78 348,81.6 348,74.4" fill="#555555"/>
+<line x1="60" y1="108" x2="356" y2="108" stroke="#555555" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="356,108 348,111.6 348,104.4" fill="#555555"/>
+<line x1="60" y1="138" x2="356" y2="138" stroke="#555555" stroke-width="1.1" stroke-linecap="round"/>
+<polygon points="356,138 348,141.6 348,134.4" fill="#555555"/>
+<line x1="40" y1="176" x2="386" y2="176" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="386,176 378,179.6 378,172.4" fill="#111111"/>
+<line x1="120" y1="26" x2="120" y2="176" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="200" y1="26" x2="200" y2="176" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="280" y1="26" x2="280" y2="176" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<text x="392" y="181" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x</text>
+<text x="364" y="82" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E = E<tspan dy="3.12" font-size="9.62">0</tspan></text>
+<text x="120" y="18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="120" y="193" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="200" y="18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="200" y="193" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="280" y="18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">3</tspan></text>
+<text x="280" y="193" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x<tspan dy="3.12" font-size="9.62">3</tspan></text>
+<text x="210" y="214" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">1</tspan><tspan dy="-3.12"> &gt; V</tspan><tspan dy="3.12" font-size="9.62">2</tspan><tspan dy="-3.12"> &gt; V</tspan><tspan dy="3.12" font-size="9.62">3</tspan></text>
+</svg>

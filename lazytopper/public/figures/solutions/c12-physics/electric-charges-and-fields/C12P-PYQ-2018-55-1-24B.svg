@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Electric field against distance from the line of charge</title>
+<desc>Graph of E against distance r: a rectangular hyperbola, E ∝ 1/r.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="66" y1="178" x2="368" y2="178" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,178 360,181.6 360,174.4" fill="#111111"/>
+<line x1="66" y1="178" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="93.55,39.68 96.16,51.67 98.78,61.74 101.39,70.32 104,77.73 106.62,84.18 109.23,89.85 111.84,94.87 114.45,99.36 117.07,103.38 119.68,107.01 122.29,110.31 124.91,113.31 127.52,116.06 130.13,118.58 132.75,120.91 135.36,123.06 137.97,125.05 140.58,126.91 143.2,128.64 145.81,130.25 148.42,131.77 151.04,133.19 153.65,134.52 156.26,135.78 158.88,136.97 161.49,138.09 164.1,139.16 166.71,140.16 169.33,141.12 171.94,142.03 174.55,142.9 177.17,143.72 179.78,144.51 182.39,145.26 185.01,145.98 187.62,146.67 190.23,147.33 192.84,147.96 195.46,148.56 198.07,149.15 200.68,149.71 203.3,150.25 205.91,150.76 208.52,151.26 211.14,151.74 213.75,152.21 216.36,152.66 218.98,153.09 221.59,153.51 224.2,153.91 226.81,154.3 229.43,154.68 232.04,155.05 234.65,155.41 237.27,155.75 239.88,156.08 242.49,156.41 245.11,156.72 247.72,157.03 250.33,157.33 252.94,157.62 255.56,157.9 258.17,158.17 260.78,158.44 263.4,158.7 266.01,158.95 268.62,159.19 271.24,159.43 273.85,159.67 276.46,159.89 279.07,160.12 281.69,160.33 284.3,160.54 286.91,160.75 289.53,160.95 292.14,161.15 294.75,161.34 297.37,161.53 299.98,161.71 302.59,161.89 305.2,162.07 307.82,162.24 310.43,162.41 313.04,162.58 315.66,162.74 318.27,162.89 320.88,163.05 323.5,163.2 326.11,163.35 328.72,163.5 331.33,163.64 333.95,163.78 336.56,163.92 339.17,164.05 341.79,164.18 344.4,164.31" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="368" y="195" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="60" y="192" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="164.6" y="113.76" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E ∝ 1/r</text>
+</svg>

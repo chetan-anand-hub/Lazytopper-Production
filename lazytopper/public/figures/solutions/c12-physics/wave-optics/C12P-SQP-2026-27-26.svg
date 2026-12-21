@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="286" viewBox="0 0 420 286" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Huygens' construction: refraction of a plane wavefront</title>
+<desc>Plane wavefront AB in medium 1 meets the boundary AC at angle i. While B travels to C, a distance v1t, the wavelet from A spreads in medium 2 to radius AE = v2t. The tangent CE is the refracted wavefront at angle r.</desc>
+<rect width="420" height="286" fill="#ffffff"/>
+<line x1="40" y1="140" x2="396" y2="140" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polyline points="127.66,203.07 129.87,203.81 132.11,204.48 134.37,205.06 136.65,205.57 138.95,205.99 141.26,206.34 143.58,206.6 145.91,206.79 148.24,206.89 150.58,206.91 152.91,206.85 155.24,206.71 157.57,206.48 159.88,206.18 162.19,205.79 164.47,205.33 166.75,204.78 169,204.16 171.22,203.46 173.43,202.68 175.6,201.82 177.74,200.89 179.85,199.89 181.92,198.81 183.95,197.66 185.95,196.44 187.89,195.15 189.79,193.79 191.65,192.37 193.45,190.89 195.2,189.34 196.89,187.73 198.53,186.07 200.11,184.34 201.63,182.57 203.08,180.74 204.47,178.86 205.79,176.94 207.05,174.97 208.23,172.96 209.35,170.9 210.39,168.81 211.36,166.69 212.25,164.53 213.07,162.34 213.81,160.13" fill="none" stroke="#555555" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="213.83,171.54 214.94,171.91 216.06,172.24 217.19,172.53 218.33,172.78 219.47,173 220.63,173.17 221.79,173.3 222.95,173.39 224.12,173.44 225.29,173.46 226.46,173.42 227.62,173.35 228.78,173.24 229.94,173.09 231.09,172.9 232.24,172.66 233.37,172.39 234.5,172.08 235.61,171.73 236.71,171.34 237.8,170.91 238.87,170.45 239.92,169.94 240.96,169.4 241.98,168.83 242.97,168.22 243.95,167.57 244.9,166.9 245.82,166.19 246.73,165.44 247.6,164.67 248.45,163.87 249.27,163.03 250.05,162.17 250.81,161.28 251.54,160.37 252.24,159.43 252.9,158.47 253.52,157.48 254.12,156.48 254.67,155.45 255.2,154.41 255.68,153.34 256.13,152.27 256.54,151.17 256.91,150.06" fill="none" stroke="#555555" stroke-width="1.1" stroke-linejoin="round"/>
+<line x1="85.76" y1="68.66" x2="150" y2="140" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="115.42,101.59 107.39,98.06 112.74,93.24" fill="#111111"/>
+<line x1="202.06" y1="31.23" x2="232.84" y2="65.41" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="223.2,54.71 215.18,51.17 220.53,46.36" fill="#111111"/>
+<line x1="232.84" y1="65.41" x2="300" y2="140" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="269.1,105.68 261.07,102.14 266.42,97.32" fill="#111111"/>
+<line x1="151.27" y1="58.12" x2="191.42" y2="102.71" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="174.02,83.38 165.99,79.85 171.34,75.03" fill="#111111"/>
+<line x1="191.42" y1="102.71" x2="225" y2="140" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="150" y1="140" x2="179.85" y2="199.89" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="166.71,173.52 159.92,167.97 166.36,164.76" fill="#111111"/>
+<line x1="179.85" y1="199.89" x2="202.15" y2="244.64" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="195.02,230.32 188.23,224.76 194.67,221.55" fill="#111111"/>
+<line x1="300" y1="140" x2="327.66" y2="195.49" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="318.38,176.87 311.59,171.32 318.03,168.11" fill="#111111"/>
+<line x1="225" y1="140" x2="239.92" y2="169.94" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="239.92" y1="169.94" x2="262.23" y2="214.69" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="255.09,200.37 248.3,194.82 254.74,191.61" fill="#111111"/>
+<line x1="150" y1="140" x2="232.84" y2="65.41" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="300" y1="140" x2="179.85" y2="199.89" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="150" y1="66" x2="150" y2="214" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="300" y1="66" x2="300" y2="214" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polyline points="227.64,70.09 232.32,75.3 237.52,70.61" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="176.73,193.62 182.99,190.5 186.11,196.76" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 184 140 A 34 34 0 0 0 175.27 117.25" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150 110 A 30 30 0 0 0 129.93 117.71" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 266 140 A 34 34 0 0 0 269.57 155.17" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 300 170 A 30 30 0 0 0 313.38 166.85" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190.14" y="129.09" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="136.02" y="108.09" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="258.14" y="154.35" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="308.94" y="182.46" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="141" y="156" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="234.84" y="56.41" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="309" y="134" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="172.85" y="214.89" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="8" y="128" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Medium 1 (v<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88">)</tspan></text>
+<text x="8" y="162" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Medium 2 (v<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88">)</tspan></text>
+<text x="270.05" y="98.74" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88">t</tspan></text>
+<text x="159.51" y="187.13" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88">t</tspan></text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="244" viewBox="0 0 420 244" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Equipotential surfaces of a uniform field along z</title>
+<desc>Equally spaced planes at right angles to the z-axis, seen edge-on, with the field E along z.</desc>
+<rect width="420" height="244" fill="#ffffff"/>
+<line x1="174" y1="222" x2="174" y2="20" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="174,20 177.6,28 170.4,28" fill="#111111"/>
+<line x1="60" y1="206" x2="288" y2="206" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="60" y1="164" x2="288" y2="164" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="60" y1="122" x2="288" y2="122" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="60" y1="80" x2="288" y2="80" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="60" y1="38" x2="288" y2="38" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<line x1="94" y1="218" x2="94" y2="34" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polygon points="94,34 97.6,42 90.4,42" fill="#555555"/>
+<line x1="134" y1="218" x2="134" y2="34" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polygon points="134,34 137.6,42 130.4,42" fill="#555555"/>
+<line x1="214" y1="218" x2="214" y2="34" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polygon points="214,34 217.6,42 210.4,42" fill="#555555"/>
+<line x1="254" y1="218" x2="254" y2="34" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polygon points="254,34 257.6,42 250.4,42" fill="#555555"/>
+<text x="183" y="24" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z</text>
+<text x="262" y="40" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="296" y="122" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">equal spacing</text>
+</svg>
