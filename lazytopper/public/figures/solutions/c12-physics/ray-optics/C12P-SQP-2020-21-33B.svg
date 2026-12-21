@@ -66,8 +66,7 @@
 <polygon points="175,134 177.63,142.37 170.48,141.52" fill="#111111"/>
 <line x1="340" y1="134" x2="321" y2="113" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
 <polygon points="321,113 329.04,116.52 323.7,121.35" fill="#111111"/>
-<text x="298" y="18" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary concave</text>
-<text x="298" y="200" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">mirror (objective)</text>
+<text x="312" y="18" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary concave mirror (objective)</text>
 <text x="168" y="188" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Secondary</text>
 <text x="168" y="202" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">convex mirror</text>
 <text x="382" y="76" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Eyepiece</text>

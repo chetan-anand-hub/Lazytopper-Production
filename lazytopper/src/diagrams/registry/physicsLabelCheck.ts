@@ -87,7 +87,6 @@ export const NOT_LABELS: Record<string, readonly [string, string]> = {
   "C12P-PYQ-2019-55-1-1-16B": ["t", "the time in BC = v₁t, drawn as the length v_1t"],
   "C12P-PYQ-2024-55-5-1-33A": ["τ", "the time in BC = v₁τ, drawn as the length v_1τ"],
   "C12P-PYQ-2025-55-5-2-25": ["τ", "the time in BC = vτ, drawn as the length vτ"],
-  "C12P-SQP-2023-24-31B": ["I", "'Medium I (denser)' is drawn as 'denser'"],
   "C12P-PYQ-2025-55-5-1-22": ["T", "the condition T = 0 K: the bands are drawn filled and empty as at 0 K"],
   "C12P-APQ-2023-24-S1-29": ["b", "the '(b)' of the alternative answer quoted in the step"],
   "C12P-PYQ-2019-55-1-1-25A": ["X_L X_C", "the formula for Z in the same step"],

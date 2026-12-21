@@ -3,44 +3,44 @@
 <desc>Concave mirror with object AB between the pole P and the focus F. A ray parallel to the axis is reflected through F and a ray to P is reflected at an equal angle; the reflected rays diverge. Their dashed backward extensions meet at B′ behind the mirror, giving a virtual, erect, magnified image A′B′.</desc>
 <rect width="420" height="200" fill="#ffffff"/>
 <line x1="8" y1="128" x2="276" y2="128" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="246" y1="128" x2="397.62" y2="128" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<path d="M 235.91 64 A 208 208 0 0 1 235.91 192" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="237.1" y1="188.18" x2="245.18" y2="185.44" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="239.27" y1="180.48" x2="247.24" y2="177.43" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="241.14" y1="172.7" x2="248.99" y2="169.35" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="242.71" y1="164.86" x2="250.42" y2="161.21" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="243.97" y1="156.96" x2="251.54" y2="153.01" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="244.94" y1="149.02" x2="252.34" y2="144.79" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="245.59" y1="141.05" x2="252.83" y2="136.53" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="245.94" y1="133.05" x2="253" y2="128.26" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="245.98" y1="125.06" x2="252.85" y2="120" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="245.71" y1="117.06" x2="252.38" y2="111.74" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="245.14" y1="109.08" x2="251.6" y2="103.51" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="244.26" y1="101.13" x2="250.5" y2="95.31" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="243.07" y1="93.22" x2="249.09" y2="87.17" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="241.58" y1="85.36" x2="247.36" y2="79.08" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="239.79" y1="77.56" x2="245.32" y2="71.07" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="237.7" y1="69.84" x2="242.98" y2="63.14" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="188" y1="94" x2="243.2" y2="94" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
-<polygon points="222.36,94 214.36,97.6 214.36,90.4" fill="#111111"/>
-<line x1="188" y1="94" x2="246" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
-<polygon points="226.25,116.42 217.53,115.48 221.17,109.27" fill="#111111"/>
-<line x1="243.2" y1="94" x2="133.24" y2="130.94" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
-<polygon points="178.93,115.59 185.37,109.63 187.66,116.46" fill="#111111"/>
-<line x1="246" y1="128" x2="145.93" y2="186.66" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
-<polygon points="182.51,165.22 187.59,158.07 191.23,164.28" fill="#111111"/>
-<line x1="243.2" y1="94" x2="385.62" y2="46.15" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
-<line x1="246" y1="128" x2="385.62" y2="46.15" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
-<line x1="188" y1="128" x2="188" y2="94" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
-<polygon points="188,94 191.6,102 184.4,102" fill="#111111"/>
-<line x1="385.62" y1="128" x2="385.62" y2="46.15" stroke="#111111" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
-<polygon points="385.62,46.15 389.22,54.15 382.02,54.15" fill="#111111"/>
+<line x1="246" y1="128" x2="389.13" y2="128" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 242.12 64 A 208 332.8 0 0 1 242.12 192" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="242.59" y1="68" x2="249.59" y2="73" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="243.45" y1="76" x2="250.45" y2="81" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="244.17" y1="84" x2="251.17" y2="89" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="244.78" y1="92" x2="251.78" y2="97" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.26" y1="100" x2="252.26" y2="105" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.62" y1="108" x2="252.62" y2="113" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.86" y1="116" x2="252.86" y2="121" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.98" y1="124" x2="252.98" y2="129" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.98" y1="132" x2="252.98" y2="137" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.86" y1="140" x2="252.86" y2="145" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.62" y1="148" x2="252.62" y2="153" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="245.26" y1="156" x2="252.26" y2="161" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="244.78" y1="164" x2="251.78" y2="169" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="244.17" y1="172" x2="251.17" y2="177" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="243.45" y1="180" x2="250.45" y2="185" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="242.59" y1="188" x2="249.59" y2="193" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="188" y1="100" x2="245.26" y2="100" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="223.49,100 215.49,103.6 215.49,96.4" fill="#111111"/>
+<line x1="188" y1="100" x2="246" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="226.4,118.54 217.63,118.3 220.76,111.82" fill="#111111"/>
+<line x1="245.26" y1="100" x2="133.21" y2="130" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="179.77,117.53 186.57,111.99 188.43,118.94" fill="#111111"/>
+<line x1="246" y1="128" x2="141.54" y2="178.43" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="179.72,160 185.36,153.28 188.49,159.76" fill="#111111"/>
+<line x1="245.26" y1="100" x2="377.13" y2="64.7" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="246" y1="128" x2="377.13" y2="64.7" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="188" y1="128" x2="188" y2="100" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="188,100 191.6,108 184.4,108" fill="#111111"/>
+<line x1="377.13" y1="128" x2="377.13" y2="64.7" stroke="#111111" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polygon points="377.13,64.7 380.73,72.7 373.53,72.7" fill="#111111"/>
 <circle cx="142" cy="128" r="2.4" fill="#111111"/>
 <circle cx="38" cy="128" r="2.4" fill="#111111"/>
-<text x="188" y="87" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="188" y="93" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
 <text x="188" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
-<text x="385.62" y="39.15" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B′</text>
-<text x="385.62" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A′</text>
+<text x="377.13" y="57.7" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B′</text>
+<text x="377.13" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A′</text>
 <text x="142" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F</text>
 <text x="38" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
 <text x="259" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>

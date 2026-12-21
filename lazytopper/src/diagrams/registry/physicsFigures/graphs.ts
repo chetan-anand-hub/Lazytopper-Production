@@ -114,10 +114,11 @@ function spline(P: [number, number][], k = 12): [number, number][] {
 /** Diode characteristic: an exponential forward branch, a small constant reverse current, a sharp breakdown. */
 export function diodeIV(m: Mk, o: { up: string; down: string; knee: string; br: string; xl: string; half?: boolean; rev?: boolean; fwd?: boolean }): Fig {
   const f = m(o.half ? 220 : 268);
-  const a: Axes = o.rev ? { X: [-10, 1], Y: [-9, 1.2], x: o.xl, y: o.up } : o.fwd ? { X: [0, 1.15], Y: [0, 10], x: o.xl, y: o.up } : { X: [-10, 10], Y: [-9, 10], x: o.xl, y: o.up };
+  const a: Axes = o.rev ? { X: [-10, 1], Y: [-9, 1.2], x: o.xl, y: o.up, O: false } : o.fwd ? { X: [0, 1.15], Y: [0, 10], x: o.xl, y: o.up } : { X: [-10, 10], Y: [-9, 10], x: o.xl, y: o.up, O: false };
   const v = axes(f, { x: o.fwd ? 70 : 40, y: 32, w: o.fwd ? 280 : 330, h: (o.half ? 220 : 268) - 68 }, a);
   if (o.fwd) plot(f, v, (V) => 0.0004 * (Math.exp(V / 0.0815) - 1), 0, 0.825, { n: 200 });
   else if (!o.rev) plot(f, v, (V) => 0.0004 * (Math.exp(V / 0.62) - 1), 0, 6.25, { n: 200 });
+  if (!o.fwd) f.t(v(0, 0).x + 5, v(0, 0).y + 14, "O");
   const rev: Pt[] = [];
   if (!o.fwd) {
     for (let k = 0; k <= 60; k++) {
@@ -143,12 +144,19 @@ export function diodeIV(m: Mk, o: { up: string; down: string; knee: string; br: 
 
 // ---------------------------------------------------------------- alternating current
 
+/** Tick labels under the whole graph, joined to the axis by a thin line, so that no label sits on a curve. */
+const ticksBelow = (f: Fig, v: Map2, ticks: [number, string][], bottom: number) => {
+  for (const [x, l] of ticks) {
+    f.l(v(x, 0), v(x, bottom), { w: 0.6, dash: true, colour: "#9aa2ad" }).l(add(v(x, 0), pt(0, -3)), add(v(x, 0), pt(0, 3)), { w: 1 });
+    f.t(v(x, bottom).x, v(x, bottom).y + 14, l, { a: "middle", size: 12 });
+  }
+};
 const wave2 = (o: { V: string; I: string; x: string; shift: number; ticks: [number, string][]; to: number }): Draw => (m) => {
   const f = m(230);
   const v = axes(f, { x: 52, y: 34, w: 312, h: 160 }, { X: [0, o.to * 1.13], Y: [-1.15, 1.15], x: o.x, y: `${o.V}, ${o.I}` });
   plot(f, v, (x) => Math.sin(x), 0, o.to, { n: 180 });
   plot(f, v, (x) => 0.66 * Math.sin(x + o.shift), 0, o.to, { n: 180, dash: true });
-  for (const [x, l] of o.ticks) tickX(f, v, x, l, { dy: 17, dx: Math.abs(Math.sin(x)) < 0.01 ? 11 : 0 });
+  ticksBelow(f, v, o.ticks, -1.15);
   const px = Math.PI / 2;
   f.t(v(px, 1).x + 4, v(px, 1).y - 5, o.V);
   const ix = o.shift > 0 ? 2 * Math.PI - 0.35 : Math.PI;
@@ -159,7 +167,7 @@ const PI = Math.PI;
 const WT: [number, string][] = [[PI / 2, "π/2"], [PI, "π"], [1.5 * PI, "3π/2"], [2 * PI, "2π"]];
 const TT: [number, string][] = [[PI / 2, "T/4"], [PI, "T/2"], [1.5 * PI, "3T/4"], [2 * PI, "T"]];
 /** Series LCR current amplitude against omega (omega0 = 1). */
-const res = (R: number) => (w: number) => 1 / Math.hypot(R, w - 1 / w);
+const res = (R: number) => (w: number) => (w ? 1 / Math.hypot(R, w - 1 / w) : 0);
 const AC: Record<string, Draw> = {
   "ac-lead-t": wave2({ V: "V", I: "I", x: "t", shift: PI / 2, ticks: TT, to: 2 * PI }),
   "ac-lead-wt": wave2({ V: "V", I: "I", x: "ωt", shift: PI / 2, ticks: WT, to: 2 * PI }),
@@ -191,20 +199,20 @@ const AC: Record<string, Draw> = {
     tickY(f, v, 0.8, "R");
   }),
   "resonance-wr": one({ X: [0, 2.2], Y: [0, 5.6], x: "Frequency (ω)", y: "Current (I)" }, (f, v) => {
-    plot(f, v, res(0.2), 0.08, 2.15, { n: 240 });
+    plot(f, v, res(0.2), 0, 2.15, { n: 240 });
     f.dash(v(1, 0), v(1, 5));
     tickX(f, v, 1, "ω_r");
   }),
   "resonance-two-r": one({ X: [0, 2.2], Y: [0, 5.6], x: "ω", y: "i_m" }, (f, v) => {
-    plot(f, v, res(0.2), 0.08, 2.15, { n: 240 });
-    plot(f, v, res(0.42), 0.08, 2.15, { n: 240, dash: true });
+    plot(f, v, res(0.2), 0, 2.15, { n: 240 });
+    plot(f, v, res(0.42), 0, 2.15, { n: 240, dash: true });
     f.dash(v(1, 0), v(1, 5));
     tickX(f, v, 1, "ω_0");
     f.t(v(1.12, 4.3).x, v(1.12, 4.3).y, "smaller resistance", { size: 12 }).t(v(1.27, 2.35).x, v(1.27, 2.35).y, "larger resistance", { size: 12 });
   }),
   "resonance-r1-r2": one({ X: [0, 2.2], Y: [0, 5.6], x: "Frequency", y: "Current" }, (f, v) => {
-    plot(f, v, res(0.2), 0.08, 2.15, { n: 240 });
-    plot(f, v, res(0.42), 0.08, 2.15, { n: 240, dash: true });
+    plot(f, v, res(0.2), 0, 2.15, { n: 240 });
+    plot(f, v, res(0.42), 0, 2.15, { n: 240, dash: true });
     f.dash(v(1, 0), v(1, 5));
     tickX(f, v, 1, "ω_0");
     f.t(v(1.12, 4.3).x, v(1.12, 4.3).y, "(i) R_1").t(v(1.27, 2.35).x, v(1.27, 2.35).y, "(ii) R_2").t(v(1.45, 3.4).x, v(1.45, 3.4).y, "R_1 < R_2").t(v(0, 5).x - 6, v(0, 5).y + 4, "I_{max}", { a: "end", size: 12 });
@@ -215,9 +223,9 @@ const AC: Record<string, Draw> = {
     f.dot(v(1, 0), 3).t(v(1, 0).x + 5, v(1, 0).y + 17, "f_0");
     f.t(v(1.35, -1.7).x, v(1.35, -1.7).y, "X = X_L − X_C");
   }, 240),
-  // EXEMP-7-vsa-18: peak 1 A at 1 rad/s, half-power points 0.8 and 1.2 rad/s (drawn as the row's symmetric curve).
+  // EXEMP-7-vsa-18: peak 1 A at 1 rad/s, half-power points 0.8 and 1.2 rad/s (series LCR: omega0^2 = 0.8 x 1.2, zero current at omega = 0).
   bandwidth: one({ X: [0, 2.1], Y: [0, 1.15], x: "ω (rad/s)", y: "I_{max} (A)" }, (f, v) => {
-    plot(f, v, (w) => 1 / Math.sqrt(1 + ((w - 1) / 0.2) ** 2), 0, 2.05, { n: 240 });
+    plot(f, v, (w) => (w ? 1 / Math.hypot(1, (w * w - 0.96) / (0.4 * w)) : 0), 0, 2.05, { n: 240 });
     const h = Math.SQRT1_2;
     f.dash(v(0, h), v(1.5, h)).dash(v(0.8, 0), v(0.8, h)).dash(v(1.2, 0), v(1.2, h));
     tickX(f, v, 0.8, "0.8", { dx: -5 });
@@ -305,13 +313,13 @@ const EMI: Record<string, Draw> = {
   }),
   "flux-sine": one({ X: [0, 7.2], Y: [-1.2, 1.2], x: "ωt", y: "φ" }, (f, v) => {
     plot(f, v, Math.sin, 0, 2 * PI, { n: 160 });
-    for (const [x, l] of WT) tickX(f, v, x, l, { dx: Math.abs(Math.sin(x)) < 0.01 ? 9 : 0 });
+    ticksBelow(f, v, WT, -1.2);
     tickY(f, v, 1, "BA");
     tickY(f, v, -1, "−BA");
   }),
   "emf-neg-cos": one({ X: [0, 7.2], Y: [-1.2, 1.2], x: "ωt", y: "ε" }, (f, v) => {
     plot(f, v, (x) => -Math.cos(x), 0, 2 * PI, { n: 160 });
-    for (const [x, l] of WT) tickX(f, v, x, l, { dx: Math.abs(Math.cos(x)) < 0.01 ? 11 : 0 });
+    ticksBelow(f, v, WT, -1.2);
     tickY(f, v, 1, "BAω");
     tickY(f, v, -1, "−BAω");
   }),
@@ -381,7 +389,7 @@ const ES: Record<string, Draw> = {
   "k-lambda": one(Q1("λ", "K"), line()),
   "torque-theta": one({ X: [0, 6.8], Y: [-1.2, 1.2], x: "θ", y: "τ" }, (f, v) => {
     plot(f, v, Math.sin, 0, 2 * PI, { n: 160 });
-    for (const [x, l] of WT) tickX(f, v, x, l, { dx: Math.abs(Math.sin(x)) < 0.01 ? 9 : 0 });
+    ticksBelow(f, v, WT, -1.2);
     tickY(f, v, 1, "pE");
     tickY(f, v, -1, "−pE");
   }),
@@ -463,7 +471,7 @@ const nucleonU = (lab: string, mev: boolean): Draw => (m) => {
   if (mev) {
     tickY(f, v, -100, "−100");
     tickY(f, v, 100, "100");
-    for (const x of [1, 2, 3]) tickX(f, v, x, String(x));
+    ticksBelow(f, v, [[1, "1"], [2, "2"], [3, "3"]], -125);
   }
   f.t(v(0.62, 96).x + 8, v(0.62, 96).y, "repulsive (r < r_0)", { size: 12 }).t(v(1.5, -62).x, v(1.5, -62).y, "attractive (r > r_0)", { size: 12 });
   return f;
@@ -543,7 +551,7 @@ const MODERN: Record<string, Draw> = {
   "nucleon-u": nucleonU("r_0", false),
   "nucleon-u-08": nucleonU("r_0 ≈ 0.8 fm", false),
   "nucleon-u-mev": nucleonU("r_0 ≈ 0.8 fm", true),
-  "sigma-t": one(Q1("Temperature T", "Conductivity σ"), (f, v) => plot(f, v, (x) => 0.35 * Math.exp(x / 2.95), 0, 9.6)),
+  "sigma-t": one(Q1("Temperature T", "Conductivity σ"), (f, v) => plot(f, v, (x) => (x ? 9 * Math.exp(22 / 9.6 - 22 / x) : 0), 0, 9.6)),
   "barrier-v-x": one({ X: [0, 10], Y: [0, 6], x: "x", y: "V(x)" }, (f, v) => {
     const s = (c: number, w: number, h: number) => (x: number) => (x <= c - w ? 0 : x >= c + w ? h : x < c ? (h / 2) * ((x - c + w) / w) ** 2 : h - (h / 2) * ((c + w - x) / w) ** 2);
     plot(f, v, s(5, 1, 2.4), 0, 9.4, { n: 200 });
@@ -578,11 +586,13 @@ interface Front {
   bc?: string;
   ae?: string;
   normals?: [string, string];
+  /** Names of a later position of the reflected wavefront. */
+  later?: [string, string];
 }
 /** Huygens' construction: B travels to C while the wavelet from A reaches E; CE is the new wavefront. */
 const front = (o: Front): Draw => (m) => {
   const f = m(o.reflect ? 244 : 286);
-  const y = o.reflect ? 206 : 140;
+  const y = o.reflect ? 206 : 140; // room above for the later wavefront
   const A = pt(o.reflect ? 120 : 150, y);
   const C = pt(o.reflect ? 310 : 300, y);
   const AC = C.x - A.x;
@@ -609,7 +619,7 @@ const front = (o: Front): Draw => (m) => {
   const M = lerp(A, C, 0.5);
   const Bm = lerp(A, B, 0.5);
   if (!o.reflect) f.ray([add(Bm, inc, -60), Bm], 0.5).l(Bm, M);
-  f.ray([A, E], 0.5).ray([E, add(E, out, o.reflect ? 34 : 50)], 0.6).ray([C, add(C, out, 62)], 0.6);
+  f.ray([A, E], 0.5).ray([E, add(E, out, o.later ? 66 : o.reflect ? 34 : 50)], 0.6).ray([C, add(C, out, o.later ? 72 : 62)], 0.6);
   const Em = lerp(C, E, 0.5);
   if (!o.reflect) f.l(M, Em).ray([Em, add(Em, out, 50)], 0.6);
   f.l(A, B, { w: 2.6 }).l(C, E, { w: 2.6 });
@@ -622,6 +632,10 @@ const front = (o: Front): Draw => (m) => {
   f.arc(C, 30, o.reflect ? 90 - o.r : 270, o.reflect ? 90 : 270 + o.r, "r", 9);
   f.t(A.x - 9, y + 16, "A", { a: "middle" }).t(B.x + 2, B.y - 9, "B", { a: "middle" }).t(C.x + 9, y + (o.reflect ? 16 : -6), "C", { a: "middle" });
   f.t(E.x + (o.reflect ? -4 : -7), E.y + (o.reflect ? -9 : 15), o.E ?? "E", { a: "middle" });
+  if (o.later) {
+    const [a, c] = [add(E, out, 52), add(C, out, 52)];
+    f.l(a, c, { w: 2.6 }).t(a.x - 8, a.y - 2, o.later[0], { a: "end" }).t(c.x + 9, c.y + 4, o.later[1]);
+  }
   if (o.S) f.t(36, y + 5, o.S[0], { a: "end" }).t(400, y + 5, o.S[1]);
   if (o.media) f.t(8, y - 12, o.media[0], { size: 12 }).t(8, y + 22, o.media[1], { size: 12 });
   if (o.normals) f.t(A.x, y - L - 5, o.normals[0], { a: "middle" }).t(C.x, y - L - 5, o.normals[1], { a: "middle" });
@@ -740,11 +754,13 @@ function slitScreen(m: Mk): Fig {
 const WAVE: Record<string, Draw> = {
   "front-reflect-mn": front({ ...REFLECT, S: ["M", "N"], bc: "vτ", ae: "vτ" }),
   "front-reflect-mn-t": front({ ...REFLECT, S: ["M", "N"], bc: "vt", ae: "vt" }),
+  "front-reflect-later": front({ ...REFLECT, S: ["M", "N"], E: "D", later: ["A′", "B′"], bc: "vt", ae: "vt" }),
   "front-reflect-xy": front({ ...REFLECT, S: ["X", "Y"], E: "D", normals: ["N_1", "N_2"] }),
   "front-refract-denser": front({ ...RARER_TO_DENSER, S: ["P", "P′"], media: ["Medium 1 (v_1)", "Medium 2 (v_2)"], bc: "v_1τ", ae: "v_2τ" }),
   "front-refract-denser-t": front({ ...RARER_TO_DENSER, media: ["Medium 1 (v_1)", "Medium 2 (v_2)"], bc: "v_1t", ae: "v_2t" }),
   "front-refract-rarer": front({ ...DENSER_TO_RARER, S: ["P", "P′"], media: ["denser (v_1)", "rarer (v_2)"], bc: "v_1τ", ae: "v_2τ" }),
   "front-refract-rarer-t": front({ ...DENSER_TO_RARER, media: ["denser (v_1)", "rarer (v_2)"], bc: "v_1t", ae: "v_2t" }),
+  "front-refract-medium-i-ii": front({ ...DENSER_TO_RARER, S: ["P", "P′"], media: ["Medium I (denser)", "Medium II (rarer)"], bc: "v_1τ", ae: "v_2τ" }),
   "front-refract-p1p2": front({ ...DENSER_TO_RARER, S: ["P_1", "P_2"], media: ["(1) denser", "(2) rarer"] }),
   "front-lens": lensFront,
   "front-mirror": mirrorFront,

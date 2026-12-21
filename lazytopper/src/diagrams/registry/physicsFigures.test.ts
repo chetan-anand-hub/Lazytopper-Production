@@ -2,6 +2,7 @@
 /** PHYS-SOLUTION-FIGURES-1 - the geometry the ray drawings are built from obeys the laws they illustrate. */
 import { describe, expect, it } from "vitest";
 import { Fig, pt } from "./physicsFigures/draw";
+import { FIELDS } from "./physicsFigures/fields";
 import { PHYSICS_DRAWING_KEYS } from "./physicsFigures";
 import { deviation, refract, trace, RAY } from "./physicsFigures/ray";
 import { PHYSICS_SOLUTION_FIGURES } from "./physicsSolutionFigures";
@@ -29,12 +30,21 @@ describe("Physics reference drawings - geometry", () => {
     expect(deviation(im - 3, 1.5)).toBeGreaterThan(deviation(im, 1.5));
     expect(deviation(im + 3, 1.5)).toBeGreaterThan(deviation(im, 1.5));
   });
-  it("the drawn rays meet where the mirror formula puts the image (within 4% of the axis scale)", () => {
-    // key, pole x, focal length, object distance (view units, sign convention applied below)
-    for (const [key, px, f, u] of [["mirror-beyond-c", 350, 84, 268], ["mirror-between-f-c", 366, 96, 142], ["lt-rop-259", 372, 105.6, 158.4]] as const) {
-      const v = 1 / (1 / f - 1 / u);
-      const I = RAY[key](mk).at.I;
-      expect(Math.abs(px - I.x - v) / v, key).toBeLessThan(0.04);
+  it("mirror images are at the row's distance, and the parallel ray (or its extension) passes through F", () => {
+    // key, pole x, view units per cm, image distance in cm (+ in front, - behind the mirror)
+    for (const [key, px, k, v] of [["convex-mirror-u15-f15", 150, 100 / 15, -7.5], ["lt-rop-049", 312, 5, -14.4], ["lt-rop-259", 372, 4.4, 72], ["lt-rop-262", 200, 4.6, -12], ["lt-rop-077", 220, 5, -9]] as const)
+      expect((px - RAY[key](mk).at.I.x) / k, key).toBeCloseTo(v, 6);
+    for (const key of Object.keys(RAY)) {
+      const { F, crossing } = RAY[key](mk).at;
+      if (F) expect(Math.abs(F.x - crossing.x), key).toBeLessThan(2.4); // inside the dot that marks F
+    }
+  });
+  it("the charge leaves along v on the drawn helix, at the angle the row gives", () => {
+    for (const [key, th] of [["helix-30", 30], ["helix-components", 55]] as const) {
+      const { q, next, v } = FIELDS[key](mk).at;
+      const a = (Math.atan2(q.y - next.y, next.x - q.x) * 180) / Math.PI;
+      expect(Math.abs(a - th), key).toBeLessThan(1.5);
+      expect((Math.atan2(q.y - v.y, v.x - q.x) * 180) / Math.PI, key).toBeCloseTo(th, 6);
     }
   });
   it("every drawing is bound and every bound drawing exists", () => {

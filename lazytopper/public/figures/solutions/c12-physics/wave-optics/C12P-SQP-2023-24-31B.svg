@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="286" viewBox="0 0 420 286" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
-<title>Huygens' construction: refraction into a rarer medium</title>
-<desc>Plane wavefront AB in the denser medium meets the interface PP′ at angle i. While B travels to C, a distance v₁τ, the wavelet from A spreads in the rarer medium to the larger radius AE = v₂τ. The tangent CE is the refracted wavefront at angle r, larger than i.</desc>
+<title>Huygens' construction: refraction from Medium I (denser) into Medium II (rarer)</title>
+<desc>Plane wavefront AB in Medium I, the denser medium, meets the interface PP′ at angle i. While B travels to C, the wavelet from A spreads in Medium II, the rarer medium, to a radius AE larger than BC. The tangent CE is the refracted wavefront at angle r, larger than i.</desc>
 <rect width="420" height="286" fill="#ffffff"/>
 <line x1="40" y1="140" x2="396" y2="140" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
 <polyline points="147.72,245.61 151.41,245.62 155.1,245.51 158.78,245.27 162.44,244.9 166.1,244.4 169.73,243.77 173.34,243.02 176.92,242.14 180.47,241.14 183.98,240.02 187.45,238.77 190.88,237.4 194.25,235.92 197.57,234.31 200.83,232.6 204.03,230.77 207.17,228.82 210.23,226.78 213.22,224.62 216.14,222.36 218.97,220 221.72,217.55 224.39,215 226.96,212.36 229.44,209.63 231.82,206.81 234.1,203.92 236.28,200.94 238.35,197.89 240.32,194.77 242.18,191.59 243.92,188.34 245.55,185.03 247.06,181.67 248.46,178.26 249.73,174.8 250.89,171.3 251.92,167.76 252.83,164.18 253.61,160.58 254.26,156.95 254.79,153.3 255.19,149.64 255.46,145.96" fill="none" stroke="#555555" stroke-width="1.1" stroke-linejoin="round"/>
@@ -43,8 +43,8 @@
 <text x="217.39" y="230" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
 <text x="36" y="145" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
 <text x="400" y="145" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P′</text>
-<text x="8" y="128" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">denser (v<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88">)</tspan></text>
-<text x="8" y="162" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rarer (v<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88">)</tspan></text>
+<text x="8" y="128" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Medium I (denser)</text>
+<text x="8" y="162" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Medium II (rarer)</text>
 <text x="289.82" y="105.94" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88">τ</tspan></text>
 <text x="187.12" y="196.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88">τ</tspan></text>
 </svg>
