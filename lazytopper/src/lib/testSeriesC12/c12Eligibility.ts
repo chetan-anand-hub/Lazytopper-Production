@@ -56,6 +56,7 @@ function visibleText(q: CanonicalQuestion): string {
  *   internal-choice - (Chemistry) the stem prints an "OR" alternative; papers launch without internal choices (owner, 19 Dec).
  *   cross-reference - (Physics) the stem points at a question, example or section the paper does not print.
  *   stray-label     - (Physics) the stem opens with the old paper's question number, or with "(b)" / "(II)" and no part before it.
+ *   vector-glyph    - (Physics) the question or its answer key uses the combining arrow U+20D7, which printed as an empty box.
  *   held-row        - (Physics) C12_PHYS_HELD_ROWS: the printed question or its official key is not sound.
  *   pin-ineligible  - the bank vetoes the row for pinned papers (`pinEligible: false`, CHEM-CONTENT-2).
  */
@@ -72,6 +73,7 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
     if (Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id))) return "held-row";
     if (C12_PHYS_CROSS_REF.test(String(q.questionText))) return "cross-reference";
     if (C12_PHYS_STRAY_LABEL.test(String(q.questionText))) return "stray-label";
+    if (printsVectorArrow(q)) return "vector-glyph";
   }
   const sec = c12RowSection(q, product);
   if (!(sec in marksOf) || Number(q.marks) !== marksOf[sec]) return "shape";
@@ -104,6 +106,12 @@ export const C12_PHYS_CROSS_REF =
  *  paper it reads as a wrong number or a missing part (a). */
 export const C12_PHYS_STRAY_LABEL = /^\s*(?:\d{1,2}\.\s|\((?:b|B|c|ii|II|iii|III)\))/;
 
+/** PHYS-PAPERS-1: "E⃗" typed as a letter + U+20D7 printed as "E" and an empty box in the paper PDF (Inter has no such glyph, and the
+ *  fallback failed). Rows typeset with \vec{} are fine. */
+function printsVectorArrow(q: CanonicalQuestion): boolean {
+  return [visibleText(q), String(q.answer ?? ""), String(q.finalAnswer ?? ""), ...(q.solutionSteps ?? [])].some((t) => String(t).includes("\u20d7"));
+}
+
 /**
  * PHYS-PAPERS-1: Physics rows held off every pinned paper because the printed question, its figure, or the official key the row stores, is not sound
  * (read one by one, 21 Dec 2026). Rows are not edited here (the bank lane owns them); once a row is fixed, or the bank sets its own
@@ -126,6 +134,11 @@ export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
   // Figures (every bound crop of an eligible row was looked at): the wrong picture, a cut one, or one that shows the answer.
   "C12P-APQ-2021-22T2-04B": "two diode circuits of another question are bound to it",
   "C12P-APQ-2021-22T2-06": "the photoelectric graph of another question is bound to it",
+  "C12P-SQP-2021-22T1-50": "a power-transmission picture is bound to a charged-pendulum question",
+  "C12P-SQP-2021-22T1-51": "a power-transmission picture is bound to an electron-and-proton question",
+  "C12P-PYQ-2020-55-2-1-28B": "a dipole picture (28A's) is bound to a capacitor-network question",
+  "C12P-PYQ-2020-55-5-1-23B": "a polaroid picture (23A's) is bound to a wavefront question",
+  "C12P-PYQ-2019-55-4-1-26B": "a lens picture (27A's) is bound to an ac-generator question",
   "C12P-SQP-2019-20-35B": "the sliding-rod figure of question 36 is bound to it",
   "C12P-EXEMP-14-vsa-20": "the input waveform (+1 V, -1 V) is missing from the figure and the stem",
   "C12P-PYQ-2020-55-3-3-28": "the battery's 10 V is cut off the figure and is not in the stem",
@@ -304,5 +317,47 @@ export function nearDupIndex(rows: readonly CanonicalQuestion[]): Map<string, Se
           (out.get(list[i].id) ?? out.set(list[i].id, new Set()).get(list[i].id)!).add(list[j].id);
           (out.get(list[j].id) ?? out.set(list[j].id, new Set()).get(list[j].id)!).add(list[i].id);
         }
+  return out;
+}
+
+/**
+ * PHYS-PAPERS-1 - the same question in other words: "ratio of nuclear densities for A = 1 : 27" and "... for A = 8 and 27", or two "explain
+ * how the barrier potential forms" rows. isNearDup compares wording; this compares the rare words two rows of a chapter share (tf-idf
+ * cosine of stem, plus an MCQ's options; the A-R / question boilerplate is dropped). Pairs at or above the limit never share a paper.
+ */
+export const C12_PHYS_SAME_IDEA_MIN = 0.5;
+const IDEA_STOP = new Set(
+  ("both assertion reason true false correct explanation statements given below labelled read carefully choose option two one other describes following " +
+    "statement the and for with that this from are its has have which what when will find calculate explain how why your answer").split(" "),
+);
+export function sameIdeaIndex(rows: readonly CanonicalQuestion[]): Map<string, Set<string>> {
+  const terms = rows.map((q) => {
+    const text = [q.questionText ?? "", ...(Array.isArray(q.options) && !isAssertionReason(q) ? q.options : [])].join(" ").toLowerCase();
+    const tf = new Map<string, number>();
+    for (const w of text.match(/[a-zα-ω]{3,}/g) ?? []) if (!IDEA_STOP.has(w)) tf.set(w.replace(/s$/, ""), (tf.get(w.replace(/s$/, "")) ?? 0) + 1);
+    return tf;
+  });
+  const df = new Map<string, number>();
+  for (const tf of terms) for (const w of tf.keys()) df.set(w, (df.get(w) ?? 0) + 1);
+  const vecs = terms.map((tf) => {
+    const v = new Map([...tf].map(([w, c]) => [w, (1 + Math.log(c)) * Math.log(rows.length / (df.get(w) as number))]));
+    const len = Math.sqrt([...v.values()].reduce((s, x) => s + x * x, 0)) || 1;
+    for (const [w, x] of v) v.set(w, x / len);
+    return v;
+  });
+  const out = new Map<string, Set<string>>();
+  const link = (a: string, b: string) => (out.get(a) ?? out.set(a, new Set()).get(a)!).add(b);
+  const byChapter = new Map<string, number[]>();
+  rows.forEach((q, i) => byChapter.set(q.topicKey, [...(byChapter.get(q.topicKey) ?? []), i]));
+  for (const list of byChapter.values())
+    for (let a = 0; a < list.length; a += 1)
+      for (let b = a + 1; b < list.length; b += 1) {
+        const [x, y] = [vecs[list[a]], vecs[list[b]]];
+        let cos = 0;
+        for (const [w, v] of x) cos += v * (y.get(w) ?? 0);
+        if (cos < C12_PHYS_SAME_IDEA_MIN) continue;
+        link(String(rows[list[a]].id), String(rows[list[b]].id));
+        link(String(rows[list[b]].id), String(rows[list[a]].id));
+      }
   return out;
 }

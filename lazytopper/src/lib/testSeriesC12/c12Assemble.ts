@@ -40,6 +40,7 @@ import {
   mcqKeysBalanced,
   nearDupIndex,
   nearDupKey,
+  sameIdeaIndex,
   type C12Section,
 } from "./c12Eligibility";
 
@@ -89,6 +90,14 @@ export interface C12Pool {
   near: Map<string, Set<string>>;
 }
 
+/** The pairs a paper may not hold together: near-duplicate wording (both science products), plus Physics's same-question pairs. */
+function blockedPairs(product: C12Product, rows: readonly CanonicalQuestion[]): Map<string, Set<string>> {
+  if (!c12IsScienceProduct(product)) return new Map(); // PHYS-PRODUCT-1: Physics as Chemistry
+  const near = nearDupIndex(rows);
+  if (product === "physics") for (const [id, ids] of sameIdeaIndex(rows)) near.set(id, new Set([...(near.get(id) ?? []), ...ids]));
+  return near;
+}
+
 export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[]): C12Pool {
   const units = unitOfChapter(product);
   const famOf = familyIndex(bank);
@@ -106,7 +115,7 @@ export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[
     famOf,
     unitOf: (q) => units.get(q.topicKey) ?? "?",
     excluded,
-    near: c12IsScienceProduct(product) ? nearDupIndex(rows) : new Map(), // PHYS-PRODUCT-1: Physics as Chemistry
+    near: blockedPairs(product, rows),
   };
 }
 

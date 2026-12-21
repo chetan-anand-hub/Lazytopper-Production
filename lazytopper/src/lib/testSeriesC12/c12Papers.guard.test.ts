@@ -67,6 +67,7 @@ import {
   isNearDup,
   mcqKeysBalanced,
   nearDupKey,
+  sameIdeaIndex,
 } from "./c12Eligibility";
 import { difficultyMixOk } from "./c12Assemble";
 import { buildC12Manifest, c12RetiredVersions, c12WritePlan, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
@@ -142,6 +143,10 @@ const hasSolveTime = (product: C12Product, q: CanonicalQuestion): boolean =>
 
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
 
+/** PHYS-PAPERS-1: the same-question pairs of the eligible Physics rows (built once; the guard's synthetic Physics papers reuse the bank's ids). */
+let physIdea: Map<string, Set<string>> | null = null;
+const physSameIdea = () => (physIdea ??= sameIdeaIndex(class12PhysicsBank.filter((q) => ineligibleReason(q, "physics") === null)));
+
 const CT_SECTIONS = "AAAAAABBBBCCCDD";
 
 /** Every rule violation of a set of papers (empty = PASS). Re-derives everything from the bank rows. */
@@ -210,6 +215,11 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       for (let i = 0; i < rows.length; i += 1)
         for (let j = i + 1; j < rows.length; j += 1)
           if (isNearDup(keys[i], keys[j])) errs.push(`${at}: ${rows[i].id} and ${rows[j].id} are near-duplicates`);
+    }
+    // PHYS-PAPERS-1: nor the same question in other words (the index over today's eligible Physics rows, as the assembler builds it).
+    if (product === "physics") {
+      const same = physSameIdea();
+      rows.forEach((q, i) => rows.slice(i + 1).forEach((r) => same.get(String(q.id))?.has(String(r.id)) && errs.push(`${at}: ${q.id} and ${r.id} ask the same question`)));
     }
     const written = rows.filter((_, i) => sections[i] !== "A").map((q) => String(q.id));
     if (JSON.stringify(written) !== JSON.stringify(e.sectionBEQuestionIds)) errs.push(`${at}: written ids are not Sections B-E`);
@@ -552,6 +562,7 @@ describe("C12 Test Series papers", () => {
     const why = (id: string) => ineligibleReason(byId.get(id)!, "physics");
     for (const id of ["C12P-EXEMP-1-sa-21", "C12P-NCERT-3-eg-2", "C12P-EXEMP-6-mcq1-5", "C12P-PYQ-2026-55-1-1-13"]) expect(why(id), id).toBe("cross-reference");
     for (const id of ["C12P-PYQ-2026-55-1-1-22A", "C12P-PYQ-2024-55-1-1-23B", "C12P-SQP-2024-25-31B"]) expect(why(id), id).toBe("stray-label");
+    expect(why("C12P-PYQ-2025-55-5-1-31B"), "E with a combining arrow prints an empty box").toBe("vector-glyph");
     expect(why("C12P-PYQ-2024-55-5-3-28"), "'cross-section 1.0 mm^2' is not a reference").toBeNull();
     for (const id of Object.keys(C12_PHYS_HELD_ROWS)) expect(["held-row", "pin-ineligible"], `${id} is a bank row and is held`).toContain(why(id));
   });
