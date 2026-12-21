@@ -231,7 +231,7 @@ test('PHYS-GRADER-2: what counts as a conclusion from the wrong working, and wha
   const own = mark('The field at each point is perpendicular to the current element.');
   assert.ok(own > 0);
   for (const w of ['ΔG is negative so the reaction is spontaneous.', 'v is positive, so the image is virtual.', 'The negative sign shows the image is real and inverted.',
-    'Since the calculated value is negative, it is real.', 'Since image distance is positive, it is virtual.', '∴the image is virtual', 'Ans: Hence the image is virtual.']) assert.equal(mark(w), 0, w);
+    'Since the calculated value is negative, it is real.', 'Since image distance is positive, it is virtual.', '∴the image is virtual', 'Ans: Hence the image is virtual.', 'HENCE the image is virtual', 'v comes out to be negative so it is real']) assert.equal(mark(w), 0, w);
   for (const w of ['Electrons diffuse from n side to p side.', 'Current flows from B to A in the loop.', 'The field lines go from N to S outside the magnet.', 'As V increases the depletion layer narrows.',
     'It is so because F is the most electronegative element.', 'Then the compass needle turns to the east.', 'This gives a compact coil.', 'The electron leaves the 3s orbital.', 'Since the charge is positive, the force is outward.']) assert.equal(mark(w), own, w);
 });
@@ -241,6 +241,7 @@ test('PHYS-GRADER-2: the sign-only rule never covers a ratio, a coordinate or an
     { status: 'correct', marksAwarded: 2, marksAvailable: 2, studentFinalAnswer: said, finalAnswerCorrect: true, annotatedSteps: ['Lens formula used', said].map((w, i) => (
       { stepNumber: i + 1, description: 'Step', studentWork: w, status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct' })) }, 12).marksAwarded;
   assert.equal(go('v = −30 cm, virtual', 'v = 30 cm, virtual'), 2);
+  assert.equal(go('f = −7 cm (concave, focal length 7 cm)', 'f = 7 cm'), 2);
   assert.equal(go('v = −30 cm, virtual', 'v = 30 cm, real'), 1.5);
   assert.equal(go('(50 cm, −1 cm)', '(50 cm, 1 cm)'), 1.5);
 });

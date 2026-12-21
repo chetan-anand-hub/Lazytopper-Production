@@ -1589,10 +1589,10 @@ const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + 
 const C12_VALUE_WORK = /=|(?<![\w.])[-+−]?\d+(?:[.·]\d+)?(?:(?!\w)|(?=(?:cm|mm|nm|km|kg|mg|mA|mV|kV|eV|MeV|kJ|Hz|Pa|ms|deg|mol|rad|Wb|m|g|s(?!\s*[- ]?(?:orbital|electron|sub-?shell|block))|A|V|W|J|N|T|G|C|F|H|K|L|D)(?![\w])))/;
 // a conclusion drawn from the working above it ("Hence the reaction is spontaneous", "Since v is positive, the image is virtual") is not its own point
 const C12_CONCLUDES = new RegExp([
-  '^\\s*(?:[Aa]ns(?:wer)?\\s*[:.\\-]?\\s*)?(?:\\(?[a-z0-9ivx]{1,4}[).]\\s*)?(?:(?:[Hh]ence|[Tt]herefore|[Tt]hus|[Ss]o(?!\\s+(?:that|long|far|many|much))|[Tt]his (?:means|shows|implies)|[Ii]t follows)(?!\\w)|[∴⇒])',
+  '^\\s*(?:[Aa]ns(?:wer)?\\s*[:.\\-]?\\s*)?(?:\\(?[a-z0-9ivx]{1,4}[).]\\s*)?(?:(?:[Hh]ence|HENCE|[Tt]herefore|THEREFORE|[Tt]hus|THUS|[Ss]o(?!\\s+(?:that|long|far|many|much))|[Tt]his (?:means|shows|implies)|[Ii]t follows)(?!\\w)|[∴⇒])',
   // the sign of a result read as evidence: 'ΔG is negative so …', 'since the image distance is positive', 'the negative sign shows …'
   '\\b(?:[Nn]egative|[Pp]ositive|[Mm]inus|[Pp]lus)\\s+(?:sign|value)\\b',
-  '(?<!\\b(?:charges?|charged|ions?|terminal|electrode|plate|side|end|slope)\\s)\\b(?:is|being|was|comes? out|came out)\\s+(?:also\\s+)?(?:negative|positive)\\b(?!\\s*(?:charge|ion|terminal|electrode|plate|side|end|ly))',
+  '(?<!\\b(?:charges?|charged|ions?|terminal|electrode|plate|side|end|slope)\\s)\\b(?:is|being|was|comes? out|came out)\\s+(?:to be\\s+|also\\s+)?(?:negative|positive)\\b(?!\\s*(?:charge|ion|terminal|electrode|plate|side|end|ly))',
   '\\b(?:[Ss]ince|[Aa]s|[Bb]ecause)\\s+(?:[vmfuqiEIVRBFQZnPλθ]|ΔG|ΔH|ΔS|E°?cell)\\s*(?:[<>≤≥]|(?:is|was)\\s+(?:less|more|greater|smaller|negative|positive))',
   '\\bmy\\s+(?:value|answer|result|calculation)\\b',
 ].join('|'), 'u');
@@ -1618,7 +1618,7 @@ function c12SignOnlyOptics(steps, { q, raw, work }) {
   // only a DISTANCE's sign moves with the convention: never a ratio, a coordinate pair, or an opposite nature
   const key = String(q.finalAnswer || '');
   const said = String(work || '');
-  if (!/[-−–]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m)\b/.test(key) || /\d\s*:|\([^)]*,[^)]*\)/.test(key)) return false;
+  if (!/[-−–]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m)\b/.test(key) || /\d\s*:|\([^)]*\d[^)]*,[^)]*\d[^)]*\)/.test(key)) return false;
   if (C12_NATURE_PAIRS.some(([a, b]) => (a.test(key) && b.test(said) && !a.test(said)) || (b.test(key) && a.test(said) && !b.test(said)))) return false;
   return compareFinalAnswer(unsigned(said), unsigned(key), { examClass: 12 }) === 'match';
 }
