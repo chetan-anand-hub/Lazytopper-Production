@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Unbiased p-n junction with its depletion region</title>
+<desc>A bar with the p-region on the left, containing holes, and the n-region on the right, containing electrons. The depletion region between them has fixed negative ions on the p side and fixed positive ions on the n side. The field E in it points from n to p.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<polygon points="166,62 254,62 254,152 166,152" fill="#e4e7eb" fill-opacity="1" stroke="none"/>
+<polyline points="40,62 380,62 380,152 40,152 40,62" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="210" y1="62" x2="210" y2="152" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="166" y1="62" x2="166" y2="152" stroke="#111111" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="254" y1="62" x2="254" y2="152" stroke="#111111" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="178" cy="77" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="198" cy="77" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="222" cy="77" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="242" cy="77" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="62" cy="77" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="96" cy="77" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="130" cy="77" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="290" cy="77" r="3" fill="#111111"/>
+<circle cx="324" cy="77" r="3" fill="#111111"/>
+<circle cx="358" cy="77" r="3" fill="#111111"/>
+<circle cx="178" cy="97" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="198" cy="97" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="222" cy="97" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="242" cy="97" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="62" cy="97" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="96" cy="97" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="130" cy="97" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="290" cy="97" r="3" fill="#111111"/>
+<circle cx="324" cy="97" r="3" fill="#111111"/>
+<circle cx="358" cy="97" r="3" fill="#111111"/>
+<circle cx="178" cy="117" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="198" cy="117" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="222" cy="117" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="242" cy="117" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="62" cy="117" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="96" cy="117" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="130" cy="117" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="290" cy="117" r="3" fill="#111111"/>
+<circle cx="324" cy="117" r="3" fill="#111111"/>
+<circle cx="358" cy="117" r="3" fill="#111111"/>
+<circle cx="178" cy="137" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="198" cy="137" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="222" cy="137" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="242" cy="137" r="6.5" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="62" cy="137" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="96" cy="137" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="130" cy="137" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="290" cy="137" r="3" fill="#111111"/>
+<circle cx="324" cy="137" r="3" fill="#111111"/>
+<circle cx="358" cy="137" r="3" fill="#111111"/>
+<line x1="248" y1="170" x2="172" y2="170" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="172,170 180,166.4 180,173.6" fill="#111111"/>
+<line x1="136" y1="176" x2="172" y2="144" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="172,144 168.41,152.01 163.63,146.62" fill="#111111"/>
+<line x1="284" y1="176" x2="248" y2="144" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="248,144 256.37,146.62 251.59,152.01" fill="#111111"/>
+<circle cx="120" cy="214" r="3" fill="#ffffff" stroke="#111111" stroke-width="1.1"/>
+<circle cx="200" cy="214" r="3" fill="#111111"/>
+<text x="178" y="81" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="198" y="81" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="222" y="81" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="242" y="81" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="178" y="101" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="198" y="101" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="222" y="101" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="242" y="101" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="178" y="121" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="198" y="121" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="222" y="121" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="242" y="121" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="178" y="141" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="198" y="141" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="222" y="141" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="242" y="141" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="96" y="50" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p-region (holes)</text>
+<text x="324" y="50" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n-region (electrons)</text>
+<text x="210" y="50" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Depletion region</text>
+<text x="210" y="188" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">field E, from n to p</text>
+<text x="30" y="184" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">fixed negative ions</text>
+<text x="390" y="184" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">fixed positive ions</text>
+<text x="128" y="218" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">hole</text>
+<text x="208" y="218" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">electron</text>
+</svg>

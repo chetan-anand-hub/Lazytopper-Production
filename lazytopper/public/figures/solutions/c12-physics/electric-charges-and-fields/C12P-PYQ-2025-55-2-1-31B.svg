@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Elementary area vector dS on a spherical surface</title>
+<desc>A sphere S with elementary area vectors dS drawn at points on its surface, each along the outward normal, that is, radially outwards.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<circle cx="210" cy="122" r="72" fill="#e4e7eb" stroke="#111111" stroke-width="1.8"/>
+<line x1="282" y1="122" x2="316" y2="122" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="316,122 308,125.6 308,118.4" fill="#111111"/>
+<line x1="246" y1="59.65" x2="263" y2="30.2" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="263,30.2 262.12,38.93 255.88,35.33" fill="#111111"/>
+<line x1="174" y1="59.65" x2="157" y2="30.2" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="157,30.2 164.12,35.33 157.88,38.93" fill="#111111"/>
+<line x1="138" y1="122" x2="104" y2="122" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="104,122 112,118.4 112,125.6" fill="#111111"/>
+<line x1="174" y1="184.35" x2="157" y2="213.8" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="157,213.8 157.88,205.07 164.12,208.67" fill="#111111"/>
+<line x1="246" y1="184.35" x2="263" y2="213.8" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+<polygon points="263,213.8 255.88,208.67 262.12,205.07" fill="#111111"/>
+<polygon points="275,113 281,111 281,133 275,131" fill="#8b93a0" fill-opacity="1" stroke="none"/>
+<text x="321" y="127" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dS</text>
+<text x="268" y="30.2" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dS</text>
+<text x="210" y="127" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S</text>
+<text x="210" y="256" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dS is along the outward normal (radially outward)</text>
+</svg>

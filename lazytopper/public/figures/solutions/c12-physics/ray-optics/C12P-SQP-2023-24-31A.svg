@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="236" viewBox="0 0 540 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Refraction at the two surfaces of a thin convex lens</title>
+<desc>Convex lens of index n₂ in a medium n₁, with surfaces ABC and ADC whose centres of curvature are C₁ and C₂. A ray from the point object O is refracted at the first surface towards I₁, shown dashed, and again at the second surface to meet the axis at the final image I. The normals N₁ and N₂ are drawn.</desc>
+<rect width="540" height="236" fill="#ffffff"/>
+<polygon points="186,76 184.22,77.8 182.62,79.6 181.16,81.4 179.83,83.2 178.62,85 177.51,86.8 176.51,88.6 175.61,90.4 174.79,92.2 174.05,94 173.4,95.8 172.82,97.6 172.31,99.4 171.88,101.2 171.52,103 171.22,104.8 170.99,106.6 170.83,108.4 170.73,110.2 170.7,112 170.73,113.8 170.83,115.6 170.99,117.4 171.22,119.2 171.52,121 171.88,122.8 172.31,124.6 172.82,126.4 173.4,128.2 174.05,130 174.79,131.8 175.61,133.6 176.51,135.4 177.51,137.2 178.62,139 179.83,140.8 181.16,142.6 182.62,144.4 184.22,146.2 186,148 186,148 186.5,146.2 186.98,144.4 187.43,142.6 187.85,140.8 188.25,139 188.62,137.2 188.96,135.4 189.28,133.6 189.57,131.8 189.83,130 190.07,128.2 190.28,126.4 190.47,124.6 190.63,122.8 190.77,121 190.88,119.2 190.97,117.4 191.03,115.6 191.07,113.8 191.08,112 191.07,110.2 191.03,108.4 190.97,106.6 190.88,104.8 190.77,103 190.63,101.2 190.47,99.4 190.28,97.6 190.07,95.8 189.83,94 189.57,92.2 189.28,90.4 188.96,88.6 188.62,86.8 188.25,85 187.85,83.2 187.43,81.4 186.98,79.6 186.5,77.8 186,76" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="4" y1="112" x2="536" y2="112" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="143.71" y1="78.4" x2="220.7" y2="112" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="61.08" y1="112" x2="229.31" y2="87.51" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="189.73" y1="93.27" x2="408.7" y2="112" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="18" y1="112" x2="174.87" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="108.25,100.49 100.77,105.08 99.86,97.93" fill="#111111"/>
+<line x1="174.87" y1="92" x2="189.73" y2="93.27" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="189.73" y1="93.27" x2="270.21" y2="112" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="237.89,104.48 229.28,106.17 230.91,99.16" fill="#111111"/>
+<line x1="18" y1="112" x2="170.7" y2="112" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="105.98,112 97.98,115.6 97.98,108.4" fill="#111111"/>
+<circle cx="18" cy="112" r="2.8" fill="#111111"/>
+<circle cx="270.21" cy="112" r="2.8" fill="#111111"/>
+<circle cx="408.7" cy="112" r="2.8" fill="#111111"/>
+<circle cx="220.7" cy="112" r="2.8" fill="#111111"/>
+<circle cx="61.08" cy="112" r="2.8" fill="#111111"/>
+<line x1="136" y1="160" x2="181" y2="126" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="181,126 176.79,133.69 172.45,127.95" fill="#111111"/>
+<text x="18" y="133" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="270.21" y="133" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="408.7" y="133" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I<tspan dy="3.84" font-size="11.84">1</tspan></text>
+<text x="220.7" y="133" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C<tspan dy="3.84" font-size="11.84">1</tspan></text>
+<text x="61.08" y="133" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C<tspan dy="3.84" font-size="11.84">2</tspan></text>
+<text x="136.38" y="75.2" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N<tspan dy="3.84" font-size="11.84">1</tspan></text>
+<text x="235.25" y="86.64" font-size="16" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N<tspan dy="3.84" font-size="11.84">2</tspan></text>
+<text x="186" y="68" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="186" y="166" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="162.7" y="131" font-size="16" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="197.08" y="131" font-size="16" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="124" y="170" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="3.84" font-size="11.84">2</tspan></text>
+<text x="40" y="40" font-size="16" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="3.84" font-size="11.84">1</tspan></text>
+<text x="270" y="196" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Surface ABC (radius R<tspan dy="3.6" font-size="11.1">1</tspan><tspan dy="-3.6">) alone would form the image I</tspan><tspan dy="3.6" font-size="11.1">1</tspan><tspan dy="-3.6">;</tspan></text>
+<text x="270" y="218" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">surface ADC (radius R<tspan dy="3.6" font-size="11.1">2</tspan><tspan dy="-3.6">) then forms the final image I.</tspan></text>
+</svg>

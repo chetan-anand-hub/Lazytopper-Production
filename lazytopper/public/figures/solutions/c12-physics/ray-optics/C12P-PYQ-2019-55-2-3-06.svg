@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Optical fibre: repeated total internal reflection</title>
+<desc>Lengthwise section of an optical fibre with a core of higher refractive index n₁ inside cladding of lower index n₂. A ray enters the left end, meets the core–cladding boundary at an angle greater than the critical angle, and zig-zags along the core by repeated total internal reflection until it leaves the right end.</desc>
+<rect width="420" height="170" fill="#ffffff"/>
+<polygon points="62,46 366,46 366,134 62,134" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<polygon points="62,66 366,66 366,114 62,114" fill="#ffffff" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="115.9" y1="50" x2="115.9" y2="106" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 95.81 74.95 A 22 22 0 0 0 115.9 88" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 115.9 88 A 22 22 0 0 0 136 74.95" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="10" y1="130.04" x2="62" y2="90" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="41.77,105.58 37.63,113.31 33.23,107.61" fill="#111111"/>
+<line x1="62" y1="90" x2="115.9" y2="66" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="95.3,75.17 89.46,81.72 86.53,75.14" fill="#111111"/>
+<line x1="115.9" y1="66" x2="223.71" y2="114" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="178.85,94.03 170.08,94.06 173.01,87.48" fill="#111111"/>
+<line x1="223.71" y1="114" x2="331.52" y2="66" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="286.66,85.97 280.82,92.52 277.89,85.94" fill="#111111"/>
+<line x1="331.52" y1="66" x2="366" y2="81.35" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="354.14,76.07 345.37,76.1 348.3,69.53" fill="#111111"/>
+<line x1="366" y1="81.35" x2="412" y2="116.77" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="394.47,103.27 385.93,101.24 390.33,95.54" fill="#111111"/>
+<line x1="118" y1="148" x2="128" y2="103" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="128,103 129.78,111.59 122.75,110.03" fill="#111111"/>
+<line x1="302" y1="148" x2="310" y2="126" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="310,126 310.65,134.75 303.88,132.29" fill="#111111"/>
+<text x="99.02" y="96.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="132.79" y="96.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="115.9" y="61" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+<text x="223.71" y="129" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+<text x="331.52" y="61" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+<text x="118" y="160" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Core (n<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88">, high)</tspan></text>
+<text x="302" y="160" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Cladding (n<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88">, low)</tspan></text>
+<text x="210" y="28" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88"> &gt; n</tspan><tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88">,  i &gt; critical angle</tspan></text>
+</svg>

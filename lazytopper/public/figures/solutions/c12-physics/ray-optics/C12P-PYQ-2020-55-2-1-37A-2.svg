@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="204" viewBox="0 0 520 204" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Rays fall normally on the convex mirror and retrace their path</title>
+<desc>Point object O 12 cm from a convex lens. The refracted rays converge towards C, 60 cm from the lens, and meet a convex mirror 10 cm from the lens. C is the centre of curvature of the mirror, R = 50 cm, so the rays strike it normally and return along the same path to O.</desc>
+<rect width="520" height="204" fill="#ffffff"/>
+<line x1="4" y1="90" x2="516" y2="90" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 116 28 Q 134 90 116 152 Q 98 90 116 28 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 180.54 142 A 300 300 0 0 1 180.54 38" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="179.86" y1="42" x2="186.86" y2="47" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="178.68" y1="50" x2="185.68" y2="55" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="177.71" y1="58" x2="184.71" y2="63" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.96" y1="66" x2="183.96" y2="71" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.43" y1="74" x2="183.43" y2="79" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.11" y1="82" x2="183.11" y2="87" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176" y1="90" x2="183" y2="95" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.11" y1="98" x2="183.11" y2="103" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.43" y1="106" x2="183.43" y2="111" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.96" y1="114" x2="183.96" y2="119" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="177.71" y1="122" x2="184.71" y2="127" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="178.68" y1="130" x2="185.68" y2="135" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="179.86" y1="138" x2="186.86" y2="143" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="44" y1="90" x2="116" y2="50" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="69.1,76.06 63.85,83.09 60.36,76.8" fill="#111111"/>
+<line x1="116" y1="50" x2="177.83" y2="56.87" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="135.43,52.16 127.09,54.85 127.88,47.7" fill="#111111"/>
+<polygon points="83.6,68 88.84,60.97 92.34,67.26" fill="#111111"/>
+<polygon points="154.34,54.26 162.69,51.57 161.89,58.72" fill="#111111"/>
+<line x1="177.83" y1="56.87" x2="476" y2="90" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="44" y1="90" x2="116" y2="130" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="69.1,103.94 60.36,103.2 63.85,96.91" fill="#111111"/>
+<line x1="116" y1="130" x2="177.83" y2="123.13" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="135.43,127.84 127.88,132.3 127.09,125.15" fill="#111111"/>
+<polygon points="83.6,112 92.34,112.74 88.84,119.03" fill="#111111"/>
+<polygon points="154.34,125.74 161.89,121.28 162.69,128.43" fill="#111111"/>
+<line x1="177.83" y1="123.13" x2="476" y2="90" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="44" cy="90" r="2.8" fill="#111111"/>
+<circle cx="476" cy="90" r="2.8" fill="#111111"/>
+<line x1="44" y1="168" x2="116" y2="168" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="116,168 108,171.6 108,164.4" fill="#111111"/>
+<polygon points="44,168 52,164.4 52,171.6" fill="#111111"/>
+<line x1="116" y1="168" x2="176" y2="168" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="176,168 168,171.6 168,164.4" fill="#111111"/>
+<polygon points="116,168 124,164.4 124,171.6" fill="#111111"/>
+<line x1="176" y1="168" x2="476" y2="168" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="476,168 468,171.6 468,164.4" fill="#111111"/>
+<polygon points="176,168 184,164.4 184,171.6" fill="#111111"/>
+<line x1="116" y1="194" x2="476" y2="194" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="476,194 468,197.6 468,190.4" fill="#111111"/>
+<polygon points="116,194 124,190.4 124,197.6" fill="#111111"/>
+<line x1="44" y1="116" x2="44" y2="172" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="116" y1="154" x2="116" y2="198" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="176" y1="144" x2="176" y2="172" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="476" y1="116" x2="476" y2="198" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="44" y="111" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="476" y="111" font-size="16" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="116" y="20" font-size="15" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Convex lens</text>
+<text x="180" y="20" font-size="15" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Convex mirror</text>
+<text x="80" y="162" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">12 cm</text>
+<text x="146" y="162" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">10 cm</text>
+<text x="326" y="162" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R = 50 cm</text>
+<text x="296" y="188" font-size="15" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60 cm</text>
+</svg>

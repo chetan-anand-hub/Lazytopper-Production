@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="252" viewBox="0 0 420 252" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Forces between parallel currents</title>
+<desc>Long parallel conductors A and B a distance d apart with currents in the same direction. FBA on B points towards A and FAB on A points towards B.</desc>
+<rect width="420" height="252" fill="#ffffff"/>
+<line x1="140" y1="216" x2="140" y2="24" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="280" y1="216" x2="280" y2="24" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="140,43 144.05,52 135.95,52" fill="#111111"/>
+<polygon points="280,43 284.05,52 275.95,52" fill="#111111"/>
+<line x1="140" y1="104" x2="188" y2="104" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="188,104 180,107.6 180,100.4" fill="#111111"/>
+<line x1="280" y1="104" x2="232" y2="104" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="232,104 240,100.4 240,107.6" fill="#111111"/>
+<line x1="140" y1="196" x2="280" y2="196" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="280,196 272,199.6 272,192.4" fill="#111111"/>
+<polygon points="140,196 148,192.4 148,199.6" fill="#111111"/>
+<text x="122" y="53" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I<tspan dy="3.12" font-size="9.62">a</tspan></text>
+<text x="298" y="53" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I<tspan dy="3.12" font-size="9.62">b</tspan></text>
+<text x="140" y="16" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="280" y="16" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="168" y="97" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F<tspan dy="3.12" font-size="9.62">AB</tspan></text>
+<text x="252" y="97" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F<tspan dy="3.12" font-size="9.62">BA</tspan></text>
+<text x="210" y="191" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">d</text>
+<text x="210" y="240" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">same direction: attraction</text>
+</svg>

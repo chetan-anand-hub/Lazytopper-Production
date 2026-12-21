@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="246" viewBox="0 0 420 246" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Right-angled isosceles prism turning a ray through 90°</title>
+<desc>Right-angled isosceles glass prism ABC. A ray enters the short face AB normally, meets the hypotenuse AC at 45°, which is more than the critical angle, is totally internally reflected and leaves the other short face BC normally, turned through 90°.</desc>
+<rect width="420" height="246" fill="#ffffff"/>
+<polygon points="130,24 130,184 290,184" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="185.96" y1="128.04" x2="234.04" y2="79.96" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 190 104 A 20 20 0 0 0 195.86 118.14" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 195.86 118.14 A 20 20 0 0 0 210 124" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="104" x2="130" y2="104" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="93.5,104 85.5,107.6 85.5,100.4" fill="#111111"/>
+<line x1="130" y1="104" x2="210" y2="104" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="178,104 170,107.6 170,100.4" fill="#111111"/>
+<line x1="210" y1="104" x2="210" y2="184" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="210,152 206.4,144 213.6,144" fill="#111111"/>
+<line x1="210" y1="184" x2="210" y2="232" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="210,214.4 206.4,206.4 213.6,206.4" fill="#111111"/>
+<text x="178.59" y="121.51" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">45°</text>
+<text x="196.99" y="139.91" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">45°</text>
+<text x="130" y="17" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="121" y="196" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="300" y="196" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="248" y="88" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+<text x="340" y="60" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">deviation = 90°</text>
+<text x="236" y="234" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">glass prism</text>
+</svg>

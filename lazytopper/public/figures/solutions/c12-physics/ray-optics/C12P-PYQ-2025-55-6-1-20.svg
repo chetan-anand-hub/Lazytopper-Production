@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="330" viewBox="0 0 420 330" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Path of the ray MN through the two prisms</title>
+<desc>Right-angled isosceles prism ABC on top of the equilateral prism DBC, sharing the face BC. The ray MN enters AB normally, is totally internally reflected at AC (45°), goes straight down through BC, is totally internally reflected at BD (60°) and leaves CD normally.</desc>
+<rect width="420" height="330" fill="#ffffff"/>
+<polygon points="130,24 130,174 280,174" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<polygon points="205,303.9 280,174 130,174" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="153.96" y1="96.04" x2="202.04" y2="47.96" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 158 72 A 20 20 0 0 0 163.86 86.14" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 163.86 86.14 A 20 20 0 0 0 178 92" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="207.44" y1="240.14" x2="148.56" y2="274.14" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 195.32 247.14 A 20 20 0 0 0 178 237.14" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 195.32 267.14 A 20 20 0 0 0 195.32 247.14" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40" y1="72" x2="130" y2="72" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="93.5,72 85.5,75.6 85.5,68.4" fill="#111111"/>
+<line x1="130" y1="72" x2="178" y2="72" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="160.4,72 152.4,75.6 152.4,68.4" fill="#111111"/>
+<line x1="178" y1="72" x2="178" y2="174" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="178,132.1 174.4,124.1 181.6,124.1" fill="#111111"/>
+<line x1="178" y1="174" x2="178" y2="257.14" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="178,223.73 174.4,215.73 181.6,215.73" fill="#111111"/>
+<line x1="178" y1="257.14" x2="218.5" y2="280.52" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="203.74,272 195.01,271.12 198.61,264.88" fill="#111111"/>
+<line x1="218.5" y1="280.52" x2="275.66" y2="313.52" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="253.4,300.67 244.67,299.79 248.27,293.55" fill="#111111"/>
+<text x="146.59" y="89.51" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">45°</text>
+<text x="164.99" y="107.91" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">45°</text>
+<text x="195" y="232.19" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="212" y="261.64" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">60°</text>
+<text x="130" y="17" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="120" y="180" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="291" y="180" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="205" y="320.9" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="40" y="64" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">M</text>
+<text x="120" y="64" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N</text>
+<text x="214" y="58" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+<text x="138" y="265.14" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">TIR</text>
+</svg>

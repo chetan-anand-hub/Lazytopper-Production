@@ -17,8 +17,11 @@ import { describe, expect, it } from "vitest";
 import { ALL_ASSET_FIGURE_BINDINGS, ALL_SOLUTION_FIGURE_BINDINGS } from "./index";
 import type { AssetFigureBinding } from "./computedFigureTypes";
 import { guardRowsById, isDiagramStep } from "./solutionFigureGuardRows";
-import { AUTHORED_FIGURES, renderAuthored, type AuthoredFigure } from "../kit/authoredFigures";
+import { AUTHORED_FIGURES, AUTHORED_PHYSICS_FIGURES, renderAuthored, type AuthoredFigure } from "../kit/authoredFigures";
 import { boundaryLabel, lppCorners, parseConstraint, parsePoints } from "../kit/lpp";
+import { drawPhysics } from "./physicsFigures";
+import { NOT_LABELS, physicsRowProblems, type PhysRow } from "./physicsLabelCheck";
+import { PHYSICS_COVERED_STEPS, PHYSICS_SOLUTION_FIGURES } from "./physicsSolutionFigures";
 
 const PUBLIC_DIR = join(process.cwd(), "public");
 const MAX_BYTES = 80 * 1024;
@@ -143,12 +146,12 @@ function lppProblems(f: AuthoredFigure, row: { questionText?: string; solutionSt
 
 describe("solution figure ASSETS — authored figures are generated and checked against the row", () => {
   const rows = guardRowsById();
-  const byPath = new Map(AUTHORED_FIGURES.map((f) => [f.filePath, f]));
+  const byPath = new Map([...AUTHORED_FIGURES, ...AUTHORED_PHYSICS_FIGURES].map((f) => [f.filePath, f] as const));
 
   it("every authored binding has its generator entry, and every generator entry is bound", () => {
     const authored = ALL_ASSET_FIGURE_BINDINGS.filter((b) => b.source.kind === "authored");
     for (const b of authored) expect(byPath.get(b.filePath)?.questionId, `${b.filePath}: no generator entry`).toBe(b.questionId);
-    for (const f of AUTHORED_FIGURES) expect(authored.some((b) => b.filePath === f.filePath), `${f.filePath}: generated but not bound`).toBe(true);
+    for (const f of [...AUTHORED_FIGURES, ...AUTHORED_PHYSICS_FIGURES]) expect(authored.some((b) => b.filePath === f.filePath), `${f.filePath}: generated but not bound`).toBe(true);
   });
 
   for (const f of AUTHORED_FIGURES) {
@@ -178,5 +181,53 @@ describe("solution figure ASSETS — authored figures are generated and checked 
     expect(lppProblems(wrongLine, row, 1).join(" | ")).toMatch(/constraint not in the question text: x \+ 2y ≤ 12/);
     const offLine = { ...row, solutionSteps: [String(row.solutionSteps![0]).replace("(through (10, 0) and (0, 5))", "(through (10, 0) and (0, 6))")] };
     expect(lppProblems(f, offLine, 1).join(" | ")).toMatch(/\(0, 6\) is not on x \+ 2y = 10/);
+  });
+});
+
+// ───────────── PHYS-SOLUTION-FIGURES-1: the kit "physics" ─────────────
+
+describe("solution figure ASSETS — Class 12 Physics drawings are generated and checked against their rows", () => {
+  const rows = guardRowsById() as Map<string, PhysRow>;
+  const labelsOf = (drawing: string) => drawPhysics(drawing, "t", "d").labels;
+  const boundTo = (id: string) => PHYSICS_SOLUTION_FIGURES.filter((b) => b.questionId === id);
+  const ids = [...new Set(PHYSICS_SOLUTION_FIGURES.map((b) => b.questionId))];
+
+  it("every row: chapter folder, every Diagram: step has its drawing, every letter the steps name is drawn, every number drawn is the row's", () => {
+    const bad = ids.flatMap((id) => physicsRowProblems(id, rows.get(id) ?? {}, boundTo(id), PHYSICS_COVERED_STEPS.get(id) ?? [], labelsOf).map((p) => `${id}: ${p}`));
+    expect(bad).toEqual([]);
+  });
+
+  it("every committed Physics file is byte-identical to the generator's output", () => {
+    const stale: string[] = [];
+    for (const f of AUTHORED_PHYSICS_FIGURES) {
+      const bytes = renderAuthored(f);
+      const abs = join(PUBLIC_DIR, f.filePath);
+      if (WRITE) {
+        mkdirSync(dirname(abs), { recursive: true });
+        writeFileSync(abs, bytes);
+      }
+      if (!existsSync(abs) || readFileSync(abs, "utf8") !== bytes) stale.push(f.filePath);
+    }
+    expect(stale, "run with LT_WRITE_SOLUTION_FIGURES=1").toEqual([]);
+  });
+
+  it("every NOT_LABELS entry has a reason and belongs to a bound row", () => {
+    for (const [id, [letters, why]] of Object.entries(NOT_LABELS)) {
+      expect(ids, id).toContain(id);
+      expect(letters.trim() && why.trim(), id).toBeTruthy();
+    }
+  });
+
+  it("CONTROL: the check rejects a missing label, a number the row does not give, a wrong angle, an uncovered Diagram step and a wrong chapter", () => {
+    const id = "C12P-PYQ-2023-55-3-1-33B";
+    const row = rows.get(id)!;
+    const run = (r: PhysRow, bound = boundTo(id)) => physicsRowProblems(id, r, bound, PHYSICS_COVERED_STEPS.get(id)!, labelsOf).join(" | ");
+    expect(run(row)).toBe("");
+    const s1 = String(row.solutionSteps![0]);
+    expect(run({ ...row, solutionSteps: [`${s1} and K_7 marked`, ...row.solutionSteps!.slice(1)] })).toMatch(/not drawn: K_7/);
+    expect(run({ ...row, solutionSteps: [`${s1}, i = 71°`, ...row.solutionSteps!.slice(1)] })).toMatch(/the angle 71°, which is not drawn/);
+    expect(run({ ...row, solutionSteps: [...row.solutionSteps!, "[1 mark] Diagram: graph"] })).toMatch(/is a Diagram: step with no drawing/);
+    expect(run({ ...row, topicKey: "c12-phys-atoms" })).toMatch(/not in the row's chapter folder/);
+    expect(run(row, [{ ...boundTo(id)[0], drawing: "lens-convex-mirror-12-60-10" }])).toMatch(/draws the number 60, which the row does not give/);
   });
 });

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Ray passing symmetrically through a prism at minimum deviation</title>
+<desc>Prism ABC of angle A at minimum deviation. The ray PQ meets AB at angle i, travels along QR parallel to the base BC with r₁ = r₂, and leaves along RS at angle e = i. The angle of minimum deviation δₘ lies between the incident ray produced and the emergent ray.</desc>
+<rect width="420" height="232" fill="#ffffff"/>
+<polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="119.43" y1="86.87" x2="210" y2="139.16" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="300.57" y1="86.87" x2="210" y2="139.16" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="161" y1="110.87" x2="268.76" y2="74.62" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="259" y1="110.87" x2="210" y2="94.39" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="62.43" y1="144.03" x2="161" y2="110.87" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="120.43,124.52 114,130.48 111.7,123.65" fill="#111111"/>
+<line x1="161" y1="110.87" x2="259" y2="110.87" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="218.9,110.87 210.9,114.47 210.9,107.27" fill="#111111"/>
+<line x1="259" y1="110.87" x2="357.57" y2="144.03" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="317.01,130.38 308.28,131.24 310.57,124.42" fill="#111111"/>
+<path d="M 140.22 98.87 A 24 24 0 0 0 138.25 118.52" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 188.71 126.87 A 32 32 0 0 0 193 110.87" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 227 110.87 A 32 32 0 0 0 231.29 126.87" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 281.75 118.52 A 24 24 0 0 0 279.78 98.87" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 232.75 102.04 A 24 24 0 0 0 232.75 86.74" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 201 41.59 A 18 18 0 0 0 219 41.59" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="127.17" y="111.99" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="201.57" y="126.24" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="218.43" y="126.24" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="292.83" y="111.99" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">e</text>
+<text x="246" y="98.89" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">δ<tspan dy="3.12" font-size="9.62">m</tspan></text>
+<text x="210" y="18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="106" y="209.74" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="314" y="209.74" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="155" y="101.87" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Q</text>
+<text x="265" y="101.87" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+<text x="60.43" y="159.03" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="361.57" y="157.03" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S</text>
+<text x="210" y="155.16" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N</text>
+</svg>

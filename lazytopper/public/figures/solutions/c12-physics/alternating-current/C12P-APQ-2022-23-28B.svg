@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="278" viewBox="0 0 420 278" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Phasor diagram: Vmax 45° behind VR</title>
+<desc>Phasor diagram: VR along the horizontal axis, VL upwards and a longer VC downwards. The resultant Vmax lies in the fourth quadrant, 45° below VR.</desc>
+<rect width="420" height="278" fill="#ffffff"/>
+<line x1="120" y1="82" x2="370" y2="82" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="370,82 362,85.6 362,78.4" fill="#111111"/>
+<line x1="120" y1="82" x2="240" y2="82" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="240,82 232,85.6 232,78.4" fill="#111111"/>
+<line x1="120" y1="82" x2="120" y2="34" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="120,34 123.6,42 116.4,42" fill="#111111"/>
+<line x1="120" y1="82" x2="120" y2="250" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="120,250 116.4,242 123.6,242" fill="#111111"/>
+<line x1="240" y1="82" x2="240" y2="202" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="120" y1="82" x2="240" y2="202" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="240,202 231.8,198.89 236.89,193.8" fill="#111111"/>
+<path d="M 148.28 110.28 A 40 40 0 0 0 160 82" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="376" y="87" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="194.4" y="73" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">R</tspan></text>
+<text x="111" y="40" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">L</tspan></text>
+<text x="111" y="252" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">C</tspan></text>
+<text x="249" y="212" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">max</tspan></text>
+<text x="167" y="104" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">φ = 45°</text>
+<text x="112" y="96" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+</svg>

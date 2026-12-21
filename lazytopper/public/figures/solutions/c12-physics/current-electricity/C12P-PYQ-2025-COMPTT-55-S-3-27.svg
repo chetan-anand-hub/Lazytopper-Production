@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="204" viewBox="0 0 420 204" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Two cells in parallel</title>
+<desc>Cells of emf ε₁ and ε₂ with internal resistances r₁ and r₂ joined between B₁, their positive terminals, and B₂, their negative terminals. Currents I₁ and I₂ add to I.</desc>
+<rect width="420" height="204" fill="#ffffff"/>
+<polyline points="92,44 145.5,44" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="152.5,44 206,44" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="145.5" y1="56" x2="145.5" y2="32" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="152.5" y1="50" x2="152.5" y2="38" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<polyline points="206,44 249,44 252,38 258,50 264,38 270,50 276,38 282,50 285,44 328,44" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="107,44 116,39.95 116,48.05" fill="#111111"/>
+<polyline points="92,124 145.5,124" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="152.5,124 206,124" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="145.5" y1="136" x2="145.5" y2="112" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="152.5" y1="130" x2="152.5" y2="118" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<polyline points="206,124 249,124 252,118 258,130 264,118 270,130 276,118 282,130 285,124 328,124" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="107,124 116,119.95 116,128.05" fill="#111111"/>
+<polyline points="92,44 92,124" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="328,44 328,124" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="36,84 92,84" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="328,84 384,84" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="92" cy="84" r="2.6" fill="#111111"/>
+<circle cx="328" cy="84" r="2.6" fill="#111111"/>
+<circle cx="36" cy="84" r="2.6" fill="#111111"/>
+<circle cx="384" cy="84" r="2.6" fill="#111111"/>
+<polygon points="57,84 66,79.95 66,88.05" fill="#111111"/>
+<polygon points="353,84 362,79.95 362,88.05" fill="#111111"/>
+<line x1="36" y1="172" x2="384" y2="172" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="384,172 376,175.6 376,168.4" fill="#111111"/>
+<polygon points="36,172 44,168.4 44,175.6" fill="#111111"/>
+<line x1="36" y1="90" x2="36" y2="176" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="384" y1="90" x2="384" y2="176" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="136.5" y="39" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="161.5" y="39" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="149" y="27" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ε<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="267" y="31" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="112" y="35" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="136.5" y="119" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="161.5" y="119" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="149" y="107" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ε<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="267" y="111" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="112" y="115" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="62" y="75" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="358" y="75" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="100" y="89" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="320" y="89" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="210" y="167" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V</text>
+<text x="210" y="197" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I = I<tspan dy="3.12" font-size="9.62">1</tspan><tspan dy="-3.12"> + I</tspan><tspan dy="3.12" font-size="9.62">2</tspan></text>
+</svg>

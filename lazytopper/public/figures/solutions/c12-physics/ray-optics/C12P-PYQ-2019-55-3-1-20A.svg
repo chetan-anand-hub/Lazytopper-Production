@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="214" viewBox="0 0 420 214" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Converging beam falling on a glass sphere: new image point I</title>
+<desc>Glass sphere of refractive index 1.5 and diameter 10 cm. A beam converging towards P, 20 cm from the front surface, is refracted at the sphere and meets at I, 10 cm from the front surface. Dashed lines show the undeviated paths to P.</desc>
+<rect width="420" height="214" fill="#ffffff"/>
+<circle cx="185" cy="92" r="65" fill="#f1f3f5" stroke="#111111" stroke-width="1.6"/>
+<line x1="6" y1="92" x2="414" y2="92" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="22.48" y1="68.42" x2="122.26" y2="75" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="81.35,72.3 73.13,75.37 73.61,68.18" fill="#111111"/>
+<line x1="122.26" y1="75" x2="250" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="196.48,84.88 188.08,87.39 189.03,80.25" fill="#111111"/>
+<line x1="122.26" y1="75" x2="380" y2="92" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="22.48" y1="115.58" x2="122.26" y2="109" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="81.35,111.7 73.61,115.82 73.13,108.63" fill="#111111"/>
+<line x1="122.26" y1="109" x2="250" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="196.48,99.12 189.03,103.75 188.08,96.61" fill="#111111"/>
+<line x1="122.26" y1="109" x2="380" y2="92" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="20" y1="92" x2="120" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="84,92 76,95.6 76,88.4" fill="#111111"/>
+<circle cx="185" cy="92" r="2.2" fill="#111111"/>
+<circle cx="380" cy="92" r="2.8" fill="#111111"/>
+<circle cx="250" cy="92" r="2.8" fill="#111111"/>
+<line x1="120" y1="176" x2="250" y2="176" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="250,176 242,179.6 242,172.4" fill="#111111"/>
+<polygon points="120,176 128,172.4 128,179.6" fill="#111111"/>
+<line x1="120" y1="202" x2="380" y2="202" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="380,202 372,205.6 372,198.4" fill="#111111"/>
+<polygon points="120,202 128,198.4 128,205.6" fill="#111111"/>
+<line x1="120" y1="98" x2="120" y2="206" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="250" y1="116" x2="250" y2="180" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="380" y1="116" x2="380" y2="206" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="185" y="110" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="380" y="110" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="259" y="110" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="185" y="52" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n = 1.5</text>
+<text x="185" y="171" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v = 10 cm</text>
+<text x="250" y="197" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">20 cm</text>
+</svg>

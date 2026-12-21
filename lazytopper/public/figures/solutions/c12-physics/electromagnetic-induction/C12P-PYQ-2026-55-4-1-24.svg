@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Flux against time</title>
+<desc>Graph of flux Φ against time: it rises linearly from 0 to Bl² in the first second, stays at Bl² until 4 s and falls linearly to zero at 5 s.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="66" y1="178" x2="368" y2="178" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,178 360,181.6 360,174.4" fill="#111111"/>
+<line x1="66" y1="178" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="66,178 114.33,61.2 259.33,61.2 307.67,178" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<line x1="114.33" y1="175" x2="114.33" y2="181" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="162.67" y1="175" x2="162.67" y2="181" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="211" y1="175" x2="211" y2="181" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="259.33" y1="175" x2="259.33" y2="181" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="307.67" y1="175" x2="307.67" y2="181" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="114.33" y1="178" x2="114.33" y2="61.2" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="259.33" y1="178" x2="259.33" y2="61.2" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="66" y1="61.2" x2="114.33" y2="61.2" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="368" y="195" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">t (s)</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Φ</text>
+<text x="60" y="192" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="114.33" y="194" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1</text>
+<text x="162.67" y="194" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2</text>
+<text x="211" y="194" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3</text>
+<text x="259.33" y="194" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4</text>
+<text x="307.67" y="194" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">5</text>
+<text x="60" y="65.2" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Bl<tspan dy="-4.68" font-size="9.62">2</tspan></text>
+</svg>

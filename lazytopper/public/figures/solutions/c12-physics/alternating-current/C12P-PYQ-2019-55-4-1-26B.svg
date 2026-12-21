@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="316" viewBox="0 0 420 316" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>AC generator</title>
+<desc>AC generator: a rectangular armature coil ABCD turns about an axle between the N and S poles of a field magnet. Its ends are joined to two slip rings. Two carbon brushes press on the rings and carry the alternating emf to the load.</desc>
+<rect width="420" height="316" fill="#ffffff"/>
+<path d="M 40 60 L 118 60 Q 146 108 118 156 L 40 156 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 380 60 L 302 60 Q 274 108 302 156 L 380 156 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="138" y1="84" x2="282" y2="84" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polygon points="282,84 274,87.6 274,80.4" fill="#555555"/>
+<line x1="138" y1="132" x2="282" y2="132" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<polygon points="282,132 274,135.6 274,128.4" fill="#555555"/>
+<line x1="210" y1="22" x2="210" y2="300" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="166" y1="158" x2="166" y2="66" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="166" y1="66" x2="254" y2="54" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="254" y1="54" x2="254" y2="146" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polyline points="166,158 196,166 196,204" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="254,146 224,158 224,246" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="166,107 170.05,116 161.95,116" fill="#111111"/>
+<polygon points="254,105 249.95,96 258.05,96" fill="#111111"/>
+<path d="M 176 204 A 34 9 0 0 0 244 204 L 244 217 A 34 9 0 0 1 176 217 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 176 204 A 34 9 0 0 1 244 204" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 176 246 A 34 9 0 0 0 244 246 L 244 259 A 34 9 0 0 1 176 259 Z" fill="#ffffff" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 176 246 A 34 9 0 0 1 244 246" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="246,208 262,208 262,220 246,220" fill="#111111" fill-opacity="1" stroke="none"/>
+<polygon points="246,250 262,250 262,262 246,262" fill="#111111" fill-opacity="1" stroke="none"/>
+<polyline points="262,214 350,214" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="262,256 350,256" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="350,214 350,222 356,224.17 344,228.5 356,232.83 344,237.17 356,241.5 344,245.83 350,248 350,256" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 190 32 A 20 7 0 1 0 230 32" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="229,27 233.46,34.55 226.31,35.35" fill="#111111"/>
+<line x1="130" y1="206" x2="174" y2="210" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="174,210 165.71,212.86 166.36,205.69" fill="#111111"/>
+<line x1="130" y1="253" x2="174" y2="253" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="174,253 166,256.6 166,249.4" fill="#111111"/>
+<line x1="126" y1="52" x2="164" y2="74" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="164,74 155.27,73.11 158.88,66.88" fill="#111111"/>
+<text x="78" y="114" font-size="20" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N</text>
+<text x="342" y="114" font-size="20" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">S</text>
+<text x="342" y="174" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">field B</text>
+<text x="362" y="232" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">load</text>
+<text x="414" y="298" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">output: alternating emf</text>
+<text x="240" y="34" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">rotation (ω)</text>
+<text x="128" y="208" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Slip ring R<tspan dy="2.88" font-size="8.88">1</tspan></text>
+<text x="128" y="256" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Slip ring R<tspan dy="2.88" font-size="8.88">2</tspan></text>
+<text x="268" y="200" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Carbon brush B<tspan dy="2.88" font-size="8.88">1</tspan></text>
+<text x="268" y="276" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Carbon brush B<tspan dy="2.88" font-size="8.88">2</tspan></text>
+<text x="150" y="46" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Armature coil</text>
+<text x="210" y="312" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">axle</text>
+<text x="157" y="163" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="157" y="64" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="263" y="54" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="263" y="152" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="78" y="174" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Field magnet</text>
+</svg>

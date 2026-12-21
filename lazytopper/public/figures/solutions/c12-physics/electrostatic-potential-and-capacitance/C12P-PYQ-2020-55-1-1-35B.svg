@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Field lines and equipotential surfaces of a charge −q</title>
+<desc>Field lines point radially inwards to −q. The dashed equipotential surfaces are spheres centred on −q, at right angles to the lines.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<circle cx="210" cy="122" r="34" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="210" cy="122" r="58" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="210" cy="122" r="92" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="322" y1="122" x2="222" y2="122" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="273,122 281,118.4 281,125.6" fill="#111111"/>
+<line x1="306.99" y1="66" x2="220.39" y2="116" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="264.56,90.5 269.69,83.38 273.29,89.62" fill="#111111"/>
+<line x1="266" y1="25.01" x2="216" y2="111.61" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="241.5,67.44 242.38,58.71 248.62,62.31" fill="#111111"/>
+<line x1="210" y1="10" x2="210" y2="110" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="210,59 206.4,51 213.6,51" fill="#111111"/>
+<line x1="154" y1="25.01" x2="204" y2="111.61" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="178.5,67.44 171.38,62.31 177.62,58.71" fill="#111111"/>
+<line x1="113.01" y1="66" x2="199.61" y2="116" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="155.44,90.5 146.71,89.62 150.31,83.38" fill="#111111"/>
+<line x1="98" y1="122" x2="198" y2="122" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="147,122 139,125.6 139,118.4" fill="#111111"/>
+<line x1="113.01" y1="178" x2="199.61" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="155.44,153.5 150.31,160.62 146.71,154.38" fill="#111111"/>
+<line x1="154" y1="218.99" x2="204" y2="132.39" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="178.5,176.56 177.62,185.29 171.38,181.69" fill="#111111"/>
+<line x1="210" y1="234" x2="210" y2="134" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="210,185 213.6,193 206.4,193" fill="#111111"/>
+<line x1="266" y1="218.99" x2="216" y2="132.39" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="241.5,176.56 248.62,181.69 242.38,185.29" fill="#111111"/>
+<line x1="306.99" y1="178" x2="220.39" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="264.56,153.5 273.29,154.38 269.69,160.62" fill="#111111"/>
+<circle cx="210" cy="122" r="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="210" y="126.5" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−q</text>
+<text x="210" y="256" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">dashed: equipotential surfaces    solid: field lines</text>
+</svg>

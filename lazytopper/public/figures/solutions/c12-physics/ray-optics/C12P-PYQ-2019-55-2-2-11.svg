@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="172" viewBox="0 0 420 172" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>(i) Convex lens in the path: the beam converges nearer than P</title>
+<desc>A beam converging towards the point P, shown dashed, passes through a convex lens and converges at I, nearer the lens than P.</desc>
+<rect width="420" height="172" fill="#ffffff"/>
+<line x1="6" y1="82" x2="414" y2="82" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 150 20 Q 168 82 150 144 Q 132 82 150 20 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="41.14" y1="9.65" x2="150" y2="36" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="104.9,25.08 96.28,26.7 97.97,19.7" fill="#111111"/>
+<line x1="150" y1="36" x2="233.82" y2="82" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="195.42,60.92 186.67,60.23 190.14,53.92" fill="#111111"/>
+<line x1="233.82" y1="82" x2="253.11" y2="92.58" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="150" y1="36" x2="340" y2="82" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="41.14" y1="154.35" x2="150" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="104.9,138.92 97.97,144.3 96.28,137.3" fill="#111111"/>
+<line x1="150" y1="128" x2="233.82" y2="82" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="195.42,103.08 190.14,110.08 186.67,103.77" fill="#111111"/>
+<line x1="233.82" y1="82" x2="253.11" y2="71.42" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="150" y1="128" x2="340" y2="82" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="340" cy="82" r="2.8" fill="#111111"/>
+<circle cx="233.82" cy="82" r="2.8" fill="#111111"/>
+<text x="348" y="100" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="231.82" y="100" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="150" y="164" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Convex lens</text>
+</svg>

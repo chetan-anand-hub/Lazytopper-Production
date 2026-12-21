@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Galvanometer converted into a voltmeter</title>
+<desc>A galvanometer G of resistance 16 Ω in series with a high resistance R. The current for full deflection is 4 mA and the potential difference V is across both.</desc>
+<rect width="420" height="170" fill="#ffffff"/>
+<polyline points="30,70 130,70" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="144" cy="70" r="15" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<polyline points="159,70 190,70" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="190,70 242,70 245,64 251,76 257,64 263,76 269,64 275,76 278,70 330,70" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="330,70 390,70" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="75,70 66,74.05 66,65.95" fill="#111111"/>
+<line x1="30" y1="124" x2="390" y2="124" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="390,124 382,127.6 382,120.4" fill="#111111"/>
+<polygon points="30,124 38,120.4 38,127.6" fill="#111111"/>
+<circle cx="30" cy="70" r="3" fill="#111111"/>
+<circle cx="390" cy="70" r="3" fill="#111111"/>
+<polyline points="104,26 344,26 344,96 104,96 104,26" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="144" y="74.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">G</text>
+<text x="260" y="57" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+<text x="144" y="44" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">16 Ω</text>
+<text x="70" y="61" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">4 mA</text>
+<text x="210" y="119" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V</text>
+<text x="224" y="150" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">voltmeter: high resistance R in series</text>
+</svg>

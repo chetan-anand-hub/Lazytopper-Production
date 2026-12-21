@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="266" viewBox="0 0 420 266" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Field of a dipole at an equatorial point</title>
+<desc>Charges −q at A and +q at B, 2a apart, with midpoint O. At P, a distance r from O on the perpendicular bisector, the field of +q points away from it and the field of −q towards it. The resultant E is opposite to the dipole moment p.</desc>
+<rect width="420" height="266" fill="#ffffff"/>
+<line x1="130" y1="216" x2="290" y2="216" stroke="#111111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="210" y1="216" x2="210" y2="84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="130" y1="216" x2="210" y2="84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="290" y1="216" x2="210" y2="84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="210" y1="84" x2="177.87" y2="30.98" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="177.87,30.98 185.09,35.95 178.93,39.69" fill="#111111"/>
+<line x1="210" y1="84" x2="177.87" y2="137.02" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="177.87,137.02 178.93,128.31 185.09,132.05" fill="#111111"/>
+<line x1="210" y1="84" x2="145.73" y2="84" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="145.73,84 153.73,80.4 153.73,87.6" fill="#111111"/>
+<line x1="177.87" y1="30.98" x2="145.73" y2="84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="177.87" y1="137.02" x2="145.73" y2="84" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M 158 216 A 28 28 0 0 0 144.51 192.05" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 275.49 192.05 A 28 28 0 0 0 262 216" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="216" r="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle cx="290" cy="216" r="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<circle cx="210" cy="84" r="3" fill="#111111"/>
+<line x1="168" y1="242" x2="252" y2="242" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="252,242 244,245.6 244,238.4" fill="#111111"/>
+<line x1="130" y1="260" x2="290" y2="260" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="290,260 282,263.6 282,256.4" fill="#111111"/>
+<polygon points="130,260 138,256.4 138,263.6" fill="#111111"/>
+<text x="171.87" y="28.98" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E<tspan dy="3.12" font-size="9.62">+q</tspan></text>
+<text x="171.87" y="151.02" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E<tspan dy="3.12" font-size="9.62">−q</tspan></text>
+<text x="138.73" y="89" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="163.11" y="201.85" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">θ</text>
+<text x="256.89" y="201.85" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">θ</text>
+<text x="130" y="220.5" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−q</text>
+<text x="290" y="220.5" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+q</text>
+<text x="219" y="80" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="214" y="232" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="217" y="156" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="258" y="247" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+<text x="148" y="255" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2a</text>
+<text x="110" y="221" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="310" y="221" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+</svg>

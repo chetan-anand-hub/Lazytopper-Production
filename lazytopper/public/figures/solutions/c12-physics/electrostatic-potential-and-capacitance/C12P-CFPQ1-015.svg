@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="270" viewBox="0 0 420 270" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Charge +q at the centre of a hollow conducting shell</title>
+<desc>A hollow spherical conductor with +q at its centre. Negative charge is on the inner surface and positive charge on the outer surface. Field lines run from +q to the inner surface and start again from the outer surface; there are none inside the metal.</desc>
+<rect width="420" height="270" fill="#ffffff"/>
+<circle cx="210" cy="128" r="78" fill="#e4e7eb" stroke="#111111" stroke-width="1.8"/>
+<circle cx="210" cy="128" r="52" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<line x1="221" y1="128" x2="262" y2="128" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="245.5,128 237.5,131.6 237.5,124.4" fill="#111111"/>
+<line x1="288" y1="128" x2="332" y2="128" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="318.4,128 310.4,131.6 310.4,124.4" fill="#111111"/>
+<line x1="219.53" y1="122.5" x2="255.03" y2="102" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="240.74,110.25 235.62,117.37 232.02,111.13" fill="#111111"/>
+<line x1="277.55" y1="89" x2="315.66" y2="67" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="303.88,73.8 298.75,80.92 295.15,74.68" fill="#111111"/>
+<line x1="215.5" y1="118.47" x2="236" y2="82.97" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="227.75,97.26 226.87,105.98 220.63,102.38" fill="#111111"/>
+<line x1="249" y1="60.45" x2="271" y2="22.34" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="264.2,34.12 263.32,42.85 257.08,39.25" fill="#111111"/>
+<line x1="210" y1="117" x2="210" y2="76" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,92.5 213.6,100.5 206.4,100.5" fill="#111111"/>
+<line x1="210" y1="50" x2="210" y2="6" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,19.6 213.6,27.6 206.4,27.6" fill="#111111"/>
+<line x1="204.5" y1="118.47" x2="184" y2="82.97" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="192.25,97.26 199.37,102.38 193.13,105.98" fill="#111111"/>
+<line x1="171" y1="60.45" x2="149" y2="22.34" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="155.8,34.12 162.92,39.25 156.68,42.85" fill="#111111"/>
+<line x1="200.47" y1="122.5" x2="164.97" y2="102" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="179.26,110.25 187.98,111.13 184.38,117.37" fill="#111111"/>
+<line x1="142.45" y1="89" x2="104.34" y2="67" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="116.12,73.8 124.85,74.68 121.25,80.92" fill="#111111"/>
+<line x1="199" y1="128" x2="158" y2="128" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="174.5,128 182.5,124.4 182.5,131.6" fill="#111111"/>
+<line x1="132" y1="128" x2="88" y2="128" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="101.6,128 109.6,124.4 109.6,131.6" fill="#111111"/>
+<line x1="200.47" y1="133.5" x2="164.97" y2="154" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="179.26,145.75 184.38,138.63 187.98,144.87" fill="#111111"/>
+<line x1="142.45" y1="167" x2="104.34" y2="189" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="116.12,182.2 121.25,175.08 124.85,181.32" fill="#111111"/>
+<line x1="204.5" y1="137.53" x2="184" y2="173.03" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="192.25,158.74 193.13,150.02 199.37,153.62" fill="#111111"/>
+<line x1="171" y1="195.55" x2="149" y2="233.66" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="155.8,221.88 156.68,213.15 162.92,216.75" fill="#111111"/>
+<line x1="210" y1="139" x2="210" y2="180" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,163.5 206.4,155.5 213.6,155.5" fill="#111111"/>
+<line x1="210" y1="206" x2="210" y2="250" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="210,236.4 206.4,228.4 213.6,228.4" fill="#111111"/>
+<line x1="215.5" y1="137.53" x2="236" y2="173.03" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="227.75,158.74 220.63,153.62 226.87,150.02" fill="#111111"/>
+<line x1="249" y1="195.55" x2="271" y2="233.66" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="264.2,221.88 257.08,216.75 263.32,213.15" fill="#111111"/>
+<line x1="219.53" y1="133.5" x2="255.03" y2="154" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="240.74,145.75 232.02,144.87 235.62,138.63" fill="#111111"/>
+<line x1="277.55" y1="167" x2="315.66" y2="189" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="303.88,182.2 295.15,181.32 298.75,175.08" fill="#111111"/>
+<circle cx="210" cy="128" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="253.47" y="120.35" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="293.07" y="109.74" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="241.82" y="100.18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="270.81" y="71.19" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="221.65" y="88.53" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="232.26" y="48.93" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="198.35" y="88.53" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="187.74" y="48.93" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="178.18" y="100.18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="149.19" y="71.19" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="166.53" y="120.35" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="126.93" y="109.74" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="166.53" y="143.65" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="126.93" y="154.26" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="178.18" y="163.82" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="149.19" y="192.81" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="198.35" y="175.47" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="187.74" y="215.07" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="221.65" y="175.47" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="232.26" y="215.07" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="241.82" y="163.82" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="270.81" y="192.81" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="253.47" y="143.65" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="293.07" y="154.26" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="210" y="132.5" font-size="11" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+q</text>
+<text x="210" y="266" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">no field lines inside the metal of the shell (E = 0)</text>
+</svg>
