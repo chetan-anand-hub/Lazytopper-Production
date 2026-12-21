@@ -26,9 +26,11 @@ import { class12AppliedMathsBank } from "../../data/questionBanks/class12/applie
 import { C12_MATHS_SOLVE_MINUTES } from "../../data/solveTime/class12Maths";
 import { C12_CHEM_PRINTED_SECTION } from "../../data/questionBanks/class12/chemistry/chapters";
 import { C12_PHYS_MIN_CBQ_MARKS, C12_PHYS_PRINTED_SECTION } from "../../data/questionBanks/class12/physics/chapters";
+import { DIAGRAM_STEP as PHYS_BANK_DIAGRAM_STEP, refersToFigure as physRefersToFigure } from "../../data/questionBanks/class12/physics/guards";
 import { class12PhysicsBank } from "../../data/questionBanks/class12/physics/index";
 import { CLASS12_PHYSICS } from "../../curriculum/class12Physics";
 import { getFiguresForQuestion } from "../../data/visualConceptRegistry";
+import { correctOptionIndex } from "../../components/worksheet/WorksheetPrintDoc";
 import { seriesKeyOfWorksheetId } from "../testSeries/testSeries";
 import {
   C12_CHAPTER_TESTS_PER_PRODUCT,
@@ -52,7 +54,28 @@ import {
   type C12MathsProduct,
   type C12Product,
 } from "./c12Catalogue";
-import { C12_CHEM_PRINTED_SECTION_OF_STORED, c12RowSection, familyIndex, ineligibleReason, isNearDup, nearDupKey } from "./c12Eligibility";
+import {
+  C12_CHEM_PRINTED_SECTION_OF_STORED,
+  C12_PHYS_DIAGRAM_STEP,
+  C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS,
+  C12_PHYS_FM_MIN_DRAWING_CHAPTERS,
+  C12_PHYS_FM_MIN_DRAWING_QUESTIONS,
+  C12_PHYS_FM_MIN_SOURCES,
+  C12_PHYS_HELD_AFTER_DRAW,
+  C12_PHYS_HELD_ROWS,
+  c12PhysSourceKind,
+  c12RowSection,
+  familyIndex,
+  ineligibleReason,
+  isDiagramRow,
+  isDrawingRow,
+  isNearDup,
+  mcqKeysBalanced,
+  nearDupKey,
+  sameIdeaIndex,
+} from "./c12Eligibility";
+import physSwaps from "./c12PhysSwaps.json";
+import { assembleChapterTests, assembleFullPapers, buildPool, difficultyMixOk, lacksSolutionFigure } from "./c12Assemble";
 import { buildC12Manifest, c12RetiredVersions, c12WritePlan, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
@@ -126,6 +149,10 @@ const hasSolveTime = (product: C12Product, q: CanonicalQuestion): boolean =>
 
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
 
+/** PHYS-PAPERS-1: the same-question pairs of the eligible Physics rows (built once; the guard's synthetic Physics papers reuse the bank's ids). */
+let physIdea: Map<string, Set<string>> | null = null;
+const physSameIdea = () => (physIdea ??= sameIdeaIndex(buildPool("physics", class12PhysicsBank).rows));
+
 const CT_SECTIONS = "AAAAAABBBBCCCDD";
 
 /** Every rule violation of a set of papers (empty = PASS). Re-derives everything from the bank rows. */
@@ -179,6 +206,16 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         errs.push(`${at}: ${id} has its OR sibling on the paper`);
       if (!hasSolveTime(product, q)) errs.push(`${at}: ${id} has no solve time`);
     });
+    // PHYS-PAPERS-1: every figure a pinned Physics question refers to is bound, and every bound figure's file exists.
+    if (product === "physics")
+      for (const q of rows) {
+        const figs = getFiguresForQuestion(String(q.id));
+        if ((physRefersToFigure(q) || q.requiresDiagram === true) && figs.length === 0) errs.push(`${at}: ${q.id} refers to a figure and none is bound`);
+        if (q.options?.length && correctOptionIndex(String(q.finalAnswer || q.answer || ""), q.options) !== q.options.findIndex((o) => o.trim().toLowerCase() === String(q.answer).trim().toLowerCase()))
+          errs.push(`${at}: ${q.id} the printed key ticks the wrong option`);
+        if (lacksSolutionFigure(q, product)) errs.push(`${at}: ${q.id} has a Diagram step and no solution figure`);
+        for (const f of figs) if (!existsSync(resolve(__dirname, "../../../public", f.filePath.replace(/^\//, "")))) errs.push(`${at}: ${q.id} figure ${f.filePath} does not exist`);
+      }
     // CHEM-PAPERS-1: no two rows of one Chemistry paper are near-duplicates (stem token Jaccard >= 0.5 AND character ratio >= 0.6,
     // the paper reviewer's test; e.g. the CT-06 Sn/Cr cell MCQ and the CT-11 lanthanoid-contraction pair of #2172's first pins).
     // PHYS-PRODUCT-1: Physics papers by the same rule (the assembler applies it to both).
@@ -187,6 +224,11 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       for (let i = 0; i < rows.length; i += 1)
         for (let j = i + 1; j < rows.length; j += 1)
           if (isNearDup(keys[i], keys[j])) errs.push(`${at}: ${rows[i].id} and ${rows[j].id} are near-duplicates`);
+    }
+    // PHYS-PAPERS-1: nor the same question in other words (the index over today's eligible Physics rows, as the assembler builds it).
+    if (product === "physics") {
+      const same = physSameIdea();
+      rows.forEach((q, i) => rows.slice(i + 1).forEach((r) => same.get(String(q.id))?.has(String(r.id)) && errs.push(`${at}: ${q.id} and ${r.id} ask the same question`)));
     }
     const written = rows.filter((_, i) => sections[i] !== "A").map((q) => String(q.id));
     if (JSON.stringify(written) !== JSON.stringify(e.sectionBEQuestionIds)) errs.push(`${at}: written ids are not Sections B-E`);
@@ -225,9 +267,21 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         for (const [d, m] of byDiff) if (m > 0.6 * marks) errs.push(`${at}: ${d} is ${m} of ${marks} marks`);
         // CHEM-PAPERS-1: every Chemistry full paper carries at least one diagram-based question (a figure bound to the row, served
         // by getFiguresForQuestion, so it renders on the paper). Synthetic banks (no bound figures) are exempt.
-        // (Chemistry rows only: whether Physics papers carry the same rule is PHYS-PAPERS-1's call.)
+        // (Chemistry rows only: Physics has its own, stronger rule below.)
         if (rows.some((q) => /^C12C-(?!LT-X-|LT-SYN-)/.test(String(q.id))) && !rows.some((q) => getFiguresForQuestion(String(q.id)).length > 0))
           errs.push(`${at}: no diagram-based question`);
+        // PHYS-PAPERS-1: a Physics full paper carries >= 2 diagram-based questions (a bound figure or a marked Diagram step), rows from
+        // >= 5 of the 6 source kinds, and MCQ answers spread over all four options.
+        if (product === "physics") {
+          const dia = rows.filter(isDiagramRow).length;
+          if (dia < C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS) errs.push(`${at}: ${dia} diagram-based questions`);
+          const drawing = rows.filter(isDrawingRow).length;
+          if (drawing < C12_PHYS_FM_MIN_DRAWING_QUESTIONS) errs.push(`${at}: ${drawing} drawing questions`);
+          const kinds = new Set(rows.map((q) => c12PhysSourceKind(String(q.id))));
+          if (kinds.has(null)) errs.push(`${at}: a row of an unknown source`);
+          if (kinds.size < C12_PHYS_FM_MIN_SOURCES) errs.push(`${at}: ${kinds.size} sources`);
+          if (!mcqKeysBalanced(a.filter((q) => q.format === "MCQ"))) errs.push(`${at}: MCQ answer letters are not balanced`);
+        }
       }
       const byUnit = new Map<string, number>();
       for (const q of rows) byUnit.set(units.get(q.topicKey) ?? "?", (byUnit.get(units.get(q.topicKey) ?? "?") ?? 0) + Number(q.marks));
@@ -257,6 +311,9 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         const dMarks = new Set(rows.filter((_, i) => sections[i] === "D").map((q) => Number(q.marks)));
         if (dMarks.size > 1) errs.push(`${at}: Section D mixes ${[...dMarks].join(" and ")}-mark questions`);
       }
+      // PHYS-PAPERS-1: a Physics chapter test meets the full papers' difficulty mix.
+      if (product === "physics" && !difficultyMixOk(rows.map((q) => ({ difficulty: String(q.difficulty), marks: Number(q.marks) }))))
+        errs.push(`${at}: difficulty mix`);
     }
   }
   for (const [k, n] of fmUse) if (n > C12_FM_MAX_PAPERS_PER_ROW) errs.push(`${k} is on ${n} full papers (cap ${C12_FM_MAX_PAPERS_PER_ROW})`);
@@ -297,9 +354,9 @@ describe("C12 Test Series papers", () => {
     expect(CLASS10_FILES.map(sha)).toEqual(before);
   });
 
-  it("C12-CHEM-SAFEGUARD-1: the WRITE steps, run now, reproduce every published paper byte-for-byte (Maths 160, Chemistry 80)", () => {
+  it("C12-CHEM-SAFEGUARD-1: the WRITE steps, run now, reproduce every published paper byte-for-byte (Maths 160, Chemistry 80, Physics 80)", () => {
     // RED before this lane: the write path was the bare fresh build, which re-draws 68 of the 80 committed Chemistry papers.
-    for (const [products, server, client] of [[C12_MATHS_PRODUCTS, SERVER_FILE, CLIENT_FILE], [["chemistry"], CHEM_SERVER_FILE, CHEM_CLIENT_FILE]] as const) {
+    for (const [products, server, client] of [[C12_MATHS_PRODUCTS, SERVER_FILE, CLIENT_FILE], [["chemistry"], CHEM_SERVER_FILE, CHEM_CLIENT_FILE], [["physics"], PHYS_SERVER_FILE, PHYS_CLIENT_FILE]] as const) {
       if (!existsSync(server)) continue;
       const b = writePlan(products, server, client, false);
       expect(serializeC12Manifest(b.entries), `${server}: the write step would change a published paper`).toBe(readFileSync(server, "utf8"));
@@ -472,17 +529,105 @@ describe("C12 Test Series papers", () => {
     expect({ ...C12_CHEM_PRINTED_SECTION_OF_STORED }).toEqual({ ...C12_CHEM_PRINTED_SECTION });
   });
 
-  it("PHYSICS: the pinned papers (if any; none until PHYS-PAPERS-1) meet every rule - the 70-mark 042 pattern, units, CBQ, families, cap", () => {
+  it("PHYS-PAPERS-1 WRITE (LT_WRITE_C12_PHYS_TEST_SERIES_MANIFEST=1 only): builds the Physics files from class12PhysicsBank (the Maths and Chemistry files stay byte-identical)", () => {
+    if (process.env.LT_WRITE_C12_PHYS_TEST_SERIES_MANIFEST !== "1") return;
+    const others = [SERVER_FILE, CLIENT_FILE, CHEM_SERVER_FILE, CHEM_CLIENT_FILE, ...CLASS10_FILES];
+    const before = others.map(sha);
+    // C12-CHEM-SAFEGUARD-1: published papers stay as committed; only LT_ALLOW_RESHUFFLE re-draws them (retired first).
+    const b = writePlan(["physics"], PHYS_SERVER_FILE, PHYS_CLIENT_FILE);
+    if (b.reshuffled.length) console.warn(`C12 Physics: ${b.reshuffled.length} published paper(s) ${ALLOW_RESHUFFLE === true ? "RE-DRAWN (LT_ALLOW_RESHUFFLE=1)" : `kept as committed unless named in LT_ALLOW_RESHUFFLE`}: ${b.reshuffled.join(" ")}`);
+    retire(PHYS_SERVER_FILE, b.entries);
+    writeFileSync(PHYS_SERVER_FILE, serializeC12Manifest(b.entries));
+    writeFileSync(PHYS_CLIENT_FILE, serializeC12PaperIds(b.paperIds));
+    expect(others.map(sha), "the Maths, Chemistry and Class 10 files are never touched").toEqual(before);
+  }, 120_000);
+
+  it("PHYSICS: all 80 pinned papers meet every rule - 70-mark 042 pattern, units, >= 39 CBQ, >= 2 diagram questions, >= 5 sources, families, cap, figures", () => {
     const entries = readPhysServer();
     const ids = readPhysClient();
-    expect(Object.keys(ids).sort(), "client pins and server manifest list the same papers").toEqual(entries.map((e) => e.key).sort());
-    for (const e of entries) expect(e.family, e.key).toBe("c12-phys");
+    const want = [...c12ChapterTests("physics"), ...c12FullPapers("physics")];
+    expect(entries.map((e) => [e.key, e.worksheetIdPrefix, e.paperCode, e.number, e.family, e.subject])).toEqual(
+      want.map((d) => [d.key, d.worksheetIdPrefix, d.paperCode, d.number, "c12-phys", "Physics"]),
+    );
+    expect(Object.keys(ids), "client pins and server manifest list the same papers").toEqual(entries.map((e) => e.key));
     expect(violations(entries, ids)).toEqual([]);
-    if (entries.length > 0) {
-      const alone = serverChecks.loadManifest(PHYS_SERVER_FILE, quietLogger);
-      expect(alone.dropped).toBe(0);
-      expect(alone.count).toBe(entries.length);
+    // The 50 full papers together ask for a drawing in at least 8 of the 14 chapters.
+    const rowOf = new Map(class12PhysicsBank.map((q) => [String(q.id), q]));
+    const drawn = entries.filter((e) => e.kind === "mock").flatMap((e) => e.questionIds.map((id) => rowOf.get(id)!)).filter(isDrawingRow);
+    expect(new Set(drawn.map((q) => q.topicKey)).size).toBeGreaterThanOrEqual(C12_PHYS_FM_MIN_DRAWING_CHAPTERS);
+    // No row is on more than 12 papers of the whole product (chapter tests and full papers together).
+    const use = new Map<string, number>();
+    for (const e of entries) for (const id of e.questionIds) use.set(id, (use.get(id) ?? 0) + 1);
+    expect(Math.max(...use.values())).toBeLessThanOrEqual(C12_FM_MAX_PAPERS_PER_ROW);
+    const alone = serverChecks.loadManifest(PHYS_SERVER_FILE, quietLogger);
+    expect(alone.dropped).toBe(0);
+    expect(alone.count).toBe(80);
+  }, 120_000);
+
+  it("PHYSICS: a fresh build is deterministic and passes every rule", () => {
+    const build = () => buildC12Manifest({ physics: class12PhysicsBank }, serverChecks.canonicalQuestionTextHash, ["physics"]);
+    const [x, y] = [build(), build()];
+    expect(serializeC12Manifest(x.entries)).toBe(serializeC12Manifest(y.entries));
+    expect(serializeC12PaperIds(x.paperIds)).toBe(serializeC12PaperIds(y.paperIds));
+    expect(violations(x.entries, x.paperIds)).toEqual([]);
+  }, 120_000);
+
+  it("PHYSICS: every reviewed-out row is swapped, in place, and nothing else moves", () => {
+    const pins = readPhysClient();
+    const on = new Set(Object.values(pins).flatMap((p) => p.ids));
+    for (const id of C12_PHYS_HELD_AFTER_DRAW) expect(on.has(id), `${id} is held`).toBe(false);
+    for (const s of physSwaps) {
+      expect(pins[s.paper].ids, `${s.paper} has ${s.in}`).toContain(s.in);
+      expect(pins[s.paper].ids, `${s.paper} no longer has ${s.out}`).not.toContain(s.out);
     }
+    // The bare draw (no swaps) differs from the pins only in the swapped slots.
+    const pool = buildPool("physics", class12PhysicsBank);
+    let moved = 0;
+    for (const { def, paper } of [...assembleChapterTests(pool).papers, ...assembleFullPapers(pool).papers])
+      paper.questions.forEach((q, i) => {
+        if (q.id === pins[def.key].ids[i]) return;
+        moved += 1;
+        expect(physSwaps.some((s) => s.paper === def.key && s.out === q.id && s.in === pins[def.key].ids[i]), `${def.key} ${q.id}`).toBe(true);
+      });
+    expect(moved).toBe(physSwaps.length);
+  }, 120_000);
+
+  it("PHYSICS: a stem that points at a question the paper does not print, and a held row, never reach a paper", () => {
+    const byId = new Map(class12PhysicsBank.map((q) => [String(q.id), q]));
+    const why = (id: string) => ineligibleReason(byId.get(id)!, "physics");
+    for (const id of ["C12P-EXEMP-1-sa-21", "C12P-NCERT-3-eg-2", "C12P-EXEMP-6-mcq1-5", "C12P-PYQ-2026-55-1-1-13"]) expect(why(id), id).toBe("cross-reference");
+    for (const id of ["C12P-PYQ-2026-55-1-1-22A", "C12P-PYQ-2024-55-1-1-23B", "C12P-SQP-2024-25-31B"]) expect(why(id), id).toBe("stray-label");
+    expect(why("C12P-PYQ-2025-55-5-1-31B"), "E with a combining arrow prints an empty box").toBe("vector-glyph");
+    expect(why("C12P-PYQ-2026-55-4-1-18A"), "'(a) ...' with no (b)").toBe("lone-part");
+    expect(why("C12P-LT-SEM-058"), "released: ANSWER-KEY-TICK-1 ticks 'a conductor, ...' by its text").toBeNull();
+    expect(why("C12P-PYQ-2024-55-5-3-28"), "'cross-section 1.0 mm^2' is not a reference").toBeNull();
+    for (const id of Object.keys(C12_PHYS_HELD_ROWS)) expect(["held-row", "pin-ineligible"], `${id} is a bank row and is held`).toContain(why(id));
+  });
+
+  it("PHYSICS: the rule checker bites - no diagrams, few sources, low CBQ and one answer letter are each reported on a real pinned paper", () => {
+    expect(String(C12_PHYS_DIAGRAM_STEP), "the restated pattern is the bank's own").toBe(String(PHYS_BANK_DIAGRAM_STEP));
+    const e = readPhysServer().find((x) => x.key === "TS12P-FM-01")!;
+    const ids = { [e.key]: readPhysClient()[e.key] };
+    const on = new Set(e.questionIds);
+    const saved = ALL_BANKS.physics;
+    const withRows = (edit: (q: CanonicalQuestion, i: number) => CanonicalQuestion) => {
+      ALL_BANKS.physics = saved.map((q) => (on.has(String(q.id)) ? edit(q, e.questionIds.indexOf(String(q.id))) : q));
+      try {
+        return violations([e], ids);
+      } finally {
+        ALL_BANKS.physics = saved;
+      }
+    };
+    expect(withRows((q) => q)).toEqual([]);
+    expect(withRows((q) => ({ ...q, isCompetencyBased: false })).some((x) => /: 0 CBQ marks/.test(x))).toBe(true);
+    expect(withRows((q) => (q.format === "MCQ" ? { ...q, answer: q.options![0] } : q)).some((x) => /answer letters/.test(x))).toBe(true);
+    expect(withRows((q) => ({ ...q, difficulty: "Medium" })).some((x) => /no Hard question/.test(x))).toBe(true);
+    // Every slot refilled from authored rows without a figure or diagram step: the diagram and source rules both fire.
+    const plain = saved.filter((q) => String(q.id).startsWith("C12P-LT-") && !isDiagramRow(q)).slice(0, e.questionIds.length).map((q) => String(q.id));
+    const v = violations([{ ...e, questionIds: plain }], { [e.key]: { ...ids[e.key], ids: plain } });
+    expect(v.some((x) => /: 0 diagram-based questions/.test(x))).toBe(true);
+    expect(v.some((x) => /: 1 sources/.test(x))).toBe(true);
+    expect(v.some((x) => /: 0 drawing questions/.test(x))).toBe(true);
   });
 
   it("PHYSICS: the 042 paper is the SQP 2026-27 pattern (A 12 MCQ + 4 A-R, B 5x2, C 7x3, D 2 case x4, E 3 long x5 = 70), read on the bank's printed letter", () => {

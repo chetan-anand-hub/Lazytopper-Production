@@ -9,6 +9,7 @@
  * Pure: the caller passes the bank rows (read from src/data/questionBanks/class12/** only).
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
+import { getSolutionFigures } from "../../diagrams/registry/index";
 import {
   C12_CHAPTERS,
   C12_CT_BLUEPRINT,
@@ -26,7 +27,25 @@ import {
   type C12Product,
   type FmSlotKind,
 } from "./c12Catalogue";
-import { c12RowSection, familyIndex, ineligibleReason, isAssertionReason, isCbqRow, nearDupIndex, type C12Section } from "./c12Eligibility";
+import {
+  C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS,
+  C12_PHYS_FM_MIN_DRAWING_QUESTIONS,
+  C12_PHYS_FM_MIN_SOURCES,
+  c12PhysSourceKind,
+  c12RowSection,
+  familyIndex,
+  ineligibleReason,
+  isAssertionReason,
+  isCbqRow,
+  isDiagramRow,
+  isDrawingRow,
+  isNearDup,
+  mcqKeysBalanced,
+  nearDupIndex,
+  nearDupKey,
+  sameIdeaIndex,
+  type C12Section,
+} from "./c12Eligibility";
 
 /** FNV-1a 32-bit of a string -> mulberry32 stream in [0, 1). Deterministic; never Math.random. */
 export function seededRng(seed: string): () => number {
@@ -74,13 +93,30 @@ export interface C12Pool {
   near: Map<string, Set<string>>;
 }
 
+/** The pairs a paper may not hold together: near-duplicate wording (both science products), plus Physics's same-question pairs. */
+function blockedPairs(product: C12Product, rows: readonly CanonicalQuestion[]): Map<string, Set<string>> {
+  if (!c12IsScienceProduct(product)) return new Map(); // PHYS-PRODUCT-1: Physics as Chemistry
+  const near = nearDupIndex(rows);
+  if (product === "physics") for (const [id, ids] of sameIdeaIndex(rows)) near.set(id, new Set([...(near.get(id) ?? []), ...ids]));
+  return near;
+}
+
+/**
+ * PHYS-PAPERS-1: a Physics row whose model answer has a marked "Diagram:" step is pinned only once its solution figure is bound
+ * (solutionFigureCoverage.guard.test.ts: Physics has no allow-list, by design). It becomes eligible by itself when the figure lands.
+ * Here and not in c12Eligibility, which ships to the browser: this reads the solution-figure registry.
+ */
+export function lacksSolutionFigure(q: CanonicalQuestion, product: C12Product): boolean {
+  return product === "physics" && (q.solutionSteps ?? []).some((s) => /\bDiagram:/.test(String(s))) && getSolutionFigures(String(q.id)).length === 0;
+}
+
 export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[]): C12Pool {
   const units = unitOfChapter(product);
   const famOf = familyIndex(bank);
   const rows: CanonicalQuestion[] = [];
   const excluded: Record<string, string[]> = {};
   for (const q of bank) {
-    const why = ineligibleReason(q, product) ?? (units.has(q.topicKey) ? null : "unknown-chapter");
+    const why = ineligibleReason(q, product, true) ?? (units.has(q.topicKey) ? null : "unknown-chapter") ?? (lacksSolutionFigure(q, product) ? "no-solution-figure" : null);
     if (why) (excluded[why] ??= []).push(String(q.id));
     else rows.push(q);
   }
@@ -91,7 +127,7 @@ export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[
     famOf,
     unitOf: (q) => units.get(q.topicKey) ?? "?",
     excluded,
-    near: c12IsScienceProduct(product) ? nearDupIndex(rows) : new Map(), // PHYS-PRODUCT-1: Physics as Chemistry
+    near: blockedPairs(product, rows),
   };
 }
 
@@ -138,6 +174,20 @@ export function difficultyMixOk(qs: ReadonlyArray<{ difficulty: string; marks: n
   const by = new Map<string, number>();
   for (const q of qs) by.set(q.difficulty, (by.get(q.difficulty) ?? 0) + q.marks);
   return ["Easy", "Medium", "Hard"].every((d) => (by.get(d) ?? 0) > 0) && [...by.values()].every((m) => m <= 0.6 * total);
+}
+
+/** PHYS-PAPERS-1: a Physics full paper holds >= 2 diagram-based questions, >= 2 with a drawing to make, rows from >= 5 source kinds, no
+ *  near-duplicate pair and a balanced MCQ key (other products: no rule). */
+function physicsMixOk(pool: C12Pool, qs: readonly C12DrawnQuestion[]): boolean {
+  if (pool.product !== "physics") return true;
+  const diagrams = qs.filter((d) => isDiagramRow(pool.byId.get(d.id) as CanonicalQuestion)).length;
+  const sources = new Set(qs.map((d) => c12PhysSourceKind(d.id)).filter(Boolean)).size;
+  // pool.near compares rows of one chapter; the paper as a whole is compared here (the guard's test), so a cross-chapter pair retries.
+  const keys = qs.map((d) => nearDupKey(pool.byId.get(d.id) as CanonicalQuestion));
+  if (keys.some((a, i) => keys.slice(i + 1).some((b) => isNearDup(a, b)))) return false;
+  const mcqs = qs.filter((d) => d.kind === "MCQ").map((d) => pool.byId.get(d.id) as CanonicalQuestion);
+  if (qs.filter((d) => isDrawingRow(pool.byId.get(d.id) as CanonicalQuestion)).length < C12_PHYS_FM_MIN_DRAWING_QUESTIONS) return false;
+  return diagrams >= C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS && sources >= C12_PHYS_FM_MIN_SOURCES && mcqKeysBalanced(mcqs);
 }
 
 function toDrawn(pool: C12Pool, q: CanonicalQuestion, section: C12Section): C12DrawnQuestion {
@@ -331,6 +381,7 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       // none above 60% of its marks. Maths keeps its soft 30/50/20 preference (its committed papers are unchanged).
       // PHYS-PRODUCT-1: Physics takes Chemistry's hard rule.
       if (c12IsScienceProduct(pool.product) && !difficultyMixOk(drawn)) continue;
+      if (!physicsMixOk(pool, drawn)) continue;
       drawn.sort(
         (a, b) =>
           FM_KIND_ORDER.indexOf(a.kind) - FM_KIND_ORDER.indexOf(b.kind) ||
@@ -425,6 +476,8 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
         if (failed) break;
       }
       if (failed) continue;
+      // PHYS-PAPERS-1: a Physics chapter test meets the difficulty mix too (Chemistry's and Maths's chapter tests are unchanged).
+      if (pool.product === "physics" && !difficultyMixOk(drawn)) continue;
       const secOrder = ["A", "B", "C", "D"];
       drawn.sort(
         (a, b) =>
@@ -443,4 +496,44 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
     papers.push({ def, paper: done });
   }
   return { papers, rowUse };
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// Swaps after the draw (PHYS-PAPERS-1)
+// ------------------------------------------------------------------------------------------------------------------------------
+
+export interface C12Swap {
+  paper: string;
+  out: string;
+  in: string;
+  reason: string;
+}
+
+/**
+ * Replace single rows of drawn papers in place (c12PhysSwaps.json), so a hold found in review never re-draws the other questions. The new
+ * row takes the old one's position; it must be eligible and match its section, kind, marks and chapter. Throws on a swap that no longer
+ * fits; the papers guard then checks every paper rule on the result. Updates `r.papers` and `r.rowUse`.
+ */
+export function applySwaps(
+  pool: C12Pool,
+  r: { papers: Array<{ def: { key: string }; paper: C12DrawnPaper }>; rowUse: Map<string, number> },
+  swaps: readonly C12Swap[],
+): void {
+  const rank = chapterRank(pool.product);
+  for (const { def, paper } of r.papers)
+    for (const s of swaps) {
+      if (s.paper !== def.key) continue;
+      const at = paper.questions.findIndex((q) => q.id === s.out);
+      const row = pool.byId.get(s.in);
+      if (at < 0) throw new Error(`C12 swap: ${s.out} is not on ${s.paper}`);
+      if (!row || ineligibleReason(row, pool.product)) throw new Error(`C12 swap: ${s.in} may not be pinned`);
+      const old = paper.questions[at];
+      const next = toDrawn(pool, row, old.section);
+      if (next.kind !== old.kind || next.marks !== old.marks || rank.get(next.topicKey) !== rank.get(old.topicKey)) throw new Error(`C12 swap: ${s.in} does not fit the slot of ${s.out}`);
+      paper.questions[at] = next;
+      const left = (r.rowUse.get(s.out) ?? 1) - 1;
+      if (left > 0) r.rowUse.set(s.out, left);
+      else r.rowUse.delete(s.out);
+      r.rowUse.set(s.in, (r.rowUse.get(s.in) ?? 0) + 1);
+    }
 }

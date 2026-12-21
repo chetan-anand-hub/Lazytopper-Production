@@ -9,7 +9,8 @@
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { SeriesPaperManifestEntry, SeriesPinnedSpec } from "../testSeries/paperManifest";
-import { assembleChapterTests, assembleFullPapers, buildPool, type C12DrawnPaper, type C12Pool } from "./c12Assemble";
+import { applySwaps, assembleChapterTests, assembleFullPapers, buildPool, type C12DrawnPaper, type C12Pool } from "./c12Assemble";
+import physSwaps from "./c12PhysSwaps.json";
 import { C12_MATHS_PRODUCTS, type C12Family, type C12Product } from "./c12Catalogue";
 
 export type C12ManifestEntry = Omit<SeriesPaperManifestEntry, "subject"> & { subject: "Maths" | "Chemistry" | "Physics"; family: C12Family };
@@ -48,6 +49,8 @@ export function buildC12Manifest(
     pools[product] = pool;
     const ct = assembleChapterTests(pool);
     const fm = assembleFullPapers(pool);
+    // PHYS-PAPERS-1: the reviewed Physics papers keep every pin; only the listed rows are replaced, each in its own slot.
+    if (product === "physics") for (const r of [ct, fm]) applySwaps(pool, r, physSwaps);
     ctRowUse[product] = ct.rowUse;
     fmRowUse[product] = fm.rowUse;
     const push = (
