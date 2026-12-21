@@ -1,3 +1,16 @@
+## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)
+
+**CLOSED:** `[FU-PHYS-ECF-INDEPENDENT]` (`#2232`).
+
+### [FU-GRADER-STEP-GROUPING]
+OPEN, grading. The same slip on the same page cost ½ in one run and 1 in the next, because the reply split the scheme's value points differently (Physics CT-18 Q14(b), two ½ points merged into one 1-mark step). Idea: never let one wrong value take a ½ point that the scheme lists separately. [coordinator, live]
+
+### [FU-WORDED-CARRYOVER]
+OPEN, small. A plain worded result that rests on a wrong earlier step ("the image is virtual and erect" after a wrong position) can keep its mark through `c12WordedOwnPoint`; older than `#2232`. [`#2232` review]
+
+### [FU-SKIPPED-PART-MARKS]
+OPEN, small. A skipped part of an answered question does not print its marks on the graded sheet; a wrong part prints "0/1". All subjects. [coordinator, live PDFs]
+
 ## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`)
 
 ### [FU-PHYS-ECF-INDEPENDENT]

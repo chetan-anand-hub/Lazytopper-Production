@@ -1,3 +1,5 @@
+> **2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`) (CLAUDE.md section 10).** **Scope discovered: none new.** Grading: Class 12 Physics and Chemistry, Chapter Test and Full Mock (`#2232`), both checked live.
+
 > **2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`) (CLAUDE.md section 10).** **Scope discovered: none new.** Grading: Physics now checked live on two surfaces, Chapter Test (CT-18, 28/33) and Full Mock (FM-01, 36.5/70).
 
 | surface | what moved (PR) | state | owed |
