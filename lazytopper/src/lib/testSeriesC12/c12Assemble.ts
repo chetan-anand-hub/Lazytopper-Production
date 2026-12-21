@@ -36,8 +36,10 @@ import {
   isAssertionReason,
   isCbqRow,
   isDiagramRow,
+  isNearDup,
   mcqKeysBalanced,
   nearDupIndex,
+  nearDupKey,
   type C12Section,
 } from "./c12Eligibility";
 
@@ -153,12 +155,15 @@ export function difficultyMixOk(qs: ReadonlyArray<{ difficulty: string; marks: n
   return ["Easy", "Medium", "Hard"].every((d) => (by.get(d) ?? 0) > 0) && [...by.values()].every((m) => m <= 0.6 * total);
 }
 
-/** PHYS-PAPERS-1: a Physics full paper holds >= 2 diagram-based questions rows from >= 5 source kinds and a balanced MCQ
- *  key (other products: no rule). */
+/** PHYS-PAPERS-1: a Physics full paper holds >= 2 diagram-based questions, rows from >= 5 source kinds, no
+ *  near-duplicate pair and a balanced MCQ key (other products: no rule). */
 function physicsMixOk(pool: C12Pool, qs: readonly C12DrawnQuestion[]): boolean {
   if (pool.product !== "physics") return true;
   const diagrams = qs.filter((d) => isDiagramRow(pool.byId.get(d.id) as CanonicalQuestion)).length;
   const sources = new Set(qs.map((d) => c12PhysSourceKind(d.id)).filter(Boolean)).size;
+  // pool.near compares rows of one chapter; the paper as a whole is compared here (the guard's test), so a cross-chapter pair retries.
+  const keys = qs.map((d) => nearDupKey(pool.byId.get(d.id) as CanonicalQuestion));
+  if (keys.some((a, i) => keys.slice(i + 1).some((b) => isNearDup(a, b)))) return false;
   const mcqs = qs.filter((d) => d.kind === "MCQ").map((d) => pool.byId.get(d.id) as CanonicalQuestion);
   return diagrams >= C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS && sources >= C12_PHYS_FM_MIN_SOURCES && mcqKeysBalanced(mcqs);
 }

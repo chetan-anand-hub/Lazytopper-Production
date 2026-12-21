@@ -58,6 +58,7 @@ import {
   C12_PHYS_DIAGRAM_STEP,
   C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS,
   C12_PHYS_FM_MIN_SOURCES,
+  C12_PHYS_HELD_ROWS,
   c12PhysSourceKind,
   c12RowSection,
   familyIndex,
@@ -545,6 +546,15 @@ describe("C12 Test Series papers", () => {
     expect(serializeC12PaperIds(x.paperIds)).toBe(serializeC12PaperIds(y.paperIds));
     expect(violations(x.entries, x.paperIds)).toEqual([]);
   }, 120_000);
+
+  it("PHYSICS: a stem that points at a question the paper does not print, and a held row, never reach a paper", () => {
+    const byId = new Map(class12PhysicsBank.map((q) => [String(q.id), q]));
+    const why = (id: string) => ineligibleReason(byId.get(id)!, "physics");
+    for (const id of ["C12P-EXEMP-1-sa-21", "C12P-NCERT-3-eg-2", "C12P-EXEMP-6-mcq1-5", "C12P-PYQ-2026-55-1-1-13"]) expect(why(id), id).toBe("cross-reference");
+    for (const id of ["C12P-PYQ-2026-55-1-1-22A", "C12P-PYQ-2024-55-1-1-23B", "C12P-SQP-2024-25-31B"]) expect(why(id), id).toBe("stray-label");
+    expect(why("C12P-PYQ-2024-55-5-3-28"), "'cross-section 1.0 mm^2' is not a reference").toBeNull();
+    for (const id of Object.keys(C12_PHYS_HELD_ROWS)) expect(["held-row", "pin-ineligible"], `${id} is a bank row and is held`).toContain(why(id));
+  });
 
   it("PHYSICS: the rule checker bites - no diagrams, few sources, low CBQ and one answer letter are each reported on a real pinned paper", () => {
     expect(String(C12_PHYS_DIAGRAM_STEP), "the restated pattern is the bank's own").toBe(String(PHYS_BANK_DIAGRAM_STEP));

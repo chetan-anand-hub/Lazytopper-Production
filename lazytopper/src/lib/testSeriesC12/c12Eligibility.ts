@@ -54,6 +54,9 @@ function visibleText(q: CanonicalQuestion): string {
  *                     c12RowSection, since the bank stores D 5 / E 4 case).
  *   no-text         - empty stem.
  *   internal-choice - (Chemistry) the stem prints an "OR" alternative; papers launch without internal choices (owner, 19 Dec).
+ *   cross-reference - (Physics) the stem points at a question, example or section the paper does not print.
+ *   stray-label     - (Physics) the stem opens with the old paper's question number, or with "(b)" / "(II)" and no part before it.
+ *   held-row        - (Physics) C12_PHYS_HELD_ROWS: the printed question or its official key is not sound.
  *   pin-ineligible  - the bank vetoes the row for pinned papers (`pinEligible: false`, CHEM-CONTENT-2).
  */
 export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "standard"): string | null {
@@ -65,6 +68,11 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
   if (!String(q.questionText ?? "").trim()) return "no-text";
   if (/\[Figure/i.test(visibleText(q))) return "figure-tag";
   if (needsMissingFigure(q)) return "figure-missing";
+  if (product === "physics") {
+    if (Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id))) return "held-row";
+    if (C12_PHYS_CROSS_REF.test(String(q.questionText))) return "cross-reference";
+    if (C12_PHYS_STRAY_LABEL.test(String(q.questionText))) return "stray-label";
+  }
   const sec = c12RowSection(q, product);
   if (!(sec in marksOf) || Number(q.marks) !== marksOf[sec]) return "shape";
   if (sec === "A") {
@@ -85,6 +93,38 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
   return null;
 }
 
+/**
+ * PHYS-PAPERS-1: a stem that points outside itself - "the coin of Question 1.20", "Example 3.1", "the previous problem", "For question
+ * numbers 13 to 16 ..." (a 2026 board direction carried into the row). It cannot stand on a paper; the row stays for practice.
+ */
+export const C12_PHYS_CROSS_REF =
+  /\bquestion (?:numbers?|nos?\.?)\s*\d+|(?<!cross[- ])\b(?:questions?|exercise|example|problem|section|table)\s+\d+\.\d+|\b(?:previous|preceding|earlier)\s+(?:question|problem|exercise|example)\b|\bgiven in the text\b/i;
+
+/** PHYS-PAPERS-1: "22. (a) ..." (the board paper's own number) or "(b) ..." / "(II) ..." (the second half of an internal choice): on our
+ *  paper it reads as a wrong number or a missing part (a). */
+export const C12_PHYS_STRAY_LABEL = /^\s*(?:\d{1,2}\.\s|\((?:b|B|c|ii|II|iii|III)\))/;
+
+/**
+ * PHYS-PAPERS-1: Physics rows held off every pinned paper because the printed question, or the official key the row stores, is not sound
+ * (read one by one, 21 Dec 2026). Rows are not edited here (the bank lane owns them); once a row is fixed, or the bank sets its own
+ * `pinEligible: false`, its line goes.
+ */
+export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
+  "C12P-PYQ-2023-55-4-1-11": "stem misprints 'refracted' for 'reflected' wavefront (CBSE gave the mark to everyone)",
+  "C12P-PYQ-2023-55-4-1-32A": "image height keyed 0.25 cm; the two magnifications (-2)(-2) give 4 cm",
+  "C12P-APQ-2022-23-29A": "stem prints 10^-10 W/m^2, key uses 10^-11 (6028 photons/s; the printed data give about 60000)",
+  "C12P-PYQ-2019-55-3-1-08B": "asks for the emf but prints no time interval",
+  "C12P-PYQ-2020-55-1-2-08": "keyed 'always a force and a torque'; a dipole along the field feels no torque",
+  "C12P-PYQ-2019-55-5-3-11": "over-specified: 6 uC on C3 gives 18 uC on C1, the 10 V battery gives 16.4 uC",
+  "C12P-CFPQ2-121": "statement III (neutron separation energy = BE per nucleon) is keyed true",
+  "C12P-APQ-2023-24-S2-09": "dopant carriers keyed as depending on temperature, not doping level",
+  "C12P-APQ-2023-24-S1-22": "key prints a wrong mass sum (8.12328 amu) beside the right one",
+  "C12P-APQ-2022-23-33A": "key and marking scheme disagree on when the stone is visible",
+  "C12P-CFPQ1-219": "filed under Semiconductor Electronics but asks only capacitor energy, power and resistance",
+  "C12P-CFPQ1-179": "A-R option (b) lacks 'not' ('but reason is the correct explanation')",
+  "C12P-PYQ-2019-55-3-3-14": "infrared range keyed 10^-4 to 10^-5 m only (NCERT: 1 mm to 700 nm)",
+};
+
 /** CHEM-PAPERS-1: a standalone "OR" between two alternatives in a stem (an internal choice printed inside one question). */
 export const C12_CHEM_OR_CHOICE = /(^|\s)OR(\s|$)/;
 
@@ -102,7 +142,7 @@ export const C12_PHYS_FM_MAX_SAME_KEY = 6;
 export function mcqKeysBalanced(mcqs: readonly CanonicalQuestion[]): boolean {
   const n = [0, 0, 0, 0];
   for (const q of mcqs) n[(q.options ?? []).indexOf(String(q.answer))] += 1;
-  return n.every((k) => k >= 1 && k <= C12_PHYS_FM_MAX_SAME_KEY);
+  return n.reduce((x, y) => x + y, 0) === mcqs.length && n.every((k) => k >= 1 && k <= C12_PHYS_FM_MAX_SAME_KEY);
 }
 /** A marked diagram step ("[1 mark] Diagram: ..."). Restated from the bank's DIAGRAM_STEP (physics/guards.ts), since this pure module
  *  imports nothing from the bank; the papers guard pins the two equal. */
