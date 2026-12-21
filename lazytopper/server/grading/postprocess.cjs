@@ -1677,7 +1677,8 @@ function c12OtherSubPart(steps, si, i, q, zeroedBy) {
   if (!once(mine) || !once(labels[si]) || at(mine) < at(labels[si])) return false;
   if (C12_FOLLOW_ON.test(own.slice(at(mine) + mine.length + 2).split(/\((?:i{1,3}|iv|vi{0,3})\)/)[0])) return false;
   const under = steps.filter((t, j) => j <= i && labels[j] === mine);
-  if (under.some((t) => /[=≈∝⇒→]/.test(String(t.studentWork || '')))) return false;
+  // a statement, and not a conclusion drawn from the working above it ("Hence …", "since v is positive …")
+  if (under.some((t) => /[=≈∝⇒→<>≤≥]/.test(String(t.studentWork || '')) || C12_CONCLUDES.test(String(t.studentWork || '').replace(C12_SUB_LABEL, '')))) return false;
   if (steps.some((t, j) => j < i && labels[j] === mine && (zeroedBy.has(j) || c12IsSetUp(t)))) return false;
   const given = c12Values(text);
   const used = new Set(under.flatMap((t) => [...c12Values(String(t.studentWork || '').replace(C12_SUB_LABEL, ''))]));

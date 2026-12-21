@@ -306,6 +306,11 @@ test('C12-INDEPENDENT-PART-1: the last step is still zeroed when it is not a sep
   zeroed('single digit', {}, { studentWork: '(b)(i) I = 6 A' }, { studentWork: '(ii) P = 6² × 2 = 72 W' });
   zeroed('stated, repeats the wrong value in another format', {}, { studentWork: '(b)(i) K = 4 × 10⁻⁴⁸' }, { studentWork: '(ii) the constant is 4 x 10^-48 also here' });
   zeroed('stated, repeats a wrong single digit', {}, { studentWork: '(b)(i) I = 6 A' }, { studentWork: '(ii) 6 A flows in the other wire' });
+  // a conclusion drawn from the wrong (i) (second review of #2232; the first is C12P-PYQ-2026-55-2-1-32A)
+  zeroed('hence', {}, { studentWork: '(b)(i) battery is removed so charge stays the same' }, { studentWork: '(ii) Hence the energy stored decreases' });
+  zeroed('since', {}, { studentWork: '(b)(i) v = 12 cm' }, { studentWork: '(ii) since v is positive the image is virtual' });
+  zeroed('therefore', {}, { studentWork: '(b)(i) ΔG° = nFE° = 212 kJ' }, { studentWork: '(ii) Therefore the reaction is not spontaneous' });
+  zeroed('sign read as evidence', {}, { studentWork: '(b)(i) ΔG° = nFE° = 212 kJ' }, { studentWork: '(ii) ΔG > 0, not spontaneous' });
   // its own sub-part holds a wrong set-up
   const raw = driftRaw();
   raw.annotatedSteps.splice(1, 0, { ...raw.annotatedSteps[0], stepNumber: 2, studentWork: '(ii) field speed is drift speed times n' });
