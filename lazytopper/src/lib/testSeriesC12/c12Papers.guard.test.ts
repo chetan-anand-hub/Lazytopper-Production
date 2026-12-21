@@ -58,6 +58,8 @@ import {
   C12_CHEM_PRINTED_SECTION_OF_STORED,
   C12_PHYS_DIAGRAM_STEP,
   C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS,
+  C12_PHYS_FM_MIN_DRAWING_CHAPTERS,
+  C12_PHYS_FM_MIN_DRAWING_QUESTIONS,
   C12_PHYS_FM_MIN_SOURCES,
   C12_PHYS_HELD_ROWS,
   c12PhysSourceKind,
@@ -65,6 +67,7 @@ import {
   familyIndex,
   ineligibleReason,
   isDiagramRow,
+  isDrawingRow,
   isNearDup,
   mcqKeysBalanced,
   nearDupKey,
@@ -270,6 +273,8 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         if (product === "physics") {
           const dia = rows.filter(isDiagramRow).length;
           if (dia < C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS) errs.push(`${at}: ${dia} diagram-based questions`);
+          const drawing = rows.filter(isDrawingRow).length;
+          if (drawing < C12_PHYS_FM_MIN_DRAWING_QUESTIONS) errs.push(`${at}: ${drawing} drawing questions`);
           const kinds = new Set(rows.map((q) => c12PhysSourceKind(String(q.id))));
           if (kinds.has(null)) errs.push(`${at}: a row of an unknown source`);
           if (kinds.size < C12_PHYS_FM_MIN_SOURCES) errs.push(`${at}: ${kinds.size} sources`);
@@ -544,6 +549,10 @@ describe("C12 Test Series papers", () => {
     );
     expect(Object.keys(ids), "client pins and server manifest list the same papers").toEqual(entries.map((e) => e.key));
     expect(violations(entries, ids)).toEqual([]);
+    // The 50 full papers together ask for a drawing in at least 8 of the 14 chapters.
+    const rowOf = new Map(class12PhysicsBank.map((q) => [String(q.id), q]));
+    const drawn = entries.filter((e) => e.kind === "mock").flatMap((e) => e.questionIds.map((id) => rowOf.get(id)!)).filter(isDrawingRow);
+    expect(new Set(drawn.map((q) => q.topicKey)).size).toBeGreaterThanOrEqual(C12_PHYS_FM_MIN_DRAWING_CHAPTERS);
     // No row is on more than 12 papers of the whole product (chapter tests and full papers together).
     const use = new Map<string, number>();
     for (const e of entries) for (const id of e.questionIds) use.set(id, (use.get(id) ?? 0) + 1);
@@ -568,7 +577,7 @@ describe("C12 Test Series papers", () => {
     for (const id of ["C12P-PYQ-2026-55-1-1-22A", "C12P-PYQ-2024-55-1-1-23B", "C12P-SQP-2024-25-31B"]) expect(why(id), id).toBe("stray-label");
     expect(why("C12P-PYQ-2025-55-5-1-31B"), "E with a combining arrow prints an empty box").toBe("vector-glyph");
     expect(why("C12P-PYQ-2026-55-4-1-18A"), "'(a) ...' with no (b)").toBe("lone-part");
-    expect(why("C12P-LT-SEM-058"), "'a conductor, ...' is ticked as option (a) on the printed key").toBe("key-tick");
+    expect(why("C12P-LT-SEM-058"), "released: ANSWER-KEY-TICK-1 ticks 'a conductor, ...' by its text").toBeNull();
     expect(why("C12P-PYQ-2024-55-5-3-28"), "'cross-section 1.0 mm^2' is not a reference").toBeNull();
     for (const id of Object.keys(C12_PHYS_HELD_ROWS)) expect(["held-row", "pin-ineligible"], `${id} is a bank row and is held`).toContain(why(id));
   });
@@ -596,6 +605,7 @@ describe("C12 Test Series papers", () => {
     const v = violations([{ ...e, questionIds: plain }], { [e.key]: { ...ids[e.key], ids: plain } });
     expect(v.some((x) => /: 0 diagram-based questions/.test(x))).toBe(true);
     expect(v.some((x) => /: 1 sources/.test(x))).toBe(true);
+    expect(v.some((x) => /: 0 drawing questions/.test(x))).toBe(true);
   });
 
   it("PHYSICS: the 042 paper is the SQP 2026-27 pattern (A 12 MCQ + 4 A-R, B 5x2, C 7x3, D 2 case x4, E 3 long x5 = 70), read on the bank's printed letter", () => {
