@@ -70,7 +70,7 @@ import {
   nearDupKey,
   sameIdeaIndex,
 } from "./c12Eligibility";
-import { difficultyMixOk } from "./c12Assemble";
+import { buildPool, difficultyMixOk, lacksSolutionFigure } from "./c12Assemble";
 import { buildC12Manifest, c12RetiredVersions, c12WritePlan, serializeC12Manifest, serializeC12PaperIds, type C12ManifestEntry, type C12PaperIds, type C12RetiredVersion } from "./c12Manifest";
 
 const SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12.json");
@@ -146,7 +146,7 @@ const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("
 
 /** PHYS-PAPERS-1: the same-question pairs of the eligible Physics rows (built once; the guard's synthetic Physics papers reuse the bank's ids). */
 let physIdea: Map<string, Set<string>> | null = null;
-const physSameIdea = () => (physIdea ??= sameIdeaIndex(class12PhysicsBank.filter((q) => ineligibleReason(q, "physics") === null)));
+const physSameIdea = () => (physIdea ??= sameIdeaIndex(buildPool("physics", class12PhysicsBank).rows));
 
 const CT_SECTIONS = "AAAAAABBBBCCCDD";
 
@@ -208,6 +208,7 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         if ((physRefersToFigure(q) || q.requiresDiagram === true) && figs.length === 0) errs.push(`${at}: ${q.id} refers to a figure and none is bound`);
         if (q.options?.length && correctOptionIndex(String(q.finalAnswer || q.answer || ""), q.options) !== q.options.findIndex((o) => o.trim().toLowerCase() === String(q.answer).trim().toLowerCase()))
           errs.push(`${at}: ${q.id} the printed key ticks the wrong option`);
+        if (lacksSolutionFigure(q, product)) errs.push(`${at}: ${q.id} has a Diagram step and no solution figure`);
         for (const f of figs) if (!existsSync(resolve(__dirname, "../../../public", f.filePath.replace(/^\//, "")))) errs.push(`${at}: ${q.id} figure ${f.filePath} does not exist`);
       }
     // CHEM-PAPERS-1: no two rows of one Chemistry paper are near-duplicates (stem token Jaccard >= 0.5 AND character ratio >= 0.6,
@@ -566,6 +567,7 @@ describe("C12 Test Series papers", () => {
     for (const id of ["C12P-EXEMP-1-sa-21", "C12P-NCERT-3-eg-2", "C12P-EXEMP-6-mcq1-5", "C12P-PYQ-2026-55-1-1-13"]) expect(why(id), id).toBe("cross-reference");
     for (const id of ["C12P-PYQ-2026-55-1-1-22A", "C12P-PYQ-2024-55-1-1-23B", "C12P-SQP-2024-25-31B"]) expect(why(id), id).toBe("stray-label");
     expect(why("C12P-PYQ-2025-55-5-1-31B"), "E with a combining arrow prints an empty box").toBe("vector-glyph");
+    expect(why("C12P-PYQ-2026-55-4-1-18A"), "'(a) ...' with no (b)").toBe("lone-part");
     expect(why("C12P-LT-SEM-058"), "'a conductor, ...' is ticked as option (a) on the printed key").toBe("key-tick");
     expect(why("C12P-PYQ-2024-55-5-3-28"), "'cross-section 1.0 mm^2' is not a reference").toBeNull();
     for (const id of Object.keys(C12_PHYS_HELD_ROWS)) expect(["held-row", "pin-ineligible"], `${id} is a bank row and is held`).toContain(why(id));

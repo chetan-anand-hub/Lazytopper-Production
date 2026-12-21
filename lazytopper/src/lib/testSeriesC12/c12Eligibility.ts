@@ -56,6 +56,7 @@ function visibleText(q: CanonicalQuestion): string {
  *   internal-choice - (Chemistry) the stem prints an "OR" alternative; papers launch without internal choices (owner, 19 Dec).
  *   cross-reference - (Physics) the stem points at a question, example or section the paper does not print.
  *   stray-label     - (Physics) the stem opens with the old paper's question number, or with "(b)" / "(II)" and no part before it.
+ *   lone-part       - (Physics) the stem opens with "(a)" (or "(A)", "(i)", "(I)") and prints no next part.
  *   vector-glyph    - (Physics) the question or its answer key uses the combining arrow U+20D7, which printed as an empty box.
  *   key-tick        - (Physics) the printed answer key would tick the wrong option, or none (printsWrongTick).
  *   held-row        - (Physics) C12_PHYS_HELD_ROWS: the printed question or its official key is not sound.
@@ -74,6 +75,7 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
     if (Object.prototype.hasOwnProperty.call(C12_PHYS_HELD_ROWS, String(q.id))) return "held-row";
     if (C12_PHYS_CROSS_REF.test(String(q.questionText))) return "cross-reference";
     if (C12_PHYS_STRAY_LABEL.test(String(q.questionText))) return "stray-label";
+    if (opensWithLonePart(String(q.questionText))) return "lone-part";
     if (printsVectorArrow(q)) return "vector-glyph";
     if (printsWrongTick(q)) return "key-tick";
   }
@@ -107,6 +109,14 @@ export const C12_PHYS_CROSS_REF =
 /** PHYS-PAPERS-1: "22. (a) ..." (the board paper's own number) or "(b) ..." / "(II) ..." (the second half of an internal choice): on our
  *  paper it reads as a wrong number or a missing part (a). */
 export const C12_PHYS_STRAY_LABEL = /^\s*(?:\d{1,2}\.\s|\((?:b|B|c|ii|II|iii|III)\))/;
+
+/** PHYS-PAPERS-1: "(a) ..." with no "(b)" anywhere - the first half of an internal choice; it reads as if part (b) is missing. */
+function opensWithLonePart(text: string): boolean {
+  const m = /^\s*\((a|A|i|I)\)/.exec(text);
+  if (!m) return false;
+  const next = { a: "b", A: "B", i: "ii", I: "II" }[m[1] as "a"];
+  return !new RegExp(`\\(\\s*${next}\\s*\\)|(?:^|\\s)${next}[.)]`).test(text.slice(m[0].length));
+}
 
 /** PHYS-PAPERS-1: "E⃗" typed as a letter + U+20D7 printed as "E" and an empty box in the paper PDF (Inter has no such glyph, and the
  *  fallback failed). Rows typeset with \vec{} are fine. */
@@ -149,6 +159,43 @@ export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
   "C12P-CFPQ1-219": "filed under Semiconductor Electronics but asks only capacitor energy, power and resistance",
   "C12P-CFPQ1-179": "A-R option (b) lacks 'not' ('but reason is the correct explanation')",
   "C12P-PYQ-2019-55-3-3-14": "infrared range keyed 10^-4 to 10^-5 m only (NCERT: 1 mm to 700 nm)",
+  // Independent review of #2224 (21 Dec 2026).
+  "C12P-CFPQ1-181": "asks for ascending ease of removing a nucleon; the key gives the descending order",
+  "C12P-SQP-2025-26-15": "the Reason is true, so no option fits (keyed both false)",
+  "C12P-CFPQ1-150": "asks for frequency, the key gives wavelengths (and 5.45 against 5.71)",
+  "C12P-CFPQ1-171": "36, 72 and 100 nm cannot all come from three levels",
+  "C12P-PYQ-2026-55-1-1-15": "the stem prints 'Reason (A)' for 'Assertion (A)'",
+  "C12P-PYQ-2026-55-1-1-16": "the stem prints 'Reason (A)' for 'Assertion (A)'",
+  "C12P-CFPQ2-125": "contradicts C12P-LT-NUC-101",
+  "C12P-LT-ACC-022": "the currents given are impossible",
+  "C12P-APQ-2022-23-33B": "y, D, d and O are not defined and no figure shows them",
+  "C12P-CFPQ2-097": "output power exceeds input power",
+  "C12P-CFPQ2-060": "mixes relative permeability and susceptibility",
+  "C12P-SQP-2020-21-14": "the key is arguable",
+  // The crop prints a stray or cut line of the source page (stem, caption or margin). A re-crop lifts these.
+  "C12P-EXEMP-4-la-29": "the crop prints stray or cut text",
+  "C12P-EXEMP-9-mcq1-8": "the crop prints stray or cut text",
+  "C12P-PYQ-2024-55-2-2-24": "the crop prints stray or cut text",
+  "C12P-PYQ-2019-55-3-3-17": "the crop prints stray or cut text",
+  "C12P-PYQ-2019-55-1-1-14A": "the crop prints stray or cut text",
+  "C12P-EXEMP-7-vsa-16": "the crop prints stray or cut text",
+  "C12P-EXEMP-7-vsa-19": "the crop prints stray or cut text",
+  "C12P-PYQ-2023-55-5-1-10": "the crop prints stray or cut text",
+  "C12P-PYQ-2020-55-4-1-01": "the crop prints stray or cut text",
+  "C12P-PYQ-2024-55-4-2-20": "the crop prints stray or cut text",
+  "C12P-PYQ-2023-COMPTT-55-C-1-24": "the crop prints stray or cut text",
+  "C12P-EXEMP-11-la-27": "the crop prints stray or cut text",
+  "C12P-EXEMP-1-mcq1-4": "the crop prints stray or cut text",
+  "C12P-EXEMP-1-vsa-19": "the crop prints stray or cut text",
+  "C12P-PYQ-2024-55-2-2-03": "the crop prints stray or cut text",
+  "C12P-EXEMP-6-la-25": "the crop prints stray or cut text",
+  "C12P-EXEMP-6-la-29": "the crop prints stray or cut text",
+  "C12P-EXEMP-6-vsa-11": "the crop prints stray or cut text",
+  "C12P-EXEMP-2-mcq1-1": "the crop prints stray or cut text",
+  "C12P-PYQ-2023-55-3-1-04": "the crop prints stray or cut text",
+  "C12P-EXEMP-9-mcq1-11": "the crop prints stray or cut text",
+  "C12P-EXEMP-14-mcq1-4": "the crop prints stray or cut text",
+  "C12P-PYQ-2024-55-4-1-09": "the crop prints stray or cut text",
   // Figures (every bound crop of an eligible row was looked at): the wrong picture, a cut one, or one that shows the answer.
   "C12P-APQ-2021-22T2-04B": "two diode circuits of another question are bound to it",
   "C12P-APQ-2021-22T2-06": "the photoelectric graph of another question is bound to it",

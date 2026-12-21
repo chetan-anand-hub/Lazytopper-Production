@@ -9,6 +9,7 @@
  * Pure: the caller passes the bank rows (read from src/data/questionBanks/class12/** only).
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
+import { getSolutionFigures } from "../../diagrams/registry/index";
 import {
   C12_CHAPTERS,
   C12_CT_BLUEPRINT,
@@ -98,13 +99,22 @@ function blockedPairs(product: C12Product, rows: readonly CanonicalQuestion[]): 
   return near;
 }
 
+/**
+ * PHYS-PAPERS-1: a Physics row whose model answer has a marked "Diagram:" step is pinned only once its solution figure is bound
+ * (solutionFigureCoverage.guard.test.ts: Physics has no allow-list, by design). It becomes eligible by itself when the figure lands.
+ * Here and not in c12Eligibility, which ships to the browser: this reads the solution-figure registry.
+ */
+export function lacksSolutionFigure(q: CanonicalQuestion, product: C12Product): boolean {
+  return product === "physics" && (q.solutionSteps ?? []).some((s) => /\bDiagram:/.test(String(s))) && getSolutionFigures(String(q.id)).length === 0;
+}
+
 export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[]): C12Pool {
   const units = unitOfChapter(product);
   const famOf = familyIndex(bank);
   const rows: CanonicalQuestion[] = [];
   const excluded: Record<string, string[]> = {};
   for (const q of bank) {
-    const why = ineligibleReason(q, product) ?? (units.has(q.topicKey) ? null : "unknown-chapter");
+    const why = ineligibleReason(q, product) ?? (units.has(q.topicKey) ? null : "unknown-chapter") ?? (lacksSolutionFigure(q, product) ? "no-solution-figure" : null);
     if (why) (excluded[why] ??= []).push(String(q.id));
     else rows.push(q);
   }
