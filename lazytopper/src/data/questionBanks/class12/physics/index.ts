@@ -43,6 +43,7 @@ import { C12P_ELECTROMAGNETIC_WAVES_SQP } from "./electromagnetic-waves.sqp";
 import { C12P_ELECTROMAGNETIC_WAVES_CBQ } from "./electromagnetic-waves.cbq";
 import { C12P_ELECTROMAGNETIC_WAVES_NCERT } from "./electromagnetic-waves.ncert";
 import { C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR } from "./electromagnetic-waves.exemplar";
+import { C12P_ELECTROMAGNETIC_WAVES_AUTHORED } from "./electromagnetic-waves.authored";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ } from "./electrostatic-potential-and-capacitance.pyq";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP } from "./electrostatic-potential-and-capacitance.sqp";
 import { C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ } from "./electrostatic-potential-and-capacitance.cbq";
@@ -70,6 +71,7 @@ import { C12P_RAY_OPTICS_SQP } from "./ray-optics.sqp";
 import { C12P_RAY_OPTICS_CBQ } from "./ray-optics.cbq";
 import { C12P_RAY_OPTICS_NCERT } from "./ray-optics.ncert";
 import { C12P_RAY_OPTICS_EXEMPLAR } from "./ray-optics.exemplar";
+import { C12P_RAY_OPTICS_AUTHORED } from "./ray-optics.authored";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_PYQ } from "./semiconductor-electronics.pyq";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_SQP } from "./semiconductor-electronics.sqp";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_CBQ } from "./semiconductor-electronics.cbq";
@@ -81,6 +83,7 @@ import { C12P_WAVE_OPTICS_SQP } from "./wave-optics.sqp";
 import { C12P_WAVE_OPTICS_CBQ } from "./wave-optics.cbq";
 import { C12P_WAVE_OPTICS_NCERT } from "./wave-optics.ncert";
 import { C12P_WAVE_OPTICS_EXEMPLAR } from "./wave-optics.exemplar";
+import { C12P_WAVE_OPTICS_AUTHORED } from "./wave-optics.authored";
 
 export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ALTERNATING_CURRENT_PYQ,
@@ -122,6 +125,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ELECTROMAGNETIC_WAVES_CBQ,
   ...C12P_ELECTROMAGNETIC_WAVES_NCERT,
   ...C12P_ELECTROMAGNETIC_WAVES_EXEMPLAR,
+  ...C12P_ELECTROMAGNETIC_WAVES_AUTHORED,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP,
   ...C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_CBQ,
@@ -149,6 +153,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_RAY_OPTICS_CBQ,
   ...C12P_RAY_OPTICS_NCERT,
   ...C12P_RAY_OPTICS_EXEMPLAR,
+  ...C12P_RAY_OPTICS_AUTHORED,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_PYQ,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_SQP,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_CBQ,
@@ -160,4 +165,5 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_WAVE_OPTICS_CBQ,
   ...C12P_WAVE_OPTICS_NCERT,
   ...C12P_WAVE_OPTICS_EXEMPLAR,
+  ...C12P_WAVE_OPTICS_AUTHORED,
 ];
