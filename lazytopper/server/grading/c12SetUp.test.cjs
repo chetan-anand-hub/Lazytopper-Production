@@ -245,3 +245,13 @@ test('PHYS-GRADER-2: the sign-only rule never covers a ratio, a coordinate or an
   assert.equal(go('v = −30 cm, virtual', 'v = 30 cm, real'), 1.5);
   assert.equal(go('(50 cm, −1 cm)', '(50 cm, 1 cm)'), 1.5);
 });
+
+test('PHYS-GRADER-2: a separate worded point that is right but incomplete keeps the part the model paid; a named fault or a dependence does not', () => {
+  const half = (ann, over = {}) => run({ ...PHYS_Q, examSubject: 'physics' }, twoSteps({ studentWork: 'The screen has to be moved farther away.', status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: ann, ...over }), 12).marksAwarded;
+  assert.equal(half('Correct direction; missing that inside F no screen can catch the image.'), 0.5);
+  assert.equal(half('Correctly stated, but you should also mention the case u < f.'), 0.5);
+  assert.equal(half('Correct direction but wrong reason; missing the limit.'), 0);
+  assert.equal(half('Correct only as it depends on the earlier value; missing the limit.'), 0);
+  assert.equal(half('Correct direction; missing the limit.', { mistakeType: 'conceptual' }), 0);
+  assert.equal(half('½ awarded.'), 0);
+});

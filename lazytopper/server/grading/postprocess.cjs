@@ -1603,13 +1603,20 @@ function c12WordedOwnPoint(s, q, laterStepZeroed) {
   if (subject !== 'physics' && subject !== 'chemistry') return false;
   const own = String(s.studentWork || '');
   if (C12_CONCLUDES.test(own) || (laterStepZeroed && C12_RESULT_NATURE.test(own))) return false;
-  return s.status === 'correct' && !s.mistakeType && s._available > 0 && Number(s.marksAwarded) >= s._available && !C12_VALUE_WORK.test(String(s.studentWork || ''));
+  if (C12_VALUE_WORK.test(own) || !(s._available > 0)) return false;
+  if (s.status === 'correct') return !s.mistakeType && Number(s.marksAwarded) >= s._available;
+  // right but incomplete: the model paid part of it and names only what is MISSING, never a fault or a dependence
+  const ann = String(s.teacherAnnotation || '');
+  return s.status === 'partial' && (!s.mistakeType || s.mistakeType === 'presentation') && Number(s.marksAwarded) > 0
+    && /\b(?:correct(?:ly)?|right(?:ly)?)\b/i.test(ann) && C12_ONLY_OMITS.test(ann) && !C12_NAMES_FAULT.test(ann);
 }
 /* PHYS-GRADER-2 (review of #2222): P6 pays another sign convention used consistently, so on a Physics mirror / lens question "v = 54 cm"
    against the key "v = −54 cm" is not a wrong value when the model ticked EVERY step in full: the ½ for a key mismatch is not taken for the
    sign alone. Any lost mark, mistake type or finalAnswerCorrect: false leaves the comparison as it was. */
 const C12_OPTICS_Q = /\b(?:mirrors?|lens(?:es)?|refract\w*|spherical surface)\b/i;
 const unsigned = (t) => String(t || '').replace(/(^|[=:≈,;(\s])[-+−–]\s*(?=\d)/g, '$1');
+const C12_ONLY_OMITS = /\b(?:missing|missed|omit(?:s|ted)?|omission|incomplete|not? (?:mention|stat|explain|includ|address)\w*|(?:should|must|needs? to) also|also (?:state|mention|explain|note|needs?)|remember to)\b/i;
+const C12_NAMES_FAULT = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|errors?|mistakes?|depend\w*|contradict\w*|consequen\w*|carried|earlier)\b/i;
 const C12_NATURE_PAIRS = [[/\breal\b/i, /\bvirtual\b/i], [/\b(?:erect|upright)\b/i, /\binverted\b/i]];
 function c12SignOnlyOptics(steps, { q, raw, work }) {
   if (!q || q.examClass !== 12 || q.examSubject !== 'physics' || !C12_OPTICS_Q.test(String(q.questionText || ''))) return false;
