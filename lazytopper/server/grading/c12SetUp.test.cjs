@@ -254,4 +254,6 @@ test('PHYS-GRADER-2: a separate worded point that is right but incomplete keeps 
   assert.equal(half('Correct only as it depends on the earlier value; missing the limit.'), 0);
   assert.equal(half('Correct direction; missing the limit.', { mistakeType: 'conceptual' }), 0);
   assert.equal(half('½ awarded.'), 0);
+  for (const ann of ['Direction is not correct; missing the reason.', 'Not quite right; the limit is missing.', 'Right idea, but it moves the opposite way; reason missing.', 'Correct for u > f; this is false for u < f; explanation incomplete.',
+    'Correct for your value of v; missing the limit.']) assert.equal(half(ann), 0, ann);
 });

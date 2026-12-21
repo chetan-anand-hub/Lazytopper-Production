@@ -1608,7 +1608,7 @@ function c12WordedOwnPoint(s, q, laterStepZeroed) {
   // right but incomplete: the model paid part of it and names only what is MISSING, never a fault or a dependence
   const ann = String(s.teacherAnnotation || '');
   return s.status === 'partial' && (!s.mistakeType || s.mistakeType === 'presentation') && Number(s.marksAwarded) > 0
-    && /\b(?:correct(?:ly)?|right(?:ly)?)\b/i.test(ann) && C12_ONLY_OMITS.test(ann) && !C12_NAMES_FAULT.test(ann);
+    && /^[\s½✓✔.\-–—]*(?:correct(?:ly)?|right(?:ly)?)\b/i.test(ann) && C12_ONLY_OMITS.test(ann) && !C12_NAMES_FAULT.test(ann);
 }
 /* PHYS-GRADER-2 (review of #2222): P6 pays another sign convention used consistently, so on a Physics mirror / lens question "v = 54 cm"
    against the key "v = −54 cm" is not a wrong value when the model ticked EVERY step in full: the ½ for a key mismatch is not taken for the
@@ -1616,7 +1616,7 @@ function c12WordedOwnPoint(s, q, laterStepZeroed) {
 const C12_OPTICS_Q = /\b(?:mirrors?|lens(?:es)?|refract\w*|spherical surface)\b/i;
 const unsigned = (t) => String(t || '').replace(/(^|[=:≈,;(\s])[-+−–]\s*(?=\d)/g, '$1');
 const C12_ONLY_OMITS = /\b(?:missing|missed|omit(?:s|ted)?|omission|incomplete|not? (?:mention|stat|explain|includ|address)\w*|(?:should|must|needs? to) also|also (?:state|mention|explain|note|needs?)|remember to)\b/i;
-const C12_NAMES_FAULT = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|errors?|mistakes?|depend\w*|contradict\w*|consequen\w*|carried|earlier)\b/i;
+const C12_NAMES_FAULT = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|errors?|mistakes?|depend\w*|contradict\w*|consequen\w*|carried|earlier|opposite|false|invalid|contrary|but it|not (?:quite |fully |entirely )?(?:correct|right|true)|(?:your|this|that) (?:value|result|answer)|value of)\b/i;
 const C12_NATURE_PAIRS = [[/\breal\b/i, /\bvirtual\b/i], [/\b(?:erect|upright)\b/i, /\binverted\b/i]];
 function c12SignOnlyOptics(steps, { q, raw, work }) {
   if (!q || q.examClass !== 12 || q.examSubject !== 'physics' || !C12_OPTICS_Q.test(String(q.questionText || ''))) return false;
