@@ -1,3 +1,11 @@
+## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`) - MERGED
+
+- DONE, Class 12 Physics (042) bank (dark): `#2200`, `#2204`, `#2205`, `#2206`, `#2207`, `#2208`, `#2209`, `#2210`, `#2211`, `#2212`, `#2214`, `#2215`, `#2216`, `#2217` (5,459 rows).
+- DONE, Physics grader and product (dark): `#2213`, `#2218`.
+- DONE, Class 12 Test Series: `#2192`, `#2193`, `#2194`, `#2195`, `#2196`, `#2197`.
+- DONE, shared: `#2198` admin class, `#2199` solution diagrams, `#2201` upload 24 pages, `#2202` mistake notebook PDF, `#2203` downloads.
+- NEXT: PHYS-PAPERS-1 (in build) -> live grader test -> paid golden eval -> SEO -> launch on the owner's word. OPEN: `#2179` (draft).
+
 ## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`) - MERGED
 
 - **DONE, Class 12 Chemistry (043) Test Series SHIPPED** (live, owner purchase + E2E): `#2165` grader, `#2166` infra, `#2170` bank, `#2168` product, `#2172` papers, `#2171` chips, `#2175` SEO, `#2180` section labels.

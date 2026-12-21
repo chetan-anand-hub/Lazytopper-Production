@@ -1,3 +1,17 @@
+> **2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** `#2213` adds Physics conventions P1-P13 for `examClass 12` + `examSubject 'physics'` only. Chapter Test and Full Mock: YES, once Physics papers exist (the family is stamped server-side by `#2218`; no paper is pinned today, so no live student reaches it). Answer Checker single (`handleCheckSolution` never stamps the subject), Answer Checker multi-upload, Worksheet, Quick Practice: NO (per `#2213` and `#2218` bodies). Live evals and the live-verify on two surfaces have NOT run: the lane is PARTIAL, not PASS. `#2195` / `#2194` / `#2196` change labels and step text only, no grader rule.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 Physics (042) Test Series (NEW) | infra `#2200`; bank `#2204` `#2207` `#2209` `#2210` `#2211` `#2212` `#2214` `#2215` `#2216` `#2217`; guards `#2206` `#2208`; grader `#2213`; product `#2218` | **DARK**: flags off, no papers pinned, "Coming soon"; bank 5,459 rows | PHYS-PAPERS-1; live grader test on two surfaces; paid golden eval; SEO |
+| Test Series tiles | tap opens the test (`#2192`) | **merged, live** | phone live-verify |
+| Class 12 paper versions | old versions reopen and grade after a re-pin (`#2193`); published papers cannot be reshuffled (`#2197`) | **merged, live** | - |
+| Test Series draw questions (Class 10, Maths, Chemistry) | Diagram / Labels steps (`#2194`, `#2196`) | **merged, live** | - |
+| Class 12 Chemistry labels | honest CBQ labels; full papers >= 55% CBQ (`#2195`) | **merged, live** | - |
+| Model solutions (answer key, worked solution, graded sheet) | reference diagrams (`#2199`) | **merged, live** | - |
+| Admin students | set a student's class (`#2198`) | **merged** | one live admin round trip |
+| Paper upload / downloads | QR page 24 pages (`#2201`); download helper + sat-version answer key (`#2203`) | **merged, live** | - |
+| Mistake notebook | PDF download on Class 10 and Class 12 surfaces (`#2202`) | **merged, live** | - |
+
 > **2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new** (Class 12 Chemistry is a new product surface, built to the owner's rulings in DECISION_LOG). **Grading surfaces (CLAUDE.md section 4a):** `#2165` adds the Chemistry block for Class 12 Chemistry Test Series only: Chapter Test and Full Mock (`C12C-CT-NN` / `C12C-FM-NN`, server-stamped via `handleGradeWorksheet`) YES; Answer Checker single and multi, Worksheet, Quick Practice NO (no series admission; per `#2165` body). Class 10 and Class 12 Maths prompts byte-identical (its tests). Live-verified on BOTH reached surfaces (CT-01, FM-01). `#2180` / `#2188` are labels only; `#2187` (merged `14d5655`) splits not-attempted counting on all six surfaces (display only; saved records unchanged + optional field).
 
 | surface | what moved (PR) | state | owed |

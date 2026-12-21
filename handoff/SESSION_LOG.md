@@ -1,3 +1,16 @@
+## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)
+
+**PROVENANCE.** Merge SHAs [git]; PR content [PR bodies]; Railway, CI and live state [coordinator]; rulings [owner].
+
+- Merged 20 Dec: `#2192` to `#2211`, `#2215` (21 PRs). Merged 21 Dec morning: `#2213`, `#2218`, `#2217`, `#2212`, `#2214`, `#2216` (6 PRs). 27 in all. Open: `#2179` (draft).
+- **Physics bank to 5,459 rows** (350 rows before `#2204`; 350 -> 912 -> 1,488 -> 3,507 -> 3,511 -> 4,013, then the optics, modern and magnetism passes and `#2216`) [coordinator for the end figure; PR bodies for the steps]. Every official source 2018+ incl. NCERT / Exemplar and diagram questions, syllabus-aware, symbols intact.
+- Physics is still hidden (flags off, no papers pinned, "Coming soon"). The grader rules (`#2213`) reach Chapter Test and Full Mock only once Physics papers exist.
+- Grader review rulings: no alternative-sign-convention shortcut, but a consistent alternative convention with right magnitude and nature earns full credit (reversed in review of `#2213`; mixing conventions = conceptual).
+- Class 12 fixes from use: `#2192`, `#2193`, `#2201`, `#2203` (see CURRENT_STATE). Admin tool `#2198` for four sign-ups made before `#2177`; the owner uses it after merge.
+- Merge order for the bank PRs: symbols -> optics -> magnetism -> modern -> electro, then whichever was green on the tip; the others regenerated on top (no `--force`). `#2216` was regenerated on `80bfdc9` after the others merged.
+- Blind solve of 27 final-pass rows: 26 agree; `EMI-120` key fixed (5.0 -> 2.5 mWb).
+- CI: `#2216`'s first `ui-e2e-signed-in` run failed on Firestore emulator 400s, re-run green; nightly clock run timed out (`#2219`).
+
 ## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)
 
 **PROVENANCE.** Merge SHAs [git: REST `pulls?state=closed`]; live checks, incident and ads [coordinator]; rulings [owner].
