@@ -1,3 +1,34 @@
+## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)
+
+**New (each has its own heading below):** `[FU-E2E-EMULATOR-400]`, `[FU-NIGHTLY-CLOCK-TIMEOUT]`, `[FU-PHYS-GRADER-EVALS]`, `[FU-PHYS-ROWS-BLIND-REVIEW]`, `[FU-PHYS-SYMBOLS-RESIDUE]`, `[FU-PHYS-NOT-INGESTED]`, `[FU-PHYS-RYDBERG-PRACTICE-ONLY]`, `[FU-CHEM-SIGFIG-NOTE]`, `[FU-ACCOUNTEXPORT-OVER-BUDGET]`. **Closed by a merge:** the reference-CLI and empty-NCERT-fixture defects (`#2208`); the solenoid official-rows question was settled by practice-only `syllabus-depth` (`#2210`).
+
+### [FU-E2E-EMULATOR-400]
+OPEN. `#2216`'s first `ui-e2e-signed-in` run failed on Firestore emulator 400s; the re-run was green. Watch for a repeat before treating it as a one-off. [coordinator]
+
+### [FU-NIGHTLY-CLOCK-TIMEOUT]
+OPEN, issue `#2219`. The nightly full clock run (`ist-midnight`) failed on `ec3c8bac`; the coordinator's reading is the 40-minute limit. [gh: issue title; coordinator: cause]
+
+### [FU-PHYS-GRADER-EVALS]
+OPEN. `#2213` shipped without live evals (no eval key in the build session). The paid golden eval is approved (owner, 21 Dec 00:03) and runs on the owner's laptop; check the AI Studio balance first. The live grader test is the cofounder's (owner, 00:06). [PR body; owner]
+
+### [FU-PHYS-ROWS-BLIND-REVIEW]
+CLOSED 21 Dec. The 27 rows the 20 Dec handoff left unreviewed (EMI-120..129, ACC-138..147, EMW-096..102) were blind-solved: 26 agree, `EMI-120` fixed in `#2214`. [coordinator]
+
+### [FU-PHYS-SYMBOLS-RESIDUE]
+OPEN. About 540 vector arrows (U+20D7) fall back to an image in PDFs; about 71 `)^(3/2)` exponents do not render; `symbols.mjs` turns "Q8B" into "Q8B" with a subscript in notes. [workbench queue, `#2211` and `#2216` bodies]
+
+### [FU-PHYS-NOT-INGESTED]
+OPEN. Not in the bank: CBSE Learning Framework Grade 12 items (about 31), NCERT Exemplar sample papers (about 50, old pattern), Exemplar 14.38, NCERT PARAKH sample questions (site timed out), CBSE VI-candidate (55B) papers. NCERT 9.22-9.24 stay out. [`#2216` body; workbench queue]
+
+### [FU-PHYS-RYDBERG-PRACTICE-ONLY]
+OPEN. `CFPQ1-163` and `CFPQ1-168` use the Rydberg formula (out of scope under the hydrogen ruling) and are to be practice-only. [workbench queue]
+
+### [FU-CHEM-SIGFIG-NOTE]
+OPEN. The summary note mentions the given-back significant-figure deduction (raised in review of `#2213`). [workbench queue]
+
+### [FU-ACCOUNTEXPORT-OVER-BUDGET]
+OPEN. `accountExport.test.cjs` reports OVER BUDGET and fails on a clean trunk under load (flaky); check CI. [workbench queue]
+
 ## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)
 
 **New (each has its own heading below):** `[FU-PARENT-LEFT-INCOMPLETE]`, `[FU-SHEET-Q33-LENIENT]`, `[FU-PERF3-HEADROOM-200B]`, `[FU-C12-TRIAL-UI]`, `[FU-ME-LEFT-BLANK]`, `[FU-SCIENCE-ADS-NEGATIVES]`. **Re-opened reminder:** `[FU-REPO-PRIVATE]` (repo `private: false` at writing [gh]; its 22 Nov entry stands as written). `[FU-PERF3-HEADROOM]` stays CLOSED (`#1865`); the new headroom item has its own ID.
