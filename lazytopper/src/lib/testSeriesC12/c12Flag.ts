@@ -28,7 +28,22 @@ export function c12ChemEnabled(): boolean {
   }
 }
 
-/** CHEM-PRODUCT-1: is this Class 12 product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM. */
-export function c12ProductEnabled(product: "standard" | "applied" | "chemistry"): boolean {
-  return product === "chemistry" ? c12ChemEnabled() : c12TestSeriesEnabled();
+/**
+ * PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): the Class 12 Physics Test Series (042) launch flag, on top of VITE_TS_C12_ENABLED, exactly
+ * as Chemistry's. Dark until VITE_C12_PHYS is exactly "1" (the server's own switch is TS_C12_PHYS_ENABLED); default OFF.
+ */
+export function c12PhysEnabled(): boolean {
+  if (!c12TestSeriesEnabled()) return false;
+  try {
+    const raw: unknown = import.meta.env.VITE_C12_PHYS;
+    return typeof raw === "string" && raw.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** CHEM-PRODUCT-1: is this Class 12 product's Test Series open on this build? Maths: VITE_TS_C12_ENABLED; Chemistry: that AND VITE_C12_CHEM;
+ *  Physics (PHYS-PRODUCT-1): that AND VITE_C12_PHYS. */
+export function c12ProductEnabled(product: "standard" | "applied" | "chemistry" | "physics"): boolean {
+  return product === "chemistry" ? c12ChemEnabled() : product === "physics" ? c12PhysEnabled() : c12TestSeriesEnabled();
 }

@@ -10,14 +10,21 @@
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { worksheetQuestionInput } from "../../services/worksheetGradeService";
-import { C12_CHAPTERS, c12ChapterTests, c12FullPapers, type C12ChapterTestDef, type C12FullPaperDef, type C12Product } from "./c12Catalogue";
+import { C12_CHAPTERS, c12ChapterTests, c12FullPapers, c12IsScienceProduct, type C12ChapterTestDef, type C12FullPaperDef, type C12Product } from "./c12Catalogue";
 import type { C12PaperIds } from "./c12Manifest";
 import pinned from "./c12PaperIds.json";
 // CHEM-PRODUCT-1: the Chemistry (043) pins, written by lane CHEM-PAPERS in the SAME shape (key "TS12C-CT-01" -> { ids, sections,
 // family: "c12-chem" }). `{}` until the papers land: then every Chemistry paper is "arriving" (c12PaperReady), never a made-up one.
 import chemPinned from "./c12ChemPaperIds.json";
+// PHYS-PRODUCT-1: the Physics (042) pins, written by lane PHYS-PAPERS-1 in the SAME shape (key "TS12P-CT-01" -> { ids, sections,
+// family: "c12-phys" }). `{}` until the papers land: every Physics paper is "arriving" (c12PaperReady), never a made-up one.
+import physPinned from "./c12PhysPaperIds.json";
 
-const ALL: C12PaperIds = { ...(pinned as unknown as C12PaperIds), ...(chemPinned as unknown as C12PaperIds) };
+const ALL: C12PaperIds = {
+  ...(pinned as unknown as C12PaperIds),
+  ...(chemPinned as unknown as C12PaperIds),
+  ...(physPinned as unknown as C12PaperIds),
+};
 
 export type C12PaperDef = (C12ChapterTestDef | C12FullPaperDef) & { kind: "chapter" | "mock" };
 
@@ -56,11 +63,15 @@ export async function loadC12Bank(product: C12Product): Promise<readonly Canonic
     const load = Object.values(CHEM_BANK)[0];
     return load ? ((await load()).class12ChemistryBank ?? []) : [];
   }
+  // PHYS-PRODUCT-1: the Physics bank (PHYS-INFRA-1's `src/data/questionBanks/class12/physics/index.ts`, export `class12PhysicsBank`), its
+  // own lazy chunk like the Maths banks. Its rows carry the CanonicalQuestion fields the paper reads (C12PRow, chapters.ts).
+  if (product === "physics") return (await import("../../data/questionBanks/class12/physics/index")).class12PhysicsBank;
   return (await import("../../data/questionBanks/class12/applied-maths/index")).class12AppliedMathsBank;
 }
 
-/** CHEM-PRODUCT-1: the paper's subject as the grade request names it ("Maths" for both Maths products, "Chemistry"). */
-const subjectOf = (product: C12Product): string => (product === "chemistry" ? "Chemistry" : "Maths");
+/** CHEM-PRODUCT-1: the paper's subject as the grade request names it ("Maths" for both Maths products, "Chemistry").
+ *  PHYS-PRODUCT-1: "Physics" for 042 (PR #2213's note: the grader's Physics rules key on the server stamp, this keeps the request honest). */
+const subjectOf = (product: C12Product): string => (product === "chemistry" ? "Chemistry" : product === "physics" ? "Physics" : "Maths");
 
 export interface C12ResolvedPaper {
   def: C12PaperDef;
@@ -109,7 +120,8 @@ export function c12PaperQuestion(
     // CHEM-SECTION-LABELS-1: the section the scorecard and graded sheet file this question under. Maths: the bank row's own
     // letter (= its slot). Chemistry: the PRINTED 043 letter (the pinned slot; the bank stores D 5-mark long / E 4-mark case
     // and c12Papers.guard pins c12RowSection(row) === slot), so the "By section" table agrees with the paper the student sat.
-    bankSection: product === "chemistry" ? section : String(q.section),
+    // PHYS-PRODUCT-1: Physics prints the same D / E as Chemistry (its bank stores the same slot letters), so the same rule.
+    bankSection: c12IsScienceProduct(product) ? section : String(q.section),
     format: String(q.format),
   };
 }

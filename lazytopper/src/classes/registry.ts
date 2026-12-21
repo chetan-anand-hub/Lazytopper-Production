@@ -27,6 +27,17 @@ function c12ChemEnabled(): boolean {
   }
 }
 
+/** PHYS-PRODUCT-1: Physics's launch flags, read the same way as Chemistry's above (lib/testSeriesC12/c12Flag c12PhysEnabled). */
+function c12PhysEnabled(): boolean {
+  try {
+    const ts: unknown = import.meta.env.VITE_TS_C12_ENABLED;
+    const phys: unknown = import.meta.env.VITE_C12_PHYS;
+    return typeof ts === "string" && ts.trim() === "1" && typeof phys === "string" && phys.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
 export type OtherClassLevel = "12";
 export type Class12SubjectKey = "maths" | "physics" | "chemistry" | "biology";
 export type SubjectStatus = "live" | "coming-soon" | "hidden";
@@ -64,7 +75,7 @@ export interface ClassSubjectEntry {
   /** Question-id prefix the subject's bank uses (plan §2.1). */
   idPrefix: "C12M" | "C12P" | "C12C" | "C12B";
   /** topicKey prefix, disjoint from every Class 10 slug (plan §2.4). */
-  topicKeyPrefix: "c12-math-" | "c12-phy-" | "c12-chem-" | "c12-bio-";
+  topicKeyPrefix: "c12-math-" | "c12-phys-" | "c12-chem-" | "c12-bio-";
   /** The surfaces this subject serves today, in display order. Empty for a coming-soon subject. */
   surfaces: readonly Class12SurfaceKey[];
   /** Separate papers the student chooses between (`/class-12/<slug>/<paper>/...`). Absent for a one-paper subject. */
@@ -108,12 +119,19 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     subject: "physics",
     slug: "physics",
     label: "Physics",
-    status: "coming-soon",
+    // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): live with its Test Series once VITE_C12_PHYS=1 (and VITE_TS_C12_ENABLED=1); until then the
+    // honest coming-soon page, exactly as before. No Exam Trends dataset exists for Physics, so the Test Series is its one surface.
+    get status(): SubjectStatus {
+      return c12PhysEnabled() ? "live" : "coming-soon";
+    },
     cbseCode: "042",
     codeLine: "CBSE subject code 042",
     idPrefix: "C12P",
-    topicKeyPrefix: "c12-phy-",
-    surfaces: [],
+    // PHYS-PRODUCT-1: was "c12-phy-", which no Physics row carries; the bank's topicKeys are c12-phys-* (curriculum/class12Physics.ts).
+    topicKeyPrefix: "c12-phys-",
+    get surfaces(): readonly Class12SurfaceKey[] {
+      return c12PhysEnabled() ? ["test-series"] : [];
+    },
   },
   {
     classLevel: "12",
