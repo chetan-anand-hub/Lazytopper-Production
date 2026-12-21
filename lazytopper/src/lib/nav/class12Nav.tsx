@@ -36,6 +36,17 @@ function chemOpen(): boolean {
   }
 }
 
+/** PHYS-PRODUCT-1: Physics's build flag (c12Flag.c12PhysEnabled), read the same way. */
+function physOpen(): boolean {
+  try {
+    const ts: unknown = import.meta.env.VITE_TS_C12_ENABLED;
+    const phys: unknown = import.meta.env.VITE_C12_PHYS;
+    return typeof ts === "string" && ts.trim() === "1" && typeof phys === "string" && phys.trim() === "1";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * C12-TS-RUNNER-1: the Test Series page of the student's remembered paper (Standard when none is remembered yet).
  * C12-TS-SUBJECT-TABS-1: Chemistry's page when that was the last subject tab opened and Chemistry is open on this build.
@@ -45,13 +56,16 @@ export function class12TestSeriesPath(): string {
   // page. The remembered subject is written by the page in an effect, AFTER the shell has rendered, so reading it alone sent a student
   // who had just landed on Chemistry (e.g. from an ad) to Maths, and lagged one tab switch behind.
   try {
-    const here = /^\/class-12\/(chemistry\/test-series|maths\/(?:standard|applied)\/test-series)(?:\/|$)/.exec(window.location.pathname);
-    if (here && (here[1] !== "chemistry/test-series" || chemOpen())) return `/class-12/${here[1]}`;
+    const here = /^\/class-12\/(chemistry\/test-series|physics\/test-series|maths\/(?:standard|applied)\/test-series)(?:\/|$)/.exec(window.location.pathname);
+    // PHYS-PRODUCT-1: + Physics, open only with its flag.
+    if (here && (here[1] === "chemistry/test-series" ? chemOpen() : here[1] === "physics/test-series" ? physOpen() : true)) return `/class-12/${here[1]}`;
   } catch {
     /* no location: fall through */
   }
   try {
-    if (window.localStorage.getItem(C12_TS_SUBJECT_KEY) === "chemistry" && chemOpen()) return "/class-12/chemistry/test-series";
+    const remembered = window.localStorage.getItem(C12_TS_SUBJECT_KEY);
+    if (remembered === "chemistry" && chemOpen()) return "/class-12/chemistry/test-series";
+    if (remembered === "physics" && physOpen()) return "/class-12/physics/test-series"; // PHYS-PRODUCT-1
   } catch {
     /* no storage: Maths */
   }

@@ -19,6 +19,7 @@ import {
   C12_UNITS,
   c12ChapterTests,
   c12FullPapers,
+  c12IsScienceProduct,
   unitOfChapter,
   type C12ChapterTestDef,
   type C12FullPaperDef,
@@ -90,7 +91,7 @@ export function buildPool(product: C12Product, bank: readonly CanonicalQuestion[
     famOf,
     unitOf: (q) => units.get(q.topicKey) ?? "?",
     excluded,
-    near: product === "chemistry" ? nearDupIndex(rows) : new Map(),
+    near: c12IsScienceProduct(product) ? nearDupIndex(rows) : new Map(), // PHYS-PRODUCT-1: Physics as Chemistry
   };
 }
 
@@ -328,7 +329,8 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       if (failed || cbqMarks < minCbq) continue;
       // CHEM-PRODUCT-1: Chemistry's difficulty mix is a HARD rule (the guard re-checks it): Easy, Medium and Hard all on the paper,
       // none above 60% of its marks. Maths keeps its soft 30/50/20 preference (its committed papers are unchanged).
-      if (pool.product === "chemistry" && !difficultyMixOk(drawn)) continue;
+      // PHYS-PRODUCT-1: Physics takes Chemistry's hard rule.
+      if (c12IsScienceProduct(pool.product) && !difficultyMixOk(drawn)) continue;
       drawn.sort(
         (a, b) =>
           FM_KIND_ORDER.indexOf(a.kind) - FM_KIND_ORDER.indexOf(b.kind) ||
@@ -388,7 +390,8 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
           );
           // CHEM-PAPERS-1: a Chemistry chapter test's Section D is homogeneous (2 case studies x 4 OR 2 long answers x 5), so the
           // printed "N marks each" is true. Maths keeps its mixed D (its pins are unchanged).
-          const firstD = spec.section === "D" && pool.product === "chemistry" ? drawn.find((d) => d.section === "D") : undefined;
+          // PHYS-PRODUCT-1: Physics prints the same D, so the same rule.
+          const firstD = spec.section === "D" && c12IsScienceProduct(pool.product) ? drawn.find((d) => d.section === "D") : undefined;
           if (firstD) cands = cands.filter((q) => kindOf(q, pool.product) === firstD.kind);
           if (spec.section === "A" && drawn.filter((d) => d.kind === "AR").length >= CT_MAX_AR) {
             const mcq = cands.filter((q) => !isAssertionReason(q));

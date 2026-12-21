@@ -25,6 +25,9 @@ import { class12MathsBank } from "../../data/questionBanks/class12/maths/index";
 import { class12AppliedMathsBank } from "../../data/questionBanks/class12/applied-maths/index";
 import { C12_MATHS_SOLVE_MINUTES } from "../../data/solveTime/class12Maths";
 import { C12_CHEM_PRINTED_SECTION } from "../../data/questionBanks/class12/chemistry/chapters";
+import { C12_PHYS_MIN_CBQ_MARKS, C12_PHYS_PRINTED_SECTION } from "../../data/questionBanks/class12/physics/chapters";
+import { class12PhysicsBank } from "../../data/questionBanks/class12/physics/index";
+import { CLASS12_PHYSICS } from "../../curriculum/class12Physics";
 import { getFiguresForQuestion } from "../../data/visualConceptRegistry";
 import { seriesKeyOfWorksheetId } from "../testSeries/testSeries";
 import {
@@ -36,12 +39,14 @@ import {
   C12_FULL_PAPERS_PER_PRODUCT,
   C12_MATHS_PRODUCTS,
   C12_PRODUCTS,
+  C12_PHYS_THIRD_PAPER,
   C12_UNITS,
   FAMILY_OF,
   c12ChapterTests,
   c12FullPapers,
   c12CaseSection,
   c12FmSections,
+  c12IsScienceProduct,
   c12SectionMarks,
   unitOfChapter,
   type C12MathsProduct,
@@ -55,6 +60,9 @@ const CLIENT_FILE = resolve(__dirname, "c12PaperIds.json");
 // CHEM-PRODUCT-1: the Chemistry (043) pins - lane CHEM-PAPERS writes both (same shapes, family "c12-chem"); checked by the SAME rules.
 const CHEM_SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12Chem.json");
 const CHEM_CLIENT_FILE = resolve(__dirname, "c12ChemPaperIds.json");
+// PHYS-PRODUCT-1: the Physics (042) pins - lane PHYS-PAPERS-1 writes both (same shapes, family "c12-phys"); checked by the SAME rules.
+const PHYS_SERVER_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12Phys.json");
+const PHYS_CLIENT_FILE = resolve(__dirname, "c12PhysPaperIds.json");
 // C12-PAPER-VERSION-1: the retired versions every re-pin appends to (the server admits old sittings against them).
 const HISTORY_FILE = resolve(__dirname, "../../../server/data/testSeriesPapersC12History.json");
 const readHistory = () => (existsSync(HISTORY_FILE) ? (JSON.parse(readFileSync(HISTORY_FILE, "utf8")) as C12RetiredVersion[]) : []);
@@ -94,8 +102,9 @@ const BANKS: Record<C12MathsProduct, readonly CanonicalQuestion[]> = { standard:
 // CHEM-PRODUCT-1: the Chemistry bank (CHEM-INFRA), read through a glob so this guard runs before the folder exists (then: no rows).
 const CHEM_BANK_MOD = import.meta.glob<{ class12ChemistryBank?: readonly CanonicalQuestion[] }>("../../data/questionBanks/class12/chemistry/index.ts", { eager: true });
 const CHEM_BANK: readonly CanonicalQuestion[] = Object.values(CHEM_BANK_MOD)[0]?.class12ChemistryBank ?? [];
-const ALL_BANKS: Record<C12Product, readonly CanonicalQuestion[]> = { ...BANKS, chemistry: CHEM_BANK };
-const PRODUCT_OF_FAMILY = { "c12-std": "standard", "c12-app": "applied", "c12-chem": "chemistry" } as const;
+// PHYS-PRODUCT-1: the Physics bank (PHYS-INFRA-1), imported directly (the folder exists on trunk).
+const ALL_BANKS: Record<C12Product, readonly CanonicalQuestion[]> = { ...BANKS, chemistry: CHEM_BANK, physics: class12PhysicsBank };
+const PRODUCT_OF_FAMILY = { "c12-std": "standard", "c12-app": "applied", "c12-chem": "chemistry", "c12-phys": "physics" } as const;
 
 type AppliedMinutes = { SOLVE_MINUTES: Readonly<Record<string, number>> };
 const APPLIED_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/applied-maths/solveTime/*.minutes.ts", { eager: true });
@@ -105,10 +114,13 @@ const SOLVE: Record<C12MathsProduct, Readonly<Record<string, number>>> = { stand
 // written by the CHEM-INFRA generator); the rows carry no `minutes` field.
 const CHEM_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/chemistry/solveTime/*.minutes.ts", { eager: true });
 const CHEM_MINUTES: Record<string, number> = Object.assign({}, ...Object.values(CHEM_MAPS).map((m) => m.SOLVE_MINUTES));
-/** A row's solve time: Maths from its solve-time index; Chemistry from its solve-time map, or (synthetic rows) its own `minutes`. */
+// PHYS-PRODUCT-1: the Physics bank keeps its solve times the same way (solveTime/<chapter>.<source>.minutes.ts, PHYS-INFRA-1).
+const PHYS_MAPS = import.meta.glob<AppliedMinutes>("../../data/questionBanks/class12/physics/solveTime/*.minutes.ts", { eager: true });
+const PHYS_MINUTES: Record<string, number> = Object.assign({}, ...Object.values(PHYS_MAPS).map((m) => m.SOLVE_MINUTES));
+/** A row's solve time: Maths from its solve-time index; Chemistry / Physics from their solve-time maps, or (synthetic rows) its own `minutes`. */
 const hasSolveTime = (product: C12Product, q: CanonicalQuestion): boolean =>
-  product === "chemistry"
-    ? (CHEM_MINUTES[String(q.id)] ?? 0) > 0 ||
+  c12IsScienceProduct(product)
+    ? ((product === "physics" ? PHYS_MINUTES : CHEM_MINUTES)[String(q.id)] ?? 0) > 0 ||
       (typeof (q as CanonicalQuestion & { minutes?: unknown }).minutes === "number" && (q as CanonicalQuestion & { minutes: number }).minutes > 0)
     : Object.prototype.hasOwnProperty.call(SOLVE[product], String(q.id));
 
@@ -169,7 +181,8 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
     });
     // CHEM-PAPERS-1: no two rows of one Chemistry paper are near-duplicates (stem token Jaccard >= 0.5 AND character ratio >= 0.6,
     // the paper reviewer's test; e.g. the CT-06 Sn/Cr cell MCQ and the CT-11 lanthanoid-contraction pair of #2172's first pins).
-    if (product === "chemistry") {
+    // PHYS-PRODUCT-1: Physics papers by the same rule (the assembler applies it to both).
+    if (c12IsScienceProduct(product)) {
       const keys = rows.map(nearDupKey);
       for (let i = 0; i < rows.length; i += 1)
         for (let j = i + 1; j < rows.length; j += 1)
@@ -203,7 +216,8 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       const wantMcq = bp.find((x) => x.kind === "MCQ")?.count ?? 0;
       if (ar !== wantAr || mcq !== wantMcq) errs.push(`${at}: Section A has ${mcq} MCQ + ${ar} A-R`);
       if (marks !== C12_FM_TOTAL_MARKS_OF[product]) errs.push(`${at}: ${marks} marks`);
-      if (product === "chemistry") {
+      // PHYS-PRODUCT-1: the difficulty mix is a hard rule for Physics too (the assembler enforces it for both science products).
+      if (c12IsScienceProduct(product)) {
         // Difficulty mix (target 30/50/20 by marks): all three levels on the paper, none above 60% of the marks.
         const byDiff = new Map<string, number>();
         for (const q of rows) byDiff.set(String(q.difficulty), (byDiff.get(String(q.difficulty)) ?? 0) + Number(q.marks));
@@ -211,6 +225,7 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
         for (const [d, m] of byDiff) if (m > 0.6 * marks) errs.push(`${at}: ${d} is ${m} of ${marks} marks`);
         // CHEM-PAPERS-1: every Chemistry full paper carries at least one diagram-based question (a figure bound to the row, served
         // by getFiguresForQuestion, so it renders on the paper). Synthetic banks (no bound figures) are exempt.
+        // (Chemistry rows only: whether Physics papers carry the same rule is PHYS-PAPERS-1's call.)
         if (rows.some((q) => /^C12C-(?!LT-X-|LT-SYN-)/.test(String(q.id))) && !rows.some((q) => getFiguresForQuestion(String(q.id)).length > 0))
           errs.push(`${at}: no diagram-based question`);
       }
@@ -238,7 +253,7 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       });
       if (marks < 31 || marks > 33) errs.push(`${at}: ${marks} marks`);
       // CHEM-PAPERS-1: a Chemistry chapter test's Section D holds ONE kind (2 case x4 or 2 long x5), so its header is true.
-      if (product === "chemistry") {
+      if (c12IsScienceProduct(product)) {
         const dMarks = new Set(rows.filter((_, i) => sections[i] === "D").map((q) => Number(q.marks)));
         if (dMarks.size > 1) errs.push(`${at}: Section D mixes ${[...dMarks].join(" and ")}-mark questions`);
       }
@@ -266,6 +281,9 @@ const readClient = () => JSON.parse(readFileSync(CLIENT_FILE, "utf8")) as C12Pap
 /** CHEM-PRODUCT-1: the Chemistry server manifest ([] while absent) and client pins ({} until CHEM-PAPERS lands). */
 const readChemServer = () => (existsSync(CHEM_SERVER_FILE) ? (JSON.parse(readFileSync(CHEM_SERVER_FILE, "utf8")) as C12ManifestEntry[]) : []);
 const readChemClient = () => JSON.parse(readFileSync(CHEM_CLIENT_FILE, "utf8")) as C12PaperIds;
+/** PHYS-PRODUCT-1: the Physics server manifest ([] while absent) and client pins ({} until PHYS-PAPERS-1 lands). */
+const readPhysServer = () => (existsSync(PHYS_SERVER_FILE) ? (JSON.parse(readFileSync(PHYS_SERVER_FILE, "utf8")) as C12ManifestEntry[]) : []);
+const readPhysClient = () => JSON.parse(readFileSync(PHYS_CLIENT_FILE, "utf8")) as C12PaperIds;
 
 describe("C12 Test Series papers", () => {
   it("WRITE (LT_WRITE_C12_TEST_SERIES_MANIFEST=1 only): rebuilds both C12 files and never touches a Class 10 file", () => {
@@ -322,7 +340,7 @@ describe("C12 Test Series papers", () => {
 
   it("C12-PAPER-VERSION-1: every retired version names a pinned Class 12 paper (same prefix + family) and the server admits it", () => {
     const history = readHistory();
-    const live = new Map([...readServer(), ...readChemServer()].map((e) => [e.key, e]));
+    const live = new Map([...readServer(), ...readChemServer(), ...readPhysServer()].map((e) => [e.key, e]));
     for (const h of history) {
       const e = live.get(h.key);
       expect(e, h.key).toBeTruthy();
@@ -354,9 +372,9 @@ describe("C12 Test Series papers", () => {
       for (const d of [...c12ChapterTests(p), ...c12FullPapers(p)]) expect(d.family).toBe(FAMILY_OF[p]);
     }
     const all = C12_PRODUCTS.flatMap((p) => [...c12ChapterTests(p), ...c12FullPapers(p)]);
-    // CHEM-PRODUCT-1: 3 products x 80 (Standard, Applied, Chemistry); no prefix is a prefix of another.
-    expect(new Set(all.map((d) => d.key)).size).toBe(240);
-    expect(new Set(all.map((d) => d.worksheetIdPrefix)).size).toBe(240);
+    // CHEM-PRODUCT-1: 3 products x 80 (Standard, Applied, Chemistry); PHYS-PRODUCT-1: + Physics = 4 x 80. No prefix is a prefix of another.
+    expect(new Set(all.map((d) => d.key)).size).toBe(320);
+    expect(new Set(all.map((d) => d.worksheetIdPrefix)).size).toBe(320);
     for (const a of all) for (const b of all) if (a !== b) expect(b.worksheetIdPrefix.startsWith(a.worksheetIdPrefix), `${a.key} / ${b.key}`).toBe(false);
     // Chemistry: every one of the 10 chapters 3x, "<Chapter>, Paper 1..3", codes C12C-CT-01..30 / C12C-FM-01..50, keys TS12C-.
     const chem = c12ChapterTests("chemistry");
@@ -369,6 +387,21 @@ describe("C12 Test Series papers", () => {
     expect(c12FullPapers("chemistry").map((d) => d.paperCode)).toEqual(Array.from({ length: 50 }, (_, i) => `C12C-FM-${String(i + 1).padStart(2, "0")}`));
     expect(c12FullPapers("chemistry")[0].title).toBe("Chemistry (043) Full-Length Paper 1");
     expect(C12_UNITS.chemistry.reduce((s, u) => s + u.marks, 0)).toBe(70);
+    // PHYS-PRODUCT-1: Physics - its 14 chapters (the curriculum registry's, in syllabus order) each 2x, Current Electricity and Ray
+    // Optics 3x = 30; codes C12P-CT-01..30 / C12P-FM-01..50, keys TS12P-, prefixes ct-c12p- / fm-c12p-; 70 marks over the five bands.
+    const phys = c12ChapterTests("physics");
+    expect(phys.map((d) => d.paperCode)).toEqual(Array.from({ length: 30 }, (_, i) => `C12P-CT-${String(i + 1).padStart(2, "0")}`));
+    const physCount = new Map<string, number>();
+    for (const d of phys) physCount.set(d.topicKeys[0], (physCount.get(d.topicKeys[0]) ?? 0) + 1);
+    expect([...physCount.keys()]).toEqual(CLASS12_PHYSICS.chapters.map((c) => c.key));
+    expect([...physCount].filter(([, n]) => n === 3).map(([k]) => k).sort()).toEqual([...C12_PHYS_THIRD_PAPER].sort());
+    expect([...physCount.values()].every((n) => n === 2 || n === 3)).toBe(true);
+    expect(phys.slice(0, 2).map((d) => d.title)).toEqual(["Electric Charges and Fields", "Electric Charges and Fields, Paper 2"]);
+    expect(phys.every((d) => d.key.startsWith("TS12P-CT-") && d.worksheetIdPrefix.startsWith("ct-c12p-") && d.topicKeys.length === 1)).toBe(true);
+    expect(c12FullPapers("physics").map((d) => d.paperCode)).toEqual(Array.from({ length: 50 }, (_, i) => `C12P-FM-${String(i + 1).padStart(2, "0")}`));
+    expect(c12FullPapers("physics")[0].title).toBe("Physics (042) Full-Length Paper 1");
+    expect(C12_UNITS.physics.map((u) => u.marks)).toEqual([16, 17, 18, 12, 7]);
+    expect(C12_FM_TOTAL_MARKS_OF.physics).toBe(70);
     // Standard: every chapter 2x, the four heaviest 3x.
     const std = new Map<string, number>();
     for (const d of c12ChapterTests("standard")) std.set(d.topicKeys[0], (std.get(d.topicKeys[0]) ?? 0) + 1);
@@ -437,6 +470,33 @@ describe("C12 Test Series papers", () => {
 
   it("CHEMISTRY: the paper reads a row on the bank's own printed letter (C12_CHEM_PRINTED_SECTION, chapters.ts)", () => {
     expect({ ...C12_CHEM_PRINTED_SECTION_OF_STORED }).toEqual({ ...C12_CHEM_PRINTED_SECTION });
+  });
+
+  it("PHYSICS: the pinned papers (if any; none until PHYS-PAPERS-1) meet every rule - the 70-mark 042 pattern, units, CBQ, families, cap", () => {
+    const entries = readPhysServer();
+    const ids = readPhysClient();
+    expect(Object.keys(ids).sort(), "client pins and server manifest list the same papers").toEqual(entries.map((e) => e.key).sort());
+    for (const e of entries) expect(e.family, e.key).toBe("c12-phys");
+    expect(violations(entries, ids)).toEqual([]);
+    if (entries.length > 0) {
+      const alone = serverChecks.loadManifest(PHYS_SERVER_FILE, quietLogger);
+      expect(alone.dropped).toBe(0);
+      expect(alone.count).toBe(entries.length);
+    }
+  });
+
+  it("PHYSICS: the 042 paper is the SQP 2026-27 pattern (A 12 MCQ + 4 A-R, B 5x2, C 7x3, D 2 case x4, E 3 long x5 = 70), read on the bank's printed letter", () => {
+    expect(c12FmSections("physics")).toBe("A".repeat(16) + "BBBBB" + "CCCCCCC" + "DD" + "EEE");
+    expect(c12SectionMarks("physics")).toEqual({ A: 1, B: 2, C: 3, D: 4, E: 5 });
+    expect(c12CaseSection("physics")).toBe("D");
+    expect(C12_FM_BLUEPRINT_OF.physics.filter((s) => s.section === "A").map((s) => [s.kind, s.count])).toEqual([["MCQ", 12], ["AR", 4]]);
+    // The curriculum registry's own reading of the SQP (class12Physics.ts paper pattern) agrees, slot by slot (printed letters).
+    const reg = CLASS12_PHYSICS.paperDesign as { marks: number; sections: Array<{ section: string; count: number; marks: number }> };
+    expect(reg.marks).toBe(70);
+    expect(reg.sections.map((x) => x.section.repeat(x.count)).join("")).toBe(c12FmSections("physics"));
+    for (const x of reg.sections) expect(c12SectionMarks("physics")[x.section as "A"], x.section).toBe(x.marks);
+    expect({ ...C12_CHEM_PRINTED_SECTION_OF_STORED }).toEqual({ ...C12_PHYS_PRINTED_SECTION });
+    expect(C12_FM_MIN_CBQ_MARKS_OF.physics).toBe(C12_PHYS_MIN_CBQ_MARKS);
   });
 
   it("CHEMISTRY: pinEligible false, an OR internal choice, a case study in E, and the reviewer's near-duplicate pairs never reach a paper", () => {

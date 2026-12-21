@@ -67,6 +67,7 @@ const PACK_SKU_NAMES: readonly (PackSkuName | C12PackSkuName)[] = [
   "test_series_c12_std",
   "test_series_c12_app",
   "test_series_c12_chem", // CHEM-PRODUCT-1
+  "test_series_c12_phys", // PHYS-PRODUCT-1
 ];
 
 /**
