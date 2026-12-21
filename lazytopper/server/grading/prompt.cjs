@@ -162,7 +162,7 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     // Maths-only request keeps trunk's; Science and mixed ('auto') requests get the ruling (rules.cjs stateSymbolsText).
     // GRADER_STATESYM_DISABLED=1 renders trunk's everywhere. ONE rulebook: both entry points, every transport.
     // CHEM-GRADER-1 (owner ruling 19 Dec 2026): Class 12 Chemistry charges state symbols only where the question asks (rules.cjs).
-    R.stateSymbolsTextChem('MISTAKE_TAXONOMY_PROMPT', subjectMode, chem12),
+    R.mistakeTaxonomyPhys(R.stateSymbolsTextChem('MISTAKE_TAXONOMY_PROMPT', subjectMode, chem12), phys12),
     R.READING_FIDELITY_PROMPT,
     // GRADER-SCIFACT-1: the fact check for SCIENCE descriptive value points, beside the numeric re-derivation it extends.
     // In the ONE rulebook: every transport, both entry points, on Science and mixed ('auto') requests; a Maths-only request

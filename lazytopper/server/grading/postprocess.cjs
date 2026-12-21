@@ -1581,6 +1581,54 @@ const c12IsSetUp = (s) => s.mistakeType === 'conceptual' && String(s.studentWork
    zeroed for an error in the earlier part — the student may use the given result whatever they wrote above. */
 const C12_GIVEN_RESULT = /\bgiven\b|\b(?:show|prove|verify)(?:n|d)? that\b|\bas shown\b/i;
 const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + n + ' in an earlier part, so no marks (a later part using a wrong earlier result earns nothing).';
+/* PHYS-GRADER-2 (golden eval 21 Dec 2026, cases 19 and 20): "field vertically upward" after a wrong magnitude formula, and "high resistivity
+   gives a compact coil" after a false first reason, were ticked by the model and then zeroed ONLY for being the last step of an answer whose
+   final values are wrong. A worded step (no equation, no number) that the model marked "correct" at full marks is its own point. The
+   dependence signals (C12_DEPENDS, SETUP_WRONG, a check of the carried value) still zero it. Physics and Chemistry papers only: a Maths
+   conclusion ("hence f is increasing") IS the result of the working before it (owner ruling 12 Dec 2026, unchanged). */
+const C12_VALUE_WORK = /=|(?<![\w.])[-+−]?\d+(?:[.·]\d+)?(?:(?!\w)|(?=(?:cm|mm|nm|km|kg|mg|mA|mV|kV|eV|MeV|kJ|Hz|Pa|ms|deg|mol|rad|Wb|m|g|s(?!\s*[- ]?(?:orbital|electron|sub-?shell|block))|A|V|W|J|N|T|G|C|F|H|K|L|D)(?![\w])))/;
+// a conclusion drawn from the working above it ("Hence the reaction is spontaneous", "Since v is positive, the image is virtual") is not its own point
+const C12_CONCLUDES = new RegExp([
+  '^\\s*(?:[Aa]ns(?:wer)?\\s*[:.\\-]?\\s*)?(?:\\(?[a-z0-9ivx]{1,4}[).]\\s*)?(?:(?:[Hh]ence|HENCE|[Tt]herefore|THEREFORE|[Tt]hus|THUS|[Ss]o(?!\\s+(?:that|long|far|many|much))|[Tt]his (?:means|shows|implies)|[Ii]t follows)(?!\\w)|[∴⇒])',
+  // the sign of a result read as evidence: 'ΔG is negative so …', 'since the image distance is positive', 'the negative sign shows …'
+  '\\b(?:[Nn]egative|[Pp]ositive|[Mm]inus|[Pp]lus)\\s+(?:sign|value)\\b',
+  '(?<!\\b(?:charges?|charged|ions?|terminal|electrode|plate|side|end|slope)\\s)\\b(?:is|being|was|comes? out|came out)\\s+(?:to be\\s+|also\\s+)?(?:negative|positive)\\b(?!\\s*(?:charge|ion|terminal|electrode|plate|side|end|ly))',
+  '\\b(?:[Ss]ince|[Aa]s|[Bb]ecause)\\s+(?:[vmfuqiEIVRBFQZnPλθ]|ΔG|ΔH|ΔS|E°?cell)\\s*(?:[<>≤≥]|(?:is|was)\\s+(?:less|more|greater|smaller|negative|positive))',
+  '\\bmy\\s+(?:value|answer|result|calculation)\\b',
+].join('|'), 'u');
+// after a step already zeroed as dependent, the nature of the result is that step's result in words; a direction or a reason is not
+const C12_RESULT_NATURE = /\b(?:real|virtual|inverted|erect|upright|magnified|diminished|enlarged|spontaneous|feasible)\b/i;
+function c12WordedOwnPoint(s, q, laterStepZeroed) {
+  const subject = q && q.examClass === 12 ? q.examSubject : null;
+  if (subject !== 'physics' && subject !== 'chemistry') return false;
+  const own = String(s.studentWork || '');
+  if (C12_CONCLUDES.test(own) || (laterStepZeroed && C12_RESULT_NATURE.test(own))) return false;
+  if (C12_VALUE_WORK.test(own) || !(s._available > 0)) return false;
+  if (s.status === 'correct') return !s.mistakeType && Number(s.marksAwarded) >= s._available;
+  // right but incomplete: the model paid part of it and names only what is MISSING, never a fault or a dependence
+  const ann = String(s.teacherAnnotation || '');
+  return s.status === 'partial' && (!s.mistakeType || s.mistakeType === 'presentation') && Number(s.marksAwarded) > 0
+    && /^[\s½✓✔.\-–—]*(?:correct(?:ly)?|right(?:ly)?)\b/i.test(ann) && C12_ONLY_OMITS.test(ann) && !C12_NAMES_FAULT.test(ann);
+}
+/* PHYS-GRADER-2 (review of #2222): P6 pays another sign convention used consistently, so on a Physics mirror / lens question "v = 54 cm"
+   against the key "v = −54 cm" is not a wrong value when the model ticked EVERY step in full: the ½ for a key mismatch is not taken for the
+   sign alone. Any lost mark, mistake type or finalAnswerCorrect: false leaves the comparison as it was. */
+const C12_OPTICS_Q = /\b(?:mirrors?|lens(?:es)?|refract\w*|spherical surface)\b/i;
+const unsigned = (t) => String(t || '').replace(/(^|[=:≈,;(\s])[-+−–]\s*(?=\d)/g, '$1');
+const C12_ONLY_OMITS = /\b(?:missing|missed|omit(?:s|ted)?|omission|incomplete|not? (?:mention|stat|explain|includ|address)\w*|(?:should|must|needs? to) also|also (?:state|mention|explain|note|needs?)|remember to)\b/i;
+const C12_NAMES_FAULT = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|errors?|mistakes?|depend\w*|contradict\w*|consequen\w*|carried|earlier|opposite|false|invalid|contrary|but it|not (?:quite |fully |entirely )?(?:correct|right|true)|(?:your|this|that) (?:value|result|answer)|value of)\b/i;
+const C12_NATURE_PAIRS = [[/\breal\b/i, /\bvirtual\b/i], [/\b(?:erect|upright)\b/i, /\binverted\b/i]];
+function c12SignOnlyOptics(steps, { q, raw, work }) {
+  if (!q || q.examClass !== 12 || q.examSubject !== 'physics' || !C12_OPTICS_Q.test(String(q.questionText || ''))) return false;
+  if (raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false')) return false;
+  if (steps.some((t) => t.status !== 'correct' || t.mistakeType || Number(t.marksAwarded) < t._available)) return false;
+  // only a DISTANCE's sign moves with the convention: never a ratio, a coordinate pair, or an opposite nature
+  const key = String(q.finalAnswer || '');
+  const said = String(work || '');
+  if (!/[-−–]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m)\b/.test(key) || /\d\s*:|\([^)]*\d[^)]*,[^)]*\d[^)]*\)/.test(key)) return false;
+  if (C12_NATURE_PAIRS.some(([a, b]) => (a.test(key) && b.test(said) && !a.test(said)) || (b.test(key) && a.test(said) && !b.test(said)))) return false;
+  return compareFinalAnswer(unsigned(said), unsigned(key), { examClass: 12 }) === 'match';
+}
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
   steps.forEach((s, i) => {
@@ -1596,6 +1644,7 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) fi = i; });
   let keyCheck = 'skip';
   if (q && q.finalAnswer && fi >= 0) keyCheck = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork || '', q.finalAnswer, { examClass: 12 });
+  if (keyCheck === 'mismatch' && c12SignOnlyOptics(steps, { q, raw, work: String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork })) keyCheck = 'skip';
   const statedWrong = raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false');
   const finalWrong = keyCheck === 'mismatch' || (statedWrong && keyCheck !== 'match');
   const setUpOf = new Map(); // part -> index of its first wrong set-up
@@ -1628,7 +1677,9 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     const ann = String(s.teacherAnnotation || '');
     const desc = String(s.description || '');
     const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
-    const answerStep = i === fi && finalWrong;
+    // PHYS-GRADER-2: on a Physics / Chemistry paper the last step may be a SEPARATE worded point (a direction, a second reason), not the
+    // answer the wrong set-up produced; ticked in full by the model with no sign of dependence, it is marked on its merits.
+    const answerStep = i === fi && finalWrong && !c12WordedOwnPoint(s, q, zeroed.some((j) => partKey(steps[j].part) === k));
     // review of #2083: a check / verification step is zeroed only when it verifies the carried wrong value (its comment says so — C12_DEPENDS),
     // (a dependent step of this set-up was already zeroed above it in the part), never merely for being a check after an unrelated wrong step
     const checksCarried = (C12_CHECK.test(desc) || C12_CHECK.test(ann)) && zeroed.some((j) => j < i && partKey(steps[j].part) === k && steps[j]._c12SetUpOf === setUpOf.get(k));
@@ -2505,6 +2556,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     if (q.finalAnswer) {
       const last = [...steps].reverse().find((s) => s.studentWork) || null;
       keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer, c12Opt(q));
+      if (keyCheck === 'mismatch' && c12SignOnlyOptics(steps, { q, raw, work: raw.studentFinalAnswer || (last && last.studentWork) })) keyCheck = 'skip';
       if (keyCheck === 'mismatch') { noFullMarks = true; finalAnswerCorrect = false; }
     }
     // PHYS-GRADER-1 (P5, c12PhysConventions.md) — after the key comparison, never on an objective question. On a Class 12 Physics

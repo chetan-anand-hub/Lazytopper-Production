@@ -159,3 +159,101 @@ test('Class 12 final-answer guard: without a set-up error, a full-mark answer st
   const c10 = run(Q(3.5, key), mk(false), null);
   assert.equal(c10.annotatedSteps[1].marksAwarded, 1.5, 'Class 10 unchanged');
 });
+
+/* ── PHYS-GRADER-2 (golden eval 21 Dec 2026, cases 19 and 20): a separate worded point after a wrong set-up ─────────────────────── */
+const PHYS_Q = { qNumber: 1, marks: 2, section: 'B', questionText: 'Give the magnitude and direction of B at a point 2.5 m east of the wire.', finalAnswer: '4 × 10⁻⁶ T, vertically upward',
+  solutionSteps: ['[1 mark] B = μ₀I/(2πr) = 4 × 10⁻⁶ T.', '[1 mark] By the right-hand rule the field is vertically upward.'] };
+const twoSteps = (second) => ({ status: 'partial', marksAwarded: 1, marksAvailable: 2, studentFinalAnswer: '', finalAnswerCorrect: false, annotatedSteps: [
+  { stepNumber: 1, description: 'Formula and calculation for the magnitude', studentWork: 'B = μ₀I/(2πr²) = 1.6 × 10⁻⁶ T', status: 'incorrect', marksAvailable: 1, marksAwarded: 0, marksDeducted: 1,
+    mistakeType: 'conceptual', teacherAnnotation: '× Incorrect formula: the field varies inversely with r, not r²' },
+  { stepNumber: 2, description: 'Direction of the field', studentWork: 'By the right-hand thumb rule the field is vertically upward.', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0,
+    mistakeType: null, teacherAnnotation: '✓ Correct direction', ...second }] });
+const last2 = (o) => o.annotatedSteps[o.annotatedSteps.length - 1];
+
+test('PHYS-GRADER-2: Physics and Chemistry keep a correct separate worded point after a wrong set-up; the set-up step still earns nothing', () => {
+  for (const examSubject of ['physics', 'chemistry']) {
+    const o = run({ ...PHYS_Q, examSubject }, twoSteps({}), 12);
+    assert.equal(o.marksAwarded, 1, examSubject);
+    assert.equal(o.annotatedSteps[0].marksAwarded, 0);
+    assert.equal(last2(o).marksAwarded, 1);
+    assert.doesNotMatch(last2(o).teacherAnnotation, /Uses the wrong set-up/);
+  }
+});
+
+test('PHYS-GRADER-2: the last step is still zeroed when it holds a value or an equation, says it depends on the set-up, or is not a full correct point', () => {
+  const physics = { ...PHYS_Q, examSubject: 'physics' };
+  for (const [name, second] of Object.entries({
+    value: { studentWork: 'The field is 1.6 × 10⁻⁶ T, vertically upward.' },
+    equation: { studentWork: 'So F = BIl acts upward.' },
+    dependsComment: { teacherAnnotation: '✓ Follows from your earlier value' },
+    partial: { status: 'partial', marksAwarded: 0.5 },
+    gluedUnit: { studentWork: 'The image is 11cm behind the mirror.' },
+    hence: { studentWork: 'Hence the reaction is spontaneous.' },
+    so: { studentWork: 'So the force becomes one fourth.' },
+    since: { studentWork: 'Since v is positive, the image is virtual.' },
+    fromMyValue: { studentWork: 'From my value of v the image is virtual.' },
+  })) {
+    const o = run(physics, twoSteps(second), 12);
+    assert.equal(last2(o).marksAwarded, 0, name);
+    assert.match(last2(o).teacherAnnotation, /Uses the wrong set-up from step 1/, name);
+  }
+});
+
+test('PHYS-GRADER-2: Class 12 Maths (and an unstamped Class 12 paper) is unchanged: the last step of a wrong set-up is zeroed', () => {
+  for (const q of [PHYS_Q, { ...PHYS_Q, examSubject: 'maths' }]) {
+    const o = run(q, twoSteps({ studentWork: 'Hence the function is increasing.' }), 12);
+    assert.equal(last2(o).marksAwarded, 0);
+  }
+});
+
+test('PHYS-GRADER-2: a worded end after a step already zeroed as dependent is not its own point', () => {
+  const raw = twoSteps({});
+  raw.annotatedSteps.splice(1, 0, { stepNumber: 2, description: 'Substitution', studentWork: 'B = 1.6 × 10⁻⁶ T', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null,
+    teacherAnnotation: '✓ Follows from your earlier value' });
+  Object.assign(raw.annotatedSteps[2], { stepNumber: 3, studentWork: 'The image is real.' });
+  const o = run({ ...PHYS_Q, marks: 3, examSubject: 'physics' }, { ...raw, marksAvailable: 3, marksAwarded: 2 }, 12);
+  assert.equal(o.marksAwarded, 0);
+});
+
+test('PHYS-GRADER-2: an unsigned distance on a fully ticked mirror answer keeps its ½ (P6); a wrong value, a lost mark or another subject does not', () => {
+  const q = { qNumber: 1, marks: 2, section: 'B', questionText: 'An object is 27 cm from a concave mirror of focal length 18 cm. Find the image distance.', finalAnswer: 'v = −54 cm', solutionSteps: ['[1 mark] f', '[1 mark] v = −54 cm'] };
+  const raw = (v, over = {}) => ({ status: 'correct', marksAwarded: 2, marksAvailable: 2, studentFinalAnswer: v, finalAnswerCorrect: true, ...over, annotatedSteps: [
+    { stepNumber: 1, description: 'Formula', studentWork: '1/v + 1/u = 1/f', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct' },
+    { stepNumber: 2, description: 'Image distance', studentWork: v, status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct' }] });
+  assert.equal(run({ ...q, examSubject: 'physics' }, raw('v = 54 cm'), 12).marksAwarded, 2);
+  assert.equal(run({ ...q, examSubject: 'physics' }, raw('v = 45 cm'), 12).marksAwarded, 1.5, 'a wrong value still loses the ½');
+  assert.equal(run({ ...q, examSubject: 'physics' }, raw('v = 54 cm', { finalAnswerCorrect: false }), 12).marksAwarded, 1.5, 'the model said wrong');
+  assert.equal(run({ ...q, examSubject: 'chemistry' }, raw('v = 54 cm'), 12).marksAwarded, 1.5);
+});
+
+test('PHYS-GRADER-2: what counts as a conclusion from the wrong working, and what is its own point', () => {
+  const mark = (w) => run({ ...PHYS_Q, examSubject: 'physics' }, twoSteps({ studentWork: w }), 12).marksAwarded;
+  const own = mark('The field at each point is perpendicular to the current element.');
+  assert.ok(own > 0);
+  for (const w of ['ΔG is negative so the reaction is spontaneous.', 'v is positive, so the image is virtual.', 'The negative sign shows the image is real and inverted.',
+    'Since the calculated value is negative, it is real.', 'Since image distance is positive, it is virtual.', '∴the image is virtual', 'Ans: Hence the image is virtual.', 'HENCE the image is virtual', 'v comes out to be negative so it is real']) assert.equal(mark(w), 0, w);
+  for (const w of ['Electrons diffuse from n side to p side.', 'Current flows from B to A in the loop.', 'The field lines go from N to S outside the magnet.', 'As V increases the depletion layer narrows.',
+    'It is so because F is the most electronegative element.', 'Then the compass needle turns to the east.', 'This gives a compact coil.', 'The electron leaves the 3s orbital.', 'Since the charge is positive, the force is outward.']) assert.equal(mark(w), own, w);
+});
+
+test('PHYS-GRADER-2: the sign-only rule never covers a ratio, a coordinate or an opposite nature', () => {
+  const go = (finalAnswer, said) => run({ qNumber: 1, marks: 2, section: 'B', examSubject: 'physics', questionText: 'Two lenses are placed in contact.', finalAnswer, solutionSteps: ['[1 mark] a', '[1 mark] b'] },
+    { status: 'correct', marksAwarded: 2, marksAvailable: 2, studentFinalAnswer: said, finalAnswerCorrect: true, annotatedSteps: ['Lens formula used', said].map((w, i) => (
+      { stepNumber: i + 1, description: 'Step', studentWork: w, status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct' })) }, 12).marksAwarded;
+  assert.equal(go('v = −30 cm, virtual', 'v = 30 cm, virtual'), 2);
+  assert.equal(go('f = −7 cm (concave, focal length 7 cm)', 'f = 7 cm'), 2);
+  assert.equal(go('v = −30 cm, virtual', 'v = 30 cm, real'), 1.5);
+  assert.equal(go('(50 cm, −1 cm)', '(50 cm, 1 cm)'), 1.5);
+});
+
+test('PHYS-GRADER-2: a separate worded point that is right but incomplete keeps the part the model paid; a named fault or a dependence does not', () => {
+  const half = (ann, over = {}) => run({ ...PHYS_Q, examSubject: 'physics' }, twoSteps({ studentWork: 'The screen has to be moved farther away.', status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: ann, ...over }), 12).marksAwarded;
+  assert.equal(half('Correct direction; missing that inside F no screen can catch the image.'), 0.5);
+  assert.equal(half('Correctly stated, but you should also mention the case u < f.'), 0.5);
+  assert.equal(half('Correct direction but wrong reason; missing the limit.'), 0);
+  assert.equal(half('Correct only as it depends on the earlier value; missing the limit.'), 0);
+  assert.equal(half('Correct direction; missing the limit.', { mistakeType: 'conceptual' }), 0);
+  assert.equal(half('½ awarded.'), 0);
+  for (const ann of ['Direction is not correct; missing the reason.', 'Not quite right; the limit is missing.', 'Right idea, but it moves the opposite way; reason missing.', 'Correct for u > f; this is false for u < f; explanation incomplete.',
+    'Correct for your value of v; missing the limit.']) assert.equal(half(ann), 0, ann);
+});
