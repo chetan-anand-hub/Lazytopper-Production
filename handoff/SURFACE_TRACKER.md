@@ -1,3 +1,11 @@
+> **2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`) (CLAUDE.md section 10).** **Scope discovered: none new.** Grading: Physics now checked live on two surfaces, Chapter Test (CT-18, 28/33) and Full Mock (FM-01, 36.5/70).
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 Physics (042) Test Series | live Full Mock and PDFs checked | **LIVE** | `[FU-PHYS-ECF-INDEPENDENT]`; live re-check, report-issue, tutor link |
+| Mistake notebook PDF | - | live, question figures missing | `[FU-NOTEBOOK-FIGURES]` |
+| Admin students | give a Test Series free (`#2230`) | **live** | `[FU-ADMIN-GRANT-REVOKE]` |
+
 > **2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** `#2222` changes `rules.cjs` for Physics only and `postprocess.cjs` for Physics and Chemistry papers: Chapter Test and Full Mock (Class 12 Physics) YES, both changes; Chapter Test and Full Mock (Class 12 Chemistry) YES, the server change only; Class 12 Maths and Class 10 NO; Answer Checker single and multi, Worksheet, Quick Practice NO (never stamped examClass 12) (per `#2222` body). Live-verified on Chapter Test CT-18 (28/33, as expected); a live Physics Full Mock is NOT done (harness only): the lane is PARTIAL, not PASS. `#2225`, `#2226`, `#2227` change PDF and download behaviour, no marks.
 
 | surface | what moved (PR) | state | owed |

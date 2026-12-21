@@ -1,3 +1,9 @@
+## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`): DECISIONS AND RULINGS
+
+- [owner] Give his own account the Physics series free from the admin panel (16:44). Reason: to test the full paper and the PDFs without a payment.
+- [coordinator] Built an admin button instead of writing the live database by hand. Reason: validated, audited and reusable.
+- [owner] Merge all PRs that are ready (18:03). [coordinator] `#2179` was not merged. Reason: draft, conflicts with trunk, changes marking, no independent review.
+
 ## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 21 Dec, relayed by the coordinator; the rest **[coordinator]**. Reasons are the docs builder's short reading, not the owner's words.

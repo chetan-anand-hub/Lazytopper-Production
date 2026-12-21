@@ -1,3 +1,15 @@
+## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`)
+
+*(The owner items of every block below stand.)*
+
+1. **22 Dec:** Physics ad approved? Ad strength? Then the all-campaign ads review.
+2. Fix `[FU-PHYS-ECF-INDEPENDENT]` (grading lane: six surfaces, independent review) and `[FU-NOTEBOOK-FIGURES]`.
+3. Correct the flagged Physics rows `[FU-PHYS-HELD-ROWS]`; confirm the Physics board date on CBSE's own date sheet.
+4. `#2179`: rebase, resolve conflicts, independent review, then two live surfaces.
+5. Owner to decide: chapter-wise practice for Class 12 (3,681 Physics bank rows are in no test).
+
+Items 1 and 2 of the block below (live Full Mock, Physics PDFs, Physics ads) are DONE.
+
 ## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`6b24e1de`** (`#2224`).

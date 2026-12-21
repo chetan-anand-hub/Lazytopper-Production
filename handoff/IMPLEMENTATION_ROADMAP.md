@@ -1,3 +1,8 @@
+## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`) - MERGED
+
+- DONE: `#2230` free Test Series from the admin panel; live Physics Full Mock and Physics PDF checks; Physics ad group.
+- NEXT: `[FU-PHYS-ECF-INDEPENDENT]`, `[FU-NOTEBOOK-FIGURES]`, `[FU-PHYS-HELD-ROWS]`, `#2179`.
+
 ## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`) - MERGED
 
 - DONE, **Class 12 Physics (042) Test Series LIVE** (about 16:20 IST 21 Dec): grader `#2222`, launch pages `#2223`, drawings `#2228`, papers `#2224`.
