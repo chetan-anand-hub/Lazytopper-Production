@@ -1586,13 +1586,23 @@ const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + 
    final values are wrong. A worded step (no equation, no number) that the model marked "correct" at full marks is its own point. The
    dependence signals (C12_DEPENDS, SETUP_WRONG, a check of the carried value) still zero it. Physics and Chemistry papers only: a Maths
    conclusion ("hence f is increasing") IS the result of the working before it (owner ruling 12 Dec 2026, unchanged). */
-const C12_VALUE_WORK = /=|(?<![\w.])[-+−]?\d+(?:[.·]\d+)?(?:(?!\w)|(?=(?:cm|mm|nm|km|kg|mg|mA|mV|kV|eV|MeV|kJ|Hz|Pa|mol|rad|Wb|m|g|s|A|V|W|J|N|T|C|F|H|K|L|D)(?![\w])))/;
+const C12_VALUE_WORK = /=|(?<![\w.])[-+−]?\d+(?:[.·]\d+)?(?:(?!\w)|(?=(?:cm|mm|nm|km|kg|mg|mA|mV|kV|eV|MeV|kJ|Hz|Pa|ms|deg|mol|rad|Wb|m|g|s(?!\s*[- ]?(?:orbital|electron|sub-?shell|block))|A|V|W|J|N|T|G|C|F|H|K|L|D)(?![\w])))/;
 // a conclusion drawn from the working above it ("Hence the reaction is spontaneous", "Since v is positive, the image is virtual") is not its own point
-const C12_CONCLUDES = /^\s*(?:\(?[a-z0-9ivx]{1,4}[).]\s*)?(?:hence|so|therefore|thus|then|∴|⇒|this (?:means|shows|gives|implies)|it follows)(?!\w)|\b(?:since|as|because|from)\s+(?:my\s+|the\s+|this\s+|value\s+(?:of\s+)?)*(?:[vmfuqiEIVRBFQZnPλθ]|ΔG|ΔH|ΔS|E°?cell|value|result|sign|answer|calculation)(?![\w])/iu;
+const C12_CONCLUDES = new RegExp([
+  '^\\s*(?:[Aa]ns(?:wer)?\\s*[:.\\-]?\\s*)?(?:\\(?[a-z0-9ivx]{1,4}[).]\\s*)?(?:(?:[Hh]ence|[Tt]herefore|[Tt]hus|[Ss]o(?!\\s+(?:that|long|far|many|much))|[Tt]his (?:means|shows|implies)|[Ii]t follows)(?!\\w)|[∴⇒])',
+  // the sign of a result read as evidence: 'ΔG is negative so …', 'since the image distance is positive', 'the negative sign shows …'
+  '\\b(?:[Nn]egative|[Pp]ositive|[Mm]inus|[Pp]lus)\\s+(?:sign|value)\\b',
+  '(?<!\\b(?:charges?|charged|ions?|terminal|electrode|plate|side|end|slope)\\s)\\b(?:is|being|was|comes? out|came out)\\s+(?:also\\s+)?(?:negative|positive)\\b(?!\\s*(?:charge|ion|terminal|electrode|plate|side|end|ly))',
+  '\\b(?:[Ss]ince|[Aa]s|[Bb]ecause)\\s+(?:[vmfuqiEIVRBFQZnPλθ]|ΔG|ΔH|ΔS|E°?cell)\\s*(?:[<>≤≥]|(?:is|was)\\s+(?:less|more|greater|smaller|negative|positive))',
+  '\\bmy\\s+(?:value|answer|result|calculation)\\b',
+].join('|'), 'u');
+// after a step already zeroed as dependent, the nature of the result is that step's result in words; a direction or a reason is not
+const C12_RESULT_NATURE = /\b(?:real|virtual|inverted|erect|upright|magnified|diminished|enlarged|spontaneous|feasible)\b/i;
 function c12WordedOwnPoint(s, q, laterStepZeroed) {
   const subject = q && q.examClass === 12 ? q.examSubject : null;
   if (subject !== 'physics' && subject !== 'chemistry') return false;
-  if (laterStepZeroed || C12_CONCLUDES.test(String(s.studentWork || ''))) return false;
+  const own = String(s.studentWork || '');
+  if (C12_CONCLUDES.test(own) || (laterStepZeroed && C12_RESULT_NATURE.test(own))) return false;
   return s.status === 'correct' && !s.mistakeType && s._available > 0 && Number(s.marksAwarded) >= s._available && !C12_VALUE_WORK.test(String(s.studentWork || ''));
 }
 /* PHYS-GRADER-2 (review of #2222): P6 pays another sign convention used consistently, so on a Physics mirror / lens question "v = 54 cm"
@@ -1600,11 +1610,17 @@ function c12WordedOwnPoint(s, q, laterStepZeroed) {
    sign alone. Any lost mark, mistake type or finalAnswerCorrect: false leaves the comparison as it was. */
 const C12_OPTICS_Q = /\b(?:mirrors?|lens(?:es)?|refract\w*|spherical surface)\b/i;
 const unsigned = (t) => String(t || '').replace(/(^|[=:≈,;(\s])[-+−–]\s*(?=\d)/g, '$1');
+const C12_NATURE_PAIRS = [[/\breal\b/i, /\bvirtual\b/i], [/\b(?:erect|upright)\b/i, /\binverted\b/i]];
 function c12SignOnlyOptics(steps, { q, raw, work }) {
   if (!q || q.examClass !== 12 || q.examSubject !== 'physics' || !C12_OPTICS_Q.test(String(q.questionText || ''))) return false;
   if (raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false')) return false;
   if (steps.some((t) => t.status !== 'correct' || t.mistakeType || Number(t.marksAwarded) < t._available)) return false;
-  return compareFinalAnswer(unsigned(work), unsigned(q.finalAnswer), { examClass: 12 }) !== 'mismatch';
+  // only a DISTANCE's sign moves with the convention: never a ratio, a coordinate pair, or an opposite nature
+  const key = String(q.finalAnswer || '');
+  const said = String(work || '');
+  if (!/[-−–]\s*\d+(?:\.\d+)?\s*(?:cm|mm|m)\b/.test(key) || /\d\s*:|\([^)]*,[^)]*\)/.test(key)) return false;
+  if (C12_NATURE_PAIRS.some(([a, b]) => (a.test(key) && b.test(said) && !a.test(said)) || (b.test(key) && a.test(said) && !b.test(said)))) return false;
+  return compareFinalAnswer(unsigned(said), unsigned(key), { examClass: 12 }) === 'match';
 }
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;

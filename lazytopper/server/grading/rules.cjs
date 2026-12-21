@@ -597,7 +597,7 @@ const C12_CHEM_STATESYM_TEXT = Object.freeze(Object.fromEntries(C12_CHEM_STATESY
  *  that paper alone reads the MIXED-convention example. Every other request keeps the shared text. */
 const PHYS_SIGN_EXAMPLE = 'the wrong sign convention u = +20 for a real object';
 const PHYS_SIGN_EXAMPLE_12 = 'two sign conventions mixed, f = −15 with u = +20 for a real object';
-const mistakeTaxonomyPhys = (text, phys12) => (phys12 ? swapExact(text, PHYS_SIGN_EXAMPLE, PHYS_SIGN_EXAMPLE_12, 'MISTAKE_TAXONOMY_PROMPT') : text);
+const mistakeTaxonomyPhys = (text, phys12) => (phys12 && CLASS12_PHYS_RULES_ENABLED ? swapExact(text, PHYS_SIGN_EXAMPLE, PHYS_SIGN_EXAMPLE_12, 'MISTAKE_TAXONOMY_PROMPT') : text);
 /** CHEM-GRADER-1: a state-symbol rule's text for a request — the Class 12 Chemistry text when chem12, else stateSymbolsText. */
 function stateSymbolsTextChem(key, subjectMode, chem12) {
   return chem12 && Object.prototype.hasOwnProperty.call(C12_CHEM_STATESYM_TEXT, key) ? C12_CHEM_STATESYM_TEXT[key] : stateSymbolsText(key, subjectMode);
