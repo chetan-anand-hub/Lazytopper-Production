@@ -22,7 +22,7 @@
 //   (orderId, paymentRef, price) and sets the ORDER's uid to the new holder in the same transaction, so a moved Test Series
 //   still points at its original paid order, now owned by the new uid: it IS provable and is credited. A pack already
 //   credited cannot be moved or merged (both refuse creditedToPass === true), so a credit can never be spent twice by moving.
-// ★ No gift / admin grant writes a Test Series entitlement today; one without a paid order of THIS uid is never credited.
+// ★ An admin's free grant (ADMIN-GRANT-SERIES-1: price 0, no order) is never credited: only a paid order of THIS uid is.
 // ★ ONCE: the Board Pass grant (passGrant.cjs) marks the entitlement creditedToPass in the SAME transaction as the grant,
 //   idempotent on verify / webhook / status replays (exactly like PACK-CREDIT-1).
 // ★ NO 7-day window (valid any time before the boards). Test Series -> Board Pass ONLY: the wound-down PACK-CREDIT-1 rule

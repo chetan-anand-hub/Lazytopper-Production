@@ -511,13 +511,15 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     holds:
       "One record per free Premium extension an admin gave this account (e.g. the " +
       "feedback-call reward): days added, the reason, price 0, the end before and after, " +
-      "which admin gave it, and when.",
+      "which admin gave it, and when. ADMIN-GRANT-SERIES-1: also one per Test Series an admin gave free " +
+      "(which series, price 0, which admin, when).",
     mechanism: "admin-sdk-required",
     exportable: true,
     notes:
       "ADMIN-EXTEND-1 — the admin audit entry AND the idempotency key of " +
       "POST /api/admin/extend-premium. Written ONLY by server/services/premiumExtension.cjs " +
-      "inside the extension transaction. NOT a payment: kept apart from `payments` so it " +
+      "inside the extension transaction, and by server/services/adminGrantSeries.cjs (POST /api/admin/grant-series) " +
+      "inside the free-series transaction. NOT a payment: kept apart from `payments` so it " +
       "never shows as a sale. Erased with the account. No client rule matches it: the " +
       "parent document's rules block has no nested wildcard, so the path falls to the " +
       "deny-all catch-all.",
@@ -735,8 +737,8 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     notes:
       "★ server/services/packGrant.cjs, Admin SDK only. NOT declared in firestore.rules: no client " +
       "reads or writes it, so browsers fall through to the deny-all catch-all; the student reads " +
-      "their packs through GET /api/packs/mine. Written only by a verified Razorpay payment " +
-      "(idempotent on the payment id). Student data: erased with the account and included in the " +
+      "their packs through GET /api/packs/mine. Written by a verified Razorpay payment " +
+      "(idempotent on the payment id) or, for a Test Series only, by an admin's free grant (adminGrantSeries.cjs, price 0, no order). Student data: erased with the account and included in the " +
       "export. Empty until the owner switches packs on.",
   },
   {
@@ -746,7 +748,8 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     path: "packEntitlements/{uid}/packs/{packId}",
     holds:
       "One record per pack owned: its id, kind and target, the price paid, when it was paid, " +
-      "and the order and payment reference.",
+      "and the order and payment reference. A Test Series an admin gave free has price 0, no order or payment, " +
+      "and says which admin gave it and when.",
     mechanism: "admin-sdk-required",
     exportable: true,
     notes: "★ Doc id = packId (sku:target). Student data: erased with the account and included in the export.",
