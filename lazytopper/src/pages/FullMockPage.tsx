@@ -172,7 +172,7 @@ import { CURRENT_KEY_LABEL, SAT_KEY_REBUILD_FAILED_LINE, satEarlierVersion, satK
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { sectionDisplayNameOf } from "../components/results/sectionTypeLens";
 import { uniformMarksOf } from "../components/chaptertest/chapterTestBlueprint";
-import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
+import { PDF_MAKING_LINE, pdfFailedLineFor, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../components/worksheet/pdfPreload";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
 import { buildDesktopWorksheetPath } from "../lib/desktop/navigation";
@@ -953,7 +953,6 @@ export default function FullMockPage() {
   // DOWNLOAD-ROBUST-1: the figures phase gets its own count (a long sheet's first minute), so the button never sits on "page 1 of N".
   const onPdfProgress = useCallback((done: number, total: number, phase?: "figures") => setPdfProgress(pdfProgressLabel(done, total, phase)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
-  usePdfPreload(fullResponse !== null);
   // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
   useSittingGuard(phase !== "setup" || grading);
   const downloadedRef = useRef(false);
@@ -972,6 +971,7 @@ export default function FullMockPage() {
     /** MISSING-PAGE-1 (review S4): the saved copy's frozen Section A score, so a missing-page grade carries the record plan. */
     objective?: ObjectiveScore | null;
   } | null>(null);
+  usePdfPreload(fullResponse !== null || reopen !== null); // DOWNLOAD-AFTER-UPDATE-1: a result reopened from My results too
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a fresh result and on a re-opened one that offers
   // "Upload all pages again". `index` is the row in the result on screen; `where` says which result that is.
@@ -1009,8 +1009,8 @@ export default function FullMockPage() {
     setPdfProgress(PDF_MAKING_LINE);
     try {
       await downloadStoredPaperGradedSheet(reopen.record, reopen.response, onPdfProgress);
-    } catch {
-      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
+    } catch (pdfErr) {
+      setPdfError(pdfFailedLineFor(pdfErr)); // PDF-BANDS-1, as the live download
     } finally {
       setReopenDownloading(false);
       setPdfProgress(null);
@@ -2164,8 +2164,8 @@ export default function FullMockPage() {
       }
       if (!(await guardDownload("full-mock", paper.worksheetId, { subject: c10SessionSubject }))) return;
       await exportWorksheetPdf(paper, "answers", reopen.record.id);
-    } catch {
-      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
+    } catch (pdfErr) {
+      setPdfError(pdfFailedLineFor(pdfErr)); // PDF-BANDS-1, as the live download
     } finally {
       setReopenDownloading(false);
     }
@@ -2237,9 +2237,9 @@ export default function FullMockPage() {
             });
         }
       }
-    } catch {
+    } catch (pdfErr) {
       // PDF-BANDS-1: honest, never a silent no-op (the bookkeeping after a saved PDF stays best-effort)
-      if (!exported) setPdfError(PDF_EXPORT_FAILED_LINE);
+      if (!exported) setPdfError(pdfFailedLineFor(pdfErr));
     } finally {
       setDownloading(false);
     }
@@ -2351,8 +2351,8 @@ export default function FullMockPage() {
     }
     try {
       await exportWorksheetPdf(paperForExport, "answers", codeForExport);
-    } catch {
-      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
+    } catch (pdfErr) {
+      setPdfError(pdfFailedLineFor(pdfErr)); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
     }
@@ -2380,8 +2380,8 @@ export default function FullMockPage() {
           scope: sessionSubject,
           ids: paperForExport.questions.map((q) => String(q.id ?? "")),
         });
-    } catch {
-      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
+    } catch (pdfErr) {
+      setPdfError(pdfFailedLineFor(pdfErr)); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
       setStartKeyBusy(false);
@@ -2405,8 +2405,8 @@ export default function FullMockPage() {
       }
       setPdfProgress(PDF_MAKING_LINE);
       await exportWorksheetPdf(sat, "answers", satRecord.id, { onProgress: onPdfProgress });
-    } catch {
-      setPdfError(PDF_EXPORT_FAILED_LINE); // honest, never a silent no-op
+    } catch (pdfErr) {
+      setPdfError(pdfFailedLineFor(pdfErr)); // honest, never a silent no-op
     } finally {
       setDownloading(false);
       setSatKeyBusy(false);
@@ -2437,8 +2437,8 @@ export default function FullMockPage() {
         gradedAt: fullGradedAtRef.current,
         onProgress: onPdfProgress,
       });
-    } catch {
-      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
+    } catch (pdfErr) {
+      setPdfError(pdfFailedLineFor(pdfErr)); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
       setPdfProgress(null);

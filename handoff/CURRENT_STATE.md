@@ -1,3 +1,49 @@
+## [CURRENT - 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)]
+
+*(Daily docs PR for the merges after `#2189` (`489375f`) under CLAUDE.md section 10. Trunk at writing: **`f3cfd3d4`** (`#2216`) [git: `git rev-parse origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs and titles [git: `git log 489375fd..origin/base/approved-thru-437`; REST `pulls/N`, `merge_commit_sha`]; what each PR did [PR bodies]; live checks and Railway [coordinator]; rulings [owner], relayed by the coordinator.
+
+**Stage.** Class 12 Physics (042) is built and **still hidden**: `/class-12/physics` says "Coming soon", the flags are off (`VITE_C12_PHYS`, `TS_C12_PHYS_ENABLED`) and no Physics paper is pinned, so nothing can be sold. The Physics bank is **5,459 rows** (owner target 5,000 met) [coordinator]. Live = `f3cfd3d4`. All five 21 Dec merges had green CI and Railway showed no grading POST since midnight [coordinator]. Class 12 Chemistry and Maths Test Series are unchanged apart from the fixes below.
+
+**PR state at writing.** All 27 PRs below MERGED. OPEN, draft: `#2179` TS-OR-CHOICE-1 [gh]. Next: PHYS-PAPERS-1 (80 papers) is in build, then the live grader test, the paid golden eval, SEO, and launch on the owner's word [coordinator].
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2192` | `732421f` | TS-TILE-OPEN-1: tapping a Test Series tile opens the test (leaf tiles are links to the Start href) |
+| `#2193` | `738884d` | C12-PAPER-VERSION-1: old Class 12 paper versions reopen and grade after a re-pin (retired-version history file) |
+| `#2194` | `bbc75b9` | TS-DIAGRAM-STEP-1: marked Diagram / Labels / Structure steps on 30 draw rows pinned to Test Series papers (`solutionSteps` only) |
+| `#2195` | `72cdc94` | C12-CHEM-CBQ-1: honest CBQ labels on Chemistry (1,612 rows audited; `isCompetencyBased` only); full papers >= 55% CBQ |
+| `#2196` | `15de895` | TS-DIAGRAM-STEP-2: graph / feasible-region Diagram steps for Class 12 Maths LPP rows + review nits |
+| `#2197` | `c9e3e86` | C12-CHEM-SAFEGUARD-1: published Class 12 papers can no longer be reshuffled by a rebuild; hand-edited Chemistry bank protected; 29A/29B wording |
+| `#2198` | `3f6a64f` | ADMIN-SET-CLASS-1: admin route + UI to set a student's class (10 / 12) with audit and a Class-12-source mismatch filter; the PR changes no student's data |
+| `#2199` | `1ff8018` | SOLUTION-DIAGRAMS-1: reference diagrams in model solutions (answer key, worked solution, graded sheet) + CI coverage check; no grading change |
+| `#2200` | `cb737fa` | PHYS-INFRA-1: Class 12 Physics (042) bank infra, curriculum, generator, figure crops + first board rows (dark) |
+| `#2201` | `01c4d91` | PAPER-UPLOAD-24-1: the QR phone page carries the paper's 24-page cap; one sitting = one check |
+| `#2202` | `49453f3` | MISTAKE-NOTEBOOK-PDF-1: download my mistake notebook as a PDF (Class 10 and Class 12 Maths / Chemistry series) |
+| `#2203` | `8f9d521` | DOWNLOAD-ROBUST-1: one download helper with fallbacks; answer key for the version the student sat; visible PDF progress |
+| `#2204` | `b2b0fc4` | PHYS-INGEST-2: Physics APQ, SQP, CFPQ Vol 1 + 2 rows and booklet figure crops (350 -> 912 rows) |
+| `#2205` | `0e1c281` | PHYS-CBQ-AUDIT-1: reviewed CBQ labels for Physics non-board rows |
+| `#2206` | `27ddc31` | PHYS-AUTHORED-INFRA-1: authored-row rules, generator and originality guards (no authored bank rows) |
+| `#2207` | `8909714` | PHYS-NCERT-EXEMP-1: NCERT + NCERT Exemplar Physics rows (912 -> 1,488) |
+| `#2208` | `dcb0044` | PHYS-AUTHORED-GUARD-FIX-1: reference CLI keeps its first input and fails on 0 entries; guard derives the NCERT/Exemplar reference from the bank; key-balance candidate mode |
+| `#2209` | `d4f4934` | PHYS-INGEST-3: official-paper Physics rows (1,488 -> 3,507) |
+| `#2210` | `5864a92` | PHYS-INGEST-3b: figures for the 75 figure-missing rows; Bohr-level hydrogen rows back in; reactor row out; solenoid-field official rows practice-only (3,511) |
+| `#2211` | `059c1ca` | PHYS-SYMBOLS-1: physics symbols intact (1,028 rows / 2,535 fields fixed) + guard |
+| `#2215` | `3c04add` | PHYS-LT-INGEST-ELECTRO: 502 authored rows, ch 1-3 (bank 3,511 -> 4,013) |
+| `#2213` | `ec3c8ba` | PHYS-GRADER-1: Physics grading conventions P1-P13 incl. a physical-sense check, reference diagram to the grader, kill switch |
+| `#2218` | `7eaea6c` | PHYS-PRODUCT-1: Class 12 Physics Test Series product, dark behind `VITE_C12_PHYS` / `TS_C12_PHYS_ENABLED` |
+| `#2217` | `24f6912` | PHYS-LT-INGEST-MODERN: 349 authored rows (Dual Nature, Atoms, Nuclei, Semiconductors) |
+| `#2212` | `a985d6d` | PHYS-LT-INGEST-OPTICS: 469 authored rows (EMW, ROP, WOP) |
+| `#2214` | `80bfdc9` | PHYS-LT-INGEST-MAGNETISM: 549 authored rows (MCM, MAM, EMI, ACC) |
+| `#2216` | `f3cfd3d` | PHYS-OFFICIAL-COVERAGE-1: diagram-based official rows paper-eligible; SQP 2023-24 / 2024-25 and NCERT / Exemplar book-error rows added (3,511 -> 3,590 on its base) |
+
+**20 Dec (IST) bugs found in use [PR bodies].** `#2192` (a tapped tile only selected it); `#2201` / `#2203` (the QR phone page capped uploads at 8 pages and the answer key printed the current paper version, not the version the student sat); `#2193` makes old paper versions reopen after a re-pin.
+
+**21 Dec corrections [coordinator].** `EMI-120` answer key was wrong (5.0 -> 2.5 mWb, option C) after an independent solve of 27 final-pass rows (26 agreed); fixed in `#2214`. `symbols.mjs` split Unicode subscript words (I_rms, r_ij): fixed and guarded. `#2216`'s first `ui-e2e-signed-in` run failed on Firestore emulator 400s; the re-run was green (`[FU-E2E-EMULATOR-400]`). The nightly full clock run failed at the 40-minute limit (issue `#2219`, `[FU-NIGHTLY-CLOCK-TIMEOUT]`).
+
+**Board date.** Physics 042 on 16 Feb 2027 is provisional (from third-party copies of the date sheet, `#2218`) until CBSE's own date sheet [coordinator].
+
 ## [CURRENT - 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`)]
 
 *(Daily docs PR for the merges after `#2163` (`b6e287f`) under CLAUDE.md section 10. Trunk at writing: **`49abe221`** (`#2188`) [git: `git rev-parse origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*

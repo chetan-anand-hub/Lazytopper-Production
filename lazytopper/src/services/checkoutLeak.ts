@@ -37,7 +37,7 @@ export const STUDENT_SELLING_SURFACES: ReadonlySet<string> = new Set(["packs", "
  * failure there too (owner ruling 1 Dec 2026), but they are deliberately NOT in STUDENT_SELLING_SURFACES: that set also writes the
  * next-visit "unpaid order" note, whose nudge is shown on Class 10 pages with Class 10 names - Class 10 and Class 12 never mix.
  */
-export const C12_SELLING_SURFACES: ReadonlySet<string> = new Set(["c12_test_series_std", "c12_test_series_app", "c12_pricing"]);
+export const C12_SELLING_SURFACES: ReadonlySet<string> = new Set(["c12_test_series_std", "c12_test_series_app", "c12_test_series_chem", "c12_test_series_phys", "c12_pricing"]);
 
 declare module "../analytics/analytics" {
   interface OnboardingEventParams {

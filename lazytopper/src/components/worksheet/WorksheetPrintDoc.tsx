@@ -346,17 +346,27 @@ function QuestionBlock({ q, chem = false, sectionMarksSame = false }: { q: Persi
   );
 }
 
-/** Index of the option an answer names: a leading "(d)" / "d)" letter, else the option whose text the answer contains; -1 when unknown. */
+/**
+ * Index of the option an answer names; -1 when unknown. ANSWER-KEY-TICK-1: the option's own TEXT decides first, so an answer that merely
+ * STARTS with a letter word ("A is false but R is true", "a straight line") is no longer read as option (a); then a labelled letter
+ * ("(d)", "d)", "d.", "d:", or the letter alone); a bare "d text" names (d) only when no option's text matches and it is not the article "a".
+ */
 export function correctOptionIndex(answer: string, options: readonly string[]): number {
   const a = String(answer ?? "").trim();
-  const m = /^\(?([a-e])\)?(?:[\s.:]|$)/i.exec(a);
-  if (m) {
-    const i = m[1].toLowerCase().charCodeAt(0) - 97;
-    if (i < options.length) return i;
-  }
-  const norm = (x: string) => x.replace(/^\s*\(?[a-e]\)\s*/i, "").trim().toLowerCase();
-  const na = norm(a);
-  return na ? options.findIndex((o) => norm(o) === na) : -1;
+  if (!a) return -1;
+  const flat = (x: string) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase().replace(/\.$/, "");
+  const unlabel = (x: string) => flat(x).replace(/^\(?[a-e]\)\s*/, "");
+  const whole = options.findIndex((o) => flat(o) === flat(a));
+  if (whole >= 0) return whole;
+  // "a = 3, b = 1 — option (c)." too; never "(b), (c) and (d)", which lists statements
+  const m = /^(?:\(([a-e])\)(?!\s*(?:,|and\b|or\b|&))|([a-e])(?:[).:]|$))/i.exec(a) ?? /\boption\s*\(?([a-e])\)?\.?$/i.exec(a);
+  const at = m ? (m[1] || m[2]).toLowerCase().charCodeAt(0) - 97 : -1;
+  if (at >= 0 && at < options.length) return at;
+  const bare = options.findIndex((o) => unlabel(o) === unlabel(a));
+  if (bare >= 0) return bare;
+  const loose = /^([b-e])\s/i.exec(a);
+  const li = loose ? loose[1].toLowerCase().charCodeAt(0) - 97 : -1;
+  return li >= 0 && li < options.length ? li : -1;
 }
 
 function AnswerBlock({ q, section, renderSolutionFigure }: { q: PersistedWorksheetQuestion; section: string; renderSolutionFigure?: RenderSolutionFigure }) {

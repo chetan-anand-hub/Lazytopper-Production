@@ -186,6 +186,9 @@ jobs:
           # CHEM-SEO-1: the Chemistry (043) pages count too once Chemistry is launched. Set the repo VARIABLE VITE_C12_CHEM=1
           # (Settings > Variables) in the same step as the Vercel Production env; unset/empty = Chemistry not announced.
           VITE_C12_CHEM: ${{ vars.VITE_C12_CHEM }}
+          # PHYS-LAUNCH-1: likewise the Physics (042) pages: repo VARIABLE VITE_C12_PHYS=1 together with the Vercel Production env;
+          # unset/empty = Physics not announced (byte-identical to before).
+          VITE_C12_PHYS: ${{ vars.VITE_C12_PHYS }}
         run: |
           echo "Deployment ${{ github.event.deployment.id }} (${{ github.event.deployment.environment }}) state=${{ github.event.deployment_status.state }} sha=$DEPLOY_SHA gsc_configured=$HAS_GSC"
           pnpm --filter lazytopper exec tsx scripts/seo/searchPing.ts --sha="$DEPLOY_SHA"

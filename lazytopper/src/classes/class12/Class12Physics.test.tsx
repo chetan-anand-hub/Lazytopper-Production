@@ -120,7 +120,8 @@ describe("PHYS-PRODUCT-1 · flag on", () => {
     renderAt("/class-12/physics");
     await screen.findByTestId("c12-subject-home");
     expect(document.querySelector('a[data-surface="test-series"]')?.getAttribute("href")).toBe("/class-12/physics/test-series");
-    expect(document.querySelector('a[data-surface="exam-trends"]'), "no Physics Exam Trends page exists").toBeNull();
+    // PHYS-LAUNCH-1: Physics has its Exam Trends page now, as Chemistry's subject home does.
+    expect(document.querySelector('a[data-surface="exam-trends"]')?.getAttribute("href")).toBe("/class-12/physics/exam-trends");
     expect(c12TsTabs("physics").find((t) => t.id === "physics")).toEqual({ id: "physics", label: "Physics", live: true, selected: true, to: "/class-12/physics/test-series" });
   });
 

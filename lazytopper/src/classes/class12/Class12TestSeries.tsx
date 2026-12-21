@@ -662,8 +662,9 @@ function Class12Footer({ paperSlug, maths = true, physics = false }: { paperSlug
       <Link to="/class-12">Class 12 home</Link>
       {maths && <Link to={class12SurfacePath("maths", "exam-trends", paperSlug)}>Class 12 Maths exam trends</Link>}
       {/* CHIPS-2027-1: Chemistry's footer names its own Exam Trends (the Chemistry page is on only with VITE_C12_CHEM=1). */}
-      {/* PHYS-PRODUCT-1: Physics has no Exam Trends page yet, so its footer names none (never a link to another subject's). */}
+      {/* PHYS-LAUNCH-1: Physics has its own Exam Trends page now, so its footer names it (never a link to another subject's). */}
       {!maths && !physics && <Link to={class12SurfacePath("chemistry", "exam-trends")}>Class 12 Chemistry exam trends</Link>}
+      {physics && <Link to={class12SurfacePath("physics", "exam-trends")}>Class 12 Physics exam trends</Link>}
       <Link to="/legal/privacy">Privacy</Link>
       <Link to="/legal/terms">Terms</Link>
       <Link to="/legal/refund">Cancellation Policy</Link>

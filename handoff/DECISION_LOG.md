@@ -1,3 +1,25 @@
+## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 20-21 Dec, relayed by the coordinator; the rest **[coordinator]**. Reasons are the docs builder's short reading, not the owner's words.
+
+- [owner] The cofounder session is product owner and ads / sales custodian (20 Dec 12:29). Reason: one owner of the product and the ads.
+- [owner] Merge when nothing running breaks (20 Dec 09:54); merges approved for the rest of the session (21 Dec 11:45). Reason: the quiet-window rule already protects live use.
+- [owner] Physics bank at least 5,000 rows; every official source 2018+ incl. NCERT / Exemplar and diagram questions; syllabus-aware; symbols intact. Reason: full coverage of what the board can ask.
+- [owner] The Physics grader must check that a solution makes physical sense (`#2213`). Reason: same standard as Maths and Chemistry.
+- [owner] Paid golden eval approved (21 Dec 00:03); the cofounder runs the live grader test (00:06). Reason: the grader shipped without live evals.
+- [owner] Chemistry CBQ labels "yes do as proposed" (`#2195`); chapter tests not touched. Reason: labels must be honest.
+- [coordinator] Official key physically wrong: store the correct answer with "Official CBSE key differs" (e.g. 2019 Q17(OR), 2024-25 Q17 de Broglie). Reason: students must not learn wrong physics.
+- [coordinator] Qualitative only: single-slit diffraction, straight-solenoid field, bar-magnet torque / oscillation, hydrogen line spectra. In: Bohr-level transitions. Out: Rydberg series formula, reactor physics, quantitative Rutherford, quantitative ripple, quality factor, Fresnel distance, metre bridge. Reason: the 2026-27 curriculum limits.
+- [coordinator] EM intensity capped (none at 5 marks). Straight-solenoid inductance (L, M) allowed. Reason: syllabus depth.
+- [coordinator] A consistent alternative sign convention with the right magnitude and nature earns full credit; mixing conventions is `conceptual` (reversed in the `#2213` review). Reason: CBSE "any other method".
+- [coordinator] CBQ labels are never relabelled to reach a target; the reviewer, not the writer, judges the share. Reason: writers over-labelled.
+- [coordinator] No LT4d: modern authored rows stop at 349 (idea families exhausted). Reason: quality over count.
+- [coordinator] Hand-reading against NCERT / Exemplar stays mandatory for every authored batch. Reason: the guard misses "same set-up, one quantity changed".
+- [coordinator] Bank PRs: never `--force` regenerate; rebase and regenerate on trunk. Reason: a stale base would undo `#2211`'s symbol fixes.
+- [coordinator] Physics Chapter Tests: 14 chapters x 2 plus a third paper for Current Electricity and Ray Optics (`#2218`); the author's choice, the owner can change it. Reason: those two chapters have the most bank rows.
+- [owner] Physics uses the same tabbed Class 12 Test Series page as Maths and Chemistry, and launches when it passes all tests and everything is green (21 Dec 11:47). Reason: one structure for every Class 12 subject.
+- [coordinator] Physics board date 16 Feb 2027 stays provisional until CBSE's own date sheet. Reason: from third-party copies.
+
 ## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 19 Dec, relayed by the coordinator; the rest **[coordinator]**. Reasons are the docs builder's short reading of each ruling, not the owner's words.

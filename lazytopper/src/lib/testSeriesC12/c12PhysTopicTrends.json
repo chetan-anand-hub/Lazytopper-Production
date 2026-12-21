@@ -1,0 +1,690 @@
+{
+ "source": "scripts/c12phys/buildExamTrends.ts from the Physics bank's board rows: papers=37, first set of each series, in-syllabus marks scaled to 70 (2022 Term II to 35)",
+ "examYears": [
+  "2018",
+  "2019",
+  "2020",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "papersPerYear": {
+  "2018": 1,
+  "2019": 5,
+  "2020": 5,
+  "2022": 5,
+  "2023": 5,
+  "2024": 5,
+  "2025": 6,
+  "2026": 5
+ },
+ "topics": {
+  "electric-charges-and-fields": {
+   "topicKey": "c12-phys-electric-charges-and-fields",
+   "name": "Electric Charges and Fields",
+   "unit": "I-II",
+   "unitName": "Electrostatics; Current Electricity",
+   "cbseMarks": 16,
+   "weightagePercent": 5.07,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.71 × 1-mark MCQ, 0.36 × 5-mark LA, 0.21 × 3-mark SA, 0.14 × 2-mark SA.",
+   "description": "Most marks come from Gauss's theorem and its applications; Electric field and force on a charge in a field; Electric dipole and the field due to a dipole.",
+   "subPattern": "1-mk MCQ + 5-mk LA",
+   "conceptWeightage": {
+    "Gauss's theorem and its applications": 54,
+    "Electric field and force on a charge in a field": 15,
+    "Electric dipole and the field due to a dipole": 8,
+    "Torque on a dipole in a uniform electric field": 8,
+    "Electric charges and conservation of charge": 4,
+    "Coulomb's law and forces between multiple charges": 4,
+    "Electric flux": 4,
+    "Superposition principle and continuous charge distribution": 3
+   },
+   "evidence": {
+    "avgMarks10y": 3.67,
+    "perYear": {
+     "2018": 6.73,
+     "2019": 3.41,
+     "2020": 5.76,
+     "2022": null,
+     "2023": 4.31,
+     "2024": 4.41,
+     "2025": 3,
+     "2026": 2.11
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 28,
+    "singlePaperRange": [
+     0,
+     8.5
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.71,
+     "5-mark LA": 0.36,
+     "3-mark SA": 0.21,
+     "2-mark SA": 0.14
+    },
+    "confidence": "high"
+   }
+  },
+  "electrostatic-potential-and-capacitance": {
+   "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+   "name": "Electrostatic Potential and Capacitance",
+   "unit": "I-II",
+   "unitName": "Electrostatics; Current Electricity",
+   "cbseMarks": 16,
+   "weightagePercent": 8.21,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.76 × 1-mark MCQ, 0.48 × 4-mark case study, 0.38 × 5-mark LA, 0.33 × 3-mark SA, 0.12 × 2-mark SA.",
+   "description": "Most marks come from Combination of capacitors in series and in parallel; Potential energy of a system of charges and of a dipole in a field; Parallel plate capacitor with and without a dielectric.",
+   "subPattern": "1-mk MCQ + 4-mk case study",
+   "conceptWeightage": {
+    "Combination of capacitors in series and in parallel": 16,
+    "Potential energy of a system of charges and of a dipole in a field": 14,
+    "Parallel plate capacitor with and without a dielectric": 14,
+    "Potential due to a point charge, a dipole and a system of charges": 12,
+    "Energy stored in a capacitor": 12,
+    "Electric potential and potential difference": 11,
+    "Capacitors and capacitance": 7,
+    "Equipotential surfaces": 5,
+    "Dielectrics and electric polarisation": 5,
+    "Conductors, free charges and bound charges": 4
+   },
+   "evidence": {
+    "avgMarks10y": 5.95,
+    "perYear": {
+     "2018": 4.04,
+     "2019": 7.53,
+     "2020": 5.57,
+     "2022": null,
+     "2023": 4.51,
+     "2024": 6.02,
+     "2025": 6.17,
+     "2026": 6.52
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 81,
+    "singlePaperRange": [
+     2.5,
+     8.5
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.76,
+     "4-mark case study": 0.48,
+     "5-mark LA": 0.38,
+     "3-mark SA": 0.33,
+     "2-mark SA": 0.12
+    },
+    "confidence": "high"
+   }
+  },
+  "current-electricity": {
+   "topicKey": "c12-phys-current-electricity",
+   "name": "Current Electricity",
+   "unit": "I-II",
+   "unitName": "Electrostatics; Current Electricity",
+   "cbseMarks": 16,
+   "weightagePercent": 9.58,
+   "tier": "must-crack",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.24 × 1-mark MCQ, 0.79 × 2-mark SA, 0.69 × 3-mark SA, 0.26 × 5-mark LA, 0.19 × 4-mark case study.",
+   "description": "Most marks come from Drift velocity, mobility and their relation with current; Kirchhoff's rules; Combination of cells in series and in parallel.",
+   "subPattern": "1-mk MCQ + 2-mk SA",
+   "conceptWeightage": {
+    "Drift velocity, mobility and their relation with current": 26,
+    "Kirchhoff's rules": 19,
+    "Combination of cells in series and in parallel": 12,
+    "Internal resistance, potential difference and emf of a cell": 11,
+    "Temperature dependence of resistance": 10,
+    "Wheatstone bridge": 9,
+    "Electrical energy and power": 6,
+    "Combination of resistors": 4,
+    "Electric current and flow of charges in a conductor": 1,
+    "Ohm's law and V-I characteristics": 1,
+    "Resistivity and conductivity": 1
+   },
+   "evidence": {
+    "avgMarks10y": 6.94,
+    "perYear": {
+     "2018": 9.42,
+     "2019": 6.44,
+     "2020": 5.3,
+     "2022": null,
+     "2023": 6.61,
+     "2024": 6.02,
+     "2025": 7,
+     "2026": 8.22
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 91,
+    "singlePaperRange": [
+     1,
+     12.5
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.24,
+     "2-mark SA": 0.79,
+     "3-mark SA": 0.69,
+     "5-mark LA": 0.26,
+     "4-mark case study": 0.19
+    },
+    "confidence": "high"
+   }
+  },
+  "moving-charges-and-magnetism": {
+   "topicKey": "c12-phys-moving-charges-and-magnetism",
+   "name": "Moving Charges and Magnetism",
+   "unit": "III-IV",
+   "unitName": "Magnetic Effects of Current and Magnetism; Electromagnetic Induction and Alternating Currents",
+   "cbseMarks": 17,
+   "weightagePercent": 10.21,
+   "tier": "must-crack",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.9 × 1-mark MCQ, 0.83 × 3-mark SA, 0.36 × 5-mark LA, 0.33 × 2-mark SA, 0.19 × 4-mark case study.",
+   "description": "Most marks come from Moving coil galvanometer and its conversion to ammeter and voltmeter; Force on a moving charge in magnetic and electric fields; Biot-Savart law and the circular current loop.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Moving coil galvanometer and its conversion to ammeter and voltmeter": 22,
+    "Force on a moving charge in magnetic and electric fields": 18,
+    "Biot-Savart law and the circular current loop": 17,
+    "Current loop as a magnetic dipole": 11,
+    "Force between parallel currents and the ampere": 9,
+    "Torque on a current loop in a magnetic field": 9,
+    "Ampere's law and the infinitely long straight wire": 7,
+    "Force on a current-carrying conductor in a magnetic field": 7
+   },
+   "evidence": {
+    "avgMarks10y": 7.31,
+    "perYear": {
+     "2018": 1.35,
+     "2019": 7.86,
+     "2020": 6.93,
+     "2022": null,
+     "2023": 7.24,
+     "2024": 8.01,
+     "2025": 8.33,
+     "2026": 6.82
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 84,
+    "singlePaperRange": [
+     2.5,
+     14.2
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.9,
+     "3-mark SA": 0.83,
+     "5-mark LA": 0.36,
+     "2-mark SA": 0.33,
+     "4-mark case study": 0.19
+    },
+    "confidence": "high"
+   }
+  },
+  "magnetism-and-matter": {
+   "topicKey": "c12-phys-magnetism-and-matter",
+   "name": "Magnetism and Matter",
+   "unit": "III-IV",
+   "unitName": "Magnetic Effects of Current and Magnetism; Electromagnetic Induction and Alternating Currents",
+   "cbseMarks": 17,
+   "weightagePercent": 1.52,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.67 × 1-mark MCQ, 0.05 × 2-mark SA, 0.02 × 3-mark SA.",
+   "description": "Most marks come from Para-, dia- and ferromagnetic substances; Torque on a bar magnet in a uniform field (qualitative); Magnetic field of a magnetic dipole (qualitative).",
+   "subPattern": "1-mk MCQ",
+   "conceptWeightage": {
+    "Para-, dia- and ferromagnetic substances": 71,
+    "Torque on a bar magnet in a uniform field (qualitative)": 23,
+    "Magnetic field of a magnetic dipole (qualitative)": 6
+   },
+   "evidence": {
+    "avgMarks10y": 1.09,
+    "perYear": {
+     "2018": 8.08,
+     "2019": 1.29,
+     "2020": 0.96,
+     "2022": null,
+     "2023": 1.4,
+     "2024": 0.91,
+     "2025": 0.67,
+     "2026": 0.4
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 3,
+    "singlePaperRange": [
+     0,
+     3
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.67,
+     "2-mark SA": 0.05,
+     "3-mark SA": 0.02
+    },
+    "confidence": "high"
+   }
+  },
+  "electromagnetic-induction": {
+   "topicKey": "c12-phys-electromagnetic-induction",
+   "name": "Electromagnetic Induction",
+   "unit": "III-IV",
+   "unitName": "Magnetic Effects of Current and Magnetism; Electromagnetic Induction and Alternating Currents",
+   "cbseMarks": 17,
+   "weightagePercent": 5.94,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.24 × 1-mark MCQ, 0.62 × 3-mark SA, 0.19 × 5-mark LA, 0.1 × 2-mark SA, 0.05 × 4-mark case study.",
+   "description": "Most marks come from Mutual induction; Lenz's law; Self-induction.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Mutual induction": 29,
+    "Lenz's law": 20,
+    "Self-induction": 20,
+    "Motional emf": 15,
+    "Faraday's laws and induced emf": 12,
+    "Magnetic flux": 4
+   },
+   "evidence": {
+    "avgMarks10y": 4.25,
+    "perYear": {
+     "2018": 0,
+     "2019": 4.92,
+     "2020": 3.52,
+     "2022": null,
+     "2023": 4.31,
+     "2024": 3.11,
+     "2025": 5.25,
+     "2026": 4.91
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 41,
+    "singlePaperRange": [
+     1,
+     7
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.24,
+     "3-mark SA": 0.62,
+     "5-mark LA": 0.19,
+     "2-mark SA": 0.1,
+     "4-mark case study": 0.05
+    },
+    "confidence": "high"
+   }
+  },
+  "alternating-current": {
+   "topicKey": "c12-phys-alternating-current",
+   "name": "Alternating Current",
+   "unit": "III-IV",
+   "unitName": "Magnetic Effects of Current and Magnetism; Electromagnetic Induction and Alternating Currents",
+   "cbseMarks": 17,
+   "weightagePercent": 6.62,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.1 × 1-mark MCQ, 0.43 × 3-mark SA, 0.36 × 5-mark LA.",
+   "description": "Most marks come from Reactance and impedance; Transformer; Resonance.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Reactance and impedance": 21,
+    "Transformer": 21,
+    "Resonance": 18,
+    "Series LCR circuit (phasors)": 14,
+    "AC generator": 12,
+    "Peak and rms values": 8,
+    "Power in ac circuits, power factor and wattless current": 6
+   },
+   "evidence": {
+    "avgMarks10y": 4.74,
+    "perYear": {
+     "2018": 12.12,
+     "2019": 5.15,
+     "2020": 6.47,
+     "2022": null,
+     "2023": 5.11,
+     "2024": 5.02,
+     "2025": 2.75,
+     "2026": 4.12
+    },
+    "term2_2022_of35": null,
+    "papersWith5PlusMarksPct": 56,
+    "singlePaperRange": [
+     0,
+     9
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.1,
+     "3-mark SA": 0.43,
+     "5-mark LA": 0.36
+    },
+    "confidence": "high"
+   }
+  },
+  "electromagnetic-waves": {
+   "topicKey": "c12-phys-electromagnetic-waves",
+   "name": "Electromagnetic Waves",
+   "unit": "V-VI",
+   "unitName": "Electromagnetic Waves; Optics",
+   "cbseMarks": 18,
+   "weightagePercent": 5.34,
+   "tier": "good-to-do",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.14 × 1-mark MCQ, 0.67 × 3-mark SA, 0.24 × 2-mark SA.",
+   "description": "Most marks come from Electromagnetic spectrum and uses; Electromagnetic waves and their characteristics; Displacement current.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Electromagnetic spectrum and uses": 49,
+    "Electromagnetic waves and their characteristics": 26,
+    "Displacement current": 25
+   },
+   "evidence": {
+    "avgMarks10y": 3.81,
+    "perYear": {
+     "2018": 4.04,
+     "2019": 4.13,
+     "2020": 4.64,
+     "2022": null,
+     "2023": 3.01,
+     "2024": 4.01,
+     "2025": 3.83,
+     "2026": 3.61
+    },
+    "term2_2022_of35": 1.63,
+    "papersWith5PlusMarksPct": 9,
+    "singlePaperRange": [
+     2,
+     4.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.14,
+     "3-mark SA": 0.67,
+     "2-mark SA": 0.24
+    },
+    "confidence": "high"
+   }
+  },
+  "ray-optics": {
+   "topicKey": "c12-phys-ray-optics",
+   "name": "Ray Optics and Optical Instruments",
+   "unit": "V-VI",
+   "unitName": "Electromagnetic Waves; Optics",
+   "cbseMarks": 18,
+   "weightagePercent": 12.89,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.98 × 2-mark SA, 0.86 × 1-mark MCQ, 0.62 × 5-mark LA, 0.52 × 4-mark case study, 0.33 × 3-mark SA.",
+   "description": "Most marks come from Lenses, thin lens formula and lens maker's formula; Refraction through a prism; Astronomical telescopes (refracting and reflecting).",
+   "subPattern": "2-mk SA + 1-mk MCQ",
+   "conceptWeightage": {
+    "Lenses, thin lens formula and lens maker's formula": 19,
+    "Refraction through a prism": 18,
+    "Astronomical telescopes (refracting and reflecting)": 17,
+    "Total internal reflection and optical fibres": 15,
+    "Microscopes": 9,
+    "Combination of thin lenses in contact": 8,
+    "Reflection by spherical mirrors and the mirror formula": 7,
+    "Refraction at spherical surfaces": 4,
+    "Refraction of light": 3
+   },
+   "evidence": {
+    "avgMarks10y": 9.18,
+    "perYear": {
+     "2018": 7.4,
+     "2019": 9.87,
+     "2020": 9.86,
+     "2022": null,
+     "2023": 8.62,
+     "2024": 9.03,
+     "2025": 8.75,
+     "2026": 9.73
+    },
+    "term2_2022_of35": 10.21,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     5.5,
+     12
+    ],
+    "formsPerPaper": {
+     "2-mark SA": 0.98,
+     "1-mark MCQ": 0.86,
+     "5-mark LA": 0.62,
+     "4-mark case study": 0.52,
+     "3-mark SA": 0.33
+    },
+    "confidence": "high"
+   }
+  },
+  "wave-optics": {
+   "topicKey": "c12-phys-wave-optics",
+   "name": "Wave Optics",
+   "unit": "V-VI",
+   "unitName": "Electromagnetic Waves; Optics",
+   "cbseMarks": 18,
+   "weightagePercent": 7.48,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.9 × 1-mark MCQ, 0.64 × 2-mark SA, 0.38 × 5-mark LA, 0.19 × 3-mark SA, 0.14 × 4-mark case study.",
+   "description": "Most marks come from Diffraction at a single slit (qualitative); Young's double slit experiment and fringe width; Reflection and refraction of a plane wave using wavefronts.",
+   "subPattern": "1-mk MCQ + 2-mk SA",
+   "conceptWeightage": {
+    "Diffraction at a single slit (qualitative)": 35,
+    "Young's double slit experiment and fringe width": 32,
+    "Reflection and refraction of a plane wave using wavefronts": 18,
+    "Interference, coherent sources and sustained interference": 14,
+    "Wavefront and Huygens' principle": 1
+   },
+   "evidence": {
+    "avgMarks10y": 5.33,
+    "perYear": {
+     "2018": 7.4,
+     "2019": 5.71,
+     "2020": 5.61,
+     "2022": null,
+     "2023": 6.02,
+     "2024": 5.01,
+     "2025": 5.25,
+     "2026": 4.71
+    },
+    "term2_2022_of35": 6.77,
+    "papersWith5PlusMarksPct": 56,
+    "singlePaperRange": [
+     3,
+     8.5
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.9,
+     "2-mark SA": 0.64,
+     "5-mark LA": 0.38,
+     "3-mark SA": 0.19,
+     "4-mark case study": 0.14
+    },
+    "confidence": "high"
+   }
+  },
+  "dual-nature": {
+   "topicKey": "c12-phys-dual-nature",
+   "name": "Dual Nature of Radiation and Matter",
+   "unit": "VII-VIII",
+   "unitName": "Dual Nature of Radiation and Matter; Atoms and Nuclei",
+   "cbseMarks": 12,
+   "weightagePercent": 7.42,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.86 × 1-mark MCQ, 0.52 × 2-mark SA, 0.43 × 3-mark SA, 0.19 × 4-mark case study.",
+   "description": "Most marks come from Einstein's photoelectric equation and the photon; Matter waves and the de Broglie relation; Experimental study of the photoelectric effect.",
+   "subPattern": "1-mk MCQ + 2-mk SA",
+   "conceptWeightage": {
+    "Einstein's photoelectric equation and the photon": 49,
+    "Matter waves and the de Broglie relation": 25,
+    "Experimental study of the photoelectric effect": 23,
+    "Photoelectric effect: Hertz's and Lenard's observations": 3
+   },
+   "evidence": {
+    "avgMarks10y": 5.05,
+    "perYear": {
+     "2018": 4.04,
+     "2019": 5.14,
+     "2020": 5.45,
+     "2022": null,
+     "2023": 4.41,
+     "2024": 4.41,
+     "2025": 5.5,
+     "2026": 5.41
+    },
+    "term2_2022_of35": 4.61,
+    "papersWith5PlusMarksPct": 63,
+    "singlePaperRange": [
+     4,
+     7
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.86,
+     "2-mark SA": 0.52,
+     "3-mark SA": 0.43,
+     "4-mark case study": 0.19
+    },
+    "confidence": "high"
+   }
+  },
+  "atoms": {
+   "topicKey": "c12-phys-atoms",
+   "name": "Atoms",
+   "unit": "VII-VIII",
+   "unitName": "Dual Nature of Radiation and Matter; Atoms and Nuclei",
+   "cbseMarks": 12,
+   "weightagePercent": 5.16,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.33 × 1-mark MCQ, 0.5 × 3-mark SA, 0.29 × 2-mark SA, 0.05 × 4-mark case study.",
+   "description": "Most marks come from Bohr model of the hydrogen atom; Alpha-particle scattering and Rutherford's model; Hydrogen line spectra (qualitative).",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Bohr model of the hydrogen atom": 64,
+    "Alpha-particle scattering and Rutherford's model": 23,
+    "Hydrogen line spectra (qualitative)": 13
+   },
+   "evidence": {
+    "avgMarks10y": 3.51,
+    "perYear": {
+     "2018": 4.04,
+     "2019": 3.39,
+     "2020": 3.56,
+     "2022": null,
+     "2023": 3.81,
+     "2024": 5.01,
+     "2025": 3.17,
+     "2026": 2.5
+    },
+    "term2_2022_of35": 4.58,
+    "papersWith5PlusMarksPct": 28,
+    "singlePaperRange": [
+     0,
+     6
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.33,
+     "3-mark SA": 0.5,
+     "2-mark SA": 0.29,
+     "4-mark case study": 0.05
+    },
+    "confidence": "high"
+   }
+  },
+  "nuclei": {
+   "topicKey": "c12-phys-nuclei",
+   "name": "Nuclei",
+   "unit": "VII-VIII",
+   "unitName": "Dual Nature of Radiation and Matter; Atoms and Nuclei",
+   "cbseMarks": 12,
+   "weightagePercent": 4.56,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 0.86 × 1-mark MCQ, 0.6 × 3-mark SA, 0.38 × 2-mark SA.",
+   "description": "Most marks come from Nuclear fusion; Composition and size of the nucleus; Binding energy per nucleon.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Nuclear fusion": 25,
+    "Composition and size of the nucleus": 22,
+    "Binding energy per nucleon": 19,
+    "Nuclear force": 17,
+    "Nuclear fission": 10,
+    "Mass-energy relation and mass defect": 7
+   },
+   "evidence": {
+    "avgMarks10y": 3.1,
+    "perYear": {
+     "2018": 1.35,
+     "2019": 2.46,
+     "2020": 1.5,
+     "2022": null,
+     "2023": 3.81,
+     "2024": 2.41,
+     "2025": 3.33,
+     "2026": 4.12
+    },
+    "term2_2022_of35": 2.85,
+    "papersWith5PlusMarksPct": 9,
+    "singlePaperRange": [
+     1,
+     7.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.86,
+     "3-mark SA": 0.6,
+     "2-mark SA": 0.38
+    },
+    "confidence": "high"
+   }
+  },
+  "semiconductor-electronics": {
+   "topicKey": "c12-phys-semiconductor-electronics",
+   "name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+   "unit": "IX",
+   "unitName": "Electronic Devices",
+   "cbseMarks": 7,
+   "weightagePercent": 10,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the current paper pattern (2023-26 board papers), a paper has on average 1.71 × 1-mark MCQ, 0.86 × 2-mark SA, 0.71 × 3-mark SA, 0.19 × 4-mark case study, 0.1 × 5-mark LA.",
+   "description": "Most marks come from Diode as a rectifier; p-n junction formation; Energy bands (qualitative).",
+   "subPattern": "1-mk MCQ + 2-mk SA",
+   "conceptWeightage": {
+    "Diode as a rectifier": 29,
+    "p-n junction formation": 21,
+    "Energy bands (qualitative)": 17,
+    "Intrinsic and extrinsic semiconductors": 17,
+    "Diode I-V characteristics in forward and reverse bias": 16
+   },
+   "evidence": {
+    "avgMarks10y": 6.07,
+    "perYear": {
+     "2018": 0,
+     "2019": 2.71,
+     "2020": 4.85,
+     "2022": null,
+     "2023": 6.82,
+     "2024": 6.62,
+     "2025": 7,
+     "2026": 6.82
+    },
+    "term2_2022_of35": 4.34,
+    "papersWith5PlusMarksPct": 75,
+    "singlePaperRange": [
+     5,
+     7.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.71,
+     "2-mark SA": 0.86,
+     "3-mark SA": 0.71,
+     "4-mark case study": 0.19,
+     "5-mark LA": 0.1
+    },
+    "confidence": "high"
+   }
+  }
+ }
+}

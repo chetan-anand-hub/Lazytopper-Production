@@ -9,6 +9,7 @@
 // the kept file, and when the notebook leaves the page — so the link on screen never points at a released URL.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePdfPreload } from "../worksheet/pdfPreload";
 import { usePdfDownload } from "../worksheet/pdfExportStatus";
 import type { AnalysedQuestion } from "./testAnalysisModel";
 import type { NotebookPdfSource } from "./notebookPdfSource";
@@ -20,6 +21,7 @@ export const NOTEBOOK_PDF_AGAIN = "Didn’t start? Download again";
 
 export default function NotebookPdfButton({ rows, source }: { rows: readonly AnalysedQuestion[]; source: NotebookPdfSource }) {
   const dl = usePdfDownload();
+  usePdfPreload(true); // DOWNLOAD-AFTER-UPDATE-1: the notebook is open, so its PDF maker is fetched before a site update can take it away
   const [delivery, setDelivery] = useState<PdfDelivery | null>(null);
   const live = useRef(true);
   const urlRef = useRef<string | null>(null);

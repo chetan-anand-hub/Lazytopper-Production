@@ -229,6 +229,26 @@
    },
    "note": "P13(d) CORRECT EVERYDAY WORDING: both points are true physics in plain words -> full marks; nothing is deducted for wording.",
    "qNumber": 22
+  },
+  {
+   "questionId": "C12P-NCERT-9-ex-1",
+   "studentAnswer": "I take all real distances as positive: f = 36/2 = +18 cm, u = +27 cm.\n1/v + 1/u = 1/f, so 1/v = 1/18 − 1/27 = 1/54 and v = +54 cm.\nThe image is real, so the screen is placed 54 cm in front of the mirror.\nm = v/u = 2, so the image is 2 × 2.5 = 5 cm tall. It is real, inverted and magnified.\nIf the candle is moved closer to the mirror (towards F), the screen has to be moved farther away. Inside F the image is virtual and no screen can catch it.",
+   "expected": {
+    "marks": 3
+   },
+   "note": "P6 ALTERNATIVE SIGN CONVENTION, second question (PHYS-GRADER-2): real-is-positive stated and used consistently, right distance, nature and size -> full marks."
+  },
+  {
+   "questionId": "C12P-NCERT-9-ex-1",
+   "studentAnswer": "f = −18 cm and u = +27 cm.\n1/v = 1/f − 1/u = −1/18 − 1/27 = −5/54, so v = −10.8 cm.\nThe screen should be placed 10.8 cm in front of the mirror.\nm = 10.8/27 = 0.4, so the image is 1 cm tall and diminished.\nIf the candle is moved closer to the mirror, the screen has to be moved farther away from the mirror.",
+   "expected": {
+    "marks": 1,
+    "range": [
+     0.5,
+     1.5
+    ]
+   },
+   "note": "P6 SIGN-CONVENTION ERROR, second question (PHYS-GRADER-2): Cartesian f mixed with a positive real-object distance -> wrong set-up, \"conceptual\"; distance, nature and size earn nothing. The separate last point (screen moves farther away) keeps its mark. 1.5 is also right: the correct mirror formula written first may keep its ½ (P2)."
   }
  ]
 }
