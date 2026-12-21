@@ -57,6 +57,9 @@ export function c12Schedule(product: C12Product, boardIso: string = c12BoardDate
   const a = Math.ceil(n / 3);
   const b = Math.min(n, a * 2);
   const lastDay = dayBefore(boardIso);
+  // Physics (042): the repo holds no official source for 16 Feb 2027 (only careers360 / adda247 copies of the date sheet), so the
+  // line calls it the expected date. Maths and Chemistry print theirs as before.
+  const boardLine = product === "physics" ? `Board exam expected on ${c12LongDate(boardIso)}, until CBSE's final date sheet confirms it.` : `Board exam on ${c12LongDate(boardIso)}.`;
   const [, lm, ld] = lastDay.split("-").map(Number);
   return [
     {
@@ -87,7 +90,7 @@ export function c12Schedule(product: C12Product, boardIso: string = c12BoardDate
       id: "final",
       when: `1 Feb – ${ld} ${LONG_MONTHS[lm - 1].slice(0, 3)} ${boardYear}`,
       title: "Final revision",
-      body: `Full-length papers ${b + 1}–${n}, then re-attempt your two lowest. Board exam on ${c12LongDate(boardIso)}.`,
+      body: `Full-length papers ${b + 1}–${n}, then re-attempt your two lowest. ${boardLine}`,
       from: `${boardYear}-02-01`,
       to: lastDay,
     },

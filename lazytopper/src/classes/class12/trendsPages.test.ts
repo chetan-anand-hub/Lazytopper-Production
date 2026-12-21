@@ -9,6 +9,7 @@ describe("C12 S2 · Exam Trends pages match the registry", () => {
     // CHIPS-2027-1: Chemistry's page is served only with its launch flags on (as the rest of Chemistry).
     vi.stubEnv("VITE_TS_C12_ENABLED", "1");
     vi.stubEnv("VITE_C12_CHEM", "1");
+    vi.stubEnv("VITE_C12_PHYS", "1");
     for (const key of Object.keys(CLASS12_TRENDS_PAGES)) {
       const [subject, paper] = key.split("/");
       const entry = CLASS_SUBJECTS.find((s) => s.subject === subject)!;
@@ -19,7 +20,7 @@ describe("C12 S2 · Exam Trends pages match the registry", () => {
     }
   });
 
-  it("Standard Mathematics has its dataset; Applied Mathematics does not yet (honest coming-soon); P/C/B serve none", () => {
+  it("Standard Mathematics has its dataset; Applied Mathematics does not yet (honest coming-soon); Physics/Chemistry/Biology serve none while dark", () => {
     expect(Boolean(CLASS12_TRENDS_PAGES[trendsKey("maths", "standard")])).toBe(true);
     expect(Boolean(CLASS12_TRENDS_PAGES[trendsKey("maths", "applied")])).toBe(false);
     const by = Object.fromEntries(CLASS_SUBJECTS.map((s) => [s.subject, servesSurface(s, "exam-trends")]));
@@ -32,5 +33,13 @@ describe("C12 S2 · Exam Trends pages match the registry", () => {
     vi.stubEnv("VITE_C12_CHEM", "1");
     const by = Object.fromEntries(CLASS_SUBJECTS.map((s) => [s.subject, servesSurface(s, "exam-trends")]));
     expect(by).toEqual({ maths: true, physics: false, chemistry: true, biology: false });
+  });
+
+  it("PHYS-LAUNCH-1: Physics has its dataset and serves exam-trends only with VITE_C12_PHYS=1 (and VITE_TS_C12_ENABLED=1)", () => {
+    expect(Boolean(CLASS12_TRENDS_PAGES[trendsKey("physics")])).toBe(true);
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    vi.stubEnv("VITE_C12_PHYS", "1");
+    const by = Object.fromEntries(CLASS_SUBJECTS.map((s) => [s.subject, servesSurface(s, "exam-trends")]));
+    expect(by).toEqual({ maths: true, physics: true, chemistry: false, biology: false });
   });
 });

@@ -120,7 +120,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     slug: "physics",
     label: "Physics",
     // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): live with its Test Series once VITE_C12_PHYS=1 (and VITE_TS_C12_ENABLED=1); until then the
-    // honest coming-soon page, exactly as before. No Exam Trends dataset exists for Physics, so the Test Series is its one surface.
+    // honest coming-soon page, exactly as before. PHYS-LAUNCH-1: Exam Trends (computed from the bank's board rows) goes live with it.
     get status(): SubjectStatus {
       return c12PhysEnabled() ? "live" : "coming-soon";
     },
@@ -130,7 +130,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     // PHYS-PRODUCT-1: was "c12-phy-", which no Physics row carries; the bank's topicKeys are c12-phys-* (curriculum/class12Physics.ts).
     topicKeyPrefix: "c12-phys-",
     get surfaces(): readonly Class12SurfaceKey[] {
-      return c12PhysEnabled() ? ["test-series"] : [];
+      return c12PhysEnabled() ? ["exam-trends", "test-series"] : [];
     },
   },
   {
@@ -168,7 +168,12 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
 
 /** The subjects a class shows (live and coming-soon; never hidden), in registry order. */
 export function visibleSubjects(classLevel: OtherClassLevel): ClassSubjectEntry[] {
-  return CLASS_SUBJECTS.filter((s) => s.classLevel === classLevel && s.status !== "hidden");
+  const list = CLASS_SUBJECTS.filter((s) => s.classLevel === classLevel && s.status !== "hidden");
+  // PHYS-LAUNCH-1: one subject order everywhere, Maths, Chemistry, Physics (the tabs and pricing cards already read so). The registry
+  // lists Physics first for history; it is swapped only once Physics is live, so a flag-off build lists exactly what it listed before.
+  if (!list.some((s) => s.subject === "physics" && s.status === "live")) return list;
+  const rank: Record<string, number> = { maths: 0, chemistry: 1, physics: 2, biology: 3 };
+  return [...list].sort((a, b) => (rank[a.subject] ?? 9) - (rank[b.subject] ?? 9));
 }
 
 /** The entry for a URL slug, or null when the class has no visible subject by that slug. */

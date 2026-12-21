@@ -7,7 +7,7 @@
  * it, so nothing on screen, no layout and no script budget changes. Every fact is one the page itself shows, read from class12Seo.ts
  * (whose figures class12Seo.test.ts pins to the product's own); no new claim is made here.
  */
-import { C12_SEO_BASE_INR, C12_SEO_CHAPTER_TESTS, C12_SEO_FULL_PAPERS, C12_SEO_PRICE, C12_SEO_VALID_TILL, c12SeoHeads, c12SeoUrl, C12_CHEM_SEO_HEADS } from "../../src/classes/class12/class12Seo";
+import { C12_SEO_BASE_INR, C12_SEO_CHAPTER_TESTS, C12_SEO_FULL_PAPERS, C12_SEO_PRICE, C12_SEO_VALID_TILL, c12SeoHeads, c12SeoUrl, C12_CHEM_SEO_HEADS, C12_PHYS_SEO_HEADS } from "../../src/classes/class12/class12Seo";
 
 const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const p = (s: string): string => `<p>${esc(s)}</p>`;
@@ -33,7 +33,20 @@ const PRICE = `Each Test Series is ${C12_SEO_PRICE}, one payment, valid till ${C
 const CHEM_PATHS = new Set(["/class-12/chemistry", "/class-12/chemistry/test-series"]);
 const CHEM_EACH = `${C12_SEO_CHAPTER_TESTS} chapter tests and ${C12_SEO_FULL_PAPERS} full-length board-pattern papers (the 70-mark theory paper, 3 hours)`;
 
+/** PHYS-LAUNCH-1: the Physics (042) pages' text (written only once Physics is on). */
+const PHYS_PATHS = new Set(["/class-12/physics", "/class-12/physics/test-series"]);
+
 function paragraphs(path: string): string[] {
+  if (PHYS_PATHS.has(path)) {
+    return [
+      `The CBSE Class 12 Physics (042) Test Series has ${CHEM_EACH} on the CBSE 2026-27 pattern, for the 2027 boards. It is its own product: it does not include Maths, and the Maths Test Series do not include it.`,
+      MARKING,
+      PRICE,
+    ];
+  }
+  if (path === "/class-12/physics/exam-trends") {
+    return ["Every CBSE Class 12 Physics (042) chapter, ranked into three priority bands from eight CBSE board exams (2018 to 2026), with recent years weighted more; chapter marks are scaled inside the marks CBSE prints for each group of units in its 2026-27 paper design."];
+  }
   if (CHEM_PATHS.has(path)) {
     return [
       `The CBSE Class 12 Chemistry (043) Test Series has ${CHEM_EACH} on the CBSE 2026-27 pattern, for the 2027 boards. It is its own product: it does not include Maths, and the Maths Test Series do not include it.`,
@@ -60,10 +73,10 @@ function paragraphs(path: string): string[] {
 }
 
 /** The `<noscript>` block for one indexable Class 12 page. THROWS for a path that is not one. */
-export function class12NoscriptBody(path: string, chem = false): string {
-  const head = c12SeoHeads(chem)[path];
+export function class12NoscriptBody(path: string, chem = false, phys = false): string {
+  const head = c12SeoHeads(chem, phys)[path];
   if (!head) throw new Error(`class12NoscriptBody: ${path} is not an indexable Class 12 page`);
-  const links = [...LINKS, ...(chem ? ([["/class-12/chemistry/test-series", "CBSE Class 12 Chemistry (043) Test Series"], ["/class-12/chemistry/exam-trends", "Class 12 Chemistry Exam Trends"]] as const) : [])].filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
+  const links = [...LINKS, ...(chem ? ([["/class-12/chemistry/test-series", "CBSE Class 12 Chemistry (043) Test Series"], ["/class-12/chemistry/exam-trends", "Class 12 Chemistry Exam Trends"]] as const) : []), ...(phys ? ([["/class-12/physics/test-series", "CBSE Class 12 Physics (042) Test Series"], ["/class-12/physics/exam-trends", "Class 12 Physics Exam Trends"]] as const) : [])].filter(([to]) => to !== path).map(([to, label]) => `<li><a href="${to}">${esc(label)}</a></li>`);
   return `<noscript><main><h1>${esc(head.title.replace(/ \| LazyTopper$/, ""))}</h1>${paragraphs(path).map(p).join("")}<ul>${links.join("")}</ul></main></noscript>`;
 }
 
@@ -73,8 +86,17 @@ export function class12NoscriptBody(path: string, chem = false): string {
  * The Maths Test Series pages carry no JSON-LD; this is the first for a Class 12 page. `null` for any other path.
  */
 export function class12ChemJsonLd(path: string): Record<string, unknown> | null {
-  if (path !== "/class-12/chemistry/test-series") return null;
-  const head = C12_CHEM_SEO_HEADS[path];
+  return subjectCourseJsonLd(path, "chemistry", "Chemistry", "043", C12_CHEM_SEO_HEADS);
+}
+
+/** PHYS-LAUNCH-1 - the same Course + BreadcrumbList for the Physics (042) Test Series page (Physics on only). `null` for any other path. */
+export function class12PhysJsonLd(path: string): Record<string, unknown> | null {
+  return subjectCourseJsonLd(path, "physics", "Physics", "042", C12_PHYS_SEO_HEADS);
+}
+
+function subjectCourseJsonLd(path: string, slug: string, subject: string, code: string, heads: Readonly<Record<string, { description: string }>>): Record<string, unknown> | null {
+  if (path !== `/class-12/${slug}/test-series`) return null;
+  const head = heads[path];
   const url = c12SeoUrl(path);
   const home = c12SeoUrl("/class-12").replace(/\/class-12$/, "");
   return {
@@ -85,17 +107,17 @@ export function class12ChemJsonLd(path: string): Record<string, unknown> | null 
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: home },
           { "@type": "ListItem", position: 2, name: "Class 12", item: c12SeoUrl("/class-12") },
-          { "@type": "ListItem", position: 3, name: "Chemistry", item: c12SeoUrl("/class-12/chemistry") },
+          { "@type": "ListItem", position: 3, name: subject, item: c12SeoUrl(`/class-12/${slug}`) },
           { "@type": "ListItem", position: 4, name: "Test Series", item: url },
         ],
       },
       {
         "@type": "Course",
-        name: "CBSE Class 12 Chemistry (043) Test Series",
+        name: `CBSE Class 12 ${subject} (${code}) Test Series`,
         description: head.description,
         url,
         educationalLevel: "Class 12",
-        about: { "@type": "Thing", name: "Chemistry" },
+        about: { "@type": "Thing", name: subject },
         inLanguage: "en",
         provider: { "@type": "Organization", name: "LazyTopper", url: home },
         offers: {

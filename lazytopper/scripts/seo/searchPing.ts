@@ -51,7 +51,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // classifies with vercel_ignore_build.mjs's own verdictForFiles; the file list uses its git args.
 import { listChangedPaths } from "../ops/vercel_ignore_build.mjs";
 import { SKIP_LINE, decideInertSkip } from "../ops/searchping_inert_skip.mjs";
-import { C12_CHEM_SEO_HEADS, C12_CHEM_SEO_OVERRIDES, C12_SEO_ORIGIN, C12_SEO_PATHS, c12SeoOn, c12SeoUrl, withC12Sitemap } from "../../src/classes/class12/class12Seo";
+import { C12_CHEM_SEO_HEADS, C12_CHEM_SEO_OVERRIDES, C12_PHYS_SEO_HEADS, C12_SEO_ORIGIN, C12_SEO_PATHS, c12SeoOn, c12SeoUrl, withC12Sitemap } from "../../src/classes/class12/class12Seo";
 
 const LAZYTOPPER_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -115,6 +115,8 @@ export const C12_PING_MARKER = "FU-C12-INDEXING-SUBMIT";
 
 /** CHEM-SEO-1: present in a class12Seo.ts SOURCE only from the commit that made Chemistry (043) indexable (#2168). */
 const C12_CHEM_SRC_MARKER = "C12_CHEM_SEO_HEADS";
+/** PHYS-LAUNCH-1: present in a class12Seo.ts SOURCE only from the commit that made Physics (042) indexable. */
+const C12_PHYS_SRC_MARKER = "C12_PHYS_SEO_HEADS";
 
 /** `path -> lastmod` for the entries keyed `"<path>":` inside `block` (an entry's own object only: its lastmod comes before the next key). */
 function lastmodsInBlock(block: string, paths: readonly string[], series?: string): Map<string, string> {
@@ -140,18 +142,29 @@ function lastmodsInBlock(block: string, paths: readonly string[], series?: strin
  * CHEM-SEO-1: with `chem`, the Chemistry pages and the Chemistry overrides of /class-12 and /class-12/pricing are read from their own
  * blocks (a source without them, i.e. before #2168, yields the Maths dates only, so every Chemistry URL counts as new).
  */
-export function c12LastmodsFromSource(src: string, chem = false): Map<string, string> {
+export function c12LastmodsFromSource(src: string, chem = false, phys = false): Map<string, string> {
   const series = /function seriesHead[\s\S]*?lastmod:\s*"(\d{4}-\d{2}-\d{2})"/.exec(src)?.[1];
   const mathsEnd = src.indexOf(C12_CHEM_SRC_MARKER);
   const out = lastmodsInBlock(mathsEnd === -1 ? src : src.slice(0, mathsEnd), C12_SEO_PATHS, series);
-  if (!chem || mathsEnd === -1) return out;
-  const chemSrc = src.slice(mathsEnd);
-  const overridesAt = chemSrc.indexOf("C12_CHEM_SEO_OVERRIDES");
-  // C12_CHEM_SEO_HEADS is declared first, then C12_CHEM_SEO_OVERRIDES (the order the test pins).
-  const headsBlock = overridesAt === -1 ? chemSrc : chemSrc.slice(0, overridesAt);
-  const overridesBlock = overridesAt === -1 ? "" : chemSrc.slice(overridesAt);
-  for (const [path, lastmod] of lastmodsInBlock(overridesBlock, Object.keys(C12_CHEM_SEO_OVERRIDES))) out.set(path, lastmod);
-  for (const [path, lastmod] of lastmodsInBlock(headsBlock, Object.keys(C12_CHEM_SEO_HEADS))) out.set(path, lastmod);
+  // PHYS-LAUNCH-1: the Chemistry blocks end where the Physics block begins (a source before it has no Physics block).
+  const physAt = src.indexOf(C12_PHYS_SRC_MARKER, mathsEnd === -1 ? 0 : mathsEnd);
+  if (chem && mathsEnd !== -1) {
+    const chemSrc = src.slice(mathsEnd, physAt === -1 ? undefined : physAt);
+    const overridesAt = chemSrc.indexOf("C12_CHEM_SEO_OVERRIDES");
+    // C12_CHEM_SEO_HEADS is declared first, then C12_CHEM_SEO_OVERRIDES (the order the test pins).
+    const headsBlock = overridesAt === -1 ? chemSrc : chemSrc.slice(0, overridesAt);
+    const overridesBlock = overridesAt === -1 ? "" : chemSrc.slice(overridesAt);
+    for (const [path, lastmod] of lastmodsInBlock(overridesBlock, Object.keys(C12_CHEM_SEO_OVERRIDES))) out.set(path, lastmod);
+    for (const [path, lastmod] of lastmodsInBlock(headsBlock, Object.keys(C12_CHEM_SEO_HEADS))) out.set(path, lastmod);
+  }
+  if (phys && physAt !== -1) {
+    const physSrc = src.slice(physAt);
+    const overridesAt = physSrc.indexOf("function c12PhysSeoOverrides");
+    const headsBlock = overridesAt === -1 ? physSrc : physSrc.slice(0, overridesAt);
+    const overridesBlock = overridesAt === -1 ? "" : physSrc.slice(overridesAt);
+    for (const [path, lastmod] of lastmodsInBlock(overridesBlock, ["/class-12", "/class-12/pricing"])) out.set(path, lastmod);
+    for (const [path, lastmod] of lastmodsInBlock(headsBlock, Object.keys(C12_PHYS_SEO_HEADS))) out.set(path, lastmod);
+  }
   return out;
 }
 
@@ -169,10 +182,11 @@ export function sitemapWithC12(xml: string, lastmods: ReadonlyMap<string, string
  * The "after" sitemap: the committed one, plus the Class 12 pages exactly as the build adds them when Class 12 sales are on.
  * Flag off: unchanged (the Class 12 pages are not in the built sitemap either).
  */
-export function c12PingAfter(committedXml: string, flag: unknown, chemFlag?: unknown): string {
+export function c12PingAfter(committedXml: string, flag: unknown, chemFlag?: unknown, physFlag?: unknown): string {
   if (!c12SeoOn(flag) || committedXml.includes(`${C12_SEO_ORIGIN}/class-12`)) return committedXml;
   // CHEM-SEO-1: the Chemistry (043) pages join only with VITE_C12_CHEM=1 as well (flag off: byte-identical to before).
-  return withC12Sitemap(committedXml, c12SeoOn(chemFlag));
+  // PHYS-LAUNCH-1: likewise the Physics (042) pages with VITE_C12_PHYS=1.
+  return withC12Sitemap(committedXml, c12SeoOn(chemFlag), c12SeoOn(physFlag));
 }
 
 /**
@@ -186,10 +200,11 @@ export function c12PingBefore(
   beforeSeoSrc: string | null,
   beforePingSrc: string | null,
   chemFlag?: unknown,
+  physFlag?: unknown,
 ): string | null {
   if (beforeXml === null || !c12SeoOn(flag)) return beforeXml;
   if (beforeSeoSrc === null || beforePingSrc === null || !beforePingSrc.includes(C12_PING_MARKER)) return beforeXml;
-  return sitemapWithC12(beforeXml, c12LastmodsFromSource(beforeSeoSrc, c12SeoOn(chemFlag)));
+  return sitemapWithC12(beforeXml, c12LastmodsFromSource(beforeSeoSrc, c12SeoOn(chemFlag), c12SeoOn(physFlag)));
 }
 
 export interface IndexNowBody {
@@ -529,9 +544,10 @@ async function main(): Promise<void> {
 
   const c12Flag = process.env.VITE_TS_C12_ENABLED;
   const c12ChemFlag = process.env.VITE_C12_CHEM;
+  const c12PhysFlag = process.env.VITE_C12_PHYS;
   const committedAfter = gitShow(sha, SITEMAP_REPO_PATH);
   if (committedAfter === null) throw new Error(`searchPing: ${SITEMAP_REPO_PATH} does not exist at ${sha}`);
-  const after = c12PingAfter(committedAfter, c12Flag, c12ChemFlag);
+  const after = c12PingAfter(committedAfter, c12Flag, c12ChemFlag, c12PhysFlag);
   // ── S3: "before" = the last release that was pinged ─────────────────────────────
   const beforeRef = resolveBefore(sha, {
     successfulRuns: successfulPingRuns,
@@ -544,6 +560,7 @@ async function main(): Promise<void> {
     gitShow(beforeRef.ref, "lazytopper/src/classes/class12/class12Seo.ts"),
     gitShow(beforeRef.ref, "lazytopper/scripts/seo/searchPing.ts"),
     c12ChemFlag,
+    c12PhysFlag,
   );
   const urls = changedUrls(before, after);
 

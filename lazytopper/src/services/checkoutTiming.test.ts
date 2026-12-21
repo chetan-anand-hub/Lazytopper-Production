@@ -259,6 +259,8 @@ describe("C12-PAYFIRST-1 · checkoutSurface", () => {
     const { checkoutSurface } = await import("./checkoutTiming");
     expect(checkoutSurface("/class-12/maths/standard/test-series")).toBe("c12_test_series_std");
     expect(checkoutSurface("/class-12/maths/applied/test-series/")).toBe("c12_test_series_app");
+    expect(checkoutSurface("/class-12/chemistry/test-series")).toBe("c12_test_series_chem");
+    expect(checkoutSurface("/class-12/physics/test-series/")).toBe("c12_test_series_phys");
     expect(checkoutSurface("/class-12/pricing")).toBe("c12_pricing");
     expect(checkoutSurface("/test-series")).toBe("test_series");
     expect(checkoutSurface("/pricing")).toBe("pricing");

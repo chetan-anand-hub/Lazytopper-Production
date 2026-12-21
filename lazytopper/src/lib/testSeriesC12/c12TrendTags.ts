@@ -10,7 +10,7 @@
  * CLASS 12 ONLY BY CONSTRUCTION: a question is looked up only when its id starts with a Class 12 bank prefix (C12C- / C12M- /
  * C12A-). Every Class 10 id returns null without loading anything. LAZY: each subject's JSON is its own chunk, loaded on demand.
  */
-export type C12TrendSubject = "chemistry" | "maths" | "applied";
+export type C12TrendSubject = "chemistry" | "maths" | "applied" | "physics";
 
 export interface C12TrendTag {
   /** Exam papers the question itself was set in, oldest first ("2023", "Comptt 2024", "SQP 2026-27"). */
@@ -28,12 +28,14 @@ const PREFIXES: ReadonlyArray<readonly [string, C12TrendSubject]> = [
   ["C12C-", "chemistry"],
   ["C12M-", "maths"],
   ["C12A-", "applied"],
+  ["C12P-", "physics"], // PHYS-LAUNCH-1: Physics (042), built by scripts/c12phys/buildExamTrends.ts
 ];
 
 const LOADERS: Readonly<Record<C12TrendSubject, () => Promise<{ default: unknown }>>> = {
   chemistry: () => import("./trendTags/chemistry.json"),
   maths: () => import("./trendTags/maths.json"),
   applied: () => import("./trendTags/applied.json"),
+  physics: () => import("./trendTags/physics.json"),
 };
 
 const cache = new Map<C12TrendSubject, Rows>();

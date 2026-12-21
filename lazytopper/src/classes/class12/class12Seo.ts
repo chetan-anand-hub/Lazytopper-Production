@@ -144,9 +144,67 @@ export const C12_CHEM_SEO_OVERRIDES: Readonly<Record<string, C12SeoHead>> = {
     lastmod: "2026-12-19",
   },
 };
-/** The indexable Class 12 heads for a build / page: the Maths list, plus (Chemistry on) the Chemistry pages and overrides. */
-export function c12SeoHeads(chem = false): Readonly<Record<string, C12SeoHead>> {
-  return chem ? { ...C12_SEO_HEADS, ...C12_CHEM_SEO_OVERRIDES, ...C12_CHEM_SEO_HEADS } : C12_SEO_HEADS;
+/**
+ * PHYS-LAUNCH-1 - the Class 12 Physics (042) pages, indexable ONLY once Physics is launched (VITE_TS_C12_ENABLED=1 AND VITE_C12_PHYS=1);
+ * before that they are coming-soon pages and absent from every list. The same honest-copy rule as Chemistry: price, validity and counts
+ * are the product's own; the paper is the 70-mark theory paper. No board date, no "official" wording.
+ */
+export const C12_PHYS_SEO_HEADS: Readonly<Record<string, C12SeoHead>> = {
+  "/class-12/physics": {
+    title: "CBSE Class 12 Physics (042) Test Series | LazyTopper",
+    description:
+      `CBSE Class 12 Physics (042) for the 2027 boards: a Test Series of ${SERIES} (sample papers and mock tests) on the 70-mark ` +
+      "theory paper, written answers marked like a CBSE examiner.",
+    lastmod: "2026-12-21",
+  },
+  "/class-12/physics/test-series": {
+    title: "CBSE Class 12 Physics (042) Test Series | LazyTopper",
+    description:
+      `CBSE Class 12 Physics (042) test series: ${C12_SEO_CHAPTER_TESTS} chapter tests + ${C12_SEO_FULL_PAPERS} full 70-mark ` +
+      `sample papers and mock tests on the 2026-27 pattern, answers step-marked like a CBSE examiner. ${PRICE}.`,
+    lastmod: "2026-12-21",
+  },
+  "/class-12/physics/exam-trends": {
+    title: "Class 12 Physics Exam Trends: Chapter Weightage | LazyTopper",
+    description:
+      "CBSE Class 12 Physics (042): every chapter ranked into three priority bands from eight CBSE board exams (2018 to 2026).",
+    lastmod: "2026-12-21",
+  },
+};
+/** PHYS-LAUNCH-1: the subject names the /class-12 and /class-12/pricing heads carry for a flag combination (Maths first). */
+function subjectWords(chem: boolean, phys: boolean): string[] {
+  return ["Maths", ...(chem ? ["Chemistry"] : []), ...(phys ? ["Physics"] : [])];
+}
+/** "Maths & Physics", "Maths, Chemistry & Physics". */
+function joinAmp(xs: string[]): string {
+  return xs.length <= 2 ? xs.join(" & ") : `${xs.slice(0, -1).join(", ")} & ${xs[xs.length - 1]}`;
+}
+/** PHYS-LAUNCH-1: the /class-12 and /class-12/pricing heads when Physics is on (Chemistry on or off); Chemistry-only keeps C12_CHEM_SEO_OVERRIDES. */
+export function c12PhysSeoOverrides(chem: boolean): Readonly<Record<string, C12SeoHead>> {
+  const names = subjectWords(chem, true);
+  const tests = chem ? "Maths Standard (041) and Applied (241), Chemistry (043) and Physics (042)" : "Maths Standard (041) and Applied (241) and Physics (042)";
+  return {
+    "/class-12": {
+      title: `CBSE Class 12 ${joinAmp(names)} Test Series | LazyTopper`,
+      description:
+        `CBSE Class 12 for the 2027 boards: ${tests} Test Series, with written answers marked like a CBSE examiner, plus Exam Trends.`,
+      lastmod: "2026-12-21",
+    },
+    "/class-12/pricing": {
+      title: `Class 12 ${joinAmp(names)} Test Series Pricing | LazyTopper`,
+      description:
+        `Class 12 Test Series: ${tests}, sold separately, each ${PRICE}. ` + `One payment, valid till ${C12_SEO_VALID_TILL}; nothing renews.`,
+      lastmod: "2026-12-21",
+    },
+  };
+}
+/**
+ * The indexable Class 12 heads for a build / page: the Maths list, plus (Chemistry on) the Chemistry pages and overrides, plus
+ * (Physics on, PHYS-LAUNCH-1) the Physics pages and the overrides that name it. Physics off: exactly the earlier output.
+ */
+export function c12SeoHeads(chem = false, phys = false): Readonly<Record<string, C12SeoHead>> {
+  if (!phys) return chem ? { ...C12_SEO_HEADS, ...C12_CHEM_SEO_OVERRIDES, ...C12_CHEM_SEO_HEADS } : C12_SEO_HEADS;
+  return { ...C12_SEO_HEADS, ...(chem ? C12_CHEM_SEO_HEADS : {}), ...C12_PHYS_SEO_HEADS, ...c12PhysSeoOverrides(chem) };
 }
 
 /** The launch switch, from a raw env value: exactly "1" (trimmed), as c12TestSeriesEnabled() reads VITE_TS_C12_ENABLED. */
@@ -162,8 +220,8 @@ export function c12SeoPath(pathname: string): string {
 }
 
 /** The head of an indexable Class 12 page, or null (not indexable: a paper, a result, a coming-soon page). */
-export function c12SeoHeadFor(pathname: string, chem = false): C12SeoHead | null {
-  return c12SeoHeads(chem)[c12SeoPath(pathname)] ?? null;
+export function c12SeoHeadFor(pathname: string, chem = false, phys = false): C12SeoHead | null {
+  return c12SeoHeads(chem, phys)[c12SeoPath(pathname)] ?? null;
 }
 
 /** The page's own absolute URL: canonical and og:url (the Class 10 convention: www, no trailing slash). */
@@ -172,13 +230,13 @@ export function c12SeoUrl(path: string): string {
 }
 
 /** The robots value for a Class 12 path: index only when sales are on AND the page is in the list. */
-export function c12RobotsFor(pathname: string, on: boolean, chem = false): string {
-  return on && c12SeoHeadFor(pathname, chem) ? "index, follow" : "noindex, follow";
+export function c12RobotsFor(pathname: string, on: boolean, chem = false, phys = false): string {
+  return on && c12SeoHeadFor(pathname, chem, phys) ? "index, follow" : "noindex, follow";
 }
 
 /** The sitemap `<url>` entries for the Class 12 pages (same shape and indentation as renderSitemapXml). */
-export function c12SitemapEntries(chem = false): string {
-  const heads = c12SeoHeads(chem);
+export function c12SitemapEntries(chem = false, phys = false): string {
+  const heads = c12SeoHeads(chem, phys);
   return Object.keys(heads).map(
     (path) => `  <url>\n    <loc>${c12SeoUrl(path)}</loc>\n    <lastmod>${heads[path].lastmod}</lastmod>\n  </url>`,
   ).join("\n");
@@ -188,11 +246,11 @@ export function c12SitemapEntries(chem = false): string {
  * Add the Class 12 URLs to a built sitemap.xml, just before `</urlset>`. Throws unless there is exactly one `</urlset>` and no
  * Class 12 URL is in it yet (a silent no-op, or a doubled entry, is the failure this refuses).
  */
-export function withC12Sitemap(xml: string, chem = false): string {
+export function withC12Sitemap(xml: string, chem = false, phys = false): string {
   const closes = xml.match(/<\/urlset>/g)?.length ?? 0;
   if (closes !== 1) throw new Error(`C12-SEO-1: sitemap.xml has ${closes} </urlset>, expected 1`);
   if (xml.includes(`${C12_SEO_ORIGIN}/class-12`)) throw new Error("C12-SEO-1: sitemap.xml already lists a Class 12 URL");
-  return xml.replace("</urlset>", `${c12SitemapEntries(chem)}\n</urlset>`);
+  return xml.replace("</urlset>", `${c12SitemapEntries(chem, phys)}\n</urlset>`);
 }
 
 /**
@@ -232,37 +290,64 @@ export const LLMS_C12_REWORDS: ReadonlyArray<readonly [string, string]> = [
  * CHEM-PRODUCT-1: the reworded llms.txt sentences once Chemistry is on - "Chemistry coming soon" is no longer true. Off: exactly
  * LLMS_C12_REWORDS.
  */
-export function c12LlmsRewords(chem = false): ReadonlyArray<readonly [string, string]> {
-  if (!chem) return LLMS_C12_REWORDS;
+export function c12LlmsRewords(chem = false, phys = false): ReadonlyArray<readonly [string, string]> {
+  if (!chem && !phys) return LLMS_C12_REWORDS;
+  if (!phys) {
+    return LLMS_C12_REWORDS.map(([from, to]) => [
+      from,
+      to
+        .replace("Class 12 Physics, Chemistry and Biology are coming soon.", "CBSE Class 12 Chemistry (043) Test Series. Class 12 Physics and Biology are coming soon.")
+        .replace("and CBSE Class 12 Maths, on the 2026-27 syllabus.", "and CBSE Class 12 Maths and Chemistry, on the 2026-27 syllabus.")
+        .replace("and Class 12 Maths (Standard 041 and Applied 241), on the current", "and Class 12 Maths (Standard 041 and Applied 241) and Chemistry (043), on the current"),
+    ] as const);
+  }
+  // PHYS-LAUNCH-1: Physics (042) on, with or without Chemistry.
+  const soonLine = chem ? "CBSE Class 12 Chemistry (043) and Physics (042) Test Series. Class 12 Biology is coming soon." : "CBSE Class 12 Physics (042) Test Series. Class 12 Chemistry and Biology are coming soon.";
+  const subjects = chem ? "Maths, Chemistry and Physics" : "Maths and Physics";
+  const paperList = chem ? "Maths (Standard 041 and Applied 241), Chemistry (043) and Physics (042)" : "Maths (Standard 041 and Applied 241) and Physics (042)";
   return LLMS_C12_REWORDS.map(([from, to]) => [
     from,
     to
-      .replace("Class 12 Physics, Chemistry and Biology are coming soon.", "CBSE Class 12 Chemistry (043) Test Series. Class 12 Physics and Biology are coming soon.")
-      .replace("and CBSE Class 12 Maths, on the 2026-27 syllabus.", "and CBSE Class 12 Maths and Chemistry, on the 2026-27 syllabus.")
-      .replace("and Class 12 Maths (Standard 041 and Applied 241), on the current", "and Class 12 Maths (Standard 041 and Applied 241) and Chemistry (043), on the current"),
+      .replace("Class 12 Physics, Chemistry and Biology are coming soon.", soonLine)
+      .replace("and CBSE Class 12 Maths, on the 2026-27 syllabus.", `and CBSE Class 12 ${subjects}, on the 2026-27 syllabus.`)
+      .replace("and Class 12 Maths (Standard 041 and Applied 241), on the current", `and Class 12 ${paperList}, on the current`),
   ] as const);
 }
 
 /** CHEM-PRODUCT-1: the Chemistry lines of the Class 12 llms.txt section (only once Chemistry is on). */
-function c12ChemLlmsLines(): string[] {
+function c12ChemLlmsLines(phys = false): string[] {
   const u = c12SeoUrl;
   const each = `${SERIES_FULL} on the CBSE 2026-27 70-mark theory paper pattern, written answers marked step by step like a CBSE examiner, ${PRICE}, one payment, valid till ${C12_SEO_VALID_TILL}`;
   return [
     `- [CBSE Class 12 Chemistry (043) Test Series](${u("/class-12/chemistry/test-series")}): Chemistry 043 mock tests and chapter tests with step marking: ${each}. A separate product; it does not include Maths, and the Maths Test Series do not include it.`,
     `- [Class 12 Chemistry](${u("/class-12/chemistry")}): the Chemistry (043) Test Series: ${C12_SEO_CHAPTER_TESTS} chapter tests and ${C12_SEO_FULL_PAPERS} full 70-mark papers`,
-    `- [Class 12 Test Series plans](${u("/class-12/pricing")}): Maths Standard (041), Maths Applied (241) and Chemistry (043) side by side, each ${PRICE}`,
+    `- [Class 12 Test Series plans](${u("/class-12/pricing")}): ${phys ? "Maths Standard (041), Maths Applied (241), Chemistry (043) and Physics (042)" : "Maths Standard (041), Maths Applied (241) and Chemistry (043)"} side by side, each ${PRICE}`,
     `- Where can I get CBSE Class 12 Chemistry sample papers and mock tests for 2027? The ${C12_SEO_FULL_PAPERS} full-length 70-mark papers (and ${C12_SEO_CHAPTER_TESTS} chapter tests) of the Class 12 Chemistry (043) Test Series; written answers are photographed and marked step by step like a CBSE examiner: ${u("/class-12/chemistry/test-series")}`,
     `- Is there a CBSE Class 12 Chemistry test series with step marking? Yes: the Class 12 Chemistry (043) Test Series, ${each}: ${u("/class-12/chemistry/test-series")}`,
     `- [Class 12 Chemistry Exam Trends](${u("/class-12/chemistry/exam-trends")}): every Chemistry (043) chapter ranked into three priority bands from eight CBSE board exams (2018 to 2026)`,
   ];
 }
 
+/** PHYS-LAUNCH-1: the Physics lines of the Class 12 llms.txt section (only once Physics is on). */
+function c12PhysLlmsLines(chem: boolean): string[] {
+  const u = c12SeoUrl;
+  const each = `${SERIES_FULL} on the CBSE 2026-27 70-mark theory paper pattern, written answers marked step by step like a CBSE examiner, ${PRICE}, one payment, valid till ${C12_SEO_VALID_TILL}`;
+  return [
+    ...(chem ? [] : [`- [Class 12 Test Series plans](${u("/class-12/pricing")}): Maths Standard (041), Maths Applied (241) and Physics (042) side by side, each ${PRICE}`]),
+    `- [CBSE Class 12 Physics (042) Test Series](${u("/class-12/physics/test-series")}): Physics 042 mock tests and chapter tests with step marking: ${each}. A separate product; it does not include Maths, and the Maths Test Series do not include it.`,
+    `- [Class 12 Physics](${u("/class-12/physics")}): the Physics (042) Test Series: ${C12_SEO_CHAPTER_TESTS} chapter tests and ${C12_SEO_FULL_PAPERS} full 70-mark papers`,
+    `- Where can I get CBSE Class 12 Physics sample papers and mock tests for 2027? The ${C12_SEO_FULL_PAPERS} full-length 70-mark papers (and ${C12_SEO_CHAPTER_TESTS} chapter tests) of the Class 12 Physics (042) Test Series; written answers are photographed and marked step by step like a CBSE examiner: ${u("/class-12/physics/test-series")}`,
+    `- Is there a CBSE Class 12 Physics test series with step marking? Yes: the Class 12 Physics (042) Test Series, ${each}: ${u("/class-12/physics/test-series")}`,
+    `- [Class 12 Physics Exam Trends](${u("/class-12/physics/exam-trends")}): every Physics (042) chapter ranked into three priority bands from eight CBSE board exams (2018 to 2026)`,
+  ];
+}
+
 /** The Class 12 section of llms.txt, in the file's own style (a `##` heading, then `- [Name](url): what it is` lines). */
-export function c12LlmsSection(chem = false): string {
+export function c12LlmsSection(chem = false, phys = false): string {
   const u = c12SeoUrl;
   const each = `${SERIES_FULL} on the CBSE 2026-27 pattern, written answers marked step by step like a CBSE examiner, ${PRICE}, one payment, valid till ${C12_SEO_VALID_TILL}`;
   return [
-    chem ? "## Class 12 Maths and Chemistry (CBSE 2026-27)" : "## Class 12 Maths (CBSE 2026-27)",
+    phys ? `## Class 12 ${chem ? "Maths, Chemistry and Physics" : "Maths and Physics"} (CBSE 2026-27)` : chem ? "## Class 12 Maths and Chemistry (CBSE 2026-27)" : "## Class 12 Maths (CBSE 2026-27)",
     `LazyTopper has CBSE Class 12 Maths for the 2027 boards as two separate Test Series, one per paper: Applied Mathematics (241) and Standard Mathematics (041). Each has ${each}. They are sold on their own and are not part of the Class 10 Board Pass. Compare both: ${u("/class-12/pricing")}`,
     `- [CBSE Class 12 Applied Maths (241) Test Series](${u("/class-12/maths/applied/test-series")}): Applied Mathematics 241 mock tests and chapter tests with step marking: ${each}`,
     `- [CBSE Class 12 Standard Maths (041) Test Series](${u("/class-12/maths/standard/test-series")}): Standard Mathematics 041 mock tests and chapter tests with step marking: ${each}`,
@@ -277,7 +362,8 @@ export function c12LlmsSection(chem = false): string {
     `- Standard (041) or Applied (241): which should I buy? The one your school has registered you for. They are separate board papers and separate Test Series, each with its own 80 tests; one does not include the other: ${u("/class-12/pricing")}`,
     `- Is there a CBSE Class 12 Maths 041 test series with step marking? Yes: the Standard Mathematics (041) Test Series, ${SERIES_FULL}, written answers marked step by step like a CBSE examiner: ${u("/class-12/maths/standard/test-series")}`,
     `- Where can I take an online mock test for CBSE Class 12 Maths 2027? The ${C12_SEO_FULL_PAPERS} full-length board-pattern papers in each Class 12 Maths Test Series, Standard (041) or Applied (241), ${PRICE}: ${u("/class-12/pricing")}`,
-    ...(chem ? c12ChemLlmsLines() : []),
+    ...(chem ? c12ChemLlmsLines(phys) : []),
+    ...(phys ? c12PhysLlmsLines(chem) : []),
     `- CBSE Class 10 Test Series (Maths and Science): the Pre-Boards Test Series for Class 10, described above: https://www.lazytopper.com/test-series`,
   ].join("\n");
 }
@@ -287,15 +373,15 @@ export function c12LlmsSection(chem = false): string {
  * re-word each "Class 10 only" sentence (LLMS_C12_REWORDS). Throws if one is missing (the copy changed: update LLMS_C12_REWORDS
  * rather than ship a file that both denies and offers Class 12) or Class 12 is already listed.
  */
-export function withC12Llms(txt: string, chem = false): string {
+export function withC12Llms(txt: string, chem = false, phys = false): string {
   if (txt.includes(`${C12_SEO_ORIGIN}/class-12`)) throw new Error("C12-SEO-1: llms.txt already lists a Class 12 URL");
   let out = txt;
-  for (const [from, to] of c12LlmsRewords(chem)) {
+  for (const [from, to] of c12LlmsRewords(chem, phys)) {
     const n = out.split(from).length - 1;
     if (n !== 1) throw new Error(`C12-SEO-1: llms.txt has ${n} copies of "${from.slice(0, 60)}...", expected 1`);
     out = out.replace(from, () => to);
   }
-  const section = c12LlmsSection(chem);
+  const section = c12LlmsSection(chem, phys);
   const at = out.indexOf("\n## Optional");
   return at === -1 ? `${out.replace(/\n*$/, "")}\n\n${section}\n` : `${out.slice(0, at)}\n${section}\n${out.slice(at)}`;
 }
