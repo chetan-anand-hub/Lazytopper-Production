@@ -187,6 +187,11 @@ test('PHYS-GRADER-2: the last step is still zeroed when it holds a value or an e
     equation: { studentWork: 'So F = BIl acts upward.' },
     dependsComment: { teacherAnnotation: '✓ Follows from your earlier value' },
     partial: { status: 'partial', marksAwarded: 0.5 },
+    gluedUnit: { studentWork: 'The image is 11cm behind the mirror.' },
+    hence: { studentWork: 'Hence the reaction is spontaneous.' },
+    so: { studentWork: 'So the force becomes one fourth.' },
+    since: { studentWork: 'Since v is positive, the image is virtual.' },
+    fromMyValue: { studentWork: 'From my value of v the image is virtual.' },
   })) {
     const o = run(physics, twoSteps(second), 12);
     assert.equal(last2(o).marksAwarded, 0, name);
@@ -199,4 +204,24 @@ test('PHYS-GRADER-2: Class 12 Maths (and an unstamped Class 12 paper) is unchang
     const o = run(q, twoSteps({ studentWork: 'Hence the function is increasing.' }), 12);
     assert.equal(last2(o).marksAwarded, 0);
   }
+});
+
+test('PHYS-GRADER-2: a worded end after a step already zeroed as dependent is not its own point', () => {
+  const raw = twoSteps({});
+  raw.annotatedSteps.splice(1, 0, { stepNumber: 2, description: 'Substitution', studentWork: 'B = 1.6 × 10⁻⁶ T', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null,
+    teacherAnnotation: '✓ Follows from your earlier value' });
+  Object.assign(raw.annotatedSteps[2], { stepNumber: 3, studentWork: 'The image is real.' });
+  const o = run({ ...PHYS_Q, marks: 3, examSubject: 'physics' }, { ...raw, marksAvailable: 3, marksAwarded: 2 }, 12);
+  assert.equal(o.marksAwarded, 0);
+});
+
+test('PHYS-GRADER-2: an unsigned distance on a fully ticked mirror answer keeps its ½ (P6); a wrong value, a lost mark or another subject does not', () => {
+  const q = { qNumber: 1, marks: 2, section: 'B', questionText: 'An object is 27 cm from a concave mirror of focal length 18 cm. Find the image distance.', finalAnswer: 'v = −54 cm', solutionSteps: ['[1 mark] f', '[1 mark] v = −54 cm'] };
+  const raw = (v, over = {}) => ({ status: 'correct', marksAwarded: 2, marksAvailable: 2, studentFinalAnswer: v, finalAnswerCorrect: true, ...over, annotatedSteps: [
+    { stepNumber: 1, description: 'Formula', studentWork: '1/v + 1/u = 1/f', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct' },
+    { stepNumber: 2, description: 'Image distance', studentWork: v, status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct' }] });
+  assert.equal(run({ ...q, examSubject: 'physics' }, raw('v = 54 cm'), 12).marksAwarded, 2);
+  assert.equal(run({ ...q, examSubject: 'physics' }, raw('v = 45 cm'), 12).marksAwarded, 1.5, 'a wrong value still loses the ½');
+  assert.equal(run({ ...q, examSubject: 'physics' }, raw('v = 54 cm', { finalAnswerCorrect: false }), 12).marksAwarded, 1.5, 'the model said wrong');
+  assert.equal(run({ ...q, examSubject: 'chemistry' }, raw('v = 54 cm'), 12).marksAwarded, 1.5);
 });

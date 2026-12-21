@@ -593,6 +593,11 @@ const C12_CHEM_STATESYM_SWAPS = [
 ];
 const C12_CHEM_STATESYM_TEXT = Object.freeze(Object.fromEntries(C12_CHEM_STATESYM_SWAPS.map(([k, from, to]) =>
   [k, STATESYM_OFF ? TRUNK_TEXT[k] : swapExact(STATESYM_TEXT[k], from, to, k)])));
+/** PHYS-GRADER-2: the shared mistake ruler's sign example contradicts P6 on a Class 12 Physics paper (u = +20 is right in real-is-positive);
+ *  that paper alone reads the MIXED-convention example. Every other request keeps the shared text. */
+const PHYS_SIGN_EXAMPLE = 'the wrong sign convention u = +20 for a real object';
+const PHYS_SIGN_EXAMPLE_12 = 'two sign conventions mixed, f = −15 with u = +20 for a real object';
+const mistakeTaxonomyPhys = (text, phys12) => (phys12 ? swapExact(text, PHYS_SIGN_EXAMPLE, PHYS_SIGN_EXAMPLE_12, 'MISTAKE_TAXONOMY_PROMPT') : text);
 /** CHEM-GRADER-1: a state-symbol rule's text for a request — the Class 12 Chemistry text when chem12, else stateSymbolsText. */
 function stateSymbolsTextChem(key, subjectMode, chem12) {
   return chem12 && Object.prototype.hasOwnProperty.call(C12_CHEM_STATESYM_TEXT, key) ? C12_CHEM_STATESYM_TEXT[key] : stateSymbolsText(key, subjectMode);
@@ -621,7 +626,7 @@ const CLASS12_PHYS_RULES =
   '   P3. "No marks to be deducted for the cumulative effect of an error. It should be penalized only once." A wrong VALUE carried correctly into later steps earns them.\n' +
   '   P4. Units: the final answer of a numerical carries its unit ("1 mark for the correct answer with the unit. Accept any correct unit."); a missing or wrong unit loses ½ once (UNITS above), "presentation"; every correct form is accepted ("(ohm)-1-m-1 or S-m-1"). An S.I. unit the question asks for is its own point ("Definition & S.I. Unit").\n' +
   '   P5. "Use of calculators is not allowed.": a value that agrees with the key after rounding, or comes from the given rounded constants, is EQUAL ("≈ 7.71 MeV"). Significant figures and decimal places are NEVER a fault unless the question asks for them — no deduction and no remark.\n' +
-  '   P6. Sign convention: mirror, lens and refraction numericals use the CARTESIAN convention — distances from the pole or optical centre, against the incident light negative ("m = +3 , f = -12 cm"; "R= - 6 cm, u = - 3cm"). Another convention (real-is-positive: concave f = +12, u = +30) applied CONSISTENTLY earns full credit (P1), no sign faulted, when the magnitude AND the nature or position are right; MIXING conventions in one solution, or a sign that gives the wrong nature or position, is a WRONG SET-UP, "conceptual". The sign of the result is part of the answer ("v = -22.5 cm", "Image is virtual and erect."); where the position and nature are asked, the nature is its own point ("Nature of image is virtual").\n' +
+  '   P6. Sign convention: mirror, lens and refraction numericals use the CARTESIAN convention — distances from the pole or optical centre, against the incident light negative ("m = +3 , f = -12 cm"; "R= - 6 cm, u = - 3cm"). Another convention (real-is-positive: concave mirror f = +12, u = +30) applied CONSISTENTLY earns full credit (P1), no sign faulted, when the magnitude AND the nature or position are right; MIXING conventions in one solution, or a sign that gives the wrong nature or position, is a WRONG SET-UP, "conceptual". The sign of the result is part of the answer ("v = -22.5 cm", "Image is virtual and erect."); where the position and nature are asked, the nature is its own point ("Nature of image is virtual").\n' +
   '   P7. Ray diagrams: the figure is its own point ("Labelled ray diagram"), marked on the rays the construction needs, the image where they meet and the labels. "Deduct ½ mark for not showing arrows with the rays." — "presentation", once per question (PRESENTATION above); likewise "Deduct ½ mark, if the direction of propagation of light is not marked." A WRONG ray path (a ray through F undeviated) is "conceptual" and loses the figure point. Where the scheme has a "Diagram:" step and a "Labels:" step they are marked SEPARATELY: a correct drawing without its labels keeps the Diagram step and loses the Labels step; labels on a wrong drawing do not earn the Diagram step.\n' +
   '   P8. Reference diagram: where a question\'s block gives a "Reference diagram (model answer)", compare the student\'s figure with it ONLY for what the scheme marks (rays, arrows, image, labels, circuit elements, axes, shape) — never size, proportion or neatness (DIAGRAMS D4). A figure that differs from it but is physically correct earns its marks (P1).\n' +
   '   P9. Circuit diagrams: the circuit is its own point ("Circuit diagram for forward and reverse biased p-n junction diode"), with standard symbols, connected so it works; any correct circuit for the purpose earns it ("Give full credit for the circuit diagram if a candidate draws circuit diagram of bridge rectifier."; "[any one circuit diagram]"). A wrong connection (a diode reversed) is "conceptual"; a non-standard symbol for a correctly connected element is "presentation".\n' +
@@ -778,6 +783,7 @@ module.exports = {
   HALFMARK_1M_OFF,
   STATESYM_OFF,
   swapExact,
+  mistakeTaxonomyPhys,
   SWAP_MISSES,
   FINAL_ANSWER_PROMPT_R1,
   SEPARATE_VALUES_PROMPT_R1,
