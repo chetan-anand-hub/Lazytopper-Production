@@ -257,3 +257,41 @@ test('PHYS-GRADER-2: a separate worded point that is right but incomplete keeps 
   for (const ann of ['Direction is not correct; missing the reason.', 'Not quite right; the limit is missing.', 'Right idea, but it moves the opposite way; reason missing.', 'Correct for u > f; this is false for u < f; explanation incomplete.',
     'Correct for your value of v; missing the limit.']) assert.equal(half(ann), 0, ann);
 });
+
+/* ── C12-INDEPENDENT-PART-1 (live Physics FM-01 Q31, 21 Dec 2026): a right sub-part (ii) after a wrong sub-part (i) ─────────────── */
+const DRIFT_Q = { qNumber: 31, marks: 2, section: 'E', finalAnswer: '(i) about 10⁻⁵ times the thermal speed (ii) about 10⁻¹¹ times the speed of the electric field (≈ 3 × 10⁸ m s⁻¹)',
+  questionText: '(b) Compare the drift speed obtained above with, (i) thermal speeds of copper atoms at ordinary temperatures, (ii) speed of propagation of electric field along the conductor which causes the drift motion.',
+  solutionSteps: ['[1 mark] (b)(i) Thermal speeds ≈ 2 × 10² m s⁻¹, so about 10⁻⁵ times it.', '[1 mark] (ii) The field travels at about 3 × 10⁸ m s⁻¹, so about 10⁻¹¹ times it.'] };
+const driftRaw = (first, second) => ({ status: 'partial', marksAwarded: 0.5, marksAvailable: 2, studentFinalAnswer: '', finalAnswerCorrect: false, annotatedSteps: [
+  { stepNumber: 1, part: '(b)', description: 'Comparison with thermal speed', studentWork: '(b)(i) thermal speed is about 10² m/s , drift speed is very much larger.', status: 'incorrect', marksAvailable: 1, marksAwarded: 0,
+    marksDeducted: 1, mistakeType: 'conceptual', teacherAnnotation: '× Drift speed is much smaller than thermal speed', ...first },
+  { stepNumber: 2, part: '(b)', description: 'Comparison with speed of propagation of electric field', studentWork: '(ii) electric field travels with speed of light 3 × 10⁸ m/s', status: 'partial', marksAvailable: 1,
+    marksAwarded: 0.5, marksDeducted: 0.5, mistakeType: 'presentation', teacherAnnotation: '½ Correct speed of the field; the ratio is not written', ...second }] });
+
+test('C12-INDEPENDENT-PART-1: a right sub-part (ii) keeps its marks after a wrong sub-part (i), in every Class 12 subject; (i) still earns nothing', () => {
+  for (const examSubject of ['physics', 'chemistry', 'maths']) {
+    const o = run({ ...DRIFT_Q, examSubject }, driftRaw(), 12);
+    assert.equal(o.annotatedSteps[0].marksAwarded, 0, examSubject);
+    assert.equal(last2(o).marksAwarded, 0.5, examSubject);
+    assert.equal(o.marksAwarded, 0.5, examSubject);
+    assert.doesNotMatch(last2(o).teacherAnnotation, /Uses the wrong set-up/);
+  }
+});
+
+test('C12-INDEPENDENT-PART-1: the last step is still zeroed when it is not a separate sub-part of the question', () => {
+  const zeroed = (name, q, first, second) => {
+    const o = run({ ...DRIFT_Q, examSubject: 'physics', ...q }, driftRaw(first, second), 12);
+    assert.equal(last2(o).marksAwarded, 0, name);
+  };
+  zeroed('says it depends', {}, {}, { teacherAnnotation: '½ Follows from your earlier value' });
+  zeroed('same sub-part', {}, {}, { studentWork: '(i) so it is 3 × 10⁸ m/s' });
+  zeroed('no label', {}, {}, { studentWork: 'speed = 3 × 10⁸ m/s' });
+  zeroed('labels are the student\'s own, not the question\'s', { questionText: 'Compare the drift speed with the thermal speed and the speed of the field.' }, {}, {});
+  zeroed('the sub-part asks for a follow-on', { questionText: '(b) (i) Find the speed. (ii) Hence find the kinetic energy.' }, {}, {});
+  zeroed('repeats the wrong value', {}, { studentWork: '(b)(i) v = 4.7 × 10⁵ m/s' }, { studentWork: '(ii) ratio = 4.7 × 10⁵ / 3 × 10⁸' });
+  // its own sub-part holds a wrong set-up
+  const raw = driftRaw();
+  raw.annotatedSteps.splice(1, 0, { ...raw.annotatedSteps[0], stepNumber: 2, studentWork: '(ii) field speed = drift speed × n' });
+  raw.annotatedSteps[2] = { ...raw.annotatedSteps[2], stepNumber: 3, studentWork: '= 3 × 10⁸ m/s' };
+  assert.equal(last2(run({ ...DRIFT_Q, marks: 3, examSubject: 'physics' }, { ...raw, marksAvailable: 3 }, 12)).marksAwarded, 0, 'own set-up');
+});

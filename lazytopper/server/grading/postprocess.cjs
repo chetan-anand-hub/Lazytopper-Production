@@ -1629,6 +1629,40 @@ function c12SignOnlyOptics(steps, { q, raw, work }) {
   if (C12_NATURE_PAIRS.some(([a, b]) => (a.test(key) && b.test(said) && !a.test(said)) || (b.test(key) && a.test(said) && !b.test(said)))) return false;
   return compareFinalAnswer(unsigned(said), unsigned(key), { examClass: 12 }) === 'match';
 }
+/* C12-INDEPENDENT-PART-1 (live Physics FM-01 Q31, 21 Dec 2026): "(b) Compare … with (i) … (ii) …" — the reply labels both steps "(b)", so a
+   wrong (i) zeroed a right (ii) only for being the last step of the question. The owner ruling already marks an independent later PART on its
+   merits (C12_CROSS_PART); this reads the same line one level down. True ONLY when both sub-part labels are the QUESTION's own, the last step
+   is under another label than the set-up, nothing under its label is a set-up or already zeroed, its sub-part does not ask for a follow-on
+   ("hence", "using this") and it repeats no value the wrong step produced. The explicit dependence signals still zero it. PURE. */
+const C12_SUB_LABEL = /^[\s"“]*(?:[Aa]ns(?:wer)?\s*[:.\-]?\s*)?(?:\(?[a-hA-H]\)\s*)?\(?(i{1,3}|iv|vi{0,3})\)/;
+const C12_FOLLOW_ON = /\b(?:hence|thus|therefore|using (?:this|the|your|these|it)|from (?:this|the above|part|your)|above|obtained|so formed|this (?:value|result|current|speed|field|energy|force))\b/i;
+const c12Numbers = (t) => (String(t || '').match(/\d+(?:[.·]\d+)?(?:\s*[×x]\s*10[⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/g) || []).map((n) => n.replace(/\s+/g, ''));
+function c12OtherSubPart(steps, si, i, q, zeroedBy) {
+  const text = String((q && q.questionText) || '');
+  const ann = String(steps[i].teacherAnnotation || '');
+  if (C12_DEPENDS.test(ann) || C12_CROSS_PART.test(ann) || c12Format.SETUP_WRONG.test(ann)) return false;
+  const k = partKey(steps[i].part);
+  const labels = [];
+  let cur = null;
+  steps.forEach((s, j) => {
+    if (partKey(s.part) === k) {
+      const m = C12_SUB_LABEL.exec(String(s.studentWork || ''));
+      if (m) cur = m[1];
+    }
+    labels[j] = cur;
+  });
+  const mine = labels[i];
+  if (!mine || !labels[si] || mine === labels[si]) return false;
+  const at = (l) => text.lastIndexOf('(' + l + ')');
+  if (at(mine) < 0 || at(labels[si]) < 0 || at(mine) < at(labels[si])) return false;
+  const asked = text.slice(at(mine) + mine.length + 2).split(/\((?:i{1,3}|iv|vi{0,3}|[a-h])\)/)[0];
+  if (C12_FOLLOW_ON.test(asked)) return false;
+  if (steps.some((t, j) => j < i && partKey(t.part) === k && labels[j] === mine && (zeroedBy.has(j) || c12IsSetUp(t)))) return false;
+  const given = new Set(c12Numbers(text));
+  const wrong = c12Numbers(String(steps[si].studentWork || '').split('=').pop()).filter((n) => n.length > 1 && !given.has(n));
+  const used = new Set(c12Numbers(steps[i].studentWork));
+  return !wrong.some((n) => used.has(n));
+}
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
   steps.forEach((s, i) => {
@@ -1679,7 +1713,8 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
     // PHYS-GRADER-2: on a Physics / Chemistry paper the last step may be a SEPARATE worded point (a direction, a second reason), not the
     // answer the wrong set-up produced; ticked in full by the model with no sign of dependence, it is marked on its merits.
-    const answerStep = i === fi && finalWrong && !c12WordedOwnPoint(s, q, zeroed.some((j) => partKey(steps[j].part) === k));
+    const answerStep = i === fi && finalWrong && !c12WordedOwnPoint(s, q, zeroed.some((j) => partKey(steps[j].part) === k))
+      && !c12OtherSubPart(steps, setUpOf.get(k), i, q, zeroedBy);
     // review of #2083: a check / verification step is zeroed only when it verifies the carried wrong value (its comment says so — C12_DEPENDS),
     // (a dependent step of this set-up was already zeroed above it in the part), never merely for being a check after an unrelated wrong step
     const checksCarried = (C12_CHECK.test(desc) || C12_CHECK.test(ann)) && zeroed.some((j) => j < i && partKey(steps[j].part) === k && steps[j]._c12SetUpOf === setUpOf.get(k));
