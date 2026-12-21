@@ -729,7 +729,6 @@ export default function ChapterTestPage() {
   // DOWNLOAD-ROBUST-1: the figures phase gets its own count (a long sheet's first minute), so the button never sits on "page 1 of N".
   const onPdfProgress = useCallback((done: number, total: number, phase?: "figures") => setPdfProgress(pdfProgressLabel(done, total, phase)), []);
   // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
-  usePdfPreload(fullResponse !== null);
   // DEPLOY-MIDTEST-1: taking / picking / awaiting upload / grading / this sitting's result -> hold the sitting guard + warm its chunks.
   useSittingGuard(phase !== "setup" || grading);
   // CT-RESUME-2: a daily-paper-limit refusal, shown right under the button that was tapped.
@@ -750,6 +749,7 @@ export default function ChapterTestPage() {
     /** MISSING-PAGE-1 (review S4): the saved copy's frozen Section A score, so a missing-page grade carries the record plan. */
     objective?: ObjectiveScore | null;
   } | null>(null);
+  usePdfPreload(fullResponse !== null || reopen !== null); // DOWNLOAD-AFTER-UPDATE-1: a result reopened from My results too
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a fresh result and on a re-opened one that offers
   // "Upload all pages again". `index` is the row in the result on screen; `where` says which result that is.
