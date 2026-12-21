@@ -519,6 +519,7 @@ export function applySwaps(
   r: { papers: Array<{ def: { key: string }; paper: C12DrawnPaper }>; rowUse: Map<string, number> },
   swaps: readonly C12Swap[],
 ): void {
+  const rank = chapterRank(pool.product);
   for (const { def, paper } of r.papers)
     for (const s of swaps) {
       if (s.paper !== def.key) continue;
@@ -528,7 +529,7 @@ export function applySwaps(
       if (!row || ineligibleReason(row, pool.product)) throw new Error(`C12 swap: ${s.in} may not be pinned`);
       const old = paper.questions[at];
       const next = toDrawn(pool, row, old.section);
-      if (next.kind !== old.kind || next.marks !== old.marks || next.topicKey !== old.topicKey) throw new Error(`C12 swap: ${s.in} does not fit the slot of ${s.out}`);
+      if (next.kind !== old.kind || next.marks !== old.marks || rank.get(next.topicKey) !== rank.get(old.topicKey)) throw new Error(`C12 swap: ${s.in} does not fit the slot of ${s.out}`);
       paper.questions[at] = next;
       const left = (r.rowUse.get(s.out) ?? 1) - 1;
       if (left > 0) r.rowUse.set(s.out, left);

@@ -270,6 +270,7 @@ export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
   "C12P-PYQ-2026-55-4-1-08": "two options are right: the saturation current also decreases",
   "C12P-SQP-2025-26-30": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
   "C12P-EXEMP-9-mcq2-13": "held by an independent reviewer (21 Dec 2026); the reviewer's own words were not passed to this lane",
+  "C12P-LT-DUA-084": "(e) says a 1.23 nm electron wave is diffracted by a 0.30 nm lattice; 1.23 nm is more than 2d, so it cannot be",
 };
 /**
  * Rows held AFTER the 80 papers were reviewed (6fe849b4): the draw still sees them, so every other pin stays where the reviewers read it, and
@@ -321,6 +322,7 @@ export const C12_PHYS_HELD_AFTER_DRAW: ReadonlySet<string> = new Set([
   "C12P-PYQ-2026-55-4-1-08",
   "C12P-SQP-2025-26-30",
   "C12P-EXEMP-9-mcq2-13",
+  "C12P-LT-DUA-084",
 ]);
 
 /** CHEM-PAPERS-1: a standalone "OR" between two alternatives in a stem (an internal choice printed inside one question). */

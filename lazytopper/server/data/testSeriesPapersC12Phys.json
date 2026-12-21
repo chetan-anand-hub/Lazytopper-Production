@@ -1100,7 +1100,7 @@
       "C12P-LT-DUA-023",
       "C12P-PYQ-2025-55-7-1-26",
       "C12P-LT-DUA-081",
-      "C12P-LT-DUA-050"
+      "C12P-LT-DUA-027"
     ],
     "sectionBEQuestionIds": [
       "C12P-APQ-2021-22T2-02",
@@ -1111,7 +1111,7 @@
       "C12P-LT-DUA-023",
       "C12P-PYQ-2025-55-7-1-26",
       "C12P-LT-DUA-081",
-      "C12P-LT-DUA-050"
+      "C12P-LT-DUA-027"
     ],
     "textHashes": {
       "C12P-APQ-2021-22T2-02": "13fe157af53597e3daaa9436c248834939e273bffeea11704c80c15c0d2d481f",
@@ -1122,7 +1122,7 @@
       "C12P-LT-DUA-023": "b1616cc088c6ca4697262a31f32c6a9cf5df50891d6129c6208ad35765e2a622",
       "C12P-PYQ-2025-55-7-1-26": "63a6df2f5ddc9edd1d2d9677a035c11a4c8e4462562b3ab6b7676c2be546196a",
       "C12P-LT-DUA-081": "205dc7fccac26e93bc46651edc18b586db7935027e110dfd17276ff9d6a07cc8",
-      "C12P-LT-DUA-050": "56aea2159f47dd85a31d4b7b2529e71a70f9e8fca9d16fe796829a7870284d84"
+      "C12P-LT-DUA-027": "acdaddd09174e67e31a4e744722f303479c14c850956407d160b02f836622ff3"
     },
     "family": "c12-phys"
   },
@@ -2921,7 +2921,7 @@
       "C12P-LT-EMW-042",
       "C12P-CFPQ1-037",
       "C12P-LT-ROP-080",
-      "C12P-LT-DUA-084"
+      "C12P-LT-DUA-029"
     ],
     "sectionBEQuestionIds": [
       "C12P-NCERT-4-eg-6",
@@ -2940,7 +2940,7 @@
       "C12P-LT-EMW-042",
       "C12P-CFPQ1-037",
       "C12P-LT-ROP-080",
-      "C12P-LT-DUA-084"
+      "C12P-LT-DUA-029"
     ],
     "textHashes": {
       "C12P-NCERT-4-eg-6": "457abae4db07f4ce7102d2254cc53459513509347649113a117a27b2c9ed879c",
@@ -2959,7 +2959,7 @@
       "C12P-LT-EMW-042": "39ea284fcf7a706680c5db90c91e2b2cc346e50e214c215ca30ee2a422cb8190",
       "C12P-CFPQ1-037": "3738a7e72f8b7e3888e32561aa6da5da0cf54cb3485fe0676e7f78c0b840051e",
       "C12P-LT-ROP-080": "9b7fdec065a98d266c55c2220d6e7f948bd360c4e4d860bbf9f63f59d81bf137",
-      "C12P-LT-DUA-084": "9d2cf528c1031743e0363df247fac44f95be04c420879446582393a79712d919"
+      "C12P-LT-DUA-029": "2394a176a44d615455bbb21a1d4fbd1aee3b1e4265d51f7e003ace1da8bfb052"
     },
     "family": "c12-phys"
   },
@@ -3170,7 +3170,7 @@
       "C12P-LT-WOP-076",
       "C12P-LT-MCM-146",
       "C12P-LT-EMW-102",
-      "C12P-LT-DUA-084"
+      "C12P-LT-DUA-058"
     ],
     "sectionBEQuestionIds": [
       "C12P-LT-EPC-066",
@@ -3189,7 +3189,7 @@
       "C12P-LT-WOP-076",
       "C12P-LT-MCM-146",
       "C12P-LT-EMW-102",
-      "C12P-LT-DUA-084"
+      "C12P-LT-DUA-058"
     ],
     "textHashes": {
       "C12P-LT-EPC-066": "a4d98353793c06a964de7a261cade4744ca3b2245061b43a193e4f70c9174814",
@@ -3208,7 +3208,7 @@
       "C12P-LT-WOP-076": "44cb1738b619b11044ca319f43ecf725cb619093d25d9c804bd61f8864ebc5ff",
       "C12P-LT-MCM-146": "f57bbfe106aa44e542f91204e2c89568da21b20f4cb0030f5891a652aee376a9",
       "C12P-LT-EMW-102": "c9eee99d12fc7c80afdb27d49b05cc8a3846311048ef9733e055d2668b879022",
-      "C12P-LT-DUA-084": "9d2cf528c1031743e0363df247fac44f95be04c420879446582393a79712d919"
+      "C12P-LT-DUA-058": "d6ff022e7d81d18a701c619b43b6647eb15964597bbc5f9f6d1460380b99cea8"
     },
     "family": "c12-phys"
   },
