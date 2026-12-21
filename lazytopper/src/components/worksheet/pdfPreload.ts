@@ -45,6 +45,8 @@ export function preloadPdfEngine(): void {
     // lives in the entry chunk) is unchanged (PERF-3)
     import("./worksheetPdfExport").then((m) => m.preloadPdfText()),
     import("html2canvas"),
+    // DOWNLOAD-AFTER-UPDATE-1: the mistake notebook PDF too (its own small chunk)
+    import("../testAnalysis/mistakeNotebookPdf"),
     import("jspdf"),
   ]).catch(() => {
     started = false;
@@ -57,6 +59,12 @@ function desktopPointerNow(): boolean {
   } catch {
     return false;
   }
+}
+
+/** DOWNLOAD-AFTER-UPDATE-1: the prefetch at the start of a sitting (sittingWarm.ts), under the same network rule. */
+export function preloadPdfEngineIfAllowed(): void {
+  if (started || typeof window === "undefined") return;
+  if (pdfPreloadAllowed(typeof navigator === "undefined" ? undefined : (navigator as unknown as NavLike), desktopPointerNow())) preloadPdfEngine();
 }
 
 /** On a results screen (`active`), when the device is idle and the network allows it, fetch the PDF engine once. */
