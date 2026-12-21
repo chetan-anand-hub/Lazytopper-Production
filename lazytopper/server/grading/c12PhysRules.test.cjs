@@ -352,6 +352,9 @@ test('P13: a Class 12 Physics paper carries READING FIDELITY, the Science fact c
   assert.match(PHYS, /Correct physics in everyday words is never a physical-sense or "conceptual" fault \(a missing NCERT term still costs its ½/, 'P13(d) agrees with the terminology rule');
   assert.match(PHYS, /applied CONSISTENTLY earns full credit \(P1\)/, 'P6: a consistent alternative convention earns full credit');
   assert.match(PHYS, /MIXING conventions in one solution/);
+  // PHYS-GRADER-2: the closing set-up ruling must not take back what P6 gives (golden eval 21 Dec 2026, case 2: 0.5 / 2 for a consistent convention)
+  assert.doesNotMatch(PHYS, /a sign against the Cartesian convention/);
+  assert.match(PHYS, /no sign faulted/);
   for (const needle of ['dimensionally consistent', 'a speed above c', '|sin θ| or |cos θ| > 1', 'n < 1 for an ordinary medium', 'Lenz', 'does NOT earn the final-answer step', 'earlier steps keep what their method earns (ECF)', '"current is consumed in a resistor"', 'nor is a valid alternative method (P1)']) {
     assert.ok(PHYS.includes(needle), 'P13 says: ' + needle);
   }

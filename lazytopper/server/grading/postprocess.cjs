@@ -1581,6 +1581,17 @@ const c12IsSetUp = (s) => s.mistakeType === 'conceptual' && String(s.studentWork
    zeroed for an error in the earlier part — the student may use the given result whatever they wrote above. */
 const C12_GIVEN_RESULT = /\bgiven\b|\b(?:show|prove|verify)(?:n|d)? that\b|\bas shown\b/i;
 const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + n + ' in an earlier part, so no marks (a later part using a wrong earlier result earns nothing).';
+/* PHYS-GRADER-2 (golden eval 21 Dec 2026, cases 19 and 20): "field vertically upward" after a wrong magnitude formula, and "high resistivity
+   gives a compact coil" after a false first reason, were ticked by the model and then zeroed ONLY for being the last step of an answer whose
+   final values are wrong. A worded step (no equation, no number) that the model marked "correct" at full marks is its own point. The
+   dependence signals (C12_DEPENDS, SETUP_WRONG, a check of the carried value) still zero it. Physics and Chemistry papers only: a Maths
+   conclusion ("hence f is increasing") IS the result of the working before it (owner ruling 12 Dec 2026, unchanged). */
+const C12_VALUE_WORK = /=|(?<![\w.])[-+−]?\d+(?:[.·]\d+)?(?!\w)/;
+function c12WordedOwnPoint(s, q) {
+  const subject = q && q.examClass === 12 ? q.examSubject : null;
+  if (subject !== 'physics' && subject !== 'chemistry') return false;
+  return s.status === 'correct' && !s.mistakeType && s._available > 0 && Number(s.marksAwarded) >= s._available && !C12_VALUE_WORK.test(String(s.studentWork || ''));
+}
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
   steps.forEach((s, i) => {
@@ -1628,7 +1639,9 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     const ann = String(s.teacherAnnotation || '');
     const desc = String(s.description || '');
     const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
-    const answerStep = i === fi && finalWrong;
+    // PHYS-GRADER-2: on a Physics / Chemistry paper the last step may be a SEPARATE worded point (a direction, a second reason), not the
+    // answer the wrong set-up produced; ticked in full by the model with no sign of dependence, it is marked on its merits.
+    const answerStep = i === fi && finalWrong && !c12WordedOwnPoint(s, q);
     // review of #2083: a check / verification step is zeroed only when it verifies the carried wrong value (its comment says so — C12_DEPENDS),
     // (a dependent step of this set-up was already zeroed above it in the part), never merely for being a check after an unrelated wrong step
     const checksCarried = (C12_CHECK.test(desc) || C12_CHECK.test(ann)) && zeroed.some((j) => j < i && partKey(steps[j].part) === k && steps[j]._c12SetUpOf === setUpOf.get(k));

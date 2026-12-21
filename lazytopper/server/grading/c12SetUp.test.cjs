@@ -159,3 +159,44 @@ test('Class 12 final-answer guard: without a set-up error, a full-mark answer st
   const c10 = run(Q(3.5, key), mk(false), null);
   assert.equal(c10.annotatedSteps[1].marksAwarded, 1.5, 'Class 10 unchanged');
 });
+
+/* ── PHYS-GRADER-2 (golden eval 21 Dec 2026, cases 19 and 20): a separate worded point after a wrong set-up ─────────────────────── */
+const PHYS_Q = { qNumber: 1, marks: 2, section: 'B', questionText: 'Give the magnitude and direction of B at a point 2.5 m east of the wire.', finalAnswer: '4 × 10⁻⁶ T, vertically upward',
+  solutionSteps: ['[1 mark] B = μ₀I/(2πr) = 4 × 10⁻⁶ T.', '[1 mark] By the right-hand rule the field is vertically upward.'] };
+const twoSteps = (second) => ({ status: 'partial', marksAwarded: 1, marksAvailable: 2, studentFinalAnswer: '', finalAnswerCorrect: false, annotatedSteps: [
+  { stepNumber: 1, description: 'Formula and calculation for the magnitude', studentWork: 'B = μ₀I/(2πr²) = 1.6 × 10⁻⁶ T', status: 'incorrect', marksAvailable: 1, marksAwarded: 0, marksDeducted: 1,
+    mistakeType: 'conceptual', teacherAnnotation: '× Incorrect formula: the field varies inversely with r, not r²' },
+  { stepNumber: 2, description: 'Direction of the field', studentWork: 'By the right-hand thumb rule the field is vertically upward.', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0,
+    mistakeType: null, teacherAnnotation: '✓ Correct direction', ...second }] });
+const last2 = (o) => o.annotatedSteps[o.annotatedSteps.length - 1];
+
+test('PHYS-GRADER-2: Physics and Chemistry keep a correct separate worded point after a wrong set-up; the set-up step still earns nothing', () => {
+  for (const examSubject of ['physics', 'chemistry']) {
+    const o = run({ ...PHYS_Q, examSubject }, twoSteps({}), 12);
+    assert.equal(o.marksAwarded, 1, examSubject);
+    assert.equal(o.annotatedSteps[0].marksAwarded, 0);
+    assert.equal(last2(o).marksAwarded, 1);
+    assert.doesNotMatch(last2(o).teacherAnnotation, /Uses the wrong set-up/);
+  }
+});
+
+test('PHYS-GRADER-2: the last step is still zeroed when it holds a value or an equation, says it depends on the set-up, or is not a full correct point', () => {
+  const physics = { ...PHYS_Q, examSubject: 'physics' };
+  for (const [name, second] of Object.entries({
+    value: { studentWork: 'The field is 1.6 × 10⁻⁶ T, vertically upward.' },
+    equation: { studentWork: 'So F = BIl acts upward.' },
+    dependsComment: { teacherAnnotation: '✓ Follows from your earlier value' },
+    partial: { status: 'partial', marksAwarded: 0.5 },
+  })) {
+    const o = run(physics, twoSteps(second), 12);
+    assert.equal(last2(o).marksAwarded, 0, name);
+    assert.match(last2(o).teacherAnnotation, /Uses the wrong set-up from step 1/, name);
+  }
+});
+
+test('PHYS-GRADER-2: Class 12 Maths (and an unstamped Class 12 paper) is unchanged: the last step of a wrong set-up is zeroed', () => {
+  for (const q of [PHYS_Q, { ...PHYS_Q, examSubject: 'maths' }]) {
+    const o = run(q, twoSteps({ studentWork: 'Hence the function is increasing.' }), 12);
+    assert.equal(last2(o).marksAwarded, 0);
+  }
+});
