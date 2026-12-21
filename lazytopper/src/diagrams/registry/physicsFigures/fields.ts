@@ -876,42 +876,52 @@ function solenoidAxis(m: Mk): Fig {
   f.t(300, 40, "n turns per unit length", { a: "middle", size: 12 });
   return f;
 }
-const helix = (o: { grow?: boolean; labels: "angle" | "comp" | "eb" }): Draw => (m) => {
+/** Helix about B (axis along +x) for a positive charge. The charge starts at the near side of the coil (t = 3 pi / 2), moving straight up
+ *  the page plus its drift along B, so the angle drawn between v and B is the true one and v is tangent to the path:
+ *  tan(theta) = r / (drift per radian). */
+const helix = (o: { labels: "angle" | "comp" | "eb" }): Draw => (m) => {
   const f = m(o.labels === "eb" ? 210 : 226);
   const y = 104;
-  const r = 40;
-  const x0 = 60;
-  f.l(pt(20, y), pt(402, y), { w: 1.2, arrow: "end", colour: GREY });
-  // Positive charge: seen along +B it turns anticlockwise, so at the top of the coil it moves away from the viewer.
-  const T = 4 * 2 * Math.PI + 0.6;
-  const X = (t: number) => (o.grow ? 5.2 * t + 0.155 * t * t : 11 * t);
+  const th = o.labels === "angle" ? 30 : 55;
+  const r = o.labels === "angle" ? 15 : o.labels === "comp" ? 30 : 34;
+  const depth = o.labels === "angle" ? 2.3 * r : 1.3 * r; // slant of the view: opens the coil without changing the start direction
+  const c = r / Math.tan((th * Math.PI) / 180);
+  const x0 = o.labels === "eb" ? 60 : 44;
+  const t0 = 1.5 * Math.PI;
+  const T = o.labels === "angle" ? 10.4 : o.labels === "comp" ? 12.6 : 26;
+  // With E along B the drift grows from zero: x = a t^2 / 2.
+  const X = (t: number) => (o.labels === "eb" ? 0.34 * t * t : c * t);
+  const at = (t: number) => pt(x0 + X(t) + depth * (Math.sin(t0 + t) + 1), y - r * Math.cos(t0 + t));
+  f.l(pt(14, y), pt(408, y), { w: 1.2, arrow: "end", colour: GREY });
   const P: Pt[] = [];
-  for (let k = 0; k <= 480; k++) {
-    const t = (k * T) / 480;
-    P.push(pt(x0 + X(t) + 25 * Math.sin(t), y - r * Math.cos(t)));
-  }
+  for (let k = 0; k <= 600; k++) P.push(at((k * T) / 600));
   f.curve(P, { w: 2 });
-  for (const k of [70, 190, 310, 430]) f.arrowHead(P[k - 3], P[k], BLACK, 9);
-  f.t(400, y - 9, o.labels === "eb" ? "B, E" : "B", { a: "end" });
-  f.dot(P[0], 3.4).t(P[0].x - 8, P[0].y - 6, "q", { a: "end" });
+  for (const k of [150, 330, 510]) f.arrowHead(P[k - 3], P[k], BLACK, 9);
   const s = P[0];
-  if (o.labels === "angle") {
-    const e = polar(s, 62, 30);
-    f.dash(s, pt(s.x + 78, s.y));
-    vec(f, s, e, 2.4).t(e.x + 6, e.y + 4, "v").arc(s, 34, 0, 30, "30°", 16);
+  f.at.q = s;
+  f.at.next = P[1];
+  f.t(408, y + 18, o.labels === "eb" ? "B, E" : "B", { a: "end" }).dot(s, 3.6).t(s.x - 7, s.y + 17, "q", { a: "end" });
+  if (o.labels === "eb") {
+    vec(f, s, pt(s.x, s.y - 62), 2.4).t(s.x - 7, s.y - 52, "v", { a: "end" });
+    f.t(210, 184, "constant radius r; pitch increases along E", { a: "middle", size: 12 });
+    f.l(pt(395, y), pt(395, y - r), { w: 1.2, arrow: "end" }).t(402, y - 14, "r");
+    return f;
   }
+  const e = polar(s, 74, th);
+  f.at.v = e;
+  vec(f, s, e, 2.4).t(e.x + 6, e.y + 2, "v").arc(s, o.labels === "angle" ? 58 : 24, 0, th, o.labels === "angle" ? "" : "θ", 9);
+  if (o.labels === "angle") f.t(s.x + 64, s.y - 20, "30°", { size: 12 });
   if (o.labels === "comp") {
-    const e = polar(s, 60, 40);
-    vec(f, s, e, 2.4).t(e.x + 5, e.y + 2, "v").arc(s, 20, 0, 40, "θ", 9);
-    vec(f, s, pt(e.x, s.y), 1.8).t(e.x - 4, s.y + 17, "v_∥", { a: "middle", size: 12 });
+    vec(f, s, pt(e.x, s.y), 1.8).t(e.x - 6, s.y + 17, "v_∥", { a: "middle", size: 12 });
     vec(f, s, pt(s.x, e.y), 1.8).t(s.x - 6, e.y + 8, "v_⊥", { a: "end", size: 12 });
-    f.t(210, 214, "v_∥ = v cos θ (along B),  v_⊥ = v sin θ (circular motion)", { a: "middle", size: 12 });
+    f.t(210, 216, "v_∥ = v cos θ (along B),  v_⊥ = v sin θ (circular motion)", { a: "middle", size: 12 });
   }
-  if (o.labels !== "eb") {
-    const x = (t: number) => x0 + X(t);
-    f.dim(pt(x(3 * Math.PI), 176), pt(x(5 * Math.PI), 176), "pitch", 0, 16);
-    f.l(pt(x(8 * Math.PI) + 26, y), pt(x(8 * Math.PI) + 26, y - r), { w: 1.2, arrow: "end" }).t(x(8 * Math.PI) + 33, y - 14, "r");
-  } else f.t(210, 176, "constant radius r; pitch increases along E", { a: "middle", size: 12 }).l(pt(44, y), pt(44, y - r), { w: 1.2, arrow: "end" }).t(38, y - 14, "r", { a: "end" });
+  const top = at(Math.PI / 2); // tops of the coil are one pitch apart
+  const p = 2 * Math.PI * c;
+  const yb = y + r + 34;
+  f.dim(pt(top.x, yb), pt(top.x + p, yb), "pitch", 0, 16);
+  for (const x of [top.x, top.x + p]) f.l(pt(x, y - r), pt(x, yb + 4), { w: 0.6, dash: true, colour: GREY });
+  f.l(pt(396, y), pt(396, y - r), { w: 1.2, arrow: "end" }).t(402, y - 6, "r");
   return f;
 };
 function electronCircle(m: Mk): Fig {
@@ -1140,7 +1150,7 @@ export const FIELDS: Record<string, Draw> = {
   "solenoid-axis": solenoidAxis,
   "helix-30": helix({ labels: "angle" }),
   "helix-components": helix({ labels: "comp" }),
-  "helix-growing": helix({ labels: "eb", grow: true }),
+  "helix-growing": helix({ labels: "eb" }),
   "electron-circle": electronCircle,
   "crossed-up": crossed(1, "Case 1: F_E > F_B, the path curves up"),
   "crossed-down": crossed(-1, "Case 2: F_E < F_B, the path curves down"),

@@ -98,14 +98,17 @@ function concaveShape(f: Fig, x: number, y: number, half: number): void {
     { colour: BLACK, width: 1.4, fill: "#f1f3f5" },
   );
 }
+/** x-offset of a mirror's surface from its pole at height dy. k > 1: heights are drawn k times enlarged (the usual ray-diagram
+ *  practice), so the arc is flatter and the rays keep to the mirror formula. */
+const sag = (R: number, dy: number, k: number) => R * (1 - Math.sqrt(1 - (dy / (k * R)) ** 2));
 /** A mirror arc of centre c and radius R whose pole is at angle a, half-height `half`, hatched on its back (outside / inside the arc). */
-export function mirrorArc(f: Fig, c: Pt, R: number, a: 0 | 180, half: number, back: "out" | "in"): void {
-  const th = (Math.asin(half / R) * 180) / Math.PI;
-  const p = polar(c, R, a + th);
-  const q = polar(c, R, a - th);
-  f.path(`M ${n(p.x)} ${n(p.y)} A ${n(R)} ${n(R)} 0 0 1 ${n(q.x)} ${n(q.y)}`, { colour: BLACK, width: 2.2 });
-  const step = (8 / R) * (180 / Math.PI);
-  for (let s = -th + step / 2; s < th; s += step) f.l(polar(c, R, a + s), polar(c, back === "out" ? R + 7 : R - 7, a + s + step * 0.6), { colour: GREY, w: 1 });
+export function mirrorArc(f: Fig, c: Pt, R: number, a: 0 | 180, half: number, back: "out" | "in", k = 1): void {
+  const s = a === 0 ? 1 : -1;
+  const at = (dy: number) => pt(c.x + s * (R - sag(R, dy, k)), c.y + dy);
+  const [p, q] = s > 0 ? [at(-half), at(half)] : [at(half), at(-half)];
+  f.path(`M ${n(p.x)} ${n(p.y)} A ${n(R)} ${n(k * R)} 0 0 1 ${n(q.x)} ${n(q.y)}`, { colour: BLACK, width: 2.2 });
+  const d = back === "out" ? s : -s;
+  for (let y = -half + 4; y < half; y += 8) f.l(at(y), add(at(y), pt(7 * d, 5)), { colour: GREY, w: 1 });
 }
 const arrowUp = (f: Fig, x: number, y0: number, y1: number, dash = false) => f.l(pt(x, y0), pt(x, y1), { w: 2.4, arrow: "end", dash });
 
@@ -122,6 +125,8 @@ interface MirrorSpec {
   top?: string;
   foot?: string;
   half?: number;
+  /** Enlargement of heights in the shape of the mirror. */
+  k?: number;
   M?: boolean;
   angles?: boolean;
   tail?: number;
@@ -136,29 +141,35 @@ export function mirrorFig(m: Mk, s: MirrorSpec): Fig {
   const F = pt(px + sg * s.f, y);
   const C = pt(px + sg * R, y);
   const P = pt(px, y);
-  const onArc = (yy: number) => pt(C.x - sg * Math.sqrt(R * R - (yy - y) ** 2), yy);
+  const k = s.k ?? 1.6;
+  const onArc = (yy: number) => pt(px + sg * sag(R, yy - y, k), yy);
   const left = (d: Pt) => (d.x < 0 ? unit(d) : unit(pt(-d.x, -d.y)));
   const B = pt(px - s.u, y - s.h);
   axisLine(f, y, 8, s.kind === "convex" ? Math.min(412, C.x + 22) : Math.min(412, px + 30));
+  // The image is where the mirror formula puts it: 1/v + 1/u = 1/f, distances measured in front of the mirror.
+  const v = 1 / (1 / (-sg * s.f) - 1 / s.u);
+  const I = pt(px - v, y + (s.h * v) / s.u);
   const M1 = onArc(B.y);
-  const o1 = left(sub(M1, F));
+  const o1 = left(sub(M1, I));
+  const viaC = () => {
+    // Along the radius B-C: normal incidence, so the ray returns on itself.
+    const d = unit(sub(C, B));
+    let q = B;
+    for (let i = 0; i < 60; i++) q = add(B, d, (onArc(q.y).x - B.x) / d.x);
+    return q;
+  };
+  f.at.Q = viaC();
   let H2 = P;
-  let o2 = unit(pt(B.x - P.x, P.y - B.y));
-  if (s.second === "centre") {
-    const d = left(sub(B, C)); // from C out to the left, or from the mirror back through B
-    H2 = s.kind === "convex" ? add(C, d, R) : add(C, d, -R);
-    o2 = d;
-  } else if (s.second === "focus") {
-    const d = unit(sub(F, B));
-    H2 = B;
-    for (let k = 0; k < 60; k++) H2 = add(B, d, (onArc(H2.y).x - B.x) / d.x);
-    o2 = pt(-1, 0);
-  }
-  const I = meet(M1, o1, H2, o2);
-  const real = I.x < px - 1 && s.kind === "concave";
+  if (s.second === "centre") H2 = f.at.Q;
+  else if (s.second === "focus") H2 = onArc(I.y);
+  const o2 = s.second === "focus" ? pt(-1, 0) : left(sub(H2, I));
+  const real = v > 0;
+  // How far the drawn ray 1 (or its extension) misses F: checked in physicsFigures.test.ts.
+  f.at.crossing = meet(M1, sub(I, M1), P, pt(1, 0));
+  f.at.F = F;
   f.at.I = I;
   if (s.kind === "concave" && !real) axisLine(f, y, px, Math.min(412, I.x + 12));
-  mirrorArc(f, C, R, s.kind === "concave" ? 0 : 180, s.half ?? Math.max(s.h, Math.abs(H2.y - y)) + 16, s.kind === "concave" ? "out" : "in");
+  mirrorArc(f, C, R, s.kind === "concave" ? 0 : 180, s.half ?? Math.max(s.h, Math.abs(H2.y - y)) + 16, s.kind === "concave" ? "out" : "in", k);
   f.ray([B, M1]);
   f.ray([B, H2], s.second === "centre" ? 0.36 : 0.6);
   const tail = s.tail ?? 24;
@@ -412,7 +423,7 @@ function cassegrain(m: Mk): Fig {
     f.ray([pt(12, y + dy), P1], 0.3).ray([P1, S], 0.4).ray([S, G], 0.45).l(G, E).l(E, add(E, pt(26, 0)));
   }
   f.arrowHead(pt(395, y), pt(413, y), BLACK, 8);
-  f.t(V - 20, 18, "Primary concave", { a: "middle", size: 12 }).t(V - 20, 200, "mirror (objective)", { a: "middle", size: 12 });
+  f.t(V - 6, 18, "Primary concave mirror (objective)", { a: "middle", size: 12 });
   f.t(vs - 8, y + 84, "Secondary", { a: "middle", size: 12 }).t(vs - 8, y + 98, "convex mirror", { a: "middle", size: 12 });
   f.l(pt(vs - 6, y + 72), pt(vs - 1, y + 30), { w: 1, arrow: "end" });
   f.t(xe, y - 28, "Eyepiece", { a: "middle", size: 12 }).t(G.x - 3, y + 17, "I", { a: "middle" });
@@ -709,7 +720,7 @@ function lensMaker(m: Mk): Fig {
   f.t(add(N1, e1, 42).x, add(N1, e1, 42).y, "N_1", { a: "middle", size: S }).t(add(N2, e2, 46).x, add(N2, e2, 46).y, "N_2", { size: S });
   f.t(x, y - half - 8, "A", { a: "middle", size: S }).t(x, y + half + 18, "C", { a: "middle", size: S });
   f.t(x - s1 - 8, y + 19, "B", { a: "end", size: S }).t(x + s2 + 6, y + 19, "D", { size: S });
-  f.t(x - 5, y + 32, "n_2", { a: "middle", size: S - 2 }).t(40, 40, "n_1", { size: S });
+  f.t(x - 62, y + 58, "n_2", { a: "middle", size: S }).l(pt(x - 50, y + 48), pt(x - 5, y + 14), { w: 1, arrow: "end" }).t(40, 40, "n_1", { size: S });
   f.t(w / 2, 196, "Surface ABC (radius R_1) alone would form the image I_1;", { a: "middle", size: S - 1 }).t(w / 2, 218, "surface ADC (radius R_2) then forms the final image I.", { a: "middle", size: S - 1 });
   return f;
 }
@@ -874,16 +885,16 @@ export const RAY: Record<string, Draw> = {
     const f = mirrorFig(m, { ...BC, top: "A", foot: "B", H: 180, half: 92 });
     const C = pt(182, 78); // the ray along the radius meets the mirror normally and returns on itself
     const A = pt(82, 28);
-    const Q = add(C, unit(sub(C, A)), 168);
-    f.l(A, Q, { arrow: 0.28 }).arrowHead(Q, lerp(Q, C, 0.78), BLACK, 8);
+    const Q = f.at.Q;
+    f.l(A, Q, { arrow: 0.28 }).arrowHead(Q, lerp(Q, C, 0.4), BLACK, 8);
     return f;
   },
   "mirror-between-f-c": (m) => mirrorFig(m, FC),
   "mirror-between-f-c-abm": (m) => mirrorFig(m, { ...FC, top: "A", foot: "B", M: true, angles: true }),
-  "mirror-virtual": (m) => mirrorFig(m, { kind: "concave", f: 104, u: 58, h: 34, px: 246, y: 128, H: 200, second: "pole", half: 64, tail: 116 }),
-  "convex-mirror": (m) => mirrorFig(m, { kind: "convex", f: 84, u: 130, h: 62, px: 190, y: 106, H: 134, second: "centre", half: 72, tail: 62 }),
+  "mirror-virtual": (m) => mirrorFig(m, { kind: "concave", f: 104, u: 58, h: 28, px: 246, y: 128, H: 200, second: "pole", half: 64, tail: 116 }),
+  "convex-mirror": (m) => mirrorFig(m, { kind: "convex", f: 84, u: 130, h: 42, px: 190, y: 106, H: 134, second: "centre", half: 72, tail: 62 }),
   "convex-mirror-u15-f15": (m) => {
-    const f = mirrorFig(m, { kind: "convex", f: 100, u: 100, h: 62, px: 150, y: 106, H: 190, second: "centre", half: 72, tail: 62 });
+    const f = mirrorFig(m, { kind: "convex", f: 100, u: 100, h: 42, px: 150, y: 106, H: 190, second: "centre", half: 72, tail: 62 });
     return dims(f, [[50, 150, 152, "15 cm"], [150, 250, 180, "15 cm"]], 126);
   },
   "telescope-normal": telescope,
@@ -1069,10 +1080,10 @@ export const RAY: Record<string, Draw> = {
   "r-equals-2f": rayR2f,
   "apparent-depth": apparentDepthGraph,
   "u-v-graph": uvGraph,
-  "lt-rop-049": (m) => mirrorFig(m, { kind: "concave", f: 120, u: 45, h: 36, px: 312, y: 88, H: 116, second: "centre", half: 74, tail: 130 }),
+  "lt-rop-049": (m) => mirrorFig(m, { kind: "concave", f: 120, u: 45, h: 26, px: 312, y: 88, H: 116, second: "centre", half: 74, tail: 130 }),
   "lt-rop-259": (m) => mirrorFig(m, { kind: "concave", f: 24 * 4.4, u: 36 * 4.4, h: 5 * 4.2, px: 372, y: 62, H: 146, second: "focus", half: 66, tail: 18 }),
-  "lt-rop-262": (m) => mirrorFig(m, { kind: "convex", f: 18 * 4.6, u: 36 * 4.6, h: 56, px: 200, y: 104, H: 132, second: "centre", half: 70, tail: 58 }),
-  "lt-rop-077": (m) => mirrorFig(m, { kind: "convex", f: 12 * 5, u: 36 * 5, h: 60, px: 220, y: 104, H: 132, second: "centre", half: 72, tail: 46 }),
+  "lt-rop-262": (m) => mirrorFig(m, { kind: "convex", f: 18 * 4.6, u: 36 * 4.6, h: 42, px: 200, y: 104, H: 132, second: "centre", half: 70, tail: 58 }),
+  "lt-rop-077": (m) => mirrorFig(m, { kind: "convex", f: 12 * 5, u: 36 * 5, h: 40, px: 220, y: 104, H: 132, second: "centre", half: 72, tail: 46 }),
   "lt-rop-057": (m) => lensFig(m, { kind: "convex", f: 16 * 5.2, u: 28 * 5.2, h: 36, x: 190, y: 66, H: 142, half: 58, twoF: true, tail: 18 }),
   "lt-rop-260": (m) => lensFig(m, { kind: "convex", f: 12 * 9, u: 8 * 9, h: 36, x: 246, y: 134, H: 204, half: 56, tail: 100 }),
   "lt-rop-261": (m) => lensFig(m, { kind: "concave", f: 24 * 5, u: 36 * 5, h: 56, x: 230, y: 100, H: 180, half: 72, tail: 84 }),

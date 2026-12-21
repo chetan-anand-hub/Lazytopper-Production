@@ -11,8 +11,11 @@
 <circle cx="138.46" cy="210.4" r="3" fill="#111111"/>
 <line x1="71" y1="210.4" x2="77" y2="210.4" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
 <line x1="71" y1="53.6" x2="77" y2="53.6" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="154.57" y1="132" x2="154.57" y2="230" stroke="#9aa2ad" stroke-width="0.6" stroke-dasharray="5 4" stroke-linecap="round"/>
 <line x1="154.57" y1="129" x2="154.57" y2="135" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="235.14" y1="132" x2="235.14" y2="230" stroke="#9aa2ad" stroke-width="0.6" stroke-dasharray="5 4" stroke-linecap="round"/>
 <line x1="235.14" y1="129" x2="235.14" y2="135" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<line x1="315.71" y1="132" x2="315.71" y2="230" stroke="#9aa2ad" stroke-width="0.6" stroke-dasharray="5 4" stroke-linecap="round"/>
 <line x1="315.71" y1="129" x2="315.71" y2="135" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
 <text x="368" y="149" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r (fm)</text>
 <text x="83" y="27" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Potential energy (MeV)</text>
@@ -20,9 +23,9 @@
 <text x="140.46" y="124" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r<tspan dy="3.12" font-size="9.62">0</tspan><tspan dy="-3.12"> ≈ 0.8 fm</tspan></text>
 <text x="68" y="214.4" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−100</text>
 <text x="68" y="57.6" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">100</text>
-<text x="154.57" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1</text>
-<text x="235.14" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2</text>
-<text x="315.71" y="148" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3</text>
+<text x="154.57" y="244" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1</text>
+<text x="235.14" y="244" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2</text>
+<text x="315.71" y="244" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3</text>
 <text x="131.95" y="56.74" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">repulsive (r &lt; r<tspan dy="2.88" font-size="8.88">0</tspan><tspan dy="-2.88">)</tspan></text>
 <text x="194.86" y="180.61" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">attractive (r &gt; r<tspan dy="2.88" font-size="8.88">0</tspan><tspan dy="-2.88">)</tspan></text>
 </svg>

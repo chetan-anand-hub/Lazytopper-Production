@@ -5,19 +5,19 @@
 <line x1="4" y1="90" x2="516" y2="90" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
 <path d="M 116 28 Q 134 90 116 152 Q 98 90 116 28 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 180.54 142 A 300 300 0 0 1 180.54 38" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="179.87" y1="41.94" x2="186.07" y2="47.7" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="178.7" y1="49.86" x2="185.04" y2="55.44" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="177.73" y1="57.8" x2="184.23" y2="63.21" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176.98" y1="65.76" x2="183.62" y2="71" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176.44" y1="73.74" x2="183.21" y2="78.81" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176.11" y1="81.74" x2="183.02" y2="86.62" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176" y1="89.74" x2="183.03" y2="94.43" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176.1" y1="97.74" x2="183.26" y2="102.24" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176.41" y1="105.73" x2="183.69" y2="110.04" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="176.94" y1="113.71" x2="184.32" y2="117.83" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="177.68" y1="121.68" x2="185.17" y2="125.6" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="178.63" y1="129.62" x2="186.22" y2="133.34" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
-<line x1="179.79" y1="137.53" x2="187.48" y2="141.05" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="179.86" y1="42" x2="186.86" y2="47" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="178.68" y1="50" x2="185.68" y2="55" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="177.71" y1="58" x2="184.71" y2="63" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.96" y1="66" x2="183.96" y2="71" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.43" y1="74" x2="183.43" y2="79" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.11" y1="82" x2="183.11" y2="87" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176" y1="90" x2="183" y2="95" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.11" y1="98" x2="183.11" y2="103" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.43" y1="106" x2="183.43" y2="111" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="176.96" y1="114" x2="183.96" y2="119" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="177.71" y1="122" x2="184.71" y2="127" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="178.68" y1="130" x2="185.68" y2="135" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="179.86" y1="138" x2="186.86" y2="143" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
 <line x1="44" y1="90" x2="116" y2="50" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
 <polygon points="69.1,76.06 63.85,83.09 60.36,76.8" fill="#111111"/>
 <line x1="116" y1="50" x2="177.83" y2="56.87" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
