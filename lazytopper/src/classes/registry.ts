@@ -120,7 +120,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     slug: "physics",
     label: "Physics",
     // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): live with its Test Series once VITE_C12_PHYS=1 (and VITE_TS_C12_ENABLED=1); until then the
-    // honest coming-soon page, exactly as before. No Exam Trends dataset exists for Physics, so the Test Series is its one surface.
+    // honest coming-soon page, exactly as before. PHYS-LAUNCH-1: Exam Trends (computed from the bank's board rows) goes live with it.
     get status(): SubjectStatus {
       return c12PhysEnabled() ? "live" : "coming-soon";
     },
@@ -130,7 +130,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     // PHYS-PRODUCT-1: was "c12-phy-", which no Physics row carries; the bank's topicKeys are c12-phys-* (curriculum/class12Physics.ts).
     topicKeyPrefix: "c12-phys-",
     get surfaces(): readonly Class12SurfaceKey[] {
-      return c12PhysEnabled() ? ["test-series"] : [];
+      return c12PhysEnabled() ? ["exam-trends", "test-series"] : [];
     },
   },
   {

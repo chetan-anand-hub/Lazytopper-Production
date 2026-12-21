@@ -13,6 +13,8 @@ export const CLASS12_TRENDS_PAGES: Readonly<Record<string, LazyExoticComponent<C
   "maths/standard": lazy(() => import("../../pages/ExamTrendsClass12Maths")),
   // CHIPS-2027-1: Chemistry (043) has one paper: /class-12/chemistry/exam-trends (Class12SubjectExamTrends). Physics / Biology: add here.
   chemistry: lazy(() => import("../../pages/ExamTrendsClass12Chemistry")),
+  // PHYS-LAUNCH-1: Physics (042), one paper: /class-12/physics/exam-trends (registry serves it only with VITE_C12_PHYS=1).
+  physics: lazy(() => import("../../pages/ExamTrendsClass12Physics")),
 };
 
 export function trendsKey(subject: string, paper?: string | null): string {

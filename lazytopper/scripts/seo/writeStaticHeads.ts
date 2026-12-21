@@ -75,7 +75,7 @@ import { faqJsonLdForPath } from "../../src/components/seo/faqContent";
 import { packsAnswerJsonLd } from "../../src/components/seo/packsProductLd";
 import { testimonialVideoJsonLdFor } from "./testimonialVideoJsonLd";
 import { C12_SEO_OG_IMAGE, c12SeoHeads, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
-import { class12ChemJsonLd, class12NoscriptBody } from "./class12StaticBody";
+import { class12ChemJsonLd, class12NoscriptBody, class12PhysJsonLd } from "./class12StaticBody";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const LAZYTOPPER_ROOT = resolve(here, "..", "..");
@@ -919,7 +919,7 @@ async function resolveBasename(): Promise<string> {
  * JSON-LD: none on the Maths pages (the Class 10 Test Series page carries none either); with Chemistry on, the Chemistry Test Series
  * page carries a Course + BreadcrumbList (CHEM-SEO-1). Returns the files written.
  */
-export function writeClass12Seo(outDir: string, template: string, flag: string | undefined, chemFlag?: string | undefined): string[] {
+export function writeClass12Seo(outDir: string, template: string, flag: string | undefined, chemFlag?: string | undefined, physFlag?: string | undefined): string[] {
   if (!c12SeoOn(flag)) {
     // eslint-disable-next-line no-console
     console.log("C12_SEO: off (VITE_TS_C12_ENABLED is not 1) - Class 12 pages stay noindex, sitemap/llms unchanged");
@@ -927,16 +927,18 @@ export function writeClass12Seo(outDir: string, template: string, flag: string |
   }
   // CHEM-PRODUCT-1: the Chemistry (043) pages join (and the /class-12 + pricing heads name Chemistry) only when VITE_C12_CHEM=1 too.
   const chem = c12SeoOn(chemFlag);
+  // PHYS-LAUNCH-1: likewise the Physics (042) pages join (and the /class-12 + pricing heads name Physics) only when VITE_C12_PHYS=1 too.
+  const phys = c12SeoOn(physFlag);
   const written: string[] = [];
-  for (const [path, head] of Object.entries(c12SeoHeads(chem))) {
+  for (const [path, head] of Object.entries(c12SeoHeads(chem, phys))) {
     // FU-C12-OG-IMAGE: the Class 12 share card replaces the Class 10 og:image / twitter:image (exactly one of each in the shell).
     let html = applyHead(template, { path, url: c12SeoUrl(path), title: head.title, description: head.description });
     html = replaceExactlyOnce(html, OG_IMAGE_TAG, `<meta property="og:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta property=og:image>", path);
     html = replaceExactlyOnce(html, TWITTER_IMAGE_TAG, `<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta name=twitter:image>", path);
     // FREE-CHANNELS-1: readable text for crawlers that run no scripts (the page body is client-rendered).
-    html = replaceExactlyOnce(html, /<\/body>/, `${class12NoscriptBody(path, chem)}\n  </body>`, "</body>", path);
+    html = replaceExactlyOnce(html, /<\/body>/, `${class12NoscriptBody(path, chem, phys)}\n  </body>`, "</body>", path);
     // CHEM-SEO-1: the Chemistry Test Series page's Course + BreadcrumbList (Chemistry on only; the Maths pages carry none).
-    const ld = chem ? class12ChemJsonLd(path) : null;
+    const ld = (chem ? class12ChemJsonLd(path) : null) ?? (phys ? class12PhysJsonLd(path) : null);
     if (ld) html = applyJsonLd(html, ld, path);
     const relative = path.replace(/^\//, "");
     for (const target of [`${relative}.html`, join(relative, "index.html")]) {
@@ -949,10 +951,10 @@ export function writeClass12Seo(outDir: string, template: string, flag: string |
   for (const [name, add] of [["sitemap.xml", withC12Sitemap], ["llms.txt", withC12Llms]] as const) {
     const file = join(outDir, name);
     if (!existsSync(file)) throw new Error(`C12_SEO: no built ${name} at ${file} - the Class 12 URLs would be advertised nowhere`);
-    writeFileSync(file, add(readFileSync(file, "utf8"), chem), "utf8");
+    writeFileSync(file, add(readFileSync(file, "utf8"), chem, phys), "utf8");
   }
   // eslint-disable-next-line no-console
-  console.log(`C12_SEO: on - pages=${written.length / 2} files=${written.length} + sitemap.xml + llms.txt${chem ? " (Chemistry on)" : ""}`);
+  console.log(`C12_SEO: on - pages=${written.length / 2} files=${written.length} + sitemap.xml + llms.txt${chem ? " (Chemistry on)" : ""}${phys ? " (Physics on)" : ""}`);
   return written;
 }
 
@@ -1010,7 +1012,7 @@ async function main(): Promise<void> {
   }
 
   // C12-SEO-1: kept out of `written`, so the Class 10 STATIC_HEADS line below reads exactly as before.
-  writeClass12Seo(outDir, template, process.env.VITE_TS_C12_ENABLED, process.env.VITE_C12_CHEM);
+  writeClass12Seo(outDir, template, process.env.VITE_TS_C12_ENABLED, process.env.VITE_C12_CHEM, process.env.VITE_C12_PHYS);
 
   // ★ NAMES ITS SUBJECT ON EVERY RUN, GREEN INCLUDED. A run that silently wrote
   // nothing — an empty path list, a template that stopped matching — must be
