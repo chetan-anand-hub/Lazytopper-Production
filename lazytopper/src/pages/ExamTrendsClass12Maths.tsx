@@ -77,6 +77,8 @@ export interface C12TrendsConfig {
   unitLine: (t: C12TrendTopicView) => string;
   /** One exam's entry in "Marks in each exam": "2018 (one paper set) 12.9", "2022 (Term II) not assessed". */
   yearCell: (year: string, t: C12TrendTopicView) => string;
+  /** PHYS-LAUNCH-1: a subject's own wording for a band's one-line definition, where the default would not be true of its members. */
+  bandDefinitions?: Partial<Record<"must-crack" | "high-roi" | "good-to-do", string>>;
 }
 
 export const MATHS_TRENDS_CONFIG: C12TrendsConfig = {
@@ -292,7 +294,7 @@ function PriorityBand({
               {count} chapter{count === 1 ? "" : "s"}
             </span>
           </span>
-          <span className="lt-et-banddef">{display.definition}</span>
+          <span className="lt-et-banddef">{config.bandDefinitions?.[band] ?? display.definition}</span>
         </span>
         <span className="lt-et-bandchev">
           <IconChevron open={open} />

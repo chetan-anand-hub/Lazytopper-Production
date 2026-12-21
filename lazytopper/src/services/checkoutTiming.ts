@@ -39,6 +39,9 @@ const SURFACES: Readonly<Record<string, string>> = {
   // C12-PAYFIRST-1: the Class 12 Maths Test Series selling pages, each its own name (Class 10 entries above unchanged).
   "/class-12/maths/standard/test-series": "c12_test_series_std",
   "/class-12/maths/applied/test-series": "c12_test_series_app",
+  // PHYS-LAUNCH-1: Chemistry and Physics are Test Series selling pages too.
+  "/class-12/chemistry/test-series": "c12_test_series_chem",
+  "/class-12/physics/test-series": "c12_test_series_phys",
   "/class-12/pricing": "c12_pricing",
 };
 

@@ -22,6 +22,11 @@ export const PHYSICS_TRENDS_CONFIG: C12TrendsConfig = {
   heroChip: `${PHYS.examYears.length} CBSE board exams, ${PHYS.examYears[0]} to ${PHYS.examYears[PHYS.examYears.length - 1]}`,
   examYears: PHYS.examYears,
   scaleLabel: "a 70-mark scale",
+  // Physics chapters swing more from paper to paper than the default wording ("consistent") allows: say what the band means here.
+  bandDefinitions: {
+    "must-crack": "The biggest weights: the most marks in past papers. Prepare deep.",
+    "high-roi": "Solid weight in past papers and formula-driven; some chapters swing from paper to paper, and each card says so.",
+  },
   expectedMarks: (t) => Math.round(t.weightagePercent * 0.7 * 10) / 10,
   unitLine: (t) => {
     const p = t as PhysTopic & { unit: string };

@@ -13,7 +13,7 @@
  *   * A "paper" is one CBSE main board paper (compartment papers are not board exams and are not counted). A question printed in
  *     several sets is ONE bank row whose `alsoIn` names the other papers, so only the FIRST set of each series is complete in the
  *     bank (2023 55/1/1 = 70 marks, 55/1/2 = 17): papers used are 55/n/1 (2019 onwards) and 55/1 (2018, one set). 37 papers.
- *   * A question with internal choice (rows 25A / 25B) counts as the MEAN of its alternatives: each alternative carries 1/n.
+ *   * A question with internal choice (rows 25A / 25B, 31(a) / 31(b), 22 / 22 OR: every row sharing a question number in a paper) counts as the MEAN of its alternatives: each alternative carries 1/n.
  *   * The bank holds in-syllabus rows only (out-of-2026-27 questions are in EXCLUDED_ROWS.md), so a paper's in-syllabus marks are
  *     scaled to the 70-mark theory paper, exactly as the Chemistry page does ("syllabus-adjusted"). 2022 was a 35-mark Term II paper
  *     on part of the syllabus: it is scaled to 35, shown beside the others and kept out of every average and range.
@@ -56,7 +56,7 @@ type Row = {
   alsoIn?: string[];
 };
 
-const PAPER_RE = /^CBSE (Board|Compartment) (\d{4}) \u00b7 ([\w/]+) \u00b7 Q(\d+)([A-Za-z]?)/;
+const PAPER_RE = /^CBSE (Board|Compartment) (\d{4}) \u00b7 ([\w/]+) \u00b7 Q(\d+)/;
 const SQP_RE = /^CBSE Sample Question Paper (\d{4}-\d{2}) \u00b7/;
 const FULL_PAPER_MARKS = 70;
 const TERM2_MARKS = 35;
@@ -96,7 +96,7 @@ export function buildPhysicsTrends(rows: readonly Row[] = class12PhysicsBank as 
   const chapterOf = new Map(chapters.map((c) => [c.key, c]));
 
   // ---- 1. papers: per (year, code): question number -> the entries (alternatives share a number)
-  type Entry = { chapter: string; sub: string; marks: number; alt: boolean };
+  type Entry = { id: string; chapter: string; sub: string; marks: number };
   const papers = new Map<string, { year: number; code: string; qs: Map<string, Entry[]> }>();
   for (const r of rows) {
     for (const ref of refsOf(r)) {
@@ -112,7 +112,7 @@ export function buildPhysicsTrends(rows: readonly Row[] = class12PhysicsBank as 
       let p = papers.get(key);
       if (!p) papers.set(key, (p = { year, code, qs: new Map() }));
       const list = p.qs.get(m[4]) ?? [];
-      list.push({ chapter: r.topicKey, sub: r.subtopic, marks: r.marks, alt: m[5] !== "" });
+      if (!list.some((e) => e.id === r.id)) list.push({ id: r.id, chapter: r.topicKey, sub: r.subtopic, marks: r.marks });
       p.qs.set(m[4], list);
     }
   }
@@ -133,8 +133,8 @@ export function buildPhysicsTrends(rows: readonly Row[] = class12PhysicsBank as 
     const forms = new Map<string, Map<string, number>>();
     let total = 0;
     for (const list of p.qs.values()) {
-      const alts = list.filter((e) => e.alt).length;
-      const w = alts > 1 ? 1 / alts : 1;
+      // Every row sharing a base question number within one paper is an internal-choice alternative ("Q25A", "Q31(a)", "Q22 OR").
+      const w = 1 / list.length;
       for (const e of list) {
         const marks = e.marks * w;
         total += marks;

@@ -40,6 +40,6 @@ describe("C12-TS-UI-REVAMP-1 - the Class 12 Maths pre-boards calendar", () => {
     expect(C12_PHYS_BOARD_DATE).toBe("2027-02-16");
     const rows = c12Schedule("physics")!;
     expect(rows[3]).toMatchObject({ when: "1 Feb – 15 Feb 2027", from: "2027-02-01", to: "2027-02-15" });
-    expect(rows[3].body).toContain("Board exam on 16 Feb 2027.");
+    expect(rows[3].body).toContain("Board exam expected on 16 Feb 2027, until CBSE's final date sheet confirms it.");
   });
 });

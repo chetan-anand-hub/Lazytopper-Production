@@ -4,6 +4,7 @@ import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { buildPhysicsTrends } from "../../../scripts/c12phys/buildExamTrends";
+import { class12PhysicsBank } from "../../data/questionBanks/class12/physics/index";
 import { CLASS12_PHYSICS } from "../../curriculum/class12Physics";
 import { CLASS12_PHYSICS_BANNED_SUBTOPICS } from "../../curriculum/class12PhysicsBanned";
 
@@ -58,5 +59,29 @@ describe("PHYS-LAUNCH-1 · Physics trends are computed, not typed", () => {
       if (row[1]) expect(row[1]).toMatch(/^(This question asked in .+ board papers|Top-10% sub-topic \(.+, ~[\d.]+ mk expected\) and in SQP (2025-26|2026-27)( & 2026-27)?)$/);
     }
     expect(rows.some(([, r]) => r[1])).toBe(true);
+  });
+
+  it("every current-pattern (2023-26) paper counted holds 65-70 raw in-syllabus marks (internal-choice alternatives counted once), independent of the builder", () => {
+    // Own parse: every row printed in a Board paper's first set; rows sharing a base question number are alternatives (mean).
+    const byPaper = new Map<string, Map<string, Map<string, number>>>();
+    for (const r of class12PhysicsBank as unknown as Array<{ id: string; marks: number; sourcePaper?: string; alsoIn?: string[] }>) {
+      for (const ref of [r.sourcePaper, ...(r.alsoIn ?? [])]) {
+        const m = /^CBSE Board (\d{4}) \u00b7 55\/(\d+)\/1 \u00b7 Q(\d+)/.exec(ref ?? "");
+        if (!m || Number(m[1]) < 2023) continue;
+        const paper = `${m[1]} 55/${m[2]}/1`;
+        const qs = byPaper.get(paper) ?? new Map<string, Map<string, number>>();
+        const alts = qs.get(m[3]) ?? new Map<string, number>();
+        alts.set(r.id, r.marks);
+        qs.set(m[3], alts);
+        byPaper.set(paper, qs);
+      }
+    }
+    expect(byPaper.size).toBe(21);
+    for (const [paper, qs] of byPaper) {
+      let raw = 0;
+      for (const alts of qs.values()) raw += [...alts.values()].reduce((s, x) => s + x, 0) / alts.size;
+      expect(raw, paper).toBeLessThanOrEqual(70.0001);
+      expect(raw, paper).toBeGreaterThanOrEqual(65);
+    }
   });
 });

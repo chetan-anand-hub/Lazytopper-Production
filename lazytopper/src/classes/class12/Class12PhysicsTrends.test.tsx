@@ -48,4 +48,18 @@ describe("PHYS-LAUNCH-1 · Physics Exam Trends page", () => {
     expect(document.querySelectorAll("[data-band]").length).toBeGreaterThan(0);
     expect(document.querySelectorAll("article.lt-et-card").length).toBeGreaterThan(0);
   });
+
+  it("one subject order: Maths, Chemistry, Physics in the trends switcher; flag off keeps the earlier order", async () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    vi.stubEnv("VITE_C12_CHEM", "1");
+    vi.stubEnv("VITE_C12_PHYS", "1");
+    renderAt("/class-12/physics/exam-trends");
+    await screen.findByTestId("c12-subject-switcher");
+    expect([...screen.getByTestId("c12-subject-switcher").querySelectorAll("button")].map((b) => b.getAttribute("data-subject"))).toEqual(["maths", "chemistry", "physics"]);
+    const { visibleSubjects } = await import("../registry");
+    vi.unstubAllEnvs();
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    vi.stubEnv("VITE_C12_CHEM", "1");
+    expect(visibleSubjects("12").map((s) => s.subject)).toEqual(["maths", "physics", "chemistry", "biology"]);
+  });
 });
