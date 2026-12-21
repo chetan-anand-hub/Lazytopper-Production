@@ -1,3 +1,31 @@
+## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)
+
+**New (each has its own heading below):** `[FU-PHYS-HELD-ROWS]`, `[FU-PHYS-TRENDS-PIN]`, `[FU-SOLUTION-REGISTRY-SPLIT]`, `[FU-PHYS-OR-CHOICE]`, `[FU-FLAKE-PAYRESCUE]`, `[FU-FLAKE-FM-INTERRUPTED]`, `[FU-CBQ-COPY-35]`, `[FU-C12EVAL-WINDOWS]`. **Partly addressed:** `[FU-PHYS-GRADER-EVALS]` (paid eval run, 24 of 24 in range, `#2222`; live Chapter Test CT-18 checked, live Full Mock not; stays OPEN until it is).
+
+### [FU-PHYS-HELD-ROWS]
+OPEN. About 45 flagged Physics bank rows are to be corrected (reasons in `C12_PHYS_HELD_ROWS` and the reviewers' flag list). They are held off papers, not edited. [coordinator; `#2224` body]
+
+### [FU-PHYS-TRENDS-PIN]
+OPEN. The Physics trends test pins its JSON to the bank, so a bank change fails it until the JSON is regenerated (`physicsTrends.test.ts`, `#2223`). [coordinator]
+
+### [FU-SOLUTION-REGISTRY-SPLIT]
+OPEN. The lazy solution-figure registry grew about 25 KB gzip for every subject (`#2228`); split it per subject. [coordinator]
+
+### [FU-PHYS-OR-CHOICE]
+OPEN. No OR (internal choice) questions are pinned on Physics papers, as Chemistry (`#2179`). [`#2224` body]
+
+### [FU-FLAKE-PAYRESCUE]
+OPEN. Unhandled rejection after teardown in `PayRescueCard.parentFirst.test.tsx`. [coordinator]
+
+### [FU-FLAKE-FM-INTERRUPTED]
+OPEN. `FullMockPage.interrupted.test.tsx` is flaky. [coordinator]
+
+### [FU-CBQ-COPY-35]
+OPEN. The page says at least 35 of 70 competency marks; the enforced floor is 39. [coordinator]
+
+### [FU-C12EVAL-WINDOWS]
+OPEN. `c12Eval.mjs` does nothing on Windows (URL pathname). [coordinator]
+
 ## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)
 
 **New (each has its own heading below):** `[FU-E2E-EMULATOR-400]`, `[FU-NIGHTLY-CLOCK-TIMEOUT]`, `[FU-PHYS-GRADER-EVALS]`, `[FU-PHYS-ROWS-BLIND-REVIEW]`, `[FU-PHYS-SYMBOLS-RESIDUE]`, `[FU-PHYS-NOT-INGESTED]`, `[FU-PHYS-RYDBERG-PRACTICE-ONLY]`, `[FU-CHEM-SIGFIG-NOTE]`, `[FU-ACCOUNTEXPORT-OVER-BUDGET]`. **Closed by a merge:** the reference-CLI and empty-NCERT-fixture defects (`#2208`); the solenoid official-rows question was settled by practice-only `syllabus-depth` (`#2210`).

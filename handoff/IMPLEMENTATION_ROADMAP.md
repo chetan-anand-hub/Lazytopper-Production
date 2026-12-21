@@ -1,3 +1,9 @@
+## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`) - MERGED
+
+- DONE, **Class 12 Physics (042) Test Series LIVE** (about 16:20 IST 21 Dec): grader `#2222`, launch pages `#2223`, drawings `#2228`, papers `#2224`.
+- DONE, shared: `#2225` answer-key tick; `#2226` and `#2227` downloads after a site update.
+- NEXT: paid Physics graded-sheet and answer-key PDF check; live Physics Full Mock; Physics ads; `[FU-PHYS-HELD-ROWS]`. OPEN: `#2179` (draft).
+
 ## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`) - MERGED
 
 - DONE, Class 12 Physics (042) bank (dark): `#2200`, `#2204`, `#2205`, `#2206`, `#2207`, `#2208`, `#2209`, `#2210`, `#2211`, `#2212`, `#2214`, `#2215`, `#2216`, `#2217` (5,459 rows).

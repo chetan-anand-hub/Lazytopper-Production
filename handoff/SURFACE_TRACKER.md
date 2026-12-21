@@ -1,3 +1,13 @@
+> **2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** `#2222` changes `rules.cjs` for Physics only and `postprocess.cjs` for Physics and Chemistry papers: Chapter Test and Full Mock (Class 12 Physics) YES, both changes; Chapter Test and Full Mock (Class 12 Chemistry) YES, the server change only; Class 12 Maths and Class 10 NO; Answer Checker single and multi, Worksheet, Quick Practice NO (never stamped examClass 12) (per `#2222` body). Live-verified on Chapter Test CT-18 (28/33, as expected); a live Physics Full Mock is NOT done (harness only): the lane is PARTIAL, not PASS. `#2225`, `#2226`, `#2227` change PDF and download behaviour, no marks.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 Physics (042) Test Series | grader `#2222`; Exam Trends, chips, SEO `#2223`; papers `#2224`; drawings `#2228` | **LIVE** since about 16:20 IST 21 Dec (`TS_C12_PHYS_ENABLED=1`, `VITE_C12_PHYS=1`); 30 chapter tests + 50 full papers; CT-18 checked live | live Physics Full Mock; paid graded-sheet and answer-key PDF; ads; `[FU-PHYS-HELD-ROWS]` |
+| Answer key PDF (all subjects) | ticks the option the answer names (`#2225`) | **merged, live** | - |
+| Downloads: graded sheet, mistake notebook | PDF makers load early; refresh message after a site update (`#2226`, `#2227`) | **merged, live** | - |
+| Exam Trends (Physics) | `/class-12/physics/exam-trends` (`#2223`) | **live** | - |
+
+
 > **2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`) (CLAUDE.md section 10).** Merge SHAs [git]. **Scope discovered: none new.** **Grading surfaces (CLAUDE.md section 4a):** `#2213` adds Physics conventions P1-P13 for `examClass 12` + `examSubject 'physics'` only. Chapter Test and Full Mock: YES, once Physics papers exist (the family is stamped server-side by `#2218`; no paper is pinned today, so no live student reaches it). Answer Checker single (`handleCheckSolution` never stamps the subject), Answer Checker multi-upload, Worksheet, Quick Practice: NO (per `#2213` and `#2218` bodies). Live evals and the live-verify on two surfaces have NOT run: the lane is PARTIAL, not PASS. `#2195` / `#2194` / `#2196` change labels and step text only, no grader rule.
 
 | surface | what moved (PR) | state | owed |

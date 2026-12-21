@@ -1,3 +1,15 @@
+## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)
+
+**PROVENANCE.** Merge SHAs [git]; PR content [PR bodies]; launch, live checks, evals [coordinator]; rulings [owner].
+
+- Merged 21 Dec after `#2221`: `#2226`, `#2222`, `#2225`, `#2223`, `#2227`, `#2228`, `#2224` (7 PRs). Open: `#2179` (draft).
+- **Physics went live about 16:20 IST**: `TS_C12_PHYS_ENABLED=1` (Railway), `VITE_C12_PHYS=1` (Vercel production, redeployed by the owner; also a GitHub Actions variable). Owner chose "Apply both" for the pending Railway watch-pattern change.
+- Live check, owner's free Physics test CT-18: 5 photos graded in under two minutes, 28/33, as worked out beforehand. Pay sheet Rs 1,769 not paid; phone width 390 checked. Not checked: paid Physics PDFs, live Physics Full Mock.
+- Owner report 13:03: Chemistry mock graded sheet and notebook would not download; fixed by `#2226` + `#2227`; most likely cause five deploys that morning (not proven).
+- Paid eval: trunk 19 of 22, `#2222` 24 of 24 twice, Chemistry 5 of 5 twice; photo run CT-18 22.5/27 (expected 23), FM-01 23 (expected 24).
+- Papers read by three reviewers (1,840 questions, about 98% agreed), 75 swaps; answer-key tick fault found by that lane (`#2225`: 107 wrong, 458 none).
+- Local folder `C:\Projects\Lazytopper-Production` fast-forwarded to `6b24e1de`.
+
 ## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)
 
 **PROVENANCE.** Merge SHAs [git]; PR content [PR bodies]; Railway, CI and live state [coordinator]; rulings [owner].
