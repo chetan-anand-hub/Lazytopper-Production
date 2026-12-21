@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Amperian loop round a long straight wire</title>
+<desc>A long straight wire carrying current I with a circular Amperian loop of radius r round it. The field B is along the tangent to the loop.</desc>
+<rect width="420" height="232" fill="#ffffff"/>
+<line x1="200" y1="222" x2="200" y2="126" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M 310 120 A 110 34 0 0 1 90 120 A 110 34 0 0 1 310 120" fill="none" stroke="#111111" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="200" y1="126" x2="200" y2="14" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="200,35 204.05,44 195.95,44" fill="#111111"/>
+<line x1="172" y1="153.4" x2="244" y2="153.4" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="244,153.4 236,157 236,149.8" fill="#111111"/>
+<line x1="200" y1="120" x2="310" y2="120" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="310,120 302,123.6 302,116.4" fill="#111111"/>
+<circle cx="310" cy="120" r="3" fill="#111111"/>
+<line x1="86" y1="92" x2="110" y2="104" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="110,104 101.23,103.64 104.45,97.2" fill="#111111"/>
+<text x="213" y="45" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="224" y="172" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="256" y="114" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="318" y="125" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="84" y="92" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Amperian loop</text>
+<text x="214" y="214" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">long straight wire</text>
+</svg>

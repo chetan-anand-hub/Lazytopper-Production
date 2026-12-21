@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Refraction through a prism, with the normals meeting at O</title>
-<desc>Prism ABC of angle A. A ray meets face AB at P at angle of incidence i, travels along PQ with angles r1 and r2 to the normals N1 and N2, which meet at O, and leaves face AC at Q at angle of emergence e. The incident ray produced and the emergent ray produced back meet at D, where the deviation δ is marked.</desc>
+<desc>Prism ABC of angle A. A ray meets face AB at P at angle of incidence i, travels along PQ with angles r₁ and r₂ to the normals N₁ and N₂, which meet at O, and leaves face AC at Q at angle of emergence e. The incident ray produced and the emergent ray produced back meet at D, where the deviation δ is marked.</desc>
 <rect width="420" height="232" fill="#ffffff"/>
 <polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
 <line x1="119.43" y1="86.87" x2="217.19" y2="143.31" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>

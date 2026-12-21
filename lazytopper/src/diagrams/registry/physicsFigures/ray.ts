@@ -187,7 +187,7 @@ export function mirrorFig(m: Mk, s: MirrorSpec): Fig {
   }
   f.t(px + (s.kind === "concave" ? 13 : -12), y + 16, "P", { a: "middle" });
   if (s.M) f.t(M1.x + 12, M1.y - 5, "M");
-  if (s.angles) f.arc(P, 40, dirOf(P, B), 180, "i", 8).arc(P, 40, 180, 360 - dirOf(P, B), "r", 8);
+  if (s.angles) f.arc(P, 60, dirOf(P, B), 180).arc(P, 54, 180, 360 - dirOf(P, B)).t(px - 74, y + 50, "∠i = ∠r", { a: "middle" }).l(pt(px - 70, y + 37), pt(px - 57, y + 6), { w: 1, arrow: "end" });
   return f;
 }
 /** Distance lines under a mirror figure: [from x, to x, y, label, start y of its guides]. */
@@ -861,7 +861,7 @@ function uvGraph(m: Mk): Fig {
 }
 
 const BC: MirrorSpec = { kind: "concave", f: 84, u: 268, h: 50, px: 350, y: 78, H: 142, second: "pole", M: true };
-const FC: MirrorSpec = { kind: "concave", f: 96, u: 142, h: 34, px: 366, y: 66, H: 178, second: "pole", half: 88, tail: 18 };
+const FC: MirrorSpec = { kind: "concave", f: 96, u: 142, h: 25, px: 366, y: 66, H: 164, second: "pole", half: 88, tail: 18 };
 const PQRS = { in: "P", q: "Q", r: "R", out: "S", N: "N" };
 
 export const RAY: Record<string, Draw> = {
@@ -1070,7 +1070,7 @@ export const RAY: Record<string, Draw> = {
   "apparent-depth": apparentDepthGraph,
   "u-v-graph": uvGraph,
   "lt-rop-049": (m) => mirrorFig(m, { kind: "concave", f: 120, u: 45, h: 36, px: 312, y: 88, H: 116, second: "centre", half: 74, tail: 130 }),
-  "lt-rop-259": (m) => mirrorFig(m, { kind: "concave", f: 24 * 4.4, u: 36 * 4.4, h: 5 * 5, px: 372, y: 62, H: 146, second: "focus", half: 66, tail: 18 }),
+  "lt-rop-259": (m) => mirrorFig(m, { kind: "concave", f: 24 * 4.4, u: 36 * 4.4, h: 5 * 4.2, px: 372, y: 62, H: 146, second: "focus", half: 66, tail: 18 }),
   "lt-rop-262": (m) => mirrorFig(m, { kind: "convex", f: 18 * 4.6, u: 36 * 4.6, h: 56, px: 200, y: 104, H: 132, second: "centre", half: 70, tail: 58 }),
   "lt-rop-077": (m) => mirrorFig(m, { kind: "convex", f: 12 * 5, u: 36 * 5, h: 60, px: 220, y: 104, H: 132, second: "centre", half: 72, tail: 46 }),
   "lt-rop-057": (m) => lensFig(m, { kind: "convex", f: 16 * 5.2, u: 28 * 5.2, h: 36, x: 190, y: 66, H: 142, half: 58, twoF: true, tail: 18 }),

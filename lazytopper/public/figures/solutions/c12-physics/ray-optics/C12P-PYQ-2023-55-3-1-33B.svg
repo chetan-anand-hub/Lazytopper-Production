@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Refraction of a ray through a triangular prism</title>
-<desc>Prism ABC of angle A. The incident ray PQ meets face AB at angle of incidence i, is refracted along QR with angles r1 and r2 at the two faces, and leaves face AC along RS at angle of emergence e. The normals meet at N. The angle of deviation δ lies between the incident ray produced and the emergent ray.</desc>
+<desc>Prism ABC of angle A. The incident ray PQ meets face AB at angle of incidence i, is refracted along QR with angles r₁ and r₂ at the two faces, and leaves face AC along RS at angle of emergence e. The normals meet at N. The angle of deviation δ lies between the incident ray produced and the emergent ray.</desc>
 <rect width="420" height="232" fill="#ffffff"/>
 <polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
 <line x1="119.43" y1="86.87" x2="217.19" y2="143.31" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>

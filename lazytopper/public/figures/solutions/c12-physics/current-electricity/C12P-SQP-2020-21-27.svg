@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Cell connected to a variable resistor</title>
+<desc>Circuit of a cell of emf E and internal resistance r in series with a variable resistor R.</desc>
+<rect width="420" height="190" fill="#ffffff"/>
+<polyline points="96,48 149.5,48" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="156.5,48 210,48" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="149.5" y1="60" x2="149.5" y2="36" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="156.5" y1="54" x2="156.5" y2="42" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<polyline points="210,48 249,48 252,42 258,54 264,42 270,54 276,42 282,54 285,48 324,48" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="96,48 96,142" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="324,48 324,142" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="96,142 183,142 187.5,136 196.5,148 205.5,136 214.5,148 223.5,136 232.5,148 237,142 324,142" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="184" y1="160" x2="236" y2="124" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="236,124 231.47,131.51 227.37,125.59" fill="#111111"/>
+<polygon points="96,101 91.95,92 100.05,92" fill="#111111"/>
+<polyline points="118,26 302,26 302,72 118,72 118,26" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="140.5" y="43" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="165.5" y="43" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="153" y="31" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="267" y="35" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="210" y="172" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+<text x="84" y="101" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="210" y="18" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">cell</text>
+<text x="210" y="188" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"></text>
+</svg>

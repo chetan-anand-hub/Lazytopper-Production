@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Resistivity of a semiconductor against temperature</title>
+<desc>Graph of resistivity ρ against temperature T: a curve that falls steeply at low T and flattens at higher T.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="66" y1="178" x2="368" y2="178" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,178 360,181.6 360,174.4" fill="#111111"/>
+<line x1="66" y1="178" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="71.8,58.17 74.61,62.12 77.42,65.93 80.23,69.61 83.04,73.14 85.85,76.55 88.66,79.83 91.47,83 94.28,86.04 97.08,88.98 99.89,91.81 102.7,94.53 105.51,97.16 108.32,99.69 111.13,102.13 113.94,104.47 116.75,106.74 119.56,108.92 122.37,111.01 125.18,113.04 127.99,114.99 130.8,116.86 133.61,118.67 136.42,120.42 139.23,122.09 142.03,123.71 144.84,125.27 147.65,126.77 150.46,128.22 153.27,129.61 156.08,130.95 158.89,132.25 161.7,133.49 164.51,134.69 167.32,135.85 170.13,136.97 172.94,138.04 175.75,139.07 178.56,140.07 181.37,141.03 184.18,141.95 186.98,142.85 189.79,143.7 192.6,144.53 195.41,145.33 198.22,146.1 201.03,146.84 203.84,147.55 206.65,148.24 209.46,148.9 212.27,149.53 215.08,150.15 217.89,150.74 220.7,151.31 223.51,151.86 226.32,152.39 229.13,152.9 231.93,153.39 234.74,153.86 237.55,154.32 240.36,154.76 243.17,155.18 245.98,155.59 248.79,155.98 251.6,156.36 254.41,156.72 257.22,157.07 260.03,157.41 262.84,157.74 265.65,158.05 268.46,158.35 271.27,158.64 274.08,158.92 276.88,159.2 279.69,159.46 282.5,159.71 285.31,159.95 288.12,160.18 290.93,160.41 293.74,160.62 296.55,160.83 299.36,161.03 302.17,161.23 304.98,161.41 307.79,161.59 310.6,161.76 313.41,161.93 316.22,162.09 319.02,162.25 321.83,162.39 324.64,162.54 327.45,162.68 330.26,162.81 333.07,162.94 335.88,163.06 338.69,163.18 341.5,163.3" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="368" y="195" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ρ</text>
+<text x="60" y="192" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+</svg>

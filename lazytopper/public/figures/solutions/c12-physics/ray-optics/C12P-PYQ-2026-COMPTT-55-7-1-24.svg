@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="232" viewBox="0 0 420 232" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Ray passing symmetrically through a prism at minimum deviation</title>
-<desc>Prism ABC of angle A at minimum deviation. The ray PQ meets AB at angle i, travels along QR parallel to the base BC with r1 = r2, and leaves along RS at angle e = i. The angle of minimum deviation δm lies between the incident ray produced and the emergent ray.</desc>
+<desc>Prism ABC of angle A at minimum deviation. The ray PQ meets AB at angle i, travels along QR parallel to the base BC with r₁ = r₂, and leaves along RS at angle e = i. The angle of minimum deviation δₘ lies between the incident ray produced and the emergent ray.</desc>
 <rect width="420" height="232" fill="#ffffff"/>
 <polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
 <line x1="119.43" y1="86.87" x2="210" y2="139.16" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>

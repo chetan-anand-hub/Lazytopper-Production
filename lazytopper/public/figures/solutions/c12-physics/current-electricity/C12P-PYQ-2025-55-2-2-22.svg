@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Resistivity of copper against temperature</title>
+<desc>Graph of resistivity ρ against temperature T: a straight line rising with temperature from a finite value.</desc>
+<rect width="420" height="220" fill="#ffffff"/>
+<line x1="66" y1="178" x2="368" y2="178" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,178 360,181.6 360,174.4" fill="#111111"/>
+<line x1="66" y1="178" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="66,148.8 202.3,100.77 338.6,52.73" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="368" y="195" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ρ</text>
+<text x="60" y="192" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+</svg>

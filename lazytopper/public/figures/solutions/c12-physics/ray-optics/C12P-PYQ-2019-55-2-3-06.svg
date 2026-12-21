@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="170" viewBox="0 0 420 170" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Optical fibre: repeated total internal reflection</title>
-<desc>Lengthwise section of an optical fibre with a core of higher refractive index n1 inside cladding of lower index n2. A ray enters the left end, meets the core–cladding boundary at an angle greater than the critical angle, and zig-zags along the core by repeated total internal reflection until it leaves the right end.</desc>
+<desc>Lengthwise section of an optical fibre with a core of higher refractive index n₁ inside cladding of lower index n₂. A ray enters the left end, meets the core–cladding boundary at an angle greater than the critical angle, and zig-zags along the core by repeated total internal reflection until it leaves the right end.</desc>
 <rect width="420" height="170" fill="#ffffff"/>
 <polygon points="62,46 366,46 366,134 62,134" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
 <polygon points="62,66 366,66 366,114 62,114" fill="#ffffff" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>

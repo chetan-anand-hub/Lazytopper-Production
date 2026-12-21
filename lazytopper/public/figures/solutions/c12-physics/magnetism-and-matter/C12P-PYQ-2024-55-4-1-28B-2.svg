@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="206" viewBox="0 0 420 206" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Magnetic domains in an applied field</title>
+<desc>The same block in an applied field B: the arrows of the domains point along B.</desc>
+<rect width="420" height="206" fill="#ffffff"/>
+<polyline points="90,30 330,30 330,162 90,162 90,30" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="103.04" y1="53.19" x2="136.96" y2="50.81" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="136.96,50.81 129.23,54.96 128.73,47.78" fill="#111111"/>
+<line x1="150" y1="30" x2="150" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="163.06" y1="50.52" x2="196.94" y2="53.48" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="196.94,53.48 188.65,56.37 189.28,49.2" fill="#111111"/>
+<line x1="210" y1="30" x2="210" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="223.02" y1="52.89" x2="256.98" y2="51.11" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="256.98,51.11 249.18,55.12 248.8,47.93" fill="#111111"/>
+<line x1="270" y1="30" x2="270" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="283.01" y1="51.41" x2="316.99" y2="52.59" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="316.99,52.59 308.87,55.91 309.12,48.72" fill="#111111"/>
+<line x1="90" y1="74" x2="150" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="103.04" y1="97.19" x2="136.96" y2="94.81" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="136.96,94.81 129.23,98.96 128.73,91.78" fill="#111111"/>
+<line x1="150" y1="74" x2="150" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="150" y1="74" x2="210" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="163.06" y1="94.52" x2="196.94" y2="97.48" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="196.94,97.48 188.65,100.37 189.28,93.2" fill="#111111"/>
+<line x1="210" y1="74" x2="210" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="210" y1="74" x2="270" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="223.02" y1="96.89" x2="256.98" y2="95.11" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="256.98,95.11 249.18,99.12 248.8,91.93" fill="#111111"/>
+<line x1="270" y1="74" x2="270" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="270" y1="74" x2="330" y2="74" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="283.01" y1="95.41" x2="316.99" y2="96.59" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="316.99,96.59 308.87,99.91 309.12,92.72" fill="#111111"/>
+<line x1="90" y1="118" x2="150" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="103.04" y1="141.19" x2="136.96" y2="138.81" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="136.96,138.81 129.23,142.96 128.73,135.78" fill="#111111"/>
+<line x1="150" y1="118" x2="150" y2="162" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="150" y1="118" x2="210" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="163.06" y1="138.52" x2="196.94" y2="141.48" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="196.94,141.48 188.65,144.37 189.28,137.2" fill="#111111"/>
+<line x1="210" y1="118" x2="210" y2="162" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="210" y1="118" x2="270" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="223.02" y1="140.89" x2="256.98" y2="139.11" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="256.98,139.11 249.18,143.12 248.8,135.93" fill="#111111"/>
+<line x1="270" y1="118" x2="270" y2="162" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="270" y1="118" x2="330" y2="118" stroke="#555555" stroke-width="0.8" stroke-linecap="round"/>
+<line x1="283.01" y1="139.41" x2="316.99" y2="140.59" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polygon points="316.99,140.59 308.87,143.91 309.12,136.72" fill="#111111"/>
+<line x1="150" y1="182" x2="270" y2="182" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="270,182 262,185.6 262,178.4" fill="#111111"/>
+<text x="278" y="187" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="210" y="202" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"></text>
+<text x="86" y="187" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">applied field</text>
+</svg>

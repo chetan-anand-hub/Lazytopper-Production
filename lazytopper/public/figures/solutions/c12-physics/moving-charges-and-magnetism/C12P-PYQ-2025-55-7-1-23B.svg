@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="214" viewBox="0 0 420 214" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Magnetic moment of a loop with clockwise current</title>
+<desc>Rectangular loop of sides l and b with a clockwise current I. The magnetic moment m points into the plane of the loop.</desc>
+<rect width="420" height="214" fill="#ffffff"/>
+<polyline points="110,152 110,40 310,40 310,152 110,152" fill="none" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="110,66.36 114.05,75.36 105.95,75.36" fill="#111111"/>
+<polygon points="215,40 206,44.05 206,35.95" fill="#111111"/>
+<polygon points="310,125.64 305.95,116.64 314.05,116.64" fill="#111111"/>
+<polygon points="205,152 214,147.95 214,156.05" fill="#111111"/>
+<circle cx="210" cy="96" r="11" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<line x1="202.52" y1="88.52" x2="217.48" y2="103.48" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="202.52" y1="103.48" x2="217.48" y2="88.52" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<text x="210" y="31" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="104" y="165" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="104" y="38" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="316" y="38" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="316" y="165" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="210" y="171" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l</text>
+<text x="319" y="101" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">b</text>
+<text x="228" y="101" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">m</text>
+<text x="210" y="204" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">clockwise current: right-hand rule gives m into the page</text>
+</svg>

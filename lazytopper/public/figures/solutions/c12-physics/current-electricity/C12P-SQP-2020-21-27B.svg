@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Charging the storage battery</title>
+<desc>Circuit of a 120 V d.c. supply, a 15.5 Ω resistor and a storage battery of emf 8 V and internal resistance 0.5 Ω in one loop. The positive terminal of the supply is connected to the positive terminal of the battery.</desc>
+<rect width="420" height="200" fill="#ffffff"/>
+<polyline points="70,150 129.5,150" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="150.5,150 210,150" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="129.5" y1="162" x2="129.5" y2="138" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="136.5" y1="156" x2="136.5" y2="144" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="143.5" y1="162" x2="143.5" y2="138" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="150.5" y1="156" x2="150.5" y2="144" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<polyline points="210,150 350,150" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="70,150 70,50" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="70,50 107,50 110,44 116,56 122,44 128,56 134,44 140,56 143,50 180,50" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="180,50 221.5,50" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="228.5,50 270,50" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="221.5" y1="62" x2="221.5" y2="38" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="228.5" y1="56" x2="228.5" y2="44" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<polyline points="270,50 292,50 295,44 301,56 307,44 313,56 319,44 325,56 328,50 350,50" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="350,50 350,150" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="70,95 74.05,104 65.95,104" fill="#111111"/>
+<polyline points="186,24 342,24 342,78 186,78 186,24" fill="none" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="120.5" y="145" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="159.5" y="145" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="140" y="182" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">120 V d.c. supply</text>
+<text x="125" y="37" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">15.5 Ω</text>
+<text x="212.5" y="45" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="237.5" y="45" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="225" y="33" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">8 V</text>
+<text x="310" y="37" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">0.5 Ω</text>
+<text x="58" y="105" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="264" y="94" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">storage battery</text>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Compound microscope with the final image at the least distance of distinct vision D</title>
-<desc>Object AB stands just beyond the focus Fo of the objective O. Its real, inverted, magnified image A′B′ forms inside the focal length of the eyepiece E. The rays leaving the eyepiece, extended backwards as dashed lines, meet at the final virtual, inverted, magnified image A″B″ at distance D from the eyepiece. The distances uo, vo and ue are marked.</desc>
+<desc>Object AB stands just beyond the focus Fₒ of the objective O. Its real, inverted, magnified image A′B′ forms inside the focal length of the eyepiece E. The rays leaving the eyepiece, extended backwards as dashed lines, meet at the final virtual, inverted, magnified image A″B″ at distance D from the eyepiece. The distances uₒ, vₒ and uₑ are marked.</desc>
 <rect width="420" height="262" fill="#ffffff"/>
 <line x1="6" y1="92" x2="414" y2="92" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
 <path d="M 92 58 Q 106 92 92 126 Q 78 92 92 58 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>

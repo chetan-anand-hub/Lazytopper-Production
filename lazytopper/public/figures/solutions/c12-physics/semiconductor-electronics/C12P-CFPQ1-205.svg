@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Circuit: diode in reverse bias</title>
+<desc>Series circuit of a 3 V battery, a 30 Ω resistor and a p-n junction diode. The n side of the diode faces the positive terminal, so the diode is reverse biased. The current is 10 μA.</desc>
+<rect width="420" height="190" fill="#ffffff"/>
+<polyline points="220,44 163,44" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="147,44 90,44" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="163,35 163,53 147,44" fill="#ffffff" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="147" y1="35" x2="147" y2="53" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polyline points="220,44 257,44 260,38 266,50 272,38 278,50 284,38 290,50 293,44 330,44" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="90,44 90,140" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="330,44 330,140" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="90,140 199.5,140" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="220.5,140 330,140" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="199.5" y1="152" x2="199.5" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="206.5" y1="146" x2="206.5" y2="134" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<line x1="213.5" y1="152" x2="213.5" y2="128" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="220.5" y1="146" x2="220.5" y2="134" stroke="#111111" stroke-width="3.4" stroke-linecap="round"/>
+<polygon points="330,97 325.95,88 334.05,88" fill="#111111"/>
+<text x="140" y="30" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n</text>
+<text x="172" y="30" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p</text>
+<text x="275" y="31" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">30 Ω</text>
+<text x="190.5" y="135" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="229.5" y="135" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="210" y="172" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3 V</text>
+<text x="358" y="97" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">10 μA</text>
+</svg>

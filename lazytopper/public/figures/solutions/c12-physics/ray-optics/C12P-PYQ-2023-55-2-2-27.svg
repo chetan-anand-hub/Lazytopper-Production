@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Ray that just suffers total internal reflection at the second face of a prism</title>
-<desc>Prism ABC of angle A. A ray meets AB at angle of incidence i and is refracted at angle r1. It meets face AC at the critical angle ic, so the refracted ray just runs along the face AC.</desc>
+<desc>Prism ABC of angle A. A ray meets AB at angle of incidence i and is refracted at angle r₁. It meets face AC at the critical angle ic, so the refracted ray just runs along the face AC.</desc>
 <rect width="420" height="226" fill="#ffffff"/>
 <polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
 <line x1="117.99" y1="97.36" x2="239.6" y2="167.57" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>

@@ -169,6 +169,8 @@ export interface Axes {
   y: string;
   /** Where the axis letters go (default: the arrow ends). */
   O?: boolean;
+  /** Write the x-axis name one line lower, clear of the tick labels. */
+  low?: boolean;
 }
 export type Map2 = (x: number, y: number) => Pt;
 
@@ -181,7 +183,7 @@ export function axes(f: Fig, b: Box, a: Axes): Map2 {
   f.l(add(v(x0, a.Y[0]), pt(0, a.Y[0] < 0 ? 6 : 0)), add(v(x0, a.Y[1]), pt(0, -12)), { w: 1.3, arrow: "end" });
   const xe = v(a.X[1], y0);
   // The x-axis name sits under the arrow end; the y-axis name beside the top of its arrow.
-  f.t(xe.x + 12, xe.y + 17, a.x, { a: "end" });
+  f.t(xe.x + 12, xe.y + (a.low ? 34 : 17), a.x, { a: "end" });
   const ye = v(x0, a.Y[1]);
   f.t(ye.x + 9, ye.y - 7, a.y);
   if (a.O !== false) f.t(v(x0, y0).x - 6, v(x0, y0).y + 14, "O", { a: "end" });

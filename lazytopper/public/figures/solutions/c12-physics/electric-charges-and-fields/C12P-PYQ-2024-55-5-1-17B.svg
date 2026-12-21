@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Fields at the centroid of the triangle</title>
+<desc>Equilateral triangle ABC of side 10 cm with 1 pC at each vertex. At the centroid O the three fields EOA, EOB and EOC are equal in size and 120° apart.</desc>
+<rect width="420" height="250" fill="#ffffff"/>
+<polyline points="210,26 107,204.4 313,204.4 210,26" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="210" y1="26" x2="210" y2="144.93" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="107" y1="204.4" x2="210" y2="144.93" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="313" y1="204.4" x2="210" y2="144.93" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="210" y1="144.93" x2="210" y2="186.93" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="210,186.93 206.4,178.93 213.6,178.93" fill="#111111"/>
+<line x1="210" y1="144.93" x2="246.37" y2="123.93" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="246.37,123.93 241.24,131.05 237.64,124.82" fill="#111111"/>
+<line x1="210" y1="144.93" x2="173.63" y2="123.93" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="173.63,123.93 182.36,124.82 178.76,131.05" fill="#111111"/>
+<path d="M 222.99 137.43 A 15 15 0 0 0 197.01 137.43" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210" cy="26" r="4" fill="#111111"/>
+<circle cx="107" cy="204.4" r="4" fill="#111111"/>
+<circle cx="313" cy="204.4" r="4" fill="#111111"/>
+<circle cx="210" cy="144.93" r="3" fill="#111111"/>
+<text x="218" y="190.93" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E<tspan dy="3.12" font-size="9.62">OA</tspan></text>
+<text x="254.37" y="125.93" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E<tspan dy="3.12" font-size="9.62">OB</tspan></text>
+<text x="165.63" y="125.93" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E<tspan dy="3.12" font-size="9.62">OC</tspan></text>
+<text x="210" y="121.43" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">120°</text>
+<text x="210" y="17" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="93" y="210.4" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="327" y="210.4" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="196" y="148.93" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="210" y="226" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">10 cm</text>
+<text x="222" y="36" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1 pC</text>
+<text x="111" y="226" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1 pC</text>
+<text x="309" y="226" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1 pC</text>
+</svg>

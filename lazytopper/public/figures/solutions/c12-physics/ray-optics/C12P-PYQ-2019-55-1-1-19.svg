@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Astronomical telescope with the final image at the near point D</title>
-<desc>Parallel rays from a distant object pass through the objective and form a real, inverted image at its focus Fo, inside the focal length fe of the eyepiece. The rays leaving the eyepiece, extended backwards as dashed lines, meet at the final virtual, inverted, magnified image A″B″ at the least distance of distinct vision D = 25 cm.</desc>
+<desc>Parallel rays from a distant object pass through the objective and form a real, inverted image at its focus Fₒ, inside the focal length fₑ of the eyepiece. The rays leaving the eyepiece, extended backwards as dashed lines, meet at the final virtual, inverted, magnified image A″B″ at the least distance of distinct vision D = 25 cm.</desc>
 <rect width="420" height="250" fill="#ffffff"/>
 <line x1="6" y1="84" x2="414" y2="84" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
 <path d="M 50 28 Q 70 84 50 140 Q 30 84 50 28 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>

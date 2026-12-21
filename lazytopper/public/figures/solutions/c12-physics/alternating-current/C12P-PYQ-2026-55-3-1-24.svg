@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Phasor diagram of an ideal inductor</title>
+<desc>Phasor diagram: I along the horizontal axis and V upwards, π/2 ahead of I.</desc>
+<rect width="420" height="200" fill="#ffffff"/>
+<line x1="120" y1="166" x2="250" y2="166" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="250,166 242,169.6 242,162.4" fill="#111111"/>
+<line x1="120" y1="166" x2="120" y2="36" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="120,36 123.6,44 116.4,44" fill="#111111"/>
+<polyline points="132,166 132,154 120,154" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<text x="260" y="171" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="130" y="40" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V</text>
+<text x="138" y="148" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">π/2</text>
+<text x="112" y="180" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+</svg>

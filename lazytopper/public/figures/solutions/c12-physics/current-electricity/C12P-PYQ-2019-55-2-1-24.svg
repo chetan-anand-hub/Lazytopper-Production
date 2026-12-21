@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="196" viewBox="0 0 420 196" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Resistivity against temperature: conductor and semiconductor</title>
+<desc>Two graphs of resistivity ρ against temperature T. For a conductor the line rises with T; for a semiconductor the curve falls as T rises.</desc>
+<rect width="420" height="196" fill="#ffffff"/>
+<line x1="38" y1="138" x2="188" y2="138" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="188,138 180,141.6 180,134.4" fill="#111111"/>
+<line x1="38" y1="138" x2="38" y2="22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="38,22 41.6,30 34.4,30" fill="#111111"/>
+<polyline points="38,117.2 102.86,82.98 167.72,48.77" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="252" y1="138" x2="402" y2="138" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="402,138 394,141.6 394,134.4" fill="#111111"/>
+<line x1="252" y1="138" x2="252" y2="22" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="252,22 255.6,30 248.4,30" fill="#111111"/>
+<polyline points="254.76,54.01 256.08,56.48 257.4,58.88 258.73,61.19 260.05,63.42 261.37,65.58 262.7,67.67 264.02,69.69 265.34,71.64 266.66,73.52 267.99,75.34 269.31,77.1 270.63,78.8 271.95,80.44 273.27,82.03 274.6,83.56 275.92,85.04 277.24,86.47 278.57,87.86 279.89,89.19 281.21,90.49 282.53,91.73 283.86,92.94 285.18,94.11 286.5,95.23 287.82,96.32 289.15,97.38 290.47,98.39 291.79,99.38 293.11,100.33 294.44,101.24 295.76,102.13 297.08,102.99 298.4,103.81 299.73,104.62 301.05,105.39 302.37,106.14 303.69,106.86 305.02,107.56 306.34,108.23 307.66,108.88 308.98,109.51 310.31,110.12 311.63,110.71 312.95,111.28 314.27,111.83 315.6,112.36 316.92,112.87 318.24,113.37 319.56,113.84 320.89,114.31 322.21,114.75 323.53,115.19 324.85,115.6 326.18,116.01 327.5,116.4 328.82,116.77 330.14,117.14 331.47,117.49 332.79,117.83 334.11,118.16 335.43,118.48 336.76,118.78 338.08,119.08 339.4,119.37 340.72,119.64 342.05,119.91 343.37,120.17 344.69,120.42 346.01,120.66 347.34,120.9 348.66,121.12 349.98,121.34 351.3,121.55 352.63,121.75 353.95,121.95 355.27,122.14 356.59,122.32 357.92,122.5 359.24,122.67 360.56,122.84 361.88,123 363.21,123.15 364.53,123.3 365.85,123.45 367.17,123.59 368.5,123.72 369.82,123.85 371.14,123.98 372.46,124.1 373.79,124.22 375.11,124.33 376.43,124.44 377.75,124.55 379.08,124.65 380.4,124.75 381.72,124.85" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="188" y="155" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="47" y="27" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ρ</text>
+<text x="32" y="152" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="107" y="184" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(i) conductor</text>
+<text x="402" y="155" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">T</text>
+<text x="261" y="27" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ρ</text>
+<text x="246" y="152" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="321" y="184" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(ii) semiconductor</text>
+</svg>

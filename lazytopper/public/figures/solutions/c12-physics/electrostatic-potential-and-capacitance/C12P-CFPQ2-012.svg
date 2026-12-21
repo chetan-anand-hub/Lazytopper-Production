@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="224" viewBox="0 0 420 224" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>I: metal slab between the charged plates</title>
+<desc>Field lines run from the +Q plate to the near face of the metal slab and from its other face to the −Q plate. There are no lines inside the metal.</desc>
+<rect width="420" height="224" fill="#ffffff"/>
+<polygon points="60,28 70,28 70,180 60,180" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<polygon points="350,28 360,28 360,180 350,180" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<polygon points="164,28 256,28 256,180 164,180" fill="#e4e7eb" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="70" y1="44" x2="164" y2="44" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="125.7,44 117.7,47.6 117.7,40.4" fill="#111111"/>
+<line x1="256" y1="44" x2="350" y2="44" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="311.7,44 303.7,47.6 303.7,40.4" fill="#111111"/>
+<line x1="70" y1="68" x2="164" y2="68" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="125.7,68 117.7,71.6 117.7,64.4" fill="#111111"/>
+<line x1="256" y1="68" x2="350" y2="68" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="311.7,68 303.7,71.6 303.7,64.4" fill="#111111"/>
+<line x1="70" y1="92" x2="164" y2="92" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="125.7,92 117.7,95.6 117.7,88.4" fill="#111111"/>
+<line x1="256" y1="92" x2="350" y2="92" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="311.7,92 303.7,95.6 303.7,88.4" fill="#111111"/>
+<line x1="70" y1="116" x2="164" y2="116" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="125.7,116 117.7,119.6 117.7,112.4" fill="#111111"/>
+<line x1="256" y1="116" x2="350" y2="116" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="311.7,116 303.7,119.6 303.7,112.4" fill="#111111"/>
+<line x1="70" y1="140" x2="164" y2="140" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="125.7,140 117.7,143.6 117.7,136.4" fill="#111111"/>
+<line x1="256" y1="140" x2="350" y2="140" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="311.7,140 303.7,143.6 303.7,136.4" fill="#111111"/>
+<line x1="70" y1="164" x2="164" y2="164" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="125.7,164 117.7,167.6 117.7,160.4" fill="#111111"/>
+<line x1="256" y1="164" x2="350" y2="164" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="311.7,164 303.7,167.6 303.7,160.4" fill="#111111"/>
+<text x="48" y="108" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+Q</text>
+<text x="370" y="108" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−Q</text>
+<text x="172" y="36" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="248" y="36" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="172" y="60" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="248" y="60" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="172" y="84" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="248" y="84" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="172" y="108" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="248" y="108" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="172" y="132" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="248" y="132" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="172" y="156" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="248" y="156" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="210" y="109" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E = 0</text>
+<text x="210" y="198" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I: metal, no field lines inside</text>
+<text x="112" y="22" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve"></text>
+</svg>

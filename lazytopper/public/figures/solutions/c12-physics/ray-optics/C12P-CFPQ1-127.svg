@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="216" viewBox="0 0 420 216" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title>Paper O on a glass sphere seen from the opposite side: virtual image I</title>
-<desc>Glass sphere, n1 = 1.5 inside, with centre C. Rays from the paper O on the left surface are refracted at the right surface, near the pole P, away from the normal. Their dashed backward extensions meet at the virtual image I to the left of O. The distances u = PO and v = PI are marked.</desc>
+<desc>Glass sphere, n₁ = 1.5 inside, with centre C. Rays from the paper O on the left surface are refracted at the right surface, near the pole P, away from the normal. Their dashed backward extensions meet at the virtual image I to the left of O. The distances u = PO and v = PI are marked.</desc>
 <rect width="420" height="216" fill="#ffffff"/>
 <circle cx="256" cy="88" r="74" fill="#f1f3f5" stroke="#111111" stroke-width="1.6"/>
 <line x1="24" y1="88" x2="414" y2="88" stroke="#555555" stroke-width="1" stroke-linecap="round"/>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="452" viewBox="0 0 420 452" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Series LCR circuit and its phasor diagram</title>
+<desc>Phasor diagram with I and VR along the horizontal axis, VL upwards, VC downwards, VL − VC upwards and the resultant E at angle φ to I. Below it, the circuit of L, C and R in series with an ac source.</desc>
+<rect width="420" height="452" fill="#ffffff"/>
+<line x1="120" y1="202" x2="370" y2="202" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<polygon points="370,202 362,205.6 362,198.4" fill="#111111"/>
+<line x1="120" y1="202" x2="270" y2="202" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="270,202 262,205.6 262,198.4" fill="#111111"/>
+<line x1="120" y1="202" x2="120" y2="34" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="120,34 123.6,42 116.4,42" fill="#111111"/>
+<line x1="120" y1="202" x2="120" y2="268" stroke="#111111" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="120,268 116.4,260 123.6,260" fill="#111111"/>
+<line x1="119.99" y1="202" x2="120" y2="100" stroke="#111111" stroke-width="3.6" stroke-linecap="round"/>
+<line x1="120" y1="100" x2="270" y2="100" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="270" y1="202" x2="270" y2="100" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="120" y1="202" x2="270" y2="100" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+<polygon points="270,100 265.41,107.48 261.36,101.52" fill="#111111"/>
+<path d="M 160 202 A 40 40 0 0 0 153.08 179.51" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="70,330 93,330" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 93 330 A 5.5 5.5 0 0 1 104 330 A 5.5 5.5 0 0 1 115 330 A 5.5 5.5 0 0 1 126 330 A 5.5 5.5 0 0 1 137 330" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="137,330 160,330" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="201" y1="342" x2="201" y2="318" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polyline points="201,330 160,330" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="209" y1="342" x2="209" y2="318" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+<polyline points="209,330 250,330" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="250,330 282,330 285,324 291,336 297,324 303,336 309,324 315,336 318,330 350,330" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="70,330 70,406 197,406" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="350,330 350,406 223,406" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="210" cy="406" r="13" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<path d="M 202 406 Q 206 397 210 406 T 218 406" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="350,375 345.95,366 354.05,366" fill="#111111"/>
+<text x="376" y="207" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="213" y="220" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">R</tspan></text>
+<text x="111" y="40" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">L</tspan></text>
+<text x="111" y="270" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">C</tspan></text>
+<text x="111" y="149.9" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="3.12" font-size="9.62">L</tspan><tspan dy="-3.12"> − V</tspan><tspan dy="3.12" font-size="9.62">C</tspan></text>
+<text x="279" y="100" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="167.79" y="191.79" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">φ</text>
+<text x="112" y="216" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="115" y="316" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">L</text>
+<text x="205" y="314" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="300" y="317" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+<text x="363" y="375" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="210" y="442" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+</svg>

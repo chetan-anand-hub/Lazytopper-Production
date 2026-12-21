@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Equivalent circuit in the positive half-cycle</title>
+<desc>Source Vi with A at its positive end and B at its negative end. D₂ conducts and joins A to R. From R one branch has 1 kΩ to P in series with 2 kΩ and the other branch has 3 kΩ; both return to B. D₁ does not conduct.</desc>
+<rect width="420" height="230" fill="#ffffff"/>
+<polyline points="70,98 70,36 330,36" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="70,128 70,190 330,190" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="70" cy="113" r="15" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+<polyline points="200,36 200,56.5 206,59.5 194,65.5 206,71.5 194,77.5 206,83.5 194,89.5 200,92.5 200,113" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="200,113 200,133.5 206,136.5 194,142.5 206,148.5 194,154.5 206,160.5 194,166.5 200,169.5 200,190" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="330,36 330,95 336,98 324,104 336,110 324,116 336,122 324,128 330,131 330,190" fill="none" stroke="#111111" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="135,36 126,40.05 126,31.95" fill="#111111"/>
+<polygon points="200,57 195.95,48 204.05,48" fill="#111111"/>
+<polygon points="330,77 325.95,68 334.05,68" fill="#111111"/>
+<circle cx="200" cy="36" r="2.6" fill="#111111"/>
+<circle cx="200" cy="190" r="2.6" fill="#111111"/>
+<circle cx="200" cy="113" r="2.6" fill="#111111"/>
+<circle cx="70" cy="36" r="2.6" fill="#111111"/>
+<circle cx="70" cy="190" r="2.6" fill="#111111"/>
+<text x="70" y="118" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">V<tspan dy="2.88" font-size="8.88">i</tspan></text>
+<text x="56" y="92" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">+</text>
+<text x="56" y="144" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">−</text>
+<text x="170" y="79.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">1 kΩ</text>
+<text x="170" y="156.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2 kΩ</text>
+<text x="362" y="118" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">3 kΩ</text>
+<text x="212" y="118" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="200" y="27" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">R</text>
+<text x="62" y="30" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="62" y="206" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="130" y="24" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88"> conducts</tspan></text>
+<text x="300" y="222" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88"> does not conduct</tspan></text>
+</svg>

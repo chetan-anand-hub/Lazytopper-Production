@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="236" viewBox="0 0 420 236" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Current against voltage for GaAs</title>
+<desc>Graph of current I in mA against voltage V. It starts as a straight line from the origin, marked as the region where Ohm's law is obeyed, rises to a peak, falls (marked negative resistance region) to a minimum and rises again.</desc>
+<rect width="420" height="236" fill="#ffffff"/>
+<line x1="66" y1="194" x2="368" y2="194" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="368,194 360,197.6 360,190.4" fill="#111111"/>
+<line x1="66" y1="194" x2="66" y2="20" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="66,20 69.6,28 62.4,28" fill="#111111"/>
+<polyline points="66,194 67.68,191.89 69.79,189.24 72.25,186.14 75.02,182.66 78.03,178.88 81.22,174.86 84.54,170.7 87.91,166.46 91.28,162.22 94.6,158.06 97.79,154.04 100.8,150.26 103.75,146.54 106.77,142.71 109.84,138.79 112.94,134.84 116.03,130.89 119.11,126.97 122.13,123.14 125.07,119.42 127.92,115.86 130.64,112.5 133.21,109.37 135.6,106.52 137.8,103.93 139.82,101.57 141.69,99.39 143.44,97.4 145.09,95.56 146.66,93.86 148.18,92.28 149.67,90.8 151.16,89.4 152.68,88.05 154.25,86.75 155.9,85.46 157.58,84.19 159.25,82.96 160.91,81.78 162.56,80.66 164.21,79.62 165.87,78.68 167.54,77.84 169.22,77.12 170.92,76.54 172.65,76.1 174.41,75.83 176.2,75.74 178.01,75.82 179.83,76.05 181.66,76.42 183.5,76.94 185.37,77.59 187.26,78.37 189.18,79.28 191.13,80.3 193.12,81.44 195.16,82.68 197.25,84.02 199.4,85.46 201.63,87.1 203.96,89.01 206.38,91.14 208.85,93.44 211.37,95.85 213.9,98.32 216.43,100.79 218.95,103.22 221.42,105.55 223.84,107.72 226.17,109.68 228.4,111.38 230.52,112.89 232.54,114.3 234.47,115.62 236.35,116.84 238.18,117.96 240,118.97 241.82,119.88 243.65,120.68 245.53,121.37 247.46,121.94 249.48,122.39 251.6,122.72 253.81,122.92 256.1,122.98 258.44,122.91 260.84,122.72 263.27,122.42 265.74,122.01 268.22,121.51 270.72,120.92 273.21,120.25 275.7,119.51 278.16,118.71 280.6,117.86 283.02,116.93 285.43,115.89 287.85,114.76 290.27,113.54 292.68,112.24 295.1,110.87 297.52,109.44 299.93,107.96 302.35,106.43 304.77,104.87 307.18,103.27 309.6,101.66 312.11,99.92 314.77,97.99 317.53,95.91 320.34,93.74 323.15,91.52 325.91,89.31 328.57,87.15 331.08,85.1 333.39,83.21 335.44,81.52 337.2,80.1 338.6,78.98" fill="none" stroke="#111111" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="151.55" y1="159.98" x2="103.7" y2="151.88" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="103.7,151.88 112.19,149.67 110.99,156.76" fill="#111111"/>
+<line x1="257.4" y1="57.92" x2="218.25" y2="97.61" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="218.25,97.61 221.31,89.39 226.43,94.44" fill="#111111"/>
+<text x="368" y="211" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Voltage V (V)</text>
+<text x="75" y="25" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Current I (mA)</text>
+<text x="60" y="208" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="153" y="163.22" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Ohm's law is obeyed</text>
+<text x="211" y="53.06" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Negative resistance region</text>
+</svg>
