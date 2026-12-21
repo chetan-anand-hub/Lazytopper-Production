@@ -6,6 +6,9 @@
 //                                                  paymentRef, creditedToPass: false }
 //     packEntitlements/{uid}/grants/{paymentRef} replay marker { paymentRef, packId, orderId, grantedAt }
 //
+//   ADMIN-GRANT-SERIES-1: a Test Series given free by an admin is the same document with pricePaidInr 0, orderId and paymentRef null,
+//   and { source: 'admin_grant', grantedBy: 'admin', grantedByUid, grantedAt } (adminGrantSeries.cjs; no grants/ marker, no order).
+//
 // ★★ ONE TRANSACTION (the usageCredit.grantTopup pattern): the entitlement, the replay marker and the
 //   order's created -> paid commit together or not at all. verify + webhook + status + retries therefore
 //   grant a payment exactly once; a replay finds the marker and writes nothing but a missing "paid" flag.
@@ -139,6 +142,21 @@ async function closeCoveredParentPackLinks(db, uid, exceptOrderId = '') {
   return closed;
 }
 
+/**
+ * THE one writer of packEntitlements/{uid}/packs/{packId} (and of its parent's `updatedAt`), inside the caller's transaction.
+ * Two callers only: the paid grant below (after its paid-order checks) and ADMIN-GRANT-SERIES-1 (adminGrantSeries.cjs: price 0,
+ * no order, no payment, `extra` = who gave it). It checks NOTHING itself: every caller decides ownership and price first.
+ */
+function touchEntitlementOwner(tx, userRef, nowMs) {
+  // The parent document exists so the account export / erase (which walk the map) find the student's packs.
+  tx.set(userRef, { updatedAt: new Date(nowMs) }, { merge: true });
+}
+function writePackEntitlement(tx, userRef, { packId, sku, target, pricePaidInr, paidAt, orderId, paymentRef }, extra = {}) {
+  const pack = { ...extra, packId, sku, target, pricePaidInr, paidAt, orderId, paymentRef, creditedToPass: false };
+  tx.set(userRef.collection(PACK_SEGMENTS.packs).doc(packId), pack);
+  return pack;
+}
+
 async function grantPackInTransaction(input) {
   const i = input && typeof input === 'object' ? input : {};
   const db = i.db;
@@ -216,8 +234,7 @@ async function grantPackInTransaction(input) {
       if (owned.length > 0 && isAlreadyOwned(owned, sku, target)) coveredBy = owned;
     }
 
-    // The parent document exists so the account export / erase (which walk the map) find the student's packs.
-    tx.set(userRef, { updatedAt: new Date(nowMs) }, { merge: true });
+    touchEntitlementOwner(tx, userRef, nowMs);
     // A payment for a pack the student already holds is real money: flag it on BOTH records (same
     // transaction) so refund candidates can be queried: grants where duplicate == true, payOrders likewise.
     const isDuplicate = !!held || !!coveredBy;
@@ -231,17 +248,7 @@ async function grantPackInTransaction(input) {
       // Already covered by another pack: nothing new is granted (no second entitlement); the payment is flagged above.
       return { replayed: false, duplicate: true, pack: { packId, sku, target, pricePaidInr: priceInr, paidAt: nowMs, orderId } };
     }
-    const pack = {
-      packId,
-      sku,
-      target,
-      pricePaidInr: priceInr,
-      paidAt: nowMs,
-      orderId,
-      paymentRef,
-      creditedToPass: false,
-    };
-    tx.set(packRef, pack);
+    const pack = writePackEntitlement(tx, userRef, { packId, sku, target, pricePaidInr: priceInr, paidAt: nowMs, orderId, paymentRef });
     return { replayed: false, duplicate: false, pack: publicPack(pack) };
   });
 }
@@ -272,6 +279,8 @@ module.exports = {
   coveringPackIds,
   LINK_OWNED_STATUS,
   listPacks,
+  touchEntitlementOwner,
+  writePackEntitlement,
   PackGrantInputError,
   ENTITLEMENTS_COLLECTION,
   PACK_SEGMENTS,

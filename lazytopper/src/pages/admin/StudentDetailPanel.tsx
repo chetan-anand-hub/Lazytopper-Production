@@ -38,6 +38,7 @@ import {
   pageRows,
 } from "./activityDetailModel";
 import ExtendPremiumControl from "./ExtendPremiumControl";
+import GrantSeriesControl from "./GrantSeriesControl";
 
 /** The student as the header shows them: masked unless the admin pressed Reveal. */
 function studentName(s: DetailResponse["student"], revealed: boolean): string {
@@ -444,6 +445,7 @@ export default function StudentDetailPanel({
             getToken={getToken}
             onExtended={refreshPlan}
           />
+          <GrantSeriesControl key={uid} uid={uid} maskedLabel={`${studentName(state.data.student, false)} (uid ${uid})`} getToken={getToken} />
           <FeedbackAnswers timeline={state.data.timeline} />
           <p className="sa-note">
             Sections and actions are recorded since {formatDayKey(state.data.sources.activityLog.since)}; AI usage since{" "}
