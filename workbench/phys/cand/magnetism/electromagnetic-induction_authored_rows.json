@@ -2973,11 +2973,11 @@
    "(C) 2.5 mWb",
    "(D) 5.0 mWb"
   ],
-  "answer": "D",
+  "answer": "C",
   "solutionSteps": [
-   "[1 mark] Flux adds over the parts of the area: Φ = ΣBΔA = 0.05 × 0.05 × (0.10 + 0.20 + 0.30 + 0.40) = 2.5 × 10⁻³ × 1.0 = 5.0 × 10⁻³ Wb = 5.0 mWb. Correct option: (D)"
+   "[1 mark] Flux adds over the parts of the area: Φ = ΣBΔA = 0.05 × 0.05 × (0.10 + 0.20 + 0.30 + 0.40) = 2.5 × 10⁻³ × 1.0 = 2.5 × 10⁻³ Wb = 2.5 mWb. Correct option: (C)"
   ],
-  "finalAnswer": "(D) 5.0 mWb",
+  "finalAnswer": "(C) 2.5 mWb",
   "isCompetencyBased": true,
   "competencyReason": "Reads a tabulated non-uniform field and builds the flux from its parts instead of using Φ = BA directly."
  },

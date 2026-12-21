@@ -103,3 +103,9 @@ ELECTRO FINAL PASS PR #2215 (base 059c1ca, after #2211): 502 rows (CUR-157 dropp
 MODERN FINAL PASS draft PR #2217 (0055fa5, base 3c04add): 349 rows (11 dropped: 4 copies, Rydberg, 6 reactor), CBQ 60.5% strict, 101 rewritten (½-steps, 54 C rows to 2 tasks), CI green. Regen tool: EXTRA='<cand folders>' /home/claude/ltmod/regen.sh. Next merges: #2213 grader (scheduled check 18:09Z), then whichever bank PR is green on the tip (#2217 modern ready now; #2212 optics regenerating).
 #2212 OPTICS green on 3c04add (d2c93e5, draft, clean); ROP-002 data changed (flag vs EPC-103). Both #2212 and #2217 green on 3c04add -> after #2213 merges, update-branch one (no bank overlap with grader), merge it; the other regenerates.
 #2213 PHYS-GRADER-1 MERGED 00:07 IST (Railway quiet 10 min; the '183' = 7 worksheet submissions + 168 status polls).
+
+== 21 Dec 2026 session ==
+#2218 7eaea6c, #2217 24f6912, #2212 a985d6d, #2214 80bfdc9 MERGED (Railway: no grading POST since midnight). #2216 regenerated on 80bfdc9 (82c9883), 5,459 rows.
+REGEN METHOD (tools/regen-2026-12-21): gen.sh runs rowsToTs into /tmp with --no-figures and NO --force: inputs gen-inputs/in-base3b + in-off + cand/{electro,modern,optics,magnetism} reproduce trunk through #2214. #2216's official rows are NOT in those inputs (its row files were never saved): after #2216 the committed .ts bank is the source of truth. cbq.mjs rebuilds CBQ_REPORT.md from the bank (proved exact on #2214).
+Blind solve of the 27 final-pass rows: 26 agree; EMI-120 key was wrong (5.0 -> 2.5 mWb, option C), fixed in #2214. Graphs of EMI-121/126 checked by eye.
+symbols.mjs split Unicode subscript words (I_rms, r_ij): fixed + guard. MCM-023, MCM-159 numbers changed (chance number matches with merged rows).

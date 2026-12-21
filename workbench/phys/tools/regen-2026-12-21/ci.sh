@@ -1,0 +1,2 @@
+#!/bin/bash
+R=repos/chetan-anand-hub/lazytopper-production; H=$1; for i in $(seq 1 ${2:-34}); do J=$(gh api "$R/commits/$H/check-runs?per_page=100"); r=$(echo "$J" | jq -r '[.check_runs[]|select(.conclusion!="success" and .conclusion!="skipped")|"\(.name):\(.status):\(.conclusion)"]|join(" ")'); n=$(echo "$J"|jq .total_count); [ -z "$r" ] && [ $n -ge 18 ] && { echo ALLGREEN $n; exit; }; echo "$r"|grep -q "failure" && ! echo "$r"|grep -q "in_progress\|queued" && break; sleep 15; done; echo "n=$n $r"

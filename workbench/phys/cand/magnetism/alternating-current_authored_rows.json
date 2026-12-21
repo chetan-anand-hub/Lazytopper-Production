@@ -19,11 +19,11 @@
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] Iᵣₘₛ = P/V = 1000/220 = 4.55 A, so I₀ = √2 Iᵣₘₛ = 6.43 A. Correct option: (B)"
+   "[1 mark] \\(I_{\\mathrm{rms}}\\) = P/V = 1000/220 = 4.55 A, so I₀ = √2 \\(I_{\\mathrm{rms}}\\) = 6.43 A. Correct option: (B)"
   ],
   "finalAnswer": "(B) 6.43 A",
   "isCompetencyBased": false,
-  "competencyReason": "Direct use of P = Vᵣₘₛ Iᵣₘₛ and I₀ = √2 Iᵣₘₛ."
+  "competencyReason": "Direct use of P = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) and I₀ = √2 \\(I_{\\mathrm{rms}}\\)."
  },
  {
   "id": "C12P-LT-ACC-002",
@@ -203,7 +203,7 @@
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] Pₒᵤₜ = 220 × 10 = 2200 W; Pᵢₙ = Pₒᵤₜ/0.90 = 2444 W; Iₚ = Pᵢₙ/Vₚ = 1.11 A. Correct option: (B)"
+   "[1 mark] \\(P_{\\mathrm{out}}\\) = 220 × 10 = 2200 W; \\(P_{\\mathrm{in}}\\) = \\(P_{\\mathrm{out}}\\)/0.90 = 2444 W; Iₚ = \\(P_{\\mathrm{in}}\\)/Vₚ = 1.11 A. Correct option: (B)"
   ],
   "finalAnswer": "(B) 1.11 A",
   "isCompetencyBased": false,
@@ -333,7 +333,7 @@
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] Vᵣₘₛ = V₀/√2 = 141/1.41 ≈ 100 V and f = ω/2π = 628/(2π) ≈ 100 Hz. Correct option: (B)"
+   "[1 mark] \\(V_{\\mathrm{rms}}\\) = V₀/√2 = 141/1.41 ≈ 100 V and f = ω/2π = 628/(2π) ≈ 100 Hz. Correct option: (B)"
   ],
   "finalAnswer": "(B) 100 V and 100 Hz",
   "isCompetencyBased": false,
@@ -359,7 +359,7 @@
   ],
   "answer": "A",
   "solutionSteps": [
-   "[1 mark] Equal heating means Iᵣₘₛ = 2.0 A, so I₀ = √2 × 2.0 = 2.83 A. Correct option: (A)"
+   "[1 mark] Equal heating means \\(I_{\\mathrm{rms}}\\) = 2.0 A, so I₀ = √2 × 2.0 = 2.83 A. Correct option: (A)"
   ],
   "finalAnswer": "(A) 2.83 A",
   "isCompetencyBased": false,
@@ -743,8 +743,8 @@
   "solutionSteps": [
    "[1 mark] (i) V₀ = 4.2 × 50 = 210 V.",
    "[1 mark] (ii) T = 4.0 × 5 ms = 20 ms, so f = 1/T = 50 Hz.",
-   "[1 mark] (iii) Vᵣₘₛ = V₀/√2 = 148.5 V; v = 210 sin(2π × 50t) = 210 sin(314.2t) volts.",
-   "[1 mark] (iv) P = Vᵣₘₛ²/R = (148.5)²/100 = 220 W."
+   "[1 mark] (iii) \\(V_{\\mathrm{rms}}\\) = V₀/√2 = 148.5 V; v = 210 sin(2π × 50t) = 210 sin(314.2t) volts.",
+   "[1 mark] (iv) P = \\(V_{\\mathrm{rms}}\\)²/R = (148.5)²/100 = 220 W."
   ],
   "finalAnswer": "(i) 210 V (ii) 20 ms, 50 Hz (iii) 148.5 V; v = 210 sin(314.2t) (iv) 220 W",
   "isCompetencyBased": true,
@@ -1389,10 +1389,10 @@
   "bloomSkill": "Applying",
   "questionText": "A step-down transformer is marked 2200 V : 220 V. By mistake it is connected with the 220 V mains supply on the 220 V winding and the load on the 2200 V winding. Assume it is ideal. (a) What is the output voltage, and why is this connection dangerous? (b) If it supplies a load of 11 kW, find the current in the output winding and the current drawn from the 220 V supply.",
   "solutionSteps": [
-   "[½ mark] (a) Vₒᵤₜ/Vᵢₙ = Nₒᵤₜ/Nᵢₙ = 2200/220 = 10.",
-   "[1 mark] Vₒᵤₜ = 10 × 220 = 2200 V: the transformer now steps the voltage up, and the load and its wiring are exposed to 2200 V, a serious shock and insulation hazard.",
+   "[½ mark] (a) \\(V_{\\mathrm{out}}\\)/\\(V_{\\mathrm{in}}\\) = \\(N_{\\mathrm{out}}\\)/\\(N_{\\mathrm{in}}\\) = 2200/220 = 10.",
+   "[1 mark] \\(V_{\\mathrm{out}}\\) = 10 × 220 = 2200 V: the transformer now steps the voltage up, and the load and its wiring are exposed to 2200 V, a serious shock and insulation hazard.",
    "[½ mark] (b) P = VI for an ideal transformer.",
-   "[1 mark] Iₒᵤₜ = 11000/2200 = 5 A; Iᵢₙ = 11000/220 = 50 A."
+   "[1 mark] \\(I_{\\mathrm{out}}\\) = 11000/2200 = 5 A; \\(I_{\\mathrm{in}}\\) = 11000/220 = 50 A."
   ],
   "finalAnswer": "(a) 2200 V; dangerously high voltage on the load side (b) 5 A and 50 A",
   "isCompetencyBased": true,
@@ -2254,9 +2254,9 @@
   "bloomSkill": "Applying",
   "questionText": "A sinusoidal current of peak value 4.0 A and a steady square-wave current alternating between +4.0 A and −4.0 A are passed in turn through the same heater. (a) Find the rms value of each current. (b) Find the ratio of the heat produced in a long time by the sinusoidal current to that produced by the square-wave current.",
   "solutionSteps": [
-   "[½ mark] For a sinusoid Iᵣₘₛ = I₀/√2; for the square wave the magnitude is always 4.0 A, so its rms value is 4.0 A.",
+   "[½ mark] For a sinusoid \\(I_{\\mathrm{rms}}\\) = I₀/√2; for the square wave the magnitude is always 4.0 A, so its rms value is 4.0 A.",
    "[½ mark] (a) Sinusoid: 4.0/√2 = 2.83 A; square wave: 4.0 A.",
-   "[½ mark] (b) Heat H = Iᵣₘₛ² R t, so the ratio is (Iᵣₘₛ,1/Iᵣₘₛ,2)².",
+   "[½ mark] (b) Heat H = \\(I_{\\mathrm{rms}}\\)² R t, so the ratio is (\\(I_{\\mathrm{rms}}\\),1/\\(I_{\\mathrm{rms}}\\),2)².",
    "[½ mark] Ratio = (2.83/4.0)² = 1/2, so the sinusoidal current gives half the heat."
   ],
   "finalAnswer": "(a) 2.83 A and 4.0 A (b) 1 : 2",
@@ -2395,7 +2395,7 @@
    "[½ mark] The two voltages are 90° apart in phase, so the resultant amplitude is the phasor (not the arithmetic) sum: V₀ = √(V₁² + V₂²).",
    "[1 mark] (a) V₀ = √(30² + 40²) = 50 V.",
    "[½ mark] The rms value of a sinusoid is V₀/√2.",
-   "[1 mark] (b) Vᵣₘₛ = 50/√2 = 35.4 V."
+   "[1 mark] (b) \\(V_{\\mathrm{rms}}\\) = 50/√2 = 35.4 V."
   ],
   "finalAnswer": "(a) 50 V (b) 35.4 V",
   "isCompetencyBased": false,
@@ -2509,7 +2509,7 @@
   "solutionSteps": [
    "[½ mark] The emf is ε = −N dΦ/dt = N Φ₀ ω sin ωt, so ε₀ = NΦ₀ω.",
    "[1 mark] (a) ε₀ = 20 × 0.020 × 100π = 125.7 V.",
-   "[½ mark] εᵣₘₛ = ε₀/√2 = 88.9 V.",
+   "[½ mark] \\(ε_{\\mathrm{rms}}\\) = ε₀/√2 = 88.9 V.",
    "[1 mark] (b) ω = 100π rad s⁻¹, so f = ω/2π = 50 Hz."
   ],
   "finalAnswer": "(a) 125.7 V (b) 88.9 V (c) 50 Hz",
@@ -2554,7 +2554,7 @@
   "questionText": "A voltage v = 100 sin ωt volts is applied to a circuit and the current is i = 2.0 sin(ωt − π/6) ampere. (a) Find the average power consumed and state whether the circuit is more inductive or capacitive. (b) Find the power delivered at the instant when v is at its peak.",
   "solutionSteps": [
    "[½ mark] (a) The current lags the voltage by φ = π/6, so the circuit is more inductive than capacitive.",
-   "[½ mark] The average power is P = Vᵣₘₛ Iᵣₘₛ cosφ = ½V₀I₀ cosφ.",
+   "[½ mark] The average power is P = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) cosφ = ½V₀I₀ cosφ.",
    "[1 mark] P = ½ × 100 × 2.0 × cos 30° = 86.6 W.",
    "[1 mark] (b) At that instant ωt = π/2, so p = vi = 100 × 2.0 sin(π/2 − π/6) = 100 × 2.0 × 0.866 = 173.2 W (this is not the average)."
   ],
@@ -2669,9 +2669,9 @@
   "bloomSkill": "Applying",
   "questionText": "A welding transformer steps the 230 V mains down to 24 V. Its secondary carries a current of 120 A and its efficiency is 90%.\n(i) Find the output power. [1 mark]\n(ii) Find the input power. [1 mark]\n(iii) Find the current in the primary. [1 mark]\n(iv) Why does the secondary winding have to be made of very thick copper? [1 mark]",
   "solutionSteps": [
-   "[1 mark] (i) Pₒᵤₜ = VₛIₛ = 24 × 120 = 2880 W.",
-   "[1 mark] (ii) Pᵢₙ = Pₒᵤₜ/η = 2880/0.90 = 3200 W (320 W is lost).",
-   "[1 mark] (iii) Iₚ = Pᵢₙ/Vₚ = 3200/230 = 13.9 A.",
+   "[1 mark] (i) \\(P_{\\mathrm{out}}\\) = VₛIₛ = 24 × 120 = 2880 W.",
+   "[1 mark] (ii) \\(P_{\\mathrm{in}}\\) = \\(P_{\\mathrm{out}}\\)/η = 2880/0.90 = 3200 W (320 W is lost).",
+   "[1 mark] (iii) Iₚ = \\(P_{\\mathrm{in}}\\)/Vₚ = 3200/230 = 13.9 A.",
    "[1 mark] (iv) The secondary carries a very large current; thick wire has small resistance, which keeps the I²R loss and the heating of the winding small."
   ],
   "finalAnswer": "(i) 2880 W (ii) 3200 W (iii) 13.9 A (iv) to keep the I²R loss small at large current",
@@ -2888,7 +2888,7 @@
   ],
   "answer": "C",
   "solutionSteps": [
-   "[1 mark] p = Vᵣₘₛ Iᵣₘₛ [cos φ − cos(2ωt − φ)] swings about the mean power is (150 − 50)/2 = 50 W and the half-swing Vᵣₘₛ Iᵣₘₛ = (150 + 50)/2 = 100 W. cos φ = Pₐᵥ/(Vᵣₘₛ Iᵣₘₛ) = 50/100 = 0.50. Correct option: (C)"
+   "[1 mark] p = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) [cos φ − cos(2ωt − φ)] swings about the mean power is (150 − 50)/2 = 50 W and the half-swing \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) = (150 + 50)/2 = 100 W. cos φ = \\(P_{\\mathrm{av}}\\)/(\\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\)) = 50/100 = 0.50. Correct option: (C)"
   ],
   "finalAnswer": "(C) 0.50",
   "isCompetencyBased": true,
@@ -3017,7 +3017,7 @@
   "solutionSteps": [
    "[1 mark] (a) The time shift 2.5 ms is 2.5/20 of a period, so φ = (2.5/20) × 360° = 45°.",
    "[½ mark] The current peaks first, so the current leads: the load is capacitive.",
-   "[½ mark] (b) P = Vᵣₘₛ Iᵣₘₛ cos φ.",
+   "[½ mark] (b) P = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) cos φ.",
    "[1 mark] P = 100 × 2.0 × cos 45° = 141 W."
   ],
   "finalAnswer": "(a) 45°, current leads (capacitive) (b) 141 W",
@@ -3114,9 +3114,9 @@
   "bloomSkill": "Analyzing",
   "questionText": "A dimmer circuit connects a heater of resistance 100 Ω to the 50 Hz mains, v = 325 sin ωt, only from 90° to 180° and from 270° to 360° of each cycle; the voltage across the heater is zero for the rest of the cycle. (a) Find the rms voltage across the heater (use that the average of sin² over a quarter-cycle is ½). (b) Compare its power with the power at full mains (230 V rms).",
   "solutionSteps": [
-   "[½ mark] (a) Vᵣₘₛ = √(mean of v² over a cycle); the heater gets v only for half of each cycle, in quarter-cycles whose mean of v² is ½V₀².",
-   "[½ mark] Mean of v² = ½ × ½V₀² = ¼V₀², so Vᵣₘₛ = V₀/2 = 325/2 = 163 V.",
-   "[½ mark] (b) P = Vᵣₘₛ²/R.",
+   "[½ mark] (a) \\(V_{\\mathrm{rms}}\\) = √(mean of v² over a cycle); the heater gets v only for half of each cycle, in quarter-cycles whose mean of v² is ½V₀².",
+   "[½ mark] Mean of v² = ½ × ½V₀² = ¼V₀², so \\(V_{\\mathrm{rms}}\\) = V₀/2 = 325/2 = 163 V.",
+   "[½ mark] (b) P = \\(V_{\\mathrm{rms}}\\)²/R.",
    "[½ mark] Dimmed P = 163²/100 = 264 W; full P = 230²/100 = 529 W: the dimmer halves the power (ratio 1 : 2)."
   ],
   "finalAnswer": "(a) 163 V (b) 264 W compared with 529 W, half",
@@ -3183,11 +3183,11 @@
   "bloomSkill": "Analyzing",
   "questionText": "The flux through each turn of the 100-turn coil of a generator, measured at equal intervals during half a cycle, is:\nt (ms): 0, 2.5, 5.0, 7.5, 10.0\nΦ (mWb): 2.0, 1.4, 0.0, −1.4, −2.0\nThe period of the generator is 20 ms. (a) Find the average emf in each 2.5 ms interval (use ε = −NΔΦ/Δt). (b) In which interval or intervals is the average emf largest, and why does it have this value compared with the other intervals? (c) Using ε₀ = NΦ₀ω, find the peak emf. (d) Show that the average emf over the quarter cycle from 0 to 5.0 ms is 2/π of the peak emf. (e) The coil is rotated twice as fast. State what happens to the peak emf and to the period.",
   "solutionSteps": [
-   "[½ mark] (a) εₐᵥ = −N ΔΦ/Δt for each interval.",
+   "[½ mark] (a) \\(ε_{\\mathrm{av}}\\) = −N ΔΦ/Δt for each interval.",
    "[1 mark] 0–2.5 ms: 100 × 0.6 × 10⁻³/2.5 × 10⁻³ = +24 V; 2.5–5.0 ms: 100 × 1.4 × 10⁻³/2.5 × 10⁻³ = +56 V; 5.0–7.5 ms: +56 V; 7.5–10.0 ms: +24 V.",
    "[1 mark] (b) Largest in 2.5–5.0 ms and 5.0–7.5 ms (the intervals around Φ = 0, 56 V), because the flux changes fastest as the plane of the coil passes through the field direction, while near the maximum flux it changes slowly.",
    "[1 mark] (c) ω = 2π/0.020 = 314 rad s⁻¹, so ε₀ = 100 × 2.0 × 10⁻³ × 314 = 63 V.",
-   "[1 mark] (d) Over 0–5.0 ms: εₐᵥ = 100 × 2.0 × 10⁻³/5.0 × 10⁻³ = 40 V, and (2/π) × 63 = 40 V, so the average is 2/π of the peak.",
+   "[1 mark] (d) Over 0–5.0 ms: \\(ε_{\\mathrm{av}}\\) = 100 × 2.0 × 10⁻³/5.0 × 10⁻³ = 40 V, and (2/π) × 63 = 40 V, so the average is 2/π of the peak.",
    "[½ mark] (e) ε₀ ∝ ω, so the peak doubles to 126 V and the period halves to 10 ms."
   ],
   "finalAnswer": "(a) 24 V, 56 V, 56 V, 24 V (b) near Φ = 0 (c) 63 V (d) 40 V = (2/π) × 63 V (e) peak 126 V, period 10 ms",
@@ -3242,7 +3242,7 @@
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] The power is greatest, P = V²/R = 100 W, at resonance, where cos φ = 1 (so R = 100²/100 = 100 Ω). At any frequency P = V²cos²φ/R, so cos²φ = P/Pₘₐₓ = 26/100 and cos φ = 0.51. Correct option: (B)"
+   "[1 mark] The power is greatest, P = V²/R = 100 W, at resonance, where cos φ = 1 (so R = 100²/100 = 100 Ω). At any frequency P = V²cos²φ/R, so cos²φ = P/\\(P_{\\mathrm{max}}\\) = 26/100 and cos φ = 0.51. Correct option: (B)"
   ],
   "finalAnswer": "(B) 0.51",
   "isCompetencyBased": true,
