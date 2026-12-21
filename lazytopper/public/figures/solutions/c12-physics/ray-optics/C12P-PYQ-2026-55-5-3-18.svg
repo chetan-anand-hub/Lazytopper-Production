@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>μ = √2: the refracted ray grazes the face AC</title>
+<desc>Right-angled isosceles prism ABC with the right angle at B. The ray MN enters AB normally and meets AC at 45°, which equals the critical angle for μ = √2, so the refracted ray runs along the face AC.</desc>
+<rect width="420" height="226" fill="#ffffff"/>
+<polygon points="120,30 120,200 290,200" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="168.54" y1="129.46" x2="219.46" y2="78.54" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="34" y1="104" x2="120" y2="104" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="85.3,104 77.3,107.6 77.3,100.4" fill="#111111"/>
+<line x1="120" y1="104" x2="194" y2="104" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="164.7,104 156.7,107.6 156.7,100.4" fill="#111111"/>
+<line x1="195.5" y1="102.5" x2="277.5" y2="184.5" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="255.73,162.73 247.53,159.62 252.62,154.53" fill="#111111"/>
+<path d="M 170 104 A 24 24 0 0 0 177.03 120.97" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="157.97" y="123.42" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">45°</text>
+<text x="120" y="23" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="111" y="212" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="300" y="212" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="34" y="96" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">M</text>
+<text x="110" y="96" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">N</text>
+<text x="290" y="60" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">μ = √2</text>
+<text x="290" y="80" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i = 45° = C</text>
+<text x="300" y="146" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r = 90°</text>
+</svg>

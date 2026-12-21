@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Two thin converging lenses in contact</title>
+<desc>Thin convex lenses L1 and L2 of focal lengths f1 and f2 in contact on a common axis. Rays from the object O are refracted by L1 towards I1, shown dashed, at distance v1. L2 refracts them again to meet at the final image I at distance v. The object distance is u.</desc>
+<rect width="420" height="200" fill="#ffffff"/>
+<line x1="6" y1="82" x2="414" y2="82" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 150 32 Q 160 82 150 132 Q 140 82 150 32 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160 32 Q 170 82 160 132 Q 150 82 160 32 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="16" y1="82" x2="150" y2="48" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="93.58,62.32 86.71,67.77 84.94,60.79" fill="#111111"/>
+<line x1="150" y1="48" x2="160" y2="49.33" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="160" y1="49.33" x2="253.23" y2="82" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="215.05,68.62 206.31,69.37 208.69,62.58" fill="#111111"/>
+<line x1="160" y1="49.33" x2="406.35" y2="82" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="16" y1="82" x2="150" y2="116" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="93.58,101.68 84.94,103.21 86.71,96.23" fill="#111111"/>
+<line x1="150" y1="116" x2="160" y2="114.67" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="160" y1="114.67" x2="253.23" y2="82" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="215.05,95.38 208.69,101.42 206.31,94.63" fill="#111111"/>
+<line x1="160" y1="114.67" x2="406.35" y2="82" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="16" y1="82" x2="146" y2="82" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="91.5,82 83.5,85.6 83.5,78.4" fill="#111111"/>
+<circle cx="16" cy="82" r="2.6" fill="#111111"/>
+<circle cx="253.23" cy="82" r="2.6" fill="#111111"/>
+<circle cx="406.35" cy="82" r="2.6" fill="#111111"/>
+<line x1="16" y1="168" x2="155" y2="168" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="155,168 147,171.6 147,164.4" fill="#111111"/>
+<polygon points="16,168 24,164.4 24,171.6" fill="#111111"/>
+<line x1="155" y1="168" x2="253.23" y2="168" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="253.23,168 245.23,171.6 245.23,164.4" fill="#111111"/>
+<polygon points="155,168 163,164.4 163,171.6" fill="#111111"/>
+<line x1="155" y1="190" x2="406.35" y2="190" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="406.35,190 398.35,193.6 398.35,186.4" fill="#111111"/>
+<polygon points="155,190 163,186.4 163,193.6" fill="#111111"/>
+<line x1="16" y1="104" x2="16" y2="172" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="155" y1="134" x2="155" y2="194" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="253.23" y1="104" x2="253.23" y2="172" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="406.35" y1="104" x2="406.35" y2="194" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="16" y="99" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="253.23" y="99" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="406.35" y="99" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="143" y="26" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">L<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="168" y="26" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">L<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="128" y="140" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="184" y="140" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f<tspan dy="3.12" font-size="9.62">2</tspan></text>
+<text x="85.5" y="163" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u</text>
+<text x="220.12" y="163" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v</text>
+<text x="330.67" y="185" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v<tspan dy="3.12" font-size="9.62">1</tspan></text>
+</svg>

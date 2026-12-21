@@ -9,6 +9,7 @@
  * are never used for these figures.
  */
 import type { AssetFigureBinding } from "./computedFigureTypes";
+import { PHYSICS_SOLUTION_FIGURES } from "./physicsSolutionFigures";
 
 const LPP_VERIFIED = "kit:lpp — corners recomputed from the question's constraints = the row's Diagram-step corners; intercepts on their lines (guard test), 2026-12-20";
 
@@ -44,4 +45,6 @@ export const ASSET_SOLUTION_FIGURES: readonly AssetFigureBinding[] = [
     "C12M-PYQ-2025-65-1-3-26",
     "Graph of the lines 2x + 3y = 6, 3x − 2y = 6 and y = 1; the feasible region is shaded, with corner points O(0, 0), D(2, 0), C(30/13, 6/13), B(3/2, 1) and A(0, 1).",
   ),
+  // Class 12 Physics (PHYS-SOLUTION-FIGURES-1).
+  ...PHYSICS_SOLUTION_FIGURES,
 ];

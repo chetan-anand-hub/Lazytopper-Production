@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="216" viewBox="0 0 420 216" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Paper O on a glass sphere seen from the opposite side: virtual image I</title>
+<desc>Glass sphere, n1 = 1.5 inside, with centre C. Rays from the paper O on the left surface are refracted at the right surface, near the pole P, away from the normal. Their dashed backward extensions meet at the virtual image I to the left of O. The distances u = PO and v = PI are marked.</desc>
+<rect width="420" height="216" fill="#ffffff"/>
+<circle cx="256" cy="88" r="74" fill="#f1f3f5" stroke="#111111" stroke-width="1.6"/>
+<line x1="24" y1="88" x2="414" y2="88" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="256" y1="88" x2="364.75" y2="53.8" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="326.59" y1="65.8" x2="34" y2="88" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="182" y1="88" x2="326.59" y2="65.8" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="265.48,75.18 258.12,79.96 257.03,72.84" fill="#111111"/>
+<line x1="326.59" y1="65.8" x2="402.37" y2="60.05" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="376.05,62.05 368.34,66.24 367.8,59.06" fill="#111111"/>
+<line x1="326.59" y1="110.2" x2="34" y2="88" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="182" y1="88" x2="326.59" y2="110.2" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="265.48,100.82 257.03,103.16 258.12,96.04" fill="#111111"/>
+<line x1="326.59" y1="110.2" x2="402.37" y2="115.95" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="376.05,113.95 367.8,116.94 368.34,109.76" fill="#111111"/>
+<circle cx="182" cy="88" r="3" fill="#111111"/>
+<circle cx="34" cy="88" r="3" fill="#111111"/>
+<circle cx="256" cy="88" r="2.2" fill="#111111"/>
+<line x1="182" y1="182" x2="330" y2="182" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="330,182 322,185.6 322,178.4" fill="#111111"/>
+<polygon points="182,182 190,178.4 190,185.6" fill="#111111"/>
+<line x1="34" y1="206" x2="330" y2="206" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="330,206 322,209.6 322,202.4" fill="#111111"/>
+<polygon points="34,206 42,202.4 42,209.6" fill="#111111"/>
+<line x1="182" y1="112" x2="182" y2="186" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="34" y1="112" x2="34" y2="210" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="330" y1="112" x2="330" y2="210" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="182" y="106" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="34" y="106" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">I</text>
+<text x="256" y="106" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="340" y="106" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="256" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="2.88" font-size="8.88">1</tspan><tspan dy="-2.88"> = 1.5</tspan></text>
+<text x="410" y="36" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n<tspan dy="2.88" font-size="8.88">2</tspan><tspan dy="-2.88"> = 1</tspan></text>
+<text x="414" y="140" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">to the eye</text>
+<text x="256" y="177" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u = PO</text>
+<text x="182" y="201" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v = PI</text>
+</svg>

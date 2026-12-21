@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="262" viewBox="0 0 420 262" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Compound microscope with the final image at the least distance of distinct vision D</title>
+<desc>Object AB stands just beyond the focus Fo of the objective O. Its real, inverted, magnified image A′B′ forms inside the focal length of the eyepiece E. The rays leaving the eyepiece, extended backwards as dashed lines, meet at the final virtual, inverted, magnified image A″B″ at distance D from the eyepiece. The distances uo, vo and ue are marked.</desc>
+<rect width="420" height="262" fill="#ffffff"/>
+<line x1="6" y1="92" x2="414" y2="92" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 92 58 Q 106 92 92 126 Q 78 92 92 58 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 267.89 30 Q 289.89 92 267.89 154 Q 245.89 92 267.89 30 Z" fill="#f1f3f5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="34" y1="77" x2="92" y2="77" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="72.8,77 64.8,80.6 64.8,73.4" fill="#111111"/>
+<line x1="92" y1="77" x2="220.89" y2="125.33" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.75,100.15 144.99,100.72 147.52,93.97" fill="#111111"/>
+<line x1="220.89" y1="125.33" x2="267.89" y2="142.96" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="252.83,137.31 244.08,137.87 246.61,131.13" fill="#111111"/>
+<line x1="267.89" y1="142.96" x2="362.19" y2="109.67" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="328.24,121.66 321.89,127.71 319.5,120.92" fill="#111111"/>
+<line x1="267.89" y1="142.96" x2="124.85" y2="193.45" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="34" y1="77" x2="92" y2="92" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="72.67,87 64.03,88.48 65.83,81.51" fill="#111111"/>
+<line x1="92" y1="92" x2="220.89" y2="125.33" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="153.87,108 145.23,109.48 147.03,102.51" fill="#111111"/>
+<line x1="220.89" y1="125.33" x2="267.89" y2="137.49" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="252.96,133.63 244.31,135.11 246.12,128.14" fill="#111111"/>
+<line x1="267.89" y1="137.49" x2="361.02" y2="101.06" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="327.49,114.17 321.35,120.44 318.73,113.73" fill="#111111"/>
+<line x1="267.89" y1="137.49" x2="124.85" y2="193.45" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="34" y1="92" x2="34" y2="77" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="34,77 37.6,85 30.4,85" fill="#111111"/>
+<line x1="220.89" y1="92" x2="220.89" y2="125.33" stroke="#111111" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="220.89,125.33 217.29,117.33 224.49,117.33" fill="#111111"/>
+<line x1="124.85" y1="92" x2="124.85" y2="193.45" stroke="#111111" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polygon points="124.85,193.45 121.25,185.45 128.45,185.45" fill="#111111"/>
+<circle cx="52" cy="92" r="2.4" fill="#111111"/>
+<circle cx="197.89" cy="92" r="2.4" fill="#111111"/>
+<line x1="124.85" y1="244" x2="267.89" y2="244" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="267.89,244 259.89,247.6 259.89,240.4" fill="#111111"/>
+<polygon points="124.85,244 132.85,240.4 132.85,247.6" fill="#111111"/>
+<line x1="124.85" y1="199.45" x2="124.85" y2="248" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="34" y1="184" x2="92" y2="184" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="92,184 84,187.6 84,180.4" fill="#111111"/>
+<polygon points="34,184 42,180.4 42,187.6" fill="#111111"/>
+<line x1="92" y1="184" x2="220.89" y2="184" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="220.89,184 212.89,187.6 212.89,180.4" fill="#111111"/>
+<polygon points="92,184 100,180.4 100,187.6" fill="#111111"/>
+<line x1="220.89" y1="184" x2="267.89" y2="184" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="267.89,184 259.89,187.6 259.89,180.4" fill="#111111"/>
+<polygon points="220.89,184 228.89,180.4 228.89,187.6" fill="#111111"/>
+<line x1="34" y1="112" x2="34" y2="188" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="92" y1="128" x2="92" y2="188" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="220.89" y1="131.33" x2="220.89" y2="188" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="267.89" y1="154" x2="267.89" y2="248" stroke="#555555" stroke-width="0.7" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="92" y="50" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Objective (f<tspan dy="3.12" font-size="9.62">o</tspan><tspan dy="-3.12">)</tspan></text>
+<text x="267.89" y="22" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Eyepiece (f<tspan dy="3.12" font-size="9.62">e</tspan><tspan dy="-3.12">)</tspan></text>
+<text x="96" y="107" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">O</text>
+<text x="272.89" y="87" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">E</text>
+<text x="34" y="70" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="30" y="107" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="57" y="108" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F<tspan dy="3.12" font-size="9.62">o</tspan></text>
+<text x="226.89" y="85" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A′</text>
+<text x="216.89" y="139.33" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B′</text>
+<text x="197.89" y="85" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F<tspan dy="3.12" font-size="9.62">e</tspan></text>
+<text x="119.85" y="195.45" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B″</text>
+<text x="129.85" y="85" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A″</text>
+<text x="196.37" y="239" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="63" y="179" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u<tspan dy="3.12" font-size="9.62">o</tspan></text>
+<text x="178.44" y="179" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v<tspan dy="3.12" font-size="9.62">o</tspan></text>
+<text x="244.39" y="179" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u<tspan dy="3.12" font-size="9.62">e</tspan></text>
+</svg>

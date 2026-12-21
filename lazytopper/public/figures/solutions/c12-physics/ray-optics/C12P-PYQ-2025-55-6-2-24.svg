@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Path of a ray through a glass slab, with the lateral shift</title>
+<desc>Parallel-sided glass slab of thickness d. A ray meets the top face at B at angle i, is refracted at angle r to C on the lower face and emerges at angle i, parallel to the incident ray. The perpendicular CD from C to the incident ray produced is the lateral shift.</desc>
+<rect width="420" height="250" fill="#ffffff"/>
+<polygon points="40,74 380,74 380,170 40,170" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="160" y1="24" x2="160" y2="136" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="219.27" y1="124" x2="219.27" y2="228" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="160" y1="74" x2="298.54" y2="182.24" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="93.81" y1="22.28" x2="160" y2="74" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="133.37,53.19 124.84,51.1 129.28,45.43" fill="#111111"/>
+<line x1="160" y1="74" x2="219.27" y2="170" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="194.7,130.2 187.43,125.29 193.56,121.51" fill="#111111"/>
+<line x1="219.27" y1="170" x2="291.77" y2="226.64" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="262.3,203.62 253.78,201.53 258.21,195.85" fill="#111111"/>
+<line x1="219.27" y1="170" x2="243.38" y2="139.14" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<polyline points="239.07,144.66 233.55,140.35 237.86,134.83" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<path d="M 160 48 A 26 26 0 0 0 139.51 57.99" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160 114 A 40 40 0 0 0 181.01 108.04" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 219.27 144 A 26 26 0 0 0 205.61 147.88" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 219.27 200 A 30 30 0 0 0 242.91 188.47" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="297.32" y1="124.57" x2="236.32" y2="152.57" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="236.32,152.57 242.09,145.96 245.1,152.51" fill="#111111"/>
+<line x1="62" y1="74" x2="62" y2="170" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="62,170 58.4,162 65.6,162" fill="#111111"/>
+<polygon points="62,74 65.6,82 58.4,82" fill="#111111"/>
+<text x="144.66" y="47.04" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="173.38" y="125.64" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="209.71" y="140.83" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="236.37" y="209.55" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="151" y="68" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="210.27" y="185" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="254.38" y="136.14" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="299.32" y="123.57" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lateral shift CD</text>
+<text x="73" y="126" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">d</text>
+<text x="372" y="67" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">air</text>
+<text x="372" y="91" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">glass slab</text>
+<text x="372" y="187" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">air</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Light from the bulb leaves the liquid only inside a circle of radius r</title>
+<desc>Tank of liquid of refractive index μ with a bulb at depth H. Rays that meet the surface at less than the critical angle C emerge, bent away from the normal. The rays at the critical angle C run along the surface; they mark the edge of the bright circle of radius r.</desc>
+<rect width="420" height="230" fill="#ffffff"/>
+<polygon points="50,78 370,78 370,190 50,190" fill="#f1f3f5" fill-opacity="1" stroke="none"/>
+<polyline points="50,46 50,190 370,190 370,46" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<line x1="50" y1="78" x2="370" y2="78" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="210" y1="40" x2="210" y2="186" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="87.54" y1="48" x2="87.54" y2="128" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="210" y1="186" x2="87.54" y2="78" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="145.77,129.35 154.15,131.95 149.39,137.35" fill="#111111"/>
+<line x1="87.54" y1="78" x2="47.54" y2="78" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="55.54,78 63.54,74.4 63.54,81.6" fill="#111111"/>
+<line x1="210" y1="186" x2="161.92" y2="78" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="179.52,117.55 186.06,123.39 179.49,126.32" fill="#111111"/>
+<line x1="161.92" y1="78" x2="136.97" y2="39.35" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="144.78,51.45 152.14,56.22 146.09,60.12" fill="#111111"/>
+<line x1="332.46" y1="48" x2="332.46" y2="128" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="210" y1="186" x2="332.46" y2="78" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="274.23,129.35 270.61,137.35 265.85,131.95" fill="#111111"/>
+<line x1="332.46" y1="78" x2="372.46" y2="78" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="364.46,78 356.46,81.6 356.46,74.4" fill="#111111"/>
+<line x1="210" y1="186" x2="258.08" y2="78" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="240.48,117.55 240.51,126.32 233.94,123.39" fill="#111111"/>
+<line x1="258.08" y1="78" x2="283.03" y2="39.35" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="275.22,51.45 273.91,60.12 267.86,56.22" fill="#111111"/>
+<circle cx="210" cy="186" r="4.5" fill="#111111"/>
+<path d="M 314.46 93.87 A 24 24 0 0 0 332.46 102" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 87.54 102 A 24 24 0 0 0 105.54 93.87" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="210" y1="64" x2="332.46" y2="64" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="332.46,64 324.46,67.6 324.46,60.4" fill="#111111"/>
+<polygon points="210,64 218,60.4 218,67.6" fill="#111111"/>
+<line x1="66" y1="78" x2="66" y2="186" stroke="#111111" stroke-width="1" stroke-linecap="round"/>
+<polygon points="66,186 62.4,178 69.6,178" fill="#111111"/>
+<polygon points="66,78 69.6,86 62.4,86" fill="#111111"/>
+<text x="318.47" y="113.49" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="101.53" y="113.49" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="295.23" y="59" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r</text>
+<text x="77" y="136" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">H</text>
+<text x="210" y="208" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">bulb</text>
+<text x="356" y="180" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">liquid (μ)</text>
+<text x="356" y="42" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">air</text>
+</svg>

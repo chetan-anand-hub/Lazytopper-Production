@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="226" viewBox="0 0 420 226" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Ray that just suffers total internal reflection at the second face of a prism</title>
+<desc>Prism ABC of angle A. A ray meets AB at angle of incidence i and is refracted at angle r1. It meets face AC at the critical angle ic, so the refracted ray just runs along the face AC.</desc>
+<rect width="420" height="226" fill="#ffffff"/>
+<polygon points="210,26 112,195.74 308,195.74" fill="#f1f3f5" fill-opacity="1" stroke="#111111" stroke-width="1.4"/>
+<line x1="117.99" y1="97.36" x2="239.6" y2="167.57" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="316.81" y1="122.99" x2="239.6" y2="167.57" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="56.17" y1="115.73" x2="156.1" y2="119.36" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="115.13,117.87 107,121.18 107.26,113.98" fill="#111111"/>
+<line x1="156.1" y1="119.36" x2="278.7" y2="144.99" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="227.45,134.28 218.88,136.16 220.35,129.11" fill="#111111"/>
+<line x1="278.7" y1="144.99" x2="304.7" y2="190.03" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="296.3,175.48 289.18,170.35 295.42,166.75" fill="#111111"/>
+<path d="M 135.32 107.36 A 24 24 0 0 0 132.12 118.49" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 189.01 138.36 A 38 38 0 0 0 193.3 127.14" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 253.25 139.67 A 26 26 0 0 0 256.18 157.99" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 200 43.32 A 20 20 0 0 0 220 43.32" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123.42" y="114.46" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i</text>
+<text x="201.87" y="141.34" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r<tspan dy="3.12" font-size="9.62">1</tspan></text>
+<text x="240.19" y="155.66" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i<tspan dy="3.12" font-size="9.62">c</tspan></text>
+<text x="210" y="62.5" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="210" y="18" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">A</text>
+<text x="106" y="209.74" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">B</text>
+<text x="314" y="209.74" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+</svg>

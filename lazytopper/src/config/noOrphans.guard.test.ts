@@ -45,6 +45,11 @@ export const ALLOWED_ORPHANS: Record<string, string> = {
   "src/diagrams/kit/physics.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
   "src/diagrams/kit/plot.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
   "src/diagrams/kit/svgDoc.ts": "the diagram kit (SOLUTION-DIAGRAMS-1): GENERATOR of the committed reference-diagram SVGs; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  // PHYS-SOLUTION-FIGURES-1 (21 Dec 2026): the Physics drawings of the same kit, same route as the six kit files above.
+  "src/diagrams/registry/physicsFigures/draw.ts": "PHYS-SOLUTION-FIGURES-1: GENERATOR of the committed Class 12 Physics reference drawings, reached only from kit/authoredFigures.ts; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/registry/physicsFigures/ray.ts": "PHYS-SOLUTION-FIGURES-1: GENERATOR of the committed Class 12 Physics reference drawings, reached only from kit/authoredFigures.ts; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/registry/physicsFigures/index.ts": "PHYS-SOLUTION-FIGURES-1: GENERATOR of the committed Class 12 Physics reference drawings, reached only from kit/authoredFigures.ts; the app reads only the files, solutionFigureAssets.guard.test.ts regenerates and pins them",
+  "src/diagrams/registry/physicsLabelCheck.ts": "PHYS-SOLUTION-FIGURES-1 guard-test helper: checks each Physics drawing against its row's marking steps in solutionFigureAssets.guard.test.ts",
   "src/diagrams/registry/solutionFigureGuardRows.ts": "SOLUTION-DIAGRAMS-1 guard-test helper: every bank row by id for solutionFigureAssets / solutionFigureCoverage guards (would pull every bank into the app)",
   // SESSIONS-PICKER-1 (9 Dec 2026): the CANONICAL "My results" key stylesheet. Each host carries a verbatim copy instead of
   // importing it (a module shared by five route chunks became its own chunk whose name cost the entry +46 B gz, PERF-3);

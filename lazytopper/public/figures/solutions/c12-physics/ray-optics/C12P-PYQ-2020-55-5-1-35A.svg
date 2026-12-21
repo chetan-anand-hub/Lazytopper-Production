@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Ray parallel to the axis: ∠MCP = θ, ∠MFP = 2θ</title>
+<desc>Concave mirror with pole P, focus F and centre of curvature C. A ray parallel to the axis meets the mirror at M and is reflected through F. CM is the normal. The angle at C is θ and the angle at F is 2θ. MD is perpendicular to the axis.</desc>
+<rect width="420" height="200" fill="#ffffff"/>
+<line x1="20" y1="126" x2="400" y2="126" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<path d="M 338.44 54 A 230 230 0 0 1 338.44 198" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="339.66" y1="194.19" x2="347.76" y2="191.53" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="341.9" y1="186.51" x2="349.9" y2="183.57" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="343.87" y1="178.76" x2="351.77" y2="175.54" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="345.57" y1="170.94" x2="353.35" y2="167.45" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="346.99" y1="163.07" x2="354.65" y2="159.31" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="348.14" y1="155.15" x2="355.66" y2="151.13" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.02" y1="147.2" x2="356.4" y2="142.92" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.62" y1="139.22" x2="356.84" y2="134.69" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.94" y1="131.23" x2="357" y2="126.44" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.98" y1="123.23" x2="356.87" y2="118.2" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.75" y1="115.23" x2="356.46" y2="109.97" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="349.23" y1="107.25" x2="355.76" y2="101.76" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="348.44" y1="99.29" x2="354.77" y2="93.57" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="347.38" y1="91.36" x2="353.5" y2="85.43" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="346.03" y1="83.48" x2="351.95" y2="77.33" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="344.42" y1="75.64" x2="350.12" y2="69.3" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="342.53" y1="67.87" x2="348.01" y2="61.33" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="340.38" y1="60.16" x2="345.62" y2="53.44" stroke="#555555" stroke-width="1" stroke-linecap="round"/>
+<line x1="120" y1="126" x2="337.77" y2="52" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="337.77" y1="52" x2="337.77" y2="126" stroke="#555555" stroke-width="1.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<line x1="60" y1="52" x2="337.77" y2="52" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="189,52 181,55.6 181,48.4" fill="#111111"/>
+<line x1="337.77" y1="52" x2="241.46" y2="126" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="286.44,91.44 290.59,83.71 294.98,89.42" fill="#111111"/>
+<line x1="241.46" y1="126" x2="214.5" y2="146.71" stroke="#111111" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M 164 126 A 44 44 0 0 0 161.66 111.84" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 267.46 126 A 26 26 0 0 0 262.08 110.16" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 285.77 52 A 52 52 0 0 0 288.54 68.73" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 299.9 64.87 A 40 40 0 0 0 306.05 76.37" fill="none" stroke="#111111" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="329.77,126 329.77,118 337.77,118" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="120" cy="126" r="2.6" fill="#111111"/>
+<circle cx="241.46" cy="126" r="2.6" fill="#111111"/>
+<circle cx="350" cy="126" r="2.6" fill="#111111"/>
+<text x="175.25" y="121.37" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">θ</text>
+<text x="280.28" y="117.31" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">2θ</text>
+<text x="275.61" y="66.77" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">θ</text>
+<text x="292.8" y="80.56" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">θ</text>
+<text x="120" y="143" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">C</text>
+<text x="241.46" y="143" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">F</text>
+<text x="362" y="143" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">P</text>
+<text x="335.77" y="143" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">D</text>
+<text x="349.77" y="46" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">M</text>
+</svg>
