@@ -268,30 +268,47 @@ const driftRaw = (first, second) => ({ status: 'partial', marksAwarded: 0.5, mar
   { stepNumber: 2, part: '(b)', description: 'Comparison with speed of propagation of electric field', studentWork: '(ii) electric field travels with speed of light 3 × 10⁸ m/s', status: 'partial', marksAvailable: 1,
     marksAwarded: 0.5, marksDeducted: 0.5, mistakeType: 'presentation', teacherAnnotation: '½ Correct speed of the field; the ratio is not written', ...second }] });
 
-test('C12-INDEPENDENT-PART-1: a right sub-part (ii) keeps its marks after a wrong sub-part (i), in every Class 12 subject; (i) still earns nothing', () => {
-  for (const examSubject of ['physics', 'chemistry', 'maths']) {
+const PHYS_DRIFT = { ...DRIFT_Q, examSubject: 'physics' };
+
+test('C12-INDEPENDENT-PART-1: a right sub-part (ii) keeps its marks after a wrong sub-part (i) (Physics, Chemistry); (i) still earns nothing', () => {
+  for (const examSubject of ['physics', 'chemistry']) {
     const o = run({ ...DRIFT_Q, examSubject }, driftRaw(), 12);
     assert.equal(o.annotatedSteps[0].marksAwarded, 0, examSubject);
     assert.equal(last2(o).marksAwarded, 0.5, examSubject);
     assert.equal(o.marksAwarded, 0.5, examSubject);
     assert.doesNotMatch(last2(o).teacherAnnotation, /Uses the wrong set-up/);
   }
+  // the full answer, in any way of writing a power of ten: 10² in (i) is not the 10 of 10⁻¹¹ in (ii)
+  for (const [one, two] of [['10² m/s', '3 × 10⁸ m/s, so about 10⁻¹¹ times it'], ['10^2 m/s', '3 x 10^8 m/s, about 10^-11 times'], ['$10^{2}$ m/s', '$3 \\times 10^{8}$ m/s, about $10^{-11}$ times']]) {
+    const o = run(PHYS_DRIFT, driftRaw({ studentWork: '(b)(i) thermal speed is about ' + one + ', drift speed is very much larger.' },
+      { studentWork: '(ii) the field travels with ' + two, status: 'correct', marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct comparison' }), 12);
+    assert.equal(last2(o).marksAwarded, 1, two);
+  }
 });
 
-test('C12-INDEPENDENT-PART-1: the last step is still zeroed when it is not a separate sub-part of the question', () => {
+test('C12-INDEPENDENT-PART-1: the last step is still zeroed when it is not a separate, stated sub-part of the question', () => {
   const zeroed = (name, q, first, second) => {
-    const o = run({ ...DRIFT_Q, examSubject: 'physics', ...q }, driftRaw(first, second), 12);
+    const o = run({ ...PHYS_DRIFT, ...q }, driftRaw(first, second), 12);
     assert.equal(last2(o).marksAwarded, 0, name);
   };
+  zeroed('Maths', { examSubject: 'maths' });
   zeroed('says it depends', {}, {}, { teacherAnnotation: '½ Follows from your earlier value' });
   zeroed('same sub-part', {}, {}, { studentWork: '(i) so it is 3 × 10⁸ m/s' });
-  zeroed('no label', {}, {}, { studentWork: 'speed = 3 × 10⁸ m/s' });
-  zeroed('labels are the student\'s own, not the question\'s', { questionText: 'Compare the drift speed with the thermal speed and the speed of the field.' }, {}, {});
-  zeroed('the sub-part asks for a follow-on', { questionText: '(b) (i) Find the speed. (ii) Hence find the kinetic energy.' }, {}, {});
-  zeroed('repeats the wrong value', {}, { studentWork: '(b)(i) v = 4.7 × 10⁵ m/s' }, { studentWork: '(ii) ratio = 4.7 × 10⁵ / 3 × 10⁸' });
+  zeroed('no label', {}, {}, { studentWork: 'speed is 3 × 10⁸ m/s' });
+  zeroed('no lettered part', {}, { part: null }, { part: null });
+  zeroed('labels are the student\'s own', { questionText: '(b) Compare the drift speed with the thermal speed and the speed of the field.' });
+  zeroed('labels belong to another letter', { questionText: '(b) Compare the speeds. (c) Find (i) the current, (ii) the power.' });
+  zeroed('two groups of labels under one letter', { questionText: '(b) Find (i) x, (ii) y. Also find (i) p, (ii) q.' });
+  zeroed('asks for a follow-on', { questionText: '(b) (i) Find the speed. (ii) Hence find the kinetic energy.' });
+  zeroed('asks for a follow-on, later group is another letter\'s', { questionText: '(b) (i) Find the current. (ii) Hence find the power. (c) (i) State X. (ii) State Y.' });
+  // carried results (review of #2232): a calculation, whatever the number looks like
+  zeroed('mirror, value kept elsewhere', {}, { studentWork: '(b)(i) v = 12 cm = 0.12 m' }, { studentWork: '(ii) m = 12/30 = 0.4' });
+  zeroed('single digit', {}, { studentWork: '(b)(i) I = 6 A' }, { studentWork: '(ii) P = 6² × 2 = 72 W' });
+  zeroed('stated, repeats the wrong value in another format', {}, { studentWork: '(b)(i) K = 4 × 10⁻⁴⁸' }, { studentWork: '(ii) the constant is 4 x 10^-48 also here' });
+  zeroed('stated, repeats a wrong single digit', {}, { studentWork: '(b)(i) I = 6 A' }, { studentWork: '(ii) 6 A flows in the other wire' });
   // its own sub-part holds a wrong set-up
   const raw = driftRaw();
-  raw.annotatedSteps.splice(1, 0, { ...raw.annotatedSteps[0], stepNumber: 2, studentWork: '(ii) field speed = drift speed × n' });
-  raw.annotatedSteps[2] = { ...raw.annotatedSteps[2], stepNumber: 3, studentWork: '= 3 × 10⁸ m/s' };
-  assert.equal(last2(run({ ...DRIFT_Q, marks: 3, examSubject: 'physics' }, { ...raw, marksAvailable: 3 }, 12)).marksAwarded, 0, 'own set-up');
+  raw.annotatedSteps.splice(1, 0, { ...raw.annotatedSteps[0], stepNumber: 2, studentWork: '(ii) field speed is drift speed times n' });
+  raw.annotatedSteps[2] = { ...raw.annotatedSteps[2], stepNumber: 3, studentWork: 'it is 3 × 10⁸ m/s' };
+  assert.equal(last2(run({ ...PHYS_DRIFT, marks: 3 }, { ...raw, marksAvailable: 3 }, 12)).marksAwarded, 0, 'own set-up');
 });
