@@ -57,6 +57,7 @@ function visibleText(q: CanonicalQuestion): string {
  *   cross-reference - (Physics) the stem points at a question, example or section the paper does not print.
  *   stray-label     - (Physics) the stem opens with the old paper's question number, or with "(b)" / "(II)" and no part before it.
  *   vector-glyph    - (Physics) the question or its answer key uses the combining arrow U+20D7, which printed as an empty box.
+ *   key-tick        - (Physics) the printed answer key would tick the wrong option, or none (printsWrongTick).
  *   held-row        - (Physics) C12_PHYS_HELD_ROWS: the printed question or its official key is not sound.
  *   pin-ineligible  - the bank vetoes the row for pinned papers (`pinEligible: false`, CHEM-CONTENT-2).
  */
@@ -74,6 +75,7 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
     if (C12_PHYS_CROSS_REF.test(String(q.questionText))) return "cross-reference";
     if (C12_PHYS_STRAY_LABEL.test(String(q.questionText))) return "stray-label";
     if (printsVectorArrow(q)) return "vector-glyph";
+    if (printsWrongTick(q)) return "key-tick";
   }
   const sec = c12RowSection(q, product);
   if (!(sec in marksOf) || Number(q.marks) !== marksOf[sec]) return "shape";
@@ -113,6 +115,22 @@ function printsVectorArrow(q: CanonicalQuestion): boolean {
 }
 
 /**
+ * PHYS-PAPERS-1: the answer-key PDF finds the option to tick with WorksheetPrintDoc.correctOptionIndex, which reads a leading "a " / "A is
+ * true ..." as option letter (a), so "a conductor, ..." ticks (a) whatever the answer is. In-app scoring compares the full text and is
+ * right. Restated here (this module is pure); the papers guard checks every pin with the real function. Goes once that function is fixed.
+ */
+function printsWrongTick(q: CanonicalQuestion): boolean {
+  const options = Array.isArray(q.options) ? q.options.map(String) : [];
+  if (options.length < 2) return false;
+  const strip = (x: string) => x.replace(/^\s*\(?[a-e]\)\s*/i, "").trim().toLowerCase();
+  const printed = String(q.finalAnswer || q.answer || "").trim();
+  const letter = /^\(?([a-e])\)?(?:[\s.:]|$)/i.exec(printed);
+  const at = letter ? letter[1].toLowerCase().charCodeAt(0) - 97 : -1;
+  const ticked = at >= 0 && at < options.length ? at : options.findIndex((o) => strip(o) === strip(printed));
+  return ticked !== options.findIndex((o) => o.trim().toLowerCase() === String(q.answer ?? "").trim().toLowerCase());
+}
+
+/**
  * PHYS-PAPERS-1: Physics rows held off every pinned paper because the printed question, its figure, or the official key the row stores, is not sound
  * (read one by one, 21 Dec 2026). Rows are not edited here (the bank lane owns them); once a row is fixed, or the bank sets its own
  * `pinEligible: false`, its line goes.
@@ -149,6 +167,13 @@ export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
   "C12P-PYQ-2026-55-2-1-09": "the crop prints cut options",
   "C12P-PYQ-2024-COMPTT-55-S-3-04": "the crop prints cut options",
   "C12P-PYQ-2026-COMPTT-55-7-1-12": "the crop prints two of the options",
+  "C12P-EXEMP-2-mcq1-6": "both thicknesses are labelled d1 in the figure",
+  "C12P-EXEMP-7-vsa-18": "the crop prints a cut line of text",
+  "C12P-EXEMP-14-mcq1-2": "the crop prints a cut line of text",
+  "C12P-EXEMP-9-la-31": "the crop prints parts of the next column",
+  "C12P-PYQ-2024-55-1-3-02": "the crop prints cut options",
+  "C12P-PYQ-2026-55-5-3-09": "the crop prints cut options",
+  "C12P-SQP-2022-23-20": "the crop prints the question again",
   "C12P-NCERT-1-eg-5": "the figure draws the forces asked for",
   "C12P-NCERT-1-eg-6": "the figure prints the answer (F, F, root 3 F)",
   "C12P-NCERT-1-eg-8": "the figure draws the field directions asked for",
@@ -325,7 +350,7 @@ export function nearDupIndex(rows: readonly CanonicalQuestion[]): Map<string, Se
  * how the barrier potential forms" rows. isNearDup compares wording; this compares the rare words two rows of a chapter share (tf-idf
  * cosine of stem, plus an MCQ's options; the A-R / question boilerplate is dropped). Pairs at or above the limit never share a paper.
  */
-export const C12_PHYS_SAME_IDEA_MIN = 0.5;
+export const C12_PHYS_SAME_IDEA_MIN = 0.45;
 const IDEA_STOP = new Set(
   ("both assertion reason true false correct explanation statements given below labelled read carefully choose option two one other describes following " +
     "statement the and for with that this from are its has have which what when will find calculate explain how why your answer").split(" "),

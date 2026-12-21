@@ -30,6 +30,7 @@ import { DIAGRAM_STEP as PHYS_BANK_DIAGRAM_STEP, refersToFigure as physRefersToF
 import { class12PhysicsBank } from "../../data/questionBanks/class12/physics/index";
 import { CLASS12_PHYSICS } from "../../curriculum/class12Physics";
 import { getFiguresForQuestion } from "../../data/visualConceptRegistry";
+import { correctOptionIndex } from "../../components/worksheet/WorksheetPrintDoc";
 import { seriesKeyOfWorksheetId } from "../testSeries/testSeries";
 import {
   C12_CHAPTER_TESTS_PER_PRODUCT,
@@ -205,6 +206,8 @@ function violations(entries: readonly C12ManifestEntry[], ids: C12PaperIds): str
       for (const q of rows) {
         const figs = getFiguresForQuestion(String(q.id));
         if ((physRefersToFigure(q) || q.requiresDiagram === true) && figs.length === 0) errs.push(`${at}: ${q.id} refers to a figure and none is bound`);
+        if (q.options?.length && correctOptionIndex(String(q.finalAnswer || q.answer || ""), q.options) !== q.options.findIndex((o) => o.trim().toLowerCase() === String(q.answer).trim().toLowerCase()))
+          errs.push(`${at}: ${q.id} the printed key ticks the wrong option`);
         for (const f of figs) if (!existsSync(resolve(__dirname, "../../../public", f.filePath.replace(/^\//, "")))) errs.push(`${at}: ${q.id} figure ${f.filePath} does not exist`);
       }
     // CHEM-PAPERS-1: no two rows of one Chemistry paper are near-duplicates (stem token Jaccard >= 0.5 AND character ratio >= 0.6,
@@ -563,6 +566,7 @@ describe("C12 Test Series papers", () => {
     for (const id of ["C12P-EXEMP-1-sa-21", "C12P-NCERT-3-eg-2", "C12P-EXEMP-6-mcq1-5", "C12P-PYQ-2026-55-1-1-13"]) expect(why(id), id).toBe("cross-reference");
     for (const id of ["C12P-PYQ-2026-55-1-1-22A", "C12P-PYQ-2024-55-1-1-23B", "C12P-SQP-2024-25-31B"]) expect(why(id), id).toBe("stray-label");
     expect(why("C12P-PYQ-2025-55-5-1-31B"), "E with a combining arrow prints an empty box").toBe("vector-glyph");
+    expect(why("C12P-LT-SEM-058"), "'a conductor, ...' is ticked as option (a) on the printed key").toBe("key-tick");
     expect(why("C12P-PYQ-2024-55-5-3-28"), "'cross-section 1.0 mm^2' is not a reference").toBeNull();
     for (const id of Object.keys(C12_PHYS_HELD_ROWS)) expect(["held-row", "pin-ineligible"], `${id} is a bank row and is held`).toContain(why(id));
   });
