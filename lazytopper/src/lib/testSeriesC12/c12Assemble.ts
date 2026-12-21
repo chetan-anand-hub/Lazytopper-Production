@@ -26,7 +26,20 @@ import {
   type C12Product,
   type FmSlotKind,
 } from "./c12Catalogue";
-import { c12RowSection, familyIndex, ineligibleReason, isAssertionReason, isCbqRow, nearDupIndex, type C12Section } from "./c12Eligibility";
+import {
+  C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS,
+  C12_PHYS_FM_MIN_SOURCES,
+  c12PhysSourceKind,
+  c12RowSection,
+  familyIndex,
+  ineligibleReason,
+  isAssertionReason,
+  isCbqRow,
+  isDiagramRow,
+  mcqKeysBalanced,
+  nearDupIndex,
+  type C12Section,
+} from "./c12Eligibility";
 
 /** FNV-1a 32-bit of a string -> mulberry32 stream in [0, 1). Deterministic; never Math.random. */
 export function seededRng(seed: string): () => number {
@@ -138,6 +151,16 @@ export function difficultyMixOk(qs: ReadonlyArray<{ difficulty: string; marks: n
   const by = new Map<string, number>();
   for (const q of qs) by.set(q.difficulty, (by.get(q.difficulty) ?? 0) + q.marks);
   return ["Easy", "Medium", "Hard"].every((d) => (by.get(d) ?? 0) > 0) && [...by.values()].every((m) => m <= 0.6 * total);
+}
+
+/** PHYS-PAPERS-1: a Physics full paper holds >= 2 diagram-based questions rows from >= 5 source kinds and a balanced MCQ
+ *  key (other products: no rule). */
+function physicsMixOk(pool: C12Pool, qs: readonly C12DrawnQuestion[]): boolean {
+  if (pool.product !== "physics") return true;
+  const diagrams = qs.filter((d) => isDiagramRow(pool.byId.get(d.id) as CanonicalQuestion)).length;
+  const sources = new Set(qs.map((d) => c12PhysSourceKind(d.id)).filter(Boolean)).size;
+  const mcqs = qs.filter((d) => d.kind === "MCQ").map((d) => pool.byId.get(d.id) as CanonicalQuestion);
+  return diagrams >= C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS && sources >= C12_PHYS_FM_MIN_SOURCES && mcqKeysBalanced(mcqs);
 }
 
 function toDrawn(pool: C12Pool, q: CanonicalQuestion, section: C12Section): C12DrawnQuestion {
@@ -331,6 +354,7 @@ export function assembleFullPapers(pool: C12Pool): FmAssemblyResult {
       // none above 60% of its marks. Maths keeps its soft 30/50/20 preference (its committed papers are unchanged).
       // PHYS-PRODUCT-1: Physics takes Chemistry's hard rule.
       if (c12IsScienceProduct(pool.product) && !difficultyMixOk(drawn)) continue;
+      if (!physicsMixOk(pool, drawn)) continue;
       drawn.sort(
         (a, b) =>
           FM_KIND_ORDER.indexOf(a.kind) - FM_KIND_ORDER.indexOf(b.kind) ||
@@ -425,6 +449,8 @@ export function assembleChapterTests(pool: C12Pool): CtAssemblyResult {
         if (failed) break;
       }
       if (failed) continue;
+      // PHYS-PAPERS-1: a Physics chapter test meets the difficulty mix too (Chemistry's and Maths's chapter tests are unchanged).
+      if (pool.product === "physics" && !difficultyMixOk(drawn)) continue;
       const secOrder = ["A", "B", "C", "D"];
       drawn.sort(
         (a, b) =>

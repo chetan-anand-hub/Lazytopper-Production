@@ -6,6 +6,7 @@
  */
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import { isAutoGradeableObjective, isMcqShaped } from "../../components/practice/autoGradeableObjective";
+import { defaultHasBoundFigure } from "../../../scripts/seo/publishability";
 import { needsMissingFigure } from "../figureSafe";
 import { c12CaseSection, c12IsScienceProduct, c12SectionMarks, type C12Product } from "./c12Catalogue";
 
@@ -89,6 +90,35 @@ export const C12_CHEM_OR_CHOICE = /(^|\s)OR(\s|$)/;
 
 export const isAssertionReason = (q: CanonicalQuestion): boolean => q.format === "Assertion-Reasoning";
 export const isCbqRow = (q: CanonicalQuestion): boolean => q.isCompetencyBased === true;
+
+/**
+ * PHYS-PAPERS-1 (owner ruling 20 Dec 2026) - what every Class 12 PHYSICS full paper must also hold: at least two DIAGRAM-BASED questions
+ * and rows from at least five of the six source kinds. The assembler retries a draw that misses either; the guard re-checks the pins.
+ */
+export const C12_PHYS_FM_MIN_DIAGRAM_QUESTIONS = 2;
+export const C12_PHYS_FM_MIN_SOURCES = 5;
+/** The 12 MCQ answers use every option letter, none more than half the time. */
+export const C12_PHYS_FM_MAX_SAME_KEY = 6;
+export function mcqKeysBalanced(mcqs: readonly CanonicalQuestion[]): boolean {
+  const n = [0, 0, 0, 0];
+  for (const q of mcqs) n[(q.options ?? []).indexOf(String(q.answer))] += 1;
+  return n.every((k) => k >= 1 && k <= C12_PHYS_FM_MAX_SAME_KEY);
+}
+/** A marked diagram step ("[1 mark] Diagram: ..."). Restated from the bank's DIAGRAM_STEP (physics/guards.ts), since this pure module
+ *  imports nothing from the bank; the papers guard pins the two equal. */
+export const C12_PHYS_DIAGRAM_STEP = /^\s*\[[^\]]+\]\s*(?:\([^)]*\)\s*)*Diagram\s*:/i;
+/** A diagram-based question: a figure is bound to the row (it prints on the paper), or its marking scheme marks a drawn diagram. */
+export function isDiagramRow(q: CanonicalQuestion): boolean {
+  return defaultHasBoundFigure(String(q.id)) || (q.solutionSteps ?? []).some((s) => C12_PHYS_DIAGRAM_STEP.test(String(s)));
+}
+/** The source kind of a Physics row, read from its id (`C12P-<source>-...`, bank README); a prefix this list does not know is null. */
+const PHYS_SOURCE_KIND: Readonly<Record<string, string>> = {
+  PYQ: "pyq", SQP: "sqp", APQ: "cbse-practice", CFPQ: "cbse-practice", CBQ: "cbse-practice", CASE: "cbse-practice", PQ: "cbse-practice", NCERT: "ncert", EXEMP: "exemplar", LT: "authored",
+};
+export function c12PhysSourceKind(id: string): string | null {
+  const m = /^C12P-([A-Z]+)/.exec(id);
+  return (m && PHYS_SOURCE_KIND[m[1]]) ?? null;
+}
 
 const norm = (s: string): string => String(s ?? "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
