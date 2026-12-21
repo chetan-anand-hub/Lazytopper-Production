@@ -65,7 +65,9 @@ export default function GrantSeriesControl({
                 ))}
               </select>
             </label>
+            {/* Keyed: without keys React reuses this DOM button as Confirm, keyboard focus stays on it and a second Enter would grant. */}
             <button
+              key="give"
               type="button"
               className="sa-btn"
               disabled={!sku}
@@ -79,7 +81,7 @@ export default function GrantSeriesControl({
             <p className="sa-extend-confirm sa-extend-full" data-testid="sa-grant-series-confirm">
               {grantConfirmLine(maskedLabel, step.sku)}
             </p>
-            <button type="button" className="sa-btn" disabled={step.kind === "sending"} onClick={() => void send(step)}>
+            <button key="confirm" type="button" className="sa-btn" disabled={step.kind === "sending"} onClick={() => void send(step)}>
               {step.kind === "sending" ? "Giving…" : "Confirm"}
             </button>
             <button type="button" className="sa-btn sa-btn-plain" disabled={step.kind === "sending"} onClick={back}>
@@ -101,7 +103,7 @@ export default function GrantSeriesControl({
               {step.message}
             </p>
             {step.retry && (
-              <button type="button" className="sa-btn" onClick={() => step.retry && void send(step.retry)}>
+              <button key="retry" type="button" className="sa-btn" onClick={() => step.retry && void send(step.retry)}>
                 Retry (same request)
               </button>
             )}

@@ -45,6 +45,21 @@ describe("GrantSeriesControl", () => {
     expect(body.sku).toBe("test_series_c12_phys");
   });
 
+  it("Enter twice on Give free never grants: Confirm is a new button and does not inherit the focus", () => {
+    const fetchMock = vi.fn(async () => ok());
+    vi.stubGlobal("fetch", fetchMock);
+    render(<GrantSeriesControl uid="u1" maskedLabel={LABEL} getToken={async () => "tok"} />);
+    fireEvent.change(screen.getByLabelText("Series"), { target: { value: "test_series_c12_phys" } });
+    const give = screen.getByRole("button", { name: "Give free" });
+    give.focus();
+    fireEvent.click(give);
+    const confirm = screen.getByRole("button", { name: "Confirm" });
+    expect(confirm).not.toBe(give);
+    expect(document.activeElement).not.toBe(confirm);
+    (document.activeElement as HTMLElement).click();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("no series chosen: Give free is disabled", () => {
     render(<GrantSeriesControl uid="u1" maskedLabel={LABEL} getToken={async () => "tok"} />);
     expect((screen.getByRole("button", { name: "Give free" }) as HTMLButtonElement).disabled).toBe(true);
