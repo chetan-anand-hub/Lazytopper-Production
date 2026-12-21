@@ -142,14 +142,16 @@ delivered. No label is changed to reach a target. Owner ruling
 | CBSE Additional Practice Questions 2023-24 · Set 2 | 33 | 70 | 19 | 27% |
 | CBSE Competency Focused Practice Questions Vol 1 (2023) | 226 | 453 | 326 | 72% |
 | CBSE Competency Focused Practice Questions Vol 2 | 177 | 346 | 198 | 57% |
-| NCERT Exemplar Physics Class 12 | 413 | 932 | 208 | 22% |
-| NCERT Physics | 246 | 654 | 122 | 19% |
+| NCERT Exemplar Physics Class 12 | 415 | 942 | 208 | 22% |
+| NCERT Physics | 252 | 668 | 122 | 18% |
 | SQP 2018-19 | 26 | 68 | 19 | 28% |
 | SQP 2019-20 | 37 | 70 | 14 | 20% |
 | SQP 2020-21 | 32 | 67 | 14 | 21% |
 | SQP 2021-22 Term 1 | 54 | 54 | 10 | 19% |
 | SQP 2021-22 Term 2 | 12 | 35 | 8 | 23% |
 | SQP 2022-23 | 35 | 70 | 32 | 46% |
+| SQP 2023-24 | 33 | 70 | 13 | 19% |
+| SQP 2024-25 | 30 | 66 | 25 | 38% |
 | SQP 2025-26 | 33 | 70 | 28 | 40% |
 | SQP 2026-27 | 33 | 70 | 20 | 29% |
 
@@ -157,28 +159,28 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 2086 | 522 | 522 | 225 |
-| B (2 marks) | 1094 | 364 | 728 | 11 |
-| C (3 marks) | 1312 | 546 | 1638 | 26 |
-| D (4 marks) | 351 | 342 | 1368 | 20 |
-| E (5 marks) | 537 | 254 | 1270 | 18 |
+| A (1 mark) | 2115 | 525 | 525 | 222 |
+| B (2 marks) | 1109 | 367 | 734 | 2 |
+| C (3 marks) | 1330 | 551 | 1653 | 6 |
+| D (4 marks) | 355 | 346 | 1384 | 19 |
+| E (5 marks) | 550 | 255 | 1275 | 13 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Electric Charges and Fields | I-II | 383 | 164 | 434 |
-| Electrostatic Potential and Capacitance | I-II | 449 | 193 | 539 |
-| Current Electricity | I-II | 522 | 228 | 599 |
-| Moving Charges and Magnetism | III-IV | 497 | 187 | 484 |
-| Magnetism and Matter | III-IV | 211 | 77 | 206 |
-| Electromagnetic Induction | III-IV | 354 | 148 | 387 |
-| Alternating Current | III-IV | 391 | 150 | 372 |
-| Electromagnetic Waves | V-VI | 300 | 74 | 210 |
-| Ray Optics and Optical Instruments | V-VI | 654 | 279 | 788 |
-| Wave Optics | V-VI | 348 | 120 | 341 |
-| Dual Nature of Radiation and Matter | VII-VIII | 372 | 120 | 324 |
-| Atoms | VII-VIII | 276 | 76 | 209 |
-| Nuclei | VII-VIII | 247 | 82 | 259 |
-| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 376 | 130 | 374 |
+| Electric Charges and Fields | I-II | 389 | 164 | 434 |
+| Electrostatic Potential and Capacitance | I-II | 458 | 193 | 539 |
+| Current Electricity | I-II | 528 | 230 | 607 |
+| Moving Charges and Magnetism | III-IV | 505 | 190 | 493 |
+| Magnetism and Matter | III-IV | 212 | 77 | 206 |
+| Electromagnetic Induction | III-IV | 358 | 149 | 388 |
+| Alternating Current | III-IV | 396 | 151 | 373 |
+| Electromagnetic Waves | V-VI | 304 | 75 | 211 |
+| Ray Optics and Optical Instruments | V-VI | 663 | 282 | 797 |
+| Wave Optics | V-VI | 353 | 120 | 341 |
+| Dual Nature of Radiation and Matter | VII-VIII | 380 | 121 | 328 |
+| Atoms | VII-VIII | 281 | 76 | 209 |
+| Nuclei | VII-VIII | 250 | 83 | 261 |
+| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 382 | 133 | 384 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -186,13 +188,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 1861 | 504 | 504 |
-| B (2 marks) | 5 | 1023 | 351 | 702 |
-| C (3 marks) | 7 | 1212 | 526 | 1578 |
-| D (4 marks) | 2 | 330 | 329 | 1316 |
-| E (5 marks) | 3 | 406 | 230 | 1150 |
+| A (1 mark) | 16 | 1893 | 510 | 510 |
+| B (2 marks) | 5 | 1045 | 359 | 718 |
+| C (3 marks) | 7 | 1246 | 541 | 1623 |
+| D (4 marks) | 2 | 335 | 334 | 1336 |
+| E (5 marks) | 3 | 416 | 232 | 1160 |
 
-Pinnable families (an OR pair is one): 4832; CBQ families: 1940 (5250 marks).
+Pinnable families (an OR pair is one): 4935; CBQ families: 1976 (5347 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
 The same conditions hold up to 500 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).

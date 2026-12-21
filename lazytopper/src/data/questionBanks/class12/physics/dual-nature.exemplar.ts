@@ -73,9 +73,7 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.27 (LA)",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of stopping potential V_stop (V) against frequency (Hz) for materials A and B: two straight lines with different threshold frequencies, read off at 5, 10 and 15 × 10¹⁴ Hz.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "diagramDescription": "Graph of stopping potential V_stop (V) against frequency (Hz) for materials A and B: two straight lines with different threshold frequencies, read off at 5, 10 and 15 × 10¹⁴ Hz."
   },
   {
     "id": "C12P-EXEMP-11-la-28",
@@ -99,6 +97,29 @@ export const C12P_DUAL_NATURE_EXEMPLAR: C12PRow[] = [
     "finalAnswer": "Δλ = (h/(\\(m_{A}\\)v))[(\\(m_{A}\\) + \\(m_{B}\\))/(\\(m_{A}\\) − \\(m_{B}\\)) − 1] = 2h\\(m_{B}\\)/(\\(m_{A}\\)v(\\(m_{A}\\) − \\(m_{B}\\)))",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.28 (LA)"
+  },
+  {
+    "id": "C12P-EXEMP-11-la-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-dual-nature",
+    "subtopic": "Einstein's photoelectric equation and the photon",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Consider a 20 W bulb emitting light of wavelength 5000 Å and shining on a metal surface kept at a distance 2 m. Assume that the metal surface has work function of 2 eV and that each atom on the metal surface can be treated as a circular disk of radius 1.5 Å.\n(i) Estimate no. of photons emitted by the bulb per second. [Assume no other losses]\n(ii) Will there be photoelectric emission?\n(iii) How much time would be required by the atomic disk to receive energy equal to work function (2 eV)?\n(iv) How many photons would atomic disk receive within time duration calculated in (iii) above?\n(v) Can you explain how photoelectric effect was observed instantaneously?\n[Hint: Time calculated in part (iii) is from classical consideration and you may further take the target of surface area say 1 cm² and estimate what would happen?]",
+    "solutionSteps": [
+      "[1 mark] (i) N = Pλ/hc = 20 × 5 × 10⁻⁷/(6.63 × 10⁻³⁴ × 3 × 10⁸) ≈ 5.0 × 10¹⁹ photons per second",
+      "[1 mark] (ii) Photon energy hc/λ = 1240 eV nm/500 nm ≈ 2.48 eV > 2 eV, so photoelectric emission occurs.",
+      "[1 mark] (iii) Intensity at 2 m: 20/(4π × 2²) ≈ 0.40 W m⁻²; disk area π(1.5 × 10⁻¹⁰)² ≈ 7.1 × 10⁻²⁰ m², so the disk receives ≈ 2.8 × 10⁻²⁰ W; t = 2 eV/P = 3.2 × 10⁻¹⁹/2.8 × 10⁻²⁰ ≈ 11 s.",
+      "[1 mark] (iv) Photons reaching the disk per second = 5.0 × 10¹⁹ × 7.1 × 10⁻²⁰/(4π × 2²) ≈ 0.07; in 11 s it receives ≈ 0.8, i.e. about one photon.",
+      "[1 mark] (v) Energy arrives in whole photons: the first photon absorbed by an electron gives it 2.48 eV at once, so emission is instantaneous; over a 1 cm² surface about 10¹⁴ photons arrive each second, so emission starts immediately."
+    ],
+    "finalAnswer": "(i) ≈ 5.0 × 10¹⁹ s⁻¹ (ii) yes (2.48 eV > 2 eV) (iii) ≈ 11 s (classically) (iv) about one photon (v) energy is delivered in single photons, so emission is immediate",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 11, Q11.29 (LA)"
   },
   {
     "id": "C12P-EXEMP-11-mcq1-1",

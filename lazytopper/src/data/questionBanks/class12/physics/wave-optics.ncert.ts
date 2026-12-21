@@ -105,5 +105,26 @@ export const C12P_WAVE_OPTICS_NCERT: C12PRow[] = [
     "finalAnswer": "K/4",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 2, Ch 10, Exercise 10.5"
+  },
+  {
+    "id": "C12P-NCERT-10-ex-6",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-wave-optics",
+    "subtopic": "Young's double slit experiment and fringe width",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A beam of light consisting of two wavelengths, 650 nm and 520 nm, is used to obtain interference fringes in a Young's double-slit experiment.\n(a) Find the distance of the third bright fringe on the screen from the central maximum for wavelength 650 nm.\n(b) What is the least distance from the central maximum where the bright fringes due to both the wavelengths coincide?",
+    "solutionSteps": [
+      "[1 mark] (a) The nth bright fringe is at xₙ = nλD/d, so x₃ = 3 × 650 nm × D/d = 1950 nm × (D/d) (1.95 × 10⁻⁶ D/d m).",
+      "[1 mark] (b) The fringes coincide where n₁ × 650 = n₂ × 520, i.e. n₁/n₂ = 520/650 = 4/5; the least integers are n₁ = 4, n₂ = 5.",
+      "[1 mark] x = 4 × 650 nm × D/d = 2600 nm × (D/d) (2.6 × 10⁻⁶ D/d m)"
+    ],
+    "finalAnswer": "(a) 1950 nm × D/d; (b) 2600 nm × D/d",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Physics Part 2, Ch 10, Exercise 10.6"
   }
 ];

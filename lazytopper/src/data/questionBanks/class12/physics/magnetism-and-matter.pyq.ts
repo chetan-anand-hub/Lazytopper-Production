@@ -48,7 +48,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
       "[½ mark] (a) Ampere's circuital law: ∮B·dl = μ₀μr I(enclosed)",
       "[1 mark] B·2πr = μ₀μr (n·2πr) I, so B = μ₀μr nI",
       "[½ mark] (b) The material is paramagnetic",
-      "[1 mark] Field lines are drawn slightly crowded into (concentrated in) the material"
+      "[1 mark] Diagram: uniform field lines bending slightly into the paramagnetic piece (lines crowd into it, more lines pass through it than through an equal area outside)"
     ],
     "finalAnswer": "B = μ₀μr nI; paramagnetic",
     "isCompetencyBased": false,
@@ -59,9 +59,7 @@ export const C12P_MAGNETISM_AND_MATTER_PYQ: C12PRow[] = [
       "CBSE Board 2018 · 55/2 · Q11",
       "CBSE Board 2018 · 55/3 · Q19"
     ],
-    "solutionFigureSpec": "Uniform field lines slightly crowding into the paramagnetic piece.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Uniform field lines slightly crowding into the paramagnetic piece."
   },
   {
     "id": "C12P-PYQ-2019-55-1-1-20A",

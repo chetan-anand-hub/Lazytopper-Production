@@ -529,9 +529,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR: C12PRow[] = [
     ],
     "finalAnswer": "3.48 × 10⁴ C = 34.8 kC each of positive and negative charge; ordinary neutral matter contains enormous amounts of ± charge.",
     "isCompetencyBased": true,
-    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 1, Q1.20 (SA)",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 1, Q1.20 (SA)"
   },
   {
     "id": "C12P-EXEMP-1-sa-21",

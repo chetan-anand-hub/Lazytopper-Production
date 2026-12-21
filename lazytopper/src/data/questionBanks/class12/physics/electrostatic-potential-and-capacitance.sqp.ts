@@ -532,6 +532,207 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_SQP: C12PRow[] = [
     "solutionFigureSpec": "(i) Dipole: family of curved equipotential surfaces perpendicular to field lines, plane midway (equatorial) at zero potential; (ii) two like charges: closed oval surfaces around each charge merging into a figure-eight/outer ovals further away, with a saddle point midway."
   },
   {
+    "id": "C12P-SQP-2023-24-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Equipotential surfaces",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Which of the following is not the property of an equipotential surface?",
+    "options": [
+      "They do not cross each other.",
+      "The work done in carrying a charge from one point to another on an equipotential surface is zero.",
+      "For a uniform electric field, they are concentric spheres.",
+      "They can be imaginary spheres."
+    ],
+    "answer": "For a uniform electric field, they are concentric spheres.",
+    "solutionSteps": [
+      "[1 mark] Option C: For a uniform electric field, equipotential surfaces are parallel planes perpendicular to the field, not concentric spheres."
+    ],
+    "finalAnswer": "(c) For a uniform electric field, they are concentric spheres.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q1"
+  },
+  {
+    "id": "C12P-SQP-2023-24-15",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential energy of a system of charges and of a dipole in a field",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): An electron has a higher potential energy when it is at a location associated with a negative value of potential and has a lower potential energy when at a location associated with a positive potential.\nReason (R): Electrons move from a region of higher potential to a region of lower potential.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If Assertion is true but Reason is false.",
+    "solutionSteps": [
+      "[1 mark] Option C: Assertion is true (U = −eV), but Reason is false because electrons move from lower potential to higher potential."
+    ],
+    "finalAnswer": "(c) Assertion is true but Reason is false.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q15"
+  },
+  {
+    "id": "C12P-SQP-2023-24-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Potential due to a point charge, a dipole and a system of charges",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Charges (+q) and (−q) are placed at the points A and B respectively which are a distance 2L apart. C is the midpoint between A and B. What is the work done in moving a charge +Q along the semicircle CRD.",
+    "solutionSteps": [
+      "[1 mark] Potential at C: \\(V_{C}\\) = 0.",
+      "[1 mark] Potential at D: \\(V_{D}\\) = (1 / 4πε₀)[q / (3L) − q / L] = −q / (6πε₀L).",
+      "[1 mark] Work done W = Q(\\(V_{D}\\) − \\(V_{C}\\)) = −Qq / (6πε₀L)."
+    ],
+    "finalAnswer": "−Qq / (6πε₀L)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q23",
+    "requiresDiagram": true,
+    "diagramDescription": "Horizontal dashed line with points A, C, B, D in order; C is midpoint of AB (distance 2L); semicircle CRD centred at B with radius L"
+  },
+  {
+    "id": "C12P-SQP-2023-24-32A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Combination of capacitors in series and in parallel",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "i. Derive an expression for the capacitance of a parallel plate capacitor with air present between the two plates.\nii. Obtain the equivalent capacitance of the network shown in figure. For a 300 V supply, determine the charge on each capacitor.",
+    "solutionSteps": [
+      "[2 marks] (i) For two parallel plates of area A separated by distance d with charges +Q and −Q: field due to one plate E = σ / (2ε₀); total field between plates E = σ / ε₀ = Q / (Aε₀); potential difference V = Ed = Qd / (Aε₀); capacitance C = Q / V = ε₀A / d.",
+      "[1 mark] (ii) C₂ (200 pF) and C₃ (200 pF) in series give C₂₃ = 100 pF; C₂₃ in parallel with C₁ (100 pF) gives C₁₂₃ = 200 pF; C₁₂₃ in series with C₄ (100 pF) gives C_eq = 200/3 pF.",
+      "[½ mark] Charge on C₄: q₄ = (200/3)×10⁻¹² × 300 = 2×10⁻⁸ C; V₄ = q₄ / C₄ = 200 V.",
+      "[½ mark] Potential difference across C₁: V₁ = 300 − 200 = 100 V; charge on C₁: q₁ = 100×10⁻¹² × 100 = 1×10⁻⁸ C.",
+      "[1 mark] Potential difference across C₂ and C₃ series combination = 100 V, so 50 V each; charge on C₂ and C₃ each = 200×10⁻¹² × 50 = 1×10⁻⁸ C."
+    ],
+    "finalAnswer": "(i) C = ε₀A/d; (ii) C_eq = 200/3 pF; q₁ = q₂ = q₃ = 1×10⁻⁸ C, q₄ = 2×10⁻⁸ C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q32",
+    "requiresDiagram": true,
+    "diagramDescription": "Capacitor network connected to 300 V supply: C₁ = 100 pF in parallel with series combination of C₂ = 200 pF and C₃ = 200 pF, and this entire block in series with C₄ = 100 pF"
+  },
+  {
+    "id": "C12P-SQP-2023-24-32B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "i. A dielectric slab of thickness 't' is kept between the plates of a parallel plate capacitor with plate separation 'd' (t < d). Derive the expression for the capacitance of the capacitor.\nii. A capacitor of capacity C₁ is charged to the potential of V₀. On disconnecting with the battery, it is connected with an uncharged capacitor of capacity C₂ as shown in the adjoining figure. Find the ratio of energies before and after the connection of switch S.",
+    "solutionSteps": [
+      "[3 marks] (i) Derivation of capacitance with dielectric slab of thickness t (t < d) and dielectric constant K: field in air E₀ = σ/ε₀ over (d − t), field in dielectric E = E₀/K over t; V = E₀(d − t) + (E₀/K)t = (Q / Aε₀)(d − t + t/K); hence C = Q/V = ε₀A / [d − t(1 − 1/K)].",
+      "[½ mark] (ii) Initial energy before closing switch S: U_i = (1/2) C₁V₀².",
+      "[½ mark] After closing switch S, common potential V = (C₁V₀ + 0) / (C₁ + C₂) = C₁V₀ / (C₁ + C₂).",
+      "[½ mark] Final energy U_f = (1/2)(C₁ + C₂)V² = (1/2) C₁²V₀² / (C₁ + C₂).",
+      "[½ mark] Ratio of energies: U_f / U_i = C₁ / (C₁ + C₂) (or U_i / U_f = (C₁ + C₂) / C₁)."
+    ],
+    "finalAnswer": "(i) C = ε₀A / [d − t(1 − 1/K)]; (ii) U_before : U_after = (C₁ + C₂) : C₁",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q32",
+    "requiresDiagram": true,
+    "diagramDescription": "Two capacitors C₁ (charged to V₀, labelled C₁V₀) and C₂ connected in a closed loop through an open switch S"
+  },
+  {
+    "id": "C12P-SQP-2024-25-01",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Electric potential and potential difference",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A uniform electric field pointing in positive X-direction exists in a region. Let A be the origin, B be the point on the X-axis at x = +1 cm and C be the point on the Y-axis at y = +1 cm. Then the potential at points A, B and C satisfy.",
+    "options": [
+      "\\(V_{A}\\) < \\(V_{B}\\)",
+      "\\(V_{A}\\) > \\(V_{B}\\)",
+      "\\(V_{A}\\) < \\(V_{C}\\)",
+      "\\(V_{A}\\) > \\(V_{C}\\)"
+    ],
+    "answer": "\\(V_{A}\\) > \\(V_{B}\\)",
+    "solutionSteps": [
+      "[1 mark] Option B: In the direction of electric field, the electric potential decreases, so \\(V_{A}\\) > \\(V_{B}\\) (and \\(V_{A}\\) = \\(V_{C}\\))."
+    ],
+    "finalAnswer": "B",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q1"
+  },
+  {
+    "id": "C12P-SQP-2024-25-02",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Conductors, free charges and bound charges",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A conducting wire connects two charged conducting spheres of radii r₁ and r₂ such that they attain equilibrium with respect to each other. The distance of separation between the two spheres is very large as compared to either of their radii. The ratio of the magnitudes of the electric fields at the surfaces of the spheres of radii r₁ and r₂ is",
+    "options": [
+      "r₁ / r₂",
+      "r₂ / r₁",
+      "r₂² / r₁²",
+      "r₁² / r₂²"
+    ],
+    "answer": "r₂ / r₁",
+    "solutionSteps": [
+      "[1 mark] Option B: In equilibrium, potentials are equal (kq₁/r₁ = kq₂/r₂ ⇒ q₁/q₂ = r₁/r₂), so E₁/E₂ = (q₁/q₂)(r₂²/r₁²) = r₂/r₁."
+    ],
+    "finalAnswer": "B",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q2"
+  },
+  {
+    "id": "C12P-SQP-2024-25-23",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electrostatic-potential-and-capacitance",
+    "subtopic": "Parallel plate capacitor with and without a dielectric",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Find the expression for the capacitance of a parallel plate capacitor of plate area A and plate separation d when (I) a dielectric slab of thickness t and (II) a metallic slab of thickness t, where (t < d) are introduced one by one between the plates of the capacitor. In which case would the capacitance be more and why?",
+    "solutionSteps": [
+      "[½ mark] (I) Diagram: Parallel plate capacitor with plates +q and −q separated by d, dielectric slab of thickness t between them with induced charges −q_i and +q_i, showing E₀ in air gaps (d₁, d₂) and reduced field E inside slab.",
+      "[½ mark] Potential difference V = V₁ + V_t + V₂ = E₀d₁ + Et + E₀d₂",
+      "[½ mark] E = E₀ − E_i and K = E₀/E, E₀ = q/(Aε₀) ⇒ V = (q/Aε₀)[d − t + t/K]",
+      "[½ mark] C = q/V = ε₀A / (d − t + t/K)",
+      "[1 mark] (II) For a metallic slab K = ∞, so C = ε₀A / (d − t). Capacitance is more in the case of the metallic slab because its denominator (d − t) is smaller than (d − t + t/K) (since K → ∞ for a metal)."
+    ],
+    "finalAnswer": "(I) C = ε₀A / (d − t + t/K); (II) C = ε₀A / (d − t); Capacitance is more for the metallic slab",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q23",
+    "solutionFigureSpec": "Two vertical parallel plates separated by distance d, left plate labelled +q and right plate −q. A rectangular dielectric slab of thickness t sits between them with induced surface charges −q_i (left) and +q_i (right). Horizontal arrows show E₀ in air gaps d₁ and d₂, and E inside thickness t."
+  },
+  {
     "id": "C12P-SQP-2025-26-01",
     "classLevel": "12",
     "subject": "Physics",

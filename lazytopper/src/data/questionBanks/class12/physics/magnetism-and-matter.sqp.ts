@@ -76,6 +76,32 @@ export const C12P_MAGNETISM_AND_MATTER_SQP: C12PRow[] = [
     "diagramDescription": "Two uniform magnetic fields: in specimen (a) the field lines are repelled and bend away from the block (expelled); in specimen (b) the field lines are drawn into and concentrated inside the block."
   },
   {
+    "id": "C12P-SQP-2023-24-06",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-magnetism-and-matter",
+    "subtopic": "Para-, dia- and ferromagnetic substances",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The relative magnetic permeability of a substance X is slightly less than unity and that of substance Y is slightly more than unity, then",
+    "options": [
+      "X is paramagnetic and Y is ferromagnetic",
+      "X is diamagnetic and Y is ferromagnetic",
+      "X and Y both are paramagnetic",
+      "X is diamagnetic and Y is paramagnetic"
+    ],
+    "answer": "X is diamagnetic and Y is paramagnetic",
+    "solutionSteps": [
+      "[1 mark] Option D: Diamagnetic substances have \\(μ_{r}\\) slightly less than 1, and paramagnetic substances have \\(μ_{r}\\) slightly greater than 1."
+    ],
+    "finalAnswer": "(d) X is diamagnetic and Y is paramagnetic",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q6"
+  },
+  {
     "id": "C12P-SQP-2025-26-12",
     "classLevel": "12",
     "subject": "Physics",

@@ -7,6 +7,7 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12P-NCERT-10-ex-2": 2,
   "C12P-NCERT-10-ex-3": 2,
   "C12P-NCERT-10-ex-5": 3,
+  "C12P-NCERT-10-ex-6": 5,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

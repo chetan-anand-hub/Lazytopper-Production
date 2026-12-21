@@ -446,9 +446,7 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q36",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of terminal voltage V (volts, 1.4 to 5.6) versus current I (amperes, 0 to 2.0): a straight line falling from 5.6 V at I = 0 to 0 V at I = 2.0 A.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "diagramDescription": "Graph of terminal voltage V (volts, 1.4 to 5.6) versus current I (amperes, 0 to 2.0): a straight line falling from 5.6 V at I = 0 to 0 V at I = 2.0 A."
   },
   {
     "id": "C12P-SQP-2022-23-03",
@@ -522,6 +520,154 @@ export const C12P_CURRENT_ELECTRICITY_SQP: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q32",
     "solutionFigureSpec": "Wheatstone bridge: four resistors P, Q, R, S in a diamond with galvanometer G across the middle junctions and a cell across the other two; currents labelled I₁, I₂, I_g = 0 at balance."
+  },
+  {
+    "id": "C12P-SQP-2023-24-20",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Temperature dependence of resistance",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A heating element using nichrome connected to a 230 V supply draws an initial current of 3.2 A which settles after a few seconds to a steady value of 2.8 A. What is the steady temperature of the heating element if the room temperature is 27.0 °C and the temperature coefficient of resistance of nichrome is 1.70×10⁻⁴ °C⁻¹?",
+    "solutionSteps": [
+      "[½ mark] Given V = 230 V, I₀ = 3.2 A, I = 2.8 A, T₀ = 27 °C, α = 1.70×10⁻⁴ °C⁻¹; using R = R₀(1 + α ΔT).",
+      "[½ mark] V/I = (V/I₀)(1 + α ΔT).",
+      "[1 mark] Solving gives ΔT = 840 °C, so T = 840 + 27 = 867 °C."
+    ],
+    "finalAnswer": "867 °C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q20"
+  },
+  {
+    "id": "C12P-SQP-2023-24-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Wheatstone bridge",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A wire of uniform cross-section and resistance 4 Ω is bent in the shape of square ABCD. Point A is connected to a point P on DC by a wire AP of resistance 1 Ω. When a potential difference is applied between A and C, the points B and P are seen to be at the same potential. What is the resistance of the part DP?",
+    "solutionSteps": [
+      "[1½ mark] Each side of square ABCD has resistance 1 Ω. Let resistance of DP = x, so PC = 1 − x. Branch ADP (resistance 1 + x) is in parallel with AP (1 Ω), giving equivalent resistance between A and P as [(1 + x) × 1] / (1 + x + 1) = (1 + x) / (2 + x), forming a Wheatstone bridge ABCP.",
+      "[1½ mark] Since B and P are at the same potential (balanced bridge), 1 / 1 = [(1 + x) / (2 + x)] / (1 − x), solving gives x = (√2 − 1) ohm."
+    ],
+    "finalAnswer": "(√2 − 1) Ω",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q25",
+    "requiresDiagram": true,
+    "diagramDescription": "Square ABCD made of wire with point P on side DC and a diagonal wire connecting A to P",
+    "solutionFigureSpec": "Three-step equivalent circuit reduction: (1) Square ABCD with 1 Ω on AB, BC, AD; x on DP; (1 − x) on PC; 1 Ω on AP. (2) Parallel combination of (1 + x) and 1 Ω between A and P. (3) Standard diamond Wheatstone bridge with vertices A (left), B (top), C (right), P (bottom), arms AB = 1 Ω, BC = 1 Ω, AP = (1 + x)/(2 + x), PC = 1 − x."
+  },
+  {
+    "id": "C12P-SQP-2024-25-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Resistivity and conductivity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "If copper wire is stretched to make its radius decrease by 0.1%, then the percentage change in its resistance is approximately",
+    "options": [
+      "−0.4%",
+      "+0.8%",
+      "+0.4%",
+      "+0.2%"
+    ],
+    "answer": "+0.4%",
+    "solutionSteps": [
+      "[1 mark] Option C: For constant volume, R ∝ 1/r⁴, so ΔR/R = −4(Δr/r) = −4(−0.1%) = +0.4%."
+    ],
+    "finalAnswer": "C",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q12"
+  },
+  {
+    "id": "C12P-SQP-2024-25-21",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Drift velocity, mobility and their relation with current",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "A cylindrical conductor of length l and cross-section area A is connected to a DC source. Under the influence of electric field set up due to source, the free electrons begin to drift in the opposite direction of the electric field.\n(I) Draw the curve showing the dependency of drift velocity on relaxation time.\n(II) If the DC source is replaced by a source whose current changes its magnitude with time such that I = I₀ sin 2πνt, where ν is the frequency of variation of current, then determine the average drift velocity of the free electrons over one complete cycle.",
+    "solutionSteps": [
+      "[1 mark] (I) Diagram: Straight line passing through the origin with positive slope on a graph of Drift Velocity (v_d) on the y-axis vs Relaxation Time (τ) on the x-axis, showing v_d = (eE/m)τ (v_d ∝ τ).",
+      "[½ mark] (II) Alternating current changes direction every half cycle.",
+      "[½ mark] So average drift velocity over one complete cycle is zero."
+    ],
+    "finalAnswer": "(I) Straight line through origin (v_d ∝ τ); (II) Zero",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q21",
+    "solutionFigureSpec": "2D graph with horizontal axis labelled 'Relaxation Time (τ)' and vertical axis labelled 'Drift Velocity (v_d)'. A straight line starts at the origin (0,0) and slopes upward linearly to the right, annotated with v_d = eEτ/m."
+  },
+  {
+    "id": "C12P-SQP-2024-25-31A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Temperature dependence of resistance",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(I) a) Write two limitations of ohm's law. Plot their I-V characteristics.\nb) A heating element connected across a battery of 100 V having an internal resistance of 1 Ω draws an initial current of 10 A at room temperature 20.0 °C which settles after a few seconds to a steady value. What is the power consumed by battery itself after the steady temperature of 320.0 °C is attained? Temperature coefficient of resistance averaged over the temperature range involved is 3.70 × 10⁻⁴ °C⁻¹.",
+    "solutionSteps": [
+      "[½ mark] (a) Limitation 1: V ceases to be proportional to I (for example at large currents, when the conductor heats up)",
+      "[½ mark] Diagram: V against I bending away from the straight (ohmic) line at large I",
+      "[½ mark] Limitation 2: the relation between V and I depends on the sign of V (for example a p-n junction diode)",
+      "[½ mark] Diagram: I-V characteristic of a diode: large current for one polarity, almost none for the other",
+      "[½ mark] (b) I = ε / (R₀ + r) ⇒ R₀ = ε/I − r = 100/10 − 1 = 9 Ω",
+      "[½ mark] At 320 °C, R = R₀(1 + αΔT)",
+      "[½ mark] R = 9(1 + 3.7 × 10⁻⁴ × 300) = 10 Ω",
+      "[½ mark] Power consumed by cell P = I'² r = (ε / (R + r))² r",
+      "[1 mark] P = (100 / 11)² × 1 = 82.64 W"
+    ],
+    "finalAnswer": "(b) 82.64 W",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q31",
+    "solutionFigureSpec": "Two I-V graphs: (1) V vs I curve bending away from a dashed straight line at higher I; (2) Diode I-V curve showing sharp rise in forward bias (first quadrant) and tiny current in reverse bias (third quadrant)."
+  },
+  {
+    "id": "C12P-SQP-2024-25-31B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-current-electricity",
+    "subtopic": "Wheatstone bridge",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(II) a) Using Kirchhoff's laws obtain the equation of the balanced state in Wheatstone bridge.\nb) A wire of uniform cross-section and resistance of 12 Ω is bent in the shape of circle as shown in the figure. A resistance of 10 Ω is connected to diametrically opposite ends C and D. A battery of emf 8 V is connected between A and B. Determine the current flowing through arm AD.",
+    "solutionSteps": [
+      "[½ mark] (a) Diagram: Wheatstone bridge circuit with resistors P, Q, R, S, galvanometer G between B and D, currents I₁, I₂, I_g, and battery with key K.",
+      "[½ mark] Applying Kirchhoff's II law to mesh ABDA: I₁P + \\(I_{g}\\)G − I₂R = 0",
+      "[1 mark] Applying Kirchhoff's II law to mesh BCDB: (I₁ − I_g)Q − (I₂ + I_g)S − \\(I_{g}\\)G = 0",
+      "[½ mark] At balance, I_g = 0, giving I₁P = I₂R and I₁Q = I₂S",
+      "[½ mark] Dividing the two equations: P/Q = R/S",
+      "[1 mark] (b) Resistance per unit angle = 12/360°; arcs AC and CB (120° each) have 4 Ω each, arcs AD and DB (60° each) have 2 Ω each. Since 4/4 = 2/2, it is a balanced Wheatstone bridge so no current flows through the 10 Ω resistor.",
+      "[1 mark] \\(V_{\\mathrm{AB}}\\) = 8 V across arm ADB (2 Ω + 2 Ω = 4 Ω), hence current through arm AD = 8/4 = 2 A."
+    ],
+    "finalAnswer": "(a) P/Q = R/S; (b) 2 A",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q31",
+    "requiresDiagram": true,
+    "diagramDescription": "Circular wire of total resistance 12 Ω with 10 Ω resistor across diameter CD, points A and B at 60° on either side of OD, and an 8 V battery connected between A and B.",
+    "solutionFigureSpec": "Two circuit diagrams: (1) Standard Wheatstone bridge ABCD with P, Q, R, S, galvanometer G, and currents labelled; (2) Equivalent bridge for part (b) with 4 Ω, 4 Ω in upper branches, 2 Ω, 2 Ω in lower branches, 10 Ω across CD, and 8 V battery across AB."
   },
   {
     "id": "C12P-SQP-2025-26-02",

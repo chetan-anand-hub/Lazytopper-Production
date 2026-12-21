@@ -745,7 +745,8 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
       "[1 mark] Work done on q₂ against the external field = q₂V(r₂).",
       "[½ mark] Work done on q₂ against the field of q₁ = q₁q₂/(4πε₀r₁₂).",
       "[½ mark] Potential energy = total work done = q₁V(r₁) + q₂V(r₂) + q₁q₂/(4πε₀r₁₂).",
-      "[1 mark] (b) Concentric spherical equipotential surfaces with radial field lines directed inward.",
+      "[½ mark] (b) Diagram: concentric spherical equipotential surfaces (circles in the plane of the paper) centred on the charge −q",
+      "[½ mark] Labels: electric field lines drawn radially inward towards −q, perpendicular to every equipotential surface, with arrows",
       "[½ mark] (c) W = k(q₁q₂ + q₁q₃ + q₂q₃)/r with r = 0.1 m",
       "[½ mark] = 9×10⁹ × 10⁻¹² × (−1 + 2 − 2)/0.1 = −9×10⁻² J"
     ],
@@ -754,9 +755,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_PYQ: C12PRow[] = [
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2020 · 55/1/1 · Q35B",
-    "solutionFigureSpec": "Concentric circles (spheres) around a negative charge with field lines drawn radially inward.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Concentric circles (spheres) around a negative charge with field lines drawn radially inward."
   },
   {
     "id": "C12P-PYQ-2020-55-1-2-26",

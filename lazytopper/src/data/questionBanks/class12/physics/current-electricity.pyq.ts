@@ -1461,7 +1461,8 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A wire of length L₀ has a resistance R₀. It is gradually stretched till its length becomes 1.5 L₀.\n(a) Plot the graph showing variation of its resistance R with its length l during stretching.\n(b) What will be its resistance when its length becomes 1.5 L₀ ?",
     "solutionSteps": [
-      "[1 mark] (a) R = ρl/A = ρl²/V (volume V constant), so R ∝ l². Diagram: R versus l is a parabola through the origin.",
+      "[½ mark] (a) R = ρl/A = ρl²/V (volume V constant while stretching), so R ∝ l²",
+      "[½ mark] Diagram: graph of R against l: a parabola (R ∝ l²) rising from (L₀, R₀) to (1.5 L₀, 2.25 R₀)",
       "[1 mark] (b) R ∝ l², so for l = 1.5 L₀: R = (1.5)² R₀ = 2.25 R₀"
     ],
     "finalAnswer": "(b) 2.25 R₀",
@@ -1470,9 +1471,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2020 · 55/4/3 · Q23",
     "solutionFigureSpec": "Graph of R (y) against l (x, from L₀ to 1.5L₀): upward-curving parabola R = (R₀/L₀²) l², passing through (L₀, R₀) and (1.5L₀, 2.25R₀).",
-    "keyNote": "Official CBSE key differs: 4 R₀",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "keyNote": "Official CBSE key differs: 4 R₀"
   },
   {
     "id": "C12P-PYQ-2020-55-5-1-12",
@@ -2116,18 +2115,16 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A potential difference 'V' is applied across a load resistor of resistance R. V and R can be varied. If the current that flows in the circuit is I, draw a plot showing the variation of power consumed by the resistor as a function of :\n(a) R, keeping V constant\n(b) I, keeping R constant\n(c) V, keeping R constant",
     "solutionSteps": [
-      "[1 mark] (a) P = V²/R at constant V: a hyperbola falling as R increases",
-      "[1 mark] (b) P = I²R at constant R: a parabola through the origin rising with I",
-      "[1 mark] (c) P = V²/R at constant R: a parabola through the origin rising with V"
+      "[1 mark] (a) Diagram: P against R at constant V (P = V²/R): a rectangular hyperbola falling as R increases",
+      "[1 mark] (b) Diagram: P against I at constant R (P = I²R): a parabola through the origin rising with I",
+      "[1 mark] (c) Diagram: P against V at constant R (P = V²/R): a parabola through the origin rising with V"
     ],
     "finalAnswer": "(a) P ∝ 1/R; (b) P ∝ I²; (c) P ∝ V²",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/3/2",
     "sourcePaper": "CBSE Board 2023 · 55/3/2 · Q30",
-    "solutionFigureSpec": "Three graphs of P: (a) P versus R - a decreasing hyperbola; (b) P versus I - a rising parabola from the origin; (c) P versus V - a rising parabola from the origin.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Three graphs of P: (a) P versus R - a decreasing hyperbola; (b) P versus I - a rising parabola from the origin; (c) P versus V - a rising parabola from the origin."
   },
   {
     "id": "C12P-PYQ-2023-55-3-3-01",
@@ -2385,17 +2382,15 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "A cell of emf E and internal resistance r is connected to a variable resistance R. Draw plots showing the variation of (a) terminal voltage V with R, and (b) V with current I, in the circuit.",
     "solutionSteps": [
-      "[1 mark] (a) V = ER/(R + r): V rises with R and approaches E as R → ∞ (curve concave downward, starting from zero)",
-      "[1 mark] (b) V = E − Ir: a straight line of negative slope (−r) with intercept E on the V axis"
+      "[1 mark] (a) Diagram: V = ER/(R + r) against R: a curve rising from zero and approaching E as R → ∞ (concave downward)",
+      "[1 mark] (b) Diagram: V = E − Ir against I: a straight line of negative slope (−r) from intercept E on the V axis to E/r on the I axis"
     ],
     "finalAnswer": "(a) V increases with R towards E; (b) V = E − Ir (straight line)",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2023 · 55/4/3 · Q22",
-    "solutionFigureSpec": "(a) V versus R: a curve rising from the origin and approaching the horizontal line V = E. (b) V versus I: a straight line falling from E on the V axis to the I axis at E/r.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "(a) V versus R: a curve rising from the origin and approaching the horizontal line V = E. (b) V versus I: a straight line falling from E on the V axis to the I axis at E/r."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-17",
@@ -4144,9 +4139,7 @@ export const C12P_CURRENT_ELECTRICITY_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2025 · 55/4/1 · Q22A",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of current I (A) against t (s): a rectangular pulse of height 2.0 A from t = 1 to 2 s (Q₁) and a triangular rising line from 0 at t = 4 s to 1.5 A at t = 6 s (Q₂).",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "diagramDescription": "Graph of current I (A) against t (s): a rectangular pulse of height 2.0 A from t = 1 to 2 s (Q₁) and a triangular rising line from 0 at t = 4 s to 1.5 A at t = 6 s (Q₂)."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-22B",

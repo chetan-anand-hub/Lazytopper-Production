@@ -348,7 +348,10 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "6 cm",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q7"
+    "sourcePaper": "CBSE Additional Practice Questions 2023-24 · Set 2 · Q7",
+    "alsoIn": [
+      "CBSE Sample Question Paper 2024-25 · Q9"
+    ]
   },
   {
     "id": "C12P-APQ-2023-24-S2-27",
@@ -830,16 +833,15 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A small piece of paper is stuck on the surface of the glass sphere of radius 10 cm and refractive index 1.5. The paper is viewed from diametrically opposite side.\na. Represent the image formation using a ray diagram.\nb. Determine the image position.",
     "solutionSteps": [
-      "[1 mark] a. Diagram: Draw the glass sphere (n₁) in air (n₂) with centre C, object O on the left surface, and viewing surface P on the right; a ray from O refracts away from the normal at the right surface towards the eye and is traced back to form virtual image I to the left of O, with u and v labelled.",
-      "[1 mark] b. Using n₂/v − n₁/u = (n₂ − n₁)/R with u = −20 cm, R = −10 cm, n₁ = 1.5, n₂ = 1.",
+      "[½ mark] (a) Diagram: glass sphere (centre C) with the paper (object O) on the left surface and the eye on the right; a ray from O refracts at the right surface away from the normal and, traced back, meets the axis at the virtual image I to the left of O",
+      "[½ mark] Labels: O, I, C, P (pole of the viewing surface), n₁ = 1.5 inside, n₂ = 1 outside, normal CP-line dotted, u = PO and v = PI",
+      "[1 mark] (b) Using n₂/v − n₁/u = (n₂ − n₁)/R with u = −20 cm, R = −10 cm, n₁ = 1.5, n₂ = 1.",
       "[1 mark] Substituting and calculating: 1/v = −1/40 ⇒ v = −40 cm; the image is formed 20 cm behind the glass ball."
     ],
     "finalAnswer": "v = −40 cm (20 cm behind the glass ball)",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q127",
-    "solutionFigureSpec": "Glass sphere (n₁) surrounded by air (n₂) with horizontal principal axis passing through object O on the left surface, centre C, and pole P on the right surface, with an eye on the right. One ray goes straight along OCP; a second ray from O travels upward-right inside the sphere, meets the right surface, and bends away from the dotted normal from C towards the eye. Extending the refracted ray backward intersects the axis at virtual image I to the left of O. Mark object distance u (OP) and image distance v (IP).",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Glass sphere (n₁ = 1.5) in air (n₂ = 1), horizontal principal axis through object O on the left surface, centre C and pole P on the right surface; eye at the right. Ray 1: from O along the axis through C and P, undeviated (arrow to the right). Ray 2: from O upward-right inside the sphere to a point on the right surface; dotted normal from C through that point; the refracted ray bends away from the normal and goes to the eye (arrow). Dashed backward extension of ray 2 meets the axis at I, to the left of O. Mark u (from P to O) = 20 cm and v (from P to I) = 40 cm."
   },
   {
     "id": "C12P-CFPQ1-128",
@@ -1224,15 +1226,14 @@ export const C12P_RAY_OPTICS_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A thin convex and a thin concave lens are placed along the same axis on an optical bench. A parallel beam of light falls on the convex lens. The distance d between the two lens is adjusted by moving the concave lens so that the light emerging out of the concave lens is parallel.\n(a) Draw a suitable ray diagram to represent the flow of light through the lens system.\n(b) State the condition that ensures that the emergent beam is parallel. If the focal length (convex) = 20 cm and focal length (concave) = 8 cm, find d.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram & (b) Condition: Draw a convex lens and a concave lens coaxially separated by distance d, with parallel rays incident on the convex lens converging towards its focus (dashed extensions meeting at the common focus F behind the concave lens) and emerging parallel from the concave lens; for the emergent beam to be parallel, the rays coming from the convex lens must virtually meet at the focus of the concave lens.",
+      "[½ mark] (a) Diagram: convex lens L₁ and concave lens L₂ on a common axis, separated by d; parallel rays converge after L₁ towards F (dashed beyond L₂) and leave L₂ parallel to the axis",
+      "[½ mark] (b) Condition: the point towards which the convex lens converges the rays (its focus) must coincide with the focus of the concave lens on the far side.",
       "[1 mark] Distance d = \\(f_{\\mathrm{convex}}\\) − \\(f_{\\mathrm{concave}}\\) = 20 − 8 = 12 cm."
     ],
     "finalAnswer": "12 cm",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q161",
-    "solutionFigureSpec": "Horizontal principal axis with a thin convex lens on the left and a thin concave lens on the right separated by distance d. Two rays parallel to the principal axis enter the convex lens from the left, refract towards the axis, strike the concave lens, and emerge parallel to the principal axis on the right. Dashed extensions of the converging rays between the lenses meet at a point F on the principal axis to the right of the concave lens. Label distance from convex lens to F as \\(f_{\\mathrm{convex}}\\), distance from concave lens to F as \\(f_{\\mathrm{concave}}\\), and distance between the two lenses as d.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Horizontal principal axis; thin convex lens L₁ on the left and thin concave lens L₂ on the right, separated by d. Two incident rays (arrows) parallel to the axis enter L₁, refract towards the axis and strike L₂; dashed extensions of these converging rays meet at F on the axis to the right of L₂. After L₂ both rays emerge parallel to the axis (arrows). Mark f₁ = 20 cm from L₁ to F, f₂ = 8 cm from L₂ to F and d = 12 cm between the lenses."
   },
   {
     "id": "C12P-CFPQ2-162",

@@ -184,6 +184,131 @@ export const C12P_ATOMS_SQP: C12PRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q30"
   },
   {
+    "id": "C12P-SQP-2023-24-04",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "When alpha particles are sent through a thin gold foil, most of them go straight through the foil, because",
+    "options": [
+      "alpha particles are positively charged",
+      "the mass of an alpha particle is more than the mass of an electron",
+      "most of the part of an atom is empty space",
+      "alpha particles move with high velocity"
+    ],
+    "answer": "most of the part of an atom is empty space",
+    "solutionSteps": [
+      "[1 mark] Option C: Most of the part of an atom is empty space, so most alpha particles pass straight through undeflected."
+    ],
+    "finalAnswer": "(c) most of the part of an atom is empty space",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q4"
+  },
+  {
+    "id": "C12P-SQP-2023-24-12",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The energy of an electron in nth orbit of hydrogen atom is Eₙ = −13.6/n² eV. The negative sign of energy indicates that",
+    "options": [
+      "electron is free to move.",
+      "electron is bound to the nucleus.",
+      "kinetic energy of electron is equal to potential energy of electron.",
+      "atom is radiating energy."
+    ],
+    "answer": "electron is bound to the nucleus.",
+    "solutionSteps": [
+      "[1 mark] Option B: Negative total energy indicates that the electron is bound to the nucleus."
+    ],
+    "finalAnswer": "(b) electron is bound to the nucleus.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q12"
+  },
+  {
+    "id": "C12P-SQP-2023-24-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Bohr model of the hydrogen atom",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "The total energy of an electron in the first excited state of the hydrogen atom is about −3.4 eV.\na. What is the kinetic energy of the electron in this state?\nb. What is the potential energy of the electron in this state?\nc. Which of the answers above would change if the choice of the zero of potential energy is changed?",
+    "solutionSteps": [
+      "[1 mark] Using K = −E, (a) K = 3.4 eV.",
+      "[1 mark] Using U = −2K, (b) U = −6.8 eV.",
+      "[1 mark] (c) The kinetic energy of the electron will not change. The value of potential energy and consequently, the value of total energy of the electron will change."
+    ],
+    "finalAnswer": "(a) 3.4 eV; (b) −6.8 eV; (c) Potential energy (and total energy) would change; kinetic energy would not change.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q24"
+  },
+  {
+    "id": "C12P-SQP-2024-25-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Alpha-particle scattering and Rutherford's model",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The distance of closest approach of an alpha particle is d when it moves with a speed V towards a nucleus. Another alpha particle is projected with higher energy such that the new distance of the closest approach is d/2. What is the speed of projection of the alpha particle in this case?",
+    "options": [
+      "V/2",
+      "√2 V",
+      "2 V",
+      "4 V"
+    ],
+    "answer": "√2 V",
+    "solutionSteps": [
+      "[1 mark] Option B: Distance of closest approach d ∝ 1/V², so d/2 corresponds to V₂²/V₁² = 2 ⇒ V₂ = √2 V."
+    ],
+    "finalAnswer": "B",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q8"
+  },
+  {
+    "id": "C12P-SQP-2024-25-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-atoms",
+    "subtopic": "Hydrogen line spectra (qualitative)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): In a hydrogen atom there is only one electron but its emission spectrum shows many lines.\nReason (R): In a given sample of hydrogen there are many atoms each containing one electron; hence many electrons in different atoms may be in different orbits so many transitions from higher to lower orbits are possible.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+    "solutionSteps": [
+      "[1 mark] Option A: Both Assertion and Reason are true and Reason is the correct explanation of Assertion."
+    ],
+    "finalAnswer": "A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q14"
+  },
+  {
     "id": "C12P-SQP-2025-26-07",
     "classLevel": "12",
     "subject": "Physics",

@@ -30,9 +30,12 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12P-NCERT-1-ex-14": 2,
   "C12P-NCERT-1-ex-15": 2,
   "C12P-NCERT-1-ex-16": 3,
+  "C12P-NCERT-1-ex-17": 3,
+  "C12P-NCERT-1-ex-18": 2,
   "C12P-NCERT-1-ex-19": 3,
   "C12P-NCERT-1-ex-20": 3,
   "C12P-NCERT-1-ex-21": 3,
+  "C12P-NCERT-1-ex-22": 2,
   "C12P-NCERT-1-ex-23": 5,
 };
 

@@ -406,7 +406,10 @@ export const C12P_RAY_OPTICS_NCERT: C12PRow[] = [
     ],
     "finalAnswer": "(a) u₀ = −2.5 cm, magnifying power 20 (b) u₀ ≈ −2.59 cm, magnifying power 13.5",
     "isCompetencyBased": false,
-    "sourcePaper": "NCERT Physics Part 2, Ch 9, Exercise 9.11"
+    "sourcePaper": "NCERT Physics Part 2, Ch 9, Exercise 9.11",
+    "alsoIn": [
+      "CBSE Sample Question Paper 2024-25 · Q33"
+    ]
   },
   {
     "id": "C12P-NCERT-9-ex-12",

@@ -325,3 +325,4 @@ names the other paper(s); the copy is listed here.
 | C12P-SQP-2022-23-21B | CBSE Sample Question Paper 2022-23 · Q21 | out of the 2026-27 syllabus: PHYS-INGEST-3: Quantitative hydrogen spectral series (Rydberg formula / series-limit wavelengths): the 2026-27 list treats hydrogen line spectra qualitatively only (same call as PHYS-NCERT-EXEMP-1, coordinator ruling 20 Dec 2026) |
 | C12P-SQP-2022-23-35 | CBSE Sample Question Paper 2022-23 · Q35 | out of the 2026-27 syllabus: Out of 2026-27 syllabus (LED / optoelectronic devices deleted). |
 | C12P-SQP-2022-23-35B | CBSE Sample Question Paper 2022-23 · Q35 | out of the 2026-27 syllabus: Case is LED-based; flagged out of syllabus as a whole. |
+| C12P-SQP-2024-25-03 | CBSE Sample Question Paper 2024-25 · Q3 | duplicate of C12P-SQP-2022-23-05 (similarity 0.952) |

@@ -135,17 +135,16 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     "questionText": "State the conditions of total internal reflection. Refractive indices of the given prism material for Red, Blue and Green colors are respectively 1.39, 1.48 and 1.42 respectively. Trace the path of rays through the prism.",
     "solutionSteps": [
       "[1 mark] Conditions: light travels from a denser to a rarer medium and the angle of incidence exceeds the critical angle (sin i_c = 1/μ)",
-      "[1 mark] Critical angles: red sin⁻¹(1/1.39) ≈ 46°, green ≈ 44.8°, blue ≈ 43°",
-      "[1 mark] Incidence at face AC is 45°: this exceeds the critical angle for blue and green, so they undergo TIR, while red (i < 46°) refracts out of the prism"
+      "[1 mark] Critical angles: red sin⁻¹(1/1.39) ≈ 46°, green sin⁻¹(1/1.42) ≈ 44.8°, blue sin⁻¹(1/1.48) ≈ 42.5°; the angle of incidence on face AC is 45°",
+      "[½ mark] 45° exceeds the critical angle for green and blue, so they are totally reflected at AC; it is less than 46° for red, so red refracts out through AC",
+      "[½ mark] Diagram: rays R, G and B enter face AB normally and go straight to AC; ray R leaves through AC bending away from the normal; rays G and B are totally reflected at AC, turn through 90°, meet BC normally and emerge undeviated"
     ],
     "finalAnswer": "Blue and green are totally reflected; red is refracted out",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q31",
     "requiresDiagram": true,
     "diagramDescription": "Right-angled prism ABC (angle 45° at C): three parallel rays G, B, R incident normally on face AB, meeting hypotenuse AC at 45°.",
-    "solutionFigureSpec": "Prism ABC: red ray emerges through AC bending away from the normal; green and blue rays are totally reflected at AC and leave through BC.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Right-angled prism ABC (90° at B, 45° at A and C), face AB vertical. Three parallel horizontal rays labelled R (red), G (green) and B (blue) enter AB normally, undeviated, and meet the hypotenuse AC at 45°; the normal at AC drawn dotted. Ray R: arrow continuing out through AC into air, bent away from the normal (angle of refraction > 45°). Rays G and B: arrows reflected at AC (angle of reflection 45°), travelling down to face BC, meeting it normally and emerging undeviated below BC. Label 'TIR' at the reflection points."
   },
   {
     "id": "C12P-SQP-2019-20-32B",
@@ -497,6 +496,214 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     "finalAnswer": "See steps",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q34"
+  },
+  {
+    "id": "C12P-SQP-2023-24-16",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Total internal reflection and optical fibres",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Assertion (A): Propagation of light through an optical fibre is due to total internal reflection taking place at the core-cladding interface.\nReason (R): Refractive index of the material of the cladding of the optical fibre is greater than that of the core.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If Assertion is true but Reason is false.",
+    "solutionSteps": [
+      "[1 mark] Option C: Assertion is true, but Reason is false because the refractive index of the core must be greater than that of the cladding for total internal reflection."
+    ],
+    "finalAnswer": "(c) Assertion is true but Reason is false.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q16"
+  },
+  {
+    "id": "C12P-SQP-2023-24-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Refraction through a prism",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A ray of monochromatic light passes through an equilateral glass prism in such a way that the angle of incidence is equal to the angle of emergence and each of these angles is 3/4 times the angle of the prism. Determine the angle of deviation and the refractive index of the glass prism.",
+    "solutionSteps": [
+      "[1 mark] Here angle of prism A = 60°, i = e = (3/4)A = (3/4) × 60° = 45°; under this condition deviation is minimum, so D_m = 2i − A = 2 × 45° − 60° = 30°.",
+      "[1 mark] Refractive index n = sin((A + D_m)/2) / sin(A/2) = sin((60° + 30°)/2) / sin(60°/2) = sin 45° / sin 30° = (1/√2) / (1/2) = √2."
+    ],
+    "finalAnswer": "Angle of deviation = 30°, refractive index = √2",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q19"
+  },
+  {
+    "id": "C12P-SQP-2023-24-21A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Show that the least possible distance between an object and its real image in a convex lens is 4f, where f is the focal length of the lens.",
+    "solutionSteps": [
+      "[½ mark] Let d be the distance between object O and real image I, with image distance v = x and object distance u = −(d − x); using 1/f = 1/v − 1/u.",
+      "[½ mark] 1/f = 1/x + 1/(d − x) = d / [x(d − x)], giving x² − dx + fd = 0.",
+      "[½ mark] Solving for x: x = [d ± √(d² − 4fd)] / 2.",
+      "[½ mark] For real roots of x, d² − 4fd ≥ 0, hence d ≥ 4f."
+    ],
+    "finalAnswer": "d ≥ 4f (least distance is 4f)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q21",
+    "solutionFigureSpec": "Ray diagram of a convex lens on a horizontal principal axis with point object O on the left and real image I on the right. Distance from O to lens labelled (d − x), distance from lens to I labelled x, and total distance from O to I labelled d. Two rays from O refract through the lens and converge at I."
+  },
+  {
+    "id": "C12P-SQP-2023-24-21B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Astronomical telescopes (refracting and reflecting)",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In an astronomical telescope in normal adjustment a straight black line of length L is drawn on the objective lens. The eyepiece forms a real image of this line whose length is l. What is the angular magnification of the telescope?",
+    "solutionSteps": [
+      "[1 mark] For normal adjustment, distance between objective and eyepiece is f_o + f_e. Taking the line on the objective as object for the eyepiece: u = −(f_o + f_e) and f = f_e; using 1/v − 1/[−(f_o + f_e)] = 1/f_e gives v = [(f_o + f_e) / f_o] f_e.",
+      "[½ mark] Linear magnification of eyepiece = |v/u| = (image size)/(object size) = f_e / f_o = l / L.",
+      "[½ mark] Angular magnification of telescope M = f_o / f_e = L / l."
+    ],
+    "finalAnswer": "L / l",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q21"
+  },
+  {
+    "id": "C12P-SQP-2023-24-30",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Combination of thin lenses in contact",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Read the following paragraph and answer the questions that follow.\nTypes of Lenses and their combination\nA convex or converging lens is thicker at the centre than at the edges. It converges a beam of light on refraction through it. It has a real focus. Convex lens is of three types: Double convex lens, Plano convex lens and Concavo-convex lens.\nConcave lens is thinner at the centre than at the edges. It diverges a beam of light on refraction through it. It has a virtual focus. Concave lenses are of three types: Double concave lens, Plano concave lens and Convexo-concave lens.\nWhen two thin lenses of focal lengths f₁ and f₂ are placed in contact with each other along their common principal axis, then the two lens system is regarded as a single lens of focal length f and 1/f = 1/f₁ + 1/f₂.\nIf several thin lenses of focal length f₁, f₂, ..... fₙ are placed in contact, then the effective focal length of the combination is given by 1/f = 1/f₁ + 1/f₂ + ..... + 1/fₙ and in terms of power, we can write P = P₁ + P₂ + ..... + Pₙ.\nThe value of focal length and power of a lens must be used with proper sign consideration.\n(i) Two thin lenses are kept coaxially in contact with each other and the focal length of the combination is 80 cm. If the focal length of one lens is 20 cm, the focal length of the other would be\n(a) −26.7 cm (b) 60 cm (c) 80 cm (d) 30 cm\n(ii) A spherical air bubble is embedded in a piece of glass. For a ray of light passing through the bubble, it behaves like a\n(a) converging lens (b) diverging lens (c) mirror (d) thin plane sheet of glass\n(iii) Lens generally used in magnifying glass is\n(a) single concave lens (b) single convex lens (c) combination of convex lens of lower power and concave lens of lower focal length (d) Planoconcave lens\n(iv)(a) The magnification of an image by a convex lens is positive only when the object is placed\n(a) at its focus F (b) between F and 2F (c) at 2F (d) between F and optical centre\nOR\n(iv)(b) A convex lens of 20 cm focal length forms a real image which is three times magnified. The distance of the object from the lens is\n(a) 13.33 cm (b) 14 cm (c) 26.66 cm (d) 25 cm",
+    "solutionSteps": [
+      "[1 mark] (i) Option (a): 1/f₂ = 1/80 − 1/20 = −3/80, so f₂ = −26.7 cm.",
+      "[1 mark] (ii) Option (b): diverging lens (since \\(n_{\\mathrm{air}}\\) < \\(n_{\\mathrm{glass}}\\)).",
+      "[1 mark] (iii) Option (b): single convex lens.",
+      "[1 mark] (iv) Option (d) between F and optical centre OR Option (c) 26.66 cm (m = v/u = −3 ⇒ v = −3u; 1/(−3u) − 1/u = 1/20 ⇒ u = −80/3 = −26.66 cm)."
+    ],
+    "finalAnswer": "(i) (a) −26.7 cm; (ii) (b) diverging lens; (iii) (b) single convex lens; (iv) (d) between F and optical centre OR (c) 26.66 cm",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q30"
+  },
+  {
+    "id": "C12P-SQP-2023-24-31A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Lenses, thin lens formula and lens maker's formula",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "i. Draw a ray diagram for the formation of image of a point object by a thin double convex lens having radii of curvature R₁ and R₂. Hence derive lens maker's formula.\nii. A converging lens has a focal length of 10 cm in air. It is made of a material of refractive index 1.6. If it is immersed in a liquid of refractive index 1.3, find its new focal length.",
+    "solutionSteps": [
+      "[1 mark] Diagram: Ray diagram showing refraction of a ray from point object O through a thin double convex lens (surfaces ABC and ADC, refractive index n₂ in medium n₁) forming intermediate image I₁ and final image I, with centres of curvature C₁ and C₂ and normals N₁ and N₂.",
+      "[½ mark] For first surface ABC: n₂/BI₁ + n₁/OB = (n₂ − n₁)/BC₁ ...(i).",
+      "[½ mark] For second surface ADC: n₁/DI − n₂/DI₁ = (n₂ − n₁)/DC₂ ...(ii); adding (i) and (ii) for thin lens (BI₁ = DI₁): n₁/DI + n₁/OB = (n₂ − n₁)(1/BC₁ + 1/DC₂) ...(iii).",
+      "[½ mark] Setting OB → ∞ so DI = f: n₁/f = (n₂ − n₁)(1/BC₁ + 1/DC₂).",
+      "[½ mark] Applying sign conventions BC₁ = +R₁ and DC₂ = −R₂: 1/f = (n₂₁ − 1)(1/R₁ − 1/R₂).",
+      "[1 mark] (ii) In air: 1/f_a = (1.6 − 1)(1/R₁ − 1/R₂); in liquid: 1/f_l = (1.6/1.3 − 1)(1/R₁ − 1/R₂).",
+      "[1 mark] Dividing the two equations: f_l / f_a = (0.6 / 0.3) × 1.3 = 2.6, so f_l = 2.6 × 10 cm = 26 cm."
+    ],
+    "finalAnswer": "(i) 1/f = (n₂₁ − 1)(1/R₁ − 1/R₂); (ii) 26 cm",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q31",
+    "solutionFigureSpec": "Ray diagram of a thin double convex lens ABCD (refractive index n₂) in medium n₁ on principal axis. Point object O on left, centres of curvature C₂ (left) and C₁ (right). Ray from O strikes first surface ABC (normal N₁ from C₁), bends toward intermediate image I₁ (dashed extension), then refracts at second surface ADC (normal N₂ from C₂) to form final real image I on the right."
+  },
+  {
+    "id": "C12P-SQP-2024-25-24",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Microscopes",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(I) Draw a ray diagram for the formation of image by a Cassegrain telescope.\n(II) Why these types of telescopes are preferred over refracting type telescopes. (Write 2 points)",
+    "solutionSteps": [
+      "[1 mark] (I) Diagram: Cassegrain telescope: parallel rays from a distant object fall on a large concave (parabolic) primary mirror with a central hole, are reflected to a small convex secondary mirror on the axis, and are sent back through the hole to form the image at the eyepiece",
+      "[1 mark] Labels: incident parallel rays (arrows), primary concave mirror (objective), secondary convex mirror, central hole, eyepiece and the image near it",
+      "[½ mark] (II) Point 1: It has a mirror objective, which is free from chromatic and spherical aberrations.",
+      "[½ mark] Point 2: It can gather more light as objectives can be made larger, hence images can be brighter (any other two equivalent points accepted)."
+    ],
+    "finalAnswer": "Free from chromatic/spherical aberrations and brighter images due to larger aperture",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q24",
+    "solutionFigureSpec": "Horizontal tube with a concave objective mirror (with a central hole) at the right end and a small convex secondary mirror facing it on the axis. Two parallel rays enter from the left, reflect off the concave objective toward the secondary mirror, and reflect again through the central hole into the eyepiece on the right."
+  },
+  {
+    "id": "C12P-SQP-2024-25-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Total internal reflection and optical fibres",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A light ray entering a right-angled prism undergoes refraction at the face AC as shown in Fig. 1.\n(I) What is the refractive index of the material of the prism in Fig. 1?\n(II) (a) If the side AC of the above prism is now surrounded by a liquid of refractive index 2/√3 as shown in Fig. 2, determine if the light ray continues to graze along the interface AC or undergoes total internal reflection or undergoes refraction into the liquid.\n(b) Draw the ray diagram to represent the path followed by the incident ray with the corresponding angle values.\n(Given, sin⁻¹(√2/√3) = 54.6°)",
+    "solutionSteps": [
+      "[½ mark] (I) Light ray enters perpendicular to face AB, so angle of incidence on face AC is 45° and sin \\(θ_{c}\\) = 1/n.",
+      "[½ mark] sin 45° = 1/n = 1/√2 ⇒ n = √2",
+      "[1 mark] (II)(a) Relative refractive index n = n_g / n_l = √2 / (2/√3) = √3/√2; sin \\(θ_{c}\\) = √2/√3 ⇒ \\(θ_{c}\\) = 54.6°. Since i = 45° < 54.6°, the ray undergoes refraction into the liquid. By Snell's law: √2 sin 45° = (2/√3) sin r ⇒ sin r = √3/2 ⇒ r = 60°.",
+      "[1 mark] (II)(b) Diagram: Ray entering AB normally, striking AC at 45° to the normal, and refracting into the liquid away from the normal at an angle of refraction r = 60°."
+    ],
+    "finalAnswer": "(I) √2; (II)(a) Undergoes refraction into the liquid with r = 60°",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q27",
+    "requiresDiagram": true,
+    "diagramDescription": "Fig. 1 (page 8): Right-angled prism ABC (∠B=90°, ∠C=45°) with horizontal ray grazing face AC. Fig. 2 (page 9): Same prism with liquid of n = 2/√3 outside face AC.",
+    "solutionFigureSpec": "Right-angled prism ABC (∠B = 90°, ∠C = 45°) with liquid (n = 2/√3) outside hypotenuse AC. Horizontal ray enters AB normally, hits AC with dashed normal drawn showing angle of incidence 45°, and bends away from normal into the liquid at angle of refraction 60°."
+  },
+  {
+    "id": "C12P-SQP-2024-25-33A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-ray-optics",
+    "subtopic": "Microscopes",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "(I) a) A giant refracting telescope at an observatory has an objective lens of focal length 15 m. If an eyepiece of focal length 1.0 cm is used, what is angular magnification of the telescope in normal adjustment?\nb) If this telescope is used to view the moon, what is the diameter of the image of the moon formed by the objective lens? The diameter of the moon is 3.48 × 10⁶ m, and the radius of lunar orbit is 3.8 × 10⁸ m.",
+    "solutionSteps": [
+      "[1 mark] (a) Given f_o = 15 m, f_e = 1 cm = 0.01 m; Angular magnification M = f_o / f_e = 15 / 0.01 = 1500.",
+      "[1½ mark] (b) Angle subtended by the moon at the objective lens: α = (diameter of moon) / (radius of lunar orbit) = (3.48 × 10⁶) / (3.8 × 10⁸).",
+      "[1½ mark] Angle subtended by moon's image at the objective: α = d / f_o = d / 15.",
+      "[1 mark] Comparing both: d / 15 = (3.48 × 10⁶) / (3.8 × 10⁸) ⇒ d = 0.137 m = 13.7 cm."
+    ],
+    "finalAnswer": "(a) 1500; (b) 13.7 cm",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q33"
   },
   {
     "id": "C12P-SQP-2025-26-05",

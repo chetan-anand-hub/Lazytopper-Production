@@ -247,6 +247,154 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_SQP: C12PRow[] = [
     "diagramDescription": "Three graphs of potential barrier V(x) against width x: A (unbiased, reference barrier), B (barrier higher and wider than A), C (barrier lower and narrower than A)."
   },
   {
+    "id": "C12P-SQP-2023-24-14",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "p-n junction formation",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A): Putting p type semiconductor slab directly in physical contact with n type semiconductor slab cannot form the pn junction.\nReason (R): The roughness at contact will be much more than inter atomic crystal spacing and continuous flow of charge carriers is not possible.",
+    "options": [
+      "If both Assertion and Reason are true and Reason is correct explanation of Assertion.",
+      "If both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
+      "If Assertion is true but Reason is false.",
+      "If both Assertion and Reason are false."
+    ],
+    "answer": "If both Assertion and Reason are true and Reason is correct explanation of Assertion.",
+    "solutionSteps": [
+      "[1 mark] Option A: Both Assertion and Reason are true and Reason is the correct explanation of Assertion."
+    ],
+    "finalAnswer": "(a) Both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q14"
+  },
+  {
+    "id": "C12P-SQP-2023-24-17",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode as a rectifier",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "(a) Name the device which utilizes unilateral action of a pn diode to convert ac into dc.\n(b) Draw the circuit diagram of full wave rectifier.",
+    "solutionSteps": [
+      "[1 mark] (a) Rectifier.",
+      "[1 mark] Diagram: Circuit diagram of a full wave rectifier showing a centre-tap transformer, two diodes D₁ and D₂ connected to ends A and B of the secondary coil, cathodes joined at X, load resistor \\(R_{L}\\) between X and centre-tap ground Y, and Output across \\(R_{L}\\)."
+    ],
+    "finalAnswer": "(a) Rectifier; (b) Full wave rectifier circuit diagram.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q17",
+    "solutionFigureSpec": "Full-wave rectifier circuit: Centre-Tap Transformer (dashed box) with primary coil on left, iron core lines, and secondary coil with end A (top), end B (bottom), and Centre Tap (middle, earthed). Diode 1 (D₁) connected from A to node X (anode to A, cathode to X); Diode 2 (D₂) connected from B to node X (anode to B, cathode to X). Load resistor \\(R_{L}\\) connected vertically between node X and node Y (connected to Centre Tap/ground), with Output terminals across X and Y and current arrows from D₁ and D₂ into X and down through \\(R_{L}\\)."
+  },
+  {
+    "id": "C12P-SQP-2023-24-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode I-V characteristics in forward and reverse bias",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Read the following paragraph and answer the questions that follow.\nA semiconductor diode is basically a pn junction with metallic contacts provided at the ends for the application of an external voltage. It is a two terminal device. When an external voltage is applied across a semiconductor diode such that p-side is connected to the positive terminal of the battery and n-side to the negative terminal, it is said to be forward biased. When an external voltage is applied across the diode such that n-side is positive and p-side is negative, it is said to be reverse biased. An ideal diode is one whose resistance in forward biasing is zero and the resistance is infinite in reverse biasing. When the diode is forward biased, it is found that beyond forward voltage called knee voltage, the conductivity is very high. When the biasing voltage is more than the knee voltage the potential barrier is overcome and the current increases rapidly with increase in forward voltage. When the diode is reverse biased, the reverse bias voltage produces a very small current about a few microamperes which almost remains constant with bias. This small current is reverse saturation current.\n(i) In the given figure, a diode D is connected to an external resistance R = 100 Ω and an emf of 3.5 V. If the barrier potential developed across the diode is 0.5 V, the current in the circuit will be:\n(a) 40 mA (b) 20 mA (c) 35 mA (d) 30 mA\n(ii) In which of the following figures, the pn diode is reverse biased?\n(a) −12 V on p-side, −5 V via R on n-side (b) −10 V on p-side, earth via R on n-side (c) +5 V on n-side, earth via R on p-side (d) +10 V on p-side, +5 V via R on n-side\n(iii)(a) Based on the V-I characteristics of the diode, we can classify diode as\n(a) bilateral device (b) ohmic device (c) non-ohmic device (d) passive element\nOR\n(iii)(b) Two identical PN junctions can be connected in series by three different methods as shown in the figure. If the potential difference in the junctions is the same, then the correct connections will be\n(a) in the circuits (1) and (2) (b) in the circuits (2) and (3) (c) in the circuits (1) and (3) (d) only in the circuit (1)\n(iv) The V-I characteristic of a diode is shown in the figure. The ratio of the resistance of the diode at I = 15 mA to the resistance at V = −10 V is\n(a) 100 (b) 10⁶ (c) 10 (d) 10⁻⁶",
+    "solutionSteps": [
+      "[1 mark] (i) Option (d): I = (3.5 − 0.5) / 100 = 3.0 / 100 = 0.03 A = 30 mA.",
+      "[1 mark] (ii) Option (c): In figure (c), the n-side is at higher potential than the p-side, so the diode is reverse biased.",
+      "[1 mark] (iii) Option (c) non-ohmic device OR Option (b) in the circuits (2) and (3).",
+      "[1 mark] (iv) Option (d): At I = 15 mA, R_f = ΔV / ΔI = (0.8 − 0.7) / (20 − 10)×10⁻³ = 10 Ω; at V = −10 V, R_r = 10 / 10⁻⁶ = 10⁷ Ω; ratio = 10 / 10⁷ = 10⁻⁶."
+    ],
+    "finalAnswer": "(i) (d) 30 mA; (ii) (c); (iii) (c) non-ohmic device OR (b) in the circuits (2) and (3); (iv) (d) 10⁻⁶",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "Sub-part (i): diode D in series with R = 100 Ω and 3.5 V cell; sub-part (ii): four diode biasing circuits (a)-(d); sub-part (iii) OR: three series PN junction pairs (1) PN-NP, (2) PN-PN, (3) NP-NP; sub-part (iv): Silicon diode I-V graph with (0.7 V, 10 mA), (0.8 V, 20 mA), and (−10 V, −1 μA)"
+  },
+  {
+    "id": "C12P-SQP-2024-25-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Intrinsic and extrinsic semiconductors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The number of electrons made available for conduction by dopant atoms depends strongly upon",
+    "options": [
+      "doping level",
+      "increase in ambient temperature",
+      "energy gap",
+      "options (A) and (B) both"
+    ],
+    "answer": "doping level",
+    "solutionSteps": [
+      "[1 mark] Option A: The number of conduction electrons contributed by dopant atoms depends strongly upon the doping level."
+    ],
+    "finalAnswer": "A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q11"
+  },
+  {
+    "id": "C12P-SQP-2024-25-22",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Diode as a rectifier",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "(I) Identify the circuit elements X and Y as shown in the given block diagram and draw the output waveforms of X and Y.\n(II) If the centre tapping is shifted towards Diode D₁ as shown in the diagram, draw the output waveform of the given circuit.",
+    "solutionSteps": [
+      "[½ mark] (I) X = Full wave rectifier",
+      "[½ mark] Y = Filter",
+      "[½ mark] Diagram: Output waveform for X showing unidirectional pulsating DC (continuous positive half-sine pulses).",
+      "[½ mark] Diagram: Output waveform for Y showing smoothed/steady DC output with small ripples (capacitor input filter output).",
+      "[1 mark] (II) Diagram: Full-wave rectified output waveform with unequal peak amplitudes—smaller positive half-cycles due to D₁ (fewer secondary turns) alternating with larger positive half-cycles due to D₂ (more secondary turns)."
+    ],
+    "finalAnswer": "(I) X = Full wave rectifier, Y = Filter; (II) Full-wave rectified waveform with alternating smaller (D₁) and larger (D₂) peaks",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q22",
+    "requiresDiagram": true,
+    "diagramDescription": "Block diagram showing AC input → X → Y → D.C. Appliance; and a centre-tap full-wave rectifier circuit with centre tap shifted closer to Diode 1 (D₁).",
+    "solutionFigureSpec": "Three voltage-vs-time graphs: (1) Output of X: uniform positive half-sine pulses; (2) Output of Y: nearly flat horizontal DC line with small sawtooth ripple at top of pulses; (3) Shifted centre-tap output: positive half-sine pulses alternating between a shorter peak labelled 'Due to D₁' and a taller peak labelled 'Due to D₂'."
+  },
+  {
+    "id": "C12P-SQP-2024-25-25",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-semiconductor-electronics",
+    "subtopic": "Intrinsic and extrinsic semiconductors",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "(I) Draw the energy band diagram for P-type semiconductor at (i) T = 0 K and (ii) room temperature.\n(II) In the given diagram considering an ideal diode, in which condition will the bulb glow\n(a) when the switch is open\n(b) when the switch is closed\nJustify your answer.",
+    "solutionSteps": [
+      "[1 mark] (I)(i) Diagram: Energy band diagram at T = 0 K showing a completely filled valence band and an empty conduction band separated by band gap E_g.",
+      "[1 mark] (I)(ii) Diagram: Energy band diagram at room temperature showing acceptor energy level \\(E_{A}\\) just above the valence band (≈ 0.01–0.05 eV), holes created in the valence band, and thermally generated electrons.",
+      "[½ mark] (II) Answer will be (a) when switch is open.",
+      "[½ mark] Justification: When switch is closed, the ideal diode is forward biased (zero resistance) and current bypasses the bulb."
+    ],
+    "finalAnswer": "(II) (a) when the switch is open",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q25",
+    "requiresDiagram": true,
+    "diagramDescription": "Circuit with a DC source, bulb, and a parallel branch containing a switch and an ideal diode.",
+    "solutionFigureSpec": "Two energy band diagrams: (a) T = 0 K: horizontal Conduction Band (empty) above Valence Band (filled with dots/electrons); (b) Room Temperature: Conduction Band (\\(E_{C}\\)) with a few electrons, band gap E_g, dashed acceptor level \\(E_{A}\\) ≈ 0.01–0.05 eV above Valence Band (\\(E_{V}\\)) containing holes (open circles) and electrons."
+  },
+  {
     "id": "C12P-SQP-2025-26-22",
     "classLevel": "12",
     "subject": "Physics",

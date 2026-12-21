@@ -894,7 +894,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(i) Draw V-I characteristics of a p-n Junction diode.\n(ii) Differentiate between the threshold voltage and the breakdown voltage for a diode.\n(iii) Write the property of a junction diode which makes it suitable for rectification of ac voltages.",
     "solutionSteps": [
-      "[1 mark] (i) V-I characteristics: forward-bias curve rising sharply after the threshold voltage; very small reverse current up to the breakdown voltage.",
+      "[1 mark] (i) Diagram: V-I characteristics: forward-bias curve rising sharply after the threshold voltage; very small reverse current up to the breakdown voltage, then a sudden rise",
       "[½ mark] (ii) Threshold voltage: the forward bias voltage at which the current increases significantly.",
       "[½ mark] Breakdown voltage: the reverse bias voltage at which the current increases suddenly.",
       "[1 mark] (iii) A junction diode conducts when forward biased and does not conduct when reverse biased."
@@ -904,9 +904,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q5",
-    "solutionFigureSpec": "Diode characteristics: first quadrant curve rising exponentially after threshold voltage (knee); third quadrant tiny reverse current then sudden rise at breakdown voltage.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Diode characteristics: first quadrant curve rising exponentially after threshold voltage (knee); third quadrant tiny reverse current then sudden rise at breakdown voltage."
   },
   {
     "id": "C12P-PYQ-2022-55-5-2-01",
@@ -988,7 +986,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw V-I characteristics of a p-n junction diode. Answer the following giving reasons :\n(a) Why is the reverse bias current almost independent of applied voltage up to breakdown voltage ?\n(b) Why does the reverse current show a sudden increase at breakdown voltage ?",
     "solutionSteps": [
-      "[1 mark] V-I characteristics of a p-n junction diode (forward and reverse).",
+      "[1 mark] Diagram: V-I characteristics of a p-n junction diode: forward current (mA) rising sharply beyond the knee voltage; reverse current (μA) small and nearly constant up to the breakdown voltage, then rising sharply",
       "[1 mark] (a) Reverse current is due to minority carriers; it is limited by their concentration on either side of the junction, not by the applied voltage.",
       "[1 mark] (b) At breakdown voltage a large number of covalent bonds break, producing many charge carriers, so the current increases suddenly."
     ],
@@ -997,9 +995,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/6/1",
     "sourcePaper": "CBSE Compartment 2022 · 55/6/1 · Q10",
-    "solutionFigureSpec": "Diode V-I curve: forward branch rising sharply after the knee voltage; reverse branch small and flat up to the breakdown voltage, then a sudden steep increase.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Diode V-I curve: forward branch rising sharply after the knee voltage; reverse branch small and flat up to the breakdown voltage, then a sudden steep increase."
   },
   {
     "id": "C12P-PYQ-2022-COMPTT-55-6-1-11",
@@ -1864,9 +1860,9 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Draw the circuit arrangement for studying V-I characteristics of a p-n junction diode in (i) forward biasing and (ii) reverse biasing. Draw the typical V-I characteristics of a silicon diode. Describe briefly the following terms : (i) minority carrier injection in forward biasing and (ii) breakdown voltage in reverse biasing.",
     "solutionSteps": [
-      "[1 mark] Circuit for forward bias: diode, voltmeter in parallel, milliammeter in series, variable battery and switch",
-      "[1 mark] Circuit for reverse bias: diode, voltmeter in parallel, microammeter in series, battery with reversed polarity and switch",
-      "[1 mark] Typical V-I characteristic of a silicon diode: a knee near 0.6-0.7 V in forward bias, a very small reverse current and a sharp rise at the breakdown voltage V_br",
+      "[1 mark] (i) Diagram: forward-bias circuit: diode with p-side to the positive terminal of a variable battery, voltmeter in parallel with the diode, milliammeter in series, and a switch",
+      "[1 mark] (ii) Diagram: reverse-bias circuit: diode with reversed battery polarity, voltmeter in parallel, microammeter in series, and a switch",
+      "[1 mark] Diagram: typical V-I characteristic of a silicon diode: a knee near 0.6-0.7 V in forward bias, a very small reverse current and a sharp rise at the breakdown voltage V_br",
       "[1 mark] Minority carrier injection: under forward bias electrons from the n-side cross the depletion region to the p-side and holes from the p-side cross to the n-side",
       "[1 mark] Breakdown voltage: the voltage under reverse bias at which the reverse current increases sharply"
     ],
@@ -1875,9 +1871,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q32A",
-    "solutionFigureSpec": "(a) Forward-bias circuit with diode, voltmeter, milliammeter, variable battery and switch; (b) reverse-bias circuit with microammeter; (c) V-I characteristic with forward current in mA rising steeply beyond about 0.6 V and reverse current in μA until V_br.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "(a) Forward-bias circuit with diode, voltmeter, milliammeter, variable battery and switch; (b) reverse-bias circuit with microammeter; (c) V-I characteristic with forward current in mA rising steeply beyond about 0.6 V and reverse current in μA until V_br."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-32B",
@@ -2607,7 +2601,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) The p-n junction is reverse biased",
       "[½ mark] Reason: A is doped with pentavalent arsenic (n-type) and B with trivalent boron (p-type), and the battery connects the positive terminal to the n-side and the negative terminal to the p-side",
-      "[1 mark] (b) V-I graph in reverse bias: a very small (almost constant) reverse current up to the breakdown voltage"
+      "[1 mark] (b) Diagram: V-I graph in reverse bias: a very small (almost constant) reverse current up to the breakdown voltage, then a sharp rise"
     ],
     "finalAnswer": "Reverse biased; reverse V-I curve with tiny, nearly constant current",
     "isCompetencyBased": true,
@@ -2616,9 +2610,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Compartment 2024 · 55/S/1 · Q17",
     "requiresDiagram": true,
     "diagramDescription": "Rectangular crystal with half A (left) and half B (right) connected through a wire loop containing a battery symbol V.",
-    "solutionFigureSpec": "V-I graph in the reverse-bias quadrant: a very small, almost constant reverse current that rises sharply at the breakdown voltage.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "V-I graph in the reverse-bias quadrant: a very small, almost constant reverse current that rises sharply at the breakdown voltage."
   },
   {
     "id": "C12P-PYQ-2024-COMPTT-55-S-1-30",
@@ -3281,7 +3273,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Explain the process of formation of 'depletion layer' and 'potential barrier' in a p-n junction region of a diode, with the help of a suitable diagram. Which feature of junction diode makes it suitable for its use as a rectifier ?",
     "solutionSteps": [
-      "[1 mark] Formation of depletion layer: When electrons diffuse from n-side to p-side they leave behind immobile positive donor ions on n-side, and when holes diffuse from p-side to n-side they leave behind immobile negative acceptor ions on p-side. This space-charge region of immobile ions on either side of the junction is the depletion layer (diagram showing p-side, n-side, immobile ions, depletion region, electron/hole diffusion and drift also earns full credit for this part).",
+      "[½ mark] Formation of depletion layer: electrons diffusing from the n-side to the p-side leave behind immobile positive donor ions on the n-side, and holes diffusing from the p-side to the n-side leave behind immobile negative acceptor ions on the p-side; this space-charge region is the depletion layer",
+      "[½ mark] Diagram: p-n junction with the depletion region at the junction, immobile negative ions on the p-side and positive ions on the n-side, and the barrier field from n to p",
       "[1 mark] Formation of potential barrier: As diffusion continues, the depletion layer width and electric field across the junction increase, building up a potential difference that opposes further diffusion of electrons from n-region to p-region, called the potential barrier.",
       "[1 mark] Rectifier feature: A diode allows current to pass only when forward biased (low resistance) and offers very high resistance in reverse bias (alternatively: diode is unidirectional)."
     ],
@@ -3290,9 +3283,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Board 2025 · 55/7/1 · Q28",
-    "solutionFigureSpec": "Cross-sectional schematic of an unbiased p-n junction: rectangular block split into 'p' region (left) and 'n' region (right) with a central vertical shaded band labelled 'Depletion region'; inside the depletion region, a column of immobile negative acceptor ions (⊖) on the p-side and immobile positive donor ions (⊕) on the n-side; an electric field arrow pointing from n to p across the junction; above the block, two opposing horizontal arrows labelled 'Electron diffusion' (n → p) and 'Electron drift' (p → n); below the block, two opposing arrows labelled 'Hole diffusion' (p → n) and 'Hole drift' (n → p).",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "Cross-sectional schematic of an unbiased p-n junction: rectangular block split into 'p' region (left) and 'n' region (right) with a central vertical shaded band labelled 'Depletion region'; inside the depletion region, a column of immobile negative acceptor ions (⊖) on the p-side and immobile positive donor ions (⊕) on the n-side; an electric field arrow pointing from n to p across the junction; above the block, two opposing horizontal arrows labelled 'Electron diffusion' (n → p) and 'Electron drift' (p → n); below the block, two opposing arrows labelled 'Hole diffusion' (p → n) and 'Hole drift' (n → p)."
   },
   {
     "id": "C12P-PYQ-2025-COMPTT-55-S-1-16",

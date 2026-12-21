@@ -685,11 +685,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "All statements are correct",
     "isCompetencyBased": true,
-    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q92",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q92"
   },
   {
     "id": "C12P-CFPQ2-093",
@@ -795,11 +791,7 @@ export const C12P_ALTERNATING_CURRENT_CBQ: C12PRow[] = [
     ],
     "finalAnswer": "(a) 100√5 Ω; (b) 1/√5 A; (c) 100/√5 V, 400/√5 V, 600/√5 V; (d) 493 V; (e) No, voltages are out of phase and do not peak simultaneously.",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q105",
-    "requiresDiagram": true,
-    "diagramDescription": "Figure printed on the question paper",
-    "pinEligible": false,
-    "pinNote": "figure-missing"
+    "sourcePaper": "CBSE Competency Focused Practice Questions Vol 2 · Q105"
   },
   {
     "id": "C12P-CFPQ2-106",

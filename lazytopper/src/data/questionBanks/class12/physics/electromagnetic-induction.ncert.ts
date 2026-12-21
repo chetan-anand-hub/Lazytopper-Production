@@ -245,6 +245,28 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_NCERT: C12PRow[] = [
     "diagramDescription": "Six set-ups: (a) a magnet with its S pole moving towards a coil with ends p, q joined through r; (b) a magnet moving towards the left between two coils pq (via r) and xy (via z); (c) two coaxial loops, a tapping key in the first just closed; (d) two coaxial loops, the rheostat setting in one being changed; (e) two solenoids side by side, the tapping key of the first just released; (f) a straight wire with decreasing current I passing along the axis of a loop."
   },
   {
+    "id": "C12P-NCERT-6-ex-2",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Lenz's law",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Use Lenz's law to determine the direction of induced current in the situations described by Fig. 6.16:\n(a) A wire of irregular shape turning into a circular shape;\n(b) A circular loop being deformed into a narrow straight wire.",
+    "solutionSteps": [
+      "[1 mark] (a) The field is into the page and the area of the loop increases, so the inward flux increases; the induced current makes a field out of the page: anticlockwise, along adcb.",
+      "[1 mark] (b) The field is out of the page and the area decreases, so the outward flux decreases; the induced current makes a field out of the page: anticlockwise, along a′d′c′b′."
+    ],
+    "finalAnswer": "(a) along adcb; (b) along a′d′c′b′",
+    "isCompetencyBased": false,
+    "sourcePaper": "NCERT Physics Part 1, Ch 6, Exercise 6.2",
+    "requiresDiagram": true,
+    "diagramDescription": "Figure printed on the question paper"
+  },
+  {
     "id": "C12P-NCERT-6-ex-3",
     "classLevel": "12",
     "subject": "Physics",

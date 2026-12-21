@@ -178,6 +178,106 @@ export const C12P_ELECTROMAGNETIC_WAVES_SQP: C12PRow[] = [
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q19"
   },
   {
+    "id": "C12P-SQP-2023-24-10",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic waves and their characteristics",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "The diagram below shows the electric field (E) and magnetic field (B) components of an electromagnetic wave at a certain time and location. The direction of the propagation of the electromagnetic wave is",
+    "options": [
+      "perpendicular to E and B and out of plane of the paper",
+      "perpendicular to E and B and into the plane of the paper",
+      "parallel and in the same direction as E",
+      "parallel and in the same direction as B"
+    ],
+    "answer": "perpendicular to E and B and out of plane of the paper",
+    "solutionSteps": [
+      "[1 mark] Option A: Direction of propagation is given by E × B, which is perpendicular to both E and B and out of the plane of the paper."
+    ],
+    "finalAnswer": "(a) perpendicular to E and B and out of plane of the paper",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q10",
+    "requiresDiagram": true,
+    "diagramDescription": "Two mutually perpendicular arrows in the plane of the paper labelled E and B"
+  },
+  {
+    "id": "C12P-SQP-2023-24-27",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Identify the part of the electromagnetic spectrum which:\na) produces heating effect,\nb) is absorbed by the ozone layer in the atmosphere,\nc) is used for studying crystal structure.\nWrite any one method of the production of each of the above radiations.",
+    "solutionSteps": [
+      "[1½ mark] Identification: (a) Infrared (½ mark), (b) Ultraviolet (½ mark), (c) X-rays (½ mark).",
+      "[1½ mark] Any one method of production for each: Infrared — vibration of atoms and molecules / hot bodies (½ mark); Ultraviolet — inner shell electrons in atoms moving from one energy level to a lower level / special lamps or very hot bodies (½ mark); X-rays — X-ray tubes or inner shell electrons / bombarding a metal target with high-energy electrons (½ mark)."
+    ],
+    "finalAnswer": "(a) Infrared; (b) Ultraviolet; (c) X-rays (with one production method each).",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q27"
+  },
+  {
+    "id": "C12P-SQP-2024-25-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Displacement current",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A capacitor consists of two parallel plates, with an area of cross-section of 0.001 m², separated by a distance of 0.0001 m. If the voltage across the plates varies at the rate of 10⁸ V/s, then the value of displacement current through the capacitor is",
+    "options": [
+      "8.85 × 10⁻³ A",
+      "8.85 × 10⁻⁴ A",
+      "7.85 × 10⁻³ A",
+      "9.85 × 10⁻³ A"
+    ],
+    "answer": "8.85 × 10⁻³ A",
+    "solutionSteps": [
+      "[1 mark] Option A: I_d = C (dV/dt) = (ε₀A/d)(dV/dt) = (8.85×10⁻¹² × 0.001 / 0.0001) × 10⁸ = 8.85 × 10⁻³ A."
+    ],
+    "finalAnswer": "A",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q5"
+  },
+  {
+    "id": "C12P-SQP-2024-25-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-waves",
+    "subtopic": "Electromagnetic spectrum and uses",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Correct match of column I with column II is\nC-I (waves) | C-II (Production)\n(1) Infra-red | P. Rapid vibration of electrons in aerials\n(2) Radio | Q. Electrons in atoms emit light when they move from higher to lower energy level.\n(3) Light | R. Klystron valve\n(4) Microwave | S. Vibration of atoms and molecules",
+    "options": [
+      "1-P, 2-R, 3-S, 4-Q",
+      "1-S, 2-P, 3-Q, 4-R",
+      "1-Q, 2-P, 3-S, 4-R",
+      "1-S, 2-R, 3-P, 4-Q"
+    ],
+    "answer": "1-S, 2-P, 3-Q, 4-R",
+    "solutionSteps": [
+      "[1 mark] Option B: Infra-red (vibration of atoms and molecules), Radio (rapid vibration of electrons in aerials), Light (atomic electron transitions), Microwave (klystron valve)."
+    ],
+    "finalAnswer": "B",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q7"
+  },
+  {
     "id": "C12P-SQP-2025-26-04",
     "classLevel": "12",
     "subject": "Physics",

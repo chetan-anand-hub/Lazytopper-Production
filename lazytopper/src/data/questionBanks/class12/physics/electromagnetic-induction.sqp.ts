@@ -373,6 +373,82 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_SQP: C12PRow[] = [
     "solutionFigureSpec": "Step graph of I (mA) versus t (s): horizontal segment at −2.6 mA from 0 to 2 s, at 0 from 2 to 4 s, and at +2.6 mA from 4 to 6 s; axes labelled and scaled."
   },
   {
+    "id": "C12P-SQP-2023-24-11",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "In a coil of resistance 100 Ω a current is induced by changing the magnetic flux through it. The variation of current with time is as shown in the figure. The magnitude of change in flux through coil is",
+    "options": [
+      "200 Wb",
+      "275 Wb",
+      "225 Wb",
+      "250 Wb"
+    ],
+    "answer": "250 Wb",
+    "solutionSteps": [
+      "[1 mark] Option D: Since I = (1/R)(ΔΦ/Δt), ΔΦ/R = I Δt = area under I–t graph; ΔΦ = 100 × (1/2) × 10 × 0.5 = 250 Wb."
+    ],
+    "finalAnswer": "(d) 250 Wb",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q11",
+    "requiresDiagram": true,
+    "diagramDescription": "Graph of induced current I (vertical axis) vs time t (horizontal axis): straight line decreasing from 10 A at t = 0 to 0 at t = 0.5 s"
+  },
+  {
+    "id": "C12P-SQP-2023-24-28A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Mutual induction",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "a. Define mutual inductance and write its SI unit.\nb. Two circular loops, one of small radius r and other of larger radius R, such that R >> r are placed coaxially with centres coinciding. Obtain the mutual inductance of the arrangement.",
+    "solutionSteps": [
+      "[1 mark] (a) Definition of mutual inductance (magnetic flux linked with secondary coil per unit current in primary coil, or emf induced per unit rate of change of current) (½ mark) and SI unit: henry (H) (½ mark).",
+      "[½ mark] (b) Let current \\(I_{P}\\) flow through the larger loop of radius R; magnetic field at its centre \\(B_{P}\\) = μ₀\\(I_{P}\\) / (2R).",
+      "[½ mark] Since r << R, \\(B_{P}\\) is uniform over the smaller loop, so flux linked with smaller loop \\(Φ_{S}\\) = \\(B_{P}\\) \\(A_{S}\\) = (μ₀\\(I_{P}\\) / 2R) πr².",
+      "[½ mark] Also \\(Φ_{S}\\) = M \\(I_{P}\\).",
+      "[½ mark] Therefore, M = \\(Φ_{S}\\) / \\(I_{P}\\) = μ₀πr² / (2R)."
+    ],
+    "finalAnswer": "(a) SI unit: henry (H); (b) M = μ₀πr² / (2R)",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q28",
+    "solutionFigureSpec": "Two concentric coplanar circular loops: outer loop of radius R carrying current \\(I_{P}\\), and inner small loop of radius r (r << R) sharing the same centre."
+  },
+  {
+    "id": "C12P-SQP-2024-25-32A",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-electromagnetic-induction",
+    "subtopic": "Faraday's laws and induced emf",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "(I) Explain briefly, with the help of a labelled diagram, the basic principle of the working of an a.c. generator. In an a.c. generator, coil of N turns and area A is rotated at an angular velocity ω in a uniform magnetic field B. Derive an expression for the instantaneous value of the emf induced in coil. What is the source of energy generation in this device?",
+    "solutionSteps": [
+      "[1 mark] Principle: Based on electromagnetic induction—when a closed coil is rotated in a magnetic field, the magnetic flux linked with it changes continuously, inducing an alternating emf.",
+      "[1 mark] Diagram: Labelled diagram of an AC generator showing concave pole pieces N and S, rectangular armature coil ABCD, slip rings R₁ and R₂, carbon brushes B₁ and B₂, and external load \\(R_{L}\\).",
+      "[1 mark] Magnetic flux at time t: φ = NBA cos ωt (taking θ = ωt).",
+      "[1 mark] Instantaneous induced emf: e = −dφ/dt = −d/dt (NBA cos ωt) = NBAω sin ωt = e₀ sin ωt, where e₀ = NBAω.",
+      "[1 mark] Source of electrical energy: Mechanical energy expended in rotating the coil."
+    ],
+    "finalAnswer": "e = NBAω sin ωt; mechanical energy",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q32",
+    "solutionFigureSpec": "Labelled AC generator schematic: concave magnet poles N (left) and S (right), rectangular coil ABCD rotating about a vertical dashed axis between them, two slip rings connected to the coil ends, two stationary carbon brushes pressing on the rings, connected to an external load resistor \\(R_{L}\\)."
+  },
+  {
     "id": "C12P-SQP-2025-26-09",
     "classLevel": "12",
     "subject": "Physics",

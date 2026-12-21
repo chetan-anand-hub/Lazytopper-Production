@@ -378,7 +378,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     ],
     "finalAnswer": "Both A and R are true and R is the correct explanation of A",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q49"
+    "sourcePaper": "CBSE Sample Question Paper 2021-22 Term 1 · Q49",
+    "alsoIn": [
+      "CBSE Sample Question Paper 2024-25 · Q13"
+    ]
   },
   {
     "id": "C12P-SQP-2022-23-04",
@@ -430,7 +433,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     ],
     "finalAnswer": "4: 3",
     "isCompetencyBased": false,
-    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q5"
+    "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q5",
+    "alsoIn": [
+      "CBSE Sample Question Paper 2024-25 · Q3"
+    ]
   },
   {
     "id": "C12P-SQP-2022-23-26",
@@ -453,6 +459,201 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_SQP: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2022-23 · Q26",
     "solutionFigureSpec": "Two long parallel wires carrying currents I₁ and I₂ in the same direction separated by d; field B₁ of wire 1 shown (circles/⊗ at wire 2) and force arrows F₁₂, F₂₁ directed towards each other."
+  },
+  {
+    "id": "C12P-SQP-2023-24-05",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An electron is moving along positive x-axis in a magnetic field which is parallel to the positive y-axis. In what direction will the magnetic force be acting on the electron?",
+    "options": [
+      "Along −x axis",
+      "Along −z axis",
+      "Along +z axis",
+      "Along −y axis"
+    ],
+    "answer": "Along −z axis",
+    "solutionSteps": [
+      "[1 mark] Option B: F = q(v × B) = (−e)(v î × B ĵ) = −evB k̂, which is along the −z axis."
+    ],
+    "finalAnswer": "(b) Along −z axis",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q5"
+  },
+  {
+    "id": "C12P-SQP-2023-24-07",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Moving coil galvanometer and its conversion to ammeter and voltmeter",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "An ammeter of resistance 0.81 Ω reads up to 1 A. The value of the required shunt to increase the range to 10 A is",
+    "options": [
+      "0.9 Ω",
+      "0.09 Ω",
+      "0.03 Ω",
+      "0.3 Ω"
+    ],
+    "answer": "0.09 Ω",
+    "solutionSteps": [
+      "[1 mark] Option B: Using 9 × S = 1 × 0.81, S = 0.81 / 9 = 0.09 Ω."
+    ],
+    "finalAnswer": "(b) 0.09 Ω",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q7"
+  },
+  {
+    "id": "C12P-SQP-2023-24-08",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Current loop as a magnetic dipole",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "An electron with angular momentum L moving around the nucleus has a magnetic moment given by",
+    "options": [
+      "e L/2m",
+      "e L/3m",
+      "e L/4m",
+      "e L/m"
+    ],
+    "answer": "e L/2m",
+    "solutionSteps": [
+      "[1 mark] Option A: The orbital magnetic dipole moment of a revolving electron is μ = eL / 2m."
+    ],
+    "finalAnswer": "(a) e L/2m",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q8"
+  },
+  {
+    "id": "C12P-SQP-2023-24-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Ampere's law and the infinitely long straight wire",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The given figure shows a long straight wire of a circular cross-section (radius a) carrying steady current I. The current I is uniformly distributed across this cross-section. Calculate the magnetic field in the region r < a and r > a.",
+    "solutionSteps": [
+      "[1½ mark] For r > a: Consider Amperian loop 2 of radius r (L = 2πr). By Ampere's circuital law, B(2πr) = μ₀I, so B = μ₀I / (2πr) (B ∝ 1/r).",
+      "[1½ mark] For r < a: Consider Amperian loop 1 of radius r (L = 2πr). Current enclosed I_e = I(πr² / πa²) = Ir² / a². By Ampere's circuital law, B(2πr) = μ₀Ir² / a², so B = (μ₀I / 2πa²) r (B ∝ r)."
+    ],
+    "finalAnswer": "B = μ₀I / (2πr) for r > a; B = (μ₀I / 2πa²) r for r < a",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q26",
+    "requiresDiagram": true,
+    "diagramDescription": "Long cylindrical wire of radius a carrying current I to the right, with two concentric circular Amperian loops: loop 1 (radius r₁ < a) inside and loop 2 (radius r > a) outside passing through point P"
+  },
+  {
+    "id": "C12P-SQP-2023-24-28B",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force between parallel currents and the ampere",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Two long straight parallel current carrying conductors are kept 'a' distant apart in air. The direction of current in both the conductors is same. Find the magnitude of force per unit length and direction of the force between them. Hence define one ampere.",
+    "solutionSteps": [
+      "[½ mark] Magnetic field B₁ due to current I₁ in first conductor at the second conductor: B₁ = μ₀I₁ / (2πa).",
+      "[½ mark] Force on length l₂ of second conductor: F₂ = I₂ l₂ B₁ sin 90° = μ₀I₁I₂ l₂ / (2πa) towards first conductor; force per unit length F₂/l₂ = μ₀I₁I₂ / (2πa).",
+      "[½ mark] Similarly, B₂ = μ₀I₂ / (2πa) at the first conductor.",
+      "[½ mark] Force on length l₁ of first conductor: F₁ = I₁ l₁ B₂ sin 90° = μ₀I₁I₂ l₁ / (2πa) towards second conductor (attractive force); F₁/l₁ = μ₀I₁I₂ / (2πa).",
+      "[1 mark] Definition of 1 A: One ampere is that electric current which, when flowing in each of two infinitely long straight parallel conductors placed 1 m apart in vacuum, causes each of them to experience a force of 2×10⁻⁷ N/m."
+    ],
+    "finalAnswer": "F/l = μ₀I₁I₂ / (2πa), attractive; 1 A defined via 2×10⁻⁷ N/m at 1 m separation.",
+    "isCompetencyBased": false,
+    "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q28",
+    "solutionFigureSpec": "Two vertical parallel straight conductors (1) and (2) separated by distance a in air/vacuum, carrying upward currents I₁ and I₂. Magnetic field B₁ (into page, ⊗) at conductor 2 and B₂ (out of page, ⊙) at conductor 1. Inward attractive force arrows F₁ (right) on conductor 1 and F₂ (left) on conductor 2."
+  },
+  {
+    "id": "C12P-SQP-2024-25-19",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "P and Q are two identical charged particles each of mass 4 × 10⁻²⁶ kg and charge 4.8 × 10⁻¹⁹ C each moving with the same speed of 2.4 × 10⁵ m/s as shown in the figure. The two particles are equidistant (0.5 m) from the vertical Y-axis. At some instant, a magnetic field B is switched on so that the two particles undergo head-on collision.\nFind -\n(I) the direction of the magnetic field and\n(II) the magnitude of the magnetic field applied in the region.",
+    "solutionSteps": [
+      "[½ mark] (I) The direction of the magnetic field is perpendicular and inward into the plane of the paper.",
+      "[½ mark] (II) For a head-on collision to take place, the radius of the path of each ion should be equal to 0.5 m: r = mv/(qB) = 0.5 m",
+      "[½ mark] B = mv/(qr) = (4 × 10⁻²⁶ × 2.4 × 10⁵) / (4.8 × 10⁻¹⁹ × 0.5)",
+      "[½ mark] B = 0.04 T"
+    ],
+    "finalAnswer": "(I) Perpendicular and inward into the plane of the paper; (II) 0.04 T",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q19",
+    "requiresDiagram": true,
+    "diagramDescription": "Two identical charged particles P and Q separated by 1 m (0.5 m on either side of vertical Y-axis) moving in opposite vertical directions."
+  },
+  {
+    "id": "C12P-SQP-2024-25-26",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A boy is holding a smooth, hollow and non-conducting pipe vertically with charged spherical ball of mass 10 g carrying a charge of +10 mC inside it which is free to move along the axis of the pipe. The boy is moving the pipe from East to West direction in the presence of magnetic field of 2 T. With what minimum velocity, should the boy move the pipe such that the ball does not move along the axis. Also determine the direction of the magnetic field.",
+    "solutionSteps": [
+      "[½ mark] Magnetic force (qvB sin θ) = gravitational force (mg)",
+      "[½ mark] v = mg / (qB sin θ); for minimum velocity, sin θ = 1 ⇒ v = mg / (qB)",
+      "[½ mark] v = (10⁻² × 9.8) / (10⁻² × 2) m/s",
+      "[½ mark] v = 4.9 m/s",
+      "[1 mark] As force is in upward direction and velocity is from East to West, by Fleming's Left-hand rule, the magnetic field will be along North to South."
+    ],
+    "finalAnswer": "4.9 m/s; North to South",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q26"
+  },
+  {
+    "id": "C12P-SQP-2024-25-29",
+    "classLevel": "12",
+    "subject": "Physics",
+    "topicKey": "c12-phys-moving-charges-and-magnetism",
+    "subtopic": "Force on a moving charge in magnetic and electric fields",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Case Study Based Question: Motion of Charge in Magnetic Field\nAn electron with speed v₀ << c moves in a circle of radius r₀ in a uniform magnetic field. This electron is able to traverse a circular path as the magnetic force acting on the electron is perpendicular to both v₀ and B, as shown in the figure. This force continuously deflects the particle sideways without changing its speed and the particle will move along a circle perpendicular to the field. The time required for one revolution of the electron is T₀.\n(i) If the speed of the electron is now doubled to 2v₀. The radius of the circle will change to\n(A) 4r₀ (B) 2r₀ (C) r₀ (D) r₀/2\n(ii) If v = 2v₀, then the time required for one revolution of the electron (T₀) will change to\n(A) 4T₀ (B) 2T₀ (C) T₀ (D) T₀/2\n(iii) A charged particle is projected in a magnetic field B = (2î + 4ĵ) × 10² T. The acceleration of the particle is found to be a = (xî + 2ĵ) m/s². Find the value of x.\n(A) 4 ms⁻² (B) −4 ms⁻² (C) −2 ms⁻² (D) 2 ms⁻²\n(iv)(a) If the given electron has a velocity not perpendicular to B, then trajectory of the electron is\n(A) straight line (B) circular (C) helical (D) zig-zag\nOR\n(iv)(b) If this electron of charge (e) is moving parallel to uniform magnetic field with constant velocity v, the force acting on the electron is\n(A) Bev (B) Be/v (C) B/ev (D) Zero",
+    "solutionSteps": [
+      "[1 mark] (i) Option B (2r₀): Radius r = mv/(qB) ∝ v, so doubling speed doubles radius.",
+      "[1 mark] (ii) Option C (T₀): Time period T = 2πm/(qB) is independent of speed.",
+      "[1 mark] (iii) Option B (−4 ms⁻²): Since a ⊥ B, a·B = 0 ⇒ 2x + 8 = 0 ⇒ x = −4 ms⁻².",
+      "[1 mark] (iv)(a) Option C (helical) OR (iv)(b) Option D (Zero, since F = evB sin 0° = 0)."
+    ],
+    "finalAnswer": "(i) B; (ii) C; (iii) B; (iv)(a) C OR (iv)(b) D",
+    "isCompetencyBased": true,
+    "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q29",
+    "requiresDiagram": true,
+    "diagramDescription": "Circular path of radius r₀ in a uniform magnetic field B directed into the page (crosses), showing velocity v₀ tangential and magnetic force F toward the centre."
   },
   {
     "id": "C12P-SQP-2025-26-08",

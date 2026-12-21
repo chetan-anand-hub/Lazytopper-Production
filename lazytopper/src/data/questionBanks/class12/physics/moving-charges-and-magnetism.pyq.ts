@@ -380,7 +380,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A proton, a deuteron and an alpha particle, are accelerated through the same potential difference and then subjected to a uniform magnetic field B, perpendicular to the direction of their motions. Compare (i) their kinetic energies, and (ii) if the radius of the circular path described by proton is 5 cm, determine the radii of the paths described by deuteron and alpha particle.",
     "solutionSteps": [
       "[½ mark] Relation between kinetic energy and accelerating potential: qV = ½mv²",
-      "[1 mark] Proton ½\\(m_{\\mathrm{pv}}\\)₁² = qV; deuteron ½\\(m_{\\mathrm{dv}}\\)₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
+      "[1 mark] Proton ½\\(m_{p}\\)v₁² = qV; deuteron ½\\(m_{d}\\)v₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
       "[½ mark] Radius of the path: Bqv = mv²/r, so r = mv/Bq (= 5 cm for the proton)",
       "[1 mark] r₁ : r₂ : r₃ = 5 : 5√2 : 5√2 (i.e. 1 : √2 : √2), so r_d = \\(r_{α}\\) ≈ 7.07 cm"
     ],
@@ -535,7 +535,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Depict the magnetic field lines due to a circular current carrying loop showing the direction of field lines.\n(b) A current I is flowing in a conductor placed along the x-axis as shown in the figure. Find the magnitude and direction of the magnetic field due to a small current element I dl lying at the origin at points (i) (0, d, 0) and (ii) (0, 0, d).",
     "solutionSteps": [
-      "[1 mark] (a) Magnetic field lines due to a circular current-carrying loop: closed lines linking the loop, straight along the axis, with the direction given by the right-hand thumb rule",
+      "[½ mark] (a) Diagram: field lines due to a circular current loop: closed loops encircling each side of the wire, nearly straight along the axis at the centre",
+      "[½ mark] Labels: current direction on the loop and field-line arrows given by the right-hand thumb rule",
       "[½ mark] (b)(i) At (0, d, 0): r = d ĵ, dB = (μ₀I/4π)(dl × r)/r³ has magnitude μ₀I dl/(4πd²)",
       "[½ mark] Direction at (0, d, 0): along +z (dl î × d ĵ = dl d k̂)",
       "[½ mark] (ii) At (0, 0, d): r = d k̂, magnitude dB = μ₀I dl/(4πd²)",
@@ -547,7 +548,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/4/3",
     "sourcePaper": "CBSE Board 2019 · 55/4/3 · Q14",
     "requiresDiagram": true,
-    "diagramDescription": "Current element I dl along the x-axis at the origin with points (0, d, 0) and (0, 0, d)."
+    "diagramDescription": "Current element I dl along the x-axis at the origin with points (0, d, 0) and (0, 0, d).",
+    "solutionFigureSpec": "Circular loop seen edge-on (two dots/crosses for the wire cutting the page: current out of the page at the top, into the page at the bottom); concentric closed field lines around each crossing, with arrows; the central line along the axis straight, arrow pointing along the axis (right-hand thumb rule)."
   },
   {
     "id": "C12P-PYQ-2019-55-5-1-09",
@@ -4091,10 +4093,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) A charged particle q moving with a velocity v⃗ is subjected to a uniform magnetic field B⃗ acting perpendicular to v⃗. If a uniform electric field E⃗ is also set up in the region along the direction of v⃗, describe the path followed by the particle and draw its shape.\n(b) How will the magnetic field inside a long solenoid be affected when : (i) the radius of the turns of the solenoid is increased, (ii) the length of solenoid as well as the total number of its turns are doubled ?",
+    "questionText": "(a) A charged particle q moving with a velocity v⃗ is subjected to a uniform magnetic field B⃗ acting perpendicular to v⃗. If a uniform electric field E⃗ is also set up in the region along the direction of B⃗, describe the path followed by the particle and draw its shape.\n(b) How will the magnetic field inside a long solenoid be affected when : (i) the radius of the turns of the solenoid is increased, (ii) the length of solenoid as well as the total number of its turns are doubled ?",
     "solutionSteps": [
-      "[1 mark] (a) The magnetic field gives circular motion and the electric field accelerates the particle along E⃗ (parallel to v⃗)",
-      "[1 mark] The combined path is a helix of constant radius but increasing pitch (diagram)",
+      "[1 mark] (a) B⃗ ⟂ v⃗ makes the particle move in a circle in the plane perpendicular to B⃗; E⃗ along B⃗ accelerates it along B⃗ (no effect of B⃗ on that component)",
+      "[½ mark] The path is a helix about the direction of B⃗ with constant radius and increasing pitch",
+      "[½ mark] Diagram: helix about the field direction with constant radius and pitch increasing along E⃗ (and B⃗)",
       "[½ mark] (b)(i) B = μ₀NI/l is independent of radius: no change",
       "[½ mark] (ii) N/l = 2N/2l unchanged: no change"
     ],
@@ -4103,9 +4106,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/4/2",
     "sourcePaper": "CBSE Board 2025 · 55/4/2 · Q23",
-    "solutionFigureSpec": "A helical path around the field direction with constant radius and pitch (spacing of turns) increasing along the direction of E⃗.",
-    "pinEligible": false,
-    "pinNote": "diagram-step-missing"
+    "solutionFigureSpec": "A helical path drawn around a straight axis along B⃗ and E⃗ (arrows labelled B⃗ and E⃗): constant radius r, with the spacing between successive turns (pitch) increasing along E⃗."
   },
   {
     "id": "C12P-PYQ-2025-55-4-3-03",
