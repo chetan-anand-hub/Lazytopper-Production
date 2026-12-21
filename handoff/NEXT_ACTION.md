@@ -5,8 +5,8 @@
 1. **PHYS-PAPERS-1** (80 papers: 30 chapter tests + 50 full 70-mark) is in build. Until papers are pinned in `server/data/testSeriesPapersC12Phys.json` Physics cannot be sold. [coordinator]
 2. **Live grader test (cofounder, owner ruling 21 Dec 00:06) once `c12-phys` papers exist:** one Physics Chapter Test + one Full Mock from photos (ray diagram, sign convention, an impossible answer, an alternative method); confirm Maths and Chemistry unchanged. Both reached surfaces must be named (CLAUDE.md section 4a); until then the lane is PARTIAL.
 3. **Paid golden eval (approved 21 Dec 00:03):** run on the owner's laptop with the eval key; check the AI Studio balance first (see `[FU-PHYS-GRADER-EVALS]`).
-4. Before launch: independent blind-solve of the final-pass NEW rows not yet reviewed (optics `EMW-096..102`; any electro / modern new rows); `[FU-PHYS-ROWS-BLIND-REVIEW]`.
-5. SEO for Physics, then launch on the owner's word. Confirm the board date against CBSE's own date sheet.
+4. Final-pass blind solve DONE 21 Dec (EMI-120..129, ACC-138..147, EMW-096..102). [coordinator]
+5. PHYS-LAUNCH-1 (Exam Trends, chips, SEO; same tabbed structure as Maths and Chemistry) is in build. Owner, 21 Dec 11:47: launch Physics when it passes all tests and everything is green. Confirm the board date against CBSE's own date sheet.
 6. New: `[FU-E2E-EMULATOR-400]`, `[FU-NIGHTLY-CLOCK-TIMEOUT]` (issue `#2219`). Carried from 19 Dec: `#2179` review, `[FU-PARENT-LEFT-INCOMPLETE]`, `[FU-SHEET-Q33-LENIENT]`, `[FU-PERF3-HEADROOM-200B]`, `[FU-C12-TRIAL-UI]`, `[FU-ME-LEFT-BLANK]`, `[FU-SCIENCE-ADS-NEGATIVES]`.
 
 **Merge rule (stands):** merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open. Owner, 21 Dec 11:45: merges are approved for the rest of the session.

@@ -17,6 +17,7 @@
 - [coordinator] Hand-reading against NCERT / Exemplar stays mandatory for every authored batch. Reason: the guard misses "same set-up, one quantity changed".
 - [coordinator] Bank PRs: never `--force` regenerate; rebase and regenerate on trunk. Reason: a stale base would undo `#2211`'s symbol fixes.
 - [coordinator] Physics Chapter Tests: 14 chapters x 2 plus a third paper for Current Electricity and Ray Optics (`#2218`); the author's choice, the owner can change it. Reason: those two chapters have the most bank rows.
+- [owner] Physics uses the same tabbed Class 12 Test Series page as Maths and Chemistry, and launches when it passes all tests and everything is green (21 Dec 11:47). Reason: one structure for every Class 12 subject.
 - [coordinator] Physics board date 16 Feb 2027 stays provisional until CBSE's own date sheet. Reason: from third-party copies.
 
 ## 2026-12-19 (daily; covers 19 Dec merges, written 19 Dec IST) - trunk #2165 to #2175, #2177, #2178, #2180 to #2186, #2188 (trunk `49abe221`): DECISIONS AND RULINGS

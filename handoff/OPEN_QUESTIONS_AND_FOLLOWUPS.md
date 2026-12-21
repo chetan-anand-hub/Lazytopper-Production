@@ -12,7 +12,7 @@ OPEN, issue `#2219`. The nightly full clock run (`ist-midnight`) failed on `ec3c
 OPEN. `#2213` shipped without live evals (no eval key in the build session). The paid golden eval is approved (owner, 21 Dec 00:03) and runs on the owner's laptop; check the AI Studio balance first. The live grader test is the cofounder's (owner, 00:06). [PR body; owner]
 
 ### [FU-PHYS-ROWS-BLIND-REVIEW]
-OPEN. 27 final-pass rows were blind-solved (26 agree, `EMI-120` fixed). The final-pass NEW rows of the other groups (optics `EMW-096..102`; any electro / modern new rows) were not shown as independently reviewed in the sources read. Review before launch. [workbench queue; PR bodies]
+CLOSED 21 Dec. The 27 rows the 20 Dec handoff left unreviewed (EMI-120..129, ACC-138..147, EMW-096..102) were blind-solved: 26 agree, `EMI-120` fixed in `#2214`. [coordinator]
 
 ### [FU-PHYS-SYMBOLS-RESIDUE]
 OPEN. About 540 vector arrows (U+20D7) fall back to an image in PDFs; about 71 `)^(3/2)` exponents do not render; `symbols.mjs` turns "Q8B" into "Q8B" with a subscript in notes. [workbench queue, `#2211` and `#2216` bodies]

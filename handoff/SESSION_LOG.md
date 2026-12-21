@@ -7,7 +7,7 @@
 - Physics is still hidden (flags off, no papers pinned, "Coming soon"). The grader rules (`#2213`) reach Chapter Test and Full Mock only once Physics papers exist.
 - Grader review rulings: no alternative-sign-convention shortcut, but a consistent alternative convention with right magnitude and nature earns full credit (reversed in review of `#2213`; mixing conventions = conceptual).
 - Class 12 fixes from use: `#2192`, `#2193`, `#2201`, `#2203` (see CURRENT_STATE). Admin tool `#2198` for four sign-ups made before `#2177`; the owner uses it after merge.
-- Merge order for the bank PRs: symbols -> optics -> magnetism -> modern -> electro, then whichever was green on the tip; the others regenerated on top (no `--force`). `#2216` was regenerated on `80bfdc9` after the others merged.
+- Merge order on 21 Dec: `#2218`, `#2217`, `#2212`, `#2214`, `#2216`; each later bank PR was regenerated on the new trunk (no `--force`).
 - Blind solve of 27 final-pass rows: 26 agree; `EMI-120` key fixed (5.0 -> 2.5 mWb).
 - CI: `#2216`'s first `ui-e2e-signed-in` run failed on Firestore emulator 400s, re-run green; nightly clock run timed out (`#2219`).
 
