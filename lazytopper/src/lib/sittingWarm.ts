@@ -9,8 +9,8 @@
  * `import()` (React.lazy or a plain dynamic import - the same URL) resolves with no network at all.
  *
  * ★ These are the SAME import specifiers the surfaces use, so nothing is fetched twice and no new chunk is created. All small
- *   (~90 KB raw together); pdf.js / jsPDF / html2canvas are NOT included (vendor chunks whose names do not change between deploys,
- *   and the graded-sheet PDF engine keeps its own network-aware prefetch, pdfPreload.ts).
+ *   (~90 KB raw together); the PDF makers come through pdfPreload.ts, which fetches them only on a fast network or a desktop
+ *   (21 Dec 2026: five deploys in one morning, and the graded sheet and notebook of a 3-hour mock could not be downloaded in its tab).
  * ★ Every failure is swallowed (the on-demand load then runs as before); a failed loader is retried at the next sitting.
  * ★ Not in the entry chunk: only the surface pages import this file (PERF-3 entry budget unchanged).
  */
@@ -45,6 +45,8 @@ export const SITTING_CHUNKS: readonly ChunkLoader[] = [
   () => import("../components/results/MissingPageDialog"),
   () => import("../components/grading/MissingPagesDialog"),
   () => import("../components/checkimprove/MarkOnPhoto"),
+  // DOWNLOAD-AFTER-UPDATE-1: the graded-sheet and mistake-notebook PDF makers (fast network / desktop only, pdfPreload.ts)
+  () => import("../components/worksheet/pdfPreload").then((m) => m.preloadPdfEngineIfAllowed()),
 ];
 
 const warmed = new WeakSet<ChunkLoader>();

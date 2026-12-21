@@ -5,12 +5,25 @@
 // lines without importing the PDF engine: this file is a few hundred bytes and imports React only.
 
 import { useCallback, useRef, useState } from "react";
+import { isChunkLoadError } from "../../lib/lazyWithRetry";
 
 /** Student-facing line for a PDF that could not be made (PDF-BANDS-1; every graded-sheet download since PDF-FEEDBACK-1). */
 export const PDF_EXPORT_FAILED_LINE = "Couldn't make the PDF on this device. Please try again or use a laptop.";
 
 /** PDF-FEEDBACK-2 (review): the same line for a student who is ALREADY on a laptop / desktop - "use a laptop" would be no help. */
 export const PDF_EXPORT_FAILED_LINE_DESKTOP = "Couldn't make the PDF on this device. Please try again.";
+
+/**
+ * DOWNLOAD-AFTER-UPDATE-1 (21 Dec 2026): the site was updated while this tab was open, so the PDF maker's file for THIS page version is no
+ * longer served. Trying again can never work in this tab; a refresh always does, and the result is stored in My results.
+ */
+export const PDF_PAGE_UPDATED_LINE = "LazyTopper was updated while this page was open. Refresh the page, then download again. Your result is saved in My results.";
+
+/** The line for a failed PDF: the refresh line when a file of this page version could not be loaded, else `fallback`. PURE. */
+export function pdfFailedLineFor(error: unknown, fallback: string = PDF_EXPORT_FAILED_LINE, online: boolean = typeof navigator === "undefined" || navigator.onLine !== false): string {
+  const stale = isChunkLoadError(error) || /Unable to preload CSS/i.test(String((error as { message?: unknown } | null)?.message ?? ""));
+  return stale && online ? PDF_PAGE_UPDATED_LINE : fallback;
+}
 
 /** Shown on the download button from the tap until the first page is ready (the page count is not known yet). */
 export const PDF_MAKING_LINE = "Making your PDF…";
@@ -91,8 +104,8 @@ export function usePdfDownload(failedLine: string = PDF_EXPORT_FAILED_LINE): Pdf
         setProgress(slow ? last + PDF_SLOW_SUFFIX : last);
       });
       return true;
-    } catch {
-      setError(failedLine);
+    } catch (error) {
+      setError(pdfFailedLineFor(error, failedLine));
       return false;
     } finally {
       clearTimeout(slowTimer);
