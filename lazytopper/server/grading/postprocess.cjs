@@ -1629,6 +1629,62 @@ function c12SignOnlyOptics(steps, { q, raw, work }) {
   if (C12_NATURE_PAIRS.some(([a, b]) => (a.test(key) && b.test(said) && !a.test(said)) || (b.test(key) && a.test(said) && !b.test(said)))) return false;
   return compareFinalAnswer(unsigned(said), unsigned(key), { examClass: 12 }) === 'match';
 }
+/* C12-INDEPENDENT-PART-1 (live Physics FM-01 Q31, 21 Dec 2026): "(b) Compare … with (i) … (ii) …" — the reply labels both steps "(b)", so a
+   wrong (i) zeroed a right (ii) only for being the last step of the question. The owner ruling already marks an independent later PART on its
+   merits (C12_CROSS_PART); this reads the same line one level down. Physics and Chemistry only: a Maths sub-part carries its result in symbols
+   (V → dV/dx). True ONLY when ALL hold (else the step is zeroed as before):
+     - the step's part is one letter, and THAT letter's own text in the question holds both sub-part labels once each, this one the later;
+     - this sub-part does not ask for a follow-on ("hence", "using this"), and the marker names no dependence;
+     - its work is a statement: no equation (a calculation may rest on the wrong result without saying so);
+     - nothing under its label is a set-up or already zeroed, and it repeats no number of an earlier step that lost marks. PURE. */
+const C12_SUB_LABEL = /^[\s"“]*(?:[Aa]ns(?:wer)?\s*[:.\-]?\s*)?(?:\(?[a-hA-H]\)\s*)?\(?(i{1,3}|iv|vi{0,3})\)/;
+const C12_FOLLOW_ON = /\b(?:hence|thus|therefore|using (?:this|the|your|these|it)|from (?:this|the above|part|your)|above|obtained|so formed|(?:this|that|its|corresponding|resulting) (?:value|result|current|speed|field|energy|force|image|position))\b/i;
+const C12_SUPERSCRIPTS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Every number of a line as a value: 3 × 10⁸, 3x10^8, 3 \times 10^{8} → "3.00e+8"; a power of ten is never read as a bare 10. PURE. */
+function c12Values(t) {
+  const flat = String(t || '').replace(/[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => '^' + (m[0] === '⁻' ? '-' : '') + [...m].map((c) => C12_SUPERSCRIPTS.indexOf(c)).filter((n) => n >= 0).join(''))
+    .replace(/\\times|\\cdot/g, '×').replace(/\^\s*\{\s*([^}]*?)\s*\}/g, '^$1').replace(/\^\s*[−–]/g, '^-');
+  const out = new Set();
+  for (const m of flat.matchAll(/(\d+(?:\.\d+)?)\s*[×x*·]\s*10\s*\^\s*\+?(-?\d+)|10\s*\^\s*\+?(-?\d+)|\d+(?:\.\d+)?/g)) {
+    const v = m[2] != null ? Number(m[1]) * 10 ** Number(m[2]) : m[3] != null ? 10 ** Number(m[3]) : Number(m[0]);
+    if (Number.isFinite(v)) out.add(v.toExponential(2));
+  }
+  return out;
+}
+function c12OtherSubPart(steps, si, i, q, zeroedBy) {
+  const subject = q && q.examClass === 12 ? q.examSubject : null;
+  const k = partKey(steps[i].part);
+  if ((subject !== 'physics' && subject !== 'chemistry') || !/^[a-h]$/.test(k)) return false;
+  const ann = String(steps[i].teacherAnnotation || '');
+  if (C12_DEPENDS.test(ann) || C12_CROSS_PART.test(ann) || c12Format.SETUP_WRONG.test(ann)) return false;
+  // the letter's own text: "(b) … " up to the next lettered part
+  const text = String(q.questionText || '');
+  const from = text.indexOf('(' + k + ')');
+  if (from < 0) return false;
+  const own = text.slice(from + 3).split(/\([a-h]\)/)[0];
+  const labels = steps.map(() => null);
+  let cur = null;
+  steps.forEach((s, j) => {
+    if (partKey(s.part) !== k) return;
+    const m = C12_SUB_LABEL.exec(String(s.studentWork || ''));
+    if (m) cur = m[1];
+    labels[j] = cur;
+  });
+  const mine = labels[i];
+  if (!mine || !labels[si] || mine === labels[si]) return false;
+  const once = (l) => own.split('(' + l + ')').length === 2;
+  const at = (l) => own.indexOf('(' + l + ')');
+  if (!once(mine) || !once(labels[si]) || at(mine) < at(labels[si])) return false;
+  if (C12_FOLLOW_ON.test(own.slice(at(mine) + mine.length + 2).split(/\((?:i{1,3}|iv|vi{0,3})\)/)[0])) return false;
+  const under = steps.filter((t, j) => j <= i && labels[j] === mine);
+  // a statement, and not a conclusion drawn from the working above it ("Hence …", "since v is positive …")
+  if (under.some((t) => /[=≈∝⇒→<>≤≥]/.test(String(t.studentWork || '')) || C12_CONCLUDES.test(String(t.studentWork || '').replace(C12_SUB_LABEL, '')))) return false;
+  if (steps.some((t, j) => j < i && labels[j] === mine && (zeroedBy.has(j) || c12IsSetUp(t)))) return false;
+  const given = c12Values(text);
+  const used = new Set(under.flatMap((t) => [...c12Values(String(t.studentWork || '').replace(C12_SUB_LABEL, ''))]));
+  return !steps.some((t, j) => j < i && labels[j] !== mine && (zeroedBy.has(j) || Number(t.marksAwarded) < t._available)
+    && [...c12Values(t.studentWork)].some((v) => used.has(v) && !given.has(v)));
+}
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
   steps.forEach((s, i) => {
@@ -1679,7 +1735,8 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
     // PHYS-GRADER-2: on a Physics / Chemistry paper the last step may be a SEPARATE worded point (a direction, a second reason), not the
     // answer the wrong set-up produced; ticked in full by the model with no sign of dependence, it is marked on its merits.
-    const answerStep = i === fi && finalWrong && !c12WordedOwnPoint(s, q, zeroed.some((j) => partKey(steps[j].part) === k));
+    const answerStep = i === fi && finalWrong && !c12WordedOwnPoint(s, q, zeroed.some((j) => partKey(steps[j].part) === k))
+      && !c12OtherSubPart(steps, setUpOf.get(k), i, q, zeroedBy);
     // review of #2083: a check / verification step is zeroed only when it verifies the carried wrong value (its comment says so — C12_DEPENDS),
     // (a dependent step of this set-up was already zeroed above it in the part), never merely for being a check after an unrelated wrong step
     const checksCarried = (C12_CHECK.test(desc) || C12_CHECK.test(ann)) && zeroed.some((j) => j < i && partKey(steps[j].part) === k && steps[j]._c12SetUpOf === setUpOf.get(k));
