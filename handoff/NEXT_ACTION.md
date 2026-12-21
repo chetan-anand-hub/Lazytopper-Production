@@ -1,3 +1,16 @@
+## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`6b24e1de`** (`#2224`).
+
+1. **Live Physics Full Mock from photos** and a **paid Physics graded-sheet and answer-key PDF** have NOT been checked live (CT-18 was; the full paper only through the harness). Both reached grading surfaces (CLAUDE.md section 4a) need a live run before the lane is PASS. [coordinator]
+2. **Physics ads: pending.** Not started; the Physics GitHub Actions variable `VITE_C12_PHYS` is set. [coordinator]
+3. Correct the about 45 flagged bank rows `[FU-PHYS-HELD-ROWS]`; confirm the Physics board date against CBSE's own date sheet (16 Feb 2027 is provisional).
+4. New: `[FU-PHYS-HELD-ROWS]`, `[FU-PHYS-TRENDS-PIN]`, `[FU-SOLUTION-REGISTRY-SPLIT]`, `[FU-PHYS-OR-CHOICE]`, `[FU-FLAKE-PAYRESCUE]`, `[FU-FLAKE-FM-INTERRUPTED]`, `[FU-CBQ-COPY-35]`, `[FU-C12EVAL-WINDOWS]`. Carried from the first 21 Dec block: `[FU-E2E-EMULATOR-400]`, `[FU-NIGHTLY-CLOCK-TIMEOUT]` (issue `#2219`), `#2179` review, `[FU-PHYS-SYMBOLS-RESIDUE]`, `[FU-PHYS-NOT-INGESTED]`.
+
+**Merge rule (stands):** merge only when Railway shows no grading for 10+ min AND GA Realtime shows no paper / test page open. Owner, 21 Dec 11:45: merges are approved for the rest of the session.
+
+**Owner to-dos (remind):** repo back to private (`[FU-REPO-PRIVATE]`); Google Ads balance; AI Studio backup payment; Meta daily spend from Pallabi; Resend plan; reCAPTCHA Enterprise check; live check of `#2198`.
+
 ## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)
 
 *(The owner items of every block below stand.)* Trunk at writing: **`f3cfd3d4`** (`#2216`).

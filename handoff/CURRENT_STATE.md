@@ -1,3 +1,35 @@
+## [CURRENT - 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`)]
+
+*(Second daily docs PR for 21 Dec under CLAUDE.md section 10; the first (`#2221`) stops at `f3cfd3d4`. Trunk at writing: **`6b24e1de`** (`#2224`) [git: `git rev-parse origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**PROVENANCE.** Merge SHAs and titles [git: `git log 80ce93cc..origin/base/approved-thru-437`]; what each PR did [PR bodies]; launch, live checks, Railway and evals [coordinator]; rulings [owner], relayed by the coordinator.
+
+**Stage.** **Class 12 Physics (042) Test Series is LIVE since about 16:20 IST on 21 Dec** [coordinator]: `TS_C12_PHYS_ENABLED=1` on Railway, `VITE_C12_PHYS=1` on Vercel production (the owner entered the Vercel code and redeployed) and as a GitHub Actions variable. Same tabbed page structure as Maths and Chemistry. 30 chapter tests (`C12P-CT-01..30`) and 50 full papers (`C12P-FM-01..50`) are pinned (`#2224`). The Railway watch-pattern change (no redeploy when only class12 question banks or c12-maths figures change) went out with the Physics switch; the owner chose "Apply both".
+
+**Live check on the owner's account [coordinator].** His free Physics test, CT-18: graded from 5 photos in under two minutes, 28/33, exactly the mark worked out beforehand (objective 5/6, B 5.5/8, C 8.5/9, D 9/10). The pay sheet opens at Rs 1,769 (not paid). PDF downloads are behind the purchase, as for Maths and Chemistry. Phone width 390 checked for the test series, Exam Trends and pricing pages. **NOT checked live:** a paid Physics graded-sheet or answer-key PDF, and a live Physics Full Mock (the full paper was graded only through the evaluation harness). Physics ads: pending. The owner's local folder `C:\Projects\Lazytopper-Production` was fast-forwarded to `6b24e1de`.
+
+**PR state at writing.** All 7 PRs below MERGED. OPEN, draft: `#2179` TS-OR-CHOICE-1 [gh].
+
+| PR | merge SHA | what it changed |
+|---|---|---|
+| `#2226` | `48c377b` | DOWNLOAD-AFTER-UPDATE-1: the graded-sheet and notebook PDF makers load when a sitting starts; a chunk that cannot load says LazyTopper was updated, refresh and download again |
+| `#2222` | `f91eb0d` | PHYS-GRADER-2: consistent sign convention and separate worded points keep their marks (`rules.cjs` P6, `postprocess.cjs` `c12WordedOwnPoint`, `c12SignOnlyOptics`, P9); Physics and Chemistry papers only |
+| `#2225` | `b73f2f0` | ANSWER-KEY-TICK-1: the answer-key PDF ticks the option the answer names, not option (a) for any answer starting with "A" |
+| `#2223` | `7717ad3` | PHYS-LAUNCH-1: Physics Exam Trends, chips, SEO, parity with Chemistry (behind `VITE_C12_PHYS`) |
+| `#2227` | `e2e80ab` | DOWNLOAD-AFTER-UPDATE-2: a reopened result and an open mistake notebook fetch their PDF makers early too |
+| `#2228` | `0a9cccb` | PHYS-SOLUTION-FIGURES-1: reference drawings for 459 Physics rows in all 14 chapters (337 drawings, 550 bindings) |
+| `#2224` | `6b24e1d` | PHYS-PAPERS-1: 30 chapter tests + 50 full 70-mark papers pinned (`TS12P-`, family `c12-phys`), hidden when merged |
+
+**Owner report 21 Dec 13:03 [coordinator].** The graded sheet and mistake notebook of a Chemistry mock would not download; both downloaded from a fresh page. Most likely cause: five deploys that morning moved the shared `__vdpl` asset pin under his open tab (not proven; his tab was not inspected). Fix `#2226` + `#2227`; live check: a reopened result now loads the PDF makers early.
+
+**Answer-key tick [PR body `#2225`].** 107 stored rows had the wrong option ticked and 458 had none; now right. Marks were never affected (in-app scoring does not call that function). 256 rows still match no option and tick nothing.
+
+**Paid Physics eval [coordinator; `#2222` body].** gemini-3.8-flash, production grading model: trunk 19 of 22; `#2222` 24 of 24 in range, twice; Chemistry regression 5 of 5, twice. Through the photo job path: CT-18 22.5/27 (expected 23); FM-01 7 answered questions 23 (expected 24); 16 of 16 in range.
+
+**Papers [coordinator; `#2224` body].** 1,840 pinned questions were read and solved by three independent reviewers, about 98% agreed; every flagged row was swapped off (75 swaps, `c12PhysSwaps.json`); 119 drawing rows each have a figure. CBQ marks 42 to 52 of 70. No internal choices (OR) pinned, as Chemistry.
+
+**Rulings 21 Dec [owner].** 11:45 merges allowed for the session; 11:47 launch Physics when all tests pass and everything is green; 12:06 same flow and features as Maths and Chemistry, only subject and content vary.
+
 ## [CURRENT - 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`)]
 
 *(Daily docs PR for the merges after `#2189` (`489375f`) under CLAUDE.md section 10. Trunk at writing: **`f3cfd3d4`** (`#2216`) [git: `git rev-parse origin/base/approved-thru-437`]. Earlier `[CURRENT ...]` blocks are left as written.)*

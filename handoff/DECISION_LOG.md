@@ -1,3 +1,17 @@
+## 2026-12-21 (daily, second of the day; covers 21 Dec afternoon merges, written 21 Dec IST) - trunk #2226, #2222, #2225, #2223, #2227, #2228, #2224 (trunk `6b24e1de`): DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 21 Dec, relayed by the coordinator; the rest **[coordinator]**. Reasons are the docs builder's short reading, not the owner's words.
+
+- [owner] Merges allowed for the rest of the session (21 Dec 11:45). Reason: the quiet-window rule already protects live use.
+- [owner] Launch Physics when all tests pass and everything is green, same tabbed page structure as Maths and Chemistry (11:47). Reason: one structure for every Class 12 subject.
+- [owner] Same flow and features as Maths and Chemistry; only subject and content vary (12:06). Reason: parity; no Physics-only flow.
+- [owner] Railway watch-pattern change (no redeploy when only class12 question banks or c12-maths figures change) applied together with the Physics switch: "Apply both". Reason: one deploy, and bank-only PRs stop restarting the server.
+- [coordinator] Physics launched about 16:20 IST on 21 Dec with all three flags; first test free, Rs 1,769 pay sheet, PDFs behind purchase as for Maths and Chemistry. Reason: the owner's 11:47 condition was met.
+- [coordinator] A consistent alternative sign convention and separate worded points keep their marks (`#2222`); only MIXED conventions are a wrong set-up. Reason: the paid eval found 3 of 22 cases too strict.
+- [coordinator] Every row the three reviewers flagged is swapped off its paper (75 swaps) and 138 rows are held by id with reasons (`#2224`). Reason: students must not meet an unsound question.
+- [coordinator] Download fix is a pre-load of the PDF makers plus an honest "refresh the page" line, not a retry button (`#2226`, `#2227`). Reason: a retry cannot work in a tab pinned to an old deployment.
+- [coordinator] The cause of the owner's 13:03 download report is stated as "most likely", not proven. Reason: his tab was not inspected.
+
 ## 2026-12-21 (daily; covers 20 Dec + 21 Dec morning merges, written 21 Dec IST) - trunk #2192 to #2211, #2215; then #2213, #2218, #2217, #2212, #2214, #2216 (trunk `f3cfd3d4`): DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings from the owner's messages of 20-21 Dec, relayed by the coordinator; the rest **[coordinator]**. Reasons are the docs builder's short reading, not the owner's words.
