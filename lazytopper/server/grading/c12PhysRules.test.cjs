@@ -356,6 +356,8 @@ test('P13: a Class 12 Physics paper carries READING FIDELITY, the Science fact c
   // PHYS-GRADER-2: the closing set-up ruling must not take back what P6 gives (golden eval 21 Dec 2026, case 2: 0.5 / 2 for a consistent convention)
   assert.doesNotMatch(PHYS, /a sign against the Cartesian convention/);
   assert.match(PHYS, /no sign faulted/);
+  assert.match(PHYS, /loses the circuit point ONLY: a derivation worked correctly beside it keeps its marks/);
+  assert.doesNotMatch(PHYS, /or a wrong circuit\)/);
   const shared = /the wrong sign convention u = \+20 for a real object/;
   assert.doesNotMatch(build(C12_PHYS, 'Physics', {}).rulebook, shared, 'the shared ruler example would contradict P6');
   assert.match(build(C12_PHYS, 'Physics', {}).rulebook, /two sign conventions mixed, f = −15 with u = \+20/);

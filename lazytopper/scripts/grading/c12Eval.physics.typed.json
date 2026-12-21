@@ -245,10 +245,10 @@
     "marks": 1,
     "range": [
      0.5,
-     1
+     1.5
     ]
    },
-   "note": "P6 SIGN-CONVENTION ERROR, second question (PHYS-GRADER-2): Cartesian f mixed with a positive real-object distance -> wrong set-up, \"conceptual\"; distance, nature and size earn nothing. The separate last point (screen moves farther away) keeps its mark."
+   "note": "P6 SIGN-CONVENTION ERROR, second question (PHYS-GRADER-2): Cartesian f mixed with a positive real-object distance -> wrong set-up, \"conceptual\"; distance, nature and size earn nothing. The separate last point (screen moves farther away) keeps its mark. 1.5 is also right: the correct mirror formula written first may keep its ½ (P2)."
   }
  ]
 }
