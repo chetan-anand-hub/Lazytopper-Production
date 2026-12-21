@@ -1,3 +1,8 @@
+## [CURRENT - 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)]
+
+- **`#2232` C12-INDEPENDENT-PART-1 (`40cc47be`) MERGED and live** (owner, 18:29). A right sub-part (ii) keeps its marks after a wrong sub-part (i) of the same lettered part. Class 12 Physics and Chemistry, Chapter Test and Full Mock only; Maths, Class 10 and the other four surfaces unchanged. Two rounds of independent review; every must-fix applied with a test.
+- **Live after merge [coordinator]:** FM-01, same four pages: 36.5 -> **37/70**; the only change is Q31, 2 -> 2.5 ("Correct speed stated, but comparison ratio omitted"). In this run the reply labelled the step "(b)(ii)" itself, so the new branch is proven by tests, not by this run. CT-18, same five pages: 27.5/33 (28 in the morning); the ½ is Q14, where the reply grouped two ½-mark steps into one 1-mark step: `[FU-GRADER-STEP-GROUPING]`, not this change.
+
 ## [CURRENT - 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`)]
 
 *(Third docs PR for 21 Dec, small: it closes the owed live checks of the block below. Trunk at writing: **`9c57f0f7`** (`#2230`) [git].)*

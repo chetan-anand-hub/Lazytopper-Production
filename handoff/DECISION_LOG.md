@@ -1,3 +1,8 @@
+## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`): DECISIONS AND RULINGS
+
+- [owner] Fix the mark lost to an unrelated earlier error in this session (18:29).
+- [coordinator] Physics and Chemistry only, and only a sub-part answered as a statement. Reason: the review showed that calculations and Maths sub-parts can rest on the wrong result without saying so, and those must still lose the mark (owner ruling, 12 Dec).
+
 ## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`): DECISIONS AND RULINGS
 
 - [owner] Give his own account the Physics series free from the admin panel (16:44). Reason: to test the full paper and the PDFs without a payment.

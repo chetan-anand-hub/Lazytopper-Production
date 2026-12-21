@@ -1,3 +1,7 @@
+## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`) - MERGED
+
+- DONE: `#2232` independent sub-parts (Class 12 Physics, Chemistry).
+
 ## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`) - MERGED
 
 - DONE: `#2230` free Test Series from the admin panel; live Physics Full Mock and Physics PDF checks; Physics ad group.

@@ -1,3 +1,7 @@
+## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)
+
+`[FU-PHYS-ECF-INDEPENDENT]` is DONE (`#2232`). The rest of the block below stands; first grading item is now `[FU-GRADER-STEP-GROUPING]`, then `[FU-NOTEBOOK-FIGURES]`.
+
 ## 2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`)
 
 *(The owner items of every block below stand.)*
