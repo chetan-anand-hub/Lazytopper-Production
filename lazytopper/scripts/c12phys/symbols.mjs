@@ -23,6 +23,7 @@
 
 export const MICRO_SIGN = "\u00b5";
 export const SUB_DIGIT = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉" };
+const SUB_LETTER = { ₐ: "a", ₑ: "e", ₕ: "h", ᵢ: "i", ⱼ: "j", ₖ: "k", ₗ: "l", ₘ: "m", ₙ: "n", ₒ: "o", ₚ: "p", ᵣ: "r", ₛ: "s", ₜ: "t", ᵤ: "u", ᵥ: "v", ₓ: "x" };
 const RARE_SUB = { ᵢ: "i", ᵣ: "r", ᵧ: "y", ᵤ: "u", ᵥ: "v", ₓ_: "x" };
 
 /** Characters that no PDF face carries and that a phone's default font may not (guard: none may be in a Physics row). */
@@ -68,6 +69,8 @@ function fixGap(s) {
   t = t.replaceAll(MICRO_SIGN, "μ");
   // 5. rare glyphs
   t = t.replace(/nᵗʰ/g, "nth").replace(/2ⁿᵈ/g, "2nd").replace(/\u1e91/g, "z\u0302");
+  // a whole Unicode-subscript word is ONE subscript ("Iᵣₘₛ" -> I_{rms}, "Pₒᵤₜ" -> P_{out}); split letter by letter it printed as I_r + a stray "ₘₛ"
+  t = t.replace(/([A-Za-zα-ωΑ-Ω])(?=[ₐ-ₜᵢᵣᵤᵥ]*[ᵢᵣ])([ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]{2,})/g, (_, b, run) => `\\(${b}_{\\mathrm{${[...run].map((c) => SUB_LETTER[c]).join("")}}}\\)`);
   t = t.replace(/([A-Za-zα-ωΑ-Ω])([ᵢᵣᵧ])/g, (_, b, c) => `\\(${b}_{${RARE_SUB[c]}}\\)`);
   // 2. ASCII-digit subscripts on a physical symbol. Greek letters (mu0, eps0, Phi0) anywhere; Latin letters as a whole token only.
   t = t.replace(/([α-ωΦΩΘ])([0-3])(?![\d.π]|[A-Za-z]{2})/g, (_, g, d) => g + SUB_DIGIT[d]);

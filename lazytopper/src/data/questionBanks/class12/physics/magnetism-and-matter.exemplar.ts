@@ -335,10 +335,10 @@ export const C12P_MAGNETISM_AND_MATTER_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Explain quantitatively the order of magnitude difference between the diamagnetic susceptibility of N₂ (~5 × 10⁻⁹) (at STP) and Cu (~10⁻⁵).",
     "solutionSteps": [
-      "[1 mark] Diamagnetic susceptibility is proportional to the number of atoms per unit volume, i.e. to the density: \\(ρ_{N}\\)₂ = 28 g/22.4 L ≈ 1.25 × 10⁻³ g cm⁻³, \\(ρ_{\\mathrm{Cu}}\\) ≈ 8 g cm⁻³.",
-      "[1 mark] \\(ρ_{N}\\)₂/\\(ρ_{\\mathrm{Cu}}\\) ≈ 1.6 × 10⁻⁴, comparable to \\(χ_{N}\\)₂/\\(χ_{\\mathrm{Cu}}\\) = 5 × 10⁻⁴: the difference is mainly accounted for by the density."
+      "[1 mark] Diamagnetic susceptibility is proportional to the number of atoms per unit volume, i.e. to the density: \\(ρ_{\\mathrm{N_2}}\\) = 28 g/22.4 L ≈ 1.25 × 10⁻³ g cm⁻³, \\(ρ_{\\mathrm{Cu}}\\) ≈ 8 g cm⁻³.",
+      "[1 mark] \\(ρ_{\\mathrm{N_2}}\\)/\\(ρ_{\\mathrm{Cu}}\\) ≈ 1.6 × 10⁻⁴, comparable to \\(χ_{\\mathrm{N_2}}\\)/\\(χ_{\\mathrm{Cu}}\\) = 5 × 10⁻⁴: the difference is mainly accounted for by the density."
     ],
-    "finalAnswer": "χ ∝ density; \\(ρ_{N}\\)₂/\\(ρ_{\\mathrm{Cu}}\\) = (28 g/22.4 L)/(8 g cm⁻³) ≈ 1.6 × 10⁻⁴, close to \\(χ_{N}\\)₂/\\(χ_{\\mathrm{Cu}}\\) = 5 × 10⁻⁴: the difference is mainly due to density.",
+    "finalAnswer": "χ ∝ density; \\(ρ_{\\mathrm{N_2}}\\)/\\(ρ_{\\mathrm{Cu}}\\) = (28 g/22.4 L)/(8 g cm⁻³) ≈ 1.6 × 10⁻⁴, close to \\(χ_{\\mathrm{N_2}}\\)/\\(χ_{\\mathrm{Cu}}\\) = 5 × 10⁻⁴: the difference is mainly due to density.",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 5, Q5.13 (VSA)"
   },

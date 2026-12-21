@@ -58,6 +58,12 @@ const PRODUCTS = Object.freeze({
     v1: Object.freeze({ full: 2, chapter: 2, focus: 2 }),
     v2: Object.freeze({ full: 1, chapter: 2, focus: 2 }),
   }),
+  // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): Class 12 Physics (042), Rs 1,499 + GST, the same allowances as Chemistry and each Maths series.
+  c12_test_series_042: Object.freeze({
+    classLevel: 12, kind: 'test_series', enabled: true, subjectCode: '042', listBaseInr: 1499,
+    v1: Object.freeze({ full: 2, chapter: 2, focus: 2 }),
+    v2: Object.freeze({ full: 1, chapter: 2, focus: 2 }),
+  }),
 });
 
 const VERSION_V1 = 'v1';
@@ -110,8 +116,8 @@ function versionForTime(startMs, env = process.env, nowMs = Date.now()) {
 function paperClassOfSeriesKey(key) {
   const k = typeof key === 'string' ? key : '';
   if (/^TS-FS-/.test(k)) return 'focus';
-  if (/^TS-FM-/.test(k) || /^TS-CU-/.test(k) || /^TS12[SAC]-FM-/.test(k)) return 'full';
-  if (/^TS-CT-/.test(k) || /^TS12[SAC]-CT-/.test(k)) return 'chapter';
+  if (/^TS-FM-/.test(k) || /^TS-CU-/.test(k) || /^TS12[SACP]-FM-/.test(k)) return 'full';
+  if (/^TS-CT-/.test(k) || /^TS12[SACP]-CT-/.test(k)) return 'chapter';
   return null;
 }
 
@@ -121,13 +127,14 @@ function productIdOfSeriesKey(key) {
   if (/^TS12S-/.test(k)) return 'c12_test_series_041';
   if (/^TS12A-/.test(k)) return 'c12_test_series_241';
   if (/^TS12C-/.test(k)) return 'c12_test_series_043'; // CHEM-PRODUCT-1
+  if (/^TS12P-/.test(k)) return 'c12_test_series_042'; // PHYS-PRODUCT-1
   return 'c10_test_series';
 }
 
 /** Is this a Class 12 Test Series paper (series key or worksheet id)? The Board Pass never covers one. PURE. */
 function isClass12Paper(keyOrWorksheetId) {
   const k = typeof keyOrWorksheetId === 'string' ? keyOrWorksheetId.trim() : '';
-  return /^TS12[SAC]-/.test(k) || /^(fm|ct)-c12[sac]-/.test(k);
+  return /^TS12[SACP]-/.test(k) || /^(fm|ct)-c12[sacp]-/.test(k);
 }
 
 /**
@@ -145,8 +152,8 @@ function versionForProduct(productId, version, env = process.env, nowMs = Date.n
  *  classified too; the BOARD PASS rule never limits one (boardPassPaperOf refuses Class 12 - the Board Pass does not cover it). PURE. */
 function paperClassOfWorksheetId(worksheetId) {
   const id = typeof worksheetId === 'string' ? worksheetId.trim() : '';
-  if (/^fm-c12[sac]-/.test(id)) return 'full';
-  if (/^ct-c12[sac]-/.test(id)) return 'chapter';
+  if (/^fm-c12[sacp]-/.test(id)) return 'full';
+  if (/^ct-c12[sacp]-/.test(id)) return 'chapter';
   if (!id || /-c12[a-z]?-/.test(id) || /^(fm|ct)-c12/.test(id)) return null;
   if (id.startsWith('fm-tsfs-')) return 'focus';
   if (id.startsWith('fm-')) return 'full';

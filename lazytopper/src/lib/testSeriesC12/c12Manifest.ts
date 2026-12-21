@@ -12,7 +12,7 @@ import type { SeriesPaperManifestEntry, SeriesPinnedSpec } from "../testSeries/p
 import { assembleChapterTests, assembleFullPapers, buildPool, type C12DrawnPaper, type C12Pool } from "./c12Assemble";
 import { C12_MATHS_PRODUCTS, type C12Family, type C12Product } from "./c12Catalogue";
 
-export type C12ManifestEntry = Omit<SeriesPaperManifestEntry, "subject"> & { subject: "Maths" | "Chemistry"; family: C12Family };
+export type C12ManifestEntry = Omit<SeriesPaperManifestEntry, "subject"> & { subject: "Maths" | "Chemistry" | "Physics"; family: C12Family };
 export type C12PinnedSpec = SeriesPinnedSpec & { family: C12Family };
 export type C12PaperIds = Record<string, C12PinnedSpec>;
 
@@ -60,7 +60,7 @@ export function buildC12Manifest(
       for (const id of written) textHashes[id] = hashText((pool.byId.get(id) as CanonicalQuestion).questionText);
       entries.push({
         key: def.key,
-        subject: product === "chemistry" ? "Chemistry" : "Maths",
+        subject: product === "chemistry" ? "Chemistry" : product === "physics" ? "Physics" : "Maths", // PHYS-PRODUCT-1: + Physics
         kind: paper.kind,
         number: def.number,
         paperCode: def.paperCode,

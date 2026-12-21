@@ -75,10 +75,11 @@ async function servedRowsFor(record: SessionRecord): Promise<Map<string, Canonic
  * C12-STORED-SHEET-1 - which Class 12 Test Series paper a record is a sitting of, or null for every Class 10 record. Read from the
  * paper's worksheetId (`fm-c12s-02--...`), else the sitting code (`FM-C12S-02-S1`). Pure; no Class 12 module is loaded here.
  */
-export type C12StoredPaperRef = { product: "standard" | "applied" | "chemistry"; kind: "chapter" | "mock"; n: number };
-const C12_WS = /^(ct|fm)-c12([sac])-(\d+)--/;
-const C12_CODE = /^(?:(?:fm|ct):)?(CT|FM)-C12([SAC])-(\d+)(?:-|$)/;
-const C12_PRODUCT: Readonly<Record<string, C12StoredPaperRef["product"]>> = { s: "standard", a: "applied", c: "chemistry" };
+// PHYS-PRODUCT-1: + Physics (042), tag p / P.
+export type C12StoredPaperRef = { product: "standard" | "applied" | "chemistry" | "physics"; kind: "chapter" | "mock"; n: number };
+const C12_WS = /^(ct|fm)-c12([sacp])-(\d+)--/;
+const C12_CODE = /^(?:(?:fm|ct):)?(CT|FM)-C12([SACP])-(\d+)(?:-|$)/;
+const C12_PRODUCT: Readonly<Record<string, C12StoredPaperRef["product"]>> = { s: "standard", a: "applied", c: "chemistry", p: "physics" };
 export function c12StoredPaperRefOf(record: Pick<SessionRecord, "id" | "worksheetId">): C12StoredPaperRef | null {
   const m = C12_WS.exec(String(record.worksheetId ?? "")) ?? C12_CODE.exec(String(record.id ?? ""));
   if (!m) return null;
@@ -165,7 +166,7 @@ export async function downloadStoredPaperGradedSheet(
     code: record.id,
     // REVEAL-SUBJECT-1: the subject the paper's own code encodes wins over a stored one saved from the wrong page ("Science ·
     // Maths · Mock #2" on the running header).
-    subject: c12Ref ? (c12Ref.product === "chemistry" ? "Chemistry" : "Maths") : repairRecordSubject(record).subject === "science" ? "Science" : "Maths",
+    subject: c12Ref ? (c12Ref.product === "chemistry" ? "Chemistry" : c12Ref.product === "physics" ? "Physics" : "Maths") : repairRecordSubject(record).subject === "science" ? "Science" : "Maths",
     grade: c12Ref ? "12" : "10",
     createdAt: new Date(record.gradedAt).toISOString(),
   });

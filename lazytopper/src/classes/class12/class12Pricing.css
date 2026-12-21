@@ -36,6 +36,13 @@
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
+/* PHYS-PRODUCT-1: four cards (Standard, Applied, Chemistry, Physics): two-up from 768px (the base rule), four across on a wide screen. */
+@media (min-width: 1400px) {
+  .lt-c12p-grid--4 {
+    max-width: 1440px;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
 .lt-c12p-card {
   display: flex;
   flex-direction: column;

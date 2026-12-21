@@ -380,7 +380,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A proton, a deuteron and an alpha particle, are accelerated through the same potential difference and then subjected to a uniform magnetic field B, perpendicular to the direction of their motions. Compare (i) their kinetic energies, and (ii) if the radius of the circular path described by proton is 5 cm, determine the radii of the paths described by deuteron and alpha particle.",
     "solutionSteps": [
       "[½ mark] Relation between kinetic energy and accelerating potential: qV = ½mv²",
-      "[1 mark] Proton ½\\(m_{\\mathrm{pv}}\\)₁² = qV; deuteron ½\\(m_{\\mathrm{dv}}\\)₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
+      "[1 mark] Proton ½\\(m_{p}\\)v₁² = qV; deuteron ½\\(m_{d}\\)v₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
       "[½ mark] Radius of the path: Bqv = mv²/r, so r = mv/Bq (= 5 cm for the proton)",
       "[1 mark] r₁ : r₂ : r₃ = 5 : 5√2 : 5√2 (i.e. 1 : √2 : √2), so r_d = \\(r_{α}\\) ≈ 7.07 cm"
     ],

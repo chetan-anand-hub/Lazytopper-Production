@@ -10,7 +10,7 @@ import { CT_BLUEPRINT, uniformMarksOf } from "../../components/chaptertest/chapt
 import { FM_BLUEPRINT, type DrawnFullMock, type FMBlueprintRow, type FMChapterWeight, type FMUnitMarks } from "../../components/fullmock/fullMockBlueprint";
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
-import { C12_CHAPTERS, C12_UNITS, unitOfChapter, type C12Product } from "./c12Catalogue";
+import { C12_CHAPTERS, C12_UNITS, c12IsScienceProduct, unitOfChapter, type C12Product } from "./c12Catalogue";
 import { isGeneratedOrAuthoredRow } from "../boardQuestions/selectionRule";
 import { c12PaperDef, loadC12Bank, resolveC12Paper, type C12PaperDef } from "./c12Paper";
 import { sectionContentOf } from "../../components/results/sectionTypeLens";
@@ -102,7 +102,8 @@ export function buildC12FullMockFrom(def: C12PaperDef, bank: readonly CanonicalQ
   const totalMarks = qs.reduce((s, q) => s + q.marks, 0);
   const blueprint: FMBlueprintRow[] = FM_BLUEPRINT.map((s) => {
     const rows = qs.filter((q) => q.section === s.section);
-    return { ...s, ...(def.product === "chemistry" ? CHEM_FM_SECTION[s.section] : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
+    // PHYS-PRODUCT-1: Physics (042) prints the same D / E as Chemistry.
+    return { ...s, ...(c12IsScienceProduct(def.product) ? CHEM_FM_SECTION[s.section] : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
   });
   const objectiveCount = qs.filter((q) => q.section === "A").length;
   const pyqCount = pyqCountOf(byId, qs);
@@ -140,7 +141,7 @@ export function buildC12ChapterTestFrom(def: C12PaperDef, bank: readonly Canonic
   const totalMarks = qs.reduce((s, q) => s + q.marks, 0);
   const blueprint: CTBlueprintRow[] = CT_BLUEPRINT.map((s) => {
     const rows = qs.filter((q) => q.section === s.section);
-    return { ...s, ...(def.product === "chemistry" ? chemCtSection(s.section, rows) : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
+    return { ...s, ...(c12IsScienceProduct(def.product) ? chemCtSection(s.section, rows) : undefined), actualCount: rows.length, actualMarks: rows.reduce((a, q) => a + q.marks, 0), uniformMarks: uniformMarksOf(rows) };
   });
   const objectiveCount = qs.filter((q) => q.section === "A").length;
   return {

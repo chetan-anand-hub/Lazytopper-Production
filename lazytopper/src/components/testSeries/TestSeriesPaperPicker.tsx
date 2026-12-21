@@ -100,7 +100,7 @@ export function statusWords(p: SeriesTestProgress | undefined, signedIn: boolean
 
 const SUBJECTS: readonly SeriesSubject[] = ["Maths", "Science"];
 /** CHEM-PRODUCT-1: every subject a remembered choice may name (each page keeps its own memory key). */
-const MEMORY_SUBJECTS: readonly PickerSubject[] = ["Maths", "Science", "Chemistry"];
+const MEMORY_SUBJECTS: readonly PickerSubject[] = ["Maths", "Science", "Chemistry", "Physics"];
 
 /** TS-NAV-2 kill switch (same reading as VITE_TS_NAV_DISABLED). */
 export function tsNav2Disabled(): boolean {

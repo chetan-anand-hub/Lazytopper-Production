@@ -11,6 +11,7 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| authored | 1869 | 4484 | 3148 | 70% |
 | CBSE 2018 55/1 | 23 | 64 | 12 | 19% |
 | CBSE 2019 55/1/1 | 24 | 64 | 10 | 16% |
 | CBSE 2019 55/1/2 | 10 | 21 | 0 | 0% |
@@ -158,28 +159,28 @@ delivered. No label is changed to reach a target. Owner ruling
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 1385 | 259 | 259 | 222 |
-| B (2 marks) | 809 | 212 | 424 | 2 |
-| C (3 marks) | 941 | 286 | 858 | 6 |
-| D (4 marks) | 92 | 83 | 332 | 19 |
-| E (5 marks) | 363 | 110 | 550 | 13 |
+| A (1 mark) | 2115 | 525 | 525 | 222 |
+| B (2 marks) | 1109 | 367 | 734 | 2 |
+| C (3 marks) | 1330 | 551 | 1653 | 6 |
+| D (4 marks) | 355 | 346 | 1384 | 19 |
+| E (5 marks) | 550 | 255 | 1275 | 13 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Electric Charges and Fields | I-II | 238 | 71 | 170 |
-| Electrostatic Potential and Capacitance | I-II | 290 | 90 | 261 |
-| Current Electricity | I-II | 345 | 106 | 279 |
-| Moving Charges and Magnetism | III-IV | 336 | 101 | 230 |
-| Magnetism and Matter | III-IV | 107 | 18 | 44 |
-| Electromagnetic Induction | III-IV | 229 | 75 | 174 |
-| Alternating Current | III-IV | 250 | 70 | 148 |
-| Electromagnetic Waves | V-VI | 213 | 28 | 59 |
-| Ray Optics and Optical Instruments | V-VI | 410 | 143 | 428 |
-| Wave Optics | V-VI | 228 | 46 | 133 |
-| Dual Nature of Radiation and Matter | VII-VIII | 306 | 68 | 162 |
-| Atoms | VII-VIII | 231 | 48 | 117 |
-| Nuclei | VII-VIII | 157 | 30 | 74 |
-| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 250 | 56 | 144 |
+| Electric Charges and Fields | I-II | 389 | 164 | 434 |
+| Electrostatic Potential and Capacitance | I-II | 458 | 193 | 539 |
+| Current Electricity | I-II | 528 | 230 | 607 |
+| Moving Charges and Magnetism | III-IV | 505 | 190 | 493 |
+| Magnetism and Matter | III-IV | 212 | 77 | 206 |
+| Electromagnetic Induction | III-IV | 358 | 149 | 388 |
+| Alternating Current | III-IV | 396 | 151 | 373 |
+| Electromagnetic Waves | V-VI | 304 | 75 | 211 |
+| Ray Optics and Optical Instruments | V-VI | 663 | 282 | 797 |
+| Wave Optics | V-VI | 353 | 120 | 341 |
+| Dual Nature of Radiation and Matter | VII-VIII | 380 | 121 | 328 |
+| Atoms | VII-VIII | 281 | 76 | 209 |
+| Nuclei | VII-VIII | 250 | 83 | 261 |
+| Semiconductor Electronics: Materials, Devices and Simple Circuits | IX | 382 | 133 | 384 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -187,13 +188,13 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 1163 | 244 | 244 |
-| B (2 marks) | 5 | 745 | 204 | 408 |
-| C (3 marks) | 7 | 857 | 276 | 828 |
-| D (4 marks) | 2 | 72 | 71 | 284 |
-| E (5 marks) | 3 | 229 | 87 | 435 |
+| A (1 mark) | 16 | 1893 | 510 | 510 |
+| B (2 marks) | 5 | 1045 | 359 | 718 |
+| C (3 marks) | 7 | 1246 | 541 | 1623 |
+| D (4 marks) | 2 | 335 | 334 | 1336 |
+| E (5 marks) | 3 | 416 | 232 | 1160 |
 
-Pinnable families (an OR pair is one): 3066; CBQ families: 882 (2199 marks).
+Pinnable families (an OR pair is one): 4935; CBQ families: 1976 (5347 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
-The same conditions hold up to 432 papers (headroom).
+The same conditions hold up to 500 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).

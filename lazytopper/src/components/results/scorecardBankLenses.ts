@@ -28,7 +28,7 @@ import type { SessionRecord } from "../../services/sessionRecords";
 // BANK-SPLIT-1 PR-2 (L2): both lookups read the generated id index (ids + tags of every
 // served row, no question content) instead of the bank, so this module leaves the bank graph.
 import { bankIndexEntries, bankRowMeta } from "../../data/bankChapters/bankIdIndex";
-import { isChemistrySubject, paperSubjectOf, stampFromPaper, stampLens } from "./sectionTypeLens";
+import { isC12ScienceSubject, paperSubjectOf, stampFromPaper, stampLens } from "./sectionTypeLens";
 import { sectionFromTotalMarks } from "../worksheet/worksheetMiSelector";
 import {
   aggregateFourType,
@@ -538,7 +538,8 @@ export function storedFullMockScorecardVariant(
             (r) => {
               const slot = sectionFromTotalMarks(r.totalMarks);
               // CHEM-SECTION-LABELS-1 - Chemistry (043) prints the 4-mark case studies as D and the 5-mark long answers as E.
-              const printed = slot && isChemistrySubject(record.subject) ? (slot === "D" ? "E" : slot === "E" ? "D" : slot) : slot;
+              // PHYS-PRODUCT-1: Physics (042) prints the same D / E as Chemistry.
+              const printed = slot && isC12ScienceSubject(record.subject) ? (slot === "D" ? "E" : slot === "E" ? "D" : slot) : slot;
               return printed ? { section: printed, sectionBasis: "bank" } : null;
             },
           ),

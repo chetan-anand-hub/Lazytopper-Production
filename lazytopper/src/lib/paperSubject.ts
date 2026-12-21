@@ -17,15 +17,17 @@
 
 /** CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): + "chemistry", the Class 12 Chemistry (043) papers - never "science". Only a paper
  *  whose own subject label says Chemistry is one; no Class 10 id or code letter ever encodes it. */
-export type PaperSubject = "maths" | "science" | "chemistry";
+/** PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): + "physics", the Class 12 Physics (042) papers - never "science", by the same rule. */
+export type PaperSubject = "maths" | "science" | "chemistry" | "physics";
 
-/** "Maths" / "Mathematics" / "maths" -> maths; "Science" -> science; "Chemistry" -> chemistry; anything else -> null. PURE. */
+/** "Maths" / "Mathematics" / "maths" -> maths; "Science" -> science; "Chemistry" -> chemistry; "Physics" -> physics; else null. PURE. */
 export function subjectFromLabel(label: unknown): PaperSubject | null {
   const s = String(label ?? "").trim().toLowerCase();
   if (!s) return null;
   if (/^sci/.test(s)) return "science";
   if (/^math/.test(s)) return "maths";
   if (/^chem/.test(s)) return "chemistry";
+  if (/^phys/.test(s)) return "physics"; // PHYS-PRODUCT-1
   return null;
 }
 
