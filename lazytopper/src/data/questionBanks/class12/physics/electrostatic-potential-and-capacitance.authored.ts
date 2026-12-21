@@ -784,7 +784,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_AUTHORED: C12PRow[] = 
     "bloomSkill": "Analysing",
     "questionText": "In a model of an ionic crystal, four ions of charge +3.0 nC, −3.0 nC, +3.0 nC, −3.0 nC lie at the corners of a square of side 0.30 m, taken in order around the square. Find the total electrostatic potential energy of this arrangement, and state what the sign of the result means.",
     "solutionSteps": [
-      "[½ mark] U = Σ k\\(q_{i}\\)qⱼ/\\(r_{i}\\)ⱼ over all pairs",
+      "[½ mark] U = Σ k\\(q_{i}\\)qⱼ/\\(r_{\\mathrm{ij}}\\) over all pairs",
       "[½ mark] There are 4 adjacent pairs of opposite charges, each with U = −kq²/a, and 2 diagonal pairs of like charges, each with U = +kq²/(√2 a)",
       "[1 mark] U = (kq²/a)(−4 + 2/√2) = (9 × 10⁹ × 9 × 10⁻¹⁸/0.30)(−4 + 1.414) = 2.7 × 10⁻⁷ × (−2.586)",
       "[1 mark] U = −7.0 × 10⁻⁷ J. It is negative: work must be done against the field to separate the ions to infinity, so the arrangement is bound"
@@ -1854,7 +1854,7 @@ export const C12P_ELECTROSTATIC_POTENTIAL_AND_CAPACITANCE_AUTHORED: C12PRow[] = 
     "bloomSkill": "Analysing",
     "questionText": "Four charges of +2.0 μC, +2.0 μC, −2.0 μC and −2.0 μC are placed in that order at the corners of a square of side 0.20 m, so that the two positive charges are adjacent. Find the electrostatic potential energy of the arrangement and say whether work is done by the field or against it in assembling the charges.",
     "solutionSteps": [
-      "[½ mark] U = Σ k\\(q_{i}\\)qⱼ/\\(r_{i}\\)ⱼ over all six pairs",
+      "[½ mark] U = Σ k\\(q_{i}\\)qⱼ/\\(r_{\\mathrm{ij}}\\) over all six pairs",
       "[½ mark] The four sides give +kq²/a − kq²/a + kq²/a − kq²/a = 0",
       "[1 mark] The two diagonals each join unlike charges at a√2: U = −2kq²/(a√2) = −√2 × 9 × 10⁹ × (2.0 × 10⁻⁶)²/0.20 = −0.255 J",
       "[1 mark] The energy is negative, so the field does net positive work in assembling the charges from far apart: the arrangement is bound."

@@ -43,6 +43,12 @@ describe("Class 12 Physics symbols (PHYS-SYMBOLS-1)", () => {
     expect(hits.slice(0, 20)).toEqual([]);
   });
 
+  it("no subscript word is split across a maths span (I_r followed by a stray Unicode subscript)", () => {
+    const split = /_\{[a-z]\}\\\)[\u2090-\u209c\u1d62-\u1d65\u2c7c]/;
+    expect(split.test("\\(I_{r}\\)\u2098\u209b")).toBe(true);
+    expect(ALL.filter(([, , t]) => split.test(t)).map(([id, f]) => `${id} ${f}`)).toEqual([]);
+  });
+
   it("renders no literal subscript shorthand or LaTeX source on screen", () => {
     const bad: string[] = [];
     for (const [id, f, t] of ALL) {
@@ -76,6 +82,8 @@ describe("Class 12 Physics symbols (PHYS-SYMBOLS-1)", () => {
       ["XL = 400", "\\(X_{L}\\) = 400"],
       ["δ_m and λ_p", "\\(δ_{m}\\) and \\(λ_{p}\\)"],
       ["the nᵗʰ orbit", "the nth orbit"],
+      ["Iᵣₘₛ = 2 A", "\\(I_{\\mathrm{rms}}\\) = 2 A"],
+      ["Pᵢₙ and rᵢⱼ", "\\(P_{\\mathrm{in}}\\) and \\(r_{\\mathrm{ij}}\\)"],
       ["σ4πR² and Σ1/R", "σ4πR² and Σ1/R"],
     ];
     for (const [dirty, clean] of cases) it(JSON.stringify(dirty), () => expect(fixPhysicsRowText(dirty)).toBe(clean));

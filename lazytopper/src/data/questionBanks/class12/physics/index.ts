@@ -9,6 +9,7 @@ import { C12P_ALTERNATING_CURRENT_SQP } from "./alternating-current.sqp";
 import { C12P_ALTERNATING_CURRENT_CBQ } from "./alternating-current.cbq";
 import { C12P_ALTERNATING_CURRENT_NCERT } from "./alternating-current.ncert";
 import { C12P_ALTERNATING_CURRENT_EXEMPLAR } from "./alternating-current.exemplar";
+import { C12P_ALTERNATING_CURRENT_AUTHORED } from "./alternating-current.authored";
 import { C12P_ATOMS_PYQ } from "./atoms.pyq";
 import { C12P_ATOMS_SQP } from "./atoms.sqp";
 import { C12P_ATOMS_CBQ } from "./atoms.cbq";
@@ -38,6 +39,7 @@ import { C12P_ELECTROMAGNETIC_INDUCTION_SQP } from "./electromagnetic-induction.
 import { C12P_ELECTROMAGNETIC_INDUCTION_CBQ } from "./electromagnetic-induction.cbq";
 import { C12P_ELECTROMAGNETIC_INDUCTION_NCERT } from "./electromagnetic-induction.ncert";
 import { C12P_ELECTROMAGNETIC_INDUCTION_EXEMPLAR } from "./electromagnetic-induction.exemplar";
+import { C12P_ELECTROMAGNETIC_INDUCTION_AUTHORED } from "./electromagnetic-induction.authored";
 import { C12P_ELECTROMAGNETIC_WAVES_PYQ } from "./electromagnetic-waves.pyq";
 import { C12P_ELECTROMAGNETIC_WAVES_SQP } from "./electromagnetic-waves.sqp";
 import { C12P_ELECTROMAGNETIC_WAVES_CBQ } from "./electromagnetic-waves.cbq";
@@ -55,11 +57,13 @@ import { C12P_MAGNETISM_AND_MATTER_SQP } from "./magnetism-and-matter.sqp";
 import { C12P_MAGNETISM_AND_MATTER_CBQ } from "./magnetism-and-matter.cbq";
 import { C12P_MAGNETISM_AND_MATTER_NCERT } from "./magnetism-and-matter.ncert";
 import { C12P_MAGNETISM_AND_MATTER_EXEMPLAR } from "./magnetism-and-matter.exemplar";
+import { C12P_MAGNETISM_AND_MATTER_AUTHORED } from "./magnetism-and-matter.authored";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ } from "./moving-charges-and-magnetism.pyq";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_SQP } from "./moving-charges-and-magnetism.sqp";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ } from "./moving-charges-and-magnetism.cbq";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_NCERT } from "./moving-charges-and-magnetism.ncert";
 import { C12P_MOVING_CHARGES_AND_MAGNETISM_EXEMPLAR } from "./moving-charges-and-magnetism.exemplar";
+import { C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED } from "./moving-charges-and-magnetism.authored";
 import { C12P_NUCLEI_PYQ } from "./nuclei.pyq";
 import { C12P_NUCLEI_SQP } from "./nuclei.sqp";
 import { C12P_NUCLEI_CBQ } from "./nuclei.cbq";
@@ -91,6 +95,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ALTERNATING_CURRENT_CBQ,
   ...C12P_ALTERNATING_CURRENT_NCERT,
   ...C12P_ALTERNATING_CURRENT_EXEMPLAR,
+  ...C12P_ALTERNATING_CURRENT_AUTHORED,
   ...C12P_ATOMS_PYQ,
   ...C12P_ATOMS_SQP,
   ...C12P_ATOMS_CBQ,
@@ -120,6 +125,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ELECTROMAGNETIC_INDUCTION_CBQ,
   ...C12P_ELECTROMAGNETIC_INDUCTION_NCERT,
   ...C12P_ELECTROMAGNETIC_INDUCTION_EXEMPLAR,
+  ...C12P_ELECTROMAGNETIC_INDUCTION_AUTHORED,
   ...C12P_ELECTROMAGNETIC_WAVES_PYQ,
   ...C12P_ELECTROMAGNETIC_WAVES_SQP,
   ...C12P_ELECTROMAGNETIC_WAVES_CBQ,
@@ -137,11 +143,13 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_MAGNETISM_AND_MATTER_CBQ,
   ...C12P_MAGNETISM_AND_MATTER_NCERT,
   ...C12P_MAGNETISM_AND_MATTER_EXEMPLAR,
+  ...C12P_MAGNETISM_AND_MATTER_AUTHORED,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_SQP,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_CBQ,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_NCERT,
   ...C12P_MOVING_CHARGES_AND_MAGNETISM_EXEMPLAR,
+  ...C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED,
   ...C12P_NUCLEI_PYQ,
   ...C12P_NUCLEI_SQP,
   ...C12P_NUCLEI_CBQ,
