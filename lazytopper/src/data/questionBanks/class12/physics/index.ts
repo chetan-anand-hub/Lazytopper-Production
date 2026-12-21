@@ -14,6 +14,7 @@ import { C12P_ATOMS_SQP } from "./atoms.sqp";
 import { C12P_ATOMS_CBQ } from "./atoms.cbq";
 import { C12P_ATOMS_NCERT } from "./atoms.ncert";
 import { C12P_ATOMS_EXEMPLAR } from "./atoms.exemplar";
+import { C12P_ATOMS_AUTHORED } from "./atoms.authored";
 import { C12P_CURRENT_ELECTRICITY_PYQ } from "./current-electricity.pyq";
 import { C12P_CURRENT_ELECTRICITY_SQP } from "./current-electricity.sqp";
 import { C12P_CURRENT_ELECTRICITY_CBQ } from "./current-electricity.cbq";
@@ -25,6 +26,7 @@ import { C12P_DUAL_NATURE_SQP } from "./dual-nature.sqp";
 import { C12P_DUAL_NATURE_CBQ } from "./dual-nature.cbq";
 import { C12P_DUAL_NATURE_NCERT } from "./dual-nature.ncert";
 import { C12P_DUAL_NATURE_EXEMPLAR } from "./dual-nature.exemplar";
+import { C12P_DUAL_NATURE_AUTHORED } from "./dual-nature.authored";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ } from "./electric-charges-and-fields.pyq";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP } from "./electric-charges-and-fields.sqp";
 import { C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ } from "./electric-charges-and-fields.cbq";
@@ -63,6 +65,7 @@ import { C12P_NUCLEI_SQP } from "./nuclei.sqp";
 import { C12P_NUCLEI_CBQ } from "./nuclei.cbq";
 import { C12P_NUCLEI_NCERT } from "./nuclei.ncert";
 import { C12P_NUCLEI_EXEMPLAR } from "./nuclei.exemplar";
+import { C12P_NUCLEI_AUTHORED } from "./nuclei.authored";
 import { C12P_RAY_OPTICS_PYQ } from "./ray-optics.pyq";
 import { C12P_RAY_OPTICS_SQP } from "./ray-optics.sqp";
 import { C12P_RAY_OPTICS_CBQ } from "./ray-optics.cbq";
@@ -74,6 +77,7 @@ import { C12P_SEMICONDUCTOR_ELECTRONICS_SQP } from "./semiconductor-electronics.
 import { C12P_SEMICONDUCTOR_ELECTRONICS_CBQ } from "./semiconductor-electronics.cbq";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_NCERT } from "./semiconductor-electronics.ncert";
 import { C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR } from "./semiconductor-electronics.exemplar";
+import { C12P_SEMICONDUCTOR_ELECTRONICS_AUTHORED } from "./semiconductor-electronics.authored";
 import { C12P_WAVE_OPTICS_PYQ } from "./wave-optics.pyq";
 import { C12P_WAVE_OPTICS_SQP } from "./wave-optics.sqp";
 import { C12P_WAVE_OPTICS_CBQ } from "./wave-optics.cbq";
@@ -92,6 +96,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_ATOMS_CBQ,
   ...C12P_ATOMS_NCERT,
   ...C12P_ATOMS_EXEMPLAR,
+  ...C12P_ATOMS_AUTHORED,
   ...C12P_CURRENT_ELECTRICITY_PYQ,
   ...C12P_CURRENT_ELECTRICITY_SQP,
   ...C12P_CURRENT_ELECTRICITY_CBQ,
@@ -103,6 +108,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_DUAL_NATURE_CBQ,
   ...C12P_DUAL_NATURE_NCERT,
   ...C12P_DUAL_NATURE_EXEMPLAR,
+  ...C12P_DUAL_NATURE_AUTHORED,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_PYQ,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP,
   ...C12P_ELECTRIC_CHARGES_AND_FIELDS_CBQ,
@@ -141,6 +147,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_NUCLEI_CBQ,
   ...C12P_NUCLEI_NCERT,
   ...C12P_NUCLEI_EXEMPLAR,
+  ...C12P_NUCLEI_AUTHORED,
   ...C12P_RAY_OPTICS_PYQ,
   ...C12P_RAY_OPTICS_SQP,
   ...C12P_RAY_OPTICS_CBQ,
@@ -152,6 +159,7 @@ export const class12PhysicsBank: C12PRow[] = [
   ...C12P_SEMICONDUCTOR_ELECTRONICS_CBQ,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_NCERT,
   ...C12P_SEMICONDUCTOR_ELECTRONICS_EXEMPLAR,
+  ...C12P_SEMICONDUCTOR_ELECTRONICS_AUTHORED,
   ...C12P_WAVE_OPTICS_PYQ,
   ...C12P_WAVE_OPTICS_SQP,
   ...C12P_WAVE_OPTICS_CBQ,

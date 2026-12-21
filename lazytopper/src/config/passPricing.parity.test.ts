@@ -261,7 +261,7 @@ describe("GST-EXCL-1 — the GST rule is ONE rule, server and client, for the Bo
   it("the client pack table equals the server pack table (the base every pack's GST is computed on)", () => {
     // C12-TS-SERVER-1: the two Class 12 Test Series SKUs are server-priced only (the Class 12 checkout reads the server's amount and
     // never uses the Class 10 client pack table), so they are checked against their own fixed base instead.
-    const C12_SKUS = new Set(["test_series_c12_std", "test_series_c12_app", "test_series_c12_chem"]); // CHEM-PRODUCT-1: + Chemistry (043)
+    const C12_SKUS = new Set(["test_series_c12_std", "test_series_c12_app", "test_series_c12_chem", "test_series_c12_phys"]); // CHEM-PRODUCT-1: + Chemistry (043); PHYS-PRODUCT-1: + Physics (042)
     for (const [sku, p] of Object.entries(serverPacks.PACK_PRODUCTS)) {
       if (C12_SKUS.has(sku)) { expect(p.priceInr).toBe(1499); continue; }
       expect(PACK_PRICE_INR[sku as keyof typeof PACK_PRICE_INR]).toBe(p.priceInr);
@@ -270,7 +270,7 @@ describe("GST-EXCL-1 — the GST rule is ONE rule, server and client, for the Bo
   });
 
   it("C12-PRICE-1499 (owner 12 Dec 2026 19:35 IST): the Class 12 client base equals the server base, and its total rounds like every pack", () => {
-    for (const sku of ["test_series_c12_std", "test_series_c12_app", "test_series_c12_chem"]) expect(serverPacks.PACK_PRODUCTS[sku].priceInr).toBe(C12_SERIES_BASE_INR);
+    for (const sku of ["test_series_c12_std", "test_series_c12_app", "test_series_c12_chem", "test_series_c12_phys"]) expect(serverPacks.PACK_PRODUCTS[sku].priceInr).toBe(C12_SERIES_BASE_INR);
     expect(C12_SERIES_BASE_INR).toBe(1499);
     expect(P.withGstInr(1499)).toBe(1769); // 1,768.82 -> Math.round, the same rule as passPricing.cjs withGstInr
     expect(P.buyDisplay(1499, Date.parse("2026-12-12T20:00:00+05:30"))).toBe("₹1,499 + GST (₹1,769 total)");

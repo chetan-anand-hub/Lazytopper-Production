@@ -12,20 +12,29 @@
  *                  VIII 8).
  */
 import { CLASS12_MATHS } from "../../curriculum/class12Maths";
+import { CLASS12_PHYSICS } from "../../curriculum/class12Physics";
 import { C12_AMATH_CHAPTERS } from "../../data/questionBanks/class12/applied-maths/chapters";
 import type { C12Section } from "./c12Eligibility";
 
 /** CHEM-PRODUCT-1 (owner ruling 19 Dec 2026): + "chemistry", the Class 12 Chemistry Test Series (043), a THIRD separate product. */
-export type C12Product = "standard" | "applied" | "chemistry";
-export type C12Family = "c12-std" | "c12-app" | "c12-chem";
+/** PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): + "physics", the Class 12 Physics Test Series (042), a FOURTH separate product. */
+export type C12Product = "standard" | "applied" | "chemistry" | "physics";
+export type C12Family = "c12-std" | "c12-app" | "c12-chem" | "c12-phys";
 /** The two Maths products (the Maths manifest generator and its guard build only these). */
 export type C12MathsProduct = "standard" | "applied";
 
-export const C12_PRODUCTS: readonly C12Product[] = ["standard", "applied", "chemistry"];
+export const C12_PRODUCTS: readonly C12Product[] = ["standard", "applied", "chemistry", "physics"];
 export const C12_MATHS_PRODUCTS: readonly C12MathsProduct[] = ["standard", "applied"];
-export const FAMILY_OF: Readonly<Record<C12Product, C12Family>> = { standard: "c12-std", applied: "c12-app", chemistry: "c12-chem" };
-/** Short tag inside keys / prefixes: S (041) / A (241) / C (Chemistry 043). */
-export const C12_TAG: Readonly<Record<C12Product, "s" | "a" | "c">> = { standard: "s", applied: "a", chemistry: "c" };
+export const FAMILY_OF: Readonly<Record<C12Product, C12Family>> = { standard: "c12-std", applied: "c12-app", chemistry: "c12-chem", physics: "c12-phys" };
+/** Short tag inside keys / prefixes: S (041) / A (241) / C (Chemistry 043) / P (Physics 042). */
+export const C12_TAG: Readonly<Record<C12Product, "s" | "a" | "c" | "p">> = { standard: "s", applied: "a", chemistry: "c", physics: "p" };
+/**
+ * PHYS-PRODUCT-1: the two Class 12 SCIENCE products (Chemistry 043, Physics 042) share one paper shape - 70 marks, D = 2 x 4-mark case,
+ * E = 3 x 5-mark long answer (both 2026-27 SQPs), the other way round from Maths. PURE.
+ */
+export function c12IsScienceProduct(product: C12Product): product is "chemistry" | "physics" {
+  return product === "chemistry" || product === "physics";
+}
 const TAG = C12_TAG;
 
 export const C12_CHAPTER_TESTS_PER_PRODUCT = 30;
@@ -68,23 +77,38 @@ export const C12_CHEM_FM_BLUEPRINT: readonly FmSectionSpec[] = [
   { section: "D", kind: "D", count: 2, marksEach: 4 },
   { section: "E", kind: "E", count: 3, marksEach: 5 },
 ];
+/**
+ * PHYS-PRODUCT-1 - the Physics (042) full paper, CBSE SQP 2026-27 General Instructions (4)-(5) (src/curriculum/class12Physics.ts:13-15,
+ * 308-315): 70 marks, 33 questions, 3 h - A 16 x 1 (12 MCQ + 4 A-R), B 5 x 2, C 7 x 3, D 2 CASE-BASED x 4, E 3 LONG ANSWER x 5. The same
+ * shape as Chemistry (043).
+ */
+export const C12_PHYS_FM_BLUEPRINT: readonly FmSectionSpec[] = [
+  { section: "A", kind: "MCQ", count: 12, marksEach: 1 },
+  { section: "A", kind: "AR", count: 4, marksEach: 1 },
+  { section: "B", kind: "B", count: 5, marksEach: 2 },
+  { section: "C", kind: "C", count: 7, marksEach: 3 },
+  { section: "D", kind: "D", count: 2, marksEach: 4 },
+  { section: "E", kind: "E", count: 3, marksEach: 5 },
+];
 /** A product's full-paper blueprint. */
 export const C12_FM_BLUEPRINT_OF: Readonly<Record<C12Product, readonly FmSectionSpec[]>> = {
   standard: C12_FM_BLUEPRINT,
   applied: C12_FM_BLUEPRINT,
   chemistry: C12_CHEM_FM_BLUEPRINT,
+  physics: C12_PHYS_FM_BLUEPRINT,
 };
-/** Competency-based marks per full paper: Maths >= 40 of 80 (owner 12 Dec); Chemistry >= 39 of 70 (>= 55%, owner 20 Dec 2026). */
-export const C12_FM_MIN_CBQ_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 40, applied: 40, chemistry: 39 };
+/** Competency-based marks per full paper: Maths >= 40 of 80 (owner 12 Dec); Chemistry and Physics >= 39 of 70 (>= 55%, owner 20 Dec 2026;
+ *  Physics: C12_PHYS_MIN_CBQ_MARKS in src/data/questionBanks/class12/physics/chapters.ts, restated here as the Chemistry value is). */
+export const C12_FM_MIN_CBQ_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 40, applied: 40, chemistry: 39, physics: 39 };
 /** The marks of a row in each section of a product's paper (Maths A1 B2 C3 D5 E4; Chemistry A1 B2 C3 D4 E5). PURE. */
 export function c12SectionMarks(product: C12Product): Readonly<Record<C12Section, number>> {
   const out = {} as Record<C12Section, number>;
   for (const s of C12_FM_BLUEPRINT_OF[product]) out[s.section] = s.marksEach;
   return out;
 }
-/** The section that holds the 4-mark CASE study in a product's paper (Maths E, Chemistry D). */
+/** The section that holds the 4-mark CASE study in a product's paper (Maths E, Chemistry and Physics D). */
 export function c12CaseSection(product: C12Product): C12Section {
-  return product === "chemistry" ? "D" : "E";
+  return c12IsScienceProduct(product) ? "D" : "E";
 }
 /** The full paper's section string, slot by slot ("A" x 20 + "BBBBB" + ... for Maths; "A" x 16 + ... for Chemistry). */
 export function c12FmSections(product: C12Product): string {
@@ -139,10 +163,20 @@ const CHEMISTRY_CHAPTERS: ReadonlyArray<{ key: string; title: string; unit: stri
   { key: "c12-chem-biomolecules", title: "Biomolecules", unit: "X", marks: 7 },
 ];
 const CHEMISTRY_UNITS: readonly C12Unit[] = CHEMISTRY_CHAPTERS.map((c) => ({ unit: c.unit, name: c.title, marks: c.marks }));
-export const C12_UNITS: Readonly<Record<C12Product, readonly C12Unit[]>> = { standard: STANDARD_UNITS, applied: APPLIED_UNITS, chemistry: CHEMISTRY_UNITS };
+/**
+ * PHYS-PRODUCT-1: Physics (042) 2026-27 unit marks, read from the curriculum registry (not restated). The curriculum prints marks per
+ * unit GROUP, so the units are its five mark bands (I-II 16, III-IV 17, V-VI 18, VII-VIII 12, IX 7) and a chapter's unit is its band.
+ */
+const PHYSICS_UNITS: readonly C12Unit[] = CLASS12_PHYSICS.units.map((u) => ({ unit: u.unit, name: u.name, marks: u.marks }));
+export const C12_UNITS: Readonly<Record<C12Product, readonly C12Unit[]>> = {
+  standard: STANDARD_UNITS,
+  applied: APPLIED_UNITS,
+  chemistry: CHEMISTRY_UNITS,
+  physics: PHYSICS_UNITS,
+};
 
-/** CHEM-PRODUCT-1: a product's full paper - Maths 80 marks, Chemistry 70 marks (2026-27 SQP), both 3 hours. */
-export const C12_FM_TOTAL_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 80, applied: 80, chemistry: 70 };
+/** CHEM-PRODUCT-1: a product's full paper - Maths 80 marks, Chemistry and Physics 70 marks (2026-27 SQPs), all 3 hours. */
+export const C12_FM_TOTAL_MARKS_OF: Readonly<Record<C12Product, number>> = { standard: 80, applied: 80, chemistry: 70, physics: 70 };
 /** CHEM-PRODUCT-1: chapter tests per chemistry chapter ("<Chapter>, Paper 1..3"; 10 x 3 = 30). */
 export const C12_CHEM_PAPERS_PER_CHAPTER = 3;
 
@@ -156,6 +190,7 @@ export const C12_CHAPTERS: Readonly<Record<C12Product, readonly C12ChapterInfo[]
   standard: CLASS12_MATHS.chapters.map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
   applied: Object.values(C12_AMATH_CHAPTERS).map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
   chemistry: CHEMISTRY_CHAPTERS.map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
+  physics: CLASS12_PHYSICS.chapters.map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
 };
 
 /** chapter key -> unit, for a product. */
@@ -254,9 +289,26 @@ function chemistryTests(): Array<{ title: string; topics: string[] }> {
   return out;
 }
 
+/**
+ * PHYS-PRODUCT-1: Physics has 14 chapters, so every chapter twice (28) plus a third paper for two chapters (30), syllabus order
+ * (C12P-CT-01..30), Maths style titles. The third papers go to Current Electricity and Ray Optics and Optical Instruments: the two
+ * chapters with the most bank rows (522 and 401 at ec3c8bac), each in a mark band whose per-chapter share is among the highest
+ * (I-II 16 / 3, V-VI 18 / 3). OPEN for the owner to re-rule; the count (30) is the ruling, the pair is this lane's call.
+ */
+export const C12_PHYS_THIRD_PAPER: ReadonlySet<string> = new Set(["c12-phys-current-electricity", "c12-phys-ray-optics"]);
+function physicsTests(): Array<{ title: string; topics: string[] }> {
+  const out: Array<{ title: string; topics: string[] }> = [];
+  for (const c of C12_CHAPTERS.physics) {
+    const n = C12_PHYS_THIRD_PAPER.has(c.key) ? 3 : 2;
+    for (let k = 1; k <= n; k += 1) out.push({ title: k === 1 ? c.title : `${c.title}, Paper ${k}`, topics: [c.key] });
+  }
+  return out;
+}
+
 /** The 30 chapter tests of a product, in catalogue order. */
 export function c12ChapterTests(product: C12Product): C12ChapterTestDef[] {
-  const list = product === "standard" ? standardTests() : product === "chemistry" ? chemistryTests() : APPLIED_TESTS;
+  const list =
+    product === "standard" ? standardTests() : product === "chemistry" ? chemistryTests() : product === "physics" ? physicsTests() : APPLIED_TESTS;
   const units = unitOfChapter(product);
   const t = TAG[product];
   return list.map((x, i) => {
@@ -279,7 +331,8 @@ export function c12ChapterTests(product: C12Product): C12ChapterTestDef[] {
 /** The 50 full-length papers of a product. */
 export function c12FullPapers(product: C12Product): C12FullPaperDef[] {
   const t = TAG[product];
-  const label = product === "standard" ? "Mathematics (041)" : product === "chemistry" ? "Chemistry (043)" : "Applied Mathematics (241)";
+  const label =
+    product === "standard" ? "Mathematics (041)" : product === "chemistry" ? "Chemistry (043)" : product === "physics" ? "Physics (042)" : "Applied Mathematics (241)";
   return Array.from({ length: C12_FULL_PAPERS_PER_PRODUCT }, (_, i) => {
     const n = i + 1;
     return {

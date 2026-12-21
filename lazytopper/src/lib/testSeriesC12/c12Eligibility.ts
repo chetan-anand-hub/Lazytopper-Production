@@ -7,7 +7,7 @@
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import { isAutoGradeableObjective, isMcqShaped } from "../../components/practice/autoGradeableObjective";
 import { needsMissingFigure } from "../figureSafe";
-import { c12CaseSection, c12SectionMarks, type C12Product } from "./c12Catalogue";
+import { c12CaseSection, c12IsScienceProduct, c12SectionMarks, type C12Product } from "./c12Catalogue";
 
 export type C12Section = "A" | "B" | "C" | "D" | "E";
 /** The row's own section and marks, as the MATHS paper slots read them (CHEM-PRODUCT-1: per product, c12SectionMarks). */
@@ -22,10 +22,12 @@ export const SECTION_MARKS: Readonly<Record<C12Section, number>> = { A: 1, B: 2,
 const CHEM_PRINTED_SECTION: Readonly<Record<string, C12Section>> = { A: "A", B: "B", C: "C", D: "E", E: "D" };
 export { CHEM_PRINTED_SECTION as C12_CHEM_PRINTED_SECTION_OF_STORED };
 
-/** The section a row takes on a product's PAPER: Maths = the stored letter; Chemistry = the printed 043 letter (D <-> E). PURE. */
+/** The section a row takes on a product's PAPER: Maths = the stored letter; Chemistry = the printed 043 letter (D <-> E). PURE.
+ *  PHYS-PRODUCT-1: Physics too - its bank stores the same slot letters and the 042 paper prints the same D / E as 043
+ *  (C12_PHYS_PRINTED_SECTION in src/data/questionBanks/class12/physics/chapters.ts is the same map). */
 export function c12RowSection(q: CanonicalQuestion, product: C12Product = "standard"): C12Section {
   const stored = String(q.section);
-  return (product === "chemistry" ? CHEM_PRINTED_SECTION[stored] : undefined) ?? (stored as C12Section);
+  return (c12IsScienceProduct(product) ? CHEM_PRINTED_SECTION[stored] : undefined) ?? (stored as C12Section);
 }
 
 /** A Challenge row (owner ruling 10-11 Dec: never on a board-pattern paper). Ids `C12M-CH-...` / any `-CH-` segment, or a flag. */
@@ -74,9 +76,10 @@ export function ineligibleReason(q: CanonicalQuestion, product: C12Product = "st
     // CHEM-PAPERS-1 (owner ruling 19 Dec 13:04: launch WITHOUT internal choices): a Chemistry stem that prints an "OR" alternative
     // (e.g. a case study's part (iii) "... OR ...") is not pinned - its key marks one alternative only, so a student who answers
     // the other would be graded against the wrong key. The row stays in the bank for practice.
-    if (product === "chemistry" && C12_CHEM_OR_CHOICE.test(String(q.questionText ?? ""))) return "internal-choice";
-    // CHEM-PAPERS-1: Chemistry E is the LONG-answer section; a case study never prints there (Maths E is its case section).
-    if (product === "chemistry" && sec === "E" && q.format === "Case-Based") return "shape";
+    // PHYS-PRODUCT-1: Physics launches on the same rule (owner ruling 20 Dec 2026: same as Chemistry).
+    if (c12IsScienceProduct(product) && C12_CHEM_OR_CHOICE.test(String(q.questionText ?? ""))) return "internal-choice";
+    // CHEM-PAPERS-1: Chemistry E is the LONG-answer section; a case study never prints there (Maths E is its case section). Physics too.
+    if (c12IsScienceProduct(product) && sec === "E" && q.format === "Case-Based") return "shape";
   }
   return null;
 }

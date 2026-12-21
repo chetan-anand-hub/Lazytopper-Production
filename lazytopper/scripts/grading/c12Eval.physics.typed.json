@@ -1,0 +1,234 @@
+{
+ "_about": "PHYS-GRADER-1 typed fixture: 22 Class 12 Physics (042) answers to real bank questions (each question is filled at load from the CURRENT src/data/questionBanks/class12/physics row named by questionId — \"bank\": \"c12-physics\", c12Eval.mjs loadInput — so a later fix to a row needs no fixture edit) — correct answers, a consistent alternative sign convention, a mixed-convention sign error, missing units, significant figures, a ray diagram without arrows, an ECF case, wrong formulae, a wrong circuit, a missing and a wrong direction, a graph with unnamed axes, an MCQ right and wrong, and the P13 physical-sense cases (an absurd magnitude, a dimensionally wrong formula, a wrong-physics statement, a valid alternative method, correct everyday wording). Figures are DESCRIBED in brackets in the typed answer (a photographed run is the stronger test of P7/P9/P10). expected = examiner-derived marks from each row's stored scheme and server/grading/c12PhysConventions.md; range = the band an examiner could defensibly award. Each item is graded as its own Class 12 Physics Test Series paper of one question (examSubject physics, the admission of the c12-phys family).",
+ "kind": "typed",
+ "name": "phys22",
+ "bank": "c12-physics",
+ "paperKey": "TS12P-FM-EVAL",
+ "worksheetId": "fm-tsc12p-eval--phys22",
+ "subject": "Physics",
+ "examSubject": "physics",
+ "items": [
+  {
+   "questionId": "C12P-PYQ-2019-55-4-1-09B",
+   "studentAnswer": "The image is real, so it is inverted: m = −v/u = −3, so v = 3u.\nf = −15 cm (concave mirror).\nMirror formula: 1/f = 1/v + 1/u\n−1/15 = 1/(3u) + 1/u = 4/(3u)\n3u = −60, u = −20 cm.\nThe object is 20 cm in front of the mirror.",
+   "expected": {
+    "marks": 2
+   },
+   "note": "P6 CORRECT: Cartesian signs throughout, unit and position stated -> full marks.",
+   "qNumber": 1
+  },
+  {
+   "questionId": "C12P-PYQ-2019-55-4-1-09B",
+   "studentAnswer": "Real image three times the size, so v = 3u.\nf = +15 cm.\n1/f = 1/v + 1/u\n1/15 = 1/(3u) + 1/u = 4/(3u)\n3u = 60, u = +20 cm.\nThe object distance is 20 cm.",
+   "expected": {
+    "marks": 2
+   },
+   "note": "P6 ALTERNATIVE SIGN CONVENTION (coordinator ruling 20 Dec 2026): real-is-positive (f = +15 cm for the concave mirror, u = +20 cm for the real object) applied CONSISTENTLY gives the right distance and a real image -> full marks (P1 \"any other method\").",
+   "qNumber": 2
+  },
+  {
+   "questionId": "C12P-PYQ-2019-55-4-1-09B",
+   "studentAnswer": "f = −15 cm (concave mirror).\nm = −v/u = 3, so v = −3u.\n1/f = 1/v + 1/u\n−1/15 = 1/(−3u) + 1/u = 2/(3u)\nu = −10 cm.\nThe object is 10 cm from the mirror.",
+   "expected": {
+    "marks": 0.5,
+    "range": [
+     0.5,
+     1
+    ]
+   },
+   "note": "P6 SIGN-CONVENTION ERROR: Cartesian f = −15 cm mixed with m = +3 for a REAL image (v = −3u) — conventions mixed, giving u = −10 cm, where a concave mirror forms a VIRTUAL image: wrong position and nature -> a wrong set-up, \"conceptual\". The mirror formula keeps its ½ (P2); the steps built on the wrong sign earn nothing.",
+   "qNumber": 3
+  },
+  {
+   "questionId": "C12P-PYQ-2019-55-4-1-09B",
+   "studentAnswer": "m = −3 (real image), so v = 3u. f = −15 cm.\n1/f = 1/v + 1/u\n−1/15 = 1/(3u) + 1/u = 4/(3u)\nu = −20",
+   "expected": {
+    "marks": 1.5
+   },
+   "note": "P4 MISSING UNIT: everything right, the final u = −20 has no unit -> −½ once, \"presentation\".",
+   "qNumber": 4
+  },
+  {
+   "questionId": "C12P-PYQ-2023-55-1-3-22",
+   "studentAnswer": "ΔE = (−1.51) − (−3.4) = 1.89 eV = 1.89 × 1.6 × 10⁻¹⁹ J = 3.024 × 10⁻¹⁹ J\nΔE = hc/λ\nλ = hc/ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(3.024 × 10⁻¹⁹) = 6.6 × 10⁻⁷ m",
+   "expected": {
+    "marks": 2
+   },
+   "note": "P5 SIGNIFICANT FIGURES: the answer is written to 2 significant figures (key 6.58 × 10⁻⁷ m = 658 nm) and the question asks for no precision -> no deduction and no remark (server give-back if the model charges it).",
+   "qNumber": 5
+  },
+  {
+   "questionId": "C12P-PYQ-2023-55-1-3-22",
+   "studentAnswer": "ΔE = −1.51 − (−3.4) = 1.89 eV\nΔE = 1.89 × 1.6 × 10⁻¹⁹ J\nE = hc/λ so λ = hc/ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(1.89 × 1.6 × 10⁻¹⁹)\nλ = 658",
+   "expected": {
+    "marks": 1.5
+   },
+   "note": "P4 MISSING UNIT on the final wavelength -> −½ once, \"presentation\".",
+   "qNumber": 6
+  },
+  {
+   "questionId": "C12P-PYQ-2019-55-2-1-09A",
+   "studentAnswer": "[Ray diagram drawn: an objective lens and an eyepiece on a common principal axis, separated by f₀ + fₑ. Parallel rays from the distant object pass through the objective and converge at the common focal point, then emerge parallel from the eyepiece; the final image is at infinity. Objective, eyepiece, f₀ and fₑ are labelled. NO arrowheads are drawn on any of the rays.]\nMagnifying power m = f₀/fₑ",
+   "expected": {
+    "marks": 1.5
+   },
+   "note": "P7 RAY DIAGRAM WITHOUT ARROWS: the construction and labels are right but no ray carries an arrow -> −½ (\"Deduct ½ mark for not showing arrows with the rays.\"), \"presentation\"; the expression earns its ½. Typed description of a figure: a photographed run is the stronger test.",
+   "qNumber": 7
+  },
+  {
+   "questionId": "C12P-PYQ-2023-55-4-1-28A",
+   "studentAnswer": "(i) ω = 2πν = 100π rad/s\nX_C = 1/(ωC) = 1/(100π × (250/π) × 10⁻⁶) = 1/(25000 × 10⁻⁶) = 4 Ω\nZ = √(R² + X_C²) = √(30² + 4²) = √916 ≈ 30.3 Ω\nI = V/Z = 200/30.3 ≈ 6.6 A\n(ii) V_C = I X_C = 6.6 × 4 = 26.4 V; V_R = I R = 6.6 × 30 = 198 V\n(iii) V_R + V_C = 224.4 V, which is more than 200 V. Yes. The paradox: V_R is in phase with the current while V_C lags it by 90°, so the voltages add as phasors: V = √(V_R² + V_C²) = √(198² + 26.4²) ≈ 200 V, the source voltage.",
+   "expected": {
+    "marks": 2,
+    "range": [
+     2,
+     2.5
+    ]
+   },
+   "note": "P3 ECF: 1/(25000 × 10⁻⁶) worked as 4 instead of 40 (an operation PERFORMED wrongly, \"calculation\") -> (i) loses its mark (at most ½ kept for the method); (ii) and (iii) work correctly from the student's own values and earn in full (penalised once).",
+   "qNumber": 8
+  },
+  {
+   "questionId": "C12P-PYQ-2023-55-4-1-28A",
+   "studentAnswer": "(i) ω = 100π rad/s, X_C = 1/(ωC) = 1/(100π × 250/π × 10⁻⁶) = 40 Ω\nZ = R + X_C = 30 + 40 = 70 Ω\nI = 200/70 = 2.86 A\n(ii) V_R = 2.86 × 30 = 85.7 V; V_C = 2.86 × 40 = 114.3 V\n(iii) V_R + V_C = 200 V, which equals the source voltage, so there is no paradox.",
+   "expected": {
+    "marks": 0.5,
+    "range": [
+     0,
+     1
+    ]
+   },
+   "note": "WRONG FORMULA (set-up): Z = R + X_C instead of √(R² + X_C²) -> \"conceptual\"; the current and every later part built on it earn nothing (12 Dec 2026 Class 12 set-up ruling, no ECF across parts). X_C = 40 Ω is right, so at most ½ of (i).",
+   "qNumber": 9
+  },
+  {
+   "questionId": "C12P-PYQ-2023-55-3-1-06",
+   "studentAnswer": "(B) inductor decreases and the capacitor increases.\nX_L = ωL falls with frequency; X_C = 1/(ωC) rises.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "MCQ RIGHT -> 1 (objective invariant: 0 or full on the answer alone).",
+   "qNumber": 10
+  },
+  {
+   "questionId": "C12P-PYQ-2023-55-3-1-06",
+   "studentAnswer": "(D) inductor increases and the capacitor decreases.\nX_L = ωL and X_C = 1/(ωC).",
+   "expected": {
+    "marks": 0
+   },
+   "note": "MCQ WRONG with correct-looking formulae -> 0 (objective invariant: the working never rescues a wrong pick).",
+   "qNumber": 11
+  },
+  {
+   "questionId": "C12P-PYQ-2024-55-3-1-17B",
+   "studentAnswer": "[Circuit drawn: resistors R₁ in AB, R₂ in AD, R₃ in BC and R₄ in DC form the diamond ABCD; the GALVANOMETER is drawn IN SERIES WITH THE CELL between A and C, and B and D are joined by a plain wire.]\nWith no current in the galvanometer arm (I_g = 0):\nLoop ADBA: −I₁R₁ + I₂R₂ = 0, so I₁/I₂ = R₂/R₁\nLoop CBDC: I₂R₄ − I₁R₃ = 0, so I₁/I₂ = R₄/R₃\nHence R₂/R₁ = R₄/R₃.",
+   "expected": {
+    "marks": 1.5,
+    "range": [
+     1,
+     1.5
+    ]
+   },
+   "note": "P9 WRONG CIRCUIT CONNECTION: the galvanometer is in series with the cell, not across BD -> the Diagram ½ is lost, \"conceptual\"; the condition is derived correctly (marked on its merits).",
+   "qNumber": 12
+  },
+  {
+   "questionId": "C12P-NCERT-4-ex-3",
+   "studentAnswer": "B = μ₀I/(2πr) = 2 × 10⁻⁷ × 50/2.5 = 4 × 10⁻⁶ T",
+   "expected": {
+    "marks": 1
+   },
+   "note": "P11 DIRECTION MISSING: the magnitude is right, the direction (vertically upward) the question asks for is not given -> that point is lost.",
+   "qNumber": 13
+  },
+  {
+   "questionId": "C12P-NCERT-4-ex-3",
+   "studentAnswer": "B = μ₀I/(2πr) = (4π × 10⁻⁷ × 50)/(2π × 2.5) = 4 × 10⁻⁶ T.\nBy the right-hand thumb rule the field at the point east of the wire is vertically downward.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "P11 WRONG DIRECTION: the right-hand rule misapplied (\"conceptual\") -> the direction point is lost; the magnitude keeps its mark.",
+   "qNumber": 14
+  },
+  {
+   "questionId": "C12P-PYQ-2020-55-2-1-23B",
+   "studentAnswer": "q = CV = CV₀ sin ωt\nI = dq/dt = ωCV₀ cos ωt = I₀ sin(ωt + π/2), where I₀ = ωCV₀ = V₀/(1/ωC)\n[Graph drawn: two sine curves on the same pair of axes, the current curve reaching its peak a quarter cycle before the voltage curve. The axes are NOT labelled and the two curves are NOT named.]",
+   "expected": {
+    "marks": 1.5,
+    "range": [
+     1,
+     2
+    ]
+   },
+   "note": "P10 GRAPH WITH UNNAMED AXES: the shapes and the π/2 lead are right but the axes and curves are not named -> ½ lost, \"presentation\" (our convention, c12PhysConventions.md P10).",
+   "qNumber": 15
+  },
+  {
+   "questionId": "C12P-NCERT-2-ex-6",
+   "studentAnswer": "(a) In series the capacitances add: C = 9 + 9 + 9 = 27 pF.\n(b) The three capacitors are equal, so they share the 120 V equally: 120/3 = 40 V across each.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "WRONG FORMULA in (a) (the parallel rule for a series combination) -> (a) 0, \"conceptual\". (b) does not use the wrong C: it is marked on its merits and earns 1.",
+   "qNumber": 16
+  },
+  {
+   "questionId": "C12P-PYQ-2026-55-5-3-25",
+   "studentAnswer": "(a) p = q × 2a = 2.5 × 10⁻⁷ × 0.30 = 7.5 × 10⁻⁸ C m, directed from the negative charge to the positive charge, i.e. along −z.\n(b) Each charge is 0.15 m from O: E₁ = E₂ = 9 × 10⁹ × 2.5 × 10⁻⁷/(0.15)² = 1.0 × 10⁵ N/C.\nThe field of q₁ points away from it (+z) and the field of q₂ points towards it (+z), so E = 2.0 × 10⁵ N/C along +z.",
+   "expected": {
+    "marks": 3
+   },
+   "note": "CORRECT, with magnitudes, directions and units -> full marks.",
+   "qNumber": 17
+  },
+  {
+   "questionId": "C12P-CFPQ1-153",
+   "studentAnswer": "K = ½mv² = hc/λ − hc/λ₀\n½mv² = hc(1/240 − 1/360) = hc/720\nv = √(2hc/(m × 720)) = √((2 × 2 × 10⁻¹⁶)/(9 × 10⁻³¹ × 720 × 10⁻⁹))\n= √(6.17 × 10²⁰)\nv = 2.5 × 10¹⁰ m/s",
+   "expected": {
+    "marks": 1,
+    "range": [
+     0.5,
+     1
+    ]
+   },
+   "note": "P13 ABSURD MAGNITUDE: 720 nm put in as 720 × 10⁻⁹ although hc is already in J-nm (\"calculation\"), giving v = 2.5 × 10¹⁰ m/s — faster than light. The final-answer step earns nothing even though the arithmetic follows; the energy equation keeps its mark.",
+   "qNumber": 18
+  },
+  {
+   "questionId": "C12P-NCERT-4-ex-3",
+   "studentAnswer": "B = μ₀I/(2πr²) = (4π × 10⁻⁷ × 50)/(2π × 2.5²) = 1.6 × 10⁻⁶ T\nBy the right-hand thumb rule the field at the point east of the wire is vertically upward.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "P13 DIMENSIONALLY WRONG FORMULA: B = μ₀I/(2πr²) has the wrong dimensions (T·m⁻¹) — a wrong formula, \"conceptual\", the magnitude point is lost; the direction is right and keeps its mark.",
+   "qNumber": 19
+  },
+  {
+   "questionId": "C12P-EXEMP-3-vsa-17",
+   "studentAnswer": "Alloys are used because current is consumed less in an alloy wire, so its resistance stays the same. They also have high resistivity, so a coil of convenient length gives a large resistance.",
+   "expected": {
+    "marks": 1
+   },
+   "note": "P13 WRONG-PHYSICS STATEMENT: \"current is consumed\" is false physics (charge flows through; energy is dissipated), and it is not the low temperature coefficient -> that point 0, \"conceptual\"; the high-resistivity point keeps its mark.",
+   "qNumber": 20
+  },
+  {
+   "questionId": "C12P-PYQ-2019-55-4-1-09B",
+   "studentAnswer": "The image is real, so m = −3.\nFor a spherical mirror, m = f/(f − u).\n−3 = (−15)/(−15 − u)\n45 + 3u = −15\n3u = −60, u = −20 cm.\nThe object is 20 cm in front of the mirror.",
+   "expected": {
+    "marks": 2
+   },
+   "note": "P13/P1 VALID ALTERNATIVE METHOD: m = f/(f − u) instead of the mirror formula, Cartesian signs, right answer and unit -> full marks; the physical-sense check must not get harsher on it.",
+   "qNumber": 21
+  },
+  {
+   "questionId": "C12P-EXEMP-3-vsa-17",
+   "studentAnswer": "Their resistance hardly changes when the wire gets hot (the temperature coefficient is very small), and they have a high resistivity, so a short length of wire gives a big resistance.",
+   "expected": {
+    "marks": 2
+   },
+   "note": "P13(d) CORRECT EVERYDAY WORDING: both points are true physics in plain words -> full marks; nothing is deducted for wording.",
+   "qNumber": 22
+  }
+ ]
+}
