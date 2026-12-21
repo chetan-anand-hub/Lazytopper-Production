@@ -45,15 +45,15 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A device X is connected across an ac source of voltage V = V0 sin ωt. The current through X is given as I = I0 sin(ωt + π/2).\n(a) Identify the device X and write the expression for its reactance.\n(b) Draw graphs showing variation of voltage and current with time over one cycle of ac, for X.\n(c) How does the reactance of the device X vary with frequency of the ac ? Show this variation graphically.\n(d) Draw the phasor diagram for the device X.",
+    "questionText": "A device X is connected across an ac source of voltage V = V₀ sin ωt. The current through X is given as I = I₀ sin(ωt + π/2).\n(a) Identify the device X and write the expression for its reactance.\n(b) Draw graphs showing variation of voltage and current with time over one cycle of ac, for X.\n(c) How does the reactance of the device X vary with frequency of the ac ? Show this variation graphically.\n(d) Draw the phasor diagram for the device X.",
     "solutionSteps": [
       "[½ mark] (a) X is a capacitor (current leads the voltage by π/2)",
-      "[½ mark] Reactance XC = 1/ωC = 1/2πνC",
+      "[½ mark] Reactance \\(X_{C}\\) = 1/ωC = 1/2πνC",
       "[2 marks] (b) Diagram: graphs of V and I against t over one cycle (1 mark each), current leading by π/2",
-      "[1 mark] (c) XC ∝ 1/ν, with graph of XC versus ν (rectangular hyperbola)",
+      "[1 mark] (c) \\(X_{C}\\) ∝ 1/ν, with graph of \\(X_{C}\\) versus ν (rectangular hyperbola)",
       "[1 mark] (d) Phasor diagram: I phasor ahead of V phasor by 90°"
     ],
-    "finalAnswer": "X is a capacitor; XC = 1/ωC",
+    "finalAnswer": "X is a capacitor; \\(X_{C}\\) = 1/ωC",
     "isCompetencyBased": false,
     "pyqYear": "2018",
     "pyqSet": "55/1",
@@ -62,7 +62,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "CBSE Board 2018 · 55/2 · Q26B",
       "CBSE Board 2018 · 55/3 · Q24B"
     ],
-    "solutionFigureSpec": "V and I sinusoids with I leading; XC versus ν hyperbola; phasors with I ahead of V by 90°."
+    "solutionFigureSpec": "V and I sinusoids with I leading; \\(X_{C}\\) versus ν hyperbola; phasors with I ahead of V by 90°."
   },
   {
     "id": "C12P-PYQ-2019-55-1-1-25A",
@@ -77,13 +77,13 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) In a series LCR circuit connected across an ac source of variable frequency, obtain the expression for its impedance and draw a plot showing its variation with frequency of the ac source.\n(b) What is the phase difference between the voltages across inductor and the capacitor at resonance in the LCR circuit ?\n(c) When an inductor is connected to a 200 V dc voltage, a current of 1 A flows through it. When the same inductor is connected to a 200 V, 50 Hz ac source, only 0.5 A current flows. Explain, why ? Also, calculate the self inductance of the inductor.",
     "solutionSteps": [
-      "[2 marks] (a) Diagram: phasor diagram with VR, VL, VC; Vm² = VRm² + (VLm – VCm)²; with VR = imR, VL = imXL, VC = imXC, Z = √[R² + (XL – XC)²]",
+      "[2 marks] (a) Diagram: phasor diagram with \\(V_{R}\\), \\(V_{L}\\), \\(V_{C}\\); Vm² = VRm² + (VLm – VCm)²; with \\(V_{R}\\) = imR, \\(V_{L}\\) = imXL, \\(V_{C}\\) = imXC, Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]",
       "[½ mark] Plot of Z versus frequency: minimum value R at the resonant frequency, rising on either side",
       "[½ mark] (b) Phase difference at resonance = 180° (π)",
       "[½ mark] (c) The inductor offers additional impedance (inductive reactance) to ac because of self-inductance",
-      "[1½ marks] R = 200/1 = 200 Ω; Z = 200/0.5 = 400 Ω; XL = √(400² – 200²) ≈ 346.4 Ω; L = XL/ω = 346.4/(2π × 50) ≈ 1.1 H"
+      "[1½ marks] R = 200/1 = 200 Ω; Z = 200/0.5 = 400 Ω; \\(X_{L}\\) = √(400² − 200²) ≈ 346.4 Ω; L = \\(X_{L}\\)/ω = 346.4/(2π × 50) ≈ 1.1 H"
     ],
-    "finalAnswer": "(a) Z = √[R² + (XL – XC)²]; (b) 180°; (c) L ≈ 1.1 H.",
+    "finalAnswer": "(a) Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]; (b) 180°; (c) L ≈ 1.1 H.",
     "isCompetencyBased": true,
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
@@ -92,7 +92,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/1/2 · Q27A",
       "CBSE Board 2019 · 55/1/3 · Q26A"
     ],
-    "solutionFigureSpec": "Z (y-axis) versus ν (x-axis): U-shaped curve with minimum Z = R at ν0 = 1/(2π√LC)."
+    "solutionFigureSpec": "Z (y-axis) versus ν (x-axis): U-shaped curve with minimum Z = R at ν₀ = 1/(2π√LC)."
   },
   {
     "id": "C12P-PYQ-2019-55-1-1-25B",
@@ -138,10 +138,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A capacitor (C) and resistor (R) are connected in series with an ac source of voltage of frequency 50 Hz. The potential difference across C and R are respectively 120 V, 90 V, and the current in the circuit is 3 A. Calculate (i) the impedance of the circuit (ii) the value of the inductance, which when connected in series with C and R will make the power factor of the circuit unity.",
     "solutionSteps": [
-      "[½ mark] R = VR/I = 90/3 = 30 Ω",
-      "[½ mark] XC = VC/I = 120/3 = 40 Ω",
-      "[½ mark] Z = √(R² + XC²) = √(30² + 40²) = 50 Ω",
-      "[½ mark] For power factor 1: XL = XC",
+      "[½ mark] R = \\(V_{R}\\)/I = 90/3 = 30 Ω",
+      "[½ mark] \\(X_{C}\\) = \\(V_{C}\\)/I = 120/3 = 40 Ω",
+      "[½ mark] Z = √(R² + \\(X_{C}\\)²) = √(30² + 40²) = 50 Ω",
+      "[½ mark] For power factor 1: \\(X_{L}\\) = \\(X_{C}\\)",
       "[½ mark] 2π × 50 × L = 40",
       "[½ mark] L = 2/(5π) H ≈ 0.127 H"
     ],
@@ -168,12 +168,12 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The figure shows a series LCR circuit connected to a variable frequency 230 V source.\n(a) Determine the source frequency which drives the circuit in resonance.\n(b) Calculate the impedance of the circuit and amplitude of current at resonance.\n(c) Show that potential drop across LC combination is zero at resonating frequency.",
     "solutionSteps": [
-      "[1 mark] (a) ω0 = 1/√(LC) = 1/√(5.0 × 80 × 10⁻⁶) = 50 rad/s, so ν0 = ω0/2π ≈ 8 Hz",
+      "[1 mark] (a) ω₀ = 1/√(LC) = 1/√(5.0 × 80 × 10⁻⁶) = 50 rad/s, so ν₀ = ω₀/2π ≈ 8 Hz",
       "[½ mark] (b) Z = R = 40 Ω",
-      "[½ mark] Current amplitude Imax = 230√2/40 ≈ 8.1 A",
-      "[1 mark] (c) At resonance VC = Imax/(ωC) = VL = Imax ωL (both ≈ 2033 V) and they are 180° out of phase, so VLC = VC – VL = 0"
+      "[½ mark] Current amplitude I_max = 230√2/40 ≈ 8.1 A",
+      "[1 mark] (c) At resonance \\(V_{C}\\) = I_max/(ωC) = \\(V_{L}\\) = I_max ωL (both ≈ 2033 V) and they are 180° out of phase, so VLC = \\(V_{C}\\) − \\(V_{L}\\) = 0"
     ],
-    "finalAnswer": "(a) ν0 = ω0/2π (50 rad/s); (b) Z = 40 Ω, Imax ≈ 8.1 A; (c) VL = VC in magnitude and opposite in phase.",
+    "finalAnswer": "(a) ν₀ = ω₀/2π (50 rad/s); (b) Z = 40 Ω, I_max ≈ 8.1 A; (c) \\(V_{L}\\) = \\(V_{C}\\) in magnitude and opposite in phase.",
     "isCompetencyBased": true,
     "pyqYear": "2019",
     "pyqSet": "55/2/1",
@@ -198,11 +198,11 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) An ac circuit as shown in the figure has an inductor of inductance L and a resistor of resistance R connected in series. Using the phasor diagram, explain why the voltage in the circuit will lead the current in phase.\n(b) The potential difference across the resistor is 160 V and that across the inductor is 120 V. Find the effective value of the applied voltage. If the effective current in the circuit be 1·0 A, calculate the total impedance of the circuit.\n(c) What will be the potential difference in the circuit when direct current is passed through the circuit ?",
     "solutionSteps": [
-      "[1 mark] (a) Phasor diagram: V_R is in phase with I and V_L is ahead of I by π/2; hence the resultant voltage (voltage in the circuit) leads V_R and therefore the current",
-      "[½ mark] (b) V = √(V_R² + V_L²) = √(160² + 120²)",
+      "[1 mark] (a) Phasor diagram: \\(V_{R}\\) is in phase with I and \\(V_{L}\\) is ahead of I by π/2; hence the resultant voltage (voltage in the circuit) leads \\(V_{R}\\) and therefore the current",
+      "[½ mark] (b) V = √(\\(V_{R}\\)² + \\(V_{L}\\)²) = √(160² + 120²)",
       "[½ mark] = 200 V",
       "[½ mark] Impedance Z = V/I = 200/1 = 200 Ω",
-      "[½ mark] (c) For dc, V_L = 0, so the potential difference in the circuit equals that across the resistor, 160 V (V_R)"
+      "[½ mark] (c) For dc, \\(V_{L}\\) = 0, so the potential difference in the circuit equals that across the resistor, 160 V (\\(V_{R}\\))"
     ],
     "finalAnswer": "V = 200 V; Z = 200 Ω; for dc the potential difference = 160 V (across the resistor)",
     "isCompetencyBased": false,
@@ -214,7 +214,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/3/3 · Q13A"
     ],
     "requiresDiagram": true,
-    "diagramDescription": "Series circuit of an inductor L and a resistor R across a source ε = ε0 sin ωt."
+    "diagramDescription": "Series circuit of an inductor L and a resistor R across a source ε = ε₀ sin ωt."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-18B",
@@ -260,16 +260,16 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Sharpness of resonance: the circuit has a high sharpness of resonance if the current drops rapidly as the frequency of the applied ac shifts from its resonant value (also accepted: ω₀/2Δω)",
       "[½ mark] Sharpness of resonance is measured by the quality factor Q = (1/R)√(L/C)",
-      "[½ mark] Factor affecting it: for given L and C (given ω_r) the sharpness depends on R (smaller R gives sharper, higher resonance)",
+      "[½ mark] Factor affecting it: for given L and C (given \\(ω_{r}\\)) the sharpness depends on R (smaller R gives sharper, higher resonance)",
       "[½ mark] R is minimum for the circuit with the highest peak (circuit C, the R₁ curve)",
       "[½ mark] (b) Frequency for maximum current: ν = 1/(2π√LC) = 1/(2 × 3.14 × √(8 × 2×10⁻⁶))",
       "[½ mark] ν ≈ 39.8 Hz (≈ 40 Hz)",
       "[½ mark] Maximum current i₀ = V₀/Z = V₀/R (Z = R at resonance) = 200/100",
       "[½ mark] i₀ = 2 A",
-      "[½ mark] At resonance X_L = X_C; X_L = 2πνL = 2π × 39.81 × 8",
-      "[½ mark] X_L = X_C = 2000 Ω"
+      "[½ mark] At resonance \\(X_{L}\\) = \\(X_{C}\\); \\(X_{L}\\) = 2πνL = 2π × 39.81 × 8",
+      "[½ mark] \\(X_{L}\\) = \\(X_{C}\\) = 2000 Ω"
     ],
-    "finalAnswer": "ν₀ ≈ 39.8 Hz; I_max = 2 A; X_L = X_C = 2000 Ω; R minimum for the highest-peak curve (C)",
+    "finalAnswer": "ν₀ ≈ 39.8 Hz; I_max = 2 A; \\(X_{L}\\) = \\(X_{C}\\) = 2000 Ω; R minimum for the highest-peak curve (C)",
     "isCompetencyBased": true,
     "pyqYear": "2019",
     "pyqSet": "55/4/1",
@@ -296,7 +296,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Diagram: schematic diagram of the ac generator: coil rotating between the poles N, S, axle, slip rings, carbon brushes, alternating emf output",
       "[½ mark] Working: when the coil in a uniform magnetic field is rotated, the flux linked with it changes and an emf is induced; the ends of the coil are connected to the external circuit through slip rings and brushes",
-      "[½ mark] Flux φ = BA cosθ = BA cosωt; from Faraday’s law ε = –N dφ/dt = –NBA d(cosωt)/dt",
+      "[½ mark] Flux φ = BA cosθ = BA cosωt; from Faraday’s law ε = −N dφ/dt = −NBA d(cosωt)/dt",
       "[½ mark] ε = NBAω sinωt = ε₀ sinωt with ε₀ = NBAω (graph: sinusoidal emf against time)",
       "[½ mark] (b)(i) Maximum emf ε₀ = NBAω = 20 × 3×10⁻² × π(10×10⁻²)² × 50 = 0.942 V",
       "[½ mark] Average emf over a cycle = 0",
@@ -331,11 +331,11 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Instantaneous power p = vi = vm im sin ωt sin(ωt + φ)",
       "[1 mark] = (vm im/2)[cos φ – cos(2ωt + φ)]",
-      "[½ mark] Average power P = (vm im/2) cos φ = Vrms Irms cos φ (average of the second term is zero)",
+      "[½ mark] Average power P = (vm im/2) cos φ = V_rms I_rms cos φ (average of the second term is zero)",
       "[½ mark] Power factor = cos φ (= R/Z)",
       "[½ mark] Wattless current: the current with zero average power (pure inductor or capacitor circuit, φ = 90°); power factor is maximum (= 1) in a purely resistive circuit"
     ],
-    "finalAnswer": "P = Vrms Irms cos φ",
+    "finalAnswer": "P = V_rms I_rms cos φ",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -357,10 +357,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] (a) X is a resistor",
       "[½ mark] Y is a capacitor (voltage lags the current by π/2)",
       "[½ mark] Z is an inductor (voltage leads the current by π/2)",
-      "[1 mark] (b)(i) Power factor cos φ = R/Z = R/√[R² + (XL – XC)²]",
-      "[½ mark] (ii) Resonance when XL = XC, i.e. ωL = 1/ωC (ω = 1/√LC), so Z = R"
+      "[1 mark] (b)(i) Power factor cos φ = R/Z = R/√[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]",
+      "[½ mark] (ii) Resonance when \\(X_{L}\\) = \\(X_{C}\\), i.e. ωL = 1/ωC (ω = 1/√LC), so Z = R"
     ],
-    "finalAnswer": "X resistor, Y capacitor, Z inductor; cos φ = R/Z; resonance when XL = XC",
+    "finalAnswer": "X resistor, Y capacitor, Z inductor; cos φ = R/Z; resonance when \\(X_{L}\\) = \\(X_{C}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/2",
@@ -379,18 +379,18 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the phasor diagram of a series LCR connected across an ac source V = Vo sin ωt. Hence, derive the expression for the impedance of the circuit. Obtain the conditions for the phase angle under which the current is (i) maximum, and (ii) minimum.",
     "solutionSteps": [
-      "[½ mark] Diagram: phasor diagram of VR, VL, VC and V",
-      "[1 mark] Vm² = VRm² + (VCm – VLm)² = im²[R² + (XC – XL)²], so Z = Vm/im = √[R² + (XC – XL)²]",
-      "[½ mark] tan φ = (XC – XL)/R",
-      "[½ mark] (i) im is maximum when Z is minimum (Z = R): XC = XL and φ = 0",
-      "[½ mark] (ii) im is minimum when φ → 90° (|XC – XL| ≫ R, Z → ∞)"
+      "[½ mark] Diagram: phasor diagram of \\(V_{R}\\), \\(V_{L}\\), \\(V_{C}\\) and V",
+      "[1 mark] Vm² = VRm² + (VCm – VLm)² = im²[R² + (\\(X_{C}\\) − \\(X_{L}\\))²], so Z = Vm/im = √[R² + (\\(X_{C}\\) − \\(X_{L}\\))²]",
+      "[½ mark] tan φ = (\\(X_{C}\\) − \\(X_{L}\\))/R",
+      "[½ mark] (i) im is maximum when Z is minimum (Z = R): \\(X_{C}\\) = \\(X_{L}\\) and φ = 0",
+      "[½ mark] (ii) im is minimum when φ → 90° (|\\(X_{C}\\) − \\(X_{L}\\)| ≫ R, Z → ∞)"
     ],
-    "finalAnswer": "Z = √[R² + (XC – XL)²]",
+    "finalAnswer": "Z = √[R² + (\\(X_{C}\\) − \\(X_{L}\\))²]",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/3",
     "sourcePaper": "CBSE Board 2019 · 55/5/3 · Q16",
-    "solutionFigureSpec": "Phasor diagram: VR along the current, VL and VC along opposite perpendicular directions, resultant V."
+    "solutionFigureSpec": "Phasor diagram: \\(V_{R}\\) along the current, \\(V_{L}\\) and \\(V_{C}\\) along opposite perpendicular directions, resultant V."
   },
   {
     "id": "C12P-PYQ-2020-55-1-1-30",
@@ -405,14 +405,14 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistance R and a capacitor C are connected in series to a source V = V₀ sin ωt.\nFind :\n(a) The peak value of the voltage across the (i) resistance and (ii) capacitor.\n(b) The phase difference between the applied voltage and current. Which of them is ahead ?",
     "solutionSteps": [
-      "[½ mark] (a) Phasor diagram of V_R, V_C and V.",
-      "[½ mark] Peak current I₀ = V₀/√(R² + X_C²), X_C = 1/ωC",
-      "[½ mark] (i) V_R = I₀R = V₀R/√(R² + X_C²)",
-      "[½ mark] (ii) V_C = I₀X_C = V₀X_C/√(R² + X_C²)",
-      "[½ mark] (b) tan φ = X_C/R",
+      "[½ mark] (a) Phasor diagram of \\(V_{R}\\), \\(V_{C}\\) and V.",
+      "[½ mark] Peak current I₀ = V₀/√(R² + \\(X_{C}\\)²), \\(X_{C}\\) = 1/ωC",
+      "[½ mark] (i) \\(V_{R}\\) = I₀R = V₀R/√(R² + \\(X_{C}\\)²)",
+      "[½ mark] (ii) \\(V_{C}\\) = I₀\\(X_{C}\\) = V₀\\(X_{C}\\)/√(R² + \\(X_{C}\\)²)",
+      "[½ mark] (b) tan φ = \\(X_{C}\\)/R",
       "[½ mark] The current leads the applied voltage by φ."
     ],
-    "finalAnswer": "V_R = V₀R/√(R²+X_C²), V_C = V₀X_C/√(R²+X_C²); tan φ = X_C/R, current leads.",
+    "finalAnswer": "\\(V_{R}\\) = V₀R/√(R²+\\(X_{C}\\)²), \\(V_{C}\\) = V₀\\(X_{C}\\)/√(R²+\\(X_{C}\\)²); tan φ = \\(X_{C}\\)/R, current leads.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
@@ -460,14 +460,14 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistor R and an inductor L are connected in series to a source V = V₀ sin ωt. Find the (a) peak value of the voltage drops across R and across L, (b) phase difference between the applied voltage and current. Which of them is ahead ?",
     "solutionSteps": [
-      "[½ mark] (a) Impedance Z = √(X_L² + R²) = √(ω²L² + R²)",
+      "[½ mark] (a) Impedance Z = √(\\(X_{L}\\)² + R²) = √(ω²L² + R²)",
       "[½ mark] Peak current I₀ = V₀/Z",
-      "[½ mark] V_OR = I₀R = V₀R/√(ω²L² + R²)",
-      "[½ mark] V_OL = I₀X_L = V₀ωL/√(ω²L² + R²)",
-      "[½ mark] (b) tan φ = X_L/R = ωL/R",
+      "[½ mark] \\(V_{\\mathrm{OR}}\\) = I₀R = V₀R/√(ω²L² + R²)",
+      "[½ mark] \\(V_{\\mathrm{OL}}\\) = I₀\\(X_{L}\\) = V₀ωL/√(ω²L² + R²)",
+      "[½ mark] (b) tan φ = \\(X_{L}\\)/R = ωL/R",
       "[½ mark] Voltage is ahead of the current (current lags the emf) by φ."
     ],
-    "finalAnswer": "V_R = V₀R/√(R²+ω²L²), V_L = V₀ωL/√(R²+ω²L²); tan φ = ωL/R, voltage leads.",
+    "finalAnswer": "\\(V_{R}\\) = V₀R/√(R²+ω²L²), \\(V_{L}\\) = V₀ωL/√(R²+ω²L²); tan φ = ωL/R, voltage leads.",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/2",
@@ -486,10 +486,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistance R and a capacitor C are connected in series to an ac source V = V₀ sin ωt.\n(a) Obtain the expression for the instantaneous current (I) in the circuit.\n(b) Show graphically variations of V and I as a function of ωt.",
     "solutionSteps": [
-      "[½ mark] (a) Diagram: phasor diagram of V_R, V_C and V; V_Rm = i_m R, V_Cm = i_m X_C.",
+      "[½ mark] (a) Diagram: phasor diagram of \\(V_{R}\\), \\(V_{C}\\) and V; \\(V_{\\mathrm{Rm}}\\) = i_m R, \\(V_{\\mathrm{Cm}}\\) = i_m \\(X_{C}\\).",
       "[½ mark] I₀ = V₀/Z = V₀/√(R² + (1/ωC)²)",
       "[½ mark] In an RC circuit the current leads the voltage by φ: I = I₀ sin(ωt + φ)",
-      "[½ mark] φ = tan⁻¹(X_C/R), with X_C = 1/ωC",
+      "[½ mark] φ = tan⁻¹(\\(X_{C}\\)/R), with \\(X_{C}\\) = 1/ωC",
       "[1 mark] (b) Graphs of V and I against ωt, with I ahead of V by φ."
     ],
     "finalAnswer": "I = I₀ sin(ωt + φ), I₀ = V₀/√(R²+1/ω²C²), φ = tan⁻¹(1/ωCR)",
@@ -512,9 +512,9 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "What is the impedance of a capacitor of capacitance C in an ac circuit using source of frequency n Hz ?",
     "solutionSteps": [
-      "[1 mark] The impedance (reactance) of a capacitor is X_C = 1/(2πnC)."
+      "[1 mark] The impedance (reactance) of a capacitor is \\(X_{C}\\) = 1/(2πnC)."
     ],
-    "finalAnswer": "X_C = 1/(2πnC)",
+    "finalAnswer": "\\(X_{C}\\) = 1/(2πnC)",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/2/1",
@@ -535,7 +535,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "What is the value of impedance of a resonant series LCR circuit ?",
     "solutionSteps": [
-      "[1 mark] At resonance X_L = X_C, so Z = R."
+      "[1 mark] At resonance \\(X_{L}\\) = \\(X_{C}\\), so Z = R."
     ],
     "finalAnswer": "Z = R",
     "isCompetencyBased": false,
@@ -556,10 +556,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Explain the term 'sharpness of resonance' in ac circuit.\n(b) In a series LCR circuit, V_L = V_C ≠ V_R. What is the value of power factor for this circuit ?",
+    "questionText": "(a) Explain the term 'sharpness of resonance' in ac circuit.\n(b) In a series LCR circuit, \\(V_{L}\\) = \\(V_{C}\\) ≠ \\(V_{R}\\). What is the value of power factor for this circuit ?",
     "solutionSteps": [
       "[1 mark] (a) Sharpness of resonance is the sharpness of the peak of the I_m–ω resonance curve; the narrower the curve the sharper the resonance (measured by the Q factor).",
-      "[1 mark] (b) V_L = V_C means X_L = X_C, so Z = R and power factor cos φ = R/Z = 1."
+      "[1 mark] (b) \\(V_{L}\\) = \\(V_{C}\\) means \\(X_{L}\\) = \\(X_{C}\\), so Z = R and power factor cos φ = R/Z = 1."
     ],
     "finalAnswer": "(a) Narrowness of the resonance peak (Q factor); (b) power factor = 1",
     "isCompetencyBased": false,
@@ -605,11 +605,11 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The figure shows the graphical variation of the reactance of a capacitor with frequency of ac source.\n(a) Find the capacitance of the capacitor.\n(b) An ideal inductor has the same reactance at 100 Hz frequency as the capacitor has at the same frequency. Find the value of inductance of the inductor.\n(c) Draw the graph showing the variation of the reactance of this inductor with frequency.",
     "solutionSteps": [
-      "[½ mark] (a) From the graph X_C = 6 Ω at ν = 100 Hz; X_C = 1/(2πνC)",
+      "[½ mark] (a) From the graph \\(X_{C}\\) = 6 Ω at ν = 100 Hz; \\(X_{C}\\) = 1/(2πνC)",
       "[½ mark] C = 1/(2π × 100 × 6) = 1/(1200π) F ≈ 0.265 mF",
-      "[½ mark] (b) X_L = X_C = 6 Ω at 100 Hz, X_L = 2πνL",
+      "[½ mark] (b) \\(X_{L}\\) = \\(X_{C}\\) = 6 Ω at 100 Hz, \\(X_{L}\\) = 2πνL",
       "[½ mark] L = 6/(2π × 100) = 9.55×10⁻³ H",
-      "[1 mark] (c) Diagram: X_L vs frequency, a straight line through the origin."
+      "[1 mark] (c) Diagram: \\(X_{L}\\) vs frequency, a straight line through the origin."
     ],
     "finalAnswer": "C ≈ 0.265 mF; L ≈ 9.55×10⁻³ H",
     "isCompetencyBased": true,
@@ -618,7 +618,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "sourcePaper": "CBSE Board 2020 · 55/2/1 · Q30",
     "requiresDiagram": true,
     "diagramDescription": "Graph of reactance (Ω) against frequency (Hz): a falling hyperbola passing through (50 Hz, 12 Ω), (100 Hz, 6 Ω), (200 Hz, 3 Ω), (300 Hz, 2 Ω), (400 Hz, 1.5 Ω).",
-    "solutionFigureSpec": "X_L (y) against frequency (x): straight line through the origin with slope 2πL, passing through (100 Hz, 6 Ω)."
+    "solutionFigureSpec": "\\(X_{L}\\) (y) against frequency (x): straight line through the origin with slope 2πL, passing through (100 Hz, 6 Ω)."
   },
   {
     "id": "C12P-PYQ-2020-55-3-1-16",
@@ -633,7 +633,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "An ac is passed through a series LCR circuit. What is the impedance of the circuit at resonance ?",
     "solutionSteps": [
-      "[1 mark] At resonance X_L = X_C, so the impedance equals the resistance R."
+      "[1 mark] At resonance \\(X_{L}\\) = \\(X_{C}\\), so the impedance equals the resistance R."
     ],
     "finalAnswer": "Z = R",
     "isCompetencyBased": false,
@@ -703,7 +703,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An ideal inductor of 5/π H inductance is connected to a 200 V, 50 Hz ac supply.\n(a) Calculate the rms and peak value of current in the inductor.\n(b) What is the phase difference between current through the inductor and the applied voltage ? How will it change if a small resistance is connected in series with this inductor in the circuit ?",
     "solutionSteps": [
-      "[½ mark] (a) X_L = 2πνL = 2π × 50 × 5/π = 500 Ω",
+      "[½ mark] (a) \\(X_{L}\\) = 2πνL = 2π × 50 × 5/π = 500 Ω",
       "[½ mark] I_rms = 200/500 = 0.4 A",
       "[1 mark] I₀ = √2 I_rms = 0.56 A",
       "[½ mark] (b) Current lags the voltage by π/2 (90°)",
@@ -751,7 +751,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Write the impedance of a series LCR resonant circuit in terms of L, C and R.",
     "solutionSteps": [
-      "[1 mark] At resonance X_L = X_C so Z = √(R² + (X_L − X_C)²) = R."
+      "[1 mark] At resonance \\(X_{L}\\) = \\(X_{C}\\) so Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) = R."
     ],
     "finalAnswer": "Z = R",
     "isCompetencyBased": false,
@@ -797,7 +797,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A resistor R and an inductor L are connected in series to a source of voltage V = V₀ sin ωt. The voltage is found to lead current in phase by π/4. If the inductor is replaced by a capacitor C, the voltage lags behind current in phase by π/4. When L, C and R are connected in series with the same source, Find the :\n(i) average power dissipated and\n(ii) instantaneous current in the circuit.",
     "solutionSteps": [
-      "[1 mark] (i) tan(π/4) = X_L/R and tan(π/4) = X_C/R give X_L = X_C = R, so the circuit is at resonance (Z = R, phase 0): P = I_rms² R = V₀²/2R",
+      "[1 mark] (i) tan(π/4) = \\(X_{L}\\)/R and tan(π/4) = \\(X_{C}\\)/R give \\(X_{L}\\) = \\(X_{C}\\) = R, so the circuit is at resonance (Z = R, phase 0): P = I_rms² R = V₀²/2R",
       "[1 mark] (ii) I = V/R = (V₀/R) sin ωt = I₀ sin ωt"
     ],
     "finalAnswer": "P = V₀²/2R; I = (V₀/R) sin ωt",
@@ -923,7 +923,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A series combination of an inductor (L), capacitor (C) and a resistor (R) is connected across an ac source of emf of peak value E₀ and angular frequency (ω). Plot a graph to show variation of impedance of the circuit with angular frequency (ω).",
     "solutionSteps": [
-      "[½ mark] Z = √(R² + (X_L − X_C)²) = √(R² + (ωL − 1/ωC)²)",
+      "[½ mark] Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) = √(R² + (ωL − 1/ωC)²)",
       "[½ mark] Diagram: Z falls from a large value to a minimum equal to R at the resonant frequency ω₀ = 1/√(LC) and then rises again (U-shaped curve)."
     ],
     "finalAnswer": "U-shaped curve with minimum Z = R at ω₀",
@@ -946,12 +946,12 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "(a) Show that an ideal inductor does not dissipate power in an ac circuit.\n(b) The variation of inductive reactance (X_L) of an inductor with the frequency (f) of the ac source of 100 V and variable frequency is shown in the fig.\n(i) Calculate the self-inductance of the inductor.\n(ii) When this inductor is used in series with a capacitor of unknown value and a resistor of 10 Ω at 300 s⁻¹, maximum power dissipation occurs in the circuit. Calculate the capacitance of the capacitor.",
+    "questionText": "(a) Show that an ideal inductor does not dissipate power in an ac circuit.\n(b) The variation of inductive reactance (\\(X_{L}\\)) of an inductor with the frequency (f) of the ac source of 100 V and variable frequency is shown in the fig.\n(i) Calculate the self-inductance of the inductor.\n(ii) When this inductor is used in series with a capacitor of unknown value and a resistor of 10 Ω at 300 s⁻¹, maximum power dissipation occurs in the circuit. Calculate the capacitance of the capacitor.",
     "solutionSteps": [
       "[½ mark] (a) V = V₀ sin ωt, I = I₀ sin(ωt − π/2); instantaneous power P = IV",
       "[½ mark] P = −I₀V₀ sin ωt cos ωt = −(I₀V₀/2) sin 2ωt",
       "[1 mark] Average of sin 2ωt over a complete cycle is zero, so the average power dissipated is zero.",
-      "[½ mark] (b)(i) X_L = 2πfL; from the graph X_L = 40 Ω at f = 200 Hz",
+      "[½ mark] (b)(i) \\(X_{L}\\) = 2πfL; from the graph \\(X_{L}\\) = 40 Ω at f = 200 Hz",
       "[½ mark] L = 40/(2π × 200) = 0.1/π H ≈ 0.032 H",
       "[½ mark] (ii) Maximum power dissipation occurs at resonance, so 2πf = 1/√(LC)",
       "[1½ mark] C = 1/(4π²f²L) = 1/(4π² × 300² × 0.1/π) ≈ 8.8 μF"
@@ -962,7 +962,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q36A",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of X_L (Ω) against f (Hz): straight line through the origin passing through (100 Hz, 20 Ω), (200 Hz, 40 Ω) and (300 Hz, 60 Ω).",
+    "diagramDescription": "Graph of \\(X_{L}\\) (Ω) against f (Hz): straight line through the origin passing through (100 Hz, 20 Ω), (200 Hz, 40 Ω) and (300 Hz, 60 Ω).",
     "pinEligible": false,
     "pinNote": "key-doubtful"
   },
@@ -986,7 +986,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "zero",
     "solutionSteps": [
-      "[1 mark] Option (D): At resonance X_L = X_C, so the circuit is purely resistive and the phase difference is zero."
+      "[1 mark] Option (D): At resonance \\(X_{L}\\) = \\(X_{C}\\), so the circuit is purely resistive and the phase difference is zero."
     ],
     "finalAnswer": "D. zero",
     "isCompetencyBased": false,
@@ -1008,17 +1008,17 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "(a) How does the resistance differ from impedance? With the help of a suitable phasor diagram, obtain an expression for impedance of a series LCR circuit, connected to a source v = v_m sin ωt.",
     "solutionSteps": [
       "[1 mark] Difference (any one): Resistance is the opposition offered to both ac and dc, whereas impedance is the opposition offered to ac only (or: resistance is independent of frequency, whereas impedance depends on frequency; or resistance is offered by a conductor/resistor, whereas impedance is the combined opposition of R, L, and C).",
-      "[½ mark] Diagram: Phasor diagram showing current phasor I along angle ωt, V_R in phase with I, V_L leading I by 90°, V_C lagging I by 90°, resultant (V_C − V_L) perpendicular to V_R, and resultant voltage phasor V_m at angle φ.",
-      "[½ mark] V_R = i_m R, V_C = i_m X_C, V_L = i_m X_L, where i_m is the peak current. Vector sum: V⃗_L + V⃗_R + V⃗_C = V⃗_m.",
-      "[½ mark] From the phasor diagram: V_m² = V_R² + (V_C − V_L)² = (i_m R)² + (i_m X_C − i_m X_L)² = i_m² [R² + (X_C − X_L)²].",
-      "[½ mark] Therefore i_m = V_m / √(R² + (X_C − X_L)²) = V_m / Z, where impedance Z = √(R² + (X_C − X_L)²)."
+      "[½ mark] Diagram: Phasor diagram showing current phasor I along angle ωt, \\(V_{R}\\) in phase with I, \\(V_{L}\\) leading I by 90°, \\(V_{C}\\) lagging I by 90°, resultant (\\(V_{C}\\) − \\(V_{L}\\)) perpendicular to \\(V_{R}\\), and resultant voltage phasor V_m at angle φ.",
+      "[½ mark] \\(V_{R}\\) = i_m R, \\(V_{C}\\) = i_m \\(X_{C}\\), \\(V_{L}\\) = i_m \\(X_{L}\\), where i_m is the peak current. Vector sum: \\(\\vec{V}_{L}\\) + \\(\\vec{V}_{R}\\) + \\(\\vec{V}_{C}\\) = \\(\\vec{V}_{m}\\).",
+      "[½ mark] From the phasor diagram: V_m² = \\(V_{R}\\)² + (\\(V_{C}\\) − \\(V_{L}\\))² = (i_m R)² + (i_m \\(X_{C}\\) − i_m \\(X_{L}\\))² = i_m² [R² + (\\(X_{C}\\) − \\(X_{L}\\))²].",
+      "[½ mark] Therefore i_m = V_m / √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²) = V_m / Z, where impedance Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²)."
     ],
-    "finalAnswer": "Z = √(R² + (X_C − X_L)²)",
+    "finalAnswer": "Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²)",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q27A",
-    "solutionFigureSpec": "Phasor diagram with origin O: current phasor I and voltage phasor V_R along the same line at angle ωt; V_L perpendicular and leading I by 90°; V_C opposite to V_L (lagging I by 90°); resultant vertical phasor (V_C − V_L); diagonal resultant voltage phasor V_m forming angle φ with V_R."
+    "solutionFigureSpec": "Phasor diagram with origin O: current phasor I and voltage phasor \\(V_{R}\\) along the same line at angle ωt; \\(V_{L}\\) perpendicular and leading I by 90°; \\(V_{C}\\) opposite to \\(V_{L}\\) (lagging I by 90°); resultant vertical phasor (\\(V_{C}\\) − \\(V_{L}\\)); diagonal resultant voltage phasor V_m forming angle φ with \\(V_{R}\\)."
   },
   {
     "id": "C12P-PYQ-2023-55-1-1-27B",
@@ -1033,17 +1033,17 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(b) Find the condition for resonance in a series LCR circuit connected to a source v = v_m sin ωt, where ω can be varied. Give the factors on which the resonant frequency of a series LCR circuit depends. Plot a graph showing the variation of electric current with frequency in a series LCR circuit.",
     "solutionSteps": [
-      "[½ mark] Impedance of a series LCR circuit is Z = √(R² + (X_L − X_C)²).",
-      "[½ mark] For resonance (maximum current), Z must be minimum, which occurs when X_L = X_C (i.e., ωL = 1/(ωC) ⇒ ω_r = 1/√(LC)).",
+      "[½ mark] Impedance of a series LCR circuit is Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²).",
+      "[½ mark] For resonance (maximum current), Z must be minimum, which occurs when \\(X_{L}\\) = \\(X_{C}\\) (i.e., ωL = 1/(ωC) ⇒ \\(ω_{r}\\) = 1/√(LC)).",
       "[1 mark] Factors: Resonant frequency depends on inductance L (½ mark) and capacitance C (½ mark).",
-      "[1 mark] Diagram: Graph of current I (y-axis) vs angular frequency ω (x-axis) showing a bell-shaped resonance curve peaking at resonant frequency ω_r."
+      "[1 mark] Diagram: Graph of current I (y-axis) vs angular frequency ω (x-axis) showing a bell-shaped resonance curve peaking at resonant frequency \\(ω_{r}\\)."
     ],
-    "finalAnswer": "Condition: X_L = X_C (ω_r = 1/√(LC)); depends on L and C.",
+    "finalAnswer": "Condition: \\(X_{L}\\) = \\(X_{C}\\) (\\(ω_{r}\\) = 1/√(LC)); depends on L and C.",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2023 · 55/1/1 · Q27B",
-    "solutionFigureSpec": "Graph with vertical axis labelled Current (I) and horizontal axis labelled Frequency (ω). A smooth bell-shaped curve starting near zero, rising to a sharp peak at ω = ω_r (marked with a dashed vertical line to the ω-axis), and falling back toward zero at higher frequencies."
+    "solutionFigureSpec": "Graph with vertical axis labelled Current (I) and horizontal axis labelled Frequency (ω). A smooth bell-shaped curve starting near zero, rising to a sharp peak at ω = \\(ω_{r}\\) (marked with a dashed vertical line to the ω-axis), and falling back toward zero at higher frequencies."
   },
   {
     "id": "C12P-PYQ-2023-55-1-2-28",
@@ -1082,15 +1082,15 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An ac voltage v = v_m sin ωt (v_m = 310 V and f = 50 Hz) is connected to a pure capacitor of capacitance 15 µF. Calculate (i) the reactance of the capacitor, and (ii) the amplitude of the current. Write the expression of current through the capacitor as a function of time.",
+    "questionText": "An ac voltage v = v_m sin ωt (v_m = 310 V and f = 50 Hz) is connected to a pure capacitor of capacitance 15 μF. Calculate (i) the reactance of the capacitor, and (ii) the amplitude of the current. Write the expression of current through the capacitor as a function of time.",
     "solutionSteps": [
-      "[½ mark] (i) X_C = 1/(ωC) = 1/(100π × 15×10⁻⁶)",
-      "[½ mark] X_C ≈ 212 Ω",
-      "[½ mark] (ii) i_m = V_m/X_C",
+      "[½ mark] (i) \\(X_{C}\\) = 1/(ωC) = 1/(100π × 15×10⁻⁶)",
+      "[½ mark] \\(X_{C}\\) ≈ 212 Ω",
+      "[½ mark] (ii) i_m = V_m/\\(X_{C}\\)",
       "[½ mark] i_m = 310/212 ≈ 1.46 A",
       "[1 mark] i = i_m sin(ωt + π/2) = 1.46 sin(100πt + π/2) A (current leads the voltage by π/2 in a capacitor)"
     ],
-    "finalAnswer": "(i) X_C ≈ 212 Ω; (ii) i_m ≈ 1.46 A; i = 1.46 sin(100πt + π/2) A",
+    "finalAnswer": "(i) \\(X_{C}\\) ≈ 212 Ω; (ii) i_m ≈ 1.46 A; i = 1.46 sin(100πt + π/2) A",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/1/3",
@@ -1107,14 +1107,14 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A series CR circuit with R = 200 Ω and C = (50/π) µF is connected across an ac source of peak voltage ε₀ = 100 V and frequency ν = 50 Hz. Calculate (a) impedance of the circuit (Z), (b) phase angle (φ), and (c) voltage across the resistor.",
+    "questionText": "A series CR circuit with R = 200 Ω and C = (50/π) μF is connected across an ac source of peak voltage ε₀ = 100 V and frequency ν = 50 Hz. Calculate (a) impedance of the circuit (Z), (b) phase angle (φ), and (c) voltage across the resistor.",
     "solutionSteps": [
-      "[½ mark] X_C = 1/(2πνC) = 1/(2π × 50 × (50/π) × 10⁻⁶) = 200 Ω",
-      "[½ mark] (a) Z = √(R² + X_C²) = 200√2 ≈ 282 Ω",
-      "[½ mark] (b) tan φ = X_C/R = 200/200 = 1",
+      "[½ mark] \\(X_{C}\\) = 1/(2πνC) = 1/(2π × 50 × (50/π) × 10⁻⁶) = 200 Ω",
+      "[½ mark] (a) Z = √(R² + \\(X_{C}\\)²) = 200√2 ≈ 282 Ω",
+      "[½ mark] (b) tan φ = \\(X_{C}\\)/R = 200/200 = 1",
       "[½ mark] φ = 45° (π/4 rad)",
-      "[½ mark] (c) V_R = I_rms R = (V_rms/Z) R",
-      "[½ mark] V_R = (100/√2)/(200√2) × 200 = 50 V"
+      "[½ mark] (c) \\(V_{R}\\) = I_rms R = (V_rms/Z) R",
+      "[½ mark] \\(V_{R}\\) = (100/√2)/(200√2) × 200 = 50 V"
     ],
     "finalAnswer": "(a) 282 Ω; (b) 45°; (c) 50 V",
     "isCompetencyBased": false,
@@ -1140,7 +1140,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] Working: when the coil is rotated in the magnetic field the flux changes continuously, inducing an emf whose direction changes periodically",
       "[1 mark] ε = −N dφ/dt = −NBA d(cos ωt)/dt ⇒ ε = NBAω sin ωt",
       "[1 mark] (ii) Maximum emf ε₀ = NBAω = 100 × 0.8 × 0.5 × 60 = 2400 V",
-      "[1 mark] Power dissipated P = ε_rms²/R = (2400/√2)²/100 = 28.8 kW"
+      "[1 mark] Power dissipated P = \\(ε_{\\mathrm{rms}}\\)²/R = (2400/√2)²/100 = 28.8 kW"
     ],
     "finalAnswer": "ε = NBAω sin ωt; ε₀ = 2400 V; P = 28.8 kW",
     "isCompetencyBased": false,
@@ -1162,14 +1162,14 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A series RL circuit with R = 10 Ω and L = (100/π) mH is connected to an ac source of voltage V = 141 sin (100 π t), where V is in volts and t is in seconds. Calculate\n(a) impedance of the circuit\n(b) phase angle, and\n(c) voltage drop across the inductor",
     "solutionSteps": [
-      "[½ mark] (a) Z = √(R² + X_L²), X_L = ωL",
-      "[½ mark] X_L = 100π × (100/π) × 10⁻³ = 10 Ω, so Z = √(100 + 100) = 10√2 Ω",
-      "[½ mark] (b) tan φ = X_L/R = 1",
+      "[½ mark] (a) Z = √(R² + \\(X_{L}\\)²), \\(X_{L}\\) = ωL",
+      "[½ mark] \\(X_{L}\\) = 100π × (100/π) × 10⁻³ = 10 Ω, so Z = √(100 + 100) = 10√2 Ω",
+      "[½ mark] (b) tan φ = \\(X_{L}\\)/R = 1",
       "[½ mark] φ = π/4 (45°)",
-      "[½ mark] (c) V_rms = I_rms X_L",
+      "[½ mark] (c) V_rms = I_rms \\(X_{L}\\)",
       "[½ mark] = (141/√2)/(10√2) × 10 = 141/2 V ≈ 70.5 V"
     ],
-    "finalAnswer": "Z = 10√2 Ω; φ = 45°; V_L = 70.5 V (rms)",
+    "finalAnswer": "Z = 10√2 Ω; φ = 45°; \\(V_{L}\\) = 70.5 V (rms)",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/2/2",
@@ -1186,11 +1186,11 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A resistor of 50 Ω, a capacitor of (25/π) µF and an inductor of (4/π) H are connected in series across an ac source whose voltage (in volt) is given by V = 70 sin (100 π t). Calculate :\n(a) the net reactance of the circuit,\n(b) the impedance of the circuit\n(c) the effective value of current in the circuit.",
+    "questionText": "A resistor of 50 Ω, a capacitor of (25/π) μF and an inductor of (4/π) H are connected in series across an ac source whose voltage (in volt) is given by V = 70 sin (100 π t). Calculate :\n(a) the net reactance of the circuit,\n(b) the impedance of the circuit\n(c) the effective value of current in the circuit.",
     "solutionSteps": [
-      "[½ mark] (a) Net reactance = |X_L − X_C| = |ωL − 1/ωC|",
+      "[½ mark] (a) Net reactance = |\\(X_{L}\\) − \\(X_{C}\\)| = |ωL − 1/ωC|",
       "[½ mark] = |100π × 4/π − 1/(100π × 25 × 10⁻⁶/π)| = |400 − 400| = 0",
-      "[½ mark] (b) Z = √(R² + (X_L − X_C)²)",
+      "[½ mark] (b) Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²)",
       "[½ mark] Z = 50 Ω",
       "[½ mark] (c) I_eff = V_eff/Z = 70/(√2 × 50)",
       "[½ mark] I_eff ≈ 1 A"
@@ -1221,7 +1221,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "inductor decreases and the capacitor increases.",
     "solutionSteps": [
-      "[1 mark] Option (B): X_L = ωL decreases and X_C = 1/ωC increases as the frequency decreases."
+      "[1 mark] Option (B): \\(X_{L}\\) = ωL decreases and \\(X_{C}\\) = 1/ωC increases as the frequency decreases."
     ],
     "finalAnswer": "inductor decreases and the capacitor increases.",
     "isCompetencyBased": false,
@@ -1271,11 +1271,11 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "(a) An ac source v = v_m sin ωt is connected across an ideal capacitor. Derive the expression for the (i) current flowing in the circuit, and (ii) reactance of the capacitor. Plot a graph of current i versus ωt.",
     "solutionSteps": [
       "[½ mark] (i) v_m sin ωt = q/C",
-      "[½ mark] i = dq/dt = d(Cv_m sin ωt)/dt = ωCv_m cos ωt = i_m sin(ωt + π/2)",
-      "[1 mark] (ii) Comparing with i_m = v_m/(1/ωC): capacitive reactance X_C = 1/ωC",
+      "[½ mark] i = dq/dt = d(C\\(v_{m}\\) sin ωt)/dt = ωC\\(v_{m}\\) cos ωt = i_m sin(ωt + π/2)",
+      "[1 mark] (ii) Comparing with i_m = v_m/(1/ωC): capacitive reactance \\(X_{C}\\) = 1/ωC",
       "[1 mark] Diagram: graph current versus ωt, a sine curve leading the voltage by π/2"
     ],
-    "finalAnswer": "i = ωCv_m cos ωt = i_m sin(ωt + π/2); X_C = 1/ωC",
+    "finalAnswer": "i = ωC\\(v_{m}\\) cos ωt = i_m sin(ωt + π/2); \\(X_{C}\\) = 1/ωC",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/3/1",
@@ -1296,9 +1296,9 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "(b) A series combination of an inductor L, a capacitor C and a resistor R is connected across an ac source of voltage in a circuit. Obtain an expression for the average power consumed by the circuit. Find power factor for (i) purely inductive circuit, and (ii) purely resistive circuit.",
     "solutionSteps": [
       "[½ mark] Instantaneous power P = VI = (V_m sin ωt)(I_m sin(ωt + φ))",
-      "[½ mark] P = (V_mI_m/2)[cos φ − cos(2ωt + φ)]  ... (1)",
+      "[½ mark] P = (\\(V_{m}\\)\\(I_{m}\\)/2)[cos φ − cos(2ωt + φ)]  ... (1)",
       "[½ mark] The second term of (1) averages to zero over a cycle",
-      "[½ mark] P_avg = (V_mI_m/2) cos φ = V_rms I_rms cos φ",
+      "[½ mark] P_avg = (\\(V_{m}\\)\\(I_{m}\\)/2) cos φ = V_rms I_rms cos φ",
       "[½ mark] Purely inductive circuit: φ = π/2, so power factor cos φ = 0",
       "[½ mark] Purely resistive circuit: φ = 0, so power factor cos φ = 1"
     ],
@@ -1351,16 +1351,16 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "An ac voltage v = v₀ sin ωt is applied to a series combination of a resistor R and an element X. The instantaneous current in the circuit is I = I₀ sin(ωt + π/4). Then which of the following is correct ?",
     "options": [
-      "X is a capacitor and X_C = √2 R",
-      "X is an inductor and X_L = R",
-      "X is an inductor and X_L = √2 R",
-      "X is a capacitor and X_C = R"
+      "X is a capacitor and \\(X_{C}\\) = √2 R",
+      "X is an inductor and \\(X_{L}\\) = R",
+      "X is an inductor and \\(X_{L}\\) = √2 R",
+      "X is a capacitor and \\(X_{C}\\) = R"
     ],
-    "answer": "X is a capacitor and X_C = R",
+    "answer": "X is a capacitor and \\(X_{C}\\) = R",
     "solutionSteps": [
-      "[1 mark] Option D: Since current leads voltage by π/4, element X is a capacitor, and tan(π/4) = X_C/R = 1 gives X_C = R."
+      "[1 mark] Option D: Since current leads voltage by π/4, element X is a capacitor, and tan(π/4) = \\(X_{C}\\)/R = 1 gives \\(X_{C}\\) = R."
     ],
-    "finalAnswer": "X is a capacitor and X_C = R",
+    "finalAnswer": "X is a capacitor and \\(X_{C}\\) = R",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/4/1",
@@ -1379,13 +1379,13 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A resistor of 30 Ω and a capacitor of (250/π) μF are connected in series to a 200 V, 50 Hz ac source. Calculate (i) the current in the circuit, and (ii) voltage drops across the resistor and the capacitor. (iii) Is the algebraic sum of these voltages more than the source voltage ? If yes, solve the paradox.",
     "solutionSteps": [
-      "[1 mark] (i) ω = 2πν = 100π rad/s; X_C = 1/(ωC) = 1/(100π × (250/π)×10⁻⁶) = 40 Ω; Z = √(R² + X_C²) = √(30² + 40²) = 50 Ω; I_rms = V_rms / Z = 200 / 50 = 4 A.",
-      "[½ mark] (ii) Voltage drop across capacitor: V_C = I_rms X_C = 4 × 40 = 160 V.",
-      "[½ mark] Voltage drop across resistor: V_R = I_rms R = 4 × 30 = 120 V.",
-      "[½ mark] (iii) Yes, the algebraic sum V_R + V_C = 280 V is more than the source voltage of 200 V. This paradox is resolved because V_R and V_C are out of phase by 90°.",
-      "[½ mark] Using phasor addition: V = √(V_R² + V_C²) = √(120² + 160²) = √(14400 + 25600) = 200 V, which equals the source voltage."
+      "[1 mark] (i) ω = 2πν = 100π rad/s; \\(X_{C}\\) = 1/(ωC) = 1/(100π × (250/π)×10⁻⁶) = 40 Ω; Z = √(R² + \\(X_{C}\\)²) = √(30² + 40²) = 50 Ω; I_rms = V_rms / Z = 200 / 50 = 4 A.",
+      "[½ mark] (ii) Voltage drop across capacitor: \\(V_{C}\\) = I_rms \\(X_{C}\\) = 4 × 40 = 160 V.",
+      "[½ mark] Voltage drop across resistor: \\(V_{R}\\) = I_rms R = 4 × 30 = 120 V.",
+      "[½ mark] (iii) Yes, the algebraic sum \\(V_{R}\\) + \\(V_{C}\\) = 280 V is more than the source voltage of 200 V. This paradox is resolved because \\(V_{R}\\) and \\(V_{C}\\) are out of phase by 90°.",
+      "[½ mark] Using phasor addition: V = √(\\(V_{R}\\)² + \\(V_{C}\\)²) = √(120² + 160²) = √(14400 + 25600) = 200 V, which equals the source voltage."
     ],
-    "finalAnswer": "(i) 4 A; (ii) V_R = 120 V, V_C = 160 V; (iii) Yes (280 V > 200 V), resolved by phasor sum √(V_R² + V_C²) = 200 V",
+    "finalAnswer": "(i) 4 A; (ii) \\(V_{R}\\) = 120 V, \\(V_{C}\\) = 160 V; (iii) Yes (280 V > 200 V), resolved by phasor sum √(\\(V_{R}\\)² + \\(V_{C}\\)²) = 200 V",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/4/1",
@@ -1407,8 +1407,8 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] (i) At resonance, Z = R = 20 Ω, so I_rms = V_rms / R = 200 / 20 = 10 A.",
       "[½ mark] Amplitude of current: I₀ = √2 × I_rms = 1.414 × 10 = 14.14 A.",
       "[1 mark] (ii) Average power transferred in one complete cycle at resonance: P = I_rms² R = (10)² × 20 = 2000 W.",
-      "[½ mark] (iii) Resonant angular frequency ω_r = 1/√(LC) = 1/√(2 × 50×10⁻⁶) = 100 rad/s; X_C = 1/(ω_r C) = 1/(100 × 50×10⁻⁶) = 200 Ω.",
-      "[½ mark] Potential drop across capacitor: V_C = I_rms X_C = 10 × 200 = 2000 V."
+      "[½ mark] (iii) Resonant angular frequency \\(ω_{r}\\) = 1/√(LC) = 1/√(2 × 50×10⁻⁶) = 100 rad/s; \\(X_{C}\\) = 1/(\\(ω_{r}\\) C) = 1/(100 × 50×10⁻⁶) = 200 Ω.",
+      "[½ mark] Potential drop across capacitor: \\(V_{C}\\) = I_rms \\(X_{C}\\) = 10 × 200 = 2000 V."
     ],
     "finalAnswer": "(i) 14.14 A; (ii) 2000 W; (iii) 2000 V",
     "isCompetencyBased": false,
@@ -1430,7 +1430,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "Which of the following statements about a series LCR circuit connected to an ac source is correct ?",
     "options": [
       "If the frequency of the source is increased, the impedance of the circuit first decreases and then increases.",
-      "If the net reactance (X_L − X_C) of circuit becomes equal to its resistance, then the current leads the voltage by 45°.",
+      "If the net reactance (\\(X_{L}\\) − \\(X_{C}\\)) of circuit becomes equal to its resistance, then the current leads the voltage by 45°.",
       "At resonance, the voltage drop across the inductor is more than that across the capacitor.",
       "At resonance, the voltage drop across the capacitor is more than that across the inductor."
     ],
@@ -1459,9 +1459,9 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) X is an inductor",
       "[½ mark] Y is a resistor",
-      "[½ mark] (ii) X_L = 220/0.22 = 1000 Ω",
+      "[½ mark] (ii) \\(X_{L}\\) = 220/0.22 = 1000 Ω",
       "[½ mark] R = 220/0.22 = 1000 Ω",
-      "[½ mark] I_rms = V_rms/√(X_L² + R²)",
+      "[½ mark] I_rms = V_rms/√(\\(X_{L}\\)² + R²)",
       "[½ mark] I_rms = 220/(√2 × 1000) = 0.11√2 A ≈ 0.16 A"
     ],
     "finalAnswer": "X is an inductor, Y is a resistor; I ≈ 0.16 A",
@@ -1485,7 +1485,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Principle: whenever the magnetic flux linked with a coil changes, an emf is induced (electromagnetic induction)",
       "[1 mark] Working: the coil (armature) is rotated mechanically in a uniform magnetic field; the rotation changes the flux through it, so an emf is induced",
-      "[½ mark] Flux φ_B = BA cos ωt and ε = −N dφ_B/dt = −NBA d(cos ωt)/dt",
+      "[½ mark] Flux \\(φ_{B}\\) = BA cos ωt and ε = −N d\\(φ_{B}\\)/dt = −NBA d(cos ωt)/dt",
       "[½ mark] ε = NBAω sin ωt"
     ],
     "finalAnswer": "ε = NBAω sin ωt",
@@ -1535,11 +1535,11 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A current of 1 A flows through a coil when it is connected across a DC battery of 100 V. If DC battery is replaced by an AC source of 100 V and angular frequency 100 rad s⁻¹, the current reduces to 0.5 A. Find\n(i) impedance of the circuit.\n(ii) self-inductance of coil.\n(iii) phase difference between the voltage and the current.",
     "solutionSteps": [
-      "[½ mark] (i) Z = V_rms/I_rms",
+      "[½ mark] (i) Z = V_rms/\\(I_{\\mathrm{rms}}\\)",
       "[½ mark] Z = 100/0.5 = 200 Ω",
-      "[½ mark] (ii) R = 100/1 = 100 Ω and X_L² = Z² − R²",
-      "[½ mark] X_L = 100√3 Ω, so ωL = 100√3 and L = √3 H",
-      "[½ mark] (iii) tan φ = X_L/R",
+      "[½ mark] (ii) R = 100/1 = 100 Ω and \\(X_{L}\\)² = Z² − R²",
+      "[½ mark] \\(X_{L}\\) = 100√3 Ω, so ωL = 100√3 and L = √3 H",
+      "[½ mark] (iii) tan φ = \\(X_{L}\\)/R",
       "[½ mark] tan φ = √3, so φ = 60°"
     ],
     "finalAnswer": "Z = 200 Ω; L = √3 H; φ = 60°",
@@ -1561,9 +1561,9 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "The primary coil having N_p turns of an ideal transformer is supplied with an alternating voltage V_p. Obtain an expression for the voltage V_s induced in its secondary coil having N_s turns. Mention two main sources of power loss in real transformers.",
     "solutionSteps": [
-      "[½ mark] The emf induced in the primary coil is ε_p = −N_p dφ/dt = V_p",
-      "[½ mark] The same changing flux induces in the secondary coil ε_s = −N_s dφ/dt",
-      "[½ mark] For an open secondary ε_s = V_s, so V_s = −N_s dφ/dt",
+      "[½ mark] The emf induced in the primary coil is \\(ε_{p}\\) = −N_p dφ/dt = V_p",
+      "[½ mark] The same changing flux induces in the secondary coil \\(ε_{s}\\) = −N_s dφ/dt",
+      "[½ mark] For an open secondary \\(ε_{s}\\) = V_s, so V_s = −N_s dφ/dt",
       "[½ mark] V_s = (N_s/N_p) V_p",
       "[½ mark] Source of power loss: flux leakage / resistance of the windings",
       "[½ mark] Source of power loss: any one other of flux leakage, resistance of the windings, eddy currents, hysteresis"
@@ -1594,7 +1594,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "ω²LC",
     "solutionSteps": [
-      "[1 mark] Option (A): X_L/X_C = ωL/(1/ωC) = ω²LC."
+      "[1 mark] Option (A): \\(X_{L}\\)/\\(X_{C}\\) = ωL/(1/ωC) = ω²LC."
     ],
     "finalAnswer": "ω²LC",
     "isCompetencyBased": false,
@@ -1616,13 +1616,13 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "An alternating current I = 14 sin (100 πt) A passes through a series combination of a resistor of 30 Ω and an inductor of (2/5π) H. Taking √2 = 1.4, calculate the\n(i) rms value of the voltage drops across the resistor and the inductor, and\n(ii) power factor of the circuit.",
     "solutionSteps": [
       "[½ mark] I_rms = I₀/√2 = 14/1.4 = 10 A",
-      "[½ mark] V_R = I_rms R = 10 × 30 = 300 V",
-      "[½ mark] X_L = ωL = 100π × 2/(5π) = 40 Ω",
-      "[½ mark] V_L = I_rms X_L = 10 × 40 = 400 V",
-      "[½ mark] Z = √(X_L² + R²) = √(40² + 30²) = 50 Ω",
+      "[½ mark] \\(V_{R}\\) = I_rms R = 10 × 30 = 300 V",
+      "[½ mark] \\(X_{L}\\) = ωL = 100π × 2/(5π) = 40 Ω",
+      "[½ mark] \\(V_{L}\\) = I_rms \\(X_{L}\\) = 10 × 40 = 400 V",
+      "[½ mark] Z = √(\\(X_{L}\\)² + R²) = √(40² + 30²) = 50 Ω",
       "[½ mark] Power factor cos φ = R/Z = 30/50 = 3/5 = 0.6"
     ],
-    "finalAnswer": "V_R = 300 V, V_L = 400 V, power factor = 0.6",
+    "finalAnswer": "\\(V_{R}\\) = 300 V, \\(V_{L}\\) = 400 V, power factor = 0.6",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/5/3",
@@ -1648,7 +1648,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "first decreases to become zero and then increases",
     "solutionSteps": [
-      "[1 mark] Option (D): X = X_L − X_C = ωL − 1/ωC; its magnitude falls to zero at resonance and then increases (official key D)."
+      "[1 mark] Option (D): X = \\(X_{L}\\) − \\(X_{C}\\) = ωL − 1/ωC; its magnitude falls to zero at resonance and then increases (official key D)."
     ],
     "finalAnswer": "first decreases to become zero and then increases",
     "isCompetencyBased": false,
@@ -1704,7 +1704,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] (b) The glow will enhance",
       "[½ mark] As R is decreased, Z decreases and I increases",
       "[½ mark] (c) The glow of the bulb will reduce",
-      "[½ mark] When the frequency is decreased, X_C = 1/2πνC rises, the impedance increases and the current decreases"
+      "[½ mark] When the frequency is decreased, \\(X_{C}\\) = 1/2πνC rises, the impedance increases and the current decreases"
     ],
     "finalAnswer": "(a) reduces; (b) enhances; (c) reduces",
     "isCompetencyBased": true,
@@ -1787,7 +1787,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] P = (v_m i_m / 2)[cos φ − cos(2ωt + φ)]",
       "[½ mark] Average of the time-dependent term cos(2ωt + φ) over a complete cycle is zero; therefore P_avg = (v_m i_m / 2) cos φ",
       "[½ mark] P_avg = V I cos φ (or P_avg = I² Z cos φ)",
-      "[½ mark] At resonance, X_C = X_L ⇒ 1/(ωC) = ωL ⇒ ω = 1 / √(LC)",
+      "[½ mark] At resonance, \\(X_{C}\\) = \\(X_{L}\\) ⇒ 1/(ωC) = ωL ⇒ ω = 1 / √(LC)",
       "[½ mark] Resonant frequency ν = 1 / (2π√(LC))"
     ],
     "finalAnswer": "P_avg = V I cos φ; ν = 1 / (2π√(LC))",
@@ -1809,22 +1809,22 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) A resistor and a capacitor are connected in series to an ac source v = v_m sin ωt. Derive an expression for the impedance of the circuit.\n(ii) When does an inductor act as a conductor in a circuit ? Give reason for it.\n(iii) An electric lamp is designed to operate at 110 V dc and 11 A current. If the lamp is operated on 220 V, 50 Hz ac source with a coil in series, then find the inductance of the coil.",
     "solutionSteps": [
-      "[½ mark] (i) Phasor relation: V⃗_C + V⃗_R = V⃗, giving v_m² = v_rm² + v_cm².",
-      "[½ mark] Substituting v_rm = i_m R and v_cm = i_m X_C: v_m² = (i_m R)² + (i_m X_C)² = i_m² (R² + X_C²).",
-      "[½ mark] i_m = v_m / √(R² + X_C²).",
-      "[½ mark] Impedance Z = √(R² + X_C²).",
-      "[1 mark] (ii) For direct current (dc), an inductor acts as a conductor because X_L = ωL = 2πνL = 0 for ν = 0 (alternatively, induced emf ε = −L dI/dt = 0 since dI = 0 for dc).",
+      "[½ mark] (i) Phasor relation: \\(\\vec{V}_{C}\\) + \\(\\vec{V}_{R}\\) = V⃗, giving v_m² = \\(v_{\\mathrm{rm}}\\)² + \\(v_{\\mathrm{cm}}\\)².",
+      "[½ mark] Substituting \\(v_{\\mathrm{rm}}\\) = i_m R and \\(v_{\\mathrm{cm}}\\) = i_m \\(X_{C}\\): v_m² = (i_m R)² + (i_m \\(X_{C}\\))² = i_m² (R² + \\(X_{C}\\)²).",
+      "[½ mark] i_m = v_m / √(R² + \\(X_{C}\\)²).",
+      "[½ mark] Impedance Z = √(R² + \\(X_{C}\\)²).",
+      "[1 mark] (ii) For direct current (dc), an inductor acts as a conductor because \\(X_{L}\\) = ωL = 2πνL = 0 for ν = 0 (alternatively, induced emf ε = −L dI/dt = 0 since dI = 0 for dc).",
       "[½ mark] (iii) Resistance of lamp R = 110 / 11 = 10 Ω.",
-      "[½ mark] i_rms = v_rms / √(R² + X_L²) ⇒ 11 = 220 / √(100 + X_L²).",
-      "[½ mark] √(100 + X_L²) = 20 ⇒ 100 + X_L² = 400 ⇒ X_L = 10√3 Ω.",
-      "[½ mark] X_L = 2πfL ⇒ 10√3 = 2π × 50 × L ⇒ L = √3 / (10π) H (≈ 0.055 H)."
+      "[½ mark] \\(i_{\\mathrm{rms}}\\) = \\(v_{\\mathrm{rms}}\\) / √(R² + \\(X_{L}\\)²) ⇒ 11 = 220 / √(100 + \\(X_{L}\\)²).",
+      "[½ mark] √(100 + \\(X_{L}\\)²) = 20 ⇒ 100 + \\(X_{L}\\)² = 400 ⇒ \\(X_{L}\\) = 10√3 Ω.",
+      "[½ mark] \\(X_{L}\\) = 2πfL ⇒ 10√3 = 2π × 50 × L ⇒ L = √3 / (10π) H (≈ 0.055 H)."
     ],
-    "finalAnswer": "(i) Z = √(R² + X_C²); (ii) For dc (ν = 0, X_L = 0); (iii) L = √3 / (10π) H",
+    "finalAnswer": "(i) Z = √(R² + \\(X_{C}\\)²); (ii) For dc (ν = 0, \\(X_{L}\\) = 0); (iii) L = √3 / (10π) H",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q32A",
-    "solutionFigureSpec": "Phasor diagram showing current phasor I and voltage phasor V_R along the same direction (angle ωt), voltage phasor V_C lagging V_R by 90°, and resultant voltage phasor V as the diagonal of the rectangle formed by V_R and V_C."
+    "solutionFigureSpec": "Phasor diagram showing current phasor I and voltage phasor \\(V_{R}\\) along the same direction (angle ωt), voltage phasor \\(V_{C}\\) lagging \\(V_{R}\\) by 90°, and resultant voltage phasor V as the diagonal of the rectangle formed by \\(V_{R}\\) and \\(V_{C}\\)."
   },
   {
     "id": "C12P-PYQ-2024-55-1-1-32B",
@@ -1896,17 +1896,17 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "(a) Draw the graphs showing the variation of the following with the frequency of ac source in a circuit :\n(i) Resistance\n(ii) Capacitive reactance\n(iii) Inductive reactance\n(b) Can the voltage drop across the inductor or the capacitor in a series LCR circuit be greater than the applied voltage of the ac source ? Justify your answer.",
     "solutionSteps": [
       "[½ mark] Diagram: (i) Graph of R vs frequency: horizontal straight line parallel to the frequency axis",
-      "[½ mark] Diagram: (ii) Graph of X_C vs frequency: rectangular hyperbola (X_C ∝ 1/ν), falling with ν",
-      "[½ mark] Diagram: (iii) Graph of X_L vs frequency: straight line through the origin (X_L ∝ ν)",
-      "[½ mark] (b) Yes, V_L and V_C can be greater than the applied voltage",
-      "[1 mark] Justification: V_L and V_C are in opposite phase (180° apart), so the source voltage equals only the phasor difference/resultant V = √(V_R² + (V_L − V_C)²); at resonance V_L = V_C can each far exceed V"
+      "[½ mark] Diagram: (ii) Graph of \\(X_{C}\\) vs frequency: rectangular hyperbola (\\(X_{C}\\) ∝ 1/ν), falling with ν",
+      "[½ mark] Diagram: (iii) Graph of \\(X_{L}\\) vs frequency: straight line through the origin (\\(X_{L}\\) ∝ ν)",
+      "[½ mark] (b) Yes, \\(V_{L}\\) and \\(V_{C}\\) can be greater than the applied voltage",
+      "[1 mark] Justification: \\(V_{L}\\) and \\(V_{C}\\) are in opposite phase (180° apart), so the source voltage equals only the phasor difference/resultant V = √(\\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))²); at resonance \\(V_{L}\\) = \\(V_{C}\\) can each far exceed V"
     ],
-    "finalAnswer": "(a) R constant; X_C ∝ 1/ν (hyperbola); X_L ∝ ν (straight line). (b) Yes, because V_L and V_C are in opposite phase.",
+    "finalAnswer": "(a) R constant; \\(X_{C}\\) ∝ 1/ν (hyperbola); \\(X_{L}\\) ∝ ν (straight line). (b) Yes, because \\(V_{L}\\) and \\(V_{C}\\) are in opposite phase.",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2024 · 55/1/3 · Q25",
-    "solutionFigureSpec": "Three small graphs against frequency ν: (i) horizontal line for R; (ii) decreasing hyperbola for X_C; (iii) straight line through origin for X_L."
+    "solutionFigureSpec": "Three small graphs against frequency ν: (i) horizontal line for R; (ii) decreasing hyperbola for \\(X_{C}\\); (iii) straight line through origin for \\(X_{L}\\)."
   },
   {
     "id": "C12P-PYQ-2024-55-2-1-05",
@@ -1956,7 +1956,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "100 V",
     "solutionSteps": [
-      "[1 mark] Option B: Since V_R = V_L and V = √(V_R² + V_L²) = √2 V_R = 100√2 V, the voltmeter reading is V_R = V_L = 100 V."
+      "[1 mark] Option B: Since \\(V_{R}\\) = \\(V_{L}\\) and V = √(\\(V_{R}\\)² + \\(V_{L}\\)²) = √2 \\(V_{R}\\) = 100√2 V, the voltmeter reading is \\(V_{R}\\) = \\(V_{L}\\) = 100 V."
     ],
     "finalAnswer": "100 V",
     "isCompetencyBased": true,
@@ -2082,7 +2082,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Distinguish between reactance and impedance of an ac circuit. Show that an ideal inductor in an ac circuit does not dissipate any power.",
     "solutionSteps": [
-      "[1 mark] Reactance is the opposition to ac offered by an inductor or capacitor alone; impedance is the total opposition offered by a circuit containing R, L and C (Z = √(R² + (X_L − X_C)²))",
+      "[1 mark] Reactance is the opposition to ac offered by an inductor or capacitor alone; impedance is the total opposition offered by a circuit containing R, L and C (Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²))",
       "[½ mark] For an ideal inductor: i = I₀ sin ωt and v = V₀ sin(ωt + π/2)",
       "[½ mark] Instantaneous power p = vi = I₀V₀ sin ωt cos ωt = (I₀V₀/2) sin 2ωt",
       "[1 mark] Average over a cycle: ⟨sin 2ωt⟩ = 0, so average power = 0 (alternatively P = V_rms I_rms cos 90° = 0)"
@@ -2132,7 +2132,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Figure shows the variation of inductive reactance X_L of two ideal inductors of inductance L₁ and L₂, with angular frequency ω. The value of L₁/L₂ is",
+    "questionText": "Figure shows the variation of inductive reactance \\(X_{L}\\) of two ideal inductors of inductance L₁ and L₂, with angular frequency ω. The value of L₁/L₂ is",
     "options": [
       "√3",
       "1/√3",
@@ -2141,7 +2141,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "1/3",
     "solutionSteps": [
-      "[1 mark] Option (D): X_L = ωL so the slope = L. L₁ makes 30° (slope 1/√3) and L₂ makes 60° (slope √3); L₁/L₂ = (1/√3)/√3 = 1/3."
+      "[1 mark] Option (D): \\(X_{L}\\) = ωL so the slope = L. L₁ makes 30° (slope 1/√3) and L₂ makes 60° (slope √3); L₁/L₂ = (1/√3)/√3 = 1/3."
     ],
     "finalAnswer": "1/3",
     "isCompetencyBased": true,
@@ -2149,7 +2149,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2024 · 55/4/1 · Q9",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of X_L versus ω with two straight lines through the origin: L₁ at 30° to the ω-axis and L₂ at 60° to the ω-axis."
+    "diagramDescription": "Graph of \\(X_{L}\\) versus ω with two straight lines through the origin: L₁ at 30° to the ω-axis and L₂ at 60° to the ω-axis."
   },
   {
     "id": "C12P-PYQ-2024-55-4-1-33A",
@@ -2223,7 +2223,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "20 mA",
     "solutionSteps": [
-      "[1 mark] Option (B): V_rms = 282/1·41 = 200 V; X_C = 1/ωC = 1/(100 × 10⁻⁶) = 10⁴ Ω; I_rms = 200/10⁴ = 20 mA."
+      "[1 mark] Option (B): V_rms = 282/1·41 = 200 V; \\(X_{C}\\) = 1/ωC = 1/(100 × 10⁻⁶) = 10⁴ Ω; I_rms = 200/10⁴ = 20 mA."
     ],
     "finalAnswer": "20 mA",
     "isCompetencyBased": false,
@@ -2275,20 +2275,20 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] (i) X is a resistor",
       "[½ mark] Y is a (real) inductor, with reactance equal to its resistance",
       "[½ mark] Z is a (real) capacitor, with reactance equal to its resistance",
-      "[½ mark] (ii) Diagram: phasor diagram with V_Rm along the current phasor, (V_Cm − V_Lm) perpendicular to it, and V_m as the resultant at phase angle φ",
-      "[½ mark] V_m² = V_Rm² + (V_Cm − V_Lm)²",
-      "[½ mark] V_m² = (i_mR)² + (i_mX_C − i_mX_L)²",
-      "[½ mark] Impedance Z = V_m/i_m = √(R² + (X_C − X_L)²)",
+      "[½ mark] (ii) Diagram: phasor diagram with \\(V_{\\mathrm{Rm}}\\) along the current phasor, (\\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\)) perpendicular to it, and V_m as the resultant at phase angle φ",
+      "[½ mark] V_m² = \\(V_{\\mathrm{Rm}}\\)² + (\\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\))²",
+      "[½ mark] V_m² = (\\(i_{m}\\)R)² + (\\(i_{m}\\)\\(X_{C}\\) − \\(i_{m}\\)\\(X_{L}\\))²",
+      "[½ mark] Impedance Z = V_m/i_m = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²)",
       "[½ mark] Diagram: resonance curve - plot of current amplitude i_m against ω with a sharp peak at ω₀ (for different resistances)",
-      "[½ mark] (iii)(i) Impedance is minimum when X_C = X_L (resonance)",
+      "[½ mark] (iii)(i) Impedance is minimum when \\(X_{C}\\) = \\(X_{L}\\) (resonance)",
       "[½ mark] (iii)(ii) Average power P = VI cos φ; for wattless current P = 0 with V, I ≠ 0 ⇒ cos φ = 0, i.e. φ = π/2"
     ],
-    "finalAnswer": "Z = √(R² + (X_C − X_L)²); X resistor, Y inductor, Z capacitor; Z minimum at X_C = X_L; wattless current at φ = π/2",
+    "finalAnswer": "Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²); X resistor, Y inductor, Z capacitor; Z minimum at \\(X_{C}\\) = \\(X_{L}\\); wattless current at φ = π/2",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q32A",
-    "solutionFigureSpec": "Phasor diagram of series LCR circuit (V_Rm, V_Cm − V_Lm, V_m, angle φ) and current-versus-ω resonance curve with peak at ω₀ for two values of resistance."
+    "solutionFigureSpec": "Phasor diagram of series LCR circuit (\\(V_{\\mathrm{Rm}}\\), \\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\), V_m, angle φ) and current-versus-ω resonance curve with peak at ω₀ for two values of resistance."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-32B",
@@ -2305,8 +2305,8 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Construction: Diagram: a transformer consists of two sets of coils, insulated from each other, wound on a soft-iron core (one over the other or on separate limbs)",
       "[1 mark] Working: an alternating voltage applied to the primary produces an alternating magnetic flux linking the secondary, which induces an emf in it",
-      "[½ mark] For an ideal transformer: ε_p = V_p = −N_p dφ/dt",
-      "[½ mark] ε_s = V_s = −N_s dφ/dt, hence V_s/V_p = N_s/N_p",
+      "[½ mark] For an ideal transformer: \\(ε_{p}\\) = V_p = −N_p dφ/dt",
+      "[½ mark] \\(ε_{s}\\) = V_s = −N_s dφ/dt, hence V_s/V_p = N_s/N_p",
       "[½ mark] (ii) Flux leakage",
       "[½ mark] Resistance of the windings (copper loss)",
       "[½ mark] Eddy currents (iron loss)",
@@ -2367,7 +2367,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "45°",
     "solutionSteps": [
-      "[1 mark] Option (D): X_L = 2π(1000/π)(10 × 10⁻³) = 20 Ω = R, so tan φ = X_L/R = 1 and φ = 45°."
+      "[1 mark] Option (D): \\(X_{L}\\) = 2π(1000/π)(10 × 10⁻³) = 20 Ω = R, so tan φ = \\(X_{L}\\)/R = 1 and φ = 45°."
     ],
     "finalAnswer": "45°",
     "isCompetencyBased": false,
@@ -2418,8 +2418,8 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Diagram: labelled diagram of the ac generator",
       "[1 mark] Working: when the coil rotates in a uniform magnetic field at constant angular speed ω the flux through it changes, so an emf is induced",
-      "[½ mark] Flux φ_B = BA cos ωt",
-      "[½ mark] ε = −N dφ_B/dt = NBAω sin ωt",
+      "[½ mark] Flux \\(φ_{B}\\) = BA cos ωt",
+      "[½ mark] ε = −N d\\(φ_{B}\\)/dt = NBAω sin ωt",
       "[½ mark] (ii) F = μ₀I₁I₂l/(2πr); arm MN (20 cm from the wire): F₁ = 3 × 10⁻⁷ N, away from the wire",
       "[½ mark] Arm SP (30 cm from the wire): F₂ = 2 × 10⁻⁷ N, towards the wire",
       "[½ mark] Net force F = F₁ − F₂ = 10⁻⁷ N",
@@ -2454,7 +2454,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "45°",
     "solutionSteps": [
-      "[1 mark] Option (B): X_L = ωL = 200 × 25 × 10⁻³ = 5 Ω = R, so tan φ = 1 and φ = 45°."
+      "[1 mark] Option (B): \\(X_{L}\\) = ωL = 200 × 25 × 10⁻³ = 5 Ω = R, so tan φ = 1 and φ = 45°."
     ],
     "finalAnswer": "45°",
     "isCompetencyBased": false,
@@ -2477,7 +2477,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Resistance R = V/I = 200/1 = 200 Ω",
       "[½ mark] Impedance Z = V/I = 200/0.5 = 400 Ω",
-      "[½ mark] Z = √(R² + X_L²)",
+      "[½ mark] Z = √(R² + \\(X_{L}\\)²)",
       "[½ mark] (400)² = (200)² + (ωL)²",
       "[1 mark] On solving, L = 2√3/π H"
     ],
@@ -2498,7 +2498,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A capacitor of 5 µF is connected to an ac source of 200 V, 1000/π Hz through a resistor of 100 Ω. The phase difference between the voltage (V) applied and current (I) is :",
+    "questionText": "A capacitor of 5 μF is connected to an ac source of 200 V, 1000/π Hz through a resistor of 100 Ω. The phase difference between the voltage (V) applied and current (I) is :",
     "options": [
       "120°",
       "90°",
@@ -2507,7 +2507,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "45°",
     "solutionSteps": [
-      "[1 mark] Option (D): X_C = 1/(2πfC) = 1/(2000 × 5 × 10⁻⁶) = 100 Ω = R, so tan φ = 1 and φ = 45°."
+      "[1 mark] Option (D): \\(X_{C}\\) = 1/(2πfC) = 1/(2000 × 5 × 10⁻⁶) = 100 Ω = R, so tan φ = 1 and φ = 45°."
     ],
     "finalAnswer": "45°",
     "isCompetencyBased": false,
@@ -2528,12 +2528,12 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "An ideal resistor R, an ideal inductor L and an ideal capacitor C are connected, one by one, across the same source of ac voltage v = v₀ sin ωt. It is observed that the same current I flows in each case.\n(a) What will be the instantaneous value of current that will flow through their series combination when connected across the same source ?\n(b) How will the current in each case be affected if the frequency of the source is increased ?\nJustify your answers.",
     "solutionSteps": [
-      "[½ mark] (a) The same current in each case implies R = X_L = X_C",
-      "[½ mark] In series Z = √(R² + (X_L − X_C)²) = R",
+      "[½ mark] (a) The same current in each case implies R = \\(X_{L}\\) = \\(X_{C}\\)",
+      "[½ mark] In series Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) = R",
       "[½ mark] Instantaneous current i = (v₀/R) sin ωt",
       "[½ mark] (b) Resistive circuit: the current remains the same as R is independent of frequency",
-      "[½ mark] Inductive circuit: the current decreases since X_L = ωL increases",
-      "[½ mark] Capacitive circuit: the current increases since X_C = 1/ωC decreases"
+      "[½ mark] Inductive circuit: the current decreases since \\(X_{L}\\) = ωL increases",
+      "[½ mark] Capacitive circuit: the current increases since \\(X_{C}\\) = 1/ωC decreases"
     ],
     "finalAnswer": "i = (v₀/R) sin ωt; R-circuit current unchanged, L-circuit current decreases, C-circuit current increases",
     "isCompetencyBased": true,
@@ -2610,18 +2610,18 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "An ac source of voltage v = v_m sin ωt is connected to a series combination of LCR circuit. Draw the phasor diagram. Using it obtain an expression for the impedance of the circuit and the phase difference between applied voltage and the current.",
     "solutionSteps": [
-      "[1 mark] Diagram: phasor diagram I along the reference axis, V_R along I, V_L up, V_C down, V_m as resultant at angle φ",
-      "[½ mark] V_Rm = i_m R, V_Cm = i_m X_C, V_Lm = i_m X_L",
-      "[½ mark] From the phasor diagram V_m² = V_Rm² + (V_Cm – V_Lm)²",
-      "[½ mark] i_m = V_m/√(R² + (X_C – X_L)²) so impedance Z = √(R² + (X_C – X_L)²)",
-      "[½ mark] tan φ = (V_Cm – V_Lm)/V_Rm = (X_C – X_L)/R, so φ = tan⁻¹[(X_C – X_L)/R]"
+      "[1 mark] Diagram: phasor diagram I along the reference axis, \\(V_{R}\\) along I, \\(V_{L}\\) up, \\(V_{C}\\) down, V_m as resultant at angle φ",
+      "[½ mark] \\(V_{\\mathrm{Rm}}\\) = i_m R, \\(V_{\\mathrm{Cm}}\\) = i_m \\(X_{C}\\), \\(V_{\\mathrm{Lm}}\\) = i_m \\(X_{L}\\)",
+      "[½ mark] From the phasor diagram V_m² = \\(V_{\\mathrm{Rm}}\\)² + (\\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\))²",
+      "[½ mark] i_m = V_m/√(R² + (\\(X_{C}\\) − \\(X_{L}\\))²) so impedance Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²)",
+      "[½ mark] tan φ = (\\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\))/\\(V_{\\mathrm{Rm}}\\) = (\\(X_{C}\\) − \\(X_{L}\\))/R, so φ = tan⁻¹[(\\(X_{C}\\) − \\(X_{L}\\))/R]"
     ],
-    "finalAnswer": "Z = √(R² + (X_C – X_L)²); φ = tan⁻¹[(X_C – X_L)/R]",
+    "finalAnswer": "Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²); φ = tan⁻¹[(\\(X_{C}\\) − \\(X_{L}\\))/R]",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q24",
-    "solutionFigureSpec": "Phasor diagram: horizontal I axis, V_R along it; V_L vertical upward, V_C vertical downward; resultant V_m (hypotenuse) at angle φ from I; second panel the case X_C > X_L."
+    "solutionFigureSpec": "Phasor diagram: horizontal I axis, \\(V_{R}\\) along it; \\(V_{L}\\) vertical upward, \\(V_{C}\\) vertical downward; resultant V_m (hypotenuse) at angle φ from I; second panel the case \\(X_{C}\\) > \\(X_{L}\\)."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-06",
@@ -2701,7 +2701,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Option (B): Ideal transformer: V_sI_s = V_pI_p so no energy loss (A true); V decreases and I increases (R true) but this does not by itself explain the absence of energy loss."
+      "[1 mark] Option (B): Ideal transformer: \\(V_{s}\\)\\(I_{s}\\) = \\(V_{p}\\)\\(I_{p}\\) so no energy loss (A true); V decreases and I increases (R true) but this does not by itself explain the absence of energy loss."
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2729,7 +2729,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "0.63 V",
     "solutionSteps": [
-      "[1 mark] Option (C): ε_max = NBAω = 100 × 0.02 × 0.1 × (2π × 0.5) = 0.2π ≈ 0.63 V."
+      "[1 mark] Option (C): \\(ε_{\\mathrm{max}}\\) = NBAω = 100 × 0.02 × 0.1 × (2π × 0.5) = 0.2π ≈ 0.63 V."
     ],
     "finalAnswer": "0.63 V",
     "isCompetencyBased": false,
@@ -2806,18 +2806,18 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) ac voltage of frequency ω is applied across a series LCR circuit. Draw the phasor diagram and obtain the impedance of the circuit.\n(b) Discuss 'resonance' in a series LCR circuit and write the expression for resonant frequency.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: phasor diagram with V_R along I, V_L up, V_C down and resultant V_m",
-      "[½ mark] V_m² = V_Rm² + (V_Cm – V_Lm)² = i_m²[R² + (X_C – X_L)²]",
-      "[½ mark] Impedance Z = √(R² + (X_C – X_L)²)",
-      "[½ mark] (b) At resonance X_L = X_C: impedance is minimum and current is maximum",
+      "[1 mark] (a) Diagram: phasor diagram with \\(V_{R}\\) along I, \\(V_{L}\\) up, \\(V_{C}\\) down and resultant V_m",
+      "[½ mark] V_m² = \\(V_{\\mathrm{Rm}}\\)² + (\\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\))² = i_m²[R² + (\\(X_{C}\\) − \\(X_{L}\\))²]",
+      "[½ mark] Impedance Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²)",
+      "[½ mark] (b) At resonance \\(X_{L}\\) = \\(X_{C}\\): impedance is minimum and current is maximum",
       "[½ mark] Resonant frequency ω₀ = 1/√(LC)"
     ],
-    "finalAnswer": "Z = √(R² + (X_C – X_L)²); ω₀ = 1/√(LC)",
+    "finalAnswer": "Z = √(R² + (\\(X_{C}\\) − \\(X_{L}\\))²); ω₀ = 1/√(LC)",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2025 · 55/2/3 · Q24",
-    "solutionFigureSpec": "Phasor diagram: I along the horizontal reference, V_R along I, V_L perpendicular up, V_C perpendicular down, resultant V_m at angle φ."
+    "solutionFigureSpec": "Phasor diagram: I along the horizontal reference, \\(V_{R}\\) along I, \\(V_{L}\\) perpendicular up, \\(V_{C}\\) perpendicular down, resultant V_m at angle φ."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-06",
@@ -2858,7 +2858,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Assertion (A): A series LCR circuit behaves as a pure resistive circuit at resonance.\nReason (R): At resonance, X_L = X_C gives ω = 1/√(LC).",
+    "questionText": "Assertion (A): A series LCR circuit behaves as a pure resistive circuit at resonance.\nReason (R): At resonance, \\(X_{L}\\) = \\(X_{C}\\) gives ω = 1/√(LC).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2867,7 +2867,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Option (A): At resonance X_L = X_C so the reactances cancel and Z = R; the condition X_L = X_C explains this."
+      "[1 mark] Option (A): At resonance \\(X_{L}\\) = \\(X_{C}\\) so the reactances cancel and Z = R; the condition \\(X_{L}\\) = \\(X_{C}\\) explains this."
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2892,7 +2892,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       "[½ mark] Relation: I_rms = I₀/√2",
       "[½ mark] (ii)(I) X is an inductor (L): voltage leads current by π/2 (phasor diagram)",
       "[½ mark] Y is a capacitor (C): voltage lags current by π/2 (phasor diagram)",
-      "[1 mark] (II) Z = |X_L – X_C|; resonance when X_L = X_C, i.e. ωL = 1/ωC",
+      "[1 mark] (II) Z = |\\(X_{L}\\) − \\(X_{C}\\)|; resonance when \\(X_{L}\\) = \\(X_{C}\\), i.e. ωL = 1/ωC",
       "[1 mark] ω² = 1/LC, so ω = 1/√(LC) and ν = 1/(2π√(LC))",
       "[½ mark] Impedance at resonance Z = 0 (for the ideal L and C elements)"
     ],
@@ -2923,7 +2923,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "low ac voltage and large ac current to high ac voltage and small ac current",
     "solutionSteps": [
-      "[1 mark] Option (C): In an ideal step-up transformer V_s > V_p so I_s < I_p (V_pI_p = V_sI_s): low ac voltage and large current are converted to high voltage and small current."
+      "[1 mark] Option (C): In an ideal step-up transformer V_s > V_p so I_s < I_p (\\(V_{p}\\)\\(I_{p}\\) = \\(V_{s}\\)\\(I_{s}\\)): low ac voltage and large current are converted to high voltage and small current."
     ],
     "finalAnswer": "low ac voltage and large ac current to high ac voltage and small ac current",
     "isCompetencyBased": false,
@@ -2951,7 +2951,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "X/4",
     "solutionSteps": [
-      "[1 mark] Option (D): X_C = 1/(2πfC); doubling both f and C makes the denominator four times larger, so the new reactance is X/4."
+      "[1 mark] Option (D): \\(X_{C}\\) = 1/(2πfC); doubling both f and C makes the denominator four times larger, so the new reactance is X/4."
     ],
     "finalAnswer": "X/4",
     "isCompetencyBased": false,
@@ -2979,7 +2979,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "10 V",
     "solutionSteps": [
-      "[1 mark] Option A: V = √(V_R² + V_L²) = √(8² + 6²) = √100 = 10 V."
+      "[1 mark] Option A: V = √(\\(V_{R}\\)² + \\(V_{L}\\)²) = √(8² + 6²) = √100 = 10 V."
     ],
     "finalAnswer": "10 V",
     "isCompetencyBased": false,
@@ -3091,7 +3091,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "capacitive and inductive respectively",
     "solutionSteps": [
-      "[1 mark] Option C: Below resonant frequency X_C > X_L (capacitive) and above resonant frequency X_L > X_C (inductive)."
+      "[1 mark] Option C: Below resonant frequency \\(X_{C}\\) > \\(X_{L}\\) (capacitive) and above resonant frequency \\(X_{L}\\) > \\(X_{C}\\) (inductive)."
     ],
     "finalAnswer": "capacitive and inductive respectively",
     "isCompetencyBased": false,
@@ -3113,16 +3113,16 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "An ac source of voltage V = V₀ sin ωt is connected to a circuit element X. It is observed that the current flowing through X varies as I = I₀ sin(ωt – π/2).\n(a) Identify the element X and write the expression for its reactance.\n(b) Plot a graph to show the variation of reactance of the element with the frequency of the applied voltage.\n(c) Draw plots showing the variation of voltage and current with time over one cycle of applied ac.",
     "solutionSteps": [
       "[½ mark] (a) The current lags the voltage by π/2, so X is an inductor",
-      "[½ mark] Reactance X_L = ωL = 2πfL",
-      "[1 mark] (b) Diagram: graph of X_L versus frequency f is a straight line through the origin",
+      "[½ mark] Reactance \\(X_{L}\\) = ωL = 2πfL",
+      "[1 mark] (b) Diagram: graph of \\(X_{L}\\) versus frequency f is a straight line through the origin",
       "[1 mark] (c) Diagram: sinusoidal plots of V and I against time over one cycle with I lagging V by a quarter cycle (T/4)"
     ],
-    "finalAnswer": "X is an inductor, X_L = 2πfL; graphs as described",
+    "finalAnswer": "X is an inductor, \\(X_{L}\\) = 2πfL; graphs as described",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/7/3",
     "sourcePaper": "CBSE Board 2025 · 55/7/3 · Q27",
-    "solutionFigureSpec": "(b) Axes X_L (vertical) and f (horizontal): straight line from the origin. (c) Axes V, I (vertical) and t (horizontal): two sine waves over one period T, the I curve shifted by T/4 (π/2) to the right of the V curve."
+    "solutionFigureSpec": "(b) Axes \\(X_{L}\\) (vertical) and f (horizontal): straight line from the origin. (c) Axes V, I (vertical) and t (horizontal): two sine waves over one period T, the I curve shifted by T/4 (π/2) to the right of the V curve."
   },
   {
     "id": "C12P-PYQ-2025-COMPTT-55-S-1-10",
@@ -3172,7 +3172,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "The same flux links both the primary and the secondary coils.",
     "solutionSteps": [
-      "[1 mark] Option (B): The relation follows from ε_s/ε_p = N_s/N_p, which assumes that the same flux per turn links both coils (no flux leakage)."
+      "[1 mark] Option (B): The relation follows from \\(ε_{s}\\)/\\(ε_{p}\\) = N_s/N_p, which assumes that the same flux per turn links both coils (no flux leakage)."
     ],
     "finalAnswer": "The same flux links both the primary and the secondary coils.",
     "isCompetencyBased": false,
@@ -3193,14 +3193,14 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A 20 μF capacitor is connected to a 220 V, (125/π) Hz ac source.\n(i) Find the capacitive reactance and the peak value of current in the circuit.\n(ii) If the frequency of the ac source is doubled, by what factor will the capacitive reactance and the current be changed ?",
     "solutionSteps": [
-      "[½ mark] (i) X_C = 1/(2πfC)",
-      "[½ mark] X_C = 1/(2π × (125/π) × 20×10⁻⁶) = 200 Ω",
-      "[½ mark] I₀ = V₀/X_C = 220 × 1.414/200",
+      "[½ mark] (i) \\(X_{C}\\) = 1/(2πfC)",
+      "[½ mark] \\(X_{C}\\) = 1/(2π × (125/π) × 20×10⁻⁶) = 200 Ω",
+      "[½ mark] I₀ = V₀/\\(X_{C}\\) = 220 × 1.414/200",
       "[½ mark] I₀ ≈ 1.6 A (1.1√2 A)",
-      "[½ mark] (ii) X_C becomes half",
+      "[½ mark] (ii) \\(X_{C}\\) becomes half",
       "[½ mark] The current becomes double"
     ],
-    "finalAnswer": "X_C = 200 Ω; I₀ ≈ 1.6 A; X_C halves and current doubles",
+    "finalAnswer": "\\(X_{C}\\) = 200 Ω; I₀ ≈ 1.6 A; \\(X_{C}\\) halves and current doubles",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
@@ -3219,20 +3219,20 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) (i) A series combination of L, C and R is connected to an ac source V = V_m sin ωt. Obtain :\n(I) the impedance of the circuit using phasor diagram,\n(II) the expression for the instantaneous current I, and\n(III) the phase relationship of current to the applied voltage.\n(ii) Define power factor of an ac circuit. State the conditions under which it is :\n(I) maximum,\n(II) minimum.",
     "solutionSteps": [
-      "[1 mark] (i)(I) Diagram: phasor diagram with V_R along the current phasor, V_L ahead and V_C behind by π/2, and resultant V_m",
-      "[1 mark] V_m² = V_R² + (V_L – V_C)², so Z = V_m/I = √[R² + (X_L – X_C)²]",
+      "[1 mark] (i)(I) Diagram: phasor diagram with \\(V_{R}\\) along the current phasor, \\(V_{L}\\) ahead and \\(V_{C}\\) behind by π/2, and resultant V_m",
+      "[1 mark] V_m² = \\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))², so Z = V_m/I = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]",
       "[½ mark] (II) I = (V_m/Z) sin(ωt + φ)",
-      "[½ mark] (III) Phase angle: tan φ = (V_L – V_C)/V_R = (X_L – X_C)/R",
-      "[1 mark] (ii) Power factor is the ratio of true power to apparent power: cos φ = P/(E_vI_v)",
+      "[½ mark] (III) Phase angle: tan φ = (\\(V_{L}\\) − \\(V_{C}\\))/\\(V_{R}\\) = (\\(X_{L}\\) − \\(X_{C}\\))/R",
+      "[1 mark] (ii) Power factor is the ratio of true power to apparent power: cos φ = P/(\\(E_{v}\\)\\(I_{v}\\))",
       "[½ mark] Maximum when φ = 0 (purely resistive circuit; at resonance ω = 1/√LC)",
       "[½ mark] Minimum (zero) when φ = π/2 (pure inductive or pure capacitive circuit)"
     ],
-    "finalAnswer": "Z = √[R² + (X_L – X_C)²]; I = (V_m/Z) sin(ωt + φ); power factor = cos φ",
+    "finalAnswer": "Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²]; I = (V_m/Z) sin(ωt + φ); power factor = cos φ",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
     "sourcePaper": "CBSE Compartment 2025 · 55/S/1 · Q31A",
-    "solutionFigureSpec": "Phasor diagram: horizontal reference phasor V_R (along I), V_L pointing up, V_C pointing down, and the resultant V_m at angle φ to V_R."
+    "solutionFigureSpec": "Phasor diagram: horizontal reference phasor \\(V_{R}\\) (along I), \\(V_{L}\\) pointing up, \\(V_{C}\\) pointing down, and the resultant V_m at angle φ to \\(V_{R}\\)."
   },
   {
     "id": "C12P-PYQ-2026-55-1-1-06",
@@ -3254,7 +3254,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "5√2 V",
     "solutionSteps": [
-      "[1 mark] Initially V_R = V_L = V_C = 10 V ⇒ R = X_L = X_C and supply voltage V = V_R = 10 V; when C is shorted, Z' = √(R² + X_L²) = √2 R, so V_L' = (V/Z')X_L = 10/√2 = 5√2 V."
+      "[1 mark] Initially \\(V_{R}\\) = \\(V_{L}\\) = \\(V_{C}\\) = 10 V ⇒ R = \\(X_{L}\\) = \\(X_{C}\\) and supply voltage V = \\(V_{R}\\) = 10 V; when C is shorted, Z' = √(R² + \\(X_{L}\\)²) = √2 R, so \\(V_{L}\\)' = (V/Z')\\(X_{L}\\) = 10/√2 = 5√2 V."
     ],
     "authoredStepIdx": [
       0
@@ -3280,7 +3280,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] Diagram: (a) Labelled diagram of a step-up transformer showing Soft iron-core, Primary coil (fewer turns), and Secondary coil (more turns).",
       "[½ mark] Principle: Mutual induction — when an alternating voltage is applied to the primary, the resulting current produces an alternating magnetic flux which links the secondary and induces an e.m.f. in it.",
-      "[½ mark] Induced e.m.f. in secondary ε_s = −N_s(dφ/dt) and back e.m.f. in primary ε_p = −N_p(dφ/dt).",
+      "[½ mark] Induced e.m.f. in secondary \\(ε_{s}\\) = −N_s(dφ/dt) and back e.m.f. in primary \\(ε_{p}\\) = −N_p(dφ/dt).",
       "[½ mark] For negligible resistance and small secondary current: v_s = −N_s(dφ/dt) and v_p = −N_p(dφ/dt).",
       "[½ mark] Dividing the two equations: v_s / v_p = N_s / N_p",
       "[½ mark] For an ideal transformer, input power equals output power (I_p V_p = I_s V_s), giving V_s / V_p = I_p / I_s (or V_p / V_s = I_s / I_p).",
@@ -3314,7 +3314,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "16 V",
     "solutionSteps": [
-      "[1 mark] Option (D): V² = V_R² + V_L² (phasors at 90°) ⇒ V_L = √(20² – 12²) = 16 V."
+      "[1 mark] Option (D): V² = \\(V_{R}\\)² + \\(V_{L}\\)² (phasors at 90°) ⇒ \\(V_{L}\\) = √(20² − 12²) = 16 V."
     ],
     "authoredStepIdx": [
       0
@@ -3336,7 +3336,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A series LCR circuit with R = 3 Ω, X_C = 4 Ω, X_L = 8 Ω is connected to a 220 V, 50 Hz ac source. The power factor for the circuit is",
+    "questionText": "A series LCR circuit with R = 3 Ω, \\(X_{C}\\) = 4 Ω, \\(X_{L}\\) = 8 Ω is connected to a 220 V, 50 Hz ac source. The power factor for the circuit is",
     "options": [
       "0.30",
       "0.45",
@@ -3345,7 +3345,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "0.60",
     "solutionSteps": [
-      "[1 mark] Option (D): Z = √[R² + (X_L – X_C)²] = √(9 + 16) = 5 Ω; power factor cos φ = R/Z = 3/5 = 0.60."
+      "[1 mark] Option (D): Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] = √(9 + 16) = 5 Ω; power factor cos φ = R/Z = 3/5 = 0.60."
     ],
     "authoredStepIdx": [
       0
@@ -3367,7 +3367,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The figure shows the variation of capacitive reactance (X_C) of two ideal capacitors of capacitances C₁ & C₂ with the reciprocal of angular frequency (1/ω) of ac source. The value of C₁/C₂ is",
+    "questionText": "The figure shows the variation of capacitive reactance (\\(X_{C}\\)) of two ideal capacitors of capacitances C₁ & C₂ with the reciprocal of angular frequency (1/ω) of ac source. The value of C₁/C₂ is",
     "options": [
       "1/2",
       "2",
@@ -3376,7 +3376,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "1/√3",
     "solutionSteps": [
-      "[1 mark] Option (D): X_C = (1/ω)(1/C), so slope = 1/C. Slopes: tan 45° = 1 for C₁ and tan 30° = 1/√3 for C₂ ⇒ C₁ = 1, C₂ = √3 ⇒ C₁/C₂ = 1/√3."
+      "[1 mark] Option (D): \\(X_{C}\\) = (1/ω)(1/C), so slope = 1/C. Slopes: tan 45° = 1 for C₁ and tan 30° = 1/√3 for C₂ ⇒ C₁ = 1, C₂ = √3 ⇒ C₁/C₂ = 1/√3."
     ],
     "authoredStepIdx": [
       0
@@ -3387,7 +3387,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q9",
     "requiresDiagram": true,
-    "diagramDescription": "Graph of X_C (vertical) versus 1/ω (horizontal): two straight lines through the origin, labelled C₁ (steeper, angle 45° with the axis) and C₂ (angle 30° with the axis)."
+    "diagramDescription": "Graph of \\(X_{C}\\) (vertical) versus 1/ω (horizontal): two straight lines through the origin, labelled C₁ (steeper, angle 45° with the axis) and C₂ (angle 30° with the axis)."
   },
   {
     "id": "C12P-PYQ-2026-55-2-1-33A",
@@ -3402,10 +3402,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A series combination of L, C and R is connected to an a.c. source. Using a phasor diagram, derive an expression for the impedance of the circuit and phase difference between V and I.\n(b) Under what conditions the\n(i) impedance of the circuit is minimum ?\n(ii) Wattless current flows in the circuit ?",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: phasor diagram with I along the reference axis, V_R in phase with I, V_L leading by π/2, V_C lagging by π/2; resultant V",
-      "[1 mark] V² = V_R² + (V_L – V_C)² with V_R = IR, V_L = IX_L, V_C = IX_C",
-      "[1 mark] Z = V/I = √[R² + (X_L – X_C)²] = √[R² + (ωL – 1/ωC)²]; tan φ = (X_L – X_C)/R",
-      "[1 mark] (b)(i) Impedance is minimum (Z = R) at resonance, X_L = X_C, i.e. ω = 1/√(LC)",
+      "[1 mark] (a) Diagram: phasor diagram with I along the reference axis, \\(V_{R}\\) in phase with I, \\(V_{L}\\) leading by π/2, \\(V_{C}\\) lagging by π/2; resultant V",
+      "[1 mark] V² = \\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))² with \\(V_{R}\\) = IR, \\(V_{L}\\) = I\\(X_{L}\\), \\(V_{C}\\) = I\\(X_{C}\\)",
+      "[1 mark] Z = V/I = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] = √[R² + (ωL – 1/ωC)²]; tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R",
+      "[1 mark] (b)(i) Impedance is minimum (Z = R) at resonance, \\(X_{L}\\) = \\(X_{C}\\), i.e. ω = 1/√(LC)",
       "[1 mark] (ii) Wattless current flows when the circuit has no resistance (purely inductive or purely capacitive), phase difference = π/2 so average power = 0"
     ],
     "authoredStepIdx": [
@@ -3415,12 +3415,12 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
       3,
       4
     ],
-    "finalAnswer": "Z = √[R² + (X_L – X_C)²], tan φ = (X_L – X_C)/R; (b) Z min at X_L = X_C; wattless when R = 0 (φ = 90°)",
+    "finalAnswer": "Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²], tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R; (b) Z min at \\(X_{L}\\) = \\(X_{C}\\); wattless when R = 0 (φ = 90°)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q33(a)",
-    "solutionFigureSpec": "Phasor diagram: horizontal arrow V_R (along I), upward arrow V_L, downward arrow V_C, resultant arrow V from the origin at angle φ above the horizontal, with V_L – V_C shown as the vertical component."
+    "solutionFigureSpec": "Phasor diagram: horizontal arrow \\(V_{R}\\) (along I), upward arrow \\(V_{L}\\), downward arrow \\(V_{C}\\), resultant arrow V from the origin at angle φ above the horizontal, with \\(V_{L}\\) − \\(V_{C}\\) shown as the vertical component."
   },
   {
     "id": "C12P-PYQ-2026-55-3-1-24",
@@ -3435,8 +3435,8 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Discuss the behaviour of an inductor connected to (i) a dc source, and (ii) a high frequency ac source.\n(b) What is the phase relation between current and voltage in an ideal inductor connected to an ac source ? Draw a phasor diagram for the circuit.",
     "solutionSteps": [
-      "[½ mark] (a)(i) For dc (f = 0) X_L = 2πfL = 0: the inductor offers no opposition in steady state – it behaves like a plain conducting wire (only its small resistance limits the current)",
-      "[½ mark] (ii) For high frequency X_L = 2πfL is large: it opposes/blocks the current (acts like an open circuit)",
+      "[½ mark] (a)(i) For dc (f = 0) \\(X_{L}\\) = 2πfL = 0: the inductor offers no opposition in steady state – it behaves like a plain conducting wire (only its small resistance limits the current)",
+      "[½ mark] (ii) For high frequency \\(X_{L}\\) = 2πfL is large: it opposes/blocks the current (acts like an open circuit)",
       "[1 mark] (b) In an ideal inductor the current lags the voltage by π/2 (voltage leads current by 90°)",
       "[1 mark] Diagram: phasor diagram with the I phasor along the reference axis and the V phasor drawn 90° ahead (anticlockwise) of it"
     ],
@@ -3466,9 +3466,9 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) A light bulb and an open coil inductor are connected in series across an ac source of variable frequency. How will the glow of the bulb be affected when :\n(I) an iron bar is inserted inside the coil, and\n(II) the frequency of the source is decreased ?\nJustify your answers. Assume that in each above case other factors remain unchanged.\n(ii) An ac voltage V = 280 sin (100π t) volt is connected across a series LCR circuit in which R = 400 Ω, L = 5/π H and C = 50/π μF. Taking √2 = 1·4, calculate :\n(I) impedance of the circuit.\n(II) rms value of current that flows in the circuit.\n(III) power factor of the circuit.",
     "solutionSteps": [
-      "[1 mark] (a)(i)(I) Iron bar raises the inductance L, so X_L = ωL increases, current decreases and the bulb glows dimmer",
-      "[1 mark] (II) Lower frequency reduces X_L = 2πfL, so impedance falls, current increases and the bulb glows brighter",
-      "[1 mark] (ii)(I) ω = 100π: X_L = ωL = 500 Ω, X_C = 1/ωC = 200 Ω; Z = √[R² + (X_L – X_C)²] = √(400² + 300²) = 500 Ω",
+      "[1 mark] (a)(i)(I) Iron bar raises the inductance L, so \\(X_{L}\\) = ωL increases, current decreases and the bulb glows dimmer",
+      "[1 mark] (II) Lower frequency reduces \\(X_{L}\\) = 2πfL, so impedance falls, current increases and the bulb glows brighter",
+      "[1 mark] (ii)(I) ω = 100π: \\(X_{L}\\) = ωL = 500 Ω, \\(X_{C}\\) = 1/ωC = 200 Ω; Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] = √(400² + 300²) = 500 Ω",
       "[1 mark] (II) V_rms = 280/1.4 = 200 V; I_rms = 200/500 = 0.4 A",
       "[1 mark] (III) Power factor cos φ = R/Z = 400/500 = 0.8"
     ],
@@ -3498,9 +3498,9 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A series combination of circuit elements X and Y is connected across an ac source. It is found that the voltage is ahead of current in phase by π/4 radian. When element Y is replaced by element Z, the current leads the voltage by π/4 radian.\n(a) Identify the elements X, Y and Z.\n(b) What will be the phase angle and power factor for the circuit if X, Y and Z were connected in series across the same ac source ? What can you say about the current that flows in the circuit in this case ?",
     "solutionSteps": [
-      "[1 mark] (a) Voltage leads by π/4 ⇒ X is a resistor R and Y an inductor with X_L = R (tan φ = X_L/R = 1)",
-      "[½ mark] Current leads by π/4 on replacing Y by Z ⇒ Z is a capacitor with X_C = R",
-      "[1 mark] (b) X, Y, Z in series: X_L = X_C = R so the net reactance is zero, Z = R, the phase angle φ = 0",
+      "[1 mark] (a) Voltage leads by π/4 ⇒ X is a resistor R and Y an inductor with \\(X_{L}\\) = R (tan φ = \\(X_{L}\\)/R = 1)",
+      "[½ mark] Current leads by π/4 on replacing Y by Z ⇒ Z is a capacitor with \\(X_{C}\\) = R",
+      "[1 mark] (b) X, Y, Z in series: \\(X_{L}\\) = \\(X_{C}\\) = R so the net reactance is zero, Z = R, the phase angle φ = 0",
       "[½ mark] Power factor cos φ = 1; the circuit is at resonance and the current is maximum (= V/R) and in phase with the voltage"
     ],
     "authoredStepIdx": [
@@ -3559,10 +3559,10 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) (i) Define the terms (I) resonant frequency, and (II) power factor of a series LCR circuit. For what value of the power factor will the power dissipated in the circuit be maximum ?\n(ii) An inductor of 5/π H, a capacitor of 50/π μF and a resistor of 400 Ω are connected in series across an ac voltage v = 140 sin (100π t) V. Calculate :\n(I) impedance of the circuit, and\n(II) rms value of current that flows in the circuit.\n(Take √2 = 1·4)",
     "solutionSteps": [
-      "[1 mark] (i)(I) Resonant frequency: the frequency at which X_L = X_C (impedance minimum and current maximum), f₀ = 1/(2π√(LC))",
+      "[1 mark] (i)(I) Resonant frequency: the frequency at which \\(X_{L}\\) = \\(X_{C}\\) (impedance minimum and current maximum), f₀ = 1/(2π√(LC))",
       "[1 mark] (II) Power factor: cos φ = R/Z = the ratio of true power to apparent power; the power dissipated P = V_rms I_rms cos φ is maximum for cos φ = 1",
-      "[1 mark] (ii)(I) X_L = ωL = 100π × 5/π = 500 Ω; X_C = 1/ωC = 1/(100π × 50×10⁻⁶/π) = 200 Ω",
-      "[1 mark] Z = √[R² + (X_L – X_C)²] = √(400² + 300²) = 500 Ω",
+      "[1 mark] (ii)(I) \\(X_{L}\\) = ωL = 100π × 5/π = 500 Ω; \\(X_{C}\\) = 1/ωC = 1/(100π × 50×10⁻⁶/π) = 200 Ω",
+      "[1 mark] Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] = √(400² + 300²) = 500 Ω",
       "[1 mark] (II) V_rms = 140/1.4 = 100 V; I_rms = 100/500 = 0.2 A"
     ],
     "authoredStepIdx": [
@@ -3592,7 +3592,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "questionText": "(b) (i) Draw a labelled diagram of a step-up transformer. Obtain the ratio of secondary voltage to primary voltage in terms of number of turns in the two coils.\n(ii) The number of turns in the primary and the secondary coil of an ideal transformer are 100 and 5000 respectively. If 3·3 kW power is supplied to the transformer at 220 V, find (I) current in the primary coil, and (II) output voltage.",
     "solutionSteps": [
       "[1 mark] (i) Diagram: labelled diagram primary coil (Nₚ turns) and secondary coil (Nₛ turns, Nₛ > Nₚ) wound on a common laminated soft-iron core, ac input across the primary, output across the secondary",
-      "[1 mark] Both coils link the same flux: εₚ = –Nₚ dΦ/dt and εₛ = –Nₛ dΦ/dt",
+      "[1 mark] Both coils link the same flux: εₚ = −Nₚ dΦ/dt and εₛ = −Nₛ dΦ/dt",
       "[1 mark] For an ideal transformer Vₛ/Vₚ = Nₛ/Nₚ",
       "[1 mark] (ii)(I) Iₚ = P/Vₚ = 3300/220 = 15 A",
       "[1 mark] (II) Vₛ = Vₚ(Nₛ/Nₚ) = 220 × 5000/100 = 11000 V = 11 kV"
@@ -3686,8 +3686,8 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Differentiate between inductive reactance, capacitive reactance and impedance of an ac circuit.\n(b) An ideal inductor and an ideal capacitor are connected in series across an ac voltage. Plot a graph showing variation of net reactance of the circuit with frequency of the applied ac voltage.",
     "solutionSteps": [
-      "[1 mark] (a) Inductive reactance X_L = ωL (opposition of an inductor, increases with frequency); capacitive reactance X_C = 1/ωC (opposition of a capacitor, decreases with frequency)",
-      "[1 mark] Impedance Z = √[R² + (X_L – X_C)²] is the total opposition of the circuit (resistance and reactances combined)",
+      "[1 mark] (a) Inductive reactance \\(X_{L}\\) = ωL (opposition of an inductor, increases with frequency); capacitive reactance \\(X_{C}\\) = 1/ωC (opposition of a capacitor, decreases with frequency)",
+      "[1 mark] Impedance Z = √[R² + (\\(X_{L}\\) − \\(X_{C}\\))²] is the total opposition of the circuit (resistance and reactances combined)",
       "[1 mark] (b) Net reactance X = ωL – 1/ωC: large negative (capacitive) at low f, zero at the resonant frequency f₀ = 1/(2π√LC) and positive (inductive) at higher f – graph of X against f"
     ],
     "authoredStepIdx": [
@@ -3719,14 +3719,14 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) No – a transformer works on a changing flux; dc gives a constant flux and no induced emf in the secondary",
       "[1 mark] (b) Yes – if the input is applied to the coil with more turns (secondary used as primary), the voltage is stepped down",
-      "[1 mark] (c) No – a step up transformer raises the voltage but lowers the current by the same factor (V_sI_s ≈ V_pI_p), so the power out cannot exceed the power in"
+      "[1 mark] (c) No – a step up transformer raises the voltage but lowers the current by the same factor (\\(V_{s}\\)\\(I_{s}\\) ≈ \\(V_{p}\\)\\(I_{p}\\)), so the power out cannot exceed the power in"
     ],
     "authoredStepIdx": [
       0,
       1,
       2
     ],
-    "finalAnswer": "(a) no; (b) yes; (c) no, since V_sI_s ≤ V_pI_p",
+    "finalAnswer": "(a) no; (b) yes; (c) no, since \\(V_{s}\\)\\(I_{s}\\) ≤ \\(V_{p}\\)\\(I_{p}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/5/3",
@@ -3752,7 +3752,7 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     ],
     "answer": "V²/R",
     "solutionSteps": [
-      "[1 mark] Option (C): At resonance X_L = X_C, Z = R and power loss P = V²/R."
+      "[1 mark] Option (C): At resonance \\(X_{L}\\) = \\(X_{C}\\), Z = R and power loss P = V²/R."
     ],
     "finalAnswer": "V²/R",
     "isCompetencyBased": false,
@@ -3773,20 +3773,20 @@ export const C12P_ALTERNATING_CURRENT_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Using a phasor diagram, derive an expression for the impedance of a series LCR circuit connected to an ac source. What is meant by resonance in this circuit ? Obtain expression for the resonant frequency of this circuit.\n(b) Write two disadvantages of transmitting ac over long distances at low voltage and high current.",
     "solutionSteps": [
-      "[½ mark] (a) Phasor diagram with V_R, V_L and V_C (for V_C > V_L) and the resultant V",
-      "[½ mark] Phasor relation: V_L + V_R + V_C = V",
-      "[½ mark] Pythagoras: V_m² = V_Rm² + (V_Cm – V_Lm)² with V_Rm = I_mR, V_Cm = I_mX_C, V_Lm = I_mX_L",
-      "[½ mark] Z = √[R² + (X_C – X_L)²]",
+      "[½ mark] (a) Phasor diagram with \\(V_{R}\\), \\(V_{L}\\) and \\(V_{C}\\) (for \\(V_{C}\\) > \\(V_{L}\\)) and the resultant V",
+      "[½ mark] Phasor relation: \\(V_{L}\\) + \\(V_{R}\\) + \\(V_{C}\\) = V",
+      "[½ mark] Pythagoras: V_m² = \\(V_{\\mathrm{Rm}}\\)² + (\\(V_{\\mathrm{Cm}}\\) − \\(V_{\\mathrm{Lm}}\\))² with \\(V_{\\mathrm{Rm}}\\) = \\(I_{m}\\)R, \\(V_{\\mathrm{Cm}}\\) = \\(I_{m}\\)\\(X_{C}\\), \\(V_{\\mathrm{Lm}}\\) = \\(I_{m}\\)\\(X_{L}\\)",
+      "[½ mark] Z = √[R² + (\\(X_{C}\\) − \\(X_{L}\\))²]",
       "[½ mark] Resonance: the current amplitude becomes maximum (impedance minimum, the voltages of L and C are out of phase)",
-      "[½ mark] Z minimum when X_C = X_L ⇒ 1/(ω₀C) = ω₀L ⇒ ω₀ = 1/√(LC) or ν₀ = 1/(2π√(LC))",
+      "[½ mark] Z minimum when \\(X_{C}\\) = \\(X_{L}\\) ⇒ 1/(ω₀C) = ω₀L ⇒ ω₀ = 1/√(LC) or ν₀ = 1/(2π√(LC))",
       "[1 mark] (b) Any two: (i) heat loss I²Rt will be higher; (ii) voltage drop IR along the line will be more; (iii) installation cost will be higher (½ + ½ each for two disadvantages as stated)",
       "[1 mark] (second disadvantage as per the scheme)"
     ],
-    "finalAnswer": "Z = √[R² + (X_C – X_L)²]; ν₀ = 1/(2π√LC)",
+    "finalAnswer": "Z = √[R² + (\\(X_{C}\\) − \\(X_{L}\\))²]; ν₀ = 1/(2π√LC)",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q32(a)",
-    "solutionFigureSpec": "Phasor diagram: I along the reference axis, V_R along I, V_L 90° ahead and V_C 90° behind, the resultant V with phase angle φ."
+    "solutionFigureSpec": "Phasor diagram: I along the reference axis, \\(V_{R}\\) along I, \\(V_{L}\\) 90° ahead and \\(V_{C}\\) 90° behind, the resultant V with phase angle φ."
   }
 ];

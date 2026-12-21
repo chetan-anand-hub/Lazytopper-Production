@@ -17,7 +17,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the circuit diagram of a full wave rectifier and explain its working. Also, give the input and output waveforms.",
     "solutionSteps": [
-      "[1 mark] Diagram: centre-tapped transformer with two diodes D1, D2 and load resistor RL",
+      "[1 mark] Diagram: centre-tapped transformer with two diodes D₁, D₂ and load resistor RL",
       "[1 mark] Working: the two diodes conduct in alternate half cycles; load current flows in the same direction in both halves, giving a unidirectional output",
       "[1 mark] Waveforms: sinusoidal input ac; full-wave rectified output (continuous positive half-cycles)"
     ],
@@ -30,7 +30,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
       "CBSE Board 2019 · 55/1/2 · Q20B",
       "CBSE Board 2019 · 55/1/3 · Q18B"
     ],
-    "solutionFigureSpec": "Centre-tap transformer, D1 and D2 anodes to ends of the secondary, common cathodes to RL returning to the centre tap; input sine wave; output positive half-sine pulses."
+    "solutionFigureSpec": "Centre-tap transformer, D₁ and D₂ anodes to ends of the secondary, common cathodes to RL returning to the centre tap; input sine wave; output positive half-sine pulses."
   },
   {
     "id": "C12P-PYQ-2019-55-2-3-17",
@@ -43,18 +43,18 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Draw the circuit diagram of a full wave rectifier. Explain its working principle. Show the input waveforms given to the diodes D1 and D2 and the corresponding output waveforms obtained at the load connected to the circuit.",
+    "questionText": "Draw the circuit diagram of a full wave rectifier. Explain its working principle. Show the input waveforms given to the diodes D₁ and D₂ and the corresponding output waveforms obtained at the load connected to the circuit.",
     "solutionSteps": [
-      "[1 mark] Diagram: centre-tapped transformer with diodes D1, D2 and load RL",
-      "[1 mark] Working: D1 and D2 conduct in alternate half cycles (each forward biased in one half), current through RL is always in the same direction",
-      "[1 mark] Waveforms: inputs to D1 and D2 (sine waves in antiphase) and the full-wave rectified output"
+      "[1 mark] Diagram: centre-tapped transformer with diodes D₁, D₂ and load RL",
+      "[1 mark] Working: D₁ and D₂ conduct in alternate half cycles (each forward biased in one half), current through RL is always in the same direction",
+      "[1 mark] Waveforms: inputs to D₁ and D₂ (sine waves in antiphase) and the full-wave rectified output"
     ],
     "finalAnswer": "Full-wave rectified output across RL.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2019 · 55/2/3 · Q17",
-    "solutionFigureSpec": "Centre-tap transformer with D1, D2 and RL; input waveforms for D1 and D2 in antiphase; output of positive half-sine pulses."
+    "solutionFigureSpec": "Centre-tap transformer with D₁, D₂ and RL; input waveforms for D₁ and D₂ in antiphase; output of positive half-sine pulses."
   },
   {
     "id": "C12P-PYQ-2019-55-3-1-23B",
@@ -98,8 +98,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the energy band diagram of (i) n-type, and (ii) p-type semiconductors at temperature T > 0 K. In the case of n-type Si-semiconductor, the donor energy level is slightly below the bottom of conduction band whereas in p-type semiconductor, the acceptor energy level is slightly above the top of valence band. Explain, giving examples, what role do these energy levels play in conduction and valence bands.",
     "solutionSteps": [
-      "[1 mark] Diagram: energy band diagram of an n-type semiconductor at T > 0 K: donor level E_D ≈ 0.01 eV below E_C, some electrons in the conduction band",
-      "[1 mark] Energy band diagram of a p-type semiconductor at T > 0 K: acceptor level E_A ≈ 0.01–0.05 eV above E_V, holes in the valence band",
+      "[1 mark] Diagram: energy band diagram of an n-type semiconductor at T > 0 K: donor level \\(E_{D}\\) ≈ 0.01 eV below \\(E_{C}\\), some electrons in the conduction band",
+      "[1 mark] Energy band diagram of a p-type semiconductor at T > 0 K: acceptor level \\(E_{A}\\) ≈ 0.01–0.05 eV above \\(E_{V}\\), holes in the valence band",
       "[½ mark] Role of the donor level: it decreases the energy gap to the conduction band, so the conduction band gets more electrons from the donor impurity with a very small supply of energy",
       "[½ mark] Role of the acceptor level: electrons from the valence band go to the acceptor level, so holes are created in the valence band"
     ],
@@ -135,7 +135,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2019 · 55/5/1 · Q4",
     "requiresDiagram": true,
-    "diagramDescription": "Square-wave input alternating between +10 V and –10 V.",
+    "diagramDescription": "Square-wave input alternating between +10 V and −10 V.",
     "pinEligible": false,
     "pinNote": "non-standard-pattern"
   },
@@ -233,7 +233,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2020",
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2020 · 55/1/3 · Q30",
-    "solutionFigureSpec": "Centre-tap transformer secondary feeding D₁ and D₂ with common load R_L; input sine wave and output of positive half-sine pulses at twice the frequency."
+    "solutionFigureSpec": "Centre-tap transformer secondary feeding D₁ and D₂ with common load \\(R_{L}\\); input sine wave and output of positive half-sine pulses at twice the frequency."
   },
   {
     "id": "C12P-PYQ-2020-55-2-1-07",
@@ -352,17 +352,17 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "With the help of a circuit diagram, explain how two p-n junction diodes along with a centre tapped transformer can be used as a full wave rectifier.",
     "solutionSteps": [
-      "[1½ mark] Diagram: labelled circuit of a centre-tap full-wave rectifier (centre-tap transformer, diodes D₁ and D₂, load resistance R_L).",
+      "[1½ mark] Diagram: labelled circuit of a centre-tap full-wave rectifier (centre-tap transformer, diodes D₁ and D₂, load resistance \\(R_{L}\\)).",
       "[½ mark] During the positive half-cycle D₁ is forward biased and conducts while D₂ is reverse biased.",
       "[½ mark] During the negative half-cycle D₂ conducts and D₁ is reverse biased.",
-      "[½ mark] The output across R_L is therefore obtained in both half-cycles in the same direction."
+      "[½ mark] The output across \\(R_{L}\\) is therefore obtained in both half-cycles in the same direction."
     ],
     "finalAnswer": "Full-wave rectification: each diode conducts in alternate half-cycles",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/3/2",
     "sourcePaper": "CBSE Board 2020 · 55/3/2 · Q33",
-    "solutionFigureSpec": "Centre-tapped transformer: AC input on the primary; secondary with end terminals connected to the anodes of D₁ and D₂, cathodes joined together to one end of the load R_L; the other end of R_L connected to the centre tap. Output waveform of unidirectional pulses below."
+    "solutionFigureSpec": "Centre-tapped transformer: AC input on the primary; secondary with end terminals connected to the anodes of D₁ and D₂, cathodes joined together to one end of the load \\(R_{L}\\); the other end of \\(R_{L}\\) connected to the centre tap. Output waveform of unidirectional pulses below."
   },
   {
     "id": "C12P-PYQ-2020-55-3-3-34",
@@ -387,7 +387,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2020",
     "pyqSet": "55/3/3",
     "sourcePaper": "CBSE Board 2020 · 55/3/3 · Q34",
-    "solutionFigureSpec": "Two band diagrams: n-type with conduction band edge E_c, donor level E_D a little below E_c, valence band E_v; p-type with acceptor level E_A a little above E_v."
+    "solutionFigureSpec": "Two band diagrams: n-type with conduction band edge E_c, donor level \\(E_{D}\\) a little below E_c, valence band E_v; p-type with acceptor level \\(E_{A}\\) a little above E_v."
   },
   {
     "id": "C12P-PYQ-2020-55-4-1-20A",
@@ -541,7 +541,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the circuit diagram of a full wave rectifier. Explain its working showing its input and output waveforms.",
     "solutionSteps": [
-      "[1 mark] Diagram: centre-tapped transformer with two diodes D₁, D₂ and load resistance R_L.",
+      "[1 mark] Diagram: centre-tapped transformer with two diodes D₁, D₂ and load resistance \\(R_{L}\\).",
       "[½ mark] During one half-cycle of the input only diode D₁ is forward biased and conducts; during the next half-cycle only D₂ is forward biased and conducts.",
       "[½ mark] Because of the centre tap the current through the load flows in the same direction in both half-cycles, so it is unidirectional.",
       "[½ mark] Diagram: input waveform (sinusoidal).",
@@ -552,7 +552,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2020",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2020 · 55/5/1 · Q31B",
-    "solutionFigureSpec": "Circuit: centre-tapped transformer secondary, diodes D₁ and D₂ connected to the two ends, centre tap and the joined diode cathodes connected through R_L; waveforms: sinusoidal input, and output of repeating positive half-sine humps."
+    "solutionFigureSpec": "Circuit: centre-tapped transformer secondary, diodes D₁ and D₂ connected to the two ends, centre tap and the joined diode cathodes connected through \\(R_{L}\\); waveforms: sinusoidal input, and output of repeating positive half-sine humps."
   },
   {
     "id": "C12P-PYQ-2020-55-5-3-29A",
@@ -592,8 +592,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw energy band diagrams of n-type and p-type semiconductors at temperature T > 0K, depicting the donor and acceptor energy levels. Mention the significance of these levels.",
     "solutionSteps": [
-      "[½ mark] Diagram: energy band diagram of n-type semiconductor showing donor level E_D just below the conduction band.",
-      "[½ mark] Diagram: energy band diagram of p-type semiconductor showing acceptor level E_A just above the valence band.",
+      "[½ mark] Diagram: energy band diagram of n-type semiconductor showing donor level \\(E_{D}\\) just below the conduction band.",
+      "[½ mark] Diagram: energy band diagram of p-type semiconductor showing acceptor level \\(E_{A}\\) just above the valence band.",
       "[½ mark] Significance (n-type): small energy gap between donor level and conduction band, easily bridged by thermally excited electrons.",
       "[½ mark] Significance (p-type): small energy gap between acceptor level and valence band, easily bridged by thermally excited electrons."
     ],
@@ -602,7 +602,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2022 · 55/1/1 · Q1",
-    "solutionFigureSpec": "Two band diagrams: n-type with conduction band E_c, donor level E_D just below E_c, valence band E_v; p-type with E_c, valence band E_v and acceptor level E_A just above E_v; labels E_g."
+    "solutionFigureSpec": "Two band diagrams: n-type with conduction band E_c, donor level \\(E_{D}\\) just below E_c, valence band E_v; p-type with E_c, valence band E_v and acceptor level \\(E_{A}\\) just above E_v; labels E_g."
   },
   {
     "id": "C12P-PYQ-2022-55-1-1-03",
@@ -787,7 +787,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/3/3",
     "sourcePaper": "CBSE Board 2022 · 55/3/3 · Q3",
-    "solutionFigureSpec": "Band diagrams of p-type with acceptor level E_A above E_v and n-type with donor level E_D below E_c."
+    "solutionFigureSpec": "Band diagrams of p-type with acceptor level \\(E_{A}\\) above E_v and n-type with donor level \\(E_{D}\\) below E_c."
   },
   {
     "id": "C12P-PYQ-2022-55-4-1-01",
@@ -871,7 +871,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "With the help of a circuit diagram, explain briefly how a p-n junction diode works as a half-wave rectifier.",
     "solutionSteps": [
-      "[1 mark] Diagram: circuit diagram ac source (transformer secondary), single p-n junction diode and load resistor R_L.",
+      "[1 mark] Diagram: circuit diagram ac source (transformer secondary), single p-n junction diode and load resistor \\(R_{L}\\).",
       "[1 mark] Working: when the voltage at A is positive the diode is forward biased and conducts; when the voltage at A is negative the diode is reverse biased and does not conduct, so the output is zero in that half-cycle."
     ],
     "finalAnswer": "Only the half-cycles in which the diode is forward biased appear across the load.",
@@ -879,7 +879,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2022",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2022 · 55/5/1 · Q1",
-    "solutionFigureSpec": "Circuit: ac source in series with diode D and load R_L; input sine wave and output of positive half-cycles only."
+    "solutionFigureSpec": "Circuit: ac source in series with diode D and load \\(R_{L}\\); input sine wave and output of positive half-cycles only."
   },
   {
     "id": "C12P-PYQ-2022-55-5-1-05",
@@ -1108,16 +1108,16 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw the energy band diagrams (at T > 0 K) for n-type and p-type semiconductors. Using diagram, explain why in n-type semiconductor the conduction band has most electrons from the donor impurities.",
     "solutionSteps": [
-      "[1 mark] Diagram: energy band diagram of n-type semiconductor with the donor level E_D just below E_C.",
-      "[1 mark] Energy band diagram of p-type semiconductor with the acceptor level E_A just above E_V.",
-      "[1 mark] In n-type the donor level E_D lies slightly below the bottom E_C of the conduction band, so electrons from this level move easily into the conduction band."
+      "[1 mark] Diagram: energy band diagram of n-type semiconductor with the donor level \\(E_{D}\\) just below \\(E_{C}\\).",
+      "[1 mark] Energy band diagram of p-type semiconductor with the acceptor level \\(E_{A}\\) just above \\(E_{V}\\).",
+      "[1 mark] In n-type the donor level \\(E_{D}\\) lies slightly below the bottom \\(E_{C}\\) of the conduction band, so electrons from this level move easily into the conduction band."
     ],
     "finalAnswer": "Donor level just below the conduction band feeds it with electrons.",
     "isCompetencyBased": false,
     "pyqYear": "2022",
     "pyqSet": "55/6/3",
     "sourcePaper": "CBSE Compartment 2022 · 55/6/3 · Q11",
-    "solutionFigureSpec": "Two band diagrams: (n-type) E_C above, E_V below, donor level E_D a little below E_C with electrons rising to E_C; (p-type) acceptor level E_A a little above E_V."
+    "solutionFigureSpec": "Two band diagrams: (n-type) \\(E_{C}\\) above, \\(E_{V}\\) below, donor level \\(E_{D}\\) a little below \\(E_{C}\\) with electrons rising to \\(E_{C}\\); (p-type) acceptor level \\(E_{A}\\) a little above \\(E_{V}\\)."
   },
   {
     "id": "C12P-PYQ-2023-55-1-1-13",
@@ -1188,7 +1188,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Remembering",
-    "questionText": "In the energy-band diagram of n-type Si, the gap between the bottom of the conduction band E_C and the donor energy level E_D is of the order of :",
+    "questionText": "In the energy-band diagram of n-type Si, the gap between the bottom of the conduction band \\(E_{C}\\) and the donor energy level \\(E_{D}\\) is of the order of :",
     "options": [
       "10 eV",
       "1 eV",
@@ -1197,7 +1197,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     ],
     "answer": "0.01 eV",
     "solutionSteps": [
-      "[1 mark] Option D: In n-type silicon, the donor energy level E_D lies very close (~0.01 eV, specifically ~0.045 eV, order of 0.01 eV) below the bottom of the conduction band E_C."
+      "[1 mark] Option D: In n-type silicon, the donor energy level \\(E_{D}\\) lies very close (~0.01 eV, specifically ~0.045 eV, order of 0.01 eV) below the bottom of the conduction band \\(E_{C}\\)."
     ],
     "finalAnswer": "0.01 eV",
     "isCompetencyBased": false,
@@ -1369,15 +1369,15 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Draw energy band diagram for an n-type and p-type semiconductor at T > 0 K.",
     "solutionSteps": [
-      "[1 mark] Diagram: n-type - donor level E_D just below the conduction band edge E_C (about 0.01 eV below), with some electrons in the conduction band at T > 0 K",
-      "[1 mark] Diagram: p-type - acceptor level E_A just above the valence band edge E_V (about 0.01 - 0.05 eV above), with holes in the valence band at T > 0 K"
+      "[1 mark] Diagram: n-type - donor level \\(E_{D}\\) just below the conduction band edge \\(E_{C}\\) (about 0.01 eV below), with some electrons in the conduction band at T > 0 K",
+      "[1 mark] Diagram: p-type - acceptor level \\(E_{A}\\) just above the valence band edge \\(E_{V}\\) (about 0.01 - 0.05 eV above), with holes in the valence band at T > 0 K"
     ],
-    "finalAnswer": "Band diagrams of n-type (donor level below E_C) and p-type (acceptor level above E_V)",
+    "finalAnswer": "Band diagrams of n-type (donor level below \\(E_{C}\\)) and p-type (acceptor level above \\(E_{V}\\))",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2023 · 55/2/1 · Q24",
-    "solutionFigureSpec": "Two energy-band diagrams: (a) n-type - conduction band E_C, donor level E_D about 0.01 eV below E_C with electrons in the conduction band, valence band E_V, gap E_g; (b) p-type - acceptor level E_A 0.01-0.05 eV above E_V with holes in the valence band."
+    "solutionFigureSpec": "Two energy-band diagrams: (a) n-type - conduction band \\(E_{C}\\), donor level \\(E_{D}\\) about 0.01 eV below \\(E_{C}\\) with electrons in the conduction band, valence band \\(E_{V}\\), gap E_g; (b) p-type - acceptor level \\(E_{A}\\) 0.01-0.05 eV above \\(E_{V}\\) with holes in the valence band."
   },
   {
     "id": "C12P-PYQ-2023-55-2-1-25",
@@ -1470,15 +1470,15 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "With the help of a circuit diagram, explain how a full wave rectifier gives output rectified voltage corresponding to both halves of the input ac voltage.",
     "solutionSteps": [
-      "[1 mark] Diagram: circuit of a centre-tap full-wave rectifier with two diodes D₁ and D₂, transformer and load R_L (a bridge rectifier circuit is also accepted)",
-      "[1 mark] When A is positive with respect to the centre tap, D₁ is forward biased and conducts while D₂ is reverse biased; in the next half cycle the polarities reverse and D₂ conducts, so the output current flows in the same direction through R_L in both half cycles"
+      "[1 mark] Diagram: circuit of a centre-tap full-wave rectifier with two diodes D₁ and D₂, transformer and load \\(R_{L}\\) (a bridge rectifier circuit is also accepted)",
+      "[1 mark] When A is positive with respect to the centre tap, D₁ is forward biased and conducts while D₂ is reverse biased; in the next half cycle the polarities reverse and D₂ conducts, so the output current flows in the same direction through \\(R_{L}\\) in both half cycles"
     ],
-    "finalAnswer": "Both halves of the ac input appear as a unidirectional output across R_L",
+    "finalAnswer": "Both halves of the ac input appear as a unidirectional output across \\(R_{L}\\)",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/2/3",
     "sourcePaper": "CBSE Board 2023 · 55/2/3 · Q21",
-    "solutionFigureSpec": "Centre-tap transformer with secondary ends A and B connected through diodes D₁ and D₂ to the load resistor R_L; the centre tap is the other end of R_L; output taken across R_L."
+    "solutionFigureSpec": "Centre-tap transformer with secondary ends A and B connected through diodes D₁ and D₂ to the load resistor \\(R_{L}\\); the centre tap is the other end of \\(R_{L}\\); output taken across \\(R_{L}\\)."
   },
   {
     "id": "C12P-PYQ-2023-55-3-1-13",
@@ -1500,7 +1500,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     ],
     "answer": "5 × 10⁹ m⁻³",
     "solutionSteps": [
-      "[1 mark] Option (C): nₑnₕ = nᵢ² ⇒ nₑ = (1.5 × 10¹⁶)²/(4.5 × 10²²) = 5 × 10⁹ m⁻³."
+      "[1 mark] Option (C): nₑnₕ = \\(n_{i}\\)² ⇒ nₑ = (1.5 × 10¹⁶)²/(4.5 × 10²²) = 5 × 10⁹ m⁻³."
     ],
     "finalAnswer": "5 × 10⁹ m⁻³",
     "isCompetencyBased": false,
@@ -1676,14 +1676,14 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
       "[½ mark] (a) Diagram: circuit diagram of forward biasing: diode, voltmeter in parallel, milliammeter in series, battery and switch",
       "[½ mark] (b) Circuit diagram of reverse biasing: diode, voltmeter in parallel, microammeter in series, battery with reversed polarity and switch",
       "[½ mark] V-I characteristic in forward bias: current rises sharply beyond the knee voltage (about 0.6 V for silicon)",
-      "[½ mark] V-I characteristic in reverse bias: a very small reverse current (µA) until breakdown"
+      "[½ mark] V-I characteristic in reverse bias: a very small reverse current (μA) until breakdown"
     ],
-    "finalAnswer": "Forward: large current beyond knee voltage; reverse: very small current in µA",
+    "finalAnswer": "Forward: large current beyond knee voltage; reverse: very small current in μA",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/3/3",
     "sourcePaper": "CBSE Board 2023 · 55/3/3 · Q25",
-    "solutionFigureSpec": "Two circuits: (a) diode p-n with voltmeter across it, milliammeter in series, variable battery (+ to p) and switch; (b) the same with microammeter and battery reversed. Single V-I plot: forward branch rising from about 0.6 V in the first quadrant (mA), reverse branch in the third quadrant at tiny current (µA) up to V_br."
+    "solutionFigureSpec": "Two circuits: (a) diode p-n with voltmeter across it, milliammeter in series, variable battery (+ to p) and switch; (b) the same with microammeter and battery reversed. Single V-I plot: forward branch rising from about 0.6 V in the first quadrant (mA), reverse branch in the third quadrant at tiny current (μA) up to V_br."
   },
   {
     "id": "C12P-PYQ-2023-55-4-1-15",
@@ -1757,7 +1757,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "(a) (i) A germanium crystal is doped with antimony. With the help of energy-band diagram, explain how the conductivity of the doped crystal is affected.\n(ii) Briefly explain the two processes involved in the formation of a p-n junction.\n(iii) What will the effect of (1) forward biasing, and (2) reverse biasing be on the width of depletion layer in a p-n junction diode ?",
     "solutionSteps": [
       "[1 mark] (i) Doping Ge with pentavalent antimony (n-type) makes the number of conduction electrons much larger than the number of holes, so the conductivity of the doped crystal increases.",
-      "[1 mark] Diagram: Energy-band diagram of n-type semiconductor at T > 0 K showing valence band E_V, conduction band E_C, band gap E_g, and donor energy level E_D just below E_C (~0.01 eV for Ge) with electrons excited into the conduction band.",
+      "[1 mark] Diagram: Energy-band diagram of n-type semiconductor at T > 0 K showing valence band \\(E_{V}\\), conduction band \\(E_{C}\\), band gap E_g, and donor energy level \\(E_{D}\\) just below \\(E_{C}\\) (~0.01 eV for Ge) with electrons excited into the conduction band.",
       "[1 mark] (ii) Diffusion: Due to concentration gradient, majority charge carriers move across the junction (electrons from n to p side and holes from p to n side).",
       "[1 mark] Drift: Due to the junction electric field, minority carriers move across the junction (electrons on p-side to n-side and holes on n-side to p-side).",
       "[1 mark] (iii) Width of depletion layer: (1) decreases in forward biasing (½ mark); (2) increases in reverse biasing (½ mark)."
@@ -1767,7 +1767,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2023 · 55/4/1 · Q33A",
-    "solutionFigureSpec": "Energy-band diagram for n-type Ge at T > 0 K: vertical axis 'Electron energy', lower valence band topped at E_V, upper conduction band bottomed at E_C, gap E_g, dashed donor level E_D at ~0.01 eV below E_C, filled dots for electrons in conduction band and open circle for hole in valence band."
+    "solutionFigureSpec": "Energy-band diagram for n-type Ge at T > 0 K: vertical axis 'Electron energy', lower valence band topped at \\(E_{V}\\), upper conduction band bottomed at \\(E_{C}\\), gap E_g, dashed donor level \\(E_{D}\\) at ~0.01 eV below \\(E_{C}\\), filled dots for electrons in conduction band and open circle for hole in valence band."
   },
   {
     "id": "C12P-PYQ-2023-55-4-1-33B",
@@ -1782,8 +1782,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(b) (i) With the help of a circuit diagram, briefly explain the working of a full-wave rectifier using p-n junction diodes.\n(ii) Draw V − I characteristics of a p-n junction diode. Explain how these characteristics make a diode suitable for rectification.\n(iii) Carbon and silicon have the same lattice structure. Then why is carbon an insulator but silicon a semiconductor?",
     "solutionSteps": [
-      "[1 mark] (i) Diagram: Circuit diagram of a centre-tap full-wave rectifier with AC input, centre-tap transformer (ends A and B), two diodes D₁ and D₂, and load resistor R_L connected between the common cathodes and centre tap.",
-      "[1 mark] Working: When input voltage at A is positive with respect to centre tap, B is negative; D₁ is forward biased and conducts while D₂ is reverse biased. In the second half-cycle polarity reverses, so only D₂ conducts, giving unidirectional current through R_L in both half-cycles.",
+      "[1 mark] (i) Diagram: Circuit diagram of a centre-tap full-wave rectifier with AC input, centre-tap transformer (ends A and B), two diodes D₁ and D₂, and load resistor \\(R_{L}\\) connected between the common cathodes and centre tap.",
+      "[1 mark] Working: When input voltage at A is positive with respect to centre tap, B is negative; D₁ is forward biased and conducts while D₂ is reverse biased. In the second half-cycle polarity reverses, so only D₂ conducts, giving unidirectional current through \\(R_{L}\\) in both half-cycles.",
       "[1 mark] (ii) Diagram: V-I characteristics graph of a p-n junction diode showing forward bias current I (mA) rising steeply after knee voltage in first quadrant (½ mark) and tiny reverse saturation current I (μA) up to breakdown voltage in third quadrant (½ mark).",
       "[1 mark] Explanation: The diode conducts when forward biased and practically does not conduct when reverse biased; this unidirectional conduction makes it suitable for rectification.",
       "[1 mark] (iii) The 4 bonding electrons of C and Si lie in the second and third orbits respectively, so the energy required to free an electron from Si is much less than from C; hence free electrons for conduction are significant in Si but negligibly small in C."
@@ -1793,7 +1793,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2023 · 55/4/1 · Q33B",
-    "solutionFigureSpec": "Two diagrams: (1) Centre-tap transformer with ends A, B connected to anodes of D₁, D₂, common cathodes connected through load R_L to centre tap; (2) V-I axes with V(V) horizontal, I(mA) positive vertical (steep rise after threshold), and I(μA) negative vertical (flat reverse current to breakdown)."
+    "solutionFigureSpec": "Two diagrams: (1) Centre-tap transformer with ends A, B connected to anodes of D₁, D₂, common cathodes connected through load \\(R_{L}\\) to centre tap; (2) V-I axes with V(V) horizontal, I(mA) positive vertical (steep rise after threshold), and I(μA) negative vertical (flat reverse current to breakdown)."
   },
   {
     "id": "C12P-PYQ-2023-55-5-1-09",
@@ -1875,7 +1875,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q32A",
-    "solutionFigureSpec": "(a) Forward-bias circuit with diode, voltmeter, milliammeter, variable battery and switch; (b) reverse-bias circuit with microammeter; (c) V-I characteristic with forward current in mA rising steeply beyond about 0.6 V and reverse current in µA until V_br.",
+    "solutionFigureSpec": "(a) Forward-bias circuit with diode, voltmeter, milliammeter, variable battery and switch; (b) reverse-bias circuit with microammeter; (c) V-I characteristic with forward current in mA rising steeply beyond about 0.6 V and reverse current in μA until V_br.",
     "pinEligible": false,
     "pinNote": "diagram-step-missing"
   },
@@ -1895,8 +1895,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
       "[½ mark] Process 1: diffusion",
       "[½ mark] Process 2: drift",
       "[1 mark] Diagram: circuit diagram of the centre-tap full-wave rectifier",
-      "[1 mark] Working: when A is positive with respect to the centre tap D₁ conducts (D₂ is reverse biased); in the next half cycle D₂ conducts, so current through R_L is in the same direction in both half cycles",
-      "[1 mark] Input and output waveforms: the input at A and B are sinusoids in antiphase and the output across R_L consists of positive half cycles only (full-wave rectified)",
+      "[1 mark] Working: when A is positive with respect to the centre tap D₁ conducts (D₂ is reverse biased); in the next half cycle D₂ conducts, so current through \\(R_{L}\\) is in the same direction in both half cycles",
+      "[1 mark] Input and output waveforms: the input at A and B are sinusoids in antiphase and the output across \\(R_{L}\\) consists of positive half cycles only (full-wave rectified)",
       "[1 mark] Property: a junction diode allows current to pass only when it is forward biased"
     ],
     "finalAnswer": "Diffusion and drift; full-wave rectified output; diode conducts only in forward bias",
@@ -1904,7 +1904,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2023 · 55/5/1 · Q32B",
-    "solutionFigureSpec": "Centre-tap transformer with diodes D₁ and D₂ and load R_L; waveforms: input at A and B (sinusoids in antiphase) and the full-wave rectified output across R_L."
+    "solutionFigureSpec": "Centre-tap transformer with diodes D₁ and D₂ and load \\(R_{L}\\); waveforms: input at A and B (sinusoids in antiphase) and the full-wave rectified output across \\(R_{L}\\)."
   },
   {
     "id": "C12P-PYQ-2023-55-5-2-16",
@@ -2037,10 +2037,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
       "[1 mark] I-V characteristic with the threshold (knee) voltage marked",
       "[½ mark] Threshold voltage: the forward voltage beyond which the current starts to rise appreciably",
       "[½ mark] Beyond the threshold voltage the diode current increases significantly even for very small increases in forward bias voltage",
-      "[1 mark] (ii) V_A − 5 × 10³ × 0.2 × 10⁻³ − 0.3 − 5 × 10³ × 0.2 × 10⁻³ = V_B",
-      "[1 mark] V_A − V_B = 1 + 0.3 + 1 = 2.3 V"
+      "[1 mark] (ii) \\(V_{A}\\) − 5 × 10³ × 0.2 × 10⁻³ − 0.3 − 5 × 10³ × 0.2 × 10⁻³ = \\(V_{B}\\)",
+      "[1 mark] \\(V_{A}\\) − \\(V_{B}\\) = 1 + 0.3 + 1 = 2.3 V"
     ],
-    "finalAnswer": "V_A − V_B = 2.3 V",
+    "finalAnswer": "\\(V_{A}\\) − \\(V_{B}\\) = 2.3 V",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/C/1",
@@ -2116,7 +2116,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Junction Diode as a Rectifier :\nThe process of conversion of an ac voltage into a dc voltage is called rectification and the device which performs this conversion is called a rectifier. The characteristics of a p-n junction diode reveal that when a p-n junction diode is forward biased, it offers a low resistance and when it is reverse biased, it offers a high resistance. Hence, a p-n junction diode conducts only when it is forward biased. This property of a p-n junction diode makes it suitable for its use as a rectifier.\nThus, when an ac voltage is applied across a p-n junction, it conducts only during those alternate half cycles for which it is forward biased. A rectifier which rectifies only half cycle of an ac voltage is called a half-wave rectifier and one that rectifies both the half cycles is known as a full-wave rectifier.\n(i) The root mean square value of an alternating voltage applied to a full-wave rectifier is V₀ / √2. Then the root mean square value of the rectified output voltage is :\n(A) V₀ / √2  (B) V₀² / √2  (C) 2V₀ / √2  (D) V₀ / (2√2)\n(ii) In a full-wave rectifier, the current in each of the diodes flows for :\n(A) Complete cycle of the input signal\n(B) Half cycle of the input signal\n(C) Less than half cycle of the input signal\n(D) Only for the positive half cycle of the input signal\n(iii) In a full-wave rectifier :\n(A) Both diodes are forward biased at the same time.\n(B) Both diodes are reverse biased at the same time.\n(C) One is forward biased and the other is reverse biased at the same time.\n(D) Both are forward biased in the first half of the cycle and reverse biased in the second half of the cycle.\n(iv)(a) An alternating voltage of frequency of 50 Hz is applied to a half-wave rectifier. Then the ripple frequency of the output will be :\n(A) 100 Hz  (B) 50 Hz  (C) 25 Hz  (D) 150 Hz\nOR\n(iv)(b) A signal, as shown in the figure, is applied to a p-n junction diode. Identify the output across resistance R_L :\n(A) 10 V square wave  (B) −10 V square wave  (C) −5 V half-wave  (D) +5 V half-wave",
+    "questionText": "Junction Diode as a Rectifier :\nThe process of conversion of an ac voltage into a dc voltage is called rectification and the device which performs this conversion is called a rectifier. The characteristics of a p-n junction diode reveal that when a p-n junction diode is forward biased, it offers a low resistance and when it is reverse biased, it offers a high resistance. Hence, a p-n junction diode conducts only when it is forward biased. This property of a p-n junction diode makes it suitable for its use as a rectifier.\nThus, when an ac voltage is applied across a p-n junction, it conducts only during those alternate half cycles for which it is forward biased. A rectifier which rectifies only half cycle of an ac voltage is called a half-wave rectifier and one that rectifies both the half cycles is known as a full-wave rectifier.\n(i) The root mean square value of an alternating voltage applied to a full-wave rectifier is V₀ / √2. Then the root mean square value of the rectified output voltage is :\n(A) V₀ / √2  (B) V₀² / √2  (C) 2V₀ / √2  (D) V₀ / (2√2)\n(ii) In a full-wave rectifier, the current in each of the diodes flows for :\n(A) Complete cycle of the input signal\n(B) Half cycle of the input signal\n(C) Less than half cycle of the input signal\n(D) Only for the positive half cycle of the input signal\n(iii) In a full-wave rectifier :\n(A) Both diodes are forward biased at the same time.\n(B) Both diodes are reverse biased at the same time.\n(C) One is forward biased and the other is reverse biased at the same time.\n(D) Both are forward biased in the first half of the cycle and reverse biased in the second half of the cycle.\n(iv)(a) An alternating voltage of frequency of 50 Hz is applied to a half-wave rectifier. Then the ripple frequency of the output will be :\n(A) 100 Hz  (B) 50 Hz  (C) 25 Hz  (D) 150 Hz\nOR\n(iv)(b) A signal, as shown in the figure, is applied to a p-n junction diode. Identify the output across resistance \\(R_{L}\\) :\n(A) 10 V square wave  (B) −10 V square wave  (C) −5 V half-wave  (D) +5 V half-wave",
     "solutionSteps": [
       "[1 mark] (i) Option A: V₀ / √2, since squaring the full-wave rectified voltage gives the same squared waveform as the input ac voltage.",
       "[1 mark] (ii) Option B: Half cycle of the input signal, as each diode conducts only during one alternate half cycle.",
@@ -2129,7 +2129,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2024 · 55/1/1 · Q30",
     "requiresDiagram": true,
-    "diagramDescription": "For (iv)(b): square-wave input alternating between +5 V and −5 V applied to a forward-oriented p-n junction diode in series with load resistor R_L; four output waveform options (A) 10 V, (B) −10 V, (C) −5 V pulses, (D) +5 V pulses."
+    "diagramDescription": "For (iv)(b): square-wave input alternating between +5 V and −5 V applied to a forward-oriented p-n junction diode in series with load resistor \\(R_{L}\\); four output waveform options (A) 10 V, (B) −10 V, (C) −5 V pulses, (D) +5 V pulses."
   },
   {
     "id": "C12P-PYQ-2024-55-1-2-21",
@@ -2247,9 +2247,9 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "How does the energy gap of an intrinsic semiconductor effectively change when doped with a (a) trivalent impurity, and (b) pentavalent impurity ? Justify your answer in each case.",
     "solutionSteps": [
       "[½ mark] (a) Decreases.",
-      "[½ mark] Justification: An acceptor energy level is formed just above the top of the valence band. (Alternatively: award credit for justification if a student draws the p-type energy band diagram showing E_C, E_V, E_g, and E_A at ≈0.01–0.05 eV above E_V.)",
+      "[½ mark] Justification: An acceptor energy level is formed just above the top of the valence band. (Alternatively: award credit for justification if a student draws the p-type energy band diagram showing \\(E_{C}\\), \\(E_{V}\\), E_g, and \\(E_{A}\\) at ≈0.01–0.05 eV above \\(E_{V}\\).)",
       "[½ mark] (b) Decreases.",
-      "[½ mark] Justification: A donor level is formed just below the bottom of conduction band. (Alternatively: award credit for justification if a student draws the n-type energy band diagram showing E_C, E_V, E_g, and E_D at ≈0.01 eV below E_C.)"
+      "[½ mark] Justification: A donor level is formed just below the bottom of conduction band. (Alternatively: award credit for justification if a student draws the n-type energy band diagram showing \\(E_{C}\\), \\(E_{V}\\), E_g, and \\(E_{D}\\) at ≈0.01 eV below \\(E_{C}\\).)"
     ],
     "finalAnswer": "Effectively decreases in both cases",
     "isCompetencyBased": false,
@@ -2270,12 +2270,12 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "With the help of a circuit diagram, explain the working of a p-n junction diode as a full wave rectifier. Draw its input and output waveforms.",
     "solutionSteps": [
-      "[1 mark] Diagram: Circuit diagram of a full wave rectifier with centre-tap transformer, two diodes D₁ and D₂, terminals A and B, centre tap, and load resistor R_L.",
-      "[½ mark] Working (positive half cycle): When input voltage at A with respect to the centre tap is positive, voltage at B is negative; D₁ gets forward biased and conducts while D₂ gets reverse biased and does not conduct, producing output across R_L.",
-      "[½ mark] Working (negative half cycle): When voltage at A becomes negative with respect to centre tap, voltage at B becomes positive; D₁ does not conduct while D₂ conducts, giving output in the same direction across R_L in both half cycles.",
-      "[1 mark] Diagram: Input waveforms at A and B (out of phase sine waves) and unidirectional pulsating output waveform across R_L showing conduction due to D₁ and D₂ alternately."
+      "[1 mark] Diagram: Circuit diagram of a full wave rectifier with centre-tap transformer, two diodes D₁ and D₂, terminals A and B, centre tap, and load resistor \\(R_{L}\\).",
+      "[½ mark] Working (positive half cycle): When input voltage at A with respect to the centre tap is positive, voltage at B is negative; D₁ gets forward biased and conducts while D₂ gets reverse biased and does not conduct, producing output across \\(R_{L}\\).",
+      "[½ mark] Working (negative half cycle): When voltage at A becomes negative with respect to centre tap, voltage at B becomes positive; D₁ does not conduct while D₂ conducts, giving output in the same direction across \\(R_{L}\\) in both half cycles.",
+      "[1 mark] Diagram: Input waveforms at A and B (out of phase sine waves) and unidirectional pulsating output waveform across \\(R_{L}\\) showing conduction due to D₁ and D₂ alternately."
     ],
-    "finalAnswer": "Unidirectional pulsating DC output across R_L during both half cycles",
+    "finalAnswer": "Unidirectional pulsating DC output across \\(R_{L}\\) during both half cycles",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/2/1",
@@ -2351,10 +2351,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of boron. Calculate the concentration of holes and electrons, given that nᵢ = 1.5 × 10¹⁶ m⁻³. Is the doped crystal n-type or p-type?",
+    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms m⁻³. It is doped by 1 ppm concentration of boron. Calculate the concentration of holes and electrons, given that \\(n_{i}\\) = 1.5 × 10¹⁶ m⁻³. Is the doped crystal n-type or p-type?",
     "solutionSteps": [
-      "[½ mark] n_e n_h = nᵢ² and n_h ≈ 5 × 10²² m⁻³",
-      "[½ mark] n_e = nᵢ²/n_h = (1.5 × 10¹⁶)² / (5 × 10²²)",
+      "[½ mark] n_e n_h = \\(n_{i}\\)² and n_h ≈ 5 × 10²² m⁻³",
+      "[½ mark] n_e = \\(n_{i}\\)²/n_h = (1.5 × 10¹⁶)² / (5 × 10²²)",
       "[½ mark] n_e = 4.5 × 10⁹ m⁻³",
       "[½ mark] Since n_h > n_e, it is a p-type crystal."
     ],
@@ -2531,15 +2531,15 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "(a) Explain the characteristics of a p-n junction diode that makes it suitable for its use as a rectifier.\n(b) With the help of a circuit diagram, explain the working of a full wave rectifier.",
     "solutionSteps": [
       "[1 mark] (a) A p-n junction diode allows current to pass only when it is forward biased (and practically not when reverse biased), so it conducts in one direction only",
-      "[1 mark] (b) Diagram: full-wave rectifier with a centre-tap transformer, diodes D₁ and D₂ connected to the ends A and B of the secondary, and load R_L between the diodes' common point and the centre tap",
-      "[1 mark] Working: when A is positive with respect to the centre tap, B is negative; D₁ is forward biased and conducts while D₂ is reverse biased, giving output across R_L. In the next half-cycle A is negative and B positive, so D₂ conducts and D₁ does not; output is obtained during both halves of the cycle"
+      "[1 mark] (b) Diagram: full-wave rectifier with a centre-tap transformer, diodes D₁ and D₂ connected to the ends A and B of the secondary, and load \\(R_{L}\\) between the diodes' common point and the centre tap",
+      "[1 mark] Working: when A is positive with respect to the centre tap, B is negative; D₁ is forward biased and conducts while D₂ is reverse biased, giving output across \\(R_{L}\\). In the next half-cycle A is negative and B positive, so D₂ conducts and D₁ does not; output is obtained during both halves of the cycle"
     ],
     "finalAnswer": "(a) conducts only in forward bias; (b) centre-tap full-wave rectifier gives output in both half-cycles",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2024 · 55/5/1 · Q27",
-    "solutionFigureSpec": "Full-wave rectifier: centre-tap transformer, diodes D₁ (at A) and D₂ (at B) whose outputs join at X, load R_L between X and the centre tap (Y), output across R_L."
+    "solutionFigureSpec": "Full-wave rectifier: centre-tap transformer, diodes D₁ (at A) and D₂ (at B) whose outputs join at X, load \\(R_{L}\\) between X and the centre tap (Y), output across \\(R_{L}\\)."
   },
   {
     "id": "C12P-PYQ-2024-55-5-1-28",
@@ -2580,7 +2580,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
       "The current is almost independent of the applied voltage.",
       "Holes flow from p-side to n-side.",
       "Electric field in the depletion region increases.",
-      "n-side of the junction is connected to +ve terminal and p-side to –ve terminal of the battery."
+      "n-side of the junction is connected to +ve terminal and p-side to −ve terminal of the battery."
     ],
     "answer": "Holes flow from p-side to n-side.",
     "solutionSteps": [
@@ -2670,7 +2670,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/S/2",
     "sourcePaper": "CBSE Compartment 2024 · 55/S/2 · Q20",
-    "solutionFigureSpec": "p-type: conduction band E_c, valence band E_v with an acceptor level E_A slightly above E_v (ΔE_A) and holes in the valence band. n-type: donor level E_D slightly below E_c (ΔE_D) with electrons in the conduction band."
+    "solutionFigureSpec": "p-type: conduction band E_c, valence band E_v with an acceptor level \\(E_{A}\\) slightly above E_v (Δ\\(E_{A}\\)) and holes in the valence band. n-type: donor level \\(E_{D}\\) slightly below E_c (Δ\\(E_{D}\\)) with electrons in the conduction band."
   },
   {
     "id": "C12P-PYQ-2024-COMPTT-55-S-3-11",
@@ -2918,20 +2918,20 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) What are majority and minority charge carriers in an extrinsic semiconductor ?\n(b) A p-n junction is forward biased. Describe the movement of the charge carriers which produce current in it.\n(c) The graph shows the variation of current with voltage for a p-n junction diode. Estimate the dynamic resistance of diode at V = –0.6 volt.",
+    "questionText": "(a) What are majority and minority charge carriers in an extrinsic semiconductor ?\n(b) A p-n junction is forward biased. Describe the movement of the charge carriers which produce current in it.\n(c) The graph shows the variation of current with voltage for a p-n junction diode. Estimate the dynamic resistance of diode at V = −0.6 volt.",
     "solutionSteps": [
       "[½ mark] (a) Majority carriers: charge carriers with large number density in an extrinsic semiconductor",
       "[½ mark] Minority carriers: charge carriers with small number density",
       "[1 mark] (b) Under forward bias electrons from the n-side cross the depletion region to the p-side and holes from the p-side cross to the n-side, producing current",
-      "[1 mark] (c) At V = –0.6 V, I = 0 (flat part of the curve), so the dynamic resistance is infinite"
+      "[1 mark] (c) At V = −0.6 V, I = 0 (flat part of the curve), so the dynamic resistance is infinite"
     ],
-    "finalAnswer": "Majority/minority carriers defined; electrons and holes cross the junction; dynamic resistance at –0.6 V is infinite",
+    "finalAnswer": "Majority/minority carriers defined; electrons and holes cross the junction; dynamic resistance at −0.6 V is infinite",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q28",
     "requiresDiagram": true,
-    "diagramDescription": "I (mA) versus V (volts) graph of a p-n junction diode: reverse bias on the left (V down to –12 V, tiny current), forward bias on the right with current rising steeply near 0.6–0.8 V up to 30 mA."
+    "diagramDescription": "I (mA) versus V (volts) graph of a p-n junction diode: reverse bias on the left (V down to −12 V, tiny current), forward bias on the right with current rising steeply near 0.6–0.8 V up to 30 mA."
   },
   {
     "id": "C12P-PYQ-2025-55-4-1-11",
@@ -3004,7 +3004,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a)(i) Trivalent dopant",
       "[½ mark] (ii) p-type semiconductor",
-      "[½ mark] (b) nₑnₕ = nᵢ², so nₑ = nᵢ²/nₕ",
+      "[½ mark] (b) nₑnₕ = \\(n_{i}\\)², so nₑ = \\(n_{i}\\)²/nₕ",
       "[½ mark] nₑ = (5×10⁸)²/(8×10¹²) = 3.125×10⁴ m⁻³"
     ],
     "finalAnswer": "Trivalent dopant, p-type; nₑ = 3.125 × 10⁴ m⁻³",
@@ -3080,9 +3080,9 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "(a) Draw the energy-band diagrams for conductors, semiconductors and insulators at T = 0 K. How is an electron-hole pair formed in a semiconductor at room temperature?\n(b) Carbon and silicon both, are members of IV group of periodic table and have the same lattice structure. Carbon is an insulator whereas silicon is a semiconductor. Explain.",
     "solutionSteps": [
-      "[½ mark] Diagram: Energy-band diagram for conductors at T = 0 K showing vertical axis 'Electron energies', Valence band (E_V), and either partially filled Conduction band (E_C) or overlapping conduction and valence bands (E_g ≈ 0).",
-      "[½ mark] Diagram: Energy-band diagram for semiconductors at T = 0 K showing vertical axis 'Electron energies', filled Valence band (E_V), empty Conduction band (E_C), and band gap E_g < 3 eV.",
-      "[½ mark] Diagram: Energy-band diagram for insulators at T = 0 K showing vertical axis 'Electron energies', filled Valence band (E_V), empty Conduction band (E_C), and band gap E_g > 3 eV.",
+      "[½ mark] Diagram: Energy-band diagram for conductors at T = 0 K showing vertical axis 'Electron energies', Valence band (\\(E_{V}\\)), and either partially filled Conduction band (\\(E_{C}\\)) or overlapping conduction and valence bands (E_g ≈ 0).",
+      "[½ mark] Diagram: Energy-band diagram for semiconductors at T = 0 K showing vertical axis 'Electron energies', filled Valence band (\\(E_{V}\\)), empty Conduction band (\\(E_{C}\\)), and band gap E_g < 3 eV.",
+      "[½ mark] Diagram: Energy-band diagram for insulators at T = 0 K showing vertical axis 'Electron energies', filled Valence band (\\(E_{V}\\)), empty Conduction band (\\(E_{C}\\)), and band gap E_g > 3 eV.",
       "[½ mark] Formation of electron-hole pair: At room temperature, thermal energy is sufficient for electrons to make them free from the bonds and create a vacancy called hole. Hence an electron-hole pair is formed.",
       "[1 mark] (b) Explanation: The valence electrons in carbon and silicon lie in the second and third orbit respectively. So, the energy required to take out an electron will be less for silicon as compared to carbon. Hence the number of free electrons for conduction in silicon is significant but negligibly small for carbon."
     ],
@@ -3106,8 +3106,8 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "Differentiate between half-wave and full-wave rectification. With the help of a circuit diagram, explain the working of a full-wave rectifier.",
     "solutionSteps": [
       "[1 mark] Difference: In half-wave rectification there is output in one half of the input cycle, whereas in full-wave rectification output is obtained for both half cycles (positive and negative) of input. (Alternatively: labeled input/output waveforms showing half-wave vs full-wave rectification.)",
-      "[1 mark] Diagram: Circuit diagram of a full-wave rectifier showing Centre-Tap Transformer, primary/secondary coils, terminals A and B, Centre Tap, Diode 1 (D₁), Diode 2 (D₂), and load resistor R_L with Output terminals.",
-      "[1 mark] Working: When input voltage at A with respect to the centre-tap is positive, voltage at B is negative, so D₁ is forward biased and conducts (D₂ is reverse biased), giving output current/voltage across R_L during the positive half cycle. When voltage at A becomes negative and B becomes positive, D₁ does not conduct while D₂ conducts, giving output current/voltage across R_L in the same direction during the negative half cycle."
+      "[1 mark] Diagram: Circuit diagram of a full-wave rectifier showing Centre-Tap Transformer, primary/secondary coils, terminals A and B, Centre Tap, Diode 1 (D₁), Diode 2 (D₂), and load resistor \\(R_{L}\\) with Output terminals.",
+      "[1 mark] Working: When input voltage at A with respect to the centre-tap is positive, voltage at B is negative, so D₁ is forward biased and conducts (D₂ is reverse biased), giving output current/voltage across \\(R_{L}\\) during the positive half cycle. When voltage at A becomes negative and B becomes positive, D₁ does not conduct while D₂ conducts, giving output current/voltage across \\(R_{L}\\) in the same direction during the negative half cycle."
     ],
     "finalAnswer": "Half-wave rectifies one half-cycle; full-wave rectifies both half-cycles using two diodes and a centre-tap transformer.",
     "isCompetencyBased": false,
@@ -3259,14 +3259,14 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] Diagram: Energy band diagram of n-type semiconductor at T > 0 K showing valence band E_v, conduction band E_c, band gap E_g, and electrons in conduction band.",
       "[½ mark] Diagram: Energy band diagram of p-type semiconductor at T > 0 K showing valence band E_v, conduction band E_c, band gap E_g, and holes in valence band.",
-      "[1 mark] Labels: Donor energy level E_D shown ≈ 0.01 eV below E_c in n-type (½ mark) and acceptor energy level E_A shown ≈ 0.01–0.05 eV above E_v in p-type (½ mark)."
+      "[1 mark] Labels: Donor energy level \\(E_{D}\\) shown ≈ 0.01 eV below E_c in n-type (½ mark) and acceptor energy level \\(E_{A}\\) shown ≈ 0.01–0.05 eV above E_v in p-type (½ mark)."
     ],
-    "finalAnswer": "Energy band diagrams for n-type (E_D ≈ 0.01 eV below E_c) and p-type (E_A ≈ 0.01–0.05 eV above E_v) at T > 0 K.",
+    "finalAnswer": "Energy band diagrams for n-type (\\(E_{D}\\) ≈ 0.01 eV below E_c) and p-type (\\(E_{A}\\) ≈ 0.01–0.05 eV above E_v) at T > 0 K.",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Board 2025 · 55/7/1 · Q20",
-    "solutionFigureSpec": "Two side-by-side energy band diagrams with a shared vertical upward arrow labelled 'Electron energy': (a) labelled 'n-type (T > 0 K)' showing lower shaded valence band (top edge E_v), upper conduction band (bottom edge E_c), band gap E_g, a dashed horizontal donor level E_D just below E_c with double-headed arrow labelled '≈ 0.01 eV', several solid dots (electrons) in conduction band and few open circles (holes) in valence band; (b) labelled 'p-type (T > 0 K)' showing valence band (E_v), conduction band (E_c), band gap E_g, a dashed horizontal acceptor level E_A just above E_v with double-headed arrow labelled '≈ 0.01–0.05 eV', several open circles (holes) in valence band and few solid dots (electrons) in conduction band."
+    "solutionFigureSpec": "Two side-by-side energy band diagrams with a shared vertical upward arrow labelled 'Electron energy': (a) labelled 'n-type (T > 0 K)' showing lower shaded valence band (top edge E_v), upper conduction band (bottom edge E_c), band gap E_g, a dashed horizontal donor level \\(E_{D}\\) just below E_c with double-headed arrow labelled '≈ 0.01 eV', several solid dots (electrons) in conduction band and few open circles (holes) in valence band; (b) labelled 'p-type (T > 0 K)' showing valence band (E_v), conduction band (E_c), band gap E_g, a dashed horizontal acceptor level \\(E_{A}\\) just above E_v with double-headed arrow labelled '≈ 0.01–0.05 eV', several open circles (holes) in valence band and few solid dots (electrons) in conduction band."
   },
   {
     "id": "C12P-PYQ-2025-55-7-1-28",
@@ -3416,11 +3416,11 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Diode D₂ is in forward bias and it conducts (D₁ is reverse biased and blocks current). [Alternatively, if positive half-cycle is taken with B positive, D₁ conducts.]",
       "[1 mark] Diagram: (b) Equivalent circuit during positive half-cycle showing A connected through forward-biased D₂ to R, with 1 kΩ (R–P) in series with 2 kΩ (P–B), and this 3 kΩ branch in parallel with 3 kΩ (R–B), connected back to B and V_i.",
-      "[½ mark] (c) Voltage drop across 1 kΩ (RP): V_RP = 4 V",
-      "[½ mark] Voltage drop across 2 kΩ (PB): V_PB = 8 V",
-      "[½ mark] Voltage drop across 3 kΩ (RB): V_RB = 12 V"
+      "[½ mark] (c) Voltage drop across 1 kΩ (RP): \\(V_{\\mathrm{RP}}\\) = 4 V",
+      "[½ mark] Voltage drop across 2 kΩ (PB): \\(V_{\\mathrm{PB}}\\) = 8 V",
+      "[½ mark] Voltage drop across 3 kΩ (RB): \\(V_{\\mathrm{RB}}\\) = 12 V"
     ],
-    "finalAnswer": "(a) D₂ conducts (forward biased); (c) V_RP = 4 V, V_PB = 8 V, V_RB = 12 V",
+    "finalAnswer": "(a) D₂ conducts (forward biased); (c) \\(V_{\\mathrm{RP}}\\) = 4 V, \\(V_{\\mathrm{PB}}\\) = 8 V, \\(V_{\\mathrm{RB}}\\) = 12 V",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/1/1",
@@ -3466,10 +3466,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "A semiconductor has equal electron and hole concentration of 3 × 10⁸ m⁻³. On doping with a certain impurity, the hole concentration increases to 6 × 10¹⁰ m⁻³.\n(a) What type of semiconductor is obtained on doping ?\n(b) Calculate the new electron concentration of the semiconductor.\n(c) How does the energy gap of semiconductor change with doping ? Draw the energy band diagram for it.",
     "solutionSteps": [
       "[½ mark] (a) p-type (hole concentration exceeds electron concentration)",
-      "[1 mark] (b) nᵢ = 3×10⁸ m⁻³; nₑnₕ = nᵢ² ⇒ nₑ = (3×10⁸)²/(6×10¹⁰)",
+      "[1 mark] (b) \\(n_{i}\\) = 3×10⁸ m⁻³; nₑnₕ = \\(n_{i}\\)² ⇒ nₑ = (3×10⁸)²/(6×10¹⁰)",
       "[½ mark] nₑ = 1.5×10⁶ m⁻³",
       "[½ mark] (c) Energy gap remains (essentially) unchanged on doping; an acceptor level appears just above the valence band edge",
-      "[½ mark] Diagram: energy band diagram showing E_C, E_V and the acceptor level E_A slightly above E_V"
+      "[½ mark] Diagram: energy band diagram showing \\(E_{C}\\), \\(E_{V}\\) and the acceptor level \\(E_{A}\\) slightly above \\(E_{V}\\)"
     ],
     "authoredStepIdx": [
       0,
@@ -3483,7 +3483,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/1/2",
     "sourcePaper": "CBSE Board 2026 · 55/1/2 · Q27",
-    "solutionFigureSpec": "Energy band diagram: top line E_C (conduction band edge), bottom line E_V (valence band edge) with gap E_g marked between them; a dashed line E_A just above E_V (acceptor level), a few hole symbols in the valence band."
+    "solutionFigureSpec": "Energy band diagram: top line \\(E_{C}\\) (conduction band edge), bottom line \\(E_{V}\\) (valence band edge) with gap E_g marked between them; a dashed line \\(E_{A}\\) just above \\(E_{V}\\) (acceptor level), a few hole symbols in the valence band."
   },
   {
     "id": "C12P-PYQ-2026-55-1-3-27",
@@ -3560,7 +3560,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Remembering",
     "questionText": "Write two points of difference between intrinsic and extrinsic semiconductors.",
     "solutionSteps": [
-      "[1 mark] Intrinsic: pure semiconductor with nₑ = nₕ = nᵢ (equal electron and hole concentrations); Extrinsic: doped semiconductor in which nₑ ≠ nₕ (majority and minority carriers).",
+      "[1 mark] Intrinsic: pure semiconductor with nₑ = nₕ = \\(n_{i}\\) (equal electron and hole concentrations); Extrinsic: doped semiconductor in which nₑ ≠ nₕ (majority and minority carriers).",
       "[1 mark] Intrinsic: conductivity is low and depends only on temperature; Extrinsic: conductivity is much higher and can be controlled by the doping concentration."
     ],
     "authoredStepIdx": [
@@ -3587,10 +3587,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A p-type or n-type semiconductor can be converted into a p-n junction by doping it with suitable impurity. The motion of majority charge carriers causes diffusion current across the junction while the barrier electric field causes motion of minority carriers for drift current. In case of unbiased diode, the diffusion and drift current are equal. This equilibrium is disturbed by the biasing batteries. Diodes, therefore, allow currents in one direction. This property of diode is used in making rectifiers.\n(i) Silicon is doped with which of the following to obtain p-type semiconductor ?\n(A) Phosphorus (B) Arsenic (C) Boron (D) Antimony\n(ii) A semiconductor has an electron concentration of 5 × 10²² m⁻³. The concentration of holes is (given nᵢ = 1.5 × 10¹⁶ m⁻³)\n(A) 5 × 10²² m⁻³ (B) 1.5 × 10⁶ m⁻³ (C) 9 × 10⁸ m⁻³ (D) 4.5 × 10⁹ m⁻³\n(iii) During forward biasing of a p-n junction diode, the\n(A) current is mainly due to drifting of majority carriers.\n(B) current is mainly due to drifting of minority carriers.\n(C) diffusion and drift currents are equal.\n(D) current is of the order of 1 A.\n(iv) The threshold voltage for silicon diode is about\n(A) 0.2 V (B) 0.5 V (C) 0.7 V (D) 1.5 V\nOR\n(iv) When we dope Ge with a pentavalent element, four of its electrons bond with four germanium neighbours but fifth electron remains weakly bound. The ionisation energy for this electron is about\n(A) 0.01 eV (B) 0.05 eV (C) 0.1 eV (D) 0.15 eV",
+    "questionText": "A p-type or n-type semiconductor can be converted into a p-n junction by doping it with suitable impurity. The motion of majority charge carriers causes diffusion current across the junction while the barrier electric field causes motion of minority carriers for drift current. In case of unbiased diode, the diffusion and drift current are equal. This equilibrium is disturbed by the biasing batteries. Diodes, therefore, allow currents in one direction. This property of diode is used in making rectifiers.\n(i) Silicon is doped with which of the following to obtain p-type semiconductor ?\n(A) Phosphorus (B) Arsenic (C) Boron (D) Antimony\n(ii) A semiconductor has an electron concentration of 5 × 10²² m⁻³. The concentration of holes is (given \\(n_{i}\\) = 1.5 × 10¹⁶ m⁻³)\n(A) 5 × 10²² m⁻³ (B) 1.5 × 10⁶ m⁻³ (C) 9 × 10⁸ m⁻³ (D) 4.5 × 10⁹ m⁻³\n(iii) During forward biasing of a p-n junction diode, the\n(A) current is mainly due to drifting of majority carriers.\n(B) current is mainly due to drifting of minority carriers.\n(C) diffusion and drift currents are equal.\n(D) current is of the order of 1 A.\n(iv) The threshold voltage for silicon diode is about\n(A) 0.2 V (B) 0.5 V (C) 0.7 V (D) 1.5 V\nOR\n(iv) When we dope Ge with a pentavalent element, four of its electrons bond with four germanium neighbours but fifth electron remains weakly bound. The ionisation energy for this electron is about\n(A) 0.01 eV (B) 0.05 eV (C) 0.1 eV (D) 0.15 eV",
     "solutionSteps": [
       "[1 mark] (i) (C) Boron (trivalent acceptor impurity gives p-type)",
-      "[1 mark] (ii) (D) 4.5 × 10⁹ m⁻³ [nₑnₕ = nᵢ² ⇒ nₕ = (1.5×10¹⁶)²/(5×10²²) = 4.5×10⁹ m⁻³]",
+      "[1 mark] (ii) (D) 4.5 × 10⁹ m⁻³ [nₑnₕ = \\(n_{i}\\)² ⇒ nₕ = (1.5×10¹⁶)²/(5×10²²) = 4.5×10⁹ m⁻³]",
       "[1 mark] (iii) (A) current is mainly due to drifting of majority carriers",
       "[1 mark] (iv) (C) 0.7 V OR (A) 0.01 eV"
     ],
@@ -3626,7 +3626,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     ],
     "answer": "100 Ω",
     "solutionSteps": [
-      "[1 mark] Option (C): r = ΔV/ΔI = (1.0 – 0.8) V / 2.0×10⁻³ A = 100 Ω."
+      "[1 mark] Option (C): r = ΔV/ΔI = (1.0 − 0.8) V / 2.0×10⁻³ A = 100 Ω."
     ],
     "authoredStepIdx": [
       0
@@ -3682,7 +3682,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "How are charge carriers created in an intrinsic semiconductor ? Explain.",
     "solutionSteps": [
       "[1 mark] At 0 K all valence electrons are in covalent bonds and there are no free carriers; at higher temperature thermal energy breaks some covalent bonds (electrons jump from the valence band to the conduction band across the energy gap)",
-      "[1 mark] Each broken bond gives a free electron and leaves a vacancy (hole): electron–hole pairs are created in equal numbers, nₑ = nₕ = nᵢ"
+      "[1 mark] Each broken bond gives a free electron and leaves a vacancy (hole): electron–hole pairs are created in equal numbers, nₑ = nₕ = \\(n_{i}\\)"
     ],
     "authoredStepIdx": [
       0,
@@ -3739,24 +3739,24 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "questionText": "Which of the following p-n junction diodes is forward biased ?",
     "options": [
       "p-side at +5 V, n-side at +10 V",
-      "p-side at –1·0 V, n-side at –1·5 V",
+      "p-side at −1·0 V, n-side at −1·5 V",
       "p-side at 0 V, n-side at 1 V",
-      "p-side at –2 V, n-side at 0 V"
+      "p-side at −2 V, n-side at 0 V"
     ],
-    "answer": "p-side at –1·0 V, n-side at –1·5 V",
+    "answer": "p-side at −1·0 V, n-side at −1·5 V",
     "solutionSteps": [
-      "[1 mark] Option (B): A diode is forward biased when the p-side is at a higher potential than the n-side: only (B) (–1.0 V on p-side, –1.5 V on n-side)."
+      "[1 mark] Option (B): A diode is forward biased when the p-side is at a higher potential than the n-side: only (B) (−1.0 V on p-side, −1.5 V on n-side)."
     ],
     "authoredStepIdx": [
       0
     ],
-    "finalAnswer": "p-side at –1·0 V, n-side at –1·5 V",
+    "finalAnswer": "p-side at −1·0 V, n-side at −1·5 V",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/3/2",
     "sourcePaper": "CBSE Board 2026 · 55/3/2 · Q8",
     "requiresDiagram": true,
-    "diagramDescription": "Four diode symbols, each with the p-side (triangle base) on the left and the n-side on the right, with potentials: (A) +5 V and +10 V; (B) –1.0 V and –1.5 V; (C) 0 V and 1 V; (D) –2 V and 0 V."
+    "diagramDescription": "Four diode symbols, each with the p-side (triangle base) on the left and the n-side on the right, with potentials: (A) +5 V and +10 V; (B) −1.0 V and −1.5 V; (C) 0 V and 1 V; (D) −2 V and 0 V."
   },
   {
     "id": "C12P-PYQ-2026-55-3-2-18",
@@ -3895,7 +3895,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The hole concentration in an intrinsic semiconductor is 5 × 10⁸ m⁻³. When it is doped with certain impurity, the electron concentration becomes 4 × 10¹² m⁻³. Find the new value of the hole concentration. Also identify the type of new semiconductor formed after doping.",
     "solutionSteps": [
-      "[1 mark] Intrinsic: nᵢ = 5×10⁸ m⁻³; nₑnₕ = nᵢ² ⇒ nₕ = (5×10⁸)²/(4×10¹²)",
+      "[1 mark] Intrinsic: \\(n_{i}\\) = 5×10⁸ m⁻³; nₑnₕ = \\(n_{i}\\)² ⇒ nₕ = (5×10⁸)²/(4×10¹²)",
       "[1 mark] nₕ = 6.25×10⁴ m⁻³; since nₑ >> nₕ the semiconductor is n-type"
     ],
     "authoredStepIdx": [
@@ -3921,9 +3921,9 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "With the help of a circuit diagram, explain the working of a full wave rectifier. Depict the input and output waveforms.",
     "solutionSteps": [
-      "[1 mark] Diagram: circuit diagram centre-tapped transformer secondary, two diodes D₁ and D₂ with anodes joined to the ends of the secondary, cathodes joined together to one end of load R_L, the centre tap being the other end of the load",
-      "[1 mark] Working: in the positive half cycle D₁ conducts (D₂ is reverse biased), in the negative half cycle D₂ conducts (D₁ is reverse biased); the current through R_L is in the same direction in both half cycles",
-      "[1 mark] Waveforms: the input is a sinusoidal ac; the output across R_L is a pulsating dc with both half cycles of the same polarity (twice the input frequency)"
+      "[1 mark] Diagram: circuit diagram centre-tapped transformer secondary, two diodes D₁ and D₂ with anodes joined to the ends of the secondary, cathodes joined together to one end of load \\(R_{L}\\), the centre tap being the other end of the load",
+      "[1 mark] Working: in the positive half cycle D₁ conducts (D₂ is reverse biased), in the negative half cycle D₂ conducts (D₁ is reverse biased); the current through \\(R_{L}\\) is in the same direction in both half cycles",
+      "[1 mark] Waveforms: the input is a sinusoidal ac; the output across \\(R_{L}\\) is a pulsating dc with both half cycles of the same polarity (twice the input frequency)"
     ],
     "authoredStepIdx": [
       0,
@@ -3940,7 +3940,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
       "CBSE Board 2026 · 55/5/1 · Q28",
       "CBSE Board 2026 · 55/5/3 · Q24"
     ],
-    "solutionFigureSpec": "Circuit: transformer with centre-tapped secondary, diodes D₁ and D₂ feeding the load R_L, centre tap returning to the load. Waveforms: input sine wave; output a train of positive half sine humps with no gaps."
+    "solutionFigureSpec": "Circuit: transformer with centre-tapped secondary, diodes D₁ and D₂ feeding the load \\(R_{L}\\), centre tap returning to the load. Waveforms: input sine wave; output a train of positive half sine humps with no gaps."
   },
   {
     "id": "C12P-PYQ-2026-55-5-1-11",
@@ -3984,10 +3984,10 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms per m³. It is doped with 5 × 10²² atoms per m³ of Arsenic. Calculate the majority and minority carrier concentration in the doped silicon. (Given : nᵢ = 1·5 × 10¹⁶ m⁻³)",
+    "questionText": "Suppose a pure Si crystal has 5 × 10²⁸ atoms per m³. It is doped with 5 × 10²² atoms per m³ of Arsenic. Calculate the majority and minority carrier concentration in the doped silicon. (Given : \\(n_{i}\\) = 1·5 × 10¹⁶ m⁻³)",
     "solutionSteps": [
-      "[1 mark] Arsenic is a donor: majority carriers (electrons) nₑ ≈ N_D = 5 × 10²² m⁻³",
-      "[1 mark] Minority (holes): nₕ = nᵢ²/nₑ = (1.5×10¹⁶)²/(5×10²²) = 4.5 × 10⁹ m⁻³"
+      "[1 mark] Arsenic is a donor: majority carriers (electrons) nₑ ≈ \\(N_{D}\\) = 5 × 10²² m⁻³",
+      "[1 mark] Minority (holes): nₕ = \\(n_{i}\\)²/nₑ = (1.5×10¹⁶)²/(5×10²²) = 4.5 × 10⁹ m⁻³"
     ],
     "authoredStepIdx": [
       0,
@@ -4038,18 +4038,18 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "(a) A diode is connected to 220 V (rms) ac source in series with a capacitor as shown in the diagram. Find the voltage (rms) across the capacitor.\n(b) Find V_AB in the circuit given below.",
+    "questionText": "(a) A diode is connected to 220 V (rms) ac source in series with a capacitor as shown in the diagram. Find the voltage (rms) across the capacitor.\n(b) Find \\(V_{\\mathrm{AB}}\\) in the circuit given below.",
     "solutionSteps": [
       "[1 mark] (a) The diode conducts in the positive half cycle and charges the capacitor to the peak value V₀ = √2 × 220 V ≈ 311 V; with no discharge path the capacitor then holds this voltage",
-      "[½ mark] (b) The diode branch is reverse biased, so only the two parallel 10 Ω resistors count: 1/R_AB = 1/10 + 1/10 ⇒ R_AB = 5 Ω; R_net = 5 + 5 = 10 Ω",
+      "[½ mark] (b) The diode branch is reverse biased, so only the two parallel 10 Ω resistors count: 1/\\(R_{\\mathrm{AB}}\\) = 1/10 + 1/10 ⇒ \\(R_{\\mathrm{AB}}\\) = 5 Ω; R_net = 5 + 5 = 10 Ω",
       "[½ mark] I = 15/10 = 1.5 A",
-      "[½ mark] V_AB = I R_AB = 1.5 × 5",
-      "[½ mark] V_AB = 7.5 V"
+      "[½ mark] \\(V_{\\mathrm{AB}}\\) = I \\(R_{\\mathrm{AB}}\\) = 1.5 × 5",
+      "[½ mark] \\(V_{\\mathrm{AB}}\\) = 7.5 V"
     ],
     "authoredStepIdx": [
       0
     ],
-    "finalAnswer": "(a) 220√2 V ≈ 311 V; (b) V_AB = 7.5 V",
+    "finalAnswer": "(a) 220√2 V ≈ 311 V; (b) \\(V_{\\mathrm{AB}}\\) = 7.5 V",
     "isCompetencyBased": true,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
@@ -4071,7 +4071,7 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Draw a labelled diagram of a full wave rectifier circuit. State its working principle and show the input-output waveforms.",
     "solutionSteps": [
-      "[1 mark] Diagram: labelled circuit diagram centre-tapped transformer, two diodes D₁, D₂, load R_L",
+      "[1 mark] Diagram: labelled circuit diagram centre-tapped transformer, two diodes D₁, D₂, load \\(R_{L}\\)",
       "[1 mark] Working principle: a p-n junction diode allows current to pass only when it is forward biased (low resistance in forward bias)",
       "[1 mark] Input (sinusoidal) and output (pulsating, both half-cycles rectified) waveforms"
     ],
@@ -4080,6 +4080,6 @@ export const C12P_SEMICONDUCTOR_ELECTRONICS_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q25",
-    "solutionFigureSpec": "Circuit: centre-tapped transformer, diodes D₁ and D₂, load R_L; waveforms: input sine wave, output of continuous positive humps."
+    "solutionFigureSpec": "Circuit: centre-tapped transformer, diodes D₁ and D₂, load \\(R_{L}\\); waveforms: input sine wave, output of continuous positive humps."
   }
 ];

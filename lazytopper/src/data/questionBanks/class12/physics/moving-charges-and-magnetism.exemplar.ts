@@ -134,9 +134,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A multirange current meter can be constructed by using a galvanometer circuit as shown in Fig. 4.5. We want a current meter that can measure 10 mA, 100 mA and 1 A using a galvanometer of resistance 10 Ω and that produces maximum deflection for current of 1 mA. Find S₁, S₂ and S₃ that have to be used.",
     "solutionSteps": [
-      "[1 mark] 10 mA range (whole chain as shunt): i_G G = (i₁ − i_G)(S₁ + S₂ + S₃): 10⁻³ × 10 = 9 × 10⁻³(S₁ + S₂ + S₃).",
-      "[1 mark] 100 mA range: i_G(G + S₁) = (i₂ − i_G)(S₂ + S₃).",
-      "[1 mark] 1 A range: i_G(G + S₁ + S₂) = (i₃ − i_G)S₃.",
+      "[1 mark] 10 mA range (whole chain as shunt): \\(i_{G}\\) G = (i₁ − \\(i_{G}\\))(S₁ + S₂ + S₃): 10⁻³ × 10 = 9 × 10⁻³(S₁ + S₂ + S₃).",
+      "[1 mark] 100 mA range: \\(i_{G}\\)(G + S₁) = (i₂ − \\(i_{G}\\))(S₂ + S₃).",
+      "[1 mark] 1 A range: \\(i_{G}\\)(G + S₁ + S₂) = (i₃ − \\(i_{G}\\))S₃.",
       "[1 mark] Solving: S₁ + S₂ + S₃ = 1.11 Ω; then 10⁻³(10 + S₁) = 0.099(S₂ + S₃) and 10⁻³(10 + S₁ + S₂) = 0.999 S₃.",
       "[1 mark] S₁ = 1 Ω, S₂ = 0.1 Ω and S₃ = 0.01 Ω."
     ],
@@ -538,9 +538,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A multirange voltmeter can be constructed by using a galvanometer circuit as shown in Fig. 4.2. We want to construct a voltmeter that can measure 2 V, 20 V and 200 V using a galvanometer of resistance 10 Ω and that produces maximum deflection for current of 1 mA. Find R₁, R₂ and R₃ that have to be used.",
     "solutionSteps": [
-      "[1 mark] 2 V range: i_G(G + R₁) = 2 → 10⁻³(10 + R₁) = 2, so R₁ = 1990 Ω.",
-      "[1 mark] 20 V range: i_G(G + R₁ + R₂) = 20 → 2000 + R₂ = 20000, so R₂ = 18 kΩ.",
-      "[1 mark] 200 V range: i_G(G + R₁ + R₂ + R₃) = 200 → 20000 + R₃ = 200000, so R₃ = 180 kΩ."
+      "[1 mark] 2 V range: \\(i_{G}\\)(G + R₁) = 2 → 10⁻³(10 + R₁) = 2, so R₁ = 1990 Ω.",
+      "[1 mark] 20 V range: \\(i_{G}\\)(G + R₁ + R₂) = 20 → 2000 + R₂ = 20000, so R₂ = 18 kΩ.",
+      "[1 mark] 200 V range: \\(i_{G}\\)(G + R₁ + R₂ + R₃) = 200 → 20000 + R₃ = 200000, so R₃ = 180 kΩ."
     ],
     "finalAnswer": "R₁ = 1990 Ω, R₂ = 18 kΩ, R₃ = 180 kΩ",
     "isCompetencyBased": false,

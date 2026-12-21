@@ -457,12 +457,12 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Three rods P, Q and R have relative permeabilities μᵣ = 1.0004, 0.99997 and 5000 respectively. (a) Find the magnetic susceptibility of each rod and hence name the kind of magnetic material each is made of. (b) Which rod would you choose for the core of an electromagnet, and why?",
+    "questionText": "Three rods P, Q and R have relative permeabilities \\(μ_{r}\\) = 1.0004, 0.99997 and 5000 respectively. (a) Find the magnetic susceptibility of each rod and hence name the kind of magnetic material each is made of. (b) Which rod would you choose for the core of an electromagnet, and why?",
     "solutionSteps": [
-      "[½ mark] (a) χ = μᵣ − 1.",
+      "[½ mark] (a) χ = \\(μ_{r}\\) − 1.",
       "[½ mark] χ(P) = +4.0 × 10⁻⁴, χ(Q) = −3.0 × 10⁻⁵ and χ(R) = 4999.",
       "[1 mark] P is paramagnetic (small positive χ), Q is diamagnetic (small negative χ) and R is ferromagnetic (very large positive χ).",
-      "[1 mark] (b) R: its very large permeability gives a very strong field B = μ₀μᵣH for a small magnetising current."
+      "[1 mark] (b) R: its very large permeability gives a very strong field B = μ₀\\(μ_{r}\\)H for a small magnetising current."
     ],
     "finalAnswer": "(a) χ = +4.0 × 10⁻⁴ (P, para), −3.0 × 10⁻⁵ (Q, dia), 4999 (R, ferro) (b) R",
     "isCompetencyBased": false,
@@ -481,12 +481,12 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A soft iron rod is placed in a region where the magnetising field is 320 A m⁻¹. A probe shows that the magnetic field inside the rod is 0.40 T. Find (a) the relative permeability and the susceptibility of the iron and (b) the magnetisation of the rod.",
     "solutionSteps": [
-      "[½ mark] (a) B = μ₀μᵣH, so μᵣ = B/(μ₀H), and χ = μᵣ − 1.",
-      "[1 mark] μᵣ = 0.40/(4π × 10⁻⁷ × 320) ≈ 995, so χ ≈ 994.",
+      "[½ mark] (a) B = μ₀\\(μ_{r}\\)H, so \\(μ_{r}\\) = B/(μ₀H), and χ = \\(μ_{r}\\) − 1.",
+      "[1 mark] \\(μ_{r}\\) = 0.40/(4π × 10⁻⁷ × 320) ≈ 995, so χ ≈ 994.",
       "[½ mark] (b) M = χH.",
       "[1 mark] M = 994 × 320 = 3.18 × 10⁵ A m⁻¹ (the same as B/μ₀ − H)."
     ],
-    "finalAnswer": "(a) μᵣ ≈ 995, χ ≈ 994 (b) 3.18 × 10⁵ A m⁻¹",
+    "finalAnswer": "(a) \\(μ_{r}\\) ≈ 995, χ ≈ 994 (b) 3.18 × 10⁵ A m⁻¹",
     "isCompetencyBased": false,
     "sourcePaper": "LazyTopper"
   },
@@ -662,8 +662,8 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
       "[1 mark] (b) It is paramagnetic: χ is positive and small and varies as 1/T (Curie's law) because thermal motion disturbs the alignment of permanent atomic dipoles.",
       "[½ mark] (c) χ = C/T.",
       "[½ mark] χ(150 K) = 0.090/150 = 6.0 × 10⁻⁴ and χ(450 K) = 0.090/450 = 2.0 × 10⁻⁴.",
-      "[½ mark] (d) μᵣ = 1 + χ.",
-      "[½ mark] μᵣ = 1 + 3.0 × 10⁻⁴ = 1.0003.",
+      "[½ mark] (d) \\(μ_{r}\\) = 1 + χ.",
+      "[½ mark] \\(μ_{r}\\) = 1 + 3.0 × 10⁻⁴ = 1.0003.",
       "[1 mark] (e) The values would be small, negative and nearly the same at all temperatures, because diamagnetism arises from induced dipoles and does not depend on thermal agitation."
     ],
     "finalAnswer": "(a) C = 0.090 K (b) paramagnetic (c) 6.0 × 10⁻⁴ at 150 K; 2.0 × 10⁻⁴ at 450 K (d) 1.0003 (e) small, negative, almost temperature independent",
@@ -709,8 +709,8 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "questionText": "A laboratory has four rods: aluminium (paramagnetic), bismuth (diamagnetic), an iron alloy (ferromagnetic) and a plastic (nearly non-magnetic). Each is hung horizontally by a thread between the poles of a strong electromagnet so that it is free to turn.\n(a) State how each rod finally orients itself with respect to the field lines, giving the reason for the aluminium and the bismuth rods.\n(b) The aluminium rod has susceptibility 2.2 × 10⁻⁵ at 300 K. Find its relative permeability and its susceptibility at 330 K.\n(c) The iron alloy rod is magnetised, then heated to a high temperature and cooled in zero field. Describe its magnetisation at the beginning, in the heated state and after cooling, in terms of domains.",
     "solutionSteps": [
       "[1 mark] (a) Aluminium sets along the field lines (its induced moment is along B, so it is drawn towards the stronger-field region); bismuth sets across the field lines, since its induced moment is opposite to B and it tends to move to the weaker-field region. The iron alloy sets strongly along the field; the plastic shows no preference.",
-      "[½ mark] (b) μᵣ = 1 + χ.",
-      "[½ mark] μᵣ = 1 + 2.2 × 10⁻⁵ = 1.000022.",
+      "[½ mark] (b) \\(μ_{r}\\) = 1 + χ.",
+      "[½ mark] \\(μ_{r}\\) = 1 + 2.2 × 10⁻⁵ = 1.000022.",
       "[½ mark] Curie's law: χ ∝ 1/T.",
       "[½ mark] χ(330 K) = 2.2 × 10⁻⁵ × 300/330 = 2.0 × 10⁻⁵.",
       "[1 mark] (c) Initially most domains point along one direction, so the rod is strongly magnetised.",
@@ -1430,13 +1430,13 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A core of a ferromagnetic alloy of relative permeability 1250 is to carry a field of 1 T inside it.\n(a) Find the magnetising field H needed.\n(b) Find the magnetisation of the core.\n(c) Find the field B₀ that the same magnetising field would give with the core removed.\n(d) Find the fraction of the field in the core that comes from its magnetisation.\n(e) Comment on what this shows about the use of such a core in an electromagnet.",
     "solutionSteps": [
-      "[½ mark] (a) B = μ₀μᵣH, so H = B/(μ₀μᵣ).",
+      "[½ mark] (a) B = μ₀\\(μ_{r}\\)H, so H = B/(μ₀\\(μ_{r}\\)).",
       "[½ mark] H = 1/(4π × 10⁻⁷ × 1250) = 637 A m⁻¹.",
-      "[½ mark] (b) M = (μᵣ − 1)H.",
+      "[½ mark] (b) M = (\\(μ_{r}\\) − 1)H.",
       "[½ mark] M = 1249 × 637 = 7.95 × 10⁵ A m⁻¹.",
       "[1 mark] (c) B₀ = μ₀H = 4π × 10⁻⁷ × 637 = 8.0 × 10⁻⁴ T = 0.80 mT.",
       "[1 mark] (d) μ₀M/B = 1249/1250 = 0.9992, i.e. about 99.9 %.",
-      "[1 mark] (e) The core multiplies the field by μᵣ for the same H, so a strong field needs a small magnetising field and hence a small current (without the core H would have to be 8.0 × 10⁵ A m⁻¹, 1250 times larger)."
+      "[1 mark] (e) The core multiplies the field by \\(μ_{r}\\) for the same H, so a strong field needs a small magnetising field and hence a small current (without the core H would have to be 8.0 × 10⁵ A m⁻¹, 1250 times larger)."
     ],
     "finalAnswer": "(a) 637 A m⁻¹ (b) 7.95 × 10⁵ A m⁻¹ (c) 0.80 mT (d) 99.9 %",
     "isCompetencyBased": false,
@@ -1891,7 +1891,7 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is also false.",
     "solutionSteps": [
-      "[1 mark] A is false: a superconductor expels the field (it is a perfect diamagnet with χ = −1, so μᵣ = 0). R is also false, since it pushes the field lines out. Correct option: (D)"
+      "[1 mark] A is false: a superconductor expels the field (it is a perfect diamagnet with χ = −1, so \\(μ_{r}\\) = 0). R is also false, since it pushes the field lines out. Correct option: (D)"
     ],
     "finalAnswer": "Assertion (A) is false and Reason (R) is also false.",
     "isCompetencyBased": false,
@@ -2002,9 +2002,9 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
       "[½ mark] The susceptibility is χ = M/H; here M/H is the same for all three readings.",
       "[½ mark] (a) χ = −0.02/1000 = −2 × 10⁻⁵.",
       "[½ mark] (b) χ is small and negative, so the material is diamagnetic.",
-      "[½ mark] μᵣ = 1 + χ = 0.99998."
+      "[½ mark] \\(μ_{r}\\) = 1 + χ = 0.99998."
     ],
-    "finalAnswer": "(a) −2 × 10⁻⁵ (b) diamagnetic, μᵣ = 0.99998",
+    "finalAnswer": "(a) −2 × 10⁻⁵ (b) diamagnetic, \\(μ_{r}\\) = 0.99998",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "MAM-M-H-data"
@@ -2022,7 +2022,7 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The same small bar magnet is made to oscillate in the horizontal field at two places. At place X it makes 20 oscillations in 30 s and at place Y it makes 20 oscillations in 24 s. (a) Find the period at each place. (b) Where is the field stronger? Give a reason (for a given magnet, a stronger field makes it oscillate faster).",
     "solutionSteps": [
-      "[½ mark] (a) T = time/number of oscillations: T_X = 30/20 = 1.5 s, T_Y = 24/20 = 1.2 s.",
+      "[½ mark] (a) T = time/number of oscillations: \\(T_{X}\\) = 30/20 = 1.5 s, \\(T_{Y}\\) = 24/20 = 1.2 s.",
       "[½ mark] For a given magnet a stronger restoring torque gives a shorter period.",
       "[½ mark] Y has the shorter period (1.2 s < 1.5 s).",
       "[½ mark] So the field is stronger at Y."
@@ -2207,8 +2207,8 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "questionText": "In a school demonstration liquid oxygen is poured slowly between the poles of a strong electromagnet. It collects between the poles and stays there while the magnet is on; liquid nitrogen poured the same way runs straight through. At 90 K the susceptibility of liquid oxygen is 3.5 × 10⁻³ and it obeys Curie's law. (i) State the kind of magnetism shown by oxygen and by nitrogen. (ii) Find the relative permeability of liquid oxygen. (iii) Find its susceptibility if it were kept at 180 K. (iv) Explain why the oxygen is drawn into the gap between the poles rather than pushed out.",
     "solutionSteps": [
       "[1 mark] (i) Oxygen is paramagnetic; nitrogen, which is not drawn in, is (very weakly) diamagnetic.",
-      "[½ mark] (ii) μᵣ = 1 + χ.",
-      "[½ mark] μᵣ = 1 + 3.5 × 10⁻³ = 1.0035.",
+      "[½ mark] (ii) \\(μ_{r}\\) = 1 + χ.",
+      "[½ mark] \\(μ_{r}\\) = 1 + 3.5 × 10⁻³ = 1.0035.",
       "[1 mark] (iii) Curie's law: χ ∝ 1/T, so at 180 K (twice the temperature) χ = 3.5 × 10⁻³ × 90/180 = 0.00175.",
       "[1 mark] (iv) A paramagnetic substance has permanent atomic moments that line up with the field, and its energy is lower in the stronger field, so the force on it is towards the region where the field is strongest, which is between the poles."
     ],
@@ -2281,11 +2281,11 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
       "[½ mark] (a) B₀ = 4π × 10⁻⁷ × 1000 = 1.257 mT.",
       "[½ mark] With a rod, B = μ₀(1 + χ)H = (1 + χ)B₀, so χ = B/B₀ − 1.",
       "[1 mark] (b) χ(P) = 1.2573/1.257 − 1 = 5.3 × 10⁻⁴: small and positive, so P is paramagnetic. χ(Q) = 1.2564/1.257 − 1 = −1.9 × 10⁻⁴: small and negative, so Q is diamagnetic.",
-      "[1 mark] (c) μᵣ(R) = B/B₀ = 0.25/(1.257 × 10⁻³) = 199: very large, so R is ferromagnetic.",
+      "[1 mark] (c) \\(μ_{r}\\)(R) = B/B₀ = 0.25/(1.257 × 10⁻³) = 199: very large, so R is ferromagnetic.",
       "[½ mark] (d) M = B/μ₀ − H.",
       "[1 mark] M(R) = 0.25/(4π × 10⁻⁷) − 1000 = 1.98 × 10⁵ A m⁻¹."
     ],
-    "finalAnswer": "(a) 1.257 mT (b) χ(P) = 5.3 × 10⁻⁴ (paramagnetic); χ(Q) = −1.9 × 10⁻⁴ (diamagnetic) (c) μᵣ = 199 (ferromagnetic) (d) 1.98 × 10⁵ A m⁻¹",
+    "finalAnswer": "(a) 1.257 mT (b) χ(P) = 5.3 × 10⁻⁴ (paramagnetic); χ(Q) = −1.9 × 10⁻⁴ (diamagnetic) (c) \\(μ_{r}\\) = 199 (ferromagnetic) (d) 1.98 × 10⁵ A m⁻¹",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "MAM-E-three-rods"
@@ -2444,7 +2444,7 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
       "[1 mark] (d) At very low T nearly all the atomic moments are already aligned with the field, so M approaches saturation and cannot keep rising as 1/T: Curie's law holds only far from saturation.",
       "[½ mark] (e) Below its Curie temperature a ferromagnet has domains: its magnetisation is large, depends on how it was magnetised before, and does not follow χ = C/T, so a reading would not give a unique temperature."
     ],
-    "finalAnswer": "(a) 0.036 K (b) 2.0 K (c) 36 A m⁻¹ (d) saturation (e) below T_C a ferromagnet does not follow χ = C/T",
+    "finalAnswer": "(a) 0.036 K (b) 2.0 K (c) 36 A m⁻¹ (d) saturation (e) below \\(T_{C}\\) a ferromagnet does not follow χ = C/T",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "MAM-thermometer"
@@ -2514,13 +2514,13 @@ export const C12P_MAGNETISM_AND_MATTER_AUTHORED: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a Gouy-type experiment the apparent change of weight of a small sample in the same magnet is proportional to its susceptibility. At 300 K sample X shows an apparent gain of 8.0 mg and sample Y an apparent loss of 0.50 mg. (a) Name the kind of magnetism of each and find χ_X/χ_Y. (b) X obeys Curie's law. What apparent gain would you expect when X is warmed to 400 K?",
+    "questionText": "In a Gouy-type experiment the apparent change of weight of a small sample in the same magnet is proportional to its susceptibility. At 300 K sample X shows an apparent gain of 8.0 mg and sample Y an apparent loss of 0.50 mg. (a) Name the kind of magnetism of each and find \\(χ_{X}\\)/\\(χ_{Y}\\). (b) X obeys Curie's law. What apparent gain would you expect when X is warmed to 400 K?",
     "solutionSteps": [
-      "[1 mark] (a) X is drawn into the field, so it is paramagnetic; Y is pushed out, so it is diamagnetic. The ratio χ_X/χ_Y = (+8.0)/(−0.50) = −16.",
+      "[1 mark] (a) X is drawn into the field, so it is paramagnetic; Y is pushed out, so it is diamagnetic. The ratio \\(χ_{X}\\)/\\(χ_{Y}\\) = (+8.0)/(−0.50) = −16.",
       "[½ mark] (b) Curie's law: χ ∝ 1/T, so the gain ∝ 1/T.",
       "[½ mark] At 400 K the gain is 8.0 × 300/400 = 6.0 mg."
     ],
-    "finalAnswer": "(a) X paramagnetic, Y diamagnetic, χ_X/χ_Y = −16 (b) 6.0 mg",
+    "finalAnswer": "(a) X paramagnetic, Y diamagnetic, \\(χ_{X}\\)/\\(χ_{Y}\\) = −16 (b) 6.0 mg",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "MAM-gouy-numbers"

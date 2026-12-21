@@ -79,8 +79,8 @@ export const C12P_DUAL_NATURE_NCERT: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Find the (a) maximum frequency, and (b) minimum wavelength of X-rays produced by 30 kV electrons.",
     "solutionSteps": [
-      "[1 mark] (a) The maximum photon energy equals the electron's energy eV: ν_max = eV/h = 1.6 × 10⁻¹⁹ × 30 × 10³/6.63 × 10⁻³⁴ ≈ 7.24 × 10¹⁸ Hz.",
-      "[1 mark] (b) λ_min = c/ν_max = 3 × 10⁸/7.24 × 10¹⁸ ≈ 0.041 nm."
+      "[1 mark] (a) The maximum photon energy equals the electron's energy eV: \\(ν_{\\mathrm{max}}\\) = eV/h = 1.6 × 10⁻¹⁹ × 30 × 10³/6.63 × 10⁻³⁴ ≈ 7.24 × 10¹⁸ Hz.",
+      "[1 mark] (b) \\(λ_{\\mathrm{min}}\\) = c/\\(ν_{\\mathrm{max}}\\) = 3 × 10⁸/7.24 × 10¹⁸ ≈ 0.041 nm."
     ],
     "finalAnswer": "(a) 7.24 × 10¹⁸ Hz (b) 0.041 nm",
     "isCompetencyBased": false,
@@ -101,7 +101,7 @@ export const C12P_DUAL_NATURE_NCERT: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) hν = 6.63 × 10⁻³⁴ × 6 × 10¹⁴/1.6 × 10⁻¹⁹ ≈ 2.48 eV, so K_max = 2.48 − 2.14 = 0.34 eV = 0.54 × 10⁻¹⁹ J.",
       "[1 mark] (b) V₀ = K_max/e = 0.34 V.",
-      "[1 mark] (c) v_max = √(2K_max/m) = √(2 × 0.54 × 10⁻¹⁹/9.1 × 10⁻³¹) ≈ 3.44 × 10⁵ m/s = 344 km/s."
+      "[1 mark] (c) \\(v_{\\mathrm{max}}\\) = √(2\\(K_{\\mathrm{max}}\\)/m) = √(2 × 0.54 × 10⁻¹⁹/9.1 × 10⁻³¹) ≈ 3.44 × 10⁵ m/s = 344 km/s."
     ],
     "finalAnswer": "(a) 0.34 eV = 0.54 × 10⁻¹⁹ J (b) 0.34 V (c) 344 km/s",
     "isCompetencyBased": false,
@@ -143,7 +143,7 @@ export const C12P_DUAL_NATURE_NCERT: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) E = hc/λ = 6.63 × 10⁻³⁴ × 3 × 10⁸/632.8 × 10⁻⁹ ≈ 3.14 × 10⁻¹⁹ J; p = h/λ ≈ 1.05 × 10⁻²⁷ kg m/s.",
       "[1 mark] (b) N = P/E = 9.42 × 10⁻³/3.14 × 10⁻¹⁹ = 3 × 10¹⁶ photons/s.",
-      "[1 mark] (c) v = p/m_H = 1.05 × 10⁻²⁷/1.67 × 10⁻²⁷ ≈ 0.63 m/s."
+      "[1 mark] (c) v = p/\\(m_{H}\\) = 1.05 × 10⁻²⁷/1.67 × 10⁻²⁷ ≈ 0.63 m/s."
     ],
     "finalAnswer": "(a) 3.14 × 10⁻¹⁹ J, 1.05 × 10⁻²⁷ kg m/s (b) 3 × 10¹⁶ photons/s (c) 0.63 m/s",
     "isCompetencyBased": false,

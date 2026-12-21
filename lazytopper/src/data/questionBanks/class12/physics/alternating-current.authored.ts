@@ -24,7 +24,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "6.43 A",
     "solutionSteps": [
-      "[1 mark] Iᵣₘₛ = P/V = 1000/220 = 4.55 A, so I₀ = √2 Iᵣₘₛ = 6.43 A. Correct option: (B)"
+      "[1 mark] \\(I_{\\mathrm{rms}}\\) = P/V = 1000/220 = 4.55 A, so I₀ = √2 \\(I_{\\mathrm{rms}}\\) = 6.43 A. Correct option: (B)"
     ],
     "finalAnswer": "6.43 A",
     "isCompetencyBased": false,
@@ -50,7 +50,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "becomes four times",
     "solutionSteps": [
-      "[1 mark] I = V/X_C = V(2πfC); doubling both f and C multiplies I by 2 × 2 = 4. Correct option: (D)"
+      "[1 mark] I = V/\\(X_{C}\\) = V(2πfC); doubling both f and C multiplies I by 2 × 2 = 4. Correct option: (D)"
     ],
     "finalAnswer": "becomes four times",
     "isCompetencyBased": false,
@@ -76,7 +76,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "62.8 Ω",
     "solutionSteps": [
-      "[1 mark] X_L = 2πfL = 2π × 50 × 0.2 = 62.8 Ω. Correct option: (A)"
+      "[1 mark] \\(X_{L}\\) = 2πfL = 2π × 50 × 0.2 = 62.8 Ω. Correct option: (A)"
     ],
     "finalAnswer": "62.8 Ω",
     "isCompetencyBased": false,
@@ -182,7 +182,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "188 W",
     "solutionSteps": [
-      "[1 mark] X_L = 2πfL = 126 Ω, Z = √(R² + X_L²) = 161 Ω and I = 220/161 = 1.37 A, so P = I²R = (1.37)² × 100 ≈ 188 W (the choke itself uses no power). Correct option: (D)"
+      "[1 mark] \\(X_{L}\\) = 2πfL = 126 Ω, Z = √(R² + \\(X_{L}\\)²) = 161 Ω and I = 220/161 = 1.37 A, so P = I²R = (1.37)² × 100 ≈ 188 W (the choke itself uses no power). Correct option: (D)"
     ],
     "finalAnswer": "188 W",
     "isCompetencyBased": false,
@@ -208,7 +208,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "1.11 A",
     "solutionSteps": [
-      "[1 mark] Pₒᵤₜ = 220 × 10 = 2200 W; Pᵢₙ = Pₒᵤₜ/0.90 = 2444 W; Iₚ = Pᵢₙ/Vₚ = 1.11 A. Correct option: (B)"
+      "[1 mark] \\(P_{\\mathrm{out}}\\) = 220 × 10 = 2200 W; \\(P_{\\mathrm{in}}\\) = \\(P_{\\mathrm{out}}\\)/0.90 = 2444 W; Iₚ = \\(P_{\\mathrm{in}}\\)/Vₚ = 1.11 A. Correct option: (B)"
     ],
     "finalAnswer": "1.11 A",
     "isCompetencyBased": false,
@@ -260,7 +260,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The current is reduced by reactance X_L (voltage and current are nearly 90° apart), so the average power P = VI cos φ ≈ 0; a resistor would waste I²R. Both are true and R explains A. Correct option: (A)"
+      "[1 mark] The current is reduced by reactance \\(X_{L}\\) (voltage and current are nearly 90° apart), so the average power P = VI cos φ ≈ 0; a resistor would waste I²R. Both are true and R explains A. Correct option: (A)"
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -312,7 +312,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "100 W",
     "solutionSteps": [
-      "[1 mark] At resonance V_L and V_C are equal and opposite in phase, so they cancel: the source voltage equals V_R = 50 V and the power factor is 1, so P = V_R I = 50 × 2.0 = 100 W. Correct option: (C)"
+      "[1 mark] At resonance \\(V_{L}\\) and \\(V_{C}\\) are equal and opposite in phase, so they cancel: the source voltage equals \\(V_{R}\\) = 50 V and the power factor is 1, so P = \\(V_{R}\\) I = 50 × 2.0 = 100 W. Correct option: (C)"
     ],
     "finalAnswer": "100 W",
     "isCompetencyBased": true,
@@ -338,7 +338,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "100 V and 100 Hz",
     "solutionSteps": [
-      "[1 mark] Vᵣₘₛ = V₀/√2 = 141/1.41 ≈ 100 V and f = ω/2π = 628/(2π) ≈ 100 Hz. Correct option: (B)"
+      "[1 mark] \\(V_{\\mathrm{rms}}\\) = V₀/√2 = 141/1.41 ≈ 100 V and f = ω/2π = 628/(2π) ≈ 100 Hz. Correct option: (B)"
     ],
     "finalAnswer": "100 V and 100 Hz",
     "isCompetencyBased": false,
@@ -364,7 +364,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "2.83 A",
     "solutionSteps": [
-      "[1 mark] Equal heating means Iᵣₘₛ = 2.0 A, so I₀ = √2 × 2.0 = 2.83 A. Correct option: (A)"
+      "[1 mark] Equal heating means \\(I_{\\mathrm{rms}}\\) = 2.0 A, so I₀ = √2 × 2.0 = 2.83 A. Correct option: (A)"
     ],
     "finalAnswer": "2.83 A",
     "isCompetencyBased": false,
@@ -409,10 +409,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In a series circuit a resistor of 24 Ω, an inductor of reactance 50 Ω and a capacitor of reactance 18 Ω are connected across a 120 V (rms) ac source. Find (a) the impedance and the rms current, and (b) the phase angle between the source voltage and the current, saying which one leads.",
     "solutionSteps": [
-      "[½ mark] (a) Z = √(R² + (X_L − X_C)²) and I = V/Z.",
+      "[½ mark] (a) Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²) and I = V/Z.",
       "[½ mark] Z = √(24² + 32²) = 40 Ω and I = 120/40 = 3 A.",
-      "[½ mark] (b) tan φ = (X_L − X_C)/R.",
-      "[½ mark] tan φ = 32/24 = 1.33, so φ = 53.1°; since X_L > X_C the circuit is inductive and the voltage leads the current."
+      "[½ mark] (b) tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R.",
+      "[½ mark] tan φ = 32/24 = 1.33, so φ = 53.1°; since \\(X_{L}\\) > \\(X_{C}\\) the circuit is inductive and the voltage leads the current."
     ],
     "finalAnswer": "(a) 40 Ω, 3 A (b) 53.1°, voltage leads",
     "isCompetencyBased": false,
@@ -475,9 +475,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A coil of negligible resistance draws a current of 0.50 A (rms) from a 100 V (rms), 50 Hz supply. (a) Find its inductance. (b) The supply frequency is raised to 200 Hz at the same voltage. Find the new current and the average power drawn, and say why a current flows although no power is consumed.",
     "solutionSteps": [
-      "[½ mark] (a) X_L = V/I and L = X_L/(2πf).",
-      "[½ mark] X_L = 100/0.50 = 200 Ω, so L = 200/(2π × 50) = 0.637 H.",
-      "[½ mark] (b) X_L ∝ f, so at 200 Hz X_L = 800 Ω and I = 100/800 = 0.125 A.",
+      "[½ mark] (a) \\(X_{L}\\) = V/I and L = \\(X_{L}\\)/(2πf).",
+      "[½ mark] \\(X_{L}\\) = 100/0.50 = 200 Ω, so L = 200/(2π × 50) = 0.637 H.",
+      "[½ mark] (b) \\(X_{L}\\) ∝ f, so at 200 Hz \\(X_{L}\\) = 800 Ω and I = 100/800 = 0.125 A.",
       "[½ mark] The average power is zero: the current lags the voltage by 90°, and the energy stored in the field in one quarter-cycle is returned to the source in the next (wattless current)."
     ],
     "finalAnswer": "(a) 0.637 H (b) 0.125 A; zero average power",
@@ -499,8 +499,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) f₀ = 1/(2π√(LC)); at resonance Z = R, so I = V/R.",
       "[½ mark] f₀ = 1/(2π√(5 × 10⁻³ × 2 × 10⁻⁶)) = 1592 Hz and I = 20/10 = 2 A.",
-      "[½ mark] (b) V_L = IX_L = Iω₀L.",
-      "[½ mark] X_L = 10⁴ × 5 × 10⁻³ = 50 Ω, so V_L = 2 × 50 = 100 V, 5 times the source voltage: the inductor and capacitor voltages are opposite and cancel, so the supply sees only R, but each can exceed the supply voltage."
+      "[½ mark] (b) \\(V_{L}\\) = I\\(X_{L}\\) = Iω₀L.",
+      "[½ mark] \\(X_{L}\\) = 10⁴ × 5 × 10⁻³ = 50 Ω, so \\(V_{L}\\) = 2 × 50 = 100 V, 5 times the source voltage: the inductor and capacitor voltages are opposite and cancel, so the supply sees only R, but each can exceed the supply voltage."
     ],
     "finalAnswer": "(a) 1592 Hz, 2 A (b) 100 V (5 × source)",
     "isCompetencyBased": false,
@@ -519,10 +519,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistor of 40 Ω, an inductor of 0.15 H and a capacitor of 50 μF are connected in series to a 200 V (rms), 50 Hz supply. Find (a) the rms current, stating whether it leads or lags the supply voltage and by what angle, and (b) the average power consumed.",
     "solutionSteps": [
-      "[½ mark] (a) X_L = 2πfL, X_C = 1/(2πfC) and Z = √(R² + (X_L − X_C)²).",
-      "[½ mark] X_L = 47.12 Ω, X_C = 63.66 Ω, Z = 43.28 Ω, so I = 200/43.28 = 4.62 A.",
-      "[½ mark] tan φ = (X_L − X_C)/R = −16.54/40 = −0.413.",
-      "[½ mark] φ = −22.5° (negative since X_C > X_L): the current leads the voltage by 22.5°.",
+      "[½ mark] (a) \\(X_{L}\\) = 2πfL, \\(X_{C}\\) = 1/(2πfC) and Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²).",
+      "[½ mark] \\(X_{L}\\) = 47.12 Ω, \\(X_{C}\\) = 63.66 Ω, Z = 43.28 Ω, so I = 200/43.28 = 4.62 A.",
+      "[½ mark] tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R = −16.54/40 = −0.413.",
+      "[½ mark] φ = −22.5° (negative since \\(X_{C}\\) > \\(X_{L}\\)): the current leads the voltage by 22.5°.",
       "[1 mark] (b) P = I²R = (4.62)² × 40 = 854 W (equal to VI cos φ with cos φ = R/Z = 0.924)."
     ],
     "finalAnswer": "(a) 4.62 A, leading the voltage by 22.5° (b) 854 W",
@@ -568,7 +568,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
       "[½ mark] (a) P = VI cos φ, so I = P/(V cos φ).",
       "[½ mark] I = 2000/(230 × 0.6) = 14.5 A.",
       "[½ mark] The wattless component is I sin φ = 14.5 × 0.8 = 11.6 A.",
-      "[½ mark] (b) The capacitor must supply this reactive current: I(capacitor) = V/X_C = VωC.",
+      "[½ mark] (b) The capacitor must supply this reactive current: I(capacitor) = V/\\(X_{C}\\) = VωC.",
       "[1 mark] C = 11.6/(230 × 314.2) = 1.60 × 10⁻⁴ F = 160 μF; the supply current then falls to 8.7 A."
     ],
     "finalAnswer": "(a) 14.5 A; 11.6 A (b) 160 μF",
@@ -656,10 +656,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In an experiment on a series R–L circuit supplied at 50 Hz, a student measures rms voltages of 60 V across the resistor and 80 V across the inductor (of negligible resistance), and the current is 2 A. (a) Find the supply voltage she should measure and explain why it is not 140 V. (b) Find R and L.",
     "solutionSteps": [
-      "[½ mark] (a) V_R and V_L are 90° out of phase, so V = √(V_R² + V_L²).",
+      "[½ mark] (a) \\(V_{R}\\) and \\(V_{L}\\) are 90° out of phase, so V = √(\\(V_{R}\\)² + \\(V_{L}\\)²).",
       "[1 mark] V = √(60² + 80²) = 100 V, not the arithmetic sum 140 V, because the two voltages do not reach their peaks at the same instant.",
-      "[½ mark] (b) R = V_R/I = 60/2 = 30 Ω.",
-      "[½ mark] X_L = V_L/I = 40 Ω and L = X_L/(2πf).",
+      "[½ mark] (b) R = \\(V_{R}\\)/I = 60/2 = 30 Ω.",
+      "[½ mark] \\(X_{L}\\) = \\(V_{L}\\)/I = 40 Ω and L = \\(X_{L}\\)/(2πf).",
       "[½ mark] L = 40/(2π × 50) = 0.127 H."
     ],
     "finalAnswer": "(a) 100 V (b) 30 Ω, 0.127 H",
@@ -679,10 +679,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistor of 100 Ω and a capacitor of 20 μF are connected in series across a variable-frequency source. (a) At 50 Hz, find the phase angle between the current and the source voltage and say which leads. (b) Find the frequency at which the phase angle is 45°.",
     "solutionSteps": [
-      "[½ mark] (a) X_C = 1/(2πfC) = 1/(2π × 50 × 2 × 10⁻⁵) = 159 Ω.",
-      "[½ mark] tan φ = X_C/R.",
+      "[½ mark] (a) \\(X_{C}\\) = 1/(2πfC) = 1/(2π × 50 × 2 × 10⁻⁵) = 159 Ω.",
+      "[½ mark] tan φ = \\(X_{C}\\)/R.",
       "[½ mark] tan φ = 159/100 = 1.59, so φ = 57.9°; in a capacitive circuit the current leads the source voltage by this angle.",
-      "[½ mark] (b) φ = 45° requires X_C = R, i.e. 1/(2πfC) = R.",
+      "[½ mark] (b) φ = 45° requires \\(X_{C}\\) = R, i.e. 1/(2πfC) = R.",
       "[1 mark] f = 1/(2πRC) = 1/(2π × 100 × 2 × 10⁻⁵) = 79.6 Hz."
     ],
     "finalAnswer": "(a) 57.9°, current leads (b) 79.6 Hz",
@@ -724,7 +724,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The winding of an electric motor behaves like a resistance of 12 Ω in series with an inductive reactance of 16 Ω when connected to a 230 V (rms), 50 Hz supply.\n(i) Find the impedance and the rms current.\n(ii) Find the power factor.\n(iii) Find the average power consumed.\n(iv) Find the wattless component of the current.",
     "solutionSteps": [
-      "[1 mark] (i) Z = √(R² + X_L²) = √(12² + 16²) = 20 Ω and I = V/Z = 230/20 = 11.5 A.",
+      "[1 mark] (i) Z = √(R² + \\(X_{L}\\)²) = √(12² + 16²) = 20 Ω and I = V/Z = 230/20 = 11.5 A.",
       "[1 mark] (ii) cos φ = R/Z = 12/20 = 0.6.",
       "[1 mark] (iii) P = I²R = (11.5)² × 12 = 1587 W (= VI cos φ).",
       "[1 mark] (iv) The wattless component is I sin φ = 11.5 × 0.8 = 9.2 A."
@@ -748,8 +748,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) V₀ = 4.2 × 50 = 210 V.",
       "[1 mark] (ii) T = 4.0 × 5 ms = 20 ms, so f = 1/T = 50 Hz.",
-      "[1 mark] (iii) Vᵣₘₛ = V₀/√2 = 148.5 V; v = 210 sin(2π × 50t) = 210 sin(314.2t) volts.",
-      "[1 mark] (iv) P = Vᵣₘₛ²/R = (148.5)²/100 = 220 W."
+      "[1 mark] (iii) \\(V_{\\mathrm{rms}}\\) = V₀/√2 = 148.5 V; v = 210 sin(2π × 50t) = 210 sin(314.2t) volts.",
+      "[1 mark] (iv) P = \\(V_{\\mathrm{rms}}\\)²/R = (148.5)²/100 = 220 W."
     ],
     "finalAnswer": "(i) 210 V (ii) 20 ms, 50 Hz (iii) 148.5 V; v = 210 sin(314.2t) (iv) 220 W",
     "isCompetencyBased": true,
@@ -792,11 +792,11 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) V(rms) = V₀/√2 and f = ω/2π.",
       "[½ mark] V(rms) = 311/√2 = 220 V and f = 100π/2π = 50 Hz.",
-      "[½ mark] (b) X_L = ωL, X_C = 1/(ωC), Z = √(R² + (X_L − X_C)²).",
-      "[½ mark] X_L = 62.83 Ω, X_C = 31.83 Ω, Z = 39.21 Ω.",
-      "[½ mark] (c) I = V/Z and tan φ = (X_L − X_C)/R.",
-      "[½ mark] I = 220/39.21 = 5.61 A; tan φ = 1.29, φ = 52.3°; X_L > X_C, so the voltage leads the current.",
-      "[1 mark] (d) V_R = IR = 135 V, V_L = IX_L = 353 V, V_C = IX_C = 179 V. Their arithmetic sum is 666 V, but the phasor sum √(V_R² + (V_L − V_C)²) = 220 V, the source voltage.",
+      "[½ mark] (b) \\(X_{L}\\) = ωL, \\(X_{C}\\) = 1/(ωC), Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²).",
+      "[½ mark] \\(X_{L}\\) = 62.83 Ω, \\(X_{C}\\) = 31.83 Ω, Z = 39.21 Ω.",
+      "[½ mark] (c) I = V/Z and tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/R.",
+      "[½ mark] I = 220/39.21 = 5.61 A; tan φ = 1.29, φ = 52.3°; \\(X_{L}\\) > \\(X_{C}\\), so the voltage leads the current.",
+      "[1 mark] (d) \\(V_{R}\\) = IR = 135 V, \\(V_{L}\\) = I\\(X_{L}\\) = 353 V, \\(V_{C}\\) = I\\(X_{C}\\) = 179 V. Their arithmetic sum is 666 V, but the phasor sum √(\\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))²) = 220 V, the source voltage.",
       "[1 mark] (e) P = I²R = 755 W and cos φ = R/Z = 0.612."
     ],
     "finalAnswer": "(a) 220 V, 50 Hz (b) 62.83 Ω, 31.83 Ω, 39.21 Ω (c) 5.61 A, 52.3° voltage leads (d) 135 V, 353 V, 179 V (e) 755 W, 0.612",
@@ -867,13 +867,13 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In a series circuit of a resistor, an inductor and a capacitor driven at 50 Hz, a student measures a current of 2.0 A and these rms voltages: across the resistor 120 V, across the inductor 200 V and across the capacitor 120 V.\n(a) Find R, the inductive reactance and the capacitive reactance.\n(b) Find the source voltage from the phasor diagram.\n(c) Find the phase angle and say whether the current leads or lags the voltage.\n(d) Find the power factor and the average power dissipated.\n(e) Keeping the source voltage and frequency, the capacitor is replaced by one that makes the circuit resonant. Find its capacitance and the new power.",
     "solutionSteps": [
-      "[1 mark] (a) R = 120/2.0 = 60 Ω, X_L = 200/2.0 = 100 Ω and X_C = 120/2.0 = 60 Ω.",
-      "[½ mark] (b) V = √(V_R² + (V_L − V_C)²).",
+      "[1 mark] (a) R = 120/2.0 = 60 Ω, \\(X_{L}\\) = 200/2.0 = 100 Ω and \\(X_{C}\\) = 120/2.0 = 60 Ω.",
+      "[½ mark] (b) V = √(\\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))²).",
       "[½ mark] V = √(120² + 80²) = 144 V.",
-      "[½ mark] (c) tan φ = (V_L − V_C)/V_R.",
+      "[½ mark] (c) tan φ = (\\(V_{L}\\) − \\(V_{C}\\))/\\(V_{R}\\).",
       "[½ mark] tan φ = 80/120, so φ = 33.7°; the circuit is inductive, so the current lags the voltage.",
       "[1 mark] (d) cos φ = 0.832 and P = VI cos φ = 144.2 × 2.0 × 0.832 = 240 W (= I²R).",
-      "[1 mark] (e) Resonance needs X_C = X_L = 100 Ω, so C = 1/(2π × 50 × 100) = 31.8 μF; then I = V/R = 144.2/60 = 2.40 A and P = I²R = 347 W."
+      "[1 mark] (e) Resonance needs \\(X_{C}\\) = \\(X_{L}\\) = 100 Ω, so C = 1/(2π × 50 × 100) = 31.8 μF; then I = V/R = 144.2/60 = 2.40 A and P = I²R = 347 W."
     ],
     "finalAnswer": "(a) 60 Ω, 100 Ω, 60 Ω (b) 144 V (c) 33.7°, current lags (d) 0.832, 240 W (e) 31.8 μF, 347 W",
     "isCompetencyBased": true,
@@ -982,7 +982,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "0.10 H",
     "solutionSteps": [
-      "[1 mark] At resonance X_L = X_C = V_C/I = 50/0.50 = 100 Ω, so L = X_L/(2πf) = 100/(2π × 159) = 0.10 H. Correct option: (B)"
+      "[1 mark] At resonance \\(X_{L}\\) = \\(X_{C}\\) = \\(V_{C}\\)/I = 50/0.50 = 100 Ω, so L = \\(X_{L}\\)/(2πf) = 100/(2π × 159) = 0.10 H. Correct option: (B)"
     ],
     "finalAnswer": "0.10 H",
     "isCompetencyBased": true,
@@ -1166,8 +1166,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) For a steady current the inductance has no effect: I = V/R.",
       "[½ mark] I = 24/12 = 2 A.",
-      "[½ mark] (b) X_L = 2πfL; Z = √(R² + X_L²); I = V/Z.",
-      "[½ mark] X_L = 15.7 Ω, Z = 19.8 Ω, I = 24/19.8 = 1.21 A: smaller, because the inductive reactance adds to the opposition to the changing current."
+      "[½ mark] (b) \\(X_{L}\\) = 2πfL; Z = √(R² + \\(X_{L}\\)²); I = V/Z.",
+      "[½ mark] \\(X_{L}\\) = 15.7 Ω, Z = 19.8 Ω, I = 24/19.8 = 1.21 A: smaller, because the inductive reactance adds to the opposition to the changing current."
     ],
     "finalAnswer": "(a) 2 A (b) 1.21 A",
     "isCompetencyBased": false,
@@ -1302,10 +1302,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistor, an inductor and a capacitor are connected in series to a 50 V (rms) ac source. A student measures rms voltages of 40 V across the resistor and 50 V across the capacitor, but forgets to record the voltage across the inductor. (a) Find the two possible values of the voltage across the inductor. (b) The current is known to lag the source voltage. Which value is correct, and what is the power factor?",
     "solutionSteps": [
-      "[½ mark] (a) Phasor sum: V² = V_R² + (V_L − V_C)².",
-      "[1 mark] (V_L − V_C)² = 50² − 40² = 900, so V_L − V_C = ±30 V and V_L = 80 V or 20 V.",
-      "[1 mark] (b) A lagging current means the circuit is inductive, V_L > V_C, so V_L = 80 V.",
-      "[½ mark] cos φ = V_R/V = 40/50 = 0.8."
+      "[½ mark] (a) Phasor sum: V² = \\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))².",
+      "[1 mark] (\\(V_{L}\\) − \\(V_{C}\\))² = 50² − 40² = 900, so \\(V_{L}\\) − \\(V_{C}\\) = ±30 V and \\(V_{L}\\) = 80 V or 20 V.",
+      "[1 mark] (b) A lagging current means the circuit is inductive, \\(V_{L}\\) > \\(V_{C}\\), so \\(V_{L}\\) = 80 V.",
+      "[½ mark] cos φ = \\(V_{R}\\)/V = 40/50 = 0.8."
     ],
     "finalAnswer": "(a) 80 V or 20 V (b) 80 V; power factor 0.8",
     "isCompetencyBased": true,
@@ -1394,10 +1394,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A step-down transformer is marked 2200 V : 220 V. By mistake it is connected with the 220 V mains supply on the 220 V winding and the load on the 2200 V winding. Assume it is ideal. (a) What is the output voltage, and why is this connection dangerous? (b) If it supplies a load of 11 kW, find the current in the output winding and the current drawn from the 220 V supply.",
     "solutionSteps": [
-      "[½ mark] (a) Vₒᵤₜ/Vᵢₙ = Nₒᵤₜ/Nᵢₙ = 2200/220 = 10.",
-      "[1 mark] Vₒᵤₜ = 10 × 220 = 2200 V: the transformer now steps the voltage up, and the load and its wiring are exposed to 2200 V, a serious shock and insulation hazard.",
+      "[½ mark] (a) \\(V_{\\mathrm{out}}\\)/\\(V_{\\mathrm{in}}\\) = \\(N_{\\mathrm{out}}\\)/\\(N_{\\mathrm{in}}\\) = 2200/220 = 10.",
+      "[1 mark] \\(V_{\\mathrm{out}}\\) = 10 × 220 = 2200 V: the transformer now steps the voltage up, and the load and its wiring are exposed to 2200 V, a serious shock and insulation hazard.",
       "[½ mark] (b) P = VI for an ideal transformer.",
-      "[1 mark] Iₒᵤₜ = 11000/2200 = 5 A; Iᵢₙ = 11000/220 = 50 A."
+      "[1 mark] \\(I_{\\mathrm{out}}\\) = 11000/2200 = 5 A; \\(I_{\\mathrm{in}}\\) = 11000/220 = 50 A."
     ],
     "finalAnswer": "(a) 2200 V; dangerously high voltage on the load side (b) 5 A and 50 A",
     "isCompetencyBased": true,
@@ -1418,7 +1418,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "questionText": "The current through a 5 Ω resistor rises uniformly from zero to 6 A during each period T and then drops instantly to zero (a saw-tooth wave), i.e. i = I₀t/T for 0 < t < T. (a) Find its mean value and show that its rms value is I₀/√3. (b) Find the heat produced in the resistor in 10 s.",
     "solutionSteps": [
       "[½ mark] (a) Mean = I₀/2 = 3 A (the current rises linearly from 0 to I₀).",
-      "[1 mark] Mean of i² = (1/T)∫₀ᵀ (I₀t/T)² dt = I₀²/3, so I(rms) = I₀/√3 = 6/√3 = 3.46 A.",
+      "[1 mark] Mean of i² = (1/T)\\(\\int_{0}^{T}\\) (I₀t/T)² dt = I₀²/3, so I(rms) = I₀/√3 = 6/√3 = 3.46 A.",
       "[½ mark] (b) H = I(rms)²Rt.",
       "[1 mark] H = 12 × 5 × 10 = 600 J."
     ],
@@ -1440,12 +1440,12 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A series circuit contains a resistor of 40 Ω, a coil and a capacitor. A student finds that the current is in phase with the supply voltage at 100 Hz, and that at 60 Hz the current leads the voltage by 45°. (a) At 60 Hz, which reactance is larger, and by how much? (b) Find the inductance of the coil and the capacitance.",
     "solutionSteps": [
-      "[½ mark] (a) tan φ = (X_C − X_L)/R = tan 45° = 1.",
-      "[½ mark] The current leads, so X_C > X_L at 60 Hz, by R = 40 Ω.",
+      "[½ mark] (a) tan φ = (\\(X_{C}\\) − \\(X_{L}\\))/R = tan 45° = 1.",
+      "[½ mark] The current leads, so \\(X_{C}\\) > \\(X_{L}\\) at 60 Hz, by R = 40 Ω.",
       "[1 mark] (b) In phase at 100 Hz: 1/C = ω₀²L with ω₀ = 2π × 100 = 628 rad s⁻¹. At ω = 2π × 60 = 377 rad s⁻¹: 1/(ωC) − ωL = L(ω₀²/ω − ω) = 40 Ω.",
       "[1 mark] L = 40/(1047 − 377) = 0.0597 H; C = 1/(ω₀²L) = 1/((628)² × 0.0597) = 4.24 × 10⁻⁵ F = 42.4 μF."
     ],
-    "finalAnswer": "(a) X_C, larger by 40 Ω (b) 0.0597 H, 42.4 μF",
+    "finalAnswer": "(a) \\(X_{C}\\), larger by 40 Ω (b) 0.0597 H, 42.4 μF",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "ACC-L-C-from-phase"
@@ -1463,7 +1463,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A student connects a capacitor to a source of constant rms voltage 6.0 V and measures the current at different frequencies: 50 Hz: 7.54 mA; 100 Hz: 15.08 mA; 150 Hz: 22.62 mA; 200 Hz: 30.16 mA. (a) Show that I/f is constant and find the capacitance. (b) At what frequency would the current be 60 mA?",
     "solutionSteps": [
-      "[1 mark] (a) I/f = 1.508 × 10⁻⁴ A Hz⁻¹ for every reading, as expected from I = V/X_C = 2πfCV.",
+      "[1 mark] (a) I/f = 1.508 × 10⁻⁴ A Hz⁻¹ for every reading, as expected from I = V/\\(X_{C}\\) = 2πfCV.",
       "[½ mark] C = (I/f)/(2πV).",
       "[½ mark] C = 1.508 × 10⁻⁴/(2π × 6.0) = 4.0 × 10⁻⁶ F = 4.0 μF.",
       "[1 mark] (b) f = I/(2πCV) = 0.060/(2π × 4.0 × 10⁻⁶ × 6.0) = 398 Hz."
@@ -1509,9 +1509,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A loudspeaker enclosure contains a tweeter (for high notes) and a woofer (for low notes), each of resistance 8 Ω. A capacitor of 4 μF is connected in series with the tweeter and an inductor of 1 mH in series with the woofer, so that each driver receives mostly the notes meant for it.\n(i) Find the reactance of the capacitor at 5 kHz and at 200 Hz.\n(ii) Find the reactance of the inductor at 100 Hz and at 5 kHz.\n(iii) Find the impedance of the tweeter branch at 200 Hz and at 5 kHz.\n(iv) Explain in terms of reactances why the tweeter gets little current at low frequency.",
     "solutionSteps": [
-      "[1 mark] (i) X_C = 1/(2πfC): at 5 kHz it is 7.96 Ω; at 200 Hz it is 199 Ω.",
-      "[1 mark] (ii) X_L = 2πfL: at 100 Hz it is 0.628 Ω; at 5 kHz it is 31.4 Ω.",
-      "[1 mark] (iii) Z = √(R² + X_C²): at 200 Hz, Z = 199 Ω; at 5 kHz, Z = 11.3 Ω.",
+      "[1 mark] (i) \\(X_{C}\\) = 1/(2πfC): at 5 kHz it is 7.96 Ω; at 200 Hz it is 199 Ω.",
+      "[1 mark] (ii) \\(X_{L}\\) = 2πfL: at 100 Hz it is 0.628 Ω; at 5 kHz it is 31.4 Ω.",
+      "[1 mark] (iii) Z = √(R² + \\(X_{C}\\)²): at 200 Hz, Z = 199 Ω; at 5 kHz, Z = 11.3 Ω.",
       "[1 mark] (iv) The capacitor's reactance rises as the frequency falls, so at low frequency the tweeter branch has a very high impedance (199 Ω against 11.3 Ω) and carries little current."
     ],
     "finalAnswer": "(i) 7.96 Ω, 199 Ω (ii) 0.628 Ω, 31.4 Ω (iii) 199 Ω, 11.3 Ω",
@@ -1603,8 +1603,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A cheap LED lamp for the 230 V, 50 Hz mains uses a capacitor in series with the LED circuit to limit the current to 20 mA. Treat the voltage across the LEDs as negligible compared with the mains voltage and ignore resistance in the circuit.\n(i) Find the required capacitive reactance.\n(ii) Find the capacitance.\n(iii) If a resistor were used instead of the capacitor, what power would it dissipate?\n(iv) Why does the capacitor not dissipate this power?",
     "solutionSteps": [
-      "[1 mark] (i) X_C = V/I = 230/0.02 = 11500 Ω.",
-      "[1 mark] (ii) C = 1/(2πfX_C) = 1/(2π × 50 × 11500) = 0.277 μF.",
+      "[1 mark] (i) \\(X_{C}\\) = V/I = 230/0.02 = 11500 Ω.",
+      "[1 mark] (ii) C = 1/(2πf\\(X_{C}\\)) = 1/(2π × 50 × 11500) = 0.277 μF.",
       "[1 mark] (iii) P = VI = 230 × 0.02 = 4.6 W.",
       "[1 mark] (iv) The current through an ideal capacitor is 90° out of phase with the voltage, so the average power is zero: energy is stored and returned each cycle."
     ],
@@ -1628,7 +1628,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) C = 1/(4π²f²L) = 1/(4π² × (10⁶)² × 200 × 10⁻⁶) = 1.27 × 10⁻¹⁰ F = 127 pF.",
       "[1 mark] (ii) At 540 kHz: C = 434 pF; at 1600 kHz: C = 49.5 pF; so about 49 pF to 434 pF.",
-      "[1 mark] (iii) At resonance X_L = X_C, the impedance is least (just R) and the current is greatest; at other frequencies X_L − X_C is large and the current is small.",
+      "[1 mark] (iii) At resonance \\(X_{L}\\) = \\(X_{C}\\), the impedance is least (just R) and the current is greatest; at other frequencies \\(X_{L}\\) − \\(X_{C}\\) is large and the current is small.",
       "[1 mark] (iv) C ∝ 1/L at a fixed frequency, so C = 127/2 = 63.3 pF."
     ],
     "finalAnswer": "(i) 127 pF (ii) about 49 pF to 434 pF (iii) impedance least at resonance (iv) 63.3 pF",
@@ -1676,10 +1676,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
       "[½ mark] ωL = 40 Ω, Z = √(12² + 40²) = 41.8 Ω; I = 120/41.8 = 2.87 A; cos φ = 12/41.8 = 0.287.",
       "[½ mark] (b) P = I²R.",
       "[½ mark] P = (2.87)² × 12 = 99.1 W.",
-      "[½ mark] (c) Power factor 1 needs X_C = X_L: 1/(ωC) = ωL ⇒ C = 1/(ω²L).",
+      "[½ mark] (c) Power factor 1 needs \\(X_{C}\\) = \\(X_{L}\\): 1/(ωC) = ωL ⇒ C = 1/(ω²L).",
       "[½ mark] C = 1/(100² × 0.4) = 2.5 × 10⁻⁴ F = 250 μF.",
       "[1 mark] (d) Z = R = 12 Ω: I = 120/12 = 10 A; P = I²R = 1200 W.",
-      "[1 mark] (e) At 120 rad s⁻¹: X_L = 48 Ω and X_C = 1/(120 × 2.5 × 10⁻⁴) = 33.3 Ω; X_L > X_C, so the circuit is inductive and the current lags."
+      "[1 mark] (e) At 120 rad s⁻¹: \\(X_{L}\\) = 48 Ω and \\(X_{C}\\) = 1/(120 × 2.5 × 10⁻⁴) = 33.3 Ω; \\(X_{L}\\) > \\(X_{C}\\), so the circuit is inductive and the current lags."
     ],
     "finalAnswer": "(a) 2.87 A, 0.287 (b) 99.1 W (c) 250 μF (d) 10 A, 1200 W (e) lags",
     "isCompetencyBased": false,
@@ -1726,13 +1726,13 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A series circuit of a 1000 Ω resistor and an inductor of 0.2 H of negligible resistance is connected to a 5 V (rms) source of variable frequency. The output is taken across the resistor.\n(a) Find the inductive reactance, impedance and the output voltage at 100 Hz.\n(b) Repeat for 1000 Hz.\n(c) Repeat for 10 000 Hz.\n(d) At what frequency is the reactance equal to the resistance, and what is the output voltage there?\n(e) Does this circuit pass low or high frequencies to the output? Explain.",
     "solutionSteps": [
-      "[½ mark] (a) X_L = 2πfL; Z = √(R² + X_L²); V_R = VR/Z.",
-      "[½ mark] At 100 Hz: X_L = 125.7 Ω, Z = 1008 Ω, V_R = 4.96 V.",
-      "[1 mark] (b) At 1000 Hz: X_L = 1257 Ω, Z = 1606 Ω, V_R = 3.11 V.",
-      "[1 mark] (c) At 10 000 Hz: X_L = 12 566 Ω, Z = 12 606 Ω, V_R = 0.397 V.",
-      "[½ mark] (d) X_L = R ⇒ f = R/(2πL) = 1000/(2π × 0.2) = 796 Hz.",
-      "[½ mark] Then Z = √2 R, so V_R = 5/√2 = 3.54 V.",
-      "[1 mark] (e) It passes low frequencies: X_L grows with frequency, so more of the supply voltage appears across the inductor and less across the resistor as f increases."
+      "[½ mark] (a) \\(X_{L}\\) = 2πfL; Z = √(R² + \\(X_{L}\\)²); \\(V_{R}\\) = \\(V_{R}\\)/Z.",
+      "[½ mark] At 100 Hz: \\(X_{L}\\) = 125.7 Ω, Z = 1008 Ω, \\(V_{R}\\) = 4.96 V.",
+      "[1 mark] (b) At 1000 Hz: \\(X_{L}\\) = 1257 Ω, Z = 1606 Ω, \\(V_{R}\\) = 3.11 V.",
+      "[1 mark] (c) At 10 000 Hz: \\(X_{L}\\) = 12 566 Ω, Z = 12 606 Ω, \\(V_{R}\\) = 0.397 V.",
+      "[½ mark] (d) \\(X_{L}\\) = R ⇒ f = R/(2πL) = 1000/(2π × 0.2) = 796 Hz.",
+      "[½ mark] Then Z = √2 R, so \\(V_{R}\\) = 5/√2 = 3.54 V.",
+      "[1 mark] (e) It passes low frequencies: \\(X_{L}\\) grows with frequency, so more of the supply voltage appears across the inductor and less across the resistor as f increases."
     ],
     "finalAnswer": "(a) 4.961 V (b) 3.113 V (c) 0.3966 V (d) 795.8 Hz, 3.536 V (e) low frequencies",
     "isCompetencyBased": true,
@@ -1752,18 +1752,18 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A resistor of 30 Ω, a coil of resistance 10 Ω and inductive reactance 70 Ω, and a capacitor of reactance 40 Ω are connected in series and carry an rms current of 2 A.\n(a) Draw the phasor diagram, taking the current as the reference, showing the voltages across the resistor, the coil and the capacitor and the resultant supply voltage.\n(b) Find the rms voltage across the coil and the angle by which it leads the current.\n(c) Find the supply voltage.\n(d) Find the phase angle between the supply voltage and the current, and the power factor.\n(e) Find the average power supplied, and how much of it is dissipated in the coil.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: I along the reference axis; V_R = 60 V along I; V(coil) = 141 V at 81.9° ahead of I (components 20 V along I and 140 V at 90° ahead); V_C = 80 V at 90° behind I; the resultant V = 100 V at 36.9° ahead of I.",
-      "[½ mark] (b) V(coil) = I√(r² + X_L²); tan θ = X_L/r.",
+      "[1 mark] (a) Diagram: I along the reference axis; \\(V_{R}\\) = 60 V along I; V(coil) = 141 V at 81.9° ahead of I (components 20 V along I and 140 V at 90° ahead); \\(V_{C}\\) = 80 V at 90° behind I; the resultant V = 100 V at 36.9° ahead of I.",
+      "[½ mark] (b) V(coil) = I√(r² + \\(X_{L}\\)²); tan θ = \\(X_{L}\\)/r.",
       "[½ mark] V(coil) = 2√(10² + 70²) = 141 V; θ = tan⁻¹(70/10) = 81.9°.",
-      "[½ mark] (c) V = I√((R + r)² + (X_L − X_C)²).",
+      "[½ mark] (c) V = I√((R + r)² + (\\(X_{L}\\) − \\(X_{C}\\))²).",
       "[½ mark] V = 2√(40² + 30²) = 100 V.",
-      "[1 mark] (d) tan φ = (X_L − X_C)/(R + r) = 30/40, so φ = 36.9° (voltage leads); power factor = 40/50 = 0.8.",
+      "[1 mark] (d) tan φ = (\\(X_{L}\\) − \\(X_{C}\\))/(R + r) = 30/40, so φ = 36.9° (voltage leads); power factor = 40/50 = 0.8.",
       "[1 mark] (e) P = I²(R + r) = 4 × 40 = 160 W, of which I²r = 4 × 10 = 40 W is dissipated in the coil."
     ],
     "finalAnswer": "(b) 141 V, 81.9° (c) 100 V (d) 36.9°, 0.8 (e) 160 W, 40 W in the coil",
     "isCompetencyBased": false,
     "sourcePaper": "LazyTopper",
-    "solutionFigureSpec": "Phasor diagram: horizontal reference arrow I; V_R drawn along I (length 60 units); V_L drawn at 90° above (length 140 units); V_C drawn at 90° below (length 60 units); resultant V from the origin to the tip of (V_R, V_L − V_C = 80 units) at φ = 53° above I; labels I, V_R, V_L, V_C, (V_L − V_C), V, φ.",
+    "solutionFigureSpec": "Phasor diagram: horizontal reference arrow I; \\(V_{R}\\) drawn along I (length 60 units); \\(V_{L}\\) drawn at 90° above (length 140 units); \\(V_{C}\\) drawn at 90° below (length 60 units); resultant V from the origin to the tip of (\\(V_{R}\\), \\(V_{L}\\) − \\(V_{C}\\) = 80 units) at φ = 53° above I; labels I, \\(V_{R}\\), \\(V_{L}\\), \\(V_{C}\\), (\\(V_{L}\\) − \\(V_{C}\\)), V, φ.",
     "variantFamily": "ACC-phasor-resistive-coil"
   },
   {
@@ -1865,7 +1865,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "79.6 μF",
     "solutionSteps": [
-      "[1 mark] X_C = 1/(2πfC), so C = 1/(2π × 50 × 40) = 79.6 μF. Correct option: (D)"
+      "[1 mark] \\(X_{C}\\) = 1/(2πfC), so C = 1/(2π × 50 × 40) = 79.6 μF. Correct option: (D)"
     ],
     "finalAnswer": "79.6 μF",
     "isCompetencyBased": false,
@@ -1892,7 +1892,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "85.4 Ω",
     "solutionSteps": [
-      "[1 mark] X_L ∝ f, so X_L becomes 80 Ω and Z = √(R² + X_L²) = √(30² + 80²) = 85.4 Ω. Correct option: (B)"
+      "[1 mark] \\(X_{L}\\) ∝ f, so \\(X_{L}\\) becomes 80 Ω and Z = √(R² + \\(X_{L}\\)²) = √(30² + 80²) = 85.4 Ω. Correct option: (B)"
     ],
     "finalAnswer": "85.4 Ω",
     "isCompetencyBased": false,
@@ -1910,7 +1910,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a series circuit the resistance is equal to the capacitive reactance, R = X_C, and there is no inductor. The current in the circuit",
+    "questionText": "In a series circuit the resistance is equal to the capacitive reactance, R = \\(X_{C}\\), and there is no inductor. The current in the circuit",
     "options": [
       "lags the source voltage by 45°",
       "leads the source voltage by 90°",
@@ -1919,7 +1919,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "leads the source voltage by 45°",
     "solutionSteps": [
-      "[1 mark] tanφ = X_C/R = 1, so the phase angle is 45°; in a capacitive circuit the current leads the voltage, so the current leads the source voltage by 45°. Correct option: (C)"
+      "[1 mark] tanφ = \\(X_{C}\\)/R = 1, so the phase angle is 45°; in a capacitive circuit the current leads the voltage, so the current leads the source voltage by 45°. Correct option: (C)"
     ],
     "finalAnswer": "leads the source voltage by 45°",
     "isCompetencyBased": false,
@@ -1946,7 +1946,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "50 V",
     "solutionSteps": [
-      "[1 mark] V = √(V_R² + (V_L − V_C)²) = √(40² + 30²) = 50 V (the voltages are not added arithmetically because they are out of phase). Correct option: (A)"
+      "[1 mark] V = √(\\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))²) = √(40² + 30²) = 50 V (the voltages are not added arithmetically because they are out of phase). Correct option: (A)"
     ],
     "finalAnswer": "50 V",
     "isCompetencyBased": false,
@@ -1973,7 +1973,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R explains A, since V_L and V_C are 180° out of phase, so each can exceed the source voltage V = √(V_R² + (V_L − V_C)²). Correct option: (A)"
+      "[1 mark] Both true; R explains A, since \\(V_{L}\\) and \\(V_{C}\\) are 180° out of phase, so each can exceed the source voltage V = √(\\(V_{R}\\)² + (\\(V_{L}\\) − \\(V_{C}\\))²). Correct option: (A)"
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2027,7 +2027,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "the voltage across the inductor always equals the source voltage",
     "solutionSteps": [
-      "[1 mark] At resonance X_L = X_C, so Z = R, the current is in phase with the source and V_L = V_C. But V_L = I X_L can be much larger than the source voltage V = IR, so the statement that the voltage across the inductor always equals the source voltage is not correct. Correct option: (C)"
+      "[1 mark] At resonance \\(X_{L}\\) = \\(X_{C}\\), so Z = R, the current is in phase with the source and \\(V_{L}\\) = \\(V_{C}\\). But \\(V_{L}\\) = I \\(X_{L}\\) can be much larger than the source voltage V = IR, so the statement that the voltage across the inductor always equals the source voltage is not correct. Correct option: (C)"
     ],
     "finalAnswer": "the voltage across the inductor always equals the source voltage",
     "isCompetencyBased": false,
@@ -2236,9 +2236,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "At 50 Hz an inductor has a reactance of 30 Ω and a capacitor has a reactance of 60 Ω. (a) Find the inductance and the capacitance. (b) At what frequency would these two, joined in series, be at resonance?",
     "solutionSteps": [
-      "[½ mark] X_L = 2πfL and X_C = 1/(2πfC), so L = X_L/(2πf) and C = 1/(2πfX_C).",
+      "[½ mark] \\(X_{L}\\) = 2πfL and \\(X_{C}\\) = 1/(2πfC), so L = \\(X_{L}\\)/(2πf) and C = 1/(2πf\\(X_{C}\\)).",
       "[½ mark] (a) L = 30/(2π × 50) = 0.0955 H and C = 1/(2π × 50 × 60) = 53.1 μF.",
-      "[½ mark] (b) At resonance X_L = X_C, i.e. f₀ = 1/(2π√(LC)); since X_L ∝ f and X_C ∝ 1/f, f₀ = f√(X_C/X_L).",
+      "[½ mark] (b) At resonance \\(X_{L}\\) = \\(X_{C}\\), i.e. f₀ = 1/(2π√(LC)); since \\(X_{L}\\) ∝ f and \\(X_{C}\\) ∝ 1/f, f₀ = f√(\\(X_{C}\\)/\\(X_{L}\\)).",
       "[½ mark] f₀ = 50 × √(60/30) = 70.7 Hz."
     ],
     "finalAnswer": "(a) L = 0.0955 H, C = 53.1 μF (b) 70.7 Hz",
@@ -2259,9 +2259,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A sinusoidal current of peak value 4.0 A and a steady square-wave current alternating between +4.0 A and −4.0 A are passed in turn through the same heater. (a) Find the rms value of each current. (b) Find the ratio of the heat produced in a long time by the sinusoidal current to that produced by the square-wave current.",
     "solutionSteps": [
-      "[½ mark] For a sinusoid Iᵣₘₛ = I₀/√2; for the square wave the magnitude is always 4.0 A, so its rms value is 4.0 A.",
+      "[½ mark] For a sinusoid \\(I_{\\mathrm{rms}}\\) = I₀/√2; for the square wave the magnitude is always 4.0 A, so its rms value is 4.0 A.",
       "[½ mark] (a) Sinusoid: 4.0/√2 = 2.83 A; square wave: 4.0 A.",
-      "[½ mark] (b) Heat H = Iᵣₘₛ² R t, so the ratio is (Iᵣₘₛ,1/Iᵣₘₛ,2)².",
+      "[½ mark] (b) Heat H = \\(I_{\\mathrm{rms}}\\)² R t, so the ratio is (\\(I_{\\mathrm{rms}}\\),1/\\(I_{\\mathrm{rms}}\\),2)².",
       "[½ mark] Ratio = (2.83/4.0)² = 1/2, so the sinusoidal current gives half the heat."
     ],
     "finalAnswer": "(a) 2.83 A and 4.0 A (b) 1 : 2",
@@ -2282,10 +2282,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A 50 Ω resistor and a pure inductor are joined in series across a 100 V (rms), 50 Hz supply, and the rms current is measured as 1.5 A. Find (a) the rms voltages across the resistor and across the inductor and (b) the inductance.",
     "solutionSteps": [
-      "[½ mark] V_R = IR, and since V_R and V_L are 90° apart, V² = V_R² + V_L².",
-      "[½ mark] (a) V_R = 1.5 × 50 = 75 V; V_L = √(100² − 75²) = 66.1 V.",
-      "[½ mark] (b) X_L = V_L/I and L = X_L/(2πf).",
-      "[½ mark] X_L = 66.1/1.5 = 44.1 Ω, so L = 44.1/(2π × 50) = 0.140 H."
+      "[½ mark] \\(V_{R}\\) = IR, and since \\(V_{R}\\) and \\(V_{L}\\) are 90° apart, V² = \\(V_{R}\\)² + \\(V_{L}\\)².",
+      "[½ mark] (a) \\(V_{R}\\) = 1.5 × 50 = 75 V; \\(V_{L}\\) = √(100² − 75²) = 66.1 V.",
+      "[½ mark] (b) \\(X_{L}\\) = \\(V_{L}\\)/I and L = \\(X_{L}\\)/(2πf).",
+      "[½ mark] \\(X_{L}\\) = 66.1/1.5 = 44.1 Ω, so L = 44.1/(2π × 50) = 0.140 H."
     ],
     "finalAnswer": "(a) 75 V and 66.1 V (b) 0.140 H",
     "isCompetencyBased": false,
@@ -2328,7 +2328,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A coil of resistance 5 Ω and reactance 12 Ω is connected to a 130 V (rms) ac supply. Find (a) the power factor and (b) the average power consumed.",
     "solutionSteps": [
-      "[½ mark] Z = √(R² + X_L²) and power factor cosφ = R/Z.",
+      "[½ mark] Z = √(R² + \\(X_{L}\\)²) and power factor cosφ = R/Z.",
       "[½ mark] (a) Z = √(5² + 12²) = 13 Ω, so cosφ = 5/13 = 0.385.",
       "[½ mark] (b) P = I²R, where I = V/Z.",
       "[½ mark] I = 130/13 = 10 A, so P = 10² × 5 = 500 W."
@@ -2400,7 +2400,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
       "[½ mark] The two voltages are 90° apart in phase, so the resultant amplitude is the phasor (not the arithmetic) sum: V₀ = √(V₁² + V₂²).",
       "[1 mark] (a) V₀ = √(30² + 40²) = 50 V.",
       "[½ mark] The rms value of a sinusoid is V₀/√2.",
-      "[1 mark] (b) Vᵣₘₛ = 50/√2 = 35.4 V."
+      "[1 mark] (b) \\(V_{\\mathrm{rms}}\\) = 50/√2 = 35.4 V."
     ],
     "finalAnswer": "(a) 50 V (b) 35.4 V",
     "isCompetencyBased": false,
@@ -2420,9 +2420,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two capacitors of 2 μF each are joined in series and connected across a 20 V (rms) source of frequency 500 Hz. Find (a) the total reactance of the combination and (b) the rms current.",
     "solutionSteps": [
-      "[½ mark] Capacitors in series: 1/C = 1/C₁ + 1/C₂, so C = 1 μF; reactance X_C = 1/(2πfC).",
-      "[1 mark] (a) X_C = 1/(2π × 500 × 1 × 10⁻⁶) = 318 Ω (equal to the sum of the two separate reactances).",
-      "[½ mark] I = V/X_C (no resistance in the circuit).",
+      "[½ mark] Capacitors in series: 1/C = 1/C₁ + 1/C₂, so C = 1 μF; reactance \\(X_{C}\\) = 1/(2πfC).",
+      "[1 mark] (a) \\(X_{C}\\) = 1/(2π × 500 × 1 × 10⁻⁶) = 318 Ω (equal to the sum of the two separate reactances).",
+      "[½ mark] I = V/\\(X_{C}\\) (no resistance in the circuit).",
       "[1 mark] (b) I = 20/318 = 62.8 mA."
     ],
     "finalAnswer": "(a) 318 Ω (b) 62.8 mA",
@@ -2443,10 +2443,10 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "In a series circuit at angular frequency ω the resistance is 15 Ω, the inductive reactance is 60 Ω and the capacitive reactance is 100 Ω. (a) Is the circuit predominantly inductive or capacitive? Find the impedance. (b) By what factor must ω be multiplied to bring the circuit to resonance?",
     "solutionSteps": [
-      "[½ mark] The nature depends on the sign of X_L − X_C; the impedance is Z = √(R² + (X_L − X_C)²).",
-      "[1 mark] (a) X_L − X_C = 60 − 100 = −40 Ω, which is negative, so the circuit is predominantly capacitive (current leads); Z = √(15² + 40²) = 42.7 Ω.",
-      "[½ mark] X_L ∝ ω and X_C ∝ 1/ω, so with ω → kω: X_L k = X_C/k at resonance.",
-      "[1 mark] (b) k² = X_C/X_L = 100/60, so k = 1.29."
+      "[½ mark] The nature depends on the sign of \\(X_{L}\\) − \\(X_{C}\\); the impedance is Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²).",
+      "[1 mark] (a) \\(X_{L}\\) − \\(X_{C}\\) = 60 − 100 = −40 Ω, which is negative, so the circuit is predominantly capacitive (current leads); Z = √(15² + 40²) = 42.7 Ω.",
+      "[½ mark] \\(X_{L}\\) ∝ ω and \\(X_{C}\\) ∝ 1/ω, so with ω → kω: \\(X_{L}\\) k = \\(X_{C}\\)/k at resonance.",
+      "[1 mark] (b) k² = \\(X_{C}\\)/\\(X_{L}\\) = 100/60, so k = 1.29."
     ],
     "finalAnswer": "(a) capacitive, Z = 42.7 Ω (b) 1.29",
     "isCompetencyBased": false,
@@ -2514,7 +2514,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] The emf is ε = −N dΦ/dt = N Φ₀ ω sin ωt, so ε₀ = NΦ₀ω.",
       "[1 mark] (a) ε₀ = 20 × 0.020 × 100π = 125.7 V.",
-      "[½ mark] εᵣₘₛ = ε₀/√2 = 88.9 V.",
+      "[½ mark] \\(ε_{\\mathrm{rms}}\\) = ε₀/√2 = 88.9 V.",
       "[1 mark] (b) ω = 100π rad s⁻¹, so f = ω/2π = 50 Hz."
     ],
     "finalAnswer": "(a) 125.7 V (b) 88.9 V (c) 50 Hz",
@@ -2559,7 +2559,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "questionText": "A voltage v = 100 sin ωt volts is applied to a circuit and the current is i = 2.0 sin(ωt − π/6) ampere. (a) Find the average power consumed and state whether the circuit is more inductive or capacitive. (b) Find the power delivered at the instant when v is at its peak.",
     "solutionSteps": [
       "[½ mark] (a) The current lags the voltage by φ = π/6, so the circuit is more inductive than capacitive.",
-      "[½ mark] The average power is P = Vᵣₘₛ Iᵣₘₛ cosφ = ½V₀I₀ cosφ.",
+      "[½ mark] The average power is P = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) cosφ = ½V₀I₀ cosφ.",
       "[1 mark] P = ½ × 100 × 2.0 × cos 30° = 86.6 W.",
       "[1 mark] (b) At that instant ωt = π/2, so p = vi = 100 × 2.0 sin(π/2 − π/6) = 100 × 2.0 × 0.866 = 173.2 W (this is not the average)."
     ],
@@ -2604,7 +2604,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An electrician tests a power-factor-correction capacitor bank on its own, connected to the 230 V, 50 Hz supply. A clamp meter shows an rms current of 7.2 A in the bank, but the shop's energy meter does not advance at all while the test runs.\n(i) Find the capacitance of the bank. [1 mark]\n(ii) Explain why the energy meter does not advance. [1 mark]\n(iii) Find the largest value of the instantaneous power p = vi delivered to the bank during a cycle. [1 mark]\n(iv) How many times each second does energy flow from the bank back into the supply? [1 mark]",
     "solutionSteps": [
-      "[1 mark] (i) X_C = V/I = 230/7.2 = 31.9 Ω, so C = 1/(2πfX_C) = 7.2/(2π × 50 × 230) = 99.6 μF (about 100 μF).",
+      "[1 mark] (i) \\(X_{C}\\) = V/I = 230/7.2 = 31.9 Ω, so C = 1/(2πf\\(X_{C}\\)) = 7.2/(2π × 50 × 230) = 99.6 μF (about 100 μF).",
       "[1 mark] (ii) In a capacitor the current leads the voltage by 90°, so the average power VI cos 90° = 0: the energy stored in one quarter-cycle is returned in the next, and the meter records only the average (true) power.",
       "[1 mark] (iii) p = V₀ sinωt × I₀ cosωt = ½V₀I₀ sin 2ωt, whose largest value is ½V₀I₀ = V(rms)I(rms) = 230 × 7.2 = 1656 W (about 1.66 kW).",
       "[1 mark] (iv) p varies at twice the supply frequency (100 Hz) and is negative for half of each of its cycles, so energy flows back into the supply 100 times each second."
@@ -2625,12 +2625,12 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A signal source of fixed voltage is connected to a resistor R = 1.0 kΩ in series with a capacitor C = 0.16 μF, and the output is taken across the capacitor. Two signals are tried, one of 100 Hz and one of 10 kHz.\n(i) Find the reactance of the capacitor at each frequency. [1 mark]\n(ii) Find the impedance of the circuit at each frequency. [1 mark]\n(iii) Find the fraction of the source voltage that appears across the capacitor at each frequency (the ratio X_C/Z). [1 mark]\n(iv) Which signal is passed on and which is blocked? [1 mark]",
+    "questionText": "A signal source of fixed voltage is connected to a resistor R = 1.0 kΩ in series with a capacitor C = 0.16 μF, and the output is taken across the capacitor. Two signals are tried, one of 100 Hz and one of 10 kHz.\n(i) Find the reactance of the capacitor at each frequency. [1 mark]\n(ii) Find the impedance of the circuit at each frequency. [1 mark]\n(iii) Find the fraction of the source voltage that appears across the capacitor at each frequency (the ratio \\(X_{C}\\)/Z). [1 mark]\n(iv) Which signal is passed on and which is blocked? [1 mark]",
     "solutionSteps": [
-      "[½ mark] X_C = 1/(2πfC) and Z = √(R² + X_C²).",
-      "[½ mark] (i) At 100 Hz, X_C = 9947 Ω; at 10 kHz, X_C = 99.5 Ω.",
+      "[½ mark] \\(X_{C}\\) = 1/(2πfC) and Z = √(R² + \\(X_{C}\\)²).",
+      "[½ mark] (i) At 100 Hz, \\(X_{C}\\) = 9947 Ω; at 10 kHz, \\(X_{C}\\) = 99.5 Ω.",
       "[1 mark] (ii) Z = 9997 Ω at 100 Hz and Z = 1005 Ω at 10 kHz.",
-      "[1 mark] (iii) The ratio X_C/Z is 0.995 at 100 Hz and 0.099 at 10 kHz.",
+      "[1 mark] (iii) The ratio \\(X_{C}\\)/Z is 0.995 at 100 Hz and 0.099 at 10 kHz.",
       "[1 mark] (iv) The 100 Hz signal appears almost entirely across the capacitor and is passed on; the 10 kHz signal is almost entirely dropped across the resistor, so it is blocked."
     ],
     "finalAnswer": "(i) 9947 Ω, 99.5 Ω (ii) 9997 Ω, 1005 Ω (iii) 0.995, 0.099 (iv) 100 Hz passed, 10 kHz blocked",
@@ -2674,9 +2674,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A welding transformer steps the 230 V mains down to 24 V. Its secondary carries a current of 120 A and its efficiency is 90%.\n(i) Find the output power. [1 mark]\n(ii) Find the input power. [1 mark]\n(iii) Find the current in the primary. [1 mark]\n(iv) Why does the secondary winding have to be made of very thick copper? [1 mark]",
     "solutionSteps": [
-      "[1 mark] (i) Pₒᵤₜ = VₛIₛ = 24 × 120 = 2880 W.",
-      "[1 mark] (ii) Pᵢₙ = Pₒᵤₜ/η = 2880/0.90 = 3200 W (320 W is lost).",
-      "[1 mark] (iii) Iₚ = Pᵢₙ/Vₚ = 3200/230 = 13.9 A.",
+      "[1 mark] (i) \\(P_{\\mathrm{out}}\\) = VₛIₛ = 24 × 120 = 2880 W.",
+      "[1 mark] (ii) \\(P_{\\mathrm{in}}\\) = \\(P_{\\mathrm{out}}\\)/η = 2880/0.90 = 3200 W (320 W is lost).",
+      "[1 mark] (iii) Iₚ = \\(P_{\\mathrm{in}}\\)/Vₚ = 3200/230 = 13.9 A.",
       "[1 mark] (iv) The secondary carries a very large current; thick wire has small resistance, which keeps the I²R loss and the heating of the winding small."
     ],
     "finalAnswer": "(i) 2880 W (ii) 3200 W (iii) 13.9 A (iv) to keep the I²R loss small at large current",
@@ -2721,9 +2721,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A series combination of a resistor R = 60 Ω and an unknown capacitor C is connected to a 120 V (rms), 100 Hz source. On a two-trace oscilloscope the voltage peaks of the source are seen to occur 1.5 ms after the corresponding peaks of the current.\n(a) Which of the two quantities is ahead in phase? Find the phase difference φ in degrees.\n(b) Find the capacitive reactance and hence the capacitance C.\n(c) Find the impedance of the circuit and the rms current.\n(d) Find the average power consumed and the power factor.",
     "solutionSteps": [
-      "[½ mark] Phase difference φ = 360° × f × (time delay); in an R–C circuit tanφ = X_C/R, and Z = √(R² + X_C²).",
+      "[½ mark] Phase difference φ = 360° × f × (time delay); in an R–C circuit tanφ = \\(X_{C}\\)/R, and Z = √(R² + \\(X_{C}\\)²).",
       "[1 mark] (a) The current peaks first, so the current leads the voltage (as in a capacitive circuit). φ = 360 × 100 × 0.0015 = 54°.",
-      "[1 mark] (b) X_C = R tanφ = 60 × tan 54° = 82.6 Ω, so C = 1/(2πfX_C) = 1/(2π × 100 × 82.6) = 19.3 μF.",
+      "[1 mark] (b) \\(X_{C}\\) = R tanφ = 60 × tan 54° = 82.6 Ω, so C = 1/(2πf\\(X_{C}\\)) = 1/(2π × 100 × 82.6) = 19.3 μF.",
       "[1 mark] (c) Z = √(60² + 82.6²) = 102 Ω, I = V/Z = 120/102 = 1.18 A.",
       "[1½ mark] (d) P = I²R = 1.18² × 60 = 82.9 W and cosφ = R/Z = 0.588 (check: cos 54° = 0.588)."
     ],
@@ -2808,7 +2808,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "4 : 1",
     "solutionSteps": [
-      "[1 mark] At resonance f₀ = 1/(2π√(LC)), so with C fixed L ∝ 1/f₀². L_P/L_Q = (200/100)² = 4, so the ratio is 4 : 1. (The equal peak heights show equal R.) Correct option: (A)"
+      "[1 mark] At resonance f₀ = 1/(2π√(LC)), so with C fixed L ∝ 1/f₀². \\(L_{P}\\)/\\(L_{Q}\\) = (200/100)² = 4, so the ratio is 4 : 1. (The equal peak heights show equal R.) Correct option: (A)"
     ],
     "finalAnswer": "4 : 1",
     "isCompetencyBased": true,
@@ -2866,7 +2866,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "a capacitor",
     "solutionSteps": [
-      "[1 mark] Brightness ∝ I², so I doubled (400/100 = 4 = 2²) when f doubled. Current ∝ f means X ∝ 1/f, which is a capacitor (X_C = 1/2πfC). An inductor would halve the current and a resistor would leave it unchanged. Correct option: (A)"
+      "[1 mark] Brightness ∝ I², so I doubled (400/100 = 4 = 2²) when f doubled. Current ∝ f means X ∝ 1/f, which is a capacitor (\\(X_{C}\\) = 1/2πfC). An inductor would halve the current and a resistor would leave it unchanged. Correct option: (A)"
     ],
     "finalAnswer": "a capacitor",
     "isCompetencyBased": true,
@@ -2893,7 +2893,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "0.50",
     "solutionSteps": [
-      "[1 mark] p = Vᵣₘₛ Iᵣₘₛ [cos φ − cos(2ωt − φ)] swings about the mean power is (150 − 50)/2 = 50 W and the half-swing Vᵣₘₛ Iᵣₘₛ = (150 + 50)/2 = 100 W. cos φ = Pₐᵥ/(Vᵣₘₛ Iᵣₘₛ) = 50/100 = 0.50. Correct option: (C)"
+      "[1 mark] p = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) [cos φ − cos(2ωt − φ)] swings about the mean power is (150 − 50)/2 = 50 W and the half-swing \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) = (150 + 50)/2 = 100 W. cos φ = \\(P_{\\mathrm{av}}\\)/(\\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\)) = 50/100 = 0.50. Correct option: (C)"
     ],
     "finalAnswer": "0.50",
     "isCompetencyBased": true,
@@ -2922,7 +2922,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "40 μF",
     "solutionSteps": [
-      "[1 mark] The voltage across the L–C pair is I|X_L − X_C|, which is zero only at resonance. So ω²LC = 1 and C = 1/(4π²f²L) = 1/(4π² × 2500 × 0.25) = 4.05 × 10⁻⁵ F = 40 μF. Correct option: (D)"
+      "[1 mark] The voltage across the L–C pair is I|\\(X_{L}\\) − \\(X_{C}\\)|, which is zero only at resonance. So ω²LC = 1 and C = 1/(4π²f²L) = 1/(4π² × 2500 × 0.25) = 4.05 × 10⁻⁵ F = 40 μF. Correct option: (D)"
     ],
     "finalAnswer": "40 μF",
     "isCompetencyBased": true,
@@ -3022,7 +3022,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) The time shift 2.5 ms is 2.5/20 of a period, so φ = (2.5/20) × 360° = 45°.",
       "[½ mark] The current peaks first, so the current leads: the load is capacitive.",
-      "[½ mark] (b) P = Vᵣₘₛ Iᵣₘₛ cos φ.",
+      "[½ mark] (b) P = \\(V_{\\mathrm{rms}}\\) \\(I_{\\mathrm{rms}}\\) cos φ.",
       "[1 mark] P = 100 × 2.0 × cos 45° = 141 W."
     ],
     "finalAnswer": "(a) 45°, current leads (capacitive) (b) 141 W",
@@ -3041,12 +3041,12 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a school experiment a source of rms voltage 20 V and adjustable frequency is joined to a resistor R = 20 Ω, a coil of negligible resistance and a capacitor, all in series. At three frequencies the current and the rms voltages across the three parts are read:\nf (Hz): 40, 50, 60\nI (A): 0.56, 1.00, 0.67\nV_R (V): 11.3, 20.0, 13.3\nV_L (V): 28.3, 62.8, 50.3\nV_C (V): 44.9, 63.6, 35.4\n(i) At which of the three frequencies is the circuit closest to resonance? Give the evidence.\n(ii) At 40 Hz, does the current lead or lag the source voltage? Give the evidence.\n(iii) Find the inductance of the coil from the 60 Hz readings.\n(iv) Find the capacitance from the 50 Hz readings.",
+    "questionText": "In a school experiment a source of rms voltage 20 V and adjustable frequency is joined to a resistor R = 20 Ω, a coil of negligible resistance and a capacitor, all in series. At three frequencies the current and the rms voltages across the three parts are read:\nf (Hz): 40, 50, 60\nI (A): 0.56, 1.00, 0.67\n\\(V_{R}\\) (V): 11.3, 20.0, 13.3\n\\(V_{L}\\) (V): 28.3, 62.8, 50.3\n\\(V_{C}\\) (V): 44.9, 63.6, 35.4\n(i) At which of the three frequencies is the circuit closest to resonance? Give the evidence.\n(ii) At 40 Hz, does the current lead or lag the source voltage? Give the evidence.\n(iii) Find the inductance of the coil from the 60 Hz readings.\n(iv) Find the capacitance from the 50 Hz readings.",
     "solutionSteps": [
-      "[1 mark] (i) 50 Hz: the current is largest there (1.00 A) and V_L ≈ V_C, so X_L ≈ X_C and the whole source voltage (20 V) appears across R.",
-      "[1 mark] (ii) At 40 Hz V_C (44.9 V) > V_L (28.3 V), so X_C > X_L: the circuit is capacitive and the current leads the voltage.",
-      "[1 mark] (iii) L = V_L/(I × 2πf) = 50.3/(0.67 × 2π × 60) = 0.20 H.",
-      "[1 mark] (iv) C = I/(2πf V_C) = 1.00/(2π × 50 × 63.6) = 5.0 × 10⁻⁵ F = 50 μF."
+      "[1 mark] (i) 50 Hz: the current is largest there (1.00 A) and \\(V_{L}\\) ≈ \\(V_{C}\\), so \\(X_{L}\\) ≈ \\(X_{C}\\) and the whole source voltage (20 V) appears across R.",
+      "[1 mark] (ii) At 40 Hz \\(V_{C}\\) (44.9 V) > \\(V_{L}\\) (28.3 V), so \\(X_{C}\\) > \\(X_{L}\\): the circuit is capacitive and the current leads the voltage.",
+      "[1 mark] (iii) L = \\(V_{L}\\)/(I × 2πf) = 50.3/(0.67 × 2π × 60) = 0.20 H.",
+      "[1 mark] (iv) C = I/(2πf \\(V_{C}\\)) = 1.00/(2π × 50 × 63.6) = 5.0 × 10⁻⁵ F = 50 μF."
     ],
     "finalAnswer": "(i) 50 Hz (ii) leads (capacitive) (iii) 0.20 H (iv) 50 μF",
     "isCompetencyBased": true,
@@ -3119,9 +3119,9 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A dimmer circuit connects a heater of resistance 100 Ω to the 50 Hz mains, v = 325 sin ωt, only from 90° to 180° and from 270° to 360° of each cycle; the voltage across the heater is zero for the rest of the cycle. (a) Find the rms voltage across the heater (use that the average of sin² over a quarter-cycle is ½). (b) Compare its power with the power at full mains (230 V rms).",
     "solutionSteps": [
-      "[½ mark] (a) Vᵣₘₛ = √(mean of v² over a cycle); the heater gets v only for half of each cycle, in quarter-cycles whose mean of v² is ½V₀².",
-      "[½ mark] Mean of v² = ½ × ½V₀² = ¼V₀², so Vᵣₘₛ = V₀/2 = 325/2 = 163 V.",
-      "[½ mark] (b) P = Vᵣₘₛ²/R.",
+      "[½ mark] (a) \\(V_{\\mathrm{rms}}\\) = √(mean of v² over a cycle); the heater gets v only for half of each cycle, in quarter-cycles whose mean of v² is ½V₀².",
+      "[½ mark] Mean of v² = ½ × ½V₀² = ¼V₀², so \\(V_{\\mathrm{rms}}\\) = V₀/2 = 325/2 = 163 V.",
+      "[½ mark] (b) P = \\(V_{\\mathrm{rms}}\\)²/R.",
       "[½ mark] Dimmed P = 163²/100 = 264 W; full P = 230²/100 = 529 W: the dimmer halves the power (ratio 1 : 2)."
     ],
     "finalAnswer": "(a) 163 V (b) 264 W compared with 529 W, half",
@@ -3165,12 +3165,12 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A touchscreen sensor uses a small capacitor in series with a resistor of 2.0 kΩ. An oscillator of 3.3 V (rms) at 1.0 MHz drives it. With no finger present the capacitance is 10 pF. A touching finger adds about 2.0 pF to it, which the controller detects as a change of the rms current.\n(i) Find the reactance of the capacitor with no finger.\n(ii) Find the rms current without the finger.\n(iii) Find the rms current with the finger present.\n(iv) By what percentage does the current rise on a touch? Explain why the current rises.",
     "solutionSteps": [
-      "[1 mark] (i) X_C = 1/(2πfC) = 1/(2π × 1.0 × 10⁶ × 10 × 10⁻¹²) = 1.59 × 10⁴ Ω = 15.9 kΩ.",
-      "[1 mark] (ii) Z = √(R² + X_C²) = √(2.0² + 15.9²) kΩ = 16.0 kΩ, so I = 3.3/16.0 × 10³ = 0.206 mA.",
-      "[1 mark] (iii) With C = 12 pF: X_C = 13.3 kΩ, Z = 13.4 kΩ and I = 3.3/13.4 × 10³ = 0.246 mA.",
-      "[1 mark] (iv) The rise is (0.246 − 0.206)/0.206 = 20%. The finger adds capacitance, so X_C = 1/(2πfC) falls, the impedance falls and the current rises."
+      "[1 mark] (i) \\(X_{C}\\) = 1/(2πfC) = 1/(2π × 1.0 × 10⁶ × 10 × 10⁻¹²) = 1.59 × 10⁴ Ω = 15.9 kΩ.",
+      "[1 mark] (ii) Z = √(R² + \\(X_{C}\\)²) = √(2.0² + 15.9²) kΩ = 16.0 kΩ, so I = 3.3/16.0 × 10³ = 0.206 mA.",
+      "[1 mark] (iii) With C = 12 pF: \\(X_{C}\\) = 13.3 kΩ, Z = 13.4 kΩ and I = 3.3/13.4 × 10³ = 0.246 mA.",
+      "[1 mark] (iv) The rise is (0.246 − 0.206)/0.206 = 20%. The finger adds capacitance, so \\(X_{C}\\) = 1/(2πfC) falls, the impedance falls and the current rises."
     ],
-    "finalAnswer": "(i) 15.9 kΩ (ii) 0.206 mA (iii) 0.246 mA (iv) 20%; extra C lowers X_C and the impedance",
+    "finalAnswer": "(i) 15.9 kΩ (ii) 0.206 mA (iii) 0.246 mA (iv) 20%; extra C lowers \\(X_{C}\\) and the impedance",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "ACC-touch-sensor"
@@ -3188,11 +3188,11 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "The flux through each turn of the 100-turn coil of a generator, measured at equal intervals during half a cycle, is:\nt (ms): 0, 2.5, 5.0, 7.5, 10.0\nΦ (mWb): 2.0, 1.4, 0.0, −1.4, −2.0\nThe period of the generator is 20 ms. (a) Find the average emf in each 2.5 ms interval (use ε = −NΔΦ/Δt). (b) In which interval or intervals is the average emf largest, and why does it have this value compared with the other intervals? (c) Using ε₀ = NΦ₀ω, find the peak emf. (d) Show that the average emf over the quarter cycle from 0 to 5.0 ms is 2/π of the peak emf. (e) The coil is rotated twice as fast. State what happens to the peak emf and to the period.",
     "solutionSteps": [
-      "[½ mark] (a) εₐᵥ = −N ΔΦ/Δt for each interval.",
+      "[½ mark] (a) \\(ε_{\\mathrm{av}}\\) = −N ΔΦ/Δt for each interval.",
       "[1 mark] 0–2.5 ms: 100 × 0.6 × 10⁻³/2.5 × 10⁻³ = +24 V; 2.5–5.0 ms: 100 × 1.4 × 10⁻³/2.5 × 10⁻³ = +56 V; 5.0–7.5 ms: +56 V; 7.5–10.0 ms: +24 V.",
       "[1 mark] (b) Largest in 2.5–5.0 ms and 5.0–7.5 ms (the intervals around Φ = 0, 56 V), because the flux changes fastest as the plane of the coil passes through the field direction, while near the maximum flux it changes slowly.",
       "[1 mark] (c) ω = 2π/0.020 = 314 rad s⁻¹, so ε₀ = 100 × 2.0 × 10⁻³ × 314 = 63 V.",
-      "[1 mark] (d) Over 0–5.0 ms: εₐᵥ = 100 × 2.0 × 10⁻³/5.0 × 10⁻³ = 40 V, and (2/π) × 63 = 40 V, so the average is 2/π of the peak.",
+      "[1 mark] (d) Over 0–5.0 ms: \\(ε_{\\mathrm{av}}\\) = 100 × 2.0 × 10⁻³/5.0 × 10⁻³ = 40 V, and (2/π) × 63 = 40 V, so the average is 2/π of the peak.",
       "[½ mark] (e) ε₀ ∝ ω, so the peak doubles to 126 V and the period halves to 10 ms."
     ],
     "finalAnswer": "(a) 24 V, 56 V, 56 V, 24 V (b) near Φ = 0 (c) 63 V (d) 40 V = (2/π) × 63 V (e) peak 126 V, period 10 ms",
@@ -3247,7 +3247,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "0.51",
     "solutionSteps": [
-      "[1 mark] The power is greatest, P = V²/R = 100 W, at resonance, where cos φ = 1 (so R = 100²/100 = 100 Ω). At any frequency P = V²cos²φ/R, so cos²φ = P/Pₘₐₓ = 26/100 and cos φ = 0.51. Correct option: (B)"
+      "[1 mark] The power is greatest, P = V²/R = 100 W, at resonance, where cos φ = 1 (so R = 100²/100 = 100 Ω). At any frequency P = V²cos²φ/R, so cos²φ = P/\\(P_{\\mathrm{max}}\\) = 26/100 and cos φ = 0.51. Correct option: (B)"
     ],
     "finalAnswer": "0.51",
     "isCompetencyBased": true,
@@ -3267,8 +3267,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A fan regulator of the capacitor type puts a capacitor of 2.0 μF in series with the fan on the 230 V, 50 Hz supply. Take the reactance of the capacitor to be much greater than the resistance of the fan. (a) Find the current in the fan. (b) If a resistor were used in series instead to give the same current, how much power would it waste as heat? How much does the capacitor waste?",
     "solutionSteps": [
-      "[½ mark] (a) X_C = 1/(2πfC) and I = V/X_C.",
-      "[½ mark] X_C = 1/(2π × 50 × 2.0 × 10⁻⁶) = 1.59 × 10³ Ω, so I = 230/1590 = 0.145 A.",
+      "[½ mark] (a) \\(X_{C}\\) = 1/(2πfC) and I = V/\\(X_{C}\\).",
+      "[½ mark] \\(X_{C}\\) = 1/(2π × 50 × 2.0 × 10⁻⁶) = 1.59 × 10³ Ω, so I = 230/1590 = 0.145 A.",
       "[½ mark] (b) A resistor giving the same current has R = 1590 Ω and wastes I²R = (0.145)² × 1590 = 33 W.",
       "[½ mark] An ideal capacitor wastes no power on average: its current is 90° out of phase with its voltage, so P = VI cos 90° = 0."
     ],
@@ -3319,8 +3319,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) At f = 0 the inductive reactance is zero, so R = V/I.",
       "[½ mark] R = 120/2.0 = 60 Ω.",
-      "[½ mark] (b) At 50 Hz Z = V/I = 120/1.2 = 100 Ω and X_L = √(Z² − R²).",
-      "[½ mark] X_L = √(100² − 60²) = 80 Ω, so L = X_L/2πf = 80/(2π × 50) = 0.25 H."
+      "[½ mark] (b) At 50 Hz Z = V/I = 120/1.2 = 100 Ω and \\(X_{L}\\) = √(Z² − R²).",
+      "[½ mark] \\(X_{L}\\) = √(100² − 60²) = 80 Ω, so L = \\(X_{L}\\)/2πf = 80/(2π × 50) = 0.25 H."
     ],
     "finalAnswer": "(a) 60 Ω (b) 0.25 H",
     "isCompetencyBased": true,
@@ -3342,12 +3342,12 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "In an audio amplifier a coupling capacitor of 1000 μF is placed in series with a loudspeaker of resistance 8.0 Ω. It blocks the steady dc level of the amplifier but passes the sound signal. The signal voltage is the same at all frequencies.\n(i) Find the reactance of the capacitor at 20 Hz.\n(ii) Find the impedance of the circuit at 20 Hz.\n(iii) Compare the current at 20 Hz with the current at a high frequency such as 5 kHz, where the capacitor's reactance is negligible.\n(iv) Why is the capacitor able to block the dc level but pass the signal?",
     "solutionSteps": [
-      "[1 mark] (i) X_C = 1/(2πfC) = 1/(2π × 20 × 1000 × 10⁻⁶) = 8.0 Ω.",
-      "[1 mark] (ii) Z = √(R² + X_C²) = √(8.0² + 8.0²) = 11.3 Ω.",
+      "[1 mark] (i) \\(X_{C}\\) = 1/(2πfC) = 1/(2π × 20 × 1000 × 10⁻⁶) = 8.0 Ω.",
+      "[1 mark] (ii) Z = √(R² + \\(X_{C}\\)²) = √(8.0² + 8.0²) = 11.3 Ω.",
       "[1 mark] (iii) At 5 kHz Z ≈ R = 8.0 Ω, so the ratio of currents is 8.0/11.3 = 0.71: the bass signal at 20 Hz is only 71% as strong.",
-      "[1 mark] (iv) For dc (f = 0) X_C = 1/(2πfC) is infinite, so no steady current flows, while for the varying signal X_C is finite and the capacitor charges and discharges, passing the alternating current."
+      "[1 mark] (iv) For dc (f = 0) \\(X_{C}\\) = 1/(2πfC) is infinite, so no steady current flows, while for the varying signal \\(X_{C}\\) is finite and the capacitor charges and discharges, passing the alternating current."
     ],
-    "finalAnswer": "(i) 8.0 Ω (ii) 11.3 Ω (iii) 0.71 (iv) X_C is infinite for dc",
+    "finalAnswer": "(i) 8.0 Ω (ii) 11.3 Ω (iii) 0.71 (iv) \\(X_{C}\\) is infinite for dc",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "ACC-coupling-capacitor"
@@ -3394,7 +3394,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     ],
     "answer": "600 Hz",
     "solutionSteps": [
-      "[1 mark] Equal currents mean equal |X_L − X_C|, with the circuit capacitive at one frequency and inductive at the other: ω₁L − 1/(ω₁C) = −(ω₂L − 1/(ω₂C)), which gives ω₁ω₂ = 1/(LC) = ω₀². So f₀ = √(400 × 900) = 600 Hz (not the average, 650 Hz). Correct option: (A)"
+      "[1 mark] Equal currents mean equal |\\(X_{L}\\) − \\(X_{C}\\)|, with the circuit capacitive at one frequency and inductive at the other: ω₁L − 1/(ω₁C) = −(ω₂L − 1/(ω₂C)), which gives ω₁ω₂ = 1/(LC) = ω₀². So f₀ = √(400 × 900) = 600 Hz (not the average, 650 Hz). Correct option: (A)"
     ],
     "finalAnswer": "600 Hz",
     "isCompetencyBased": true,
@@ -3556,8 +3556,8 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "A coil of inductance 50 mH and resistance 30 Ω is used to block high frequencies while letting mains-frequency current through. A 10 V (rms) source is connected across it, first at 50 Hz and then at 5.0 kHz. (a) Find the current at each frequency. (b) Compare the power taken from the source at the two frequencies, and explain why such a coil is called a choke for high-frequency signals.",
     "solutionSteps": [
-      "[½ mark] (a) X_L = 2πfL and Z = √(R² + X_L²), I = V/Z.",
-      "[1 mark] 50 Hz: X_L = 15.7 Ω, Z = 33.9 Ω, I = 0.295 A; 5.0 kHz: X_L = 1571 Ω, Z ≈ 1571 Ω, I = 6.37 mA.",
+      "[½ mark] (a) \\(X_{L}\\) = 2πfL and Z = √(R² + \\(X_{L}\\)²), I = V/Z.",
+      "[1 mark] 50 Hz: \\(X_{L}\\) = 15.7 Ω, Z = 33.9 Ω, I = 0.295 A; 5.0 kHz: \\(X_{L}\\) = 1571 Ω, Z ≈ 1571 Ω, I = 6.37 mA.",
       "[½ mark] (b) P = I²R.",
       "[1 mark] 50 Hz: 0.295² × 30 = 2.6 W; 5.0 kHz: (6.37 × 10⁻³)² × 30 = 1.2 mW, over 2000 times smaller. The reactance grows in proportion to f, so the coil passes low-frequency current but 'chokes off' high-frequency current."
     ],
@@ -3580,7 +3580,7 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) At resonance 2πf L = 1/(2πf C), so C = 1/(4π²f²L) = 1/(4π² × (85 × 10³)² × 40 × 10⁻⁶) = 87.6 nF.",
       "[1 mark] (ii) At resonance Z = R: I = 50/2.0 = 25 A and P = I²R = 1250 W.",
-      "[1 mark] (iii) X_L = 2π × 90 × 10³ × 40 × 10⁻⁶ = 22.6 Ω, X_C = 1/(2π × 90 × 10³ × 87.6 × 10⁻⁹) = 20.2 Ω, Z = √(2.0² + 2.4²) = 3.16 Ω, so I = 50/3.16 = 15.8 A.",
+      "[1 mark] (iii) \\(X_{L}\\) = 2π × 90 × 10³ × 40 × 10⁻⁶ = 22.6 Ω, \\(X_{C}\\) = 1/(2π × 90 × 10³ × 87.6 × 10⁻⁹) = 20.2 Ω, Z = √(2.0² + 2.4²) = 3.16 Ω, so I = 50/3.16 = 15.8 A.",
       "[1 mark] (iv) At resonance the reactances cancel, the impedance is least and the power factor is 1, so the largest current and power are obtained from a given drive voltage."
     ],
     "finalAnswer": "(i) 87.6 nF (ii) 25 A, 1250 W (iii) 15.8 A (iv) least impedance, power factor 1, largest current",
@@ -3598,17 +3598,17 @@ export const C12P_ALTERNATING_CURRENT_AUTHORED: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "For an inductor and a capacitor that are to be used in a series LCR circuit with a 40 Ω resistor, a student measures their reactances at four frequencies:\nf (Hz): 250, 500, 1000, 2000\nX_L (Ω): 15.7, 31.4, 62.8, 125.7\nX_C (Ω): 251, 125.7, 62.8, 31.4\n(a) Show from the table how each reactance depends on frequency, and find L and C.\n(b) Find the resonant frequency of the series circuit.\n(c) At 500 Hz, find the impedance of the circuit and state whether the current leads or lags the source voltage.\n(d) The source gives 12 V (rms). Find the current and the power at resonance.\n(e) Compare the impedance at 2000 Hz with that at 500 Hz and explain the result.",
+    "questionText": "For an inductor and a capacitor that are to be used in a series LCR circuit with a 40 Ω resistor, a student measures their reactances at four frequencies:\nf (Hz): 250, 500, 1000, 2000\n\\(X_{L}\\) (Ω): 15.7, 31.4, 62.8, 125.7\n\\(X_{C}\\) (Ω): 251, 125.7, 62.8, 31.4\n(a) Show from the table how each reactance depends on frequency, and find L and C.\n(b) Find the resonant frequency of the series circuit.\n(c) At 500 Hz, find the impedance of the circuit and state whether the current leads or lags the source voltage.\n(d) The source gives 12 V (rms). Find the current and the power at resonance.\n(e) Compare the impedance at 2000 Hz with that at 500 Hz and explain the result.",
     "solutionSteps": [
-      "[½ mark] (a) X_L doubles when f doubles (X_L = 2πfL ∝ f) and X_C halves (X_C = 1/(2πfC) ∝ 1/f).",
-      "[½ mark] L = X_L/(2πf) = 62.8/(2π × 1000) = 10 mH and C = 1/(2πfX_C) = 1/(2π × 1000 × 62.8) = 2.53 μF.",
-      "[1 mark] (b) Resonance is where X_L = X_C: the table gives 62.8 Ω for both at 1000 Hz, so f₀ = 1000 Hz (check: 1/(2π√(LC)) = 1.00 kHz).",
-      "[½ mark] (c) Z = √(R² + (X_L − X_C)²).",
-      "[½ mark] Z = √(40² + (31.4 − 125.7)²) = 102 Ω; X_C > X_L, so the circuit is capacitive and the current leads the voltage.",
+      "[½ mark] (a) \\(X_{L}\\) doubles when f doubles (\\(X_{L}\\) = 2πfL ∝ f) and \\(X_{C}\\) halves (\\(X_{C}\\) = 1/(2πfC) ∝ 1/f).",
+      "[½ mark] L = \\(X_{L}\\)/(2πf) = 62.8/(2π × 1000) = 10 mH and C = 1/(2πf\\(X_{C}\\)) = 1/(2π × 1000 × 62.8) = 2.53 μF.",
+      "[1 mark] (b) Resonance is where \\(X_{L}\\) = \\(X_{C}\\): the table gives 62.8 Ω for both at 1000 Hz, so f₀ = 1000 Hz (check: 1/(2π√(LC)) = 1.00 kHz).",
+      "[½ mark] (c) Z = √(R² + (\\(X_{L}\\) − \\(X_{C}\\))²).",
+      "[½ mark] Z = √(40² + (31.4 − 125.7)²) = 102 Ω; \\(X_{C}\\) > \\(X_{L}\\), so the circuit is capacitive and the current leads the voltage.",
       "[1 mark] (d) At resonance Z = R: I = 12/40 = 0.30 A and P = I²R = 0.09 × 40 = 3.6 W.",
-      "[1 mark] (e) At 2000 Hz, X_L − X_C = 125.7 − 31.4 = 94.3 Ω, the same size as at 500 Hz but with X_L larger, so Z is again 102 Ω, now inductive (current lags). 500 Hz and 2000 Hz are equally far from 1000 Hz on a ratio scale (500 × 2000 = 1000²)."
+      "[1 mark] (e) At 2000 Hz, \\(X_{L}\\) − \\(X_{C}\\) = 125.7 − 31.4 = 94.3 Ω, the same size as at 500 Hz but with \\(X_{L}\\) larger, so Z is again 102 Ω, now inductive (current lags). 500 Hz and 2000 Hz are equally far from 1000 Hz on a ratio scale (500 × 2000 = 1000²)."
     ],
-    "finalAnswer": "(a) X_L ∝ f, X_C ∝ 1/f; L = 10 mH, C = 2.53 μF (b) 1000 Hz (c) 102 Ω, current leads (d) 0.30 A, 3.6 W (e) the same, 102 Ω, but inductive",
+    "finalAnswer": "(a) \\(X_{L}\\) ∝ f, \\(X_{C}\\) ∝ 1/f; L = 10 mH, C = 2.53 μF (b) 1000 Hz (c) 102 Ω, current leads (d) 0.30 A, 3.6 W (e) the same, 102 Ω, but inductive",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   }

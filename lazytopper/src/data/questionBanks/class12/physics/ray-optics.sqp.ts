@@ -282,7 +282,7 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
       "[1 mark] 1. (b) critical angle with respect to air is too small",
       "[1 mark] 2. (a) 2.42: μ = 1/sin 24.4° ≈ 2.42",
       "[1 mark] 3. (c) high refractive index",
-      "[1 mark] 4. (d) increase: sin C = μ_liquid/μ_diamond rises with μ_liquid",
+      "[1 mark] 4. (d) increase: sin C = \\(μ_{\\mathrm{liquid}}\\)/\\(μ_{\\mathrm{diamond}}\\) rises with \\(μ_{\\mathrm{liquid}}\\)",
       "[0 mark] 5. (d) less than first (optional fifth part; attempt any four)"
     ],
     "finalAnswer": "1-b, 2-a, 3-c, 4-d, 5-d",
@@ -395,9 +395,9 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "The focal length of a convex lens made of glass of refractive index (1.5) is 20 cm. What will be its new focal length when placed in a medium of refractive index 1.25? Is focal length positive or negative? What does it signify?",
     "solutionSteps": [
-      "[½ mark] In air: 1/f = (ₐμ_g − 1)(1/R₁ − 1/R₂), f = +20 cm",
-      "[½ mark] In the medium: 1/f' = (ₘμ_g − 1)(1/R₁ − 1/R₂)",
-      "[1 mark] f'/f = (1.5 − 1)/(1.2 − 1) = 2.5, where ₘμ_g = 1.5/1.25 = 1.2; f' = 2.5 × 20 = +50 cm",
+      "[½ mark] In air: 1/f = (ₐ\\(μ_{g}\\) − 1)(1/R₁ − 1/R₂), f = +20 cm",
+      "[½ mark] In the medium: 1/f' = (ₘ\\(μ_{g}\\) − 1)(1/R₁ − 1/R₂)",
+      "[1 mark] f'/f = (1.5 − 1)/(1.2 − 1) = 2.5, where ₘ\\(μ_{g}\\) = 1.5/1.25 = 1.2; f' = 2.5 × 20 = +50 cm",
       "[½ mark] Focal length is positive",
       "[½ mark] It signifies that the convex lens still behaves as a converging lens in the medium"
     ],
@@ -416,13 +416,13 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "CASE STUDY: MIRAGE IN DESERTS\nTo a distant observer, the light appears to be coming from somewhere below the ground. The observer naturally assumes that light is being reflected from the ground, say, by a pool of water near the tall object. Such inverted images of distant tall objects cause an optical illusion to the observer. This phenomenon is called mirage. This type of mirage is especially common in hot deserts. Based on the above facts, answer the following questions:\n(a) Which of the following phenomena is prominently involved in the formation of mirage in deserts? (i) Refraction, Total internal Reflection (ii) Dispersion and Refraction (iii) Dispersion and scattering of light (iv) Total internal Reflection and diffraction.\n(b) A diver at a depth 12 m inside water (ₐμ_w = 4/3) sees the sky in a cone of semi-vertical angle (i) sin⁻¹(4/3) (ii) tan⁻¹(4/3) (iii) sin⁻¹(3/4) (iv) 90°\n(c) In an optical fibre, if n₁ and n₂ are the refractive indices of the core and cladding, then which among the following, would be a correct equation? (i) n₁ < n₂ (ii) n₁ = n₂ (iii) n₁ << n₂ (iv) n₁ > n₂\n(d) A diamond is immersed in such a liquid which has its refractive index with respect to air as greater than the refractive index of water with respect to air. Then the critical angle of diamond-liquid interface as compared to critical angle of diamond-water interface will (i) depend on the nature of the liquid only (ii) decrease (iii) remain the same (iv) increase.\n(e) The following figure shows a cross-section of a 'light pipe' made of a glass fiber of refractive index 1.68. The outer covering of the pipe is made of a material of refractive index 1.44. What is the range of the angles of the incident rays with the axis of the pipe for the following phenomena to occur. (i) 0 < i < 90° (ii) 0 < i < 60° (iii) 0 < i < 45° (iv) 0 < i < 30°",
+    "questionText": "CASE STUDY: MIRAGE IN DESERTS\nTo a distant observer, the light appears to be coming from somewhere below the ground. The observer naturally assumes that light is being reflected from the ground, say, by a pool of water near the tall object. Such inverted images of distant tall objects cause an optical illusion to the observer. This phenomenon is called mirage. This type of mirage is especially common in hot deserts. Based on the above facts, answer the following questions:\n(a) Which of the following phenomena is prominently involved in the formation of mirage in deserts? (i) Refraction, Total internal Reflection (ii) Dispersion and Refraction (iii) Dispersion and scattering of light (iv) Total internal Reflection and diffraction.\n(b) A diver at a depth 12 m inside water (ₐ\\(μ_{w}\\) = 4/3) sees the sky in a cone of semi-vertical angle (i) sin⁻¹(4/3) (ii) tan⁻¹(4/3) (iii) sin⁻¹(3/4) (iv) 90°\n(c) In an optical fibre, if n₁ and n₂ are the refractive indices of the core and cladding, then which among the following, would be a correct equation? (i) n₁ < n₂ (ii) n₁ = n₂ (iii) n₁ << n₂ (iv) n₁ > n₂\n(d) A diamond is immersed in such a liquid which has its refractive index with respect to air as greater than the refractive index of water with respect to air. Then the critical angle of diamond-liquid interface as compared to critical angle of diamond-water interface will (i) depend on the nature of the liquid only (ii) decrease (iii) remain the same (iv) increase.\n(e) The following figure shows a cross-section of a 'light pipe' made of a glass fiber of refractive index 1.68. The outer covering of the pipe is made of a material of refractive index 1.44. What is the range of the angles of the incident rays with the axis of the pipe for the following phenomena to occur. (i) 0 < i < 90° (ii) 0 < i < 60° (iii) 0 < i < 45° (iv) 0 < i < 30°",
     "solutionSteps": [
       "[1 mark] (a) Option (i): refraction and total internal reflection are involved in a mirage",
       "[1 mark] (b) Option (iii): sin⁻¹(3/4); the cone semi-angle equals the critical angle, sin C = 1/μ = 3/4",
       "[1 mark] (c) Option (iv): n₁ > n₂; the core must have a higher refractive index than the cladding for total internal reflection",
-      "[1 mark] (d) Option (iv): increase; sin C = μ_liquid/μ_diamond and μ_liquid > μ_water, so the critical angle is larger",
-      "[1 mark] (e) Option (ii): sin C = 1.44/1.68 = 0.857, C ≈ 59°, r_max = 90° − 59° = 31°; sin i_max = 1.68 sin 31° = 0.866, so i_max = 60°; rays with 0 < i < 60° undergo TIR"
+      "[1 mark] (d) Option (iv): increase; sin C = \\(μ_{\\mathrm{liquid}}\\)/\\(μ_{\\mathrm{diamond}}\\) and \\(μ_{\\mathrm{liquid}}\\) > \\(μ_{\\mathrm{water}}\\), so the critical angle is larger",
+      "[1 mark] (e) Option (ii): sin C = 1.44/1.68 = 0.857, C ≈ 59°, \\(r_{\\mathrm{max}}\\) = 90° − 59° = 31°; sin \\(i_{\\mathrm{max}}\\) = 1.68 sin 31° = 0.866, so \\(i_{\\mathrm{max}}\\) = 60°; rays with 0 < i < 60° undergo TIR"
     ],
     "finalAnswer": "(a) i; (b) iii; (c) iv; (d) iv; (e) ii",
     "isCompetencyBased": true,
@@ -446,8 +446,8 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     "questionText": "A biconvex lens made of a transparent material of refractive index 1.25 is immersed in water of refractive index 1.33. Will the lens behave as a converging or a diverging lens? Justify your answer.",
     "solutionSteps": [
       "[½ mark] 1/f = (μ − 1)(1/R₁ − 1/R₂) in air",
-      "[½ mark] In a medium: 1/f = (μ_lens/μ_medium − 1)(1/R₁ − 1/R₂)",
-      "[½ mark] μ_lens/μ_water = 1.25/1.33 = 0.94 (<1), so (μ_lens/μ_water − 1) is negative",
+      "[½ mark] In a medium: 1/f = (\\(μ_{\\mathrm{lens}}\\)/\\(μ_{\\mathrm{medium}}\\) − 1)(1/R₁ − 1/R₂)",
+      "[½ mark] \\(μ_{\\mathrm{lens}}\\)/\\(μ_{\\mathrm{water}}\\) = 1.25/1.33 = 0.94 (<1), so (\\(μ_{\\mathrm{lens}}\\)/\\(μ_{\\mathrm{water}}\\) − 1) is negative",
       "[½ mark] Hence f is negative: the lens behaves as a diverging lens"
     ],
     "finalAnswer": "Diverging lens (relative refractive index 0.94 < 1)",
@@ -614,10 +614,10 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
       "[1 mark] (A) The angle of deviation is the angle by which a light ray is deviated from its original direction after passing through a prism.",
       "[1 mark] (B) Diagram: Triangular prism ABC showing incident ray, refracted ray PQ, emergent ray, normals N₁ and N₂ meeting at O, angles i, r₁, r₂, e, prism angle A, and deviation angle δ at D. In quadrilateral APOQ, A + ∠O = 180°; in △OPQ, r₁ + r₂ + ∠O = 180°.",
       "[1 mark] In △DPQ, exterior angle δ = (i − r₁) + (e − r₂) = (i + e) − (r₁ + r₂).",
-      "[1 mark] From the first two equations, A = r₁ + r₂; substituting gives δ = (i + e) − A, i.e., A + δ = i + e. At minimum deviation (i = e), A + δ_m = 2i.",
-      "[1 mark] (C) At minimum deviation δ_m: i = e and r₁ = r₂ = r (or the refracted ray inside the prism is parallel to the base BC)."
+      "[1 mark] From the first two equations, A = r₁ + r₂; substituting gives δ = (i + e) − A, i.e., A + δ = i + e. At minimum deviation (i = e), A + \\(δ_{m}\\) = 2i.",
+      "[1 mark] (C) At minimum deviation \\(δ_{m}\\): i = e and r₁ = r₂ = r (or the refracted ray inside the prism is parallel to the base BC)."
     ],
-    "finalAnswer": "(A) Angle between incident and emergent rays; (B) A + δ = i + e, at minimum deviation A + δ_m = 2i; (C) i = e and r₁ = r₂",
+    "finalAnswer": "(A) Angle between incident and emergent rays; (B) A + δ = i + e, at minimum deviation A + \\(δ_{m}\\) = 2i; (C) i = e and r₁ = r₂",
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q32(II)",
     "solutionFigureSpec": "Triangular glass prism ABC of refractive index μ, incident ray hitting face AB at P with angle of incidence i, refracted ray PQ inside prism with angles r₁ and r₂ to normals N₁ and N₂ (which meet at O), emergent ray leaving face AC at Q with angle of emergence e; extended incident and emergent rays meet at D forming angle of deviation δ."
@@ -642,7 +642,7 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     ],
     "answer": "both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
     "solutionSteps": [
-      "[1 mark] Option A: Both A and R are true and R explains A because in water the relative refractive index μ_lens/μ_medium decreases, so (μ_lens/μ_medium − 1) decreases and f increases."
+      "[1 mark] Option A: Both A and R are true and R explains A because in water the relative refractive index \\(μ_{\\mathrm{lens}}\\)/\\(μ_{\\mathrm{medium}}\\) decreases, so (\\(μ_{\\mathrm{lens}}\\)/\\(μ_{\\mathrm{medium}}\\) − 1) decreases and f increases."
     ],
     "finalAnswer": "A. both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
     "isCompetencyBased": false,
@@ -661,8 +661,8 @@ export const C12P_RAY_OPTICS_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A diamond has a refractive index of 2.42.\nI. A ray of light inside the diamond strikes the surface at an angle of incidence of 30°. State whether it will undergo refraction or total internal reflection.\nII. Explain why diamonds sparkle when cut properly.",
     "solutionSteps": [
-      "[1 mark] I. For diamond (μ = 2.42), critical angle θ_c = sin⁻¹(1/2.42) ≈ 24.4° < 30°.",
-      "[1 mark] Since the angle of incidence 30° > θ_c, the ray undergoes Total Internal Reflection (TIR) inside the diamond.",
+      "[1 mark] I. For diamond (μ = 2.42), critical angle \\(θ_{c}\\) = sin⁻¹(1/2.42) ≈ 24.4° < 30°.",
+      "[1 mark] Since the angle of incidence 30° > \\(θ_{c}\\), the ray undergoes Total Internal Reflection (TIR) inside the diamond.",
       "[1 mark] II. A well-cut diamond has facets angled such that light entering it strikes internal faces at angles greater than the critical angle, undergoing multiple total internal reflections instead of escaping, which makes it sparkle."
     ],
     "finalAnswer": "I. Total Internal Reflection (TIR); II. Multiple TIR due to small critical angle and properly angled facets.",

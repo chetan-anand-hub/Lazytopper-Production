@@ -40,7 +40,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR: C12PRow[] = [
     "bloomSkill": "Analysing",
     "questionText": "Consider a sphere of radius R with charge density distributed as ρ(r) = kr for r ≤ R, and ρ(r) = 0 for r > R. (a) Find the electric field at all points r. (b) Suppose the total charge on the sphere is 2e where e is the electron charge. Where can two protons be embedded such that the force on each of them is zero? Assume that the introduction of the proton does not alter the negative charge distribution.",
     "solutionSteps": [
-      "[1 mark] (a) The field is radial. For r < R, a Gaussian sphere of radius r encloses ∫₀ʳ kr′·4πr′² dr′ = πkr⁴, so E·4πr² = πkr⁴/ε₀ and E = kr²/(4ε₀).",
+      "[1 mark] (a) The field is radial. For r < R, a Gaussian sphere of radius r encloses \\(\\int_{0}^{r}\\) kr′·4πr′² dr′ = πkr⁴, so E·4πr² = πkr⁴/ε₀ and E = kr²/(4ε₀).",
       "[1 mark] For r > R the enclosed charge is πkR⁴: E·4πr² = πkR⁴/ε₀, so E = kR⁴/(4ε₀r²), radially.",
       "[1 mark] (b) The total charge is πkR⁴, which is −2e here, so k = −2e/(πR⁴). The two protons must sit on a diameter, on opposite sides of the centre, at the same distance r.",
       "[1 mark] Force on one proton: attraction by the distribution eE = e·2e r²/(4πε₀R⁴) inwards, and repulsion by the other proton e²/(4πε₀(2r)²) outwards.",
@@ -719,7 +719,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_EXEMPLAR: C12PRow[] = [
     "questionText": "If the total charge enclosed by a surface is zero, does it imply that the electric field everywhere on the surface is zero? Conversely, if the electric field everywhere on a surface is zero, does it imply that the net charge inside is zero?",
     "solutionSteps": [
       "[1 mark] Zero enclosed charge only makes the net flux zero; the field due to outside charges can be non-zero on the surface, so the first answer is no.",
-      "[1 mark] If E = 0 at every point of the surface, ∮ E · dS = 0, so by Gauss's law q_enclosed = 0: the converse is true."
+      "[1 mark] If E = 0 at every point of the surface, ∮ E · dS = 0, so by Gauss's law \\(q_{\\mathrm{enclosed}}\\) = 0: the converse is true."
     ],
     "finalAnswer": "No, the field on the surface need not be zero (only the net flux is zero); the converse is true: E = 0 everywhere on the surface gives zero flux, so the net charge inside is zero.",
     "isCompetencyBased": false,

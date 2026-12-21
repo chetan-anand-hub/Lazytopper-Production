@@ -592,13 +592,13 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a bubble chamber with a uniform magnetic field perpendicular to the page, a singly charged particle leaves a spiral track whose radius decreases along its path. (a) Why does the radius decrease? (b) The radii of two successive turns are 8 cm and 6 cm. Find the ratio of the kinetic energy of the particle at the first turn to that at the second.",
+    "questionText": "In a bubble chamber with a uniform magnetic field perpendicular to the page, a singly charged particle leaves a spiral track whose radius decreases along its path. (a) Why does the radius decrease? (b) The radii of two successive turns are 10 cm and 8 cm. Find the ratio of the kinetic energy of the particle at the first turn to that at the second.",
     "solutionSteps": [
       "[1 mark] (a) The particle loses energy by ionising the liquid, so its speed falls; since r = mv/(qB) with q and B fixed, r decreases as v decreases.",
       "[½ mark] (b) v = qBr/m, so KE = ½mv² = q²B²r²/(2m): KE ∝ r².",
-      "[½ mark] KE₁ : KE₂ = (8/6)² = 16/9 ≈ 1.78."
+      "[½ mark] KE₁ : KE₂ = (10/8)² = 25/16 ≈ 1.56."
     ],
-    "finalAnswer": "(b) KE₁ : KE₂ = 16/9 ≈ 1.78",
+    "finalAnswer": "(b) KE₁ : KE₂ = 25/16 ≈ 1.56",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1098,7 +1098,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "questionText": "The armature of a small DC motor is a rectangular coil of 50 turns, each measuring 8 cm × 5 cm, carrying a current of 3 A in a uniform magnetic field of 0.2 T. A commutator reverses the current in the coil every half revolution.\n(i) Find the magnetic moment of the coil.\n(ii) Find the maximum torque on the coil.\n(iii) Find the torque when the plane of the coil makes 30° with the field.\n(iv) Why is the commutator needed?",
     "solutionSteps": [
       "[1 mark] (i) m = NIA = 50 × 3 × 0.004 = 0.6 A m².",
-      "[1 mark] (ii) τₘₐₓ = mB = 0.6 × 0.2 = 0.12 N m (plane parallel to the field).",
+      "[1 mark] (ii) \\(τ_{\\mathrm{max}}\\) = mB = 0.6 × 0.2 = 0.12 N m (plane parallel to the field).",
       "[1 mark] (iii) The normal makes 60° with B: τ = mB sin 60° = 0.104 N m.",
       "[1 mark] (iv) Without reversal the torque would change sign once the plane passes the perpendicular position and the coil would oscillate; reversing the current each half turn keeps the torque in the same sense so the coil rotates continuously."
     ],
@@ -1383,7 +1383,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     ],
     "answer": "+z direction",
     "solutionSteps": [
-      "[1 mark] F = I L × B with L along +ŷ and B along −x̂: ŷ × (−x̂) = −(ŷ × x̂) = −(−ẑ) = +ẑ, so the force is along +z. Correct option: (C)"
+      "[1 mark] F = I L × B with L along +ŷ and B along −x̂: ŷ × (−x̂) = −(ŷ × x̂) = −(−ẑ) = +ẑ, so the force is along +z. Correct option: (C)"
     ],
     "finalAnswer": "+z direction",
     "isCompetencyBased": false,
@@ -1491,7 +1491,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     ],
     "answer": "1/20",
     "solutionSteps": [
-      "[1 mark] The galvanometer and shunt share the same potential difference, so currents are in inverse ratio of resistances: I_G : I_S = (G/19) : G = 1 : 19, so I_G is 1/20 of the total, i.e. the range is extended 20 times. Correct option: (A)"
+      "[1 mark] The galvanometer and shunt share the same potential difference, so currents are in inverse ratio of resistances: \\(I_{G}\\) : \\(I_{S}\\) = (G/19) : G = 1 : 19, so \\(I_{G}\\) is 1/20 of the total, i.e. the range is extended 20 times. Correct option: (A)"
     ],
     "finalAnswer": "1/20",
     "isCompetencyBased": false,
@@ -1891,7 +1891,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) F(E) = qE = −eE.",
       "[½ mark] |F(E)| = 1.6 × 10⁻¹⁹ × 5000 = 8 × 10⁻¹⁶ N, along −y.",
-      "[½ mark] F(B) = q(v × B) = −e vB (x̂ × ẑ) = +evB ŷ.",
+      "[½ mark] F(B) = q(v × B) = −e vB (x̂ × ẑ) = +evB ŷ.",
       "[½ mark] |F(B)| = 1.6 × 10⁻¹⁹ × 4 × 10⁵ × 0.02 = 1.28 × 10⁻¹⁵ N, along +y.",
       "[1 mark] (b) Net force = 1.28 × 10⁻¹⁵ − 8 × 10⁻¹⁶ = 4.8 × 10⁻¹⁶ N, along +y."
     ],
@@ -1984,7 +1984,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A galvanometer of resistance 30 Ω gives full-scale deflection for 5 mA. A shunt of manganin wire (resistivity 4.8 × 10⁻⁷ Ω m, diameter 0.5 mm) is to convert it to an ammeter of range 0–2 A. Find (a) the shunt resistance and (b) the length of wire needed.",
     "solutionSteps": [
-      "[½ mark] (a) I_g G = (I − I_g)S ⇒ S = I_gG/(I − I_g).",
+      "[½ mark] (a) I_g G = (I − I_g)S ⇒ S = \\(I_{g}\\)G/(I − I_g).",
       "[½ mark] S = 0.005 × 30/(2 − 0.005) = 0.0752 Ω.",
       "[1 mark] Cross-section A = πd²/4 = 1.96 × 10⁻⁷ m².",
       "[½ mark] (b) S = ρl/A ⇒ l = SA/ρ.",
@@ -2484,7 +2484,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     ],
     "answer": "16 : 15",
     "solutionSteps": [
-      "[1 mark] B = μ₀NI/(2r) ∝ NI/r. For X: 20 × 1.0/0.05 = 400. For Y: 10 × 1.5/0.04 = 375. B_X : B_Y = 400 : 375 = 16 : 15. Correct option: (C)"
+      "[1 mark] B = μ₀NI/(2r) ∝ NI/r. For X: 20 × 1.0/0.05 = 400. For Y: 10 × 1.5/0.04 = 375. \\(B_{X}\\) : \\(B_{Y}\\) = 400 : 375 = 16 : 15. Correct option: (C)"
     ],
     "finalAnswer": "16 : 15",
     "isCompetencyBased": false,
@@ -2700,7 +2700,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     ],
     "answer": "positively charged",
     "solutionSteps": [
-      "[1 mark] For a particle moving along +x with B along −z, F = qv × B points along +y (upward) when q is positive since x̂ × (−ẑ) = +ŷ. The particle curves upward, so its charge is positive. Correct option: (A)"
+      "[1 mark] For a particle moving along +x with B along −z, F = qv × B points along +y (upward) when q is positive since x̂ × (−ẑ) = +ŷ. The particle curves upward, so its charge is positive. Correct option: (A)"
     ],
     "finalAnswer": "positively charged",
     "isCompetencyBased": true,
@@ -3054,7 +3054,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "questionText": "A wire carrying 6 A runs from the origin 0.3 m along the +x-axis and then 0.4 m along the +y-axis. The x- and y-axes lie in the plane of the paper and a uniform field of 0.5 T acts along +z, out of the page. Find the force on each of the two arms and the magnitude and direction of the resultant force on the wire.",
     "solutionSteps": [
       "[½ mark] F = I (l × B), of magnitude BIl for l ⟂ B.",
-      "[½ mark] Arm along +x: F = 0.5 × 6 × 0.3 = 0.9 N along −y (x̂ × ẑ = −ŷ). Arm along +y: F = 0.5 × 6 × 0.4 = 1.2 N along +x (ŷ × ẑ = x̂).",
+      "[½ mark] Arm along +x: F = 0.5 × 6 × 0.3 = 0.9 N along −y (x̂ × ẑ = −ŷ). Arm along +y: F = 0.5 × 6 × 0.4 = 1.2 N along +x (ŷ × ẑ = x̂).",
       "[½ mark] Resultant = √(0.9² + 1.2²) = 1.5 N.",
       "[½ mark] Direction: 36.9° below the +x-axis. This equals BI × (distance between the ends, 0.5 m) as expected."
     ],
@@ -3353,7 +3353,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "questionText": "A flat coil of 100 turns and area 24 cm² hangs in a uniform field of 0.25 T. The graph shows the torque τ on the coil, for a steady current, as the angle θ between the normal to the coil and the field is varied from 0° to 180°; the peak torque is 0.06 N m and τ = 0.03 N m is marked by dashed lines at θ = 30°. (a) Find the current in the coil. (b) State the other angle at which the torque is also 0.03 N m.",
     "solutionSteps": [
       "[½ mark] τ = NIAB sinθ, with its maximum NIAB at θ = 90°.",
-      "[1 mark] (a) I = τₘₐₓ/(NAB) = 0.06/(100 × 0.0024 × 0.25) = 1 A.",
+      "[1 mark] (a) I = \\(τ_{\\mathrm{max}}\\)/(NAB) = 0.06/(100 × 0.0024 × 0.25) = 1 A.",
       "[1 mark] (b) sinθ = ½ gives θ = 30° and 150° (the curve is symmetrical about 90°).",
       "[½ mark] At both angles the torque is half of its maximum value."
     ],
@@ -3892,16 +3892,16 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_AUTHORED: C12PRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A technician locates a buried cable behind a wall using a magnetometer, which reads the magnitude of the magnetic field of the long straight cable (the other fields are removed). The probe is moved along a line on the wall, at right angles to the cable's direction, and the readings are:\nx (cm): −10, −5, 0, 5, 10, 20\nB (μT): 35.8, 56.6, 80.0, 56.6, 35.8, 19.4\n(a) Where along the line is the cable, and why? (b) Find the depth of the cable behind the wall surface using the readings at x = 0 and x = ±5 cm. (c) Find the current in the cable. (d) The cable is vertical and carries its current upwards. The technician faces the wall with +x to his right. State the direction of the field at his probe at x = 0. (e) Check that the reading at x = 20 cm is consistent with your answers.",
+    "questionText": "A technician locates a buried cable behind a wall using a magnetometer, which reads the magnitude of the magnetic field of the long straight cable (the other fields are removed). The probe is moved along a line on the wall, at right angles to the cable's direction, and the readings are:\nx (cm): −14, −7, 0, 7, 14, 28\nB (μT): 35.8, 56.6, 80.0, 56.6, 35.8, 19.4\n(a) Where along the line is the cable, and why? (b) Find the depth of the cable behind the wall surface using the readings at x = 0 and x = ±7 cm. (c) Find the current in the cable. (d) The cable is vertical and carries its current upwards. The technician faces the wall with +x to his right. State the direction of the field at his probe at x = 0. (e) Check that the reading at x = 28 cm is consistent with your answers.",
     "solutionSteps": [
-      "[1 mark] (a) At x = 0, because the field of a long wire is largest on the line closest to it, and the readings are symmetrical (equal at ±5 cm and ±10 cm).",
-      "[1 mark] (b) B ∝ 1/distance. At x = 5 cm the distance is √(h² + 0.05²) and B is 56.6/80.0 = 0.707 of the value at x = 0, so √(h² + 0.05²) = h/0.707 = 1.414 h, giving h = 0.050 m = 5.0 cm.",
+      "[1 mark] (a) At x = 0, because the field of a long wire is largest on the line closest to it, and the readings are symmetrical (equal at ±7 cm and ±14 cm).",
+      "[1 mark] (b) B ∝ 1/distance. At x = 7 cm the distance is √(h² + 0.07²) and B is 56.6/80.0 = 0.707 of the value at x = 0, so √(h² + 0.07²) = h/0.707 = 1.414 h, giving h = 0.070 m = 7.0 cm.",
       "[½ mark] (c) B = μ₀I/(2πh), so I = 2πhB/μ₀.",
-      "[½ mark] I = 2π × 0.050 × 80.0 × 10⁻⁶/(4π × 10⁻⁷) = 20 A.",
-      "[1 mark] (d) By the right-hand grip rule, an upward current has a field that circles it anticlockwise seen from above. The probe is on the technician's side of the cable, and there the field points to his right (the +x direction): in vector form ŷ × ẑ = x̂.",
-      "[1 mark] (e) At x = 20 cm the distance is √(0.20² + 0.050²) = 0.206 m, so B = 2 × 10⁻⁷ × 20/0.206 = 19.4 μT, as measured."
+      "[½ mark] I = 2π × 0.070 × 80.0 × 10⁻⁶/(4π × 10⁻⁷) = 28 A.",
+      "[1 mark] (d) By the right-hand grip rule, an upward current has a field that circles it anticlockwise seen from above. The probe is on the technician's side of the cable, and there the field points to his right (the +x direction): in vector form ŷ × ẑ = x̂.",
+      "[1 mark] (e) At x = 28 cm the distance is √(0.28² + 0.070²) = 0.289 m, so B = 2 × 10⁻⁷ × 28/0.289 = 19.4 μT, as measured."
     ],
-    "finalAnswer": "(a) x = 0 (b) 5.0 cm (c) 20 A (d) towards +x (his right) (e) 19.4 μT, consistent",
+    "finalAnswer": "(a) x = 0 (b) 7.0 cm (c) 28 A (d) towards +x (his right) (e) 19.4 μT, consistent",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "MCM-cable-locator"

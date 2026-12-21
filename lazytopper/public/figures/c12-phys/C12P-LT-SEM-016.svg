@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300" font-family="Arial, sans-serif" font-size="12">
+<rect width="420" height="300" fill="#ffffff"/>
+<line x1="60" y1="250" x2="408" y2="250" stroke="#111" stroke-width="1.8"/>
+<line x1="60" y1="250" x2="60" y2="22" stroke="#111" stroke-width="1.8"/>
+<polygon points="408,250 400,247 400,253" fill="#111"/>
+<polygon points="60,22 57,29 63,29" fill="#111"/>
+<line x1="60.0" y1="250" x2="60.0" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="60.0" y="267" text-anchor="middle" font-size="11" fill="#111">0</text>
+<line x1="116.66666666666667" y1="250" x2="116.66666666666667" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="116.66666666666667" y="267" text-anchor="middle" font-size="11" fill="#111">0.2</text>
+<line x1="173.33333333333334" y1="250" x2="173.33333333333334" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="173.33333333333334" y="267" text-anchor="middle" font-size="11" fill="#111">0.4</text>
+<line x1="230.0" y1="250" x2="230.0" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="230.0" y="267" text-anchor="middle" font-size="11" fill="#111">0.6</text>
+<line x1="286.6666666666667" y1="250" x2="286.6666666666667" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="286.6666666666667" y="267" text-anchor="middle" font-size="11" fill="#111">0.8</text>
+<line x1="343.33333333333337" y1="250" x2="343.33333333333337" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="343.33333333333337" y="267" text-anchor="middle" font-size="11" fill="#111">1.0</text>
+<line x1="400.0" y1="250" x2="400.0" y2="254" stroke="#111" stroke-width="1.5"/>
+<text x="400.0" y="267" text-anchor="middle" font-size="11" fill="#111">1.2</text>
+<line x1="56" y1="250.0" x2="60" y2="250.0" stroke="#111" stroke-width="1.5"/>
+<text x="53" y="254.0" text-anchor="end" font-size="11" fill="#111">0</text>
+<line x1="56" y1="176.66666666666669" x2="60" y2="176.66666666666669" stroke="#111" stroke-width="1.5"/>
+<text x="53" y="180.66666666666669" text-anchor="end" font-size="11" fill="#111">10</text>
+<line x1="56" y1="103.33333333333334" x2="60" y2="103.33333333333334" stroke="#111" stroke-width="1.5"/>
+<text x="53" y="107.33333333333334" text-anchor="end" font-size="11" fill="#111">20</text>
+<line x1="56" y1="30.0" x2="60" y2="30.0" stroke="#111" stroke-width="1.5"/>
+<text x="53" y="34.0" text-anchor="end" font-size="11" fill="#111">30</text>
+<text x="230.0" y="292" text-anchor="middle" font-size="12" fill="#111">Forward voltage (V)</text>
+<text x="14" y="140.0" text-anchor="middle" font-size="12" fill="#111" transform="rotate(-90 14 140.0)">Forward current (mA)</text>
+<text x="210.0" y="16" text-anchor="middle" font-size="13" fill="#111">Forward characteristics of diodes P and Q</text>
+<polyline points="60.0,250.0 145.0,250.0 315.0,30.0" fill="none" stroke="#1f4e9c" stroke-width="2"/>
+<text x="296" y="34" text-anchor="start" font-size="12" fill="#1f4e9c">P</text>
+<polyline points="60.0,250.0 65.7,250.0 71.3,250.0 77.0,250.0 82.7,250.0 88.3,250.0 94.0,250.0 99.7,250.0 105.3,250.0 111.0,250.0 116.7,250.0 122.3,250.0 128.0,250.0 133.7,250.0 139.3,250.0 145.0,250.0 150.7,250.0 156.3,250.0 162.0,250.0 167.7,250.0 173.3,250.0 179.0,250.0 184.7,250.0 190.3,250.0 196.0,250.0 201.7,250.0 207.3,250.0 213.0,250.0 218.7,250.0 224.3,250.0 230.0,250.0 235.7,250.0 241.3,250.0 247.0,250.0 252.7,250.0 258.3,250.0 264.0,242.7 269.7,235.3 275.3,228.0 281.0,220.7 286.7,213.3 292.3,206.0 298.0,198.7 303.7,191.3 309.3,184.0 315.0,176.7 320.7,169.3 326.3,162.0 332.0,154.7 337.7,147.3 343.3,140.0 349.0,132.7 354.7,125.3 360.3,118.0 366.0,110.7 371.7,103.3 377.3,96.0 383.0,88.7 388.7,81.3 394.3,74.0 400.0,66.7" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="404" y="70" text-anchor="start" font-size="12" fill="#c0392b">Q</text>
+
+</svg>

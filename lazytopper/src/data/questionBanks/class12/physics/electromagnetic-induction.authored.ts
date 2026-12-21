@@ -1110,10 +1110,10 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_AUTHORED: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two coils P and Q are placed near each other. When the current in P changes at 2 A s⁻¹, an emf of 0.5 V is induced in Q. (a) What emf is induced in P when, instead, the current in Q changes at 5 A s⁻¹? (b) Q has 250 turns. Find the flux through each turn of Q when P carries a steady current of 1.2 A.",
     "solutionSteps": [
-      "[½ mark] (a) |ε_Q| = M dI_P/dt ⇒ M = 0.5/2 = 0.25 H, the same for both coils.",
-      "[½ mark] |ε_P| = M dI_Q/dt = 0.25 × 5 = 1.25 V.",
-      "[½ mark] (b) N_Qφ_Q = M I_P.",
-      "[½ mark] φ_Q = M I_P/N_Q = 0.25 × 1.2/250 = 1.2 × 10⁻³ Wb."
+      "[½ mark] (a) |\\(ε_{Q}\\)| = M d\\(I_{P}\\)/dt ⇒ M = 0.5/2 = 0.25 H, the same for both coils.",
+      "[½ mark] |\\(ε_{P}\\)| = M d\\(I_{Q}\\)/dt = 0.25 × 5 = 1.25 V.",
+      "[½ mark] (b) \\(N_{Q}\\)\\(φ_{Q}\\) = M \\(I_{P}\\).",
+      "[½ mark] \\(φ_{Q}\\) = M \\(I_{P}\\)/\\(N_{Q}\\) = 0.25 × 1.2/250 = 1.2 × 10⁻³ Wb."
     ],
     "finalAnswer": "(a) 1.25 V (b) 1.2 × 10⁻³ Wb",
     "isCompetencyBased": false,
@@ -2702,7 +2702,7 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_AUTHORED: C12PRow[] = [
     ],
     "answer": "4 : 1 and 4 : 1",
     "solutionSteps": [
-      "[1 mark] The induced emf is the same for both. The charge q = ΔΦ/R ∝ 1/R, so q_P/q_Q = 8/2 = 4. The heat is ε²t/R ∝ 1/R for the same time, so it is also 4 : 1. Correct option: (B)"
+      "[1 mark] The induced emf is the same for both. The charge q = ΔΦ/R ∝ 1/R, so \\(q_{P}\\)/\\(q_{Q}\\) = 8/2 = 4. The heat is ε²t/R ∝ 1/R for the same time, so it is also 4 : 1. Correct option: (B)"
     ],
     "finalAnswer": "4 : 1 and 4 : 1",
     "isCompetencyBased": false,
@@ -2978,11 +2978,11 @@ export const C12P_ELECTROMAGNETIC_INDUCTION_AUTHORED: C12PRow[] = [
       "2.5 mWb",
       "5.0 mWb"
     ],
-    "answer": "5.0 mWb",
+    "answer": "2.5 mWb",
     "solutionSteps": [
-      "[1 mark] Flux adds over the parts of the area: Φ = ΣBΔA = 0.05 × 0.05 × (0.10 + 0.20 + 0.30 + 0.40) = 2.5 × 10⁻³ × 1.0 = 5.0 × 10⁻³ Wb = 5.0 mWb. Correct option: (D)"
+      "[1 mark] Flux adds over the parts of the area: Φ = ΣBΔA = 0.05 × 0.05 × (0.10 + 0.20 + 0.30 + 0.40) = 2.5 × 10⁻³ × 1.0 = 2.5 × 10⁻³ Wb = 2.5 mWb. Correct option: (C)"
     ],
-    "finalAnswer": "5.0 mWb",
+    "finalAnswer": "2.5 mWb",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },

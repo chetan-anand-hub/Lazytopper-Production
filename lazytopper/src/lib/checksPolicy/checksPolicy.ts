@@ -77,7 +77,7 @@ export function isFullPaperKey(key: string | null | undefined): boolean {
   const k = typeof key === "string" ? key.replace(/^BP\|/, "") : "";
   if (/^TS-FS-/.test(k) || /^fm-tsfs-/.test(k)) return false;
   // C12-CHECKS-1: a Class 12 full-length paper ("TS12S-FM-01" / "TS12A-FM-50") is a full paper too.
-  return /^TS-FM-/.test(k) || /^TS-CU-/.test(k) || /^TS12[SAC]-FM-/.test(k) || /^fm-/.test(k);
+  return /^TS-FM-/.test(k) || /^TS-CU-/.test(k) || /^TS12[SACP]-FM-/.test(k) || /^fm-/.test(k);
 }
 
 /** The server's status shape this module reads (Test Series owner, free test or Board Pass v2). */

@@ -68,8 +68,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "(a) Derive the expression for the torque acting on a current carrying loop placed in a magnetic field.\n(b) Explain the significance of a radial magnetic field when a current carrying coil is kept in it.",
     "solutionSteps": [
       "[½ mark] (a) Diagram: rectangular loop (sides a, b) in a uniform field B in its plane.",
-      "[1 mark] Forces on arms AB and CD: F1 = F2 = IbB (opposite directions); they form a couple",
-      "[½ mark] Torque τ = F1(a/2) + F2(a/2) = I(ab)B",
+      "[1 mark] Forces on arms AB and CD: F₁ = F₂ = IbB (opposite directions); they form a couple",
+      "[½ mark] Torque τ = F₁(a/2) + F₂(a/2) = I(ab)B",
       "[½ mark] τ = IAB = mB (in general τ = m × B, magnitude IAB sin θ)",
       "[½ mark] (b) In a radial field the plane of the coil is always parallel to the field lines, so the deflection is proportional to current and the galvanometer scale is linear."
     ],
@@ -78,7 +78,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2019",
     "pyqSet": "55/1/1",
     "sourcePaper": "CBSE Board 2019 · 55/1/1 · Q18",
-    "solutionFigureSpec": "Rectangular loop with forces F1 and F2 on opposite arms and the field B in the plane of the loop."
+    "solutionFigureSpec": "Rectangular loop with forces F₁ and F₂ on opposite arms and the field B in the plane of the loop."
   },
   {
     "id": "C12P-PYQ-2019-55-1-2-07",
@@ -162,13 +162,13 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two infinitely long straight wires A1 and A2 carrying currents I and 2I flowing in the same directions are kept ‘d’ distance apart. Where should a third straight wire A3 carrying current 1.5 I be placed between A1 and A2 so that it experiences no net force due to A1 and A2 ? Does the net force acting on A3 depend on the current flowing through it ?",
+    "questionText": "Two infinitely long straight wires A₁ and A₂ carrying currents I and 2I flowing in the same directions are kept ‘d’ distance apart. Where should a third straight wire A₃ carrying current 1.5 I be placed between A₁ and A₂ so that it experiences no net force due to A₁ and A₂ ? Does the net force acting on A₃ depend on the current flowing through it ?",
     "solutionSteps": [
-      "[1 mark] Let A3 be at distance x from A1: force per length from A1 = μ0·I·I3/(2πx), from A2 = μ0·2I·I3/[2π(d – x)] in opposite directions",
-      "[1 mark] Equating: I/x = 2I/(d – x) ⇒ x = d/3 from A1 (2d/3 from A2)",
-      "[1 mark] The condition for zero net force does not involve I3, so the position is independent of the current in A3."
+      "[1 mark] Let A₃ be at distance x from A₁: force per length from A₁ = μ₀·I·I₃/(2πx), from A₂ = μ₀·2I·I₃/[2π(d – x)] in opposite directions",
+      "[1 mark] Equating: I/x = 2I/(d – x) ⇒ x = d/3 from A₁ (2d/3 from A₂)",
+      "[1 mark] The condition for zero net force does not involve I₃, so the position is independent of the current in A₃."
     ],
-    "finalAnswer": "x = d/3 from A1; the net force does not depend on the current in A3.",
+    "finalAnswer": "x = d/3 from A₁; the net force does not depend on the current in A₃.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/1/3",
@@ -319,9 +319,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Derive the expression for the magnetic field due to a current carrying coil of radius r at a distance x from the centre along the X-axis.\n(b) A straight wire carrying a current of 5 A is bent into a semicircular arc of radius 2 cm as shown in the figure. Find the magnitude and direction of the magnetic field at the centre of the arc.",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: circular coil of radius R, current element dl, point P on the axis at distance x, dB resolved into dB_x and dB_⊥",
+      "[1 mark] (a) Diagram: circular coil of radius R, current element dl, point P on the axis at distance x, dB resolved into d\\(B_{x}\\) and dB_⊥",
       "[½ mark] Biot–Savart law: |dB| = (μ₀/4π) I dl sin90°/r₁² with r₁ = √(x² + r²), i.e. dB = (μ₀/4π) I dl/(x² + r²)",
-      "[½ mark] dB has components dB_x and dB_⊥; the dB_⊥ components of the whole coil cancel in pairs; net B = ∫dB_x = ∫dB cosθ",
+      "[½ mark] dB has components d\\(B_{x}\\) and dB_⊥; the dB_⊥ components of the whole coil cancel in pairs; net B = ∫d\\(B_{x}\\) = ∫dB cosθ",
       "[1 mark] B = μ₀ I r²/[2(r² + x²)^(3/2)] along the axis",
       "[½ mark] (b) Field at the centre of a semicircular arc B = μ₀I/4r",
       "[½ mark] = 4π×10⁻⁷ × 5/(4 × 2×10⁻²)",
@@ -380,11 +380,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A proton, a deuteron and an alpha particle, are accelerated through the same potential difference and then subjected to a uniform magnetic field B, perpendicular to the direction of their motions. Compare (i) their kinetic energies, and (ii) if the radius of the circular path described by proton is 5 cm, determine the radii of the paths described by deuteron and alpha particle.",
     "solutionSteps": [
       "[½ mark] Relation between kinetic energy and accelerating potential: qV = ½mv²",
-      "[1 mark] Proton ½m_pv₁² = qV; deuteron ½m_dv₂² = qV; alpha ½m_αv₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
+      "[1 mark] Proton ½\\(m_{\\mathrm{pv}}\\)₁² = qV; deuteron ½\\(m_{\\mathrm{dv}}\\)₂² = qV; alpha ½\\(m_{α}\\)v₃² = 2qV, so (KE)_p : (KE)_d : (KE)_α = 1 : 1 : 2",
       "[½ mark] Radius of the path: Bqv = mv²/r, so r = mv/Bq (= 5 cm for the proton)",
-      "[1 mark] r₁ : r₂ : r₃ = 5 : 5√2 : 5√2 (i.e. 1 : √2 : √2), so r_d = r_α ≈ 7.07 cm"
+      "[1 mark] r₁ : r₂ : r₃ = 5 : 5√2 : 5√2 (i.e. 1 : √2 : √2), so r_d = \\(r_{α}\\) ≈ 7.07 cm"
     ],
-    "finalAnswer": "KE ratio 1 : 1 : 2; r_d = r_α = 5√2 cm ≈ 7.07 cm",
+    "finalAnswer": "KE ratio 1 : 1 : 2; r_d = \\(r_{α}\\) = 5√2 cm ≈ 7.07 cm",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/1",
@@ -403,9 +403,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) Briefly explain how a galvanometer is converted into an ammeter.\n(b) A galvanometer coil has a resistance of 15 Ω and it shows full scale deflection for a current of 4 mA. Convert it into an ammeter of range 0 to 6 A.",
     "solutionSteps": [
-      "[1½ marks] (a) A galvanometer is converted into an ammeter by connecting a small resistance (shunt S) in parallel with the coil; S is related to the maximum current I to be measured as S = I_gG/(I – I_g) (a labelled diagram alone earns full marks)",
-      "[½ mark] (b) I = 6 A; I_gG = (I – I_g)S",
-      "[½ mark] S = I_gG/(I – I_g) = 4×10⁻³ × 15/(6 – 4×10⁻³)",
+      "[1½ marks] (a) A galvanometer is converted into an ammeter by connecting a small resistance (shunt S) in parallel with the coil; S is related to the maximum current I to be measured as S = \\(I_{g}\\)G/(I – I_g) (a labelled diagram alone earns full marks)",
+      "[½ mark] (b) I = 6 A; \\(I_{g}\\)G = (I – I_g)S",
+      "[½ mark] S = \\(I_{g}\\)G/(I – I_g) = 4×10⁻³ × 15/(6 − 4×10⁻³)",
       "[½ mark] S = 0.01 Ω (in parallel with the galvanometer)"
     ],
     "finalAnswer": "Shunt S ≈ 0.01 Ω in parallel with the galvanometer",
@@ -485,8 +485,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "A particle of charge q and mass m is moving with velocity v in the positive x-direction.\n(a) It is subjected to a uniform magnetic field B directed along negative z-direction. Explain briefly the trajectory it would describe.\n(b) When the particle is subjected simultaneously to both the magnetic and electric fields directed along the z-axis and y-axis respectively, obtain the condition when the particle will go undeflected.",
     "solutionSteps": [
-      "[½ mark] (a) Velocity v is along +x and B along –z: force F = q(v × B) = q(vB)(i × (–k))",
-      "[½ mark] = –qvB(–j)",
+      "[½ mark] (a) Velocity v is along +x and B along −z: force F = q(v × B) = q(vB)(i × (−k))",
+      "[½ mark] = −qvB(−j)",
       "[½ mark] F = qvB ĵ (along +y)",
       "[½ mark] F is perpendicular to v, so the path is circular (radius mv/qB)",
       "[½ mark] (b) For undeflected motion the magnetic force on the charge equals the electric force: qvB = qE",
@@ -539,9 +539,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] (b)(i) At (0, d, 0): r = d ĵ, dB = (μ₀I/4π)(dl × r)/r³ has magnitude μ₀I dl/(4πd²)",
       "[½ mark] Direction at (0, d, 0): along +z (dl î × d ĵ = dl d k̂)",
       "[½ mark] (ii) At (0, 0, d): r = d k̂, magnitude dB = μ₀I dl/(4πd²)",
-      "[½ mark] Direction at (0, 0, d): along –y (î × k̂ = –ĵ)"
+      "[½ mark] Direction at (0, 0, d): along −y (î × k̂ = –ĵ)"
     ],
-    "finalAnswer": "|dB| = μ₀I dl/(4πd²) at both points; along +z at (0, d, 0) and along –y at (0, 0, d)",
+    "finalAnswer": "|dB| = μ₀I dl/(4πd²) at both points; along +z at (0, d, 0) and along −y at (0, 0, d)",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/4/3",
@@ -562,11 +562,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two identical coils P and Q each of radius R are lying in perpendicular planes such that they have a common centre. Find the magnitude and direction of the magnetic field at the common centre when they carry currents equal to I and 3I respectively.",
     "solutionSteps": [
-      "[½ mark] Fields at the centre: BP = μ0I/2R and BQ = 3μ0I/2R, along the axes of the coils which are perpendicular to each other",
-      "[1 mark] Resultant B = √(BP² + BQ²) = (μ0I/2R)√10",
+      "[½ mark] Fields at the centre: BP = μ₀I/2R and BQ = 3μ₀I/2R, along the axes of the coils which are perpendicular to each other",
+      "[1 mark] Resultant B = √(BP² + BQ²) = (μ₀I/2R)√10",
       "[½ mark] Direction: at angle tan⁻¹(3) with the axis of coil P (towards the axis of Q)"
     ],
-    "finalAnswer": "B = √10 μ0I/2R at tan⁻¹3 to the axis of P.",
+    "finalAnswer": "B = √10 μ₀I/2R at tan⁻¹3 to the axis of P.",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/1",
@@ -583,10 +583,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "(a) Obtain the conditions under which an electron does not suffer any deflection while passing through a magnetic field.\n(b) Two protons P and Q moving with the same speed pass through the magnetic fields B1 and B2 respectively, at right angles to the field directions. If |B1| > |B2|, which of the two protons will describe the circular path of smaller radius ? Explain.",
+    "questionText": "(a) Obtain the conditions under which an electron does not suffer any deflection while passing through a magnetic field.\n(b) Two protons P and Q moving with the same speed pass through the magnetic fields B₁ and B₂ respectively, at right angles to the field directions. If |B₁| > |B₂|, which of the two protons will describe the circular path of smaller radius ? Explain.",
     "solutionSteps": [
       "[1 mark] (a) F = qvB sin θ = 0 when v = 0 or when the velocity is parallel or antiparallel to B (θ = 0° or 180°)",
-      "[1 mark] (b) r = mv/(qB) ∝ 1/B: the proton in the larger field B1 describes the circle of smaller radius"
+      "[1 mark] (b) r = mv/(qB) ∝ 1/B: the proton in the larger field B₁ describes the circle of smaller radius"
     ],
     "finalAnswer": "(a) v ∥ B (or v = 0); (b) the proton in the stronger field.",
     "isCompetencyBased": false,
@@ -667,11 +667,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two coils P and Q of radius R and 2R respectively are lying in perpendicular planes having a common centre. Find the magnitude and direction of the resultant magnetic field at the common centre, if they carry the currents I and 2√3 I respectively.",
     "solutionSteps": [
-      "[½ mark] BP = μ0I/2R along the axis of P",
-      "[½ mark] BQ = μ0(2√3 I)/(2 × 2R) = √3 μ0I/2R along the axis of Q (perpendicular to that of P)",
-      "[1 mark] B = √(BP² + BQ²) = (μ0I/2R)√(1 + 3) = μ0I/R"
+      "[½ mark] BP = μ₀I/2R along the axis of P",
+      "[½ mark] BQ = μ₀(2√3 I)/(2 × 2R) = √3 μ₀I/2R along the axis of Q (perpendicular to that of P)",
+      "[1 mark] B = √(BP² + BQ²) = (μ₀I/2R)√(1 + 3) = μ₀I/R"
     ],
-    "finalAnswer": "B = μ0I/R",
+    "finalAnswer": "B = μ₀I/R",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/2",
@@ -690,12 +690,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two coils P and Q of radius R and 2R are lying in the same plane with their centres coinciding. Find the magnitude and direction of the resultant magnetic field at the common centre if they respectively carry currents 3I and 2I in opposite directions.",
     "solutionSteps": [
-      "[½ mark] BP = 3μ0I/2R (say out of the paper)",
-      "[½ mark] BQ = μ0(2I)/(2 × 2R) = μ0I/2R (into the paper)",
-      "[½ mark] Net B = 3μ0I/2R – μ0I/2R = μ0I/R",
+      "[½ mark] BP = 3μ₀I/2R (say out of the paper)",
+      "[½ mark] BQ = μ₀(2I)/(2 × 2R) = μ₀I/2R (into the paper)",
+      "[½ mark] Net B = 3μ₀I/2R – μ₀I/2R = μ₀I/R",
       "[½ mark] Direction: that of the field due to coil P (out of the paper for the sense taken)"
     ],
-    "finalAnswer": "B = μ0I/R in the direction of the field of coil P",
+    "finalAnswer": "B = μ₀I/R in the direction of the field of coil P",
     "isCompetencyBased": false,
     "pyqYear": "2019",
     "pyqSet": "55/5/3",
@@ -743,10 +743,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "Two long straight parallel wires A and B separated by a distance d, carry equal current I flowing in same direction as shown in the figure.\n(a) Find the magnetic field at a point P situated between them at a distance x from one wire.\n(b) Show graphically the variation of the magnetic field with distance x for 0 < x < d.",
     "solutionSteps": [
       "[½ mark] (a) Field of a long wire B = μ₀I/2πx.",
-      "[1 mark] The fields due to the two wires are opposite at P: B_P = μ₀I/2πx − μ₀I/2π(d − x) = μ₀I(d − 2x)/[2π x(d − x)].",
+      "[1 mark] The fields due to the two wires are opposite at P: \\(B_{P}\\) = μ₀I/2πx − μ₀I/2π(d − x) = μ₀I(d − 2x)/[2π x(d − x)].",
       "[½ mark] (b) Diagram: graph of B against x."
     ],
-    "finalAnswer": "B_P = μ₀I(d − 2x)/[2πx(d − x)]",
+    "finalAnswer": "\\(B_{P}\\) = μ₀I(d − 2x)/[2πx(d − x)]",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
@@ -771,7 +771,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] (a) M = NIA",
       "[½ mark] M = NIπr²",
       "[½ mark] (b) Biot-Savart law: dB = μ₀ I dl/(4π r′²) for each element",
-      "[½ mark] Components perpendicular to the axis cancel for diametrically opposite elements; only dB_x = dB cos θ survives.",
+      "[½ mark] Components perpendicular to the axis cancel for diametrically opposite elements; only d\\(B_{x}\\) = dB cos θ survives.",
       "[1 mark] Integrating: B = μ₀ I N r²/[2(r² + x²)^(3/2)] along the x-axis"
     ],
     "finalAnswer": "M = NIπr²; B = μ₀NIr²/[2(r² + x²)^(3/2)]",
@@ -798,9 +798,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] I_s = θ/I = NBA/k",
       "[½ mark] (b)(i) Connect a low resistance R_s (shunt) in parallel with the galvanometer.",
       "[½ mark] (I₀ − I_g)R_s = I_g G",
-      "[1 mark] (ii) 1/R_A = 1/R_s + 1/G, so R_A = R_sG/(R_s + G)"
+      "[1 mark] (ii) 1/\\(R_{A}\\) = 1/R_s + 1/G, so \\(R_{A}\\) = \\(R_{s}\\)G/(R_s + G)"
     ],
-    "finalAnswer": "Shunt R_s = I_gG/(I₀ − I_g); R_A = R_sG/(R_s + G)",
+    "finalAnswer": "Shunt R_s = \\(I_{g}\\)G/(I₀ − I_g); \\(R_{A}\\) = \\(R_{s}\\)G/(R_s + G)",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/1/1",
@@ -874,7 +874,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "An ammeter of resistance 0·8 Ω can measure a current up to 1·0 A. Find the value of shunt resistance required to convert this ammeter to measure a current up to 5·0 A.",
     "solutionSteps": [
       "[½ mark] Diagram: ammeter (0.8 Ω, I_g = 1 A) with shunt S in parallel.",
-      "[1 mark] I_g R_A = (I − I_g) S, i.e. 1 × 0.8 = (5 − 1) S",
+      "[1 mark] I_g \\(R_{A}\\) = (I − I_g) S, i.e. 1 × 0.8 = (5 − 1) S",
       "[½ mark] S = 0.2 Ω"
     ],
     "finalAnswer": "S = 0.2 Ω",
@@ -1005,13 +1005,13 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "F",
       "F/√2",
       "√2 F",
-      "–F"
+      "−F"
     ],
-    "answer": "–F",
+    "answer": "−F",
     "solutionSteps": [
-      "[1 mark] Option (D): The arm PR is parallel to B (no force) and the net force on a closed loop in a uniform field is zero, so F_QR = −F_PQ = −F."
+      "[1 mark] Option (D): The arm PR is parallel to B (no force) and the net force on a closed loop in a uniform field is zero, so \\(F_{\\mathrm{QR}}\\) = −\\(F_{\\mathrm{PQ}}\\) = −F."
     ],
-    "finalAnswer": "D. –F",
+    "finalAnswer": "D. −F",
     "isCompetencyBased": true,
     "pyqYear": "2020",
     "pyqSet": "55/3/1",
@@ -1152,15 +1152,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) Diagram: two parallel conductors a and b carrying currents I_a and I_b at separation d.",
       "[½ mark] Field of a at b: B_a = μ₀I_a/2πd",
-      "[½ mark] Force on b: F_ba = I_b l_b B_a = μ₀I_aI_bl_b/2πd",
-      "[½ mark] Force per unit length: F/l = μ₀I_aI_b/2πd",
+      "[½ mark] Force on b: F_ba = I_b l_b B_a = μ₀\\(I_{a}\\)\\(I_{b}\\)\\(l_{b}\\)/2πd",
+      "[½ mark] Force per unit length: F/l = μ₀\\(I_{a}\\)\\(I_{b}\\)/2πd",
       "[1 mark] 1 A is the current which, in each of two infinitely long parallel conductors 1 m apart in vacuum, produces a force of 2×10⁻⁷ N per metre.",
       "[½ mark] (b) In equilibrium restoring torque = deflecting torque: F × r = mB sin θ",
       "[½ mark] F × 10×10⁻² = 3 × 0.25 × sin 30°",
       "[½ mark] F = 3 × 0.25 × 0.5/(0.1) = 3.75 N",
       "[½ mark] If F is withdrawn the magnet oscillates and finally aligns along the direction of the external field."
     ],
-    "finalAnswer": "F/l = μ₀I_aI_b/2πd; F = 3.75 N; the magnet oscillates and settles along the field",
+    "finalAnswer": "F/l = μ₀\\(I_{a}\\)\\(I_{b}\\)/2πd; F = 3.75 N; the magnet oscillates and settles along the field",
     "isCompetencyBased": false,
     "pyqYear": "2020",
     "pyqSet": "55/4/1",
@@ -1341,7 +1341,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electron moves along +x direction. It enters into a region of uniform magnetic field B directed along –z direction as shown in fig. Draw the shape of trajectory followed by the electron after entering the field.",
+    "questionText": "An electron moves along +x direction. It enters into a region of uniform magnetic field B directed along −z direction as shown in fig. Draw the shape of trajectory followed by the electron after entering the field.",
     "solutionSteps": [
       "[1 mark] Force F = −e(v × B) = evB along −y initially, perpendicular to v, so the electron follows a circular path in the X-Y plane, in the clockwise sense. Diagram: circle in the XY plane starting at the origin and curving towards −y."
     ],
@@ -1421,7 +1421,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[1 mark] (i) Statement: The magnetic field dB due to a current element Idl⃗ at a point is directly proportional to the current I, element length dl, sin θ, and inversely proportional to the square of the distance r from the element: dB⃗ = (μ₀/4π) I (dl⃗ × r⃗)/r³ or |dB| = (μ₀/4π) (I dl sin θ)/r².",
       "[½ mark] Diagram: Circular loop of radius a carrying current I with current element Idl⃗ perpendicular to radius vector a⃗, and magnetic field lines around the current loop indicating direction.",
       "[½ mark] For a circular loop of radius a, Idl⃗ ⊥ a⃗ so θ = 90°, sin 90° = 1, hence dB = (μ₀/4π) (I dl / a²).",
-      "[½ mark] Integrating over the circumference: B = ∫₀²πᵃ (μ₀/4π) (I dl / a²) = (μ₀/4π)(I/a²)(2πa).",
+      "[½ mark] Integrating over the circumference: B = \\(\\int_{0}^{2\\pi a}\\) (μ₀/4π) (I dl / a²) = (μ₀/4π)(I/a²)(2πa).",
       "[½ mark] B = μ₀ I / (2a). (Full credit also if derived on axis and then x = 0 substituted.)",
       "[½ mark] (ii) Given q = e = 1.6 × 10⁻¹⁹ C, v = 10⁷ m s⁻¹, r = 10⁻¹⁰ m.",
       "[½ mark] Current i = q/T = qv/(2πr) = ev/(2πr).",
@@ -1449,8 +1449,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "(b) (i) Derive an expression for the force acting on a current carrying straight conductor kept in a magnetic field. State the rule which is used to find the direction of this force. Give the condition under which this force is (1) maximum, and (2) minimum.\n(ii) Two long parallel straight wires A and B are 2.5 cm apart in air. They carry 5.0 A and 2.5 A currents respectively in opposite directions. Calculate the magnitude of the force exerted by wire A on a 10 cm length of wire B.",
     "solutionSteps": [
       "[½ mark] (i) Consider a straight rod of uniform cross-sectional area A, length l, and mobile charge carrier density n. Total mobile charge carriers = n l A.",
-      "[½ mark] For steady current I with drift velocity v⃗_d in magnetic field B⃗, total force F⃗ = n l A q (v⃗_d × B⃗).",
-      "[½ mark] Since current density j⃗ = n q v⃗_d, F⃗ = (j⃗ A l) × B⃗.",
+      "[½ mark] For steady current I with drift velocity \\(\\vec{v}_{d}\\) in magnetic field B⃗, total force F⃗ = n l A q (\\(\\vec{v}_{d}\\) × B⃗).",
+      "[½ mark] Since current density j⃗ = n q \\(\\vec{v}_{d}\\), F⃗ = (j⃗ A l) × B⃗.",
       "[½ mark] Since I = |j⃗| A, F⃗ = I (l⃗ × B⃗).",
       "[½ mark] Rule: Fleming's left-hand rule (forefinger along B⃗, middle finger along I, thumb gives direction of force F⃗) or Right-hand thumb rule (curling fingers from l⃗ to B⃗, thumb gives F⃗).",
       "[½ mark] (1) Maximum force when θ = 90° (conductor perpendicular to B⃗): |F⃗| = I l B.",
@@ -1585,7 +1585,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A particle of mass m and charge q moving with a uniform velocity v = v₀ₓ î + v₀ᵧ ĵ enters a region with a magnetic field B = B₀ ĵ. After some time, an electric field E = E₀ ĵ is also switched on in the region. The resulting path described by the particle will be :",
+    "questionText": "A particle of mass m and charge q moving with a uniform velocity v = \\(v_{0x}\\) î + \\(v_{0y}\\) ĵ enters a region with a magnetic field B = B₀ ĵ. After some time, an electric field E = E₀ ĵ is also switched on in the region. The resulting path described by the particle will be :",
     "options": [
       "a circle in x-z plane",
       "a parabola in x-y plane",
@@ -1644,11 +1644,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A wire of length l is in the form of a circular loop A of one turn. This loop is reshaped into loop B of three turns. Find the ratio of the magnetic fields at the centres of loop A and loop B for the same current through them.",
     "solutionSteps": [
       "[½ mark] B = μ₀NI/(2r)",
-      "[½ mark] l = 2πr_A = 3(2πr_B)",
-      "[½ mark] r_B = r_A/3",
-      "[½ mark] B_A/B_B = (μ₀I/2r_A)/(3μ₀I/2r_B) = 1/9"
+      "[½ mark] l = 2π\\(r_{A}\\) = 3(2π\\(r_{B}\\))",
+      "[½ mark] \\(r_{B}\\) = \\(r_{A}\\)/3",
+      "[½ mark] \\(B_{A}\\)/\\(B_{B}\\) = (μ₀I/2\\(r_{A}\\))/(3μ₀I/2\\(r_{B}\\)) = 1/9"
     ],
-    "finalAnswer": "B_A : B_B = 1 : 9",
+    "finalAnswer": "\\(B_{A}\\) : \\(B_{B}\\) = 1 : 9",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/3/1",
@@ -1706,7 +1706,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2023",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2023 · 55/3/1 · Q32B",
-    "solutionFigureSpec": "Circular loop of radius R in the y-z plane carrying current I, with an element dl, the point P at distance x on the x-axis, the vector r, dB and its components dB_x and dB⊥."
+    "solutionFigureSpec": "Circular loop of radius R in the y-z plane carrying current I, with an element dl, the point P at distance x on the x-axis, the vector r, dB and its components d\\(B_{x}\\) and dB⊥."
   },
   {
     "id": "C12P-PYQ-2023-55-3-1-34",
@@ -1782,7 +1782,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] Let each wire have length l. Square loop: l = 4a ⇒ a = l/4, area = a² = l²/16  ... (i)",
       "[½ mark] Circular loop: l = 2πr ⇒ r = l/2π, area = πr² = l²/4π  ... (ii)",
       "[½ mark] Torque τ = NIAB sin θ ∝ A for the same current and field",
-      "[½ mark] A_circle > A_square, therefore τ_circle > τ_square"
+      "[½ mark] A_circle > A_square, therefore \\(τ_{\\mathrm{circle}}\\) > \\(τ_{\\mathrm{square}}\\)"
     ],
     "finalAnswer": "Circular loop encloses larger area (l²/4π > l²/16), so its torque is larger",
     "isCompetencyBased": true,
@@ -1836,7 +1836,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] Area of triangle = (√3/4)a² = √3L²/36; magnetic moment ∝ area (m = IA)",
       "[½ mark] m_s/m_t = (L²/16) × (36/(√3L²)) = 3√3/4"
     ],
-    "finalAnswer": "m_square : m_triangle = 3√3 : 4",
+    "finalAnswer": "\\(m_{\\mathrm{square}}\\) : \\(m_{\\mathrm{triangle}}\\) = 3√3 : 4",
     "isCompetencyBased": true,
     "pyqYear": "2023",
     "pyqSet": "55/3/3",
@@ -2192,16 +2192,16 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "An electron with velocity v = (vₓ î + v_y ĵ) moves through a magnetic field B = (Bₓ î − B_y ĵ). The force F on the electron is : (e is the magnitude of its charge)",
     "options": [
-      "− e (vₓB_y − v_yBₓ) k̂",
-      "e (vₓB_y − v_yBₓ) k̂",
-      "− e (vₓB_y + v_yBₓ) k̂",
-      "e (vₓB_y + v_yBₓ) k̂"
+      "− e (vₓB_y − \\(v_{y}\\)Bₓ) k̂",
+      "e (vₓB_y − \\(v_{y}\\)Bₓ) k̂",
+      "− e (vₓB_y + \\(v_{y}\\)Bₓ) k̂",
+      "e (vₓB_y + \\(v_{y}\\)Bₓ) k̂"
     ],
-    "answer": "e (vₓB_y + v_yBₓ) k̂",
+    "answer": "e (vₓB_y + \\(v_{y}\\)Bₓ) k̂",
     "solutionSteps": [
-      "[1 mark] Option (D): v × B = −(vₓB_y + v_yBₓ) k̂, and F = −e(v × B) = e(vₓB_y + v_yBₓ) k̂ for the electron."
+      "[1 mark] Option (D): v × B = −(vₓB_y + \\(v_{y}\\)Bₓ) k̂, and F = −e(v × B) = e(vₓB_y + \\(v_{y}\\)Bₓ) k̂ for the electron."
     ],
-    "finalAnswer": "e (vₓB_y + v_yBₓ) k̂",
+    "finalAnswer": "e (vₓB_y + \\(v_{y}\\)Bₓ) k̂",
     "isCompetencyBased": false,
     "pyqYear": "2023",
     "pyqSet": "55/C/1",
@@ -2421,7 +2421,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "G / 1000 Ω",
     "solutionSteps": [
-      "[1 mark] Option B: I_g = 0.001 I = I / 1000; since I_g G = I R_A, the ammeter resistance R_A = (I_g / I) G = G / 1000 Ω."
+      "[1 mark] Option B: I_g = 0.001 I = I / 1000; since I_g G = I \\(R_{A}\\), the ammeter resistance \\(R_{A}\\) = (I_g / I) G = G / 1000 Ω."
     ],
     "finalAnswer": "G / 1000 Ω",
     "isCompetencyBased": false,
@@ -2503,7 +2503,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "1/4",
     "solutionSteps": [
-      "[1 mark] Option (D): Loop B has radius r/2 and N = 2 turns, so B_B = 2·μ₀I/(2·r/2) = 4 × (μ₀I/2r) = 4B_A; B_A/B_B = 1/4."
+      "[1 mark] Option (D): Loop B has radius r/2 and N = 2 turns, so \\(B_{B}\\) = 2·μ₀I/(2·r/2) = 4 × (μ₀I/2r) = 4\\(B_{A}\\); \\(B_{A}\\)/\\(B_{B}\\) = 1/4."
     ],
     "finalAnswer": "1/4",
     "isCompetencyBased": false,
@@ -2633,7 +2633,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "Two long, straight, parallel conductors carry steady currents in opposite directions. Explain the nature of the force of interaction between them. Obtain an expression for the magnitude of the force between the two conductors. Hence define one ampere.",
     "solutionSteps": [
       "[½ mark] Nature of force is repulsive.",
-      "[½ mark] Diagram: Two long parallel conductors a and b separated by distance d carrying antiparallel currents I_a and I_b, showing repulsive forces F⃗_ab and F⃗_ba.",
+      "[½ mark] Diagram: Two long parallel conductors a and b separated by distance d carrying antiparallel currents I_a and I_b, showing repulsive forces \\(\\vec{F}_{\\mathrm{ab}}\\) and \\(\\vec{F}_{\\mathrm{ba}}\\).",
       "[½ mark] Magnetic field due to current I_a at all points of conductor b: B_ab = μ₀I_a / (2πd) directed downwards (into the plane).",
       "[½ mark] Force experienced by conductor b on its segment of length l: F_ab = I_b l B_ab = (μ₀I_a I_b / 2πd) l directed away (similarly F_ba = (μ₀I_a I_b / 2πd) l in opposite direction).",
       "[1 mark] One ampere is that steady current which, when maintained in each of two very long straight parallel conductors of negligible cross-section placed one metre apart in vacuum, produces a force of 2×10⁻⁷ N/m on each conductor."
@@ -2713,10 +2713,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(i) What is current sensitivity of a galvanometer? Show how the current sensitivity of a galvanometer may be increased. \"Increasing the current sensitivity of a galvanometer may not necessarily increase its voltage sensitivity.\" Explain.\n(ii) A moving coil galvanometer has a resistance 15 Ω and takes 20 mA to produce full scale deflection. How can this galvanometer be converted into a voltmeter of range 0 to 100 V ?",
     "solutionSteps": [
-      "[1 mark] (i) Deflection produced per unit current is called its current sensitivity: I_S = θ/I = NBA/K.",
+      "[1 mark] (i) Deflection produced per unit current is called its current sensitivity: \\(I_{S}\\) = θ/I = NBA/K.",
       "[1 mark] Current sensitivity can be increased by (a) increasing number of turns N, (b) increasing area A of coil in magnetic field, or (c) decreasing torsional constant K (any one).",
-      "[1 mark] Voltage sensitivity V_S = θ/V = NBA/(KR). If current sensitivity is increased by increasing the number of turns of the coil, the resistance R of the galvanometer also increases, so voltage sensitivity may not increase.",
-      "[½ mark] (ii) V = I_G(R + G) ⇒ R = (V / I_G) − G.",
+      "[1 mark] Voltage sensitivity \\(V_{S}\\) = θ/V = NBA/(KR). If current sensitivity is increased by increasing the number of turns of the coil, the resistance R of the galvanometer also increases, so voltage sensitivity may not increase.",
+      "[½ mark] (ii) V = \\(I_{G}\\)(R + G) ⇒ R = (V / \\(I_{G}\\)) − G.",
       "[½ mark] R = (100 / (20×10⁻³)) − 15 = 5000 − 15.",
       "[½ mark] R = 4985 Ω.",
       "[½ mark] By connecting 4985 Ω in series with the galvanometer, it is converted into a voltmeter of range 0–100 V."
@@ -2827,10 +2827,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "Two long straight parallel conductors carrying currents, exert a force on each other. Why? Derive an expression for the force per unit length between two long straight parallel conductors carrying currents in opposite directions. Explain the nature of the force between these conductors.",
     "solutionSteps": [
       "[½ mark] One conductor experiences a force due to the magnetic field of the other conductor.",
-      "[½ mark] Diagram: Two parallel conductors 'a' and 'b' of length L separated by distance d carrying antiparallel currents I_a and I_b, showing magnetic field B⃗ and repulsive force F⃗_ba on conductor b.",
+      "[½ mark] Diagram: Two parallel conductors 'a' and 'b' of length L separated by distance d carrying antiparallel currents I_a and I_b, showing magnetic field B⃗ and repulsive force \\(\\vec{F}_{\\mathrm{ba}}\\) on conductor b.",
       "[½ mark] Magnetic field produced by conductor 'a' at all points along conductor 'b': B_a = μ₀I_a/(2πd)",
       "[½ mark] Force on conductor 'b' due to this magnetic field: F_ba = I_b L B_a = μ₀I_a I_b L/(2πd)",
-      "[½ mark] Force per unit length: f_ba = F_ba/L = μ₀I_a I_b/(2πd) directed away from a (and f_ab = μ₀I_a I_b/(2πd) directed away from b).",
+      "[½ mark] Force per unit length: \\(f_{\\mathrm{ba}}\\) = F_ba/L = μ₀I_a I_b/(2πd) directed away from a (and \\(f_{\\mathrm{ab}}\\) = μ₀I_a I_b/(2πd) directed away from b).",
       "[½ mark] Nature of force: Repulsive, as the forces acting on them are directed away from each other."
     ],
     "finalAnswer": "f = μ₀I_a I_b/(2πd); Repulsive",
@@ -2838,7 +2838,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2024",
     "pyqSet": "55/3/1",
     "sourcePaper": "CBSE Board 2024 · 55/3/1 · Q23",
-    "solutionFigureSpec": "Two long parallel straight conductors 'a' and 'b' of length L separated by distance d; current I_a flows upward/right in 'a' and I_b flows in the opposite direction in 'b'; magnetic field vector B⃗ downward at 'b' and force vector F⃗_ba pointing away from 'a'."
+    "solutionFigureSpec": "Two long parallel straight conductors 'a' and 'b' of length L separated by distance d; current I_a flows upward/right in 'a' and I_b flows in the opposite direction in 'b'; magnetic field vector B⃗ downward at 'b' and force vector \\(\\vec{F}_{\\mathrm{ba}}\\) pointing away from 'a'."
   },
   {
     "id": "C12P-PYQ-2024-55-3-1-32A",
@@ -2933,15 +2933,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "An electron (charge −e, mass m) is revolving around a nucleus, in a hydrogen atom, in a circle of radius r. Derive an expression, in vector form, for the magnetic dipole moment μ_l in terms of its orbital angular momentum L. What is gyromagnetic ratio ?",
+    "questionText": "An electron (charge −e, mass m) is revolving around a nucleus, in a hydrogen atom, in a circle of radius r. Derive an expression, in vector form, for the magnetic dipole moment \\(μ_{l}\\) in terms of its orbital angular momentum L. What is gyromagnetic ratio ?",
     "solutionSteps": [
       "[½ mark] Revolving electron constitutes a current I = e/T = ev/2πr",
-      "[½ mark] Magnetic moment μ_l = I·A = (ev/2πr)(πr²) = evr/2",
-      "[½ mark] L = mvr, so μ_l = (e/2m)L in magnitude",
-      "[1 mark] Electron is negatively charged, so μ_l is opposite to L: vector form μ_l = −(e/2m) L",
-      "[½ mark] Gyromagnetic ratio: ratio of magnetic moment to angular momentum, μ_l/L = e/2m"
+      "[½ mark] Magnetic moment \\(μ_{l}\\) = I·A = (ev/2πr)(πr²) = evr/2",
+      "[½ mark] L = mvr, so \\(μ_{l}\\) = (e/2m)L in magnitude",
+      "[1 mark] Electron is negatively charged, so \\(μ_{l}\\) is opposite to L: vector form \\(μ_{l}\\) = −(e/2m) L",
+      "[½ mark] Gyromagnetic ratio: ratio of magnetic moment to angular momentum, \\(μ_{l}\\)/L = e/2m"
     ],
-    "finalAnswer": "μ_l = −(e/2m) L; gyromagnetic ratio = e/2m",
+    "finalAnswer": "\\(μ_{l}\\) = −(e/2m) L; gyromagnetic ratio = e/2m",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/3/3",
@@ -3290,7 +3290,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "(2I − I_g)/(I − I_g)",
     "solutionSteps": [
-      "[1 mark] Option (C): Shunt S = I_gG/(I − I_g); so S₁ = I_gG/(I − I_g) and S₂ = I_gG/(2I − I_g), giving S₁/S₂ = (2I − I_g)/(I − I_g)."
+      "[1 mark] Option (C): Shunt S = \\(I_{g}\\)G/(I − I_g); so S₁ = \\(I_{g}\\)G/(I − I_g) and S₂ = \\(I_{g}\\)G/(2I − I_g), giving S₁/S₂ = (2I − I_g)/(I − I_g)."
     ],
     "finalAnswer": "(2I − I_g)/(I − I_g)",
     "isCompetencyBased": false,
@@ -3346,7 +3346,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "0.1 Ω",
     "solutionSteps": [
-      "[1 mark] Option (A): Shunt S = I_gG/(I − I_g) = (10⁻³ × 100)/(1 − 10⁻³) ≈ 0.1 Ω; the ammeter resistance GS/(G + S) ≈ 0.1 Ω."
+      "[1 mark] Option (A): Shunt S = \\(I_{g}\\)G/(I − I_g) = (10⁻³ × 100)/(1 − 10⁻³) ≈ 0.1 Ω; the ammeter resistance GS/(G + S) ≈ 0.1 Ω."
     ],
     "finalAnswer": "0.1 Ω",
     "isCompetencyBased": false,
@@ -3365,15 +3365,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electron is moving with a velocity v = (3 × 10⁶ m/s) î. It enters a region of magnetic field B = (91 mT) k̂.\n(a) Calculate the magnetic force F_B acting on electron and the radius of its path.\n(b) Trace the path described by it.",
+    "questionText": "An electron is moving with a velocity v = (3 × 10⁶ m/s) î. It enters a region of magnetic field B = (91 mT) k̂.\n(a) Calculate the magnetic force \\(F_{B}\\) acting on electron and the radius of its path.\n(b) Trace the path described by it.",
     "solutionSteps": [
-      "[½ mark] (a) F_B = q(v × B) with q = −1.6×10⁻¹⁹ C",
-      "[½ mark] F_B = 1.6×10⁻¹⁹ × 3×10⁶ × 91×10⁻³ ĵ = 4.368 × 10⁻¹⁴ ĵ N",
+      "[½ mark] (a) \\(F_{B}\\) = q(v × B) with q = −1.6×10⁻¹⁹ C",
+      "[½ mark] \\(F_{B}\\) = 1.6×10⁻¹⁹ × 3×10⁶ × 91×10⁻³ ĵ = 4.368 × 10⁻¹⁴ ĵ N",
       "[½ mark] r = mv/(qB)",
       "[½ mark] r = (9.1×10⁻³¹ × 3×10⁶)/(1.6×10⁻¹⁹ × 91×10⁻³) = 1.875 × 10⁻⁴ m",
       "[1 mark] (b) Diagram: the electron describes an anticlockwise circular path of radius r in the plane perpendicular to B (the x-y plane)"
     ],
-    "finalAnswer": "F_B = 4.368 × 10⁻¹⁴ N along +ĵ; r = 1.875 × 10⁻⁴ m; anticlockwise circular path",
+    "finalAnswer": "\\(F_{B}\\) = 4.368 × 10⁻¹⁴ N along +ĵ; r = 1.875 × 10⁻⁴ m; anticlockwise circular path",
     "isCompetencyBased": false,
     "pyqYear": "2024",
     "pyqSet": "55/5/3",
@@ -3394,9 +3394,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A straight wire of length 1.0 m is placed along x-axis, in a region with magnetic field B = (3 î + 2 ĵ) T. A current of 2.0 A flows in the wire along +x direction. The magnetic force acting on the wire is :",
     "options": [
       "2.0 N, along z-axis",
-      "2.0 N, along –z-axis",
+      "2.0 N, along −z-axis",
       "4.0 N, along z-axis",
-      "4.0 N, along –z-axis"
+      "4.0 N, along −z-axis"
     ],
     "answer": "4.0 N, along z-axis",
     "solutionSteps": [
@@ -3580,9 +3580,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "Two circular coils of radius R each and having equal number of turns N, carry equal currents I in the same direction. They are placed coaxially at a distance 2√3 R. Find the magnitude and direction of the net magnetic field produced at the midpoint of the line joining their centres.",
     "solutionSteps": [
-      "[½ mark] Field on the axis of a coil of N turns: B = Nμ₀IR²/[2(a² + R²)^{3/2}]",
-      "[½ mark] The fields of the two coils at the midpoint are in the same direction, so B_net = B₁ + B₂ = Nμ₀IR²/(a² + R²)^{3/2}",
-      "[½ mark] With a = √3 R (half the separation): B = Nμ₀IR²/(3R² + R²)^{3/2}",
+      "[½ mark] Field on the axis of a coil of N turns: B = Nμ₀IR²/[2(a² + R²)^(3/2)]",
+      "[½ mark] The fields of the two coils at the midpoint are in the same direction, so B_net = B₁ + B₂ = Nμ₀IR²/(a² + R²)^(3/2)",
+      "[½ mark] With a = √3 R (half the separation): B = Nμ₀IR²/(3R² + R²)^(3/2)",
       "[½ mark] B = Nμ₀I/(8R)",
       "[1 mark] Direction: along the axis, towards left or right depending on the sense of the current in the coils"
     ],
@@ -3635,7 +3635,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (a) The electron must move parallel or antiparallel to the magnetic field",
       "[½ mark] Justification: F = qvB sin θ = 0 for θ = 0° or 180°",
-      "[½ mark] (b) The electron moves in crossed electric and magnetic fields with F_E + F_B = 0",
+      "[½ mark] (b) The electron moves in crossed electric and magnetic fields with \\(F_{E}\\) + \\(F_{B}\\) = 0",
       "[½ mark] Condition: eE = evB, i.e. v = E/B"
     ],
     "finalAnswer": "(a) v parallel/antiparallel to B; (b) v = E/B in crossed fields",
@@ -3658,15 +3658,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A 1 cm segment of a wire lying along x-axis carries current of 0.5 A along +x direction. A magnetic field B⃗ = (0.4 mT) ĵ + (0.6 mT) k̂ is switched on, in the region. The force acting on the segment is",
     "options": [
       "(2ĵ + 3k̂) mN",
-      "(–3ĵ + 2k̂) μN",
+      "(−3ĵ + 2k̂) μN",
       "(6ĵ + 4k̂) mN",
-      "(–4ĵ + 6k̂) μN"
+      "(−4ĵ + 6k̂) μN"
     ],
-    "answer": "(–3ĵ + 2k̂) μN",
+    "answer": "(−3ĵ + 2k̂) μN",
     "solutionSteps": [
-      "[1 mark] Option (B): F⃗ = I(l⃗ × B⃗) = 0.5 × 0.01 × [î × (0.4ĵ + 0.6k̂)] mT = 5×10⁻³ × (0.4k̂ – 0.6ĵ) × 10⁻³ N = (–3ĵ + 2k̂) μN."
+      "[1 mark] Option (B): F⃗ = I(l⃗ × B⃗) = 0.5 × 0.01 × [î × (0.4ĵ + 0.6k̂)] mT = 5×10⁻³ × (0.4k̂ – 0.6ĵ) × 10⁻³ N = (−3ĵ + 2k̂) μN."
     ],
-    "finalAnswer": "(–3ĵ + 2k̂) μN",
+    "finalAnswer": "(−3ĵ + 2k̂) μN",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/1/1",
@@ -3745,7 +3745,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] Near R: out of the plane of the paper (force downwards)",
       "[½ mark] r = mv/qB so B ∝ 1/r: P has the largest radius so smallest B",
       "[½ mark] Q: relatively larger B than P",
-      "[½ mark] R: largest B, so B_Q < B_P < B_R as per the scheme",
+      "[½ mark] R: largest B, so \\(B_{Q}\\) < \\(B_{P}\\) < \\(B_{R}\\) as per the scheme",
       "[½ mark] (ii) B = μ₀I/2r so I = 2Br/μ₀",
       "[½ mark] A = πr², so r = √(A/π)",
       "[½ mark] m = IA = (2Br/μ₀)A",
@@ -3822,20 +3822,20 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A particle of charge q is moving with a velocity v⃗ at a distance 'd' from a long straight wire carrying a current 'I' as shown in figure. At this instant, it is subjected to a uniform electric field E⃗ such that the particle keeps moving undeviated. In terms of unit vectors î, ĵ and k̂, find –\n(a) the magnetic field B⃗,\n(b) the magnetic force F⃗_m, and\n(c) the electric field E⃗, acting on the charge.",
+    "questionText": "A particle of charge q is moving with a velocity v⃗ at a distance 'd' from a long straight wire carrying a current 'I' as shown in figure. At this instant, it is subjected to a uniform electric field E⃗ such that the particle keeps moving undeviated. In terms of unit vectors î, ĵ and k̂, find –\n(a) the magnetic field B⃗,\n(b) the magnetic force \\(\\vec{F}_{m}\\), and\n(c) the electric field E⃗, acting on the charge.",
     "solutionSteps": [
-      "[1 mark] (a) B⃗ = –(μ₀I/2πd) k̂",
-      "[1 mark] (b) F⃗_m = q v⃗ × B⃗ = –(qvμ₀I/2πd) ĵ",
-      "[½ mark] (c) For undeviated motion qE⃗ = –F⃗_m, so qE = (qvμ₀I/2πd) ĵ",
+      "[1 mark] (a) B⃗ = −(μ₀I/2πd) k̂",
+      "[1 mark] (b) \\(\\vec{F}_{m}\\) = q v⃗ × B⃗ = −(qvμ₀I/2πd) ĵ",
+      "[½ mark] (c) For undeviated motion qE⃗ = −\\(\\vec{F}_{m}\\), so qE = (qvμ₀I/2πd) ĵ",
       "[½ mark] E⃗ = (μ₀vI/2πd) ĵ"
     ],
-    "finalAnswer": "B = –(μ₀I/2πd)k̂; F_m = –(qvμ₀I/2πd)ĵ; E = (μ₀vI/2πd)ĵ",
+    "finalAnswer": "B = −(μ₀I/2πd)k̂; F_m = −(qvμ₀I/2πd)ĵ; E = (μ₀vI/2πd)ĵ",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/1/3",
     "sourcePaper": "CBSE Board 2025 · 55/1/3 · Q23",
     "requiresDiagram": true,
-    "diagramDescription": "Long horizontal wire along x carrying current I towards –x, a positive charge q moving with velocity v towards –x at distance d above it; coordinate axes x (right), y (up), z (out of page)."
+    "diagramDescription": "Long horizontal wire along x carrying current I towards −x, a positive charge q moving with velocity v towards −x at distance d above it; coordinate axes x (right), y (up), z (out of page)."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-03",
@@ -3851,9 +3851,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A 1 cm straight segment of a conductor carrying 1 A current in x direction lies symmetrically at origin of Cartesian coordinate system. The magnetic field due to this segment at point (1m, 1m, 0) is",
     "options": [
       "1.0 × 10⁻⁹ k̂ T",
-      "–1.0 × 10⁻⁹ k̂ T",
+      "−1.0 × 10⁻⁹ k̂ T",
       "(5.0/√2) × 10⁻¹⁰ k̂ T",
-      "–(5.0/√2) × 10⁻¹⁰ k̂ T"
+      "−(5.0/√2) × 10⁻¹⁰ k̂ T"
     ],
     "answer": "(5.0/√2) × 10⁻¹⁰ k̂ T",
     "solutionSteps": [
@@ -3876,11 +3876,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a region of uniform electric field E⃗, a negatively charged particle is moving with a constant velocity v⃗ = –v₀ î near a long straight conductor coinciding with XX' axis and carrying current I towards –X axis. The particle remains at a distance d from the conductor.\n(i) Draw diagram showing direction of electric and magnetic fields.\n(ii) What are the various forces acting on the charged particle ?\n(iii) Find the value of v₀ in terms of E, d and I.",
+    "questionText": "In a region of uniform electric field E⃗, a negatively charged particle is moving with a constant velocity v⃗ = −v₀ î near a long straight conductor coinciding with XX' axis and carrying current I towards −X axis. The particle remains at a distance d from the conductor.\n(i) Draw diagram showing direction of electric and magnetic fields.\n(ii) What are the various forces acting on the charged particle ?\n(iii) Find the value of v₀ in terms of E, d and I.",
     "solutionSteps": [
       "[1 mark] (i) Diagram: directions of E⃗ and B⃗ at the particle",
-      "[½ mark] (ii) Electric force F_E = eE",
-      "[½ mark] Magnetic force F_B = evB",
+      "[½ mark] (ii) Electric force \\(F_{E}\\) = eE",
+      "[½ mark] Magnetic force \\(F_{B}\\) = evB",
       "[½ mark] (iii) For constant velocity ev₀B = eE with B = μ₀I/(2πd)",
       "[½ mark] v₀ = 2πdE/(μ₀I)"
     ],
@@ -3889,7 +3889,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2025 · 55/2/1 · Q23A",
-    "solutionFigureSpec": "Long wire along x with current towards –x; particle at height d moving along –x; B (from the wire) into/out of the page at the particle and E along the direction opposing the magnetic force."
+    "solutionFigureSpec": "Long wire along x with current towards −x; particle at height d moving along −x; B (from the wire) into/out of the page at the particle and E along the direction opposing the magnetic force."
   },
   {
     "id": "C12P-PYQ-2025-55-2-1-23B",
@@ -3902,14 +3902,14 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two infinitely long conductors kept along XX' and YY' axes are carrying current I₁ and I₂ along –X axis and –Y axis respectively. Find the magnitude and direction of the net magnetic field produced at point P(X, Y).",
+    "questionText": "Two infinitely long conductors kept along XX' and YY' axes are carrying current I₁ and I₂ along −X axis and −Y axis respectively. Find the magnitude and direction of the net magnetic field produced at point P(X, Y).",
     "solutionSteps": [
-      "[½ mark] B₁ due to I₁ at P: μ₀I₁/(2πY) along –k̂",
+      "[½ mark] B₁ due to I₁ at P: μ₀I₁/(2πY) along −k̂",
       "[½ mark] B₂ due to I₂ at P: μ₀I₂/(2πX) along +k̂",
-      "[1 mark] B_P = B₁ + B₂ = (μ₀/2π)(I₂/X – I₁/Y) k̂",
+      "[1 mark] \\(B_{P}\\) = B₁ + B₂ = (μ₀/2π)(I₂/X – I₁/Y) k̂",
       "[1 mark] Direction along the Z-axis (sign given by the sign of I₂/X – I₁/Y)"
     ],
-    "finalAnswer": "B_P = (μ₀/2π)(I₂/X – I₁/Y) k̂, along the Z-axis",
+    "finalAnswer": "\\(B_{P}\\) = (μ₀/2π)(I₂/X – I₁/Y) k̂, along the Z-axis",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -3930,12 +3930,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) Source of force: interaction between the field produced by the current-carrying conductor and the external field in which it is placed",
       "[½ mark] Field due to conductor a at b: B_a = μ₀I_a/(2πd)",
-      "[1 mark] Force on a length L of b: F_ba = I_bLB_a = μ₀I_aI_bL/(2πd)",
+      "[1 mark] Force on a length L of b: F_ba = \\(I_{b}\\)L\\(B_{a}\\) = μ₀\\(I_{a}\\)\\(I_{b}\\)L/(2πd)",
       "[1 mark] Ampere: that steady current which, in each of two very long straight parallel conductors of negligible cross-section placed 1 m apart in vacuum, produces a force of 2×10⁻⁷ N per metre length on each",
       "[1 mark] (ii) Work done is zero since the force qv⃗ × B⃗ is perpendicular to v⃗",
       "[1 mark] (iii) Velocity v⃗ must be at an arbitrary angle θ (neither 0° nor 90°) with B⃗: the component perpendicular to B⃗ gives circular motion and the component parallel to B⃗ gives uniform motion along the field, so the path is a helix"
     ],
-    "finalAnswer": "F/L = μ₀I_aI_b/(2πd); work done = 0; v at angle θ ≠ 0°, 90° to B",
+    "finalAnswer": "F/L = μ₀\\(I_{a}\\)\\(I_{b}\\)/(2πd); work done = 0; v at angle θ ≠ 0°, 90° to B",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/2/1",
@@ -3958,7 +3958,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[1 mark] (ii) Magnetic moment M ∝ I and ∝ A, so M = IA (NIA for N turns)",
       "[1 mark] Direction of M⃗ is along the area vector, perpendicular to the plane of the coil",
       "[1 mark] (iii) Net force on the coil in a uniform field is zero",
-      "[½ mark] Potential energy U = –M⃗·B⃗ is minimum for stable equilibrium, so θ = 0° (M⃗ along B⃗)",
+      "[½ mark] Potential energy U = −M⃗·B⃗ is minimum for stable equilibrium, so θ = 0° (M⃗ along B⃗)",
       "[½ mark] Total flux = (B_coil + B_ext)A, as both fields are along the normal in this orientation, which is its maximum value"
     ],
     "finalAnswer": "M = IA along the area vector; net force zero; stable at θ = 0°, flux maximum",
@@ -3987,7 +3987,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "a semicircular path in XY plane",
     "solutionSteps": [
-      "[1 mark] Option (B): B⃗ is into the plane (along –z) and v⃗ lies in the XY plane (along –y) perpendicular to B⃗; the particle moves in a circle in the plane perpendicular to B⃗ (the XY plane) and, entering through the boundary, completes a semicircle."
+      "[1 mark] Option (B): B⃗ is into the plane (along −z) and v⃗ lies in the XY plane (along −y) perpendicular to B⃗; the particle moves in a circle in the plane perpendicular to B⃗ (the XY plane) and, entering through the boundary, completes a semicircle."
     ],
     "finalAnswer": "a semicircular path in XY plane",
     "isCompetencyBased": true,
@@ -4040,11 +4040,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) dB⃗ = (μ₀/4π) I (dl⃗ × r⃗)/r³",
       "[½ mark] (b) Field due to the wire along xx' at distance 5 m: B₁ = (μ₀/4π)(2I/a) = 2×10⁻⁷ × 2/5 = 8×10⁻⁸ T (+k̂)",
-      "[½ mark] Field due to the wire along yy' at distance 4 m: B₂ = 2×10⁻⁷ × 2/4 = 10×10⁻⁸ T (–k̂)",
+      "[½ mark] Field due to the wire along yy' at distance 4 m: B₂ = 2×10⁻⁷ × 2/4 = 10×10⁻⁸ T (−k̂)",
       "[½ mark] B_net = B₁ + B₂ = 2×10⁻⁸ T",
-      "[½ mark] Direction of the resultant field is along the –Z axis"
+      "[½ mark] Direction of the resultant field is along the −Z axis"
     ],
-    "finalAnswer": "B_net = 2 × 10⁻⁸ T along –Z",
+    "finalAnswer": "B_net = 2 × 10⁻⁸ T along −Z",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/4/1",
@@ -4127,7 +4127,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "negative z-axis",
     "solutionSteps": [
-      "[1 mark] Option (D): F⃗ = qv⃗ × B⃗ with v⃗ along ŷ and B⃗ along x̂: ŷ × x̂ = –ẑ, so the force is along the negative z-axis (for q > 0)."
+      "[1 mark] Option (D): F⃗ = qv⃗ × B⃗ with v⃗ along ŷ and B⃗ along x̂: ŷ × x̂ = −ẑ, so the force is along the negative z-axis (for q > 0)."
     ],
     "finalAnswer": "negative z-axis",
     "isCompetencyBased": false,
@@ -4151,9 +4151,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] (a) If the charged particle is at rest (v = 0)",
       "[½ mark] If B⃗ is parallel or antiparallel to v⃗",
       "[½ mark] (b) Force per length between parallel currents: F = (μ₀/4π)(2I₁I₂/r)L",
-      "[½ mark] Force on the near side MN (distance l): F_MN = (μ₀/4π)(2I₁I₂/l)l, towards the wire",
-      "[½ mark] Force on the far side KP (distance 2l): F_KP = (μ₀/4π)(2I₁I₂/2l)l, away from the wire; no net force from MK and NP",
-      "[½ mark] Net force F = F_MN – F_KP = μ₀I₁I₂/(4π) (attractive)"
+      "[½ mark] Force on the near side MN (distance l): \\(F_{\\mathrm{MN}}\\) = (μ₀/4π)(2I₁I₂/l)l, towards the wire",
+      "[½ mark] Force on the far side KP (distance 2l): \\(F_{\\mathrm{KP}}\\) = (μ₀/4π)(2I₁I₂/2l)l, away from the wire; no net force from MK and NP",
+      "[½ mark] Net force F = \\(F_{\\mathrm{MN}}\\) − \\(F_{\\mathrm{KP}}\\) = μ₀I₁I₂/(4π) (attractive)"
     ],
     "finalAnswer": "(a) v = 0 or B ∥ v; (b) F = μ₀I₁I₂/4π towards the wire",
     "isCompetencyBased": true,
@@ -4284,7 +4284,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (i) Option B: Current sensitivity = φ/I = NBA/k.",
       "[1 mark] (ii) Option A: S = I_g G / (I - I_g) = (0.2 × 6) / (5 - 0.2) = 1.2 / 4.8 = 0.25 Ω.",
-      "[1 mark] (iii) Option B: R_A = GS / (G + S) = (6 × 0.25) / (6 + 0.25) = 1.5 / 6.25 = 0.24 Ω.",
+      "[1 mark] (iii) Option B: \\(R_{A}\\) = GS / (G + S) = (6 × 0.25) / (6 + 0.25) = 1.5 / 6.25 = 0.24 Ω.",
       "[1 mark] (iv)(a) Option A: V = I_g(G + R₁) and 2V = I_g(G + R₂) ⇒ G = R₂ - 2R₁. / (iv)(b) Option B: τ = NBAI = 100 × 0.20 × (18×10⁻⁴) × (5×10⁻³) = 1.8×10⁻⁴ N m."
     ],
     "finalAnswer": "(i) B (NBA/k), (ii) A (0.25 Ω), (iii) B (0.24 Ω), (iv)(a) A (R₂ - 2R₁) / (iv)(b) B (1.8×10⁻⁴ N m)",
@@ -4444,7 +4444,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "1/2",
     "solutionSteps": [
-      "[1 mark] Option B: Using r = mv/qB, rₚ/r_α = (mₚ/qₚ)/(m_α/q_α) = (m/e)/(4m/2e) = 1/2."
+      "[1 mark] Option B: Using r = mv/qB, rₚ/\\(r_{α}\\) = (mₚ/qₚ)/(\\(m_{α}\\)/\\(q_{α}\\)) = (m/e)/(4m/2e) = 1/2."
     ],
     "finalAnswer": "1/2",
     "isCompetencyBased": false,
@@ -4495,15 +4495,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A straight conductor is carrying a current of 2 A in +x direction along it. A uniform magnetic field B⃗ = (0·6ĵ + 0·8k̂) T is switched on, in the region. The force acting on 10 cm length of the conductor is :",
     "options": [
       "(0·12ĵ – 0·16k̂) N",
-      "(–0·16ĵ + 0·12k̂) N",
-      "(–0·12ĵ + 0·16k̂) N",
+      "(−0·16ĵ + 0·12k̂) N",
+      "(−0·12ĵ + 0·16k̂) N",
       "(0·16ĵ – 0·12k̂) N"
     ],
-    "answer": "(–0·16ĵ + 0·12k̂) N",
+    "answer": "(−0·16ĵ + 0·12k̂) N",
     "solutionSteps": [
-      "[1 mark] Option (B): F⃗ = I(l⃗ × B⃗) = 2 × 0.1 × î × (0.6ĵ + 0.8k̂) = 0.2(0.6k̂ – 0.8ĵ) = (–0.16ĵ + 0.12k̂) N."
+      "[1 mark] Option (B): F⃗ = I(l⃗ × B⃗) = 2 × 0.1 × î × (0.6ĵ + 0.8k̂) = 0.2(0.6k̂ – 0.8ĵ) = (−0.16ĵ + 0.12k̂) N."
     ],
-    "finalAnswer": "(–0·16ĵ + 0·12k̂) N",
+    "finalAnswer": "(−0·16ĵ + 0·12k̂) N",
     "isCompetencyBased": false,
     "pyqYear": "2025",
     "pyqSet": "55/6/2",
@@ -4724,7 +4724,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "in parallel a resistance of 12 Ω",
     "solutionSteps": [
-      "[1 mark] Option (C): A shunt in parallel: S = I_gG/(I – I_g) = (2 × 48)/(10 – 2) = 12 Ω."
+      "[1 mark] Option (C): A shunt in parallel: S = \\(I_{g}\\)G/(I – I_g) = (2 × 48)/(10 − 2) = 12 Ω."
     ],
     "finalAnswer": "in parallel a resistance of 12 Ω",
     "isCompetencyBased": false,
@@ -4805,9 +4805,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] m⃗ = 5 × 10⁻⁴ (0.8î – 0.6ĵ) A m²",
       "[½ mark] (b) τ⃗ = m⃗ × B⃗",
       "[½ mark] τ⃗ = 5×10⁻⁴ (0.8î – 0.6ĵ) × (0.2ĵ + 0.5k̂)",
-      "[½ mark] τ⃗ = 5×10⁻⁴ (–0.3î – 0.4ĵ + 0.16k̂) N m"
+      "[½ mark] τ⃗ = 5×10⁻⁴ (−0.3î – 0.4ĵ + 0.16k̂) N m"
     ],
-    "finalAnswer": "m⃗ = 5×10⁻⁴(0.8î – 0.6ĵ) A m²; τ⃗ = 5×10⁻⁴(–0.3î – 0.4ĵ + 0.16k̂) N m",
+    "finalAnswer": "m⃗ = 5×10⁻⁴(0.8î – 0.6ĵ) A m²; τ⃗ = 5×10⁻⁴(−0.3î – 0.4ĵ + 0.16k̂) N m",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/S/1",
@@ -4913,7 +4913,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       "[½ mark] m⃗ = 2 × 10⁻⁴ (0.6î – 0.8ĵ) A m² = (1.2î – 1.6ĵ) × 10⁻⁴ A m²",
       "[½ mark] (b) τ⃗ = m⃗ × B⃗",
       "[½ mark] τ⃗ = 2×10⁻⁴ (0.6î – 0.8ĵ) × (0.03î + 0.04k̂)",
-      "[½ mark] τ⃗ = 2×10⁻⁴ (–0.032î – 0.024ĵ + 0.024k̂) = (–6.4î – 4.8ĵ + 4.8k̂) × 10⁻⁶ N m"
+      "[½ mark] τ⃗ = 2×10⁻⁴ (−0.032î – 0.024ĵ + 0.024k̂) = (−6.4î – 4.8ĵ + 4.8k̂) × 10⁻⁶ N m"
     ],
     "authoredStepIdx": [
       0,
@@ -4923,7 +4923,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       4,
       5
     ],
-    "finalAnswer": "m⃗ = 2×10⁻⁴(0.6î – 0.8ĵ) A m²; τ⃗ = (–6.4î – 4.8ĵ + 4.8k̂)×10⁻⁶ N m",
+    "finalAnswer": "m⃗ = 2×10⁻⁴(0.6î – 0.8ĵ) A m²; τ⃗ = (−6.4î – 4.8ĵ + 4.8k̂)×10⁻⁶ N m",
     "isCompetencyBased": true,
     "pyqYear": "2025",
     "pyqSet": "55/S/3",
@@ -5058,12 +5058,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "options": [
       "(1 nT) ĵ",
       "(10 nT) k̂",
-      "–(10 nT) k̂",
-      "–(1 nT) ĵ"
+      "−(10 nT) k̂",
+      "−(1 nT) ĵ"
     ],
     "answer": "(10 nT) k̂",
     "solutionSteps": [
-      "[1 mark] Option (B): dB = (μ₀/4π) I dl sinθ/r² = 10⁻⁷ × 10 × 10⁻² / 1² = 10⁻⁸ T = 10 nT, and dl × r̂ = x̂ × ŷ = +ẑ, so B = (10 nT) k̂."
+      "[1 mark] Option (B): dB = (μ₀/4π) I dl sinθ/r² = 10⁻⁷ × 10 × 10⁻² / 1² = 10⁻⁸ T = 10 nT, and dl × r̂ = x̂ × ŷ = +ẑ, so B = (10 nT) k̂."
     ],
     "authoredStepIdx": [
       0
@@ -5088,9 +5088,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A circular loop has radius R and carries current I as shown in figure. In order that the net magnetic field at the centre of the loop is zero, the current in wire AB should have magnitude",
     "options": [
       "2πI, along +X – axis",
-      "2πI along –X – axis",
+      "2πI along −X – axis",
       "πI along +X – axis",
-      "πI along –X – axis"
+      "πI along −X – axis"
     ],
     "answer": "2πI, along +X – axis",
     "solutionSteps": [
@@ -5118,16 +5118,16 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A straight long wire lying along y-axis, carries a current of 1 A along –y direction. The magnetic field due to the conductor at a point (50 cm, 0, 0) will point along.",
+    "questionText": "A straight long wire lying along y-axis, carries a current of 1 A along −y direction. The magnetic field due to the conductor at a point (50 cm, 0, 0) will point along.",
     "options": [
       "z-axis",
-      "–z-axis",
+      "−z-axis",
       "x-axis",
-      "–x-axis"
+      "−x-axis"
     ],
     "answer": "z-axis",
     "solutionSteps": [
-      "[1 mark] Option (A): B ∝ I dl × r̂ with dl along –ŷ and r̂ along +x̂: (–ŷ) × x̂ = +ẑ, so the field points along the +z axis."
+      "[1 mark] Option (A): B ∝ I dl × r̂ with dl along –ŷ and r̂ along +x̂: (–ŷ) × x̂ = +ẑ, so the field points along the +z axis."
     ],
     "authoredStepIdx": [
       0
@@ -5158,7 +5158,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "1 mA",
     "solutionSteps": [
-      "[1 mark] Option (C): I_g × 27 = (10 – I_g) × 3 (shunt of 3 Ω in parallel) ⇒ 30 I_g = 30 mA, so I_g = 1 mA."
+      "[1 mark] Option (C): I_g × 27 = (10 − I_g) × 3 (shunt of 3 Ω in parallel) ⇒ 30 I_g = 30 mA, so I_g = 1 mA."
     ],
     "authoredStepIdx": [
       0
@@ -5183,10 +5183,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "Two long straight parallel conductors A and B carrying steady currents Iₐ and I_b in the same direction are separated by a distance d. Deduce the expressions for the force acting on length L of conductor B due to conductor A and show it in figure. Write the expression for the force acting on length L of conductor A due to conductor B and show that it follows Newton’s third law.",
     "solutionSteps": [
       "[1 mark] Field of A at B: Bₐ = μ₀Iₐ/(2πd), directed perpendicular to the plane of the conductors",
-      "[½ mark] Force on length L of B: F_BA = I_b L Bₐ = μ₀IₐI_bL/(2πd), directed towards A (attractive)",
-      "[½ mark] Diagram: two parallel wires with currents in the same direction, force arrows F_BA on B towards A and F_AB on A towards B",
-      "[½ mark] Force on length L of A due to B: F_AB = μ₀IₐI_bL/(2πd), directed towards B",
-      "[½ mark] F_AB = –F_BA: equal in magnitude and opposite in direction, so Newton’s third law holds"
+      "[½ mark] Force on length L of B: \\(F_{\\mathrm{BA}}\\) = I_b L Bₐ = μ₀Iₐ\\(I_{b}\\)L/(2πd), directed towards A (attractive)",
+      "[½ mark] Diagram: two parallel wires with currents in the same direction, force arrows \\(F_{\\mathrm{BA}}\\) on B towards A and \\(F_{\\mathrm{AB}}\\) on A towards B",
+      "[½ mark] Force on length L of A due to B: \\(F_{\\mathrm{AB}}\\) = μ₀Iₐ\\(I_{b}\\)L/(2πd), directed towards B",
+      "[½ mark] \\(F_{\\mathrm{AB}}\\) = −\\(F_{\\mathrm{BA}}\\): equal in magnitude and opposite in direction, so Newton’s third law holds"
     ],
     "authoredStepIdx": [
       0,
@@ -5195,12 +5195,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
       3,
       4
     ],
-    "finalAnswer": "F_BA = F_AB = μ₀IₐI_bL/(2πd) (attractive), equal and opposite",
+    "finalAnswer": "\\(F_{\\mathrm{BA}}\\) = \\(F_{\\mathrm{AB}}\\) = μ₀Iₐ\\(I_{b}\\)L/(2πd) (attractive), equal and opposite",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/2/1",
     "sourcePaper": "CBSE Board 2026 · 55/2/1 · Q25(b)",
-    "solutionFigureSpec": "Two parallel vertical wires A (left) and B (right), both with current arrows pointing up, separated by d; arrow F_BA on B pointing left towards A and arrow F_AB on A pointing right towards B."
+    "solutionFigureSpec": "Two parallel vertical wires A (left) and B (right), both with current arrows pointing up, separated by d; arrow \\(F_{\\mathrm{BA}}\\) on B pointing left towards A and arrow \\(F_{\\mathrm{AB}}\\) on A pointing right towards B."
   },
   {
     "id": "C12P-PYQ-2026-55-2-1-28",
@@ -5245,13 +5245,13 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "A straight conductor lies along x-axis and carries a current of 2 A along +x direction. The magnetic field at a point (0, 40 cm, 0) due to 1 cm length of conductor centered at the origin points along.",
     "options": [
       "y-axis",
-      "–y-axis",
+      "−y-axis",
       "z-axis",
-      "–z-axis"
+      "−z-axis"
     ],
     "answer": "z-axis",
     "solutionSteps": [
-      "[1 mark] Option (C): dB ∝ I dl × r̂ with dl along +x̂ and r̂ along +ŷ: x̂ × ŷ = +ẑ, so the field points along the +z-axis."
+      "[1 mark] Option (C): dB ∝ I dl × r̂ with dl along +x̂ and r̂ along +ŷ: x̂ × ŷ = +ẑ, so the field points along the +z-axis."
     ],
     "authoredStepIdx": [
       0
@@ -5397,11 +5397,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A charged particle +q in an electric field E experiences a force in the direction of the electric field. As a result, its kinetic energy changes. Similarly, the charged particle also experiences a force when it moves in a magnetic field B. But this magnetic force is perpendicular to both velocity v of the charged particle and the magnetic field B, so it cannot change the kinetic energy of the charged particle. Consider two charged particles 1 and 2 of masses m and m/2 having charges –q and +2q respectively. They are accelerated from rest through the same potential difference V and acquire kinetic energy K₁ and K₂. Then they enter in a region of uniform magnetic field B perpendicular to their velocities.\n(i) The ratio of their kinetic energies (K₁/K₂) is :\n(A) 1/2 (B) 1/4 (C) 4 (D) 1\n(ii) The ratio of the radii of the circular paths described by them (r₁/r₂) is :\n(A) 1/√2 (B) √2 (C) 1/2 (D) 2\n(iii) Suppose particles 1 and 2 enter the magnetic field B = B₀ k̂ with velocities v₁ = v₁ î and v₂ = v₂ î. Then :\n(A) both particles revolve clockwise (B) both particles revolve anticlockwise (C) particle 1 revolves clockwise while particle 2 revolves anticlockwise (D) particle 1 revolves anticlockwise while particle 2 revolves clockwise\n(iv) (a) If period of revolution for particle 1 is 4 s, then for particle 2, the period will be :\n(A) 1 s (B) 2 s (C) 4 s (D) 8 s\nOR\n(b) If the value of momentum for particles 1 and 2 are p₁ and p₂, then :\n(A) p₁ = p₂/2 (B) p₁ = p₂ (C) p₁ = 2p₂ (D) p₁ = 4p₂",
+    "questionText": "A charged particle +q in an electric field E experiences a force in the direction of the electric field. As a result, its kinetic energy changes. Similarly, the charged particle also experiences a force when it moves in a magnetic field B. But this magnetic force is perpendicular to both velocity v of the charged particle and the magnetic field B, so it cannot change the kinetic energy of the charged particle. Consider two charged particles 1 and 2 of masses m and m/2 having charges −q and +2q respectively. They are accelerated from rest through the same potential difference V and acquire kinetic energy K₁ and K₂. Then they enter in a region of uniform magnetic field B perpendicular to their velocities.\n(i) The ratio of their kinetic energies (K₁/K₂) is :\n(A) 1/2 (B) 1/4 (C) 4 (D) 1\n(ii) The ratio of the radii of the circular paths described by them (r₁/r₂) is :\n(A) 1/√2 (B) √2 (C) 1/2 (D) 2\n(iii) Suppose particles 1 and 2 enter the magnetic field B = B₀ k̂ with velocities v₁ = v₁ î and v₂ = v₂ î. Then :\n(A) both particles revolve clockwise (B) both particles revolve anticlockwise (C) particle 1 revolves clockwise while particle 2 revolves anticlockwise (D) particle 1 revolves anticlockwise while particle 2 revolves clockwise\n(iv) (a) If period of revolution for particle 1 is 4 s, then for particle 2, the period will be :\n(A) 1 s (B) 2 s (C) 4 s (D) 8 s\nOR\n(b) If the value of momentum for particles 1 and 2 are p₁ and p₂, then :\n(A) p₁ = p₂/2 (B) p₁ = p₂ (C) p₁ = 2p₂ (D) p₁ = 4p₂",
     "solutionSteps": [
       "[1 mark] (i) (A) 1/2 [K₁ = qV, K₂ = 2qV]",
       "[1 mark] (ii) (D) 2 [p = √(2mK): p₁ = p₂ = √(2mqV); r = p/(qB) ⇒ r₁/r₂ = 2q/q = 2]",
-      "[1 mark] (iii) (D) particle 1 (–q) revolves anticlockwise, particle 2 (+2q) revolves clockwise [F = qv×B with î × k̂ = –ĵ]",
+      "[1 mark] (iii) (D) particle 1 (−q) revolves anticlockwise, particle 2 (+2q) revolves clockwise [F = qv×B with î × k̂ = –ĵ]",
       "[1 mark] (iv) (A) 1 s [T = 2πm/(qB): T₂/T₁ = (m/2)/(2q) ÷ (m/q) = 1/4, so T₂ = 1 s] OR (B) p₁ = p₂"
     ],
     "authoredStepIdx": [
@@ -5462,8 +5462,8 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) The figure given below shows three straight long parallel conductors ①, ② and ③ kept in x-y plane, carrying currents 2I, I and 3I respectively as shown in figure. Find the magnitude and direction of :\n(i) net magnetic field at a point on conductor ① and\n(ii) net magnetic force acting on unit length of conductor ① due to conductors ② and ③.",
     "solutionSteps": [
-      "[1 mark] (i) Field at ① due to ②: B₂ = μ₀I/(2πd) out of the page (+z); due to ③ (distance 2d, current 3I opposite): B₃ = μ₀(3I)/(2π·2d) into the page (–z)",
-      "[1 mark] Net field B = 3μ₀I/(4πd) – 2μ₀I/(4πd) = μ₀I/(4πd), directed into the page (–z)",
+      "[1 mark] (i) Field at ① due to ②: B₂ = μ₀I/(2πd) out of the page (+z); due to ③ (distance 2d, current 3I opposite): B₃ = μ₀(3I)/(2π·2d) into the page (−z)",
+      "[1 mark] Net field B = 3μ₀I/(4πd) − 2μ₀I/(4πd) = μ₀I/(4πd), directed into the page (−z)",
       "[1 mark] (ii) F/L = (2I)B = μ₀I²/(2πd), directed along +y (away from ② and ③; attraction towards ② of μ₀I²/πd is outweighed by repulsion from ③ of 3μ₀I²/2πd)"
     ],
     "authoredStepIdx": [
@@ -5477,7 +5477,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/4/1",
     "sourcePaper": "CBSE Board 2026 · 55/4/1 · Q23(a)",
     "requiresDiagram": true,
-    "diagramDescription": "Three horizontal parallel wires in the x-y plane, ① on top carrying 2I along +x, ② in the middle carrying I along +x, ③ at the bottom carrying 3I along –x; spacing d between neighbours; axes x right, y up, z toward the viewer."
+    "diagramDescription": "Three horizontal parallel wires in the x-y plane, ① on top carrying 2I along +x, ② in the middle carrying I along +x, ③ at the bottom carrying 3I along −x; spacing d between neighbours; axes x right, y up, z toward the viewer."
   },
   {
     "id": "C12P-PYQ-2026-55-4-2-08",
@@ -5636,7 +5636,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqYear": "2026",
     "pyqSet": "55/5/1",
     "sourcePaper": "CBSE Board 2026 · 55/5/1 · Q32(a)",
-    "solutionFigureSpec": "Rectangular loop in a uniform field B with area vector A at angle θ to B; forces F and –F on the opposite sides separated by a sin θ."
+    "solutionFigureSpec": "Rectangular loop in a uniform field B with area vector A at angle θ to B; forces F and −F on the opposite sides separated by a sin θ."
   },
   {
     "id": "C12P-PYQ-2026-55-5-1-32B",
@@ -5651,10 +5651,10 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(b) (i) Derive an expression for the force F acting on a conductor of length L and area of cross-section A carrying current I and placed in a magnetic field B.\n(ii) A part of a wire carrying 2·0 A current and bent at 90° at two points is placed in a region of uniform magnetic field B = – (0·50 T) k̂, as shown in the figure. Calculate the magnitude of the net force acting on the wire.",
     "solutionSteps": [
-      "[1 mark] (i) Force on one free electron f = –e(v_d × B); number of electrons in the conductor = nAL",
-      "[1 mark] Total force F = nAL(–e)(v_d × B); with I = neAv_d (direction of I opposite to v_d) ⇒ F = I L × B",
+      "[1 mark] (i) Force on one free electron f = −e(v_d × B); number of electrons in the conductor = nAL",
+      "[1 mark] Total force F = nAL(−e)(v_d × B); with I = neA\\(v_{d}\\) (direction of I opposite to v_d) ⇒ F = I L × B",
       "[1 mark] (ii) The net force depends only on the displacement between the entry and exit points of the wire in the field: Δl = (0.50 î – 0.20 ĵ) m",
-      "[1 mark] F = I(Δl × B) = 2.0 (0.50 î – 0.20 ĵ) × (–0.50 k̂) = (0.20 î + 0.50 ĵ) N",
+      "[1 mark] F = I(Δl × B) = 2.0 (0.50 î – 0.20 ĵ) × (−0.50 k̂) = (0.20 î + 0.50 ĵ) N",
       "[1 mark] |F| = √(0.20² + 0.50²) = 0.54 N"
     ],
     "authoredStepIdx": [
@@ -5692,7 +5692,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     ],
     "answer": "describe a parabolic path",
     "solutionSteps": [
-      "[1 mark] Option (C): The force –eE₀ ĵ is constant and perpendicular to the initial velocity, giving uniform acceleration along y and uniform motion along x: a parabola."
+      "[1 mark] Option (C): The force −eE₀ ĵ is constant and perpendicular to the initial velocity, giving uniform acceleration along y and uniform motion along x: a parabola."
     ],
     "authoredStepIdx": [
       0
@@ -5781,15 +5781,15 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "questionText": "Two infinitely long straight conductors lie along x-axis and y-axis in the plane of the page. If they carry current I each along +x-axis and +y-axis respectively, the net magnetic field at a point with position vector r = (3î + 4ĵ) m will be :",
     "options": [
       "(μ₀I/6π) k̂",
-      "–(μ₀I/12π) k̂",
-      "–(μ₀I/24π) k̂",
+      "−(μ₀I/12π) k̂",
+      "−(μ₀I/24π) k̂",
       "(μ₀I/48π) k̂"
     ],
-    "answer": "–(μ₀I/24π) k̂",
+    "answer": "−(μ₀I/24π) k̂",
     "solutionSteps": [
-      "[1 mark] Option (C): x-wire at distance 4 m gives (μ₀I/8π) k̂; y-wire at distance 3 m gives –(μ₀I/6π) k̂; net = (μ₀I/2π)(1/4 – 1/3) = –μ₀I/24π k̂."
+      "[1 mark] Option (C): x-wire at distance 4 m gives (μ₀I/8π) k̂; y-wire at distance 3 m gives −(μ₀I/6π) k̂; net = (μ₀I/2π)(1/4 − 1/3) = −μ₀I/24π k̂."
     ],
-    "finalAnswer": "–(μ₀I/24π) k̂",
+    "finalAnswer": "−(μ₀I/24π) k̂",
     "isCompetencyBased": false,
     "pyqYear": "2026",
     "pyqSet": "55/7/1",
@@ -5859,11 +5859,11 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A particle of mass m and charge q experiences a force F_e in an electric field E and it is directed along the field. When the particle is moving with velocity v in a magnetic field B, it experiences a force F_B, that is perpendicular to both v and B. In presence of both fields, the force acting on the particle is the vector sum of that due to E and that due to B. A current-carrying conductor also experiences a force in presence of a magnetic field. The force dF acting on a current-element I dl is perpendicular to both the current element, and the magnetic field B. The net force acting on a conductor of a given length is the vector sum of all dF’s.\n(i) A negative ion enters a region of uniform magnetic field B as shown in the figure (B into the plane of the paper; velocity v along +x). It will :\n(A) go straight, undeviated (B) describe a circular path (C) describe a semicircular path (D) describe a helical path\n(ii) (a) An electron is moving in a circular path in a uniform magnetic field of 3·14 × 10⁻⁴ T. Its period of revolution will be approximately :\n(A) 0·11 μs (B) 0·28 μs (C) 0·014 μs (D) 0·024 μs\nOR\n(b) An alpha particle (mass 6·4 × 10⁻²⁷ kg) moves in a circular path with a speed of 6·28 × 10⁵ m/s in a uniform magnetic field of 3·14 × 10⁻³ T. The radius of the path is :\n(A) 1·00 m (B) 2·00 m (C) 3·00 m (D) 4·00 m\n(iii) A charged particle enters with a velocity v = (6 × 10⁶ m/s) î in a region of magnetic field B = (0·5 G) ĵ and an electric field E. If the particle goes straight undeviated in the region, then E equals :\n(A) (120 N/C) k̂ (B) –(300 N/C) k̂ (C) (600 N/C) ĵ (D) –(150 N/C) î\n(iv) A current-element (I dl) of mass per unit length (m) is held in air as shown in the figure. After withdrawing the support, it will remain suspended in its position, when subjected to an external magnetic field B equal to :\n(A) (mg dl/I) k̂ (B) (mg/I) ĵ (C) –(mg/(I dl)) î (D) –(I dl/(mg)) k̂",
+    "questionText": "A particle of mass m and charge q experiences a force F_e in an electric field E and it is directed along the field. When the particle is moving with velocity v in a magnetic field B, it experiences a force \\(F_{B}\\), that is perpendicular to both v and B. In presence of both fields, the force acting on the particle is the vector sum of that due to E and that due to B. A current-carrying conductor also experiences a force in presence of a magnetic field. The force dF acting on a current-element I dl is perpendicular to both the current element, and the magnetic field B. The net force acting on a conductor of a given length is the vector sum of all dF’s.\n(i) A negative ion enters a region of uniform magnetic field B as shown in the figure (B into the plane of the paper; velocity v along +x). It will :\n(A) go straight, undeviated (B) describe a circular path (C) describe a semicircular path (D) describe a helical path\n(ii) (a) An electron is moving in a circular path in a uniform magnetic field of 3·14 × 10⁻⁴ T. Its period of revolution will be approximately :\n(A) 0·11 μs (B) 0·28 μs (C) 0·014 μs (D) 0·024 μs\nOR\n(b) An alpha particle (mass 6·4 × 10⁻²⁷ kg) moves in a circular path with a speed of 6·28 × 10⁵ m/s in a uniform magnetic field of 3·14 × 10⁻³ T. The radius of the path is :\n(A) 1·00 m (B) 2·00 m (C) 3·00 m (D) 4·00 m\n(iii) A charged particle enters with a velocity v = (6 × 10⁶ m/s) î in a region of magnetic field B = (0·5 G) ĵ and an electric field E. If the particle goes straight undeviated in the region, then E equals :\n(A) (120 N/C) k̂ (B) −(300 N/C) k̂ (C) (600 N/C) ĵ (D) −(150 N/C) î\n(iv) A current-element (I dl) of mass per unit length (m) is held in air as shown in the figure. After withdrawing the support, it will remain suspended in its position, when subjected to an external magnetic field B equal to :\n(A) (mg dl/I) k̂ (B) (mg/I) ĵ (C) −(mg/(I dl)) î (D) −(I dl/(mg)) k̂",
     "solutionSteps": [
       "[1 mark] (i) (B) describe a circular path",
       "[1 mark] (ii)(a) (A) 0.11 μs [T = 2πm/eB] OR (b) (D) 4.00 m [r = mv/qB]",
-      "[1 mark] (iii) (B) –(300 N/C) k̂ [E = –v × B]",
+      "[1 mark] (iii) (B) −(300 N/C) k̂ [E = −v × B]",
       "[1 mark] (iv) (B) (mg/I) ĵ"
     ],
     "finalAnswer": "(i) (B); (ii) (A) [OR (D)]; (iii) (B); (iv) (B)",
@@ -5872,7 +5872,7 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "pyqSet": "55/7/1",
     "sourcePaper": "CBSE Compartment 2026 · 55/7/1 · Q29",
     "requiresDiagram": true,
-    "diagramDescription": "(i) Region of crosses (B into the page) with a negative ion –q entering with velocity v to the right. (iv) A current element I dl along +x at the origin with axes z up and x to the right."
+    "diagramDescription": "(i) Region of crosses (B into the page) with a negative ion −q entering with velocity v to the right. (iv) A current element I dl along +x at the origin with axes z up and x to the right."
   },
   {
     "id": "C12P-PYQ-2026-COMPTT-55-7-2-26",
@@ -5887,12 +5887,12 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "(a) A long straight wire carries a steady current I along the positive y-axis in a three dimensional coordinate system. A particle of charge q is moving with a velocity v₀ î. Find the magnitude and direction of the magnetic force experienced by the particle at the instant it is at (x, 0, 0).\n(b) A galvanometer of resistance 100 Ω shows full scale deflection for a current of 5 mA. Explain how you will convert it into a voltmeter of range 0–1 V. Obtain the value of the resistance required.",
     "solutionSteps": [
-      "[½ mark] (a) B = (μ₀I/2πx)(–k̂)",
-      "[½ mark] F = q(v × B) = q v₀ î × (μ₀I/2πx)(–k̂) = (μ₀qIv₀/2πx) ĵ",
+      "[½ mark] (a) B = (μ₀I/2πx)(−k̂)",
+      "[½ mark] F = q(v × B) = q v₀ î × (μ₀I/2πx)(−k̂) = (μ₀qIv₀/2πx) ĵ",
       "[½ mark] The force acts along the +y-axis",
       "[½ mark] (b) A galvanometer is converted into a voltmeter by connecting a high resistance R_s in series with it",
       "[½ mark] V = I_g(G + R_s) ⇒ R_s = V/I_g – G",
-      "[½ mark] R_s = 1/(5×10⁻³) – 100 = 100 Ω"
+      "[½ mark] R_s = 1/(5×10⁻³) − 100 = 100 Ω"
     ],
     "finalAnswer": "(a) F = μ₀qIv₀/(2πx) along +y; (b) 100 Ω in series",
     "isCompetencyBased": false,
@@ -5938,9 +5938,9 @@ export const C12P_MOVING_CHARGES_AND_MAGNETISM_PYQ: C12PRow[] = [
     "solutionSteps": [
       "[½ mark] (i) The field of the wire at the loop and the area vector of the loop are both normal to the plane of the loop (A ∥ B)",
       "[½ mark] τ = IA × B = 0",
-      "[½ mark] (ii) The forces on the sides MN and OP (perpendicular to the wire) are equal and opposite and cancel; the forces on the two sides parallel to the wire are attractive and repulsive: F_net = F_MP – F_NO",
-      "[½ mark] F_net = (μ₀/2π) I₁I₂ l (1/d₁ – 1/d₂), with I₁ = 2 A, I₂ = 1 A, l = 10 cm, d₁ = 1 cm, d₂ = 6 cm",
-      "[½ mark] F_net = 2×10⁻⁷ × 2 × 1 × 0.1 × (100 – 100/6)",
+      "[½ mark] (ii) The forces on the sides MN and OP (perpendicular to the wire) are equal and opposite and cancel; the forces on the two sides parallel to the wire are attractive and repulsive: F_net = \\(F_{\\mathrm{MP}}\\) − \\(F_{\\mathrm{NO}}\\)",
+      "[½ mark] F_net = (μ₀/2π) I₁I₂ l (1/d₁ − 1/d₂), with I₁ = 2 A, I₂ = 1 A, l = 10 cm, d₁ = 1 cm, d₂ = 6 cm",
+      "[½ mark] F_net = 2×10⁻⁷ × 2 × 1 × 0.1 × (100 − 100/6)",
       "[½ mark] ≈ 3.34 × 10⁻⁶ N; the loop is attracted towards the wire (net force towards the wire, i.e. to the left)"
     ],
     "finalAnswer": "τ = 0; F_net ≈ 3.34 × 10⁻⁶ N towards the wire",

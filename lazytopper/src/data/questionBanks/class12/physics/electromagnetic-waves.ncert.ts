@@ -59,7 +59,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_NCERT: C12PRow[] = [
     "questionText": "Figure 8.5 shows a capacitor made of two circular plates each of radius 12 cm, and separated by 5.0 cm. The capacitor is being charged by an external source (not shown in the figure). The charging current is constant and equal to 0.15 A. (a) Calculate the capacitance and the rate of change of potential difference between the plates. (b) Obtain the displacement current across the plates. (c) Is Kirchhoff's first rule (junction rule) valid at each plate of the capacitor? Explain.",
     "solutionSteps": [
       "[1 mark] (a) C = ε₀A/d = 8.85 × 10⁻¹² × π(0.12)²/0.05 ≈ 8.00 pF; dV/dt = i/C = 0.15/(8 × 10⁻¹²) ≈ 1.87 × 10¹⁰ V s⁻¹.",
-      "[1 mark] (b) i_d = ε₀ dΦ_E/dt with Φ_E = EA = Q/ε₀, so i_d = dQ/dt = i = 0.15 A.",
+      "[1 mark] (b) i_d = ε₀ d\\(Φ_{E}\\)/dt with \\(Φ_{E}\\) = EA = Q/ε₀, so i_d = dQ/dt = i = 0.15 A.",
       "[1 mark] (c) Yes, provided 'current' means the sum of the conduction and displacement currents (the conduction current into a plate equals the displacement current out of it)."
     ],
     "finalAnswer": "(a) C = 8.00 pF, dV/dt = 1.87 × 10¹⁰ V s⁻¹ (b) i_d = 0.15 A (c) Yes, if 'current' means the sum of conduction and displacement currents",
@@ -252,9 +252,9 @@ export const C12P_ELECTROMAGNETIC_WAVES_NCERT: C12PRow[] = [
     "solutionSteps": [
       "[1 mark] (a) λ = c/ν = 3 × 10⁸/2.0 × 10¹⁰ = 1.5 × 10⁻² m.",
       "[1 mark] (b) B₀ = E₀/c = 48/(3 × 10⁸) = 1.6 × 10⁻⁷ T.",
-      "[1 mark] (c) u_E = ½ε₀E² and u_B = B²/(2μ₀); with E = cB and c² = 1/(μ₀ε₀), ½ε₀c²B² = B²/(2μ₀): u_E = u_B."
+      "[1 mark] (c) \\(u_{E}\\) = ½ε₀E² and \\(u_{B}\\) = B²/(2μ₀); with E = cB and c² = 1/(μ₀ε₀), ½ε₀c²B² = B²/(2μ₀): \\(u_{E}\\) = \\(u_{B}\\)."
     ],
-    "finalAnswer": "(a) 1.5 × 10⁻² m (b) 1.6 × 10⁻⁷ T (c) u_E = ½ε₀E² = B²/(2μ₀) = u_B, using E = cB and c = 1/√(μ₀ε₀)",
+    "finalAnswer": "(a) 1.5 × 10⁻² m (b) 1.6 × 10⁻⁷ T (c) \\(u_{E}\\) = ½ε₀E² = B²/(2μ₀) = \\(u_{B}\\), using E = cB and c = 1/√(μ₀ε₀)",
     "isCompetencyBased": false,
     "sourcePaper": "NCERT Physics Part 1, Ch 8, Exercise 8.10"
   }

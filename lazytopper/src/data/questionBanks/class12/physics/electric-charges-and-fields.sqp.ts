@@ -53,7 +53,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP: C12PRow[] = [
     "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2019-20 · Q35",
     "requiresDiagram": true,
-    "diagramDescription": "Cube of side a with one edge along the x-axis; unit normals n_L (left face) and n_R (right face) shown along ∓x, axes x, y, z."
+    "diagramDescription": "Cube of side a with one edge along the x-axis; unit normals \\(n_{L}\\) (left face) and \\(n_{R}\\) (right face) shown along ∓x, axes x, y, z."
   },
   {
     "id": "C12P-SQP-2020-21-11",
@@ -119,7 +119,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "a) State Gauss's law in electrostatics. Show that with help of suitable figure that outward flux due to a point charge Q, in vacuum within gaussian surface, is independent of its size and shape.\nb) In the figure there are three infinite long thin sheets having surface charge density +2σ, -2σ and +σ respectively. Give the magnitude and direction of electric field at a point to the left of sheet of charge density +2σ and to the right of sheet of charge density +σ.",
+    "questionText": "a) State Gauss's law in electrostatics. Show that with help of suitable figure that outward flux due to a point charge Q, in vacuum within gaussian surface, is independent of its size and shape.\nb) In the figure there are three infinite long thin sheets having surface charge density +2σ, −2σ and +σ respectively. Give the magnitude and direction of electric field at a point to the left of sheet of charge density +2σ and to the right of sheet of charge density +σ.",
     "solutionSteps": [
       "[1 mark] (a) Gauss's law: the total electric flux through a closed surface equals (1/ε₀) times the net charge enclosed",
       "[2 mark] Proof: flux through a small solid-angle element dS is Q dΩ/4πε₀ independent of distance and shape; summing over 4π solid angle gives Q/ε₀ for any closed surface",
@@ -168,7 +168,7 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two point charges +8q and -2q are located at x=0 and x=L respectively. The point on x axis at which net electric field is zero due to these charges is-",
+    "questionText": "Two point charges +8q and −2q are located at x=0 and x=L respectively. The point on x axis at which net electric field is zero due to these charges is-",
     "options": [
       "8L",
       "4L",
@@ -432,9 +432,9 @@ export const C12P_ELECTRIC_CHARGES_AND_FIELDS_SQP: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A charge q is placed inside a sphere of radius 'a' filled with water and another charge 2q is placed inside cube of side '2a' which is vacuumed inside. Find the ratio of the flux linked with the sphere to that linked with the cube. (Take relative permittivity of water as 80)",
     "solutionSteps": [
-      "[½ mark] From Gauss's theorem in a medium of relative permittivity ε_r, φ = q / (ε_r ε₀).",
-      "[½ mark] For sphere filled with water: φ_sphere = q / (ε_water ε₀). For vacuumed cube: φ_cube = 2q / ε₀.",
-      "[1 mark] Dividing φ_sphere by φ_cube: φ_sphere / φ_cube = 1 / (2 ε_water) = 1 / (2 × 80) = 1/160."
+      "[½ mark] From Gauss's theorem in a medium of relative permittivity \\(ε_{r}\\), φ = q / (\\(ε_{r}\\) ε₀).",
+      "[½ mark] For sphere filled with water: \\(φ_{\\mathrm{sphere}}\\) = q / (\\(ε_{\\mathrm{water}}\\) ε₀). For vacuumed cube: \\(φ_{\\mathrm{cube}}\\) = 2q / ε₀.",
+      "[1 mark] Dividing \\(φ_{\\mathrm{sphere}}\\) by \\(φ_{\\mathrm{cube}}\\): \\(φ_{\\mathrm{sphere}}\\) / \\(φ_{\\mathrm{cube}}\\) = 1 / (2 \\(ε_{\\mathrm{water}}\\)) = 1 / (2 × 80) = 1/160."
     ],
     "finalAnswer": "1:160 (or 1/160)",
     "isCompetencyBased": true,

@@ -20,7 +20,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] (a) Example: the tail of a comet points away from the Sun because of radiation pressure (momentum carried by light); sunlight warming a surface shows energy transfer",
       "[1 mark] (b) All three absorb (block) harmful ultraviolet radiation",
       "[½ mark] (c) v = 1/√(με)",
-      "[½ mark] In a medium v = c/√(μ_rε_r) < c, so the speed in a medium is less than in vacuum"
+      "[½ mark] In a medium v = c/√(\\(μ_{r}\\)\\(ε_{r}\\)) < c, so the speed in a medium is less than in vacuum"
     ],
     "authoredStepIdx": [
       0,
@@ -73,7 +73,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
     "bloomSkill": "Applying",
     "questionText": "A capacitor consists of two parallel plates, with an area of cross-section of 0.001 m², separated by a distance of 0.0001 m. If the voltage across the plates varies at the rate of 10⁸ V/s, determine the value of displacement current through the capacitor.",
     "solutionSteps": [
-      "[1 mark] Displacement current i_d = ε₀ dΦ_E/dt, where Φ_E = EA = VA/d, so i_d = (ε₀A/d)(dV/dt).",
+      "[1 mark] Displacement current i_d = ε₀ d\\(Φ_{E}\\)/dt, where \\(Φ_{E}\\) = EA = VA/d, so i_d = (ε₀A/d)(dV/dt).",
       "[1 mark] i_d = 8.8 × 10⁻¹² × (0.001 / 0.0001) × 10⁸ = 8.8 × 10⁻³ A = 8.8 mA."
     ],
     "finalAnswer": "8.8 mA",
@@ -298,10 +298,10 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
       "[1 mark] (a) Intensity of the em beam, I = Power / area = (2 × 10⁻³) / 10⁻⁶ = 2000 W/m²",
       "[½ mark] (b) Intensity I = ½ cε₀E₀², so E₀ = √(2I / cε₀) = √((2 × 2000) / (3 × 10⁸ × 8.85 × 10⁻¹²)) = 1.22 × 10³ N/C",
       "[½ mark] Maximum electric force on the static charge, F = qE₀ = 1 × 10⁻⁹ × 1.22 × 10³ = 1.22 × 10⁻⁶ N",
-      "[1 mark] (c) Maximum magnetic force on the moving charge, F_B = qvB₀ = qvE₀/c = (1 × 10⁻⁹ × 500 × 1.22 × 10³) / (3 × 10⁸) = 2 × 10⁻¹² N",
-      "[1 mark] (d) Ratio F_E / F_B = (1.22 × 10⁻⁶) / (2 × 10⁻¹²) ≈ 10⁶. So the electric force exerted by the em wave on the static charge is ~10⁶ times the magnetic force on the moving charge."
+      "[1 mark] (c) Maximum magnetic force on the moving charge, \\(F_{B}\\) = qvB₀ = qvE₀/c = (1 × 10⁻⁹ × 500 × 1.22 × 10³) / (3 × 10⁸) = 2 × 10⁻¹² N",
+      "[1 mark] (d) Ratio \\(F_{E}\\) / \\(F_{B}\\) = (1.22 × 10⁻⁶) / (2 × 10⁻¹²) ≈ 10⁶. So the electric force exerted by the em wave on the static charge is ~10⁶ times the magnetic force on the moving charge."
     ],
-    "finalAnswer": "(a) 2000 W/m²; (b) 1.22 × 10⁻⁶ N; (c) 2 × 10⁻¹² N; (d) F_E / F_B ≈ 10⁶",
+    "finalAnswer": "(a) 2000 W/m²; (b) 1.22 × 10⁻⁶ N; (c) 2 × 10⁻¹² N; (d) \\(F_{E}\\) / \\(F_{B}\\) ≈ 10⁶",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Competency Focused Practice Questions Vol 1 (2023) · Q224"
   },
@@ -385,7 +385,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Which of the following statement/s are incorrect?\nA. The displacement current flows in a dielectric of the capacitor when the potential difference across its plates is decreasing with time.\nB. The direction of propagation of electromagnetic waves is given by E⃗ × B⃗.\nC. The dimensions of ε₀ (dΦ_E/dt) are the same as that of electric voltage.\nD. Instantaneous energy flow rate is a constant for an electromagnetic wave.\nE. Light of uniform intensity shines perpendicularly on a totally absorbing surface. On decreasing the area of the surface, the intensity remains the same.",
+    "questionText": "Which of the following statement/s are incorrect?\nA. The displacement current flows in a dielectric of the capacitor when the potential difference across its plates is decreasing with time.\nB. The direction of propagation of electromagnetic waves is given by E⃗ × B⃗.\nC. The dimensions of ε₀ (d\\(Φ_{E}\\)/dt) are the same as that of electric voltage.\nD. Instantaneous energy flow rate is a constant for an electromagnetic wave.\nE. Light of uniform intensity shines perpendicularly on a totally absorbing surface. On decreasing the area of the surface, the intensity remains the same.",
     "options": [
       "Only statements A & B",
       "Only statements C & D",
@@ -394,7 +394,7 @@ export const C12P_ELECTROMAGNETIC_WAVES_CBQ: C12PRow[] = [
     ],
     "answer": "Only statements C & D",
     "solutionSteps": [
-      "[1 mark] Option B: Statements C and D are incorrect because ε₀(dΦ_E/dt) has dimensions of electric current (not voltage), and instantaneous energy flow rate (Poynting vector magnitude) oscillates sinusoidally with time rather than remaining constant."
+      "[1 mark] Option B: Statements C and D are incorrect because ε₀(d\\(Φ_{E}\\)/dt) has dimensions of electric current (not voltage), and instantaneous energy flow rate (Poynting vector magnitude) oscillates sinusoidally with time rather than remaining constant."
     ],
     "finalAnswer": "B. Only statements C & D",
     "isCompetencyBased": false,

@@ -40,15 +40,15 @@ export const C12P_WAVE_OPTICS_EXEMPLAR: C12PRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The optical properties of a medium are governed by the relative permittivity (ε_r) and relative permeability (μ_r). The refractive index is defined as n = √(ε_r μ_r). For ordinary material ε_r > 0 and μ_r > 0 and the positive sign is taken for the square root. In 1964, a Russian scientist V. Veselago postulated the existence of material with ε_r < 0 and μ_r < 0. Since then such 'metamaterials' have been produced in the laboratories and their optical properties studied. For such materials n = −√(ε_r μ_r). As light enters a medium of such refractive index the phases travel away from the direction of propagation. (i) According to the description above show that if rays of light enter such a medium from air (refractive index = 1) at an angle θ in 2nd quadrant, then the refracted beam is in the 3rd quadrant. (ii) Prove that Snell's law holds for such a medium.",
+    "questionText": "The optical properties of a medium are governed by the relative permittivity (\\(ε_{r}\\)) and relative permeability (\\(μ_{r}\\)). The refractive index is defined as n = √(\\(ε_{r}\\) \\(μ_{r}\\)). For ordinary material \\(ε_{r}\\) > 0 and \\(μ_{r}\\) > 0 and the positive sign is taken for the square root. In 1964, a Russian scientist V. Veselago postulated the existence of material with \\(ε_{r}\\) < 0 and \\(μ_{r}\\) < 0. Since then such 'metamaterials' have been produced in the laboratories and their optical properties studied. For such materials n = −√(\\(ε_{r}\\) \\(μ_{r}\\)). As light enters a medium of such refractive index the phases travel away from the direction of propagation. (i) According to the description above show that if rays of light enter such a medium from air (refractive index = 1) at an angle θ in 2nd quadrant, then the refracted beam is in the 3rd quadrant. (ii) Prove that Snell's law holds for such a medium.",
     "solutionSteps": [
       "[1 mark] (i) Take two parallel rays meeting the surface at A and C; ED is a wavefront in the medium, so all points on it have the same phase, i.e. the same optical path.",
-      "[1 mark] With the refracted beam in the 3rd quadrant, equal phase on the wavefront needs the optical path in the medium, n·BC with n = −√(ε_rμ_r) < 0, to balance the path difference in air: √(ε_rμ_r)·BC = CD − AE, which is possible since BC > 0 and CD > AE.",
+      "[1 mark] With the refracted beam in the 3rd quadrant, equal phase on the wavefront needs the optical path in the medium, n·BC with n = −√(\\(ε_{r}\\)\\(μ_{r}\\)) < 0, to balance the path difference in air: √(\\(ε_{r}\\)\\(μ_{r}\\))·BC = CD − AE, which is possible since BC > 0 and CD > AE.",
       "[1 mark] If the light went into the 4th quadrant, as in an ordinary medium, then AE > CD and the same condition would need BC < 0, which is impossible; so the refracted beam is in the 3rd quadrant.",
-      "[1 mark] (ii) From the geometry: BC = AC sin θᵢ and CD − AE = AC sin θ_r.",
-      "[1 mark] Substituting: sin θᵢ = −n sin θ_r; measuring the refracted angle on the side where the ray actually goes (θ_r′ = −θ_r), sin θᵢ = n sin θ_r′: Snell's law holds."
+      "[1 mark] (ii) From the geometry: BC = AC sin \\(θ_{i}\\) and CD − AE = AC sin \\(θ_{r}\\).",
+      "[1 mark] Substituting: sin \\(θ_{i}\\) = −n sin \\(θ_{r}\\); measuring the refracted angle on the side where the ray actually goes (\\(θ_{r}\\)′ = −\\(θ_{r}\\)), sin \\(θ_{i}\\) = n sin \\(θ_{r}\\)′: Snell's law holds."
     ],
-    "finalAnswer": "(i) Equal phase along the wavefront ED needs −√(ε_rμ_r) BC = CD − AE, possible only with the refracted ray in the 3rd quadrant (ii) −n sin θ_r = sin θ_i",
+    "finalAnswer": "(i) Equal phase along the wavefront ED needs −√(\\(ε_{r}\\)\\(μ_{r}\\)) BC = CD − AE, possible only with the refracted ray in the 3rd quadrant (ii) −n sin \\(θ_{r}\\) = sin \\(θ_{i}\\)",
     "isCompetencyBased": true,
     "sourcePaper": "NCERT Exemplar Physics Class 12, Ch 10, Q10.22 (LA)"
   },
