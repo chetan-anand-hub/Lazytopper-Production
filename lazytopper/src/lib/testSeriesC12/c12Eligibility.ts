@@ -105,7 +105,7 @@ export const C12_PHYS_CROSS_REF =
 export const C12_PHYS_STRAY_LABEL = /^\s*(?:\d{1,2}\.\s|\((?:b|B|c|ii|II|iii|III)\))/;
 
 /**
- * PHYS-PAPERS-1: Physics rows held off every pinned paper because the printed question, or the official key the row stores, is not sound
+ * PHYS-PAPERS-1: Physics rows held off every pinned paper because the printed question, its figure, or the official key the row stores, is not sound
  * (read one by one, 21 Dec 2026). Rows are not edited here (the bank lane owns them); once a row is fixed, or the bank sets its own
  * `pinEligible: false`, its line goes.
  */
@@ -123,6 +123,26 @@ export const C12_PHYS_HELD_ROWS: Readonly<Record<string, string>> = {
   "C12P-CFPQ1-219": "filed under Semiconductor Electronics but asks only capacitor energy, power and resistance",
   "C12P-CFPQ1-179": "A-R option (b) lacks 'not' ('but reason is the correct explanation')",
   "C12P-PYQ-2019-55-3-3-14": "infrared range keyed 10^-4 to 10^-5 m only (NCERT: 1 mm to 700 nm)",
+  // Figures (every bound crop of an eligible row was looked at): the wrong picture, a cut one, or one that shows the answer.
+  "C12P-APQ-2021-22T2-04B": "two diode circuits of another question are bound to it",
+  "C12P-APQ-2021-22T2-06": "the photoelectric graph of another question is bound to it",
+  "C12P-SQP-2019-20-35B": "the sliding-rod figure of question 36 is bound to it",
+  "C12P-EXEMP-14-vsa-20": "the input waveform (+1 V, -1 V) is missing from the figure and the stem",
+  "C12P-PYQ-2020-55-3-3-28": "the battery's 10 V is cut off the figure and is not in the stem",
+  "C12P-SQP-2021-22T1-14": "resistor values are not legible",
+  "C12P-APQ-2022-23-28A": "both circuits are cut on the left",
+  "C12P-EXEMP-4-sa-21": "R1-R3 and 200 V labels are cut",
+  "C12P-EXEMP-4-la-28": "range labels are cut",
+  "C12P-PYQ-2026-55-2-1-09": "the crop prints cut options",
+  "C12P-PYQ-2024-COMPTT-55-S-3-04": "the crop prints cut options",
+  "C12P-PYQ-2026-COMPTT-55-7-1-12": "the crop prints two of the options",
+  "C12P-NCERT-1-eg-5": "the figure draws the forces asked for",
+  "C12P-NCERT-1-eg-6": "the figure prints the answer (F, F, root 3 F)",
+  "C12P-NCERT-1-eg-8": "the figure draws the field directions asked for",
+  "C12P-NCERT-2-eg-10": "the figure prints the shared charge Q/2",
+  "C12P-NCERT-3-eg-5": "the figure prints the edge currents asked for",
+  "C12P-NCERT-9-eg-2": "the figure is the ray diagram asked for",
+  "C12P-EXEMP-9-sa-23": "the figure is the worked solution's (angles marked)",
 };
 
 /** CHEM-PAPERS-1: a standalone "OR" between two alternatives in a stem (an internal choice printed inside one question). */
