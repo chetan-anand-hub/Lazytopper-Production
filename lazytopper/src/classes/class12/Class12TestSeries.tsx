@@ -60,6 +60,7 @@ import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
 import "../../components/testSeries/seriesChooser.css";
 import "./class12TestSeries.css";
+import { C12MarkedSample } from "./C12MarkedSample";
 
 // MISTAKE-NOTEBOOK-PDF-1: the Class 12 Mistake notebook (with its PDF download), mounted on the student's tap only.
 const C12MistakeNotebookSection = lazy(() => import("../../components/testAnalysis/C12MistakeNotebookSection"));
@@ -879,6 +880,8 @@ function SeriesBody({ product }: { product: C12Product }) {
                   arriving={arriving}
                 />
               )}
+              {/* C12-MARKED-SAMPLE-1: proof beside the price, for anyone who does not own the series. */}
+              {!owns && !arriving && <C12MarkedSample />}
               <div className="lt-ts-me" data-testid="c12-ts-progress">
                 {!signedIn ? (
                   <>
