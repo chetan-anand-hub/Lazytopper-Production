@@ -20,9 +20,9 @@ describe("C12 S2 · Exam Trends pages match the registry", () => {
     }
   });
 
-  it("Standard Mathematics has its dataset; Applied Mathematics does not yet (honest coming-soon); Physics/Chemistry/Biology serve none while dark", () => {
+  it("Standard and Applied Mathematics have their datasets; Physics/Chemistry/Biology serve none while dark", () => {
     expect(Boolean(CLASS12_TRENDS_PAGES[trendsKey("maths", "standard")])).toBe(true);
-    expect(Boolean(CLASS12_TRENDS_PAGES[trendsKey("maths", "applied")])).toBe(false);
+    expect(Boolean(CLASS12_TRENDS_PAGES[trendsKey("maths", "applied")])).toBe(true);
     const by = Object.fromEntries(CLASS_SUBJECTS.map((s) => [s.subject, servesSurface(s, "exam-trends")]));
     expect(by).toEqual({ maths: true, physics: false, chemistry: false, biology: false });
   });

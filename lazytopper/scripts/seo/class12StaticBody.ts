@@ -19,6 +19,7 @@ const LINKS: ReadonlyArray<readonly [string, string]> = [
   [STANDARD, "CBSE Class 12 Standard Maths (041) Test Series"],
   ["/class-12/pricing", "Class 12 Maths Test Series pricing"],
   ["/class-12/maths/standard/exam-trends", "Class 12 Standard Maths Exam Trends"],
+  ["/class-12/maths/applied/exam-trends", "Class 12 Applied Maths Exam Trends"],
   ["/class-12/maths", "Class 12 Maths: choose your paper"],
   ["/class-12", "Class 12 home"],
   ["/test-series", "CBSE Class 10 Test Series (Maths and Science)"],
@@ -64,6 +65,9 @@ function paragraphs(path: string): string[] {
   }
   if (path === "/class-12/maths/standard/exam-trends") {
     return ["Every CBSE Class 12 Standard Maths (041) chapter, ranked into three priority bands from ten CBSE board exams, with recent years weighted more and adjusted for syllabus changes."];
+  }
+  if (path === "/class-12/maths/applied/exam-trends") {
+    return ["Every CBSE Class 12 Applied Maths (241) chapter, ranked into three priority bands from the four full CBSE board papers so far (2023 to 2026), with recent years weighted more; chapter marks are scaled inside the marks CBSE prints for each unit in its 2026-27 paper design."];
   }
   return [
     `LazyTopper has two separate Class 12 Maths Test Series for the 2027 boards: Standard Mathematics (041) and Applied Mathematics (241). Each has ${EACH} on the CBSE 2026-27 pattern. Buy the one your school has registered you for; one does not include the other.`,

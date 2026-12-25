@@ -46,7 +46,7 @@ const TEMPLATE = readFileSync(join(ROOT, "index.html"), "utf8");
  * The honest-date pin: a hash of every Class 12 head. Change a title or description and this fails - move that page's `lastmod`
  * in class12Seo.ts to the day of the change, then update this hash.
  */
-const HEADS_SHA256 = "a862702c237e358aba59835abe9616d1ddc3b9ac3cc3ece1b131b88f04d80e4b";
+const HEADS_SHA256 = "848963c67db6fd41a0edc9e2e8cb52e4c75858376bcf45600e8afe40c6ae0c46";
 
 describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
   it("lists exactly the owner's pages: no paper, no result, no coming-soon page", () => {
@@ -56,11 +56,11 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
       "/class-12/maths/standard/test-series",
       "/class-12/maths/applied/test-series",
       "/class-12/maths/standard/exam-trends",
+      "/class-12/maths/applied/exam-trends",
       "/class-12/pricing",
     ]);
     expect(c12SeoHeadFor("/class-12/maths/standard/test-series/ct/1")).toBeNull();
     expect(c12SeoHeadFor("/class-12/maths/applied/test-series/fm/3")).toBeNull();
-    expect(c12SeoHeadFor("/class-12/maths/applied/exam-trends")).toBeNull();
     expect(c12SeoHeadFor("/class-12/physics")).toBeNull();
     expect(c12SeoHeadFor("/class-12/maths/standard/test-series/")).not.toBeNull();
   });
