@@ -5,7 +5,7 @@ import { AMATH_UNITS, buildAmathTrends } from "../../../scripts/c12amath/buildEx
 import { C12_AMATH_CHAPTERS } from "../../data/questionBanks/class12/applied-maths/chapters";
 import trends from "./c12AmathTopicTrends.json";
 
-type T = { topicKey: string; unit: string; weightagePercent: number; conceptWeightage: Record<string, number>; evidence: { perYear: Record<string, number>; confidence: string } };
+type T = { topicKey: string; unit: string; weightagePercent: number; conceptWeightage: Record<string, number>; evidence: { perYear: Record<string, number>; term2_2022_of40: number | null } };
 const topics = Object.values(trends.topics) as unknown as T[];
 
 describe("C12-AMATH-TRENDS-1 · Applied Maths trends are computed, not typed", () => {
@@ -21,6 +21,12 @@ describe("C12-AMATH-TRENDS-1 · Applied Maths trends are computed, not typed", (
       const sum = topics.filter((t) => t.unit === unit).reduce((s, t) => s + t.weightagePercent * 0.8, 0);
       expect(Math.abs(sum - u.marks), unit).toBeLessThan(0.05);
     }
+  });
+
+  it("2022 is the 40-mark Term II paper: shown on its own, never in the per-exam figures", () => {
+    expect(trends.examYears).toEqual(["2022", "2023", "2024", "2025", "2026"]);
+    for (const t of topics) expect(t.evidence.perYear["2022"]).toBeNull();
+    expect(topics.reduce((s, t) => s + (t.evidence.term2_2022_of40 ?? 0), 0)).toBeCloseTo(40, 0);
   });
 
   it("every paper's chapters sum to 80; sub-topics are syllabus sub-topics summing to 100", () => {

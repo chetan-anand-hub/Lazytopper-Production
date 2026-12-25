@@ -185,7 +185,7 @@ describe("C12 S2 · Maths Exam Trends per paper", () => {
 
   it("C12-AMATH-TRENDS-1 · Applied (241): its own bands and evidence chip, no coming-soon", async () => {
     renderAt("/class-12/maths/applied/exam-trends");
-    expect(await screen.findByText(/4 full CBSE board papers, 2023 to 2026/)).toBeTruthy();
+    expect(await screen.findByText(/5 CBSE board exams, 2022 to 2026/)).toBeTruthy();
     const view = document.querySelector('[data-exam-trends="class12-applied-maths"]')!;
     expect(view.querySelectorAll("[data-band]").length).toBe(3);
     expect(view.querySelector('[data-topic-key="c12-amath-linear-programming"]')?.textContent).toMatch(/~8 marks/);

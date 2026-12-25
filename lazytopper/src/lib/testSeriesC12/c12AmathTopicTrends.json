@@ -1,6 +1,7 @@
 {
- "source": "scripts/c12amath/buildExamTrends.ts from the Applied Maths bank's main board rows, 2023-2026, one set a year, in-syllabus marks scaled to 80",
+ "source": "scripts/c12amath/buildExamTrends.ts from the Applied Maths bank's main board rows, 2022-2026, one set a year, in-syllabus marks scaled to 80 (2022 Term II to 40)",
  "examYears": [
+  "2022",
   "2023",
   "2024",
   "2025",
@@ -25,11 +26,13 @@
    "evidence": {
     "avgMarks10y": 2.35,
     "perYear": {
+     "2022": null,
      "2023": 2.19,
      "2024": 1.03,
      "2025": 4.38,
      "2026": 1.52
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      1,
@@ -60,11 +63,13 @@
    "evidence": {
     "avgMarks10y": 1.22,
     "perYear": {
+     "2022": null,
      "2023": 2.74,
      "2024": 3.08,
      "2025": 1.1,
      "2026": 0
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      0,
@@ -98,11 +103,13 @@
    "evidence": {
     "avgMarks10y": 4.68,
     "perYear": {
+     "2022": null,
      "2023": 3.84,
      "2024": 6.15,
      "2025": 5.48,
      "2026": 3.54
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 50,
     "singlePaperRange": [
      3.5,
@@ -135,11 +142,13 @@
    "evidence": {
     "avgMarks10y": 3.29,
     "perYear": {
+     "2022": null,
      "2023": 3.29,
      "2024": 1.03,
      "2025": 1.1,
      "2026": 6.08
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      1,
@@ -173,11 +182,13 @@
    "evidence": {
     "avgMarks10y": 4.25,
     "perYear": {
+     "2022": null,
      "2023": 2.19,
      "2024": 3.08,
      "2025": 3.29,
      "2026": 6.08
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      2.2,
@@ -211,11 +222,13 @@
    "evidence": {
     "avgMarks10y": 6.34,
     "perYear": {
+     "2022": null,
      "2023": 9.86,
      "2024": 7.18,
      "2025": 7.67,
      "2026": 4.05
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 75,
     "singlePaperRange": [
      4.1,
@@ -249,11 +262,13 @@
    "evidence": {
     "avgMarks10y": 0.41,
     "perYear": {
+     "2022": null,
      "2023": 0,
      "2024": 0,
      "2025": 0,
      "2026": 1.01
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      0,
@@ -287,11 +302,13 @@
    "evidence": {
     "avgMarks10y": 4.48,
     "perYear": {
+     "2022": null,
      "2023": 7.67,
      "2024": 7.18,
      "2025": 2.19,
      "2026": 4.05
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 50,
     "singlePaperRange": [
      2.2,
@@ -325,11 +342,13 @@
    "evidence": {
     "avgMarks10y": 1.86,
     "perYear": {
+     "2022": null,
      "2023": 1.1,
      "2024": 3.08,
      "2025": 1.1,
      "2026": 2.03
     },
+    "term2_2022_of40": 2.86,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      1.1,
@@ -361,11 +380,13 @@
    "evidence": {
     "avgMarks10y": 2.66,
     "perYear": {
+     "2022": null,
      "2023": 0,
      "2024": 0,
      "2025": 5.48,
      "2026": 2.53
     },
+    "term2_2022_of40": 1.71,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      0,
@@ -397,11 +418,13 @@
    "evidence": {
     "avgMarks10y": 3.52,
     "perYear": {
+     "2022": null,
      "2023": 2.19,
      "2024": 4.1,
      "2025": 2.19,
      "2026": 4.56
     },
+    "term2_2022_of40": 4.57,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      2.2,
@@ -435,11 +458,13 @@
    "evidence": {
     "avgMarks10y": 3.78,
     "perYear": {
+     "2022": null,
      "2023": 0,
      "2024": 3.59,
      "2025": 5.48,
      "2026": 3.54
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      0,
@@ -471,11 +496,13 @@
    "evidence": {
     "avgMarks10y": 1.56,
     "perYear": {
+     "2022": null,
      "2023": 3.29,
      "2024": 0,
      "2025": 2.74,
      "2026": 1.01
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      0,
@@ -506,11 +533,13 @@
    "evidence": {
     "avgMarks10y": 4.01,
     "perYear": {
+     "2022": null,
      "2023": 7.67,
      "2024": 4.62,
      "2025": 1.64,
      "2026": 4.56
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      1.6,
@@ -544,11 +573,13 @@
    "evidence": {
     "avgMarks10y": 1.35,
     "perYear": {
+     "2022": null,
      "2023": 0,
      "2024": 3.08,
      "2025": 1.1,
      "2026": 1.01
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      0,
@@ -580,11 +611,13 @@
    "evidence": {
     "avgMarks10y": 4.6,
     "perYear": {
+     "2022": null,
      "2023": 4.38,
      "2024": 4.1,
      "2025": 4.38,
      "2026": 5.06
     },
+    "term2_2022_of40": 3.43,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      4.1,
@@ -617,11 +650,13 @@
    "evidence": {
     "avgMarks10y": 6.09,
     "perYear": {
+     "2022": null,
      "2023": 6.58,
      "2024": 5.13,
      "2025": 6.58,
      "2026": 6.08
     },
+    "term2_2022_of40": 5.71,
     "papersWith5PlusMarksPct": 100,
     "singlePaperRange": [
      5.1,
@@ -655,11 +690,13 @@
    "evidence": {
     "avgMarks10y": 5.53,
     "perYear": {
+     "2022": null,
      "2023": 1.1,
      "2024": 3.08,
      "2025": 6.58,
      "2026": 7.09
     },
+    "term2_2022_of40": 4,
     "papersWith5PlusMarksPct": 50,
     "singlePaperRange": [
      1.1,
@@ -691,11 +728,13 @@
    "evidence": {
     "avgMarks10y": 1.22,
     "perYear": {
+     "2022": null,
      "2023": 0,
      "2024": 0,
      "2025": 0,
      "2026": 3.04
     },
+    "term2_2022_of40": null,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      0,
@@ -726,11 +765,13 @@
    "evidence": {
     "avgMarks10y": 5.35,
     "perYear": {
+     "2022": null,
      "2023": 6.03,
      "2024": 6.15,
      "2025": 7.67,
      "2026": 3.04
     },
+    "term2_2022_of40": 5.14,
     "papersWith5PlusMarksPct": 75,
     "singlePaperRange": [
      3,
@@ -764,11 +805,13 @@
    "evidence": {
     "avgMarks10y": 1.69,
     "perYear": {
+     "2022": null,
      "2023": 5.48,
      "2024": 2.05,
      "2025": 1.1,
      "2026": 1.01
     },
+    "term2_2022_of40": 3.43,
     "papersWith5PlusMarksPct": 25,
     "singlePaperRange": [
      1,
@@ -800,11 +843,13 @@
    "evidence": {
     "avgMarks10y": 1.39,
     "perYear": {
+     "2022": null,
      "2023": 1.64,
      "2024": 4.1,
      "2025": 0,
      "2026": 1.01
     },
+    "term2_2022_of40": 2.29,
     "papersWith5PlusMarksPct": 0,
     "singlePaperRange": [
      0,
@@ -836,11 +881,13 @@
    "evidence": {
     "avgMarks10y": 8.39,
     "perYear": {
+     "2022": null,
      "2023": 8.77,
      "2024": 8.21,
      "2025": 8.77,
      "2026": 8.1
     },
+    "term2_2022_of40": 6.86,
     "papersWith5PlusMarksPct": 100,
     "singlePaperRange": [
      8.1,

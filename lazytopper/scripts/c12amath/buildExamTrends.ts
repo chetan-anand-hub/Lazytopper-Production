@@ -6,8 +6,9 @@
  *   (src/lib/testSeriesC12/amathTrends.test.ts re-derives it and fails if the committed file differs)
  *
  * METHOD
- *   * Papers: the four full 80-mark main board papers, 2023-2026, one set a year (241 was first examined in 2022, as a 40-mark Term II
- *     paper on part of the syllabus: not counted). Compartment and sample papers are not board exams and are not counted.
+ *   * Papers: every main board exam 241 has had, 2022-2026, one set a year (the subject was first examined in 2022). 2022 was a 40-mark
+ *     Term II paper on part of the syllabus: scaled to 40, shown beside the others and kept out of every average and range, exactly as
+ *     the Physics and Chemistry pages do. Compartment and sample papers are not board exams and are not counted.
  *   * A question with internal choice counts as the MEAN of its alternatives in the bank (each carries 1/n).
  *   * The bank holds in-syllabus rows only (EXCLUDED_ROWS.md, owner rulings A1-A13), so a paper's marks are scaled to 80.
  *   * One in-syllabus question is not a bank row because its printed options were defective (2024 Q9, modulo arithmetic, 1 mark: every
@@ -34,6 +35,7 @@ const ASKED_NOT_IN_BANK: readonly Row[] = [
 ];
 const YEARS = [2023, 2024, 2025, 2026] as const;
 const PAPER_MARKS = 80;
+const TERM2_MARKS = 40;
 /** CBSE 2026-27 unit marks and names, Applied Mathematics (241). */
 export const AMATH_UNITS: Readonly<Record<string, { name: string; marks: number }>> = {
   I: { name: "Numbers, Quantification and Numerical Applications", marks: 11 },
@@ -63,7 +65,7 @@ const formLabel = (m: number) => (m === 1 ? "1-mark MCQ" : m === 2 ? "2-mark VSA
 const add = (m: Map<string, number>, k: string, v: number) => m.set(k, (m.get(k) ?? 0) + v);
 
 export function buildAmathTrends(rows: readonly Row[] = class12AppliedMathsBank as unknown as Row[]) {
-  const papers = YEARS.map((year) => {
+  const readPaper = (year: number) => {
     const qs = new Map<string, Row[]>();
     for (const r of [...rows, ...ASKED_NOT_IN_BANK]) {
       const m = MAIN_RE.exec(r.id);
@@ -82,7 +84,9 @@ export function buildAmathTrends(rows: readonly Row[] = class12AppliedMathsBank 
         add(forms, `${r.topicKey}\u0000${formLabel(r.marks)}`, w);
       }
     return { year, total, ch, sub, forms };
-  });
+  };
+  const papers = YEARS.map(readPaper);
+  const term2 = readPaper(2022);
   const scaled = (p: (typeof papers)[number], c: string) => ((p.ch.get(c) ?? 0) * PAPER_MARKS) / p.total;
   const weightSum = YEARS.reduce((s, _y, i) => s + i + 1, 0);
   const chapters = Object.values(C12_AMATH_CHAPTERS);
@@ -129,7 +133,8 @@ export function buildAmathTrends(rows: readonly Row[] = class12AppliedMathsBank 
       conceptWeightage: Object.fromEntries(subs.map(([n], i) => [n, pct[i]])),
       evidence: {
         avgMarks10y: r2(avg.get(c.key)!),
-        perYear: Object.fromEntries(papers.map((p, i) => [String(p.year), r2(marks[i])])),
+        perYear: { "2022": null, ...Object.fromEntries(papers.map((p, i) => [String(p.year), r2(marks[i])])) },
+        term2_2022_of40: term2.ch.has(c.key) ? r2((term2.ch.get(c.key)! * TERM2_MARKS) / term2.total) : null,
         papersWith5PlusMarksPct: Math.round((marks.filter((m) => m >= 5).length / marks.length) * 100),
         singlePaperRange: [r1(lo), r1(hi)],
         formsPerPaper: Object.fromEntries(forms),
@@ -138,8 +143,8 @@ export function buildAmathTrends(rows: readonly Row[] = class12AppliedMathsBank 
     };
   }
   return {
-    source: "scripts/c12amath/buildExamTrends.ts from the Applied Maths bank's main board rows, 2023-2026, one set a year, in-syllabus marks scaled to 80",
-    examYears: YEARS.map(String),
+    source: "scripts/c12amath/buildExamTrends.ts from the Applied Maths bank's main board rows, 2022-2026, one set a year, in-syllabus marks scaled to 80 (2022 Term II to 40)",
+    examYears: ["2022", ...YEARS.map(String)],
     topics,
   };
 }

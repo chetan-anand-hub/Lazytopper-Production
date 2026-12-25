@@ -46,7 +46,7 @@ const TEMPLATE = readFileSync(join(ROOT, "index.html"), "utf8");
  * The honest-date pin: a hash of every Class 12 head. Change a title or description and this fails - move that page's `lastmod`
  * in class12Seo.ts to the day of the change, then update this hash.
  */
-const HEADS_SHA256 = "848963c67db6fd41a0edc9e2e8cb52e4c75858376bcf45600e8afe40c6ae0c46";
+const HEADS_SHA256 = "d0bc0cc235a1ca2af605594ff717e387da548b7c6425d31104466975a5445453";
 
 describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
   it("lists exactly the owner's pages: no paper, no result, no coming-soon page", () => {
