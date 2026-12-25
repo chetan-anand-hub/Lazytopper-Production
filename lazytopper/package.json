@@ -178,7 +178,7 @@
     "test:ci:docs-lane:mutate": "node scripts/ops/ci_docs_lane_acceptance.mjs --mutate=1 && node scripts/ops/ci_docs_lane_acceptance.mjs --mutate=2 && node scripts/ops/ci_docs_lane_acceptance.mjs --mutate=3 && node scripts/ops/ci_docs_lane_acceptance.mjs --mutate=4",
     "test:server:c12-test-series": "node --test server/services/c12TestSeries.test.cjs",
     "test:server:c12-chem-product": "node --test server/services/c12ChemProduct.test.cjs",
-    "test:server:c12-phys-product": "node --test server/services/c12PhysProduct.test.cjs",
+    "test:server:c12-phys-product": "node --test server/services/c12PhysProduct.test.cjs server/services/c12PcmCombo.test.cjs",
     "test:server:c12-paper-version": "node --test server/services/c12PaperVersion.test.cjs",
     "test:server:c12-grader-rules": "node --test server/grading/c12Rules.test.cjs server/grading/c12ChemRules.test.cjs server/grading/c12PhysRules.test.cjs server/grading/c12Format.test.cjs server/grading/c12Chunks.test.cjs server/grading/c12Seed.test.cjs server/grading/c12SetUp.test.cjs server/grading/c12LongSheet.test.cjs server/grading/c12Review.test.cjs server/grading/c12Consensus.test.cjs scripts/grading/c12Eval.test.mjs",
     "eval:c12": "node scripts/grading/c12Eval.mjs",

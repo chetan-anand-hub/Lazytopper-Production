@@ -20,7 +20,7 @@ import { trackPackPurchase, type C12PackSkuName, type PackSkuName } from "../../
 import { inAppBrowser } from "../../utils/inAppBrowser";
 import { buyAsGuest, maskIndianMobile, normaliseIndianMobile, tenDigits, type GuestBuyOutcome, type GuestItem } from "../../services/guestPay";
 import { boardPassGstBreakdown, gstBreakdownFor } from "../../config/pricing";
-import { isC12PaySku } from "../../lib/testSeriesC12/c12PayNames";
+import { isC12ComboSku, isC12PaySku } from "../../lib/testSeriesC12/c12PayNames";
 import { PACK_SKUS, packGstBreakdown, type PackSku } from "../../services/packs";
 import { useCheckoutSlow } from "../../hooks/useCheckoutSlow";
 import { CHECKOUT_OPENING_COPY, CHECKOUT_SLOW_COPY } from "../../services/checkoutTiming";
@@ -51,6 +51,8 @@ export function guestPaidLine(kind: GuestItem["kind"], phoneMasked: string, sku?
 
 /** C12-PAYFIRST-1: the Class 12 Test Series base price (c12Products C12_SERIES_BASE_INR; lib/testSeriesC12/c12PayFirst.test.ts keeps them equal). */
 export const C12_GUEST_BASE_INR = 1499;
+/** C12-PCM-1: the PCM combo's base (mirrors c12Products C12_COMBO_BASE_INR; a test keeps them equal). */
+export const C12_GUEST_COMBO_INR = 2500;
 
 export function formatRupees(inr: number | undefined): string {
   return typeof inr === "number" && Number.isFinite(inr) && inr > 0 ? `₹${inr.toLocaleString("en-IN")}` : "";
@@ -68,6 +70,8 @@ const PACK_SKU_NAMES: readonly (PackSkuName | C12PackSkuName)[] = [
   "test_series_c12_app",
   "test_series_c12_chem", // CHEM-PRODUCT-1
   "test_series_c12_phys", // PHYS-PRODUCT-1
+  "test_series_c12_pcm_std", // C12-PCM-1
+  "test_series_c12_pcm_app",
 ];
 
 /**
@@ -296,7 +300,7 @@ export default function GuestPaySheet({ item, onSignInFirst, onSignInWithNumber,
       : (PACK_SKUS as readonly string[]).includes(item.sku)
         ? packGstBreakdown(item.sku as PackSku)
         : isC12PaySku(item.sku)
-          ? gstBreakdownFor(C12_GUEST_BASE_INR) // C12-PAYFIRST-1: the Class 12 series' own breakup (Rs 1,499 + GST)
+          ? gstBreakdownFor(isC12ComboSku(item.sku) ? C12_GUEST_COMBO_INR : C12_GUEST_BASE_INR) // C12-PAYFIRST-1: the Class 12 series' own breakup (Rs 1,499 + GST)
           : null;
   return createPortal(
     <div className="lt-gps" data-testid="guest-pay-sheet" onClick={(e) => e.target === e.currentTarget && !busy && onClose()}>

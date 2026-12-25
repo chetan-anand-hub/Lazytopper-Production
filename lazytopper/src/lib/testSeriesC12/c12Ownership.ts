@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import type { C12Product } from "./c12Catalogue";
-import { ownsC12Product } from "./c12Products";
+import { C12_COMBO_INFO, isC12Combo, ownsC12Product, type C12Buyable, type C12Combo } from "./c12Products";
 
 /** C12-CHECKS-1: the checks-policy fields the server sends while the policy is live (lib/checksPolicy reads them). */
 export interface C12PolicyFields {
@@ -117,10 +117,20 @@ async function defaultFetch(): Promise<MineC12> {
   return { packs, c12: json.c12 };
 }
 
-export async function readC12Ownership(product: C12Product, fetchPacks: FetchPacks = defaultFetch): Promise<C12Ownership | null> {
+/**
+ * C12-PCM-1: how many of a combo's three series this account owns. Two or three -> the combo is not sold to it (the server refuses the
+ * order too, packProducts.refusesNewOrder): the one left costs less on its own.
+ */
+export function c12ComboOwnedCount(mine: MineC12, combo: C12Combo): number {
+  return C12_COMBO_INFO[combo].components.filter((p) => readC12Entry(mine.c12, mine.packs, p).owns).length;
+}
+
+/** For a combo, `owns` means "not sold to this account" (two or more of its series are owned). */
+export async function readC12Ownership(product: C12Buyable, fetchPacks: FetchPacks = defaultFetch): Promise<C12Ownership | null> {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const mine = await fetchPacks();
+      if (isC12Combo(product)) return { owns: c12ComboOwnedCount(mine, product) >= 2, status: null, freeTest: null };
       return readC12Entry(mine.c12, mine.packs, product);
     } catch {
       /* one quiet retry */
@@ -129,7 +139,7 @@ export async function readC12Ownership(product: C12Product, fetchPacks: FetchPac
   return null;
 }
 
-export function useC12Ownership(uid: string | null, product: C12Product | null, fetchPacks: FetchPacks = defaultFetch) {
+export function useC12Ownership(uid: string | null, product: C12Buyable | null, fetchPacks: FetchPacks = defaultFetch) {
   const [state, setState] = useState<C12OwnershipState>(uid ? { phase: "loading" } : { phase: "signed-out" });
   const [nonce, setNonce] = useState(0);
   useEffect(() => {

@@ -90,7 +90,7 @@ const { effectiveBoardPassEndMs } = require('../services/validityWindow.cjs'); /
 // PACK-CREDIT-1: the child's recent pack purchases credit a Board Pass order made through a parent link too.
 const { boardPassCreditFor, applyCreditToQuote, creditNotes, creditOrderFields } = require('../services/packCredit.cjs');
 // PARENT-PACKS-1: a link may carry one PDF pack. The catalogue, price table and ownership rule are the server's own.
-const { packBaseInrAt, isPackProduct, packsEnabled, isPackOnSale, validateTarget, isAlreadyOwned } = require('../services/packProducts.cjs');
+const { packBaseInrAt, isPackProduct, packsEnabled, isPackOnSale, validateTarget, refusesNewOrder } = require('../services/packProducts.cjs');
 const { grantPack, listPacks, PackGrantInputError } = require('../services/packGrant.cjs');
 // GST-INVOICE-1 (DARK): the parent's confirmed state on the order, and the tax invoice after a verified capture.
 const { gstBuyerFromBody, afterCapture } = require('../services/gstInvoice.cjs');
@@ -429,7 +429,7 @@ function createParentPayRoutes(deps = {}) {
   /** PARENT-PACKS-1: does the CHILD already own everything this pack would grant? Throws if the read fails. */
   async function childOwnsPack(uid, pack) {
     const owned = await listPacks(adminFirestore, uid);
-    return isAlreadyOwned(owned, pack.sku, pack.target);
+    return refusesNewOrder(owned, pack.sku, pack.target);
   }
 
   /** The child's stored subscription (the server's own record). */

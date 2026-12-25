@@ -16,7 +16,7 @@
  * packGrant.cjs is read-only here: only its exported constants / coveringPackIds are reused.
  */
 const { ENTITLEMENTS_COLLECTION, PACK_SEGMENTS, coveringPackIds } = require('./packGrant.cjs');
-const { isPackProduct, packIdFor, validateTarget, isAlreadyOwned } = require('./packProducts.cjs');
+const { isPackProduct, packIdFor, validateTarget, isAlreadyOwned, c12ComponentsOf } = require('./packProducts.cjs');
 
 const PAY_ORDERS_COLLECTION = 'payOrders';
 const ADMIN_MOVES_COLLECTION = 'adminMoves';
@@ -104,7 +104,22 @@ async function movePackOrder(input) {
     }
     if (covering.length > 0 && isAlreadyOwned(covering, order.passType, target)) throw new MoveError(409, 'That account already has it');
 
+    // C12-PCM-1: a combo's three series move with it - only those THIS order opened. A target already holding any of them is refused
+    // (nothing is overwritten or lost).
+    const parts = [];
+    for (const c of c12ComponentsOf(order.passType)) {
+      const id = packIdFor(c, null);
+      if (covering.some((p) => p.packId === id)) throw new MoveError(409, 'That account already has one of the series in this combo');
+      const s = await tx.get(packRef(fromUid, id));
+      const d = s && s.exists ? s.data() || {} : null;
+      if (d && d.orderId === orderId) parts.push([id, d]);
+    }
+
     // Writes.
+    for (const [id, d] of parts) {
+      tx.set(packRef(toUid, id), d);
+      tx.delete(packRef(fromUid, id));
+    }
     tx.set(packRef(toUid, packId), srcPack);
     if (srcMarker) tx.set(markerRef(toUid, paymentRef), srcMarker);
     tx.set(entRef(toUid), { updatedAt: new Date(nowMs) }, { merge: true });

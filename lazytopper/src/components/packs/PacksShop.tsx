@@ -50,6 +50,7 @@ import {
 } from "../../services/packs";
 import { BUNDLE_NAME, TEST_SERIES_NAME, TEST_SERIES_VALID_TILL, packChapterLabel } from "../../lib/packs/packLabels";
 import { NEW_BUYER_CHECKS_SHORT, RECHECK_PRICE_LABEL } from "../../lib/checksPolicy/checksPolicy";
+import { C12_PAY_VALID_TILL, c12PayName, c12PayPath, isC12ComboSku } from "../../lib/testSeriesC12/c12PayNames";
 import { TEST_SERIES_PATH, seriesContentsLine, seriesProgress, seriesTotals, type SeriesProgress } from "../../lib/testSeries/testSeries";
 import { readPacksQuery } from "../../lib/packs/packEntry";
 import { isPacksWarmupPath, schedulePacksWarmup } from "../../lib/packs/packsMobilePreload";
@@ -1897,6 +1898,17 @@ function OwnedPackCard({ pack, mine, openRequest = 0, tidy }: { pack: OwnedPack;
   );
   // TS-PACK-1: the Test Series Pack has no files - it unlocks the Test Series papers, so its row says so and links there.
   if (pack.sku === "test_series") return <OwnedTestSeriesRow pack={pack} mine={mine} when={when} tidy={Boolean(tidy)} />;
+  // C12-PCM-1: a Class 12 Test Series has no files either: its name and the way to its own page. A combo is shown as its three series.
+  if (isC12ComboSku(pack.sku)) return null;
+  const c12Path = c12PayPath(pack.sku);
+  if (c12Path)
+    return (
+      <div className="lt-packs__own" data-testid="packs-owned" data-pack-id={pack.packId}>
+        <h3>{c12PayName(pack.sku)}</h3>
+        <p className="lt-packs__muted">{`Valid till ${C12_PAY_VALID_TILL}`}</p>
+        <Link className="lt-packs__link" to={c12Path} data-testid="packs-owned-c12-open">Go to Test Series &rarr;</Link>
+      </div>
+    );
   if (tidy) {
     const c = tidy.counts;
     const meta = c ? `${c.papers} ${c.papers === 1 ? "paper" : "papers"} · ${c.marked} marked` : when ? `Bought ${when}` : "";

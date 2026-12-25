@@ -30,7 +30,7 @@
 const { escapeHtml } = require('./trialEndingEmail.cjs');
 const { VALIDITY_LABEL } = require('./validityWindow.cjs'); // VALIDITY-FEB27
 const pricing = require('./passPricing.cjs');
-const { PACK_CHAPTERS, isPackProduct, packIdFor, parsePackId, isAlreadyOwned, testSeriesSaleDisabled, C12_SERIES, isC12SeriesSku, c12SeriesOnSale } = require('./packProducts.cjs');
+const { PACK_CHAPTERS, isPackProduct, packIdFor, parsePackId, refusesNewOrder, testSeriesSaleDisabled, C12_SERIES, isC12SeriesSku, c12SeriesOnSale } = require('./packProducts.cjs');
 const { C12_TEST_SERIES_UNTIL } = require('./packTerms.cjs'); // C12-TS-SERVER-1
 const { packDisplayName } = require('./packNudge.cjs');
 
@@ -177,7 +177,7 @@ function paidSinceReason({ product, order, uidOrders, packs, isPremium }) {
     const at = msOf(o.paidAt) ?? msOf(o.createdAt);
     if (openedAt === null || at === null || at >= openedAt) return 'paid-since';
   }
-  if (product.kind === 'pack' && isAlreadyOwned(packs, product.sku, product.target)) return 'already-owned';
+  if (product.kind === 'pack' && refusesNewOrder(packs, product.sku, product.target)) return 'already-owned';
   return null;
 }
 
@@ -232,7 +232,9 @@ const utm = (content) => `utm_source=email&utm_medium=email&utm_campaign=abandon
 function finishPayingUrl(appUrl, product) {
   if (product.kind === BOARD_PASS) return `${appUrl}/pricing?buy=board_pass&${utm('finish')}`;
   const q = new URLSearchParams({ buy: product.sku });
-  if (product.sku !== 'pack_bundle' && product.sku !== 'test_series' && !isC12SeriesSku(product.sku)) q.set('t', product.target);
+  // C12-PCM-1: a Class 12 product is bought on its own plans page (/packs sells Class 10 only and ignored these SKUs).
+  if (isC12SeriesSku(product.sku)) return `${appUrl}/class-12/pricing?${q.toString()}&${utm('finish')}`;
+  if (product.sku !== 'pack_bundle' && product.sku !== 'test_series') q.set('t', product.target);
   return `${appUrl}/packs?${q.toString()}&${utm('finish')}`;
 }
 
@@ -270,6 +272,9 @@ function benefitLine(product) {
     case 'test_series_c12_std':
     case 'test_series_c12_app':
       return `Class 12 Maths full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
+    case 'test_series_c12_pcm_std': // C12-PCM-1
+    case 'test_series_c12_pcm_app':
+      return `Class 12 Physics, Chemistry and ${product.sku === 'test_series_c12_pcm_app' ? 'Applied Maths' : 'Maths'} full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
     case 'test_series_c12_chem': // CHEM-PRODUCT-1
       return `Class 12 Chemistry full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
     case 'test_series_c12_phys': // PHYS-PRODUCT-1

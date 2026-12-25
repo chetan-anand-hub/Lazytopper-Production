@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
@@ -7,6 +7,8 @@ import { useC12Ownership } from "../../lib/testSeriesC12/c12Ownership";
 import { C12_PRODUCT_INFO, C12_SERIES_VALID_TILL, c12ChemEnabled, c12PhysEnabled, c12SeriesPath, c12TestSeriesEnabled } from "../../lib/testSeriesC12/c12Products";
 import { c12ReadyCount } from "../../lib/testSeriesC12/c12Paper";
 import { c12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
+import { c12ComboEnabled } from "../../lib/testSeriesC12/c12Flag";
+import C12ComboCard from "./C12ComboCard";
 import Class12Page, { useClass12Title } from "./Class12Page";
 import { C12PayFirstHosts, OfferCard, useC12Buy } from "./Class12TestSeries";
 import "../../components/salesPages/salesPages.css";
@@ -71,6 +73,8 @@ function PricingBody() {
   const { user, loading: authLoading } = useAuth();
   const uid = user?.uid && !user.isLocalSession ? user.uid : null;
   const products = c12PricingProducts();
+  // C12-PCM-1: a combo purchase opens three series, so every card re-reads what this account owns.
+  const [bought, setBought] = useState(0);
   const chem = products.includes("chemistry");
   const phys = products.includes("physics");
   // PHYS-PRODUCT-1: "science" = a non-Maths card is on the page (the copy then names the Test Series, not the Maths paper).
@@ -88,9 +92,10 @@ function PricingBody() {
         {chem && <p className="lt-c12p-help" data-testid="c12-pricing-helper-chem">{C12_PRICING_HELPER_CHEM}</p>}
         {phys && <p className="lt-c12p-help" data-testid="c12-pricing-helper-phys">{C12_PRICING_HELPER_PHYS}</p>}
       </header>
+      {c12ComboEnabled() && <C12ComboCard uid={uid} authLoading={authLoading} onBought={() => setBought((n) => n + 1)} />}
       <div className={products.length === 4 ? "lt-c12p-grid lt-c12p-grid--4" : products.length === 3 ? "lt-c12p-grid lt-c12p-grid--3" : "lt-c12p-grid"}>
         {products.map((p) => (
-          <PlanCard key={p} product={p} uid={uid} authLoading={authLoading} />
+          <PlanCard key={`${p}-${bought}`} product={p} uid={uid} authLoading={authLoading} />
         ))}
       </div>
       <C12PayFirstHosts />

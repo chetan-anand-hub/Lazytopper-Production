@@ -59,7 +59,7 @@ const { isRecheckProduct, recheckTargetOf, recheckEligibility, grantRecheck, Rec
 const { recheckOnSale, RECHECK_BASE_INR } = require('../services/checksPolicy.cjs');
 const { deriveEffectiveTier } = require('../services/entitlement.cjs');
 // PACKS-SERVER-1 (DARK): one-time PDF packs. Behind PAYMENTS_ENABLED AND PACKS_ENABLED=1.
-const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor, isAlreadyOwned } = require('../services/packProducts.cjs');
+const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor, refusesNewOrder } = require('../services/packProducts.cjs');
 const { grantPack, listPacks, PackGrantInputError } = require('../services/packGrant.cjs');
 // PACK-CREDIT-1: a Board Pass order is credited with the student's recent pack purchases.
 const { boardPassCreditFor, applyCreditToQuote, creditNotes, creditOrderFields } = require('../services/packCredit.cjs');
@@ -718,7 +718,7 @@ function createPaymentRoutes(deps = {}) {
       }
       try {
         const owned = await listPacks(adminFirestore, uid);
-        if (isAlreadyOwned(owned, passType, packTarget)) {
+        if (refusesNewOrder(owned, passType, packTarget)) {
           emit('payments.order.pack_already_owned');
           return sendJson(res, 409, { ok: false, error: 'already_owned' });
         }

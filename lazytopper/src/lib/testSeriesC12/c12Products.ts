@@ -35,6 +35,8 @@ export interface C12ProductInfo {
 }
 
 export const C12_SERIES_BASE_INR = 1499;
+/** C12-PCM-1 (owner ruling 25 Dec 2026): the PCM combo's base price; mirrors packProducts.cjs test_series_c12_pcm_*. */
+export const C12_COMBO_BASE_INR = 2500;
 export const C12_SERIES_VALID_TILL = "31 Mar 2027";
 
 export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
@@ -130,3 +132,59 @@ export function ownsC12Product(packs: ReadonlyArray<{ packId: string }>, product
   const id = C12_PRODUCT_INFO[product].packId;
   return packs.some((p) => p.packId === id);
 }
+
+/* ── C12-PCM-1: the PCM combo (Physics + Chemistry + Maths Standard or Applied) ─────────────────────────────── */
+
+export type C12Combo = "pcm-standard" | "pcm-applied";
+/** What a Class 12 Buy can sell: one series, or a combo of three. */
+export type C12Buyable = C12Product | C12Combo;
+
+export interface C12ComboInfo {
+  combo: C12Combo;
+  sku: "test_series_c12_pcm_std" | "test_series_c12_pcm_app";
+  packId: string;
+  /** "Standard Maths" / "Applied Maths" - the choice on the card. */
+  mathsLabel: string;
+  shortLabel: string;
+  baseInr: number;
+  components: readonly [C12Product, C12Product, C12Product];
+}
+
+export const C12_COMBO_INFO: Readonly<Record<C12Combo, C12ComboInfo>> = {
+  "pcm-standard": {
+    combo: "pcm-standard",
+    sku: "test_series_c12_pcm_std",
+    packId: "test_series_c12_pcm_std:all",
+    mathsLabel: "Standard Maths",
+    shortLabel: "PCM with Standard Maths",
+    baseInr: C12_COMBO_BASE_INR,
+    components: ["physics", "chemistry", "standard"],
+  },
+  "pcm-applied": {
+    combo: "pcm-applied",
+    sku: "test_series_c12_pcm_app",
+    packId: "test_series_c12_pcm_app:all",
+    mathsLabel: "Applied Maths",
+    shortLabel: "PCM with Applied Maths",
+    baseInr: C12_COMBO_BASE_INR,
+    components: ["physics", "chemistry", "applied"],
+  },
+};
+
+export function isC12Combo(b: C12Buyable): b is C12Combo {
+  return b === "pcm-standard" || b === "pcm-applied";
+}
+/** The SKU / packId / base price of anything a Class 12 Buy sells. */
+export function c12BuyInfo(b: C12Buyable): { sku: C12SeriesSku | C12ComboInfo["sku"]; packId: string; shortLabel: string; baseInr: number } {
+  return isC12Combo(b) ? C12_COMBO_INFO[b] : C12_PRODUCT_INFO[b];
+}
+/** The page a purchase lands on: the series' own page, or (a combo) the plans page, where each subject shows "Open your tests". */
+export function c12BuyPath(b: C12Buyable): string {
+  return isC12Combo(b) ? "/class-12/pricing" : c12SeriesPath(b);
+}
+/** "₹2,500 + GST · valid till 31 Mar 2027". */
+export function c12ComboPriceLine(): string {
+  return `${formatInr(C12_COMBO_BASE_INR)} + GST · valid till ${C12_SERIES_VALID_TILL}`;
+}
+/** What the three series cost bought one by one, less the combo (base prices): 4,497 - 2,500 = 1,997. */
+export const C12_COMBO_SAVING_INR = 3 * C12_SERIES_BASE_INR - C12_COMBO_BASE_INR;

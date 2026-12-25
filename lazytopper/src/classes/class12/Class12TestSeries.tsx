@@ -9,7 +9,7 @@ import { openWhatsAppLink, type ShareNavigator } from "../../components/results/
 import { whatsAppShareUrl } from "../../components/results/share/shareCardModel";
 import { FOOTER_SOCIAL } from "../../config/socialProfiles";
 import { LEGAL_ENTITY_NAME } from "../../config/legalEntity";
-import { buyDisplay } from "../../config/pricing";
+import { buyDisplay, formatInr } from "../../config/pricing";
 import { useAuth } from "../../context/AuthContext";
 import { testSeriesChecksExplainer } from "../../lib/packs/packLabels";
 // C12-CHECKS-1: the checks-policy words (1 per full paper, 2 per chapter test, Rs 29 + GST re-check) once the cutoff passes.
@@ -39,13 +39,19 @@ import { c12PayName, isC12PaySku } from "../../lib/testSeriesC12/c12PayNames";
 import { C12_PAPER_DIFFICULTY } from "../../lib/testSeriesC12/c12Difficulty";
 import { readC12Ownership, useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
 import {
+  C12_COMBO_BASE_INR,
   C12_PRODUCT_INFO,
+  c12BuyInfo,
+  c12BuyPath,
+  isC12Combo,
+  type C12Buyable,
   C12_SERIES_VALID_TILL,
   c12PriceLine,
   c12ProductEnabled,
   c12ProductOfRoute,
   c12SeriesPath,
 } from "../../lib/testSeriesC12/c12Products";
+import { c12ComboEnabled } from "../../lib/testSeriesC12/c12Flag";
 import { C12_CHECKS_SELLING_LINE, c12ChecksShort } from "../../lib/testSeriesC12/c12ChecksCopy";
 import { c12CurrentRow, c12Schedule, type C12ScheduleRow } from "../../lib/testSeriesC12/c12Schedule";
 import { c12DifficultyKeyOf, c12PickerSubject, c12SeriesItems, c12SeriesProgress, type C12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
@@ -60,6 +66,7 @@ import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
 import "../../components/testSeries/seriesChooser.css";
 import "./class12TestSeries.css";
+import "./class12Pcm.css";
 
 // MISTAKE-NOTEBOOK-PDF-1: the Class 12 Mistake notebook (with its PDF download), mounted on the student's tap only.
 const C12MistakeNotebookSection = lazy(() => import("../../components/testAnalysis/C12MistakeNotebookSection"));
@@ -208,11 +215,11 @@ function hasC12PendingOrder(): boolean {
  * the Class 10 switches off (or VITE_C12_PAYFIRST_DISABLED=1), the old sign-in redirect exactly. A `?buy=<this sku>` arrival resumes: signed
  * out -> the sheet's Pay step; signed in -> the signed-in checkout once ownership is known (never for an owner).
  */
-export function useC12Buy(product: C12Product, uid: string | null, refresh: () => void, opts: C12BuyOptions = {}) {
+export function useC12Buy(product: C12Buyable, uid: string | null, refresh: () => void, opts: C12BuyOptions = {}) {
   const navigate = useNavigate();
   const location = useLocation();
-  const info = C12_PRODUCT_INFO[product];
-  const returnPath = opts.returnPath ?? c12SeriesPath(product);
+  const info = c12BuyInfo(product);
+  const returnPath = opts.returnPath ?? c12BuyPath(product);
   const surface = opts.surface ?? C12_TS_SURFACE;
   const [buying, setBuying] = useState<Buying>("idle");
   const [guest, setGuest] = useState<{ tap: boolean; mode: Exclude<C12PayFirstMode, null> } | null>(null);
@@ -227,7 +234,7 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
     if (!uid) {
       const mode = c12PayFirstMode();
       if (!mode) {
-        navigate(`/login?redirect=${encodeURIComponent(c12SeriesPath(product))}`);
+        navigate(`/login?redirect=${encodeURIComponent(c12BuyPath(product))}`);
         return;
       }
       const buy = { kind: "pack" as const, sku: info.sku };
@@ -329,7 +336,7 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
       onFail={() => setPaid(null)}
       onPrimary={() => {
         setPaid(null);
-        navigate(`${c12SeriesPath(product)}#c12-ts-tests`);
+        navigate(isC12Combo(product) ? c12BuyPath(product) : `${c12SeriesPath(product)}#c12-ts-tests`);
       }}
       onClose={() => setPaid(null)}
       moved={Boolean(paid.moved)}
@@ -367,7 +374,7 @@ export function C12PayFirstHosts() {
   );
 }
 
-function BuyStatus({ buying }: { buying: Buying }) {
+export function BuyStatus({ buying }: { buying: Buying }) {
   if (buying === "paid")
     return (
       <p className="lt-ts-offer__checks" role="status" data-testid="c12-ts-paid">
@@ -878,6 +885,13 @@ function SeriesBody({ product }: { product: C12Product }) {
                   rescue={rescue}
                   arriving={arriving}
                 />
+              )}
+              {!owns && c12ComboEnabled() && (
+                <p className="lt-c12-ts-pcm">
+                  <Link to="/class-12/pricing#pcm" data-testid="c12-ts-pcm-link">
+                    Taking Physics, Chemistry and Maths? All three for {formatInr(C12_COMBO_BASE_INR)} + GST &rarr;
+                  </Link>
+                </p>
               )}
               <div className="lt-ts-me" data-testid="c12-ts-progress">
                 {!signedIn ? (

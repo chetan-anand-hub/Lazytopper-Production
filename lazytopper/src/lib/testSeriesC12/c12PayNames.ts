@@ -5,7 +5,9 @@
  * The values mirror c12Products.C12_PRODUCT_INFO; c12PayFirst.test.ts fails if the two ever differ.
  * Never a Class 10 SKU: every function answers null / false for one, so a Class 10 screen is byte-identical.
  */
-export type C12PaySku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem" | "test_series_c12_phys";
+export type C12PaySku = "test_series_c12_std" | "test_series_c12_app" | "test_series_c12_chem" | "test_series_c12_phys" | C12ComboSku;
+/** C12-PCM-1: the PCM combos (Physics + Chemistry + one Maths paper). Bought, and landed on, the Class 12 plans page. */
+export type C12ComboSku = "test_series_c12_pcm_std" | "test_series_c12_pcm_app";
 
 /** `path` = the product's Test Series page; `name` = its full product name on the pay screens. */
 const NAMES: Readonly<Record<C12PaySku, { short: string; name: string; path: string }>> = {
@@ -15,10 +17,17 @@ const NAMES: Readonly<Record<C12PaySku, { short: string; name: string; path: str
   test_series_c12_chem: { short: "Chemistry (043)", name: "Class 12 Chemistry Test Series (043)", path: "/class-12/chemistry/test-series" },
   // PHYS-PRODUCT-1 (owner ruling 20 Dec 2026): "Class 12 Physics Test Series (042)".
   test_series_c12_phys: { short: "Physics (042)", name: "Class 12 Physics Test Series (042)", path: "/class-12/physics/test-series" },
+  test_series_c12_pcm_std: { short: "PCM with Standard Maths", name: "Class 12 PCM Test Series · Physics, Chemistry, Maths Standard", path: "/class-12/pricing" },
+  test_series_c12_pcm_app: { short: "PCM with Applied Maths", name: "Class 12 PCM Test Series · Physics, Chemistry, Applied Maths", path: "/class-12/pricing" },
 };
 
 export function isC12PaySku(sku: unknown): sku is C12PaySku {
-  return sku === "test_series_c12_std" || sku === "test_series_c12_app" || sku === "test_series_c12_chem" || sku === "test_series_c12_phys";
+  return sku === "test_series_c12_std" || sku === "test_series_c12_app" || sku === "test_series_c12_chem" || sku === "test_series_c12_phys" || isC12ComboSku(sku);
+}
+
+/** C12-PCM-1: a combo SKU (three series in one payment). */
+export function isC12ComboSku(sku: unknown): sku is C12ComboSku {
+  return sku === "test_series_c12_pcm_std" || sku === "test_series_c12_pcm_app";
 }
 
 /** "Class 12 Maths Test Series · Standard (041)" / "Class 12 Chemistry Test Series (043)", or null for any other SKU. */
