@@ -284,3 +284,90 @@
     white-space: nowrap;
   }
 }
+
+/* ── C12-MARKED-SAMPLE-1: one real marked answer under the price card ── */
+.lt-c12-sample {
+  background: #ffffff;
+  border: 1px solid var(--lt-sp-line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: var(--lt-sp-ink-2);
+}
+.lt-c12-sample__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lt-c12-ts .lt-c12-sample__h {
+  margin: 0;
+  font-family: "Fraunces", "Fraunces Fallback", Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--lt-sp-ink);
+}
+.lt-c12-sample__score {
+  font-size: 1.15rem;
+  color: var(--lt-sp-green-deep);
+}
+.lt-c12-sample__src {
+  margin: 4px 0 8px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.lt-c12-sample__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lt-c12-sample__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--lt-sp-line);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.lt-c12-sample__step {
+  font-weight: 700;
+  color: var(--lt-sp-ink);
+}
+.lt-c12-sample__mark {
+  color: var(--lt-sp-green-deep);
+}
+.lt-c12-sample__wrote,
+.lt-c12-sample__note {
+  grid-column: 1 / -1;
+}
+.lt-c12-sample__wrote {
+  font-style: italic;
+}
+.lt-c12-sample__note {
+  font-weight: 600;
+  color: var(--lt-sp-green-deep);
+}
+.lt-c12-sample__row--lost .lt-c12-sample__mark,
+.lt-c12-sample__row--lost .lt-c12-sample__note {
+  color: #b42318;
+}
+.lt-c12-sample__foot {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--lt-sp-line);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--lt-sp-ink);
+}
+/* Phones and tablets: the free test keeps its place right after the price; the sample follows it. */
+@media (max-width: 1023px) {
+  .lt-c12-ts .lt-ts-hero__side {
+    display: contents;
+  }
+  .lt-c12-ts .lt-ts-hero__free {
+    order: 1;
+  }
+  .lt-c12-sample {
+    order: 2;
+  }
+}
