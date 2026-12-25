@@ -159,6 +159,22 @@ test('move: a single series moved away stays open for a buyer whose combo includ
   assert.equal((await listPacks(db2, 'u1')).length, 0);
 });
 
+test('move: a buyer holding BOTH combos who gives one away keeps every series of the other, whichever goes', async () => {
+  for (const [goes, stays, goneMaths, keptMaths] of [['o1', 'o2', MSTD, MAPP], ['o2', 'o1', MAPP, MSTD]]) {
+    const db = memoryDb({ 'payOrders/o1': orderDoc(STD, 'u1'), 'payOrders/o2': orderDoc(APP, 'u1') });
+    await pay(db, 'u1', 'o1');
+    await pay(db, 'u1', 'o2');
+    await movePackOrder({ db, orderId: goes, toUid: 'u2', adminUid: 'admin', nowMs: NOW });
+    const left = await listPacks(db, 'u1');
+    const got = await listPacks(db, 'u2');
+    for (const [list, maths] of [[left, keptMaths], [got, goneMaths]]) {
+      for (const sku of [PHYS, CHEM, maths]) assert.ok(list.some((p) => p.sku === sku), `${goes}: ${sku}`);
+      assert.equal(list.length, 4);
+    }
+    assert.ok(left.every((p) => p.orderId === stays), 'nothing left points at the moved order');
+  }
+});
+
 test('emails: a Class 12 "finish paying" link opens the Class 12 plans page, never the Class 10 shop', () => {
   for (const sku of [STD, PHYS]) {
     const url = finishPayingUrl('https://x.test', { kind: 'pack', sku, target: 'all' });
