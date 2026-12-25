@@ -34,6 +34,8 @@ export interface C12Ownership {
   owns: boolean;
   status: C12SeriesStatus | null;
   freeTest: C12FreeTest | null;
+  /** C12-PCM-1: for a combo only - how many of its three series this account owns. */
+  ownedCount?: number;
 }
 
 export type C12OwnershipState =
@@ -130,7 +132,10 @@ export async function readC12Ownership(product: C12Buyable, fetchPacks: FetchPac
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const mine = await fetchPacks();
-      if (isC12Combo(product)) return { owns: c12ComboOwnedCount(mine, product) >= 2, status: null, freeTest: null };
+      if (isC12Combo(product)) {
+        const ownedCount = c12ComboOwnedCount(mine, product);
+        return { owns: ownedCount >= 2, status: null, freeTest: null, ownedCount };
+      }
       return readC12Entry(mine.c12, mine.packs, product);
     } catch {
       /* one quiet retry */

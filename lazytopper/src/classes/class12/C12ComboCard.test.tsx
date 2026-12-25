@@ -91,6 +91,7 @@ describe("the PCM pack card", () => {
     owned = ["phys"];
     open();
     await waitFor(() => expect((screen.getByTestId("c12-pcm-buy") as HTMLButtonElement).disabled).toBe(false));
+    expect(screen.queryByTestId("c12-pcm-save")).toBeNull();
     cleanup();
     owned = ["phys", "chem"];
     open("/class-12/pricing?buy=test_series_c12_pcm_std");

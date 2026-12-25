@@ -8,6 +8,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useOwnedPacks } from "../../components/packs/useOwnedPacks";
 import { firePackEntryClick, packsHref } from "./packEntry";
 import { meCardPackTitle } from "./packTitle";
+import { isC12ComboSku } from "../testSeriesC12/c12PayNames";
 import { TEST_SERIES_PATH } from "../testSeries/testSeries";
 
 const MAX_NAMES = 3;
@@ -20,7 +21,7 @@ export default function MyPacksMeCard({ uid }: { uid: string }) {
   if (state.phase !== "ready" || state.packs.length === 0) return null;
   // MYPACKS-TS-1: the Test Series Pack is listed FIRST (so "+N more" never hides it), labelled as an online series, linking to /test-series.
   const series = state.packs.find((p) => p.sku === "test_series") ?? null;
-  const others = state.packs.filter((p) => p.sku !== "test_series");
+  const others = state.packs.filter((p) => p.sku !== "test_series" && !isC12ComboSku(p.sku)); // C12-PCM-1: a combo is listed as its three series
   const names = others.slice(0, series ? MAX_NAMES - 1 : MAX_NAMES).map(meCardPackTitle);
   const more = others.length - names.length;
   return (

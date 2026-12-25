@@ -123,7 +123,7 @@ test('buying one of the three again after the combo is refused, and a payment in
   assert.equal((await pay(db, 'u1', 'o2')).duplicate, true);
 });
 
-test('move: the three series go with the combo; a series bought separately stays; a target holding one of them is refused', async () => {
+test('move: the three series go with the combo; the target gets all three even when one was bought separately; a target holding one of them is refused', async () => {
   const db = memoryDb({ 'payOrders/o1': orderDoc(STD, 'u1'), [`packEntitlements/u1/packs/${PHYS}:all`]: { packId: `${PHYS}:all`, sku: PHYS, target: 'all', pricePaidInr: 1769, paidAt: 1, orderId: 'old', creditedToPass: false } });
   await pay(db, 'u1', 'o1');
   const move = (toUid) => movePackOrder({ db, orderId: 'o1', toUid, adminUid: 'admin', nowMs: NOW });
@@ -131,7 +131,32 @@ test('move: the three series go with the combo; a series bought separately stays
   await assert.rejects(move('u3'), /already has one/);
   assert.equal((await move('u2')).moved, true);
   assert.deepEqual((await listPacks(db, 'u1')).map((p) => p.packId), [`${PHYS}:all`]);
-  assert.deepEqual((await listPacks(db, 'u2')).map((p) => p.sku).sort(), [STD, CHEM, MSTD].sort());
+  assert.equal(db.docs.get(`packEntitlements/u1/packs/${PHYS}:all`).orderId, 'old', 'the series bought separately stays with its buyer');
+  const got = await listPacks(db, 'u2');
+  assert.deepEqual(got.map((p) => p.sku).sort(), [STD, PHYS, CHEM, MSTD].sort());
+  assert.equal(isLivePack(got.find((p) => p.sku === PHYS), NOW, 'c12-phys'), true);
+  assert.equal(got.reduce((n, p) => n + p.pricePaidInr, 0), 2950);
+});
+
+test('move: a single series moved away stays open for a buyer whose combo includes it; without a combo it leaves', async () => {
+  const single = { ...orderDoc(PHYS, 'u1', 176900), baseInr: 1499, gstInr: 270 };
+  const db = memoryDb({ 'payOrders/s1': single, 'payOrders/o1': orderDoc(STD, 'u1') });
+  await pay(db, 'u1', 's1');
+  await pay(db, 'u1', 'o1');
+  assert.equal((await movePackOrder({ db, orderId: 's1', toUid: 'u2', adminUid: 'admin', nowMs: NOW })).moved, true);
+  const kept = db.docs.get(`packEntitlements/u1/packs/${PHYS}:all`);
+  assert.deepEqual([kept.orderId, kept.viaPackId, kept.pricePaidInr], ['o1', `${STD}:all`, 0]);
+  assert.equal(isLivePack(kept, NOW, 'c12-phys'), true);
+  assert.equal(db.docs.get(`packEntitlements/u2/packs/${PHYS}:all`).orderId, 's1');
+  // and the combo can still move afterwards, whole
+  assert.equal((await movePackOrder({ db, orderId: 'o1', toUid: 'u3', adminUid: 'admin', nowMs: NOW })).moved, true);
+  assert.deepEqual((await listPacks(db, 'u3')).map((p) => p.sku).sort(), [STD, PHYS, CHEM, MSTD].sort());
+  assert.equal((await listPacks(db, 'u1')).length, 0);
+
+  const db2 = memoryDb({ 'payOrders/s1': single });
+  await pay(db2, 'u1', 's1');
+  await movePackOrder({ db: db2, orderId: 's1', toUid: 'u2', adminUid: 'admin', nowMs: NOW });
+  assert.equal((await listPacks(db2, 'u1')).length, 0);
 });
 
 test('emails: a Class 12 "finish paying" link opens the Class 12 plans page, never the Class 10 shop', () => {

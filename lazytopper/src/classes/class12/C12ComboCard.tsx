@@ -81,9 +81,12 @@ export default function C12ComboCard({ uid, authLoading, onBought }: { uid: stri
             <p className="lt-c12p-pcm__price" data-testid="c12-pcm-price">
               {c12ComboPriceLine()}
             </p>
-            <p className="lt-c12p-pcm__save" data-testid="c12-pcm-save">
-              {formatInr(C12_COMBO_SAVING_INR)} less than buying the three at {formatInr(C12_SERIES_BASE_INR)} each
-            </p>
+            {/* The saving is against all three bought one by one, so an owner of one of them is not shown it. */}
+            {!(state.phase === "ready" && state.ownedCount) && (
+              <p className="lt-c12p-pcm__save" data-testid="c12-pcm-save">
+                {formatInr(C12_COMBO_SAVING_INR)} less than buying the three at {formatInr(C12_SERIES_BASE_INR)} each
+              </p>
+            )}
             <PayTrustRow testId="c12-pcm-trust" />
             <button
               type="button"
