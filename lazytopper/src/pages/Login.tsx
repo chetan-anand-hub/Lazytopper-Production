@@ -35,7 +35,7 @@ import { trackUxEvent } from "../services/uxTelemetry";
 import { creditPendingReferral } from "../services/referralService";
 import { prewarmPopupRedirectResolver } from "../services/firebaseClient";
 import { NEW_ACCOUNT_LANDING_PATH, newAccountGoesHome, takeNewAccountLanding } from "../services/newAccountLanding";
-import { class12HomeHints, currentLoginFraming, postAuthTargetFor, readCachedClass, recordPostSignupLandingLater } from "../services/studentClass"; // C12-SIGNUP-FLOW-1
+import { CLASS12_HOME, class12HomeHints, currentLoginFraming, postAuthTargetFor, readCachedClass, recordPostSignupLandingLater } from "../services/studentClass"; // C12-SIGNUP-FLOW-1
 import { BRAND_MARK_SRC } from "../config/brandMark";
 import { inAppSigninNote } from "../components/auth/inAppSigninCopy";
 import "../components/auth/inAppSigninBanner.css";
@@ -49,6 +49,7 @@ import {
   hasRedirectOptIn,
   noteRedirectOptIn,
   readSigninIntent,
+  peekRedirectOutcome,
   resetRedirectOutcome,
   saveSigninIntent,
   subscribeRedirectOutcome,
@@ -61,6 +62,8 @@ const VerifyEmailGate = lazy(() => import("../components/auth/VerifyEmailGate"))
 
 /** GOOGLE-REDIRECT-1 — how long the page waits for the redirect result before giving the buttons back. */
 export const REDIRECT_RESULT_WAIT_MS = 20_000;
+/** GOOGLE-NEW-ACCOUNT-1 — the longest a signed-in student waits for the redirect result (normally a few ms). */
+export const REDIRECT_MARK_WAIT_MS = 1_500;
 /**
  * GOOGLE-REDIRECT-1 — if the page is somehow still here this long after signInWithRedirect was
  * called, the buttons come back (the intent is kept: the navigation may still be on its way).
@@ -1708,6 +1711,12 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
   // until the student is navigated on, or the redirect result settles without a sign-in (the
   // release / fail path below gives the door back exactly as before, with the same timings).
   const [redirectPending, setRedirectPending] = useState(() => returnIntent !== null);
+  // GOOGLE-NEW-ACCOUNT-1 — back from Google, auth state changes a moment BEFORE AuthContext has read the redirect
+  // result (Firebase persists the user first), and it is that step which marks a NEW account and caches its class. The
+  // successful-auth exit waits for it (bounded by REDIRECT_MARK_WAIT_MS), so the first page is chosen and recorded right.
+  const [redirectSettled, setRedirectSettled] = useState(() => returnIntent === null);
+  const userRef = useRef(user);
+  userRef.current = user;
   // Which Google flow the attempt in flight used (telemetry `flow` only).
   const googleFlowRef = useRef<GoogleFlow>(returnIntent ? "redirect" : "popup");
   // AUTH-SIGNAL-1 — the method of the attempt in flight, so the one successful-auth exit below
@@ -1759,6 +1768,8 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     if (isUsableSigninTarget(raw) && isClass12Route(raw.split(/[?#]/)[0])) return true;
     return currentLoginFraming(returnIntent?.target ?? null) === "12";
   }, [searchParams, returnIntent]);
+  // C12-LOGO-HOME-1 — "home" from the Class 12 sign-in page is the Class 12 home.
+  const homeHref = isClass12Login ? CLASS12_HOME : "/";
 
   /**
    * ★★ THE UNLOCK — the page no longer GUESSES who is new. The student says so.
@@ -1863,9 +1874,17 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     return () => window.clearTimeout(timer);
   }, [awaitingTrialHydration]);
 
+  // GOOGLE-NEW-ACCOUNT-1 — never strand a signed-in student: a result that does not settle stops holding the exit.
+  useEffect(() => {
+    if (!user || redirectSettled) return;
+    const timer = window.setTimeout(() => setRedirectSettled(true), REDIRECT_MARK_WAIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [user, redirectSettled]);
+
   useEffect(() => {
     if (!user) return;
     if (awaitingTrialHydration) return;
+    if (!redirectSettled && !returnIntentUsedRef.current && peekRedirectOutcome()?.kind === "pending") return;
     trackUxEvent("login_complete", "login", {
       reason: reason ?? "unspecified",
     });
@@ -1950,7 +1969,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     // `subscription` is read when the effect runs; `awaitingTrialHydration` flipping
     // is what re-runs it once this uid's record has hydrated.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user, nextPath, navigate, reason, verificationCleared, awaitingTrialHydration]);
+  }, [user, nextPath, navigate, reason, verificationCleared, awaitingTrialHydration, redirectSettled]);
 
   /**
    * True whenever this submit will CREATE. The `/sign-up` door forces it; the
@@ -2027,7 +2046,8 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     if (!returnIntent) return;
     let settled = false;
     const release = () => {
-      if (settled || !mountedRef.current || signedInRef.current) return;
+      // `userRef`: signed in while the exit waits for the result (GOOGLE-NEW-ACCOUNT-1) - never a failure on screen.
+      if (settled || !mountedRef.current || signedInRef.current || userRef.current) return;
       settled = true;
       if (loginMethodRef.current === "google") loginMethodRef.current = null;
       returnIntentUsedRef.current = true;
@@ -2037,7 +2057,8 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       setRedirectPending(false);
     };
     const fail = (err: unknown) => {
-      if (settled || !mountedRef.current || signedInRef.current) return;
+      // `userRef`: signed in while the exit waits for the result (GOOGLE-NEW-ACCOUNT-1) - never a failure on screen.
+      if (settled || !mountedRef.current || signedInRef.current || userRef.current) return;
       loginError("google", err, "redirect");
       release();
       if (isGoogleCancel(err)) return; // LOGIN-FIX-1 — a cancel: the door, buttons ready, no message
@@ -2045,6 +2066,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       setError(describeAuthError(err) || describeAuthError(null));
     };
     const unsubscribe = subscribeRedirectOutcome((o) => {
+      if (o.kind !== "pending") setRedirectSettled(true);
       if (o.kind === "none") fail({ code: GOOGLE_REDIRECT_NO_RESULT_CODE });
       else if (o.kind === "error") fail(o.error);
     });
@@ -2547,7 +2569,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
       <style dangerouslySetInnerHTML={{ __html: LOGIN_CSS }} />
 
       <section className="lt-login-brand-panel" aria-label="LazyTopper exam companion">
-        <Link to="/" aria-label="Back to LazyTopper home" className="lt-login-home-link">
+        <Link to={homeHref} aria-label="Back to LazyTopper home" className="lt-login-home-link">
           {mark(42)}
           <span className="lt-login-wordmark">LazyTopper</span>
         </Link>
@@ -2605,7 +2627,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
 
       <section className="lt-login-auth-panel" aria-label="Sign in">
         <div className="lt-login-gate">
-          <Link to="/" aria-label="Back to LazyTopper home" className="lt-login-mobile-brand">
+          <Link to={homeHref} aria-label="Back to LazyTopper home" className="lt-login-mobile-brand">
             {mark(42)}
             <span>
               <span className="lt-login-wordmark">LazyTopper</span>
@@ -3209,7 +3231,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
           <div id={recaptchaContainerId} />
 
           <div className="lt-login-foot">
-            <Link to="/" className="lt-login-back-link">
+            <Link to={homeHref} className="lt-login-back-link">
               {isStartTrial ? "<- Back to landing" : "<- Back to home"}
             </Link>
             {/*

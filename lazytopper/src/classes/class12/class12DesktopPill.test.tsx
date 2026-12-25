@@ -41,3 +41,14 @@ describe("C12 review M2 (desktop) · status pill", () => {
     expect(screen.getByTestId("loc").textContent).toBe("/class-12/maths");
   });
 });
+
+describe("C12-LOGO-HOME-1 · the logo", () => {
+  const logo = () => screen.getAllByRole("link").find((a) => /LazyTopper/.test(a.textContent ?? ""))!;
+  it("opens the Class 12 home on a Class 12 page and the usual home elsewhere", () => {
+    mount("/class-12/maths");
+    expect(logo().getAttribute("href")).toBe("/class-12");
+    cleanup();
+    mount("/exam-trends");
+    expect(logo().getAttribute("href")).toBe("/");
+  });
+});

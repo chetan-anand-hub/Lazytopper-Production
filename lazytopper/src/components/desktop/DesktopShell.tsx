@@ -302,7 +302,8 @@ export function DesktopShell({ children }: DesktopShellProps) {
   const identitySubLabel = user?.email || user?.phoneNumber || "Signed in account";
   const returnTo = `${location.pathname}${location.search}${location.hash}`;
   const manageSubscriptionUrl = `/pricing?source=account-menu&returnTo=${encodeURIComponent(returnTo)}`;
-  const homePath = user ? "/" : "/browse";
+  // C12-LOGO-HOME-1 (owner, 25 Dec 2026): on a Class 12 page the logo opens the Class 12 home, never Class 10.
+  const homePath = classForPath(location.pathname) === "12" ? "/class-12" : user ? "/" : "/browse";
   const signedOutLoginUrl = `/login?reason=login&redirect=${encodeURIComponent(returnTo || "/")}`;
 
   // NAV-FIX-1 (owner-approved edit, account menu only): the status chip comes from the shared
