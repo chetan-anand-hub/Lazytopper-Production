@@ -84,6 +84,16 @@ function mobileHomeCss(): string {
 }
 
 describe("MobileHome (mobile /browse layout — Home redesign PR-A)", () => {
+  it("C12-PHONE-ENTRY-1: phone Home links to Class 12, signed out and signed in", () => {
+    setMatchMediaMatches(false);
+    renderMobileHome();
+    expect(screen.getByTestId("home-class12-link")).toHaveAttribute("href", "/class-12");
+    cleanup();
+    signIn();
+    renderMobileHome();
+    expect(screen.getByTestId("home-class12-link")).toHaveAttribute("href", "/class-12");
+  });
+
   it("BROWSE-SUBTITLE (owner, 7 Nov 2026): the signed-out subtitle invites sign-in for the 3-day free trial", () => {
     setMatchMediaMatches(false);
     renderMobileHome();

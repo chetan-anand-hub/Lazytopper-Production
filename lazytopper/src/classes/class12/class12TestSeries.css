@@ -70,9 +70,13 @@
 /* Phones: the compact plan card (Class 10's TS-HERO-1 rule: the Buy sits above the bottom nav on the first screen). What the series
    holds is said again in "How your tests are marked" and the Questions below. */
 @media (max-width: 767px) {
-  .lt-c12-ts .lt-c12-ts-offer .lt-ts-offer__valid,
-  .lt-c12-ts .lt-c12-ts-offer .lt-ts-offer__list {
+  .lt-c12-ts .lt-c12-ts-offer .lt-ts-offer__valid {
     display: none;
+  }
+  /* C12-PHONE-ENTRY-1: what you get is shown on phones too, under the buttons, so the Buy keeps its place on the first screen. */
+  .lt-c12-ts .lt-c12-ts-offer .lt-ts-offer__list {
+    order: 1;
+    margin: 10px 0 4px;
   }
   .lt-c12-ts .lt-c12-ts-offer .lt-c12-ts-offer__per .lt-tspt__badge {
     font-size: 0.8rem;
