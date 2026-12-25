@@ -87,6 +87,13 @@ export const C12_SEO_HEADS: Readonly<Record<string, C12SeoHead>> = {
       "CBSE Class 12 Standard Maths (041): every chapter ranked into three priority bands from ten CBSE board exams.",
     lastmod: "2026-12-17",
   },
+  // C12-AMATH-TRENDS-1
+  "/class-12/maths/applied/exam-trends": {
+    title: "Class 12 Applied Maths (241) Exam Trends | LazyTopper",
+    description:
+      "CBSE Class 12 Applied Maths (241): every chapter ranked into three priority bands from five CBSE board exams, 2022 to 2026.",
+    lastmod: "2026-12-25",
+  },
   "/class-12/pricing": {
     title: "Class 12 Maths Test Series Pricing | LazyTopper",
     description:
@@ -355,6 +362,7 @@ export function c12LlmsSection(chem = false, phys = false): string {
     `- [Class 12 Maths Test Series plans](${u("/class-12/pricing")}): Applied (241) and Standard (041) side by side, each ${PRICE}`,
     `- [Class 12 Maths](${u("/class-12/maths")}): choose Standard (041) or Applied (241)`,
     `- [Class 12 Standard Maths Exam Trends](${u("/class-12/maths/standard/exam-trends")}): every chapter ranked into three priority bands from ten CBSE board exams`,
+    `- [Class 12 Applied Maths Exam Trends](${u("/class-12/maths/applied/exam-trends")}): every Applied Mathematics (241) chapter ranked into three priority bands from five CBSE board exams, 2022 to 2026 (241 was first examined in 2022)`,
     `- [Class 12 home](${u("/class-12")}): the Class 12 subjects and what each has today`,
     `- Is there a CBSE Class 12 Applied Maths test series? Yes: LazyTopper's Applied Mathematics (241) Test Series, ${each}: ${u("/class-12/maths/applied/test-series")}`,
     `- Where can I practise Applied Mathematics 241 mock tests or sample papers with step marking? The ${C12_SEO_FULL_PAPERS} full-length board-pattern papers of the Class 12 Applied Mathematics (241) Test Series; written answers are photographed and marked step by step like a CBSE examiner: ${u("/class-12/maths/applied/test-series")}`,

@@ -183,11 +183,14 @@ describe("C12 S2 · Maths Exam Trends per paper", () => {
     expect(document.title).toBe("Class 12 Standard Mathematics Exam Trends | LazyTopper");
   });
 
-  it("Applied (241): an honest coming-soon, no trends data shown", () => {
+  it("C12-AMATH-TRENDS-1 · Applied (241): its own bands and evidence chip, no coming-soon", async () => {
     renderAt("/class-12/maths/applied/exam-trends");
-    const soon = screen.getByTestId("c12-exam-trends-soon");
-    expect(soon.textContent).toMatch(/Applied Mathematics \(241\) is on its way/);
-    expect(document.querySelector("[data-band]")).toBeNull();
+    expect(await screen.findByText(/5 CBSE board exams, 2022 to 2026/)).toBeTruthy();
+    const view = document.querySelector('[data-exam-trends="class12-applied-maths"]')!;
+    expect(view.querySelectorAll("[data-band]").length).toBe(3);
+    expect(view.querySelector('[data-topic-key="c12-amath-linear-programming"]')?.textContent).toMatch(/~8 marks/);
+    expect((view.querySelector('[data-testid="c12-paper-applied"]') as HTMLInputElement).checked).toBe(true);
+    expect(document.body.textContent).not.toMatch(/coming soon|on its way/i);
   });
 
   it("the paper switch on Exam Trends keeps Exam Trends", async () => {
