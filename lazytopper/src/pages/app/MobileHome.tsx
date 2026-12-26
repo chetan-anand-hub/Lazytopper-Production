@@ -604,9 +604,27 @@ export default function MobileHome() {
             ? "Pick up where you left off, or start fresh."
             : "Sign in to explore everything for free (3 days)."}
         </p>
-        <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginTop: 11 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 5, flexWrap: "wrap", marginTop: 11 }}>
           <span style={crumbChipStyle()}>Class {fallbackGrade}</span>
           <span style={crumbChipStyle()}>{memorySubject ?? (isSignedIn ? "Continue" : "Pick a path")}</span>
+          {/* C12-PHONE-ENTRY-1 — the way to Class 12 on phone Home, signed in or out. Before this the only one was
+              the account menu's "Switch to Class 12" row, which a signed-out visitor never sees. */}
+          <Link
+            to="/class-12"
+            data-testid="home-class12-link"
+            style={{
+              ...crumbChipStyle(),
+              marginLeft: "auto",
+              minHeight: 44,
+              padding: "0 16px",
+              fontSize: 13,
+              fontWeight: 700,
+              textDecoration: "none",
+              boxSizing: "border-box",
+            }}
+          >
+            Class 12 &rarr;
+          </Link>
         </div>
 
         {/* One-time phone-linking nudge. Renders null unless the student is

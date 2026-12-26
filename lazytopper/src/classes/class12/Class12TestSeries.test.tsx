@@ -174,11 +174,17 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
     expect((await screen.findByTestId("c12-ts-free")).textContent).toContain("Your free test");
     expect(screen.getByTestId("c12-ts-free-pinned").getAttribute("href")).toBe("/class-12/maths/standard/test-series/fm/3");
     expect(screen.getByTestId("c12-ts-free").textContent).toContain("1 of 2 checks used");
+    // C12-MARKED-SAMPLE-1: the real marked answer is beside the price for a non-owner; its rows add up to its own score.
+    const sample = screen.getByTestId("c12-marked-sample");
+    const marks = [...sample.querySelectorAll(".lt-c12-sample__mark")].map((e) => e.textContent!.split("/").map(Number));
+    expect(marks.reduce((t, [a, b]) => [t[0] + a, t[1] + b], [0, 0]).join("/")).toBe(sample.querySelector(".lt-c12-sample__score")!.textContent);
+    expect(sample.textContent).toContain("our own test paper");
     cleanup();
     renderAt("/class-12/maths/applied/test-series");
     expect(await screen.findByTestId("c12-ts-owner-box")).toBeTruthy();
     expect(screen.queryByTestId("c12-ts-buy")).toBeNull();
     expect(screen.queryByTestId("c12-ts-free")).toBeNull();
+    expect(screen.queryByTestId("c12-marked-sample")).toBeNull();
     expect(screen.getByTestId("c12-ts-sticky").hidden).toBe(true);
   });
 

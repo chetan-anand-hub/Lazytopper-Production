@@ -1,0 +1,906 @@
+{
+ "source": "scripts/c12amath/buildExamTrends.ts from the Applied Maths bank's main board rows, 2022-2026, one set a year, in-syllabus marks scaled to 80 (2022 Term II to 40)",
+ "examYears": [
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "topics": {
+  "modulo-arithmetic": {
+   "topicKey": "c12-amath-modulo-arithmetic",
+   "name": "Modulo Arithmetic",
+   "unit": "I",
+   "unitName": "Numbers, Quantification and Numerical Applications",
+   "cbseMarks": 11,
+   "weightagePercent": 2.8,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1 × 1-mark MCQ, 0.38 × 3-mark SA.",
+   "description": "Marks come from Modulo arithmetic: modulus of an integer, modular addition and subtraction.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Modulo arithmetic: modulus of an integer, modular addition and subtraction": 100
+   },
+   "evidence": {
+    "avgMarks10y": 2.35,
+    "perYear": {
+     "2022": null,
+     "2023": 2.19,
+     "2024": 1.03,
+     "2025": 4.38,
+     "2026": 1.52
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     1,
+     4.4
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1,
+     "3-mark SA": 0.38
+    },
+    "confidence": "medium"
+   }
+  },
+  "alligation-and-mixture": {
+   "topicKey": "c12-amath-alligation-and-mixture",
+   "name": "Alligation and Mixture",
+   "unit": "I",
+   "unitName": "Numbers, Quantification and Numerical Applications",
+   "cbseMarks": 11,
+   "weightagePercent": 1.45,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.38 × 3-mark SA, 0.25 × 1-mark MCQ, 0.13 × 2-mark VSA.",
+   "description": "Marks come from Rule of alligation and mean price of a mixture.",
+   "subPattern": "3-mk SA + 1-mk MCQ",
+   "conceptWeightage": {
+    "Rule of alligation and mean price of a mixture": 100
+   },
+   "evidence": {
+    "avgMarks10y": 1.22,
+    "perYear": {
+     "2022": null,
+     "2023": 2.74,
+     "2024": 3.08,
+     "2025": 1.1,
+     "2026": 0
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     0,
+     3.1
+    ],
+    "formsPerPaper": {
+     "3-mark SA": 0.38,
+     "1-mark MCQ": 0.25,
+     "2-mark VSA": 0.13
+    },
+    "confidence": "medium"
+   }
+  },
+  "numerical-problems": {
+   "topicKey": "c12-amath-numerical-problems",
+   "name": "Numerical Problems",
+   "unit": "I",
+   "unitName": "Numbers, Quantification and Numerical Applications",
+   "cbseMarks": 11,
+   "weightagePercent": 5.57,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.13 × 2-mark VSA, 0.25 × 1-mark MCQ, 0.25 × 3-mark SA, 0.25 × 5-mark LA.",
+   "description": "Most marks come from Pipes and cisterns; Boats and streams; Races and games.",
+   "subPattern": "2-mk VSA + 1-mk MCQ",
+   "conceptWeightage": {
+    "Pipes and cisterns": 56,
+    "Boats and streams": 22,
+    "Races and games": 22
+   },
+   "evidence": {
+    "avgMarks10y": 4.68,
+    "perYear": {
+     "2022": null,
+     "2023": 3.84,
+     "2024": 6.15,
+     "2025": 5.48,
+     "2026": 3.54
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 50,
+    "singlePaperRange": [
+     3.5,
+     6.2
+    ],
+    "formsPerPaper": {
+     "2-mark VSA": 1.13,
+     "1-mark MCQ": 0.25,
+     "3-mark SA": 0.25,
+     "5-mark LA": 0.25
+    },
+    "confidence": "high"
+   }
+  },
+  "numerical-inequalities": {
+   "topicKey": "c12-amath-numerical-inequalities",
+   "name": "Numerical Inequalities",
+   "unit": "I",
+   "unitName": "Numbers, Quantification and Numerical Applications",
+   "cbseMarks": 11,
+   "weightagePercent": 3.93,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1 × 1-mark MCQ, 0.25 × 2-mark VSA, 0.25 × 5-mark LA.",
+   "description": "Marks come from Numerical inequalities and algebraic inequations.",
+   "subPattern": "1-mk MCQ + 2-mk VSA",
+   "conceptWeightage": {
+    "Numerical inequalities and algebraic inequations": 100
+   },
+   "evidence": {
+    "avgMarks10y": 3.29,
+    "perYear": {
+     "2022": null,
+     "2023": 3.29,
+     "2024": 1.03,
+     "2025": 1.1,
+     "2026": 6.08
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     1,
+     6.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1,
+     "2-mark VSA": 0.25,
+     "5-mark LA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "matrices": {
+   "topicKey": "c12-amath-matrices",
+   "name": "Matrices",
+   "unit": "II",
+   "unitName": "Algebra",
+   "cbseMarks": 10,
+   "weightagePercent": 5.02,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.5 × 1-mark MCQ, 0.5 × 2-mark VSA, 0.25 × 4-mark case study.",
+   "description": "Most marks come from Operations on matrices; Types of matrices, order and equality; Transpose, symmetric and skew-symmetric matrices.",
+   "subPattern": "1-mk MCQ + 2-mk VSA",
+   "conceptWeightage": {
+    "Operations on matrices": 72,
+    "Types of matrices, order and equality": 21,
+    "Transpose, symmetric and skew-symmetric matrices": 7
+   },
+   "evidence": {
+    "avgMarks10y": 4.25,
+    "perYear": {
+     "2022": null,
+     "2023": 2.19,
+     "2024": 3.08,
+     "2025": 3.29,
+     "2026": 6.08
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     2.2,
+     6.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.5,
+     "2-mark VSA": 0.5,
+     "4-mark case study": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "determinants": {
+   "topicKey": "c12-amath-determinants",
+   "name": "Determinants",
+   "unit": "II",
+   "unitName": "Algebra",
+   "cbseMarks": 10,
+   "weightagePercent": 7.48,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.5 × 1-mark MCQ, 0.5 × 2-mark VSA, 0.5 × 5-mark LA, 0.25 × 3-mark SA, 0.25 × 4-mark case study.",
+   "description": "Most marks come from Solving systems of equations by Cramer's rule and the inverse method; Value of a determinant, singular and non-singular matrices; Inverse of a matrix using cofactors.",
+   "subPattern": "1-mk MCQ + 2-mk VSA",
+   "conceptWeightage": {
+    "Solving systems of equations by Cramer's rule and the inverse method": 65,
+    "Value of a determinant, singular and non-singular matrices": 22,
+    "Inverse of a matrix using cofactors": 13
+   },
+   "evidence": {
+    "avgMarks10y": 6.34,
+    "perYear": {
+     "2022": null,
+     "2023": 9.86,
+     "2024": 7.18,
+     "2025": 7.67,
+     "2026": 4.05
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 75,
+    "singlePaperRange": [
+     4.1,
+     9.9
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.5,
+     "2-mark VSA": 0.5,
+     "5-mark LA": 0.5,
+     "3-mark SA": 0.25,
+     "4-mark case study": 0.25
+    },
+    "confidence": "high"
+   }
+  },
+  "differentiation": {
+   "topicKey": "c12-amath-differentiation",
+   "name": "Higher Order Derivatives",
+   "unit": "III",
+   "unitName": "Calculus",
+   "cbseMarks": 15,
+   "weightagePercent": 0.59,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.25 × 1-mark MCQ.",
+   "description": "Marks come from Derivatives up to second order: parametric and implicit functions.",
+   "subPattern": "1-mk MCQ",
+   "conceptWeightage": {
+    "Derivatives up to second order: parametric and implicit functions": 100
+   },
+   "evidence": {
+    "avgMarks10y": 0.41,
+    "perYear": {
+     "2022": null,
+     "2023": 0,
+     "2024": 0,
+     "2025": 0,
+     "2026": 1.01
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     0,
+     1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "applications-of-derivatives": {
+   "topicKey": "c12-amath-applications-of-derivatives",
+   "name": "Applications of Derivatives",
+   "unit": "III",
+   "unitName": "Calculus",
+   "cbseMarks": 15,
+   "weightagePercent": 6.5,
+   "tier": "must-crack",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.75 × 1-mark MCQ, 0.5 × 3-mark SA, 0.25 × 2-mark VSA, 0.25 × 5-mark LA.",
+   "description": "Most marks come from Increasing and decreasing functions; Maxima and minima: first and second derivative tests; Rate of change of quantities.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Increasing and decreasing functions": 42,
+    "Maxima and minima: first and second derivative tests": 28,
+    "Rate of change of quantities": 15,
+    "Marginal cost and marginal revenue": 10,
+    "Optimisation of cost, revenue and profit": 5
+   },
+   "evidence": {
+    "avgMarks10y": 4.48,
+    "perYear": {
+     "2022": null,
+     "2023": 7.67,
+     "2024": 7.18,
+     "2025": 2.19,
+     "2026": 4.05
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 50,
+    "singlePaperRange": [
+     2.2,
+     7.7
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.75,
+     "3-mark SA": 0.5,
+     "2-mark VSA": 0.25,
+     "5-mark LA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "integration": {
+   "topicKey": "c12-amath-integration",
+   "name": "Integration",
+   "unit": "III",
+   "unitName": "Calculus",
+   "cbseMarks": 15,
+   "weightagePercent": 2.7,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.75 × 1-mark MCQ, 0.25 × 3-mark SA, 0.13 × 2-mark VSA.",
+   "description": "Most marks come from Definite integrals by the fundamental theorem of calculus; Indefinite integrals: substitution, partial fractions and by parts.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Definite integrals by the fundamental theorem of calculus": 86,
+    "Indefinite integrals: substitution, partial fractions and by parts": 14
+   },
+   "evidence": {
+    "avgMarks10y": 1.86,
+    "perYear": {
+     "2022": null,
+     "2023": 1.1,
+     "2024": 3.08,
+     "2025": 1.1,
+     "2026": 2.03
+    },
+    "term2_2022_of40": 2.86,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     1.1,
+     3.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.75,
+     "3-mark SA": 0.25,
+     "2-mark VSA": 0.13
+    },
+    "confidence": "medium"
+   }
+  },
+  "applications-of-integration": {
+   "topicKey": "c12-amath-applications-of-integration",
+   "name": "Applications of Integration",
+   "unit": "III",
+   "unitName": "Calculus",
+   "cbseMarks": 15,
+   "weightagePercent": 3.85,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.38 × 5-mark LA.",
+   "description": "Marks come from Consumer and producer surplus.",
+   "subPattern": "5-mk LA",
+   "conceptWeightage": {
+    "Consumer and producer surplus": 100
+   },
+   "evidence": {
+    "avgMarks10y": 2.66,
+    "perYear": {
+     "2022": null,
+     "2023": 0,
+     "2024": 0,
+     "2025": 5.48,
+     "2026": 2.53
+    },
+    "term2_2022_of40": 1.71,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     0,
+     5.5
+    ],
+    "formsPerPaper": {
+     "5-mark LA": 0.38
+    },
+    "confidence": "medium"
+   }
+  },
+  "differential-equations": {
+   "topicKey": "c12-amath-differential-equations",
+   "name": "Differential Equations and Modeling",
+   "unit": "III",
+   "unitName": "Calculus",
+   "cbseMarks": 15,
+   "weightagePercent": 5.11,
+   "tier": "high-roi",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.5 × 1-mark MCQ, 0.25 × 3-mark SA, 0.13 × 2-mark VSA, 0.13 × 5-mark LA.",
+   "description": "Most marks come from Variable separable method and growth and decay models; Formation of differential equations; Order and degree of a differential equation.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Variable separable method and growth and decay models": 52,
+    "Formation of differential equations": 40,
+    "Order and degree of a differential equation": 8
+   },
+   "evidence": {
+    "avgMarks10y": 3.52,
+    "perYear": {
+     "2022": null,
+     "2023": 2.19,
+     "2024": 4.1,
+     "2025": 2.19,
+     "2026": 4.56
+    },
+    "term2_2022_of40": 4.57,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     2.2,
+     4.6
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.5,
+     "3-mark SA": 0.25,
+     "2-mark VSA": 0.13,
+     "5-mark LA": 0.13
+    },
+    "confidence": "high"
+   }
+  },
+  "probability-distributions": {
+   "topicKey": "c12-amath-probability-distributions",
+   "name": "Probability Distributions",
+   "unit": "IV",
+   "unitName": "Probability Distributions",
+   "cbseMarks": 10,
+   "weightagePercent": 4.42,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1 × 1-mark MCQ, 0.25 × 3-mark SA, 0.25 × 5-mark LA.",
+   "description": "Most marks come from Random variables and probability distributions; Expectation, variance and standard deviation.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Random variables and probability distributions": 92,
+    "Expectation, variance and standard deviation": 8
+   },
+   "evidence": {
+    "avgMarks10y": 3.78,
+    "perYear": {
+     "2022": null,
+     "2023": 0,
+     "2024": 3.59,
+     "2025": 5.48,
+     "2026": 3.54
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     0,
+     5.5
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1,
+     "3-mark SA": 0.25,
+     "5-mark LA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "binomial-distribution": {
+   "topicKey": "c12-amath-binomial-distribution",
+   "name": "Binomial Distribution",
+   "unit": "IV",
+   "unitName": "Probability Distributions",
+   "cbseMarks": 10,
+   "weightagePercent": 1.82,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.38 × 3-mark SA, 0.25 × 2-mark VSA.",
+   "description": "Marks come from Binomial distribution: probability, mean and variance.",
+   "subPattern": "3-mk SA + 2-mk VSA",
+   "conceptWeightage": {
+    "Binomial distribution: probability, mean and variance": 100
+   },
+   "evidence": {
+    "avgMarks10y": 1.56,
+    "perYear": {
+     "2022": null,
+     "2023": 3.29,
+     "2024": 0,
+     "2025": 2.74,
+     "2026": 1.01
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     0,
+     3.3
+    ],
+    "formsPerPaper": {
+     "3-mark SA": 0.38,
+     "2-mark VSA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "poisson-distribution": {
+   "topicKey": "c12-amath-poisson-distribution",
+   "name": "Poisson Distribution",
+   "unit": "IV",
+   "unitName": "Probability Distributions",
+   "cbseMarks": 10,
+   "weightagePercent": 4.68,
+   "tier": "high-roi",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1 × 1-mark MCQ, 0.38 × 2-mark VSA, 0.25 × 4-mark case study, 0.25 × 5-mark LA, 0.13 × 3-mark SA.",
+   "description": "Marks come from Poisson distribution: probability, mean and variance.",
+   "subPattern": "1-mk MCQ + 2-mk VSA",
+   "conceptWeightage": {
+    "Poisson distribution: probability, mean and variance": 100
+   },
+   "evidence": {
+    "avgMarks10y": 4.01,
+    "perYear": {
+     "2022": null,
+     "2023": 7.67,
+     "2024": 4.62,
+     "2025": 1.64,
+     "2026": 4.56
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     1.6,
+     7.7
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1,
+     "2-mark VSA": 0.38,
+     "4-mark case study": 0.25,
+     "5-mark LA": 0.25,
+     "3-mark SA": 0.13
+    },
+    "confidence": "medium"
+   }
+  },
+  "normal-distribution": {
+   "topicKey": "c12-amath-normal-distribution",
+   "name": "Normal Distribution",
+   "unit": "IV",
+   "unitName": "Probability Distributions",
+   "cbseMarks": 10,
+   "weightagePercent": 1.58,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.25 × 1-mark MCQ, 0.25 × 3-mark SA, 0.13 × 2-mark VSA.",
+   "description": "Marks come from Normal distribution and the standard normal variate.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Normal distribution and the standard normal variate": 100
+   },
+   "evidence": {
+    "avgMarks10y": 1.35,
+    "perYear": {
+     "2022": null,
+     "2023": 0,
+     "2024": 3.08,
+     "2025": 1.1,
+     "2026": 1.01
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     0,
+     3.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.25,
+     "3-mark SA": 0.25,
+     "2-mark VSA": 0.13
+    },
+    "confidence": "medium"
+   }
+  },
+  "inferential-statistics": {
+   "topicKey": "c12-amath-inferential-statistics",
+   "name": "Inferential Statistics",
+   "unit": "V",
+   "unitName": "Inferential Statistics",
+   "cbseMarks": 5,
+   "weightagePercent": 6.25,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.25 × 1-mark MCQ, 1 × 3-mark SA.",
+   "description": "Marks come from Hypothesis testing and the one-sample t-test.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Hypothesis testing and the one-sample t-test": 100
+   },
+   "evidence": {
+    "avgMarks10y": 4.6,
+    "perYear": {
+     "2022": null,
+     "2023": 4.38,
+     "2024": 4.1,
+     "2025": 4.38,
+     "2026": 5.06
+    },
+    "term2_2022_of40": 3.43,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     4.1,
+     5.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.25,
+     "3-mark SA": 1
+    },
+    "confidence": "high"
+   }
+  },
+  "time-series": {
+   "topicKey": "c12-amath-time-series",
+   "name": "Time-Based Data",
+   "unit": "VI",
+   "unitName": "Time-based Data",
+   "cbseMarks": 6,
+   "weightagePercent": 7.5,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.75 × 1-mark MCQ, 0.5 × 4-mark case study, 0.5 × 5-mark LA, 0.25 × 2-mark VSA.",
+   "description": "Most marks come from Method of least squares and trend estimation; Moving averages; Components of a time series.",
+   "subPattern": "1-mk MCQ + 4-mk case study",
+   "conceptWeightage": {
+    "Method of least squares and trend estimation": 78,
+    "Moving averages": 13,
+    "Components of a time series": 9
+   },
+   "evidence": {
+    "avgMarks10y": 6.09,
+    "perYear": {
+     "2022": null,
+     "2023": 6.58,
+     "2024": 5.13,
+     "2025": 6.58,
+     "2026": 6.08
+    },
+    "term2_2022_of40": 5.71,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     5.1,
+     6.6
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.75,
+     "4-mark case study": 0.5,
+     "5-mark LA": 0.5,
+     "2-mark VSA": 0.25
+    },
+    "confidence": "high"
+   }
+  },
+  "perpetuity-and-sinking-fund": {
+   "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+   "name": "Perpetuity and Sinking Fund",
+   "unit": "VII",
+   "unitName": "Financial Mathematics",
+   "cbseMarks": 15,
+   "weightagePercent": 6.83,
+   "tier": "must-crack",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.25 × 1-mark MCQ, 0.5 × 5-mark LA, 0.25 × 2-mark VSA.",
+   "description": "Most marks come from Perpetuity; Sinking fund.",
+   "subPattern": "1-mk MCQ + 5-mk LA",
+   "conceptWeightage": {
+    "Perpetuity": 59,
+    "Sinking fund": 41
+   },
+   "evidence": {
+    "avgMarks10y": 5.53,
+    "perYear": {
+     "2022": null,
+     "2023": 1.1,
+     "2024": 3.08,
+     "2025": 6.58,
+     "2026": 7.09
+    },
+    "term2_2022_of40": 4,
+    "papersWith5PlusMarksPct": 50,
+    "singlePaperRange": [
+     1.1,
+     7.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.25,
+     "5-mark LA": 0.5,
+     "2-mark VSA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "bond-valuation": {
+   "topicKey": "c12-amath-bond-valuation",
+   "name": "Valuation of Bonds",
+   "unit": "VII",
+   "unitName": "Financial Mathematics",
+   "cbseMarks": 15,
+   "weightagePercent": 1.5,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.25 × 3-mark SA.",
+   "description": "Marks come from Bond valuation: present value approach.",
+   "subPattern": "3-mk SA",
+   "conceptWeightage": {
+    "Bond valuation: present value approach": 100
+   },
+   "evidence": {
+    "avgMarks10y": 1.22,
+    "perYear": {
+     "2022": null,
+     "2023": 0,
+     "2024": 0,
+     "2025": 0,
+     "2026": 3.04
+    },
+    "term2_2022_of40": null,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     0,
+     3
+    ],
+    "formsPerPaper": {
+     "3-mark SA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "emi": {
+   "topicKey": "c12-amath-emi",
+   "name": "Calculation of EMI",
+   "unit": "VII",
+   "unitName": "Financial Mathematics",
+   "cbseMarks": 15,
+   "weightagePercent": 6.61,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.5 × 1-mark MCQ, 0.5 × 4-mark case study, 0.38 × 3-mark SA, 0.25 × 2-mark VSA, 0.25 × 5-mark LA.",
+   "description": "Most marks come from EMI: reducing-balance method; EMI: flat-rate method.",
+   "subPattern": "1-mk MCQ + 4-mk case study",
+   "conceptWeightage": {
+    "EMI: reducing-balance method": 77,
+    "EMI: flat-rate method": 23
+   },
+   "evidence": {
+    "avgMarks10y": 5.35,
+    "perYear": {
+     "2022": null,
+     "2023": 6.03,
+     "2024": 6.15,
+     "2025": 7.67,
+     "2026": 3.04
+    },
+    "term2_2022_of40": 5.14,
+    "papersWith5PlusMarksPct": 75,
+    "singlePaperRange": [
+     3,
+     7.7
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.5,
+     "4-mark case study": 0.5,
+     "3-mark SA": 0.38,
+     "2-mark VSA": 0.25,
+     "5-mark LA": 0.25
+    },
+    "confidence": "high"
+   }
+  },
+  "cagr": {
+   "topicKey": "c12-amath-cagr",
+   "name": "Compound Annual Growth Rate",
+   "unit": "VII",
+   "unitName": "Financial Mathematics",
+   "cbseMarks": 15,
+   "weightagePercent": 2.09,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.5 × 1-mark MCQ, 0.25 × 2-mark VSA, 0.25 × 5-mark LA.",
+   "description": "Marks come from Compound annual growth rate.",
+   "subPattern": "1-mk MCQ + 2-mk VSA",
+   "conceptWeightage": {
+    "Compound annual growth rate": 100
+   },
+   "evidence": {
+    "avgMarks10y": 1.69,
+    "perYear": {
+     "2022": null,
+     "2023": 5.48,
+     "2024": 2.05,
+     "2025": 1.1,
+     "2026": 1.01
+    },
+    "term2_2022_of40": 3.43,
+    "papersWith5PlusMarksPct": 25,
+    "singlePaperRange": [
+     1,
+     5.5
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.5,
+     "2-mark VSA": 0.25,
+     "5-mark LA": 0.25
+    },
+    "confidence": "medium"
+   }
+  },
+  "linear-depreciation": {
+   "topicKey": "c12-amath-linear-depreciation",
+   "name": "Linear Method of Depreciation",
+   "unit": "VII",
+   "unitName": "Financial Mathematics",
+   "cbseMarks": 15,
+   "weightagePercent": 1.72,
+   "tier": "good-to-do",
+   "volatile": true,
+   "summary": "In the 2023-26 board papers, a paper has on average 0.5 × 1-mark MCQ, 0.38 × 3-mark SA.",
+   "description": "Marks come from Linear method of depreciation.",
+   "subPattern": "1-mk MCQ + 3-mk SA",
+   "conceptWeightage": {
+    "Linear method of depreciation": 100
+   },
+   "evidence": {
+    "avgMarks10y": 1.39,
+    "perYear": {
+     "2022": null,
+     "2023": 1.64,
+     "2024": 4.1,
+     "2025": 0,
+     "2026": 1.01
+    },
+    "term2_2022_of40": 2.29,
+    "papersWith5PlusMarksPct": 0,
+    "singlePaperRange": [
+     0,
+     4.1
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 0.5,
+     "3-mark SA": 0.38
+    },
+    "confidence": "medium"
+   }
+  },
+  "linear-programming": {
+   "topicKey": "c12-amath-linear-programming",
+   "name": "Linear Programming",
+   "unit": "VIII",
+   "unitName": "Linear Programming",
+   "cbseMarks": 8,
+   "weightagePercent": 10,
+   "tier": "must-crack",
+   "volatile": false,
+   "summary": "In the 2023-26 board papers, a paper has on average 1.25 × 1-mark MCQ, 1 × 4-mark case study, 0.75 × 3-mark SA, 0.25 × 2-mark VSA.",
+   "description": "Most marks come from Graphical method: corner points, feasible and unbounded regions; Formulation of linear programming problems.",
+   "subPattern": "1-mk MCQ + 4-mk case study",
+   "conceptWeightage": {
+    "Graphical method: corner points, feasible and unbounded regions": 83,
+    "Formulation of linear programming problems": 17
+   },
+   "evidence": {
+    "avgMarks10y": 8.39,
+    "perYear": {
+     "2022": null,
+     "2023": 8.77,
+     "2024": 8.21,
+     "2025": 8.77,
+     "2026": 8.1
+    },
+    "term2_2022_of40": 6.86,
+    "papersWith5PlusMarksPct": 100,
+    "singlePaperRange": [
+     8.1,
+     8.8
+    ],
+    "formsPerPaper": {
+     "1-mark MCQ": 1.25,
+     "4-mark case study": 1,
+     "3-mark SA": 0.75,
+     "2-mark VSA": 0.25
+    },
+    "confidence": "high"
+   }
+  }
+ }
+}

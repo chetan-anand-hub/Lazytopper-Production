@@ -700,11 +700,11 @@ describe("FU-C12-INDEXING-SUBMIT: the Class 12 URLs reach the ping diff", () => 
   const PING_SRC = readFileSync(resolve(process.cwd(), "scripts", "seo", "searchPing.ts"), "utf8");
   const c12Urls = C12_SEO_PATHS.map(c12SeoUrl);
 
-  it("flag on: all six Class 12 pages are announced when no ping ever knew them (no before / an older searchPing)", () => {
+  it("flag on: all seven Class 12 pages are announced when no ping ever knew them (no before / an older searchPing)", () => {
     const after = c12PingAfter(SITEMAP_BEFORE, "1");
     expect(changedUrls(SITEMAP_BEFORE, after)).toEqual(c12Urls);
-    expect(c12Urls).toHaveLength(6);
-    // the previous ping ran an older searchPing.ts (no marker): Class 12 was never announced, so all six are new
+    expect(c12Urls).toHaveLength(7);
+    // the previous ping ran an older searchPing.ts (no marker): Class 12 was never announced, so all seven are new
     expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", SEO_SRC, "old script"), after)).toEqual(c12Urls);
     expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", null, PING_SRC), after)).toEqual(c12Urls);
     expect(changedUrls(null, after)).toEqual(expect.arrayContaining(c12Urls));
