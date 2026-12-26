@@ -54,6 +54,15 @@ export function isSignedOutSample(code: string | null | undefined): boolean {
   return !!code && (SIGNED_OUT_SAMPLE_CODES as readonly string[]).includes(code);
 }
 
+/**
+ * C12-FREE-SIGNEDOUT-1 (owner ruling 26 Dec 2026: "Class 12 free test without sign-in: yes") - the Class 12 samples, by Class 10's rule:
+ * chapter test 1 + full paper 1 of each product. Every other Class 12 paper keeps the sign-in-first path. Everything else about the
+ * sitting is Class 10's: nothing marked, written or recorded signed out. Kill switch VITE_C12_FREE_SIGNEDOUT_DISABLED=1 (Class 12 only).
+ */
+export function isC12SignedOutSample(paper: { classLevel: "12"; number: number } | null | undefined): boolean {
+  return !!paper && paper.number === 1 && import.meta.env?.VITE_C12_FREE_SIGNEDOUT_DISABLED !== "1" && !tsFreeSignedOutDisabled();
+}
+
 /** The four samples with their links, for a "Take 1 test free" picker shown to signed-out visitors (e.g. on /test-series). */
 export const SIGNED_OUT_SAMPLES: ReadonlyArray<{ code: (typeof SIGNED_OUT_SAMPLE_CODES)[number]; subject: "Maths" | "Science"; kind: "chapter" | "mock"; label: string; href: string }> = [
   { code: "CT-M01", subject: "Maths", kind: "chapter", label: "Maths · Chapter Test · Real Numbers", href: "/chapter-test/10/Maths/real-numbers?series=1" },

@@ -15,6 +15,7 @@ import { testSeriesChecksExplainer } from "../../lib/packs/packLabels";
 // C12-CHECKS-1: the checks-policy words (1 per full paper, 2 per chapter test, Rs 29 + GST re-check) once the cutoff passes.
 import { checksPolicyLive, CHECKS_FAQ_A } from "../../lib/checksPolicy/checksPolicy";
 import { freeWrittenCheckDisabled } from "../../lib/testSeries/seriesAccess";
+import { isC12SignedOutSample } from "../../lib/testSeries/signedOutAttempt";
 import { C12_FM_MIN_CBQ_MARKS, C12_FM_TOTAL_MARKS_OF, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { c12ReadyCount } from "../../lib/testSeriesC12/c12Paper";
 import { buyC12Series, c12PayFirstMode, readC12BuyParam, type C12BuyOutcome, type C12PayFirstMode } from "../../lib/testSeriesC12/c12Checkout";
@@ -557,8 +558,8 @@ export function OfferCard({
 }
 
 /**
- * "Take 1 test free" (Class 10's TsFreeSamplePicker box, its classes): Class 12 has no signed-out sample papers - a paper asks for
- * sign-in before it starts (seriesStartDecision) - so signed out the line says "Sign in" and the tiles open the paper's own sign-in.
+ * "Take 1 test free" (Class 10's TsFreeSamplePicker box, its classes). C12-FREE-SIGNEDOUT-1 (owner ruling 26 Dec 2026): both tiles (chapter
+ * test 1, full paper 1) open and can be sat signed out, as Class 10's samples; sign-in is asked for at marking. With the switch off, sign in first.
  * Signed in without the series: the server's free-test state for THIS product (none pinned yet -> two quick starts; pinned -> that paper).
  */
 function FreeTestBox({
@@ -615,7 +616,9 @@ function FreeTestBox({
     ? `Written answers on this paper are marked free: ${freeTest!.used} of ${freeTest!.checksPerPaper} checks used.`
     : signedIn
       ? "Your first test is free, and its written answers are marked too. Pick one to start."
-      : "Sign in, then take your first test free. Its written answers are marked too.";
+      : isC12SignedOutSample({ classLevel: "12", number: 1 })
+        ? "Start now, no sign-in needed. Sign in at the end and your first test is marked free, written answers too."
+        : "Sign in, then take your first test free. Its written answers are marked too.";
   return (
     <div className="lt-ts-free" data-testid="c12-ts-free">
       <p className="lt-ts-free__title" id="c12-ts-free-title">
