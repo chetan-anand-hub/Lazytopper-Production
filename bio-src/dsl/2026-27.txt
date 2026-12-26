@@ -1,0 +1,363 @@
+## 01 | 1:Outbreeding | 1 | MCQ | Medium | Applying | y | Applies dichogamy to an unfamiliar observation
+Q: A researcher observes that in a particular flowering plant, the pistil matures several days before the stamens in all flowers of the plant. What is the most significant consequence of this timing difference?
+O: It guarantees self-pollination
+O: It promotes autogamy
+O: It ensures cross-pollination
+O: It leads to geitonogamy
+K: C
+S: [1 mark] The stigma is receptive before the anthers of the same plant shed pollen (dichogamy), so autogamy is prevented and cross-pollination is ensured. (authored)
+## 02 | 3:Birth control | 1 | MCQ | Easy | Understanding | n | Recall of what vasectomy does
+Q: A male patient undergoes a medical procedure where a small section of the vas deferens is cut and tied at both ends. Which of the following effects is the intended and direct result of this procedure?
+O: Blockage of sperm transport into the ejaculatory duct and urethra.
+O: Inhibition of testosterone production by the testes.
+O: Suppression of the formation of seminal plasma by accessory glands.
+O: Prevention of spermatogenesis in the seminiferous tubules.
+K: A
+S: [1 mark] Vasectomy blocks gamete transport: sperms are still formed, and hormones and seminal plasma are unaffected, but sperms cannot pass along the vas deferens. (authored)
+## 03 | 2:Embryo development | 1 | MCQ | Easy | Understanding | n | Recall of the role of the trophoblast
+Q: During the early stage of human embryonic development, the blastomeres are arranged into an outer layer and an inner group of cells known as the Inner Cell Mass (ICM). What is the fundamental significance of the outer layer, the trophoblast?
+O: It is responsible for forming the primary germ layers (ectoderm, mesoderm, endoderm).
+O: It provides essential nutrients to developing embryo and helps in its implantation.
+O: It secretes colostrum which contains antibodies.
+O: It gives rise to all the organs of the future embryo (organogenesis).
+K: B
+S: [1 mark] The trophoblast attaches to the endometrium (implantation) and helps nourish the embryo; the inner cell mass forms the embryo itself. (authored)
+## 04 | 6:Types of natural selection | 1 | MCQ | Medium | Analysing | y | Reads a distribution curve to decide the type of selection
+Q: Select the option that gives the correct description of the process of natural selection with respect to the length of the neck of the giraffe.
+O: Stabilising selection as giraffes with longer neck lengths are selected further.
+O: Disruptive selection as giraffes with smaller and longer neck lengths are selected.
+O: Directional selection as giraffes with longer neck lengths are selected.
+O: Stabilising selection as giraffes with medium neck lengths are selected.
+K: C
+S: [1 mark] Longer-necked giraffes are favoured, so the population mean shifts in one direction: directional selection. (authored)
+G: graph of number of giraffes (y-axis) against neck length in giraffe (x-axis): one bell-shaped curve
+P: key-doubtful
+T: The printed graph is a single symmetrical bell curve, which also fits option D; the official key is C.
+## 05 | 5:Transcription | 1 | MCQ | Medium | Understanding | n | Labels a textbook diagram
+Q: The initiation step during the process of transcription in bacteria is shown below. Identify A, B, C and D by selecting the option:
+O: A-RNA polymerase, B-Promoter, C-Sigma factor, D-DNA helix
+O: A-Promoter, B-Sigma factor, C-RNA polymerase, D-DNA helix
+O: A-Promoter, B-RNA polymerase, C-DNA helix, D-Sigma factor
+O: A-Promoter, B-RNA polymerase, C-Sigma factor, D-DNA helix
+K: D
+S: [1 mark] RNA polymerase (B) binds the promoter (A) with the help of the sigma factor (C) and initiates transcription on the DNA helix (D). (authored)
+G: DNA helix with an enzyme bound at one end; A, B, C (inside B, marked σ) and D labelled
+## 06 | 5:Search for genetic material | 1 | MCQ | Medium | Analysing | y | Checks each step of an experiment against its expected result
+Q: Given below is the illustration of the different steps of experiments conducted by MacLeod, McCarty and Avery to find the chemical nature of the 'transforming principle' as DNA. Select the option that incorrectly depicts the step of the experiment.
+O: RNase: No transformation
+O: Protease: Transformation
+O: DNase: No transformation
+O: Lipase: Transformation
+K: A
+S: [1 mark] Only DNase destroys the transforming principle (DNA). RNase does not affect DNA, so transformation should occur in tube A; "No transformation" is wrong. (authored)
+G: heat-killed S bacteria filtrate divided into four tubes A (RNase), B (Protease), C (DNase) and D (Lipase), each with live R bacteria and a stated result
+T: The paper prints only the letters A-D under the four tubes; the option texts name each tube and its printed result.
+## 07 | 5:DNA replication | 1 | MCQ | Hard | Applying | y | Works out isotope distribution after three generations
+Q: A scientist was culturing E. coli in a ¹⁵NH₄Cl medium initially, then he shifted E. coli to a ¹⁴NH₄Cl medium. The DNA was extracted from E. coli after 60 minutes of transfer to ¹⁴NH₄Cl medium and performed density gradient centrifugation to check the isotope distribution in newly replicated DNA. What will be the densities of DNA molecules formed?
+O: 25% hybrid and 75% light
+O: 50% hybrid and 50% light
+O: 75% hybrid and 25% light
+O: 85% hybrid and 15% light
+K: A
+S: [1 mark] E. coli divides every 20 minutes, so 60 minutes = 3 generations = 8 DNA molecules from one; 2 keep an old ¹⁵N strand (hybrid) and 6 are light: 25% hybrid and 75% light. (authored)
+## 08 | 4:Mendelian disorders | 1 | MCQ | Medium | Analysing | y | Analyses a pedigree
+Q: Study the given pedigree and identify the disease represented
+O: Myotonic Dystrophy
+O: Sickle cell anaemia
+O: Haemophilia
+O: Colour blindness
+K: B
+S: [1 mark] Unaffected parents have affected children, so the trait is recessive; an affected daughter of an unaffected father rules out X-linked recessive. It is autosomal recessive: sickle cell anaemia. (authored)
+G: three-generation pedigree: unaffected parents; second generation unaffected son, affected son, unaffected daughter (married to an unaffected man), affected daughter, unaffected son; third generation affected son and two unaffected daughters
+## 09 | 7:Pathogens and parasites | 1 | MCQ | Easy | Applying | y | Interprets a clinical observation
+Q: A patient with fever, chest pain, cough and breathing difficulty undergoes a chest X-ray. The film shows patchy opacities and reduced clarity of lung fields. Which observation best supports pneumonia?
+O: Enlarged heart size
+O: Inflammation or fluid buildup in the lungs
+O: Fractured ribs
+O: Air pockets in the lungs
+K: B
+S: [1 mark] In pneumonia the alveoli get filled with fluid, which appears as patchy opacities and causes breathing difficulty. (authored)
+## 10 | 5:DNA packaging | 1 | MCQ | Medium | Applying | y | Calculates base pairs and length from data
+Q: A stretch of an euchromatin has 200 nucleosomes, how many base pairs (bp) will be there in the stretch and what would be the length of the typical euchromatin?
+O: 20,000 bp and 13,000 × 10⁻⁹ m
+O: 10,000 bp and 10,000 × 10⁻⁹ m
+O: 40,000 bp and 13,600 × 10⁻⁹ m
+O: 40,000 bp and 13,900 × 10⁻⁹ m
+K: C
+S: [1 mark] A typical nucleosome has 200 bp: 200 × 200 = 40,000 bp; length = 40,000 × 0.34 × 10⁻⁹ m = 13,600 × 10⁻⁹ m. (authored)
+## 11 | 8:Antibiotics | 1 | MCQ | Medium | Applying | y | Solves a contamination problem in a fermenter
+Q: A biotechnology company grew Streptomyces in a fermenter to produce an antibiotic. It was observed that Day 7 onwards, the actual yield drops sharply, even though nutrient level, temperature, and aeration remain unchanged. Also, Microscopy revealed new colonies of bacteria which were not present in the original culture. So the fermenter was stopped. What measures should be taken to prevent the fall in yield in future fermentations?
+O: Increasing temperature only at the end of fermentation to kill contaminants.
+O: Adding antibiotics to the culture so unwanted microbes cannot grow.
+O: Ensuring sterile handling, sterilised equipment, and aseptic transfer before and during fermentation.
+O: Using a genetically modified strain designed to grow faster than contaminants.
+K: C
+S: [1 mark] The fall in yield is due to contamination by other bacteria, so sterile conditions must be maintained before and during fermentation. (authored)
+## 12 | 8:Microbes as bio-fertilisers | 1 | MCQ | Medium | Applying | y | Chooses a technique for a described field problem
+Q: A rice farmer's field, which typically thrives in waterlogged conditions and requires soil rich in nutrients like phosphorus, is experiencing a severe drought this year. The crop is also susceptible to root infestation by pathogens. Which of the following techniques is best to address all these issues?
+O: Adding nitrogen-fixing bacteria to the soil
+O: Applying chemical fertilizers
+O: Adding spores of Glomus to the soil
+O: Flooding the field artificially to mimic normal conditions
+K: C
+S: [1 mark] Glomus forms mycorrhiza, which absorbs phosphorus from the soil and gives resistance to root-borne pathogens and tolerance to drought. (authored)
+## 13 | 2:Oogenesis | 1 | AR | Medium | Understanding | n | Recall of gametogenesis
+Q: Assertion (A): Spermatogenesis is an ongoing process throughout the reproductive life of a human male, while oogenesis is a discontinuous process.
+Reason (R): Oogenesis begins during the embryonic stage, gets arrested at prophase-I, resumes after puberty, and is arrested again at metaphase-II.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true but R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is False but R is true.
+K: A
+S: [1 mark] Both statements are true, and the arrests at prophase I and metaphase II are why oogenesis is discontinuous. (authored)
+## 14 | 4:Linkage | 1 | AR | Medium | Understanding | n | Recall of linkage and recombination
+Q: Assertion (A): There is no variation in the percentage recombination due to loosely or tightly linked genes.
+Reason (R): Linked genes result in occurrence of higher proportion of parental gene combinations.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true but R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is False but R is true.
+K: D
+S: [1 mark] Tightly linked genes show very low recombination and loosely linked genes show higher recombination, so A is false; R is true. (authored)
+## 15 | 8:Microbes in sewage | 1 | AR | Medium | Understanding | n | Recall of BOD and sewage treatment
+Q: Assertion (A): The primary goal of sewage treatment is to eliminate all organic matter from the effluent.
+Reason (R): High BOD indicates a low level of organic matter in the water, which can lead to increased oxygen consumption by microorganisms, potentially harming aquatic life.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true but R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is False but R is true.
+K: C
+S: [1 mark] Sewage treatment aims to remove organic matter from the effluent; a high BOD indicates a HIGH level of organic matter, so R is false. (authored)
+## 16 | 10:Biotechnology in agriculture | 1 | AR | Medium | Understanding | n | Recall of tissue culture and totipotency
+Q: Assertion (A): Tissue culture is used when traditional breeding technique is insufficient to keep pace with the demand of crop improvement.
+Reason (R): Totipotency is the ability of a single plant cell or explant to regenerate into a whole plant under sterile conditions in nutrient media.
+O: Both A and R are true and R is the correct explanation of A.
+O: Both A and R are true but R is not the correct explanation of A.
+O: A is true but R is false.
+O: A is False but R is true.
+K: B
+S: [1 mark] Both statements are true; R defines totipotency and does not explain why traditional breeding is insufficient. (authored)
+## 17 | 1:Pollination | 2 | VSA | Medium | Understanding | n | Standard textbook comparison
+Q: Geitonogamy can be compared with cross-pollination as well as self-pollination. Comment.
+S: [1 mark] Geitonogamy involves transfer of pollen grains from the anther to the stigma of another flower of the same plant.
+S: [1 mark] It is functionally cross-pollination involving pollinating agents, but genetically it is similar to autogamy since the pollen grains come from the same plant.
+F: Functionally cross-pollination (needs a pollinating agent); genetically self-pollination (pollen of the same plant).
+## 17B | 1:Pollen-pistil | 2 | VSA | Medium | Applying | y | Suggests a strategy for a farmer's situation
+Q: Mohit wants to produce hybrid seeds in a plant in his field in which male and female flowers mature at the same time and are close together. Suggest one strategy to promote only desired cross pollination and justify your answer.
+S: [1 mark] Emasculate (remove the anthers from) the selected flowers before pollen release, manually pollinate them with pollen from the chosen male parent, and then bag them.
+S: [1 mark] This prevents self-pollination and unwanted pollen, and ensures that only the desired cross produces seeds.
+F: Emasculation, manual pollination with the chosen pollen, then bagging.
+## 18 | 6:Biological evolution | 2 | VSA | Medium | Understanding | n | Two textbook examples of continental drift
+Q: The movement of landmasses over geological time changed the distribution and evolution of animals. Explain this idea using two examples from different regions of the world.
+S: [1 mark] South America had mammals resembling horse, hippopotamus, bear and rabbit. Due to continental drift, when South America joined North America, these animals were overridden by North American fauna.
+S: [1 mark] Due to continental drift, a number of Australian marsupials, each different from the other, evolved from an ancestral stock within the Australian island continent; these pouched mammals survived because of lack of competition from any other mammals.
+F: South American mammals overridden by North American fauna; pouched mammals of Australia survived in isolation.
+## 19 | 7:Cancer | 2 | VSA | Medium | Analysing | y | Interprets a data table
+Q: The following is a realistic example dataset and not a real world patient dataset:
+Sample ID | Tumor size (mm³) | Glucose level (mM/litre) | Oxygen level (mmHg) | Neighboring cell's viability/vitality (%)
+1 | 150 | 2.0 | 15 | 60
+2 | 50 | 4.5 | 30 | 85
+3 | 200 | 1.3 | 10 | 50
+4 | 100 | 3.0 | 20 | 70
+5 | 250 | 0.9 | 7 | 40
+A. Interpret the relationship between tumor size and glucose level.
+B. Evaluate the data to determine how tumor progression may affect the viability/vitality of neighboring cells. Provide a brief explanation.
+S: [1 mark] A. As tumour size increases, glucose level decreases (4.5 mM/litre at 50 mm³ to 0.9 mM/litre at 250 mm³), suggesting that larger tumours consume more glucose due to higher metabolic demand.
+S: [1 mark] B. As tumour size increases, the viability of neighbouring cells decreases (85% to 40%): the actively dividing tumour cells compete for vital nutrients and less oxygen is available, so the surrounding normal cells are starved and die.
+F: A. Inverse relationship: larger tumour, lower glucose. B. Larger tumour, lower viability of neighbouring cells.
+## 20 | 10:Transgenic animals | 2 | VSA | Medium | Analysing | y | Uses a data table and predicts an ethical concern
+Q: The table below shows hypothetical data comparing α-lactalbumin concentration in three types of milk, including that of Rosie, a transgenic cow designed to express human milk proteins.
+Source of Milk | α-lactalbumin content approximately (g/L)
+Normal cow's milk | 0.1
+Rosie cow's milk | 2.4
+Human milk | 3.5
+I. Assuming all other nutritional components are identical, which milk would provide the lowest nutritional contribution from α-lactalbumin?
+II. If further genetic modification increases α-lactalbumin levels in Rosie to 3.5 g/L, predict one ethical concern that might arise from such a development.
+S: [1 mark] I. Normal cow's milk (about 0.1 g/L), as it has very low α-lactalbumin compared to human milk.
+S: [1 mark] II. Any one: genetic modification of organisms can have long-term unpredictable results / patenting of the resource / loss of genetic diversity of natural cows / economic exploitation.
+F: I. Normal cow's milk. II. Any one ethical concern, e.g. unpredictable long-term results of genetic modification.
+## 20B | 10:Genetically modified | 2 | VSA | Medium | Applying | y | Predicts consequences in a farm situation
+Q: A farmer replaces the GM crop with a conventional variety. Predict any two challenges she/he may face. Support your answer with two reasons.
+S: [1 mark] Any one: increased pesticide use due to lack of pest resistance / lower yield under abiotic stress conditions / faster depletion of soil nutrients due to inefficient mineral usage.
+S: [1 mark] Any other one of the above, with its reason.
+F: Any two: more pesticide use (no pest resistance); lower yield under abiotic stress; faster loss of soil nutrients (inefficient mineral usage).
+## 21 | 13:Patterns of biodiversity | 2 | VSA | Medium | Analysing | y | Uses data to justify and calculate
+Q: The table below is a hypothetical data on Seasonal Temperatures seen over two different zones
+Region | Temp. in Spring (°C) | Temp. in Summer (°C) | Temp. in Autumn (°C) | Temp. in Winter (°C) | Primary Productivity (GPP) (g/m²/year) | Respiration (R) (g/m²/year)
+Region X | 27 | 28 | 27 | 26 | 3500 | 1300
+Region Y | 12 | 20 | 14 | 4 | 2000 | 800
+I. Justify which region will have greater species diversity based on the given data?
+II. Calculate the net primary productivity (NPP) of the region mentioned in (I) and give its significance?
+S: [1 mark] I. Region X (tropical): its temperature is nearly constant across seasons (26–28 °C) and its productivity is higher (GPP 3500 against 2000 g/m²/year), which supports greater species diversity.
+S: [1 mark] II. NPP = GPP − R = 3500 − 1300 = 2200 g/m²/year. NPP is the biomass available for consumption by heterotrophs (herbivores and decomposers).
+F: I. Region X. II. NPP = 2200 g/m²/year, the biomass available to heterotrophs.
+## 21B | 11:Population interactions: mutualism | 2 | VSA | Medium | Analysing | y | Interprets a data table
+Q: Following is a hypothetical data on Plant Pollinator interaction
+Plant | Main Pollinator | Seed set (%) with pollinator | Seed set (%) without pollinator
+P1 | H1 (Bee) | 80 | 40
+P2 | H2 (Butterfly) | 75 | 45
+P3 | H3 (Moth) | 85 | 35
+I. From the data above, justify which plant shows the highest dependence on its main pollinator?
+II. What kind of ecological interaction is shown in the table above? Define it in one sentence.
+S: [1 mark] I. P3: its seed set drops by 50 percentage points (85% to 35%) without the main pollinator, more than P1 (40) and P2 (30).
+S: [1 mark] II. Mutualism: an interaction in which both species benefit; here plants gain pollination and pollinators obtain nectar/food.
+F: I. P3 (largest drop, 50 percentage points). II. Mutualism, both species benefit.
+## 22 | 3:Infertility | 3 | SA | Medium | Applying | y | Recommends techniques for a described couple
+Q: A couple, A and B, visit a fertility clinic. Examination reveals that female A has a blockage in her fallopian tubes, but her ovaries can produce viable ova. Male B produces sperm with a very low sperm count, making natural fertilization unlikely. Which two different Assisted Reproductive Technologies (ARTs) would a doctor most likely recommend for this couple to increase their chances of conceiving? Justify your selection by briefly stating the principle behind each chosen technique concerning the couple's specific issues.
+S: [½ mark] ART 1: Intracytoplasmic Sperm Injection (ICSI).
+S: [1 mark] It addresses male B's low sperm count: a sperm is directly injected into the ovum to form the embryo in vitro.
+S: [½ mark] ART 2: In vitro fertilisation (IVF) followed by Intra Uterine Transfer (IUT).
+S: [1 mark] It addresses female A's blocked fallopian tubes: the embryo formed outside the body is transferred directly into the uterus.
+F: ICSI (for the low sperm count) and IVF followed by IUT (for the blocked fallopian tubes).
+## 23 | 1:Development of endosperm | 3 | SA | Medium | Evaluating | n | Textbook identification and post-fertilisation events
+Q: In the post-fertilization embryo sac shown in figure, structure 'P' results from the fusion of one male gamete with the egg cell, and structure 'Q' results from the fusion of the other male gamete with the polar nuclei.
+A. Identify structure 'P' and structure 'Q' and state their ploidy.
+B. Evaluate the following statement: "The division of 'P' always precedes the division of 'Q'." Justify your evaluation based on the nutritional requirements for seed development.
+C. Which characteristic feature of endosperm helps in its nutritive role?
+S: [1 mark] A. P is the zygote, diploid (2n); Q is the primary endosperm nucleus (PEN), triploid (3n).
+S: [1 mark] B. The statement is false. The PEN (Q) divides much earlier than the zygote (P) to form the endosperm tissue for nutrition of the embryo.
+S: [1 mark] C. The cells of the endosperm are filled with reserve food materials, which are the primary source of nutrition for the developing embryo.
+F: A. P zygote (2n), Q primary endosperm nucleus (3n). B. False: Q divides first. C. Its cells are filled with reserve food materials.
+G: fertilised embryo sac of a flowering plant with degenerating synergids, P, Q and degenerating antipodals
+## 24 | 4:Mendelian inheritance | 3 | SA | Medium | Applying | y | Works out a dihybrid cross with numbers
+Q: In mice, the traits for running ability and hair colour assort independently. Running (R) is dominant over walking in circles (r). Black hair (B) is dominant over brown hair (b). A heterozygous running, brown-haired female mouse was artificially inseminated using sperm from a heterozygous running, heterozygous black male.
+A. Write the genotypes of both parents and draw a Punnett square showing all possible offspring combinations. (1)
+B. Using the Punnett square, state the phenotypic ratio for: Running–Black, Running–Brown, Walking–Black, Walking–Brown. (1)
+C. If 64 offspring were produced, calculate how many would be expected to show the Running–Black phenotype. (1)
+S: [1 mark] (A) Diagram: female Rrbb (gametes Rb, Rb, rb, rb) × male RrBb (gametes RB, Rb, rB, rb). Punnett square rows: Rb → RRBb, RRbb, RrBb, Rrbb (twice); rb → RrBb, Rrbb, rrBb, rrbb (twice).
+S: [1 mark] B. Running–Black 6/16 : Running–Brown 6/16 : Walking–Black 2/16 : Walking–Brown 2/16 = 6 : 6 : 2 : 2 = 3 : 3 : 1 : 1.
+S: [1 mark] C. 64 × 6/16 = 24 offspring show the Running–Black phenotype.
+F: A. Rrbb × RrBb. B. 3 : 3 : 1 : 1. C. 24.
+X: Punnett square, 4 × 4: female gametes Rb, Rb, rb, rb down the side and male gametes RB, Rb, rB, rb along the top; cells RRBb, RRbb, RrBb, Rrbb / RRBb, RRbb, RrBb, Rrbb / RrBb, Rrbb, rrBb, rrbb / RrBb, Rrbb, rrBb, rrbb. Style of the NCERT Class 12 Biology Ch 4 dihybrid cross figure.
+## 25 | 4:Pleiotropy | 3 | SA | Medium | Understanding | n | Standard textbook explanation
+Q: How can a single gene defect caused by the mutation result in Phenylketonuria (PKU)? Explain the molecular mechanism underlying pleiotropy.
+S: [1 mark] PKU is an inborn error of metabolism caused by a single gene mutation: the affected individual lacks the enzyme that converts the amino acid phenylalanine into tyrosine.
+S: [1 mark] As a result phenylalanine accumulates and is converted into phenylpyruvic acid and other derivatives; their accumulation in the brain results in mental retardation.
+S: [1 mark] In pleiotropy a single gene can exhibit multiple phenotypic expressions by affecting metabolic pathways in different ways.
+F: One mutated gene, one missing enzyme (phenylalanine → tyrosine), many phenotypic effects: pleiotropy.
+## 26 | 7:Adolescence | 3 | SA | Medium | Understanding | n | Standard textbook distinction
+Q: Drug-use disorders often begin with occasional consumption but may progress into a compulsive state. Analyse how addiction differs from dependence in both origin and consequence, and justify why long-term drug intake forces the user to increase dose over time.
+S: [1 mark] Addiction is a psychological attachment to the effects of drugs/alcohol (½), driven by the desire for euphoria and well-being even when the drug is not needed (½).
+S: [1 mark] Dependence is a physical tendency of the body to show withdrawal symptoms (anxiety, shakiness, nausea, sweating) when the drug is stopped.
+S: [1 mark] Repeated drug use increases the tolerance level of the body's receptors, so they respond only to higher doses for the same effect.
+F: Addiction is psychological; dependence is physical (withdrawal syndrome); rising receptor tolerance forces higher doses.
+## 27 | 9:Cloning vectors | 3 | SA | Medium | Understanding | n | Textbook account of modified vectors
+Q: Pathogens are often considered harmful, yet they have been adapted as powerful tools in genetic engineering. Explain how pathogens have been modified into useful vectors. Describe the role of a similarly modified plant vector and animal vector.
+S: [1 mark] Certain pathogens naturally transfer their DNA into host cells. Their disease-causing genes are removed while the ability to deliver DNA is retained, making them useful cloning vectors.
+S: [1 mark] Animal vector: retroviruses have been engineered to remove cancer-causing genes while keeping their capacity to integrate DNA into the host genome, so they deliver genes into animal cells.
+S: [1 mark] Plant vector: the Ti plasmid of Agrobacterium tumefaciens was used to introduce nematode-specific genes into plants; the dsRNA produced triggered RNA interference (RNAi), silenced the nematode mRNA and protected the plant from the parasite.
+F: Disarmed pathogens deliver genes: retroviruses in animals, the Ti plasmid of Agrobacterium tumefaciens in plants.
+## 28 | 11:Population interactions: parasitism | 3 | SA | Medium | Analysing | y | Analyses an unfamiliar passage
+Q: The nematode Myrmeconema neotropicum lives inside the abdomen of certain tropical ants (Cephalotes atratus). Inside the ant's body, the nematode develops slowly without killing it. Once mature, it changes the color of the ant's abdomen to bright red, making it resemble a berry. Birds, mistaking it for a fruit, eat the ant. The nematode's eggs survive in the bird's digestive system and pass out in droppings, which other ants contact while foraging, starting the cycle again.
+A. Why would harming the ant too early be disadvantageous for the nematode? (1)
+B. How is natural selection playing a vital role in maintaining this interaction? (1)
+C. What kind of ecological interaction is seen between nematode and ant? Define it in one sentence. (1)
+S: [1 mark] A. If the ant dies too soon, the nematode will not complete its development and will not be transmitted to new hosts.
+S: [1 mark] B. Natural selection favours nematodes that keep the ant alive until it can be eaten by a bird, ensuring complete maturation, better dispersal and survival of the nematode.
+S: [1 mark] C. Parasitism: an interaction in which one organism benefits and the other is harmed.
+F: A. Development and transmission would fail. B. Selection favours nematodes that keep the ant alive until a bird eats it. C. Parasitism.
+## 29 | 2:Menstrual cycle | 4 | CASE | Medium | Analysing | y | Case study with hormonal data
+Q: Madhuri, a 17-year-old girl, has been experiencing irregular periods for the past one year. Sometimes, her cycles are as short as 20 days and sometimes as long as 45 days. She occasionally has very heavy bleeding that lasts over a week, causing fatigue and weakness. A doctor reviews her menstrual diary and explains that these changes can be linked to hormonal fluctuations in the hypothalamic-pituitary-ovarian (HPO) axis. He shows Madhuri the lack of a clear ovulation peak and low progesterone levels in her recent cycles.
+A. Madhuri experiences heavy bleeding lasting over a week causing fatigue. What possible complication could arise from this condition? (1)
+B. Examine how the absence of a distinct LH (luteinizing hormone) surge in the menstrual cycle might explain both the irregularity and heaviness of Madhuri's periods. (2)
+Attempt either subpart C or D.
+C. Madhuri's cycles vary between 20 and 45 days. What might this irregularity indicate about her ovarian function? (1)
+OR
+D. If a doctor suspects hypothalamic-pituitary dysfunction in Madhuri, which hormone secretion pattern would you expect to be disrupted? (1)
+S: [1 mark] A. Anaemia due to excessive blood loss.
+S: [1 mark] B. Without a distinct LH surge, ovulation may not occur, so no corpus luteum forms to secrete progesterone.
+S: [1 mark] B. The endometrial lining grows excessively under unopposed estrogen and is then unpredictably or heavily shed, causing irregular and heavy periods.
+S: [1 mark] C. It suggests lack of ovulation due to hormonal imbalance affecting ovarian function. OR D. GnRH secretion from the hypothalamus and the subsequent LH/FSH secretion from the pituitary would be disrupted.
+F: A. Anaemia. B. No LH surge: no ovulation, no corpus luteum, low progesterone, so the lining sheds irregularly and heavily. C. Lack of ovulation OR D. GnRH and LH/FSH secretion.
+## 30 | 8:Microbes as bio-control | 4 | CASE | Medium | Applying | y | Case study on pest management
+Q: A tribal farmer is cultivating Brassica oleracea (cabbage) in a forest region rich in pollinators and rare butterflies. Recently, his crops have been heavily damaged by cabbage looper caterpillars. To manage the pest outbreak, he applies Nucleopolyhedrovirus (NPV). After a few weeks, the pest population decreases significantly without affecting other insects or animals in the area.
+A. Justify with reasons why the use of Nucleopolyhedrovirus (NPV) was a suitable choice for controlling cabbage looper caterpillars. (1)
+B. Suggest another IPM strategy suitable for controlling caterpillar pests, and briefly describe its mode of action. (2)
+Attempt either subpart C or D.
+C. Name the group of pathogens to which Nucleopolyhedrovirus belong. (1)
+OR
+D. Justify why the use of NPV is considered a biocontrol method. (1)
+S: [1 mark] A. NPV is species-specific and narrow-spectrum: it affects only the target insect pests and causes no harm to plants, pollinators, mammals, birds, fish or non-target insects.
+S: [1 mark] B. Spray the spores of Bacillus thuringiensis (Bt) on the crop.
+S: [1 mark] B. The larvae eat the spores; in the gut of the larvae the bacterial toxin is released and the larvae get killed.
+S: [1 mark] C. Baculovirus (Baculoviruses). OR D. It is a biological method for controlling plant diseases and pests.
+F: A. NPV is species-specific and harmless to non-target organisms. B. Bacillus thuringiensis spores; the toxin released in the gut kills the larvae. C. Baculoviruses OR D. A living agent controls the pest.
+## 31 | 5:Genetic code | 5 | LA | Hard | Analysing | y | Analyses DNA sequences for mutation and translation
+Q: A short stretch of DNA strand that codes for a polypeptide is shown below:
+3′—TACAAAAAGAAGAAAAAGAAGATT—5′
+Due to exposure to harmful UV radiation two different types of errors occurred during DNA replication affecting their sequences of bases in the DNA in two different cells.
+I. What is the term given to a segment of DNA that codes for a polypeptide?
+II. Which type of mutation could have occurred in each of the following due to the error during replication?
+a) 3′—TACAAAAAGAAGAAAAAGAAAATT—5′
+b) 3′—TACAAAAAGAAGAAAAAGAGATT—5′
+III. If DNA strand (a) codes for Methionine and sequences of Phenylalanine, mention the sequence of amino acids that will constitute the polypeptide chain after translation. How many amino acids will be translated from this strand?
+IV. If all the codons of the stretch code for Phenylalanine excluding the initiator codon which feature does it depict?
+S: [½ mark] I. Cistron.
+S: [1 mark] II. (a) Point mutation (one base is substituted: AAG becomes AAA).
+S: [1 mark] II. (b) Deletion / frameshift mutation (one base is lost).
+S: [1 mark] III. Methionine – Phenylalanine – Phenylalanine – Phenylalanine – Phenylalanine – Phenylalanine – Phenylalanine.
+S: [1 mark] III. 7 amino acids (the last triplet ATT gives the stop codon UAA).
+S: [½ mark] IV. Degenerate: more than one codon (UUU and UUC) codes for the same amino acid.
+F: I. Cistron. II. (a) Point mutation, (b) deletion/frameshift. III. Met followed by six Phe: 7 amino acids. IV. Degeneracy of the code.
+## 31B | 5:Translation | 5 | LA | Hard | Applying | y | Works from an mRNA sequence
+Q: I. If GUA is an intron how many amino acids will be translated from the mature or processed RNA. Pick out the untranslated region from the following messenger RNA and mention their location and sequence. What is its significance?
+5′ACGUCGAUGACCGUAGCGUUUGUAUCUUUAGUAGUGGUAUUAGUAGGCUAAAAA3′
+II. If AAA is the anticodon of phenylalanine, draw the tRNA adaptor molecule, Mention the position of amino acid Phenylalanine in the sequence of polypeptide counting the triplet codons.
+S: [1 mark] I. After removing GUA the coding part is AUG ACC GCG UUU UCU UUA GUG UUA GGC UAA: nine amino acids are translated.
+S: [1 mark] The untranslated region (UTR) at the 5′ end, before the start codon AUG, is 5′ACGUCG.
+S: [1 mark] The UTR at the 3′ end, after the stop codon UAA, is AAA3′.
+S: [½ mark] UTRs are required for an efficient translation process.
+S: [1 mark] (II) Diagram: tRNA adaptor molecule with the anticodon AAA on the anticodon loop paired to the codon UUU, and phenylalanine attached at the 3′ (amino acid acceptor) end.
+S: [½ mark] Phenylalanine is at the 4th position: the 4th triplet codon (UUU) codes for it.
+F: I. Nine amino acids; UTRs 5′ACGUCG and AAA3′ (after the stop codon UAA), needed for efficient translation. II. tRNA with anticodon AAA; phenylalanine is the 4th amino acid.
+X: tRNA, the adapter molecule (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): folded tRNA with 5′ end, 3′ end carrying Phe, anticodon loop AAA pairing with codon UUU on the mRNA.
+N: 3′ UTR given as UAAAAA3′, which counts the stop codon UAA inside the untranslated region
+## 32 | 10:Biotechnology in health | 5 | LA | Hard | Analysing | y | Interprets an experiment
+Q: A scientist is screening bacterial transformants engineered with DNA fragments of the β-globin gene. A radioactive DNA probe complementary to the normal β-globin sequence is used. After autoradiography:
+• Plates A and C show strong and weak radioactive signals respectively.
+• Plate B shows no radioactivity.
+Answer the following:
+I. Why does plate B fail to show radioactivity, while A and C do? (2)
+II. How can this experiment help in distinguishing a normal individual, a carrier, and a patient of sickle cell anaemia? (2)
+III. Name one other commonly used technique (apart from autoradiography) to differentiate recombinants from non-recombinants. (1)
+S: [1 mark] I. Plate B shows no radioactivity because the probe could not hybridise with its DNA sequence, indicating the presence of the mutated β-globin gene (sickle mutation).
+S: [1 mark] Plates A and C show signals since their DNA has the normal complementary sequence.
+S: [1 mark] II. Normal individual: the probe binds fully, strong radioactivity. Patient (homozygous mutant): no hybridisation, no radioactivity.
+S: [1 mark] Carrier (heterozygote): both normal and mutated sequences are present, so there is partial hybridisation and a weaker signal.
+S: [1 mark] III. Insertional inactivation.
+F: I. The probe cannot hybridise with the mutated gene in B. II. Strong signal: normal; weak: carrier; none: patient. III. Insertional inactivation.
+## 32B | 9:Separation and isolation | 5 | LA | Hard | Analysing | y | Predicts the result of a laboratory procedure
+Q: A student placed DNA from three different sources: bacteria, plant tissue, and fungal cells in a test tube A, B and C respectively. During the process of isolating and purifying DNA, the student added cellulase to all test tubes.
+I. Predict and explain in which trial(s) DNA isolation would fail, and why? Also suggest how it could be corrected. (2)
+II. After rectifying the mistake made in 'a', outline the steps to obtain visible spooled DNA from the sample. (2)
+III. Suggest one application of the spooled DNA in biotechnology. (1)
+S: [1 mark] I. Isolation fails in A (bacteria), whose peptidoglycan wall needs lysozyme, and in C (fungus), whose chitin wall needs chitinase; it succeeds in B (plant) because cellulase digests cellulose walls.
+S: [1 mark] Correction: use lysozyme for bacteria, cellulase for plants and chitinase for fungi.
+S: [1 mark] II. Break open the cells to release DNA with RNA, proteins, polysaccharides and lipids; remove RNA with RNase and proteins with protease, and the other contaminants by specific treatments.
+S: [1 mark] Add chilled ethanol: DNA precipitates as fine white threads and is spooled on a glass rod.
+S: [1 mark] III. Any one: genetic engineering / PCR amplification / DNA fingerprinting / sequencing.
+F: I. Fails in A and C; use lysozyme and chitinase. II. Lysis, RNase and protease, chilled ethanol, spooling. III. e.g. PCR amplification.
+## 33 | 13:Loss of biodiversity | 5 | LA | Medium | Analysing | y | Case-based identification of threats
+Q: A Green Valley X, home to rare medicinal plants and several migratory bird species, is facing multiple environmental challenges.
+I. A luxury brand of cosmetics with little regulation has been sourcing wild medicinal plants from the valley.
+II. The company has introduced an ornamental grass species from another country, which has taken over large areas of native grassland.
+III. There is also a reported drastic decline in the endemic trees.
+IV. Large scale forest fire in a part of the valley.
+a) From the above hypothetical case, identify and explain the four major biodiversity threats. (4)
+b) Suggest one in-situ conservation practice that could help protect the biodiversity of Green Valley X, and justify your choice. (1)
+S: [1 mark] a) I. Over-exploitation: unsustainable sourcing of wild medicinal plants may lead to depletion and extinction of valuable species.
+S: [1 mark] II. Alien species invasion: the ornamental grass from another country outcompetes native grasses and reduces local biodiversity.
+S: [1 mark] III. Co-extinction: loss of the endemic (nesting) trees causes decline of the migratory birds that depend on them.
+S: [1 mark] IV. Habitat loss and fragmentation: forest fire destroys vegetation and breaks continuous habitat into smaller, isolated patches, reducing population sizes.
+S: [1 mark] b) Declare Green Valley X a protected area (wildlife sanctuary / national park / biosphere reserve / sacred grove): species are maintained in their natural habitat and ecological interactions are preserved.
+F: a) Over-exploitation, alien species invasion, co-extinction, habitat loss and fragmentation. b) Declare it a protected area (in-situ conservation).
+## 33B | 12:Decomposition | 5 | LA | Medium | Applying | y | Explains decomposition in a composting situation
+Q: At a composting ground, after a community clean-up drive, large amounts of vegetable peels, garden leaves, and other organic waste are piled up. Over the next few weeks, the volume of the waste decreases noticeably.
+I. Explain the sequence of processes that could have led to this transformation, and name the major organisms involved at each step. (4)
+II. If a prolonged dry spell occurs during this composting period, explain how it could affect the rate of the above processes. (1)
+S: [1 mark] I. Fragmentation: detritivores (e.g. earthworms, termites) break down the waste into smaller particles.
+S: [1 mark] Leaching: water-soluble inorganic nutrients dissolve in water and percolate into the soil.
+S: [1 mark] Catabolism: bacterial and fungal enzymes break down complex organic matter into simpler inorganic substances.
+S: [1 mark] Humification and mineralisation: microbes form humus and release inorganic nutrients from it.
+S: [1 mark] II. A dry spell lowers the moisture content, slowing microbial activity and enzymatic breakdown, so the rate of decomposition falls and the reduction in volume is delayed.
+F: I. Fragmentation, leaching, catabolism, humification and mineralisation. II. Low moisture slows decomposition.
