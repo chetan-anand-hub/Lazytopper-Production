@@ -1,9 +1,9 @@
 /** BIO-SOLUTION-FIGURES-1 - Principles of Inheritance and Variation: Punnett squares (cells computed from the gametes) and pedigrees. Generator code. */
-import { BLACK, DARK, LIGHT, SHADE, WHITE, pt, rect, words, type Draw, type Fig } from "./bio";
+import { BLACK, DARK, LIGHT, MID, SHADE, WHITE, pt, rect, words, type Draw, type Fig } from "./bio";
 
 /** A gamete: its alleles, one per gene. */
 export type Gamete = readonly string[];
-const RANK = (a: string) => ({ "I^A": 0, "I^B": 1, i: 2 })[a] ?? (a === a.toUpperCase() ? 0 : 1);
+const RANK = (a: string) => ({ "I^A": 0, "I^B": 1, i: 2, "Hb^A": 0, "Hb^s": 1 })[a] ?? (a === a.toUpperCase() ? 0 : 1);
 /** Fuse two gametes: gene by gene, the dominant allele written first. */
 export const fuse = (a: Gamete, b: Gamete): string => a.map((x, g) => [x, b[g]].sort((p, q) => RANK(p) - RANK(q)).join("")).join("");
 /** Every gamete of a genotype given gene by gene, in the order the segregating alleles are written. */
@@ -20,6 +20,8 @@ interface Square {
   /** A second line for each cell (phenotype), from the genotype. */
   pheno?: (g: string) => string;
   shadeIf?: (g: string) => boolean;
+  /** Shade of a cell by its phenotype class (overrides shadeIf). */
+  tone?: (g: string) => string;
   foot?: string;
 }
 export const SQUARES: Record<string, Square> = {
@@ -27,6 +29,11 @@ export const SQUARES: Record<string, Square> = {
   "punnett-maize": { top: ["Purple kernel", [["P", "p"]]], side: ["Purple kernel", [["P", "p"]]], cw: 110, ch: 62, pheno: (g) => (g === "pp" ? "yellow" : "purple"), shadeIf: (g) => g !== "pp" },
   "punnett-abo": { top: ["Blood group B", [["I^B", "i"]]], side: ["Blood group A", [["I^A", "i"]]], cw: 110, ch: 62, pheno: (g) => `group ${{ "I^AI^B": "AB", "I^Ai": "A", "I^Bi": "B", ii: "O" }[g]}` },
   "punnett-achoo": { top: ["Father", [["A", "a"]]], side: ["Mother", [["a", "a"]]], cw: 110, ch: 62, pheno: (g) => (g === "aa" ? "unaffected" : "affected"), shadeIf: (g) => g !== "aa" },
+  // BIO-SOLUTION-FIGURES-2: help figures.
+  "punnett-dihybrid": { top: ["F_1", [["T", "t"], ["R", "r"]]], side: ["F_1", [["T", "t"], ["R", "r"]]], cw: 74, ch: 40, tone: (g) => (g === "ttrr" ? WHITE : g.startsWith("tt") ? LIGHT : g.endsWith("rr") ? SHADE : MID), foot: "F_2: 9 with T and R (dark) : 3 with T and rr :\n3 with tt and R : 1 with ttrr (white)" },
+  "punnett-snapdragon": { top: ["F_1 pink", [["R", "r"]]], side: ["F_1 pink", [["R", "r"]]], cw: 110, ch: 62, pheno: (g) => ({ RR: "red", Rr: "pink", rr: "white" })[g]!, tone: (g) => ({ RR: MID, Rr: SHADE, rr: WHITE })[g]!, foot: "Parents: RR (red) × rr (white). F_1: all Rr, pink.\nF_2: 1 red : 2 pink : 1 white" },
+  "punnett-sickle": { top: ["Father (carrier)", [["Hb^A", "Hb^s"]]], side: ["Mother (carrier)", [["Hb^A", "Hb^s"]]], cw: 118, ch: 62, pheno: (g) => ({ "Hb^AHb^A": "unaffected", "Hb^AHb^s": "carrier", "Hb^sHb^s": "sickle cell" })[g]!, tone: (g) => ({ "Hb^AHb^A": WHITE, "Hb^AHb^s": SHADE, "Hb^sHb^s": MID })[g]!, foot: "1 unaffected : 2 carriers : 1 with sickle-cell anaemia" },
+  "sex-determination": { top: ["Father", [["X", "Y"]]], side: ["Mother", [["X", "X"]]], cw: 110, ch: 62, pheno: (g) => (g === "XX" ? "girl" : "boy"), shadeIf: (g) => g === "XY", foot: "Every ovum carries X. Half the sperms carry X and half\ncarry Y, so the sperm decides the sex of the child." },
 };
 const genotype = (genes: readonly (readonly [string, string])[]) => genes.map((g) => g.join("")).join("");
 const square = (q: Square): Draw => (m) => {
@@ -34,7 +41,7 @@ const square = (q: Square): Draw => (m) => {
   const cells = punnettCells(side, top);
   const x0 = 116;
   const y0 = 100;
-  const f = m(y0 + q.ch * side.length + 18);
+  const f = m(y0 + q.ch * side.length + (q.foot ? 26 + 15 * q.foot.split("\n").length : 18));
   const w = q.cw * top.length;
   words(f, x0 + w / 2, 20, `${q.top[0]}: ${genotype(q.top[1])}`, { a: "middle", bold: true });
   words(f, x0 + w / 2, 42, `Gametes`, { a: "middle", size: 12 });
@@ -52,11 +59,37 @@ const square = (q: Square): Draw => (m) => {
   cells.forEach((row, j) =>
     row.forEach((g, i) => {
       const [x, y] = [x0 + q.cw * i, y0 + q.ch * j];
-      rect(f, x, y, q.cw, q.ch, q.shadeIf ? (q.shadeIf(g) ? SHADE : WHITE) : LIGHT);
+      rect(f, x, y, q.cw, q.ch, q.tone ? q.tone(g) : q.shadeIf ? (q.shadeIf(g) ? SHADE : WHITE) : LIGHT);
       f.t(x + q.cw / 2, y + q.ch / 2 + (q.pheno ? -2 : 5), g, { a: "middle", bold: true, size: 15 });
       if (q.pheno) f.t(x + q.cw / 2, y + q.ch / 2 + 17, q.pheno(g), { a: "middle", size: 12 });
     }),
   );
+  if (q.foot) words(f, 210, y0 + q.ch * side.length + 24, q.foot, { a: "middle", size: 12.5 });
+  return f;
+};
+
+/** The two outcomes of a test cross, tall (T) over dwarf (t). */
+const testCross: Draw = (m) => {
+  const f = m(396);
+  const one = (y: number, unknown: readonly [string, string], title: string, result: string) => {
+    const top = gametesOf([unknown]);
+    const side = gametesOf([["t", "t"]]);
+    words(f, 12, y, title, { bold: true });
+    const [x0, y0, w, h] = [96, y + 48, 82, 40];
+    top.forEach((g, i) => f.circle(pt(x0 + w * (i + 0.5), y + 28), 14, { fill: WHITE, stroke: BLACK, width: 1.3 }).t(x0 + w * (i + 0.5), y + 33, g.join(""), { a: "middle", bold: true, size: 14 }));
+    side.forEach((g, j) => f.circle(pt(76, y0 + h * (j + 0.5)), 14, { fill: WHITE, stroke: BLACK, width: 1.3 }).t(76, y0 + h * (j + 0.5) + 5, g.join(""), { a: "middle", bold: true, size: 14 }));
+    punnettCells(side, top).forEach((row, j) => row.forEach((g, i) => {
+      rect(f, x0 + w * i, y0 + h * j, w, h, g === "tt" ? WHITE : SHADE);
+      f.t(x0 + w * (i + 0.5), y0 + h * j + 18, g, { a: "middle", bold: true, size: 14 });
+      f.t(x0 + w * (i + 0.5), y0 + h * j + 33, g === "tt" ? "dwarf" : "tall", { a: "middle", size: 12 });
+    }));
+    words(f, 30, y0 + h + 4, "tt\nparent", { a: "middle", size: 12 });
+    words(f, 274, y0 + 22, result, { size: 12.5 });
+  };
+  one(20, ["T", "T"], "Tall plant is TT (TT × tt)", "All progeny tall:\nthe tested plant is\nhomozygous (TT)");
+  f.l(pt(8, 176), pt(412, 176), { w: 1, dash: true });
+  one(204, ["T", "t"], "Tall plant is Tt (Tt × tt)", "1 tall : 1 dwarf:\nthe tested plant is\nheterozygous (Tt)");
+  words(f, 210, 366, "Test cross: a plant with the dominant character,\ngenotype unknown, is crossed with the recessive tt", { a: "middle", size: 12.5 });
   return f;
 };
 
@@ -148,6 +181,7 @@ const pedigreeColourBlind: Draw = (m) => {
 
 export const GENETICS: Record<string, Draw> = {
   ...Object.fromEntries(Object.entries(SQUARES).map(([k, q]) => [k, square(q)])),
+  "test-cross": testCross,
   "pedigree-achoo": pedigreeAchoo,
   "pedigree-thalassemia": pedigreeThalassemia,
   "pedigree-colour-blind": pedigreeColourBlind,
