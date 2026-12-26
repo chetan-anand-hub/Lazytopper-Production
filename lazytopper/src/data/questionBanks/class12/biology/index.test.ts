@@ -124,7 +124,7 @@ describe("Class 12 Biology (044) bank guards", () => {
   });
   it("BIO-CASES-1: no pinnable case study prints an OR; each alternative is its own row, and a pair is one family (never both on a paper)", () => {
     const cases = class12BiologyBank.filter((q) => q.format === "Case-Based");
-    expect(cases.filter((q) => q.pinEligible !== false && /(^|\s)OR(\s|$)/.test(`${q.questionText}\n${q.solutionSteps.join("\n")}`)).map((q) => q.id)).toEqual([]);
+    expect(cases.filter((q) => q.pinEligible !== false && /(^|\s)OR(\s|$)/.test(`${q.questionText}\n${(q.solutionSteps ?? []).join("\n")}`)).map((q) => q.id)).toEqual([]);
     const fam = familyIndex(class12BiologyBank as never);
     const pairs = cases.filter((q) => /\dA$/.test(q.id));
     expect(pairs).toHaveLength(45);
