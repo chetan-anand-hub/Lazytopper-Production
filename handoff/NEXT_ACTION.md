@@ -1,3 +1,14 @@
+## 2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`)
+
+*(The owner items of every block below stand.)*
+
+1. **Thu 31 Dec:** decide Class 12 on orders and spend (price, or pause the ads). **Fri 1 Jan:** judge the Class 10 Test Series budget and the first two ad Fridays.
+2. `[FU-ADMIN-SERIES-TOTALS]`: money reporting, independent review.
+3. `[FU-GRADER-STEP-GROUPING]` with `[FU-PHYS-CT18-Q9-ECF]` in one grading lane, then `[FU-NOTEBOOK-FIGURES]`, then `[FU-PHYS-HELD-ROWS]`.
+4. `#2179`: rebase, independent review, two live surfaces.
+5. Request indexing for the Applied Maths trends page, `/class-12/pricing` and `/notes/real-numbers`.
+6. Owner to decide: Class 12 free test without sign-in; chapter-wise practice; Biology scope.
+
 ## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)
 
 `[FU-PHYS-ECF-INDEPENDENT]` is DONE (`#2232`). The rest of the block below stands; first grading item is now `[FU-GRADER-STEP-GROUPING]`, then `[FU-NOTEBOOK-FIGURES]`.

@@ -1,3 +1,9 @@
+## 2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`)
+
+- Five product PRs merged in quiet windows, one at a time, each checked live. Merge times (IST): `#2242` 25 Dec 07:58; 26 Dec `#2243` 05:11, `#2245` 05:17, `#2244` 05:29, `#2246` 05:51.
+- Why the Class 12 work: checkouts are opened and none is paid (19-25 Dec: 27 opened, 0 paid; a few were our own tests).
+- This docs PR was written by the next cofounder session.
+
 ## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)
 
 - `#2232` built, reviewed twice, merged in a quiet window, checked live on Full Mock and Chapter Test.

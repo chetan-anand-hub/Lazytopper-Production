@@ -1,3 +1,22 @@
+## 2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`)
+
+**CLOSED:** none.
+
+### [FU-ADMIN-SERIES-TOTALS]
+OPEN, money reporting. `kindOf` in `lazytopper/server/routes/adminPurchases.cjs` returns "other" for every `test_series*` SKU, so the admin Purchases totals and the Google Ads sales file skip Test Series sales. [coordinator]
+
+### [FU-PHYS-CT18-Q9-ECF]
+OPEN, grading, to be investigated. Physics CT-18 Q9: steps 3-4 got 0 although they followed correctly from a wrong step 2; error carried forward may not have been applied. Seen once on the owner's own test paper, not reproduced. [coordinator, live]
+
+### [FU-PCM-LIVE-PAYMENT]
+OPEN. No real PCM payment has been seen: check the account after it, and the parent link. [coordinator]
+
+### [FU-PCM-OVERLAP-EDGES]
+OPEN, small, left on purpose. A single series and a combo paid at the same moment are not flagged if the single lands first; support cannot move a combo back to a buyer who still holds one of its subjects. [`#2246` review]
+
+### [FU-GOOGLE-FIRST-PAGE-VERIFY]
+OPEN. Confirm in admin that new Google sign-ups now record their first page (`#2242`). [coordinator]
+
 ## 2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`)
 
 **CLOSED:** `[FU-PHYS-ECF-INDEPENDENT]` (`#2232`).

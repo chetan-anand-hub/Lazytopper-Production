@@ -1,3 +1,12 @@
+> **2026-12-26 (daily; covers 25 Dec + 26 Dec morning merges, written 26 Dec IST) - trunk #2242, #2243, #2245, #2244, #2246 (trunk `f6159c70`) (CLAUDE.md section 10).** **Scope discovered: none new.** **Grading surfaces (section 4a): none touched.**
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 pricing | PCM pack (`#2246`), marked sample (`#2245`), phone list (`#2243`) | **live** | `[FU-PCM-LIVE-PAYMENT]` |
+| Exam Trends (Applied Maths 241) | `#2244` | **live** | search indexing |
+| Phone Home | Class 12 link (`#2243`) | **live** | - |
+| Sign-in (Google) | first page of a new account (`#2242`) | **live** | `[FU-GOOGLE-FIRST-PAGE-VERIFY]` |
+
 > **2026-12-21 (daily, fourth of the day; one grading fix, written 21 Dec IST) - trunk #2232 (trunk `40cc47be`) (CLAUDE.md section 10).** **Scope discovered: none new.** Grading: Class 12 Physics and Chemistry, Chapter Test and Full Mock (`#2232`), both checked live.
 
 > **2026-12-21 (daily, third of the day; evening close, written 21 Dec IST) - trunk #2230 (trunk `9c57f0f7`) (CLAUDE.md section 10).** **Scope discovered: none new.** Grading: Physics now checked live on two surfaces, Chapter Test (CT-18, 28/33) and Full Mock (FM-01, 36.5/70).
