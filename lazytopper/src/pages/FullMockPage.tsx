@@ -200,6 +200,7 @@ import {
   saveSignedOutAttempt,
   signInToMarkPath,
   SIGNED_OUT_ATTEMPT_KEPT_LINE,
+  isC12SignedOutSample,
   isSignedOutSample,
   tsFreeSignedOutDisabled,
   type SignedOutAttempt,
@@ -458,7 +459,9 @@ export default function FullMockPage() {
   // Owner decision (26 Nov ~20:10 IST): only the fixed signed-out SAMPLE papers (SIGNED_OUT_SAMPLE_CODES: Full-Length Test 1 of each
   // subject) open signed out; every other paper and every focus set keeps the sign-in-first path.
   const signedOutSitting =
-    !pc && !isSignedIn && seriesN !== null && !focusSet && isSignedOutSample(`FM-${subject === "Science" ? "S" : "M"}${seriesN}`) && !tsFreeSignedOutDisabled();
+    !isSignedIn &&
+    // C12-FREE-SIGNEDOUT-1: a Class 12 full paper 1 by the same rule.
+    (pc ? seriesN !== null && isC12SignedOutSample(pc) : seriesN !== null && !focusSet && isSignedOutSample(`FM-${subject === "Science" ? "S" : "M"}${seriesN}`) && !tsFreeSignedOutDisabled());
   const fairUse = useFairUse("full-mock", isSignedIn);
   // CT-RESUME-2: premium is unlimited on the daily paper gate — read live (see ChapterTestPage).
   const { isPremium, status: subscriptionStatus } = useSubscription();

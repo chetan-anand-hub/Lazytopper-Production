@@ -222,6 +222,7 @@ import {
   readSignedOutAttempt,
   saveSignedOutAttempt,
   signInToMarkPath,
+  isC12SignedOutSample,
   isSignedOutSample,
   tsFreeSignedOutDisabled,
 } from "../lib/testSeries/signedOutAttempt";
@@ -374,7 +375,8 @@ export default function ChapterTestPage() {
   // TS-FREE-SIGNEDOUT (owner ruling 26 Nov 2026, 19:23 IST): a SIGNED-OUT visitor may open and sit a Test Series paper; the account is
   // asked for only at "get my answers marked". Nothing is marked, written or recorded signed out. Kill switch VITE_TS_FREE_SIGNEDOUT_DISABLED.
   // Owner decision (26 Nov ~20:10 IST): only the fixed signed-out SAMPLE papers (SIGNED_OUT_SAMPLE_CODES) open signed out.
-  const signedOutSitting = !isSignedIn && !!seriesTest && isSignedOutSample(seriesTest.code) && !tsFreeSignedOutDisabled();
+  // C12-FREE-SIGNEDOUT-1: a Class 12 chapter test 1 by the same rule.
+  const signedOutSitting = !isSignedIn && (pc ? isC12SignedOutSample(pc) : !!seriesTest && isSignedOutSample(seriesTest.code) && !tsFreeSignedOutDisabled());
   const tsNav2Off = (() => {
     const v = import.meta.env?.VITE_TS_NAV2_DISABLED;
     return typeof v === "string" && !["", "0", "false"].includes(v.trim().toLowerCase());
@@ -1148,7 +1150,7 @@ export default function ChapterTestPage() {
   // Start runs the signed-in start rules unchanged (one free test, fair use, the server's free-test state), and a refused start shows
   // the existing wall. An account's own saved sitting (restoredPaper) wins.
   useEffect(() => {
-    if (!(isSignedIn ? !!seriesTest : signedOutSitting) || tsFreeSignedOutDisabled() || signedOutRestoreDone.current || restoredPaper || phase !== "setup" || !draw) return;
+    if (!(isSignedIn ? onSeries : signedOutSitting) || tsFreeSignedOutDisabled() || signedOutRestoreDone.current || restoredPaper || phase !== "setup" || !draw) return;
     const kept = readSignedOutAttempt("chapter-test", paperQuestionIds(draw.paper));
     if (!kept) return;
     signedOutRestoreDone.current = true;
@@ -1157,7 +1159,7 @@ export default function ChapterTestPage() {
     setElapsed(Math.round(kept.elapsedMs / 1000));
     if (typeof kept.timerEnabled === "boolean") setTimerEnabled(kept.timerEnabled);
     setSignedOutRestored(true);
-  }, [isSignedIn, seriesTest, signedOutSitting, restoredPaper, phase, draw]);
+  }, [isSignedIn, onSeries, signedOutSitting, restoredPaper, phase, draw]);
 
   // CT-KATEX-2 (LOW-END-1 L6/R6): the start screen shows no maths, so KaTeX is fetched on
   // the student's FIRST INTERACTION with it (pointerdown / touchstart / keydown / scroll —
