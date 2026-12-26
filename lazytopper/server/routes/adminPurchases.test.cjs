@@ -994,3 +994,53 @@ test('CLICKID-1 · guest money (paid_unclaimed / claimed) is dated by guestPaidA
   assert.equal(dm.headers['X-Conversion-Rows'], '3');
   assert.ok(dm.text.split('\r\n').includes(`,${GBRAID},,Offline purchase,2026-10-30T11:30:00+05:30,999.00,INR`));
 });
+
+/* ── ADMIN-SERIES-TOTALS-1: every Test Series SKU counts as 'series' in the totals, the guest money and the Google Ads click export ──
+ * MUTATIONS: M1 drop the 'series' branch of kindOf -> all three red; M2 drop the 'series' bucket line -> "totals" red (lands in top-ups).
+ */
+const TEST_SERIES_SKUS_FOR_TEST = ['test_series', ...require('../services/packTerms.cjs').C12_TEST_SERIES_SKUS];
+
+test('ADMIN-SERIES-TOTALS-1 totals: every Test Series SKU on sale lands in its own bucket; admin orders and other buckets are untouched', async () => {
+  const orders = [
+    ...TEST_SERIES_SKUS_FOR_TEST.map((sku, i) => paid(`s${i}`, `u${i}`, sku, 1000 + i, DAY)),
+    paid('old', 'u50', 'test_series', 1179, 20 * DAY),
+    paid('adm', 'admin1', 'test_series', 1179, DAY),
+    paid('pk', 'u51', 'pack_chapter', 49, DAY, { packTarget: 'triangles' }),
+    paid('tu', 'u52', 'topup_49', 49, DAY),
+    paid('odd', 'u53', 'test_seriesX', 5, DAY),
+  ];
+  const res = {}; await harness({ orders }).route.list({}, res);
+  const t = res.body.totals;
+  const n = TEST_SERIES_SKUS_FOR_TEST.length;
+  const sum = TEST_SERIES_SKUS_FOR_TEST.reduce((a, _s, i) => a + 1000 + i, 0);
+  assert.ok(n >= 7);
+  assert.deepEqual(t.last7.series, { count: n, inr: sum });
+  assert.deepEqual(t.last30.series, { count: n + 1, inr: sum + 1179 });
+  assert.deepEqual(t.last7.packs, { count: 1, inr: 49 });
+  assert.deepEqual(t.last7.topups, { count: 1, inr: 49 });
+  assert.deepEqual(t.last7.premium, { count: 0, inr: 0 });
+  const kinds = Object.fromEntries(res.body.items.map((i) => [i.orderId, i.kind]));
+  assert.equal(kinds.s0, 'series'); assert.equal(kinds.odd, 'other');
+});
+
+test('ADMIN-SERIES-TOTALS-1 guest money: a paid, unclaimed Test Series order counts in guestUnclaimed, then once in series', async () => {
+  const guest = { payer: 'guest', guestPhone: '+919876543948', guestPaidAt: new Date(NOW - 3600000) };
+  const un = { id: 'g', data: { uid: null, passType: 'test_series_c12_pcm_std', amountPaise: 295000, status: 'paid_unclaimed', paymentId: 'pay_g', ...guest } };
+  const r1 = {}; await harness({ orders: [un] }).route.list({}, r1);
+  assert.deepEqual(r1.body.totals.last7.guestUnclaimed, { count: 1, inr: 2950 });
+  assert.deepEqual(r1.body.totals.last7.series, { count: 0, inr: 0 });
+  const r2 = {}; await harness({ orders: [paid('g', 'u1', 'test_series_c12_pcm_std', 2950, 0, guest)] }).route.list({}, r2);
+  assert.deepEqual(r2.body.totals.last7.guestUnclaimed, { count: 0, inr: 0 });
+  assert.deepEqual(r2.body.totals.last7.series, { count: 1, inr: 2950 });
+});
+
+test('ADMIN-SERIES-TOTALS-1 click export: Test Series orders with a live click id are exported at the amount charged; a duplicate is not', async () => {
+  const orders = [
+    paid('t1', 'u1', 'test_series', 1178.82, DAY, live()),
+    paid('t2', 'u2', 'test_series_c12_pcm_app', 2950, 2 * DAY, live()),
+    paid('t3', 'u3', 'test_series_c12_phys', 1768.82, DAY, { duplicate: true, ...live() }),
+  ];
+  const r = await clickHarness({ orders }).call('?from=2026-10-01&to=2026-10-31');
+  assert.equal(r.headers['X-Conversion-Rows'], '2');
+  assert.ok(r.text.includes(',1178.82,INR')); assert.ok(/,2950(\.00)?,INR/.test(r.text)); assert.ok(!r.text.includes('1768.82'));
+});
