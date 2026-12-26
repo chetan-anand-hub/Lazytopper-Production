@@ -70,7 +70,8 @@ questions each (24 / 10 / 10 / 10 / 6 of 1 / 2 / 3 / 4 / 5 marks). Each of the 2
 Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Solved blind by a second person (48 of 48 keys agreed); that review's corrections are in.
 
 Second batch (BIO-AUTHOR-2, 26 Dec 2026): Human Reproduction 75 questions (30 / 13 / 12 / 12 / 8; 87 rows) and Reproductive Health 55 (22 / 9 / 9 / 9 / 6; 64 rows).
-Drawings: `scripts/c12bio/authoredFiguresRepro.py`. Indian law (MTP, amniocentesis) only as the NCERT 2026-27 text gives it. Not yet solved blind by a second person.
+Drawings: `scripts/c12bio/authoredFiguresRepro.py`. Indian law (MTP, amniocentesis) only as the NCERT 2026-27 text gives it; the MTP solutions say that the law was changed in 2021.
+Solved blind by a second person (52 of 52 keys agreed); that review's corrections are in. Never on one paper: C12B-LT-RHL-039 with C12B-PYQ-2026-57-4-1-03 or C12B-APQ-2023-24-S1-24 (same idea).
 
 ## Guards
 

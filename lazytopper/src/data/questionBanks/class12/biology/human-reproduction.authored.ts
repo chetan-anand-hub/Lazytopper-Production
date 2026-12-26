@@ -72,7 +72,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "The cells in one section of a seminiferous tubule of a man were counted. The graph shows the result. (The data are imaginary.) Which step does not take place in his testes?",
+    "questionText": "The cells in one section of a seminiferous tubule of a man were counted. The graph shows the result. (The data are imaginary.) Which is the first step that fails in his testes?",
     "options": [
       "Mitosis of the spermatogonia",
       "The second meiotic division",
@@ -752,7 +752,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Assertion (A): If the sudden rise of LH in the middle of a cycle is prevented, no corpus luteum is formed in that cycle.\nReason (R): LH is secreted by the growing follicles of the ovary.",
+    "questionText": "The highest LH and the progesterone were measured in two cycles of one woman.\nCycle | Highest LH (units) | Progesterone on day 21 (units)\n1 | 62 | 14\n2 | 9 | 0.5\n(The data are imaginary.)\nAssertion (A): No corpus luteum was formed in cycle 2.\nReason (R): LH is secreted by the growing follicles of the ovary.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -761,7 +761,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     ],
     "answer": "Assertion (A) is true but Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: without the LH surge the Graafian follicle does not rupture, and the corpus luteum is formed only from its remaining parts. R is false: LH is secreted by the anterior pituitary; the follicles secrete estrogens. Correct option: (C)"
+      "[1 mark] A is true: in cycle 2 there was no LH surge, so the Graafian follicle did not rupture, and the very low progesterone on day 21 shows that there is no corpus luteum. R is false: LH is secreted by the anterior pituitary; the follicles secrete estrogens. Correct option: (C)"
     ],
     "finalAnswer": "Assertion (A) is true but Reason (R) is false.",
     "isCompetencyBased": true,
@@ -778,7 +778,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Assertion (A): Some sperms can be found in the seminiferous tubules of a healthy boy of eight, because the tubules have spermatogonia from birth.\nReason (R): The secretion of GnRH increases greatly at the age of puberty.",
+    "questionText": "A section of a seminiferous tubule of a healthy boy and of a healthy man was studied.\nPerson | Spermatogonia | Sperms | LH and FSH in blood\nBoy of 8 | 35 | 0 | very low\nMan of 30 | 38 | many | normal\n(The data are imaginary.)\nAssertion (A): The boy has no sperms because his tubules have no cells from which sperms can be formed.\nReason (R): The secretion of GnRH increases greatly at the age of puberty.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -787,7 +787,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     ],
     "answer": "Assertion (A) is false but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is false: spermatogonia are present, but they do not form sperms before puberty. R is true, and it is this increase of GnRH, and so of LH and FSH, that starts spermatogenesis. Correct option: (D)"
+      "[1 mark] A is false: the boy has as many spermatogonia (35) as the man (38); what he lacks is LH and FSH. R is true: at puberty the increase of GnRH raises LH and FSH, and spermatogenesis begins. Correct option: (D)"
     ],
     "finalAnswer": "Assertion (A) is false but Reason (R) is true.",
     "isCompetencyBased": true,
@@ -1059,7 +1059,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "solutionSteps": [
       "[½ mark] (a) At point 1 or point 2.",
       "[½ mark] Fructose is present, so the path from the seminal vesicle to the outside (points 3 and 4) is open; the block must lie before the duct of the seminal vesicle joins.",
-      "[1 mark] (b) There would be neither sperms nor fructose, as the secretion of the seminal vesicles could not pass either."
+      "[1 mark] (b) There would be neither sperms nor fructose, as the secretion of the seminal vesicles could not pass either (also correct: no sperms and a much smaller volume of semen)."
     ],
     "finalAnswer": "(a) Point 1 or 2; the path after the seminal vesicle is open. (b) No sperms and no fructose",
     "isCompetencyBased": true,
@@ -1573,7 +1573,8 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "progesterone in blood (units) against day of the cycle. Both groups: 1.5 on day 14, 9 on day 17, 20 on day 21. Group 1 (salt water): 14 on day 24, 2 on day 28, 1 on day 34. Group 2 (hCG): 23 on day 24, about 24 from day 28 to day 34; injections begin on day 21"
+    "diagramDescription": "progesterone in blood (units) against day of the cycle. Both groups: 1.5 on day 14, 9 on day 17, 20 on day 21. Group 1 (salt water): 14 on day 24, 2 on day 28, 1 on day 34. Group 2 (hCG): 23 on day 24, about 24 from day 28 to day 34; injections begin on day 21",
+    "variantFamily": "HRP-progesterone-source"
   },
   {
     "id": "C12B-LT-HRP-059B",
@@ -1597,7 +1598,8 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "progesterone in blood (units) against day of the cycle. Both groups: 1.5 on day 14, 9 on day 17, 20 on day 21. Group 1 (salt water): 14 on day 24, 2 on day 28, 1 on day 34. Group 2 (hCG): 23 on day 24, about 24 from day 28 to day 34; injections begin on day 21"
+    "diagramDescription": "progesterone in blood (units) against day of the cycle. Both groups: 1.5 on day 14, 9 on day 17, 20 on day 21. Group 1 (salt water): 14 on day 24, 2 on day 28, 1 on day 34. Group 2 (hCG): 23 on day 24, about 24 from day 28 to day 34; injections begin on day 21",
+    "variantFamily": "HRP-progesterone-source"
   },
   {
     "id": "C12B-LT-HRP-060A",
@@ -1779,7 +1781,7 @@ export const C12B_HUMAN_REPRODUCTION_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nA newborn calf has no antibodies in its blood, because in cattle antibodies do not pass through the placenta. It gets them from colostrum. In the first day of life its intestine can take up whole antibodies into the blood. On a farm the first feed was given at different times after birth, always the same amount. The graph shows the antibodies in the blood of the calves when they were two days old. (The data are imaginary.)\n(a) What advice on feeding would you give to the farmer? Use the graph. (1)\n(b) Suggest why colostrum given after 24 hours has so little effect on the blood. (1)\n(c) A calf whose mother has died is given colostrum of another cow from the same farm. Why is this better than colostrum from a cow of a far-away farm? The calf was born six hours ago: about how much antibody can be expected in its blood, and what may happen if it is given none? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nA newborn calf has no antibodies in its blood, because in cattle antibodies do not pass through the placenta. It gets them from colostrum. In the first day of life its intestine can take up whole antibodies into the blood. On a farm the first feed was given at different times after birth, always the same amount. The graph shows the antibodies in the blood of the calves when they were two days old. (The data are imaginary.)\n(a) What advice on feeding would you give to the farmer? Use the graph. (1)\n(b) Suggest why colostrum given after 24 hours has so little effect on the blood. (1)\n(c) A calf whose mother has died is given colostrum of another cow from the same farm. Why is this better than colostrum from a cow of a far-away farm? The calf was born six hours ago: about how much antibody can be expected in its blood if it is fed now, and what may happen if it is given none? (2)",
     "solutionSteps": [
       "[1 mark] (a) Give colostrum as early as possible, within about 2 hours of birth: 22 g/L against only 2 g/L when it is given at 24 hours.",
       "[1 mark] (b) By then the intestine has nearly lost its ability to take up whole antibodies into the blood; they are digested like other proteins.",

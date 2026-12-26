@@ -40,20 +40,20 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Evaluating",
-    "questionText": "A man is being treated for gonorrhoea. His wife has no complaint and says that she needs no doctor. What should the doctor advise?",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The wives of 100 men who were being treated for gonorrhoea were tested, whether they had a complaint or not.\nWives tested | Found infected | Infected and with a complaint\n100 | 58 | 14\n(The data are imaginary.) If only the wives with a complaint had been called for a test, about what part of the infected women would have been missed?",
     "options": [
-      "She needs a test only if she gets pain or a discharge.",
-      "She is safe, because gonorrhoea does not affect women.",
-      "She should be tested now, even though she feels well.",
-      "She should take oral pills till her husband is cured."
+      "About 76 per cent",
+      "About 44 per cent",
+      "About 24 per cent",
+      "About 14 per cent"
     ],
-    "answer": "She should be tested now, even though she feels well.",
+    "answer": "About 76 per cent",
     "solutionSteps": [
-      "[1 mark] Infected females are often without symptoms, so the infection may stay undetected and lead to complications, or be passed back to the husband. So she too must be tested and, if infected, treated. Correct option: (C)"
+      "[1 mark] Infected but without a complaint: 58 – 14 = 44. 44 ÷ 58 = 0.76, i.e. about 76%. Infected females are often without symptoms, so every partner should be tested. Correct option: (A)"
     ],
-    "finalAnswer": "She should be tested now, even though she feels well.",
+    "finalAnswer": "About 76 per cent",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "RHL-sti-logic"
@@ -287,7 +287,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In each of these cases the pregnancy is a danger to the life of the woman.\nCase | Weeks of pregnancy | Termination advised by\nP | 10 | one registered medical practitioner\nQ | 16 | one registered medical practitioner\nR | 9 | an experienced person who is not registered\nS | 27 | two registered medical practitioners\nWhich case agrees with the MTP (Amendment) Act, 2017, as it is given in the NCERT textbook?",
+    "questionText": "In each of these cases the pregnancy brings a risk of grave injury to the health of the woman.\nCase | Weeks of pregnancy | Termination advised by\nP | 10 | one registered medical practitioner\nQ | 16 | one registered medical practitioner\nR | 9 | an experienced person who is not registered\nS | 27 | two registered medical practitioners\nWhich case agrees with the MTP (Amendment) Act, 2017, as it is given in the NCERT textbook?",
     "options": [
       "Q",
       "S",
@@ -296,7 +296,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     ],
     "answer": "P",
     "solutionSteps": [
-      "[1 mark] Up to 12 weeks the opinion of one registered medical practitioner is enough (P). After 12 and before 24 weeks two must agree (not so in Q). R is illegal, and S is beyond 24 weeks. Correct option: (D)"
+      "[1 mark] Up to 12 weeks the opinion of one registered medical practitioner is enough (P). After 12 and before 24 weeks two must agree (not so in Q). R is illegal, and S is beyond 24 weeks. This follows the NCERT text; the law was changed in 2021. Correct option: (D)"
     ],
     "finalAnswer": "P",
     "isCompetencyBased": true,
@@ -382,7 +382,8 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "Put it into the uterus after the 8-celled stage",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "RHL-embryo-transfer"
   },
   {
     "id": "C12B-LT-RHL-015",
@@ -530,7 +531,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Assertion (A): A woman who uses CuT is not protected by it from HIV.\nReason (R): The copper ions released by CuT lower the fertilising capacity of sperms.",
+    "questionText": "Three groups of women, whose husbands have HIV, were followed for a year.\nMethod used | Pregnancies per 100 women | New HIV infections per 100 women\nnone | 82 | 9\nCuT | 1 | 9\ncondom | 12 | 1\n(The data are imaginary.)\nAssertion (A): CuT prevents pregnancy very well but gives no protection from HIV.\nReason (R): The copper ions released by CuT lower the fertilising capacity of sperms.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -539,7 +540,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. CuT does not protect because it is no barrier to body fluids that carry the virus; the effect of copper on sperms is true but is not the reason. Correct option: (B)"
+      "[1 mark] Both are true. The table shows only 1 pregnancy, but as many HIV infections (9) as without any method. R explains the few pregnancies; it does not explain the lack of protection, which is due to CuT being no barrier to body fluids. Correct option: (B)"
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
@@ -556,7 +557,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Assertion (A): A woman whose oviducts are both blocked can give birth to her own genetic child with the help of IVF.\nReason (R): In IVF the ovum is fertilised in the ampulla of the oviduct.",
+    "questionText": "A clinic compared the success of IVF in two groups of women of the same age.\nOviducts of the woman | Births per 100 embryo transfers into the uterus\nboth open | 38\nboth blocked | 39\n(The data are imaginary.)\nAssertion (A): IVF with transfer into the uterus does not depend on open oviducts.\nReason (R): In IVF the ovum is fertilised by the sperm in the ampulla of the oviduct.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -565,7 +566,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     ],
     "answer": "Assertion (A) is true but Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: her ova are collected and fertilised outside the body, and the embryo is put into the uterus. R is false: in IVF fertilisation takes place outside the body, under simulated conditions in the laboratory. Correct option: (C)"
+      "[1 mark] A is true: the success is the same with open and with blocked oviducts (38 and 39). R is false, and the data also speak against it: in IVF the ovum is fertilised outside the body, under simulated conditions in the laboratory. Correct option: (C)"
     ],
     "finalAnswer": "Assertion (A) is true but Reason (R) is false.",
     "isCompetencyBased": true,
@@ -582,7 +583,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Assertion (A): A hospital in India that uses amniocentesis to test a foetus for Down's syndrome breaks the law.\nReason (R): In India there is a statutory ban on amniocentesis for determining the sex of the foetus.",
+    "questionText": "The register of a clinic in India lists three requests for amniocentesis.\nRequest | Reason given\n1 | an earlier child has Down's syndrome\n2 | both parents carry the allele for sickle-cell anaemia\n3 | the parents have two daughters and want to know the sex of the foetus\nAssertion (A): The clinic must refuse all three requests by law.\nReason (R): In India there is a statutory ban on amniocentesis for determining the sex of the foetus.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -591,7 +592,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     ],
     "answer": "Assertion (A) is false but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is false: amniocentesis to test for certain genetic disorders is allowed. R is true: the ban is on its use for sex-determination, to check female foeticide. Correct option: (D)"
+      "[1 mark] A is false: only request 3 must be refused. Requests 1 and 2 are for finding genetic disorders of the foetus, which is allowed. R is true: the ban is on sex-determination, to check female foeticide. Correct option: (D)"
     ],
     "finalAnswer": "Assertion (A) is false but Reason (R) is true.",
     "isCompetencyBased": true,
@@ -697,12 +698,12 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A woman takes a daily contraceptive pill. In the middle of a pack she forgets it for five days in a row.\n(a) Explain how this can lead to a pregnancy. (1)\n(b) She tells the doctor that she often forgets medicines. Suggest two methods that she need not think of every day and that can be stopped when she wants a child. (1)",
+    "questionText": "A woman takes a daily contraceptive pill. In the middle of a pack she forgets it for five days in a row.\n(a) Explain how this can lead to a pregnancy. (1)\n(b) She tells the doctor that she often forgets medicines. Suggest two methods in which there is no pill to remember and which can be stopped when she wants a child. (1)",
     "solutionSteps": [
       "[1 mark] (a) The level of the hormones from the pill falls, so the pituitary can release FSH and LH again; a follicle may mature and ovulation can take place, and the mucus of the cervix lets sperms pass again.",
-      "[1 mark] (b) Any two (½ each): an IUD (CuT, LNG-20, etc.); an implant under the skin; injections of progestogen; the once-a-week pill Saheli."
+      "[1 mark] (b) Any two (½ each): an IUD (CuT, LNG-20, etc.); an implant under the skin; injections of progestogen (alone or with estrogen)."
     ],
-    "finalAnswer": "(a) Hormone level falls, ovulation may occur. (b) Any two: IUD, implant, injections, Saheli",
+    "finalAnswer": "(a) Hormone level falls, ovulation may occur. (b) Any two: IUD, implant, injections",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "RHL-pill-action"
@@ -723,7 +724,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
       "[½ mark] (a) Up to about week 12 (first trimester): not more than 5 per 1000.",
       "[½ mark] She should see a qualified doctor as early as possible and not wait.",
       "[½ mark] (b) Week 10: one registered medical practitioner; week 16: two registered medical practitioners.",
-      "[½ mark] The risk in week 16 (18 per 1000) is several times that in week 10 (3 per 1000), so the decision needs more care."
+      "[½ mark] The risk in week 16 (18 per 1000) is several times that in week 10 (3 per 1000), so the decision needs more care. This follows the NCERT text; the law was changed in 2021."
     ],
     "finalAnswer": "(a) About week 12; go to a doctor early. (b) One; two, as the risk is much higher",
     "isCompetencyBased": true,
@@ -929,14 +930,14 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The table shows terminations of pregnancy in a district in one year.\nPlace | Terminations | Women with serious complications\nGovernment hospital | 400 | 4\nUntrained persons | 80 | 20\n(The data are imaginary.)\n(a) Compare the risk at the two places by calculation. (1)\n(b) Suggest two steps by which the health department can bring down the second number. (1)\n(c) A woman is 14 weeks pregnant, and the pregnancy endangers her life. What does the law, as given in the NCERT textbook, require? Name one more ground on which it allows a termination. (1)",
+    "questionText": "The table shows terminations of pregnancy in a district in one year.\nPlace | Terminations | Women with serious complications\nGovernment hospital | 400 | 4\nUntrained persons | 80 | 20\n(The data are imaginary.)\n(a) Compare the risk at the two places by calculation. (1)\n(b) Suggest two steps by which the health department can bring down the second number. (1)\n(c) A woman is 14 weeks pregnant, and the pregnancy brings a risk of grave injury to her health. What does the law, as given in the NCERT textbook, require? Name one more ground on which it allows a termination. (1)",
     "solutionSteps": [
       "[1 mark] (a) Hospital: 4 of 400 = 1% (½); untrained persons: 20 of 80 = 25%, i.e. 25 times as high (½).",
       "[1 mark] (b) Any two (½ each): more health centres with trained doctors; information that legal and safe help is available; counselling without blame and with privacy; easy supply of contraceptives; counselling to avoid unprotected coitus; action against illegal practitioners.",
       "[½ mark] (c) Two registered medical practitioners must be of the opinion, formed in good faith, that the ground exists (more than 12 but fewer than 24 weeks).",
-      "[½ mark] Any one: risk of grave injury to her physical or mental health; a substantial risk that the child would be born with serious physical or mental abnormalities."
+      "[½ mark] Any one: risk to her life; a substantial risk that the child would be born with serious physical or mental abnormalities; a pregnancy due to rape. This follows the NCERT text; the law was changed in 2021."
     ],
-    "finalAnswer": "(a) 1% against 25% (b) Trained services, information, counselling, contraceptives (any two) (c) Opinion of two registered practitioners; grave injury to health or serious abnormality of the child",
+    "finalAnswer": "(a) 1% against 25% (b) Trained services, information, counselling, contraceptives (any two) (c) Opinion of two registered practitioners; risk to her life, serious abnormality of the child, or rape",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "variantFamily": "RHL-mtp-rules"
@@ -984,7 +985,8 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     ],
     "finalAnswer": "P: fallopian tube, ZIFT; Q: uterus, IUT; R: wait till it has more than 8 blastomeres, then uterus, IUT",
     "isCompetencyBased": true,
-    "sourcePaper": "LazyTopper"
+    "sourcePaper": "LazyTopper",
+    "variantFamily": "RHL-embryo-transfer"
   },
   {
     "id": "C12B-LT-RHL-040",
@@ -1261,7 +1263,7 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
       "[1 mark] (a) The use of contraceptives doubles, from 33% to 66% (½), while admissions after unsafe terminations fall from 68 to 16 (½).",
       "[1 mark] (b) With contraceptives there are fewer unwanted pregnancies, so fewer women seek a termination, and with advice those who need one go to a qualified doctor.",
       "[1 mark] (c) They do not have the knowledge, the clean instruments or the means to treat bleeding and infection, which can be fatal.",
-      "[1 mark] The opinion of one registered medical practitioner (up to 12 weeks) (½); after the first trimester the risk is much higher and two practitioners must agree (½)."
+      "[1 mark] The opinion of one registered medical practitioner (up to 12 weeks) (½); after the first trimester the risk is much higher and two practitioners must agree (½). This follows the NCERT text; the law was changed in 2021."
     ],
     "finalAnswer": "(a) 33% to 66%; 68 to 16 (b) Fewer unwanted pregnancies, better advice (c) No skill or clean instruments; opinion of one registered practitioner; the risk rises after 12 weeks.",
     "isCompetencyBased": true,
@@ -1365,7 +1367,8 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "number at each step: ova collected 12, zygotes formed 9, embryos with 8 blastomeres 7, blastocysts 4, put into the uterus 1"
+    "diagramDescription": "number at each step: ova collected 12, zygotes formed 9, embryos with 8 blastomeres 7, blastocysts 4, put into the uterus 1",
+    "variantFamily": "RHL-embryo-transfer"
   },
   {
     "id": "C12B-LT-RHL-048B",
@@ -1389,7 +1392,8 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "number at each step: ova collected 12, zygotes formed 9, embryos with 8 blastomeres 7, blastocysts 4, put into the uterus 1"
+    "diagramDescription": "number at each step: ova collected 12, zygotes formed 9, embryos with 8 blastomeres 7, blastocysts 4, put into the uterus 1",
+    "variantFamily": "RHL-embryo-transfer"
   },
   {
     "id": "C12B-LT-RHL-049A",
@@ -1498,15 +1502,15 @@ export const C12B_REPRODUCTIVE_HEALTH_AUTHORED: C12BRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Creating",
-    "questionText": "A clinic wants a chart that leads from the test reports of a couple to a suitable technique.\n(a) Draw a labelled flow chart that begins with 'Reports of the couple' and leads to these four: IUI, GIFT, IVF with embryo transfer, and ICSI. Write at each arrow the condition for taking it. (3)\n(b) Use your chart for this couple: the wife has normal ova, but both her oviducts are blocked; the husband's sperms are very few and weak. (1)\n(c) Why should 'adoption' also be a part of the chart, for all couples? (1)",
+    "questionText": "A clinic wants a chart that leads from the test reports of a couple to a suitable technique.\n(a) Draw a labelled flow chart that begins with 'Reports of the couple' and leads to these four: IUI, GIFT, IVF with embryo transfer, and ICSI. Write at each arrow the condition for taking it. (3)\n(b) Use your chart for this couple: after an illness the wife's ovaries form no ova, but her oviducts are open and her uterus is healthy; the husband's semen is normal. (1)\n(c) Why should 'adoption' also be a part of the chart, for all couples? (1)",
     "solutionSteps": [
       "[2 marks] (a) Diagram: a box 'Reports of the couple' from which arrows lead to four boxes: IUI; GIFT; IVF and embryo transfer; ICSI and embryo transfer (½ for each correct branch).",
       "[1 mark] Labels: conditions at the arrows – IUI: few sperms or no insemination possible, oviducts open, ova formed; GIFT: no ova of her own, oviducts open, uterus healthy, normal sperms of the husband; IVF: ova and sperms normal, oviducts blocked; ICSI: very few or weak sperms.",
-      "[½ mark] (b) ICSI, as very few and weak sperms cannot fertilise the ovum on their own.",
-      "[½ mark] The embryo with more than 8 blastomeres is then put into the uterus (IUT), as the oviducts are blocked.",
+      "[½ mark] (b) GIFT: an ovum of a donor is transferred into her fallopian tube.",
+      "[½ mark] She cannot produce an ovum but can provide a suitable environment for fertilisation by her husband's sperms and for further development.",
       "[1 mark] (c) Any one: the techniques are costly, available in few centres and do not always succeed; many orphaned and destitute children need parents; the law permits adoption, and it is one of the best ways to parenthood."
     ],
-    "finalAnswer": "(a) Flow chart with four branches and their conditions (b) ICSI, then IUT (c) A legal way to parenthood that does not depend on costly techniques and gives a home to a child",
+    "finalAnswer": "(a) Flow chart with four branches and their conditions (b) GIFT with a donor's ovum (c) A legal way to parenthood that does not depend on costly techniques and gives a home to a child",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "solutionFigureSpec": "Flow chart: top box 'Reports of the couple'. Four labelled arrows: (1) 'ova formed, oviducts open; few sperms or insemination not possible' → box 'IUI'; (2) 'no ova of her own; oviducts open, uterus healthy; sperms normal' → box 'GIFT (donor ovum)'; (3) 'ova and sperms normal; oviducts blocked' → box 'IVF', then box 'embryo transfer: up to 8 blastomeres ZIFT (only if an oviduct is open), more than 8 IUT'; (4) 'very few or weak sperms' → box 'ICSI', then the same box 'embryo transfer'. A side box 'legal adoption' joined to the top box."
