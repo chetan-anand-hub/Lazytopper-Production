@@ -35,6 +35,20 @@ const D: Record<string, readonly [string, string]> = {
   "mammary-gland": ["Sectional view of a mammary gland", "Side view. Lobes of alveoli lie in fat. Alveoli open into mammary tubules, the tubules of a lobe join into a mammary duct, which widens into an ampulla and continues as a lactiferous duct to the nipple. The areola is the dark skin round the nipple."],
   "zygote-to-implantation": ["Development of the zygote till implantation", "In order: zygote, 2-celled, 4-celled and 8-celled stages made of blastomeres, morula, then the blastocyst with trophoblast and inner cell mass, and the blastocyst implanted in the endometrium."],
   oogenesis: ["Schematic flow chart of oogenesis", "In foetal life oogonia multiply by mitosis and become primary oocytes, arrested in prophase I. At puberty meiosis I is completed in the tertiary follicle, giving a secondary oocyte and the first polar body. At fertilisation meiosis II is completed, giving the ovum and the second polar body."],
+  // Molecular Basis of Inheritance
+  "lac-on": ["The lac operon in the presence of inducer (switched on)", "Genes p, i, p, o, z, y and a in a row. The i gene gives repressor mRNA and the repressor. The inducer, lactose, fits the repressor and makes it inactive. RNA polymerase transcribes z, y and a into lac mRNA, which is translated into β-galactosidase, permease and transacetylase."],
+  "lac-off": ["The lac operon in the absence of inducer (switched off)", "Genes p, i, p, o, z, y and a in a row. The i gene gives repressor mRNA and the repressor. The repressor binds the operator, so RNA polymerase cannot transcribe z, y and a and no lac mRNA is made."],
+  "lac-off-on": ["The lac operon in the absence and in the presence of inducer", "Two panels with genes p, i, p, o, z, y and a. Without inducer the repressor binds the operator and stops RNA polymerase. With inducer the repressor is inactive, and lac mRNA gives β-galactosidase, permease and transacetylase."],
+  "replication-fork": ["Replicating fork in DNA replication, with the polarity of each strand", "Y-shaped fork with two template strands. On the 3′→5′ template one new strand grows continuously towards the fork, the leading strand. On the 5′→3′ template the new strand is made in short Okazaki fragments away from the fork, the lagging strand. All new strands grow 5′→3′."],
+  "trna-met": ["Clover leaf structure of the charged initiator tRNA", "Clover-leaf tRNA. Methionine is attached at the 3′ amino acid acceptor end, next to the 5′ end. The anticodon loop carries 3′-UAC-5′, paired with the codon 5′-AUG-3′ on the mRNA."],
+  "trna-tyr": ["Clover leaf structure of tRNA for tyrosine", "Clover-leaf tRNA. Tyrosine is attached at the 3′ amino acid acceptor end, next to the 5′ end. The anticodon loop carries 3′-AUG-5′, paired with the codon 5′-UAC-3′ on the mRNA."],
+  "trna-phe": ["tRNA, the adaptor molecule, for phenylalanine", "Clover-leaf tRNA. Phenylalanine is attached at the 3′ amino acid acceptor end, next to the 5′ end. The anticodon loop carries AAA, paired with the codon UUU on the mRNA."],
+  "trna-arg": ["tRNA for the third codon, AGA", "Clover-leaf tRNA. Arginine is attached at the 3′ amino acid acceptor end, next to the 5′ end. The anticodon loop carries 3′-UCU-5′, paired with the codon 5′-AGA-3′ on the mRNA."],
+  "polynucleotide-atg": ["Chemical structure of the polynucleotide chain A-T-G", "Vertical chain with a free phosphate at the 5′ end and a free OH at the 3′ end. Three deoxyribose sugars are joined through phosphate groups by phosphodiester bonds. Adenine, thymine and guanine are attached to the sugars by N-glycosidic bonds."],
+  "transcription-unit-coding": ["Transcription unit with promoter and terminator", "Template strand 3′-TACGTACGTATC-5′ above and coding strand 5′-ATGCATGCATAG-3′ below. The promoter is at the 5′ end of the coding strand and the terminator at its 3′ end, with the structural gene between them."],
+  "transcription-unit-template": ["Transcription unit with promoter and terminator", "Template strand 3′-ATGCATGCATAC-5′ above and coding strand 5′-TACGTACGTATG-3′ below. The promoter is at the 5′ end of the coding strand and the terminator at its 3′ end, with the structural gene between them."],
+  "central-dogma": ["Central dogma in molecular biology", "DNA replicates (loop arrow). An arrow marked transcription leads from DNA to mRNA, and an arrow marked translation from mRNA to protein."],
+  "mrna-processing": ["Post transcriptional processing of hnRNA to mRNA", "hnRNA with exons and introns first gets a cap at its 5′ end (capping), then a poly A tail at its 3′ end (tailing). Splicing removes the introns and joins the exons, giving the mature mRNA."],
 };
 
 const ROWS: Record<string, Record<string, string>> = {
@@ -79,6 +93,24 @@ const ROWS: Record<string, Record<string, string>> = {
     "EXEMP-02-la-4": "1:female-system-functions",
     "EXEMP-02-la-5": "1:mammary-gland",
     "EXEMP-02-sa-9": "1:oogenesis",
+  },
+  "molecular-basis-of-inheritance": {
+    "PYQ-2023-57-1-1-29": "4:lac-off-on",
+    "PYQ-2024-57-2-1-32B": "1:lac-on",
+    "PYQ-2024-57-5-1-26": "5:replication-fork",
+    "PYQ-2024-COMPTT-57-S-1-24": "2:trna-met",
+    "PYQ-2025-57-1-1-33B": "1:lac-on 2:lac-off",
+    "PYQ-2025-57-4-1-24": "4:polynucleotide-atg",
+    "PYQ-2025-COMPTT-57-S-1-24": "1:replication-fork",
+    "PYQ-2025-COMPTT-57-S-1-32B": "6:trna-tyr",
+    "PYQ-2026-57-4-1-23": "1:transcription-unit-coding",
+    "PYQ-2026-57-5-1-23": "1:replication-fork",
+    "PYQ-2026-COMPTT-57-7-1-19": "2:central-dogma",
+    "PYQ-2026-COMPTT-57-7-1-32B": "2:lac-on",
+    "SQP-2025-26-31": "1:transcription-unit-template",
+    "SQP-2026-27-31B": "5:trna-phe",
+    "APQ-2023-24-S1-32B": "2:trna-arg",
+    "EXEMP-05-mqp-la-2-or": "1:mrna-processing",
   },
 };
 

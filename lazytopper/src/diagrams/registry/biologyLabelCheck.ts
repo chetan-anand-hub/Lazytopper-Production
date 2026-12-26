@@ -29,7 +29,7 @@ const PROSE = new Set(
   (
     "a an and any the of in on at to by with from as is are its it each both into for or that this than one two three four five six seven eight ten per be either other all some " +
     "draw drawn drawing diagram diagrammatic diagrams label labelled labels labelling show showing shown marked schematic sectional section structure view l.s t.s transverse longitudinal l s t enlarged " +
-    "neat typical mature young internal named order part parts point points step steps stage stages process through correct correctly above below top bottom beside side"
+    "neat typical mature young internal named order part parts point points step steps stage stages process through correct correctly above below top bottom beside side given gives give which mark attached paired"
   )
     .split(" ")
     .map(stem),
@@ -62,6 +62,13 @@ export const NOT_LABELS: Record<string, readonly [string, string]> = {
   "C12B-PYQ-2026-57-2-1-24": ["wall", "'wall layers' is the group name of the four layers, each labelled"],
   "C12B-CFPQ1-032": ["corner", "the place of each pollen sac; the four corners are drawn"],
   "C12B-CFPQ1-057": ["outer layer group", "'outer layer of cells' is the trophoblast and 'inner group of cells' is the inner cell mass, which is labelled"],
+  "C12B-PYQ-2023-57-1-1-29": ["inactivate", "drawn as the inactive repressor with the inducer bound to it"],
+  "C12B-PYQ-2024-57-2-1-32B": ["gene sequence", "'gene sequence p, i, p, o, z, y, a': the seven genes are drawn and lettered"],
+  "C12B-PYQ-2025-57-1-1-33B": ["gene inactivate transcribe translated", "drawn as the lettered gene i, the inactive repressor, and the arrows Transcription and Translation"],
+  "C12B-PYQ-2026-57-4-1-23": ["end polarity", "the ends and the polarity are drawn as 5′ and 3′"],
+  "C12B-PYQ-2026-57-5-1-23": ["growing", "the way the new strands grow is drawn by their arrowheads"],
+  "C12B-PYQ-2026-COMPTT-57-7-1-32B": ["inactivating", "drawn as the inactive repressor with the inducer bound to it"],
+  "C12B-SQP-2025-26-31": ["end polarity", "the ends and the polarity are drawn as 5′ and 3′"],
 };
 
 /** Every disagreement between a row and its drawings ([] = the drawings are the row's). */
