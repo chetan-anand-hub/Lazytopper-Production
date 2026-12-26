@@ -1,0 +1,252 @@
+@m1 E R 2 b
+w Adjacent nucleotides are joined by 3′-5′ phosphodiester bonds.
+@m2 E R 2 c
+w A nucleoside is a base linked to a sugar; a nucleotide also has a phosphate group.
+@m3 E R 2 c
+w Ribose and deoxyribose are five-carbon sugars (pentoses).
+@m4 E U 2 c
+w A purine always pairing with a pyrimidine keeps the two strands a uniform distance apart.
+@m5 E U 3 c
+w DNA is negatively charged because of its phosphates and histones are positively charged because of lysine and arginine.
+@m6 E U 6 b
+w The promoter lies at the 5′ (upstream) end and the terminator at the 3′ (downstream) end with respect to the coding strand.
+@m7 E U 7 d
+w Sickle-cell anaemia is a molecular disease, is not cured by iron and its trait protects against malaria.
+@m8 M U 7 d
+w AUG codes for methionine alone and is also the initiation codon in prokaryotes and eukaryotes.
+@m9 E R 2 d
+w RNA is taken to be the first genetic material (RNA world).
+@m10 E U 6 b
+w Introns are removed by splicing, so only exons remain in mature mRNA.
+@m11 E R 10 c
+w Chromosome 1 has the most genes (2968) and the Y chromosome the fewest (231).
+@m12 E R 2 d
+w Meselson and Stahl showed semiconservative replication after the double helix model had been proposed.
+@m13 M P 4 b
+w Chain growth needs a free 3′-OH; removing or replacing it stops polymerisation. The 2′ position of deoxyribose carries no OH.
+c Applies the chemistry of chain growth to a proposed modification
+@m14 E U 4 b
+w DNA-dependent DNA polymerase works only in the 5′ → 3′ direction, so one strand must be made in pieces.
+@m15 M U 6 b
+w By itself RNA polymerase catalyses elongation; initiation and termination need the σ and ρ factors.
+@m16 E R 9 b
+w In prokaryotes gene expression is controlled mainly at transcription initiation.
+@m17 M U 9 d
+w Accessory proteins affect RNA polymerase at the promoter and can act as activators or repressors.
+@m18 E R 10 a
+w Chromosome 1 was the last human chromosome to be sequenced (May 2006).
+@m19 E R 2 d
+w RNA acts as messenger, adapter and structural part of ribosomes.
+@m20 M N 2 b
+w A (29%) is not equal to T (17%) and G is not equal to C, so Chargaff's rule fails: the DNA is single stranded.
+c Applies Chargaff's rule to data
+@m21 E R 5 c
+w DNA made on an RNA template is complementary DNA (cDNA).
+@m22 M P 4 d
+w After four generations there are 16 molecules: none has two ¹⁵N strands, 2 are hybrid and 14 are light, a ratio of 0 : 1 : 7.
+c Calculates isotope distribution after four generations
+@m23 E P 6 a
+w The transcript has the same sequence as the coding strand with U in place of T: 5′-AUGAAUG-3′.
+@m24 H U 6 c
+w Transcription begins after the promoter and runs through the structural gene into the terminator region, which is what the key takes.
+@m25 M P 8 b
+w The anticodon is complementary and antiparallel to 5′-AUG-3′, that is 3′-UAC-5′, written 5′-CAU-3′.
+@m26 E R 8 b
+w The amino acid is attached at the 3′ end of tRNA.
+@m27 E R 8 a
+w The small ribosomal subunit binds mRNA first and then the large subunit joins.
+@m28 E U 9 a
+w Lactose (allolactose) binds the repressor and inactivates it, so RNA polymerase can transcribe the operon.
+@v1 1 E U 3
+a1 Histones are positively charged proteins around which negatively charged DNA is wound to form nucleosomes, packing the long DNA into chromatin.
+@v2 2 E U 3
+a1 Euchromatin is loosely packed, stains light and is transcriptionally active.
+a1 Heterochromatin is densely packed, stains dark and is transcriptionally inactive.
+@v3 2 M U 4
+a1 DNA-dependent DNA polymerase adds nucleotides on a DNA template in the 5′ → 3′ direction.
+a1 It also proof-reads: its exonuclease activity removes a wrongly paired nucleotide before synthesis goes on, so it has a dual (polymerising and editing) role.
+@v4 2 E U 4
+a1 DNA polymerase can polymerise only in the 5′ → 3′ direction, and the two template strands are antiparallel, so on the 5′ → 3′ template synthesis is discontinuous.
+a1 The short stretches (Okazaki fragments) are later joined by DNA ligase.
+@v5 2 M P 6
+t Given below is the sequence of coding strand of DNA in a transcription unit
+t 3′ AATGCAGCTATTAGG 5′
+t write the sequence of
+t a) its complementary strand
+t b) the mRNA
+p0
+a1 a) Complementary strand: 5′-TTACGTCGATAATCC-3′.
+a1 b) mRNA: 3′-AAU GCA GCU AUU AGG-5′, that is 5′-GGAUUAUCGACGUAA-3′.
+c Works out complementary and mRNA sequences
+@v6 2 M U 11
+a1 DNA polymorphism is inheritable variation in DNA sequence at a locus occurring in a population with a frequency greater than 0.01; it arises by mutation, mostly in non-coding DNA.
+a1 It is important because it is the basis of genetic mapping of the human genome and of DNA fingerprinting.
+@v7 2 M U 7
+a1 A point mutation in the β-globin gene changes the codon GAG to GUG, so glutamic acid at the sixth position is replaced by valine (HbS).
+a1 Under low oxygen tension the mutant haemoglobin polymerises and the RBCs become sickle shaped, causing sickle-cell anaemia.
+c Explains an abnormal protein from the genetic code
+@v8 2 M U 9
+p2 This happens because the co-ordinated regulation of expression of the sets of genes associated with organ development is disturbed.
+@v9 2 M P 4
+p1 DNA polymerase is highly specific and recognises only deoxyribonucleoside triphosphates.
+p1 So it cannot take up ribonucleotides, however numerous they are.
+@v10 2 E R 4
+p½ Helicase: opens the helix.
+p½ Topoisomerases: remove the supercoiling of DNA.
+p½ Primase: synthesises the RNA primer.
+p½ Telomerase: synthesises the DNA of the telomeric ends of chromosomes.
+@v11 1 E R 1
+a1 Tobacco mosaic virus, QB bacteriophage and HIV (a retrovirus).
+@s1 3 M U 1
+a1 Transformation is the uptake of genetic material from the surroundings that changes the character of the recipient; Griffith saw heat-killed S strain change live R strain into virulent S bacteria.
+a1 He concluded that a transforming principle had passed from the dead to the live bacteria, but did not identify it.
+a1 Later work showed that this principle is DNA, which makes the experiment the first step in identifying DNA as the genetic material.
+@s2 3 M U 1
+a1 Oswald Avery, Colin MacLeod and Maclyn McCarty (1933-44) revealed it.
+a1 They purified proteins, DNA and RNA from heat-killed S cells and tested which could transform live R cells; DNA alone did.
+a1 Proteases and RNases did not stop transformation but DNase did, so the transforming principle is DNA.
+@s3 3 M U 4
+a1 E. coli grown in ¹⁵NH₄Cl incorporated the heavy isotope into its DNA, which could be separated from ¹⁴N DNA by CsCl density gradient centrifugation.
+a1 After shifting to ¹⁴N medium, DNA of the first generation was of hybrid density and after the second generation equal amounts of hybrid and light DNA appeared.
+a1 This showed that each daughter molecule keeps one parental strand: replication is semiconservative.
+@s4 3 M U 6
+a1 A cistron is a segment of DNA coding for a polypeptide.
+a1 Monocistronic: the transcription unit carries one cistron, as in most eukaryotic structural genes.
+a1 Polycistronic: it carries several cistrons, as the z, y and a genes of the lac operon in bacteria.
+@s5 3 E R 10
+a½ The genome has about 3164.7 million bp and about 30,000 genes.
+a½ The average gene has 3000 bases; the largest is dystrophin (2.4 million bases).
+a½ Almost 99.9 per cent of bases are the same in all people, and less than 2 per cent codes for proteins.
+a½ Functions of over 50 per cent of discovered genes are unknown.
+a½ Repeated sequences make up a very large portion of the genome.
+a½ Chromosome 1 has most genes (2968) and Y fewest (231); about 1.4 million SNPs have been identified.
+@s6 3 M U 4
+a1 Opening the whole long DNA at once would need very high energy, so replication occurs within a small opening of the helix.
+a1 This Y-shaped opening is the replication fork, where the two parental strands separate and act as templates.
+a1 The dNTPs serve two purposes: they are the substrates (building blocks), and their two terminal phosphates provide the energy for polymerisation.
+@s7 3 M V 5
+p1 The genetic material of a retrovirus is RNA.
+p1 Before protein synthesis the RNA is reverse transcribed into complementary DNA.
+p1 This flow of information from RNA to DNA is opposite to the central dogma (DNA → RNA → protein), so retroviruses are said not to follow it.
+@s8 2 M P 2
+p1 Length = number of base pairs × distance between consecutive base pairs.
+p1 = 2 × 10⁹ × 0.44 × 10⁻⁹ m = 0.88 m.
+f 0.88 m
+k the printed model answer stops at the product 2 × 10⁹ × 0.44 × 10⁻⁹ /bp; the value is 0.88 m
+c Calculates the length of treated DNA
+@s9 3 M P 3
+p1 Acidic amino acids would make the histones negatively charged, and DNA is also negatively charged.
+p1 The histones could then not hold DNA, so nucleosomes would not form.
+p1 Consequently DNA would not be packaged into chromatin.
+c Predicts the effect of a hypothetical mutation
+@s10 3 M P 1
+p1 RNA is more labile and degrades easily because of the 2′-OH group in its ribose.
+p1 Heating would therefore probably have destroyed the RNA of the heat-killed S strain.
+p1 So it might not have been able to transform the R strain into the virulent form.
+c Predicts the outcome of a changed experiment
+@s11 3 H P 1
+p1 ¹⁵N is not radioactive (it is a heavier isotope), so it cannot be detected the way ³²P is.
+p1 Even a radioactive nitrogen label would enter both the bases of DNA and the amino groups of proteins, appearing both inside the cells and in the supernatant.
+p1 So the use of ¹⁵N would give no conclusive result.
+c Predicts results with a different isotope
+@s12 3 M U 7
+p1 A given nucleotide sequence codes for only one amino acid sequence.
+p1 Many amino acids have more than one codon (degeneracy), so an amino acid sequence can be written as several nucleotide sequences.
+p1 For example, Met-Ile can be AUG AUU, AUG AUC or AUG AUA.
+@s13 2 M V 7
+p1 Yes, the statement is correct: because the code is degenerate, a change in the third base of a codon usually codes for the same amino acid.
+p1 Such a silent mutation does not change the protein or the phenotype.
+@s14 3 M U 9
+p1 A very low level of expression of the lac operon is needed all the time so that some permease is present.
+p1 Permease brings lactose into the cell.
+p1 Without it lactose could not enter to act as inducer, and the operon could never be released from repression.
+@s15 3 M U 10
+a1 The sequence helps locate genes associated with diseases and understand what goes wrong at the molecular level.
+a1 It allows DNA-based diagnosis, prediction of risk and design of treatments, including gene therapy.
+a1 Knowing DNA variations among individuals may lead to new ways to diagnose, treat and some day prevent thousands of disorders.
+@s16 3 M U 10
+a1 The genome project put the number of genes at about 30,000, far below earlier estimates of 80,000 to 1,40,000.
+a1 Complexity does not depend only on gene number: alternative splicing and regulation let one gene give several proteins.
+a1 Less than 2 per cent of the genome codes for proteins; much of the rest is repeated or regulatory sequence.
+@s17 3 M V 10
+a1 Advantages: early diagnosis or prediction of genetic disorders and risks.
+a1 Advantages also include treatment and drugs chosen to suit the person.
+a1 Disadvantages: loss of privacy, discrimination by employers or insurers, anxiety about diseases that may never appear and ethical and social problems.
+@s18 3 M P 11
+p1 No. DNA fingerprinting depends on repetitive sequences such as VNTRs that vary between individuals.
+p1 A bacteriophage has a very small genome made almost entirely of coding sequence, without such repeats.
+p1 So DNA fingerprinting is not done for phages.
+c Judges use of a technique on a new organism
+@s19 2 M P 4
+p1 Polymerisation will stop once a dideoxycytidine nucleotide is added.
+p1 It has no 3′-OH group, so the next nucleotide cannot form a phosphodiester bond with it.
+c Predicts the effect of a modified nucleotide
+@s20 3 M R 2
+p1 They had Chargaff's rule (A = T and G = C).
+p1 They had the X-ray diffraction data of DNA produced by Wilkins and Rosalind Franklin.
+p1 Their own contribution was the double helix model with complementary base pairing, which suggested semiconservative replication and mutation through tautomerism.
+@s21 2 M R 6
+p1 Methylated guanosine cap: helps the mRNA bind to the small ribosomal subunit during initiation of translation.
+p1 Poly-A tail: gives the mRNA longevity; the longer the tail, the longer its life.
+@s22 3 H U 6
+p1 Yes. The functional mRNA of a structural gene need not always contain all of its exons.
+p1 Alternative splicing of exons can be sex-specific, tissue-specific or developmental stage-specific.
+p1 So one gene can code for several isoproteins, without a separate gene for each.
+@s23 3 M U 11
+p1 Tandem repeats give many copies of a sequence that can be detected.
+p1 The number of repeats and their sequence vary greatly between individuals.
+p1 Being individual-specific, they are useful for DNA fingerprinting.
+@l1 5 M U 1
+a1 Hershey and Chase grew one set of bacteriophages with radioactive ³²P (labels DNA) and another with radioactive ³⁵S (labels protein).
+a1 Labelled phages infected E. coli; the viral coats were then removed by blending and the bacteria separated by centrifugation.
+a1 Bacteria infected by ³²P phages were radioactive; those infected by ³⁵S phages were not, the label staying in the supernatant.
+a1 This proved that DNA, not protein, is the genetic material that passes from virus to bacterium.
+a1 If both DNA and protein contained phosphorus and sulphur, both labels would mark both molecules and no conclusion could be drawn.
+@l2 5 M V 2
+a1 A genetic material must replicate, be stable chemically and structurally, allow slow mutation for evolution and express itself as Mendelian characters.
+a1 RNA has a reactive 2′-OH group on every nucleotide, is catalytic and therefore labile and easily degraded.
+a1 DNA lacks the 2′-OH and has thymine in place of uracil, which adds stability.
+a1 DNA is double stranded with complementary strands, which resist change and allow repair.
+a1 RNA mutates faster and can express itself directly, but DNA's stability makes it better for storage, so DNA was chosen and RNA kept for transfer of information.
+@l3 5 E U 6
+a1 The primary transcript (hnRNA) of a eukaryote contains exons and introns and is non-functional.
+a1 Splicing: introns are removed and exons are joined in a defined order.
+a1 Capping: an unusual nucleotide, methyl guanosine triphosphate, is added to the 5′ end.
+a1 Tailing: 200-300 adenylate residues are added at the 3′ end without a template.
+a1 The fully processed mRNA leaves the nucleus for translation.
+@l4 5 M U 8
+a1 Charging of tRNA: amino acids are activated with ATP and linked to their specific tRNA (aminoacylation).
+a1 Initiation: the small ribosomal subunit binds mRNA at the start codon AUG, recognised by the initiator tRNA; the large subunit joins.
+a1 Elongation: charged tRNAs bind codons by their anticodons and the ribosome (with 23S rRNA as ribozyme) forms peptide bonds.
+a1 The ribosome moves codon by codon along the mRNA, lengthening the polypeptide.
+a1 Termination: a release factor binds the stop codon and the polypeptide and ribosome are released; untranslated regions of mRNA help efficient translation.
+@l5 5 M U 9
+a1 An operon is a set of structural genes controlled together by a common promoter and regulatory genes.
+a1 The lac operon has a regulator gene i, a promoter, an operator and structural genes z (β-galactosidase), y (permease) and a (transacetylase).
+a1 Without lactose the repressor made by the i gene binds the operator and blocks RNA polymerase.
+a1 When lactose is present, the inducer (lactose or allolactose) binds the repressor and inactivates it.
+a1 RNA polymerase then transcribes z, y and a, so the operon is inducible.
+@l6 5 M P 11
+a1 DNA fingerprinting can settle the dispute, because each child inherits half its DNA from each parent.
+a1 Principle: it compares repetitive DNA (VNTRs), which differs between individuals and is inherited.
+a1 Steps: isolate DNA from the child, mother and claimed father, cut it with restriction endonucleases and separate the fragments by gel electrophoresis.
+a1 Transfer the fragments to a membrane (Southern blotting), hybridise with a labelled VNTR probe and detect by autoradiography.
+a1 Every band of the child must match a band of the mother or the true father.
+c Applies DNA fingerprinting to a dispute
+@l7 5 M U 10
+a1 Two approaches: identifying all the genes expressed as RNA (Expressed Sequence Tags), or sequencing the whole genome and then assigning functions (Sequence Annotation).
+a1 Total DNA was isolated and broken into random small fragments.
+a1 The fragments were cloned in hosts using vectors such as BAC and YAC.
+a1 They were sequenced with automated sequencers based on Sanger's method.
+a1 The sequences were arranged by overlapping regions with computer programs, annotated and assigned to chromosomes.
+@l8 5 H U 11
+a2 The markers are polymorphic repetitive DNA (satellite DNA), grouped by base composition, length of segment and number of repeating units.
+a1 Variable number of tandem repeats (VNTRs), which are mini-satellites.
+a1 Microsatellites, or short tandem repeats (STRs).
+a1 Other sequence polymorphisms such as single nucleotide polymorphisms (SNPs) can also be used.
+@l9 2 H N 4
+fig Four graphs of radioactivity against molecular size, labelled (a) to (d)
+box 6 9 192 176 546 438
+a1 Graph (a), with two peaks, is correct.
+a1 Without DNA ligase the Okazaki fragments stay unjoined, so the labelled DNA has long continuous (high molecular weight) strands and short (low molecular weight) fragments.
+c Predicts an experimental result from a mutation

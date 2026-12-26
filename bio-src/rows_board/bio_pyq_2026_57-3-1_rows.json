@@ -556,7 +556,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "What did Henking observe in his experiments on insects that led to the discovery of sex chromosome? How did his observation contribute to our understanding of sex determination? 011111111111111111111111111111112",
+  "questionText": "What did Henking observe in his experiments on insects that led to the discovery of sex chromosome? How did his observation contribute to our understanding of sex determination?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -723,9 +723,9 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
-   "[1½ marks] (a) Ova from the wife / a female donor and sperms from the husband / a male donor are collected and induced to form a zygote under simulated conditions in the laboratory; the zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube (ZIFT), and embryos with more than 8 blastomeres into the uterus (IUT).",
+   "[2 marks] (a) Ova from the wife / a female donor and sperms from the husband / a male donor are collected and induced to form a zygote under simulated conditions in the laboratory; the zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube (ZIFT), and embryos with more than 8 blastomeres into the uterus (IUT).",
    "[½ mark] (b) No.",
-   "[1 mark] (b) In IVF fertilisation takes place in the laboratory, outside the female body, whereas in GIFT fertilisation takes place inside the female's body."
+   "[½ mark] (b) In IVF fertilisation takes place in the laboratory, outside the female body, whereas in GIFT fertilisation takes place inside the female's body."
   ],
   "finalAnswer": "Collect gametes, fertilise in vitro, transfer (ZIFT/IUT). GIFT is not IVF since fertilisation is in vivo."
  },
@@ -813,7 +813,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the question that follow : The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other",
+  "questionText": "Read the following passage and answer the question that follow :\nThe data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/minute.\n(a) (i) With reference to the above graph, explain the concentration of nicotine in the blood at 10 minutes.\nOR\n(a) (ii) How will this affect the concentration of carbon monoxide and haem-bound oxygen at 10 minutes?\n(b) How does cigarette smoking result in high blood pressure and increase in heart rate?\n(c) To which class of compounds does nicotine belong? Name one other drug from the same class.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a graph of blood nicotine while smoking",
   "solutionSteps": [
@@ -840,7 +840,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "India is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) (i) Write two features of Biodiversity hotspots.\nOR\n(c) (ii) To which category do sacred groves belong and how do they",
+  "questionText": "Read the following passage and answer the questions that follow :\nIndia is one of the megadiverse countries housing around 8·1 per cent of global species diversity, although its land area is only 2·4 per cent of the world’s land area. Many of the species are highly threatened due to human activities like deforestation, mining and habitat fragmentation. Laws like Wildlife (Protection) Act, 1972 were enacted by the Government of India to preserve our biological wealth. Various conservation measures are being implemented to save the threatened species. The following bar graph shows the number of species conserved under different biodiversity conservation methods. Study the graph and answer the questions.\n(a) Which method conserves the highest number of species? Is it ex situ or in situ conservation?\n(b) Which other methods shown in the diagram are opposite to the one identified by you in question (a)? How are these two conservation approaches different?\n(c) (i) Write two features of Biodiversity hotspots.\nOR\n(c) (ii) To which category do sacred groves belong and how do they help in bio-conservation?",
   "isCompetencyBased": true,
   "competencyReason": "Reads a bar graph of species conserved by method",
   "solutionSteps": [
@@ -875,10 +875,10 @@
    "[½ mark] (i) R strain injected into mice: mice live.",
    "[½ mark] (i) Heat-killed S strain injected into mice: mice live.",
    "[½ mark] (i) Heat-killed S strain + live R strain injected into mice: mice die.",
-   "[½ mark] (i) He recovered living S bacteria from the dead mice.",
-   "[½ mark] (i) Significance: some \"transforming principle\" transferred from the heat-killed S strain enabled the R strain to make a smooth coat and become virulent, due to transfer of the genetic material.",
+   "[½ mark] (i) He recovered living S bacteria from the dead mice. Significance: some \"transforming principle\" transferred from the heat-killed S strain enabled the R strain to make a smooth coat and become virulent, due to transfer of the genetic material.",
    "[½ mark] (ii) Avery, MacLeod and McCarty worked to find the biochemical nature of the transforming principle, purifying biochemicals (proteins, DNA, RNA etc.) from heat-killed S cells to see which could transform R cells.",
-   "[½ mark] (ii) DNA alone from S bacteria transformed R bacteria; proteases and RNases did not affect transformation.",
+   "[½ mark] (ii) DNA alone from S bacteria transformed R bacteria.",
+   "[½ mark] (ii) Proteases (protein digesting) and RNases (RNA digesting) did not affect transformation, so the transforming substance was not protein or RNA.",
    "[½ mark] (ii) DNase did inhibit transformation, so DNA is the hereditary material."
   ],
   "finalAnswer": "Griffith showed a transforming principle; Avery, MacLeod and McCarty showed it is DNA."
@@ -896,7 +896,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The following questions are based on haemophilia.\n(i) Work out the crosses between :\n(I) Normal female and Haemophilic male\n(II) Carrier female and Normal male\n(III) Carrier female and Haemophilic male\n(ii) Write the conclusions you draw from these crosses. Comment on the type of inheritance of the disease. (Use : X – Normal, Xh – Haemophilic)",
+  "questionText": "The following questions are based on haemophilia.\n(i) Work out the crosses between :\n(I) Normal female and Haemophilic male\n(II) Carrier female and Normal male\n(III) Carrier female and Haemophilic male\n(ii) Write the conclusions you draw from these crosses. Comment on the type of inheritance of the disease. (Use : X – Normal, Xʰ – Haemophilic)",
   "isCompetencyBased": true,
   "competencyReason": "Works out three haemophilia crosses and draws conclusions",
   "solutionSteps": [
@@ -922,7 +922,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "Explain any two basic principles/core techniques on which biotechnology is based.\n(ii) Describe any three key tools used in Recombinant DNA technology.",
+  "questionText": "(i) Explain any two basic principles/core techniques on which biotechnology is based.\n(ii) Describe any three key tools used in Recombinant DNA technology.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -945,7 +945,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "‘‘Early and accurate diagnosis of diseases is vital in medical technology.’’\n(i) Name the conventional methods of diagnosis and their disadvantages.\n(ii) Which three diagnostic techniques have been developed through Biotechnology? Explain how each one helps in detecting diseases.",
+  "questionText": "“Early and accurate diagnosis of diseases is vital in medical technology.”\n(i) Name the conventional methods of diagnosis and their disadvantages.\n(ii) Which three diagnostic techniques have been developed through Biotechnology? Explain how each one helps in detecting diseases.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -994,7 +994,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "Draw a labelled two-celled structure of male gametophyte of an angiosperm.\n(ii) Name the three layers that surround the cytoplasm of a male gametophyte starting from innermost to outermost layer.\n(iii) Which organic material makes the outermost layer? Mention its advantage.\n(iv) Why is the outermost layer of male gametophyte not continuous?",
+  "questionText": "(i) Draw a labelled two-celled structure of male gametophyte of an angiosperm.\n(ii) Name the three layers that surround the cytoplasm of a male gametophyte starting from innermost to outermost layer.\n(iii) Which organic material makes the outermost layer? Mention its advantage.\n(iv) Why is the outermost layer of male gametophyte not continuous?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [

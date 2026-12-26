@@ -1,0 +1,1125 @@
+{
+ "rows": {
+  "10": [
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-6",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q6 (MCQ)",
+    "qNo": "Q6 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "In virus-infected plants the meristematic tissues in both apical and axillary buds are free of virus because:",
+    "options": [
+     "the dividing cells are virus resistant",
+     "meristems have anti viral compounds",
+     "the cell division of meristems are faster than the rate of viral multiplication",
+     "Viruses cannot multiply within meristem cell (s)."
+    ],
+    "answer": "C",
+    "finalAnswer": "the cell division of meristems are faster than the rate of viral multiplication",
+    "solutionSteps": [
+     "[1 mark] Meristems divide faster than the virus can multiply, so they stay virus-free. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-12",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q12 (MCQ)",
+    "qNo": "Q12 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "The term ‘totipotency’ refers to the capacity of a:",
+    "options": [
+     "cell to generate whole plant",
+     "bud to generate whole plant",
+     "seed to germinate",
+     "cell to enlarge in size."
+    ],
+    "answer": "A",
+    "finalAnswer": "cell to generate whole plant",
+    "solutionSteps": [
+     "[1 mark] Totipotency is the capacity of a cell to generate a whole plant. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-13",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q13 (MCQ)",
+    "qNo": "Q13 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Given below are a few statements regarding somatic hybridization.\nChoose the correct statements.\n(i) protoplasts of different cells of the same plant are fused\n(ii) protoplasts from cells of different species can be fused\n(iii) treatment of cells with cellulase and pectinase is mandatory\n(iv) the hybrid protoplast contains characters of only one parental protoplast.",
+    "options": [
+     "(i) and (iii)",
+     "(i) and (ii)",
+     "(i) and (iv)",
+     "(ii) and (iii)"
+    ],
+    "answer": "D",
+    "finalAnswer": "(ii) and (iii)",
+    "solutionSteps": [
+     "[1 mark] Protoplasts from different species can be fused, and cellulase and pectinase treatment is needed to remove the cell walls: (ii) and (iii). (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-14",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q14 (MCQ)",
+    "qNo": "Q14 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "An explant is:",
+    "options": [
+     "dead plant",
+     "part of the plant",
+     "part of the plant used in tissue culture",
+     "part of the plant that expresses a specific gene."
+    ],
+    "answer": "C",
+    "finalAnswer": "part of the plant used in tissue culture",
+    "solutionSteps": [
+     "[1 mark] An explant is any part of a plant taken out and grown in a test tube under sterile conditions. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-17",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q17 (MCQ)",
+    "qNo": "Q17 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Micro-propagation is:",
+    "options": [
+     "propagation of microbes in vitro",
+     "propagation of plants in vitro",
+     "propagation of cells in vitro",
+     "growing plants on smaller scale."
+    ],
+    "answer": "B",
+    "finalAnswer": "propagation of plants in vitro",
+    "solutionSteps": [
+     "[1 mark] Micropropagation is the production of thousands of plants through tissue culture (in vitro). (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-18",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q18 (MCQ)",
+    "qNo": "Q18 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "Protoplast is:",
+    "options": [
+     "another name for protoplasm",
+     "an animal cell",
+     "a plant cell without a cell wall",
+     "a plant cell."
+    ],
+    "answer": "C",
+    "finalAnswer": "a plant cell without a cell wall",
+    "solutionSteps": [
+     "[1 mark] A protoplast is a plant cell whose cell wall has been removed. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-mcq-19",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q19 (MCQ)",
+    "qNo": "Q19 (MCQ)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "To isolate protoplast, one needs:",
+    "options": [
+     "pectinase",
+     "cellulase",
+     "both pectinase and cellulase",
+     "chitinase."
+    ],
+    "answer": "C",
+    "finalAnswer": "both pectinase and cellulase",
+    "solutionSteps": [
+     "[1 mark] The plant cell wall has cellulose and pectin, so both cellulase and pectinase are needed. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; key from leep417; explanation written by us; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-vsa-6",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q6 (VSA)",
+    "qNo": "Q6 (VSA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "Fill in the blanks Tomato cell Potato cell (Cell wall digesting enzyme) Fusion I II Name of the process III Name of the plants IV Term used to denote such plants",
+    "finalAnswer": "I: Cellulase (with pectinase). II: Somatic hybridisation. III: Pomato. IV: Somatic hybrids.",
+    "keyNote": "Official CBSE key differs: The printed Exemplar answer gives \"Potato\" for III; the plant obtained from tomato and potato protoplasts is the pomato.",
+    "solutionSteps": [
+     "[½ mark] I: Cellulase (with pectinase).",
+     "[½ mark] II: Somatic hybridisation.",
+     "[½ mark] III: Pomato. (authored)",
+     "[½ mark] IV: Somatic hybrids."
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "figure": "Flow diagram of somatic hybridisation between a tomato cell and a potato cell with blanks I to IV",
+    "figurePage": 5,
+    "notes": "marks set by us; printed model answer (leep418) with added steps marked authored; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-vsa-9",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q9 (VSA)",
+    "qNo": "Q9 (VSA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Why are plants obtained by protoplast culture called somatic hybrids?",
+    "finalAnswer": "They are not formed by fusion of gametes but from the fusion of isolated protoplasts of two somatic (body) cells. The hybrid protoplast is then cultured into a whole plant, hence a somatic hybrid.",
+    "solutionSteps": [
+     "[1 mark] They are not formed by fusion of gametes but from the fusion of isolated protoplasts of two somatic (body) cells. (authored)",
+     "[1 mark] The hybrid protoplast is then cultured into a whole plant, hence a somatic hybrid. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-vsa-10",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q10 (VSA)",
+    "qNo": "Q10 (VSA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Remembering",
+    "questionText": "What is protoplast fusion?",
+    "finalAnswer": "Protoplasts obtained from two different cells, after their cell walls are removed, fuse to form a hybrid protoplast; this is protoplast fusion.",
+    "solutionSteps": [
+     "[2 marks] Protoplasts obtained from two different cells, after their cell walls are removed, fuse to form a hybrid protoplast; this is protoplast fusion."
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer from the printed model answer (leep418); from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-vsa-11",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q11 (VSA)",
+    "qNo": "Q11 (VSA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Why is it easier to culture meristems compared to permanent tissues?",
+    "finalAnswer": "Meristem cells are undifferentiated and actively dividing, so they grow readily in culture; permanent cells must first dedifferentiate. Meristems also divide faster than viruses multiply, so virus-free plants are obtained.",
+    "solutionSteps": [
+     "[1 mark] Meristem cells are undifferentiated and actively dividing, so they grow readily in culture; permanent cells must first dedifferentiate. (authored)",
+     "[1 mark] Meristems also divide faster than viruses multiply, so virus-free plants are obtained. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-vsa-16",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q16 (VSA)",
+    "qNo": "Q16 (VSA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Evaluating",
+    "questionText": "Would it be wrong to call plants obtained through micro-propagation as ‘clones’? Comment.",
+    "finalAnswer": "No. They are produced by mitotic multiplication from the cells of a single parent plant. They are genetically identical to the parent and to one another, which is what a clone is.",
+    "solutionSteps": [
+     "[1 mark] No. They are produced by mitotic multiplication from the cells of a single parent plant. (authored)",
+     "[1 mark] They are genetically identical to the parent and to one another, which is what a clone is. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-vsa-17",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q17 (VSA)",
+    "qNo": "Q17 (VSA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "How is a somatic hybrid different from a hybrid?",
+    "finalAnswer": "A hybrid is produced by sexual crossing, by fusion of gametes of two parents. A somatic hybrid is produced by fusing protoplasts of two somatic cells and culturing the fused cell into a plant.",
+    "solutionSteps": [
+     "[1 mark] A hybrid is produced by sexual crossing, by fusion of gametes of two parents. (authored)",
+     "[1 mark] A somatic hybrid is produced by fusing protoplasts of two somatic cells and culturing the fused cell into a plant. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-sa-10",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q10 (SA)",
+    "qNo": "Q10 (SA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "It is easier to culture plant cells in vitro as compared to animal cells. Why?",
+    "finalAnswer": "Plant cells are totipotent: a single cell or explant can regenerate a whole plant. Differentiated plant cells dedifferentiate easily and need a relatively simple medium of sucrose, salts, vitamins, amino acids and growth regulators. Most animal cells lose this ability after differentiation, need a complex medium with growth factors and divide only a limited number of times.",
+    "solutionSteps": [
+     "[1 mark] Plant cells are totipotent: a single cell or explant can regenerate a whole plant. (authored)",
+     "[1 mark] Differentiated plant cells dedifferentiate easily and need a relatively simple medium of sucrose, salts, vitamins, amino acids and growth regulators. (authored)",
+     "[1 mark] Most animal cells lose this ability after differentiation, need a complex medium with growth factors and divide only a limited number of times. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-sa-11",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q11 (SA)",
+    "qNo": "Q11 (SA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "The culture medium (nutrient medium) can be referred to as a ‘highly enriched laboratory soil. Justify the statement.",
+    "finalAnswer": "The medium supplies a carbon source such as sucrose, inorganic salts, vitamins and amino acids. It also has growth regulators such as auxins and cytokinins. Like a rich soil, but sterile and in exactly known amounts, it gives the explant everything needed to grow.",
+    "solutionSteps": [
+     "[1 mark] The medium supplies a carbon source such as sucrose, inorganic salts, vitamins and amino acids. (authored)",
+     "[1 mark] It also has growth regulators such as auxins and cytokinins. (authored)",
+     "[1 mark] Like a rich soil, but sterile and in exactly known amounts, it gives the explant everything needed to grow. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-sa-12",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q12 (SA)",
+    "qNo": "Q12 (SA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Is there any relationship between dedifferentiation and the higher degree of success achieved in plant tissue culture experiments?",
+    "finalAnswer": "Yes. Dedifferentiation is the regaining of the capacity to divide by mature cells. It allows cells of an explant to form a mass of dividing cells (callus). These then redifferentiate into shoots and roots, so tissues that dedifferentiate readily give more successful cultures.",
+    "solutionSteps": [
+     "[1 mark] Yes. Dedifferentiation is the regaining of the capacity to divide by mature cells. (authored)",
+     "[1 mark] It allows cells of an explant to form a mass of dividing cells (callus). (authored)",
+     "[1 mark] These then redifferentiate into shoots and roots, so tissues that dedifferentiate readily give more successful cultures. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-sa-13",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q13 (SA)",
+    "qNo": "Q13 (SA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "“Give me a living cell of any plant and I will give you a thousand plants of the same type” Is this only a slogan or is it scientifically possible? Write your comments and justify them.",
+    "finalAnswer": "It is scientifically possible, because of totipotency: a living plant cell can give rise to a whole plant. An explant cultured aseptically on a suitable nutrient medium with growth regulators multiplies and regenerates plantlets. By micropropagation thousands of genetically identical plants can be produced in a short time.",
+    "solutionSteps": [
+     "[1 mark] It is scientifically possible, because of totipotency: a living plant cell can give rise to a whole plant. (authored)",
+     "[1 mark] An explant cultured aseptically on a suitable nutrient medium with growth regulators multiplies and regenerates plantlets. (authored)",
+     "[1 mark] By micropropagation thousands of genetically identical plants can be produced in a short time. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-sa-15",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q15 (SA)",
+    "qNo": "Q15 (SA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Plants raised through tissue cultures are clones of the ‘parent’ plant. Discuss the utility of these plants.",
+    "finalAnswer": "Very large numbers of plants are obtained in a short time by micropropagation (for example tomato, banana and apple). They are genetically identical to the parent, so its desirable characters are preserved. Virus-free plants can be recovered from diseased ones by culturing meristems (banana, sugarcane, potato).",
+    "solutionSteps": [
+     "[1 mark] Very large numbers of plants are obtained in a short time by micropropagation (for example tomato, banana and apple). (authored)",
+     "[1 mark] They are genetically identical to the parent, so its desirable characters are preserved. (authored)",
+     "[1 mark] Virus-free plants can be recovered from diseased ones by culturing meristems (banana, sugarcane, potato). (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-sa-20",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q20 (SA)",
+    "qNo": "Q20 (SA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "C",
+    "marks": 3,
+    "format": "SA",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "What are the physical barriers of a cell in the protoplast fusion experiment? How are the barriers overcome?",
+    "finalAnswer": "The cell wall is the most important physical barrier to protoplast fusion. It is overcome by digesting the wall with the enzymes cellulase and pectinase. This releases the naked protoplast, surrounded only by the cell membrane, which can then be fused.",
+    "solutionSteps": [
+     "[1 mark] The cell wall is the most important physical barrier to protoplast fusion.",
+     "[1 mark] It is overcome by digesting the wall with the enzymes cellulase and pectinase.",
+     "[1 mark] This releases the naked protoplast, surrounded only by the cell membrane, which can then be fused."
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; answer from the printed model answer (leep418); from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-la-3",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q3 (LA)",
+    "qNo": "Q3 (LA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "What are the advantages of tissue culture methods over conventional method of plant breeding in crop improvement programmes?",
+    "finalAnswer": "Thousands of plants can be raised from a small explant in a short time and limited space, throughout the year. The plants are genetically identical to the parent, keeping its desirable characters. Virus-free plants can be obtained from meristem culture. Plants that multiply slowly or set few viable seeds can be propagated. Somatic hybridisation combines characters of plants that cannot be crossed sexually, as in the pomato.",
+    "solutionSteps": [
+     "[1 mark] Thousands of plants can be raised from a small explant in a short time and limited space, throughout the year. (authored)",
+     "[1 mark] The plants are genetically identical to the parent, keeping its desirable characters. (authored)",
+     "[1 mark] Virus-free plants can be obtained from meristem culture. (authored)",
+     "[1 mark] Plants that multiply slowly or set few viable seeds can be propagated. (authored)",
+     "[1 mark] Somatic hybridisation combines characters of plants that cannot be crossed sexually, as in the pomato. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   },
+   {
+    "id": "C12B-EXEMP-10-fp-la-7",
+    "source": "ncert-exemplar",
+    "sourceDoc": "NCERT Exemplar Biology Class 12, Ch 10, Q7 (LA)",
+    "qNo": "Q7 (LA)",
+    "chapter": "Chapter-10: Biotechnology and its Applications",
+    "subtopic": "Biotechnology in agriculture: tissue culture",
+    "inSyllabus2026_27": true,
+    "section": "E",
+    "marks": 5,
+    "format": "LA",
+    "difficulty": "Medium",
+    "bloomSkill": "Understanding",
+    "questionText": "Discuss how the property of plant cell totipotency has been utilised for plant propagation and improvement",
+    "finalAnswer": "Totipotency is the capacity of a cell or explant to grow into a whole plant. An explant cultured in sterile nutrient medium with sucrose, salts, vitamins, amino acids and growth regulators gives many plantlets (micropropagation). The resulting plants are genetically identical (somaclones); tomato, banana and apple are produced commercially. Meristem culture gives healthy, virus-free plants from diseased ones. Protoplast fusion gives somatic hybrids that combine characters of two varieties or species, such as the pomato.",
+    "solutionSteps": [
+     "[1 mark] Totipotency is the capacity of a cell or explant to grow into a whole plant. (authored)",
+     "[1 mark] An explant cultured in sterile nutrient medium with sucrose, salts, vitamins, amino acids and growth regulators gives many plantlets (micropropagation). (authored)",
+     "[1 mark] The resulting plants are genetically identical (somaclones); tomato, banana and apple are produced commercially. (authored)",
+     "[1 mark] Meristem culture gives healthy, virus-free plants from diseased ones. (authored)",
+     "[1 mark] Protoplast fusion gives somatic hybrids that combine characters of two varieties or species, such as the pomato. (authored)"
+    ],
+    "isCompetencyBased": false,
+    "competencyReason": "Explanation or recall of textbook content",
+    "notes": "marks set by us; no model answer printed in leep418; written by us from the NCERT text; from the old food-production chapter; tissue culture is kept under biotechnology applications"
+   }
+  ]
+ },
+ "aside": {
+  "bio_exemplar_old09_rows.json": [
+   {
+    "id": "C12B-EXEMP-x09-mcq-1",
+    "qNo": "MCQ 1",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q1 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "The chances of contacting bird flu from a properly cooked (above 100°C) chicken and egg are:",
+    "options": [
+     "very high",
+     "high",
+     "moderate",
+     "negligible"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-2",
+    "qNo": "MCQ 2",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q2 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "A group of animals which are related by descent and share many similarities are referred to as:",
+    "options": [
+     "breed",
+     "race",
+     "variety",
+     "species"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-3",
+    "qNo": "MCQ 3",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q3 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Inbreeding is carried out in animal husbandry because it:",
+    "options": [
+     "increases vigour",
+     "improves the breed",
+     "increases heterozygosity",
+     "increases homozygosity"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-4",
+    "qNo": "MCQ 4",
+    "page": 1,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q4 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Sonalika and Kalyan Sona are varieties of:",
+    "options": [
+     "wheat",
+     "rice",
+     "millet",
+     "tobacco"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-5",
+    "qNo": "MCQ 5",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q5 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Which one of the following is not a fungal disease?",
+    "options": [
+     "Rust of wheat",
+     "Smut of Bajra",
+     "Black rot of crucifers",
+     "Red rot of sugarcane"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-7",
+    "qNo": "MCQ 7",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q7 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Several South Indian states raise 2-3 crops of rice annually. The agronomic feature that makes this possible is because of",
+    "options": [
+     "shorter rice plant",
+     "better irrigation facilities",
+     "early yielding rice variety",
+     "disease resistant rice variety."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-8",
+    "qNo": "MCQ 8",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q8 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Which one of the following combination would a sugarcane farmer look for in the sugarcane crop?",
+    "options": [
+     "Thick stem, long internodes, high sugar content and disease resistant",
+     "Thick stem, high sugar content and profuse flowering",
+     "Thick stem, short internodes, high sugar content, disease resistant",
+     "Thick stem, low sugar, conten, disease resistant"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-9",
+    "qNo": "MCQ 9",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q9 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Fungicides and antibiotics are chemicals that:",
+    "options": [
+     "enhance yield and disease resistance",
+     "kill pathogenic fungi and bacteria, respectively",
+     "kill all pathogenic microbes",
+     "kill pathogenic bacteria and fungi respectively."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-10",
+    "qNo": "MCQ 10",
+    "page": 2,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q10 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Use of certain chemicals and radiation to change the base sequences of genes of crop plants is termed:",
+    "options": [
+     "recombinant DNA technology",
+     "transgenic mechanism",
+     "mutation breeding",
+     "gene therapy."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-11",
+    "qNo": "MCQ 11",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q11 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "The scientific process by which crop plants are enriched with certain desirable nutrients is called:",
+    "options": [
+     "crop protection",
+     "breeding",
+     "bio-fortification",
+     "bio-remediation."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-15",
+    "qNo": "MCQ 15",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q15 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "The biggest constraint of plant breeding is:",
+    "options": [
+     "availability of desirable gene in the crop and its wild relatives",
+     "infrastructure",
+     "trained manpower",
+     "transfer of genes from unrelated sources."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-16",
+    "qNo": "MCQ 16",
+    "page": 3,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q16 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Lysine and tryptophan are:",
+    "options": [
+     "proteins",
+     "non-essential amino acids",
+     "essential amino acids",
+     "aromatic amino acids."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-20",
+    "qNo": "MCQ 20",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q20 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Which one of the following is a marine fish:",
+    "options": [
+     "Rohu",
+     "Hilsa",
+     "Catla",
+     "Common Carp."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-21",
+    "qNo": "MCQ 21",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q21 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Which one of the following products of apiculture is used in cosmetics and polishes:",
+    "options": [
+     "honey",
+     "propolis",
+     "wax",
+     "Royal jelly"
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-22",
+    "qNo": "MCQ 22",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q22 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "More than 70 per cent of livestock population is found in:",
+    "options": [
+     "Denmark",
+     "India",
+     "China",
+     "India and China."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-23",
+    "qNo": "MCQ 23",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q23 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "The agriculture sector of India employs about:",
+    "options": [
+     "50 per cent of the population",
+     "70 per cent of the population",
+     "30 per cent of the population",
+     "60 per cent of the population."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-24",
+    "qNo": "MCQ 24",
+    "page": 4,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q24 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "33 percent of India’s Gross Domestic Product comes from",
+    "options": [
+     "Industry",
+     "Agriculture",
+     "Export",
+     "Small-scale cottage industries."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-mcq-25",
+    "qNo": "MCQ 25",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q25 (MCQ)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "A collection of all the alleles of all the genes of a crop plant is called:",
+    "options": [
+     "germplasm collection",
+     "protoplasm collection",
+     "herbarium",
+     "somaclonal collection."
+    ]
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-1",
+    "qNo": "VSA 1",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q1 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Millions of chicken were killed in West Bengal, Assam, Orissa and Maharashtra recently. What was the reason?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-2",
+    "qNo": "VSA 2",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q2 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Can gamma rays used for crop improvement programmes prove to be harmful for health? Discuss."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-3",
+    "qNo": "VSA 3",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q3 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "In animal husbandry, if two closely related animals are mated for a few generations, it results in loss of fertility and vigour. Why is this so?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-4",
+    "qNo": "VSA 4",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q4 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "In the area of plant breeding, it is important not only to preserve the seeds of the variety being cultivated, but also to preserve all its wild relatives. Explain with a suitable example."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-5",
+    "qNo": "VSA 5",
+    "page": 5,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q5 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Name a man-made cereal? Trace how it was developed and where is it used?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-7",
+    "qNo": "VSA 7",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q7 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "A few statements are given below followed by a set of terms in a box. Pick the correct term and write it against the appropriate statement\na. Mating of closely related individuals within the same breed\nb. Mating of animals of same breed but having no common ancestors on either side for 4-6 generations\nc. Mating of animals of two different species\nd. Breeding of animals belonging to different breeds\n(i) Cross breeding, (ii) Inter-specific hybridization,\n(iii) Out breeding, (iv) Out crossing, (v) Inbreeding"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-8",
+    "qNo": "VSA 8",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q8 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What is meant by ‘hidden hunger’?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-12",
+    "qNo": "VSA 12",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q12 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Why are proteins synthesised from Spirulina called single cell proteins?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-13",
+    "qNo": "VSA 13",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q13 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "A person who is allergic to pulses was advised to take a capsule of Spirulina daily. Give the reasons for the advise."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-14",
+    "qNo": "VSA 14",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q14 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What is aquaculture? Give example of an animal that can be multiplied by aquaculture."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-15",
+    "qNo": "VSA 15",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q15 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What are the duties of a veterinary doctor in management of a poultry farm?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-18",
+    "qNo": "VSA 18",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q18 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What is emasculation? Why and when is it done?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-19",
+    "qNo": "VSA 19",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q19 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Discuss the two main limitations of plant hybridization programme."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-20",
+    "qNo": "VSA 20",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q20 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Interspecific crosses are rare in nature and intergeneric crosses almost unknown. Why?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-21",
+    "qNo": "VSA 21",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q21 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Differentiate between pisciculture and aquaculture."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-22",
+    "qNo": "VSA 22",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q22 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Give two important contributions of Dr. M. S. Swaminathan."
+   },
+   {
+    "id": "C12B-EXEMP-x09-vsa-23",
+    "qNo": "VSA 23",
+    "page": 6,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q23 (VSA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "The term ‘desirable trait’ can mean different things for different plants. Justify the statement with suitable examples."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-1",
+    "qNo": "SA 1",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q1 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "You are planning to set up a Dairy Farm. Describe the various aspects you would consider before you start the venture."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-2",
+    "qNo": "SA 2",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q2 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "It is said, that diseases are spreading faster due to globalisation and increased movement of people. Justify the statement taking the example of H5N1 virus."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-3",
+    "qNo": "SA 3",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q3 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Explain the concept of the Blue Revolution."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-4",
+    "qNo": "SA 4",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q4 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "A farmer was facing the problem of low yield from his farm. He was advised to keep a beehive in the vicinity. Why? How would the beehive help in enhancing yield?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-5",
+    "qNo": "SA 5",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q5 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Life style diseases are increasing alarmingly in India. We are also dealing with large scale malnutrition in the population. Is there any method by which we can address both of these problems together?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-6",
+    "qNo": "SA 6",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q6 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "How can we improve the success rate of fertilisation during artificial insemination in animal husbandry programmes?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-7",
+    "qNo": "SA 7",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q7 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What is meant by germplasm collection? What are its benefits?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-8",
+    "qNo": "SA 8",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q8 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Name the improved characteristics of wheat that helped India to achieve green revolution."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-9",
+    "qNo": "SA 9",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q9 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Suggest some of the features of plants that will prevent insect and pest infestation"
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-14",
+    "qNo": "SA 14",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q14 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What is the difference between a breed and a species? Give an example for each category."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-16",
+    "qNo": "SA 16",
+    "page": 7,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q16 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Discuss the importance of testing of new plant varieties in a geographically vast country like India."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-17",
+    "qNo": "SA 17",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q17 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Define the term ‘stress’ for plants. Discuss briefly the two types of stress encountered by plants."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-18",
+    "qNo": "SA 18",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q18 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Discuss natural selection and artificial selection. What are the implications of the latter on the process of evolution?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-19",
+    "qNo": "SA 19",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q19 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Discuss briefly how pure lines are created in animal husbandry."
+   },
+   {
+    "id": "C12B-EXEMP-x09-sa-21",
+    "qNo": "SA 21",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q21 (SA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Give few examples of biofortified crops. What benefits do they offer to the society?"
+   },
+   {
+    "id": "C12B-EXEMP-x09-la-1",
+    "qNo": "LA 1",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q1 (LA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "You are a Botanist working in the area of plant breeding. Describe the various steps that you will undertake to release a new variety."
+   },
+   {
+    "id": "C12B-EXEMP-x09-la-2",
+    "qNo": "LA 2",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q2 (LA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "(a) The shift from grain to meat diets creates more demands for cereals. Why?\n(b) A 250 kg cow produces 200 g of protein per day but 250 g of Methylophillus methylotrophus can produce 25 tonnes of protein Name this emerging area of research. Explain its benefits."
+   },
+   {
+    "id": "C12B-EXEMP-x09-la-4",
+    "qNo": "LA 4",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q4 (LA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "‘Modern methods of breeding animals and plants can alleviate the global food shortage’. Comment on the statement and give suitable examples."
+   },
+   {
+    "id": "C12B-EXEMP-x09-la-5",
+    "qNo": "LA 5",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q5 (LA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "Does apiculture offer multiple advantages to farmers? List its advantages if it is located near a place of commercial flower cultivation."
+   },
+   {
+    "id": "C12B-EXEMP-x09-la-6",
+    "qNo": "LA 6",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q6 (LA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "(a) Mutations are beneficial for plant breeding. Taking an example, justify the statement.\n(b) Discuss briefly the technology that made us self-sufficient in food production."
+   },
+   {
+    "id": "C12B-EXEMP-x09-la-8",
+    "qNo": "LA 8",
+    "page": 8,
+    "sourceDoc": "NCERT Exemplar Biology Class 12, old Ch 9, Q8 (LA)",
+    "reason": "Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus",
+    "questionText": "What are three options to increase food production? Discuss each giving the salient features, merits and demerits."
+   }
+  ]
+ },
+ "boxes": {
+  "C12B-EXEMP-10-fp-vsa-6": {
+   "pdf": "leep409.pdf",
+   "figures": [
+    {
+     "page": 5,
+     "bbox": [
+      133.0,
+      492.0,
+      389.0,
+      733.0
+     ]
+    }
+   ],
+   "reviewed": false,
+   "note": "crop proposed by BIO-EXTRACT-3"
+  }
+ }
+}

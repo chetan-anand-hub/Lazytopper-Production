@@ -98,7 +98,7 @@
   "format": "MCQ",
   "difficulty": "Easy",
   "bloomSkill": "Applying",
-  "questionText": "In Pisum sativum, the flower colour may be violet (V) or white (v). What proportion of the offspring in a cross of ‘VV’  ‘vv’ would be expected to be violet?",
+  "questionText": "In Pisum sativum, the flower colour may be violet (V) or white (v). What proportion of the offspring in a cross of ‘VV’ × ‘vv’ would be expected to be violet?",
   "isCompetencyBased": true,
   "competencyReason": "Predicts offspring of a stated cross",
   "options": [
@@ -601,7 +601,7 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
-   "[2 marks] Any two differences (1 each), grazing vs detritus food chain: starts from producers / starts from detritus (dead organic matter) and decomposers; major conduit for energy flow in aquatic ecosystems / in terrestrial ecosystems; a smaller fraction of energy flows through it / a larger fraction."
+   "[2 marks] Any two differences (1 each), grazing vs detritus food chain: starts from producers / starts from detritus (dead organic matter) and decomposers; major conduit for energy flow in aquatic ecosystems / in terrestrial ecosystems; in terrestrial ecosystems a smaller fraction of energy flows through it / a larger fraction."
   ],
   "finalAnswer": "The grazing chain starts with producers and dominates in water; the detritus chain starts with dead matter and dominates on land."
  },
@@ -828,7 +828,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Read the following passage and answer the questions that follow : We know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) (i) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\n(b) (ii) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
+  "questionText": "Read the following passage and answer the questions that follow :\nWe know that plasmids and bacteriophages are the most commonly used vectors in biotechnology experiments. If we can link an alien piece of DNA to the plasmid DNA, the alien DNA can be multiplied equal to the copy number of the plasmid. Engineered vectors are used these days. Study the diagram of the E. coli cloning vector pBR322 and answer the questions that follow :\n(a) Why are plasmids and bacteriophages used as cloning vectors?\n(b) (i) Identify :\n(I) The gene in the cloning vector that controls the copy number of the vector.\n(II) The restriction site – C in the ‘rop’ gene.\nOR\n(b) (ii) Identify and name two selectable markers shown in the diagram.\n(c) Name the two restriction sites each in the two genes you have identified as selectable markers.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of pBR322",
   "solutionSteps": [
@@ -837,7 +837,7 @@
    "[2 marks] (c) Two sites in each selectable marker (½ each): ampᴿ – Pst I and Pvu I; tetᴿ – BamH I and Sal I."
   ],
   "finalAnswer": "(a) Autonomous replication. (b) ori, Pvu II / ampᴿ and tetᴿ. (c) Pst I, Pvu I; BamH I, Sal I.",
-  "figure": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F and C, genes G and H, ori and rop",
+  "figure": "diagram of E. coli cloning vector pBR322 with Cla I and Hind III marked, restriction sites labelled A to F, genes G and H, ori and rop",
   "figurePage": 19
  },
  {
@@ -952,7 +952,7 @@
   "format": "LA",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Draw the structure of an antibody molecule and label any four of its parts.\n(ii) Differentiate between active and passive immunity. Write any three differences.",
+  "questionText": "(i) Draw the structure of an antibody molecule and label any four of its parts.\n(ii) Differentiate between active and passive immunity. Write any three differences.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [

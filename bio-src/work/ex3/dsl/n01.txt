@@ -1,0 +1,99 @@
+@e1 1 E R 1
+a½ The male gametophyte (pollen grain) develops in the anther of the stamen.
+a½ The female gametophyte (embryo sac) develops in the ovule, inside the ovary of the pistil.
+ref anther
+ref embryo sac
+@e2 3 M U 2
+a1 Microsporogenesis is the formation of microspores from a pollen mother cell in the anther; megasporogenesis is the formation of megaspores from the megaspore mother cell in the ovule.
+a1 Both occur by meiosis; in microsporogenesis all four microspores are functional, while usually only one megaspore is functional.
+a1 Microsporogenesis ends in a microspore tetrad (which becomes pollen grains); megasporogenesis ends in a linear tetrad of megaspores.
+ref microsporogenesis
+ref megasporogenesis
+@e3 1 E U 2
+a1 Sporogenous tissue → pollen mother cell → microspore tetrad → pollen grain → male gametes.
+ref sporogenous tissue
+@e4 3 M R 1
+fig Typical anatropous ovule
+draw NCERT Class 12 Biology Ch 1, Figure 1.7 (d) (a typical anatropous ovule): funicle, hilum, integuments, micropyle, chalaza, nucellus, embryo sac.
+a1 Diagram: a typical anatropous ovule in longitudinal view.
+a1 Labels: funicle, hilum, integuments, micropyle, chalaza, nucellus, embryo sac.
+a1 The ovule is attached to the placenta by the funicle, joining it at the hilum; integuments surround the nucellus except at the micropyle, opposite which lies the chalaza, and the nucellus holds the embryo sac.
+ref funicle
+ref micropyle
+@e5 2 E U 2
+a1 The embryo sac (female gametophyte) is formed from a single functional megaspore.
+a1 The other three megaspores degenerate; the nucleus of the functional one divides mitotically to form the embryo sac.
+ref monosporic development
+@e6 5 M U 2
+t With a neat diagram explain the 7-celled, 8-nucleate nature of the female gametophyte.
+fig Mature embryo sac
+draw NCERT Class 12 Biology Ch 1, Figure 1.8 (b) and (c) (mature embryo sac): three antipodals, central cell with two polar nuclei, egg apparatus with two synergids (with filiform apparatus) and egg.
+a1 Diagram: mature embryo sac.
+a1 Labels: antipodals, polar nuclei, central cell, egg, synergids, filiform apparatus.
+a1 The functional megaspore nucleus undergoes three successive free-nuclear mitotic divisions giving 2, 4 and then 8 nuclei.
+a1 Cell walls then form: six of the eight nuclei are surrounded by walls; three form the egg apparatus (two synergids and an egg) at the micropylar end and three form antipodals at the chalazal end.
+a1 The two polar nuclei remain in the large central cell, so the mature embryo sac is 8-nucleate and 7-celled.
+ref egg apparatus
+ref antipodals
+@e7 3 M U 3
+a1 Chasmogamous flowers are open flowers with exposed anthers and stigma.
+a1 Cross-pollination cannot occur in cleistogamous flowers, because they never open.
+a1 Their anthers and stigma lie close together in the closed bud, so pollen from other flowers cannot reach the stigma.
+ref cleistogamous
+ref chasmogamous
+@e8 2 E R 4
+a1 Pollen release and stigma receptivity are not synchronised, or the anther and stigma are placed at different positions.
+a1 Self-incompatibility (also the production of unisexual flowers) prevents self-pollen from fertilising the ovules.
+ref self-incompatibility
+@e9 3 M U 4
+a1 Self-incompatibility is a genetic mechanism that prevents self-pollen from fertilising the ovules of the same flower or plant.
+a1 It does so by inhibiting pollen germination or the growth of the pollen tube in the pistil.
+a1 Fertilisation therefore does not occur, so no seeds are formed after self-pollination.
+ref self-incompatibility
+@e10 3 E U 5
+a1 Bagging is covering an emasculated flower (or a female flower) with a bag, usually of butter paper.
+a1 It prevents contamination of the stigma by unwanted pollen.
+a1 When the stigma is receptive, it is dusted with pollen of the desired male parent and the flower is re-bagged, ensuring the desired cross.
+ref bagging
+@e11 3 M U 6
+a1 Triple fusion is the fusion of a male gamete with the two polar nuclei.
+a1 It takes place in the central cell of the embryo sac, after the pollen tube releases the two male gametes into a synergid.
+a1 The nuclei involved are two polar nuclei (haploid) and one male gamete nucleus; they form the triploid primary endosperm nucleus.
+ref triple fusion
+@e12 2 M U 7
+a1 The embryo depends on the endosperm for food, so the zygote waits until a certain amount of endosperm has formed.
+a1 This is an adaptation that assures nutrition to the developing embryo.
+ref zygote
+ref endosperm development
+@e13 5 M U 7
+a1 (a) The hypocotyl is the part of the embryonal axis below the cotyledons, ending in the radicle; the epicotyl is the part above the cotyledons, ending in the plumule.
+a1 (b) The coleoptile is the hollow foliar sheath enclosing the shoot apex in a monocot embryo; the coleorhiza is the undifferentiated sheath enclosing the radicle and root cap.
+a1 (c) The integuments are the protective coats of the ovule.
+a1 After fertilisation they harden into the seed coat; the outer one forms the testa.
+a1 (d) The perisperm is the residual persistent nucellus in a seed; the pericarp is the wall of the fruit, formed from the ovary wall.
+ref coleorrhiza
+ref perisperm
+@e14 2 E U 8
+a1 Apple is called a false fruit because the thalamus also contributes to its formation.
+a1 In true fruits only the ovary forms the fruit; in apple the fleshy edible part develops largely from the thalamus, along with the ovary.
+ref false fruit
+@e15 3 E U 5
+a1 Emasculation is the removal of anthers from a flower bud, using forceps, before the anther dehisces.
+a1 It is done in bisexual flowers of the female parent.
+a1 It prevents self-pollination so that only the desired pollen is used in a cross.
+ref emasculation
+@e16 2 M P 9
+a1 Fruits in which seeds are a nuisance or which are eaten whole, such as banana, grapes, watermelon, oranges and lemons, could be chosen.
+a1 Being seedless, they are more convenient to eat and have more edible pulp, so are of higher market value.
+ref parthenocarp
+c Applies parthenocarpy to a choice of fruit
+@e17 2 M U 2
+a1 The tapetum is the innermost wall layer of the microsporangium that nourishes the developing pollen grains.
+a1 It helps in pollen wall formation: its secretions, including sporopollenin precursors, contribute to the exine.
+ref tapetum
+ref sporopollenin
+@e18 3 E U 9
+a1 Apomixis is the formation of seeds without fertilisation; it is a form of asexual reproduction that mimics sexual reproduction.
+a1 Since there is no segregation of characters, apomictic hybrid seeds keep the hybrid character year after year.
+a1 Farmers then need not buy hybrid seeds every year, which reduces cost.
+ref apomixis

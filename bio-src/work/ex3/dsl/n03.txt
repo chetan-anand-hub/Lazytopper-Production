@@ -1,0 +1,73 @@
+@e1 2 E U 1
+a1 Reproductive health means total well-being in all aspects of reproduction: physical, emotional, behavioural and social.
+a1 A society with reproductively healthy people has informed, responsible couples, fewer STDs and unwanted pregnancies, healthy mothers and children and a controlled population.
+ref reproductive health
+@e2 3 E U 1
+a1 Education and awareness about reproductive organs, adolescence, safe sex and STDs including AIDS.
+a1 Family planning and contraception, care of mothers during pregnancy and after childbirth, breast feeding and MTP.
+a1 Medical facilities for infertility, and checking sex-abuse, sex-related crimes and female foeticide.
+ref sex education
+ref contraceptive
+@e3 3 E V 1
+a1 Yes, sex education is necessary in schools.
+a1 It gives children correct information about reproductive organs, adolescence, safe and hygienic sexual practices and STDs.
+a1 It removes myths and misconceptions about sex-related aspects and helps them to make responsible choices.
+ref sex education
+ref myths
+@e4 3 E U 1
+a1 Yes, it has improved.
+a1 More medically assisted deliveries and better post-natal care have lowered maternal and infant mortality.
+a1 There are more couples with small families, better detection and cure of STDs, and better overall medical facilities for sex-related problems.
+ref maternal mortality
+@e5 2 E U 2
+a1 A rapid fall in death rate, maternal mortality rate and infant mortality rate.
+a1 An increase in the number of people in the reproducible age; better health care and living conditions.
+ref infant mortality rate
+@e6 2 E V 2
+a1 Yes. Contraceptives help to avoid unwanted pregnancies and to space or delay births.
+a1 They help to check population growth; some (condoms) also protect against STDs. They should be used on medical advice because of possible side effects.
+ref unwanted pregnancies
+@e7 2 E U 2
+a1 Contraceptives are meant to be reversible and to stop conception without affecting normal functions.
+a1 Removing gonads is irreversible and also removes the hormones needed for secondary sex characters and normal body functions, besides making the person permanently infertile.
+ref reversible
+@e8 3 E V 4
+a1 Yes, the ban is necessary.
+a1 Amniocentesis, meant to test for genetic disorders, was misused to find the sex of the foetus and then abort female foetuses.
+a1 The legal ban checks female foeticide and the fall in the sex ratio, while the test remains available to detect genetic disorders.
+ref amniocentesis
+ref female foeticide
+@e9 3 E R 5
+a1 Test tube baby programme: in vitro fertilisation followed by embryo transfer (ZIFT or IUT).
+a1 Gamete intra fallopian transfer (GIFT) and intra cytoplasmic sperm injection (ICSI).
+a1 Artificial insemination (intra-uterine insemination) using semen of the husband or a healthy donor.
+ref zift
+ref intra cytoplasmic sperm injection
+@e10 2 E P 1
+a1 Avoid sex with unknown or multiple partners and always use condoms during coitus.
+a1 In case of doubt, consult a qualified doctor for early detection and complete treatment.
+ref multiple partners
+@e11 4 M N 5
+t State True/False with explanation.
+t (a) Abortions could happen spontaneously too.
+t (b) Infertility is defined as the inability to produce a viable offspring and is always due to abnormalities/defects in the female partner.
+t (c) Complete lactation could help as a natural method of contraception.
+t (d) Creating awareness about sex related aspects is an effective method to improve reproductive health of the people.
+a1 (a) True: a pregnancy can end on its own as a spontaneous abortion (miscarriage).
+a1 (b) False: the problem may lie in the male or the female partner; infertility is the inability to produce children despite unprotected sexual cohabitation.
+a1 (c) True: ovulation does not occur during intense lactation after parturition, so chances of conception are almost nil (for up to six months).
+a1 (d) True: correct information reduces STDs, unwanted pregnancies and myths.
+ref lactational amenorrhea
+ref infertile
+@e12 4 M N 2
+t Correct the following statements:
+t (a) Surgical methods of contraception prevent gamete formation.
+t (b) All sexually transmitted diseases are completely curable.
+t (c) Oral pills are very popular contraceptives among the rural women.
+t (d) In E. T. techniques, embryos are always transferred into the uterus.
+a1 (a) Surgical methods of contraception block gamete transport and thereby prevent conception.
+a1 (b) Not all STDs are completely curable: hepatitis B, genital herpes and HIV infection are not.
+a1 (c) IUDs, rather than oral pills, are among the most widely accepted methods of contraception by women in India.
+a1 (d) Embryos up to 8 blastomeres are transferred into the fallopian tube (ZIFT); those with more than 8 blastomeres into the uterus (IUT).
+ref gamete transport
+ref blastomeres

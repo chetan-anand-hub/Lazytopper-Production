@@ -1,0 +1,183 @@
+@m1 E R 9 b
+w All the genes on one chromosome are inherited together as one linkage group.
+@m2 E R 12 a
+w Gain or loss of one or a few chromosomes (2n ± 1, 2n ± 2) is called aneuploidy.
+@m3 E U 9 a
+w The farther apart two genes are, the more often crossing over separates them, so recombination rises with distance.
+@m4 M U 10 d
+w A carrier female who passes the disease to only some of her sons shows sex-linked (X-linked) recessive inheritance.
+@m5 M P 11 d
+w GUG codes for valine; GAA codes for glutamic acid, AAG for lysine and GGG for glycine.
+@m6 E R 3 b
+w Iᴬ and Iᴮ are both fully expressed in the heterozygote, which is co-dominance.
+@m7 E U 8 d
+w Birds such as the peacock have ZZ (male) and ZW (female) sex determination.
+@m8 E P 1 b
+w Dwarf offspring (tt) need one t allele from each tall parent, so both parents are Tt.
+@m9 E U 1 d
+w A 9 : 3 : 3 : 1 ratio arises when the alleles of two genes segregate independently.
+@m10 M U 9 c
+w Linkage keeps genes together and reduces new combinations; assortment, crossing over and mutation all create variation.
+@m11 M U 9 a
+w Independent assortment holds for genes on different (non-homologous) chromosomes.
+@m12 E R 5 c
+w One gene producing several phenotypic effects is called pleiotropy.
+@m13 M P 8 a
+w In the XO type of sex determination males have one chromosome fewer than females: 17 in males and 18 in females.
+c Infers sexes from chromosome numbers
+@m14 M U 11 b
+w Pedigree analysis follows a trait that behaves as a Mendelian trait, controlled by a single gene.
+@m15 M U 1 b
+w Offspring of parents with contrasting characters showed only one of them without blending, so the factor is discrete and independent.
+@m16 H P 9 d
+w If the two genes are completely linked, the F₁ forms only the two parental gametes, so the test cross gives a 1 : 1 ratio.
+c Applies linkage to a test cross
+@m17 M R 1 d
+w F₂ of a dihybrid cross has 4 phenotypes and 9 genotypes.
+@m18 M P 4 c
+w A child of blood group O (ii) gets one i allele from each parent, so the parents are Iᴬi and Iᴮi.
+c Works out parental genotypes from a child's blood group
+@v1 2 E U 1
+p1 It is called a test cross: the F₁ (or a plant of dominant phenotype) is crossed with the homozygous recessive parent.
+p1 It is used to find the unknown genotype of the dominant plant, that is, whether it is homozygous dominant or heterozygous.
+@v2 2 M N 9
+a1 Yes. Genes on the same chromosome are linked and tend to be inherited together.
+a1 He would not have found independent assortment: parental combinations would far outnumber recombinants and the 9 : 3 : 3 : 1 ratio would not appear.
+c Predicts the outcome under a changed condition
+@v3 2 M P 1
+a1 Steps: select parents, emasculate the female flower if bisexual, bag it, dust the stigma with pollen collected from the male parent, re-bag and label.
+a1 A cucurbit does not need emasculation because it bears unisexual flowers; the female flower has no anthers and only needs bagging.
+c Applies the crossing procedure to a unisexual plant
+@v4 2 M U 1
+a1 It should have clearly contrasting forms of the traits, be easy to grow and cross under control, and be available as true-breeding lines.
+a1 It should have a short life cycle and produce a large number of offspring.
+@v5 2 M N 11
+fig Pedigree: unaffected father and mother; five children, of whom one son and one daughter are affected
+box 5 5 132 162 348 206
+p1 The trait is autosomal and recessive.
+p1 Both unaffected parents are carriers (heterozygous), so some children of either sex show the trait; the others are normal or carriers.
+c Draws a conclusion from a pedigree
+@v6 2 M U 1
+a1 All F₁ plants were heterozygous (Tt), so self-pollinating them was enough to bring the two factors together in every possible combination.
+a1 It showed that the dwarf trait, hidden in F₁, reappears unchanged in F₂ (tall : dwarf = 3 : 1).
+k the printed model answer says half the offspring genotypes resemble one parent and half the other, which does not hold for a Tt self-cross
+@v7 2 E U 1
+p1 A gene shows a trait by forming a particular product (a protein).
+p1 The information in the gene is expressed through transcription and translation, as in the central dogma.
+@v8 2 E U 1
+p1 Alleles of a gene differ by changes (mutations) in the DNA sequence of that gene.
+p1 Different alleles increase variation among organisms.
+@v9 2 M N 1
+p1 The F₁ showed only red, yet white reappeared in F₂, so a factor for white must have been present, hidden, in F₁: red is due to factor R and white to factor r.
+p1 The 3 : 1 ratio shows that each plant carries two factors, so the true-breeding parents are written RR and rr.
+@v10 2 M V 6
+p1 The statement is correct: the genotype gives only the potential for a trait.
+p1 The environment gives the opportunity for it to be expressed, so phenotype results from genotype together with environment.
+@v11 2 M P 1
+p1 Aa bb DD gives gametes AbD and abD; aa bb dd gives only abd.
+p1 Offspring: Aa bb Dd and aa bb Dd in the ratio 1 : 1.
+c Works out offspring of a three-gene cross
+k the printed model answer writes the first parent as Aa bb dd; the question states Aa bb DD
+@v12 2 E V 8
+a1 It is not right: the mother (XX) gives an X chromosome to every child.
+a1 The father (XY) gives either X or Y; a Y-bearing sperm gives a son and an X-bearing sperm a daughter, so the father's sperm decides the sex.
+@v13 2 H U 1
+a1 Starch synthesis in pea seeds is controlled by a gene with alleles B and b; BB seeds make large starch grains efficiently and are round.
+a1 bb seeds are less efficient in starch synthesis, have smaller starch grains and are wrinkled.
+@v14 1 E U 4
+a1 An individual is diploid: it has only two homologous chromosomes carrying that gene, so only two of the several alleles can be present.
+@v15 2 M U 1
+a1 A mutagen is a physical or chemical agent that alters the DNA: it causes loss, gain or change of base pairs or breaks in the chromosome.
+a1 For example, UV rays cause mutations in DNA; a change of one base pair (point mutation) in the β-globin gene gives sickle-cell anaemia.
+@s1 3 M N 2
+p1 In a monohybrid cross between homozygous dominant and recessive parents, complete dominance gives F₂ phenotypes 3 : 1 but genotypes 1 : 2 : 1.
+p1 If both ratios are 1 : 2 : 1, the heterozygote has its own phenotype.
+p1 So the alleles show incomplete dominance (neither allele is completely dominant over the other).
+c Infers the nature of alleles from ratios
+@s2 3 M P 4
+a1 Yes, if both parents are heterozygous: the father Iᴬi and the mother Iᴮi.
+a1 Cross Iᴬi × Iᴮi: gametes Iᴬ, i and Iᴮ, i give Iᴬ Iᴮ (AB), Iᴬi (A), Iᴮi (B) and ii (O).
+a1 So there is a 1 in 4 chance of an O child; if either parent is homozygous, an O child is not possible.
+c Works out a blood group cross
+@s3 3 E U 12
+p1 Down's syndrome is a genetic disorder due to trisomy of chromosome 21, so the person has 47 chromosomes (2n + 1).
+p1 Symptoms include short stature, constantly open mouth, and retarded physical, psychomotor and mental development.
+p1 It arises from non-disjunction of chromosome 21 during meiosis in ovum formation; ova are present from birth, so in older mothers they are older and more prone to non-disjunction.
+@s4 3 M U 7
+a1 Sutton and Boveri noted that chromosomes, like Mendel's factors, occur in pairs, separate at gamete formation and assort independently.
+a1 Sutton united this with Mendel's principles as the chromosomal theory of inheritance.
+a1 Morgan's experiments on Drosophila verified it experimentally, showing that genes such as white eye are carried on the X chromosome.
+@s5 3 M P 2
+a1 This is incomplete dominance: neither red nor yellow is completely dominant, so F₁ is intermediate (orange).
+a1 With alleles R (red) and r (yellow): RR × rr gives F₁ Rr, all orange.
+a1 Selfing F₁ would give red : orange : yellow = 1 : 2 : 1.
+c Explains a new cross result
+@s6 2 E R 1
+p1 A true-breeding line has undergone continuous self-pollination (or brother-sister mating).
+p1 It shows stable inheritance and expression of the trait for several generations.
+@s7 3 M P 1
+p1 The four types are in a 1 : 1 : 1 : 1 ratio, which is what a dihybrid test cross gives.
+p1 Parents: tall red Tt Rr × dwarf white tt rr; gametes TR, Tr, tR, tr and tr.
+p1 Offspring: Tt Rr tall red, Tt rr tall white, tt Rr dwarf red and tt rr dwarf white.
+c Deduces genotypes from offspring numbers
+@s8 2 E U 10
+p1 The gene is on the X chromosome: a female is colour blind only if both her X chromosomes carry the allele.
+p1 A male has only one X chromosome, so a single copy of the allele makes him colour blind.
+@s9 2 M N 10
+p1 No. The gene is X-linked and a son gets his only X chromosome from his mother; his father gives him the Y.
+p1 So the mother must be a carrier (or colour blind); male-to-male inheritance of an X-linked trait is not possible.
+c Judges inheritance in a described family
+@s10 3 E U 7
+a1 It can be grown on simple synthetic medium, completes its life cycle in about two weeks and a single mating gives a large number of progeny.
+a1 Males and females are easily distinguished.
+a1 It has many hereditary variations that can be seen with low-power microscopes.
+@s11 3 M U 7
+a1 Both occur in pairs in a diploid cell.
+a1 Both segregate at gamete formation so that only one of each pair enters a gamete.
+a1 Pairs of both assort independently of other pairs (for genes on different chromosomes).
+@s12 3 M U 9
+a1 Recombination is the generation of non-parental gene combinations, naturally by crossing over and independent assortment in meiosis.
+a1 In genetic engineering, a gene from one organism is cut out and joined to a vector DNA to make recombinant DNA.
+a1 This is used to introduce desirable genes into hosts, for example to make human insulin in bacteria or insect-resistant Bt crops.
+@s13 3 M V 1
+a1 Artificial selection is selection by humans of organisms with desired traits for further breeding, as in crops and dairy breeds.
+a1 Yes, it affects natural selection: humans, not the environment, decide which variants reproduce, and it works much faster.
+a1 It can favour traits that would not survive in nature and reduces the variation on which natural selection acts.
+@s14 3 M U 2
+a1 In incomplete dominance the heterozygote has an intermediate phenotype, as red × white snapdragon gives pink F₁.
+a1 In co-dominance both alleles are expressed fully and side by side in the heterozygote.
+a1 Example: Iᴬ Iᴮ individuals have both A and B sugars on their red cells (blood group AB).
+@s15 3 M V 11
+a1 The sickle-cell allele (Hbˢ) is harmful in the homozygous state (HbˢHbˢ), which causes the disease.
+a1 Heterozygotes (HbᴬHbˢ) are apparently unaffected and have some protection against malaria.
+a1 So in malaria-prone regions natural selection favours heterozygotes and keeps the allele in the population.
+@l1 5 M P 1
+a2 Cross TTRR (tall red) × ttrr (dwarf white): gametes TR and tr; F₁ all TtRr, tall red.
+a1 F₁ selfed: gametes TR, Tr, tR, tr from each parent; Punnett square rows: TR: TTRR, TTRr, TtRR, TtRr; Tr: TTRr, TTrr, TtRr, Ttrr; tR: TtRR, TtRr, ttRR, ttRr; tr: TtRr, Ttrr, ttRr, ttrr.
+a1 F₂ phenotypes: tall red : tall white : dwarf red : dwarf white = 9 : 3 : 3 : 1, the standard dihybrid ratio.
+a1 Yes: if the two genes interact (or are linked), the F₂ ratio deviates from 9 : 3 : 3 : 1.
+@l2 5 M U 8
+p1 Heterogametic means producing two kinds of gametes with respect to sex chromosomes and homogametic means producing one kind.
+p1 Human females are XX, so all ova carry X; males are XY, so 50% of sperms carry X and 50% carry Y.
+p1 Yes: in birds males are homogametic (ZZ) and females heterogametic (ZW).
+p1 The heterogametic parent decides the sex of the child; in humans it is the father.
+p1 Temperature has no role in human sex determination, but in some reptiles such as crocodiles the incubation temperature decides the sex.
+@l3 5 M P 10
+a2 Diagram: pedigree chart: colour-blind grandfather; his daughter (carrier, unaffected) married to a normal man; their daughters unaffected (some carriers), sons either affected or normal.
+a1 The woman is a carrier (XᴺXⁿ) and the man is XᴺY; children: XᴺXᴺ, XᴺXⁿ, XᴺY, XⁿY.
+p1 (a) Sons: 50% are likely to be colour blind.
+p1 (b) Daughters: none is colour blind; all have normal vision (half are carriers).
+c Works out probability and draws a pedigree
+draw Three-generation pedigree for X-linked recessive colour blindness using NCERT Class 12 Biology Ch 4 pedigree symbols (squares males, circles females, shaded affected): affected father of the woman, carrier woman and normal husband, their sons and daughters.
+@l4 5 H U 9
+a1 Morgan worked on Drosophila and experimentally verified the chromosomal theory of inheritance, discovering the basis of variation produced by sexual reproduction.
+a1 He showed sex-linked inheritance: genes for eye colour and body colour lie on the X chromosome.
+a1 His dihybrid crosses showed that genes on the same chromosome do not assort independently; he called this physical association linkage and the new combinations recombination.
+a1 He found that some genes are tightly linked (low recombination) and others loosely linked (high recombination).
+a1 His student Sturtevant used recombination frequency as a measure of distance between genes and mapped their positions on the chromosome.
+@l5 5 M U 12
+a1 Aneuploidy is the gain or loss of one or a few chromosomes, due to failure of chromatids to segregate during cell division.
+a1 Polyploidy is the increase of a whole set of chromosomes, due to failure of cytokinesis after telophase; it is often seen in plants.
+a1 Trisomy of chromosome 21 (Down's syndrome): short stature, small round head, furrowed tongue, partially open mouth, broad palm with a characteristic crease and retarded mental development.
+a1 XXY (Klinefelter's syndrome, 47 chromosomes): a male with some feminine development such as gynaecomastia; such persons are sterile.
+a1 XO (Turner's syndrome, 45 chromosomes): a sterile female with rudimentary ovaries and lacking other secondary sexual characters.

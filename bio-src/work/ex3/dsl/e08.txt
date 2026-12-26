@@ -1,0 +1,274 @@
+@m1 E R 1 c
+w Health is a state of complete physical, mental and social well-being.
+@m2 E R 1 a
+w Disease-causing organisms are called pathogens.
+@m3 E R 1 d
+w Typhoid is confirmed by the Widal test.
+@m4 E U 1 d
+t Diseases are broadly grouped into infectious and non-infectious diseases. In the list given below, identify the infectious diseases.
+t i. Cancer
+t ii. Influenza
+t iii. Allergy
+t iv. Small pox
+o i and ii | ii and iii | iii and iv | ii and iv
+w Influenza and smallpox are caused by pathogens and spread from person to person; cancer and allergy do not.
+@m5 M R 1 d
+w Sporozoites form from the zygote in the gut wall of the female Anopheles and then move to its salivary glands.
+@m6 E R 1 b
+w Chikungunya is spread by Aedes mosquitoes.
+@m7 E R 1 a
+w Pneumonia infects the alveoli, giving difficulty in breathing, fever, chills, cough and headache.
+@m8 E R 4 c
+w Cellular and viral genes that can cause cancer are called oncogenes.
+@m9 E R 4 b
+w The spread of malignant tumour cells to distant sites is metastasis.
+@m10 M U 1 c
+w Health includes mental and social well-being, so behavioural and social maladjustment can mean a person is not healthy.
+@m11 M U 2 b
+w In autoimmune disease the body loses the ability to tell self from non-self and attacks its own cells.
+@m12 E U 5 c
+w HIV does not spread by casual contact such as shaking hands.
+@m13 E R 6 a
+w Smack (heroin) is made from morphine of the latex of the poppy, Papaver somniferum.
+@m14 E R 2 c
+w Virus-infected cells release interferons that protect non-infected cells.
+@m15 E U 2 d
+w Graft rejection is due to cell-mediated immunity by T lymphocytes.
+@m16 E R 2 b
+w Colostrum is rich in IgA antibodies.
+@m17 E R 6 a
+w Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline.
+@m18 E U 2 c
+w Antivenom is a preparation of ready-made antibodies (passive immunisation).
+@m19 E R 2 c
+w Spleen, tonsils and thymus are lymphoid organs; the pancreas is not.
+@m20 E R 2 c
+w The thymus is large at birth and shrinks with age.
+@m21 E R 1 c
+w Haemozoin is released when infected RBCs rupture and causes the chill and fever of malaria.
+@m22 M R 1 d
+w Ringworm is caused by Microsporum, Trichophyton and Epidermophyton, not Macrosporum.
+@m23 E U 1 c
+w The sickle-cell trait gives protection against malaria.
+@v1 2 E U 1
+a1 Many pathogens live and multiply only in particular tissues that suit them.
+a1 For example, Plasmodium infects liver cells and RBCs, Entamoeba histolytica the large intestine and HIV helper T-lymphocytes and macrophages.
+@v2 2 E P 5
+p1 (a) Acquired Immuno Deficiency Syndrome (AIDS). (b) Human Immuno-deficiency Virus (HIV).
+p1 (c) Helper T-lymphocytes (TH cells).
+c Interprets a test result in a described patient
+@v3 2 E U 2
+a1 Both are formed in the bone marrow; B-cells mature in the bone marrow and T-cells in the thymus.
+a1 B-cells produce antibodies (humoral immunity); T-cells do not secrete antibodies but help B-cells and give cell-mediated immunity.
+@v4 1 E U 1
+t Given below are the pairs of pathogens and the diseases caused by them. Which out of these is not a matching pair and why?
+t (a) Virus | common cold
+t (b) Salmonella | typhoid
+t (c) Microsporum | filariasis
+t (d) Plasmodium | malaria
+a1 (c) is not matching: Microsporum is a fungus that causes ringworm; filariasis is caused by Wuchereria.
+@v5 2 E P 2
+p1 The thymus is a primary lymphoid organ where immature lymphocytes differentiate into antigen-sensitive lymphocytes.
+p1 Without it the immune system becomes weak and the person is prone to infectious diseases.
+c Predicts the effect of removing an organ
+@v6 2 E U 2
+p1 The mucus coating of the epithelium lining the gut traps microbes; saliva in the mouth and hydrochloric acid in the stomach prevent microbial growth.
+p1 This is innate immunity.
+@v7 2 E U 2
+a1 Mother's milk, especially colostrum, is rich in antibodies (IgA) that protect the infant by passive immunity.
+a1 It also supplies all the nutrients the new born needs.
+@v8 2 E U 2
+p1 Interferons are proteins secreted by virus-infected cells.
+p1 They protect non-infected cells from further viral infection.
+@v9 2 E U 2
+fig Antibody molecule diagram with antigen binding sites, light chain and heavy chain
+box 8 6 198 189 502 426
+a2 The parts of an antibody shown are the antigen binding site, the light chain and the heavy chain.
+pin key-doubtful the printed figure carries no letters A, B and C, so it cannot be answered as set
+@v10 2 E R 6
+p½ Anxiety.
+p½ Shakiness.
+p½ Nausea.
+p½ Sweating.
+f Anxiety, shakiness, nausea and sweating.
+@v11 1 E P 1
+a1 In changing weather many people carry respiratory infections, and in closed, crowded places the droplets spread easily from person to person.
+c Applies knowledge of droplet spread to daily life
+@v12 2 E U 1
+a1 Persons homozygous for the sickle-cell allele suffer the disease, but heterozygous carriers are largely unaffected.
+a1 Carriers resist malaria, since the parasite does poorly in their red cells, so in malaria areas selection keeps the allele.
+@v13 2 M U 2
+a1 Lymph nodes trap micro-organisms and other antigens that get into the lymph and tissue fluid.
+a1 The trapped antigens activate the lymphocytes present there, which start the immune response.
+@v14 1 E U 2
+a1 It is made of four peptide chains: two heavy (H) and two light (L) chains.
+@v15 1 E U 2
+a1 After the first encounter with a pathogen the body keeps memory of it (memory B and T cells) and gives a much faster, stronger response the next time.
+@v16 1 E R 5
+a1 He has HIV infection (AIDS), caused by the Human Immunodeficiency Virus.
+@s1 3 E U 2
+a1 Active immunity: the host's own body makes antibodies on exposure to antigens (infection or vaccination).
+a1 It is slow to develop but long lasting.
+a1 Passive immunity: ready-made antibodies are given (colostrum, IgG across placenta, antitoxin); it acts fast but does not last.
+@s2 3 E U 4
+a1 A benign tumour stays confined to its original location and does not spread.
+a1 It causes little damage; a malignant tumour is a mass of proliferating cells that grows rapidly and invades and damages surrounding tissue.
+a1 Malignant cells reach distant sites through the blood and form new tumours (metastasis).
+@s3 3 E V 6
+a1 Passive smoking is breathing the smoke from another person's cigarette.
+a1 The smoke released into the air is unfiltered and carries carcinogens and carbon monoxide to people who did not choose to smoke, including children.
+a1 It is therefore especially harmful; the active smoker, however, usually takes in a larger dose and also carries a high risk.
+pin key-doubtful the question assumes passive smoking is more dangerous; the comparison depends on dose
+@s4 3 E V 1
+a1 Preventing a disease avoids suffering, expense and the risk of death or lasting damage that even a treated disease may bring.
+a1 Personal and public hygiene, clean water and vector control prevent many infections.
+a1 Vaccination has eradicated smallpox and controlled polio, diphtheria and tetanus; some diseases, such as AIDS, have no cure, so prevention is the only answer.
+@s5 3 E U 1
+a1 Personal hygiene: keeping the body clean and consuming clean water, food, fruits and vegetables.
+a1 Public hygiene: proper disposal of waste and excreta and periodic cleaning and disinfection of water reservoirs.
+a1 Vaccination, and controlling vectors such as mosquitoes and their breeding places.
+@s6 3 M P 5
+t In the given flow diagram, the replication of retrovirus in a host is shown. Observe and answer the following questions.
+t a. Fill in (1) and (2)
+t b. Why is the virus called retrovirus?
+t c. Can the infected cell survive while viruses are being replicated and released?
+fig Flow diagram of retrovirus replication with two blank boxes numbered 1 and 2
+box 8 7 162 362 300 665
+a1 a. (1) Viral DNA is produced from the RNA by reverse transcriptase; (2) new viral RNA (and new virus particles) are produced by the host cell.
+a1 b. Its genetic material is RNA, which is reverse transcribed into DNA: the flow of information is the reverse of the usual.
+a1 c. Yes; the infected cell can survive and keeps producing virus, working like a virus factory (as infected macrophages do).
+c Interprets a flow diagram
+@s7 3 E U 1
+a1 Many diseases spread through contaminated food and water, so keeping the body, food and water clean prevents typhoid, amoebiasis and ascariasis.
+a1 Proper disposal of waste and excreta and disinfection of reservoirs and pools protect the community.
+a1 Controlling vectors and their breeding places prevents malaria, filariasis, dengue and chikungunya.
+@s8 3 M R 1
+t The following table shows certain diseases, their causative organisms and symptoms. Fill the gaps.
+t Name of the Disease | Causative organism | Symptoms
+t (i) Ascariasis | Ascaris | ______
+t (ii) ______ | Trichophyton | Appearance of dry, scaly lesions on various parts of the body
+t (iii) Typhoid | ______ | High fever, weakness, headache, stomach pain, constipation.
+t (iv) Pneumonia | Streptococcus pneumoniae | ______
+t (v) ______ | Rhino viruses | Nasal congestion and discharge, sorethroat, cough, headache
+t (vi) Filariasis | ______ | Inflammation in lower limbs
+a½ (i) Internal bleeding, muscular pain, fever, anaemia and blockage of the intestinal passage.
+a½ (ii) Ringworm.
+a½ (iii) Salmonella typhi.
+a½ (iv) Fever, chills, cough and headache.
+a½ (v) Common cold.
+a½ (vi) Wuchereria (W. bancrofti and W. malayi).
+@s9 3 M N 6
+t The outline structure of a drug is given below.
+t a. Which group of drugs does this represent?
+t b. What are the modes of consumption of these drugs?
+t c. Name the organ of the body which is affected by consumption of these drugs.
+fig Skeletal structure of a drug molecule
+box 8 8 240 520 458 645
+a1 a. Cannabinoids.
+a1 b. They are generally taken by inhalation and by oral ingestion.
+a1 c. They mainly affect the cardiovascular system (acting on cannabinoid receptors, chiefly in the brain).
+c Identifies a drug group from its structure
+@s10 3 E U 4
+a1 CT is computed tomography and MRI is magnetic resonance imaging.
+a1 CT uses X-rays to build a three-dimensional image of internal organs; MRI uses strong magnetic fields and non-ionising radiation to detect changes in living tissue.
+a1 Both are used to detect cancers of internal organs.
+@s11 3 M V 6
+a1 Many plant products, such as morphine from poppy, are valuable medicines; morphine is a strong painkiller used after surgery.
+a1 Taken for other purposes or in excess, the same substances cause addiction and damage health.
+a1 So the fault lies in misuse (for example heroin made from morphine), not in the medicine itself.
+@s12 3 M U 6
+a1 Some sportspersons misuse cannabinoids, along with other drugs, to enhance performance or change mood.
+a1 These drugs affect the brain and cardiovascular system and can seriously harm the athlete.
+a1 Their use gives unfair, unsafe advantage, so they are banned in sports.
+@s13 2 M U 6
+a1 Secondary metabolism is the set of pathways that make compounds not directly needed for normal growth and development of the organism.
+a1 Examples are alkaloids, such as morphine from poppy and cocaine from the coca plant, which many plants make as defence.
+@s14 3 E U 6
+a1 Drugs and alcohol give a brief feeling of well-being or excitement, but repeated use raises tolerance and leads to addiction and dependence.
+a1 Long-term damage includes harm to the nervous system and liver (cirrhosis) and, with shared needles, HIV and hepatitis-B.
+a1 It also causes reckless behaviour, failure in studies or work, and harm to family and society.
+@s15 3 E U 1
+a1 These diseases spread through food and water contaminated with faecal matter of infected persons.
+a1 Overcrowding strains sanitation, waste disposal and the supply of clean water.
+a1 Flies and close contact then spread the pathogens rapidly from one person to many.
+@s16 3 E R 6
+p1 Cannabinoids are obtained from the inflorescences of the hemp plant Cannabis sativa.
+p1 Two examples: marijuana and hashish (also charas and ganja).
+p1 They act on cannabinoid receptors, mainly in the brain, and adversely affect the cardiovascular system.
+@s17 3 E U 2
+p1 Allergy is an exaggerated immune response to certain antigens in the environment.
+p1 In metro cities the life style lowers immunity and raises sensitivity to allergens, and a polluted environment adds to allergy and asthma in children.
+p1 Symptoms include sneezing, watery eyes, running nose and difficulty in breathing.
+@s18 3 E U 3
+p1 Vaccination rests on the 'memory' of the immune system: antigenic proteins, or inactivated or weakened pathogens, are introduced into the body.
+p1 They produce antibodies and memory B-cells and T-cells, which recognise the pathogen quickly on later attack and overwhelm it.
+p1 The hepatitis B vaccine is produced from yeast.
+@s19 3 E U 4
+p1 Cancer is an abnormal and uncontrolled division of cells.
+p1 Cancer cells have lost contact inhibition and keep dividing to form tumours; normal cells divide in a controlled way and show contact inhibition.
+p1 Normal cells are transformed into cancerous cells by physical, chemical or biological agents called carcinogens.
+@s20 3 E U 2
+p1 The condition is allergy.
+p1 Mast cells are responsible: they release chemicals such as histamine and serotonin.
+p1 Avoid contact with the substance; antihistamines, adrenalin and steroids quickly reduce the symptoms.
+@s21 2 M U 2
+a1 An identical twin has the same genetic make-up, so the tissue antigens match.
+a1 The immune system treats the organ as self, so it is not rejected and immunosuppressants are generally not needed.
+@s22 3 M U 1
+a1 Lifestyle diseases are diseases linked with the way people live rather than with a pathogen.
+a1 They are caused by unhealthy diet, lack of exercise, stress, smoking and alcohol.
+a1 Examples: type 2 diabetes and hypertension (also obesity and coronary heart disease).
+@s23 2 M U 1
+a1 The RNA virus mutates faster.
+a1 RNA is chemically more reactive and unstable than DNA because of the 2′-OH group, and its replication has little proof-reading.
+@l1 5 M R 1
+a1 Diagram: life cycle of Plasmodium drawn as a cycle between the human host and the female Anopheles mosquito: sporozoites, liver stage, RBC stage, gametocytes, fertilisation, sporozoites in salivary glands.
+a1 Labels: sporozoites, liver cells, RBCs, gametocytes, mosquito gut, salivary glands.
+a1 Sporozoites injected by a female Anopheles reach the liver through the blood and multiply in liver cells.
+a1 They then attack RBCs, reproduce asexually and burst them, releasing haemozoin, which causes chill and fever; some form gametocytes.
+a1 A mosquito takes up the gametocytes; fertilisation and development occur in its gut and the new sporozoites move to its salivary glands.
+draw NCERT Class 12 Biology Ch 7, Figure 7.1 (stages in the life cycle of Plasmodium): sporozoites, liver, red blood cells, gametocytes, female and male gametes, fertilisation in the mosquito gut, salivary glands.
+@l2 5 M N 1
+a1 Urban people often have sedentary work and travel, while rural people are usually more physically active.
+a1 Urban diets contain more processed, fatty and sugary food, giving obesity, diabetes, hypertension and heart disease.
+a1 Crowding and air and noise pollution in cities raise allergies, asthma, respiratory infections and stress.
+a1 Rural people may have less access to clean water, sanitation and medical care, so infections and parasitic diseases are more common.
+a1 A balanced diet, exercise and hygiene protect health in both.
+c Compares two settings and their health effects
+@l3 5 E U 6
+p1 Curiosity and the need for adventure and excitement lead them to experiment.
+p1 Peer group pressure, the wish to do more physical and mental work, frustration and depression after failures and unsupportive families add to it.
+p1 Avoid undue pressure on children to perform beyond their capability.
+p1 Give education and counselling to face stress and failure, and seek help from parents and peers.
+p1 Look for danger signs early and seek professional and medical help for de-addiction and rehabilitation.
+@l4 5 E U 6
+a1 Behavioural changes: reckless behaviour, vandalism and violence.
+a1 Drop in work performance, absence from work, lack of interest in personal hygiene, withdrawal and isolation.
+a1 Depression, fatigue, aggression, deteriorating relations with family and friends, and money problems.
+a1 Measures: education and counselling, support from family and friends, looking for danger signs.
+a1 Professional and medical help for de-addiction and rehabilitation.
+@l5 5 E U 4
+a1 Detection: biopsy and histopathology of tissue, and blood and bone marrow tests for abnormal cell counts in leukaemia.
+a1 Radiography, CT and MRI for internal organs; antibodies against cancer-specific antigens and molecular tests for inherited susceptibility.
+a1 Surgery removes the tumour.
+a1 Radiotherapy irradiates tumour cells lethally, and chemotherapy drugs kill them (with side effects such as hair loss and anaemia).
+a1 Immunotherapy uses biological response modifiers such as α-interferon to activate the immune system; treatments are usually combined.
+@l6 5 E U 6
+a1 Addiction and psychological dependence, with rising tolerance.
+a1 Withdrawal symptoms when the drug is stopped: anxiety, shakiness, nausea and sweating.
+a1 Behavioural changes such as aggression, depression and poor performance.
+a1 Damage to the nervous system and liver; heavy overdose may lead to coma and death from respiratory failure, heart failure or cerebral haemorrhage.
+a1 Infections such as HIV and hepatitis-B from shared needles, and harm to the foetus in pregnancy.
+@l7 5 M U 3
+a1 Pulse Polio is the Government of India programme of giving oral polio drops to all children under five on fixed national immunisation days.
+a1 OPV is the Oral Polio Vaccine, a live weakened poliovirus given as drops.
+a1 It gives active immunity, including immunity in the gut.
+a1 India is no longer "yet to eradicate" polio: no wild polio case has occurred since 2011 and WHO certified the country polio-free in 2014.
+a1 Eradication had been difficult because of the huge population, poor sanitation, missed children and migration; immunisation continues against imported virus.
+pin key-doubtful the question's premise is out of date: India was certified polio-free in 2014
+@l8 5 M U 3
+a1 Recombinant DNA vaccines are vaccines made by genetic engineering, in which the gene for an antigenic protein of a pathogen is expressed in a host such as yeast or bacteria.
+a1 The purified antigen is used for immunisation.
+a1 Examples: hepatitis B vaccine from yeast; human papillomavirus (HPV) vaccine.
+a1 Advantages: large-scale production and greater availability.
+a1 They contain no live pathogen, so they cannot cause the disease and are safer.

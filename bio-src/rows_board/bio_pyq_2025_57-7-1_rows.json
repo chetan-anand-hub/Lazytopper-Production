@@ -137,7 +137,10 @@
   "finalAnswer": "XO type of chromosomes determine male sex in grasshoppers.",
   "solutionSteps": [
    "[1 mark] Grasshoppers show XO type sex determination: males are XO and females XX. (authored)"
-  ]
+  ],
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "Option C (XO in humans is female) is also arguable."
  },
  {
   "id": "C12B-PYQ-2025-57-7-1-06",
@@ -395,7 +398,9 @@
   "solutionSteps": [
    "[1 mark] DNA replicates in the S phase, and replication and cell division must be closely coordinated. (authored)"
   ],
-  "notes": "R is a general statement rather than a strict explanation; A is the official key."
+  "notes": "R is a general statement rather than a strict explanation; A is the official key. R is true but hardly explains A; the official key is A.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-PYQ-2025-57-7-1-15",
@@ -470,8 +475,8 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
-   "[1 mark] (a) Basmati rice.",
-   "[1 mark] (a) The \"new\" variety claimed as an invention by the American company was derived from Indian farmers' varieties used for centuries, crossed with semi-dwarf varieties."
+   "[1 mark] Basmati rice.",
+   "[1 mark] The \"new\" variety claimed as an invention by the American company was derived from Indian farmers' varieties used for centuries, crossed with semi-dwarf varieties."
   ],
   "finalAnswer": "Basmati rice; it was derived from Indian varieties, so the patent is biopiracy."
  },
@@ -650,7 +655,7 @@
   "isCompetencyBased": true,
   "competencyReason": "Compares two contraceptive methods in a village health setting",
   "solutionSteps": [
-   "[2 marks] (a) Oral pills: merit – effective, with less side effects, reversible and user friendly (½); demerit – side effects on long use, and if not taken in the prescribed pattern they may fail to prevent conception (½). Surgical methods: merit – highly effective, block gamete transport (½); demerit – reversibility is very poor, and they can affect health if not done in hygienic conditions (½).",
+   "[2 marks] (a) Oral pills: merit – effective, with less side effects, reversible, cost effective and user friendly (½); demerit – side effects on long use, and if not taken in the prescribed pattern they may fail to prevent conception (½). Surgical methods: merit – highly effective, block gamete transport (½); demerit – reversibility is very poor, and they can affect health if not done in hygienic conditions (½).",
    "[1 mark] (b) Any two points (½ each): IUDs increase phagocytosis of sperms / Cu ions released suppress sperm motility and the fertilising capacity of sperms / hormone releasing IUDs make the uterus unsuitable for implantation and the cervix hostile to sperms."
   ],
   "finalAnswer": "Pills are reversible but need regular use; surgery is highly effective but poorly reversible; Cu ions suppress sperms."
@@ -697,10 +702,10 @@
   "competencyReason": "Applies transcription and a point mutation to a given DNA segment",
   "solutionSteps": [
    "[1 mark] (a) Codons: AAC UCC CCC UAC (AAC codes for asparagine, though the question calls the first amino acid lysine).",
-   "[1 mark] (b) Asparagine – Proline – Proline – Tyrosine (the first adenine is in AGG, which becomes GGG, mRNA CCC).",
+   "[1 mark] (b) Lysine (as the paper takes AAC; asparagine by the genetic code) – Proline – Proline – Tyrosine (the first adenine is in AGG, which becomes GGG, mRNA CCC).",
    "[1 mark] (c) Anticodons: UUG AGG GGG AUG (for the changed segment: UUG GGG GGG AUG)."
   ],
-  "finalAnswer": "AAC UCC CCC UAC; Asn–Pro–Pro–Tyr; UUG AGG GGG AUG.",
+  "finalAnswer": "AAC UCC CCC UAC; Lys (Asn by the genetic code)–Pro–Pro–Tyr; UUG AGG GGG AUG.",
   "keyNote": "Official CBSE key differs: the paper and key take AAC (from TTG) as lysine, but AAC codes for asparagine; lysine is coded by AAA or AAG.",
   "pinEligible": false,
   "pinNote": "key-doubtful"
@@ -914,7 +919,7 @@
   "isCompetencyBased": true,
   "competencyReason": "Labels a section of a seminiferous tubule",
   "solutionSteps": [
-   "[2 marks] (i) A – spermatozoa (½); B – spermatid (½); C – Sertoli cell (½); D – spermatogonium (½).",
+   "[2 marks] (i) A – spermatozoa (½); B – spermatid / spermatozoa (½); C – Sertoli cell (½); D – spermatogonium (½).",
    "[1 mark] (ii) Secondary spermatocyte: 23 chromosomes (½); spermatid: 23 chromosomes (½).",
    "[1 mark] (iii) Spermiogenesis: the process by which spermatids are transformed into spermatozoa (sperms).",
    "[1 mark] (iii) Spermiation: the process by which sperm heads, embedded in the Sertoli cells, are released from the seminiferous tubules."

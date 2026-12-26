@@ -1,0 +1,166 @@
+@m1 E R 2 b
+w Lichens do not grow in polluted air, so they indicate atmospheric pollution.
+@m2 E U 1 c
+w The theory of spontaneous generation held that life comes from non-living matter such as decaying straw and mud.
+@m3 E R 3 b
+w Humans choose which animals and plants breed, so these programmes are artificial selection.
+@m4 E R 2 c
+w Palaeontology is the study of fossils.
+@m5 E U 2 b
+w Homologous forelimbs with the same plan of bones point to descent from a common ancestor.
+@m6 E U 2 d
+w Unrelated structures adapted to the same function arise by convergent evolution.
+@m7 E R 7 a
+w p² + 2pq + q² = 1 is the Hardy-Weinberg equation of population genetics.
+@m8 M U 4 c
+w Antibiotics only select the resistant variants already present in the population.
+@m9 E U 2 d
+w The record shows life beginning in water and later invading land.
+@m10 E U 4 c
+w The young develop protected inside the mother and are cared for after birth, which raises survival.
+@m11 E R 2 a
+w Fossils are preserved mainly in sedimentary rocks.
+@m12 M P 7 a
+w MN frequency = 2pq = 2 × 0.7 × 0.3 = 0.42, that is 42%.
+c Calculates genotype frequency by Hardy-Weinberg
+@m13 E U 5 b
+w In industrial melanism selection shifted the population towards one extreme (dark), which is directional selection.
+@m14 M U 9 c
+w The accepted sequence is Ramapithecus → Homo habilis → Homo erectus → Homo sapiens.
+@m15 M U 2 a
+w A lobe-finned fish has characters of both fishes and amphibians and is the classic connecting link; a chimpanzee is not a link species.
+kk
+k the lobe fins are the textbook link between fishes and amphibians
+@m16 E R 3 b
+w Darwin: natural selection; Oparin: abiogenesis (chemical origin of life); Lamarck: use and disuse; Wegener: continental drift.
+@m17 M R 1 d
+w Miller used high temperature, electric discharge and a reducing atmosphere of CH₄, NH₃, H₂ and water vapour.
+@m18 E R 4 a
+w Variations from mutation and recombination arise at random and have no direction.
+@v1 1 M R 2
+a1 The life forms fossilised mostly had hard parts (shells, bones, teeth, wood) and were buried quickly in sediments.
+@v2 1 E U 2
+a1 Yes; aquatic life forms are found as fossils in sedimentary rocks formed from old sea and lake beds, even in places that are now dry land or mountains.
+@v3 2 M U 2
+t What are we referring to? When we say 'simple organisms' or 'complex organisms'.
+p1 We are speaking in terms of the evolutionary history of organisms: simple organisms are considered primitive, with a simple body organisation and less complex metabolism.
+p1 Complex organisms are more evolved, with higher levels of structural and functional complexity, and are believed to have arisen from simple ones.
+@v4 1 M U 2
+a1 By counting the annual growth rings in the wood of its trunk (dendrochronology).
+@v5 2 M U 2
+a1 Wings of a butterfly and of a bird (or flippers of penguins and dolphins) are analogous organs produced by convergent evolution.
+a1 They converge on the same function, flight (or swimming), although their structure and origin differ.
+@v6 1 E R 2
+p1 By radioactive dating, for example radiocarbon dating.
+@v7 1 M U 8
+a1 An ancestral stock that reaches a geographical area offering different, unoccupied habitats (niches) into which its descendants can radiate.
+@v8 1 E R 2
+a1 By radioactive (isotope) dating of the minerals in the rock, from the known half-life of the radioactive element.
+@v9 2 H V 4
+a1 Evolution has no fixed goal; variations arise at random.
+a1 Selection keeps those forms of a macromolecule that do their function more efficiently and specifically in the given environment, so they change towards better fitness.
+@v10 2 M P 7
+p1 Frequency of B = BB + ½ Bb = 22 + 31 = 53% (0.53).
+p1 Frequency of b = bb + ½ Bb = 16 + 31 = 47% (0.47).
+c Calculates allele frequencies from genotype data
+@v11 1 E R 7
+p1 Mutation and natural selection.
+@v12 2 M U 6
+a1 When a few individuals drift out to a new area, their gene frequencies may differ sharply from the parent population and they can become a new species.
+a1 The original drifted individuals are the founders and the effect is called the founder effect.
+@v13 1 E R 9
+a1 Ramapithecus was more man-like; Dryopithecus was more ape-like.
+@v14 1 E R 9
+p1 Homo habilis.
+@v15 1 E R 9
+p1 Homo habilis.
+@s1 3 H V 1
+a1 Pasteur showed that under present conditions life arises only from pre-existing life.
+a1 The first life, however, is believed to have arisen on the primitive earth by chemical evolution from non-living organic molecules, as supported by Miller's experiment.
+a1 So we may say life now comes from pre-existing life, but the first living forms came from non-living molecules.
+@s2 3 M V 2
+a1 Yes. A sudden natural disaster such as an asteroid impact, volcanism or climate change can destroy habitats very quickly.
+a1 Groups unable to adapt in that short time die out together, which explains abrupt, group-specific extinctions (for example the dinosaurs).
+a1 Survivors then occupy the vacated niches and evolve further, so evolution continues.
+@s3 3 M U 1
+t Why is nascent oxygen supported to be toxic to aerobic life forms?
+p1 Nascent oxygen is highly reactive.
+p1 It reacts readily with many molecules in the cells of aerobic organisms, including DNA and proteins.
+p1 This can cause mutations and undesirable metabolic changes.
+@s4 3 M U 4
+p1 Variation arises at random, for example by crossing over in meiosis and random fusion of gametes, and has no direction.
+p1 Organisms are then selected over time by their environment.
+p1 The environment therefore gives the direction: the population becomes more and more fit for survival in it.
+@s5 3 M N 5
+a1 Before industrialisation white-winged moths were more common on lichen-covered trees; after it, soot-darkened trunks favoured melanised moths.
+a1 Where industry is absent or has declined, lichens return and white-winged moths again outnumber dark ones.
+a1 So the direction of selection reversed with the environment; this is what is meant by evolution being apparently reversible.
+c Applies selection to a reversing environment
+@s6 3 H V 3
+a1 Natural selection is not something that acts on its own: it is the outcome of differences in the reproductive success of variants.
+a1 Those differences follow from processes such as mutation, recombination, gene flow, genetic drift and competition for limited resources.
+a1 Evolution, the change in allele frequencies and forms over generations, is likewise the consequence of these processes.
+@s7 3 E U 7
+a1 Gene flow: migration adds or removes alleles from a population.
+a1 Genetic drift: chance events change allele frequencies, strongly in small populations.
+a1 Mutation or natural selection: mutation creates new alleles and selection raises the frequency of advantageous ones.
+@s8 3 M P 6
+p1 Yes, I agree: gene flow passes alleles from generation to generation and across language barriers.
+p1 Comparing specific allele frequencies in different populations (genes, chromosomes, mitochondrial DNA) shows how they are related.
+p1 From this, human migration patterns in pre-history and history can be predicted.
+@s9 2 M U 3
+a1 Race: a geographically separated group within a species with distinct inherited characters; breed: a group of animals of a species with common ancestry and similar characters, developed by selection.
+a1 Variety: a naturally or artificially distinct group of plants within a species; cultivar: a variety produced and maintained by cultivation.
+@s10 2 M V 5
+p1 Fitness is judged by reproductive success.
+p1 Those individuals that survive and reproduce in their environment are called fit (option b).
+@s11 3 M U 7
+p1 The population is sufficiently large, with free flow of genetic material among individuals through sexual reproduction.
+p1 Migration is nil or negligible.
+a1 Mating is random, with no selection or mutation changing the allele frequencies.
+@s12 3 M U 6
+p1 Migration may enrich the gene pool in the alleles that are being selected for, so it enhances selection.
+p1 It may also annul (blur) the effect of selection by replenishing the alleles that are being selected against.
+a1 So the net effect depends on which alleles the migrants bring in or take away.
+@l1 5 E R 7
+a1 The Hardy-Weinberg principle: allele frequencies in a population are stable and remain constant from generation to generation; the gene pool is constant.
+a1 The sum of allele frequencies is 1: p + q = 1, and genotype frequencies are p² + 2pq + q² = 1.
+a1 Factors that disturb it: gene migration or gene flow, and genetic drift.
+a1 Mutation and genetic recombination.
+a1 Natural selection.
+@l2 5 E U 2
+a1 Divergent evolution is the development of different structures and forms from a common ancestral structure.
+a1 Example: forelimbs of whale, bat, cheetah and human have the same bones but perform different functions.
+a1 Vertebrate hearts and brains, and thorns of Bougainvillea and tendrils of Cucurbita, are other homologous examples.
+a1 The driving force is natural selection: populations of the same stock adapt to different habitats and needs.
+a1 Homology therefore indicates common ancestry; adaptive radiation of Darwin's finches is an instance.
+@l3 5 M P 5
+p1 Both grey (white-winged) and black moths already existed in the population.
+p1 Before industrialisation grey moths prevailed, being camouflaged on lichen-covered trees, while predators easily spotted the black ones.
+p1 With industrialisation soot darkened the trunks, the black moths were camouflaged and their number increased.
+p2 Had the industries been removed, the trunks would again carry lichens, black moths would be spotted and eaten more often, and their number would decline while grey moths increased.
+c Predicts the change in a moth population
+@l4 5 E U 3
+a1 Branching descent: all organisms have descended with modification from common ancestors, forming new species over long periods.
+a1 Variation: individuals of a population differ, and most variations are inherited.
+a1 Overproduction and limited resources lead to competition among individuals.
+a1 Natural selection: those better fitted to the environment survive and leave more progeny.
+a1 Over many generations the favoured characters accumulate and lead to new forms.
+@l5 5 M U 2
+a1 This is convergent evolution (adaptive convergence): unrelated organisms in similar habitats develop similar adaptations.
+a1 Desert plants of different families (cacti and Euphorbia) have fleshy green water-storing stems and leaves reduced to spines.
+a1 Many desert animals of different groups are nocturnal or live in burrows to avoid heat.
+a1 They conserve water by producing concentrated urine or dry excreta.
+a1 The similarity comes from similar selection pressure, not from close common ancestry.
+@l6 5 M V 9
+a1 Yes: evolution is a change in allele frequencies over generations, and human populations still undergo mutation, recombination, gene flow and drift.
+a1 Natural selection still acts, for example the sickle-cell allele is maintained where malaria is common.
+a1 Medicine and technology reduce some selection pressures, so deleterious alleles may persist.
+a1 Migration and mixing of populations increase gene flow.
+a1 The changes are slow compared with a human lifetime, so they are not easily noticed.
+@l7 5 M V 3
+a1 Darwin saw that variations are inherited and selected, but could not explain how they arise or are passed on.
+a1 Mendel showed that characters are controlled by discrete inheritable factors (genes) that do not blend.
+a1 With this Darwin could have explained why variations persist instead of being diluted.
+a1 Independent assortment and recombination would explain new combinations of characters.
+a1 New alleles themselves arise by mutation, later described by de Vries, so Mendel's work alone would explain only part of the origin of variation.

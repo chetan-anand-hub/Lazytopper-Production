@@ -1,0 +1,129 @@
+@m1 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m2 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m3 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m4 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m5 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m6 M U 10.5 c
+w Meristems divide faster than the virus can multiply, so they stay virus-free.
+@m7 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m8 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m9 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m10 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m11 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m12 E R 10.5 a
+w Totipotency is the capacity of a cell to generate a whole plant.
+@m13 M U 10.5 d
+w Protoplasts from different species can be fused, and cellulase and pectinase treatment is needed to remove the cell walls: (ii) and (iii).
+@m14 E R 10.5 c
+w An explant is any part of a plant taken out and grown in a test tube under sterile conditions.
+@m15 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m16 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m17 E R 10.5 b
+w Micropropagation is the production of thousands of plants through tissue culture (in vitro).
+@m18 E R 10.5 c
+w A protoplast is a plant cell whose cell wall has been removed.
+@m19 E R 10.5 c
+w The plant cell wall has cellulose and pectin, so both cellulase and pectinase are needed.
+@m20 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m21 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m22 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m23 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m24 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@m25 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v1 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v2 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v3 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v4 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v5 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v6 2 E P 10.5
+fig Flow diagram of somatic hybridisation between a tomato cell and a potato cell with blanks I to IV
+box 9 5 133 492 389 733
+p½ I: Cellulase (with pectinase).
+p½ II: Somatic hybridisation.
+a½ III: Pomato.
+p½ IV: Somatic hybrids.
+kk
+k The printed Exemplar answer gives "Potato" for III; the plant obtained from tomato and potato protoplasts is the pomato.
+@v7 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v8 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v9 2 E U 10.5
+a1 They are not formed by fusion of gametes but from the fusion of isolated protoplasts of two somatic (body) cells.
+a1 The hybrid protoplast is then cultured into a whole plant, hence a somatic hybrid.
+@v10 2 E R 10.5
+p2 Protoplasts obtained from two different cells, after their cell walls are removed, fuse to form a hybrid protoplast; this is protoplast fusion.
+@v11 2 M U 10.5
+a1 Meristem cells are undifferentiated and actively dividing, so they grow readily in culture; permanent cells must first dedifferentiate.
+a1 Meristems also divide faster than viruses multiply, so virus-free plants are obtained.
+@v12 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v13 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v14 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v15 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v16 2 E V 10.5
+a1 No. They are produced by mitotic multiplication from the cells of a single parent plant.
+a1 They are genetically identical to the parent and to one another, which is what a clone is.
+@v17 2 E U 10.5
+a1 A hybrid is produced by sexual crossing, by fusion of gametes of two parents.
+a1 A somatic hybrid is produced by fusing protoplasts of two somatic cells and culturing the fused cell into a plant.
+@v18 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v19 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v20 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v21 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v22 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@v23 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s1 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s2 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s3 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s4 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s5 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s6 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s7 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s8 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s9 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s10 3 M U 10.5
+a1 Plant cells are totipotent: a single cell or explant can regenerate a whole plant.
+a1 Differentiated plant cells dedifferentiate easily and need a relatively simple medium of sucrose, salts, vitamins, amino acids and growth regulators.
+a1 Most animal cells lose this ability after differentiation, need a complex medium with growth factors and divide only a limited number of times.
+@s11 3 M V 10.5
+a1 The medium supplies a carbon source such as sucrose, inorganic salts, vitamins and amino acids.
+a1 It also has growth regulators such as auxins and cytokinins.
+a1 Like a rich soil, but sterile and in exactly known amounts, it gives the explant everything needed to grow.
+@s12 3 M U 10.5
+a1 Yes. Dedifferentiation is the regaining of the capacity to divide by mature cells.
+a1 It allows cells of an explant to form a mass of dividing cells (callus).
+a1 These then redifferentiate into shoots and roots, so tissues that dedifferentiate readily give more successful cultures.
+@s13 3 M V 10.5
+a1 It is scientifically possible, because of totipotency: a living plant cell can give rise to a whole plant.
+a1 An explant cultured aseptically on a suitable nutrient medium with growth regulators multiplies and regenerates plantlets.
+a1 By micropropagation thousands of genetically identical plants can be produced in a short time.
+@s14 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s15 3 M U 10.5
+a1 Very large numbers of plants are obtained in a short time by micropropagation (for example tomato, banana and apple).
+a1 They are genetically identical to the parent, so its desirable characters are preserved.
+a1 Virus-free plants can be recovered from diseased ones by culturing meristems (banana, sugarcane, potato).
+@s16 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s17 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s18 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s19 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@s20 3 E U 10.5
+p1 The cell wall is the most important physical barrier to protoplast fusion.
+p1 It is overcome by digesting the wall with the enzymes cellulase and pectinase.
+p1 This releases the naked protoplast, surrounded only by the cell membrane, which can then be fused.
+@s21 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@l1 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@l2 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@l3 5 M N 10.5
+a1 Thousands of plants can be raised from a small explant in a short time and limited space, throughout the year.
+a1 The plants are genetically identical to the parent, keeping its desirable characters.
+a1 Virus-free plants can be obtained from meristem culture.
+a1 Plants that multiply slowly or set few viable seeds can be propagated.
+a1 Somatic hybridisation combines characters of plants that cannot be crossed sexually, as in the pomato.
+@l4 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@l5 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@l6 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus
+@l7 5 M U 10.5
+a1 Totipotency is the capacity of a cell or explant to grow into a whole plant.
+a1 An explant cultured in sterile nutrient medium with sucrose, salts, vitamins, amino acids and growth regulators gives many plantlets (micropropagation).
+a1 The resulting plants are genetically identical (somaclones); tomato, banana and apple are produced commercially.
+a1 Meristem culture gives healthy, virus-free plants from diseased ones.
+a1 Protoplast fusion gives somatic hybrids that combine characters of two varieties or species, such as the pomato.
+@l8 x Food production (breeding, animal husbandry, single cell protein, biofortification) is outside the 2026-27 syllabus

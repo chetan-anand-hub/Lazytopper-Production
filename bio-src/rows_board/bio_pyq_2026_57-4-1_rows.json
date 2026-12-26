@@ -180,7 +180,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Nicotine affects blood pressure and heart rate due to release of certain adrenal hormones. Following are some of the adrenal hormones :\n(i) Adrenaline\n(ii) Cortisol\n(iii) Noradrenaline\n(iv) Aldosterone Select the correct option :",
+  "questionText": "Nicotine affects blood pressure and heart rate due to release of certain adrenal hormones. Following are some of the adrenal hormones :\n(i) Adrenaline\n(ii) Cortisol\n(iii) Noradrenaline\n(iv) Aldosterone\nSelect the correct option :",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -378,7 +378,7 @@
   "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Assertion (A) : The human blood group ‘AB’ exemplifies co-dominance.\nReason (R) : The gene for human blood group trait exists in three allelic forms IA, IB and i.",
+  "questionText": "Assertion (A) : The human blood group ‘AB’ exemplifies co-dominance.\nReason (R) : The gene for human blood group trait exists in three allelic forms Iᴬ, Iᴮ and i.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -534,7 +534,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Write the role of ‘ori’ and ‘restriction’ site in a cloning vector pBR322. 21.",
+  "questionText": "Write the role of ‘ori’ and ‘restriction’ site in a cloning vector pBR322.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -621,7 +621,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "(a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical coding strand given below :\n(b) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
+  "questionText": "(a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical coding strand given below :\nA T G C A T G C A T A G\n(b) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
   "isCompetencyBased": true,
   "competencyReason": "Builds a transcription unit on a given strand",
   "solutionSteps": [
@@ -719,10 +719,10 @@
   "isCompetencyBased": true,
   "competencyReason": "Interprets two population growth curves",
   "solutionSteps": [
-   "[½ mark] (a)(i) Curve a: food and space are unlimited.",
-   "[½ mark] (a)(i) Curve b: food and space are limited.",
-   "[1 mark] (a)(ii) Curve a.",
-   "[1 mark] (a)(iii) The dotted line is the carrying capacity: the maximum number of individuals the environment can support, beyond which further growth is not possible."
+   "[½ mark] (i) Curve a: food and space are unlimited.",
+   "[½ mark] (i) Curve b: food and space are limited.",
+   "[1 mark] (ii) Curve a.",
+   "[1 mark] (iii) The dotted line is the carrying capacity: the maximum number of individuals the environment can support, beyond which further growth is not possible."
   ],
   "finalAnswer": "a: unlimited resources; b: limited. Without predators, curve a. The dotted line is carrying capacity K.",
   "figure": "graph of population density (N) against time (t) with a J-shaped curve a, an S-shaped curve b and a horizontal dotted line at the upper level of b",
@@ -764,7 +764,7 @@
   "format": "SA",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "There are many animals, which have become extinct in the wild, but continue to be maintained in zoological parks. Answer the questions that follow : +2+ 1 =3\n(a) What type of bio-diversity conservation is observed in this case?\n(b) Explain any other two ways which help in this type of conservation.\n(c) Besides zoological parks, mention one place that serves this purpose.",
+  "questionText": "There are many animals, which have become extinct in the wild, but continue to be maintained in zoological parks. Answer the questions that follow :\n(a) What type of bio-diversity conservation is observed in this case?\n(b) Explain any other two ways which help in this type of conservation.\n(c) Besides zoological parks, mention one place that serves this purpose.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -787,7 +787,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow : Gene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify. 011111111111111111111111111111112\n(b) (i) How are the structural genes activated in the lac operon in E. coli?\nOR\n(b) (ii) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
+  "questionText": "Read the following passage and answer the questions that follow :\nGene expresses itself in a cell system as a protein/enzyme. How an expression of gene occurs in a cell system, when it needs to occur and how the gene expression is regulated in prokaryotic cell system was studied by the combined efforts of Francois Jacob, a geneticist and Jacques Monod, a biochemist. For their work on lactose metabolism in E. coli and introducing the concept of ‘lac operon’, they were awarded the Nobel Prize in 1965.\n(a) It is said that ‘lac operon’ has to be operational at a very low level in the bacterial cell all the time. Justify.\n(b) (i) How are the structural genes activated in the lac operon in E. coli?\nOR\n(b) (ii) Why is the regulation of operon called negative regulation?\n(c) Why is lac operon said to be a transcriptionally regulated system?",
   "isCompetencyBased": true,
   "competencyReason": "Passage on the lac operon",
   "solutionSteps": [
@@ -811,7 +811,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Read the following passage and answer the questions that follow : Immunity in our body is of two types (i) Innate immunity, and\n(ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) (i) Name any two barriers present in our body that provide innate immunity.\nOR\n(b) (ii) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any",
+  "questionText": "Read the following passage and answer the questions that follow :\nImmunity in our body is of two types (i) Innate immunity, and (ii) Acquired immunity. Innate immunity is a non-specific defence mechanism, whereas Acquired immunity is pathogen specific. Acquired immunity is characterised by memory. Antibodies are specific to antigens and there are four types of antibodies produced in our body — IgA, IgE, IgG and IgM. It shows primary response where it encounters the pathogen for the first time and secondary response during the subsequent encounters with the same antigen/pathogen. These immune responses are carried out with the help of two special types of lymphocytes present in the blood.\n(a) Name the two types of specialised cells which carry out the primary and secondary responses.\n(b) (i) Name any two barriers present in our body that provide innate immunity.\nOR\n(b) (ii) The organ transplants (grafts) are often rejected if not taken from suitable compatible persons. Mention the characteristic of our immune system that is responsible for the rejection.\n(c) How is active immunity different from passive immunity? Write any two differences.",
   "isCompetencyBased": true,
   "competencyReason": "Passage on immunity",
   "solutionSteps": [
@@ -835,8 +835,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Study the flow chart given below. Name the hormones involved at each stage and explain their functions.\nHypothalamus\n↓\nPituitary\n↓\nOvary\n↓\nPregnancy",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains the hormones along a given flow chart",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[1 mark] GnRH (gonadotropin releasing hormone) (½): stimulates the pituitary to release FSH and LH, which act on the ovary (½).",
    "[1 mark] FSH (½): stimulates follicular development and secretion of estrogen by the follicle cells (½).",

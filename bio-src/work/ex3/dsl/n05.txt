@@ -1,0 +1,87 @@
+@e1 2 E R 2
+a1 Nitrogenous bases: adenine, thymine, uracil and cytosine.
+a1 Nucleosides: cytidine and guanosine.
+ref nucleoside
+@e2 2 M P 2
+a½ Chargaff's rule: A = T and G = C.
+a½ C = 20%, so G = 20% and G + C = 40%.
+a½ A + T = 100 − 40 = 60%.
+a½ Therefore A = 30%.
+ref chargaff
+c Numerical application of Chargaff's rule
+@e3 2 M P 2
+t If the sequence of one strand of DNA is written as follows:
+t 5'-ATGCATGCATGCATGCATGCATGCATGC-3'
+t Write down the sequence of complementary strand in 5'→3' direction.
+a1 The complementary strand is antiparallel: 3'-TACGTACGTACGTACGTACGTACGTACG-5'.
+a1 Written 5'→3': 5'-GCATGCATGCATGCATGCATGCATGCAT-3'.
+ref complementary
+c Applies base pairing
+@e4 1 E P 6
+t If the sequence of the coding strand in a transcription unit is written as follows:
+t 5'-ATGCATGCATGCATGCATGCATGCATGC-3'
+t Write down the sequence of mRNA.
+a1 5'-AUGCAUGCAUGCAUGCAUGCAUGCAUGC-3' (same as the coding strand, with U in place of T).
+ref coding strand
+c Applies transcription rules
+@e5 3 E U 4
+a1 The property is the specific base pairing that makes the two strands complementary.
+a1 Each strand can act as a template for a new complementary strand.
+a1 So each daughter DNA molecule has one parental and one new strand, which is semi-conservative replication.
+ref semiconservative
+@e6 3 M U 5
+a1 DNA-dependent DNA polymerases (DNA template, DNA product).
+a1 DNA-dependent RNA polymerases (DNA template, RNA product).
+a1 RNA-dependent DNA polymerases, reverse transcriptase (and RNA-dependent RNA polymerases in some viruses).
+ref dna-dependent rna polymerase
+@e7 5 E U 1
+a1 Some bacteriophages were grown on a medium with radioactive phosphorus (³²P) and others with radioactive sulphur (³⁵S).
+a1 ³²P labelled the DNA, not the protein, since DNA contains phosphorus.
+a1 ³⁵S labelled the protein coat, not the DNA.
+a1 The phages infected E. coli; blending removed the coats and centrifugation separated the bacteria from the virus particles.
+a1 Bacteria infected with ³²P phages were radioactive and those with ³⁵S phages were not, so DNA entered the cell and is the genetic material.
+ref radioactive phosphorus
+ref radioactive sulfur
+@e8 5 M U 3
+a1 (a) Repetitive DNA: stretches of DNA repeated many times in the genome.
+a1 Satellite DNA: the part of repetitive DNA that separates as small peaks from bulk DNA in density gradient centrifugation; it usually does not code for proteins and shows polymorphism.
+a1 (b) mRNA carries the message from DNA and is the template for translation; tRNA brings specific amino acids and reads codons with its anticodon.
+a1 (c) The template strand (3'→5' polarity) is copied into RNA.
+a1 The coding strand (5'→3') is not transcribed; its sequence matches the RNA except that T is in place of U.
+ref satellite dna
+ref template strand
+@e9 2 E R 8
+a1 It provides the site for protein synthesis, holding mRNA and charged tRNAs close together.
+a1 Its 23S rRNA (in bacteria) acts as a ribozyme that catalyses peptide bond formation.
+ref ribozyme
+@e10 3 M U 9
+a1 Lactose (as allolactose) binds the repressor, so the operon is transcribed and β-galactosidase, permease and transacetylase are made.
+a1 These enzymes break down the lactose.
+a1 When the lactose is used up, no inducer remains; the repressor binds the operator again and the operon is switched off.
+ref allolactose
+ref repressor
+@e11 3 E U 6
+a1 (a) Promoter: the site where RNA polymerase binds to start transcription.
+a1 (b) tRNA: carries a specific amino acid and matches its anticodon to the codon on mRNA.
+a1 (c) Exons: the coding sequences that appear in the mature, processed RNA.
+ref promoter
+ref exons
+@e12 3 E U 10
+a1 The human genome has about 3 × 10⁹ bp, so sequencing it was a huge task with an estimated cost of about 9 billion US dollars.
+a1 Storing the sequence data would need about 3300 books of 1000 pages each.
+a1 It needed many scientists and countries, about 13 years, and high-speed computation (bioinformatics).
+ref mega project
+@e13 3 E U 11
+a1 DNA fingerprinting is identifying differences in specific repetitive DNA sequences (VNTRs) between individuals.
+a1 These show a high degree of polymorphism, and the band pattern is unique to a person (except identical twins).
+a1 Applications: forensic identification of criminals, settling paternity disputes and studying genetic diversity of populations and evolution.
+ref dna fingerprinting
+ref forensic
+@e14 5 M U 5
+a1 (a) Transcription: copying genetic information from one strand of DNA into RNA by RNA polymerase.
+a1 (b) Polymorphism: inheritable variation in DNA sequence that occurs at high frequency in a population.
+a1 (c) Translation: polymerisation of amino acids into a polypeptide on ribosomes, in the order set by the codons of mRNA.
+a1 (d) Bioinformatics: the use of computers to store, retrieve and analyse biological data, such as genome sequences.
+a1 Polymorphism arises from mutations and is the basis of DNA fingerprinting.
+ref bioinformatics
+ref polymorphism

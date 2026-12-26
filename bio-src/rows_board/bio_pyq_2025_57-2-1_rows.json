@@ -360,7 +360,7 @@
   "format": "AR",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Assertion (A) : Corpus luteum secretes the hormone, progesterone.\nReason (R) : Hormone Progesterone is essential for maintenance of the endometrium. 14. Assertion (A): The number of white winged moths decreased after",
+  "questionText": "Assertion (A) : Corpus luteum secretes the hormone, progesterone.\nReason (R) : Hormone Progesterone is essential for maintenance of the endometrium.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -373,7 +373,10 @@
   "finalAnswer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation for Assertion (A).",
   "solutionSteps": [
    "[1 mark] The corpus luteum secretes progesterone, which is essential to maintain the endometrium. (authored)"
-  ]
+  ],
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "R is true but hardly explains A; the official key is A."
  },
  {
   "id": "C12B-PYQ-2025-57-2-1-14",
@@ -620,7 +623,7 @@
    "[½ mark] The number of post-reproductive individuals is less than that of reproductive individuals."
   ],
   "finalAnswer": "Expanding; pre-reproductive > reproductive > post-reproductive.",
-  "figure": "age pyramid with a broad base narrowing upwards, drawn in three differently shaded tiers",
+  "figure": "age pyramid with a broad base narrowing upwards, six tiers in three shadings (bottom one, middle two, top three)",
   "figurePage": 15
  },
  {
@@ -732,10 +735,11 @@
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
-   "[1 mark] Natural selection changes allele frequencies, so it disturbs Hardy-Weinberg equilibrium and leads to evolution. (authored)",
-   "[½ mark] Selection can be stabilising, directional or disruptive.",
-   "[½ mark] Diagram: stabilising selection, the peak gets higher and narrower as medium-sized individuals are favoured.",
+   "[½ mark] Natural selection changes allele frequencies, so it disturbs Hardy-Weinberg equilibrium and leads to evolution. Stabilising selection: medium-sized individuals (the mean character value) are favoured.",
+   "[½ mark] Diagram: stabilising selection, the peak gets higher and narrower.",
+   "[½ mark] Directional selection: individuals away from the mean, towards one end of the curve, are favoured.",
    "[½ mark] Diagram: directional selection, the peak shifts in one direction.",
+   "[½ mark] Disruptive selection: individuals at both ends of the curve are favoured.",
    "[½ mark] Diagram: disruptive selection, two peaks form."
   ],
   "finalAnswer": "It disturbs the equilibrium by stabilising, directional or disruptive change.",

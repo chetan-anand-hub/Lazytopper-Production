@@ -271,13 +271,13 @@
   "isCompetencyBased": true,
   "competencyReason": "Picks the banding pattern of the Meselson-Stahl experiment at 40 minutes",
   "options": [
-   "A centrifuge tube with two bands close together, one in the upper (light) position and one in the intermediate (hybrid) position",
-   "A centrifuge tube with a single band at the bottom of the tube (heavy)",
+   "A centrifuge tube with two bands close together, one nearer the mouth and one in the middle of the tube",
+   "A centrifuge tube with a single band at the bottom of the tube",
    "A centrifuge tube with two bands widely apart, one near the mouth of the tube and one at the bottom",
-   "A centrifuge tube with a single band in the middle of the tube (hybrid)"
+   "A centrifuge tube with a single band in the middle of the tube"
   ],
   "answer": "A",
-  "finalAnswer": "A centrifuge tube with two bands close together, one in the upper (light) position and one in the intermediate (hybrid) position",
+  "finalAnswer": "A centrifuge tube with two bands close together, one nearer the mouth and one in the middle of the tube",
   "solutionSteps": [
    "[1 mark] 40 minutes is two generations of E. coli: half the DNA molecules are hybrid (¹⁵N-¹⁴N) and half light (¹⁴N-¹⁴N), giving two bands, one intermediate and one light. (authored)"
   ],
@@ -492,8 +492,8 @@
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[½ mark] (i) Interferons are proteins secreted by virus-infected cells.",
-   "[1 mark] (i) They protect non-infected cells from further viral infection.",
-   "[½ mark] (ii) Cytokine barriers."
+   "[½ mark] (i) They protect non-infected cells from further viral infection.",
+   "[1 mark] (ii) Cytokine barriers."
   ],
   "finalAnswer": "Proteins from virus-infected cells that protect other cells; a cytokine barrier."
  },
@@ -956,9 +956,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[1½ marks] (i) A population in a habitat with limited resources shows an initial lag phase (½), then phases of acceleration and deceleration (½), and finally an asymptote when the density reaches the carrying capacity (½).",
-   "[1½ marks] (ii) dN/dt = rN((K − N)/K), where N = population density at time t, r = intrinsic rate of natural increase and K = carrying capacity.",
+   "[1 mark] (ii) dN/dt = rN((K − N)/K), where N = population density at time t, r = intrinsic rate of natural increase and K = carrying capacity.",
    "[½ mark] (iii) Logistic growth curve (Verhulst-Pearl logistic growth, sigmoid / S-shaped curve).",
-   "[1½ marks] (iii) Diagram: S-shaped plot of population density (N) against time (t), levelling off at the carrying capacity K."
+   "[2 marks] (iii) Diagram: S-shaped plot of population density (N) against time (t), levelling off at the carrying capacity K."
   ],
   "finalAnswer": "Logistic (sigmoid) growth: dN/dt = rN(K − N)/K.",
   "solutionFigure": "NCERT Class 12 Biology, Chapter 11 (Organisms and Populations), figure of population growth curves: logistic curve with asymptote at K; x-axis time, y-axis population density."
@@ -981,8 +981,8 @@
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[2 marks] (i) Within a region species richness increases with increasing explored area, but only up to a limit (1); the graph is a rectangular hyperbola (1).",
-   "[1 mark] (ii) Diagram: species richness against area as a rectangular hyperbola / a straight line on a log-log scale (any one graph).",
-   "[2 marks] (iii) log S = log C + Z log A (from S = CAᶻ), where S = species richness, A = area, Z = slope of the line (regression coefficient) and C = Y-intercept."
+   "[2 marks] (ii) Diagram: species richness against area as a rectangular hyperbola / a straight line on a log-log scale (any one graph).",
+   "[1 mark] (iii) log S = log C + Z log A (from S = CAᶻ), where S = species richness, A = area, Z = slope of the line (regression coefficient) and C = Y-intercept."
   ],
   "finalAnswer": "Richness rises with area as a hyperbola; log S = log C + Z log A.",
   "solutionFigure": "NCERT Class 12 Biology, Chapter 13 (Biodiversity and Conservation), figure showing the species area relationship: S = CAᶻ curve and the linear log-log plot log S = log C + Z log A."

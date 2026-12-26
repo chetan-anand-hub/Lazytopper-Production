@@ -1,0 +1,175 @@
+@m1 E U 1 c
+w A floral whorl is calyx, corolla, androecium or gynoecium. Carpel is only a unit of the gynoecium and sepal only a unit of the calyx, so ii and iv are not names of whorls.
+@m2 E U 2 c
+w The embryo sac develops inside the ovule; in the same way the pollen grain develops inside the anther.
+@m3 E R 1 a
+w On the thalamus the whorls, from outside to inside, are calyx, corolla, androecium and gynoecium.
+@m4 M P 2 d
+w A dioecious plant with only staminate flowers has no gynoecium, so it can never form fruits or seeds.
+c Explains a described case of failed fruit formation
+@m5 E R 2 d
+w The microsporangium wall from outside is epidermis, endothecium, middle layers and tapetum; so epidermis is outermost and tapetum innermost.
+@m6 E R 2 b
+w Each microspore (pollen) mother cell undergoes meiosis to give a tetrad of haploid microspores.
+@m7 E U 1 a
+w Stigma, ovule, embryo sac and placenta all belong to the gynoecium; thalamus, tapetum and stamen do not.
+@m8 E U 2 b
+w From inside outwards an ovule has the egg, inside the embryo sac, inside the nucellus, covered by integuments.
+@m9 M U 2 c
+w The typical female gametophyte is 8-nucleate and 7-celled and passes through a free-nuclear stage. It lies inside the nucellus and its egg apparatus is at the micropylar end, so iii and iv are wrong.
+@m10 M U 3 c
+w In an open flower autogamy needs pollen release and stigma receptivity at the same time, that is, pollen and ovules maturing together.
+@m11 E U 3 a
+w Cleistogamous flowers never open, so only their own pollen can reach the stigma: they are always autogamous.
+@m12 E U 3 c
+w Light, non-sticky pollen produced in large numbers and long feathery stigmas are adaptations for wind pollination.
+@m13 M P 4 b
+w In a dioecious plant each plant bears only male or only female flowers, so neither autogamy nor geitonogamy can occur.
+@m14 M U 6 a
+w After fertilisation the synergid is haploid, the zygote diploid and the primary endosperm nucleus triploid.
+@m15 E R 6 b
+w After fertilisation the synergids and antipodals degenerate, while the zygote and primary endosperm cell develop further.
+@m16 M P 5 c
+w The female flowers of a dioecious plant have no anthers, so emasculation is not needed.
+c Applies the hybridisation procedure to a dioecious plant
+@m17 M U 7 c
+w The scutellum of a grass embryo is its single cotyledon, so it is homologous to the cotyledons of a dicot embryo.
+@m18 E R 9 b
+w Forming embryos or seeds through parts of the sexual apparatus without fertilisation is called apomixis.
+@m19 M P 9 b
+w Without meiosis the megaspores stay diploid, so the nuclei of the embryo sac formed by mitosis are also diploid.
+c Predicts ploidy in an unusual development
+@m20 E R 9 a
+w A fruit formed from the ovary without fertilisation is parthenocarpic; the process is parthenocarpy.
+@v1 1 E R 2
+p1 The egg apparatus consists of two synergids and one egg cell.
+@v2 1 E R 5
+p1 Stigma.
+@v3 1 E U 7
+p1 Nourishment: both cotyledons and nucellus provide food.
+@v4 1 E R 2
+box 2 5 96 125 462 160
+t Complete the following flow chart
+t Pollen mother cell → Pollen tetrad → Pollen grain, which forms the Vegetative cell and ______
+fig Flow chart: pollen mother cell, pollen tetrad, pollen grain branching to vegetative cell and a blank
+p1 Generative cell.
+@v5 1 M U 2
+box 2 5 96 195 462 220
+t Indicate the stages where meiosis and mitosis occur (1, 2 or 3) in the flow chart.
+t Megaspore mother cell —(1)→ Megaspores —(2)→ Embryo sac —(3)→ Egg
+fig Flow chart: megaspore mother cell to megaspores (1), to embryo sac (2), to egg (3)
+a1 Meiosis occurs at stage 1 (megaspore mother cell → megaspores) and mitosis at stage 2 (the functional megaspore divides mitotically to form the embryo sac).
+k the printed model answer gives only "1 = meiosis"; mitosis at stage 2 is added
+@v6 2 M U 5
+box 2 5 180 258 336 475
+fig Longitudinal section of a pistil with pollen grains on the stigma, style, ovary and an ovule containing the embryo sac
+a1 Path: the pollen tube grows from the stigma through the style into the ovary, enters the ovule through the micropyle and passes into a synergid through the filiform apparatus.
+a1 The egg apparatus is made of one egg cell and two synergids.
+draw NCERT Class 12 Biology Ch 1, Figure 1.12 (pollen grains germinating on the stigma and pollen tube path): stigma, style, ovary, ovule, micropyle, embryo sac, pollen tube.
+@v7 1 E R 8
+p1 The ovary develops into the fruit and the ovules develop into seeds.
+@v8 1 M U 9
+p1 The embryo from the synergid is haploid and the embryo from the nucellus is diploid.
+@v9 2 M U 9
+p1 Yes, it can give rise to a diploid embryo.
+p1 This happens when the embryo develops from diploid cells of the nucellus or integument.
+a0 
+@v10 1 E R 2
+p1 One vegetative cell and two male gametes.
+@v11 1 E R 4
+a1 Self-incompatibility is a genetic mechanism that prevents pollen of the same flower or plant from fertilising its ovules, by inhibiting pollen germination or pollen tube growth in the pistil.
+@v12 1 E U 3
+a1 Cross-pollination (xenogamy): the pollen must come from a different plant.
+@v13 2 M R 2
+p1 Diagram: mature embryo sac with three antipodals at the chalazal end, a central cell with two polar nuclei, and the egg apparatus (egg and two synergids with filiform apparatus) at the micropylar end; 8 nuclei in 7 cells.
+p1 Labels: antipodals, synergids, egg, central cell, polar nuclei, filiform apparatus.
+draw NCERT Class 12 Biology Ch 1, Figure 1.8 (parts of the ovule and the mature embryo sac): antipodals, polar nuclei, central cell, egg, synergids, filiform apparatus.
+@v14 2 E U 6
+p1 The endosperm is the triploid tissue in a fertilised ovule.
+p1 It becomes triploid by triple fusion: one male gamete (n) fuses with the two polar nuclei (n + n) of the central cell.
+@v15 2 M U 9
+p1 No, they are not necessary; apomixis is an alternative to sexual reproduction, although the female sexual apparatus is used.
+p1 In apomicts the embryo develops directly from the nucellus, synergid or egg without fertilisation, so neither pollination nor fertilisation is needed.
+@v16 2 M N 1
+box 2 6 186 190 522 462
+fig Two carpel diagrams: (a) a single stigma and fused (syncarpous) ovary; (b) many free carpels on a thalamus
+a1 (a) Multicarpellary syncarpous pistil: the carpels are fused.
+a1 (b) Multicarpellary apocarpous pistil: the carpels are free.
+c Identifies carpel types from diagrams
+@v17 2 M U 3
+a1 In most water plants such as water hyacinth and water lily the flowers rise above the water and are pollinated by insects or wind.
+a1 In water-pollinated plants like Vallisneria the female flower reaches the surface on a long stalk and pollen released on the water is carried to it by currents; in seagrasses long ribbon-like pollen is carried inside the water.
+@v18 2 E U 6
+a1 One male gamete fuses with the egg cell (syngamy) to form the diploid zygote, which develops into the embryo.
+a1 The other fuses with the two polar nuclei (triple fusion) to form the triploid primary endosperm nucleus, which forms the endosperm.
+@s1 3 M U 4
+a1 Pollen release and stigma receptivity are not synchronised (the pollen matures before the stigma is receptive, or the stigma before the pollen is released).
+a1 Anther and stigma are placed at different positions so that the pollen cannot touch the stigma.
+a1 Self-incompatibility: self pollen is prevented from germinating or growing a pollen tube in the pistil.
+@s2 2 M P 5
+p2 Correct order: (b) selection of parents → (e) emasculation → (c) bagging → (f) collection of pollen from the male parent → (d) dusting the pollen on stigma → (a) re-bagging.
+c Sequences the steps of artificial hybridisation
+@s3 x animal vivipary (old Reproduction in Organisms content) is outside 2026-27
+@s4 3 M U 4
+a1 Yes. Self-incompatibility is a genetic mechanism that stops self pollen from germinating or growing on the pistil.
+a1 So even if autogamy (self-pollination) takes place, fertilisation and seed formation do not follow.
+a1 Such plants need cross-pollination (xenogamy), with pollen brought from another plant by wind, water or animals.
+@s5 3 M N 7
+fig Longitudinal section of an embryo of grass with seven unlabelled leader lines
+box 2 7 204 234 312 480
+a1½ From the top: scutellum, coleoptile, shoot apex, epiblast.
+a1½ Lower down: radicle, root cap, coleorhiza.
+c Labels an unlabelled diagram
+@s6 3 M U 9
+a1 Polyembryony is the occurrence of more than one embryo in a seed, as in many Citrus and mango varieties.
+a1 The extra embryos often arise from nucellar cells, so they are genetically identical to the mother plant.
+a1 Commercially, these uniform seedlings can be raised as clones of a desirable (hybrid or elite) parent, keeping its characters generation after generation.
+@s7 3 M V 9
+a1 Yes, they are different: parthenocarpy is the development of fruit without fertilisation, whereas apomixis is the formation of seeds (embryos) without fertilisation.
+a1 Parthenocarpy gives seedless fruits (for example banana), which are preferred by consumers.
+a1 Apomixis allows hybrid characters to be kept in the progeny, so farmers need not buy hybrid seed every year.
+@s8 2 M U 7
+p1 The zygote needs nourishment to develop, and the mature fertilised embryo sac has very little to offer.
+p1 So the primary endosperm cell divides first and forms the endosperm tissue, which nourishes the developing zygote.
+@s9 2 M U 2
+p1 In a three-celled pollen the generative cell has already divided into two male gametes, so it does not divide again in the pollen tube.
+p1 In a two-celled pollen the generative cell has not divided, so it divides in the pollen tube to form the two male gametes.
+@s10 3 M N 6
+fig Lower (micropylar) part of an embryo sac with a pollen tube entering; two nuclei above, two large cells inside
+box 2 8 312 162 396 282
+a1 Male gametes: the two small cells inside the pollen tube; pollen tube: the tube entering from the micropylar end.
+a1 Egg cell: the cell with its nucleus towards the upper (chalazal) side; synergid: the cell beside it with the nucleus towards the micropyle, receiving the pollen tube through the filiform apparatus.
+a1 Polar nuclei: the two bodies lying above the egg apparatus in the central cell.
+c Labels an unlabelled diagram
+pin key-doubtful the printed figure cannot be labelled with certainty and no official labels are printed
+@l1 5 M U 7
+a1 Diagram: stages of embryogeny in a dicot drawn in order: zygote, two-celled and several-celled proembryo, globular embryo, heart-shaped embryo, mature embryo.
+a1 Labels: zygote, suspensor, globular embryo, heart-shaped embryo, mature embryo, cotyledons, plumule, radicle.
+a1 The zygote, lying at the micropylar end of the embryo sac, divides to form the proembryo.
+a1 The proembryo becomes the globular and then the heart-shaped embryo as the two cotyledons start to form.
+a1 The mature dicot embryo has an embryonal axis and two cotyledons; the axis above the cotyledons is the epicotyl ending in the plumule, and below them the hypocotyl ending in the radicle with its root cap.
+draw NCERT Class 12 Biology Ch 1, Figure 1.13 (stages in embryogenesis in a dicot): zygote, proembryo, globular, heart-shaped, mature embryo; suspensor, cotyledons, plumule, radicle.
+@l2 5 M U 3
+a1 Chasmogamous flowers open and expose anthers and stigma, so all three kinds of pollination are possible.
+a1 Autogamy: pollen of the same flower reaches its stigma, when pollen release and stigma receptivity coincide and the anthers lie close to the stigma.
+a1 Geitonogamy: pollen of one flower reaches the stigma of another flower on the same plant, because pollinating agents move between flowers; genetically it is like autogamy.
+a1 Xenogamy: pollen from a flower of a different plant reaches the stigma, carried by wind, water or animals.
+a1 Only xenogamy brings genetically different pollen to the stigma and so produces variation.
+@l3 5 M U 2
+a1 Diagram: mature embryo sac showing filiform apparatus, two synergids, egg, central cell with two polar nuclei and three antipodals.
+a1 Labels: synergids, filiform apparatus, egg, central cell, polar nuclei, antipodals, micropylar end, chalazal end.
+a1 The embryo sac is 8-nucleate and 7-celled: an egg apparatus (one egg and two synergids) at the micropylar end and three antipodals at the chalazal end.
+a1 The large central cell holds two polar nuclei.
+a1 Role of synergids: their filiform apparatus guides the pollen tube into the synergid, where the male gametes are released.
+draw NCERT Class 12 Biology Ch 1, Figure 1.8 (mature embryo sac): antipodals, polar nuclei, central cell, egg, synergids, filiform apparatus.
+@l4 5 M U 2
+a1 Diagram: transverse section of a young microsporangium with epidermis, endothecium, middle layers, tapetum and sporogenous tissue.
+a1 Labels: epidermis, endothecium, middle layers, tapetum, sporogenous tissue (microspore mother cells).
+a1 The wall has four layers: the outer three (epidermis, endothecium, middle layers) protect and help in dehiscence, and the innermost tapetum nourishes the developing pollen.
+a2 The endothecium lies just below the epidermis; it protects the developing pollen and, at maturity, helps the anther to split open (dehisce) and release the pollen.
+draw NCERT Class 12 Biology Ch 1, Figure 1.3 (transverse section of a young anther and an enlarged microsporangium): epidermis, endothecium, middle layers, tapetum, microspore mother cells.
+@l5 5 H N 9
+p1 Many apomicts have embryo sacs that look normal; diploid cells in them can arise if meiosis fails at the megaspore mother cell stage.
+p2 The megaspore mother cell is diploid; if it divides by mitosis instead of meiosis, no reduction in chromosome number occurs.
+p2 All the nuclei and cells of the embryo sac formed from it, including the egg, are therefore diploid, and the egg can grow into an embryo without fertilisation.
+c Explains an unusual observation in apomicts

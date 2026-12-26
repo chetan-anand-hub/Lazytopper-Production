@@ -531,7 +531,7 @@
   "format": "VSA",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "answer the questions.\n5' – GAATTC – 3'\n3' – CTTAAG – 5'\n(a) What are such sequences called? Name the enzyme used that recognises such nucleotide sequences.\n(b) How do these enzymes function?",
+  "questionText": "Study the sequence of bases in a DNA molecule that is shown below and answer the questions.\n5′ – GAATTC – 3′\n3′ – CTTAAG – 5′\n(a) What are such sequences called? Name the enzyme used that recognises such nucleotide sequences.\n(b) How do these enzymes function?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -553,7 +553,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Analyse the following two cases of sex determination in different organisms :\nCase I : Males have (XO) sex chromosomes and females have two copies of same sex chromosome (XX).\nCase II : Females have two different sex chromosomes (ZW) and males have two copies of same sex chromosome (ZZ). Identify the type of heterogamety in each case, giving one example of each.",
+  "questionText": "Analyse the following two cases of sex determination in different organisms :\nCase I : Males have (XO) sex chromosomes and females have two copies of same sex chromosome (XX).\nCase II : Females have two different sex chromosomes (ZW) and males have two copies of same sex chromosome (ZZ).\nIdentify the type of heterogamety in each case, giving one example of each.",
   "isCompetencyBased": true,
   "competencyReason": "Classifies two described sex-chromosome systems",
   "solutionSteps": [
@@ -622,8 +622,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "In an ecosystem there was loss of biodiversity due to some project in that area.\n(i) How will biodiversity be affected? (2 points)\n(ii) List two major causes of loss of biodiversity.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies causes and effects of biodiversity loss to a project area",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[1 mark] (i) Any two effects (½ each): decline in plant production / lowered resistance to environmental perturbations such as drought / increased variability in ecosystem processes such as water use and pest and disease cycles / any other correct point.",
    "[1 mark] (ii) Any two causes (½ each): habitat loss and fragmentation / alien species invasion / over-exploitation / co-extinction."
@@ -666,7 +666,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "What is pedigree analysis? Mention its importance in human genetics. (2 pts.)\n(b) Analyse the following pedigree and write the\n(i) Pattern of inheritance.\n(ii) Give one example of disease showing such an inheritance pattern.",
+  "questionText": "(a) What is pedigree analysis? Mention its importance in human genetics. (2 pts.)\n(b) Analyse the following pedigree and write the\n(i) Pattern of inheritance.\n(ii) Give one example of disease showing such an inheritance pattern.",
   "isCompetencyBased": true,
   "competencyReason": "Infers the inheritance pattern from a pedigree",
   "solutionSteps": [
@@ -692,7 +692,7 @@
   "format": "SA",
   "difficulty": "Hard",
   "bloomSkill": "Understanding",
-  "questionText": "How is Hardy-Weinberg expression (p2 + 2pq + q2) = 1 derived?\n(b) List any two factors that disturb the genetic equilibrium.",
+  "questionText": "(a) How is Hardy-Weinberg expression (p² + 2pq + q²) = 1 derived?\n(b) List any two factors that disturb the genetic equilibrium.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -736,7 +736,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Mention the scientific name of the source plant and the part from which opioids are extracted.\n(b) How are morphine and heroin related? Mention the effect each one of them has on human body.",
+  "questionText": "(a) Mention the scientific name of the source plant and the part from which opioids are extracted.\n(b) How are morphine and heroin related? Mention the effect each one of them has on human body.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -759,7 +759,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "A farmer grew two varieties of corn crop in field A and B. He grew normal corn crops in field A and GM corn crops in field B. He observed that corn borers attacked only in field A. To control it, spores of Bt were sprayed on field A.\n(a) Name the gene in the spores responsible for control of pest.\n(b) What effect will the spores of Bt have on insect pest?\n(c) How has corn plants of field B developed resistance against this",
+  "questionText": "A farmer grew two varieties of corn crop in field A and B. He grew normal corn crops in field A and GM corn crops in field B. He observed that corn borers attacked only in field A. To control it, spores of Bt were sprayed on field A.\n(a) Name the gene in the spores responsible for control of pest.\n(b) What effect will the spores of Bt have on insect pest?\n(c) How has corn plants of field B developed resistance against this pest? Explain.",
   "isCompetencyBased": true,
   "competencyReason": "Applies Bt technology to a two-field farming case",
   "solutionSteps": [
@@ -832,7 +832,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\nOR\n(a) Which genetic cross is represented by these crosses? Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
+  "questionText": "A student performed some crosses in plants and represented the result in the form of bar graphs as shown below. Each graph displays the phenotypic proportion of the progeny. Study the graphs and answer the questions :\n(a) What can you infer about the genotype of parents in crosses I and II?\nOR\n(a) Which genetic cross is represented by these crosses?\n(b) Looking at bar graph of cross III, identify the type of cross performed and its importance in genetics.\n(c) What conclusion can you draw from the results of bar graphs of crosses I and II? Name the genetic principle illustrated.",
   "isCompetencyBased": true,
   "competencyReason": "Reads bar graphs of three crosses and infers genotypes",
   "solutionSteps": [
@@ -881,7 +881,7 @@
   "format": "LA",
   "difficulty": "Hard",
   "bloomSkill": "Applying",
-  "questionText": "Case studies of some couples are given below. They were not able to have kids even though the parents were not taking any precautions. They also do not wish to adopt a child or take the help of donors. Study these cases and suggest an appropriate Assisted Reproductive Technology that could help them.\nCase I – Female – Normal Reports Male – Normal sperms but no connection between epididymis and vas deferens.\nCase II – Female – Normal eggs but Fallopian tube blocked. Male – Normal sperms. Male reports are normal.\nCase III – Female – Normal Reports. Male – Low sperm count with less motility.\n(ii) Copper releasing intrauterine devices are very effective and popular contraceptive devices. Name any two copper releasing IUDs. Write two reasons that make them effective contraceptives.",
+  "questionText": "(i) Case studies of some couples are given below. They were not able to have kids even though the parents were not taking any precautions. They also do not wish to adopt a child or take the help of donors. Study these cases and suggest an appropriate Assisted Reproductive Technology that could help them.\nCase I – Female – Normal Reports. Male – Normal sperms but no connection between epididymis and vas deferens.\nCase II – Female – Normal eggs but Fallopian tube blocked. Male – Normal sperms. Male reports are normal.\nCase III – Female – Normal Reports. Male – Low sperm count with less motility.\n(ii) Copper releasing intrauterine devices are very effective and popular contraceptive devices. Name any two copper releasing IUDs. Write two reasons that make them effective contraceptives.",
   "isCompetencyBased": true,
   "competencyReason": "Chooses assisted reproductive technologies for described couples",
   "solutionSteps": [
@@ -906,7 +906,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Remembering",
-  "questionText": "Watson and Crick’s discovery of double helical structure was based on which two findings. Also mention the name of the scientists associated with these findings.\n(ii) Write down the salient features of double helix structure of DNA (any three points).",
+  "questionText": "(i) Watson and Crick’s discovery of double helical structure was based on which two findings. Also mention the name of the scientists associated with these findings.\n(ii) Write down the salient features of double helix structure of DNA (any three points).",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -928,7 +928,7 @@
   "format": "LA",
   "difficulty": "Hard",
   "bloomSkill": "Applying",
-  "questionText": "Given below is a stretch of DNA showing the coding strand of structural gene of transcription unit.\n5' - ATG ACC GTA TTT TCT GTA GTG CCC GTA CTT CAG GCA TTA 3'\n(i) Write the corresponding template strand and m-RNA strand that will be transcribed along with its polarity.\n(ii) If GUA of transcribed mRNA is an intron, then depict the sequence involved in formation of mRNA / mature / processed hnRNA strand :\n(1) In a bacterium\n(2) In humans\n(iii) How many amino acids the resulting polypeptide will have after the process of translation in humans?",
+  "questionText": "Given below is a stretch of DNA showing the coding strand of structural gene of transcription unit.\n5′ - ATG ACC GTA TTT TCT GTA GTG CCC GTA CTT CAG GCA TTA 3′\n(i) Write the corresponding template strand and m-RNA strand that will be transcribed along with its polarity.\n(ii) If GUA of transcribed mRNA is an intron, then depict the sequence involved in formation of mRNA / mature / processed hnRNA strand :\n(1) In a bacterium\n(2) In humans\n(iii) How many amino acids the resulting polypeptide will have after the process of translation in humans?",
   "isCompetencyBased": true,
   "competencyReason": "Works out template strand, mRNA and spliced product for a given DNA stretch",
   "solutionSteps": [

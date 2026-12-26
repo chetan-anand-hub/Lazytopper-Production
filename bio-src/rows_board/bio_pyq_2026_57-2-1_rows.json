@@ -69,7 +69,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In a dihybrid cross, 2400 individuals are produced in F2 generation. Approximately how many will be phenotypically similar to parents?",
+  "questionText": "In a dihybrid cross, 2400 individuals are produced in F₂ generation. Approximately how many will be phenotypically similar to parents?",
   "isCompetencyBased": true,
   "competencyReason": "Applies the dihybrid ratio to a number of offspring",
   "options": [
@@ -353,7 +353,7 @@
   "format": "AR",
   "difficulty": "Easy",
   "bloomSkill": "Understanding",
-  "questionText": "Assertion (A) : Apomixis leads to production of genetically identical off- springs.\nReason (R) : Apomixis involves fertilization between two genetically similar plants.",
+  "questionText": "Assertion (A) : Apomixis leads to production of genetically identical off-springs.\nReason (R) : Apomixis involves fertilization between two genetically similar plants.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "options": [
@@ -469,9 +469,9 @@
   "isCompetencyBased": true,
   "competencyReason": "Predicts the effect of a base substitution from a sequence figure",
   "solutionSteps": [
-   "[1 mark] (a)(i) Glutamic acid is replaced by valine at the sixth position of the beta globin chain of haemoglobin, and the haemoglobin polymerises under low oxygen tension.",
-   "[½ mark] (a)(ii) Condition: sickle cell anaemia.",
-   "[½ mark] (a)(ii) Effects: the RBCs change from biconcave to an elongated sickle shape / the oxygen carrying capacity of haemoglobin reduces."
+   "[1 mark] (i) Glutamic acid is replaced by valine at the sixth position of the beta globin chain of haemoglobin, and the haemoglobin polymerises under low oxygen tension.",
+   "[½ mark] (ii) Condition: sickle cell anaemia.",
+   "[½ mark] (ii) Effects: the RBCs change from biconcave to an elongated sickle shape / the oxygen carrying capacity of haemoglobin reduces."
   ],
   "finalAnswer": "The sixth amino acid of the β chain changes from Glu to Val, causing sickle cell anaemia with sickle-shaped RBCs.",
   "figure": "part of a haemoglobin chain (Val His Leu Thr Pro Glu Glu), a blank mRNA strand and the DNA strand CAT GTA AAT TGA GGA CTT CTC with an asterisk on the middle base of CTT, with a key to the amino acids",
@@ -666,7 +666,7 @@
   "format": "SA",
   "difficulty": "Easy",
   "bloomSkill": "Remembering",
-  "questionText": "Give the scientific name of the organism used by Morgan to study sex-linked traits.\n(b) Write any four reasons why this organism made it an ideal experimental model.",
+  "questionText": "(a) Give the scientific name of the organism used by Morgan to study sex-linked traits.\n(b) Write any four reasons why this organism made it an ideal experimental model.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -882,7 +882,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Explain menstrual phase in the menstrual cycle of human female.\n(ii) Why is follicular phase also called proliferative phase?\n(iii) Explain the events that occur in Graafian follicle at the time of ovulation and thereafter.\n(iv) Draw a Graafian follicle and label – Antrum and secondary oocyte.",
+  "questionText": "(i) Explain menstrual phase in the menstrual cycle of human female.\n(ii) Why is follicular phase also called proliferative phase?\n(iii) Explain the events that occur in Graafian follicle at the time of ovulation and thereafter.\n(iv) Draw a Graafian follicle and label – Antrum and secondary oocyte.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
@@ -934,7 +934,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In a particular cattle, the coat colour red and white are controlled by single pair of alleles. A calf that receives allele for red coat from mother and allele for white coat from father shows equal number of red and white hairs on its coat.\n(i) Is this an example of Co-dominance or incomplete dominance. Give a reason for your answer.\n(ii) With the help of a genetic cross upto F2 generation, explain what will be the consequent phenotype of calf when\n(1) Red is dominant over white,\n(2) Red is incompletely dominant.",
+  "questionText": "In a particular cattle, the coat colour red and white are controlled by single pair of alleles. A calf that receives allele for red coat from mother and allele for white coat from father shows equal number of red and white hairs on its coat.\n(i) Is this an example of Co-dominance or incomplete dominance. Give a reason for your answer.\n(ii) With the help of a genetic cross upto F₂ generation, explain what will be the consequent phenotype of calf when\n(1) Red is dominant over white,\n(2) Red is incompletely dominant.",
   "isCompetencyBased": true,
   "competencyReason": "Decides the inheritance type and works out crosses for a coat-colour case",
   "solutionSteps": [
@@ -949,8 +949,7 @@
    "[½ mark] (ii)(2) F₂ Punnett square: RR red, Rr pink; Rr pink, rr white.",
    "[½ mark] (ii)(2) F₂ phenotypic ratio 1 red : 2 pink : 1 white."
   ],
-  "finalAnswer": "Co-dominance. Dominance gives 3 red : 1 white in F₂; incomplete dominance gives 1 red : 2 pink : 1 white.",
-  "notes": "Official scheme text for case (2) is jumbled (\"All with red coat\" beside the F₁ Rr); F₁ is pink under incomplete dominance."
+  "finalAnswer": "Co-dominance. Dominance gives 3 red : 1 white in F₂; incomplete dominance gives 1 red : 2 pink : 1 white."
  },
  {
   "id": "C12B-PYQ-2026-57-2-1-33",
@@ -989,7 +988,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Why are microbes considered effective biocontrol agents in sustainable agriculture?\n(ii) Explain the role of the following as biocontrol agents naming the pests or diseases they help to control :\n(1) A Bacterium 1½\n(2) A Fungus\n(3) Virus",
+  "questionText": "(i) Why are microbes considered effective biocontrol agents in sustainable agriculture?\n(ii) Explain the role of the following as biocontrol agents naming the pests or diseases they help to control :\n(1) A Bacterium\n(2) A Fungus\n(3) Virus",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [

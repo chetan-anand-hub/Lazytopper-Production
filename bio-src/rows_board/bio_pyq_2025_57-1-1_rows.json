@@ -581,7 +581,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Study the pedigree chart given below, showing the inheritance pattern of blood group in a family :\nAnswer the following questions :\n(a) Give the possible genotypes of individual 1 and 2.\n(b) Which antigen or antigens will be present on the plasma membranes of the R.B.Cs of individuals ‘5′ and ‘8’?",
+  "questionText": "Study the pedigree chart given below, showing the inheritance pattern of blood group in a family :\nAnswer the following questions :\n(a) Give the possible genotypes of individual 1 and 2.\n(b) Which antigen or antigens will be present on the plasma membranes of the R.B.Cs of individuals ‘5’ and ‘8’?",
   "isCompetencyBased": true,
   "competencyReason": "Deduces blood group genotypes from a pedigree",
   "solutionSteps": [
@@ -926,7 +926,7 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "(a) Distinguish between the two cells enclosed in a mature male gametophyte of an angiosperm.\n(b) Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. Examine them carefully and write the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3′.\n(ii) How do the following plants achieve pollination successfully?\n(a) Water lily\n(b) Vallisneria\n(iii) Write advantages of pollen transfer in method ‘3′.",
+  "questionText": "(a) Distinguish between the two cells enclosed in a mature male gametophyte of an angiosperm.\n(b) Study the diagram given below showing the modes of pollination. Answer the questions that follow.\n(i) The given diagram shows three methods of pollen transfer in plants. Examine them carefully and write the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3’.\n(ii) How do the following plants achieve pollination successfully?\n(a) Water lily\n(b) Vallisneria\n(iii) Write advantages of pollen transfer in method ‘3’.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a diagram of three modes of pollen transfer",
   "solutionSteps": [

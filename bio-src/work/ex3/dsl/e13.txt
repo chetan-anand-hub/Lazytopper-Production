@@ -1,0 +1,191 @@
+@m1 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m2 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m3 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m4 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m5 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m6 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m7 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m8 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m9 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@m10 E P 5 d
+o 50 per hour | 200 per hour | 5 per hour | 100 per hour
+w The population rises by 150 − 50 = 100 individuals in one hour.
+@m11 M P 5 b
+t What would be the per cent growth or birth rate per individual per hour for the same population mentioned in the previous question (50 Paramoecium increasing to 150 after an hour)?
+o 100 | 200 | 50 | 150
+w Birth rate per individual is 100/50 = 2 per hour, that is 200 per cent.
+c Calculation from data
+@m12 E U 6 c
+w A larger proportion of young individuals means the population will increase.
+@m13 E R 6 b
+w Tiger numbers are often estimated from pug marks and faecal pellets.
+@m14 E U 6 c
+w Mortality and emigration both remove individuals, so density must fall.
+@m15 E P 5 c
+o 128 | 24 | 64 | 32
+w Each generation doubles the number: 2⁶ = 64.
+c Calculation
+@m16 H P 5 b
+w r = 0.028 − 0.008 = 0.02 per year; Nₜ = N₀eʳᵗ = 14 × e⁰·² ≈ 17 million.
+c Numerical application of the exponential equation
+@m17 E R 2 b
+w In amensalism one species is harmed while the other is unaffected.
+@m18 E R 1 c
+w A lichen is a mutualistic association of a fungus and an alga (or cyanobacterium).
+@m19 M R 4 a
+w Sandalwood is a partial root parasite; Mistletoe is a stem parasite, Orobanche a total root parasite and Ganoderma a fungus.
+@m20 E R 5 a
+w A banana plant flowers and fruits only once in its life.
+@v1 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v2 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v3 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v4 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v5 1 E R 1
+a1 It is called interspecific interaction (population interaction).
+@v6 1 E R 1
+a1 Commensalism is an interaction in which one species benefits and the other is neither harmed nor benefited.
+@v7 1 E R 2
+p1 Amensalism.
+@v8 1 E R 1
+p1 Mycorrhiza is a symbiotic (mutualistic) association between a fungus and the roots of higher plants.
+@v9 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v10 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v11 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v12 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v13 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v14 1 E R 5
+p1 Exponential (J-shaped) growth.
+@v15 1 E R 3
+a1 They are called phytophagous organisms (herbivores); plant sap feeders are phytophagous insects.
+@v16 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@v17 1 E R 1
+p1 Cattle egret and grazing cattle.
+@v18 2 E U 4
+a1 Ectoparasites feed on the external surface of the host, for example lice on humans and ticks on dogs.
+a1 Endoparasites live inside the host body, for example Ascaris, liver fluke and Plasmodium.
+@v19 2 E U 4
+a1 In brood parasitism the parasitic bird lays its eggs in the nest of its host, which incubates them.
+a1 Example: the cuckoo (koel) lays its eggs in the crow's nest; its eggs have evolved to resemble the host's eggs.
+@s1 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s2 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s3 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s4 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s5 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s6 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s7 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s8 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s9 2 E R 6
+t The density of a population in a habitat per unit area is measured in different units. Write the unit of measurement against the following: a. Bacteria b. Banyan c. Deer d. Fish
+p½ a. Number per unit volume.
+p½ b. Per cent cover or biomass per unit area.
+p½ c. Number per unit area.
+a½ d. Number of fish caught per trap (or weight per unit area).
+@s10 3 E U 6
+t a. Label the three tiers 1, 2, 3 given in the age pyramid. b. What type of population growth is represented by the age pyramid?
+fig Age pyramid with three tiers numbered 1, 2 and 3, broadest at the base
+box 13 6 174 492 342 572
+a1 1: Pre-reproductive; 2: reproductive; 3: post-reproductive.
+a1 The base (pre-reproductive group) is the largest.
+a1 It represents an expanding (growing) population.
+c Interprets an age pyramid
+@s11 2 E U 1
+a1 It is mutualism.
+a1 The protozoan digests the cellulose of the wood for the termite, and in return gets food and shelter.
+@s12 3 E U 1
+a1 The association is commensalism.
+a1 The liana benefits: it gets support to reach the sunlight.
+a1 The supporting tree is neither benefited nor significantly harmed.
+note commensalism is filed under mutualism, the nearest subtopic label
+@s13 1 E R 1
+a½ Escherichia coli.
+a½ Lactobacillus (lactic acid bacteria).
+@s14 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@s15 3 M U 6
+fig Age pyramid for zero population growth
+draw NCERT Class 12 Biology Ch 11, Figure 11.1 (age pyramids for human population): the stable, bell-shaped pyramid with pre-reproductive, reproductive and post-reproductive tiers.
+a1 Zero population growth is the state in which the population neither increases nor decreases: births plus immigration equal deaths plus emigration.
+a1 Diagram: a bell-shaped age pyramid with pre-reproductive and reproductive tiers about equal.
+p1 Labels: pre-reproductive, reproductive, post-reproductive.
+k The printed Exemplar answer calls it an "inverted bell"; NCERT shows the stable population as a bell-shaped pyramid.
+@s16 2 E R 6
+p0 -
+a½ Sex.
+a½ Age.
+a½ Birth rate (natality).
+a½ Death rate (mortality).
+@s17 3 E R 3
+a½ a) Migratory animal: Siberian crane.
+a½ b) Camouflaged animal: a frog (or grasshopper) coloured like its background.
+a½ c) Predator: tiger.
+a½ d) Biological control agent: ladybird.
+a½ e) Phytophagous animal: locust.
+a½ f) Chemical defence: Monarch butterfly, which is distasteful to predators.
+@s18 3 E U 4
+t Fill in the blanks. Species A | Species B | Type of interaction | Example. Row 1: + | − | ___ | ___. Row 2: + | + | ___ | ___. Row 3: + | ___ | Commensalism | ___.
+a1 Row 1 (+, −): predation or parasitism; example: tiger and deer.
+a1 Row 2 (+, +): mutualism; example: lichen (fungus and alga).
+a1 Row 3: species B is 0; example: cattle egret and grazing cattle.
+@s19 3 M N 1
+fig Four photographs: (A) a butterfly on a flower, (B) an insect on a flower, (C) a bird on the back of buffaloes, (D) a spotted cat seizing a deer
+box 13 7 192 582 552 738
+box 13 8 88 124 438 282
+a1 i. Fig. A shows mutualism (pollinator and flower); ii. D shows predation.
+a1 iii. C: cattle egret and cattle (buffaloes), an example of commensalism.
+a1 iv. The insect in B is acting as a predator.
+c Interprets photographs
+pin key-doubtful the grainy photograph of figure B does not clearly show the insect's role
+@l1 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@l2 5 E R 6
+a1 An individual has births and deaths; a population has birth rate (natality) and death rate (mortality), expressed per capita.
+a1 An individual is male or female; a population has a sex ratio.
+a1 An individual has an age; a population has an age distribution, shown as an age pyramid.
+a1 Population density is the number (or biomass) per unit area or volume.
+a1 Population growth is the change in size due to natality, mortality, immigration and emigration.
+@l3 5 E U 6
+fig Three age pyramids A, B and C
+box 13 9 154 200 554 312
+p2 A: a pyramid with a very large pre-reproductive group; the population is expanding and will increase rapidly.
+p1 B: a bell-shaped pyramid in which pre-reproductive and reproductive groups are about equal; the population is stable.
+p2 C: an urn-shaped pyramid with fewer pre-reproductive individuals; the population is declining.
+c Interprets age pyramids
+@l4 5 M N 5
+fig Sigmoid growth curve labelled dN/dt = rN((K − N)/K)
+box 13 9 252 358 456 512
+a1 It is a sigmoid (S-shaped) curve of logistic growth, typical of a habitat with limited resources.
+a1 It begins with a lag phase, then phases of acceleration and deceleration.
+a1 It ends in an asymptote when the density reaches the carrying capacity K.
+a1 The equation is dN/dt = rN((K − N)/K), the Verhulst-Pearl logistic growth.
+a1 Here N is population density, r the intrinsic rate of natural increase and K the carrying capacity; it is considered more realistic than exponential growth.
+c Interprets a growth curve
+@l5 5 M P 5
+fig Logistic growth curve
+draw NCERT Class 12 Biology Ch 11, Figure 11.3 (population growth curve): curve b, logistic growth, population density against time levelling at carrying capacity K.
+a1 As food becomes limited, competition increases and growth slows.
+a1 The population shows logistic (sigmoid) growth.
+a1 It has lag, acceleration, deceleration and asymptote phases as N approaches the carrying capacity K.
+a1 Diagram: S-shaped curve levelling off at K.
+a1 Labels: population density (N), time (t), carrying capacity (K).
+c Applies the logistic model to a culture
+@l6 5 E U 1
+a1 Positive interactions are those in which at least one species benefits and neither is harmed.
+a1 Mutualism: both benefit, for example lichens and mycorrhizae.
+a1 Plant–animal mutualism: pollination and seed dispersal, for example the fig and its wasp.
+a1 Commensalism: one benefits and the other is unaffected, for example an orchid growing on a mango branch.
+a1 Other examples of commensalism: cattle egret with grazing cattle, barnacles on a whale, clown fish among sea anemone tentacles.
+@l7 5 M V 2
+p1 Gause's principle applies to two closely related species competing for the same limiting resources.
+p1 The two fish may survive if resources (phytoplankton) are not limiting.
+a1 They may show resource partitioning: feeding at different times or in different parts of the aquarium.
+a1 They may feed on different kinds or sizes of phytoplankton.
+a1 Competitive release or behavioural differences can thus allow co-existence.
+c Applies a principle to a new situation
+@l8 5 E U 4
+a1 Loss of unnecessary sense organs.
+a1 Presence of adhesive organs or suckers to cling to the host.
+a1 Loss of the digestive system.
+a1 High reproductive capacity.
+a1 Complex life cycles with one or two intermediate hosts or vectors, as in the human liver fluke (snail and fish) and the malarial parasite (mosquito).
+@l9 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@l10 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@l11 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus
+@l12 x Organisms and their environment (abiotic factors, adaptations, ecological organisation) is outside the 2026-27 syllabus

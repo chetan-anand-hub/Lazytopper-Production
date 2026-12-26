@@ -1,0 +1,90 @@
+@e1 2 E R 1
+a1 Many true-breeding varieties with clearly contrasting characters are available.
+a1 The plant has a short life cycle, produces many seeds, has bisexual flowers that self-pollinate naturally and can easily be cross-pollinated by hand.
+ref true-breeding
+ref contrasting
+@e2 3 E U 1
+a1 (a) A dominant factor expresses itself in the heterozygous condition; a recessive factor is expressed only when both copies are alike (homozygous).
+a1 (b) A homozygous individual has two identical alleles of a gene (TT or tt); a heterozygous one has two different alleles (Tt).
+a1 (c) A monohybrid cross studies the inheritance of one character; a dihybrid cross studies two characters together.
+ref dominant
+ref heterozygous
+@e3 2 M P 1
+a1 Number of types of gametes = 2ⁿ, where n is the number of heterozygous loci.
+a1 2⁴ = 16 types of gametes (assuming the loci assort independently).
+ref gametes
+c Applies the rule to a numerical situation
+@e4 5 M U 1
+a1 The law of dominance: characters are controlled by discrete units called factors, which occur in pairs; in a dissimilar pair one (dominant) masks the other (recessive).
+a1 Cross a true-breeding tall pea plant (TT) with a true-breeding dwarf one (tt).
+a1 All F1 plants are tall (Tt): only the dominant character appears.
+a1 Selfing F1 gives F2 genotypes TT : Tt : tt = 1 : 2 : 1.
+a1 The phenotypes are tall : dwarf = 3 : 1, showing that the recessive factor was not lost in F1.
+ref law of dominance
+ref monohybrid
+@e5 3 M U 1
+a1 A test cross is a cross of an organism showing the dominant phenotype (unknown genotype) with the homozygous recessive parent.
+a1 If all progeny show the dominant character, the tested plant is homozygous (TT × tt gives all Tt).
+a1 If progeny are dominant and recessive in 1 : 1, the tested plant is heterozygous (Tt × tt gives 1 Tt : 1 tt).
+ref test cross
+@e6 3 M P 1
+a1 For a dominant homozygous female (TT) and a heterozygous male (Tt), female gametes are all T and male gametes are T and t.
+a1 Punnett square offspring: 1 TT : 1 Tt, so all show the dominant phenotype.
+a1 If the female is homozygous recessive (tt), offspring are 1 Tt : 1 tt, so dominant and recessive phenotypes are 1 : 1.
+ref punnett square
+c Applies a cross to an unspecified homozygous parent
+@e7 3 M P 1
+a1 Cross TtYy × Ttyy: for height, tall : dwarf = 3 : 1; for seed colour (Yy × yy), yellow : green = 1 : 1.
+a1 (a) Tall and green = 3/4 × 1/2 = 3/8.
+a1 (b) Dwarf and green = 1/4 × 1/2 = 1/8.
+ref dihybrid
+c Numerical application of independent assortment
+@e8 3 H N 9
+a1 Linked genes tend to be inherited together, so they do not assort independently and the 9 : 3 : 3 : 1 ratio is not obtained.
+a1 Parental combinations are much more frequent than recombinant (non-parental) ones, which arise only by crossing over.
+a1 With complete linkage and both dominant alleles on one chromosome, the phenotypes would be 3 : 1 (both dominant : both recessive).
+ref linkage
+ref recombination
+c Predicts the effect of linkage
+@e9 3 E R 9
+a1 Morgan worked with Drosophila melanogaster and experimentally verified the chromosomal theory of inheritance.
+a1 He showed that genes on the X chromosome are sex linked.
+a1 He described linkage and recombination and that the strength of linkage differs between gene pairs.
+ref morgan
+ref drosophila
+@e10 3 E U 11
+a1 Pedigree analysis is the study of the inheritance of a trait over several generations of a family, shown as a family tree with standard symbols.
+a1 It shows whether a trait is dominant or recessive and autosomal or sex linked.
+a1 It helps to trace genetic disorders and to estimate the chance of a child being affected (genetic counselling).
+ref pedigree analysis
+@e11 3 E U 8
+a1 Humans have 23 pairs of chromosomes: 22 pairs of autosomes; females have XX and males XY.
+a1 All ova carry an X; half the sperms carry X and half carry Y.
+a1 An X sperm gives a girl (XX) and a Y sperm a boy (XY), so the sex is decided by the sperm.
+ref sex determination
+@e12 3 M P 4
+a1 The child of group O has genotype ii, so each parent gave an i allele: father Iᴬi, mother Iᴮi.
+a1 Cross Iᴬi × Iᴮi gives IᴬIᴮ, Iᴬi, Iᴮi and ii.
+a1 The other offspring may therefore be of blood group AB, A, B or O.
+ref blood group
+c Works out genotypes from a family situation
+@e13 3 E U 3
+a1 (a) Co-dominance: both alleles express themselves fully in the heterozygote.
+a1 Example: ABO blood group, in which Iᴬ and Iᴮ together give group AB.
+a1 (b) Incomplete dominance: the heterozygote is intermediate, as in snapdragon, where red × white flowers give pink F1 and F2 is 1 red : 2 pink : 1 white.
+ref co-dominance
+ref incomplete dominance
+@e14 2 E R 11
+a1 A point mutation is a change in a single base pair of DNA.
+a1 Example: sickle-cell anaemia, where GAG changes to GUG, replacing glutamic acid by valine at the sixth position of the β-globin chain.
+ref point mutation
+@e15 1 E R 7
+a1 Walter Sutton and Theodore Boveri.
+ref boveri
+@e16 3 E R 11
+t Mention any two autosomal genetic disorders with their symptoms.
+a1 Sickle-cell anaemia (autosomal recessive): RBCs become sickle shaped under low oxygen tension, causing anaemia.
+a1 Phenylketonuria (autosomal recessive): phenylalanine is not converted to tyrosine; it accumulates, leading to mental retardation.
+a1 It is also excreted in urine because of poor absorption by the kidney.
+ref phenylketonuria
+ref sickle

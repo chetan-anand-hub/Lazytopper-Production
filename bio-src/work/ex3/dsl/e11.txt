@@ -1,0 +1,146 @@
+@m1 E U 1 b
+w The dough rises because of the CO₂ released by the microbes during fermentation.
+@m2 E R 2 b
+w Exonucleases remove nucleotides from the ends of DNA; endonucleases cut within it.
+@m3 E R 1 a
+w Transfer of DNA between bacteria by a virus is transduction.
+@m4 E R 2 d
+w Ethidium bromide stained DNA fragments appear as bright orange bands under UV light.
+@m5 M U 2 c
+w The enzyme 'restricts' the growth of bacteriophage in the host bacterium.
+@m6 E U 3 d
+w A recombinant molecule needs DNA fragments, a restriction endonuclease and DNA ligase; E. coli is only a host used later.
+@m7 E U 2 b
+w In the gel, DNA fragments separate according to size through the sieving effect.
+@m8 E R 3 a
+w Without an origin of replication the vector and the insert cannot replicate in the host.
+@m9 E U 4 c
+w Deoxyribonuclease would digest the DNA being isolated.
+@m10 E R 5 d
+w The thermostable Taq polymerase survives the high denaturation temperature, so the cycles can be automated.
+@m11 E U 6 b
+w The resistance gene lets transformed cells grow on antibiotic medium while non-transformants die.
+@m12 E R 3 c
+w Heat shock helps the DNA enter through transient pores in the treated cell wall.
+@m13 E R 2 a
+w DNA ligase joins two DNA fragments by forming phosphodiester bonds.
+@m14 M R 2 c
+w Entamoeba coli is a protozoan, not a bacterium, and is not a source of restriction enzymes.
+@m15 E R 5 c
+w Taq polymerase extends the primers; denaturation and annealing need no enzyme.
+@m16 H V 1 a
+w Bacteria cannot splice introns out of a human gene. The genetic code is nearly universal, so option (b) is wrong and "all of the above" cannot be chosen.
+@m17 E P 7 c
+w A continuous culture system removes used medium and adds fresh medium, keeping cells in their most active phase and giving a larger yield.
+@m18 E R 5 c
+w Kary Mullis received the Nobel Prize for PCR.
+@m19 E U 2 c
+w Restriction enzymes are isolated from bacteria, not from viruses.
+@v1 1 E U 3
+p1 The higher the copy number of the plasmid, the higher the copy number of the gene and so the larger the amount of the protein made.
+@v2 1 E U 2
+p½ No. An exonuclease removes nucleotides from the free ends of linear DNA.
+p½ It would shorten or degrade the fragment with the gene of interest, and it cannot cut the circular plasmid, which has no free ends.
+@v3 2 E R 2
+t What do 'H', 'in', 'd' and 'III' refer to in the enzyme Hind III?
+a½ H is the first letter of the genus Haemophilus.
+a½ in are the first two letters of the species influenzae.
+a½ d refers to the strain Rd.
+a½ III shows the order in which the enzyme was isolated from that strain.
+@v4 1 E U 3
+p½ If there is more than one site, the vector itself is cut into several fragments.
+a½ This complicates gene cloning, so the cloning site should be single.
+@v5 1 E R 3
+p1 Competent cells are bacterial cells that have been treated (for example with CaCl₂) so that they can take up foreign DNA.
+@v6 1 E U 4
+p1 Proteases degrade the proteins in the cell so that they do not contaminate the DNA or interfere with later treatments of it.
+@v7 2 E P 5
+p1 The double-stranded DNA will not separate, so the primers cannot anneal to the template.
+p1 No extension takes place and hence there is no amplification.
+c Predicts the effect of omitting a step
+@v8 1 E R 7
+p1 The recombinant hepatitis B vaccine, produced from yeast.
+@v9 1 M U 7
+a1 No. Proteins and DNA need water to keep their three-dimensional structure and to act, so in anhydrous conditions they show little or no biological activity.
+@v10 2 E U 3
+a1 The tumour-causing genes of the Ti plasmid are removed or disarmed, so it is no longer pathogenic.
+a1 It can still use its mechanism to deliver the gene of interest into plant cells.
+@s1 3 E U 1
+a1 Gene cloning is making multiple identical copies of a desired gene or DNA segment.
+a1 The gene is joined to a vector to form recombinant DNA and introduced into a host cell.
+a1 As the host multiplies, the recombinant DNA replicates and many copies are obtained.
+@s2 3 E V 1
+a1 Both are correct, since biotechnology uses live organisms or their enzymes to make products useful to humans.
+a1 The wine maker uses yeast fermentation (traditional biotechnology).
+a1 The molecular biologist uses recombinant DNA technology (modern biotechnology).
+@s3 3 M N 3
+a1 A plasmid ligated correctly is a closed circle with no free ends.
+a1 An exonuclease acts only from free ends, so it cannot digest this circular molecule.
+a1 Transformation is therefore not affected (only any un-ligated linear DNA would be degraded).
+c Analyses an experimental mistake
+pin key-doubtful the question assumes an effect; a fully ligated circle is not attacked by an exonuclease
+@s4 3 E N 2
+a1 The DNA would be cut at random positions.
+a1 The fragments would not have matching sticky ends, so vector and gene could not be joined specifically.
+a1 The gene of interest might be cut, and recombinant DNA could not be made reliably.
+c Predicts the result of losing sequence specificity
+@s5 3 E N 2
+a1 A plasmid is circular; a single cut opens it into one linear molecule of the same length, so there is one band.
+a1 A linear DNA cut at one site is divided into two pieces.
+a1 These run as two bands of smaller size.
+c Interprets an electrophoresis result
+@s6 3 E R 2
+a1 The gel is stained with ethidium bromide.
+a1 It is then exposed to UV light.
+a1 The DNA fragments are seen as bright orange coloured bands.
+@s7 3 E P 6
+a1 Transformed cells cannot be distinguished from non-transformed ones.
+a1 Recombinant clones cannot be selected on any medium.
+a1 So the cells carrying the gene cannot be identified or isolated easily.
+c Applies selection principles to a missing marker
+@s8 3 E N 2
+a1 The DNA may have been degraded by nucleases (for example exonuclease contamination) before or during the run.
+a1 The DNA may have run out of the gel, for instance by running too long or with the electrodes reversed (DNA moves towards the anode).
+a1 The gel was not seen under UV light, or too little DNA was loaded.
+c Troubleshoots an experiment
+@s9 2 E U 3
+a1 The cells are treated with a specific concentration of a divalent cation, calcium.
+a1 This increases the efficiency with which DNA enters the bacterium through pores in its cell wall; incubation on ice and heat shock then let the recombinant DNA in.
+@s10 3 M P 6
+a1 The antibiotic gives the selection pressure that keeps cells carrying the recombinant plasmid.
+a1 Without it, cells that lose the plasmid are not killed and can multiply.
+a1 They may outgrow the recombinants, lowering the yield of the recombinant protein.
+c Predicts the result of a missing condition
+@s11 3 E U 5
+fig PCR diagram with steps marked A, B and C
+box 11 6 198 138 528 556
+a1 A: Denaturation; heating separates the two strands of the DNA.
+a1 B: Annealing; two sets of primers bind to the complementary 3′ ends of the separated strands.
+a1 C: Extension; Taq polymerase adds deoxynucleotides to the primers, using the strands as templates.
+@s12 3 M U 3
+fig pBR322 vector map with regions marked A, B and C
+box 11 6 258 582 456 758
+a1 A: the BamH I restriction site (in the tetracycline resistance gene).
+a1 B: the Pst I restriction site (in the ampicillin resistance gene).
+a1 C: ampᴿ, the ampicillin resistance gene.
+pin key-doubtful the printed figure carries a garbled second label ("?B") near region B
+@l1 5 M N 6
+a1 With antibiotic resistance genes, inserting foreign DNA inactivates one marker.
+a1 Recombinants must then be found by plating on one antibiotic and replica plating on a second, which is cumbersome.
+a1 With a chromogenic marker the DNA is inserted within the coding sequence of the enzyme β-galactosidase (insertional inactivation).
+a1 Non-recombinant colonies turn blue with a chromogenic substrate, while recombinants give no colour.
+a1 So recombinants are selected on a single plate, quickly and easily.
+@l2 5 E U 3
+a1 Agrobacterium tumefaciens is a pathogen of several dicot plants.
+a1 It delivers a piece of DNA, T-DNA, to transform normal plant cells into a tumour that makes chemicals needed by the pathogen.
+a1 T-DNA is part of its Ti (tumour inducing) plasmid.
+a1 The Ti plasmid is disarmed, so it is no longer pathogenic.
+a1 It is then used as a cloning vector to deliver the gene of interest into plant cells.
+@l3 5 E U 7
+a1 Diagram: a stirred-tank bioreactor with motor, stirrer, sparger, inlet and outlet ports.
+a1 Labels: motor, foam breaker, pH control, sterile air inlet, culture broth, sparger, steam for sterilisation, sampling port.
+a1 A bioreactor provides optimum temperature, pH, substrate, salts, vitamins and oxygen, with foam control and sampling ports.
+a1 A shake flask holds a small volume with little control over these conditions.
+a1 In a continuous system used medium is drained from one side while fresh medium is added, keeping cells in their log phase and giving more product.
+fig Stirred-tank bioreactor
+draw NCERT Class 12 Biology Ch 9, Figure 9.7 (bioreactors): (a) simple stirred-tank and (b) sparged stirred-tank bioreactor with motor, stirrer, foam breaker, pH control, sparger, sterile air inlet, culture broth and steam for sterilisation.

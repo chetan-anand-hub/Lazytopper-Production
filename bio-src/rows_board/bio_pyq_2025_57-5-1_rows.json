@@ -568,7 +568,7 @@
   "session": "2025",
   "qNo": "Q20",
   "chapter": "Chapter-9: Biotechnology - Principles and Processes",
-  "subtopic": "Polymerase chain reaction (PCR)",
+  "subtopic": "Genetic engineering (recombinant DNA technology)",
   "inSyllabus2026_27": true,
   "section": "B",
   "marks": 2,
@@ -777,7 +777,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "Many of the flowering plants producing hermaphrodite flowers have developed many devices to discourage self-pollination and to encourage cross-pollination. Given below is a picture of one such outbreeding device in a flowering plant. Study the picture and answer the questions that follow : Flowers present on different plants of same species\n(a) Explain how the given type of pollination is advantageous to the plant.\n(b) Can this flowering plant show geitonogamy? Justify your answer.",
+  "questionText": "Many of the flowering plants producing hermaphrodite flowers have developed many devices to discourage self-pollination and to encourage cross-pollination. Given below is a picture of one such outbreeding device in a flowering plant. Study the picture and answer the questions that follow :\n(a) Explain how the given type of pollination is advantageous to the plant.\n(b) Can this flowering plant show geitonogamy? Justify your answer.",
   "isCompetencyBased": true,
   "competencyReason": "Identifies an outbreeding device from a picture",
   "solutionSteps": [
@@ -899,8 +899,8 @@
   "competencyReason": "Recall of NCERT textbook content",
   "solutionSteps": [
    "[1½ marks] (i) When resources are unlimited each species can realise fully its innate potential to grow in number; the population grows in an exponential or geometric fashion, giving a J-shaped curve of population density against time.",
-   "[1½ marks] (ii) dN/dt = (b − d) × N, or dN/dt = rN, or Nₜ = N₀eʳᵗ, where r = intrinsic rate of natural increase (b − d), N = population size, b = birth rate, d = death rate.",
-   "[½ mark] (iii) Exponential growth curve.",
+   "[1 mark] (ii) dN/dt = (b − d) × N, or dN/dt = rN, or Nₜ = N₀eʳᵗ, where r = intrinsic rate of natural increase (b − d), N = population size, b = birth rate, d = death rate.",
+   "[1 mark] (iii) Exponential growth curve.",
    "[1½ marks] (iii) Diagram: J-shaped plot of population density (N) against time (t)."
   ],
   "finalAnswer": "Exponential (J-shaped) growth: dN/dt = rN.",
