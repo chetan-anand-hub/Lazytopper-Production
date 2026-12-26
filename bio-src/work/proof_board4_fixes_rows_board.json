@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C12B-PYQ-2025-57-7-1-09",
+  "field": "notes",
+  "from": "E. coli making human insulin is itself a transgenic organism, so the question has no clearly correct answer; D is the official key.",
+  "to": "Practice only. All four options are products of transgenic work: NCERT Ch 10 lists pest-resistant, nutritionally better and drought-tolerant crops, and human insulin is made by rDNA in E. coli. The 2020 scheme for the same question (57/2/1 Q5) says no option is correct and gives everyone the mark; D is the 2025 official key.",
+  "why": "decided from NCERT and the 2020 scheme; stays key-doubtful, not pinnable"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-1-09",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Insulin by rDNA technique is made in bacteria and is not counted among the products of transgenic plants or animals listed by the other options. (authored)",
+  "to": "[1 mark] Official key: production of insulin by rDNA technique. By NCERT all four are products of genetic modification, so no option is strictly correct. (authored)",
+  "why": "the old step gave a reason NCERT does not support"
+ }
+]

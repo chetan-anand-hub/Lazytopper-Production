@@ -83,12 +83,12 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[1 mark] Diagram: EcoR I recognises 5'-GAATTC-3' and cuts both vector DNA and foreign DNA between G and A.",
+   "[1 mark] Diagram: EcoR I recognises 5′-GAATTC-3′ and cuts both vector DNA and foreign DNA between G and A.",
    "[½ mark] Diagram: sticky ends are produced on both.",
    "[1 mark] Diagram: the foreign DNA joins the vector at the sticky ends.",
    "[½ mark] Diagram: DNA ligase seals them into recombinant DNA."
   ],
-  "finalAnswer": "Diagram: EcoR I recognises 5'-GAATTC-3' and cuts both vector DNA and foreign DNA between G and A. Diagram: sticky ends are produced on both. Diagram: the foreign DNA joins the vector at the sticky ends. Diagram: DNA ligase seals them into recombinant DNA.",
+  "finalAnswer": "Diagram: EcoR I recognises 5′-GAATTC-3′ and cuts both vector DNA and foreign DNA between G and A. Diagram: sticky ends are produced on both. Diagram: the foreign DNA joins the vector at the sticky ends. Diagram: DNA ligase seals them into recombinant DNA.",
   "solutionFigure": "EcoR I cutting vector DNA and foreign DNA between G and A, sticky ends, joining, and ligation into recombinant DNA. Style of the NCERT Class 12 Biology Ch 9 restriction enzyme figure."
  }
 ]

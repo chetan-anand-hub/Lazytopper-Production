@@ -65,11 +65,11 @@
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (a) Biogas (gobar gas).",
-   "[½ mark] It contains methane.",
-   "[½ mark] It also contains CO2 / H2 / H2S.",
+   "[½ mark] It contains methane. (Any one other component with methane earns the full 1 mark.)",
+   "[½ mark] It also contains CO₂ / H₂ / H₂S.",
    "[½ mark] (b) Anaerobic digestion of cellulosic material by methanogens."
   ],
-  "finalAnswer": "(a) Biogas (gobar gas). It contains methane. It also contains CO2 / H2 / H2S. (b) Anaerobic digestion of cellulosic material by methanogens."
+  "finalAnswer": "(a) Biogas (gobar gas). It contains methane. It also contains CO₂ / H₂ / H₂S. (b) Anaerobic digestion of cellulosic material by methanogens."
  },
  {
   "id": "C12B-PYQ-2022-57-1-1-03",
@@ -89,8 +89,7 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (a) Baculoviruses (Nucleopolyhedrovirus).",
-   "[½ mark] (b) They are species-specific, narrow spectrum insecticides.",
-   "[½ mark] They have no negative impact on plants, mammals, birds, fish or non-target insects, so suit integrated pest management."
+   "[1 mark] (b) Any two (½ each): species-specific / narrow spectrum insecticidal application / no negative impact on plants, mammals, birds, fish or non-target insects / desirable for integrated pest management."
   ],
   "finalAnswer": "(a) Baculoviruses (Nucleopolyhedrovirus). (b) They are species-specific, narrow spectrum insecticides. They have no negative impact on plants, mammals, birds, fish or non-target insects, so suit integrated pest management."
  },
@@ -114,7 +113,7 @@
    "[½ mark] The female Anopheles takes up gametocytes with its blood meal.",
    "[½ mark] Fertilisation and development of the parasite take place in the mosquito's gut.",
    "[½ mark] The mature infective stages (sporozoites) escape from the gut and migrate to the salivary glands.",
-   "[½ mark] The mosquito's bite transmits Plasmodium to a human, its second host, to complete the life cycle."
+   "[½ mark] The mosquito's bite transmits Plasmodium to a human, its second host, to complete the life cycle. (The scheme also accepts, 1 + 1: the sexual stages are completed in the female Anopheles, the primary host / it acts as the vector that carries the parasite from an infected to a healthy person.)"
   ],
   "finalAnswer": "The female Anopheles takes up gametocytes with its blood meal. Fertilisation and development of the parasite take place in the mosquito's gut. The mature infective stages (sporozoites) escape from the gut and migrate to the salivary glands. The mosquito's bite transmits Plasmodium to a human, its second host, to complete the life cycle."
  },
@@ -131,8 +130,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Study the graph given below, showing the population growth curves 'A' and 'B' respectively. Answer the following questions:\n(a) What is 'Carrying Capacity' in respect of Curve 'B' indicative of?\n(b) Mention the action of possible natural forces that could have lead to curve 'B'.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads two growth curves against carrying capacity",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (a) Carrying capacity is the maximum number of organisms of a population that the habitat can support, beyond which no further growth is possible.",
@@ -236,8 +235,7 @@
    "[½ mark] (a) Five episodes of mass extinction have already occurred.",
    "[½ mark] The sixth is in progress.",
    "[1 mark] (b) The sixth extinction is much faster: the current rate is estimated to be 100 to 1000 times faster.",
-   "[½ mark] It is due to human activities such as habitat loss through industrialisation and land reforms.",
-   "[½ mark] Over-exploitation of species."
+   "[1 mark] It is due to human activities, any two (½ each): industrialisation / loss of habitat / over-exploitation / land reforms."
   ],
   "finalAnswer": "(a) Five episodes of mass extinction have already occurred. The sixth is in progress. (b) The sixth extinction is much faster: the current rate is estimated to be 100 to 1000 times faster. It is due to human activities such as habitat loss through industrialisation and land reforms. Over-exploitation of species."
  },
@@ -310,7 +308,7 @@
   "solutionSteps": [
    "[1 mark] Organic farmers do not eradicate pests but keep them at manageable levels by a system of checks and balances.",
    "[1 mark] Pests are food for beneficial predators and parasites, which would not survive if the pests were wiped out.",
-   "[1 mark] A landscape with more varieties is more sustainable."
+   "[1 mark] A landscape with more varieties is more sustainable. (Any other correct reason is accepted.)"
   ],
   "finalAnswer": "Organic farmers do not eradicate pests but keep them at manageable levels by a system of checks and balances. Pests are food for beneficial predators and parasites, which would not survive if the pests were wiped out. A landscape with more varieties is more sustainable."
  },
@@ -332,10 +330,10 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants.",
-   "[1 mark] (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampR / tetR).",
+   "[1 mark] (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampᴿ / tetᴿ).",
    "[1 mark] (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected."
   ],
-  "finalAnswer": "(i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants. (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampR / tetR). (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected."
+  "finalAnswer": "(i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants. (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampᴿ / tetᴿ). (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected."
  },
  {
   "id": "C12B-PYQ-2022-57-1-1-12B",
@@ -381,8 +379,8 @@
    "[1 mark] (i) Species A.",
    "[1 mark] The leaf area damaged by species A is the least on the Bt corn compared with its damage on non-Bt corn.",
    "[1 mark] (ii) Species B.",
-   "[1 mark] (iii) Species B damages the Bt and non-Bt crops almost equally, so the costlier Bt seed gives little benefit and need not be grown.",
-   "[1 mark] (iv) cryIAb."
+   "[1 mark] (iii) Species B damages the Bt and non-Bt crops almost equally, so the costlier Bt seed gives little benefit and need not be grown. (Advice to grow Bt corn with a proper justification is also accepted.)",
+   "[1 mark] (iv) cryIAb. (No marks if only \"cry gene\" is written.)"
   ],
   "finalAnswer": "(i) Species A. The leaf area damaged by species A is the least on the Bt corn compared with its damage on non-Bt corn. (ii) Species B. (iii) Species B damages the Bt and non-Bt crops almost equally, so the costlier Bt seed gives little benefit and need not be grown. (iv) cryIAb.",
   "figure": "Bar graph of percentage leaf area damaged by corn borer species A, B and C on non-Bt and Bt crops",
@@ -401,8 +399,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A gene was identified in a fungus by a research worker in a lab which was considered to be of a great importance in the field of agriculture. As a student of biotechnology, write the steps you would suggest to (i) Isolate this gene of interest from the fungus and (ii) amplify this gene for further experimentation and research.",
-  "isCompetencyBased": true,
-  "competencyReason": "Plans isolation and amplification for a new gene",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[2 marks] (i) Treat the fungal cells with chitinase; remove RNA with ribonuclease and proteins with protease; precipitate the DNA with chilled ethanol.",
@@ -411,7 +409,7 @@
    "[½ mark] (ii) Amplify it by PCR (polymerase chain reaction).",
    "[½ mark] Denaturation.",
    "[½ mark] Annealing of primers.",
-   "[½ mark] Extension by a thermostable DNA polymerase, repeated for many cycles."
+   "[½ mark] Extension by a thermostable DNA polymerase, repeated for many cycles. (rDNA technology is also accepted for (ii): same restriction enzyme cuts foreign and vector DNA, ligase joins them, transformation, multiplication; ½ each.)"
   ],
   "finalAnswer": "(i) Treat the fungal cells with chitinase; remove RNA with ribonuclease and proteins with protease; precipitate the DNA with chilled ethanol. Cut the DNA at specific sites with restriction enzymes. Separate the fragments by gel electrophoresis and recover the gene of interest. (ii) Amplify it by PCR (polymerase chain reaction). Denaturation. Annealing of primers. Extension by a thermostable DNA polymerase, repeated for many cycles."
  }

@@ -41,8 +41,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Viola plants represent the largest genus of cleistogamous flowers. Which of the following is NOT a requirement for Viola plants to assure propagation?",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies cleistogamy to a named plant",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -128,8 +128,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Look at the labelled diagram of the male reproductive system. Identify the correct route of passage of sperm in the male reproductive tract.",
-  "isCompetencyBased": true,
-  "competencyReason": "Traces a route on a labelled figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -204,7 +204,7 @@
   ],
   "finalAnswer": "Graph A",
   "figure": "Graph of oestrogen and progesterone over the cycle, then four option graphs A to D with LH and FSH",
-  "figurePage": 3
+  "figurePage": 2
  },
  {
   "id": "C12B-APQ-2021-22-T1-08",
@@ -248,8 +248,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "Cystic fibrosis is an autosomal recessive disorder. Consider a cross between two carrier parents, each with genotype Ff. What will be the genotype of the AFFECTED offspring in the F1 generation?",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies a cross to a named disorder",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -541,8 +541,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In the image depicting a level of the packaging of the DNA helix, identify P and Q.",
-  "isCompetencyBased": true,
-  "competencyReason": "Labels a drawn level of packaging",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -715,7 +715,7 @@
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
-  "format": "MCQ",
+  "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Two statements are given - one labelled Assertion (A) and the other labelled Reason (R). Read the statements carefully and choose the option that correctly describes statements A and R.\nAssertion (A): All genetic disorders, Mendelian or chromosomal, are transmitted from one generation to the other.\nReason (R): Genes are located on chromosomes.",
@@ -744,7 +744,7 @@
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
-  "format": "MCQ",
+  "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Two statements are given - one labeled Assertion (A) and the other labeled Reason (R).\nAssertion: RNA polymerases are able to catalyse all three steps of translation.\nReason: RNA polymerases contain an initiation factor and a termination factor in them. Which of the following is correct?",
@@ -776,7 +776,7 @@
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
-  "format": "MCQ",
+  "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Two statements are given - one labeled Assertion (A) and the other labeled Reason (R).\nAssertion: INVO cell is a new cost-effective technology for in vitro fertilisation (IVF) in which the sperm and the egg are mixed in a lab, put in a small capsule which is inserted into the vagina for a five days incubation period, post which the capsule is removed, and the embryos are implanted inside the uterus as usual.\nReason: Instead of growing the embryo in an incubator, allowing it to develop in the natural environment in woman’s vagina reduces the cost in case of INVO cell as compared to regular IVF technology. Which of the following is correct?",
@@ -805,7 +805,7 @@
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
-  "format": "MCQ",
+  "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Two statements are given - one labeled Assertion (A) and the other labeled Reason (R).\nAssertion: Apomictic fruits are seedless.\nReason: Apomictic fruits are formed without fertilisation. Which of the following is correct?",
@@ -956,8 +956,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In an experiment involving three types of crosses, the following results were observed in F1 progeny: Cross 1: Only one parental character is expressed. Cross 2: Both the parental characters are partially expressed. Cross 3: Both the parental characters are expressed. Which of the following conclusions is most likely to be correct?",
-  "isCompetencyBased": true,
-  "competencyReason": "Classifies three described results",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -985,8 +985,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "In a cross between full green pods (FFGG) and constricted yellow pods (ffgg), the percentage of heterozygous dominant offsprings in F1 is:",
-  "isCompetencyBased": true,
-  "competencyReason": "Works out a given cross",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -1159,7 +1159,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The diagram below represents Meselson and Stahl's experiment on DNA replication. For several generations, E. coli was grown in a medium containing an isotope of nitrogen, N15. DNA was extracted periodically, at successive generations, and it was subjected to ultracentrifugation to check the percentage of the isotope that was transmitted across generations. How did the centrifugation process help in providing evidence of the nature of DNA replication?",
+  "questionText": "The diagram below represents Meselson and Stahl's experiment on DNA replication. For several generations, E. coli was grown in a medium containing an isotope of nitrogen, N¹⁵. DNA was extracted periodically, at successive generations, and it was subjected to ultracentrifugation to check the percentage of the isotope that was transmitted across generations. How did the centrifugation process help in providing evidence of the nature of DNA replication?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
@@ -1167,7 +1167,7 @@
   "options": [
    "It mixed the medium well.",
    "It destroyed the heavy isotope.",
-   "It allowed the DNA with N14 to settle down.",
+   "It allowed the DNA with N¹⁴ to settle down.",
    "It separated the DNA with nitrogen isotopes based on densities."
   ],
   "answer": "D",
@@ -1191,8 +1191,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Which of the following correctly represents the path taken by the sperm (indicated by the arrows) inside the female reproductive system till the point it may meet an egg cell (indicated by the point)?",
-  "isCompetencyBased": true,
-  "competencyReason": "Chooses the correct drawn path",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -1346,7 +1346,7 @@
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
    "It signals the stop of translation.",
-   "It helps to initiate a 5' -> 3' translation.",
+   "It helps to initiate a 5′ -> 3′ translation.",
    "It ensures accurate reading of the code on the mRNA.",
    "It enables translation in the opposite polarity to the mRNA."
   ],
@@ -1549,8 +1549,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "A student researching on an artificial crop improvement project in wheat growing in a certain field saw that wheat plants were covered with bags made up of butter paper.\nWhat is the purpose of covering these plants with butter paper bags?",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies bagging to a field study",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -1578,8 +1578,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "A student researching on an artificial crop improvement project in wheat growing in a certain field saw that wheat plants were covered with bags made up of butter paper.\nA process called emasculation is carried out before bagging. In which of these cases can the process of emasculation be avoided?",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies emasculation to cases",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [
@@ -1676,12 +1676,14 @@
    "splicing",
    "tailing"
   ],
-  "answer": "C",
+  "answer": "D",
   "solutionSteps": [
-   "[1 mark] hnRNA is fully processed to mRNA once introns are removed by splicing. (authored)"
+   "[1 mark] hnRNA is spliced, capped and tailed; with tailing the processing is complete and it is called mRNA. (authored)"
   ],
-  "finalAnswer": "splicing",
-  "keyNote": "Official CBSE key differs: D (tailing)."
+  "finalAnswer": "tailing",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "hnRNA becomes mRNA only after splicing, capping and tailing together, so splicing (C) can also be argued. Answer as the scheme prints it."
  },
  {
   "id": "C12B-APQ-2021-22-T1-59",
@@ -1725,8 +1727,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Shown here is a representation of the male reproductive system. One of its important parts is missing. Which one?",
-  "isCompetencyBased": true,
-  "competencyReason": "Spots a missing organ in a figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 1",
   "options": [

@@ -96,8 +96,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Name the enzymes 'P' and 'Q' that carry out the following processes",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies enzymes from a schematic of recombinant DNA formation",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019-20",
   "options": [
    "Enzyme P-Exonuclease and Enzyme Q-Permease",
@@ -251,8 +251,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Name the technology and the procedure involved which can help a scientist recover virus free sugarcane plants from diseased canes for his crop breeding experiments.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies meristem culture to a given crop problem",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019-20",
   "solutionSteps": [
    "[½ mark] Tissue culture.",
@@ -301,11 +301,11 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019-20",
   "solutionSteps": [
-   "[1 mark] Diagram: L.S. of a flower / pistil showing a germinating pollen grain on the stigma and the pollen tube growing through style and ovary into the ovule. (authored)",
-   "[2 marks] Labels: any four of stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, embryo sac, egg cell. (authored)"
+   "[1 mark] Diagram: L.S. of a flower / pistil showing a germinating pollen grain on the stigma and the pollen tube growing through style and ovary into the ovule.",
+   "[2 marks] Labels: any four of pollen tube / antipodal / polar nuclei / egg cell / synergid (also stigma, pollen grain, style, ovary, ovule, micropyle). ½ mark each."
   ],
   "finalAnswer": "Diagram: L.S. of a flower / pistil showing a germinating pollen grain on the stigma and the pollen tube growing through style and ovary into the ovule. Labels: any four of stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, embryo sac, egg cell.",
-  "solutionFigure": "NCERT Class 12 Biology Ch 1 figure of L.S. of a flower showing growth of pollen tube: stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, embryo sac.",
+  "solutionFigure": "NCERT Class 12 Biology Ch 1 figure of L.S. of pistil showing path of pollen tube growth: stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, antipodal, polar nuclei, egg cell, synergid.",
   "notes": "Scheme prints the drawing only: diagram 1 mark, any four labellings ½ × 4 = 2 marks."
  },
  {
@@ -393,8 +393,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "a. State the hypothesis which S.L. Miller tried to prove in the laboratory with the help of the set up given above.\nb. Name the organic compound observed by him in the liquid water after running the above experiment.\nc. A scientist simulated a similar set up and added CH₄, NH₃ and water vapour at 800 °C. Which important component is missing in his experiment?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a drawn experimental set up and spots a missing component",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019-20",
   "solutionSteps": [
    "[1 mark] a. Chemical evolution: the first form of life originated from pre-existing non-living organic molecules.",
@@ -644,7 +644,7 @@
   "solutionSteps": [
    "[1 mark] (a) Amensalism.",
    "[1 mark] (b) Predation.",
-   "[3 marks] Any three: predation is nature's way of transferring energy fixed by plants to higher trophic levels / predators keep prey populations under control / predators help maintain species diversity by reducing competition among prey species. (authored)"
+   "[3 marks] predation is nature's way of transferring energy fixed by plants to higher trophic levels / predators keep prey populations under control / predators help maintain species diversity by reducing competition among prey species."
   ],
   "finalAnswer": "(a) Amensalism. (b) Predation. Any three: predation is nature's way of transferring energy fixed by plants to higher trophic levels / predators keep prey populations under control / predators help maintain species diversity by reducing competition among prey species.",
   "pinEligible": false,

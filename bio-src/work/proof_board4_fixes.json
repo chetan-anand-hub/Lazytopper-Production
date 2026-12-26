@@ -1,0 +1,3413 @@
+[
+ {
+  "id": "C12B-SQP-2018-19-05B",
+  "field": "subtopic",
+  "from": "Productivity",
+  "to": "Energy flow",
+  "why": "NCERT gives standing crop under Energy Flow"
+ },
+ {
+  "id": "C12B-SQP-2018-19-06",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] b: light chain.",
+  "to": "[½ mark] b: heavy chain. (authored)",
+  "why": "label b points to the long chain that runs into the stem of the Y (heavy); the scheme prints light chain"
+ },
+ {
+  "id": "C12B-SQP-2018-19-06",
+  "field": "finalAnswer",
+  "from": "a) a: antigen binding site. b: light chain. b) B-lymphocytes (B-cells).",
+  "to": "a) a: antigen binding site. b: heavy chain. b) B-lymphocytes (B-cells).",
+  "why": "same"
+ },
+ {
+  "id": "C12B-SQP-2018-19-06",
+  "field": "keyNote",
+  "from": null,
+  "to": "Official CBSE key differs: prints b = light chain; the printed line of b touches the longer chain that continues into the stem, the heavy chain.",
+  "why": "key does not fit the print"
+ },
+ {
+  "id": "C12B-SQP-2018-19-06",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "key and print disagree"
+ },
+ {
+  "id": "C12B-SQP-2018-19-06",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "key and print disagree"
+ },
+ {
+  "id": "C12B-SQP-2018-19-06",
+  "field": "notes",
+  "from": null,
+  "to": "The scheme names b the light chain, but the printed line points to the heavy chain; use for practice only.",
+  "why": "key and print disagree"
+ },
+ {
+  "id": "C12B-SQP-2018-19-01B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one-line NCERT fact (synergid haploid, nucellus diploid)"
+ },
+ {
+  "id": "C12B-SQP-2018-19-01B",
+  "field": "competencyReason",
+  "from": "Applies the origin of embryos to decide their ploidy",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one-line NCERT fact (synergid haploid, nucellus diploid)"
+ },
+ {
+  "id": "C12B-SQP-2018-19-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: two of three marks are NCERT recall on gel electrophoresis; the gel is the NCERT figure"
+ },
+ {
+  "id": "C12B-SQP-2018-19-17",
+  "field": "competencyReason",
+  "from": "Reads the lanes of a given gel",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: two of three marks are NCERT recall on gel electrophoresis; the gel is the NCERT figure"
+ },
+ {
+  "id": "C12B-SQP-2018-19-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of biopiracy; nothing to analyse in the stem"
+ },
+ {
+  "id": "C12B-SQP-2018-19-21",
+  "field": "competencyReason",
+  "from": "Analyses a given biopiracy episode",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of biopiracy; nothing to analyse in the stem"
+ },
+ {
+  "id": "C12B-SQP-2018-19-24",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one mark is a one-step sum, two marks are the NCERT examples (banyan, Petri dish)"
+ },
+ {
+  "id": "C12B-SQP-2018-19-24",
+  "field": "competencyReason",
+  "from": "Calculates a birth rate from given numbers",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one mark is a one-step sum, two marks are the NCERT examples (banyan, Petri dish)"
+ },
+ {
+  "id": "C12B-SQP-2018-19-26B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: this is Morgan's own cross as NCERT tells it; the scheme pays the textbook account"
+ },
+ {
+  "id": "C12B-SQP-2018-19-26B",
+  "field": "competencyReason",
+  "from": "Interprets given recombination percentages against a Mendelian cross",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: this is Morgan's own cross as NCERT tells it; the scheme pays the textbook account"
+ },
+ {
+  "id": "C12B-SQP-2018-19-19",
+  "field": "questionText",
+  "from": "a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical template strand given below:\n3′ ← A T G C A T G C A T A C\nb) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
+  "to": "a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical template strand given below:\n← A T G C A T G C A T A C\nb) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
+  "why": "the 3′ is not printed; the figure shows an arrowhead only"
+ },
+ {
+  "id": "C12B-SQP-2018-19-19",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] (a) Diagram: transcription unit with promoter, structural gene and terminator; template strand 3′-ATGCATGCATAC-5′ and coding strand 5′-TACGTACGTATG-3′. (authored)",
+  "to": "[2 marks] (a) Diagram: transcription unit with promoter, structural gene and terminator; template strand 3′-ATGCATGCATAC-5′ and coding strand 5′-TACGTACGTATG-3′.",
+  "why": "the scheme does print this answer (as a drawing, MS p.4): template 3′ left, 5′ right; RNA 5′-UACGUACGUAUG-3′"
+ },
+ {
+  "id": "C12B-SQP-2018-19-19",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] b) RNA: 5′-UAC GUA CGU AUG-3′. (authored)",
+  "to": "[1 mark] b) RNA: 5′-UAC GUA CGU AUG-3′.",
+  "why": "the scheme does print this answer (as a drawing, MS p.4): template 3′ left, 5′ right; RNA 5′-UACGUACGUAUG-3′"
+ },
+ {
+  "id": "C12B-SQP-2018-19-19",
+  "field": "pinEligible",
+  "from": false,
+  "to": null,
+  "why": "the scheme does print this answer (as a drawing, MS p.4): template 3′ left, 5′ right; RNA 5′-UACGUACGUAUG-3′"
+ },
+ {
+  "id": "C12B-SQP-2018-19-19",
+  "field": "pinNote",
+  "from": "key-doubtful",
+  "to": null,
+  "why": "the scheme does print this answer (as a drawing, MS p.4): template 3′ left, 5′ right; RNA 5′-UACGUACGUAUG-3′"
+ },
+ {
+  "id": "C12B-SQP-2018-19-19",
+  "field": "notes",
+  "from": "The scheme answers with a drawing only (no text layer). The strand's arrow points left; polarity read as 3′ at the left end where the printed arrow head lies (template read 3′ to 5′ left to right).",
+  "to": "The scheme answers with a drawing: 3′ at the arrowhead (left) end of the template strand.",
+  "why": "the scheme does print this answer (as a drawing, MS p.4): template 3′ left, 5′ right; RNA 5′-UACGUACGUAUG-3′"
+ },
+ {
+  "id": "C12B-SQP-2019-20-03",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of recombinant DNA; names of two enzymes"
+ },
+ {
+  "id": "C12B-SQP-2019-20-03",
+  "field": "competencyReason",
+  "from": "Identifies enzymes from a schematic of recombinant DNA formation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of recombinant DNA; names of two enzymes"
+ },
+ {
+  "id": "C12B-SQP-2019-20-10",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT states meristem culture for virus-free sugarcane"
+ },
+ {
+  "id": "C12B-SQP-2019-20-10",
+  "field": "competencyReason",
+  "from": "Applies meristem culture to a given crop problem",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT states meristem culture for virus-free sugarcane"
+ },
+ {
+  "id": "C12B-SQP-2019-20-16",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of Miller's experiment; the gas list is recall"
+ },
+ {
+  "id": "C12B-SQP-2019-20-16",
+  "field": "competencyReason",
+  "from": "Reads a drawn experimental set up and spots a missing component",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of Miller's experiment; the gas list is recall"
+ },
+ {
+  "id": "C12B-SQP-2019-20-13",
+  "field": "solutionSteps[1]",
+  "from": "[2 marks] Labels: any four of stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, embryo sac, egg cell. (authored)",
+  "to": "[2 marks] Labels: any four of pollen tube / antipodal / polar nuclei / egg cell / synergid (also stigma, pollen grain, style, ovary, ovule, micropyle). ½ mark each.",
+  "why": "scheme drawing prints pollen tube, antipodal, polar nuclei, egg cell, synergid"
+ },
+ {
+  "id": "C12B-SQP-2019-20-13",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Diagram: L.S. of a flower / pistil showing a germinating pollen grain on the stigma and the pollen tube growing through style and ovary into the ovule. (authored)",
+  "to": "[1 mark] Diagram: L.S. of a flower / pistil showing a germinating pollen grain on the stigma and the pollen tube growing through style and ovary into the ovule.",
+  "why": "the scheme prints this drawing"
+ },
+ {
+  "id": "C12B-SQP-2019-20-13",
+  "field": "solutionFigure",
+  "from": "NCERT Class 12 Biology Ch 1 figure of L.S. of a flower showing growth of pollen tube: stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, embryo sac.",
+  "to": "NCERT Class 12 Biology Ch 1 figure of L.S. of pistil showing path of pollen tube growth: stigma, pollen grain, pollen tube, style, ovary, ovule, micropyle, antipodal, polar nuclei, egg cell, synergid.",
+  "why": "labels as in the scheme"
+ },
+ {
+  "id": "C12B-SQP-2019-20-27B",
+  "field": "solutionSteps[2]",
+  "from": "[3 marks] Any three: predation is nature's way of transferring energy fixed by plants to higher trophic levels / predators keep prey populations under control / predators help maintain species diversity by reducing competition among prey species. (authored)",
+  "to": "[3 marks] predation is nature's way of transferring energy fixed by plants to higher trophic levels / predators keep prey populations under control / predators help maintain species diversity by reducing competition among prey species.",
+  "why": "all three points are printed in the scheme (1 × 3)"
+ },
+ {
+  "id": "C12B-SQP-2020-21-05",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT snapdragon example of incomplete dominance"
+ },
+ {
+  "id": "C12B-SQP-2020-21-05",
+  "field": "competencyReason",
+  "from": "Identifies the inheritance pattern from a given cross",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT snapdragon example of incomplete dominance"
+ },
+ {
+  "id": "C12B-SQP-2020-21-12",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT example: insert at BamHI site of tetR"
+ },
+ {
+  "id": "C12B-SQP-2020-21-12",
+  "field": "competencyReason",
+  "from": "Applies insertional inactivation to a recombinant plasmid",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT example: insert at BamHI site of tetR"
+ },
+ {
+  "id": "C12B-SQP-2020-21-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names Down's syndrome from trisomy 21 and lists symptoms"
+ },
+ {
+  "id": "C12B-SQP-2020-21-18",
+  "field": "competencyReason",
+  "from": "Identifies a disorder from a karyotype finding",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names Down's syndrome from trisomy 21 and lists symptoms"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT test cross of a violet-flowered pea plant"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "competencyReason",
+  "from": "Designs a test cross for an unknown genotype",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT test cross of a violet-flowered pea plant"
+ },
+ {
+  "id": "C12B-SQP-2020-21-29",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of RNAi against nematodes in tobacco"
+ },
+ {
+  "id": "C12B-SQP-2020-21-29",
+  "field": "competencyReason",
+  "from": "Applies RNA interference to a farm problem",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of RNAi against nematodes in tobacco"
+ },
+ {
+  "id": "C12B-SQP-2020-21-31B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: standard NCERT placenta facts; the figure only asks for labels"
+ },
+ {
+  "id": "C12B-SQP-2020-21-31B",
+  "field": "competencyReason",
+  "from": "Identifies parts from a diagram of the foetus",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: standard NCERT placenta facts; the figure only asks for labels"
+ },
+ {
+  "id": "C12B-SQP-2020-21-15",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "part (i) b is classical biological control"
+ },
+ {
+  "id": "C12B-SQP-2020-21-15",
+  "field": "pinNote",
+  "from": null,
+  "to": "two-correct-options",
+  "why": "part (i) b is classical biological control"
+ },
+ {
+  "id": "C12B-SQP-2020-21-15",
+  "field": "notes",
+  "from": null,
+  "to": "Part (i): option b (import and release of natural enemies) is also an accepted approach to biological control, so two options are defensible.",
+  "why": "part (i) b is classical biological control"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Test cross: cross the violet-flowered plant with a white-flowered (homozygous recessive, vv) plant. (authored)",
+  "to": "[1 mark] (a) Diagram: test cross with a white-flowered homozygous recessive (ww) plant; if the violet plant is WW: Punnett square WW × ww, gametes W, W and w, w, all four cells Ww.",
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] If it is homozygous (VV × vv), gametes V and v give all Vv: every offspring violet. (authored)",
+  "to": "[1 mark] (b) Diagram: if the violet plant is Ww: Punnett square Ww × ww, gametes W, w and w, w, cells Ww, Ww, ww, ww.",
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] If it is heterozygous (Vv × vv), gametes V, v and v give Vv and vv: violet : white = 1 : 1. (authored)",
+  "to": "[½ mark] Result: all flowers violet in the first cross; half violet and half white (1 : 1) in the second.",
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "solutionSteps[3]",
+  "from": null,
+  "to": "[½ mark] Interpretation: all violet offspring show that the unknown plant is homozygous dominant (WW); 1 : 1 shows that it is heterozygous (Ww).",
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "finalAnswer",
+  "from": "Test cross: cross the violet-flowered plant with a white-flowered (homozygous recessive, vv) plant. If it is homozygous (VV × vv), gametes V and v give all Vv: every offspring violet. If it is heterozygous (Vv × vv), gametes V, v and v give Vv and vv: violet : white = 1 : 1.",
+  "to": "Do a test cross with a white-flowered (ww) plant. All offspring violet: the plant is WW. Violet : white = 1 : 1: the plant is Ww.",
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "solutionFigure",
+  "from": "Two Punnett squares: VV × vv giving all Vv; Vv × vv giving Vv, Vv, vv, vv (NCERT Class 12 Biology Ch 4 test cross figure).",
+  "to": "NCERT Class 12 Biology Ch 4 \"Diagrammatic representation of a test cross\": two Punnett squares, WW × ww giving all Ww and Ww × ww giving Ww, Ww, ww, ww.",
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2020-21-27",
+  "field": "notes",
+  "from": "The scheme PDF has no text for this answer (drawing only); steps are ours.",
+  "to": null,
+  "why": "the scheme does answer (NCERT test-cross drawing, MS p.4): 1 + 1 for the two Punnett squares, ½ result, ½ interpretation"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-05",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   142,
+   247,
+   530,
+   390
+  ],
+  "why": "crop cut off the printed names SEED X and SEED Y that the stem uses"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-17",
+  "field": "notes",
+  "from": "The scheme's answer cell for Q17 is blank; answered from NCERT.",
+  "to": null,
+  "why": "answer cell is a picture, not blank: MS prints option B"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-23",
+  "field": "notes",
+  "from": "The scheme's answer cell for Q23 is blank; answered from NCERT.",
+  "to": null,
+  "why": "answer cell is a picture, not blank: MS prints option B"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-06",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "(i) contradicts NCERT Ch 2"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-06",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "(i) contradicts NCERT Ch 2"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-06",
+  "field": "notes",
+  "from": null,
+  "to": "NCERT: relaxin is secreted by the ovary in the later phase of pregnancy, so only (iv) is right by the book; no option says that. Answer as the scheme prints it.",
+  "why": "(i) contradicts NCERT Ch 2"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-06",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] The placenta secretes hCG and hPL; relaxin is secreted in the later phase of pregnancy (by the ovary), and FSH is not secreted by it. (authored)",
+  "to": "[1 mark] The placenta secretes hCG and hPL; the scheme also counts relaxin in the later phase of pregnancy (NCERT: from the ovary); high FSH is not secreted by it. (authored)",
+  "why": "step contradicted its own key"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-29",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "stem is biologically wrong as printed"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-29",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "stem is biologically wrong as printed"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-29",
+  "field": "notes",
+  "from": "The stem's wording 'from embryo to placenta' is as printed.",
+  "to": "The stem speaks of maternal blood flowing from embryo to placenta through the umbilical cord, which does not happen (the cord carries foetal blood); the key fits maternal blood passing the placenta.",
+  "why": "stem is biologically wrong as printed"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-41",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "two options defensible"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-41",
+  "field": "pinNote",
+  "from": null,
+  "to": "two-correct-options",
+  "why": "two options defensible"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-41",
+  "field": "notes",
+  "from": null,
+  "to": "AB × AB also gives 1 : 2 : 1 (AA : 2 AB : BB) if A and B are alleles; the key takes b as recessive in Ab × Ab.",
+  "why": "two options defensible"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-41",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Ab × Ab gives 1 AA : 2 Aa : 1 aa at one locus, a 1 : 2 : 1 genotypic ratio. (authored)",
+  "to": "[1 mark] Ab × Ab (A and b taken as the two alleles) gives 1 AA : 2 Ab : 1 bb, a 1 : 2 : 1 genotypic ratio. (authored)",
+  "why": "step used genotypes that the cross does not give"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-48",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Every band of children 1 and 3 is found in the father or the mother. (official key) (authored)",
+  "to": "[1 mark] A child gets each band from the father or the mother; children 1 and 3 match the parents best (official key). (authored)",
+  "why": "false as drawn: the top band of child 3 is in neither parent"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-48",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "drawing does not fully support the key"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-48",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "drawing does not fully support the key"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-48",
+  "field": "notes",
+  "from": null,
+  "to": "The lanes are drawn roughly: the top band of child 3 matches neither parent. Answer as the scheme prints it.",
+  "why": "drawing does not fully support the key"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-43",
+  "field": "options",
+  "from": [
+   "20,000 bp and 13,000 x10-9 m",
+   "10,000 bp and 10,000 x10-9 m",
+   "40,000 bp and 13,600 x10-9 m",
+   "40,000 bp and 13,900 x10-9 m"
+  ],
+  "to": [
+   "20,000 bp and 13,000 × 10⁻⁹ m",
+   "10,000 bp and 10,000 × 10⁻⁹ m",
+   "40,000 bp and 13,600 × 10⁻⁹ m",
+   "40,000 bp and 13,900 × 10⁻⁹ m"
+  ],
+  "why": "superscripts lost"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-43",
+  "field": "finalAnswer",
+  "from": "40,000 bp and 13,600 x10-9 m",
+  "to": "40,000 bp and 13,600 × 10⁻⁹ m",
+  "why": "superscripts lost"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-45",
+  "field": "questionText",
+  "from": "If Meselson and Stahl's experiment is continued for sixth generations in bacteria, the ratio of Heavy strands 15N/15N :Hybrid15N/14N : light 14N/14N containing DNA in the sixth generation would be",
+  "to": "If Meselson and Stahl's experiment is continued for sixth generations in bacteria, the ratio of Heavy strands ¹⁵N/¹⁵N : Hybrid ¹⁵N/¹⁴N : light ¹⁴N/¹⁴N containing DNA in the sixth generation would be",
+  "why": "superscripts lost"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-55",
+  "field": "questionText",
+  "from": "The gene that controls the ABO blood group system in human beings has three alleles -IA, IB and i. A child has blood group O. His father has blood group A and mother has blood group B. Genotypes of other off springs can be:\ni. IBIB\nii. IAi\niii. IBi\niv. IAIB\nv. ii",
+  "to": "The gene that controls the ABO blood group system in human beings has three alleles - Iᴬ, Iᴮ and i. A child has blood group O. His father has blood group A and mother has blood group B. Genotypes of other off springs can be:\ni. IᴮIᴮ\nii. Iᴬi\niii. Iᴮi\niv. IᴬIᴮ\nv. ii",
+  "why": "superscripts lost"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT embryo sac count; the figure is not needed"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-02",
+  "field": "competencyReason",
+  "from": "Reads a given ovule figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT embryo sac count; the figure is not needed"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-05",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT seed figures; recall of seed types"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-05",
+  "field": "competencyReason",
+  "from": "Identifies seeds from drawings",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT seed figures; recall of seed types"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-10",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of Vallisneria; recall"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-10",
+  "field": "competencyReason",
+  "from": "Identifies a plant from a figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of Vallisneria; recall"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-15",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT skin-colour example"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-15",
+  "field": "competencyReason",
+  "from": "Classifies a given pattern of genotypes",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT skin-colour example"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT sentence on thalassaemia and sickle cell anaemia"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-17",
+  "field": "competencyReason",
+  "from": "Diagnoses two described cases",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT sentence on thalassaemia and sickle cell anaemia"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-44",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT fact on the 2'-OH group; the options state the structure"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-44",
+  "field": "competencyReason",
+  "from": "Compares two drawn sugars",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT fact on the 2'-OH group; the options state the structure"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-57",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of Morgan's cross"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-57",
+  "field": "competencyReason",
+  "from": "Interprets a drawn cross",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of Morgan's cross"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-58",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of translation"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-58",
+  "field": "competencyReason",
+  "from": "Identifies a process from a figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of translation"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-59",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of the replication fork"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-59",
+  "field": "competencyReason",
+  "from": "Labels a drawn replication fork",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of the replication fork"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02",
+  "field": "chapter",
+  "from": "Chapter-7: Human Health and Diseases",
+  "to": "Chapter-8: Microbes in Human Welfare",
+  "why": "streptokinase and statins are NCERT Ch 8 (bioactive molecules); the row note itself says so"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02",
+  "field": "subtopic",
+  "from": "Pathogens and parasites causing human diseases and their control",
+  "to": "Microbes in industrial production",
+  "why": "same"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02",
+  "field": "notes",
+  "from": "Belongs with NCERT Ch 8 bioactive molecules.",
+  "to": null,
+  "why": "chapter now right"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT facts on streptokinase and statins"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02",
+  "field": "competencyReason",
+  "from": "Chooses bioactive molecules for a depicted condition",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT facts on streptokinase and statins"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-03",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT structure of morphine and its three properties"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-03",
+  "field": "competencyReason",
+  "from": "Identifies a compound from its drawn structure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT structure of morphine and its three properties"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-11",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: two of three marks are the NCERT account of sacred groves; one mark compares two Z values"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-11",
+  "field": "competencyReason",
+  "from": "Compares given regression coefficients",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: two of three marks are the NCERT account of sacred groves; one mark compares two Z values"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02B",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Eradication of pests will disrupt predator-prey relationships, on which beneficial predatory and parasitic insects that depend on the flora and fauna as food or hosts rely.",
+  "to": "[1 mark] Eradication of pests will disrupt predator-prey relationships: beneficial predatory and parasitic insects, which depend on the flora and fauna as food or hosts, may not be able to survive.",
+  "why": "step was garbled and lost the point of the scheme"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T2-02B",
+  "field": "finalAnswer",
+  "from": "Eradication of pests will disrupt predator-prey relationships, on which beneficial predatory and parasitic insects that depend on the flora and fauna as food or hosts rely. A holistic approach ensures that the life forms inhabiting the field, their life cycles, feeding patterns and preferred habitats are studied and considered.",
+  "to": "Eradication of pests will disrupt predator-prey relationships: beneficial predatory and parasitic insects, which depend on the flora and fauna as food or hosts, may not be able to survive. A holistic approach ensures that the life forms inhabiting the field, their life cycles, feeding patterns and preferred habitats are studied and considered.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-SQP-2022-23-16",
+  "field": "format",
+  "from": "MCQ",
+  "to": "AR",
+  "why": "printed as an Assertion-Reason question (Q13 to 16)"
+ },
+ {
+  "id": "C12B-SQP-2022-23-18",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Punnett square: FFGG (gamete FG) × ffgg (gamete fg) → FfGg. (authored)",
+  "to": "[1 mark] Punnett square: FFGG (gamete FG) × ffgg (gamete fg) → FfGg.",
+  "why": "the scheme prints this cross as a drawing (MS p.2)"
+ },
+ {
+  "id": "C12B-SQP-2022-23-26",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] An antibody has four polypeptide chains, two long heavy (H) and two short light (L) chains, arranged in a Y shape, written H₂L₂.",
+   "[½ mark] (b) Diagram: antibody molecule with the light chain labelled.",
+   "[½ mark] Labelled heavy chain.",
+   "[½ mark] Types: IgA, IgM, IgE, IgG (all four).",
+   "[½ mark] IgA: secreted in the milk of a lactating mother to protect the infant.",
+   "[½ mark] IgE: protects from allergens."
+  ],
+  "to": [
+   "[½ mark] Diagram: Y-shaped antibody molecule (H₂L₂: four polypeptide chains, two long heavy and two short light chains) with antigen binding sites, light chain labelled.",
+   "[½ mark] Labels: heavy chain.",
+   "[1 mark] Types: IgA, IgM, IgE, IgG (1 mark only when all four are stated).",
+   "[½ mark] IgA: secreted in the milk of a lactating mother to protect the infant.",
+   "[½ mark] IgE: protects from allergens."
+  ],
+  "why": "scheme: light chain ½, heavy chain ½, types 1 (all four), IgA ½, IgE ½"
+ },
+ {
+  "id": "C12B-SQP-2022-23-26",
+  "field": "finalAnswer",
+  "from": "An antibody has four polypeptide chains, two long heavy (H) and two short light (L) chains, arranged in a Y shape, written H₂L₂. (b) Diagram: antibody molecule with the light chain labelled. Labelled heavy chain. Types: IgA, IgM, IgE, IgG (all four). IgA: secreted in the milk of a lactating mother to protect the infant. IgE: protects from allergens.",
+  "to": "Y-shaped molecule H₂L₂ with two heavy and two light chains (labelled diagram). Types: IgA, IgM, IgE, IgG. IgA: secreted in the milk of a lactating mother to protect the infant. IgE: protects from allergens.",
+  "why": "scheme: light chain ½, heavy chain ½, types 1 (all four), IgA ½, IgE ½"
+ },
+ {
+  "id": "C12B-SQP-2022-23-26B",
+  "field": "notes",
+  "from": "The scheme's marks add to 3 with part (b) at ½.",
+  "to": "The scheme's marks add to 3 with part (b) at ½. Scheme: a labelled diagram explaining the mentioned stages can also be considered.",
+  "why": "marking note was lost"
+ },
+ {
+  "id": "C12B-SQP-2022-23-23",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Corn: wind; numerous flowers packed in an inflorescence, and the tassels (stigma and style) wave in the wind to trap pollen.",
+  "to": "[1 mark] (a) Corn: wind; numerous flowers packed in an inflorescence, and the tassels (stigma and style) wave in the wind to trap pollen. (½ agent + ½ adaptation)",
+  "why": "scheme pays ½ × 6"
+ },
+ {
+  "id": "C12B-SQP-2022-23-23",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (b) Water hyacinth: insects or wind; the flowers emerge above the level of water.",
+  "to": "[1 mark] (b) Water hyacinth: insects or wind; the flowers emerge above the level of water. (½ agent + ½ adaptation)",
+  "why": "scheme pays ½ × 6"
+ },
+ {
+  "id": "C12B-SQP-2022-23-23",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (c) Vallisneria: water; the female flower reaches the surface by the long stalk and the male flowers or pollen grains released on the surface are carried passively by water currents to the female flowers.",
+  "to": "[1 mark] (c) Vallisneria: water; the female flower reaches the surface by the long stalk and the male flowers or pollen grains released on the surface are carried passively by water currents to the female flowers. (½ agent + ½ adaptation)",
+  "why": "scheme pays ½ × 6"
+ },
+ {
+  "id": "C12B-SQP-2022-23-29",
+  "field": "solutionSteps[2]",
+  "from": "[2 marks] (c) 1: XY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XᶜX (female). OR (c) The female child is less likely to get the trait: she gets it only if the mother is at least a carrier and the father is affected.",
+  "to": "[1 mark] (b) 100%.",
+  "why": "scheme prints 4 = XX (the chart draws III-4 as a normal female) and 1 = XY or XᶜY; the row said XᶜX without a keyNote"
+ },
+ {
+  "id": "C12B-SQP-2022-23-29",
+  "field": "finalAnswer",
+  "from": "(a) X-linked recessive trait. (b) 100%. (c) 1: XY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XᶜX (female). OR (c) The female child is less likely to get the trait: she gets it only if the mother is at least a carrier and the father is affected.",
+  "to": "(a) X-linked recessive trait. (b) 100%. (c) 1: XY or XᶜY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XX (female). OR (c) The female child is less likely to get the trait: she gets it only if the mother is at least a carrier and the father is affected.",
+  "why": "scheme prints 4 = XX (the chart draws III-4 as a normal female) and 1 = XY or XᶜY; the row said XᶜX without a keyNote"
+ },
+ {
+  "id": "C12B-SQP-2022-23-29",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) X-linked recessive trait.",
+  "to": "[½ mark] (a) X-linked.",
+  "why": "scheme: ½ + ½"
+ },
+ {
+  "id": "C12B-SQP-2022-23-29",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (b) 100%.",
+  "to": "[½ mark] Recessive trait.",
+  "why": "scheme: ½ + ½"
+ },
+ {
+  "id": "C12B-SQP-2022-23-29",
+  "field": "solutionSteps[3]",
+  "from": null,
+  "to": "[2 marks] (c) 1: XY or XᶜY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XX (female). OR (c) The female child is less likely to get the trait (1 mark); she gets it only if the mother is at least a carrier and the father is affected (1 mark).",
+  "why": "moved down one place"
+ },
+ {
+  "id": "C12B-SQP-2022-23-33B",
+  "field": "solutionSteps[1]",
+  "from": "[2 marks] (b) The protoxin is converted into an active form in the gut, where the alkaline pH solubilises the toxin crystals; the activated toxin binds to midgut epithelial cells and creates pores causing swelling, lysis and death of the insect.",
+  "to": "[2 marks] (b) Species I (least leaf area damaged, most alkaline gut; the scheme does not name it). The protoxin is converted into an active form in the gut, where the alkaline pH solubilises the toxin crystals; the activated toxin binds to midgut epithelial cells and creates pores causing swelling, lysis and death of the insect.",
+  "why": "the question asks which species; the graph and pH settle it"
+ },
+ {
+  "id": "C12B-SQP-2022-23-33B",
+  "field": "finalAnswer",
+  "from": "(a) Species III is least susceptible. (b) The protoxin is converted into an active form in the gut, where the alkaline pH solubilises the toxin crystals; the activated toxin binds to midgut epithelial cells and creates pores causing swelling, lysis and death of the insect. (c) Species I and II have an alkaline gut pH that solubilises the protoxin crystals and activates them; Species III has an acidic gut, so the protoxin stays inactive and does no harm.",
+  "to": "(a) Species III is least susceptible. (b) Species I: alkaline gut pH solubilises and activates the toxin, which makes pores in the midgut epithelium and kills the insect. (c) Species I and II have an alkaline gut that activates the protoxin; the acidic gut of Species III leaves it inactive.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-SQP-2022-23-33B",
+  "field": "notes",
+  "from": "The scheme names no 'most susceptible' species in (b).",
+  "to": "The scheme names no 'most susceptible' species in (b); Species I is read from the graph and the gut pH.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-SQP-2022-23-01",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT fact on ZIFT (Term 1 Q33, the same idea, is already recall)"
+ },
+ {
+  "id": "C12B-SQP-2022-23-01",
+  "field": "competencyReason",
+  "from": "Chooses the stage for transfer in a given couple's treatment",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT fact on ZIFT (Term 1 Q33, the same idea, is already recall)"
+ },
+ {
+  "id": "C12B-SQP-2022-23-07",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT statement: greater BOD, more pollution"
+ },
+ {
+  "id": "C12B-SQP-2022-23-07",
+  "field": "competencyReason",
+  "from": "Interprets a table of BOD values",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT statement: greater BOD, more pollution"
+ },
+ {
+  "id": "C12B-SQP-2022-23-10",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names an interaction from a textbook-type example"
+ },
+ {
+  "id": "C12B-SQP-2022-23-10",
+  "field": "competencyReason",
+  "from": "Names the interaction in a given example",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names an interaction from a textbook-type example"
+ },
+ {
+  "id": "C12B-SQP-2022-23-14",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: Morgan's own cross as in NCERT"
+ },
+ {
+  "id": "C12B-SQP-2022-23-14",
+  "field": "competencyReason",
+  "from": "Explains a given experimental deviation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: Morgan's own cross as in NCERT"
+ },
+ {
+  "id": "C12B-SQP-2022-23-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: curves are named on the graph; the answers are NCERT recall"
+ },
+ {
+  "id": "C12B-SQP-2022-23-17",
+  "field": "competencyReason",
+  "from": "Reads hormone curves from a graph",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: curves are named on the graph; the answers are NCERT recall"
+ },
+ {
+  "id": "C12B-SQP-2022-23-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one-step F₁ of a textbook cross"
+ },
+ {
+  "id": "C12B-SQP-2022-23-18",
+  "field": "competencyReason",
+  "from": "Works out a given dihybrid cross",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one-step F₁ of a textbook cross"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-07",
+  "field": "box[1]",
+  "from": null,
+  "to": [
+   44,
+   70,
+   292,
+   290
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-07",
+  "field": "box[2]",
+  "from": null,
+  "to": [
+   300,
+   70,
+   548,
+   290
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-07",
+  "field": "box[3]",
+  "from": null,
+  "to": [
+   44,
+   297,
+   292,
+   518
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-07",
+  "field": "box[4]",
+  "from": null,
+  "to": [
+   300,
+   297,
+   548,
+   518
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   73,
+   126,
+   290,
+   286
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "field": "box[1]",
+  "from": null,
+  "to": [
+   300,
+   126,
+   518,
+   286
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "field": "box[2]",
+  "from": null,
+  "to": [
+   73,
+   341,
+   290,
+   501
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "field": "box[3]",
+  "from": null,
+  "to": [
+   300,
+   341,
+   518,
+   501
+  ],
+  "why": "the option letters are printed beside the four pictures but the crops left them out, so a student cannot tell which is A"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-07",
+  "field": "figurePage",
+  "from": 3,
+  "to": 2,
+  "why": "first figure is on page 2"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-25",
+  "field": "format",
+  "from": "MCQ",
+  "to": "AR",
+  "why": "Assertion-Reason question"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-26",
+  "field": "format",
+  "from": "MCQ",
+  "to": "AR",
+  "why": "Assertion-Reason question"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-27",
+  "field": "format",
+  "from": "MCQ",
+  "to": "AR",
+  "why": "Assertion-Reason question"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-28",
+  "field": "format",
+  "from": "MCQ",
+  "to": "AR",
+  "why": "Assertion-Reason question"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "answer",
+  "from": "C",
+  "to": "D",
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "finalAnswer",
+  "from": "splicing",
+  "to": "tailing",
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "keyNote",
+  "from": "Official CBSE key differs: D (tailing).",
+  "to": null,
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] hnRNA is fully processed to mRNA once introns are removed by splicing. (authored)",
+  "to": "[1 mark] hnRNA is spliced, capped and tailed; with tailing the processing is complete and it is called mRNA. (authored)",
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "pinNote",
+  "from": null,
+  "to": "two-correct-options",
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-58",
+  "field": "notes",
+  "from": null,
+  "to": "hnRNA becomes mRNA only after splicing, capping and tailing together, so splicing (C) can also be argued. Answer as the scheme prints it.",
+  "why": "key is D; NCERT Ch 5 names splicing first and capping and tailing after it, so D follows the book; the row had overruled the key with C"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT fact: cleistogamous flowers need no pollinator"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-02",
+  "field": "competencyReason",
+  "from": "Applies cleistogamy to a named plant",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT fact: cleistogamous flowers need no pollinator"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-05",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: route of sperm is NCERT recall on a textbook figure"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-05",
+  "field": "competencyReason",
+  "from": "Traces a route on a labelled figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: route of sperm is NCERT recall on a textbook figure"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-09",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: definition of a recessive disorder"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-09",
+  "field": "competencyReason",
+  "from": "Applies a cross to a named disorder",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: definition of a recessive disorder"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-19",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: label of a nucleosome on the NCERT figure"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-19",
+  "field": "competencyReason",
+  "from": "Labels a drawn level of packaging",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: label of a nucleosome on the NCERT figure"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-33",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: definitions of the three inheritance patterns"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-33",
+  "field": "competencyReason",
+  "from": "Classifies three described results",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: definitions of the three inheritance patterns"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-34",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one-step F₁ of a textbook cross"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-34",
+  "field": "competencyReason",
+  "from": "Works out a given cross",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one-step F₁ of a textbook cross"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: site of fertilisation is NCERT recall"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-41",
+  "field": "competencyReason",
+  "from": "Chooses the correct drawn path",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: site of fertilisation is NCERT recall"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-53",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: purpose of bagging is NCERT recall"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-53",
+  "field": "competencyReason",
+  "from": "Applies bagging to a field study",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: purpose of bagging is NCERT recall"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-54",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT: no emasculation for female flowers"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-54",
+  "field": "competencyReason",
+  "from": "Applies emasculation to cases",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT: no emasculation for female flowers"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-60",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names an organ of a textbook figure"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-60",
+  "field": "competencyReason",
+  "from": "Spots a missing organ in a figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names an organ of a textbook figure"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-03",
+  "field": "questionText",
+  "from": "(a) Define carrying capacity.\n(b) What limits the growth of organisms as seen in the graphs above?",
+  "to": "The population growth can be exponential (unimpeded) or logistic (competitive). These growth curves can be represented by the graphs as shown below:\n(a) Define carrying capacity.\n(b) What limits the growth of organisms as seen in the graphs above?",
+  "why": "the two opening sentences were dropped"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-16",
+  "field": "questionText",
+  "from": "The sequences amp marker and tet marker are the selectable markers in the plasmid and help in transformation and can help in differentiating the non-recombinants from the transformants. This is done using 'chromogenic substrates'.\n(a) What is the chemical basis on which the chromogenic substance act?\n(b) Explain how the substrates help in the differentiation process.\n(c) Why are such chromogenic substrates advantageous in the separation of non-recombinants and transformants?",
+  "to": "E. coli cloning vector pBR322 has restriction sites, site of origin and antibiotic resistant genes that make it perfect as a cloning vehicle.\nThe sequences amp marker and tet marker are the selectable markers in the plasmid and help in transformation and can help in differentiating the non-recombinants from the transformants. This is done using 'chromogenic substrates'.\n(a) What is the chemical basis on which the chromogenic substance act?\n(b) Explain how the substrates help in the differentiation process.\n(c) Why are such chromogenic substrates advantageous in the separation of non-recombinants and transformants?",
+  "why": "the row named \"the plasmid\" without the passage that says which"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-15",
+  "field": "notes",
+  "from": "No official marking scheme for this paper in the source folder; answered from NCERT.",
+  "to": "No official marking scheme for this paper in the source folder; answered from the passage printed with the question (drought escape may affect mobilisation and storage of minerals and maturation of flowers and fruits).",
+  "why": "the answer is not in NCERT"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-03",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: definition of carrying capacity and NCERT text on limiting resources"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-03",
+  "field": "competencyReason",
+  "from": "Reads two given growth curves",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: definition of carrying capacity and NCERT text on limiting resources"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure and account of retrovirus replication"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-08",
+  "field": "competencyReason",
+  "from": "Interprets a drawn replication cycle",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure and account of retrovirus replication"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-09",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of latitudinal gradients and its species-area graph"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-09",
+  "field": "competencyReason",
+  "from": "Interprets a species-area graph",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of latitudinal gradients and its species-area graph"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-11",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   104,
+   66,
+   520,
+   258
+  ],
+  "why": "title and the word nucleotide were cut"
+ },
+ {
+  "id": "C12B-LF-04",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT steps of recombinant DNA technology"
+ },
+ {
+  "id": "C12B-LF-04",
+  "field": "competencyReason",
+  "from": "Reads the steps off a flow chart",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT steps of recombinant DNA technology"
+ },
+ {
+  "id": "C12B-LF-05",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of double fertilisation"
+ },
+ {
+  "id": "C12B-LF-05",
+  "field": "competencyReason",
+  "from": "Explains the events from a labelled figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of double fertilisation"
+ },
+ {
+  "id": "C12B-LF-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT fact: ovule to seed, ovary to fruit"
+ },
+ {
+  "id": "C12B-LF-06",
+  "field": "competencyReason",
+  "from": "Applies post-fertilisation changes to a pictured fruit",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT fact: ovule to seed, ovary to fruit"
+ },
+ {
+  "id": "C12B-LF-07",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of gametogenesis on the NCERT figure"
+ },
+ {
+  "id": "C12B-LF-07",
+  "field": "competencyReason",
+  "from": "Reads stages and timing from a two-pathway figure",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of gametogenesis on the NCERT figure"
+ },
+ {
+  "id": "C12B-LF-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: 2½ of 4 marks are NCERT definitions of the three methods"
+ },
+ {
+  "id": "C12B-LF-21",
+  "field": "competencyReason",
+  "from": "Matches delivery methods to three given cell samples",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: 2½ of 4 marks are NCERT definitions of the three methods"
+ },
+ {
+  "id": "C12B-LF-23",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of Bt toxin and cry genes"
+ },
+ {
+  "id": "C12B-LF-23",
+  "field": "competencyReason",
+  "from": "Chooses genes for two new crop cases",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of Bt toxin and cry genes"
+ },
+ {
+  "id": "C12B-LF-29",
+  "field": "notes",
+  "from": "CBSE Learning Framework Biology 11-12, page 278. Rubric prints 0.5 + 0.5.",
+  "to": "CBSE Learning Framework Biology 11-12, page 278. Rubric prints 0.5 + 0.5. Practice only: the stem gives no species data and a planted garden can also be rich in species, so the answer is an opinion.",
+  "why": "the row was marked key-doubtful without a reason"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-02B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] It contains methane.",
+  "to": "[½ mark] It contains methane. (Any one other component with methane earns the full 1 mark.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-03",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (b) They are species-specific, narrow spectrum insecticides.",
+  "to": "[1 mark] (b) Any two (½ each): species-specific / narrow spectrum insecticidal application / no negative impact on plants, mammals, birds, fish or non-target insects / desirable for integrated pest management.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-03",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] They have no negative impact on plants, mammals, birds, fish or non-target insects, so suit integrated pest management.",
+  "to": null,
+  "why": "merged into the any-two step"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-04",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] The mosquito's bite transmits Plasmodium to a human, its second host, to complete the life cycle.",
+  "to": "[½ mark] The mosquito's bite transmits Plasmodium to a human, its second host, to complete the life cycle. (The scheme also accepts, 1 + 1: the sexual stages are completed in the female Anopheles, the primary host / it acts as the vector that carries the parasite from an infected to a healthy person.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-08",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] It is due to human activities such as habitat loss through industrialisation and land reforms.",
+  "to": "[1 mark] It is due to human activities, any two (½ each): industrialisation / loss of habitat / over-exploitation / land reforms.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-08",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Over-exploitation of species.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-11",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] A landscape with more varieties is more sustainable.",
+  "to": "[1 mark] A landscape with more varieties is more sustainable. (Any other correct reason is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-13",
+  "field": "solutionSteps[4]",
+  "from": "[1 mark] (iv) cryIAb.",
+  "to": "[1 mark] (iv) cryIAb. (No marks if only \"cry gene\" is written.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-13",
+  "field": "solutionSteps[3]",
+  "from": "[1 mark] (iii) Species B damages the Bt and non-Bt crops almost equally, so the costlier Bt seed gives little benefit and need not be grown.",
+  "to": "[1 mark] (iii) Species B damages the Bt and non-Bt crops almost equally, so the costlier Bt seed gives little benefit and need not be grown. (Advice to grow Bt corn with a proper justification is also accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-13B",
+  "field": "solutionSteps[6]",
+  "from": "[½ mark] Extension by a thermostable DNA polymerase, repeated for many cycles.",
+  "to": "[½ mark] Extension by a thermostable DNA polymerase, repeated for many cycles. (rDNA technology is also accepted for (ii): same restriction enzyme cuts foreign and vector DNA, ligase joins them, transformation, multiplication; ½ each.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-2-02",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] T-cells identify non-self cells, as in rejection of a graft.",
+  "to": "[½ mark] T-cells identify non-self cells, as in rejection of a graft. (Primary response, slow and of low intensity, and secondary response, fast and of high intensity, are also accepted, ½ each.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-05",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT growth curves; definition of carrying capacity and textbook reasons"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-05",
+  "field": "competencyReason",
+  "from": "Reads two growth curves against carrying capacity",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT growth curves; definition of carrying capacity and textbook reasons"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-13B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT steps for isolating DNA and PCR"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-13B",
+  "field": "competencyReason",
+  "from": "Plans isolation and amplification for a new gene",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT steps for isolating DNA and PCR"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-01",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Chronic inflammation of the organs in which they live for many years, usually the lymphatic vessels of the lower limbs; deformities of the genital organs.",
+  "to": "[1 mark] Any two (½ each): inflammation of the organs in which the worms live for many years / inflammation of the lymphatic vessels of the lower limbs / deformities of the genital organs.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-03",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] (iii) Enzyme Linked Immuno-Sorbent Assay (ELISA).",
+  "to": "[½ mark] (iii) Enzyme Linked Immuno-Sorbent Assay (ELISA). (Polymerase Chain Reaction is also accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-03B",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] Increased CO content in blood and reduced oxygen-bound haem, causing oxygen deficiency.",
+   "[½ mark] Increased incidence of cancers of lung, urinary bladder and throat.",
+   "[½ mark] Bronchitis and emphysema.",
+   "[½ mark] Coronary heart disease, gastric ulcer or raised blood pressure."
+  ],
+  "to": [
+   "[2 marks] Any four (½ each): increased CO content in blood / reduced concentration of haem-bound oxygen, causing oxygen deficiency / cancers of lung, urinary bladder or throat / bronchitis / emphysema / coronary heart disease / gastric ulcer / raised blood pressure / increased heart rate."
+  ],
+  "why": "marking note of the scheme was lost: any four; each half mark was tied to two or three hazards"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-03B",
+  "field": "finalAnswer",
+  "from": "Increased CO content in blood and reduced oxygen-bound haem, causing oxygen deficiency. Increased incidence of cancers of lung, urinary bladder and throat. Bronchitis and emphysema. Coronary heart disease, gastric ulcer or raised blood pressure.",
+  "to": "Any four: increased CO in blood, less haem-bound oxygen, cancers of lung, urinary bladder or throat, bronchitis, emphysema, coronary heart disease, gastric ulcer, raised blood pressure, increased heart rate.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-06",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] (i) Tropical region: Y; temperate region: X.",
+  "to": "[½ mark] (i) Tropical region: Y; temperate region: X. (½ mark even if only one of the two is right.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-06B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (ii) Predators act as conduits for energy transfer across trophic levels and keep prey populations under control.",
+  "to": "[1 mark] (ii) Any two (½ each): predators act as conduits for energy transfer across trophic levels / keep prey populations under control / help maintain species diversity by reducing competition among prey species / are prudent: if a predator over-exploits its prey, the prey becomes extinct and then the predator.",
+  "why": "marking note of the scheme was lost: any two; one point was missing"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-06B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] They help maintain species diversity by reducing competition among prey species.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-10B",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Lantana (or water hyacinth, Eichhornia).",
+  "to": "[1 mark] Lantana (or water hyacinth, Eichhornia). (Any other correct example is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-11",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Animals with migratory habits are affected, and their populations decline.",
+  "to": "[½ mark] Animals with migratory habits are affected, and their populations decline. (Any other relevant reason is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-13",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] (iv) Diagram: circular pBR322 with a restriction site in tetR (BamH I or Sal I) and one in ampR (Pvu I or Pst I).",
+  "to": "[½ mark] (iv) Diagram: circular pBR322 with a restriction site in tetᴿ (BamH I or Sal I) and one in ampᴿ (Pvu I or Pst I). Any two correct labels of the three asked earn the full 1 mark.",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "same science as 57/5/1 Q2, which is already key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "same science as 57/5/1 Q2, which is already key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "notes",
+  "from": null,
+  "to": "The scheme rejects plant B because human excreta is taken to have no methanogens; human gut can carry them and such plants exist (same doubt as 57/5/1 Q2).",
+  "why": "same science as 57/5/1 Q2, which is already key-doubtful"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT fact: cattle dung has methanogens"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "competencyReason",
+  "from": "Compares two drawn plants by their feed",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT fact: cattle dung has methanogens"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-11",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of habitat fragmentation"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-11",
+  "field": "competencyReason",
+  "from": "Judges a claim using a pictured habitat",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of habitat fragmentation"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-13",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names of enzymes, cloning, pBR322 map and rop are NCERT recall"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-13",
+  "field": "competencyReason",
+  "from": "Reads a cloning flow diagram and applies it",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names of enzymes, cloning, pBR322 map and rop are NCERT recall"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-06",
+  "field": "questionText",
+  "from": "Observe the schematic representation given (B and immigration add to Population D; A and emigration take away from it) and answer the following questions:\n(i) Identify A and B.\n(ii) Calculate the growth rate of bacteria in a curd sample, where 1 million bacteria increased to two million, within a period of one hour.",
+  "to": "Observe the schematic representation given above and answer the following questions:\n(i) Identify A and B.\n(ii) Calculate the growth rate of bacteria in a curd sample, where 1 million bacteria increased to two million, within a period of one hour.",
+  "why": "a sentence not in the paper was added to the stem and gives the answer of (i) away"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-12",
+  "field": "questionText",
+  "from": "(a) Given below is the stepwise schematic representation of the process of electrophoresis. Identify the 'alphabets' representing (i) Anode end (ii) smallest/lightest on strand in the matrix (iii) Agarose gel\n(b) What is elution? State the importance of elution in this process.",
+  "to": "(a) Given below is the stepwise schematic representation of the process of electrophoresis. Identify the 'alphabets' representing (i) Anode end (ii) smallest/lightest DNA strand in the matrix (iii) Agarose gel\n(b) What is elution? State the importance of elution in this process.",
+  "why": "OCR error"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-01",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Sneezing and watery eyes.",
+  "to": "[1 mark] Any two (½ each): sneezing / watery eyes / running nose / difficulty in breathing / any other symptom.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-01",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Running nose or difficulty in breathing.",
+  "to": "[1 mark] The body gives an exaggerated response to the antigens: IgE antibodies are produced and chemicals such as histamine and serotonin are released from mast cells.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-01",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] The body gives an exaggerated response to the antigens: IgE antibodies are produced and chemicals such as histamine and serotonin are released from mast cells.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-02",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (ii) Inflorescences (flower tops).",
+  "to": "[1 mark] (ii) Any two (½ each): flower tops or inflorescences / leaves / resin.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-02",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Leaves and resin.",
+  "to": "[½ mark] (iii) It affects the cardiovascular system of the body.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-02",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] (iii) It affects the cardiovascular system of the body.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-04",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Baculoviruses are species-specific, narrow spectrum insecticides.",
+  "to": "[1 mark] Baculovirus, any two (½ each): specific to insects and arthropods / narrow spectrum insecticidal application / used in integrated pest management / used in ecologically sensitive areas / no negative impact on plants, mammals, birds, fish or non-target insects.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-04",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] They have no negative impact on plants, mammals, birds, fish or non-target insects, so are used in integrated pest management and sensitive areas.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-07",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] It works on the principle of antigen-antibody interaction: infection is detected by the antigen or by the antibodies made against the pathogen.",
+  "to": "[1 mark] It works on the principle of antigen-antibody interaction: infection is detected by the antigen or by the antibodies made against the pathogen. (PCR with early detection and amplification of the genetic material of the virus is also accepted, 1 + 1.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-08",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] (c) Drink clean water and eat uncontaminated food.",
+  "to": "[1 mark] (c) Any two (½ each): drink clean water / eat uncontaminated food (vegetables, fruits) / keep personal hygiene / clean and disinfect water reservoirs (pools, tanks) periodically / any other correct answer.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-08",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Keep personal hygiene and clean and disinfect water reservoirs periodically.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-09",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Example: Bt cotton (or Bt corn).",
+  "to": "[½ mark] Example: Bt cotton (or Bt corn). Any other correct crop or insect is accepted.",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-11",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Example: in a coevolved plant-pollinator mutualism, such as the orchid Ophrys and its bee, extinction of one leads to extinction of the other.",
+  "to": "[1 mark] Example: in a coevolved plant-pollinator mutualism, such as the orchid Ophrys and its bee, extinction of one leads to extinction of the other. (Any two correct examples, 1 mark each.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-11B",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Ecosystem services: forests supply oxygen to the atmosphere and pollinators, without which plants cannot produce fruits or seeds.",
+   "[1 mark] Aesthetic pleasure: walking through thick woods, watching spring flowers in full bloom or waking to the bulbul's song.",
+   "[1 mark] Ethical value: every species has an intrinsic value and we have a duty to the millions of species with which we share the planet."
+  ],
+  "to": [
+   "[3 marks] Any three (1 each): source of oxygen in the atmosphere / pollination, without which plants cannot produce fruits or seeds / aesthetic pleasure (walking through thick woods, spring flowers in full bloom, the bulbul's song) / countless economic benefits (cereals, pulses, fruits) / firewood, fibre, construction material and industrial products (tannins, lubricants, dyes, resins, perfumes) / traditional medicines / ethical value: every species has an intrinsic value and we owe a duty to the species with whom we share the planet. (By the Hindi version all benefits of forests are accepted.)"
+  ],
+  "why": "marking note of the scheme was lost: any three; four of the seven points were missing"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-11B",
+  "field": "finalAnswer",
+  "from": "Ecosystem services: forests supply oxygen to the atmosphere and pollinators, without which plants cannot produce fruits or seeds. Aesthetic pleasure: walking through thick woods, watching spring flowers in full bloom or waking to the bulbul's song. Ethical value: every species has an intrinsic value and we have a duty to the millions of species with which we share the planet.",
+  "to": "Any three: oxygen for the atmosphere; pollination; aesthetic pleasure; food and other economic benefits; firewood, fibre, construction material and industrial products; traditional medicines; the ethical value of every species.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-2-05",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat.",
+   "[1 mark] Ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care."
+  ],
+  "to": [
+   "[2 marks] In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat, whereas ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care. (2 marks only if both points are correct; no mark for one correct point.)"
+  ],
+  "why": "marking note of the scheme was lost: no mark for only one point"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-2-10",
+  "field": "questionText",
+  "from": "(a) Explain the property of contact inhibition and its effect on normal human cells and cancerous cells.\n(b) Why are biological modifiers like a-interferon required for cancer treatment? How do they act to treat the disease?",
+  "to": "(a) Explain the property of contact inhibition and its effect on normal human cells and cancerous cells.\n(b) Why are biological modifiers like α-interferon required for cancer treatment? How do they act to treat the disease?",
+  "why": "OCR error"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-06B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT expanding age pyramid"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-06B",
+  "field": "competencyReason",
+  "from": "Identifies a pyramid from its drawn shape",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT expanding age pyramid"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-12",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT gel figure with letters; two letters and a definition"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-12",
+  "field": "competencyReason",
+  "from": "Reads a lettered electrophoresis scheme",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT gel figure with letters; two letters and a definition"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-01",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] A vaccine makes the body produce its own antibodies (active immunity), whereas an antitoxin supplies preformed antibodies (passive immunity).",
+   "[1 mark] A vaccine response takes time but forms memory cells and is long lasting, whereas an antitoxin acts quickly but only once."
+  ],
+  "to": [
+   "[2 marks] Any two differences (1 each): vaccine: the body makes its own antibodies in response to a weakened antigen; antitoxin: preformed antibodies are injected / vaccine: the response takes some time; antitoxin: a quick response / vaccine: memory cells form and it is long lasting; antitoxin: a one-time response / vaccine: active immunity; antitoxin: passive immunity."
+  ],
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-01",
+  "field": "finalAnswer",
+  "from": "A vaccine makes the body produce its own antibodies (active immunity), whereas an antitoxin supplies preformed antibodies (passive immunity). A vaccine response takes time but forms memory cells and is long lasting, whereas an antitoxin acts quickly but only once.",
+  "to": "A vaccine makes the body form its own antibodies (active immunity), takes time and leaves lasting memory; an antitoxin supplies preformed antibodies (passive immunity), acts at once and only once.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-02B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] They are species-specific, narrow spectrum insecticides with no harm to plants, vertebrates or non-target insects.",
+  "to": "[1 mark] Any two (½ each): species-specific / narrow spectrum insecticidal application / no negative impact on plants, vertebrates or non-target insects / help conserve beneficial insects / useful in integrated pest management / useful in ecologically sensitive areas.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-02B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Beneficial insects are conserved, which helps integrated pest management in ecologically sensitive areas.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-06B",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Decreased birth rate, for example through use of contraceptives, since fewer individuals are added.",
+   "[1 mark] Increased mortality (such as from an epidemic) or emigration, since more individuals are removed."
+  ],
+  "to": [
+   "[2 marks] Any two reasons (1 each): increased emigration / increased mortality / decreased birth rate / use of contraceptives / spread of an epidemic / any other relevant reason. (The scheme also accepts reasons for other organisms: deforestation, less food, predation pressure, adverse weather, competition.)"
+  ],
+  "why": "marking note of the scheme was lost: any two; list was cut"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-06B",
+  "field": "finalAnswer",
+  "from": "Decreased birth rate, for example through use of contraceptives, since fewer individuals are added. Increased mortality (such as from an epidemic) or emigration, since more individuals are removed.",
+  "to": "Any two: decreased birth rate (use of contraceptives), increased mortality (such as an epidemic), increased emigration.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-09",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Fruit trees.",
+  "to": "[½ mark] Fruit trees. (Also accepted: the Bt toxin gene is introduced into plants and insects die if they eat them, with Bt rice, cotton, tomato, potato or soyabean as examples.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-12",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Reverse Transcription Polymerase Chain Reaction.",
+  "to": "[1 mark] (a) Reverse Transcriptase Polymerase Chain Reaction (Real Time Polymerase Chain Reaction is also accepted; the scheme gives this mark for attempting the question).",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (iii) They can replicate within bacterial cells independently of the chromosomal DNA.",
+  "to": "[1 mark] (iii) Any one: they replicate within bacterial cells independently of the control of chromosomal DNA / high copy number per cell / can carry the desirable gene into a large number of copies / presence of a selectable marker / cloning sites / ori.",
+  "why": "marking note of the scheme was lost: any one"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: all five parts are NCERT facts on pBR322"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "competencyReason",
+  "from": "Applies vector features to a drawn plasmid",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: all five parts are NCERT facts on pBR322"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-01",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] Microsporum.",
+   "[½ mark] Trichophyton (or Epidermophyton).",
+   "[½ mark] Dry, scaly lesions on the skin, nails or scalp.",
+   "[½ mark] Intense itching."
+  ],
+  "to": [
+   "[1 mark] Any two (½ each): Microsporum / Trichophyton / Epidermophyton.",
+   "[1 mark] Any two symptoms (½ each): dry lesions / scaly lesions on parts of the body such as skin, nails and scalp / intense itching."
+  ],
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-01",
+  "field": "finalAnswer",
+  "from": "Microsporum. Trichophyton (or Epidermophyton). Dry, scaly lesions on the skin, nails or scalp. Intense itching.",
+  "to": "Any two of Microsporum, Trichophyton, Epidermophyton. Any two of dry lesions, scaly lesions on skin, nails or scalp, intense itching.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-03B",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] Drop in academic performance and unexplained absence from school or college.",
+   "[½ mark] Lack of interest in personal hygiene, withdrawal and isolation.",
+   "[½ mark] Aggressive, rebellious behaviour and deteriorating relations with family and friends.",
+   "[½ mark] Change in sleeping and eating habits and loss of interest in hobbies."
+  ],
+  "to": [
+   "[2 marks] Any four (½ each): drop in academic performance / unexplained absence from school or college / lack of interest in personal hygiene / withdrawal / isolation / depression / fatigue / aggressive and rebellious behaviour / deteriorating relationships with family and friends / loss of interest in hobbies / change in sleeping and eating habits / fluctuations in weight or appetite / stealing / mental or financial stress / any other relevant point."
+  ],
+  "why": "marking note of the scheme was lost: any four; each half mark was tied to two signs"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-03B",
+  "field": "finalAnswer",
+  "from": "Drop in academic performance and unexplained absence from school or college. Lack of interest in personal hygiene, withdrawal and isolation. Aggressive, rebellious behaviour and deteriorating relations with family and friends. Change in sleeping and eating habits and loss of interest in hobbies.",
+  "to": "Any four: drop in academic performance, unexplained absence, lack of interest in hygiene, withdrawal, isolation, depression, fatigue, aggressive behaviour, poor relations with family and friends, loss of interest in hobbies, change in sleeping and eating habits.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-06",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] It excludes the smaller barnacle Chthamalus from that zone.",
+  "to": "[½ mark] It excludes the smaller barnacle Chathamalus from that zone.",
+  "why": "NCERT and the scheme print Chathamalus; contract: never correct species names"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-06",
+  "field": "finalAnswer",
+  "from": "(i) The larger and competitively superior barnacle Balanus dominates the intertidal area. It excludes the smaller barnacle Chthamalus from that zone. (ii) Herbivores. Plants.",
+  "to": "(i) The larger and competitively superior barnacle Balanus dominates the intertidal area. It excludes the smaller barnacle Chathamalus from that zone. (ii) Herbivores. Plants.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-12",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Himalaya (or Indo-Burma).",
+  "to": "[½ mark] Himalaya (or Indo-Burma). (Any two of Western Ghats, Himalaya, Indo-Burma.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-10B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Australia: thylacine.",
+  "to": "[½ mark] Australia: thylacine. (Any other correct example is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-07",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Allergen: dust (mites).",
+  "to": "[1 mark] Any two allergens (½ each): dust / pollen / animal dander / mites / perfume / spores / any other correct allergen.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-07",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Allergen: pollen (or animal dander).",
+  "to": "[1 mark] IgE antibodies are produced.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-07",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] IgE antibodies are produced.",
+  "to": "[½ mark] Mast cells release histamine.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-07",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Mast cells release histamine.",
+  "to": "[½ mark] Mast cells release serotonin.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-3-07",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Mast cells release serotonin.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-2-07",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] IgA.",
+  "to": "[1 mark] Any two (½ each): IgA / IgM / IgE / IgG / IgD.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-2-07",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] IgM (IgE, IgG and IgD are other examples).",
+  "to": "[2 marks] Diagram: antibody molecule labelled with heavy chains, light chains, antigen binding site and disulphide bonds. (½ each; marks only for a correct diagram.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-2-07",
+  "field": "solutionSteps[2]",
+  "from": "[2 marks] Diagram: antibody molecule labelled with heavy chains, light chains, antigen binding site and disulphide bonds.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-04",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one half mark compares the two plants; the rest is NCERT recall"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-04",
+  "field": "competencyReason",
+  "from": "Judges two drawn treatment plant designs",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one half mark compares the two plants; the rest is NCERT recall"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-10B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT pie chart and extinction examples"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-10B",
+  "field": "competencyReason",
+  "from": "Reads taxa from a pie chart",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT pie chart and extinction examples"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-13B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one of five marks reads the graph; four are NCERT recall on RNAi"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-13B",
+  "field": "competencyReason",
+  "from": "Interprets trial data and applies RNAi",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one of five marks reads the graph; four are NCERT recall on RNAi"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-01",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Fever and chills.",
+  "to": "[1 mark] Any two symptoms (½ each): fever / chills / cough / headache / in severe cases lips and finger nails turn grey to bluish.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-01",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Cough or headache (in severe cases lips and finger nails turn grey to bluish).",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-02",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] It fixes atmospheric nitrogen and acts as a biofertiliser.",
+  "to": "[1 mark] Any two (½ each): fixes atmospheric nitrogen / acts as a biofertiliser / adds organic matter to the soil / increases soil fertility / reduces dependence on chemical fertilisers / replenishes soil nutrients.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-02",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] It adds organic matter to the soil and increases its fertility.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-03",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Sexual contact with an infected person.",
+  "to": "[1½ marks] Any three (½ each): sexual contact with an infected person / transfusion of contaminated blood and blood products / sharing infected needles, as by intravenous drug abusers / from an infected mother to her child through the placenta. (Deduct ½ mark if \"infected\" or \"contaminated\" is not mentioned.)",
+  "why": "marking note of the scheme was lost: the deduction and any three"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-03",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Transfusion of contaminated blood or blood products.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-03",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Sharing infected needles, or from an infected mother to her child through the placenta.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-03B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Latex of the poppy plant.",
+  "to": "[½ mark] Fruit / latex of the poppy plant / inflorescence.",
+  "why": "the scheme accepts all three"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-09",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] (a) Large volumes (100-1000 litres) of culture can be processed.",
+   "[½ mark] A foam control system controls foam.",
+   "[½ mark] Temperature and pH control systems keep optimum growth conditions.",
+   "[½ mark] Small volumes of culture can be withdrawn periodically through sampling ports.",
+   "[½ mark] (b) The product has to be formulated with suitable preservatives.",
+   "[½ mark] It needs clinical trials (for drugs) and strict quality control testing."
+  ],
+  "to": [
+   "[2 marks] (a) Any four (½ each): large volumes (100 - 1000 litres) of culture can be processed / foam control system / temperature control system / pH control system / optimum growth conditions can be maintained / substrate, salts and vitamins can be added periodically / small volumes of culture can be withdrawn through sampling ports.",
+   "[1 mark] (b) Any two (½ each): the product has to be formulated with suitable preservatives / clinical trials are required for drugs / strict quality control testing of each product is required."
+  ],
+  "why": "marking note of the scheme was lost: any four, any two"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-09",
+  "field": "finalAnswer",
+  "from": "(a) Large volumes (100-1000 litres) of culture can be processed. A foam control system controls foam. Temperature and pH control systems keep optimum growth conditions. Small volumes of culture can be withdrawn periodically through sampling ports. (b) The product has to be formulated with suitable preservatives. It needs clinical trials (for drugs) and strict quality control testing.",
+  "to": "(a) Any four: large volumes processed, foam control, temperature control, pH control, optimum growth conditions, periodic addition of substrate, salts and vitamins, sampling ports. (b) Any two: formulation with preservatives, clinical trials for drugs, strict quality control testing.",
+  "why": "same"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-13",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] It cuts between G and A from the 5' end on both strands.",
+  "to": "[1 mark] It cuts between G and A from the 5' end on both strands. (Any other enzyme with its correct sequence and cut is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-13B",
+  "field": "questionText",
+  "from": "RNA interference (RNAi) holds great potential as a therapeutic agent for the treatment of human diseases and as a biocontrol agent for controlling pests in the field of agriculture. The graph given below shows the results of an experiment on the potential treatment of disorders of cholesterol metabolism. Some people possess genetic mutations with elevated levels of 'ApoB' gene which predisposes them to coronary artery diseases. Lowering the amount of 'ApoB' can reduce the number of lipoproteins and lower the blood cholesterol. Tracy Zimmerman and her colleagues used RNAi in 2006 to reduce the level of 'ApoB' in non-human primates Cynomolgus monkeys. One group of monkeys were given RNAi treatment (Small interfering RNAs, SiRNAs) (doses 1 mg/kg SiRNAs), a second group of monkeys were given RNAi treatment (doses 2·5 mg/kg SiRNAs) and a third group of monkeys were injected with saline as control. The results of the experiments are illustrated in the graph given below:\n(i) Write your interpretation from the bars 'X' and 'Z' obtained after 264 hours of treatment of monkeys with saline and 2·5 mg/kg SiRNAs treatment respectively, in comparison to the bars obtained after 24 hours of treatment with saline and 2·5 mg/kg SiRNAs.\n(ii) A tobacco plant made transgenic using RNA interference is protected from the parasite Meloidogyne incognitia. How is the transgenic tobacco plant able to prevent itself from infestation by the nematode? Explain briefly.",
+  "to": "RNA interference (RNAi) holds great potential as a therapeutic agent for the treatment of human diseases and as a biocontrol agent for controlling pests in the field of agriculture. The graph given below illustrates the use of 'RNAi' for the potential treatment of disorders of cholesterol metabolism. Some people possess genetic mutations with elevated levels of 'ApoB' gene which predisposes them to coronary artery diseases. Lowering the amount of 'ApoB' can reduce the number of lipoproteins and lower the blood cholesterol. Tracy Zimmerman and her colleagues used RNAi in 2006 to reduce the level of 'ApoB' in non-human primates Cynomolgus monkeys. One group of monkeys were given RNAi treatment (Small interfering RNAs, SiRNAs) (doses 1 mg/kg SiRNAs), a second group of monkeys were given RNAi treatment (doses 2·5 mg/kg SiRNAs) and a third group of monkeys were injected with saline as control. The results of the experiments are illustrated in the graph given below:\n(i) Write your interpretation from the bars 'X' and 'Z' obtained after 264 hours of treatment of monkeys with saline and 2·5 mg/kg SiRNAs treatment respectively, in comparison to the bars obtained after 24 hours of treatment with saline and 2·5 mg/kg SiRNAs.\n(ii) A tobacco plant made transgenic using RNA interference is protected from the parasite Meloidogyne incognitia. How is the transgenic tobacco plant able to prevent itself from infestation by the nematode? Explain briefly.",
+  "why": "stem was reworded; page image"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-2-01",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Genus Nucleopolyhedrovirus.",
+  "to": "[1 mark] Genus Nucleopolyhedrovirus. (No marks for \"Baculoviruses\", as the genus is asked.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-3-07",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] (a) B-lymphocytes produce antibodies in response to the pathogen.",
+   "[½ mark] T-lymphocytes do not secrete antibodies but help B-cells to produce them.",
+   "[1 mark] (b) The primary response occurs at the first encounter and is slow and of low intensity.",
+   "[1 mark] The secondary response occurs on later encounters and is fast and highly intensified, because of memory."
+  ],
+  "to": [
+   "[1 mark] (a) B-lymphocytes produce an army of proteins called antibodies in response to the pathogen.",
+   "[1 mark] T-lymphocytes do not secrete antibodies but help B-cells to produce them.",
+   "[1 mark] (b) Any two differences (½ each): primary: first encounter with the pathogen; secondary: a later encounter with the same pathogen / primary: slow, low intensity; secondary: fast, highly intensified / primary: no memory of the encounter; secondary: memory of the encounter."
+  ],
+  "why": "mark split wrong: scheme gives 1 + 1 for (a) and ½ + ½ for (b)"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-3-07",
+  "field": "finalAnswer",
+  "from": "(a) B-lymphocytes produce antibodies in response to the pathogen. T-lymphocytes do not secrete antibodies but help B-cells to produce them. (b) The primary response occurs at the first encounter and is slow and of low intensity. The secondary response occurs on later encounters and is fast and highly intensified, because of memory.",
+  "to": "(a) B-lymphocytes produce antibodies against the pathogen; T-lymphocytes do not secrete antibodies but help B-cells to produce them. (b) The primary response is to the first encounter, slow and of low intensity; the secondary response is to a later encounter, fast and highly intensified because of memory.",
+  "why": "mark split wrong: scheme gives 1 + 1 for (a) and ½ + ½ for (b)"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of lymph nodes and thymus"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-08",
+  "field": "competencyReason",
+  "from": "Identifies organs on a drawing of the body",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of lymph nodes and thymus"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-10",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT pie chart of invertebrates"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-10",
+  "field": "competencyReason",
+  "from": "Reads taxa from a pie chart",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT pie chart of invertebrates"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-11B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of insulin, natural and by rDNA"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-11B",
+  "field": "competencyReason",
+  "from": "Compares natural and engineered routes from a diagram",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of insulin, natural and by rDNA"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-05",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   160,
+   138,
+   402,
+   294
+  ],
+  "why": "label A was cut"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-07",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   186,
+   201,
+   398,
+   392
+  ],
+  "why": "the label \"Temperate (N) region\" and the axis title were cut"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-3-1-12",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   176,
+   165,
+   408,
+   339
+  ],
+  "why": "letters P, Q, R were cut in half"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   150,
+   330,
+   446,
+   592
+  ],
+  "why": "label BamH I was cut"
+ },
+ {
+  "id": "C12B-SQP-2018-19-17",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   76,
+   408,
+   345,
+   498
+  ],
+  "why": "the word Wells was cut"
+ },
+ {
+  "id": "C12B-SQP-2021-22-T1-02",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   228,
+   452,
+   412,
+   574
+  ],
+  "why": "label Outer integument was cut"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-02",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Second disease: another of these.",
+  "to": "[½ mark] Second disease: another of these. (Eastern equine encephalitis and West Nile fever are also accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-06",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Second microbe: another of these.",
+  "to": "[½ mark] Second microbe: another of these. (\"Cyanobacteria\" alone earns ½; written along with Anabaena, Nostoc or Oscillatoria it earns no extra mark.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-09",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Tissue culture (micropropagation or somaclonal propagation).",
+  "to": "[½ mark] Tissue culture (micropropagation or somaclonal propagation). Apomixis is also accepted.",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-11",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] Diagram: first part labelled, for example the acrosome.",
+   "[½ mark] Diagram: second part labelled, for example the nucleus.",
+   "[½ mark] Diagram: third part labelled, for example the middle piece or tail.",
+   "[½ mark] Function of the first part: the acrosome has enzymes that help fertilise the ovum.",
+   "[½ mark] Function of the second part: the nucleus contains the chromosomal material.",
+   "[½ mark] Function of the third part: mitochondria of the middle piece give energy for swimming, and the tail moves the sperm."
+  ],
+  "to": [
+   "[1½ marks] Diagram: mature human sperm with any three parts correctly labelled (½ each): plasma membrane / acrosome / nucleus / mitochondria / middle piece / tail.",
+   "[1½ marks] Function of each part labelled (½ each): plasma membrane: envelope of the sperm / acrosome: filled with enzymes that help fertilisation of the ovum / nucleus: contains the chromosomal material / mitochondria: energy source for swimming / middle piece: has the mitochondria, the energy source for swimming / tail: movement of the sperm."
+  ],
+  "why": "scheme pays ½ × 3 for any three labels and ½ × 3 for their functions; the row named three fixed parts"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-11",
+  "field": "finalAnswer",
+  "from": "Diagram: first part labelled, for example the acrosome. Diagram: second part labelled, for example the nucleus. Diagram: third part labelled, for example the middle piece or tail. Function of the first part: the acrosome has enzymes that help fertilise the ovum. Function of the second part: the nucleus contains the chromosomal material. Function of the third part: mitochondria of the middle piece give energy for swimming, and the tail moves the sperm.",
+  "to": "Diagram of a sperm with any three labels, e.g. acrosome (enzymes that help fertilisation), nucleus (chromosomal material), tail (movement).",
+  "why": "follows the steps"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-12",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] (b) First application, for example forensic science.",
+  "to": "[2 marks] (b) Any two (1 each): forensic science or criminal investigation / determining population and genetic diversities / paternity testing / maternity testing / study of evolutionary biology.",
+  "why": "marking note of the scheme was lost: any two; list was cut"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-12",
+  "field": "solutionSteps[3]",
+  "from": "[1 mark] Second application, for example paternity testing or finding population and genetic diversity.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-14",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] First reason: the milk provides nutrition such as calcium, fats and lactose.",
+  "to": "[2 marks] Any two (1 each): it provides nutrition (calcium, fats, lactose) / it provides passive immunity / it provides antibodies (IgA).",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-14",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Second reason: it provides passive immunity through antibodies (IgA).",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-19",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] (a) It reduces dependence on toxic chemicals.",
+  "to": "[1½ marks] (a) Any three (½ each): reduces dependence on toxic chemicals / protects the ecosystem or environment / protects and conserves non-target organisms, being species-specific / the chemicals are non-biodegradable and may pollute the environment permanently / they may cause biomagnification.",
+  "why": "marking note of the scheme was lost: any three; two points were missing"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-19",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] It protects the ecosystem.",
+  "to": "[½ mark] (b) Bacterium: Bacillus thuringiensis.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-19",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] The agents are species-specific, so non-target organisms are conserved.",
+  "to": "[½ mark] Fungus: Trichoderma.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-19",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] (b) Bacterium: Bacillus thuringiensis.",
+  "to": "[½ mark] Insect: ladybird or dragonfly.",
+  "why": "moved up"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-19",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Fungus: Trichoderma.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-19",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Insect: ladybird or dragonfly.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-21",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Reason (any one): tropical India is less seasonal and more predictable, which promotes niche specialisation and greater diversity.",
+  "to": "[½ mark] Reason, any one: tropical India is less seasonal, more constant and more predictable than temperate Norway, which promotes niche specialisation / species diversity increases towards the equator / more species exist in India.",
+  "why": "marking note of the scheme was lost: other accepted reasons"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: names nitrogen-fixing microbes from NCERT"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-06",
+  "field": "competencyReason",
+  "from": "Recommends biofertilisers for a given cropping situation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: names nitrogen-fixing microbes from NCERT"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-09",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of tissue culture"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-09",
+  "field": "competencyReason",
+  "from": "Chooses a propagation method for a given crop goal",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of tissue culture"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one of three marks; the reason is the NCERT latitudinal gradient"
+ },
+ {
+  "id": "C12B-PYQ-2018-57-1-21",
+  "field": "competencyReason",
+  "from": "Applies latitudinal diversity patterns to compare two countries",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one of three marks; the reason is the NCERT latitudinal gradient"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-06",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) 5′ ATGCATGCATGCATGC 3′",
+  "to": "[1 mark] (a) 5′ ATGCATGCATGCATGC 3′ (polarity ½, sequence ½)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-06",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] (b) 5′ AUGCAUGCAUGCAUGC 3′",
+  "to": "[1 mark] (b) 5′ AUGCAUGCAUGCAUGC 3′ (polarity ½, sequence ½)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-07",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] They result from convergent evolution.",
+  "to": "[1 mark] They result from convergent evolution. (Also accepted: a similar habitat selected similar adaptive features, wings, in different groups for the same function.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-14",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] Wind pollinated: pollen grains are light and non-sticky.",
+   "[½ mark] Wind pollinated: well exposed stamens and large feathery stigma.",
+   "[½ mark] Wind pollinated: often a single ovule in each ovary and small flowers packed in an inflorescence.",
+   "[½ mark] Insect pollinated: pollen grains are sticky.",
+   "[½ mark] Insect pollinated: flowers are large, fragrant and rich in nectar.",
+   "[½ mark] Insect pollinated: they offer floral rewards to insects."
+  ],
+  "to": [
+   "[1½ marks] Wind pollinated, any three (½ each): pollen grains light and non-sticky / well exposed stamens / large feathery stigma / single ovule in each flower / small flowers packed in an inflorescence.",
+   "[1½ marks] Insect pollinated, any three (½ each): pollen grains sticky / floral rewards / fragrant / rich in nectar / large flowers."
+  ],
+  "why": "marking note of the scheme was lost: any three of each"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-14",
+  "field": "finalAnswer",
+  "from": "Wind pollinated: pollen grains are light and non-sticky. Wind pollinated: well exposed stamens and large feathery stigma. Wind pollinated: often a single ovule in each ovary and small flowers packed in an inflorescence. Insect pollinated: pollen grains are sticky. Insect pollinated: flowers are large, fragrant and rich in nectar. Insect pollinated: they offer floral rewards to insects.",
+  "to": "Wind: light, non-sticky pollen, exposed stamens, large feathery stigma, single ovule, packed small flowers. Insect: sticky pollen, large, fragrant flowers rich in nectar, floral rewards.",
+  "why": "follows the steps"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-17",
+  "field": "solutionSteps[0]",
+  "from": "[1½ marks] Example: the Nile perch introduced into Lake Victoria led to the extinction of more than 200 species of cichlid fish (or Parthenium, Lantana, water hyacinth invading and threatening native species).",
+  "to": "[1½ marks] Example: the Nile perch introduced into Lake Victoria led to the extinction of more than 200 species of cichlid fish (or Parthenium, Lantana, water hyacinth invading and threatening native species). Or Clarias gariepinus (African catfish) threatening indigenous catfishes, or any other appropriate example.",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-15B",
+  "field": "notes",
+  "from": "The stem calls the snapdragon F₁ red-flowered; an incompletely dominant F₁ from red × white would be pink (Rr) and give 1 : 2 : 1. The stored answer follows the scheme (RR selfed).",
+  "to": "The stem calls the snapdragon F₁ red-flowered; an incompletely dominant F₁ from red × white would be pink (Rr) and give 1 : 2 : 1. The stored answer follows the scheme (RR selfed). If the violet pea F₁ is taken as WW, the scheme accepts all F₂ violet, WW.",
+  "why": "second accepted case was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of immune memory"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-08",
+  "field": "competencyReason",
+  "from": "Applies immune memory to an observation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of immune memory"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-22",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT facts on insulin"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-22",
+  "field": "competencyReason",
+  "from": "Reads the processing of proinsulin from a diagram",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT facts on insulin"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-23",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of sex determination in honey bee"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-23",
+  "field": "competencyReason",
+  "from": "Interprets a schematic cross",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of sex determination in honey bee"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-24",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT age pyramids, names only"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-1-24",
+  "field": "competencyReason",
+  "from": "Identifies pyramids from their shapes",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT age pyramids, names only"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-26",
+  "field": "solutionSteps[5]",
+  "from": "[1 mark] It is double-stranded and lacks the 2′-OH group, so is chemically less reactive.",
+  "to": "[2 marks] Any two (1 each): it is double stranded / it lacks the 2′-OH group, so is chemically less reactive / thymine (in place of uracil) confers stability.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-26",
+  "field": "solutionSteps[6]",
+  "from": "[1 mark] The presence of thymine also adds to its stability.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-26B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] The sum of the genotype frequencies is one.",
+  "to": "[½ mark] The sum total of all the allelic frequencies is one.",
+  "why": "scheme says allelic, not genotype, frequencies"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT growth curves"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-21",
+  "field": "competencyReason",
+  "from": "Interprets two growth curves",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT growth curves"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-26B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of the Hardy-Weinberg principle"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-1-2-26B",
+  "field": "competencyReason",
+  "from": "Explains the principle through its equation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of the Hardy-Weinberg principle"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-10",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Glomus absorbs phosphorus from the soil and passes it to the plant.",
+  "to": "[1½ marks] Any three (½ each): absorbs phosphorus from the soil and passes it to the plant / resistance to root-borne pathogens / tolerance to salinity and drought / overall increase in plant growth.",
+  "why": "marking note of the scheme was lost: any three"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-10",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] The plant gains resistance to root-borne pathogens.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-10",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] The plant gains tolerance to salinity and drought, with an overall increase in growth.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-12",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] It is inverted when a single producer supports many consumers, as with one tree and the insects feeding on it.",
+  "to": "[½ mark] It is inverted when a single producer supports many consumers, as with one tree and the insects feeding on it. (For biomass: a forest is upright, the sea is inverted, as a small standing crop of phytoplankton supports a large one of zooplankton.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-19",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Haemophilia mostly affects males, while thalassemia can affect both sexes.",
+  "to": "[1 mark] Haemophilia mostly affects males, while thalassemia can affect both sexes. (Both corresponding points of a difference must be written for the mark.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-09",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT: bagging without emasculation for female flowers"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-09",
+  "field": "competencyReason",
+  "from": "Applies the hybridisation technique to plants with only female flowers, where emasculation is not needed",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT: bagging without emasculation for female flowers"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: one of five marks uses the chromosome number"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-1-27",
+  "field": "competencyReason",
+  "from": "Applies ploidy to the given chromosome number of onion",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: one of five marks uses the chromosome number"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-3-14",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Pollen release and stigma receptivity are not synchronised: pollen is released before the stigma is receptive, or the reverse.",
+   "[1 mark] Anther and stigma are placed at different positions, so the stigma cannot receive pollen of the same flower.",
+   "[1 mark] Self-incompatibility, a genetic mechanism, stops self pollen from germinating or growing its tube in the pistil (production of unisexual flowers is also accepted)."
+  ],
+  "to": [
+   "[3 marks] Any three (1 each): pollen release and stigma receptivity are not synchronised / anther and stigma are at different positions, so the stigma cannot get pollen of the same flower / unisexual flowers, male and female on different plants / self-incompatibility, a genetic mechanism that stops self pollen from fertilising the ovule by inhibiting pollen germination or pollen tube growth in the pistil."
+  ],
+  "why": "marking note of the scheme was lost: any three"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-3-25",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] These undergo the second meiotic division to form four haploid spermatids.",
+  "to": "[½ mark] These undergo the second meiotic division to form four haploid spermatids. (The ploidy, 2n to n, must be mentioned for ½ mark.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-3-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT test cross of a violet-flowered pea plant"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-3-3-18",
+  "field": "competencyReason",
+  "from": "Applies the test cross to find an unknown genotype in a given situation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT test cross of a violet-flowered pea plant"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-12",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Diagram: tertiary consumers (six) at the apex.",
+  "to": "[½ mark] Diagram: tertiary consumers (six) at the apex. (The marks are for the correct order of trophic levels with decreasing number.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-16",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Wings of butterfly and birds are not anatomically similar but perform similar functions.",
+  "to": "[½ mark] Wings of butterfly and birds are not anatomically similar but perform similar functions. (Sweet potato and potato, eyes of octopus and mammals, or flippers of penguin and dolphin are also accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-16",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Forelimbs of whales, bats, cheetahs and humans have similar anatomical structure.",
+  "to": "[½ mark] Forelimbs of whales, bats, cheetahs and humans have similar anatomical structure. (Vertebrate hearts or brains, or thorns of Bougainvillea and tendrils of Cucurbita are also accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-24",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) An E. coli cloning vector (plasmid).",
+  "to": "[1 mark] (a) An E. coli cloning vector (plasmid). (No mark unless cloning vector or plasmid is mentioned.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-25B",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] The embryo with 8 blastomeres is called a morula.",
+  "to": "[½ mark] The embryo with 8 to 16 blastomeres is called a morula (the scheme prints 8).",
+  "why": "NCERT: 8 to 16 blastomeres"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-12",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT pyramid of numbers"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-12",
+  "field": "competencyReason",
+  "from": "Applies the pyramid of numbers to a given consumer count",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT pyramid of numbers"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-26B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT dihybrid cross and laws"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-26B",
+  "field": "competencyReason",
+  "from": "Derives genotypes and laws from a given dihybrid result",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT dihybrid cross and laws"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-2-25",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT dihybrid cross"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-2-25",
+  "field": "competencyReason",
+  "from": "Reconstructs a dihybrid cross from the observed ratio",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT dihybrid cross"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-13",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Autogamy: transfer of pollen from the anther to the stigma of the same flower.",
+   "[1 mark] Geitonogamy: transfer of pollen from the anther to the stigma of another flower of the same plant.",
+   "[1 mark] Xenogamy: transfer of pollen from the anther to the stigma of a flower on a different plant."
+  ],
+  "to": [
+   "[3 marks] Any three (1 each): autogamy: pollen from the anther to the stigma of the same flower / geitonogamy: to the stigma of another flower of the same plant / xenogamy: to the stigma of a flower on a different plant / anemophily: by wind / hydrophily: by water / entomophily: by insects / ornithophily: by birds / chiropterophily: by bats / malacophily: by snails / zoophily: by animals."
+  ],
+  "why": "marking note of the scheme was lost: any three; the modes by agent were missing"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-13",
+  "field": "finalAnswer",
+  "from": "Autogamy: transfer of pollen from the anther to the stigma of the same flower. Geitonogamy: transfer of pollen from the anther to the stigma of another flower of the same plant. Xenogamy: transfer of pollen from the anther to the stigma of a flower on a different plant.",
+  "to": "Any three, e.g. autogamy (same flower), geitonogamy (another flower of the same plant), xenogamy (flower of a different plant).",
+  "why": "follows the steps"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-17",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] (b) First reason, for example it is a once-a-week, non-steroidal pill.",
+  "to": "[1 mark] (b) Any two (½ each): once a week pill / oral / very few side effects / high contraceptive value / non-steroidal / easy to use / not expensive.",
+  "why": "marking note of the scheme was lost: any two"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-17",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Second reason, for example it has very few side effects and high contraceptive value.",
+  "to": null,
+  "why": "merged"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-19",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] They are plants, bacteria, fungi or animals whose genes have been altered by manipulation.",
+   "[½ mark] Crops are made more tolerant to abiotic stresses such as cold, drought, salt and heat.",
+   "[½ mark] Reliance on chemical pesticides is reduced (pest-resistant crops).",
+   "[½ mark] Post-harvest losses are reduced, or mineral use by plants becomes more efficient.",
+   "[½ mark] Nutritional value of food is enhanced, for example vitamin A enriched rice."
+  ],
+  "to": [
+   "[1 mark] They are plants, bacteria, fungi or animals whose genes have been altered by manipulation.",
+   "[2 marks] Any four (½ each): crops more tolerant to abiotic stresses (cold, drought, salt, heat) / less reliance on chemical pesticides (pest-resistant crops) / reduced post-harvest losses / more efficient use of minerals, preventing early exhaustion of soil fertility / enhanced nutritional value, e.g. vitamin A enriched rice / tailor-made plants supplying starch, fuels or pharmaceuticals to industry / any other correct use."
+  ],
+  "why": "marking note of the scheme was lost: any four"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-26",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (a) First reason, for example they grow on a simple synthetic medium.",
+   "[1 mark] Second reason, for example the life cycle is about two weeks and one mating gives many progeny.",
+   "[1 mark] Third reason, for example the sexes are easily told apart and many hereditary variations are visible with low-power microscopes.",
+   "[1 mark] (b) Genes closely linked on the same chromosome showed much lower recombination.",
+   "[1 mark] Loosely linked genes showed higher recombination; so the ratio deviated from 9 : 3 : 3 : 1."
+  ],
+  "to": [
+   "[3 marks] (a) Any three (1 each): grown on a simple synthetic medium / life cycle completed in about two weeks / a single mating gives a large number of progeny / clear differentiation of sexes, male and female flies easily distinguishable / many hereditary variations visible with low power microscopes.",
+   "[1 mark] (b) Genes closely linked on the same chromosome showed much lower recombination.",
+   "[1 mark] Loosely linked genes showed higher recombination; so the ratio deviated from 9 : 3 : 3 : 1."
+  ],
+  "why": "marking note of the scheme was lost: any three; the row tied two reasons to one mark"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-26B",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] (a) Identify all the approximately 20,000–25,000 genes in human DNA.",
+   "[½ mark] Determine the sequence of the 3 billion base pairs of human DNA.",
+   "[½ mark] Store this information in databases.",
+   "[½ mark] Improve tools for data analysis (transferring technologies and addressing ethical, legal and social issues are also accepted).",
+   "[½ mark] (b) It helps solve challenges in health care.",
+   "[½ mark] It helps in agriculture.",
+   "[½ mark] It helps in energy production and environmental remediation.",
+   "[½ mark] It helps diagnose, treat and prevent disorders.",
+   "[½ mark] (c) Bacterial artificial chromosome.",
+   "[½ mark] It is used as a vector for cloning DNA fragments."
+  ],
+  "to": [
+   "[2 marks] (a) Any four (½ each): identify all the approximately 20,000–25,000 genes in human DNA / determine the sequence of the 3 billion base pairs / store this information in databases / improve tools for data analysis / transfer related technologies to other sectors such as industries / address the ethical, legal and social issues.",
+   "[2 marks] (b) Any four (½ each): solving challenges in health care / agriculture / energy production / environmental remediation / diagnosing disorders / treating disorders / preventing disorders.",
+   "[½ mark] (c) Bacterial artificial chromosome.",
+   "[½ mark] It is used as a vector for cloning DNA fragments."
+  ],
+  "why": "marking note of the scheme was lost: any four"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-23",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT account of passive immunity by tetanus antitoxin"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-23",
+  "field": "competencyReason",
+  "from": "Applies passive immunisation to an accident situation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT account of passive immunity by tetanus antitoxin"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-24",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT population density equation"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-1-24",
+  "field": "competencyReason",
+  "from": "Applies the population density equation to a city",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT population density equation"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-2-08",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Symptom: any one of nasal congestion and discharge, sore throat, hoarseness, cough or tiredness.",
+  "to": "[½ mark] Symptom: any one of nasal congestion and discharge, sore throat, hoarseness, cough or tiredness. (Any other correct disease with its symptom is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-2-17",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] From it, forms with altered beaks arose, such as insectivorous and vegetarian finches.",
+  "to": "[1 mark] From it, forms with altered beaks arose, such as insectivorous and vegetarian finches. (Australian marsupials, or placental mammals such as the placental wolf beside the Tasmanian wolf, are also accepted, 2 marks.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-3-06",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Its symptom, for example abdominal cramps (amoebiasis), or internal bleeding or blocked intestinal passage (ascariasis).",
+  "to": "[½ mark] Its symptom, for example abdominal cramps (amoebiasis), or internal bleeding or blocked intestinal passage (ascariasis). (Any other correct disease with its symptom is accepted.)",
+  "why": "marking note of the scheme was lost"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-2-15",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT test cross of a tall pea plant"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-5-2-15",
+  "field": "competencyReason",
+  "from": "Applies the test cross to find an unknown genotype in a given situation",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT test cross of a tall pea plant"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-02B",
+  "field": "finalAnswer",
+  "from": "(a) Biogas (gobar gas). It contains methane. It also contains CO2 / H2 / H2S. (b) Anaerobic digestion of cellulosic material by methanogens.",
+  "to": "(a) Biogas (gobar gas). It contains methane. It also contains CO₂ / H₂ / H₂S. (b) Anaerobic digestion of cellulosic material by methanogens.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-02B",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] (a) Biogas (gobar gas).",
+   "[½ mark] It contains methane. (Any one other component with methane earns the full 1 mark.)",
+   "[½ mark] It also contains CO2 / H2 / H2S.",
+   "[½ mark] (b) Anaerobic digestion of cellulosic material by methanogens."
+  ],
+  "to": [
+   "[½ mark] (a) Biogas (gobar gas).",
+   "[½ mark] It contains methane. (Any one other component with methane earns the full 1 mark.)",
+   "[½ mark] It also contains CO₂ / H₂ / H₂S.",
+   "[½ mark] (b) Anaerobic digestion of cellulosic material by methanogens."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-12",
+  "field": "finalAnswer",
+  "from": "(i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants. (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampR / tetR). (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected.",
+  "to": "(i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants. (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampᴿ / tetᴿ). (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-1-1-12",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants.",
+   "[1 mark] (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampR / tetR).",
+   "[1 mark] (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected."
+  ],
+  "to": [
+   "[1 mark] (i) It helps in identifying and eliminating non-transformants and selectively permitting the growth of transformants.",
+   "[1 mark] (ii) A gene for resistance to an antibiotic such as ampicillin, tetracycline, kanamycin or chloramphenicol (ampᴿ / tetᴿ).",
+   "[1 mark] (iii) Normal E. coli cells carry no resistance to these antibiotics, so it lets transformants be identified and selected."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "finalAnswer",
+  "from": "Biogas plant A (fed with dung slurry). Cow dung contains methanogens, which grow anaerobically on cellulosic material. They produce large amounts of methane along with CO2 and H2.",
+  "to": "Biogas plant A (fed with dung slurry). Cow dung contains methanogens, which grow anaerobically on cellulosic material. They produce large amounts of methane along with CO₂ and H₂.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-04",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Biogas plant A (fed with dung slurry).",
+   "[½ mark] Cow dung contains methanogens, which grow anaerobically on cellulosic material.",
+   "[½ mark] They produce large amounts of methane along with CO2 and H2."
+  ],
+  "to": [
+   "[1 mark] Biogas plant A (fed with dung slurry).",
+   "[½ mark] Cow dung contains methanogens, which grow anaerobically on cellulosic material.",
+   "[½ mark] They produce large amounts of methane along with CO₂ and H₂."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-13",
+  "field": "finalAnswer",
+  "from": "(i) No. Both are cut with the same restriction endonuclease to get complementary sticky ends, which can be joined end to end. (ii) DNA ligase. (iii) Cloning (gene cloning). (iv) Diagram: circular pBR322 with a restriction site in tetR (BamH I or Sal I) and one in ampR (Pvu I or Pst I). Diagram: ori marked on the plasmid. (v) It codes for the proteins involved in the replication of the plasmid.",
+  "to": "(i) No. Both are cut with the same restriction endonuclease to get complementary sticky ends, which can be joined end to end. (ii) DNA ligase. (iii) Cloning (gene cloning). (iv) Diagram: circular pBR322 with a restriction site in tetᴿ (BamH I or Sal I) and one in ampᴿ (Pvu I or Pst I). Diagram: ori marked on the plasmid. (v) It codes for the proteins involved in the replication of the plasmid.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-2-1-13",
+  "field": "solutionFigure",
+  "from": "Circular pBR322 showing ampR with Pst I and Pvu I, tetR with BamH I and Sal I, ori and rop. Style of the NCERT Class 12 Biology Ch 9 pBR322 figure.",
+  "to": "Circular pBR322 showing ampᴿ with Pst I and Pvu I, tetᴿ with BamH I and Sal I, ori and rop. Style of the NCERT Class 12 Biology Ch 9 pBR322 figure.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-SQP-2022-23-08",
+  "field": "figure",
+  "from": "Map of plasmid pBR322 showing ampR, tetR, ori, rop and the BamH I site",
+  "to": "Map of plasmid pBR322 showing ampᴿ, tetᴿ, ori, rop and the BamH I site",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "finalAnswer",
+  "from": "(i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences. (ii) ampR or tetR, because it helps identify and select transformants and eliminate non-transformants. (iii) They can replicate within bacterial cells independently of the chromosomal DNA. (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA. (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants.",
+  "to": "(i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences. (ii) ampᴿ or tetᴿ, because it helps identify and select transformants and eliminate non-transformants. (iii) They can replicate within bacterial cells independently of the chromosomal DNA. (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA. (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences.",
+   "[1 mark] (ii) ampR or tetR, because it helps identify and select transformants and eliminate non-transformants.",
+   "[1 mark] (iii) Any one: they replicate within bacterial cells independently of the control of chromosomal DNA / high copy number per cell / can carry the desirable gene into a large number of copies / presence of a selectable marker / cloning sites / ori.",
+   "[1 mark] (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA.",
+   "[1 mark] (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants."
+  ],
+  "to": [
+   "[1 mark] (i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences.",
+   "[1 mark] (ii) ampᴿ or tetᴿ, because it helps identify and select transformants and eliminate non-transformants.",
+   "[1 mark] (iii) Any one: they replicate within bacterial cells independently of the control of chromosomal DNA / high copy number per cell / can carry the desirable gene into a large number of copies / presence of a selectable marker / cloning sites / ori.",
+   "[1 mark] (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA.",
+   "[1 mark] (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-1-13B",
+  "field": "figure",
+  "from": "pBR322 showing EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu II, Pst I, Pvu I, ampR, tetR, ori and rop",
+  "to": "pBR322 showing EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu II, Pst I, Pvu I, ampᴿ, tetᴿ, ori and rop",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-3-12",
+  "field": "finalAnswer",
+  "from": "Diagram: EcoR I recognises 5'-GAATTC-3' and cuts both vector DNA and foreign DNA between G and A. Diagram: sticky ends are produced on both. Diagram: the foreign DNA joins the vector at the sticky ends. Diagram: DNA ligase seals them into recombinant DNA.",
+  "to": "Diagram: EcoR I recognises 5′-GAATTC-3′ and cuts both vector DNA and foreign DNA between G and A. Diagram: sticky ends are produced on both. Diagram: the foreign DNA joins the vector at the sticky ends. Diagram: DNA ligase seals them into recombinant DNA.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-4-3-12",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Diagram: EcoR I recognises 5'-GAATTC-3' and cuts both vector DNA and foreign DNA between G and A.",
+   "[½ mark] Diagram: sticky ends are produced on both.",
+   "[1 mark] Diagram: the foreign DNA joins the vector at the sticky ends.",
+   "[½ mark] Diagram: DNA ligase seals them into recombinant DNA."
+  ],
+  "to": [
+   "[1 mark] Diagram: EcoR I recognises 5′-GAATTC-3′ and cuts both vector DNA and foreign DNA between G and A.",
+   "[½ mark] Diagram: sticky ends are produced on both.",
+   "[1 mark] Diagram: the foreign DNA joins the vector at the sticky ends.",
+   "[½ mark] Diagram: DNA ligase seals them into recombinant DNA."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-15B",
+  "field": "finalAnswer",
+  "from": "Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampR gene, so the antibiotic would not act against what carries that gene. Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin.",
+  "to": "Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampᴿ gene, so the antibiotic would not act against what carries that gene. Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T2-15B",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampR gene, so the antibiotic would not act against what carries that gene. (authored)",
+   "[1 mark] Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin. (authored)"
+  ],
+  "to": [
+   "[1 mark] Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampᴿ gene, so the antibiotic would not act against what carries that gene. (authored)",
+   "[1 mark] Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin. (authored)"
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-02",
+  "field": "finalAnswer",
+  "from": "No. Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack. These grow anaerobically on cellulosic material and produce methane with CO2 and H2.",
+  "to": "No. Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack. These grow anaerobically on cellulosic material and produce methane with CO₂ and H₂.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-02",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] No.",
+   "[½ mark] Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack.",
+   "[½ mark] These grow anaerobically on cellulosic material and produce methane with CO2 and H2."
+  ],
+  "to": [
+   "[1 mark] No.",
+   "[½ mark] Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack.",
+   "[½ mark] These grow anaerobically on cellulosic material and produce methane with CO₂ and H₂."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-13",
+  "field": "questionText",
+  "from": "Cloning of genes, play a very significant role in genetic engineering, helping the transfer of desirable foreign genes into different hosts. The scientists, to make this process easier and effective are creating engineered vectors in such a way that they help easy linking of foreign DNA and selection of recombinants from non recombinants. 'pBR322' is one such engineered vectors developed by scientists. A diagram of an engineered vector pBR322 is given below:\n(i) Name the host for this cloning vector.\n(ii) Identify 'Rop' and 'Ori' in the diagram from 'U', 'V', 'W', 'X', 'Y' and 'Z'. Write their functions.\n(iii) Draw the fragments that will be formed by the action of 'Z' (marked in the diagram) on the specific site of the DNA segment given below:\n5' --- GTACGAATTCCTGA---3'\n3'---CATGCTTAAGGACT---5'",
+  "to": "Cloning of genes, play a very significant role in genetic engineering, helping the transfer of desirable foreign genes into different hosts. The scientists, to make this process easier and effective are creating engineered vectors in such a way that they help easy linking of foreign DNA and selection of recombinants from non recombinants. 'pBR322' is one such engineered vectors developed by scientists. A diagram of an engineered vector pBR322 is given below:\n(i) Name the host for this cloning vector.\n(ii) Identify 'Rop' and 'Ori' in the diagram from 'U', 'V', 'W', 'X', 'Y' and 'Z'. Write their functions.\n(iii) Draw the fragments that will be formed by the action of 'Z' (marked in the diagram) on the specific site of the DNA segment given below:\n5′ --- GTACGAATTCCTGA---3′\n3′---CATGCTTAAGGACT---5′",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-13",
+  "field": "finalAnswer",
+  "from": "(i) Escherichia coli. (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid. Ori is 'U'; replication starts here and it controls the copy number of the linked DNA. (iii) Z is EcoR I; one fragment is 5'-GTACG-3' paired with 3'-CATGCTTAA-5'. The other is 5'-AATTCCTGA-3' paired with 3'-GGACT-5'.",
+  "to": "(i) Escherichia coli. (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid. Ori is 'U'; replication starts here and it controls the copy number of the linked DNA. (iii) Z is EcoR I; one fragment is 5′-GTACG-3′ paired with 3′-CATGCTTAA-5′. The other is 5′-AATTCCTGA-3′ paired with 3′-GGACT-5′.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-13",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (i) Escherichia coli.",
+   "[1 mark] (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid.",
+   "[1 mark] Ori is 'U'; replication starts here and it controls the copy number of the linked DNA.",
+   "[1 mark] (iii) Z is EcoR I; one fragment is 5'-GTACG-3' paired with 3'-CATGCTTAA-5'.",
+   "[1 mark] The other is 5'-AATTCCTGA-3' paired with 3'-GGACT-5'."
+  ],
+  "to": [
+   "[1 mark] (i) Escherichia coli.",
+   "[1 mark] (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid.",
+   "[1 mark] Ori is 'U'; replication starts here and it controls the copy number of the linked DNA.",
+   "[1 mark] (iii) Z is EcoR I; one fragment is 5′-GTACG-3′ paired with 3′-CATGCTTAA-5′.",
+   "[1 mark] The other is 5′-AATTCCTGA-3′ paired with 3′-GGACT-5′."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-57-5-1-13",
+  "field": "solutionFigure",
+  "from": "The two EcoR I fragments with sticky ends: 5'-GTACG / 3'-CATGCTTAA and 5'-AATTCCTGA / 3'-GGACT, as in the NCERT Class 12 Biology Ch 9 restriction enzyme figure.",
+  "to": "The two EcoR I fragments with sticky ends: 5′-GTACG / 3′-CATGCTTAA and 5′-AATTCCTGA / 3′-GGACT, as in the NCERT Class 12 Biology Ch 9 restriction enzyme figure.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-LF-21",
+  "field": "questionText",
+  "from": "In recombinant DNA technology, different target cells can be made 'competent' through three different methods: CaCl2 treatment, gene gun (biolistic), and micro-injection. There are three target cell samples: Sample A, carrot cells; Sample B, Escherichia coli cells; Sample C, rat skin cells.\n(a) Explain what is meant when a cell is competent.\n(b) Which method can be used to make the cells of each of the samples competent?\n(c) Describe each process that molecular biologists apply to induce competency in cells.",
+  "to": "In recombinant DNA technology, different target cells can be made 'competent' through three different methods: CaCl₂ treatment, gene gun (biolistic), and micro-injection. There are three target cell samples: Sample A, carrot cells; Sample B, Escherichia coli cells; Sample C, rat skin cells.\n(a) Explain what is meant when a cell is competent.\n(b) Which method can be used to make the cells of each of the samples competent?\n(c) Describe each process that molecular biologists apply to induce competency in cells.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-LF-21",
+  "field": "finalAnswer",
+  "from": "(a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane. (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl2 treatment. Sample C (animal cells): micro-injection. (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA. CaCl2 treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately. Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell.",
+  "to": "(a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane. (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl₂ treatment. Sample C (animal cells): micro-injection. (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA. CaCl₂ treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately. Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-LF-21",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane.",
+   "[1½ marks] (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl2 treatment. Sample C (animal cells): micro-injection.",
+   "[½ mark] (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA.",
+   "[½ mark] CaCl2 treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately.",
+   "[½ mark] Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell."
+  ],
+  "to": [
+   "[1 mark] (a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane.",
+   "[1½ marks] (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl₂ treatment. Sample C (animal cells): micro-injection.",
+   "[½ mark] (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA.",
+   "[½ mark] CaCl₂ treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately.",
+   "[½ mark] Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-13",
+  "field": "finalAnswer",
+  "from": "(i) EcoR I. It recognises 5'-GAATTC-3' / 3'-CTTAAG-5'. It cuts between G and A from the 5' end on both strands. (ii) Negatively charged DNA moves towards the anode through an agarose gel under an electric field. Fragments separate by size; the smaller the fragment, the farther it moves.",
+  "to": "(i) EcoR I. It recognises 5′-GAATTC-3′ / 3′-CTTAAG-5′. It cuts between G and A from the 5′ end on both strands. (ii) Negatively charged DNA moves towards the anode through an agarose gel under an electric field. Fragments separate by size; the smaller the fragment, the farther it moves.",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2022-COMPTT-57-6-1-13",
+  "field": "solutionSteps",
+  "from": [
+   "[1 mark] (i) EcoR I.",
+   "[1 mark] It recognises 5'-GAATTC-3' / 3'-CTTAAG-5'.",
+   "[1 mark] It cuts between G and A from the 5' end on both strands. (Any other enzyme with its correct sequence and cut is accepted.)",
+   "[1 mark] (ii) Negatively charged DNA moves towards the anode through an agarose gel under an electric field.",
+   "[1 mark] Fragments separate by size; the smaller the fragment, the farther it moves."
+  ],
+  "to": [
+   "[1 mark] (i) EcoR I.",
+   "[1 mark] It recognises 5′-GAATTC-3′ / 3′-CTTAAG-5′.",
+   "[1 mark] It cuts between G and A from the 5′ end on both strands. (Any other enzyme with its correct sequence and cut is accepted.)",
+   "[1 mark] (ii) Negatively charged DNA moves towards the anode through an agarose gel under an electric field.",
+   "[1 mark] Fragments separate by size; the smaller the fragment, the farther it moves."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-40",
+  "field": "questionText",
+  "from": "The diagram below represents Meselson and Stahl's experiment on DNA replication. For several generations, E. coli was grown in a medium containing an isotope of nitrogen, N15. DNA was extracted periodically, at successive generations, and it was subjected to ultracentrifugation to check the percentage of the isotope that was transmitted across generations. How did the centrifugation process help in providing evidence of the nature of DNA replication?",
+  "to": "The diagram below represents Meselson and Stahl's experiment on DNA replication. For several generations, E. coli was grown in a medium containing an isotope of nitrogen, N¹⁵. DNA was extracted periodically, at successive generations, and it was subjected to ultracentrifugation to check the percentage of the isotope that was transmitted across generations. How did the centrifugation process help in providing evidence of the nature of DNA replication?",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-40",
+  "field": "options",
+  "from": [
+   "It mixed the medium well.",
+   "It destroyed the heavy isotope.",
+   "It allowed the DNA with N14 to settle down.",
+   "It separated the DNA with nitrogen isotopes based on densities."
+  ],
+  "to": [
+   "It mixed the medium well.",
+   "It destroyed the heavy isotope.",
+   "It allowed the DNA with N¹⁴ to settle down.",
+   "It separated the DNA with nitrogen isotopes based on densities."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-APQ-2021-22-T1-46",
+  "field": "options",
+  "from": [
+   "It signals the stop of translation.",
+   "It helps to initiate a 5' -> 3' translation.",
+   "It ensures accurate reading of the code on the mRNA.",
+   "It enables translation in the opposite polarity to the mRNA."
+  ],
+  "to": [
+   "It signals the stop of translation.",
+   "It helps to initiate a 5′ -> 3′ translation.",
+   "It ensures accurate reading of the code on the mRNA.",
+   "It enables translation in the opposite polarity to the mRNA."
+  ],
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-24",
+  "field": "figure",
+  "from": "Map of plasmid pBR322 with restriction sites, ampR, tetR, ori and rop",
+  "to": "Map of plasmid pBR322 with restriction sites, ampᴿ, tetᴿ, ori and rop",
+  "why": "chemical formulae, ampᴿ / tetᴿ and 5′ / 3′ in Unicode, as in the rest of the bank"
+ },
+ {
+  "id": "C12B-SQP-2022-23-30",
+  "field": "split",
+  "to": [
+   {
+    "id": "C12B-SQP-2022-23-30A",
+    "source": "sqp",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/ minute.\n(a) With reference to the above graph explain the concentration of nicotine in blood at 10 minutes.\n(b) How will this affect the concentration of carbon monoxide and haembound oxygen at 10 minutes?\n(c) How does cigarette smoking result in high blood pressure and increase in heart rate?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of nicotine concentration",
+    "session": "2022-23",
+    "solutionSteps": [
+     "[1 mark] (a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes.",
+     "[1 mark] (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen.",
+     "[2 marks] (c) Nicotine stimulates the adrenal gland to release adrenaline / nor-adrenaline into the blood, raising blood pressure and heart rate."
+    ],
+    "finalAnswer": "(a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes. (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen. (c) Nicotine stimulates the adrenal gland to release adrenaline / nor-adrenaline into the blood, raising blood pressure and heart rate.",
+    "figure": "Line graph 'Smoking Cigarette': nicotine in blood against time 1 to 15 minutes, peaking at 10 minutes",
+    "figurePage": 9
+   },
+   {
+    "id": "C12B-SQP-2022-23-30B",
+    "source": "sqp",
+    "qNo": "Q30",
+    "chapter": "Chapter-7: Human Health and Diseases",
+    "subtopic": "Adolescence, drug and alcohol abuse",
+    "inSyllabus2026_27": true,
+    "section": "D",
+    "marks": 4,
+    "format": "CASE",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/ minute.\n(a) With reference to the above graph explain the concentration of nicotine in blood at 10 minutes.\n(b) How will this affect the concentration of carbon monoxide and haembound oxygen at 10 minutes?\n(c) How does cigarette smoking result in lung cancer and emphysema?",
+    "isCompetencyBased": true,
+    "competencyReason": "Reads a graph of nicotine concentration",
+    "session": "2022-23",
+    "solutionSteps": [
+     "[1 mark] (a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes.",
+     "[1 mark] (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen.",
+     "[1 mark] (c) Chemical carcinogens in tobacco smoke are the major cause of lung cancer.",
+     "[1 mark] Smoke irritates the air passages of the lungs, causing mucus and cough; the air spaces enlarge / surface area is reduced / they lose their elasticity (any one), so breathing is difficult: emphysema."
+    ],
+    "finalAnswer": "(a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes. (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen. (c) Chemical carcinogens in tobacco smoke are the major cause of lung cancer. Smoke irritates the air passages of the lungs, causing mucus and cough; the air spaces enlarge / surface area is reduced / they lose their elasticity (any one), so breathing is difficult: emphysema.",
+    "figure": "Line graph 'Smoking Cigarette': nicotine in blood against time 1 to 15 minutes, peaking at 10 minutes",
+    "figurePage": 9
+   }
+  ],
+  "why": "case row holds an internal OR (as BIO-CASES-1)"
+ }
+]

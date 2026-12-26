@@ -1,0 +1,1535 @@
+[
+ {
+  "id": "C12B-PYQ-2025-57-1-2-17",
+  "field": "questionText",
+  "from": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 23 + X, 21 + X (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 23 + X gamete and the 22 + X gamete.\nCross II : Parents 44 + XX × 44 + XY. Gametes: 22 + XX, 22 + O (from the mother); 22 + X, 22 + Y (from the father). Offspring 2 is formed from the 22 + XX gamete and the 22 + Y gamete.\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
+  "to": "Study the two different crosses given below :\nIdentify the abnormalities 1 and 2 in the offsprings of given crosses and distinguish between them.",
+  "why": "crosses were typed into the stem and Offspring 1 wrongly given only the 22 + X sperm (the figure joins 23 + X to both 22 + X and 22 + Y); the bound figure carries them"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-18",
+  "field": "questionText",
+  "from": "Study the two different crosses given below :\nCross I : Parents 44 + XX × 44 + XY. Gametes: 22 + O, 22 + XX (from the mother); 22 + X, 22 + Y (from the father). Offspring 1 is formed from the 22 + O gamete and the 22 + X gamete.\nCross II : Parents 44 + XY × 44 + XX. Gametes: 22 + Y, 22 + X (from the father); 23 + X, 21 + X (from the mother). Offspring 2 is formed from the 23 + X gamete with the 22 + Y or 22 + X gamete.\nIdentify the abnormalities ‘1’ and ‘2’ in the offsprings of given crosses and distinguish between them.",
+  "to": "Study the two different crosses given below :\nIdentify the abnormalities ‘1’ and ‘2’ in the offsprings of given crosses and distinguish between them.",
+  "why": "stem as printed; the bound figure carries the crosses"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-31",
+  "field": "notes",
+  "from": "Scheme shows the four cases as handwritten Punnett squares (½ × 8); the case-wise wording here is transcribed from it.",
+  "to": "Scheme shows the four cases as handwritten Punnett squares (½ × 8); the wording here is transcribed from it. Its Case IV (AaVv) shows only 50% axial violet and 50% terminal white; the full cross gives all four classes 1 : 1 : 1 : 1, stored here.",
+  "why": "scheme Case IV differs from the stored step"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-23",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Graph of species richness against area: a rectangular hyperbola S = CAᶻ, becoming a straight line on a log-log scale (one mark if either line is correctly drawn).",
+  "to": "[1 mark] (a) Diagram: graph of species richness (y-axis) against area (x-axis): a rectangular hyperbola S = CAᶻ, which becomes a straight line on a log-log scale (one mark if either line is correctly drawn).",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-23",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Species-area relationship (NCERT Class 12 Biology, Ch 13 Biodiversity and Conservation): y-axis species richness, x-axis area; a curve rising then flattening labelled S = CAᶻ and a straight line labelled log S = log C + Z log A on the log-log scale.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-33B",
+  "field": "solutionSteps[3]",
+  "from": "[2 marks] (ii) Replication fork with labels (½ × 4): template (parental) strands, continuous synthesis, discontinuous synthesis, newly synthesised strands; ½ each for correct polarity of template and new strands.",
+  "to": "[2 marks] (ii) Diagram: replication fork with ½ each for template (parental) strands, continuous synthesis, discontinuous synthesis and newly synthesised strands; award ½ each for the correct polarity of the template and of the new strands.",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-33B",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands) with 5′ and 3′ ends marked, the fork, a new strand made by continuous synthesis on the 3′→5′ template, short new pieces made by discontinuous synthesis on the 5′→3′ template, arrows 5′→3′; labels template DNA (parental strands), continuous synthesis, discontinuous synthesis, newly synthesised strands.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-33B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT recall; base count is 1 of 5 marks"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-33B",
+  "field": "competencyReason",
+  "from": "Calculates base numbers from given data",
+  "to": "NCERT recall; base count is 1 of 5 marks",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-22",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: Recall of ori, rop and nuclease definitions; the map is not used"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-2-22",
+  "field": "competencyReason",
+  "from": "Reads a vector map to explain its parts",
+  "to": "Recall of ori, rop and nuclease definitions; the map is not used",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT feature of wind-pollinated flowers"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-02",
+  "field": "competencyReason",
+  "from": "Links floral features to the pollinating agent",
+  "to": "NCERT feature of wind-pollinated flowers",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT examples and hypothesis"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-1-3-27",
+  "field": "competencyReason",
+  "from": "Applies latitudinal gradient to named regions",
+  "to": "NCERT examples and hypothesis",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-17",
+  "field": "questionText",
+  "from": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram of ovarian hormone levels during the menstrual cycle.\n(ii) Specify the source of the hormone ‘P’ and ‘Q’ marked in the diagram.",
+  "to": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram.\n(ii) Specify the source of the hormone ‘P’ and ‘Q’ marked in the diagram.",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-17B",
+  "field": "questionText",
+  "from": "(i) Identify ‘P’ and ‘Q’ labelled in the diagram of pituitary hormone levels during the menstrual cycle.\n(ii) Write down the role of hormone ‘P’ in both males and females.",
+  "to": "(i) Identify ‘P’ and ‘Q’ labelled in the above diagram.\n(ii) Write down the role of hormone ‘P’ in both males and females.",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-21",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Pyramid with phytoplankton (PP) at the base, zooplankton (PC) above and fishes (SC) at the top, the bars widening upwards.",
+  "to": "[1 mark] Diagram: inverted pyramid with three bars, phytoplankton (PP) narrowest at the base, zooplankton (PC) wider above it and fishes (SC) widest at the top.",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-21",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Inverted pyramid of biomass in an aquatic ecosystem (NCERT Class 12 Biology, Ch 12 Ecosystem): three stacked bars from the base up, phytoplankton (PP, narrowest), zooplankton (PC, wider), fishes (SC, widest), each bar labelled with organism and trophic level.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT pyramid of biomass in sea reproduced"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-21",
+  "field": "competencyReason",
+  "from": "Constructs a pyramid and justifies its shape",
+  "to": "NCERT pyramid of biomass in sea reproduced",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-31",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] (i) Diagram of seminiferous tubule section labelling (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II) (½ × 4).",
+  "to": "[2 marks] (i) Diagram: sectional view of a seminiferous tubule with (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II), ½ mark for each label.",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-31",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Diagrammatic sectional view of a seminiferous tubule, enlarged (NCERT Class 12 Biology, Ch 2 Human Reproduction): from the wall inwards spermatogonia, primary spermatocytes, secondary spermatocytes, spermatids and spermatozoa, with a Sertoli cell between them; labels (a) spermatid, (b) Sertoli cell, (c) primary spermatocyte (meiosis I) and secondary spermatocyte (meiosis II).",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT diagram and definitions"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-2-31",
+  "field": "competencyReason",
+  "from": "Draws and labels a structure and distinguishes fluids",
+  "to": "NCERT diagram and definitions",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-01",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT statement on unisexual flowers"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-01",
+  "field": "competencyReason",
+  "from": "Deduces the effect of unisexuality on pollination types",
+  "to": "NCERT statement on unisexual flowers",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT facts on honey bee sex determination"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-06",
+  "field": "competencyReason",
+  "from": "Evaluates statements on haplodiploidy",
+  "to": "NCERT facts on honey bee sex determination",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT schematic of oogenesis reproduced"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-31",
+  "field": "competencyReason",
+  "from": "Constructs a schematic and correlates stages with life phases",
+  "to": "NCERT schematic of oogenesis reproduced",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-31B",
+  "field": "solutionSteps[3]",
+  "from": "[2 marks] (ii) Diagram of the two-celled pollen grain labelling exine, intine, vegetative cell and generative cell (½ × 4).",
+  "to": "[2 marks] (ii) Diagram: two-celled pollen grain with exine, intine, vegetative cell and generative cell, ½ mark for each label.",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-2-3-31B",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Mature pollen grain at the two-celled stage (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): round grain with a two-layered wall, a large vegetative cell with a big irregular nucleus and a small spindle-shaped generative cell; labels exine, intine, vegetative cell, generative cell.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: Mendel’s NCERT dihybrid cross described"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-5-3-31B",
+  "field": "competencyReason",
+  "from": "Constructs a two-gene cross to F2",
+  "to": "Mendel’s NCERT dihybrid cross described",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-09",
+  "field": "options",
+  "from": [
+   "(i)\n(iii)\n(iv)\n(ii)\n(v)",
+   "(i)\n(iv)\n(ii)\n(iii)\n(v)",
+   "(ii)\n(i)\n(iii)\n(iv)\n(v)",
+   "(ii)\n(iv)\n(v)\n(iii) (i)"
+  ],
+  "to": [
+   "(i) → (iii) → (iv) → (ii) → (v)",
+   "(i) → (iv) → (ii) → (iii) → (v)",
+   "(ii) → (i) → (iii) → (iv) → (v)",
+   "(ii) → (iv) → (v) → (iii) → (i)"
+  ],
+  "why": "arrows lost and line breaks inside the options"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-09",
+  "field": "finalAnswer",
+  "from": "(i)\n(iv)\n(ii)\n(iii)\n(v)",
+  "to": "(i) → (iv) → (ii) → (iii) → (v)",
+  "why": "arrows lost"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-10",
+  "field": "questionText",
+  "from": "After the completion of biosynthetic stage in a bioreactor, the product undergoes a series of processes before it is ready for marketing. List of the processes is given below. Identify the option that gives the correct sequence of the processes carried out :\n(i) Purification of product\n(ii) Formulation with suitable preservative\n(iii) Separation of product\n(iv) Clinical trial of product\n(a)\n(ii)\n(iii)\n(i)\n(iv)\n(b)\n(iii)\n(ii)\n(i)\n(iv)\n(c)\n(iii)\n(i)\n(ii)\n(iv)\n(d)\n(i)\n(iii)\n(iv) (ii)",
+  "to": "After the completion of biosynthetic stage in a bioreactor, the product undergoes a series of processes before it is ready for marketing. List of the processes is given below. Identify the option that gives the correct sequence of the processes carried out :\n(i) Purification of product\n(ii) Formulation with suitable preservative\n(iii) Separation of product\n(iv) Clinical trial of product",
+  "why": "the four options were repeated, broken, inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-2-20",
+  "field": "questionText",
+  "from": "Plants capture only 2 10 percent of the photosynthetically active radiation of the Sun and this small amount of energy is able to sustain the entire living world. During this process, ecosystems are in consonance with the two laws of thermodynamics. Explain.",
+  "to": "Plants capture only 2 – 10 percent of the photosynthetically active radiation of the Sun and this small amount of energy is able to sustain the entire living world. During this process, ecosystems are in consonance with the two laws of thermodynamics. Explain.",
+  "why": "dash lost: printed \"2 – 10 percent\""
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-14",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: both true and R is the correct explanation of A. (authored)",
+  "to": "[1 mark] Both are true, and the identical Cytochrome-C sequence is evidence that humans and chimpanzees share recent ancestors, so R explains A. (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-22",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: Labels and stages of the NCERT ovary figure"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-22",
+  "field": "competencyReason",
+  "from": "Identifies stages in a given ovary diagram",
+  "to": "Labels and stages of the NCERT ovary figure",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-31",
+  "field": "solutionSteps[0]",
+  "from": "[2½ marks] (a)(i) Diagram of the replication fork, ½ per correct label: template (parental) strands, continuous synthesis / leading strand, discontinuous synthesis / lagging strand (Okazaki fragments), newly synthesised strands, arrows showing direction (polarity).",
+  "to": "[2½ marks] (a)(i) Diagram: replication fork, ½ mark for each correct label (any five): template (parental) strands, continuous synthesis / leading strand, discontinuous synthesis / lagging strand (Okazaki fragments), newly synthesised strands, arrows showing the direction (polarity).",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-31",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Replicating fork (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template DNA (parental strands) with 5′ and 3′ ends, the leading strand made by continuous synthesis on the 3′→5′ template, the lagging strand made as Okazaki fragments by discontinuous synthesis on the 5′→3′ template, arrows 5′→3′; labels template (parental) strands, leading strand / continuous synthesis, lagging strand / discontinuous synthesis, newly synthesised strands.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-03",
+  "field": "questionText",
+  "from": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman (Menstruation at day 1, Ovulation at day 14; days 1, 7, 14, 21, 28 marked).\nSelect the option of days on which this woman would be most and least fertile.\nMost fertile days | Least fertile days",
+  "to": "Observe the following line diagram depicting the 28 days menstrual cycle of a healthy young woman.\nSelect the option of days on which this woman would be most and least fertile.\n(Options: most fertile days and least fertile days)",
+  "why": "description of the bound figure was typed into the stem"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-04",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: bryophytes. (authored)",
+  "to": "[1 mark] The scheme answer is bryophytes; ferns, horsetails and ginkgos are all shown in the Mesozoic Era. (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-04",
+  "field": "pinEligible",
+  "from": null,
+  "to": false,
+  "why": "key is biologically wrong"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-04",
+  "field": "pinNote",
+  "from": null,
+  "to": "key-doubtful",
+  "why": "key is biologically wrong"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-04",
+  "field": "notes",
+  "from": null,
+  "to": "Key doubtful: the scheme keys (d), but bryophytes existed through the Mesozoic Era, so no option is truly absent.",
+  "why": "reason for the pin note"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-3-16",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: both true and R explains A. (authored)",
+  "to": "[1 mark] Both are true: Mary Mallon was a typhoid carrier who worked as a cook and passed Salmonella typhi on through the food she prepared. (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-08",
+  "field": "questionText",
+  "from": "Which of the following samples of DNA in the table given below will give the desired result during polymerase chain reaction ?\nSample | Temperature used for Denaturation | Enzyme used for extension",
+  "to": "Which of the following samples of DNA in the table given below will give the desired result during polymerase chain reaction ?\nSample | Temperature used for Denaturation | Enzyme used for extension\nI | High temp. / 90°C | Heat stable\nII | Low temp. / 50°C | Heat stable\nIII | Low temp. / 50°C | Heat resistant\nIV | High temp. / 90°C | Heat unstable",
+  "why": "table rows were missing from the stem"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-12",
+  "field": "options",
+  "from": [
+   "(i) and\n(ii)",
+   "(i) and\n(iv)",
+   "(ii) and\n(iii)",
+   "(ii) and (iv)"
+  ],
+  "to": [
+   "(i) and (ii)",
+   "(i) and (iv)",
+   "(ii) and (iii)",
+   "(ii) and (iv)"
+  ],
+  "why": "line breaks inside options"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-1-3-12",
+  "field": "finalAnswer",
+  "from": "(i) and\n(iv)",
+  "to": "(i) and (iv)",
+  "why": "line break"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-02",
+  "field": "options",
+  "from": [
+   "(i) and\n(iii) only",
+   "(ii) and\n(iii) only",
+   "(iii) and\n(iv) only",
+   "(ii) and\n(iv) only"
+  ],
+  "to": [
+   "(i) and (iii) only",
+   "(ii) and (iii) only",
+   "(iii) and (iv) only",
+   "(ii) and (iv) only"
+  ],
+  "why": "line breaks inside options"
+ },
+ {
+  "id": "C12B-PYQ-2023-57-3-2-02",
+  "field": "finalAnswer",
+  "from": "(i) and\n(iii) only",
+  "to": "(i) and (iii) only",
+  "why": "line break"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-02",
+  "field": "options",
+  "from": [
+   "i iii v iv ii",
+   "i iv v ii iii",
+   "iv i v iii ii",
+   "v ii iii iv i"
+  ],
+  "to": [
+   "i–iii–v–iv–ii",
+   "i–iv–v–ii–iii",
+   "iv–i–v–iii–ii",
+   "v–ii–iii–iv–i"
+  ],
+  "why": "dashes lost from the options"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-02",
+  "field": "finalAnswer",
+  "from": "i iv v ii iii",
+  "to": "i–iv–v–ii–iii",
+  "why": "dashes lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-02",
+  "field": "questionText",
+  "from": "Select the option that has the correct sequence of events of human female reproductive cycle :\n(i) Secretion of FSH\n(ii) Ovulation\n(iii) Growth of corpus luteum\n(iv) Growth of follicle and oogenesis\n(v) Sudden increase in LH Options :",
+  "to": "Select the option that has the correct sequence of events of human female reproductive cycle :\n(i) Secretion of FSH\n(ii) Ovulation\n(iii) Growth of corpus luteum\n(iv) Growth of follicle and oogenesis\n(v) Sudden increase in LH",
+  "why": "the word Options was glued to statement (v)"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-04",
+  "field": "questionText",
+  "from": "The specific Bt toxin genes which protect the cotton plants against the cotton bollworms are : (A) Cry-I Ac and Cry-II Ab (B) Cry-I Ab and Cry-I Bc (C) Cry-II Ac and Cry-I Ac (D) Cry-II Ab and Cry-I Ab",
+  "to": "The specific Bt toxin genes which protect the cotton plants against the cotton bollworms are :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-12",
+  "field": "questionText",
+  "from": "Read the four statements given below and select the option having two correct statements :\n(i) A lion eating a deer and a sparrow feeding on grains are ecologically similar in being consumers.\n(ii) Predator starfish Pisaster helps in maintaining species diversity of some invertebrates.\n(iii) Predators ultimately lead to extinction of prey species.\n(iv) Production of chemicals nicotine and strychnine by plants are metabolic disorders. (A)\n(i) and\n(iii) (B)\n(ii) and\n(iv) (C)\n(i) and\n(ii) (D)\n(iii) and (iv)",
+  "to": "Read the four statements given below and select the option having two correct statements :\n(i) A lion eating a deer and a sparrow feeding on grains are ecologically similar in being consumers.\n(ii) Predator starfish Pisaster helps in maintaining species diversity of some invertebrates.\n(iii) Predators ultimately lead to extinction of prey species.\n(iv) Production of chemicals nicotine and strychnine by plants are metabolic disorders.",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-07",
+  "field": "questionText",
+  "from": "During an allergic reaction, the binding of antigen to IgE antibodies initiates release of : (A) Interferon (B) Histamine (C) Heparin (D) Acetylamine",
+  "to": "During an allergic reaction, the binding of antigen to IgE antibodies initiates release of :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-11",
+  "field": "questionText",
+  "from": "Which one of the following bacteria were used by Stanley Cohen and Herbert Boyer to accomplish the construction of the first rDNA ? (A) Agrobacterium tumefaciens (B) Mycobacterium sp. (C) E. coli (D) Salmonella typhimurium",
+  "to": "Which one of the following bacteria were used by Stanley Cohen and Herbert Boyer to accomplish the construction of the first rDNA ?",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-12",
+  "field": "questionText",
+  "from": "The organism that occupies more than one trophic level in a pond ecosystem is : (A) Fish (B) Frog (C) Zooplankton (D) Phytoplankton",
+  "to": "The organism that occupies more than one trophic level in a pond ecosystem is :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-11",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: Salmonella typhimurium. (authored)",
+  "to": "[1 mark] The antibiotic resistance gene was isolated from a native plasmid of Salmonella typhimurium (the recombinant plasmid was then cloned in E. coli). (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-01",
+  "field": "questionText",
+  "from": "Refer to the Venn diagram given below. Select the option with correct examples P, Q, and R :\n(Diagram: overlapping sets Dicotyledonous (P), Endospermic seed (Q where it overlaps dicotyledonous, R where it overlaps monocotyledonous) and Monocotyledonous.)\nP | Q | R",
+  "to": "Refer to the Venn diagram given below. Select the option with correct examples P, Q, and R :\nP | Q | R",
+  "why": "description of the bound figure was typed into the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of Pasteur’s experiment"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-18",
+  "field": "competencyReason",
+  "from": "Explains an experiment from its illustration",
+  "to": "NCERT account of Pasteur’s experiment",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-23",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT beads-on-string micrograph and definition"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-23",
+  "field": "competencyReason",
+  "from": "Identifies chromatin structure from a micrograph",
+  "to": "NCERT beads-on-string micrograph and definition",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-25",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT figure of lymphoid organs and their roles"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-25",
+  "field": "competencyReason",
+  "from": "Identifies lymphoid organs in a diagram",
+  "to": "NCERT figure of lymphoid organs and their roles",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-31",
+  "field": "solutionSteps[0]",
+  "from": "[1½ marks] (a)(i) Diagram of the blastocyst with labels (½ each): trophoblast, inner cell mass, blastocoel. (authored)",
+  "to": "[1½ marks] (a)(i) Diagram: blastocyst (½) with any two labels (½ each): trophoblast, inner cell mass, blastocoel.",
+  "why": "scheme pays ½ for the blastocyst and ½ each for any two labels; R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-31",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Blastocyst (NCERT Class 12 Biology, Ch 2 Human Reproduction): hollow ball of cells with an outer layer and a cluster of cells attached inside at one end; labels trophoblast, inner cell mass, blastocoel.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-31B",
+  "field": "solutionSteps[3]",
+  "from": "[2 marks] (iii) Diagram of the fertilised embryo sac with any four parts labelled (½ each).",
+  "to": "[2 marks] (iii) Diagram: fertilised embryo sac with any four parts labelled (½ each): zygote (2n), primary endosperm cell (PEC), primary endosperm nucleus (3n), degenerating synergids, degenerating antipodal cells.",
+  "why": "label list of the scheme was missing; R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-3-31B",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Fertilised embryo sac (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): sac with the zygote (2n) and degenerating synergids at one end, the primary endosperm nucleus (3n) in the large primary endosperm cell in the middle and degenerating antipodal cells at the other end; labels zygote (2n), primary endosperm cell (PEC), primary endosperm nucleus (3n), degenerating synergids, degenerating antipodal cells.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-08",
+  "field": "questionText",
+  "from": "Which of the following is not required for PCR ? (A) Restriction endonuclease (B) Taq Polymerase (C) Primer (D) DNA segment",
+  "to": "Which of the following is not required for PCR ?",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-12",
+  "field": "questionText",
+  "from": "The functional megaspore of an angiosperm develops into : (A) Embryo sac (B) Endosperm (C) Embryo (D) Ovule",
+  "to": "The functional megaspore of an angiosperm develops into :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-02",
+  "field": "questionText",
+  "from": "Which one of the following is not used as a vector for rDNA technology ? (A) Plasmid (B) Bacterial cell (C) Bacteriophage (D) Retrovirus",
+  "to": "Which one of the following is not used as a vector for rDNA technology ?",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-3-04",
+  "field": "questionText",
+  "from": "Allergic reactions are countered by the administration of : (A) Glucagon (B) Insulin (C) Antihistamine (D) Oxytocin",
+  "to": "Allergic reactions are countered by the administration of :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-01",
+  "field": "questionText",
+  "from": "The ploidy of the apomictic embryos developing from the integument cells and synergids respectively would be : (A) n, 2n (B) 2n, n (C) 3n, 2n (D) 2n, 3n",
+  "to": "The ploidy of the apomictic embryos developing from the integument cells and synergids respectively would be :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-03",
+  "field": "questionText",
+  "from": "The mechanism to produce seeds without fertilisation has evolved in the given family of the flowering plants : (A) Asteraceae (B) Solanaceae (C) Malvaceae (D) Liliaceae",
+  "to": "The mechanism to produce seeds without fertilisation has evolved in the given family of the flowering plants :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-04",
+  "field": "questionText",
+  "from": "Louis Pasteur dismissed the theory of spontaneous generation by his experiments using pre-sterilised flasks and : (A) Live yeast (B) Killed yeast (C) Live bacteria (D) Killed bacteria",
+  "to": "Louis Pasteur dismissed the theory of spontaneous generation by his experiments using pre-sterilised flasks and :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-05",
+  "field": "questionText",
+  "from": "After the 1850s in the post-industrialization era in England, the expected effect of natural selection on the number of white-winged moths as compared to the dark-winged moths was : (A) Less in number (B) More in number (C) Both were less in number (D) Both were more in number",
+  "to": "After the 1850s in the post-industrialization era in England, the expected effect of natural selection on the number of white-winged moths as compared to the dark-winged moths was :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-06",
+  "field": "questionText",
+  "from": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F1 progeny on selfing produced the progeny in the ratio of : (A) 50% Red : 50% White (B) 25% Pink : 50% White : 25% Red (C) 50% Red : 50% Pink (D) 25% Red : 50% Pink : 25% White",
+  "to": "A Snapdragon plant bearing red colour flowers was crossed with a Snapdragon plant bearing white colour flowers. The F1 progeny on selfing produced the progeny in the ratio of :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-09",
+  "field": "questionText",
+  "from": "A patient is suffering from fever, chills, cough, headache and bluish finger nails and lips. These symptoms are of the disease : (A) Malaria (B) Typhoid (C) Common cold (D) Pneumonia",
+  "to": "A patient is suffering from fever, chills, cough, headache and bluish finger nails and lips. These symptoms are of the disease :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-01",
+  "field": "questionText",
+  "from": "Embryo formation without fertilization is observed in some species of : (A) Maize (B) Rose (C) Mango (D) Rice",
+  "to": "Embryo formation without fertilization is observed in some species of :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-02",
+  "field": "questionText",
+  "from": "The origin of life according to the early Greek philosophers was transfer of unit of life from outer space to the different planets in the form of : (A) seeds (B) spores (C) gemmules (D) gametes >",
+  "to": "The origin of life according to the early Greek philosophers was transfer of unit of life from outer space to the different planets in the form of :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-03",
+  "field": "questionText",
+  "from": "The ploidy of apomictic embryos developing from the nucellus and antipodal cells respectively would be : (A) 2n, 3n (B) 2n, n (C) 3n, 2n (D) n, 2n",
+  "to": "The ploidy of apomictic embryos developing from the nucellus and antipodal cells respectively would be :",
+  "why": "the four options were repeated inside the stem"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-05",
+  "field": "questionText",
+  "from": "Which one of the following option denotes mating between relatives in human pedigree analysis ?\n(Options are pedigree symbols.)",
+  "to": "Which one of the following option denotes mating between relatives in human pedigree analysis ?",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-33",
+  "field": "solutionSteps[3]",
+  "from": "[1½ marks] Gametes and Punnett square.",
+  "to": "[1½ marks] Gametes of each parent AV, Av, aV, av (½). Punnett square (1), row by row: AV → AAVV, AAVv, AaVV, AaVv; Av → AAVv, AAvv, AaVv, Aavv; aV → AaVV, AaVv, aaVV, aaVv; av → AaVv, Aavv, aaVv, aavv.",
+  "why": "Punnett square cells of the scheme were not given"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-28",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT figure of pro-insulin and its parts"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-2-2-28",
+  "field": "competencyReason",
+  "from": "Identifies a molecule and its parts from a diagram",
+  "to": "NCERT figure of pro-insulin and its parts",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-32B",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] (b)(i) Labelled transcription unit (½ × 4): promoter at the 5′ end of the coding strand, structural gene, terminator, with the template (3′ → 5′, complementary) and coding (5′ → 3′) strands marked. (authored)",
+  "to": "[2 marks] (b)(i) Diagram: transcription unit, ½ mark each for promoter, structural gene, template strand and terminator; coding strand 5′-ATGCTGATGCGA-3′ and template strand 3′-TACGACTACGCT-5′.",
+  "why": "scheme drawing read from the page; R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-32B",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Schematic structure of a transcription unit (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template strand 3′-TACGACTACGCT-5′ above and coding strand 5′-ATGCTGATGCGA-3′ below, the promoter at the 5′ end of the coding strand (upstream), the structural gene in the middle and the terminator at the 3′ end of the coding strand; labels promoter, structural gene, template strand, coding strand, terminator, 3′ and 5′ ends.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-1-2-32B",
+  "field": "notes",
+  "from": "The scheme answers (b)(i) with a drawing only; the label list is authored.",
+  "to": null,
+  "why": "label list now read from the scheme drawing"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-08",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: diagram (B), where each primer is antiparallel to its template and the two face each other. (authored)",
+  "to": "[1 mark] In diagram (B) each primer is antiparallel to its template and sits at the 3′ end of that strand, so both primers extend across the DNA between them. (authored)",
+  "why": "student-facing step said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-08",
+  "field": "questionText",
+  "from": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?\n(Options are diagrams of two template strands with two primers.)",
+  "to": "Which one of the following represents the correct annealing of primers to the DNA to be amplified in the PCR ?",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-12",
+  "field": "questionText",
+  "from": "The population growth curve applicable for a population growing in nature with limited resources available to them will be :\n(Options are graphs of population density against time.)",
+  "to": "The population growth curve applicable for a population growing in nature with limited resources available to them will be :",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-11",
+  "field": "questionText",
+  "from": "The population growth curve applicable for a population of beetles growing in nature under unlimited resource conditions available to them will be :\n(Options are graphs of population density against time.)",
+  "to": "The population growth curve applicable for a population of beetles growing in nature under unlimited resource conditions available to them will be :",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-22",
+  "field": "solutionSteps",
+  "from": [
+   "[½ mark] (a)(i) Labelled: middle piece and tail.",
+   "[½ mark] (ii) Labelled: acrosome.",
+   "[½ mark] (iii) Labelled: head (nucleus).",
+   "[½ mark] (b) The sperm comes in contact with the zona pellucida of the ovum",
+   "[½ mark] and induces changes in the membrane",
+   "[½ mark] that block the entry of additional sperms, so only one sperm fertilises the ovum."
+  ],
+  "to": [
+   "[1½ marks] (a) Diagram: human sperm with ½ mark for each label: (i) middle piece and tail, (ii) acrosome, (iii) head.",
+   "[½ mark] (b) The sperm comes in contact with the zona pellucida of the ovum",
+   "[½ mark] and induces changes in the membrane",
+   "[½ mark] that block the entry of additional sperms, so only one sperm fertilises the ovum."
+  ],
+  "why": "R3 Diagram step was not recognised; scheme label is head"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-2-22",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Structure of a sperm (NCERT Class 12 Biology, Ch 2 Human Reproduction): head with a cap-like acrosome over the nucleus, short neck, middle piece with mitochondria and a long tail, inside one plasma membrane; labels acrosome, head, middle piece, tail.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-22",
+  "field": "solutionSteps[0]",
+  "from": "[1½ marks] Diagram of a T.S. of a mature anther showing any three wall layers (½ each: epidermis / endothecium, middle layers, tapetum).",
+  "to": "[1½ marks] Diagram: T.S. of a mature anther with any three wall layers labelled (½ each): epidermis / endothecium, middle layers, tapetum.",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-22",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Transverse section of a mature anther (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): bilobed anther with four microsporangia (pollen sacs) around the connective, and the wall in layers from outside in; labels epidermis, endothecium, middle layers, tapetum.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-3-3-27",
+  "field": "questionText",
+  "from": "Explain any three roles of predation in an ecosystem with the help of suitable examples.",
+  "to": "Explain any three roles of ‘predation’ in an ecosystem with the help of suitable examples.",
+  "why": "quotation marks lost"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "field": "solutionSteps",
+  "from": [
+   "[1½ marks] Garden pea: all F1 violet (½); violet is completely dominant over white, so the heterozygote looks like the dominant parent (1). (authored)",
+   "[1½ marks] Antirrhinum: all F1 pink (½); red is incompletely dominant over white, so the heterozygote is intermediate (1). (authored)"
+  ],
+  "to": [
+   "[½ mark] Garden pea: true-breeding violet (PP) × white (pp).",
+   "[½ mark] F₁ (Pp): all violet (purple) flowers.",
+   "[½ mark] It shows complete dominance: violet is dominant over white.",
+   "[½ mark] Antirrhinum: true-breeding red (RR) × white (rr).",
+   "[½ mark] F₁ (Rr): all pink flowers.",
+   "[½ mark] It is a case of incomplete dominance: neither allele is completely dominant, so the heterozygote is intermediate."
+  ],
+  "why": "scheme drawing read from the page: ½ each for parents, F1 and type of dominance; the stored split was authored"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "field": "notes",
+  "from": "The scheme's answer is a drawing that carries no text; the answer is from NCERT, split as the scheme's ½ × 3 + ½ × 3.",
+  "to": null,
+  "why": "scheme drawing now read"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT pea and Antirrhinum crosses recalled"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-22",
+  "field": "competencyReason",
+  "from": "Predicts and compares two crosses",
+  "to": "NCERT pea and Antirrhinum crosses recalled",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-26",
+  "field": "questionText",
+  "from": "The schematic representation as above is showing the linking of two DNA fragments.\n(The diagram shows ‘A’ DNA and ‘B’ DNA being joined after cutting with EcoRI.)\n(a) Name ‘A’ and ‘B’ fragments.\n(b) Write the ‘palindrom’ recognised by EcoRI.\n(c) Where does EcoRI cut the palindrome ? Write the events followed thereafter to form a recombinant DNA.",
+  "to": "The schematic representation as above is showing the linking of two DNA fragments.\n(a) Name ‘A’ and ‘B’ fragments.\n(b) Write the ‘palindrom’ recognised by EcoRI.\n(c) Where does EcoRI cut the palindrome ? Write the events followed thereafter to form a recombinant DNA.",
+  "why": "a sentence was added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-26",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT figure and facts on EcoRI"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-26",
+  "field": "competencyReason",
+  "from": "Interprets a diagram of DNA joining",
+  "to": "NCERT figure and facts on EcoRI",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-31B",
+  "field": "solutionSteps[2]",
+  "from": "[3 marks] (ii) Labelled diagram of the stages (½ × 6): zygote, proembryo, globular, heart-shaped and mature embryo with their labels. (authored)",
+  "to": "[3 marks] (ii) Diagram: stages in embryo development in a dicot, any six labels (½ each): zygote, globular embryo, heart-shaped embryo, mature embryo, suspensor, radicle, cotyledon, plumule.",
+  "why": "label list read from the scheme drawing; R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-31B",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Stages in embryo development in a dicot (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): zygote, two-celled stage, globular embryo on its suspensor, heart-shaped embryo, mature embryo with two curved cotyledons; labels zygote, globular embryo, heart-shaped embryo, mature embryo, suspensor, radicle, cotyledon, plumule.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-2-31B",
+  "field": "notes",
+  "from": "The scheme answers (b)(ii) with a drawing only; the label list is authored.",
+  "to": null,
+  "why": "label list now read from the scheme drawing"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-06",
+  "field": "questionText",
+  "from": "A list of organisms is given in column ‘R’, whereas in column ‘S’ a list of products produced by them :\nColumn ‘R’ (Organisms) | Column ‘S’ (Products)\n(A) Lactobacillus | (i) Cheese\n(B) Saccharomyces cerevisiae | (ii) Curd\n(C) Aspergillus niger | (iii) Citric acid\n(D) Acetobacter aceti | (iv) Bread\n | (v) Acetic acid\nSelect the option where the organisms are correctly matched with the product.\n(Options list the product for (A), (B), (C), (D) in that order.)",
+  "to": "A list of organisms is given in column ‘R’, whereas in column ‘S’ a list of products produced by them :\nColumn ‘R’ (Organisms) | Column ‘S’ (Products)\n(A) Lactobacillus | (i) Cheese\n(B) Saccharomyces cerevisiae | (ii) Curd\n(C) Aspergillus niger | (iii) Citric acid\n(D) Acetobacter aceti | (iv) Bread\n | (v) Acetic acid\nSelect the option where the organisms are correctly matched with the product.\n(A) | (B) | (C) | (D)",
+  "why": "header row of the options as printed instead of an added sentence"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-22",
+  "field": "solutionSteps[0]",
+  "from": "[3 marks] Circular map of pBR322 with each marked correctly (½ × 6): ori; rop; ampᴿ; tetᴿ; BamH I site within tetᴿ; EcoR I site outside the resistance genes. (authored)",
+  "to": "[3 marks] Diagram: circular map of pBR322 with ½ mark for each label: ori, rop, ampᴿ, tetᴿ, BamH I site (within tetᴿ), EcoR I site (outside both resistance genes, between ampᴿ and tetᴿ).",
+  "why": "R3 Diagram step was not recognised; labels are in the scheme drawing"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-22",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "E. coli cloning vector pBR322 (NCERT Class 12 Biology, Ch 9 Biotechnology: Principles and Processes): a circle with ampᴿ upper left, tetᴿ upper right, ori lower left and rop at the bottom; EcoR I site at the top between ampᴿ and tetᴿ, BamH I site inside tetᴿ; labels ori, rop, ampᴿ, tetᴿ, BamH I, EcoR I.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-22",
+  "field": "notes",
+  "from": "The scheme answers with a drawing only; the placement notes are from NCERT.",
+  "to": null,
+  "why": "labels now read from the scheme drawing"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-27",
+  "field": "solutionSteps",
+  "from": [
+   "[2 marks] Punnett square crosses (½ × 4): parents PP × pp; F1 all Pp; F1 gametes P and p on selfing; F2 PP, Pp, Pp, pp in 3 purple : 1 white. (authored)",
+   "[1 mark] The pattern is complete dominance."
+  ],
+  "to": [
+   "[½ mark] Parents: purple PP × white pp (gametes P and p).",
+   "[½ mark] F₁: all Pp, purple (50 plants).",
+   "[½ mark] F₁ selfed, Pp × Pp; Punnett square rows: P → PP purple, Pp purple; p → Pp purple, pp white.",
+   "[½ mark] F₂: purple : white = 482 : 162 = 3 : 1.",
+   "[1 mark] The pattern is complete dominance."
+  ],
+  "why": "scheme drawing read from the page (½ × 4 + 1); steps were authored"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-4-3-27",
+  "field": "notes",
+  "from": "The scheme's Punnett square is a drawing; its entries are authored.",
+  "to": null,
+  "why": "scheme drawing now read"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT biogas plant figure labelled"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-17",
+  "field": "competencyReason",
+  "from": "Identifies parts from a biogas plant diagram",
+  "to": "NCERT biogas plant figure labelled",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-02",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: One-step use of the NCERT figure of 200 bp per nucleosome"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-02",
+  "field": "competencyReason",
+  "from": "Scales nucleosome size to a number",
+  "to": "One-step use of the NCERT figure of 200 bp per nucleosome",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-32",
+  "field": "solutionSteps[0]",
+  "from": "[3 marks] (a)(i) Schematic: spermatogonia multiply by mitosis / primary spermatocytes (2n) / meiosis I gives secondary spermatocytes (n) / meiosis II gives spermatids / spermatids become spermatozoa (½ × 5), with ploidy or type of division marked (½). (authored)",
+  "to": "[3 marks] (a)(i) Diagram: schematic of spermatogenesis, ½ mark for each stage in sequence: spermatogonia (46) multiply by mitosis → primary spermatocytes (46) → first meiotic division → secondary spermatocytes (23) → second meiotic division → spermatids (23) → differentiation → spermatozoa; ½ mark for the ploidy or for naming mitosis / meiosis.",
+  "why": "read from the scheme drawing; R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-32",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Schematic representation of spermatogenesis (NCERT Class 12 Biology, Ch 2 Human Reproduction): from top to bottom at puberty, spermatogonia (46), mitosis and differentiation, primary spermatocytes, 1st meiotic division, secondary spermatocytes (23), 2nd meiotic division, spermatids (23), differentiation, spermatozoa; chromosome number per cell at the side.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-32B",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Development of the embryo sac (NCERT Class 12 Biology, Ch 1 Sexual Reproduction in Flowering Plants): drawings in order, megaspore mother cell in the nucellus, megaspore dyad, megaspore tetrad, functional megaspore, 2-nucleate, 4-nucleate and 8-nucleate stages and the mature 7-celled embryo sac; labels egg, synergids, central cell with polar nuclei, antipodals, micropylar and chalazal ends.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-27",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Pyramid with a narrow base of phytoplankton and a broad upper bar of fishes. (authored)",
+  "to": "[1 mark] (a) Diagram: inverted pyramid of biomass in sea, a narrow bar of phytoplankton at the base and a broad bar of fishes above it.",
+  "why": "R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-27",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Inverted pyramid of biomass in the sea (NCERT Class 12 Biology, Ch 12 Ecosystem): two stacked bars, phytoplankton (producer, PP, narrow) at the base and fishes (consumer, wide) on top, each bar labelled.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-33",
+  "field": "solutionSteps",
+  "from": [
+   "[3 marks] (a) Punnett-square cross: VVAA × vvaa; gametes VA and va; F1 VvAa (½ × 4), and the F2 Punnett square of F1 gametes VA, Va, vA, va (1). (authored)",
+   "[½ mark] F2 phenotypes: violet axial, violet terminal, white axial, white terminal.",
+   "[½ mark] Ratio 9 : 3 : 3 : 1.",
+   "[1 mark] Law of independent assortment (½): when two pairs of traits are combined in a hybrid, segregation of one pair is independent of the other (½)."
+  ],
+  "to": [
+   "[1 mark] (a) Parents: violet axial VVAA (½) × white terminal vvaa (½), gametes VA and va.",
+   "[½ mark] F₁: all violet axial, VvAa.",
+   "[½ mark] F₁ selfed: correct gametes VA, Va, vA, va.",
+   "[1 mark] F₂ square, row by row: VA → VVAA, VVAa, VvAA, VvAa; Va → VVAa, VVaa, VvAa, Vvaa; vA → VvAA, VvAa, vvAA, vvAa; va → VvAa, Vvaa, vvAa, vvaa.",
+   "[½ mark] F2 phenotypes: violet axial, violet terminal, white axial, white terminal.",
+   "[½ mark] Ratio 9 : 3 : 3 : 1.",
+   "[1 mark] Law of independent assortment (½): when two pairs of traits are combined in a hybrid, segregation of one pair is independent of the other (½)."
+  ],
+  "why": "scheme drawing read from the page (½ × 4 + 1); all 16 cells given"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-3-33",
+  "field": "notes",
+  "from": "The scheme's Punnett square is a drawing; its entries are authored.",
+  "to": null,
+  "why": "scheme drawing now read"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-32B",
+  "field": "solutionSteps[0]",
+  "from": "[3 marks] (b)(i) Labelled diagrams in sequence (½ × 6): megaspore mother cell; meiosis giving four megaspores; one functional megaspore; 2-nucleate; 4-nucleate and 8-nucleate stages; mature 7-celled embryo sac. (authored)",
+  "to": "[3 marks] (b)(i) Diagram: stages in order, ½ mark each: megaspore mother cell in the nucellus, megaspore dyad, megaspore tetrad, 2-nucleate stage, 4-nucleate stage, mature embryo sac (egg and synergids, central cell with 2 polar nuclei, antipodals).",
+  "why": "read from the scheme drawing; R3 Diagram step was not recognised"
+ },
+ {
+  "id": "C12B-PYQ-2024-57-5-2-21",
+  "field": "questionText",
+  "from": "5' – GAATTC – 3'\n3' – CTTAAG – 5'\n(Arrows mark the cuts between G and A on each strand.)\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
+  "to": "5' – G↓A A T T C – 3'\n3' – C T T A A↑G – 5'\n(a) Name the restriction enzyme that recognises the given specific sequence of bases. What are such sequence of bases referred to as ?\n(b) What are the arrows in the given figure indicating ? Write the result obtained thereafter.",
+  "why": "the added line in brackets told the student what the arrows mean, which is part (b)"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-06",
+  "field": "questionText",
+  "from": "Select the statements that are true for a typical megasporangium of flowering plants.\n(i) It is attached to the placenta by hilum.\n(ii) It has a chalaza end that represents the basal part of the ovule.\n(iii) It has nucellus enclosed by integuments.\n(iv) Its micropylar end is known as chalaza.",
+  "to": "Select the statements that are true for a typical megasporangium of flowering plants.\n(i) It is attached to the placenta by hilum.\n(ii) It has a chalaza end that represents the basal part of the ovule.\n(iii) It has nucellus enclosed by integuments.\n(iv) Its micropylar end is known as chalaza.\nChoose the correct answer :",
+  "why": "printed line dropped"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-06",
+  "field": "questionText",
+  "from": "Select the statements that are true for outbreeding devices in the flowering plants.\n(i) They discourage cross-pollination and ensure self-pollination.\n(ii) They are advantageous as they lead to inbreeding depression.\n(iii) Self-incompatibility prevents self-pollen from fertilising the ovules.\n(iv) To prevent self-pollination in some species pollen release and stigma receptivity are not synchronised.",
+  "to": "Select the statements that are true for outbreeding devices in the flowering plants.\n(i) They discourage cross-pollination and ensure self-pollination.\n(ii) They are advantageous as they lead to inbreeding depression.\n(iii) Self-incompatibility prevents self-pollen from fertilising the ovules.\n(iv) To prevent self-pollination in some species pollen release and stigma receptivity are not synchronised.\nChoose the correct answer :",
+  "why": "printed line dropped"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-10",
+  "field": "questionText",
+  "from": "The correct depiction of the experiment performed by Matthew Meselson and Franklin Stahl to prove that DNA replicates semi-conservatively on separation of DNA by centrifugation after 40 minutes is (bands described from the open end of the tube towards its bottom) :",
+  "to": "The correct depiction of the experiment performed by Matthew Meselson and Franklin Stahl to prove that DNA replicates semi-conservatively on separation of DNA by centrifugation after 40 minutes is :",
+  "why": "words added that the page does not print"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT facts on ovule structure"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-06",
+  "field": "competencyReason",
+  "from": "Evaluates statements about ovule structure",
+  "to": "NCERT facts on ovule structure",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-26",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT reasons and finding of Morgan"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-26",
+  "field": "competencyReason",
+  "from": "Explains experimental choice and links linkage with recombination",
+  "to": "NCERT reasons and finding of Morgan",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-33",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of Bt toxin action"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-2-33",
+  "field": "competencyReason",
+  "from": "Explains the mechanism of pest resistance",
+  "to": "NCERT account of Bt toxin action",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-03",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT statement on thalassemia and sickle-cell anaemia"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-03",
+  "field": "competencyReason",
+  "from": "Compares two blood disorders",
+  "to": "NCERT statement on thalassemia and sickle-cell anaemia",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT facts on outbreeding devices"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-4-3-06",
+  "field": "competencyReason",
+  "from": "Evaluates statements on outbreeding devices",
+  "to": "NCERT facts on outbreeding devices",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-23",
+  "field": "questionText",
+  "from": "Study the given table of genotypes, RBC surface antigens and phenotypes of the ABO blood groups and answer the following questions :\n(a) How many alleles are involved in blood grouping ?\n(b) A person having ‘AB’ blood group has both dominant alleles. What is this inheritance type called ?\n(c) A man with ‘A’ blood group marries a woman with ‘B’ blood group. Can they have a child with ‘O’ blood group ? Explain with the help of a cross.",
+  "to": "Study the diagram above and answer the following questions :\n(a) How many alleles are involved in blood grouping ?\n(b) A person having ‘AB’ blood group has both dominant alleles. What is this inheritance type called ?\n(c) A man with ‘A’ blood group marries a woman with ‘B’ blood group. Can they have a child with ‘O’ blood group ? Explain with the help of a cross.",
+  "why": "first line did not match the page (invented wording)"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-09",
+  "field": "questionText",
+  "from": "Match the terms in Column-I with their description in Column-II and choose the correct option.\nColumn-I (Terms) : a. Dominance b. Codominance c. Pleiotropy d. Polygenic inheritance\nColumn-II (Descriptions) : (i) Many genes govern a single character. (ii) In a heterozygote organism, only one allele expresses itself. (iii) In a heterozygous organism, both alleles express themselves fully. (iv) A single gene influences many characters.",
+  "to": "Match the terms in Column-I with their description in Column-II and choose the correct option.\nColumn-I (Terms) | Column-II (Descriptions)\na. Dominance | (i) Many genes govern a single character.\nb. Codominance | (ii) In a heterozygote organism, only one allele expresses itself.\nc. Pleiotropy | (iii) In a heterozygous organism, both alleles express themselves fully.\nd. Polygenic inheritance | (iv) A single gene influences many characters.",
+  "why": "printed two-column table was run together"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-07",
+  "field": "questionText",
+  "from": "Which of the following combinations is a correct example of convergent evolution in Placental mammals and Australian marsupials (given as placental mammal – marsupial) ?",
+  "to": "Which of the following combinations is a correct example of convergent evolution in Placental mammals and Australian marsupials ?\nPlacental Mammals | Australian Marsupials",
+  "why": "header row as printed instead of added words"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-16",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Scheme key: both true and R explains A. (authored)",
+  "to": "[1 mark] Both statements are taken as true: lymphocytes come from the bone marrow, and those that migrate to the thymus mature there as T-cells. (authored)",
+  "why": "student-facing step said \"Scheme key\""
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-06",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT statement on unisexual flowers"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-06",
+  "field": "competencyReason",
+  "from": "Deduces the effect of unisexuality on pollination types",
+  "to": "NCERT statement on unisexual flowers",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of Bt toxin and Bt cotton"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32",
+  "field": "competencyReason",
+  "from": "Explains a mechanism and its use in agriculture",
+  "to": "NCERT account of Bt toxin and Bt cotton",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT map of pBR322 and selectable markers"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-2-32B",
+  "field": "competencyReason",
+  "from": "Reads a vector map and compares selection methods",
+  "to": "NCERT map of pBR322 and selectable markers",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-06",
+  "field": "questionText",
+  "from": "Select the following statements that are true for insect pollinated flowers from the given options.\n(i) Majority of these flowers are large, colourful and rich in nectar.\n(ii) Nectars and seeds are usual floral rewards to attract insects for pollination.\n(iii) Pollen grains of these flowers are generally mucilaginous so as to stick to the body of the insects.\n(iv) A foul odour is emitted by some flowers to attract flies and beetles.",
+  "to": "Select the following statements that are true for insect pollinated flowers from the given options.\n(i) Majority of these flowers are large, colourful and rich in nectar.\n(ii) Nectars and seeds are usual floral rewards to attract insects for pollination.\n(iii) Pollen grains of these flowers are generally mucilaginous so as to stick to the body of the insects.\n(iv) A foul odour is emitted by some flowers to attract flies and beetles.\nChoose the correct answer :",
+  "why": "printed line dropped"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-07",
+  "field": "questionText",
+  "from": "Which of the following combinations is a correct example of convergent evolution in Australian marsupials and Placental mammals (given as marsupial – placental mammal) ?",
+  "to": "Which of the following combinations is a correct example of convergent evolution in Australian marsupials and Placental mammals ?\nAustralian Marsupials | Placental Mammals",
+  "why": "header row as printed instead of added words"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-09",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT role of RNA polymerase III"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-5-3-09",
+  "field": "competencyReason",
+  "from": "Predicts the effect of losing an enzyme",
+  "to": "NCERT role of RNA polymerase III",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-04",
+  "field": "questionText",
+  "from": "Inheritance of which of the following traits is shown in the cross given below ?\nXY (Normal man) × XXC (Carrier woman), giving XXC (Carrier daughter), XX (Normal daughter), XY (Normal son) and XCY (Genetic disorders, diseased son).\nChoose the correct option from the following :",
+  "to": "Inheritance of which of the following traits is shown in the cross given below ?\nXY (Normal man) × XXᶜ (Carrier woman), giving XXᶜ (Carrier daughter), XX (Normal daughter), XY (Normal son) and XᶜY (Genetic disorders, Diseased son).\nChoose the correct option from the following :",
+  "why": "superscript of the allele lost"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-10",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Scheme key: Coelacanth. (authored)",
+  "to": "[1 mark] The lobe-finned fish, of which the Coelacanth is one, evolved into the first amphibians. (authored)",
+  "why": "student-facing step said \"Scheme key\""
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-25",
+  "field": "questionText",
+  "from": "Answer the following questions with respect to the sex determination mechanism in birds :\n(a) Name the type of heterogamety observed in most birds.\n(b) If the birds have 18 pairs of autosomal chromosomes and a pair of sex chromosomes, fill in the blanks (i), (ii), (iii) and (iv) : (i) total number of autosomes in a male bird (diploid cell), (ii) type of sex chromosomes in a male bird, (iii) total number of autosomes in a female bird (diploid cell), (iv) type of sex chromosomes in a female bird. (Use symbols Z and W for sex chromosomes.)",
+  "to": "Answer the following questions with respect to the sex determination mechanism in birds :\n(a) Name the type of heterogamety observed in most birds.\n(b) If the birds have 18 pairs of autosomal chromosomes and a pair of sex chromosomes, fill in the blanks (i), (ii), (iii) and (iv) in the table given below. (Use symbols Z and W for sex chromosomes.)\n | Total number of autosomes (in a diploid cell) | Type of sex chromosomes (in a diploid cell)\nMale bird | (i) ______ | (ii) ______\nFemale bird | (iii) ______ | (iv) ______",
+  "why": "printed table had been rewritten as a sentence"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-13",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Scheme key: both true and R explains A. (authored)",
+  "to": "[1 mark] Both are true: antibodies are proteins made by B-lymphocytes, and they bind the specific antigen and neutralise it. (authored)",
+  "why": "student-facing step said \"Scheme key\""
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-08",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT facts on embryo development"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-2-08",
+  "field": "competencyReason",
+  "from": "Evaluates statements on embryo development",
+  "to": "NCERT facts on embryo development",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-04",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT facts on the monocot embryo"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-6-3-04",
+  "field": "competencyReason",
+  "from": "Evaluates statements on monocot embryo structure",
+  "to": "NCERT facts on the monocot embryo",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-10",
+  "field": "questionText",
+  "from": "Study the table given below showing the relationship between organism, its trophic level and kind of food chain it belongs to.\nOrganism / Trophic level / Food chain : Eagle – P – Grazing; Earthworm – Primary consumer – Q; Frog – R – Grazing.\nSelect the option that correctly identifies P, Q and R (given as P, Q, R).",
+  "to": "Study the table given below showing the relationship between organism, its trophic level and kind of food chain it belongs to.\nOrganism | Trophic level | Food chain\nEagle | P | Grazing\nEarthworm | Primary consumer | Q\nFrog | R | Grazing\nSelect the option that correctly identifies P, Q and R in the table given below :\nP | Q | R",
+  "why": "printed table was run into one line and the last sentence shortened"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Progeny: XXh (carrier female), XY (normal male), XhXh (haemophilic female), XhY (haemophilic male).",
+  "to": "[½ mark] Progeny: XXʰ (carrier female), XY (normal male), XʰXʰ (haemophilic female), XʰY (haemophilic male). (Also accepted: carrier mother XXʰ × normal father XY gives XX, XY, XʰX carrier female and XʰY haemophilic male, so no daughter is haemophilic.)",
+  "why": "the scheme’s second cross was missing"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT test cross and haemophilia cross"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31",
+  "field": "competencyReason",
+  "from": "Uses crosses to find genotype and explain inheritance",
+  "to": "NCERT test cross and haemophilia cross",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of transcription, RNA processing and translation"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-31B",
+  "field": "competencyReason",
+  "from": "Interprets a flow diagram of gene expression",
+  "to": "NCERT account of transcription, RNA processing and translation",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of Bt cotton"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-2-17",
+  "field": "competencyReason",
+  "from": "Explains a technique and its action for a farm problem",
+  "to": "NCERT account of Bt cotton",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-20",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT list of benefits of mycorrhiza"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-20",
+  "field": "competencyReason",
+  "from": "Applies mycorrhizal benefits to a farm situation",
+  "to": "NCERT list of benefits of mycorrhiza",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-08",
+  "field": "questionText",
+  "from": "Study the items of columns I and II where drugs and their effects are given and match them correctly.\nColumn-I : a. Heroin b. Marijuana c. Cocaine d. Morphine\nColumn-II : i. Affects cardiovascular system ii. Slows down body functions iii. Painkiller iv. Interferes with transport of dopamine\nChoose the correct answer from the options given below :",
+  "to": "Study the items of columns I and II where drugs and their effects are given and match them correctly.\nColumn-I | Column-II\na. Heroin | i. Affects cardiovascular system\nb. Marijuana | ii. Slows down body functions\nc. Cocaine | iii. Painkiller\nd. Morphine | iv. Interferes with transport of dopamine\nChoose the correct answer from the options given below :",
+  "why": "printed two-column table was run together"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-24",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] Transcription unit with (½ × 4): template strand 3′ TACGTACGTACG 5′; coding strand 5′ ATGCATGCATGC 3′, both with correct polarity; promoter at the 5′ end of the coding strand; terminator at its 3′ end.",
+  "to": "[2 marks] Diagram: transcription unit, ½ mark each for the correct template strand 3′-TACGTACGTACG-5′ with polarity, the correct coding strand 5′-ATGCATGCATGC-3′ with polarity, the promoter (5′ end of the coding strand) and the terminator (3′ end of the coding strand).",
+  "why": "construct-and-label answer is a drawing (R3)"
+ },
+ {
+  "id": "C12B-PYQ-2025-57-7-3-24",
+  "field": "solutionFigure",
+  "from": null,
+  "to": "Schematic structure of a transcription unit (NCERT Class 12 Biology, Ch 5 Molecular Basis of Inheritance): template strand 3′-TACGTACGTACG-5′ above and coding strand 5′-ATGCATGCATGC-3′ below, promoter at the left (5′ end of the coding strand), structural gene in the middle, terminator at the right; labels promoter, structural gene, template strand, coding strand, terminator, 3′ and 5′ ends.",
+  "why": "Diagram step needs solutionFigure"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-2-33",
+  "field": "questionText",
+  "from": "The figure given below represents Miller’s apparatus used for his experiment :\n(i) Write the purpose of ‘x’ in his set-up.\n(ii) Name the chemical found in the sample drawn from ‘z’.\n(iii) Write the conclusion the scientist arrived at.\nWhat is adaptive radiation ? When can adaptive radiation be referred to as convergent evolution ? Give an example.",
+  "to": "(a) The figure given below represents Miller’s apparatus used for his experiment :\n(i) Write the purpose of ‘x’ in his set-up.\n(ii) Name the chemical found in the sample drawn from ‘z’.\n(iii) Write the conclusion the scientist arrived at.\n(b) What is adaptive radiation ? When can adaptive radiation be referred to as convergent evolution ? Give an example.",
+  "why": "printed part labels (a) and (b) were dropped; the steps use them"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-2-33",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT figure of Miller’s experiment"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-2-33",
+  "field": "competencyReason",
+  "from": "Reads a figure of Miller’s apparatus",
+  "to": "NCERT figure of Miller’s experiment",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-13",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: both true, but R is not the correct explanation of A. (authored)",
+  "to": "[1 mark] Both are true, but a hotspot is defined by high species richness, high endemism and habitat loss; more amphibian species than the Eastern Ghats does not by itself make it one. (authored)",
+  "why": "student-facing step said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of Darwin’s finches and Hardy-Weinberg principle"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-31",
+  "field": "competencyReason",
+  "from": "Interprets a figure of finch beaks",
+  "to": "NCERT account of Darwin’s finches and Hardy-Weinberg principle",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-31B",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT figure of a transcription unit"
+ },
+ {
+  "id": "C12B-PYQ-2025-COMPTT-57-S-3-31B",
+  "field": "competencyReason",
+  "from": "Reads a drawn transcription unit",
+  "to": "NCERT figure of a transcription unit",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2024-COMPTT-57-S-2-21",
+  "field": "questionText",
+  "from": "(a) Given below is a representation of the “Central dogma” :\nDNA (with a loop arrow ‘A’ on DNA itself) —‘B’→ mRNA —‘C’→ protein\nIdentify ‘A’, ‘B’ and ‘C’ in the above representation.\n(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.",
+  "to": "(a) Given below is a representation of the “Central dogma” :\nIdentify ‘A’, ‘B’ and ‘C’ in the above representation.\n(b) What does the Central dogma state in molecular biology ? Write an example where it is not applicable.",
+  "why": "description of the bound figure was typed into the stem"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-2-31B",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Situation 2: the scheme awards one mark if attempted (the expected device is an IUD).",
+  "to": "[1 mark] Situation 2: intra-uterine devices (IUDs), which increase phagocytosis of sperms in the uterus. (The mark was given to every attempt, because the situation is loosely worded.)",
+  "why": "student-facing step spoke of the scheme and gave no answer"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-3-02",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: cancer. (authored)",
+  "to": "[1 mark] α-Interferon is a biological response modifier given to cancer patients, which makes cancer the expected choice. (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-3-13",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Official key: both true and R explains A. (authored)",
+  "to": "[1 mark] Both are true: fossils in rock layers of different ages show how life forms changed and are related over time, so they are direct evidence of evolution. (authored)",
+  "why": "student-facing step only said \"Official key\""
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-2-32",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT replication fork"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-2-32",
+  "field": "competencyReason",
+  "from": "Reads a printed replication-fork figure",
+  "to": "NCERT replication fork",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-3-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT account of Humulin"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-3-18",
+  "field": "competencyReason",
+  "from": "Applies rDNA technology to a patient’s case",
+  "to": "NCERT account of Humulin",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-3-19",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT classes of biofertilisers"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-3-19",
+  "field": "competencyReason",
+  "from": "Infers categories from examples in a flow chart",
+  "to": "NCERT classes of biofertilisers",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-3-31",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT figure of morula and blastocyst"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-2-3-31",
+  "field": "competencyReason",
+  "from": "Identifies structures from a diagram and applies them",
+  "to": "NCERT figure of morula and blastocyst",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-2-21",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT example and definition of biopiracy"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-2-21",
+  "field": "competencyReason",
+  "from": "Applies the definition of biopiracy to a given case",
+  "to": "NCERT example and definition of biopiracy",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-2-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT symptoms and cause of malaria"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-3-2-17",
+  "field": "competencyReason",
+  "from": "Diagnoses a disease from a patient’s symptoms",
+  "to": "NCERT symptoms and cause of malaria",
+  "why": "CBQ rubric"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-3-17",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "CBQ rubric: NCERT symptoms and causative organisms"
+ },
+ {
+  "id": "C12B-PYQ-2026-57-1-3-17",
+  "field": "competencyReason",
+  "from": "Diagnoses two diseases from reported symptoms",
+  "to": "NCERT symptoms and causative organisms",
+  "why": "CBQ rubric"
+ }
+]

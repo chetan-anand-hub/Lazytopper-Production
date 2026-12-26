@@ -16,8 +16,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[½ mark] Sneezing and watery eyes.",
-   "[½ mark] Running nose or difficulty in breathing.",
+   "[1 mark] Any two (½ each): sneezing / watery eyes / running nose / difficulty in breathing / any other symptom.",
    "[1 mark] The body gives an exaggerated response to the antigens: IgE antibodies are produced and chemicals such as histamine and serotonin are released from mast cells."
   ],
   "finalAnswer": "Sneezing and watery eyes. Running nose or difficulty in breathing. The body gives an exaggerated response to the antigens: IgE antibodies are produced and chemicals such as histamine and serotonin are released from mast cells."
@@ -40,8 +39,7 @@
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (i) Cannabis sativa.",
-   "[½ mark] (ii) Inflorescences (flower tops).",
-   "[½ mark] Leaves and resin.",
+   "[1 mark] (ii) Any two (½ each): flower tops or inflorescences / leaves / resin.",
    "[½ mark] (iii) It affects the cardiovascular system of the body."
   ],
   "finalAnswer": "(i) Cannabis sativa. (ii) Inflorescences (flower tops). Leaves and resin. (iii) It affects the cardiovascular system of the body."
@@ -108,8 +106,7 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] Trichoderma is a fungus that controls several plant pathogens.",
-   "[½ mark] Baculoviruses are species-specific, narrow spectrum insecticides.",
-   "[½ mark] They have no negative impact on plants, mammals, birds, fish or non-target insects, so are used in integrated pest management and sensitive areas."
+   "[1 mark] Baculovirus, any two (½ each): specific to insects and arthropods / narrow spectrum insecticidal application / used in integrated pest management / used in ecologically sensitive areas / no negative impact on plants, mammals, birds, fish or non-target insects."
   ],
   "finalAnswer": "Trichoderma is a fungus that controls several plant pathogens. Baculoviruses are species-specific, narrow spectrum insecticides. They have no negative impact on plants, mammals, birds, fish or non-target insects, so are used in integrated pest management and sensitive areas."
  },
@@ -125,7 +122,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Observe the schematic representation given (B and immigration add to Population D; A and emigration take away from it) and answer the following questions:\n(i) Identify A and B.\n(ii) Calculate the growth rate of bacteria in a curd sample, where 1 million bacteria increased to two million, within a period of one hour.",
+  "questionText": "Observe the schematic representation given above and answer the following questions:\n(i) Identify A and B.\n(ii) Calculate the growth rate of bacteria in a curd sample, where 1 million bacteria increased to two million, within a period of one hour.",
   "isCompetencyBased": true,
   "competencyReason": "Reads a population scheme and calculates a rate",
   "session": "2022",
@@ -151,8 +148,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "Identify the type of pyramid given. Write the identifying feature on the basis of which you identified it.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a pyramid from its drawn shape",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[1 mark] It is an expanding age pyramid.",
@@ -180,7 +177,7 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (a) Enzyme-Linked Immuno-Sorbent Assay (ELISA).",
-   "[1 mark] It works on the principle of antigen-antibody interaction: infection is detected by the antigen or by the antibodies made against the pathogen.",
+   "[1 mark] It works on the principle of antigen-antibody interaction: infection is detected by the antigen or by the antibodies made against the pathogen. (PCR with early detection and amplification of the genetic material of the virus is also accepted, 1 + 1.)",
    "[1 mark] (b) RNA."
   ],
   "finalAnswer": "(a) Enzyme-Linked Immuno-Sorbent Assay (ELISA). It works on the principle of antigen-antibody interaction: infection is detected by the antigen or by the antibodies made against the pathogen. (b) RNA."
@@ -204,8 +201,7 @@
   "solutionSteps": [
    "[1 mark] (a) Entamoeba histolytica.",
    "[1 mark] (b) Through contaminated drinking water or food.",
-   "[½ mark] (c) Drink clean water and eat uncontaminated food.",
-   "[½ mark] Keep personal hygiene and clean and disinfect water reservoirs periodically."
+   "[1 mark] (c) Any two (½ each): drink clean water / eat uncontaminated food (vegetables, fruits) / keep personal hygiene / clean and disinfect water reservoirs (pools, tanks) periodically / any other correct answer."
   ],
   "finalAnswer": "(a) Entamoeba histolytica. (b) Through contaminated drinking water or food. (c) Drink clean water and eat uncontaminated food. Keep personal hygiene and clean and disinfect water reservoirs periodically."
  },
@@ -227,7 +223,7 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] Cry proteins are toxic insecticidal crystal proteins produced by the cry genes of Bacillus thuringiensis.",
-   "[½ mark] Example: Bt cotton (or Bt corn).",
+   "[½ mark] Example: Bt cotton (or Bt corn). Any other correct crop or insect is accepted.",
    "[½ mark] The toxin exists as an inactive protoxin.",
    "[½ mark] It is activated by the alkaline pH of the insect gut.",
    "[½ mark] It perforates the midgut, causing swelling and lysis, and kills the insect."
@@ -280,7 +276,7 @@
   "solutionSteps": [
    "[1 mark] When a species becomes extinct, the plant and animal species associated with it in an obligatory way also become extinct.",
    "[1 mark] Example: when a host fish species becomes extinct, its unique assemblage of parasites goes too.",
-   "[1 mark] Example: in a coevolved plant-pollinator mutualism, such as the orchid Ophrys and its bee, extinction of one leads to extinction of the other."
+   "[1 mark] Example: in a coevolved plant-pollinator mutualism, such as the orchid Ophrys and its bee, extinction of one leads to extinction of the other. (Any two correct examples, 1 mark each.)"
   ],
   "finalAnswer": "When a species becomes extinct, the plant and animal species associated with it in an obligatory way also become extinct. Example: when a host fish species becomes extinct, its unique assemblage of parasites goes too. Example: in a coevolved plant-pollinator mutualism, such as the orchid Ophrys and its bee, extinction of one leads to extinction of the other."
  },
@@ -301,11 +297,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[1 mark] Ecosystem services: forests supply oxygen to the atmosphere and pollinators, without which plants cannot produce fruits or seeds.",
-   "[1 mark] Aesthetic pleasure: walking through thick woods, watching spring flowers in full bloom or waking to the bulbul's song.",
-   "[1 mark] Ethical value: every species has an intrinsic value and we have a duty to the millions of species with which we share the planet."
+   "[3 marks] Any three (1 each): source of oxygen in the atmosphere / pollination, without which plants cannot produce fruits or seeds / aesthetic pleasure (walking through thick woods, spring flowers in full bloom, the bulbul's song) / countless economic benefits (cereals, pulses, fruits) / firewood, fibre, construction material and industrial products (tannins, lubricants, dyes, resins, perfumes) / traditional medicines / ethical value: every species has an intrinsic value and we owe a duty to the species with whom we share the planet. (By the Hindi version all benefits of forests are accepted.)"
   ],
-  "finalAnswer": "Ecosystem services: forests supply oxygen to the atmosphere and pollinators, without which plants cannot produce fruits or seeds. Aesthetic pleasure: walking through thick woods, watching spring flowers in full bloom or waking to the bulbul's song. Ethical value: every species has an intrinsic value and we have a duty to the millions of species with which we share the planet."
+  "finalAnswer": "Any three: oxygen for the atmosphere; pollination; aesthetic pleasure; food and other economic benefits; firewood, fibre, construction material and industrial products; traditional medicines; the ethical value of every species."
  },
  {
   "id": "C12B-PYQ-2022-57-3-1-12",
@@ -319,9 +313,9 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "(a) Given below is the stepwise schematic representation of the process of electrophoresis. Identify the 'alphabets' representing (i) Anode end (ii) smallest/lightest on strand in the matrix (iii) Agarose gel\n(b) What is elution? State the importance of elution in this process.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a lettered electrophoresis scheme",
+  "questionText": "(a) Given below is the stepwise schematic representation of the process of electrophoresis. Identify the 'alphabets' representing (i) Anode end (ii) smallest/lightest DNA strand in the matrix (iii) Agarose gel\n(b) What is elution? State the importance of elution in this process.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (a)(i) Anode end: S.",

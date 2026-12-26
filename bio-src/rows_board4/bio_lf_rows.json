@@ -70,8 +70,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Study the given chart showing the process of Recombinant DNA technology.\nA. Complete the explanation of steps 2, 3 and 4.\nB. In which step restriction enzymes are used? What is their purpose?\nC. In which step DNA ligase is used? What is its purpose?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads the steps off a flow chart",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "sourceDoc": "CBSE Learning Framework Biology 11-12",
   "solutionSteps": [
    "[½ mark] A: Step 2 - the target DNA and the vector (plasmid) are cut at a specific location.",
@@ -99,8 +99,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Look at the image inset showing the discharge of male gametes in the embryo sac. Based on the diagram, explain how sexual reproduction in flowering plants involves double fertilisation and triple fusion.",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains the events from a labelled figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "sourceDoc": "CBSE Learning Framework Biology 11-12",
   "solutionSteps": [
    "[1 mark] Triple fusion: the pollen tube releases two male gametes into the cytoplasm of a synergid; one fuses with the two polar nuclei to form the triploid primary endosperm nucleus (PEN), a fusion of three haploid nuclei.",
@@ -124,8 +124,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Look at the image of a fruit (pea) showing seeds (S) and pericarp (P). Which of these correctly shows the structure that each part of the pea had before fertilisation?",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies post-fertilisation changes to a pictured fruit",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "sourceDoc": "CBSE Learning Framework Biology 11-12",
   "options": [
    "S: Ovary; P: Ovary wall; Fruit: Ovule",
@@ -155,8 +155,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
   "questionText": "Look at the image showing the process of gametogenesis in both males and females.\nA. What types of division happen when spermatogonia produce primary spermatocytes and oogonia produce primary oocytes? When in the lifetime of a male and female does this division happen?\nB. When and what cells undergo the first and second meiotic division in spermatogenesis and oogenesis?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads stages and timing from a two-pathway figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "sourceDoc": "CBSE Learning Framework Biology 11-12",
   "solutionSteps": [
    "[1 mark] A (males): spermatogonia produce primary spermatocytes by mitosis, at puberty.",
@@ -507,18 +507,18 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "In recombinant DNA technology, different target cells can be made 'competent' through three different methods: CaCl2 treatment, gene gun (biolistic), and micro-injection. There are three target cell samples: Sample A, carrot cells; Sample B, Escherichia coli cells; Sample C, rat skin cells.\n(a) Explain what is meant when a cell is competent.\n(b) Which method can be used to make the cells of each of the samples competent?\n(c) Describe each process that molecular biologists apply to induce competency in cells.",
-  "isCompetencyBased": true,
-  "competencyReason": "Matches delivery methods to three given cell samples",
+  "questionText": "In recombinant DNA technology, different target cells can be made 'competent' through three different methods: CaCl₂ treatment, gene gun (biolistic), and micro-injection. There are three target cell samples: Sample A, carrot cells; Sample B, Escherichia coli cells; Sample C, rat skin cells.\n(a) Explain what is meant when a cell is competent.\n(b) Which method can be used to make the cells of each of the samples competent?\n(c) Describe each process that molecular biologists apply to induce competency in cells.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "sourceDoc": "CBSE Learning Framework Biology 11-12",
   "solutionSteps": [
    "[1 mark] (a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane.",
-   "[1½ marks] (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl2 treatment. Sample C (animal cells): micro-injection.",
+   "[1½ marks] (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl₂ treatment. Sample C (animal cells): micro-injection.",
    "[½ mark] (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA.",
-   "[½ mark] CaCl2 treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately.",
+   "[½ mark] CaCl₂ treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately.",
    "[½ mark] Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell."
   ],
-  "finalAnswer": "(a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane. (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl2 treatment. Sample C (animal cells): micro-injection. (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA. CaCl2 treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately. Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell.",
+  "finalAnswer": "(a) A competent cell can take up foreign, hydrophilic DNA from its surroundings across its membrane. (b) Sample A (plant cells): gene gun. Sample B (bacterial cells): CaCl₂ treatment. Sample C (animal cells): micro-injection. (c) Gene gun: cells are bombarded with high-velocity micro-particles of gold or tungsten coated with DNA. CaCl₂ treatment: bacterial cells are treated with a divalent cation (calcium) and exposed to cold and high temperature alternately. Micro-injection: recombinant DNA is injected directly into the nucleus of an animal cell.",
   "notes": "CBSE Learning Framework Biology 11-12, page 268."
  },
  {
@@ -563,8 +563,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Some strains of Bacillus thuringiensis produce a protein called Bt toxin coded by cry genes in their growth phase. It can kill certain insects but not bacteria. Why does Bt toxin kill insects but not Bacillus? How does this property of Bt toxin benefit in controlling pests of crop plants? There are two crops: Cotton crop A, infested by cotton bollworm, and Maize crop B, infested by corn borer. Look at the different cry genes in the DNA of a strain of Bacillus. Which cry gene should be isolated and incorporated into cotton crop A and maize crop B to control its pest?",
-  "isCompetencyBased": true,
-  "competencyReason": "Chooses genes for two new crop cases",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "sourceDoc": "CBSE Learning Framework Biology 11-12",
   "solutionSteps": [
    "[½ mark] A: In Bacillus the Bt toxin exists as inactive crystalline protoxin, so it does not harm the bacterium.",
@@ -683,7 +683,7 @@
    "[½ mark] A well-maintained garden has its weeds and unwanted plants removed, while an uncared-for garden keeps weeds and different plants in varied abundance."
   ],
   "finalAnswer": "Rita's poorly maintained garden will have the higher species diversity. A well-maintained garden has its weeds and unwanted plants removed, while an uncared-for garden keeps weeds and different plants in varied abundance.",
-  "notes": "CBSE Learning Framework Biology 11-12, page 278. Rubric prints 0.5 + 0.5.",
+  "notes": "CBSE Learning Framework Biology 11-12, page 278. Rubric prints 0.5 + 0.5. Practice only: the stem gives no species data and a planted garden can also be rich in species, so the answer is an opinion.",
   "pinEligible": false,
   "pinNote": "key-doubtful"
  },

@@ -18,7 +18,7 @@
   "solutionSteps": [
    "[½ mark] Wuchereria bancrofti.",
    "[½ mark] Wuchereria malayi.",
-   "[1 mark] Chronic inflammation of the organs in which they live for many years, usually the lymphatic vessels of the lower limbs; deformities of the genital organs."
+   "[1 mark] Any two (½ each): inflammation of the organs in which the worms live for many years / inflammation of the lymphatic vessels of the lower limbs / deformities of the genital organs."
   ],
   "finalAnswer": "Wuchereria bancrofti. Wuchereria malayi. Chronic inflammation of the organs in which they live for many years, usually the lymphatic vessels of the lower limbs; deformities of the genital organs."
  },
@@ -64,7 +64,7 @@
    "[½ mark] (i) The number of helper T-lymphocytes falls, weakening immunity.",
    "[½ mark] (ii) Bacterium: Mycobacterium.",
    "[½ mark] Parasite: Toxoplasma.",
-   "[½ mark] (iii) Enzyme Linked Immuno-Sorbent Assay (ELISA)."
+   "[½ mark] (iii) Enzyme Linked Immuno-Sorbent Assay (ELISA). (Polymerase Chain Reaction is also accepted.)"
   ],
   "finalAnswer": "(i) The number of helper T-lymphocytes falls, weakening immunity. (ii) Bacterium: Mycobacterium. Parasite: Toxoplasma. (iii) Enzyme Linked Immuno-Sorbent Assay (ELISA)."
  },
@@ -85,12 +85,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[½ mark] Increased CO content in blood and reduced oxygen-bound haem, causing oxygen deficiency.",
-   "[½ mark] Increased incidence of cancers of lung, urinary bladder and throat.",
-   "[½ mark] Bronchitis and emphysema.",
-   "[½ mark] Coronary heart disease, gastric ulcer or raised blood pressure."
+   "[2 marks] Any four (½ each): increased CO content in blood / reduced concentration of haem-bound oxygen, causing oxygen deficiency / cancers of lung, urinary bladder or throat / bronchitis / emphysema / coronary heart disease / gastric ulcer / raised blood pressure / increased heart rate."
   ],
-  "finalAnswer": "Increased CO content in blood and reduced oxygen-bound haem, causing oxygen deficiency. Increased incidence of cancers of lung, urinary bladder and throat. Bronchitis and emphysema. Coronary heart disease, gastric ulcer or raised blood pressure."
+  "finalAnswer": "Any four: increased CO in blood, less haem-bound oxygen, cancers of lung, urinary bladder or throat, bronchitis, emphysema, coronary heart disease, gastric ulcer, raised blood pressure, increased heart rate."
  },
  {
   "id": "C12B-PYQ-2022-57-2-1-04",
@@ -105,17 +102,20 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Study the given diagrams of Biogas plants 'A' and 'B' and answer the questions that follow:\nWhich one of the two biogas plants can be used for generating gas fuel and electricity and why? Give suitable reasons in support of your answer.",
-  "isCompetencyBased": true,
-  "competencyReason": "Compares two drawn plants by their feed",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[1 mark] Biogas plant A (fed with dung slurry).",
    "[½ mark] Cow dung contains methanogens, which grow anaerobically on cellulosic material.",
-   "[½ mark] They produce large amounts of methane along with CO2 and H2."
+   "[½ mark] They produce large amounts of methane along with CO₂ and H₂."
   ],
-  "finalAnswer": "Biogas plant A (fed with dung slurry). Cow dung contains methanogens, which grow anaerobically on cellulosic material. They produce large amounts of methane along with CO2 and H2.",
+  "finalAnswer": "Biogas plant A (fed with dung slurry). Cow dung contains methanogens, which grow anaerobically on cellulosic material. They produce large amounts of methane along with CO₂ and H₂.",
   "figure": "Two biogas plants, A fed with slurry of dung and B with slurry of human excreta",
-  "figurePage": 5
+  "figurePage": 5,
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The scheme rejects plant B because human excreta is taken to have no methanogens; human gut can carry them and such plants exist (same doubt as 57/5/1 Q2)."
  },
  {
   "id": "C12B-PYQ-2022-57-2-1-06",
@@ -134,7 +134,7 @@
   "competencyReason": "Reads two solar radiation graphs",
   "session": "2022",
   "solutionSteps": [
-   "[½ mark] (i) Tropical region: Y; temperate region: X.",
+   "[½ mark] (i) Tropical region: Y; temperate region: X. (½ mark even if only one of the two is right.)",
    "[½ mark] (ii) Y will show high biological diversity.",
    "[½ mark] Its environment is less seasonal, more constant and predictable.",
    "[½ mark] It receives more solar energy, which contributes to higher productivity and diversification."
@@ -161,8 +161,7 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (i) The introduced cactus had no natural predators there.",
-   "[½ mark] (ii) Predators act as conduits for energy transfer across trophic levels and keep prey populations under control.",
-   "[½ mark] They help maintain species diversity by reducing competition among prey species."
+   "[1 mark] (ii) Any two (½ each): predators act as conduits for energy transfer across trophic levels / keep prey populations under control / help maintain species diversity by reducing competition among prey species / are prudent: if a predator over-exploits its prey, the prey becomes extinct and then the predator."
   ],
   "finalAnswer": "(i) The introduced cactus had no natural predators there. (ii) Predators act as conduits for energy transfer across trophic levels and keep prey populations under control. They help maintain species diversity by reducing competition among prey species."
  },
@@ -287,7 +286,7 @@
   "solutionSteps": [
    "[1 mark] (i) It led to the extinction of an ecologically unique assemblage of more than 200 species of cichlid fish in the lake.",
    "[1 mark] (ii) Carrot grass (Parthenium).",
-   "[1 mark] Lantana (or water hyacinth, Eichhornia)."
+   "[1 mark] Lantana (or water hyacinth, Eichhornia). (Any other correct example is accepted.)"
   ],
   "finalAnswer": "(i) It led to the extinction of an ecologically unique assemblage of more than 200 species of cichlid fish in the lake. (ii) Carrot grass (Parthenium). Lantana (or water hyacinth, Eichhornia)."
  },
@@ -304,13 +303,13 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Given below is a picture of a natural large habitat that is being continuously broken into smaller patches. This process is continuing, increasing and expanding over time due to human impact, thereby posing a great risk to the existence of species in the habitat.\n(a) Do you agree with the above statement? Give two suitable reasons in support of your answer.\n(b) Write the ecological term used for such patches formed in an original habitat.",
-  "isCompetencyBased": true,
-  "competencyReason": "Judges a claim using a pictured habitat",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (a) Yes.",
    "[½ mark] Mammals and birds that require large territories are badly affected.",
-   "[½ mark] Animals with migratory habits are affected, and their populations decline.",
+   "[½ mark] Animals with migratory habits are affected, and their populations decline. (Any other relevant reason is accepted.)",
    "[1 mark] (b) Fragments (habitat fragmentation)."
   ],
   "finalAnswer": "(a) Yes. Mammals and birds that require large territories are badly affected. Animals with migratory habits are affected, and their populations decline. (b) Fragments (habitat fragmentation).",
@@ -354,22 +353,22 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Development of recombinant DNA technology has opened gates to many breakthroughs in the fields of medicine and agriculture. This has enabled scientists to isolate, sequence and manipulate individual genes obtained from diverse living or dead cells. Given below is a diagram showing the basic steps involved in genetically modifying an organism. Study the given diagram and answer the questions that follow:\n(i) Are two different types of restriction endonucleases used, one to cut the vector DNA and another to cut the desired DNA to be cloned? Support your answer, giving reason.\n(ii) Which enzyme is used at step (X) to integrate the foreign DNA with the vector DNA?\n(iii) What is the term used for step (Y) showing multiple copies of the foreign DNA being formed in transformed E. coli?\n(iv) Draw a diagram of E. coli cloning vector pBR322 to show the following: (I) Any one restriction endonuclease site in tetracycline resistance gene (II) Any one restriction endonuclease site in ampicillin resistance gene (III) 'ori' site\n(v) What does 'rop' code for in plasmid pBR322?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a cloning flow diagram and applies it",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (i) No.",
    "[½ mark] Both are cut with the same restriction endonuclease to get complementary sticky ends, which can be joined end to end.",
    "[1 mark] (ii) DNA ligase.",
    "[1 mark] (iii) Cloning (gene cloning).",
-   "[½ mark] (iv) Diagram: circular pBR322 with a restriction site in tetR (BamH I or Sal I) and one in ampR (Pvu I or Pst I).",
+   "[½ mark] (iv) Diagram: circular pBR322 with a restriction site in tetᴿ (BamH I or Sal I) and one in ampᴿ (Pvu I or Pst I). Any two correct labels of the three asked earn the full 1 mark.",
    "[½ mark] Diagram: ori marked on the plasmid.",
    "[1 mark] (v) It codes for the proteins involved in the replication of the plasmid."
   ],
-  "finalAnswer": "(i) No. Both are cut with the same restriction endonuclease to get complementary sticky ends, which can be joined end to end. (ii) DNA ligase. (iii) Cloning (gene cloning). (iv) Diagram: circular pBR322 with a restriction site in tetR (BamH I or Sal I) and one in ampR (Pvu I or Pst I). Diagram: ori marked on the plasmid. (v) It codes for the proteins involved in the replication of the plasmid.",
+  "finalAnswer": "(i) No. Both are cut with the same restriction endonuclease to get complementary sticky ends, which can be joined end to end. (ii) DNA ligase. (iii) Cloning (gene cloning). (iv) Diagram: circular pBR322 with a restriction site in tetᴿ (BamH I or Sal I) and one in ampᴿ (Pvu I or Pst I). Diagram: ori marked on the plasmid. (v) It codes for the proteins involved in the replication of the plasmid.",
   "figure": "Steps of genetic modification: restriction enzyme on gene and plasmid, step X forming rDNA, uptake by E. coli, step Y giving many cells",
   "figurePage": 11,
-  "solutionFigure": "Circular pBR322 showing ampR with Pst I and Pvu I, tetR with BamH I and Sal I, ori and rop. Style of the NCERT Class 12 Biology Ch 9 pBR322 figure."
+  "solutionFigure": "Circular pBR322 showing ampᴿ with Pst I and Pvu I, tetᴿ with BamH I and Sal I, ori and rop. Style of the NCERT Class 12 Biology Ch 9 pBR322 figure."
  },
  {
   "id": "C12B-PYQ-2022-57-2-1-13B",

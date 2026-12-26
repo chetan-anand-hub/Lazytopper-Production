@@ -83,9 +83,9 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "(a) Define carrying capacity.\n(b) What limits the growth of organisms as seen in the graphs above?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads two given growth curves",
+  "questionText": "The population growth can be exponential (unimpeded) or logistic (competitive). These growth curves can be represented by the graphs as shown below:\n(a) Define carrying capacity.\n(b) What limits the growth of organisms as seen in the graphs above?",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 2",
   "solutionSteps": [
@@ -258,8 +258,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "The image below represents the replication of a retrovirus. In the image, steps 1- 5 depict different stages in the invasion of the retrovirus into the host cell and steps 6 - 9 show the invasion of the host DNA and the processes resulting out of it.\n(a) Why does the retrovirus need to use reverse transcriptase to infect the host genome?\n(b) What is the significance of step 7 and 8 (after the viral genome enters the host nucleus) as shown in the diagram?",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a drawn replication cycle",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 2",
   "solutionSteps": [
@@ -284,8 +284,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Diversity is seen in the living world at various levels. The distribution of biodiversity shows specific patterns that account for the species richness or paucity across the globe.\n(a) Explain, with reasons, how species diversity changes with changing latitudes.\n(b) The graph below represents species-area relationship. What does such a graph signify?",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a species-area graph",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 2",
   "solutionSteps": [
@@ -417,7 +417,7 @@
    "[1 mark] Any one: smaller fruits / poorer storage of minerals and nutrients / early or incomplete maturation, lowering quality and market value. (authored)"
   ],
   "finalAnswer": "Any one: smaller fruits / poorer storage of minerals and nutrients / early or incomplete maturation, lowering quality and market value.",
-  "notes": "No official marking scheme for this paper in the source folder; answered from NCERT."
+  "notes": "No official marking scheme for this paper in the source folder; answered from the passage printed with the question (drought escape may affect mobilisation and storage of minerals and maturation of flowers and fruits)."
  },
  {
   "id": "C12B-APQ-2021-22-T2-15B",
@@ -437,10 +437,10 @@
   "session": "2021-22",
   "sourceDoc": "CBSE Additional Practice Questions 2021-22 Term 2",
   "solutionSteps": [
-   "[1 mark] Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampR gene, so the antibiotic would not act against what carries that gene. (authored)",
+   "[1 mark] Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampᴿ gene, so the antibiotic would not act against what carries that gene. (authored)",
    "[1 mark] Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin. (authored)"
   ],
-  "finalAnswer": "Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampR gene, so the antibiotic would not act against what carries that gene. Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin.",
+  "finalAnswer": "Specimen A (with pBR322 genes) would be expected to carry ampicillin resistance from the ampᴿ gene, so the antibiotic would not act against what carries that gene. Specimen B (normal E. coli genes) has no resistance gene, so what carries those genes stays sensitive to ampicillin.",
   "pinEligible": false,
   "pinNote": "key-doubtful",
   "notes": "The stem is unclear (ampicillin acts on bacteria, not on plants). No official marking scheme for this paper in the source folder; answered from NCERT."
@@ -457,7 +457,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "The sequences amp marker and tet marker are the selectable markers in the plasmid and help in transformation and can help in differentiating the non-recombinants from the transformants. This is done using 'chromogenic substrates'.\n(a) What is the chemical basis on which the chromogenic substance act?\n(b) Explain how the substrates help in the differentiation process.\n(c) Why are such chromogenic substrates advantageous in the separation of non-recombinants and transformants?",
+  "questionText": "E. coli cloning vector pBR322 has restriction sites, site of origin and antibiotic resistant genes that make it perfect as a cloning vehicle.\nThe sequences amp marker and tet marker are the selectable markers in the plasmid and help in transformation and can help in differentiating the non-recombinants from the transformants. This is done using 'chromogenic substrates'.\n(a) What is the chemical basis on which the chromogenic substance act?\n(b) Explain how the substrates help in the differentiation process.\n(c) Why are such chromogenic substrates advantageous in the separation of non-recombinants and transformants?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",

@@ -96,8 +96,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A snapdragon plant with violet flowers was crossed with another such plant with white flowers. The F1 progeny obtained had pink flowers. Explain, in brief, the inheritance pattern seen in offsprings of F1 generation?",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies the inheritance pattern from a given cross",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2020-21",
   "solutionSteps": [
    "[1 mark] Incomplete dominance: a new intermediate phenotype between the two original phenotypes is obtained; one allele is not completely expressed over the other allele for the same trait."
@@ -284,8 +284,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Assertion: E. coli having pBR322 with DNA insert at BamHI site cannot grow in medium containing tetracycline.\nReason: Recognition site for Bam HI is present in tetᴿ region of pBR322.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies insertional inactivation to a recombinant plasmid",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2020-21",
   "options": [
    "Both assertion and reason are true, and the reason is the correct explanation of the assertion.",
@@ -375,7 +375,10 @@
    "[4 marks] Any four: i. c (preservation of natural enemies) / ii. b (malaria and yellow fever) / iii. c (they help to decrease the probability of diseases spread by vectors) / iv. c (nymph and adult) / v. c (assertion true, reason false)."
   ],
   "finalAnswer": "Any four: i. c (preservation of natural enemies) / ii. b (malaria and yellow fever) / iii. c (they help to decrease the probability of diseases spread by vectors) / iv. c (nymph and adult) / v. c (assertion true, reason false).",
-  "keyNote": "Official CBSE key differs: (i) is printed as 'a. Preservation of natural enemies'; that text is option c."
+  "keyNote": "Official CBSE key differs: (i) is printed as 'a. Preservation of natural enemies'; that text is option c.",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "Part (i): option b (import and release of natural enemies) is also an accepted approach to biological control, so two options are defensible."
  },
  {
   "id": "C12B-SQP-2020-21-16",
@@ -435,8 +438,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Karyotype of a child shows trisomy of chromosome number 21. Identify the disorder and state the symptoms which are likely to be exhibited in this case.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a disorder from a karyotype finding",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2020-21",
   "solutionSteps": [
    "[½ mark] Down's syndrome.",
@@ -660,17 +663,17 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "How would you find out the genotype of a pea plant with violet flowers? Explain with the help of Punnett squares showing crosses.",
-  "isCompetencyBased": true,
-  "competencyReason": "Designs a test cross for an unknown genotype",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2020-21",
   "solutionSteps": [
-   "[1 mark] Test cross: cross the violet-flowered plant with a white-flowered (homozygous recessive, vv) plant. (authored)",
-   "[1 mark] If it is homozygous (VV × vv), gametes V and v give all Vv: every offspring violet. (authored)",
-   "[1 mark] If it is heterozygous (Vv × vv), gametes V, v and v give Vv and vv: violet : white = 1 : 1. (authored)"
+   "[1 mark] (a) Diagram: test cross with a white-flowered homozygous recessive (ww) plant; if the violet plant is WW: Punnett square WW × ww, gametes W, W and w, w, all four cells Ww.",
+   "[1 mark] (b) Diagram: if the violet plant is Ww: Punnett square Ww × ww, gametes W, w and w, w, cells Ww, Ww, ww, ww.",
+   "[½ mark] Result: all flowers violet in the first cross; half violet and half white (1 : 1) in the second.",
+   "[½ mark] Interpretation: all violet offspring show that the unknown plant is homozygous dominant (WW); 1 : 1 shows that it is heterozygous (Ww)."
   ],
-  "finalAnswer": "Test cross: cross the violet-flowered plant with a white-flowered (homozygous recessive, vv) plant. If it is homozygous (VV × vv), gametes V and v give all Vv: every offspring violet. If it is heterozygous (Vv × vv), gametes V, v and v give Vv and vv: violet : white = 1 : 1.",
-  "solutionFigure": "Two Punnett squares: VV × vv giving all Vv; Vv × vv giving Vv, Vv, vv, vv (NCERT Class 12 Biology Ch 4 test cross figure).",
-  "notes": "The scheme PDF has no text for this answer (drawing only); steps are ours."
+  "finalAnswer": "Do a test cross with a white-flowered (ww) plant. All offspring violet: the plant is WW. Violet : white = 1 : 1: the plant is Ww.",
+  "solutionFigure": "NCERT Class 12 Biology Ch 4 \"Diagrammatic representation of a test cross\": two Punnett squares, WW × ww giving all Ww and Ww × ww giving Ww, Ww, ww, ww."
  },
  {
   "id": "C12B-SQP-2020-21-28",
@@ -709,8 +712,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A farmer noticed that nematode infection in tobacco plants has resulted in the reduction in the yield. Suggest a strategy which provides cellular defense for providing resistance to this pest. Explain the technique.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies RNA interference to a farm problem",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2020-21",
   "solutionSteps": [
    "[½ mark] Strategy: RNA interference (RNAi), a method of cellular defence.",
@@ -761,8 +764,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "The following figure shows a foetus within the uterus. On the basis of the given figure, answer the questions that follow:\n(a) In the above figure, choose and name the correct part (A, B, C or D) that act as a temporary endocrine gland and substantiate your answer. Why is it also called the functional junction?\n(b) Mention the role of B in the development of the embryo.\n(c) Name the fluid surrounding the developing embryo. How is it misused for sex-determination?",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies parts from a diagram of the foetus",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2020-21",
   "solutionSteps": [
    "[3 marks] (a) A, placenta: it acts as an endocrine tissue producing hCG, hPL, oestrogens, progestogens etc.; it is called the functional junction because it facilitates supply of oxygen and nutrients to the embryo and removes carbon dioxide and excretory wastes.",

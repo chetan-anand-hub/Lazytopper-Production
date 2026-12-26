@@ -16,12 +16,10 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[½ mark] Microsporum.",
-   "[½ mark] Trichophyton (or Epidermophyton).",
-   "[½ mark] Dry, scaly lesions on the skin, nails or scalp.",
-   "[½ mark] Intense itching."
+   "[1 mark] Any two (½ each): Microsporum / Trichophyton / Epidermophyton.",
+   "[1 mark] Any two symptoms (½ each): dry lesions / scaly lesions on parts of the body such as skin, nails and scalp / intense itching."
   ],
-  "finalAnswer": "Microsporum. Trichophyton (or Epidermophyton). Dry, scaly lesions on the skin, nails or scalp. Intense itching."
+  "finalAnswer": "Any two of Microsporum, Trichophyton, Epidermophyton. Any two of dry lesions, scaly lesions on skin, nails or scalp, intense itching."
  },
  {
   "id": "C12B-PYQ-2022-57-5-1-02",
@@ -42,9 +40,9 @@
   "solutionSteps": [
    "[1 mark] No.",
    "[½ mark] Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack.",
-   "[½ mark] These grow anaerobically on cellulosic material and produce methane with CO2 and H2."
+   "[½ mark] These grow anaerobically on cellulosic material and produce methane with CO₂ and H₂."
   ],
-  "finalAnswer": "No. Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack. These grow anaerobically on cellulosic material and produce methane with CO2 and H2.",
+  "finalAnswer": "No. Cow dung contains methanogens such as Methanobacterium, which human excreta is taken to lack. These grow anaerobically on cellulosic material and produce methane with CO₂ and H₂.",
   "pinEligible": false,
   "pinNote": "key-doubtful",
   "notes": "The scheme says methanogens are absent from human excreta; human gut can carry methanogens and human excreta is used in some biogas plants."
@@ -88,12 +86,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[½ mark] Drop in academic performance and unexplained absence from school or college.",
-   "[½ mark] Lack of interest in personal hygiene, withdrawal and isolation.",
-   "[½ mark] Aggressive, rebellious behaviour and deteriorating relations with family and friends.",
-   "[½ mark] Change in sleeping and eating habits and loss of interest in hobbies."
+   "[2 marks] Any four (½ each): drop in academic performance / unexplained absence from school or college / lack of interest in personal hygiene / withdrawal / isolation / depression / fatigue / aggressive and rebellious behaviour / deteriorating relationships with family and friends / loss of interest in hobbies / change in sleeping and eating habits / fluctuations in weight or appetite / stealing / mental or financial stress / any other relevant point."
   ],
-  "finalAnswer": "Drop in academic performance and unexplained absence from school or college. Lack of interest in personal hygiene, withdrawal and isolation. Aggressive, rebellious behaviour and deteriorating relations with family and friends. Change in sleeping and eating habits and loss of interest in hobbies."
+  "finalAnswer": "Any four: drop in academic performance, unexplained absence, lack of interest in hygiene, withdrawal, isolation, depression, fatigue, aggressive behaviour, poor relations with family and friends, loss of interest in hobbies, change in sleeping and eating habits."
  },
  {
   "id": "C12B-PYQ-2022-57-5-1-04",
@@ -108,8 +103,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Study the given diagram of Sewage Treatment Plant (S.T.P.) and answer the questions that follow:\n(a) Which one of the two 'S.T.P.' (A) or (B) will be more effective in treating the human excreta in the municipal waste?\n(b) Write the steps followed in carrying the treatment of the sewage in step (Z), once the BOD of sewage is reduced significantly till it is passed on to the \"anaerobic sludge digesters\".",
-  "isCompetencyBased": true,
-  "competencyReason": "Judges two drawn treatment plant designs",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (a) S.T.P. (B).",
@@ -161,11 +156,11 @@
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (i) The larger and competitively superior barnacle Balanus dominates the intertidal area.",
-   "[½ mark] It excludes the smaller barnacle Chthamalus from that zone.",
+   "[½ mark] It excludes the smaller barnacle Chathamalus from that zone.",
    "[½ mark] (ii) Herbivores.",
    "[½ mark] Plants."
   ],
-  "finalAnswer": "(i) The larger and competitively superior barnacle Balanus dominates the intertidal area. It excludes the smaller barnacle Chthamalus from that zone. (ii) Herbivores. Plants."
+  "finalAnswer": "(i) The larger and competitively superior barnacle Balanus dominates the intertidal area. It excludes the smaller barnacle Chathamalus from that zone. (ii) Herbivores. Plants."
  },
  {
   "id": "C12B-PYQ-2022-57-5-1-07",
@@ -277,8 +272,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Given below is a 'pie chart' representing the global biodiversity: proportionate number of species of major taxa (Vertebrates).\n(i) Identify (X) and (Y) in the given 'pie chart'.\n(ii) \"Extinction of species across taxa are not random.\" Which group amongst the vertebrates is more vulnerable to extinction.\n(iii) Give one example each of recent extinctions of species in Russia, Mauritius and Australia.",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads taxa from a pie chart",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[½ mark] (i) X is fishes.",
@@ -286,7 +281,7 @@
    "[½ mark] (ii) Amphibians.",
    "[½ mark] (iii) Russia: Steller's sea cow.",
    "[½ mark] Mauritius: dodo.",
-   "[½ mark] Australia: thylacine."
+   "[½ mark] Australia: thylacine. (Any other correct example is accepted.)"
   ],
   "finalAnswer": "(i) X is fishes. Y is amphibians. (ii) Amphibians. (iii) Russia: Steller's sea cow. Mauritius: dodo. Australia: thylacine.",
   "figure": "Pie chart of vertebrate species with sectors X, Mammals, Z, Y and others",
@@ -337,7 +332,7 @@
    "[1 mark] (a) A high degree of endemism.",
    "[1 mark] High levels of species richness.",
    "[½ mark] (b) Western Ghats.",
-   "[½ mark] Himalaya (or Indo-Burma)."
+   "[½ mark] Himalaya (or Indo-Burma). (Any two of Western Ghats, Himalaya, Indo-Burma.)"
   ],
   "finalAnswer": "(a) A high degree of endemism. High levels of species richness. (b) Western Ghats. Himalaya (or Indo-Burma)."
  },
@@ -353,7 +348,7 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "Cloning of genes, play a very significant role in genetic engineering, helping the transfer of desirable foreign genes into different hosts. The scientists, to make this process easier and effective are creating engineered vectors in such a way that they help easy linking of foreign DNA and selection of recombinants from non recombinants. 'pBR322' is one such engineered vectors developed by scientists. A diagram of an engineered vector pBR322 is given below:\n(i) Name the host for this cloning vector.\n(ii) Identify 'Rop' and 'Ori' in the diagram from 'U', 'V', 'W', 'X', 'Y' and 'Z'. Write their functions.\n(iii) Draw the fragments that will be formed by the action of 'Z' (marked in the diagram) on the specific site of the DNA segment given below:\n5' --- GTACGAATTCCTGA---3'\n3'---CATGCTTAAGGACT---5'",
+  "questionText": "Cloning of genes, play a very significant role in genetic engineering, helping the transfer of desirable foreign genes into different hosts. The scientists, to make this process easier and effective are creating engineered vectors in such a way that they help easy linking of foreign DNA and selection of recombinants from non recombinants. 'pBR322' is one such engineered vectors developed by scientists. A diagram of an engineered vector pBR322 is given below:\n(i) Name the host for this cloning vector.\n(ii) Identify 'Rop' and 'Ori' in the diagram from 'U', 'V', 'W', 'X', 'Y' and 'Z'. Write their functions.\n(iii) Draw the fragments that will be formed by the action of 'Z' (marked in the diagram) on the specific site of the DNA segment given below:\n5′ --- GTACGAATTCCTGA---3′\n3′---CATGCTTAAGGACT---5′",
   "isCompetencyBased": true,
   "competencyReason": "Applies vector map and a restriction cut to a sequence",
   "session": "2022",
@@ -361,13 +356,13 @@
    "[1 mark] (i) Escherichia coli.",
    "[1 mark] (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid.",
    "[1 mark] Ori is 'U'; replication starts here and it controls the copy number of the linked DNA.",
-   "[1 mark] (iii) Z is EcoR I; one fragment is 5'-GTACG-3' paired with 3'-CATGCTTAA-5'.",
-   "[1 mark] The other is 5'-AATTCCTGA-3' paired with 3'-GGACT-5'."
+   "[1 mark] (iii) Z is EcoR I; one fragment is 5′-GTACG-3′ paired with 3′-CATGCTTAA-5′.",
+   "[1 mark] The other is 5′-AATTCCTGA-3′ paired with 3′-GGACT-5′."
   ],
-  "finalAnswer": "(i) Escherichia coli. (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid. Ori is 'U'; replication starts here and it controls the copy number of the linked DNA. (iii) Z is EcoR I; one fragment is 5'-GTACG-3' paired with 3'-CATGCTTAA-5'. The other is 5'-AATTCCTGA-3' paired with 3'-GGACT-5'.",
+  "finalAnswer": "(i) Escherichia coli. (ii) Rop is 'W'; it codes for the proteins involved in replication of the plasmid. Ori is 'U'; replication starts here and it controls the copy number of the linked DNA. (iii) Z is EcoR I; one fragment is 5′-GTACG-3′ paired with 3′-CATGCTTAA-5′. The other is 5′-AATTCCTGA-3′ paired with 3′-GGACT-5′.",
   "figure": "pBR322 with sites and genes lettered U, V, W, X, Y and Z",
   "figurePage": 13,
-  "solutionFigure": "The two EcoR I fragments with sticky ends: 5'-GTACG / 3'-CATGCTTAA and 5'-AATTCCTGA / 3'-GGACT, as in the NCERT Class 12 Biology Ch 9 restriction enzyme figure."
+  "solutionFigure": "The two EcoR I fragments with sticky ends: 5′-GTACG / 3′-CATGCTTAA and 5′-AATTCCTGA / 3′-GGACT, as in the NCERT Class 12 Biology Ch 9 restriction enzyme figure."
  },
  {
   "id": "C12B-PYQ-2022-57-5-1-13B",
@@ -382,8 +377,8 @@
   "difficulty": "Hard",
   "bloomSkill": "Analysing",
   "questionText": "RNA interference (RNAi) holds great potential as a therapeutic agent for the treatment of human diseases and as biocontrol agents in controlling pests in the field of agriculture. An experiment was carried to study the use of 'RNAi' for the potential treatment of disorders of cholesterol metabolism. Some people possess genetic mutations with elevated levels of ApoB gene which predisposes them to coronary artery diseases. Lowering the amount of ApoB can reduce the number of lipoproteins and lower the blood cholesterol. Tracy Zimmerman and her colleagues used RNAi in 2006 to reduce the level of ApoB in non human primates Cynomolgus monkeys. One group of monkeys were given RNAi treatment (small interfering RNAs, SiRNAs) (doses 1 mg/kg SiRNAs), second group of monkeys were given RNAi treatment (doses 2.5 mg/kg SiRNAs) and third group of monkeys were injected with saline. The results of the study are depicted in the graph below:\n(i) How does the treatment with 2.5 mg/kg brings an effect on cholesterol metabolism when compared from 24 hours and 144 hours.\n(ii) Write any two natural sources from where dsRNA molecule could be obtained for silencing the specific mRNA.\n(iii) How is RNAi used in controlling the infection on the roots of tobacco plants by the nematode Meloidogyne incognitia.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets trial data and applies RNAi",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (i) Serum cholesterol falls considerably more at 144 hours than at 24 hours.",

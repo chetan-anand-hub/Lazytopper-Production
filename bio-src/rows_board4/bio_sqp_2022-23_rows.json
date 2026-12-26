@@ -12,8 +12,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "An infertile couple was advised to undergo In vitro fertilization by the doctor. Out of the options given below, select the correct stage for transfer to the fallopian tube for successful results?",
-  "isCompetencyBased": true,
-  "competencyReason": "Chooses the stage for transfer in a given couple's treatment",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "options": [
    "Zygote only",
@@ -152,8 +152,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Which of the following water samples in the table given below, will have a higher concentration of organic matter?\nWater Sample | Level of pollution | Value of BOD",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a table of BOD values",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "options": [
    "High pollution, high BOD",
@@ -194,7 +194,7 @@
    "[1 mark] The insert at BamH1 inactivates tetᴿ while ampᴿ stays intact: no growth on tetracycline, growth on ampicillin. (authored)"
   ],
   "finalAnswer": "No growth | Growth",
-  "figure": "Map of plasmid pBR322 showing ampR, tetR, ori, rop and the BamH I site",
+  "figure": "Map of plasmid pBR322 showing ampᴿ, tetᴿ, ori, rop and the BamH I site",
   "figurePage": 3
  },
  {
@@ -238,8 +238,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Sea Anemone gets attached to the surface of the hermit crab. The kind of population interaction exhibited in this case is",
-  "isCompetencyBased": true,
-  "competencyReason": "Names the interaction in a given example",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "options": [
    "amensalism.",
@@ -325,8 +325,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Assertion: When white eyed, yellow bodied Drosophila females were hybridized with red eyed, brown-bodied males; and F1 progeny was intercrossed, F2 ratio deviated from 9 : 3 : 3 : 1.\nReason: When two genes in a dihybrid are on the same chromosome, the proportion of parental gene combinations is much higher than the non-parental type.",
-  "isCompetencyBased": true,
-  "competencyReason": "Explains a given experimental deviation",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "options": [
    "Both A and R are true and R is the correct explanation of A.",
@@ -349,7 +349,7 @@
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
-  "format": "MCQ",
+  "format": "AR",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "Given below is the Age Pyramid of population in one of the states in India as per 2011 census. It depicts the male population on the left hand side, female population on the right hand side, newborns towards the base and gradually increasing age groups as we move from base to the top, with the oldest population at the top. Study this pyramid and comment upon the appropriateness of the Assertion and the Reason.\nAssertion: It is a stable population.\nReason: The pre-reproductive and reproductive individuals are almost in equal numbers and the post-reproductive individuals are relatively fewer.",
@@ -383,8 +383,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In the figure given below, parts A and B show the level of hormones which influence the menstrual cycle. Study the figure and answer the questions that follow:\n(a) Name the organs which secrete the hormones represented in parts A and B.\n(b) State the impact of the hormones in part B on the uterus of the human female during 6 to 15 days of menstrual cycle?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads hormone curves from a graph",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "solutionSteps": [
    "[½ mark] (a) A: pituitary gland.",
@@ -408,11 +408,11 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "A true breeding pea plant, homozygous dominant for inflated green pods is crossed with another pea plant with constricted yellow pods (ffgg). With the help of punnett square show the above cross and mention the results obtained phenotypically and genotypically in F1 generation?",
-  "isCompetencyBased": true,
-  "competencyReason": "Works out a given dihybrid cross",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "solutionSteps": [
-   "[1 mark] Punnett square: FFGG (gamete FG) × ffgg (gamete fg) → FfGg. (authored)",
+   "[1 mark] Punnett square: FFGG (gamete FG) × ffgg (gamete fg) → FfGg.",
    "[½ mark] Phenotype: all inflated green pods.",
    "[½ mark] Genotype: FfGg."
   ],
@@ -528,9 +528,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "solutionSteps": [
-   "[1 mark] (a) Corn: wind; numerous flowers packed in an inflorescence, and the tassels (stigma and style) wave in the wind to trap pollen.",
-   "[1 mark] (b) Water hyacinth: insects or wind; the flowers emerge above the level of water.",
-   "[1 mark] (c) Vallisneria: water; the female flower reaches the surface by the long stalk and the male flowers or pollen grains released on the surface are carried passively by water currents to the female flowers."
+   "[1 mark] (a) Corn: wind; numerous flowers packed in an inflorescence, and the tassels (stigma and style) wave in the wind to trap pollen. (½ agent + ½ adaptation)",
+   "[1 mark] (b) Water hyacinth: insects or wind; the flowers emerge above the level of water. (½ agent + ½ adaptation)",
+   "[1 mark] (c) Vallisneria: water; the female flower reaches the surface by the long stalk and the male flowers or pollen grains released on the surface are carried passively by water currents to the female flowers. (½ agent + ½ adaptation)"
   ],
   "finalAnswer": "(a) Corn: wind; numerous flowers packed in an inflorescence, and the tassels (stigma and style) wave in the wind to trap pollen. (b) Water hyacinth: insects or wind; the flowers emerge above the level of water. (c) Vallisneria: water; the female flower reaches the surface by the long stalk and the male flowers or pollen grains released on the surface are carried passively by water currents to the female flowers."
  },
@@ -579,14 +579,13 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022-23",
   "solutionSteps": [
-   "[½ mark] An antibody has four polypeptide chains, two long heavy (H) and two short light (L) chains, arranged in a Y shape, written H₂L₂.",
-   "[½ mark] (b) Diagram: antibody molecule with the light chain labelled.",
-   "[½ mark] Labelled heavy chain.",
-   "[½ mark] Types: IgA, IgM, IgE, IgG (all four).",
+   "[½ mark] Diagram: Y-shaped antibody molecule (H₂L₂: four polypeptide chains, two long heavy and two short light chains) with antigen binding sites, light chain labelled.",
+   "[½ mark] Labels: heavy chain.",
+   "[1 mark] Types: IgA, IgM, IgE, IgG (1 mark only when all four are stated).",
    "[½ mark] IgA: secreted in the milk of a lactating mother to protect the infant.",
    "[½ mark] IgE: protects from allergens."
   ],
-  "finalAnswer": "An antibody has four polypeptide chains, two long heavy (H) and two short light (L) chains, arranged in a Y shape, written H₂L₂. (b) Diagram: antibody molecule with the light chain labelled. Labelled heavy chain. Types: IgA, IgM, IgE, IgG (all four). IgA: secreted in the milk of a lactating mother to protect the infant. IgE: protects from allergens.",
+  "finalAnswer": "Y-shaped molecule H₂L₂ with two heavy and two light chains (labelled diagram). Types: IgA, IgM, IgE, IgG. IgA: secreted in the milk of a lactating mother to protect the infant. IgE: protects from allergens.",
   "solutionFigure": "NCERT Class 12 Biology Ch 7 structure of an antibody molecule: two heavy chains, two light chains, antigen binding site, disulphide bonds."
  },
  {
@@ -614,7 +613,7 @@
    "[½ mark] (b) Rupture of RBCs releases a toxic substance, haemozoin, responsible for the chill and high fever. "
   ],
   "finalAnswer": "(a) A female Anopheles biting an infected person takes in the parasite as gametocytes. Fertilisation and development take place in the gut of the mosquito. Sporozoites are formed and stored in the salivary glands until transferred to a human. In humans the sporozoites reach the liver and reproduce asexually. They burst the cells and are released to infect RBCs, where gametocytes develop. (b) Rupture of RBCs releases a toxic substance, haemozoin, responsible for the chill and high fever. ",
-  "notes": "The scheme's marks add to 3 with part (b) at ½."
+  "notes": "The scheme's marks add to 3 with part (b) at ½. Scheme: a labelled diagram explaining the mentioned stages can also be considered."
  },
  {
   "id": "C12B-SQP-2022-23-27",
@@ -681,11 +680,12 @@
   "competencyReason": "Interprets a given pedigree chart",
   "session": "2022-23",
   "solutionSteps": [
-   "[1 mark] (a) X-linked recessive trait.",
+   "[½ mark] (a) X-linked.",
+   "[½ mark] Recessive trait.",
    "[1 mark] (b) 100%.",
-   "[2 marks] (c) 1: XY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XᶜX (female). OR (c) The female child is less likely to get the trait: she gets it only if the mother is at least a carrier and the father is affected."
+   "[2 marks] (c) 1: XY or XᶜY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XX (female). OR (c) The female child is less likely to get the trait (1 mark); she gets it only if the mother is at least a carrier and the father is affected (1 mark)."
   ],
-  "finalAnswer": "(a) X-linked recessive trait. (b) 100%. (c) 1: XY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XᶜX (female). OR (c) The female child is less likely to get the trait: she gets it only if the mother is at least a carrier and the father is affected.",
+  "finalAnswer": "(a) X-linked recessive trait. (b) 100%. (c) 1: XY or XᶜY (male), 2: XᶜXᶜ (female), 3: XᶜY (male), 4: XX (female). OR (c) The female child is less likely to get the trait: she gets it only if the mother is at least a carrier and the father is affected.",
   "figure": "Pedigree over generations I to IV with a key for carrier male, affected male, normal male, carrier female, affected female and normal female",
   "figurePage": 8,
   "pinEligible": false,
@@ -693,7 +693,7 @@
   "notes": "The chart's key draws 'carrier males', which cannot exist for an X-linked trait."
  },
  {
-  "id": "C12B-SQP-2022-23-30",
+  "id": "C12B-SQP-2022-23-30A",
   "source": "sqp",
   "qNo": "Q30",
   "chapter": "Chapter-7: Human Health and Diseases",
@@ -704,16 +704,42 @@
   "format": "CASE",
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
-  "questionText": "The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/ minute.\n(a) With reference to the above graph explain the concentration of nicotine in blood at 10 minutes.\n(b) How will this affect the concentration of carbon monoxide and haembound oxygen at 10 minutes?\n(c) How does cigarette smoking result in high blood pressure and increase in heart rate?\nOR\n(c) How does cigarette smoking result in lung cancer and emphysema?",
+  "questionText": "The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/ minute.\n(a) With reference to the above graph explain the concentration of nicotine in blood at 10 minutes.\n(b) How will this affect the concentration of carbon monoxide and haembound oxygen at 10 minutes?\n(c) How does cigarette smoking result in high blood pressure and increase in heart rate?",
   "isCompetencyBased": true,
   "competencyReason": "Reads a graph of nicotine concentration",
   "session": "2022-23",
   "solutionSteps": [
    "[1 mark] (a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes.",
    "[1 mark] (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen.",
-   "[2 marks] (c) Nicotine stimulates the adrenal gland to release adrenaline / nor-adrenaline into the blood, raising blood pressure and heart rate. OR Carcinogens in tobacco smoke are the major cause of lung cancer (1 mark); smoke irritates the air passages, causing mucus and cough, and the air spaces enlarge, losing surface area / elasticity, which makes breathing difficult (emphysema) (1 mark)."
+   "[2 marks] (c) Nicotine stimulates the adrenal gland to release adrenaline / nor-adrenaline into the blood, raising blood pressure and heart rate."
   ],
-  "finalAnswer": "(a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes. (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen. (c) Nicotine stimulates the adrenal gland to release adrenaline / nor-adrenaline into the blood, raising blood pressure and heart rate. OR Carcinogens in tobacco smoke are the major cause of lung cancer (1 mark); smoke irritates the air passages, causing mucus and cough, and the air spaces enlarge, losing surface area / elasticity, which makes breathing difficult (emphysema) (1 mark).",
+  "finalAnswer": "(a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes. (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen. (c) Nicotine stimulates the adrenal gland to release adrenaline / nor-adrenaline into the blood, raising blood pressure and heart rate.",
+  "figure": "Line graph 'Smoking Cigarette': nicotine in blood against time 1 to 15 minutes, peaking at 10 minutes",
+  "figurePage": 9
+ },
+ {
+  "id": "C12B-SQP-2022-23-30B",
+  "source": "sqp",
+  "qNo": "Q30",
+  "chapter": "Chapter-7: Human Health and Diseases",
+  "subtopic": "Adolescence, drug and alcohol abuse",
+  "inSyllabus2026_27": true,
+  "section": "D",
+  "marks": 4,
+  "format": "CASE",
+  "difficulty": "Medium",
+  "bloomSkill": "Analysing",
+  "questionText": "The data below shows the concentration of nicotine smoked by a smoker taking 10 puffs/ minute.\n(a) With reference to the above graph explain the concentration of nicotine in blood at 10 minutes.\n(b) How will this affect the concentration of carbon monoxide and haembound oxygen at 10 minutes?\n(c) How does cigarette smoking result in lung cancer and emphysema?",
+  "isCompetencyBased": true,
+  "competencyReason": "Reads a graph of nicotine concentration",
+  "session": "2022-23",
+  "solutionSteps": [
+   "[1 mark] (a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes.",
+   "[1 mark] (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen.",
+   "[1 mark] (c) Chemical carcinogens in tobacco smoke are the major cause of lung cancer.",
+   "[1 mark] Smoke irritates the air passages of the lungs, causing mucus and cough; the air spaces enlarge / surface area is reduced / they lose their elasticity (any one), so breathing is difficult: emphysema."
+  ],
+  "finalAnswer": "(a) Nicotine concentration increases steadily to its maximum of 45 mg/cm³ at 10 minutes. (b) Carbon monoxide concentration increases, reducing the concentration of haem-bound oxygen. (c) Chemical carcinogens in tobacco smoke are the major cause of lung cancer. Smoke irritates the air passages of the lungs, causing mucus and cough; the air spaces enlarge / surface area is reduced / they lose their elasticity (any one), so breathing is difficult: emphysema.",
   "figure": "Line graph 'Smoking Cigarette': nicotine in blood against time 1 to 15 minutes, peaking at 10 minutes",
   "figurePage": 9
  },
@@ -849,12 +875,12 @@
   "session": "2022-23",
   "solutionSteps": [
    "[1 mark] (a) Species III is least susceptible.",
-   "[2 marks] (b) The protoxin is converted into an active form in the gut, where the alkaline pH solubilises the toxin crystals; the activated toxin binds to midgut epithelial cells and creates pores causing swelling, lysis and death of the insect.",
+   "[2 marks] (b) Species I (least leaf area damaged, most alkaline gut; the scheme does not name it). The protoxin is converted into an active form in the gut, where the alkaline pH solubilises the toxin crystals; the activated toxin binds to midgut epithelial cells and creates pores causing swelling, lysis and death of the insect.",
    "[2 marks] (c) Species I and II have an alkaline gut pH that solubilises the protoxin crystals and activates them; Species III has an acidic gut, so the protoxin stays inactive and does no harm."
   ],
-  "finalAnswer": "(a) Species III is least susceptible. (b) The protoxin is converted into an active form in the gut, where the alkaline pH solubilises the toxin crystals; the activated toxin binds to midgut epithelial cells and creates pores causing swelling, lysis and death of the insect. (c) Species I and II have an alkaline gut pH that solubilises the protoxin crystals and activates them; Species III has an acidic gut, so the protoxin stays inactive and does no harm.",
+  "finalAnswer": "(a) Species III is least susceptible. (b) Species I: alkaline gut pH solubilises and activates the toxin, which makes pores in the midgut epithelium and kills the insect. (c) Species I and II have an alkaline gut that activates the protoxin; the acidic gut of Species III leaves it inactive.",
   "figure": "Horizontal bar graph of leaf area damaged (mm²) by Species I, II and III on maize from fields A to E",
   "figurePage": 11,
-  "notes": "The scheme names no 'most susceptible' species in (b)."
+  "notes": "The scheme names no 'most susceptible' species in (b); Species I is read from the graph and the gut pH."
  }
 ]

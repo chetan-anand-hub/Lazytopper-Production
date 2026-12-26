@@ -16,10 +16,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[1 mark] A vaccine makes the body produce its own antibodies (active immunity), whereas an antitoxin supplies preformed antibodies (passive immunity).",
-   "[1 mark] A vaccine response takes time but forms memory cells and is long lasting, whereas an antitoxin acts quickly but only once."
+   "[2 marks] Any two differences (1 each): vaccine: the body makes its own antibodies in response to a weakened antigen; antitoxin: preformed antibodies are injected / vaccine: the response takes some time; antitoxin: a quick response / vaccine: memory cells form and it is long lasting; antitoxin: a one-time response / vaccine: active immunity; antitoxin: passive immunity."
   ],
-  "finalAnswer": "A vaccine makes the body produce its own antibodies (active immunity), whereas an antitoxin supplies preformed antibodies (passive immunity). A vaccine response takes time but forms memory cells and is long lasting, whereas an antitoxin acts quickly but only once."
+  "finalAnswer": "A vaccine makes the body form its own antibodies (active immunity), takes time and leaves lasting memory; an antitoxin supplies preformed antibodies (passive immunity), acts at once and only once."
  },
  {
   "id": "C12B-PYQ-2022-57-4-1-02",
@@ -61,8 +60,7 @@
   "session": "2022",
   "solutionSteps": [
    "[1 mark] Baculoviruses (Nucleopolyhedrovirus).",
-   "[½ mark] They are species-specific, narrow spectrum insecticides with no harm to plants, vertebrates or non-target insects.",
-   "[½ mark] Beneficial insects are conserved, which helps integrated pest management in ecologically sensitive areas."
+   "[1 mark] Any two (½ each): species-specific / narrow spectrum insecticidal application / no negative impact on plants, vertebrates or non-target insects / help conserve beneficial insects / useful in integrated pest management / useful in ecologically sensitive areas."
   ],
   "finalAnswer": "Baculoviruses (Nucleopolyhedrovirus). They are species-specific, narrow spectrum insecticides with no harm to plants, vertebrates or non-target insects. Beneficial insects are conserved, which helps integrated pest management in ecologically sensitive areas."
  },
@@ -178,10 +176,9 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[1 mark] Decreased birth rate, for example through use of contraceptives, since fewer individuals are added.",
-   "[1 mark] Increased mortality (such as from an epidemic) or emigration, since more individuals are removed."
+   "[2 marks] Any two reasons (1 each): increased emigration / increased mortality / decreased birth rate / use of contraceptives / spread of an epidemic / any other relevant reason. (The scheme also accepts reasons for other organisms: deforestation, less food, predation pressure, adverse weather, competition.)"
   ],
-  "finalAnswer": "Decreased birth rate, for example through use of contraceptives, since fewer individuals are added. Increased mortality (such as from an epidemic) or emigration, since more individuals are removed."
+  "finalAnswer": "Any two: decreased birth rate (use of contraceptives), increased mortality (such as an epidemic), increased emigration."
  },
  {
   "id": "C12B-PYQ-2022-57-4-1-07",
@@ -273,7 +270,7 @@
    "[1 mark] Dried spores of Bacillus thuringiensis, sold in sachets, are mixed with water and sprayed on vulnerable plants.",
    "[1 mark] Insect larvae that eat the leaves ingest the toxin and die, while other insects are not harmed.",
    "[½ mark] Brassica.",
-   "[½ mark] Fruit trees."
+   "[½ mark] Fruit trees. (Also accepted: the Bt toxin gene is introduced into plants and insects die if they eat them, with Bt rice, cotton, tomato, potato or soyabean as examples.)"
   ],
   "finalAnswer": "Dried spores of Bacillus thuringiensis, sold in sachets, are mixed with water and sprayed on vulnerable plants. Insect larvae that eat the leaves ingest the toxin and die, while other insects are not harmed. Brassica. Fruit trees."
  },
@@ -342,7 +339,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[1 mark] (a) Reverse Transcription Polymerase Chain Reaction.",
+   "[1 mark] (a) Reverse Transcriptase Polymerase Chain Reaction (Real Time Polymerase Chain Reaction is also accepted; the scheme gives this mark for attempting the question).",
    "[½ mark] (b) Denaturation: the DNA strands are separated by heating.",
    "[½ mark] Annealing: two primers bind to complementary regions of the DNA.",
    "[½ mark] Extension: a thermostable polymerase (Taq) extends the primers.",
@@ -390,18 +387,18 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Gene of interest/alien gene is introduced by a cloning vector into a host cell to bring about a desired phenotypic expression in a host cell. The cloning vectors used are plasmid and bacteriophages. Biotechnologists in their labs, for desired results engineered specialised cloning vectors. One such vector is pBR322. Study the diagram carefully and answer the questions that follow.\n(i) What do 'EcoR I', 'BamH I' and 'Hind III' represent? State their functions.\n(ii) Identify the gene you would select for the role of a selectable marker in pBR322. Explain why.\n(iii) Write the property/characteristic of plasmid and bacteriophage that makes them efficient cloning vectors.\n(iv) Biotechnologists always insert 'ori' gene in their engineered cloning vector. Justify the statement.\n(v) Will the experiment be successful if the alien DNA is ligated at Hind III restriction site? Give reason in support of your answer.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies vector features to a drawn plasmid",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
    "[1 mark] (i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences.",
-   "[1 mark] (ii) ampR or tetR, because it helps identify and select transformants and eliminate non-transformants.",
-   "[1 mark] (iii) They can replicate within bacterial cells independently of the chromosomal DNA.",
+   "[1 mark] (ii) ampᴿ or tetᴿ, because it helps identify and select transformants and eliminate non-transformants.",
+   "[1 mark] (iii) Any one: they replicate within bacterial cells independently of the control of chromosomal DNA / high copy number per cell / can carry the desirable gene into a large number of copies / presence of a selectable marker / cloning sites / ori.",
    "[1 mark] (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA.",
    "[1 mark] (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants."
   ],
-  "finalAnswer": "(i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences. (ii) ampR or tetR, because it helps identify and select transformants and eliminate non-transformants. (iii) They can replicate within bacterial cells independently of the chromosomal DNA. (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA. (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants.",
-  "figure": "pBR322 showing EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu II, Pst I, Pvu I, ampR, tetR, ori and rop",
+  "finalAnswer": "(i) They are restriction endonuclease recognition sites; the enzymes act as molecular scissors, cutting DNA at specific sequences. (ii) ampᴿ or tetᴿ, because it helps identify and select transformants and eliminate non-transformants. (iii) They can replicate within bacterial cells independently of the chromosomal DNA. (iv) ori is the sequence where replication starts and it controls the copy number of the linked DNA. (v) No: ligation at Hind III would not inactivate a marker, so recombinants could not be told apart from non-recombinants.",
+  "figure": "pBR322 showing EcoR I, Cla I, Hind III, BamH I, Sal I, Pvu II, Pst I, Pvu I, ampᴿ, tetᴿ, ori and rop",
   "figurePage": 13
  }
 ]

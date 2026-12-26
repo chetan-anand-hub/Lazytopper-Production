@@ -3,8 +3,8 @@
   "id": "C12B-SQP-2021-22-T2-02",
   "source": "sqp",
   "qNo": "Q2",
-  "chapter": "Chapter-7: Human Health and Diseases",
-  "subtopic": "Pathogens and parasites causing human diseases and their control",
+  "chapter": "Chapter-8: Microbes in Human Welfare",
+  "subtopic": "Microbes in industrial production",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 2,
@@ -12,8 +12,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A patient admitted in ICU was diagnosed to have suffered from myocardial infarction. The condition of coronary artery is depicted in the image below. Name two bioactive agents and their mode of action that can improve this condition.",
-  "isCompetencyBased": true,
-  "competencyReason": "Chooses bioactive molecules for a depicted condition",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "solutionSteps": [
    "[1 mark] Streptokinase (produced by the bacterium Streptococcus) is used as a ‘clot buster’ for removing clots from blood vessels of patients who have had myocardial infarction.",
@@ -21,8 +21,7 @@
   ],
   "finalAnswer": "Streptokinase (produced by the bacterium Streptococcus) is used as a ‘clot buster’ for removing clots from blood vessels of patients who have had myocardial infarction. Statins (produced by the yeast Monascus purpureus) act as blood cholesterol lowering agents.",
   "figure": "Two drawings of a branched coronary artery labelled cholesterol, reduced blood flow and clot",
-  "figurePage": 1,
-  "notes": "Belongs with NCERT Ch 8 bioactive molecules."
+  "figurePage": 1
  },
  {
   "id": "C12B-SQP-2021-22-T2-02B",
@@ -41,10 +40,10 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "solutionSteps": [
-   "[1 mark] Eradication of pests will disrupt predator-prey relationships, on which beneficial predatory and parasitic insects that depend on the flora and fauna as food or hosts rely.",
+   "[1 mark] Eradication of pests will disrupt predator-prey relationships: beneficial predatory and parasitic insects, which depend on the flora and fauna as food or hosts, may not be able to survive.",
    "[1 mark] A holistic approach ensures that the life forms inhabiting the field, their life cycles, feeding patterns and preferred habitats are studied and considered."
   ],
-  "finalAnswer": "Eradication of pests will disrupt predator-prey relationships, on which beneficial predatory and parasitic insects that depend on the flora and fauna as food or hosts rely. A holistic approach ensures that the life forms inhabiting the field, their life cycles, feeding patterns and preferred habitats are studied and considered."
+  "finalAnswer": "Eradication of pests will disrupt predator-prey relationships: beneficial predatory and parasitic insects, which depend on the flora and fauna as food or hosts, may not be able to survive. A holistic approach ensures that the life forms inhabiting the field, their life cycles, feeding patterns and preferred habitats are studied and considered."
  },
  {
   "id": "C12B-SQP-2021-22-T2-03",
@@ -59,8 +58,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Identify the compound chemical structure is shown below. State any three of its physical properties.",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a compound from its drawn structure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "solutionSteps": [
    "[½ mark] Morphine.",
@@ -242,8 +241,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "a. The image shown below is of a sacred grove found in India. Explain how has human involvement helped in the preservation of these biodiversity rich regions.\nb. Value of Z (regression coefficient) is considered for measuring the species richness of an area. If the value of Z is 0.7 for area A, and 0.15 for area B, which area has higher species richness and a steeper slope?",
-  "isCompetencyBased": true,
-  "competencyReason": "Compares given regression coefficients",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "solutionSteps": [
    "[2 marks] a. Religious and cultural traditions emphasise protection of nature: tracts of forest are set aside and all trees and wildlife within are venerated and given total protection; sacred groves are the last refuges for many rare and threatened plants.",

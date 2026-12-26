@@ -40,8 +40,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In the figure of anatropous ovule given below, choose the correct option for the characteristic distribution of cells within the typical embryo sac.\nNumber of cells at chalazal end | Number of cells at micropylar end | Number of nuclei left in central cell",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads a given ovule figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "3 | 2 | 3",
@@ -126,8 +126,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Which of the following statements are true related to Seed X and Y?\n(i) Seed X is dicot and endospermic or albuminous.\n(ii) Seed X is dicot and non-endospermic or non-albuminous.\n(iii) Seed Y is monocot and endospermic or albuminous.\n(iv) Seed Y is monocot and non-endospermic or non-albuminous.\nChoose the correct option with the respect to the nature of the seed",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies seeds from drawings",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "(i), (iii)",
@@ -167,9 +167,12 @@
   ],
   "answer": "A",
   "solutionSteps": [
-   "[1 mark] The placenta secretes hCG and hPL; relaxin is secreted in the later phase of pregnancy (by the ovary), and FSH is not secreted by it. (authored)"
+   "[1 mark] The placenta secretes hCG and hPL; the scheme also counts relaxin in the later phase of pregnancy (NCERT: from the ovary); high FSH is not secreted by it. (authored)"
   ],
-  "finalAnswer": "(i) and (iv)"
+  "finalAnswer": "(i) and (iv)",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "NCERT: relaxin is secreted by the ovary in the later phase of pregnancy, so only (iv) is right by the book; no option says that. Answer as the scheme prints it."
  },
  {
   "id": "C12B-SQP-2021-22-T1-07",
@@ -270,8 +273,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In the dioecious aquatic plant shown, identify the characteristics of the male flowers that reach the female flowers for pollination:\nSize of the flower | Colour of flower | Characteristic feature of the pollengrain",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a plant from a figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "small | brightly coloured | Light weight and non-sticky",
@@ -384,8 +387,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In human beings, where genotype AABBCC represents dark skin colour, aabbcc represents light skin colour and AaBbCc represents intermediate skin colour; the pattern of genetic inheritance can be termed as:",
-  "isCompetencyBased": true,
-  "competencyReason": "Classifies a given pattern of genotypes",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "Pleiotropy and codominance",
@@ -440,8 +443,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Rajesh and Mahesh have defective haemoglobin due to genetic disorders. Rajesh has too few globin molecules while Mahesh has incorrectly functioning globin molecules. Identify the disorder they are suffering from.\nRajesh | Mahesh",
-  "isCompetencyBased": true,
-  "competencyReason": "Diagnoses two described cases",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "Sickle cell anaemia - an autosome linked recessive trait | Thalassemia - an autosome linked dominant trait",
@@ -453,8 +456,7 @@
   "solutionSteps": [
    "[1 mark] Too few globin molecules is thalassaemia (quantitative); a wrongly functioning globin is sickle cell anaemia (qualitative); both are autosomal recessive. (authored)"
   ],
-  "finalAnswer": "Thalassemia - an autosome linked recessive blood disorder | Sickle cell anaemia - an autosome linked recessive trait",
-  "notes": "The scheme's answer cell for Q17 is blank; answered from NCERT."
+  "finalAnswer": "Thalassemia - an autosome linked recessive blood disorder | Sickle cell anaemia - an autosome linked recessive trait"
  },
  {
   "id": "C12B-SQP-2021-22-T1-18",
@@ -540,8 +542,7 @@
   ],
   "finalAnswer": "Methionine | UAC",
   "figure": "Clover leaf tRNA paired to AUG, with sites A (amino acid end) and B (anticodon)",
-  "figurePage": 7,
-  "notes": "The scheme's answer cell for Q23 is blank; answered from NCERT."
+  "figurePage": 7
  },
  {
   "id": "C12B-SQP-2021-22-T1-24",
@@ -684,7 +685,9 @@
   "finalAnswer": "i and ii",
   "figure": "The human foetus within the uterus",
   "figurePage": 8,
-  "notes": "The stem's wording 'from embryo to placenta' is as printed."
+  "notes": "The stem speaks of maternal blood flowing from embryo to placenta through the umbilical cord, which does not happen (the cord carries foetal blood); the key fits maternal blood passing the placenta.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful"
  },
  {
   "id": "C12B-SQP-2021-22-T1-30",
@@ -964,9 +967,12 @@
   ],
   "answer": "B",
   "solutionSteps": [
-   "[1 mark] Ab × Ab gives 1 AA : 2 Aa : 1 aa at one locus, a 1 : 2 : 1 genotypic ratio. (authored)"
+   "[1 mark] Ab × Ab (A and b taken as the two alleles) gives 1 AA : 2 Ab : 1 bb, a 1 : 2 : 1 genotypic ratio. (authored)"
   ],
-  "finalAnswer": "Ab X Ab"
+  "finalAnswer": "Ab X Ab",
+  "pinEligible": false,
+  "pinNote": "two-correct-options",
+  "notes": "AB × AB also gives 1 : 2 : 1 (AA : 2 AB : BB) if A and B are alleles; the key takes b as recessive in Ab × Ab."
  },
  {
   "id": "C12B-SQP-2021-22-T1-42",
@@ -1013,16 +1019,16 @@
   "competencyReason": "Calculates length from nucleosome number",
   "session": "2021-22",
   "options": [
-   "20,000 bp and 13,000 x10-9 m",
-   "10,000 bp and 10,000 x10-9 m",
-   "40,000 bp and 13,600 x10-9 m",
-   "40,000 bp and 13,900 x10-9 m"
+   "20,000 bp and 13,000 × 10⁻⁹ m",
+   "10,000 bp and 10,000 × 10⁻⁹ m",
+   "40,000 bp and 13,600 × 10⁻⁹ m",
+   "40,000 bp and 13,900 × 10⁻⁹ m"
   ],
   "answer": "C",
   "solutionSteps": [
    "[1 mark] 200 nucleosomes × 200 bp = 40,000 bp; 40,000 × 0.34 nm = 13,600 × 10⁻⁹ m. (authored)"
   ],
-  "finalAnswer": "40,000 bp and 13,600 x10-9 m"
+  "finalAnswer": "40,000 bp and 13,600 × 10⁻⁹ m"
  },
  {
   "id": "C12B-SQP-2021-22-T1-44",
@@ -1037,8 +1043,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Observe structures A and B given below. Which of the following statements are correct?",
-  "isCompetencyBased": true,
-  "competencyReason": "Compares two drawn sugars",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "A is having 2′-OH group which makes it less reactive and structurally stable, whereas B is having 2′-H group which makes it more reactive and unstable.",
@@ -1066,7 +1072,7 @@
   "format": "MCQ",
   "difficulty": "Hard",
   "bloomSkill": "Applying",
-  "questionText": "If Meselson and Stahl's experiment is continued for sixth generations in bacteria, the ratio of Heavy strands 15N/15N :Hybrid15N/14N : light 14N/14N containing DNA in the sixth generation would be",
+  "questionText": "If Meselson and Stahl's experiment is continued for sixth generations in bacteria, the ratio of Heavy strands ¹⁵N/¹⁵N : Hybrid ¹⁵N/¹⁴N : light ¹⁴N/¹⁴N containing DNA in the sixth generation would be",
   "isCompetencyBased": true,
   "competencyReason": "Extends the Meselson and Stahl result",
   "session": "2021-22",
@@ -1162,11 +1168,14 @@
   ],
   "answer": "C",
   "solutionSteps": [
-   "[1 mark] Every band of children 1 and 3 is found in the father or the mother. (official key) (authored)"
+   "[1 mark] A child gets each band from the father or the mother; children 1 and 3 match the parents best (official key). (authored)"
   ],
   "finalAnswer": "Children 1 & 3",
   "figure": "DNA fingerprint lanes of father, mother and children 1 to 6",
-  "figurePage": 12
+  "figurePage": 12,
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The lanes are drawn roughly: the top band of child 3 matches neither parent. Answer as the scheme prints it."
  },
  {
   "id": "C12B-SQP-2021-22-T1-49",
@@ -1360,7 +1369,7 @@
   "format": "MCQ",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "The gene that controls the ABO blood group system in human beings has three alleles -IA, IB and i. A child has blood group O. His father has blood group A and mother has blood group B. Genotypes of other off springs can be:\ni. IBIB\nii. IAi\niii. IBi\niv. IAIB\nv. ii",
+  "questionText": "The gene that controls the ABO blood group system in human beings has three alleles - Iᴬ, Iᴮ and i. A child has blood group O. His father has blood group A and mother has blood group B. Genotypes of other off springs can be:\ni. IᴮIᴮ\nii. Iᴬi\niii. Iᴮi\niv. IᴬIᴮ\nv. ii",
   "isCompetencyBased": true,
   "competencyReason": "Works out genotypes from a family's blood groups",
   "session": "2021-22",
@@ -1419,8 +1428,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Given below is a dihybrid cross performed on Drosophila. Which of the following conclusions can be drawn on the basis of this cross? When yellow bodied (y), white eyed (w) Drosophila females were hybridized with brown bodied (y⁺), red eyed males (w⁺) and F1 progenies were intercrossed, F2 generation would have shown the following ratio:",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets a drawn cross",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "1:2:1 because of linkage of genes",
@@ -1449,8 +1458,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "Which cellular process is shown below?",
-  "isCompetencyBased": true,
-  "competencyReason": "Identifies a process from a figure",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "DNA Replication",
@@ -1479,8 +1488,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Origin of replication of DNA in E. coli is shown below, Identify the labelled parts (i), (ii), (iii) and (iv)",
-  "isCompetencyBased": true,
-  "competencyReason": "Labels a drawn replication fork",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2021-22",
   "options": [
    "(i) discontinuous synthesis, (ii) continuous synthesis (iii) 3′ end (iv) 5′ end",

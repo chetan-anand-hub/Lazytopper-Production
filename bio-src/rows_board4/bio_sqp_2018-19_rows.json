@@ -34,8 +34,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "In case of polyembryony, an embryo A develops from the synergids and the embryo B develops from the nucellus. State the ploidy of embryo A and B.",
-  "isCompetencyBased": true,
-  "competencyReason": "Applies the origin of embryos to decide their ploidy",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2018-19",
   "solutionSteps": [
    "[½ mark] Embryo A (from the synergid): haploid.",
@@ -112,7 +112,7 @@
   "source": "sqp",
   "qNo": "Q5 OR",
   "chapter": "Chapter-12: Ecosystem",
-  "subtopic": "Productivity",
+  "subtopic": "Energy flow",
   "inSyllabus2026_27": true,
   "section": "A",
   "marks": 1,
@@ -147,12 +147,16 @@
   "session": "2018-19",
   "solutionSteps": [
    "[½ mark] a) a: antigen binding site.",
-   "[½ mark] b: light chain.",
+   "[½ mark] b: heavy chain. (authored)",
    "[1 mark] b) B-lymphocytes (B-cells)."
   ],
-  "finalAnswer": "a) a: antigen binding site. b: light chain. b) B-lymphocytes (B-cells).",
+  "finalAnswer": "a) a: antigen binding site. b: heavy chain. b) B-lymphocytes (B-cells).",
   "figure": "An antibody molecule drawn as a Y with its chains; labels a (tip of an arm) and b (a chain of an arm)",
-  "figurePage": 2
+  "figurePage": 2,
+  "keyNote": "Official CBSE key differs: prints b = light chain; the printed line of b touches the longer chain that continues into the stem, the heavy chain.",
+  "pinEligible": false,
+  "pinNote": "key-doubtful",
+  "notes": "The scheme names b the light chain, but the printed line points to the heavy chain; use for practice only."
  },
  {
   "id": "C12B-SQP-2018-19-07",
@@ -398,8 +402,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "a) How do DNA fragments migrate and resolve in a Gel electrophoresis?\nb) How lane one is different from lane 2, 3 and 4 in the Gel electrophoresis set up?\nc) How pure DNA fragments are made observable in the visible light?",
-  "isCompetencyBased": true,
-  "competencyReason": "Reads the lanes of a given gel",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2018-19",
   "solutionSteps": [
    "[1 mark] a) DNA fragments resolve according to their size through the sieving effect of the agarose gel: the smaller the fragment, the farther it moves.",
@@ -446,21 +450,19 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Applying",
-  "questionText": "a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical template strand given below:\n3′ ← A T G C A T G C A T A C\nb) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
+  "questionText": "a) Construct a complete transcription unit with promoter and terminator on the basis of the hypothetical template strand given below:\n← A T G C A T G C A T A C\nb) Write the RNA strand transcribed from the above transcription unit along with its polarity.",
   "isCompetencyBased": true,
   "competencyReason": "Builds a transcription unit from a given strand",
   "session": "2018-19",
   "solutionSteps": [
-   "[2 marks] (a) Diagram: transcription unit with promoter, structural gene and terminator; template strand 3′-ATGCATGCATAC-5′ and coding strand 5′-TACGTACGTATG-3′. (authored)",
-   "[1 mark] b) RNA: 5′-UAC GUA CGU AUG-3′. (authored)"
+   "[2 marks] (a) Diagram: transcription unit with promoter, structural gene and terminator; template strand 3′-ATGCATGCATAC-5′ and coding strand 5′-TACGTACGTATG-3′.",
+   "[1 mark] b) RNA: 5′-UAC GUA CGU AUG-3′."
   ],
   "finalAnswer": "(a) Diagram: transcription unit with promoter, structural gene and terminator; template strand 3′-ATGCATGCATAC-5′ and coding strand 5′-TACGTACGTATG-3′. b) RNA: 5′-UAC GUA CGU AUG-3′.",
   "solutionFigure": "NCERT Class 12 Biology Ch 5 schematic structure of a transcription unit: promoter, transcription start site, structural gene, terminator, template strand 3′ to 5′, coding strand 5′ to 3′.",
   "figure": "A template strand ATGCATGCATAC drawn with a left-pointing arrow and base ticks",
   "figurePage": 3,
-  "notes": "The scheme answers with a drawing only (no text layer). The strand's arrow points left; polarity read as 3′ at the left end where the printed arrow head lies (template read 3′ to 5′ left to right).",
-  "pinEligible": false,
-  "pinNote": "key-doubtful"
+  "notes": "The scheme answers with a drawing: 3′ at the arrowhead (left) end of the template strand."
  },
  {
   "id": "C12B-SQP-2018-19-19B",
@@ -499,8 +501,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Analysing",
   "questionText": "The Indian Government refuted the attempt by a multinational company (MNC) to patent the antiseptic property of curcumin derived from Turmeric. Analyze the unethical practice adopted by the MNC, state its implications and suggest provisions in the Indian Law to prevent such malpractices.",
-  "isCompetencyBased": true,
-  "competencyReason": "Analyses a given biopiracy episode",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2018-19",
   "solutionSteps": [
    "[1 mark] The MNC wanted to exploit India's rich legacy by biopiracy.",
@@ -604,8 +606,8 @@
   "difficulty": "Easy",
   "bloomSkill": "Applying",
   "questionText": "a) In a pond there were 200 frogs. 40 more were born in the year. Calculate the birth rate of the population.\nb) Population in terms of number is not always a necessary parameter to measure population density. Justify with two examples.",
-  "isCompetencyBased": true,
-  "competencyReason": "Calculates a birth rate from given numbers",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2018-19",
   "solutionSteps": [
    "[1 mark] a) Birth rate = births ÷ initial population = 40/200 = 0.2 frogs per frog per year.",
@@ -655,8 +657,8 @@
   "difficulty": "Hard",
   "bloomSkill": "Analysing",
   "questionText": "In a dihybrid cross, white eyed, yellow bodied female Drosophila was crossed with red eyed, brown bodied male Drosophila. The cross produced 1.3 percent recombinants and 98.7 progeny with parental type combinations in the F2 generation. Analyze the above observation and compare with the Mendelian dihybrid cross.",
-  "isCompetencyBased": true,
-  "competencyReason": "Interprets given recombination percentages against a Mendelian cross",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2018-19",
   "solutionSteps": [
    "[1 mark] Morgan observed that the two genes did not segregate independently and the F₂ ratio deviated very significantly from 9 : 3 : 3 : 1.",

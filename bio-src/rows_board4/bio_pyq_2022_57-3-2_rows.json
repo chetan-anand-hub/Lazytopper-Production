@@ -38,8 +38,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
   "solutionSteps": [
-   "[1 mark] In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat.",
-   "[1 mark] Ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care."
+   "[2 marks] In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat, whereas ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care. (2 marks only if both points are correct; no mark for one correct point.)"
   ],
   "finalAnswer": "In situ conservation protects the whole ecosystem and its biodiversity at all levels in their natural habitat. Ex situ conservation takes threatened animals and plants out of their natural habitat into special settings where they are protected and given special care."
  },
@@ -78,7 +77,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "(a) Explain the property of contact inhibition and its effect on normal human cells and cancerous cells.\n(b) Why are biological modifiers like a-interferon required for cancer treatment? How do they act to treat the disease?",
+  "questionText": "(a) Explain the property of contact inhibition and its effect on normal human cells and cancerous cells.\n(b) Why are biological modifiers like α-interferon required for cancer treatment? How do they act to treat the disease?",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2022",
