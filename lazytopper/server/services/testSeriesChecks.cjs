@@ -63,7 +63,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ENTITLEMENTS_COLLECTION, PACK_SEGMENTS } = require('./packGrant.cjs');
 const { TEST_SERIES_ENDS_MS, C12_TEST_SERIES_ENDS_MS } = require('./packTerms.cjs');
-const { TEST_SERIES_SKU, TEST_SERIES_PACK_ID, c12PackIdOf } = require('./packProducts.cjs');
+const { TEST_SERIES_SKU, TEST_SERIES_PACK_ID, c12PackIdOf, isPackOnSale } = require('./packProducts.cjs');
 const { chargeableCountOf, unreadableSummaryOf } = require('../grading/charge.cjs');
 // FM-CUSTOM-1 (owner rulings 9 Dec 2026): a pack-only owner's "Choose chapters" full-length paper is checked on the pack as an EXTRA
 // paper (beyond the 180), verified against the generated custom index and counted by the SAME hold -> settle machinery below
@@ -844,9 +844,9 @@ function createTestSeriesChecks(deps = {}) {
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
     const holdId = newHoldId();
-    const freeOn = !testSeriesFreeCheckDisabled(env);
     // C12-TS-SERVER-1: the pack, its expiry and the free-test pin are all THIS PAPER'S family's (Class 10: unchanged).
     const family = familyOfPaper(paper);
+    const freeOn = !testSeriesFreeCheckDisabled(env) && familyFreeOpen(family); // BIO-PRODUCT-1: an owner is never affected
     const fam = FAMILIES[family];
     try {
       return await adminFirestore.runTransaction(async (tx) => {
@@ -1371,6 +1371,15 @@ function createTestSeriesChecks(deps = {}) {
     return !testSeriesChecksDisabled(env) && !testSeriesFreeCheckDisabled(env) && manifest.count > 0;
   }
 
+  /**
+   * BIO-PRODUCT-1: may a non-owner take this family's free test? Biology (044): only while it is on sale (flags, pinned papers - the ones this
+   * gate serves - marking rules, no kill switch), so a pinned paper of an unlaunched or stopped series is never marked free. Others: yes, as before.
+   */
+  function familyFreeOpen(family) {
+    if (family !== C12_BIO_FAMILY) return true;
+    return isPackOnSale(FAMILIES[family].sku, env, { bioPinned: manifest.papers.filter((p) => p.family === family).length });
+  }
+
   /** { owner, pinned, data } for this uid (two reads, no transaction - for READ-ONLY questions), or null when it cannot be read. */
   async function freeTestStateOf(uid, family = DEFAULT_FAMILY) {
     const id = docId(uid);
@@ -1399,6 +1408,7 @@ function createTestSeriesChecks(deps = {}) {
       const body = await bodyOf(req);
       const paper = seriesPaperOf(body, manifest, paperOpts(env));
       if (!paper || !verifySubmission(body, paper).ok) return false;
+      if (!familyFreeOpen(familyOfPaper(paper))) return false; // BIO-PRODUCT-1
       const st = await freeTestStateOf(uid, familyOfPaper(paper));
       return !!st && !st.owner && (!st.pinned || st.pinned === paper.key);
     } catch {
@@ -1417,6 +1427,7 @@ function createTestSeriesChecks(deps = {}) {
       if (!paper) return false;
       const paperKind = paper.prefix.startsWith('ct-') ? 'chapter-test' : paper.prefix.startsWith('fm-') ? 'full-mock' : '';
       if (kind !== paperKind) return false;
+      if (!familyFreeOpen(familyOfPaper(paper))) return false; // BIO-PRODUCT-1
       const st = await freeTestStateOf(uid, familyOfPaper(paper));
       return !!st && !st.owner && st.pinned === paper.key;
     } catch {
@@ -1431,7 +1442,7 @@ function createTestSeriesChecks(deps = {}) {
    * the pack (the owner view applies), or nothing can be read. READ ONLY.
    */
   async function freeTestStatus(uid, family = DEFAULT_FAMILY) {
-    if (!freeTestOn()) return null;
+    if (!freeTestOn() || !familyFreeOpen(family)) return null;
     const st = await freeTestStateOf(uid, family);
     if (!st || st.owner) return null;
     const key = st.pinned;

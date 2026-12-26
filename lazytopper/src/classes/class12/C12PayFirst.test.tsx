@@ -54,6 +54,18 @@ vi.mock("../../services/guestPay", async (orig) => ({
 vi.mock("../../components/signinLink/SigninLinkCardLazy", () => ({ default: () => <div data-testid="stub-signin-link-card" /> }));
 vi.mock("../../components/gstInvoice/PostPayGstLazy", () => ({ default: ({ orderId }: { orderId: string }) => <div data-testid="stub-postpay-gst" data-order={orderId} /> }));
 
+// Ownership reads take `mine` directly. The page's own reader loads services/checkout dynamically, once per plan card, and vitest hands some
+// of several concurrent dynamic imports the UNMOCKED module ("signed-out"), so a five-card page would fail at random.
+vi.mock("../../lib/testSeriesC12/c12Ownership", async (orig) => {
+  const real = await orig<typeof import("../../lib/testSeriesC12/c12Ownership")>();
+  const read = async () => ({ packs: mine.packs, c12: mine.c12 });
+  return {
+    ...real,
+    readC12Ownership: ((product) => real.readC12Ownership(product, read)) as typeof real.readC12Ownership,
+    useC12Ownership: ((uid, product) => real.useC12Ownership(uid, product, read)) as typeof real.useC12Ownership,
+  };
+});
+
 import Class12App from "./Class12App";
 import { GUEST_CLAIMED_EVENT } from "../../services/guestPay";
 
@@ -222,6 +234,29 @@ describe("signed out: every Class 12 Buy opens the pay-first sheet (not /login)"
     renderAt("/class-12/maths/standard/test-series?buy=test_series_c12_app");
     await screen.findByTestId("c12-ts-buy");
     expect(screen.queryByTestId("stub-who-sheet")).toBeNull();
+  });
+
+  it.each([
+    ["standard", "test_series_c12_std", "/class-12/maths/standard/test-series"],
+    ["applied", "test_series_c12_app", "/class-12/maths/applied/test-series"],
+    ["chemistry", "test_series_c12_chem", "/class-12/chemistry/test-series"],
+    ["physics", "test_series_c12_phys", "/class-12/physics/test-series"],
+  ])("a ?buy= arrival for %s (papers pinned) still opens the pay sheet signed out and the checkout signed in, on both pages", async (product, sku, page) => {
+    payFirstWho();
+    vi.stubEnv("VITE_C12_CHEM", "1");
+    vi.stubEnv("VITE_C12_PHYS", "1");
+    mine.c12 = { std: { owns: false }, app: { owns: false }, chem: { owns: false }, phys: { owns: false } };
+    for (const url of [`${page}?buy=${sku}`, `/class-12/pricing?buy=${sku}`]) {
+      auth.user = null;
+      renderAt(url);
+      expect((await screen.findByTestId("stub-who-sheet")).getAttribute("data-sku")).toBe(sku);
+      cleanup();
+      auth.user = { uid: "u1" };
+      renderAt(url);
+      await waitFor(() => expect(buy.calls).toEqual([product]));
+      buy.calls.length = 0;
+      cleanup();
+    }
   });
 
   it("'Forward link to parents' opens Class 10's parent panel (WhatsApp, then QR) with the Class 12 product", async () => {

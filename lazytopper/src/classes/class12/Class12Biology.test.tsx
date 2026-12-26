@@ -31,6 +31,24 @@ vi.mock("../../lib/testSeriesC12/c12Paper", async (orig) => {
   };
 });
 
+// The sign-in claim a signed-in ?buy= arrival waits for settles at once; the pay-first sheet is its own suite's (here: does it open?).
+vi.mock("../../services/guestPay", async (orig) => ({ ...(await orig<typeof import("../../services/guestPay")>()), claimOncePerSession: async () => [] }));
+vi.mock("../../components/checkoutWho/CheckoutSheet", () => ({
+  default: (p: { item: { sku: string } }) => <div data-testid="stub-who-sheet" data-sku={p.item.sku} />,
+}));
+
+// Ownership reads take `mine` directly. The page's own reader loads services/checkout dynamically, once per plan card, and vitest hands some
+// of several concurrent dynamic imports the UNMOCKED module ("signed-out"), so a five-card page would fail at random.
+vi.mock("../../lib/testSeriesC12/c12Ownership", async (orig) => {
+  const real = await orig<typeof import("../../lib/testSeriesC12/c12Ownership")>();
+  const read = async () => ({ packs: mine.packs, c12: mine.c12 });
+  return {
+    ...real,
+    readC12Ownership: ((product) => real.readC12Ownership(product, read)) as typeof real.readC12Ownership,
+    useC12Ownership: ((uid, product) => real.useC12Ownership(uid, product, read)) as typeof real.useC12Ownership,
+  };
+});
+
 import { c12PaperReady, c12ReadyCount } from "../../lib/testSeriesC12/c12Paper";
 import Class12App from "./Class12App";
 import { c12TsTabs } from "./C12SubjectTabs";
@@ -143,6 +161,35 @@ describe("BIO-PRODUCT-1 · flag on", () => {
     renderAt("/class-12/biology/test-series/ct/1");
     expect(await screen.findByTestId("c12-test-series")).toBeTruthy();
     expect(screen.queryByTestId("c12-runner")).toBeNull();
+  });
+
+  it("?buy= while the papers are arriving opens no checkout, signed in or out, on the series page and the plans page; once ready it does", async () => {
+    on();
+    for (const k of ["VITE_PACKS_ENABLED", "VITE_PAYMENTS_ENABLED", "VITE_CHECKOUT_WHO_ENABLED"]) vi.stubEnv(k, "1");
+    mine.c12 = { std: { owns: false }, app: { owns: false }, bio: { owns: false } };
+    const settle = () => new Promise((res) => setTimeout(res, 150));
+    for (const url of ["/class-12/biology/test-series?buy=test_series_c12_bio", "/class-12/pricing?buy=test_series_c12_bio"]) {
+      for (const user of [null, { uid: "u1" }]) {
+        auth.user = user;
+        ready.biology = 0;
+        renderAt(url);
+        await screen.findAllByText(/being set/i);
+        await settle();
+        expect(buy.calls, `${url} ${user ? "in" : "out"}`).toEqual([]);
+        expect(screen.queryByTestId("stub-who-sheet")).toBeNull();
+        cleanup();
+      }
+      auth.user = { uid: "u1" };
+      ready.biology = 80;
+      renderAt(url);
+      await waitFor(() => expect(buy.calls).toEqual(["biology"]));
+      buy.calls.length = 0;
+      cleanup();
+      auth.user = null;
+      renderAt(url);
+      expect((await screen.findByTestId("stub-who-sheet")).getAttribute("data-sku")).toBe("test_series_c12_bio");
+      cleanup();
+    }
   });
 
   it("papers ready: the same plan card sells Biology (044) at Rs 1,499 + GST, 70-mark papers, and its Buy buys Biology", async () => {

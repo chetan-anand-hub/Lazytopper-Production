@@ -44,6 +44,7 @@ import {
   C12_PRODUCT_INFO,
   c12BuyInfo,
   c12BuyPath,
+  C12_COMBO_INFO,
   isC12Combo,
   type C12Buyable,
   C12_SERIES_VALID_TILL,
@@ -276,6 +277,8 @@ export function useC12Buy(product: C12Buyable, uid: string | null, refresh: () =
     };
   }, []);
   const state = opts.state;
+  // A `?buy=` arrival opens no pay sheet while the product's papers are still "arriving" (its page shows no Buy then; a combo: any of its series).
+  const arriving = (isC12Combo(product) ? C12_COMBO_INFO[product].components : [product]).some((p) => c12ReadyCount(p) === 0);
   useEffect(() => {
     if (resumeDone.current || opts.authLoading || !readC12BuyParam(location.search, product)) return;
     if (uid && (!state || state.phase === "loading" || state.phase === "signed-out")) return; // ownership first
@@ -284,6 +287,7 @@ export function useC12Buy(product: C12Buyable, uid: string | null, refresh: () =
     rest.delete("buy");
     const search = rest.toString();
     navigate({ pathname: location.pathname, search: search ? `?${search}` : "", hash: location.hash }, { replace: true });
+    if (arriving) return;
     if (!uid) {
       if (c12PayFirstMode() !== null) void onBuyRef.current({ resumed: true });
       return;

@@ -18,6 +18,21 @@ const { setChargeableCount } = require('../grading/charge.cjs');
 const BIO = 'test_series_c12_bio';
 const OTHERS = ['test_series_c12_std', 'test_series_c12_app', 'test_series_c12_chem', 'test_series_c12_phys'];
 const COMBOS = ['test_series_c12_pcm_std', 'test_series_c12_pcm_app'];
+/** Every flag a Biology sale needs. */
+const BIO_ON = { PACKS_ENABLED: '1', TS_C12_ENABLED: '1', TS_C12_BIO_ENABLED: '1' };
+/** Run `fn` as if the grader did (true) or did not (undefined / false) have the Biology marking rules (BIO-GRADER-1). */
+function withRules(value, fn) {
+  const rules = require('../grading/rules.cjs');
+  const had = Object.prototype.hasOwnProperty.call(rules, 'CLASS12_BIO_RULES_ENABLED');
+  const old = rules.CLASS12_BIO_RULES_ENABLED;
+  const restore = () => { if (had) rules.CLASS12_BIO_RULES_ENABLED = old; else delete rules.CLASS12_BIO_RULES_ENABLED; };
+  rules.CLASS12_BIO_RULES_ENABLED = value;
+  let out;
+  try { out = fn(); } catch (e) { restore(); throw e; }
+  if (out && typeof out.then === 'function') return out.finally(restore);
+  restore();
+  return out;
+}
 const NOW = Date.parse('2026-12-21T06:30:00.000Z');
 
 test('SKU: Biology is a pack product at 1,499 + GST, flat, packId <sku>:all, covered only by its own packId', () => {
@@ -45,7 +60,7 @@ test('separation: Maths / Chemistry never cover Biology and Biology never covers
 });
 
 test('sale: Biology needs TS_C12_ENABLED=1 AND TS_C12_BIO_ENABLED=1; its own kill switch; the other series unaffected', () => {
-  const onSale = (sku, env) => P.isPackOnSale(sku, env, { bioPinned: 80, chemPinned: 80, physPinned: 80 });
+  const onSale = (sku, env) => withRules(true, () => P.isPackOnSale(sku, env, { bioPinned: 80, chemPinned: 80, physPinned: 80 }));
   const base = { PACKS_ENABLED: '1', TS_C12_ENABLED: '1', TS_C12_CHEM_ENABLED: '1', TS_C12_PHYS_ENABLED: '1' };
   const on = { ...base, TS_C12_BIO_ENABLED: '1' };
   assert.equal(onSale(BIO, base), false, 'default OFF even when Maths, Chemistry and Physics are on sale');
@@ -63,8 +78,8 @@ test('sale: Biology needs TS_C12_ENABLED=1 AND TS_C12_BIO_ENABLED=1; its own kil
 
 test('fail closed: with the flags on, Biology is NOT on sale while no Biology paper is pinned (absent manifest = 0)', () => {
   const on = { PACKS_ENABLED: '1', TS_C12_ENABLED: '1', TS_C12_BIO_ENABLED: '1' };
-  assert.equal(P.isPackOnSale(BIO, on, { bioPinned: 0 }), false);
-  assert.equal(P.isPackOnSale(BIO, on, { bioPinned: 80 }), true);
+  withRules(true, () => assert.equal(P.isPackOnSale(BIO, on, { bioPinned: 0 }), false));
+  withRules(true, () => assert.equal(P.isPackOnSale(BIO, on, { bioPinned: 80 }), true));
   if (!fs.existsSync(C12_BIO_MANIFEST_PATH)) {
     assert.equal(P.c12BioPapersPinned(), 0);
     assert.equal(P.isPackOnSale(BIO, on), false, 'today: no pinned papers -> no order can be created');
@@ -159,12 +174,11 @@ function memoryDb(seed = {}) {
   };
 }
 const pack = (sku) => ({ packId: `${sku}:all`, sku, target: 'all', pricePaidInr: 1769, paidAt: NOW - 60_000, orderId: 'o', paymentRef: 'p', creditedToPass: false });
-function setup(sub, packs) {
+function setup(sub, packs, env = { TS_FREE_WRITTEN_CHECK_DISABLED: '1' }) {
   const seed = { 'subscriptions/u1': sub === 'premium' ? { tier: 'premium', passEnd: new Date(NOW + 30 * 86400000).toISOString() } : { tier: 'free' } };
   seed['packEntitlements/u1'] = {};
   for (const p of packs) seed[`packEntitlements/u1/packs/${p.packId}`] = p;
   const db = memoryDb(seed);
-  const env = { TS_FREE_WRITTEN_CHECK_DISABLED: '1' };
   const checks = createTestSeriesChecks({ adminFirestore: db, now: () => NOW, manifest: MANIFEST, readBody: async (r) => r.body, env });
   const sent = [];
   const gate = createEntitlementGate({
@@ -172,7 +186,7 @@ function setup(sub, packs) {
     sendJson: (res, status, body) => { sent.push({ status, body }); if (res && typeof res.end === 'function') res.end(status); },
     testSeriesChecks: checks,
   });
-  return { gate, sent, db };
+  return { gate, sent, db, checks };
 }
 function fakeRes() {
   const res = new EventEmitter();
@@ -234,22 +248,66 @@ test('a Biology order reads as Class 12 Biology everywhere the server names it',
   assert.equal(isC12WorksheetId('ct-c12b-01--abc'), true);
 });
 
-test('admin grant: refused like an unknown series until TS_C12_BIO_ENABLED=1; every other series unaffected', () => {
+test('admin grant: a new Biology grant needs everything a sale needs, kill switch included; every other series unaffected', () => {
   const G = require('./adminGrantSeries.cjs');
-  assert.equal(G.isGrantableSku(BIO, {}), false);
-  assert.equal(G.isGrantableSku(BIO, { TS_C12_BIO_ENABLED: 'true' }), false);
-  assert.equal(G.isGrantableSku(BIO, { TS_C12_BIO_ENABLED: '1' }), true);
-  for (const sku of G.GRANTABLE_SERIES_SKUS) assert.equal(G.isGrantableSku(sku, {}), true, sku);
-  const input = { uid: 'u1', sku: BIO, requestId: 'req-12345', adminUid: 'a1', nowMs: NOW };
-  const saved = process.env.TS_C12_BIO_ENABLED;
+  for (const env of [{}, BIO_ON, { ...BIO_ON, TS_C12_BIO_DISABLED: '1' }]) for (const sku of G.GRANTABLE_SERIES_SKUS) assert.equal(G.isGrantableSku(sku, env), true, sku);
+  if (P.c12BioPapersPinned() === 0) withRules(true, () => assert.equal(G.isGrantableSku(BIO, BIO_ON), false, 'no papers pinned'));
+  const real = P.isPackOnSale;
+  P.isPackOnSale = (sku, env, opts) => real(sku, env, { ...opts, bioPinned: 80 }); // a simulated pin
   try {
-    delete process.env.TS_C12_BIO_ENABLED;
-    assert.throws(() => G.validateGrantInput(input), /one of the Test Series/);
-    process.env.TS_C12_BIO_ENABLED = '1';
-    assert.equal(G.validateGrantInput(input).sku, BIO);
+    withRules(true, () => {
+      assert.equal(G.isGrantableSku(BIO, BIO_ON), true);
+      for (const k of Object.keys(BIO_ON)) assert.equal(G.isGrantableSku(BIO, { ...BIO_ON, [k]: '' }), false, `without ${k}`);
+      assert.equal(G.isGrantableSku(BIO, { ...BIO_ON, TS_C12_BIO_DISABLED: '1' }), false, 'kill switch');
+      assert.throws(() => G.validateGrantInput({ uid: 'u1', sku: BIO, requestId: 'req-12345', adminUid: 'a1', nowMs: NOW }), /one of the Test Series/);
+    });
+    withRules(undefined, () => assert.equal(G.isGrantableSku(BIO, BIO_ON), false, 'no Biology marking rules'));
   } finally {
-    if (saved === undefined) delete process.env.TS_C12_BIO_ENABLED; else process.env.TS_C12_BIO_ENABLED = saved;
+    P.isPackOnSale = real;
   }
+});
+
+test('sale lock: Biology is never on sale unless the grader has the Biology rules; their kill switches close it; Physics is unaffected', () => {
+  const pins = { bioPinned: 80, physPinned: 80 };
+  const own = require('../grading/rules.cjs').CLASS12_BIO_RULES_ENABLED === true;
+  assert.equal(P.isPackOnSale(BIO, BIO_ON, pins), own, 'as this checkout is: true only once BIO-GRADER-1 is merged');
+  for (const v of [undefined, false]) withRules(v, () => {
+    assert.equal(P.isPackOnSale(BIO, BIO_ON, pins), false);
+    assert.equal(P.isPackOnSale('test_series_c12_phys', { ...BIO_ON, TS_C12_PHYS_ENABLED: '1' }, pins), true);
+  });
+  withRules(true, () => {
+    assert.equal(P.isPackOnSale(BIO, BIO_ON, pins), true);
+    for (const k of ['GRADER_C12_BIO_RULES_DISABLED', 'GRADER_C12_RULES_DISABLED']) assert.equal(P.isPackOnSale(BIO, { ...BIO_ON, [k]: '1' }, pins), false, k);
+  });
+});
+
+test('free test: a non-owner is marked free on a pinned Biology paper only while Biology is on sale; an owner is checked regardless', async () => {
+  const run = (rules, env, packs, body = BODY.bio) => withRules(rules, async () => {
+    const s = setup('free', packs, env);
+    const free = await s.checks.freeTestStatus('u1', 'c12-bio');
+    const grade = await s.checks.freeTestGrade({ body }, 'u1');
+    return { ...(await ask(s, body)), s, free, grade };
+  });
+  const off = { ...BIO_ON, TS_C12_BIO_ENABLED: '' };
+  const killed = { ...BIO_ON, TS_C12_BIO_DISABLED: '1' };
+  for (const [rules, env] of [[true, {}], [true, off], [true, killed], [undefined, BIO_ON], [true, { ...BIO_ON, GRADER_C12_BIO_RULES_DISABLED: '1' }]]) {
+    const r = await run(rules, env, []);
+    assert.equal(r.refused, true, JSON.stringify(env));
+    assert.equal(r.s.sent[0].status, 402);
+    assert.equal(r.req.lazytopperTestSeriesCheck, undefined);
+    assert.deepEqual([r.free, r.grade], [null, false]);
+    assert.equal((r.s.db.read('packEntitlements/u1') || {}).testSeriesFreeTestC12Bio, undefined, 'nothing pinned');
+    const owner = await run(rules, env, [pack(BIO)]);
+    assert.equal(owner.refused, false, 'an owner keeps checking');
+    assert.equal(owner.req.lazytopperTestSeriesCheck.freeTest, undefined);
+    const phys = await run(rules, env, [], BODY.std);
+    assert.equal(phys.refused, false, 'another series\'s free test is unchanged');
+    assert.equal(phys.req.lazytopperTestSeriesCheck.freeTest, true);
+  }
+  const on = await run(true, BIO_ON, []);
+  assert.equal(on.refused, false);
+  assert.equal(on.req.lazytopperTestSeriesCheck.freeTest, true);
+  assert.equal(on.grade, true);
 });
 
 /* ── /api/packs/mine?c12=1: no Biology row before launch ── */

@@ -176,10 +176,12 @@ function c12SeriesOnSale(sku, env = process.env, opts = {}) {
     const pinned = typeof opts.physPinned === 'number' ? opts.physPinned : c12PhysPapersPinned();
     if (!(pinned > 0)) return false;
   }
-  // BIO-PRODUCT-1: Biology (044), the same three locks as Physics: TS_C12_BIO_ENABLED=1 (default OFF) and at least one Biology paper
+  // BIO-PRODUCT-1: Biology (044), the same three locks as Physics, plus one: never on sale while the grader lacks the Biology marking rules
+  // (c12BioRulesOn below). TS_C12_BIO_ENABLED=1 (default OFF) and at least one Biology paper
   // pinned in server/data/testSeriesPapersC12Bio.json (`opts.bioPinned` in tests). Until the papers lane lands that file, never on sale.
   if (sku === 'test_series_c12_bio') {
     if (String((env && env.TS_C12_BIO_ENABLED) || '').trim() !== '1') return false;
+    if (!c12BioRulesOn(env)) return false;
     const pinned = typeof opts.bioPinned === 'number' ? opts.bioPinned : c12BioPapersPinned();
     if (!(pinned > 0)) return false;
   }
@@ -212,6 +214,20 @@ function c12PhysPapersPinned() {
     physPinnedCache = 0;
   }
   return physPinnedCache;
+}
+
+/**
+ * BIO-PRODUCT-1: does this server mark a Biology paper with the Class 12 Biology rules? Without them prompt.cjs gives it the Maths
+ * conventions, so it is not sold. `CLASS12_BIO_RULES_ENABLED` is exported by grading/rules.cjs only once BIO-GRADER-1 is merged, and is
+ * false when GRADER_C12_BIO_RULES_DISABLED=1 or GRADER_C12_RULES_DISABLED=1 (both read again from `env` here). Fail closed.
+ */
+function c12BioRulesOn(env = process.env) {
+  if (env && (env.GRADER_C12_BIO_RULES_DISABLED === '1' || env.GRADER_C12_RULES_DISABLED === '1')) return false;
+  try {
+    return require('../grading/rules.cjs').CLASS12_BIO_RULES_ENABLED === true;
+  } catch {
+    return false;
+  }
 }
 
 /** BIO-PRODUCT-1: how many Class 12 Biology papers the server manifest pins (family c12-bio). Absent / unreadable file = 0. Read once. */
@@ -377,4 +393,5 @@ module.exports = {
   c12ChemPapersPinned,
   c12PhysPapersPinned,
   c12BioPapersPinned,
+  c12BioRulesOn,
 };

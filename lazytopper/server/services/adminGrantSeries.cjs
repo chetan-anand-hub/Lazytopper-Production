@@ -18,17 +18,19 @@
  * ★ IDEMPOTENT: the same requestId again = replayed, no write; the series already owned (bought or given) = alreadyOwned, no write.
  */
 const { ENTITLEMENTS_COLLECTION, PACK_SEGMENTS, closeCoveredParentPackLinks, touchEntitlementOwner, writePackEntitlement } = require('./packGrant.cjs');
-const { validateTarget, packIdFor } = require('./packProducts.cjs');
+const packProducts = require('./packProducts.cjs');
+const { validateTarget, packIdFor } = packProducts;
 const { endsMsForPack, untilForPack } = require('./packTerms.cjs');
 const { EXTENSION_SEGMENTS } = require('./premiumExtension.cjs');
 const { FIRESTORE_COLLECTION: SUBSCRIPTIONS, toMillis } = require('./passGrant.cjs');
 
 /** The ONLY products this can give. Written out, not derived: a new SKU is never grantable by accident. */
 const GRANTABLE_SERIES_SKUS = Object.freeze(['test_series', 'test_series_c12_std', 'test_series_c12_app', 'test_series_c12_chem', 'test_series_c12_phys']);
-/** BIO-PRODUCT-1: Biology (044) can be given only once TS_C12_BIO_ENABLED=1; until then the route answers exactly as before. */
+/** BIO-PRODUCT-1: a new Biology (044) grant needs everything a Biology sale needs (packProducts.isPackOnSale: flags, pinned papers, marking
+ *  rules, no kill switch); otherwise it is refused like an unknown series. */
 const BIO_SERIES_SKU = 'test_series_c12_bio';
 const isGrantableSku = (sku, env = process.env) =>
-  GRANTABLE_SERIES_SKUS.includes(sku) || (sku === BIO_SERIES_SKU && String((env && env.TS_C12_BIO_ENABLED) || '').trim() === '1');
+  GRANTABLE_SERIES_SKUS.includes(sku) || (sku === BIO_SERIES_SKU && packProducts.isPackOnSale(sku, env));
 const GRANT_SOURCE = 'admin_grant';
 const GRANT_AUDIT_ACTION = 'grant_test_series';
 const REQUEST_ID_PATTERN = /^[A-Za-z0-9_-]{8,128}$/;

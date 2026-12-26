@@ -16,7 +16,7 @@ export const GRANT_SERIES_OPTIONS = [
   { sku: "test_series_c12_chem", name: "Class 12 Chemistry Test Series (043)" },
   { sku: "test_series_c12_phys", name: "Class 12 Physics Test Series (042)" },
 ] as const;
-/** BIO-PRODUCT-1: Biology (044), offered only on a build with VITE_C12_BIO=1 (the server gives it only with TS_C12_BIO_ENABLED=1). */
+/** BIO-PRODUCT-1: Biology (044), offered only on a build with VITE_C12_BIO=1 (the server gives it only while it is on sale). */
 const GRANT_BIO_OPTION = { sku: "test_series_c12_bio", name: "Class 12 Biology Test Series (044)" } as const;
 export type GrantSeriesSku = (typeof GRANT_SERIES_OPTIONS)[number]["sku"] | typeof GRANT_BIO_OPTION.sku;
 

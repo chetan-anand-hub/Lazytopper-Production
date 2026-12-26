@@ -298,10 +298,11 @@ test('C ★★ /api/packs/mine: owned, valid till the series end, no admin uid l
 });
 
 test('C ★★ checks: every family is a live owner until its end date', async (t) => {
-  // BIO-PRODUCT-1: Biology (044) can be given only with its launch flag on (c12BioProduct.test.cjs pins the refusal without it).
-  const bioFlag = process.env.TS_C12_BIO_ENABLED;
-  process.env.TS_C12_BIO_ENABLED = '1';
-  t.after(() => { if (bioFlag === undefined) delete process.env.TS_C12_BIO_ENABLED; else process.env.TS_C12_BIO_ENABLED = bioFlag; });
+  // BIO-PRODUCT-1: Biology (044) can be given only while it is on sale (c12BioProduct.test.cjs pins the refusals); here it is.
+  const packProducts = require('../services/packProducts.cjs');
+  const real = packProducts.isPackOnSale;
+  packProducts.isPackOnSale = (sku, ...rest) => sku === 'test_series_c12_bio' || real(sku, ...rest);
+  t.after(() => { packProducts.isPackOnSale = real; });
   for (const [family, fam] of Object.entries(FAMILIES)) {
     const h = await granted(fam.sku);
     const checks = createTestSeriesChecks({ adminFirestore: h.db, now: () => NOW, env: CUTOFF_ENV });
