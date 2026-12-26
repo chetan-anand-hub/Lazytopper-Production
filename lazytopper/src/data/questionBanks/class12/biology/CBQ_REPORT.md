@@ -10,8 +10,8 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
-| SQP 2023-24 | 33 | 70 | 46 | 66% |
-| SQP 2024-25 | 33 | 70 | 32 | 46% |
+| SQP 2023-24 | 33 | 70 | 43 | 61% |
+| SQP 2024-25 | 33 | 70 | 30 | 43% |
 | SQP 2025-26 | 33 | 70 | 32 | 46% |
 | SQP 2026-27 | 33 | 70 | 47 | 67% |
 
@@ -20,15 +20,15 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
 | A (1 mark) | 64 | 22 | 22 | 3 |
-| B (2 marks) | 30 | 21 | 42 | 1 |
-| C (3 marks) | 29 | 16 | 48 | 1 |
+| B (2 marks) | 30 | 20 | 40 | 1 |
+| C (3 marks) | 29 | 15 | 45 | 1 |
 | D (4 marks) | 8 | 8 | 32 | 0 |
 | E (5 marks) | 24 | 13 | 65 | 1 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
 | Sexual Reproduction in Flowering Plants | VI | 17 | 5 | 11 |
-| Human Reproduction | VI | 12 | 4 | 12 |
+| Human Reproduction | VI | 12 | 2 | 7 |
 | Reproductive Health | VI | 6 | 5 | 21 |
 | Principles of Inheritance and Variation | VII | 13 | 8 | 19 |
 | Molecular Basis of Inheritance | VII | 25 | 13 | 27 |
@@ -48,12 +48,12 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
 | A (1 mark) | 16 | 61 | 19 | 19 |
-| B (2 marks) | 5 | 19 | 14 | 28 |
-| C (3 marks) | 7 | 27 | 14 | 42 |
+| B (2 marks) | 5 | 19 | 13 | 26 |
+| C (3 marks) | 7 | 27 | 13 | 39 |
 | D (4 marks) | 2 | 8 | 8 | 32 |
 | E (5 marks) | 3 | 12 | 8 | 40 |
 
-Pinnable families (an OR pair is one): 127; CBQ families: 63 (161 marks).
+Pinnable families (an OR pair is one): 127; CBQ families: 61 (156 marks).
 Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **45 of 50**.
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
 

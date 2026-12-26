@@ -81,12 +81,12 @@ export const C12B_BIODIVERSITY_AND_ITS_CONSERVATION_SQP: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A tropical rainforest in South America is home to more than 40,000 species of plants, 3,000 of fishes, 1,300 of birds, 427 of mammals, 427 of amphibians, 378 of reptiles and 1,25,000 insects, snails and worms. From the given data,\n(i) Calculate the total number of known vertebrate species in the rainforest.\n(ii) Give a reason to justify the huge difference in the number of plant and animal species.",
+    "questionText": "A tropical rainforest in South America is home to more than 40,000 species of plants, 3,000 of fishes, 1,300 of birds, 427 of mammals, 427 of amphibians, 378 of reptiles and 1,25,000 insects, snails and worms. From the given data, calculate the total number of known vertebrate species in the rainforest.\n(i) Give a reason to justify the huge difference in the number of plant and animal species.",
     "solutionSteps": [
-      "[1 mark] (i) 3000 + 1300 + 427 + 427 + 378 = 5532 vertebrate species.",
-      "[1 mark] (ii) Any one: animals are mobile and can migrate to escape harsh conditions or explore new areas / animals have complex nervous systems and receptors, so their responses are adaptive and ensure survival / plants, being fixed, have fewer evolutionary adaptations."
+      "[1 mark] Total: 3000 + 1300 + 427 + 427 + 378 = 5532 vertebrate species.",
+      "[1 mark] (i) Any one: animals are mobile and can migrate to escape harsh conditions or explore new areas / animals have complex nervous systems and receptors, so their responses are adaptive and ensure survival / plants, being fixed, have fewer evolutionary adaptations."
     ],
-    "finalAnswer": "(i) 5532. (ii) Animals are mobile and more adaptive than fixed plants.",
+    "finalAnswer": "5532 vertebrate species. (i) Animals are mobile and more adaptive than fixed plants.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q21 OR"
   },

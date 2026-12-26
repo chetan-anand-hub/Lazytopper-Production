@@ -243,13 +243,17 @@ export const C12B_EVOLUTION_SQP: C12BRow[] = [
     "solutionSteps": [
       "[1 mark] A. Convergent evolution: structures that are not anatomically similar evolve to perform similar functions in the same habitat, e.g. the fins of salmon and shark and the flippers of dolphin, seal and whale.",
       "[1 mark] The similar habitat has selected similar adaptive features in different groups of organisms, so these analogous structures are a result of convergent evolution.",
-      "[1 mark] B. Ichthyosaur: some land reptiles went back into water to evolve into fish-like reptiles, probably 200 mya."
+      "[1 mark] B. Shark: the cartilaginous fishes are the oldest lineage shown. It has always been aquatic, while the ichthyosaur, dolphin, whale and seal come from land animals that went back to water."
     ],
-    "finalAnswer": "A. Convergent evolution (analogous structures). B. Ichthyosaur: a land reptile lineage that returned to water about 200 mya.",
+    "authoredStepIdx": [
+      2
+    ],
+    "finalAnswer": "A. Convergent evolution (analogous structures). B. Shark: the oldest lineage shown, always aquatic.",
     "isCompetencyBased": true,
     "sourcePaper": "CBSE Sample Question Paper 2025-26 · Q25",
     "requiresDiagram": true,
     "diagramDescription": "outline drawings of salmon, shark, dolphin, ichthyosaur, blue whale and seal",
+    "keyNote": "Official CBSE key differs: ichthyosaur, land reptiles that went back into water about 200 mya",
     "pinEligible": false,
     "pinNote": "key-doubtful"
   },

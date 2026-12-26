@@ -227,7 +227,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_SQP: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The table below shows a hypothetical blood report of a patient.\nTest description | Observed value | Unit | Reference range\nTotal leucocyte count | 1100 | Per Microliter | 4400-11000\nNeutrophils | 31 | % | 55-70\nLymphocytes | 25 | % | 20-40\nBasophils | 0.5 | % | 0.5 - 1\nEosinophils | 02 | % | 1-4\nMonocytes | 0 | % | 1-8\nA. Looking at the values suggest which defense mechanism/ immunity is affected and state how this defense mechanism provides immunity.\nB. Name the barrier with least count and enumerate its role in providing immunity.",
+    "questionText": "The table below shows a hypothetical blood report of a patient.\nTest description | Observed value | Unit | Reference range\nTotal leucocyte count | 1100 | Per Microliter | 4400-11000\nLeucocytes\nNeutrophils | 31 | % | 55-70\nLymphocytes | 25 | % | 20-40\nBasophils | 0.5 | % | 0.5 - 1\nEosinophils | 02 | % | 1-4\nMonocytes | 0 | % | 1-8\nA. Looking at the values suggest which defense mechanism/ immunity is affected and state how this defense mechanism provides immunity.\nB. Name the barrier with least count and enumerate its role in providing immunity.",
     "solutionSteps": [
       "[1 mark] A. Innate immunity, the non-specific type of defence present at the time of birth, is affected. It provides different types of barriers to the entry of foreign agents into our body.",
       "[1 mark] B. The cellular barrier: monocytes have the least count; they phagocytose and destroy microbes."

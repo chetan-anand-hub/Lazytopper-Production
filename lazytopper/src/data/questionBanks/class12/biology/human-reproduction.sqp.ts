@@ -45,7 +45,7 @@ export const C12B_HUMAN_REPRODUCTION_SQP: C12BRow[] = [
       "[1 mark] The second meiotic division in Q is unequal and forms a second polar body and a haploid ovum; the haploid nucleus of sperm A then fuses with that of the ovum to form a diploid zygote."
     ],
     "finalAnswer": "a) Sperm A. b) P (zona pellucida) blocks other sperms; Q (secondary oocyte) completes meiosis II, forming the ovum and a second polar body, and then the zygote.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2023-24 · Q22",
     "requiresDiagram": true,
     "diagramDescription": "ovum surrounded by three sperms A, B and C; P, Q, R and the perivitelline space marked"
@@ -122,7 +122,7 @@ export const C12B_HUMAN_REPRODUCTION_SQP: C12BRow[] = [
       "[½ mark] Any other one of these hormones."
     ],
     "finalAnswer": "(i) No pregnancy; placenta. (ii) Any two of hPL, estrogens, progestogens, relaxin.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "sourcePaper": "CBSE Sample Question Paper 2024-25 · Q17"
   },
   {
