@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="208" viewBox="0 0 420 208" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Dots of DNA tested with two probes</title>
+<desc>Two rows and five columns of dots. Probe for the normal allele: dark for mother, father, normal control and foetus 1, blank for patient control. Probe for the changed allele: dark for mother, father, patient control and foetus 1, blank for the normal control.</desc>
+<rect width="420" height="208" fill="#ffffff"/>
+<rect x="116" y="58" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="140" cy="83" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="116" y="120" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="174" y="58" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="174" y="120" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="198" cy="145" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="232" y="58" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="256" cy="83" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="232" y="120" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="256" cy="145" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="290" y="58" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="314" cy="83" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="290" y="120" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="314" cy="145" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<rect x="348" y="58" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<rect x="348" y="120" width="48" height="50" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="372" cy="145" r="14" fill="#111111" stroke="#111111" stroke-width="0.5"/>
+<text x="12" y="82" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Probe for the</text>
+<text x="12" y="96" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">normal allele</text>
+<text x="12" y="144" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Probe for the</text>
+<text x="12" y="158" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">changed allele</text>
+<text x="140" y="24" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Normal</text>
+<text x="140" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">control</text>
+<text x="198" y="24" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Patient</text>
+<text x="198" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">control</text>
+<text x="256" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Mother</text>
+<text x="314" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Father</text>
+<text x="372" y="38" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Foetus</text>
+<text x="256" y="196" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">dark spot = probe has bound</text>
+</svg>

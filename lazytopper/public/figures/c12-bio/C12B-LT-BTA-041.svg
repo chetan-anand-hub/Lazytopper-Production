@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="264" viewBox="0 0 420 264" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Nematodes in four kinds of tobacco roots</title>
+<desc>Bar graph of the number of nematodes per gram of root: ordinary plant 96, plant P 93, plant Q 95, plant R 4.</desc>
+<rect width="420" height="264" fill="#ffffff"/>
+<line x1="58" y1="220" x2="62" y2="220" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="154.67" x2="392" y2="154.67" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="154.67" x2="62" y2="154.67" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="89.33" x2="392" y2="89.33" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="89.33" x2="62" y2="89.33" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="24" x2="392" y2="24" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="24" x2="62" y2="24" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="220" x2="406" y2="220" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 220 L 398.7 216.74 L 398.7 223.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="220" x2="62" y2="10" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 10 L 58.74 17.3 L 65.26 17.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="80.25" y="63.2" width="46" height="156.8" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="162.75" y="68.1" width="46" height="151.9" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="245.25" y="64.83" width="46" height="155.17" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="327.75" y="213.47" width="46" height="6.53" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="224.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="159.17" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="55" y="93.83" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">80</text>
+<text x="55" y="28.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">120</text>
+<text x="227" y="256" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"></text>
+<text x="18" y="122" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 122)">Nematodes per gram of root</text>
+<text x="103.25" y="59.2" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">96</text>
+<text x="103.25" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Ordinary</text>
+<text x="103.25" y="251" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">plant</text>
+<text x="185.75" y="64.1" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">93</text>
+<text x="185.75" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plant P</text>
+<text x="268.25" y="60.83" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">95</text>
+<text x="268.25" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plant Q</text>
+<text x="350.75" y="209.47" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="350.75" y="237" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Plant R</text>
+</svg>

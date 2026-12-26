@@ -14,6 +14,7 @@ import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_SQP } from "./biotechnology-and
 import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_CBQ } from "./biotechnology-and-its-applications.cbq";
 import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_NCERT } from "./biotechnology-and-its-applications.ncert";
 import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_EXEMPLAR } from "./biotechnology-and-its-applications.exemplar";
+import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED } from "./biotechnology-and-its-applications.authored";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ } from "./biotechnology-principles-and-processes.pyq";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP } from "./biotechnology-principles-and-processes.sqp";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ } from "./biotechnology-principles-and-processes.cbq";
@@ -83,6 +84,7 @@ export const class12BiologyBank: C12BRow[] = [
   ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_CBQ,
   ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_NCERT,
   ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_EXEMPLAR,
+  ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_AUTHORED,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_PYQ,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ,

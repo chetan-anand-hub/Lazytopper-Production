@@ -69,6 +69,8 @@ and end up in `authoredStepIdx`. Exemplar chapter 1 (old "Reproduction in Organi
 questions each (24 / 10 / 10 / 10 / 6 of 1 / 2 / 3 / 4 / 5 marks). Each of the 20 case passages is two rows, A and B, which differ in the last part: 140 rows.
 Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Solved blind by a second person (48 of 48 keys agreed); that review's corrections are in.
 
+Second batch, not yet solved blind: Biotechnology and its Applications, 70 questions (28 / 12 / 12 / 11 / 7), 81 rows.
+
 ## Guards
 
 `index.test.ts`, `authoredOriginality.guard.test.ts`, `authoredKeyBalance.guard.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and

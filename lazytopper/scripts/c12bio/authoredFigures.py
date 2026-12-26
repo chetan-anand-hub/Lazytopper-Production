@@ -474,7 +474,9 @@ def _():
 
 
 if __name__ == "__main__":
-    import authoredFiguresHealth  # noqa: F401  (adds its drawings to FIGS)
+    import authoredFiguresHealth  # noqa: F401  (each adds its drawings to FIGS)
+    import authoredFiguresBiotechApplications  # noqa: F401
+    import authoredFiguresBiotechPrinciples  # noqa: F401
     out, only = sys.argv[1], set(sys.argv[2:])
     os.makedirs(out, exist_ok=True)
     for k, fn in sorted(FIGS.items()):
