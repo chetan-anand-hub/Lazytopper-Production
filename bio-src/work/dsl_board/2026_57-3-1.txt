@@ -1,0 +1,246 @@
+## 1 | 2:Parturition | E R n |
+L 55-64
+K D
+S 1 The foetal ejection reflex triggers the release of oxytocin from the maternal pituitary.
+## 2 | 12:Ecosystem patterns | E R n |
+L 91-99
+K C
+S 1 The functional components of an ecosystem are productivity, decomposition, energy flow and nutrient cycling; stratification is a structural feature.
+## 3 | 9:Genetic engineering | M U n |
+Q Match Column I with Column II and select the correct option :
+Column I | Column II
+a. Primers | i. β-galactosidase
+b. Insertional inactivation | ii. To separate and purify products
+c. Bioreactor | iii. Chemically synthesized oligonucleotides
+d. Downstream processing | iv. Large scale production of specific product of activity of microbes
+O: a-iii, b-i, c-iv, d-ii
+O: a-iii, b-i, c-ii, d-iv
+O: a-i, b-iii, c-iv, d-ii
+O: a-i, b-iv, c-ii, d-iii
+K A
+S 1 Primers are synthetic oligonucleotides (iii); insertional inactivation of β-galactosidase is used for selection (i); bioreactors give large scale production (iv); downstream processing separates and purifies the product (ii).
+## 4 | 10:Genetically modified | E R n |
+L 133-142
+K B
+S 1 Golden rice is vitamin A (β-carotene) enriched rice, so it helps reduce vitamin A deficiency.
+## 5 | 5:Transcription | M N y | Picks the correctly labelled transcription unit from four diagrams
+L 155-156
+O: Diagram (A): Terminator at the left and Promoter at the right; upper strand (template strand) 3′ (left) to 5′ (right) reading TACGACTACGCT; lower strand (coding strand) 5′ to 3′ reading ATGCTGATGCGA
+O: Diagram (B): Promoter at the left and Terminator at the right; upper strand (template strand) 5′ (left) to 3′ (right) reading TACGACTACGCT; lower strand (coding strand) 3′ to 5′ reading ATGCTGATGCGA
+O: Diagram (C): Promoter at the left and Terminator at the right; upper strand (template strand) 3′ (left) to 5′ (right) reading TACGACTACGCT; lower strand (coding strand) 5′ to 3′ reading ATGCTGATGCGA
+O: Diagram (D): Promoter at the left and Terminator at the right; upper strand (coding strand) 3′ (left) to 5′ (right) reading TACGACTACGCT; lower strand (template strand) 5′ to 3′ reading ATGCTGATGCGA
+K C
+S 1 The promoter lies towards the 5′ end of the coding strand (upstream) and the terminator towards its 3′ end; the template strand has 3′→5′ polarity. Only (C) shows all of this.
+G four transcription unit diagrams (A) to (D), each with a structural gene between two boxes labelled Promoter and Terminator, strand polarities and the base sequences TACGACTACGCT / ATGCTGATGCGA
+B 7 60,93,445,552
+## 6 | 6:Mechanism of evolution | E U n |
+L 158-167
+K D
+S 1 Antibiotic-resistant bacteria appear through selection caused by human use of antibiotics: evolution by anthropogenic action.
+## 7 | 6:Darwin | M U n |
+L 194-214
+K A
+S 1 Darwinism rests on overproduction and competition, heritable variation, survival of the fittest and accumulation of favourable variations; inheritance of acquired characters is Lamarck's idea.
+## 8 | 7:Pathogens | E R n |
+L 216-224
+K D
+S 1 Ascariasis causes internal bleeding, muscular pain, fever, anaemia and intestinal blockage; skin ulcers are not a symptom.
+## 9 | 12:Ecosystem patterns | E R n |
+L 226-235
+K A
+S 1 The mass of living material in a trophic level at a particular time is the standing crop.
+## 10 | 5:Genetic code | E U n |
+L 262-271
+K D
+S 1 A point mutation can change a single nucleotide (base pair).
+## 11 | 7:Adolescence | M U n |
+L 273-293
+K B
+S 1 (i), (ii) and (iii) are correct; drugs do not increase energy, and anabolic steroids increase aggressiveness.
+## 12 | 1:Pollination | E R n |
+L 295-303
+K A
+S 1 Vallisneria and Hydrilla are water pollinated; water lily and water hyacinth are pollinated by insects or wind.
+## 13 | 8:Microbes in sewage | M U n |
+L 333-336
+K C
+S 1 Activated sludge contains a large population of aerobic bacteria (A true). They do not digest human waste anaerobically in a biogas plant; the sludge itself is digested by other anaerobic bacteria in sludge digesters (R false).
+## 14 | 12:Energy flow | M U n |
+L 338-349
+K A
+S 1 Ecosystems need a constant energy supply to counteract the tendency towards increasing disorder (second law of thermodynamics), so R explains A.
+## 15 | 9:Genetic engineering | E U n |
+L 351-354
+K A
+S 1 DNA is hydrophilic, so it cannot pass through the cell membrane; R explains A.
+## 16 | 5:Genome | M U n |
+L 356-360
+K B
+S 1 Both statements are true (NCERT on repetitive sequences), but shedding light on chromosome structure and evolution does not explain why they have no direct coding function.
+## 17 | 7:Pathogens | M P y | Identifies a disease from a patient's symptoms
+L 364-370
+S ½ (i) Ringworm.
+S 1 (ii) Any two causative agents (½ each): Epidermophyton, Trichophyton, Microsporum.
+S ½ (iii) From soil / using towels, clothes or comb of an infected person (any one).
+F Ringworm, caused by Trichophyton and Microsporum, spread through soil or shared towels and combs.
+## 17B | 7:Basic concepts | M P y | Identifies an allergy from a described case
+L 383-389
+S ½ (i) Allergy.
+S ½ (ii) IgE antibodies.
+S ½ (iii) Histamine / serotonin (any one).
+S ½ (iv) Antihistamine / adrenaline / steroids (any one).
+F Allergy; IgE; histamine; antihistamine.
+## 18 | 6:Human evolution | E R n |
+L 392-398
+S 1 (i) Any two (½ each): brain size 1400 cc / used hides to protect their bodies / buried their dead.
+S ½ (ii)(I) Homo erectus.
+S ½ (ii)(II) Homo habilis.
+F Neanderthals: 1400 cc brain, buried the dead. (I) Homo erectus, (II) Homo habilis.
+## 18B | 6:Hardy | M P y | Calculates allele and genotype frequencies from data
+L 401-408
+S ½ q² = 36% = 0.36, so q (frequency of b) = 0.6.
+S ½ (i) p + q = 1, so frequency of allele B, p = 1 − 0.6 = 0.4.
+S ½ (ii) Heterozygous = 2pq = 2 × 0.4 × 0.6 = 0.48 = 48%.
+S ½ (iii) Homozygous dominant = p² = 0.4 × 0.4 = 0.16 = 16%.
+F p = 0.4; heterozygotes 48%; homozygous dominant 16%.
+## 19 | 4:Sex determination | M U n |
+L 410-413
+S 1 Henking traced a specific nuclear structure all through spermatogenesis in a few insects and observed that 50 per cent of the sperm received it after spermatogenesis while the other 50 per cent did not.
+S ½ This later helped in sex determination: eggs fertilised by sperm having the X chromosome developed into females.
+S ½ Eggs fertilised by sperm not having the X chromosome developed into males.
+F Half the sperm carried an X body; this showed that the sperm type decides the sex in such insects.
+## 20 | 9:Separation and isolation | M N y | Reads a schematic of a gel to find the anode and smallest fragment
+L 424-429
+S ½ (i)(I) The anode end is S.
+S ½ (i)(II) The lightest / smallest DNA is R.
+S ½ (ii) Agarose gel is made from a natural polymer extracted from sea weeds.
+S ½ (ii) It is used because it provides a sieving effect, so DNA fragments separate according to their size.
+F Anode S, smallest DNA R; agarose is a seaweed polymer that sieves DNA by size.
+G schematic of a gel with four lanes and wells, DNA bands, ends marked U (well side) and S (far end), and pointers P, Q, R, T
+B 17 124,129,328,291
+## 20B | 9:Separation and isolation | M P y | Troubleshoots a gel in which DNA is not visible
+L 432-438
+S ½ (i) Reason: the DNA fragments may not have been stained or exposed to UV light.
+S ½ (i) They can be seen only after staining with ethidium bromide followed by exposure to UV radiation, when the DNA bands appear orange.
+S 1 (ii) The desired DNA band is cut from the gel and the DNA is extracted by elution.
+F Stain with ethidium bromide and view under UV; cut the band and elute.
+## 21 | 10:Biosafety | E R n |
+L 440-445
+S 1 (a) Genetic Engineering Approval Committee.
+S ½ (b) It makes decisions regarding the validity of GM research.
+S ½ (b) It decides on the safety of introducing GM organisms for public services.
+F GEAC: Genetic Engineering Approval Committee; judges GM research and safety of releasing GM organisms.
+## 22 | 1:Apomixis | M U n |
+L 459-464
+S 1 (a) In some species (Asteraceae and grasses) the diploid egg cell is formed without reduction division and develops into an embryo without fertilisation.
+S 1 (a) Some nucellar cells surrounding the embryo sac start dividing, protrude into the embryo sac and develop into embryos.
+S 1 (b) There is no segregation of hybrid characters in the progeny, so farmers can keep using the hybrid seeds to raise new crops year after year and need not buy hybrid seed every year.
+F Apomixis from an unreduced egg or nucellar cells; hybrid seed can be reused.
+## 23 | 5:Translation | M R n |
+L 466-470
+S 1 (a) Translation is the process of polymerisation of amino acids to form a polypeptide, in the sequence coded in mRNA.
+S 1 (b) Charging of tRNA: amino acids are activated in the presence of ATP and linked to their cognate tRNA.
+S 1 (b) Importance: the formation of the peptide bond is favoured energetically.
+F Polymerisation of amino acids as coded by mRNA; charging links activated amino acids to tRNA and favours peptide bond formation.
+## 24 | 11:Population growth | M U n |
+L 472-475
+S 1 (a) Carrying capacity: the maximum number of individuals of a population that a habitat can support with the available resources.
+S 2 (b) Verhulst-Pearl logistic growth: a population in a habitat with limited resources shows an initial lag phase, then acceleration and deceleration and finally an asymptote, giving a sigmoid curve, where N = population density at time t, r = intrinsic rate of natural increase and K = carrying capacity (½ each: lag phase, asymptote, K, equation dN/dt = rN(K − N)/K).
+F K is the most individuals the habitat supports; logistic (sigmoid) growth levels off at K.
+## 25 | 3:Infertility | M U n |
+L 477-483
+S 1½ (a) Ova from the wife / a female donor and sperms from the husband / a male donor are collected and induced to form a zygote under simulated conditions in the laboratory; the zygote or early embryo with up to 8 blastomeres is transferred into the fallopian tube (ZIFT), and embryos with more than 8 blastomeres into the uterus (IUT).
+S ½ (b) No.
+S 1 (b) In IVF fertilisation takes place in the laboratory, outside the female body, whereas in GIFT fertilisation takes place inside the female's body.
+F Collect gametes, fertilise in vitro, transfer (ZIFT/IUT). GIFT is not IVF since fertilisation is in vivo.
+## 26 | 1:Development of seed | M R n |
+L 485-486
+S ½ Diagram: maize grain (L.S.) showing the internal structure.
+S 2½ Labels: any five (½ each): seed coat and fruit wall, aleurone layer, endosperm, scutellum, coleoptile, plumule, radicle, coleorhiza.
+F Labelled L.S. of a maize grain showing endosperm, scutellum, plumule, radicle and their sheaths.
+X L.S. of a maize grain (compare the NCERT figure of the L.S. of an embryo of grass, Class 12 Biology Ch 1): seed coat and fruit wall, aleurone layer, endosperm, scutellum, coleoptile, plumule, radicle, coleorhiza.
+T The maize grain figure itself is in Class 11 NCERT; Class 12 Ch 1 shows the grass embryo.
+## 27 | 8:Microbes in energy | M U y | Judges a statement about running a biogas plant
+L 488-497
+S 1 (a) Yes, no inoculum is needed, because cow dung contains plenty of methanogens.
+S 1 (b) The biowaste inside the digester is digested by anaerobic bacteria (methanogens) present in the cow dung.
+S 1 (c) Any one by-product with its use (½ name, ½ use): biogas, used for cooking and lighting / slurry, used as fertiliser or manure.
+F Yes: cow dung supplies methanogens, which digest the waste anaerobically to give biogas and manure slurry.
+## 28 | 4:Linkage | M U n |
+L 507-514
+S 1 (a) Morgan hybridised yellow-bodied, white-eyed females with brown-bodied, red-eyed males and intercrossed their progeny.
+S 1 (b) The two genes did not segregate independently of each other; the F₂ ratio deviated from the 9:3:3:1 expected when genes segregate independently.
+S ½ (c) Linkage: the physical association of two genes on the same chromosome.
+S ½ (c) Recombination: the generation of non-parental gene combinations.
+F His dihybrid F₂ deviated from 9:3:3:1, which he explained by linkage and recombination.
+## 29 | 7:Adolescence | M N y | Reads a graph of blood nicotine while smoking
+L 519-525,533-539
+S 1 (a)(i) The concentration of nicotine in the blood reaches its maximum, 45 mg/cm³, at 10 minutes. OR (a)(ii) The concentration of carbon monoxide increases and that of haem-bound oxygen decreases.
+S 1 (b) Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline into the blood, which raises blood pressure and heart rate.
+S 1 (c) Nicotine is an alkaloid.
+S 1 (c) Another drug of the same class: cocaine (coke / crack) or morphine.
+F (a) 45 mg/cm³ peak / CO rises, haem-bound O₂ falls. (b) Via adrenaline release. (c) Alkaloid; e.g. cocaine.
+G line graph titled Smoking Cigarette: concentration of nicotine in blood (mg/cm³) against time (1 to 15 minutes), rising to 45 at 10 minutes, then falling
+B 21 90,371,451,548
+N the scheme also accepts "cannabinoids" as another drug of the same class; cannabinoids are not alkaloids, so it is not listed here.
+## 30 | 13:Biodiversity conservation | M N y | Reads a bar graph of species conserved by method
+L 543-556,570-578
+S 1 (a) Wildlife sanctuaries conserve the highest number of species (½); this is in situ conservation (½).
+S 1 (b) Zoological parks and botanical gardens are the opposite (ex situ) methods.
+S 1 (b) Any one difference: in situ conservation protects the whole ecosystem, and so biodiversity at all levels, in the natural habitat; ex situ conservation takes threatened animals or plants out of their natural habitat to special settings where they are protected and given special care.
+S 1 (c)(i) Biodiversity hotspots have a high level of species richness and a high degree of endemism. OR (c)(ii) Sacred groves belong to in situ conservation: tracts of forest were set aside and all trees and wildlife within were venerated and given total protection.
+F (a) Wildlife sanctuaries, in situ. (b) Zoos and botanical gardens, ex situ. (c) Hotspots: high richness and endemism / sacred groves: in situ protection.
+G bar graph "Species Conserved under Different Biodiversity Conservation Methods": National Parks 1100, Wildlife Sanctuaries 2500, Biosphere Reserves 1200, Zoological Parks 990, Botanical Gardens 1100
+B 23 60,371,427,589
+## 31 | 5:Search for genetic | M R n |
+L 583-586
+S ½ (i) Griffith worked with two strains of Streptococcus pneumoniae: the S (smooth) strain with a mucous polysaccharide coat is virulent; the R (rough) strain has no coat and is non-virulent.
+S ½ (i) S strain injected into mice: mice die.
+S ½ (i) R strain injected into mice: mice live.
+S ½ (i) Heat-killed S strain injected into mice: mice live.
+S ½ (i) Heat-killed S strain + live R strain injected into mice: mice die.
+S ½ (i) He recovered living S bacteria from the dead mice.
+S ½ (i) Significance: some "transforming principle" transferred from the heat-killed S strain enabled the R strain to make a smooth coat and become virulent, due to transfer of the genetic material.
+S ½ (ii) Avery, MacLeod and McCarty worked to find the biochemical nature of the transforming principle, purifying biochemicals (proteins, DNA, RNA etc.) from heat-killed S cells to see which could transform R cells.
+S ½ (ii) DNA alone from S bacteria transformed R bacteria; proteases and RNases did not affect transformation.
+S ½ (ii) DNase did inhibit transformation, so DNA is the hereditary material.
+F Griffith showed a transforming principle; Avery, MacLeod and McCarty showed it is DNA.
+## 31B | 4:Sex linked | M P y | Works out three haemophilia crosses and draws conclusions
+L 589-600
+S 1 (i)(I) XX × XʰY: gametes X, X and Xʰ, Y; offspring XXʰ, XXʰ (carrier daughters), XY, XY (normal sons). (authored)
+S 1 (i)(II) XXʰ × XY: gametes X, Xʰ and X, Y; offspring XX (normal daughter), XXʰ (carrier daughter), XY (normal son), XʰY (haemophilic son). (authored)
+S 1 (i)(III) XXʰ × XʰY: gametes X, Xʰ and Xʰ, Y; offspring XXʰ (carrier daughter), XʰXʰ (haemophilic daughter), XY (normal son), XʰY (haemophilic son). (authored)
+S ½ (ii) Haemophilia is transmitted from an unaffected carrier female to some of the male progeny.
+S ½ (ii) A haemophilic female is extremely rare, because her mother must at least be a carrier and her father haemophilic.
+S 1 (ii) It is a sex-linked (X-linked) recessive disorder.
+F X-linked recessive: passes from carrier mothers to sons; affected females are very rare.
+## 32 | 9:Genetic engineering | M R n |
+L 604-607
+S 1 (i) Genetic engineering: techniques to alter the chemistry of genetic material (DNA and RNA), to introduce these into host organisms and thus change the phenotype of the host.
+S 1 (i) Bioprocess engineering: maintenance of a sterile ambience in chemical engineering processes to enable growth of only the desired microbe or eukaryotic cell in large quantities, for manufacture of products such as antibiotics, vaccines and enzymes.
+S 3 (ii) Any three tools (½ name, ½ description each): restriction enzymes (molecular scissors) cut DNA at specific palindromic recognition sequences, creating sticky ends / cloning vectors are DNA molecules used to carry foreign genes into a host cell / competent hosts are living organisms into which recombinant DNA is introduced.
+F Genetic and bioprocess engineering; restriction enzymes, vectors, competent host.
+## 32B | 10:Biotechnology in health | M U n |
+L 620-627
+S 2 (i) Conventional methods: urine analysis / stool analysis / sputum analysis / serum analysis (1). Disadvantage: early detection is not possible; the disease is detected only when it has spread and symptoms show (1) (any other method with its disadvantage).
+S 1 (ii) PCR: amplifies specific DNA sequences from very small samples (½ name, ½ explanation).
+S 1 (ii) ELISA (enzyme linked immunosorbent assay): based on antigen-antibody interaction; infection is detected by the presence of the pathogen's antigen or of antibodies synthesised against it.
+S 1 (ii) A single stranded DNA or RNA tagged with a radioactive molecule (probe) binds its complementary DNA in a clone of cells and is detected by autoradiography; a clone with the mutated gene does not appear on the photographic film, as it lacks complementarity.
+F Conventional tests miss early disease; PCR, ELISA and DNA probes detect it early.
+## 33 | 2:Oogenesis | M U n |
+L 630-636
+S 1 (i) Oogonia (gamete mother cells, 2n) multiply by mitosis in the foetal ovary and differentiate into primary oocytes; each primary oocyte is surrounded by follicle cells to form a primary follicle.
+S 1 (i) The primary oocyte remains arrested in prophase I till puberty; after puberty the oocyte inside the tertiary follicle completes meiosis I, forming a haploid secondary oocyte and a first polar body.
+S 1 (i) The tertiary follicle changes into the Graafian follicle.
+S 1 (i) The secondary oocyte starts meiosis II and stops; the Graafian follicle ruptures to release the secondary oocyte (ovum) from the ovary (ovulation).
+S 1 (ii) Luteinizing hormone (LH) and follicle stimulating hormone (FSH).
+F Oogonium → primary oocyte → secondary oocyte released at ovulation; LH and FSH.
+## 33B | 1:Development of male and female | M R n |
+L 640-647
+S 1 (i) Diagram: two-celled male gametophyte (pollen grain) with vegetative cell and generative cell labelled (½ + ½).
+S 1½ (ii) From innermost to outermost: plasma membrane, intine, exine (½ each).
+S 1 (iii) Sporopollenin.
+S ½ (iii) Advantage: it is very resistant and cannot be degraded by enzymes, acids, alkalis or high temperature.
+S 1 (iv) The exine is disrupted at places, forming germ pores through which the pollen germinates to form the pollen tube.
+F Vegetative and generative cells; plasma membrane, intine, exine of sporopollenin with germ pores.
+X NCERT Class 12 Biology, Chapter 1, figure of a mature pollen grain (two-celled stage): vegetative cell, vegetative nucleus, generative cell.

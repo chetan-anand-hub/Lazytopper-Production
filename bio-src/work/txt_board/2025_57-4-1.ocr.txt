@@ -1,0 +1,342 @@
+== p3
+1 General Instructions :
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (ii) Question paper is divided into five sections — Sections A, B, C, Dand E.
+5 (it) Section A — questions number 1 to 16 are multiple choice type questions. Each
+6 question carries 1 mark.
+7 (iv) Section B - questions number 17 to 21 are very short answer type questions.
+8 Each question carries 2 marks.
+9 (v) Section C — questions number 22 to 28 are short answer type questions. Each
+10 question carries 3 marks.
+11 (vi) Section D — questions number 29 and 30 are case-based questions. Each
+12 question carries 4 marks. Each question has subparts with internal choice in
+13 one of the subparts.
+14 (vit) Section E — questions number 31 to 38 are long answer type questions. Each
+15 question carries 5 marks.
+16 (viii) There is no overall choice. However, an internal choice has been provided in
+17 Sections B, D and E of the question paper. A candidate has to write answer for
+18 only one of the alternatives in such questions.
+19 (ix) Kindly note that there is a separate question paper for Visually Impaired
+20 candidates.
+21 (x) Wherever necessary, neat and properly labelled diagrams should be drawn.
+22 SECTION A
+23 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+24 each. Choose the best option. 16 x1=16
+25 1. In its extended ‘beads-on-string’ form of chromatin, the ‘beads’ in the
+26 string represent :
+27 (A) Linker DNA
+28 (B) Histone proteins
+29 (C) Nucleosomes
+30 (D) NHC proteins
+== p5
+31 2. Given below are a few statements with reference to the accessory ducts of
+32 the human male reproductive system :
+33 (i) The seminiferous tubules of the testes open into rete testis then
+34 into the vas deferens.
+35 (ii) The vasa efferentia leave the testes and open into the epididymis.
+36 (iii) The epididymis leads to vas deferens that ascends into the
+37 abdomen.
+38 (iv) The vas deferens receives a duct from the prostrate gland and
+39 opens into the urethra as ejaculatory duct.
+40 (v) The urethra originates from the urinary bladder and extends
+41 through the penis to its external opening, urethral meatus.
+42 Choose the option with all true statements from the given options :
+43 (A) (i), Gi), Civ)
+44 (B) (ai), (aii), (v)
+45 (C) Gai), Gav), (v)
+46 (D) Gi), Gii), (iv)
+47 3. The substrate used during DNA replication by the enzyme
+48 DNA-dependent DNA polymerase is :
+49 (A) Deoxyribonucleotide triphosphate
+50 (B) Deoxyribonucleoside triphosphate
+51 (C) Ribonucleotide triphosphate
+52 (D) Ribonucleoside triphosphate
+== p7
+53 4, In the given pedigree chart, a cross between a normal couple resulted in a
+54 son who was haemophilic and a normal daughter. In course of time, when
+55 the daughter was married to a normal man, to their surprise the
+56 grandson was also haemophilic.
+57 O
+58 Choose the option that indicates the correct inheritance of trait in the
+59 above pedigree chart :
+60 (A) Autosome linked dominant trait
+61 (B) Sex-linked dominant trait
+62 (C) Autosomal recessive trait
+63 (D) Sex-linked recessive trait
+64 5. In which of the following human diseases does the body’s self-defence
+65 mechanism attack self-cells ?
+66 (A) Thalassemia
+67 (B) Phenylketonuria
+68 (C) Fuilariasis
+69 (D) Rheumatoid arthritis
+== p9
+70 6. Select the statements that are true for a typical dicotyledonous embryo
+71 from the given options.
+72 (i) It consists of an embryonal axis and scutellum.
+73 (ii) The portion of embryonal axis above the level of cotyledon is
+74 epicotyl.
+75 (ii) The portion of embryonal axis below the level of cotyledon is
+76 coleorhiza.
+77 (iv) The lower end of the embryo has radicle covered with a root cap.
+78 Choose the correct answer :
+79 (A) (i) and (ii)
+80 (B) i) and (iii)
+81 (C) (iii) and (iv)
+82 (D) (ii) and (iv)
+83 7. About 15 mya during human evolution, the primates which used to walk
+84 like gorillas and chimpanzees were :
+85 (A) Australopithecine and Neanderthal
+86 (B) Dryopithecus and Ramapithecus
+87 (C) Homo erectus and Homo sapiens
+88 (D) Homo habilis and Homo erectus
+89 8. Use the given information to select the amino acid attached to the 3’ end
+90 of tRNA during the process of translation, if the coding strand of the
+91 structural gene being transcribed has the nucleotide sequence TAC.
+92 Codons for the amino acids :
+93 AUC - Isoleucine
+94 AUG -— Methionine
+95 UAC — Tyrosine
+96 GUA - Valine
+97 Options :
+98 (A) Isoleucine
+99 (B) Methionine
+100 (C) Tyrosine
+101 (D) Valine
+== p11
+102 9. The technique for the early detection of a disease based on the principle
+103 of antigen-antibody interaction is :
+104 (A) RNAi
+105 (B) EST
+106 (C) PCR
+107 (D) ELISA
+108 10. The correct depiction of the experiment performed by Matthew Meselson
+109 and Franklin Stahl to prove that DNA replicates semi-conservatively on
+110 separation of DNA by centrifugation after 40 minutes is :
+111 TEE)
+112 8B) —| Bp
+113 ©o 4" bP
+114 0 —| TD)
+115 11. Bioactive molecule Cyclosporin A used for human welfare is derived from :
+116 (A)
+117 (A) Propionibacterium sharmanii
+118 (B) Monascus purpureus
+119 (C) Trichoderma polysporum
+120 (D) Aspergillus niger
+121 12. In a pea plant (Pisum sativum) inflated pod shape is dominant over
+122 constricted pod shape. The expected ratio of phenotypes of the offspring
+123 in a cross between both the parents with heterozygous inflated pod shape
+124 will be:
+125 (A) 1:0 (B) 1:1
+126 (C) 2:1 (D) 3:1
+== p13
+127 For Questions number 13 to 16, two statements are given — one labelled as
+128 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+129 these questions from the codes (A), (B), (C) and (D) as given below.
+130 (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the
+131 correct explanation of the Assertion (A).
+132 (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+133 the correct explanation of the Assertion (A).
+134 (C) Assertion (A) is true, but Reason (R) is false.
+135 (D) Assertion (A) is false, but Reason (R) is true.
+136 13. Assertion (A): The meristems are grown ‘in vitro’ to obtain virus-free
+137 plants from an infected plant.
+138 Reason (R): If the plant is infected with a virus, the roots and the
+139 stems are free of virus.
+140 14. Assertion (A): A person infected with malaria suffers from chill and high
+141 fever, recurring every three or four days.
+142 Reason (R): The parasite attacks the RBC resulting in their rupture
+143 and release of haemozoin.
+144 15. Assertion (A): ‘Saheli’, an oral contraceptive inhibits ovulation and
+145 increases phagocytosis of sperms.
+146 Reason (R): Itis anon-steroidal preparation.
+147 16. Assertion (A): ABO blood grouping in humans is an example of multiple
+148 allelism.
+149 Reason (R): More than two genes in a population govern the same
+150 character in ABO blood grouping in humans.
+== p15
+151 SECTION B
+152 17. (a) Explain how the immunity of a person is affected if there is
+153 atrophy (degeneration) of the thymus gland at an early stage of
+154 life.
+155 OR
+156 (b) (i) What are interferons ? Explain their role in providing
+157 immunity to a person.
+158 (ii) Which category of innate immunity defence barrier can
+159 interferons be classified into ?
+160 18. Assume that the given mRNA (start site is not depicted) is theoretically
+161 translated in two reading frames.
+162 (a) Translation starting from the first nucleotide (Reading frame 1)
+163 (b) Translation starting from the second nucleotide (Reading frame 2)
+164 Frame 1
+165 5’ — CUCGCUUGCCGAUCAAGGGUUA - 3’
+166 Frame 2
+167 5’ — GUGGCACUCAGUCCUUAAUGGCG - 3’
+168 Answer the following question :
+169 How many amino acids will be specified in case (a) and
+170 case (b) on translation ? Justify your answer.
+171 19. (a) Explain what is meant by the term MTP. What was the main
+172 reason to legalize MTP by the Government of India ?
+173 OR
+174 (b) Name any two STIs which might occur in a human female. State
+175 its two early symptoms.
+== p17
+176 20. The basic scheme of the essential steps involved in the process of
+177 recombinant DNA technology is summarized below in the form of a flow
+178 diagram. Study the given flow diagram and answer the questions that
+179 follow.
+180 Step-1 Vector DNA (cut using + Alien DNA (cut using
+181 Restriction Enzyme EcoR I) Restriction Enzyme EcoR I)
+182 . Enzyme A
+183 Step-2 Recombinant DNA molecule
+184 L
+185 Step-3 Transfer of recombinant DNA molecule in E. coli (Host)
+186 L
+187 Step-4 Replication of recombinant DNA molecule in E. coli
+188 (a) Name the enzyme used in Step-1 to join the cut plasmid and alien
+189 DNA.
+190 (b) State the technical term used for Step-3.
+191 (c) Justify the use of same Restriction Enzyme EcoR I to cut both the
+192 vector DNA and the alien DNA.
+193 21. (a) Explain how the interaction between sea anemone and clownfish is
+194 one of the best examples of commensalism in nature.
+195 OR
+196 (b) Correctly depict (also indicate the trophic level) and describe the
+197 ecological pyramid of biomass in sea with 40 standing crop of
+198 phytoplankton supporting 90 standing crop of zooplankton which
+199 further supports 120 small fishes.
+== p19
+200 SECTION C
+201 22. Explain the process of formation of placenta in a human female after the
+202 implantation of the blastocyst in the endometrium of the uterus.
+203 23. Gregor Mendel conducted hybridisation experiments in garden pea for
+204 seven years and proposed the law of inheritance.
+205 (a) | Why was he successful in his hybridisation experiments ? Give two
+206 reasons.
+207 (b) State the law of independent assortment as proposed by Mendel
+208 after his dihybrid crosses.
+209 24, Study the given below single strand of deoxyribonucleic acid depicted in
+210 the form of a “stick” diagram with 5’ — 3’ end directionality, sugars as
+211 vertical lines and bases as single letter abbreviations and answer the
+212 questions that follow.
+213 [A] [T] [G]
+214 a 3 N
+215 (a) (b)
+216 5 5!
+217 (a) Name the covalent bonds depicted as (a) and (b) in the form of
+218 slanting lines in the diagram.
+219 (b) | How many purines are present in the given “stick” diagram ?
+220 (c) Draw the chemical structure of the given polynucleotide chain of
+221 DNA.
+222 25. Explain the biological treatment of primary effluent when passed into the
+223 large aeration tanks in a sewage treatment plant (STP).
+== p21
+224 26. Given below is a flower with its characteristic features specialised for the
+225 most common type of abiotic pollination.
+226 Versatile
+227 Anther
+228 Feathery Ovary
+229 stigma Petals
+230 Answer the following questions based on the above diagram :
+231 (a) Name the mode of abiotic pollination that will be adopted by the
+232 given plant species in the above picture.
+233 (b) State the need of exposed large feathery stigmas for the flower.
+234 (c) What will be the two important adaptations in the pollen grains of
+235 the flowers pollinated by the above mode of pollination ?
+236 (d) | What could be the probable reason for the petals being small and
+237 non-green ?
+238 27. According to a recent wildlife report, the biggest threat to the tiger’s
+239 survival in Mudumalai Tiger Reserve (MTR) was found to be a small,
+240 beautiful flower, Lantana camara, a tropical American shrub, that
+241 invaded 40% of India’s tiger range. Tamil Nadu department’s Lantana
+242 weed eradication drive helped to restore the dying MTR thereby also
+243 reducing human-wildlife conflicts. MTR is home to 25 species of grasses
+244 and legumes.
+245 Answer the given questions based on the information given above.
+246 (a) | Explain how did the removal of Lantana help in restoring the
+247 dying Mudumalai Tiger Reserve.
+248 (b) Why is the invasion of Lantana camara a cause of concern in MTR.
+249 28. Enlist one advantage and two disadvantages of green revolution.
+== p23
+250 SECTION D
+251 Questions No. 29 and 30 are case-based questions. Each question has
+252 3 sub-questions with internal choice in one sub-question.
+253 29. Read the following passage and answer the questions that follow.
+254 The most convincing evidence to trace evolutionary relationships
+255 between humans and different groups of animals come from the basic
+256 similarities seen at the molecular level. Study the table given below that
+257 depicts the number of amino acid differences between the haemoglobin
+258 polypeptide of few animals with that of humans and answer the
+259 questions that follow.
+260 S.No. Animal No. of amino acid differences in
+261 haemoglobin with that of humans
+262 1. Macaque 08
+263 2. Dog 32
+264 3. Bird 45
+265 4. Frog 67
+266 5. Lamprey 125
+267 (a) To which category of evolution (Divergent or Convergent) do the
+268 following evolutionary relationships belong to :
+269 (i) Humans and Macaque
+270 (ii) Humans and Frog
+271 (b) What do the biochemical similarities in haemoglobin suggest about
+272 the evolutionary relationship between humans, frog and lamprey ?
+273 (c) (i) Which one of the two — lampreys’ or macaques’ evolution is more
+274 closely related to humans and why ?
+275 OR
+276 (c) (i) Which one of the two — frogs’ or dogs’ evolution is more closely
+277 related to humans and why ?
+== p25
+278 30. Read the following passage and answer the questions that follow.
+279 Deaths related to the use of drugs were estimated at about 5,00,000 in
+280 2019, 17-5 percent more than in 2009. Liver diseases attributed to
+281 Hepatitis B are a major cause of drug-related deaths, according to
+282 UNODC, accounting for more than half of the total number of deaths
+283 attributed to the use of drugs. Drug overdoses account for a quarter of
+284 drug-related deaths.
+285 Opioids contribute to account for the most severe drug-related harm,
+286 including fatal overdoses, when used non-medically. At the global level,
+287 two-third of direct drug-related deaths are due to opioids, and in some
+288 sub-regions the proportion can be as high as three-quarters of such
+289 deaths.
+290 (a) Why are people taking opioids more prone to liver diseases
+291 attributed to Hepatitis B ?
+292 (b) What is meant by direct drug-related disease ?
+293 (c) () What is the scientific name of the plant from which the opioids
+294 are derived and from which part of the plant is it extracted ?
+295 OR
+296 (c) Gi) State two common warning signs of drug abuse among the
+297 youth.
+298 SECTION E
+299 31. (a) (i) Explain how does double fertilisation take place in a
+300 flowering plant.
+301 (ii) Write the fate of the products of double fertilization in these
+302 plants.
+303 OR
+304 (b) (a) Explain the structure of testicular lobules in human male
+305 reproductive system. Name the two types of cells present in
+306 the seminiferous tubules and state their role.
+307 (ii) Describe the role of hypothalamic hormone GnRH in
+308 spermatogenesis.
+== p27
+309 32. (a) Name and explain the biotechnological strategy wherein the
+310 infection by the nematode Meloidegyne incognitia can be prevented
+311 using Agrobacterium vectors in the roots of tobacco plant by RNA
+312 interference.
+313 OR
+314 (b) Explain the amplification of gene of interest using the technique of
+315 Polymerase chain reaction (PCR).
+316 33. (a) (i) Describe the population growth curve applicable in a
+317 population of any species in nature that has limited resources
+318 at its disposal.
+319 (ii) Give the equation of this growth curve.
+320 (iii) Name the growth curve and depict a graphical plot for this
+321 type of population growth.
+322 OR
+323 (b) (i) Explain the Species-Area relationship within a natural forest
+324 and also predict the nature of graph when species richness is
+325 plotted against the area for a wide variety of taxa.
+326 (ii) Depict the graphical relationship between species richness and
+327 area.
+328 (iii) Give the equation of the Species-Area relationship for a wide
+329 variety of taxa on a logarithmic scale.

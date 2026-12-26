@@ -1,0 +1,299 @@
+== p3
+1 General Instructions:
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (it) Question paper is divided into FIVE sections — Section A, B, C, D
+5 and E.
+6 (iit) Section A — questions number 1 to 16 are multiple choice type questions.
+7 Each question carries 1 mark.
+8 (iv) Section B — questions number 17 to 21 are very short answer type
+9 questions. Each question carries 2 marks.
+10 (v) Section C — questions number 22 to 28 are short answer type questions.
+11 Each question carries 3 marks.
+12 (vt) Section D — questions number 29 and 380 are case-based questions. Each
+13 question carries 4 marks. Each question has sub-parts with internal
+14 choice in one of the sub-parts.
+15 (vit) Section E — questions number 81 to 33 are long answer type questions.
+16 Each question carries 5 marks.
+17 (viit) There is no overall choice. However, an internal choice has been provided
+18 in Sections B and E of question paper. A candidate has to write answer
+19 for only one of the alternatives in such questions.
+20 (ix) Kindly note that there is a separate question paper for Visually Impaired
+21 candidates.
+22 (x) Wherever necessary, neat and properly labelled diagrams should be
+23 drawn.
+24 er:
+== p5
+25 SECTION -A
+26 Question Nos. 1 to 16 are Multiple Choice type Questions, carrying 1 mark
+27 each.
+28 1. Given below is a diagram of T.S. of a monocot seed with parts I, II & III
+29 labelled :
+30 Choose the option where parts I, II and III are identified correctly.
+31 I II III
+32 (A) Pericarp, Endosperm, Scutellum
+33 (B) Pericarp, Endosperm, Coleorhiza
+34 (C) Scutellum, Pericarp, Coleorhiza
+35 (D) Coleorhiza, Scutellum, Pericarp
+36 2. The number of autosomes present in a human secondary spermatocyte
+37 (A) 44 (B) 22
+38 (C) 238 (D) 46
+39 3. Acchild with blood group A has father with blood group B and the mother
+40 with blood group AB. Choose the option that gives the correct genotypes of
+41 father, mother and the child :
+42 Father Mother Child
+43 (A) Fi 18; Ai
+44 (B) JAIB Ai JAJA
+45 (C) TBi JA JB Ai
+46 (D) I818 JA JB JAJA
+47 fle:
+== p7
+48 4. Ina pedigree chart Oat) represents :
+49 (A) unrelated mating
+50 (B) affected individuals
+51 (C) mating between relatives (consanguineous mating)
+52 (D) Non-identical twins
+53 5. Which one of the following options shows the correct evolutionary order of
+54 the plants mentioned below ?
+55 i) Ferns (i) Ginkgo
+56 (iii) Zosterophyllum (iv) Gnetales
+57 Choose the correct option.
+58 (A) @), (ai), (1), (av) (B) Gi), @), Gi), Gv)
+59 (C) @), (i), Gi), (av) (D) Gv), (1), @), (1)
+60 6. The phosphoester linkage in the nucleotides is between
+61 (A) phosphate group and OH of 3'C of a nucleoside.
+62 (B) phosphate group and OH of 5'C of a nucleoside.
+63 (C) phosphate group and H of 3'C of a nucleoside.
+64 (D) phosphate group and H of 5'C of a nucleoside.
+65 7. Given below is a heterogeneous RNA formed during Eukaryotic
+66 eta
+67 5!
+68 How many introns and exons respectively are present in the hnRNA ?
+69 transcription :
+70 (A) 7,7 (B) 8,7
+71 (C) 8,8 (D) 7,8
+72 fle:
+== p9
+73 e oe @
+74 8. Study the items of Column-I and those of Column-II :
+75 Column-I Column-II
+76 (a) RNA polymerase I Gi) 18srRNA
+77 (b) RNA polymerase II (ai) SnRNAs
+78 (c) RNA polymerase III (au) hnRNA
+79 Choose the option that correctly matches the items of Column-I with those
+80 of Column-II :
+81 (a) (b) (©)
+82 (A) @ Gi) Gui)
+83 (B) Gu) Gi) @)
+84 (C) @ Gui) @
+85 (D) @) Gil) Gi)
+86 9. For commercial and industrial production of citric acid, which one of the
+87 following microbes is used ?
+88 (A) Aspergillus niger (B) Lactobacillus sp.
+89 (C) Clostridium butylicum (D) Saccharomyces cerevisiae
+90 10. If Meselson and Stahl’s experiment is continued for 80 minutes (till III
+91 generation) then what would be the ratio of DNA containing N!°/N! :
+92 N}/N!4 : N14/N"4 in the medium ?
+93 (A) 1:1:0 (B) 0:1:8
+94 (C) 0:1:8 (D) 1:4:0
+95 11. Select the correct statement from the following biotechnological
+96 procedures :
+97 (A) The polymerase enzyme joins the gene of interest and the vector
+98 DNA.
+99 (B) Gel electrophoresis is used for amplification of a DNA segment.
+100 (C) PCRis used for isolation and separation of gene of interest.
+101 (D) Plasmid DNA acts as vector to transfer the piece of DNA attached to
+102 it.
+103 12. The decrease in the T-Lymphocytes count in human blood will finally
+104 result in
+105 (A) decrease in antigens (B) decrease in antibodies
+106 (C) increase in antibodies (D) increase in antigens
+107 fle:
+== p11
+108 Question numbers 13 to 16 consist of two statements — Assertion (A) and
+109 Reason (R). Answer these questions selecting the appropriate option given
+110 below :
+111 (A) Both (A) and (R) are true and (R) is the correct explanation of (A).
+112 (B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).
+113 (C) (A) is true, but (R) is false.
+114 (D) (A) is false, but (R) is true.
+115 13. Assertion (A) : Corpus luteum secretes the hormone, progesterone.
+116 Reason (R) : Hormone Progesterone is essential for maintenance of
+117 the endometrium.
+118 14. Assertion (A): The number of white winged moths decreased after
+119 industrialisation in England.
+120 Reason (R) _: Effects of industrialisation were more marked in rural
+121 areas of England.
+122 15. Assertion (A): Streptococcus pneumoniae and Haemophilus influenzae
+123 are responsible for causing infectious disease in human
+124 beings.
+125 Reason (R) : A healthy person acquires the infection by inhaling the
+126 aerosols released by an infected person.
+127 16. Assertion (A): Restriction endonuclease recognises palindromic
+128 sequence in DNA and cuts them.
+129 Reason (R) : Palindromic sequence has two unique recognition sites
+130 PstI and Pvul recognised by restriction endonuclease.
+131 SECTION - B
+132 17. Student to attempt either option (A) or (B):
+133 (A) (i) Write two crucial changes, the seed undergoes while reaching
+134 maturity that enable them to be in a viable state until the onset
+135 of favourable conditions.
+136 (ii) Name the oldest viable seed excavated from Arctic Tundra as
+137 per the records.
+138 OR
+139 (B) (i) Pea flower produce assured seed sets. Give reason.
+140 ai) In case of Polyembryony, an embryo ‘P’ develops from a
+141 synergid and the embryo ‘Q’ develops from the nucellus. State
+142 the ploidy of embryo ‘P’ and ‘Q’.
+143 mes
+== p13
+144 18. Study the given pedigree chart in which neither of the parents shows the
+145 trait but the trait is present in both male and female children.
+146 Parents : C)
+147 Generation [: ©
+148 Answer the following questions :
+149 (a) Write about the trait, also explain the inheritance of such trait in the
+150 progeny on the basis of given pedigree chart.
+151 (b) Give one example of such trait in human beings.
+152 19. Student to attempt either option (A) or (B).
+153 (A) Describe any two situations where a medical doctor would
+154 recommend injection of a pre-formed antibodies (antitoxins) into the
+155 body of a patient.
+156 OR
+157 (B) The symptoms of malaria do not appear immediately after the entry
+158 of sporozoites into the human body when bitten by female Anopheles
+159 mosquito. Explain why it happens.
+160 20. Observe the given sequence of nitrogenous bases on a DNA fragment and
+161 answer the following questions :
+162 5S} C/A} G|ASA!T | TT} COC] TT] TI] A {3
+163 3} G/T} C}T)] TIAA! G|A!]A] TIS
+164 (a) Name the restriction enzyme which can recognise the DNA sequence.
+165 (b) Write the sequence after restriction enzyme cut the palindrome.
+166 (c) Why are the ends generated after digestion called as ‘Sticky Ends’ ?
+167 er:
+== p15
+168 21. Student to attempt either option (A) or (B).
+169 (A) Identify the type of pyramid given below and write two identifying
+170 features of such a pyramid :
+171 OR
+172 (B) () Construct an ideal pyramid of energy when 10,00,000 Joules of
+173 sunlight is available.
+174 (i) Mention the energy obtained by the fourth level of this pyramid.
+175 SECTION - C
+176 22. (a) A bilobed dithecous anther has 200 microspore mother cells per
+177 microsporangium. How many male gametophytes can be produced by
+178 this anther ?
+179 (b) Write the composition of intine and exine layers of a pollen grains.
+180 23. (a) List two reasons that make copper releasing IUDs as effective
+181 contraceptives.
+182 (b) Explain how the intake of oral contraceptive pills prevent pregnancy
+183 in humans.
+184 24. Using a Punnett square workout the distribution of an autosomal
+185 phenotypic feature in the first filial generation after a cross between a
+186 homozygous female and a heterozygous male for a single locus.
+187 er:
+== p17
+188 25. How does the process of Natural Selection affect Hardy-Weinberg
+189 equilibrium ? Explain with the help of graphs.
+190 26. Samples of blood and urine of a sportsperson are collected before any
+191 sports event for drug tests.
+192 (a) Why there is a need to conduct such tests ?
+193 (b) Name the drugs the authorities usually look for.
+194 (c) Write the generic names of two plants from which these drugs are
+195 obtained.
+196 27. (a) The insulin synthesised in our body is different from that synthesised
+197 by Eli Lilly company using recombinant DNA technology. Differentiate
+198 between them.
+199 (b) Why the insulin extracted from an animal source is not in use these
+200 days ?
+201 28. (a) Draw a graph for a population whose population density has reached
+202 the carrying capacity.
+203 (b) Out of the two population growth curves, which one is considered a
+204 more realistic for most populations ? Why ?
+205 (c) Draw a growth curve where resources are not limiting for the growth
+206 of a population and give its equation.
+207 SECTION - D
+208 Question Nos. 29 and 30 are case based questions.
+209 29. Immunity in our body is of two types : (i) Innate immunity and
+210 (ii) acquired immunity. Innate immunity is a non-specific defence
+211 mechanism, whereas acquired immunity is pathogen-specific; it is called
+212 specific immunity too. Acquired immunity is characterised by memory.
+213 Antibodies are specific to antigens and there are different types of
+214 antibodies produced in our body : they are IgA, IgE, IgG and IgM. It
+215 shows primary response when it encounters the pathogen for the first
+216 time and secondary response during the subsequent encounters with the
+217 same Antigen/Pathogen.
+218 (a) Name the two types of specialised cells which carry out the primary
+219 and secondary immune response.
+220 mes
+== p19
+221 e oe @
+222 (b) Why is the antibody-mediated immunity also called as humoral
+223 immune response ?
+224 Attempt either sub-part (c) or (d) :
+225 (c) The organ transplants are often rejected if not taken from suitable
+226 compatible persons.
+227 (i) Mention the characteristic of our immune system that is
+228 responsible for the graft rejection.
+229 (ii) Name the type of immune response and the cell involved in it.
+230 OR
+231 (d) How is active immunity different from passive immunity ?
+232 30. The process of copying the genetic information from one strand of DNA
+233 into RNA is termed as transcription. The principle of complementarity of
+234 bases governs the process of transcription, also except that uracil comes in
+235 place of thymine.
+236 Study the complete transcription unit given below and answer the
+237 following questions :
+238 Ip
+239 (a) Name the main enzyme involved in the process of transcription.
+240 3j/<
+241 5!
+242 5!
+243 > 3’
+244 (b) Identify coding strand and template strand of DNA in the
+245 transcription unit.
+246 Attempt either sub-part (c) or (d) :
+247 (c) Identify (C) and (D) in the diagram, mention their significance in the
+248 process of transcription.
+249 OR
+250 (d) Describe the location of (C) and (D) in the transcription unit.
+251 er:
+== p21
+252 SECTION - E
+253 31. Student to attempt either option (A) or (B).
+254 (A) (i) Describe the process of megasporogenesis in an angiosperm.
+255 ai) Draw a diagram of a mature embryo sac of an angiosperm.
+256 Label its any four parts.
+257 OR
+258 (B) The reproductive cycle in the female primates is called menstrual
+259 cycle. The first menstruation begins at puberty.
+260 Answer the following questions :
+261 (i) Name the four phases of menstrual cycle in a proper sequence.
+262 (ii) How long does the menstrual phase last in a menstrual cycle ?
+263 (iii) When and why hormones estrogen and progesterone reach their
+264 peak levels respectively, in the menstrual cycle ?
+265 (iv) Give the significance of LH surge.
+266 32. Student to attempt either option (A) or (B).
+267 (A) (@) Explain how is a bacterial cell made ‘competent’ to take up
+268 recombinant DNA from the medium.
+269 (i) Explain the steps of amplification of gene of interest using PCR
+270 technique.
+271 OR
+272 (B) @) What are transgenic animals ?
+273 (i) Why are these animals being produced ? Explain any four
+274 reasons.
+275 mes
+== p23
+276 33. Student to attempt either option (A) or (B).
+277 (A) () Explain giving three reasons why tropics show greatest levels of
+278 species diversity.
+279 ai) Draw a graph showing species-area relationship. Name the
+280 naturalist who studied such relationship. Write the observation
+281 made by him.
+282 OR
+283 (B) () The world is facing the accelerated rate of species extinctions
+284 due to human activities. Explain any three major causes of
+285 biodiversity losses.
+286 (i) Describe ‘Ex situ’ approach for conserving biodiversity. Give
+287 any two examples.
+288 er:

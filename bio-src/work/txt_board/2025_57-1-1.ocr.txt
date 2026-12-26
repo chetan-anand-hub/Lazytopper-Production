@@ -1,0 +1,352 @@
+== p3
+1 General Instructions :
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (tt) Question paper is divided into FIVE sections — Section A, B, C, D and E.
+5 (iit) Section A — question numbers 1 to 16 are multiple choice type questions.
+6 Each question carries 1 mark.
+7 (iv) Section B — question numbers 17 to 21 are very short answer type
+8 questions. Each question carries 2 marks.
+9 (v) Section C — question numbers 22 to 28 are short answer type questions.
+10 Each question carries 3 marks.
+11 (vt) Section D — question numbers 29 and 380 are case-based questions. Each
+12 question carries 4 marks. Each question has subparts with internal
+13 choice in one of the subparts.
+14 (vit) Section E — question numbers 81 to 38 are long answer type questions.
+15 Each question carries 5 marks.
+16 (viit) There is no overall choice. However, internal choices have been provided
+17 in some questions. A student has to attempt only one of the alternatives
+18 in such questions.
+19 (ix) Kindly note that there is a separate question paper for Visually Impaired
+20 candidates.
+21 (x) Wherever necessary, neat and properly labelled diagrams should be drawn.
+22 SECTION -A
+23 Question Nos. 1 to 16 are multiple choice questions. Each question carries
+24 1 mark. Only one of the choices is correct. Select and write the correct choice.
+25 1. A man whose father was colour-blind marries a woman who had a colour-
+26 blind mother and normal father. What percentage of male children of this
+27 couple will be colour-blind ?
+28 (A) 25% (B) 0%
+29 (C) 50% (D) 75%
+30 2. GEAC stands for
+31 (A) Genome Engineering Action Committee
+32 (B) Ground Environment Action Committee
+33 (C) Genetic and Environment Approval Committee
+34 (D) Genetic Engineering Approval Committee
+35 mle
+== p5
+36 3. Match the items in Column-A with that of Column-B :
+37 Column-A Column-B
+38 (i) Lady bird beetle (a) Methanobacterium
+39 (i) Mycorrhiza (b) Trichoderma
+40 (ii1) Biological control (c) Aphids
+41 (iv) Biogas (d) Glomus
+42 Choose the option that matches the items of Column A with that of B
+43 correctly :
+44 Options :
+45 @) Gi) (i) Gv)
+46 (A) b) @ © f@
+47 (B) © @) (b) @)
+48 (C) @) (a) (b) ©
+49 (D) ©) (b) (a) @d)
+50 4. The process of mineralization by microorganisms help in the release of :
+51 (A) inorganic nutrients from humus.
+52 (B) both organic and inorganic nutrients from detritus.
+53 (C) organic nutrients from humus.
+54 (D) inorganic nutrients from detritus and formation of humus.
+55 5. Transplantation of tissues/organs to some patients often fails due to rejection
+56 of such tissues/organs by the body of the patient. Which type of immune
+57 response is responsible for such rejections ?
+58 (A) Autoimmune response
+59 (B) Humoral immune response
+60 (C) Physiological immune response
+61 (D) Cell mediated immune response
+62 mle
+== p7
+63 e oe @
+64 6. Match the following items of Column-I with that of Column-II :
+65 Column-I Column-II
+66 (a) Trophoblast (i) Embedding of blastocyst in the endometrium
+67 (b) Implantation (41) Group of cells that would differentiate as embryo
+68 (c) Inner cell mass (i11) Embryo with 8-16 blastomeres
+69 (d) Morula (iv) Outer layer of blastocyst
+70 Choose the option that matches Column-I with Column-II correctly.
+71 Options :
+72 (a) (b) (© @d)
+73 (A) Gv) @ Gi) Gi)
+74 (B) @ G) Gu) Qv)
+75 (C) @) @) Gy) Gy)
+76 (D) @i) Gv) Gu) @)
+77 7. The diagram given below shows labelling of four parts of a dicot embryo
+78 during its development as P, Q, Rand S.
+79 Globular
+80 embryo
+81 Choose the option that indicates correct labelling of ‘P’, ‘Q’, ‘R’ and ‘S’ of
+82 embryo in different stages of its development :
+83 P Q R Ss
+84 (A) Egg Suspensor’ Radicle Cotyledon
+85 (B) Zygote Suspensor Cotyledon Plumule
+86 (C) Egg Radicle Suspensor Cotyledon
+87 (D) Zygote Suspensor Cotyledon Radicle
+88 8. Amplification of gene of interest by using DNA polymerase may go upto
+89 (A) 0.1 million times (B) 1 million times
+90 (C) 1 billion times (D) 1 trillion times
+91 les:
+== p9
+92 9. The sequence of nitrogenous bases in a segment of a coding strand of DNA is
+93 5' — AATGCTAGGCAC — 3'. Choose the option that shows the correct
+94 sequence of nitrogenous bases in the mRNA transcribed by the DNA.
+95 (A) 5'-UUACGAACCGAG-—3' (B) 5'—~AAUGCUAGGCAC — 3'
+96 (C) 5'-UUACGUACCGUG-—3' (D) 5'-AACGUAGGCAGC - 3'
+97 10. How many pollen grains and ovules are likely to be formed in the anther and
+98 the ovary of an angiosperm bearing 50 microspore mother cells and 50
+99 megaspore mother cells respectively ?
+100 (A) 100, 25 (B) 200, 50
+101 (C) 50, 50 (D) 200, 100
+102 11. Evolution of modern man involves the following man-like primates. Choose
+103 the correct series of human evolution.
+104 (A) Dryopithecus > Homo erectus > Australopithecines + Homo sapiens
+105 (B) Australopithecines > Homo erectus > Neanderthal + Homo sapiens
+106 (C) Australopithecines > Ramapithecus > Dryopithecus — Homo sapiens
+107 (D) Homo erectus > Australopithecines > Homo sapiens — Neanderthal
+108 12. RNA interference (RNAi) helps in making tobacco-plant resistant to a
+109 nematode (Meloidegyne incognitia)
+110 Choose the correct option that shows how RNAi is achieved :
+111 (A) Preventing the process of translation of mRNA of the nematode.
+112 (B) Preventing the process of replication of DNA of the nematode.
+113 (C) Preventing the process of transcription of DNA of the plant.
+114 (D) Preventing the process of replication of DNA of the plant.
+115 For Question numbers 13 to 16, two statements are given — one labelled as
+116 Assertion (A) and the other labelled as Reason (R). Answer these questions
+117 by selecting the appropriate option given below :
+118 (A) Both (A) and (R) are true and (R) is the correct explanation of (A).
+119 (B) Both (A) and (R) are true, but (R) is not the correct explanation of (A).
+120 (C) (A) is true, but (R) is false.
+121 (D) (A) is false, but (R) is true.
+122 13. Assertion (A) : Saheli is the World’s first non-steroidal oral contraceptive
+123 pill.
+124 Reason (R)__: It has been developed by National Institute of Immunology,
+125 New Delhi.
+126 les:
+== p11
+127 14. Assertion (A) : One of the property of genetic code is degeneracy.
+128 Reason (R) : Some amino acids can be coded by more than one codon.
+129 15. Assertion (A): A bioreactor provides the optimal conditions for achieving
+130 the desired product by providing optimum growth conditions.
+131 Reason (R) : The most commonly used bioreactors are of stirring type.
+132 16. Assertion (A) : When the two genes in a dihybrid cross are situated on the
+133 same chromosome, the proportion of parental gene combinations is
+134 much higher than non-parental type.
+135 Reason (R) : Higher parental gene combinations can be attributed to
+136 crossing over between two genes.
+137 SECTION -B
+138 17. Student to attempt either option-(A) or (B) :
+139 (A) How are morphine and heroin related ? Mention their effect on the
+140 human body.
+141 OR
+142 (B) (@) Name an alcoholic drink which is produced by the help of
+143 microbes :
+144 (1) With distillation
+145 (2) Without distillation
+146 (ii) Explain how cyanobacteria can be used as bio-fertilizer.
+147 18. Student to attempt either option-(A) or (B):
+148 (A) Analyse the following ecosystems and discuss, which will be more
+149 productive in terms of primary productivity :
+150 A young forest, a natural old forest, a shallow polluted lake.
+151 OR
+152 (B) Differentiate between Net primary productivity and Gross primary
+153 productivity in an ecosystem.
+154 19. Study the cross given below :
+155 Parents : 44+ XY . 44+ XX
+156 Gametes : 22+XY 22+0 224+X 22+X
+157 Offsprings : 1
+158 Identify the abnormalities ‘1’ and ‘2’ in the offsprings of a cross done between
+159 a couple and distinguish between them.
+160 mes
+== p13
+161 20. Study the pedigree chart given below, showing the inheritance pattern of
+162 blood group in a family :
+163 Parents : [BL/-—@)
+164 1
+165 Generation I:
+166 3 4 5 6 7
+167 Generation II: oO fl
+168 8 9
+169 Answer the following questions :
+170 (a) Give the possible genotypes of individual 1 and 2.
+171 (b) Which antigen or antigens will be present on the plasma membranes
+172 of the R.B.Cs of individuals ‘5’ and ‘8’ ?
+173 21. Student to attempt either option-(A) or (B):
+174 (A) A patient with ADA deficiency requires periodic infusion of genetically
+175 engineered lymphocytes. Explain why such periodic infusion is required
+176 and also suggest a permanent cure for such ADA deficiency.
+177 OR
+178 (B) Describe in brief any two techniques that can be utilised to transfer
+179 recombinant DNA into the host cell directly without using any vector.
+180 SECTION - C
+181 22. (a) Write the palindromic nucleotide sequence for following sequence of
+182 DNA segment :
+183 5'— GAATTC — 3'
+184 (b) Name the restriction endonuclease that recognizes this sequence.
+185 (c) How are sticky ends produced ? Mention their role.
+186 23. Study a part of life cycle of Plasmodium given below :
+187 Fertilization and
+188 development
+189 Be::
+== p15
+190 Answer the following questions :
+191 (a) Name the infective stage of Plasmodium that is stored in the female
+192 Anopheles mosquito.
+193 (b) Where does fertilization and development of parasite take place ?
+194 (c) Identify labels P and Q in the given diagram.
+195 (d) Asexual and sexual phase of the life cycle of the Plasmodium takes
+196 place in two different hosts. Write their names.
+197 24. (a) Indiscriminate human activities such as alien species invasion,
+198 fragmentation and habitat loss have accelerated the loss of
+199 biodiversity. Justify by taking one example for each.
+200 (b) State the importance of the following :
+201 a) IUCN Red data list
+202 (ii) Hot spots in conservation of biodiversity
+203 25. Study the diagram given below and answer the questions that follows :
+204 (a) Identify the structure shown in the above figure.
+205 (b) Identify the labels P and Q.
+206 (c) Write the nature of histone proteins.
+207 (d) Distinguish between Euchromatin and Heterochromatin.
+208 Be::
+== p17
+209 26. Shyam and Radha are expecting their first child with Radha being in her
+210 second month of pregnancy with no complications. Shyam’s family has a
+211 history of cystic fibrosis while Radha’s family has a history of Down’s
+212 syndrome, leading to a concern that the baby may have one of these
+213 conditions.
+214 (a) Suggest and explain a way of testing if their baby is at risk for any
+215 genetic disorders.
+216 (b) In case of presence of one or both of the abnormalities and posing a
+217 risk to the mother’s health, mention one possible option for them to
+218 consider. Is that option safe for Radha at the current gestational
+219 age ? Justify.
+220 (c) Under what conditions is the process mentioned in (b) illegal ?
+221 27. Explain the basis on which gel electrophoresis technique works. Write any
+222 two ways the products obtained through this technique can be utilised.
+223 28. Compare and contrast convergent and divergent evolution.
+224 SECTION - D
+225 Question Nos. 29 and 30 are case-based questions. Each question has 3 sub-
+226 questions with internal choice in one sub-question.
+227 29. Study the graphs given below for Case 1 and Case 2 showing different
+228 levels of certain hormones and answer the question that follows :
+229 Case 1 Peak
+230 Follicular Luteal Phase
+231 Phase
+232 Case 2 Peak Q
+233 Ovulation
+234 Follicular Luteal
+235 Phase Phase
+236 (a) Which hormone is responsible for the peak observed in Case 1 and
+237 Case 2 ? Write one function of that hormone.
+238 mes
+== p19
+239 (b) Write changes that take place in the ovary and uterus during
+240 follicular phase.
+241 Student to attempt either sub-part (c) or (d) :
+242 (c) Name the hormone Q of Case 2. Write one function of hormone Q.
+243 OR
+244 (d) Which structure in the ovary will remain functional in Case 2 ? How
+245 is it formed ?
+246 30. Read the following passage and answer the questions that follow :
+247 In nature, we rarely find isolated, single individuals of any species;
+248 majority of them live in groups in a well-defined geographical area, share
+249 or compete for similar resources, potentially interbreed and thus
+250 constitute a population. The population has certain attributes whereas, an
+251 individual organism does not. A population at a given time is composed of
+252 individuals of different ages. The size of the population tells us a lot about
+253 its status in the habitat. Whatever ecological processes we wish to
+254 investigate in a population, be it the outcome of competition with another
+255 species, the impact of the predator or the effect of pesticide application, we
+256 always evaluate in terms of any change in the population size. The size, in
+257 nature, could be low or go into millions. Population size, technically called
+258 population density (N) need not necessarily be measured in numbers only.
+259 The size of a population for any species is not a static parameter. It keeps
+260 on changing with time depending on various factors including food
+261 availability, predation pressure and adverse weather.
+262 (a) The Monarch butterfly is highly distasteful to its predator because of
+263 a special chemical present in its body. How does the butterfly acquire
+264 this chemical ?
+265 (b) If population density at a time t + 1 is 800, Emigration = 100,
+266 Immigration = 200, Natality = 200 and Mortality = 150, calculate the
+267 population density at time t and comment upon the type of age
+268 pyramid that will be formed in this case.
+269 Student to attempt either sub-part (c) or (d) :
+270 (c) What is the difference in a method of measuring population density
+271 in an area if there are 200 carrot grass plants to only single huge
+272 banyan tree ?
+273 OR
+274 (d) Name two methods to measure the population density of tigers.
+275 Be::
+== p21
+276 SECTION - E
+277 31. Student to attempt either option-(A) or (B) :
+278 (A) Answer the following questions :
+279 (i) State what do you understand by “MALT” ? Where it is located
+280 inside our body ?
+281 (i) Explain cytokine barriers.
+282 (iu) Name the diagnostic test for AIDS. On what principle does it
+283 work ?
+284 (iv) Bone marrow and thymus play an important role in human
+285 immune system. Explain how are they able to achieve this.
+286 OR
+287 (B) G) Study the following table & fill ‘H’,, ‘TT’, ‘J’, ‘K’, ‘L’ and ‘M’ in
+288 following table with suitable words :
+289 Chemical / Micro- Category Use
+290 Bioactive organism
+291 Molecule
+292 (a) Butyric acid H I Important
+293 applications in food,
+294 chemical & pharma
+295 industry
+296 (b) J Monoscus K Inhibit cholesterol
+297 purpureus biosynthesis
+298 pathway
+299 (c) Cyclosporin A L Fungus M
+300 (i) Why are baculoviruses used as biological control agents ?
+301 32. Student to attempt either option-(A) or (B):
+302 (A) (a) Distinguish between the two cells enclosed in a mature male
+303 gametophyte of an angiosperm.
+304 (b) Study the diagram given below showing the modes of
+305 pollination. Answer the questions that follow.
+306 mes
+== p23
+307 (i) The given diagram shows three methods of pollen transfer
+308 in plants. Examine them carefully and write the technical
+309 terms used for pollen transfer methods ‘1’, ‘2’ and ‘3’.
+310 ai) How do the following plants achieve pollination
+311 successfully ?
+312 (a) Water lily
+313 (b) Vallisneria
+314 (ul) Write advantages of pollen transfer in method ‘3’.
+315 OR
+316 (B) Given below is the diagram of human ovum surrounded by a few
+317 sperms. Observe the diagram and answer the questions that follows :
+318 Cells of the
+319 corona radiata
+320 Zona
+321 pellucida
+322 Perivitelline space
+323 (i) Compare the fate of sperms ‘P’, ‘Q’ and ‘R’ shown in the diagram.
+324 (ii) Write the role of Zona pellucida in this process.
+325 (ii1) Analyse the changes occurring in the ovum after the entry of sperm.
+326 (iv) How acrosome and middle piece of a human sperm are able to
+327 play an important role in human fertilization ?
+328 33. Student to attempt either option-(A) or (B) :
+329 (A) (i) Perform a cross between two sickle cell carriers. What ratio is
+330 obtained between carrier, disease free and diseased individuals
+331 in F, progeny ? Name the nitrogenous base substituted, in the
+332 haemoglobin molecule in this disease.
+333 (i) Explain the difference in inheritance pattern of flower colour in
+334 garden pea plant and snap-dragon plant with the help of
+335 monohybrid crosses.
+336 OR
+337 (B) Explain with the help of well-labelled diagrams how lac operon
+338 operates in E. coli :
+339 (i) In presence of an inducer.
+340 (i) In absence of an inducer.
+341 mle

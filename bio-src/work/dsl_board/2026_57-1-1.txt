@@ -1,0 +1,226 @@
+## 1 | 1:Outbreeding | E U n |
+L 60-65
+K D
+S 1 Papaya is dioecious (male and female flowers on different plants), so there are no anthers in the female flower to remove; emasculation is not needed.
+## 2 | 7:Basic concepts | E R n |
+L 67-71
+K C
+S 1 Red blood cells carry respiratory gases and are not part of the immune system; lymphocytes, bone marrow and plasma proteins (antibodies) are.
+## 3 | 2:Menstrual | M U n |
+L 104-114
+K B
+S 1 (i) is correct: the corpus luteum secretes progesterone. (iii) is correct: the LH surge ruptures the Graafian follicle. LH also peaks mid-cycle, and the proliferative phase is the follicular phase, not the luteal phase.
+## 4 | 13:Patterns | M R n |
+L 116-121
+K B
+S 1 India has more than 50,000 genetically different strains of rice, so "less than 1000" is the mismatch.
+## 5 | 10:Biotechnology in agriculture | E R n |
+L 123-127
+K A
+S 1 Pomato is the somatic hybrid formed by fusing protoplasts of tomato and potato.
+## 6 | 12:Ecosystem patterns | E R n |
+L 129-134
+K A
+S 1 The vertical distribution of different species occupying different levels is called stratification.
+## 7 | 13:Biodiversity conservation | M R n |
+L 190-194
+K A
+S 1 The sacred groves of Meghalaya are in the Khasi and Jaintia hills.
+## 8 | 4:Chromosome theory | M N y | Reads a figure of two metaphase I arrangements
+L 196-201
+K B
+S 1 The two homologous pairs can arrange in either of two ways at metaphase I and segregate independently of each other, giving different allele combinations: independent assortment.
+G two possible arrangements of two homologous chromosome pairs at Metaphase I, followed through Metaphase II to gametes (Combinations 1 to 4)
+B 7 116,193,453,398
+## 9 | 9:Genetic engineering | M U n |
+Q Match Column-I with Column-II and choose the correct option :
+Column-I | Column-II
+a. Biolistic gun | i. Bacterial cell
+b. Chitinase | ii. Tumour inducing
+c. Ti | iii. Animal cell
+d. Ca⁺⁺ | iv. Fungal cell
+ | v. Plant cell
+O: a - i, b - ii, c - iii, d - iv
+O: a - ii, b - v, c - i, d - iii
+O: a - v, b - iv, c - ii, d - i
+O: a - v, b - i, c - iv, d - ii
+K C
+S 1 The biolistic gun is used for plant cells (v); chitinase digests the fungal cell wall (iv); Ti is the tumour inducing plasmid (ii); Ca⁺⁺ makes bacterial cells competent (i).
+## 10 | 6:Darwin | E R n |
+L 269-274
+K D
+S 1 Lamarck proposed that evolution of life forms occurred through use and disuse of organs.
+## 11 | 9:Cloning vectors | E U n |
+L 275-279
+K B
+S 1 Plasmid replication is independent of the control of chromosomal DNA, so statement (B) is incorrect.
+## 12 | 2:Male and female | E R n |
+L 280-284
+K B
+S 1 The ovaries are connected to the pelvic wall and the uterus by ligaments.
+## 13 | 6:Types of natural selection | M U n |
+L 327-332
+K A
+S 1 Soot-covered trees camouflaged the dark moths, which escaped predators and increased in number, so R correctly explains A.
+## 14 | 10:Transgenic animals | M U n |
+L 333-338
+K C
+S 1 A is true: Rosie's milk was nutritionally more balanced for human babies than natural cow milk. R as printed is false: the protein in the milk was human alpha-lactalbumin, not "alpha lactaglobulin".
+T The paper prints "alpha lactaglobulin" (NCERT: alpha-lactalbumin). The official key is C, which holds only because of the printed word.
+P key-doubtful
+## 15 | 8:Microbes in sewage | E U n |
+L 339-343
+K C
+S 1 Flocs are masses of aerobic bacteria associated with fungal filaments; they consume organic matter by aerobic (not anaerobic) respiration, so R is false.
+## 16 | 12:Energy flow | M U n |
+L 344-348
+K D
+S 1 A is false: in a terrestrial ecosystem a much larger fraction of energy flows through the detritus food chain. R is true: the two food chains are connected at some levels.
+## 17 | 7:Basic concepts | E R n |
+L 350-354
+S 1 (a) Humoral immune response: the response in which B-lymphocytes produce an army of proteins (antibodies) into the blood in response to pathogens, to fight them.
+S 1 (b) Any two antibodies (½ each): IgA / IgE / IgM / IgG.
+F (a) Antibody-mediated response by B-lymphocytes. (b) Any two of IgA, IgM, IgE, IgG.
+## 18 | 1:Development of seed | M U n |
+L 356-358
+S 1 (i) Dormancy is crucial for storage: dehydrated, dormant seeds can be stored and used to raise crops in the next season / used as food / for commercial purposes.
+S 1 (ii) Any one difference: pea seed is non-endospermic (non-albuminous), no endosperm is left as it is fully consumed during embryo development; castor seed is endospermic (albuminous), some endosperm remains as it is not completely consumed.
+F (i) Dormant seeds can be stored for the next season and as food. (ii) Pea is non-albuminous; castor is albuminous.
+## 18B | 2:Oogenesis | M U n |
+L 361-363
+S 1 Stage: tertiary follicle in the ovary (where the primary oocyte completes the first meiotic division).
+S 1 Products (½ + ½): secondary oocyte and first polar body.
+F Tertiary follicle; secondary oocyte and first polar body.
+## 19 | 9:Restriction enzymes | E U n |
+L 395-402
+S 1 (a) Palindromic sequences (½); restriction endonuclease / EcoRI (½).
+S 1 (b) Restriction endonucleases cut the strands of DNA a little away from the centre of the palindrome sites, between the same two bases on opposite strands, producing sticky ends / EcoRI cuts between G and A on both strands of 5′-GAATTC-3′ / 3′-CTTAAG-5′.
+F (a) Palindromic sequences; EcoRI. (b) They cut both strands between the same two bases, leaving sticky ends.
+## 20 | 4:Sex determination | M P y | Classifies two described sex-chromosome systems
+L 404-411
+S 1 Case I: male heterogamety; example: many insects / grasshopper (or any correct example).
+S 1 Case II: female heterogamety; example: birds / hen (or any correct example).
+F Case I: male heterogamety (grasshopper). Case II: female heterogamety (birds).
+## 20B | 5:Structure of DNA | E U n |
+L 414-416
+S 1 (i) Any one difference: a DNA nucleotide has deoxyribose sugar and the bases A, G, C, T; an RNA nucleotide has ribose sugar and A, G, C, U.
+S 1 (ii) N-glycosidic linkage between sugar and base (½); phosphoester linkage between sugar and phosphate (½).
+F (i) Deoxyribose and thymine in DNA; ribose and uracil in RNA. (ii) N-glycosidic and phosphoester bonds.
+## 21 | 12:Ecological pyramids | M N y | Identifies an inverted pyramid from a figure and explains when it occurs
+L 418-424
+S 1 (i) Inverted pyramid of biomass (½). Seen in aquatic conditions where a small standing crop of phytoplankton supports a large standing crop of zooplankton or fish / in a terrestrial ecosystem when a large number of insects feed on a single tree (½).
+S 1 (ii) Any two limitations (½ each): do not take into account the same species belonging to two or more trophic levels / do not accommodate a food web / saprophytes are not given any place although they play a vital role.
+F (i) Inverted pyramid of biomass, e.g. small phytoplankton crop supporting a larger crop of fish. (ii) Ignores species at two trophic levels and food webs.
+G a two-bar pyramid: a wider upper bar labelled PC resting on a narrower lower bar labelled PP
+B 13 195,470,374,531
+## 21B | 13:Loss of biodiversity | M U y | Applies causes and effects of biodiversity loss to a project area
+L 427-431
+S 1 (i) Any two effects (½ each): decline in plant production / lowered resistance to environmental perturbations such as drought / increased variability in ecosystem processes such as water use and pest and disease cycles / any other correct point.
+S 1 (ii) Any two causes (½ each): habitat loss and fragmentation / alien species invasion / over-exploitation / co-extinction.
+F (i) Lower plant production and lower resistance to drought. (ii) Habitat loss and alien species invasion.
+## 22 | 1:Pollination | M U n |
+L 461-463,465-466
+S ½ (a) No, pollen grains do not all remain viable for the same length of time.
+S 2 (a) Two examples (1 each): in cereals such as rice and wheat pollen grains lose viability within 30 minutes of their release; in some members of Rosaceae, Leguminosae or Solanaceae they maintain viability for months (or any other correct example).
+S ½ (b) They are stored by cryopreservation, in liquid nitrogen at −196 °C.
+F (a) No: rice and wheat pollen lasts about 30 minutes, Rosaceae pollen for months. (b) In liquid nitrogen at −196 °C.
+## 23 | 4:Mendelian disorders | M N y | Infers the inheritance pattern from a pedigree
+L 468-475
+S 1 (a) Pedigree analysis: analysis of the inheritance of a trait in several generations of a family.
+S ½ (a) Importance: to trace the inheritance of a specific trait, abnormality or disease.
+S 1 (b)(i) Autosomal (½) recessive (½): unaffected parents have affected children, including an affected daughter, so the trait is not dominant and not X-linked.
+S ½ (b)(ii) Sickle-cell anaemia / thalassaemia / phenylketonuria (any correct example).
+F Autosomal recessive, e.g. sickle-cell anaemia.
+G pedigree, three generations: I unaffected male married to unaffected female. II (their children, left to right) unaffected male, affected male, unaffected female (married to an unaffected male from outside the family), affected female, unaffected male. III (children of that couple) affected male, unaffected female, unaffected female
+B 15 173,266,396,382
+## 24 | 6:Hardy | H U n |
+L 477-479
+S 2 (a) The sum of all allelic frequencies in a population is 1. For two alleles A and a with frequencies p and q, p + q = 1. The frequency of AA is p², the probability that allele A (frequency p) appears on both chromosomes of a diploid individual; similarly aa is q² and Aa is 2pq. Hence p² + 2pq + q² = 1.
+S 1 (b) Any two factors (½ each): gene migration or gene flow / genetic drift / mutation / genetic recombination / natural selection.
+F It is the binomial expansion of (p + q)² = 1; factors: gene flow, genetic drift.
+## 25 | 1:Development of male and female | M R n |
+L 480-481
+S 3 Diagram: megasporangium (anatropous ovule), any six labels (½ each): micropyle (micropylar pole), outer integument, inner integument, nucellus, embryo sac, chalazal pole, hilum, funicle.
+F A labelled ovule showing integuments, micropyle, nucellus, embryo sac, chalaza, hilum and funicle.
+X NCERT Class 12 Biology, Chapter 1 (Sexual Reproduction in Flowering Plants), figure of the structure of a megasporangium (ovule): labels micropyle, micropylar pole, outer integument, inner integument, nucellus, embryo sac, chalazal pole, hilum, funicle.
+## 26 | 7:Adolescence | M U n |
+L 484-488
+S 1 (a) Source plant: Papaver somniferum (½). Part: latex of the plant (½).
+S 1 (b) Heroin is formed by acetylation of morphine.
+S 1 (b) Morphine is an effective sedative and painkiller, useful in patients who have undergone surgery (½). Heroin is a depressant that slows down body functions (½).
+F Latex of Papaver somniferum; heroin is acetylated morphine; morphine is a painkiller, heroin a depressant.
+## 27 | 10:Genetically modified | M P y | Applies Bt technology to a two-field farming case
+L 489-496,498-499
+S ½ (a) cryIAb.
+S 1½ (b) The Bt spores, mixed with water and sprayed on field A, are eaten by the insect larvae (½); in the gut of the insect the toxin is released (½) and the insect is killed (½).
+S 1 (c) The genetically modified plants express the Bt gene and produce the Bt toxin, which kills the pest when ingested.
+F (a) cryIAb. (b) Toxin released in the larval gut kills them. (c) The GM corn makes the Bt toxin itself.
+## 28 | 9:Separation and isolation | H N y | Predicts and corrects the result of a wrongly arranged gel electrophoresis setup
+L 517-527
+S 1 (a) No bands will be seen in the agarose gel on staining with ethidium bromide (½), because DNA fragments are negatively charged and will not move towards the negative end (cathode); they remain near the positive end (anode) (½).
+S 1 (b) The positions of the positive terminal (anode) and the negative terminal (cathode) have been interchanged.
+S 1 (b) The band at X is the smallest fragment of DNA (100 bp), which moves farthest towards the anode.
+F (a) No separated bands, as the electrodes are the wrong way round. (b) Electrodes were interchanged; X is the smallest fragment so it moved farthest.
+G two agarose gel setups with wells at the top: first with + at the well end and − at the far end, no bands; second with − at the well end and + at the far end, DNA bands in the lanes and a band marked X farthest from the wells
+B 17 203,137,366,269
+B 17 198,352,371,484
+## 29 | 11:Population interactions: competition | M N y | Passage and figure on barnacle zonation with application questions
+L 531-534,549-559
+S 1 (a) Competitive release (½): a species whose distribution is restricted to a small geographical area because of a competitively superior species expands its distributional range when the superior competitor is removed (½). OR (a) Gause's competitive exclusion principle: two closely related species competing for the same resources cannot co-exist indefinitely and the competitively inferior one is eventually eliminated (1).
+S 1 (b) In shallow South American lakes, visiting flamingos and resident fishes compete for their common food, zooplankton (or any other correct example).
+S 2 (c) By resource partitioning (1): species choose different times for feeding or different foraging patterns, e.g. five closely related species of warblers avoid competition and co-exist due to behavioural differences in their foraging activities (1).
+F (a) Competitive release / Gause's competitive exclusion principle. (b) Flamingos and fishes competing for zooplankton. (c) Resource partitioning, e.g. warblers.
+G rocky shore showing Balanus balanoides and Chthamalus stellatus across upper, middle and lower intertidal zones, with a note for each zone (desiccation, competition, predation)
+B 19 124,117,473,315
+## 30 | 4:Mendelian inheritance | M N y | Reads bar graphs of three crosses and infers genotypes
+L 560-568,594-598
+S 1 (a) Cross I: parents TT and tt, or TT and Tt, or TT and TT (½). Cross II: Tt and Tt (½). OR (a) A monohybrid cross.
+S 1 (b) Test cross.
+S 1 (b) It is done to find the genotype of an organism showing the dominant phenotype.
+S 1 (c) The tall trait is dominant over the dwarf trait (½). Genetic principle: law of dominance (½).
+F (a) I: TT × tt (all tall); II: Tt × Tt. (b) Test cross, to find the genotype of a dominant-phenotype plant. (c) Tall is dominant: law of dominance.
+G bar graph of number of tall and dwarf plants in three crosses: I tall 500; II tall 375, dwarf 125; III tall 250, dwarf 250
+B 19 170,457,399,647
+## 31 | 2:Fertilisation | M U n |
+L 600-601
+S 2 After the sperm enters the female gamete, the secondary oocyte completes meiosis II to form the haploid ovum (ootid); the sperm and ovum nuclei fuse to form a zygote. The zygote moves through the isthmus of the oviduct towards the uterus, dividing mitotically (cleavage) to form blastomeres.
+S 2 The embryo with 8 to 16 blastomeres is the morula; it divides further into the blastocyst, with an outer trophoblast and an inner cell mass. The trophoblast attaches to the endometrium; uterine cells divide rapidly and cover the blastocyst, which gets embedded in the endometrium (implantation).
+S 1 Site of fertilisation: ampullary region of the fallopian tube / ampullary-isthmic junction.
+F Fertilisation at the ampullary region; zygote → cleavage → morula → blastocyst → implantation in the endometrium.
+## 31B | 3:Infertility | H P y | Chooses assisted reproductive technologies for described couples
+L 605-619
+S 1 (i) Case I: IVF followed by ZIFT or IUT / IUI / artificial insemination (AI).
+S 1 (i) Case II: IVF followed by IUT.
+S 1 (i) Case III: ICSI / AI / IUI.
+S 1 (ii) Any two copper releasing IUDs (½ each): CuT / Cu7 / Multiload 375.
+S 1 (ii) Any two reasons (½ each): they increase phagocytosis of sperms within the uterus; the Cu ions released suppress sperm motility and the fertilising capacity of sperms.
+F (i) IVF with ZIFT/IUT (I), IVF with IUT (II), ICSI or AI (III). (ii) CuT, Multiload 375; increase phagocytosis of sperms and suppress their motility and fertilising capacity.
+## 32 | 5:Structure of DNA | M R n |
+L 659-663
+S 2 (i) Maurice Wilkins and Rosalind Franklin (½): X-ray diffraction studies of DNA (½). Erwin Chargaff (½): in double stranded DNA the ratios of adenine to thymine and of guanine to cytosine are constant and equal to one (½).
+S 3 (ii) Any three points (1 each): two polynucleotide chains with a sugar-phosphate backbone and the bases projecting inside / the two chains have anti-parallel polarity / bases of the two strands pair through hydrogen bonds, A with T by two and G with C by three / the chains are coiled right-handedly, pitch 3.4 nm with about 10 bp per turn and about 0.34 nm between base pairs / the plane of one base pair stacks over the other.
+F X-ray diffraction data (Wilkins, Franklin) and Chargaff's base ratios; anti-parallel, base-paired, right-handed double helix.
+## 32B | 5:Transcription | H P y | Works out template strand, mRNA and spliced product for a given DNA stretch
+L 666-680
+S 1 (i) Template strand: 3′-TAC TGG CAT AAA AGA CAT CAC GGG CAT GAA GTC CGT AAT-5′.
+S 1 (i) mRNA: 5′-AUG ACC GUA UUU UCU GUA GUG CCC GUA CUU CAG GCA UUA-3′.
+S 1 (ii)(1) In a bacterium (no splicing): 5′-AUG ACC GUA UUU UCU GUA GUG CCC GUA CUU CAG GCA UUA-3′.
+S 1 (ii)(2) In humans (GUA spliced out, capped and tailed): 5′-mGppp AUG ACC UUU UCU GUG CCC CUU CAG GCA UUA-poly A tail-3′.
+S 1 (iii) The polypeptide in humans will have 10 amino acids.
+F Template 3′-TAC…AAT-5′; human mRNA has the three GUA triplets removed; 10 amino acids.
+T The English stretch ends TTA (10 codons after splicing, as the scheme counts); the Hindi version of the same paper prints TAA at the end.
+## 33 | 7:Pathogens | M U n |
+L 682-691
+S ½ (i) Plasmodium falciparum.
+S 2 (ii) Female Anopheles mosquito (½). Changes (½ each): the mosquito picks up gametocytes from the infected person; fertilisation and development take place in the mosquito gut; sporozoites migrate from the gut to its salivary glands.
+S 1½ (iii) After entering the blood the sporozoites reach the liver and then the red blood cells, where they reproduce asexually (½); the RBCs rupture (½), releasing the toxin haemozoin, which causes chills and high fever (½).
+S 1 (iv) Any two measures (½ each): avoid stagnation of water in and around residential areas / clean household coolers regularly / use mosquito nets / introduce fishes like Gambusia in ponds to feed on larvae / spray insecticides in ditches and drainage areas / fit wire mesh on doors and windows.
+F P. falciparum; sexual stages in female Anopheles; haemozoin from ruptured RBCs; e.g. no stagnant water, mosquito nets.
+## 33B | 8:Microbes as bio-fertilisers | M U n |
+L 694-700
+S 1 (i) Bio-fertilisers are organisms that enrich the nutrient quality of the soil.
+S 1 (ii) Bacteria (½) and contribution (½): Rhizobium forms a symbiotic association with roots of leguminous plants and fixes atmospheric nitrogen into organic forms used by the plant; Azotobacter and Azospirillum fix nitrogen while free-living in the soil.
+S 1 (ii) Fungi, e.g. Glomus (½), any one contribution (½): breaks down organic matter to release nutrients / forms mycorrhiza that absorbs phosphorus from soil and passes it to the plant / gives resistance to root-borne pathogens, tolerance to salinity and drought, and increased growth.
+S 1 (ii) Cyanobacteria, e.g. Anabaena, Nostoc, Oscillatoria (½): fix atmospheric nitrogen and serve as important biofertilisers in paddy fields (½).
+S 1 (iii) Any two advantages (½ each): do not pollute the environment (soil, ground water) / conserve beneficial soil microbes / do not cause contamination or harm human health.
+F Bacteria, fungi and cyanobacteria that enrich soil; non-polluting and safe.

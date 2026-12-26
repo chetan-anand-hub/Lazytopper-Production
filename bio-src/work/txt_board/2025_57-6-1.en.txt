@@ -1,0 +1,353 @@
+== p3
+1 General Instructions :
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (ii) Question paper is divided into five sections Sections A, B, C, D and E.
+5 (iii) Section A questions number 1 to 16 are multiple choice type questions. Each
+6 question carries 1 mark.
+7 (iv) Section B questions number 17 to 21 are very short answer type questions.
+8 Each question carries 2 marks.
+9 (v) Section C questions number 22 to 28 are short answer type questions. Each
+10 question carries 3 marks.
+11 (vi) Section D questions number 29 and 30 are case-based questions. Each
+12 question carries 4 marks. Each question has subparts with internal choice in
+13 one of the subparts.
+14 (vii) Section E questions number 31 to 33 are long answer type questions. Each
+15 question carries 5 marks.
+16 (viii) There is no overall choice. However, an internal choice has been provided in
+17 Sections B, D and E of the question paper. A candidate has to write answer for
+18 only one of the alternatives in such questions.
+19 (ix) Kindly note that there is a separate question paper for Visually Impaired
+20 candidates.
+21 (x) Wherever necessary, neat and properly labelled diagrams should be drawn.
+22 SECTION A
+23 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+24 each. Choose the best option. 16 1=16
+25 1. The process of splicing in eukaryotes represents the dominance of the :
+26 (A) DNA world
+27 (B) RNA world
+28 (C) Protein world
+29 (D)
+30 Lipid world
+== p5
+31 2. Regulation of lac operon by repressor is referred to as :
+32 (A) Inducible regulation
+33 (B) Repressible regulation
+34 (C) Negative regulation
+35 (D) Positive regulation
+36 3. SNPs in Human Genome Project refers to :
+37 (A) Polymorphism in repetitive sequences.
+38 (B) Single-base DNA differences.
+39 (C) Single changes in nucleotide of mRNA.
+40 (D) Loss or gain of a gene function.
+41 4. If a natural population with 50 individuals is in Hardy-Weinberg
+42 equilibrium for a gene with two alleles A and a, with the gene frequency
+43 of allele A of 0·6, the genotype frequency of Aa will be :
+44 (A) 0·16
+45 (B) 0·36
+46 (C) 0·24
+47 (D) 0·48
+48 5. Given below are a few statements with respect to spermatogenesis in a
+49 human male.
+50 (i) Sperms are released from the seminiferous tubules by the process
+51 of spermiation.
+52 (ii) Spermiogenesis involves the maturation of spermatids into sperms.
+53 (iii) Spermatogonia produce spermatids by the process of
+54 spermiogenesis.
+55 (iv) Meiosis II in secondary spermatocytes results in the formation of
+56 four equal haploid spermatids.
+57 (v) Primary spermatocyte completes the first meiotic division forming
+58 two equal, diploid cells called secondary spermatocytes.
+59 Choose the option with all true statements from the given options :
+60 (A) (i), (ii) and (iv)
+61 (B) (ii), (iii) and (v)
+62 (C) (ii), (iv) and (v)
+63 (D) (i), (iii) and (iv)
+== p7
+64 6. Study the pedigree chart of a family sharing the inheritance of sickle cell
+65 anemia.
+66 The trait traced in the above pedigree chart is :
+67 (A) Dominant X-linked
+68 (B) Autosomal dominant
+69 (C) Recessive X-linked
+70 (D) Autosomal recessive
+71 7. Select the statements that are true for the seed of angiosperm from the
+72 given options :
+73 (i) Non-albuminous seeds have no residual endosperm.
+74 (ii) Residual, persistent nucellus in wheat is known as perisperm.
+75 (iii) Integuments of ovules harden as tough protective seed coat.
+76 (iv) Metabolic activity of the embryo slows down in dormancy.
+77 Choose the correct option :
+78 (A) (i) and (ii)
+79 (B) (ii) and (iii)
+80 (C) (iii) and (iv)
+81 (D) (i) and (iv)
+== p9
+82 8. Which of the following do not follow the law of independent assortment ?
+83 (A) Genes on non-homologous chromosomes and absence of linkage
+84 (B) Two or more genes on homologous chromosomes
+85 (C) Linked genes located on the same chromosomes
+86 (D) Two or more distant genes present on the same chromosome
+87 9. A characteristic property that distinguishes a malignant tumor from a
+88 benign tumor is :
+89 (A) Metamorphosis
+90 (B) Metastasis
+91 (C) Metabolism
+92 (D) Metagenesis
+93 10. The cloning site present in the tetracycline resistance gene of E. coli
+94 cloning vector pBR322 is :
+95 (A) EcoR I
+96 (B) Pvu II
+97 (C) Sal I
+98 (D) Pst I
+99 11. Bottled fruit juices are clearer as compared to those made at home, as
+100 they are clarified by the use of :
+101 (A) Lipases and pectinases
+102 (B) Pectinases and proteases
+103 (C) Proteases and cellulases
+104 (D) Nucleases and lipases
+105 12. In his observations of small black birds in the Galapagos Islands, Darwin
+106 found that all the finches arose from the original ancestor :
+107 (A) Insect-eating finches
+108 (B) Seed-eating finches
+109 (C) Cactus-eating finches
+110 (D) Fruit-eating finches
+== p11
+111 For Questions number 13 to 16, two statements are given one labelled as
+112 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+113 these questions from the codes (A), (B), (C) and (D) as given below.
+114 (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the
+115 correct explanation of the Assertion (A).
+116 (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+117 the correct explanation of the Assertion (A).
+118 (C) Assertion (A) is true, but Reason (R) is false.
+119 (D) Assertion (A) is false, but Reason (R) is true.
+120 13. Assertion (A) : In dihybrid crosses involving sex-linked genes in
+121 Drosophila generation of non-parental gene combinations
+122 are observed.
+123 Reason (R) : Two genes present on different chromosomes show linkage
+124 and recombination in Drosophila.
+125 14. Assertion (A) :
+126 avoiding chances of ovum and sperm meeting.
+127 Reason (R) : It is made of thin rubber/latex sheath and is used to cover
+128 the penis before coitus.
+129 15. Assertion (A) : Isolated single cells can be fused to produce somatic
+130 hybrids.
+131 Reason (R) : Cells selected for somatic hybridisation have desirable
+132 characters.
+133 16. Assertion (A) : In humans, filariasis is characteried by inflammation in
+134 the lower limbs.
+135 Reason (R) : Filarial worm usually lives in the lymphatic vessels of the
+136 lower limbs.
+== p13
+137 SECTION B
+138 17. (a) How is the interaction between Ophrys and its specific bee
+139 pollinator one of the best examples of co-evolution ? Explain.
+140 OR
+141 (b) Arrange the given important steps of decomposition in their correct
+142 order of occurrence in the breakdown of complex organic matter
+143 and explain the fourth step in the process.
+144 Catabolism Leaching
+145 Fragmentation Mineralisation
+146 Humification
+147 18. The basic scheme of the essential steps involved in the process of
+148 recombinant DNA technology is summarised below in the form of a flow
+149 diagram. Study the given flow diagram and answer the questions that
+150 follow.
+151 Step 1 Vector DNA (Plasmid) + Alien DNA
+152 (cut using Restriction Enzyme) (cut using Restriction Enzyme)
+153 Step 2 Recombinant DNA molecule
+154 Step 3 Transfer of recombinant DNA molecule in E. coli (Host)
+155 Step 4 Replication of the recombinant DNA molecule in E. coli to form
+156 multiple copies of the alien gene
+157 (a)
+158 What is the technical term used for Step 4 in the above process ?
+== p15
+159 (b) Which of the given two combinations of restriction enzyme should
+160 be used in Step 1 ? Justify your answer.
+161 (i) EcoR I to cut the plasmid and Hind III to cut the alien DNA.
+162 (ii) EcoR I to cut both the plasmid and alien DNA.
+163 19. (a) (i) Explain why the milk produced by the mother during the
+164 initial days of lactation is considered to be very essential for
+165 the newborn infant.
+166 (ii) What is the term used for the milk produced during the
+167 initial days of lactation ?
+168 OR
+169 (b) Many children in the metro cities are suffering from a very
+170 common exaggerated response of the immune system to certain
+171 weak antigens in air.
+172 (i) What is the term used for the above mentioned disease ?
+173 (ii) Name the main type of antibody produced by the immune
+174 system in response to this disease.
+175 (iii) Which two main inflammation-causing chemicals are
+176 produced by the mast cells in such an immune response ?
+== p17
+177 20. Study the given molecular structure of double-stranded polynucleotide
+178 chain of DNA and answer the questions that follow.
+179 (a) How many phosphodiester bonds are present in the given
+180 double-stranded polynucleotide chain ?
+181 (b) How many base pairs are there in each helical turn of double helix
+182 structure of DNA ? Also write the distance between a base pair in a
+183 helix.
+184 (c) In addition to H-bonds, what confers additional stability to the
+185 helical structure of DNA ?
+186 21. (a) Why are restrictions imposed on MTP in India ? Up to how many
+187 weeks or trimesters, is MTP considered relatively safe for a
+188 female, if necessary to perform, by a medical practitioner ?
+189 OR
+190 (b) Expand PID. Name any two common viral infections transmitted
+191 through sexual contact in human females.
+== p19
+192 SECTION C
+193 22. Flowering plants with hermaphrodite flowers have developed many
+194 reproductive strategies to ensure cross-pollination. Study the given
+195 outbreeding devices adopted by certain flowering plants and answer the
+196 questions that follow.
+197 Pollen
+198 Pollen grains Pollen grains Pollen grains
+199 grains
+200 of Plant A of Plant B of Plant C
+201 Stigma
+202 Stigma of Plant A
+203 Stigma of Plant B
+204 Stigma of Plant C
+205 Note :
+206 All plants belong to the same species.
+207 No pollen tube growth/inhibition of pollen germination on
+208 stigma.
+209 Pollen germination on stigma.
+210 (a) Name and define the outbreeding device described in the above
+211 table.
+212 (b) Explain what would have been the disadvantage to the plant in the
+213 absence of the given strategy.
+214 23. (a) Alien species are highly invasive and are a threat to indigenous
+215 species. Substantiate this statement with the help of any two
+216 examples.
+217 (b) State any two criteria for determining biodiversity hotspots.
+== p21
+218 24. Answer the following questions with respect to the sex determining
+219 mechanism observed in honey bee.
+220 (a) Name the type of sex determination system observed in honey bee.
+221 (b) Fill in the blanks (i), (ii) and (iii) in the given question.
+222 Parent Male
+223 Type of cell division involved during (i) _____________
+224 gamete formation in males
+225 Number of chromosomes in the gametes (ii) _____________
+226 Number of chromosomes in the diploid (iii) _____________
+227 cell of the progeny
+228 (c) What will be the sex and chromosome number of the progeny
+229 formed from the unfertilised eggs of honey bee ?
+230 25. Explain how the addition of lactose in the medium regulates the
+231 switching on of the lac operon in bacteria.
+232 26. (a) Name and explain the role of inner and middle walls of the human
+233 female uterus.
+234 (b) Write the location and function of fimbriae in human female.
+235 27. (a) What do you mean by activated sludge in an STP ?
+236 (b) Explain the biological treatment of the major part of the sludge
+237 transferred from the large aeration tank into the anaerobic sludge
+238 digesters before its final release into the natural water bodies.
+239 28. Explain the beneficial role of the following, produced as a result of the
+240 processes of biotechnology, to mankind :
+241 (a) Cow named Rosie
+242 (b)
+243 -1-antitrypsin
+== p23
+244 SECTION D
+245 Questions No. 29 and 30 are case-based questions. Each question has
+246 3 sub-questions with internal choice in one sub-question.
+247 29. Read the following passage and answer the questions that follow.
+248 According to evolutionary theory, every evolutionary change involves the
+249 substitution of a new gene for the old one and the new allele arises from
+250 the old one. Continuous accumulation of changes in the DNA coding for
+251 proteins leads to evolutionary differences. The chemical composition of
+252 DNA is basically the same in all living beings, except for differences in the
+253 sequence of nitrogenous bases. Given below are percentage relative
+254 similarities between human DNA and DNA of other vertebrates :
+255 S.No. Vertebrates Percentage similarities
+256 1. Chimpanzee 100
+257 2. Gibbon 94
+258 3. Rhesus Monkey 88
+259 4. Lemur 47
+260 5. Treeshrew 28
+261 6. Mouse 21
+262 7. Hedgehog 19
+263 8. Chicken 10
+264 (a) What is the term used for the substitution of a new gene for the old
+265 one and the new allele arising from the old one during evolutionary
+266 process ?
+267 (b) Which one of the following holds true for the data provided in the
+268 above table ?
+269 (A) Greater the evolutionary distance, greater are the differences
+270 in the nitrogenous bases.
+271 (B) Lesser the evolutionary distance, greater are the differences
+272 in the nitrogenous bases.
+273 (C) Greater the evolutionary distance, lesser are the differences
+274 in the nitrogenous bases.
+275 (D) Lesser the evolutionary distance, lesser are the differences in
+276 the nitrogenous bases.
+== p25
+277 (c) (i) To which category of evolution (divergent or convergent) does
+278 the following relationship belong to ? Justify your answer.
+279 Human and Rhesus Monkey
+280 OR
+281 (c) (ii) Differentiate between Convergent and Divergent evolution.
+282 30. Read the following passage and answer the questions that follow.
+283 Prevention is the frontline response to drug use. Effective interventions
+284 address the underlying conditions contributing to drug use, such as a
+285 lack of connection to family or community, instability, insecurity,
+286 trauma, mental health issues, etc. When addressed, these factors can
+287 effectively prevent the initiation of drug use and the progression to drug
+288 use disorders. Study the few key figures of drug use given below and
+289 answer the questions that follow.
+290 People with drug use disorders, 2022 (in millions)
+291 People who use drugs 2022
+292 292 20% 3%
+293 million people over 10 years (over 5 years
+294 2018 2022)
+295 1 in 11 1 in 18 13·9 million people
+296 in treatment (among women who inject drugs
+297 in treatment) 1·6 million
+298 living with HIV
+299 1 in 7
+300 (among men 1·4 million living with
+301 (p ) in treatment) HIV & Hepatitis C
+302 (q)
+303 Table No. 1 Table No. 2
+304 (a) What do you infer from the figures in Table No. 1 about the people
+305 with drug use disorders, 2022 (in million) ? State any two of your
+306 observations.
+307 (b) How are Hepatitis C and HIV related to drug use disorders by
+308 people, as shown in Table No. 2 ? State the correlation between the
+309 two.
+310 (c) (i) Give the scientific name of (p) shown in Table No. 1.
+311 OR
+312 (c) (ii) Give the scientific name of (q) shown in Table No. 1.
+== p27
+313 SECTION E
+314 31. (a) (i) Explain how some strains of Bacillus thuringiensis produce
+315 proteins that kill certain insects such as lepidopterans but do
+316 not kill the Bacillus.
+317 (ii) How is the above mechanism exploited for the production of
+318 Bt cotton plant by biotechnologists ?
+319 OR
+320 (b) (i) Explain how the amplification of gene of interest is done
+321 using PCR.
+322 (ii) State two applications of the desired amplified fragment of
+323 DNA.
+324 32. (a) (i) Explain the structure of a mature embryo sac of a typical
+325 flowering plant.
+326 (ii) How is triple fusion achieved in these plants ?
+327 OR
+328 (b) Describe the changes in the ovary and the uterus as induced by the
+329 changes in the level of pituitary and ovarian hormones during
+330 menstrual cycle in a human female.
+331 33. (a) (i) Describe the Species-Area relationship as observed by
+332 Alexander von Humboldt, for a wide variety of taxa in nature.
+333 (ii) Draw the graph showing Species-Area relationship for
+334 S = CAZ Species-Area
+335 relationship ?
+336 OR
+337 (b) (i) Describe the logistic population growth curve with the help of
+338 a suitable graphical representation.
+339 (ii) Write the equation of Verhulst-Pearl logistic growth curve
+340 K

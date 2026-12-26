@@ -1,0 +1,282 @@
+## 1 | 5:DNA packaging | E R n |
+L 25
+O: pentamer
+O: hexamer
+O: heptomer
+O: octamer
+K D
+S 1 The histone core of a nucleosome is an octamer, two molecules each of H2A, H2B, H3 and H4.
+T The paper spells "heptomer".
+## 2 | 2:Male and female | M U n |
+L 28-37
+O: (i), (ii) and (iv)
+O: (ii), (iii) and (v)
+O: (ii), (iv) and (v)
+O: (i), (iii) and (iv)
+K D
+S 1 (i), (iii) and (iv) are true. The uterus opens into the vagina through a narrow cervix, and it is attached to the pelvic wall by ligaments, not tendons.
+## 3 | 5:Transcription | M U n |
+L 40-42
+O: Deoxyribonucleotide triphosphate
+O: Deoxyribonucleoside triphosphate
+O: Ribonucleotide triphosphate
+O: Ribonucleoside triphosphate
+K D
+S 1 RNA polymerase pairs the template bases with ribonucleoside triphosphates, which it uses as substrate.
+## 4 | 4:Chromosomal disorders | E U n |
+Q Which of the following is not an example of aneuploidy ?
+O: Turner’s syndrome
+O: Down’s syndrome
+O: Phenylketonuria
+O: Klinefelter’s syndrome
+K C
+S 1 Phenylketonuria is a Mendelian (single gene) disorder; the others are due to gain or loss of a chromosome.
+## 5 | 2:Lactation | E R n |
+L 50-51
+O: IgE
+O: IgD
+O: IgA
+O: IgG
+K C
+S 1 Colostrum is rich in IgA antibodies.
+## 6 | 1:Pollination | M U n |
+L 54-62
+O: (i) and (ii)
+O: (ii) and (iii)
+O: (iii) and (iv)
+O: (i) and (iv)
+K C
+S 1 (iii) and (iv) are true. In Vallisneria pollination occurs at the water surface; in Zostera the pollen grains are released inside the water.
+## 7 | 6:Adaptive radiation | M U n |
+Q Which of the following combinations is a correct example of convergent evolution in Australian marsupials and Placental mammals ?
+Columns: Australian Marsupials | Placental Mammals
+O: Lemur | Spotted cuscus
+O: Tasmanian tiger cat | Anteater
+O: Bobcat | Lemur
+O: Numbat | Anteater
+K D
+S 1 The marsupial numbat and the placental anteater are convergent forms; the other pairs are mismatched or have the columns reversed.
+## 8 | 9:Separation and isolation | E R n |
+L 72
+O: Cellulase
+O: Chitinase
+O: Lysozyme
+O: Protease
+K B
+S 1 The fungal cell wall is made of chitin, so chitinase is used.
+## 9 | 4:Mendelian inheritance | E P y | Deduces parental genotypes from the offspring ratio
+L 75-77
+O: Tt × tt
+O: TT × Tt
+O: tt × tt
+O: Tt × Tt
+K A
+S 1 A 1 : 1 ratio of tall and dwarf comes from a test cross, Tt × tt.
+## 10 | 5:Genetic code | M P y | Predicts the effect of a nonsense mutation
+L 80-81
+O: A polypeptide of 49 amino acids will be formed.
+O: A polypeptide of 25 amino acids will be formed.
+O: A polypeptide of 24 amino acids will be formed.
+O: A polypeptide of 50 amino acids will be formed.
+K C
+S 1 UAA is a stop codon, so translation ends before the 25th amino acid is added: 24 amino acids.
+## 11 | 8:Microbes in industrial | E R n |
+L 86-87
+O: Aspergillus sp.
+O: Streptococcus sp.
+O: Clostridium sp.
+O: Trichoderma sp.
+K C
+S 1 The bacterium Clostridium butylicum produces butyric acid.
+## 12 | 5:Search for genetic | H N y | Picks the correct outcome diagram of the Hershey-Chase experiment
+L 92-94
+O: ³⁵S phages: no radioactivity (³⁵S) detected in cells, radioactive ³⁵S detected in supernatant. ³²P phages: radioactive ³²P detected in cells, no radioactivity detected in supernatant.
+O: ³⁵S phages: radioactive ³⁵S detected in cells, radioactive ³⁵S detected in supernatant. ³²P phages: no radioactive ³²P detected in cells, no radioactivity detected in supernatant.
+O: ³⁵S phages: no radioactive ³⁵S detected in cells, no radioactivity detected in supernatant. ³²P phages: radioactive ³²P detected in cells, radioactive ³⁵S detected in supernatant.
+O: ³⁵S phages: radioactive ³⁵S detected in cells, no radioactivity detected in supernatant. ³²P phages: no radioactive ³²P detected in cells, radioactive ³⁵S detected in supernatant.
+K A
+S 1 DNA (³²P) enters the bacteria and is found in the cells; protein (³⁵S) stays outside and is found in the supernatant.
+G four panels (A) to (D), each showing for ³⁵S and ³²P labelled phages where radioactivity is detected, in cells or in the supernatant, after centrifugation
+B 9 95,163,522,712
+## 13 | 10:Biotechnology in agriculture | E U n |
+L 131-135
+K D
+S 1 Totipotency is the capacity to generate a whole plant from any cell or explant, not only a part (A false); nutrient media and sterile conditions are required for explant culture (R true).
+## 14 | 8:Microbes in energy | E U n |
+L 136-138
+K A
+S 1 Cattle dung is rich in methanogens such as Methanobacterium and is plentiful in rural areas, which is why biogas plants are built there; R explains A.
+## 15 | 4:Linkage | M U n |
+L 139-144
+K C
+S 1 A is true; R is false because recombination frequency between gene pairs on the same chromosome, not on different chromosomes, is used to map gene positions.
+## 16 | 3:Birth control | M U n |
+L 145-148
+K D
+S 1 A is false: LNG-20 is a hormone releasing IUD, not a copper releasing one. R is true: Cu ions suppress sperm motility and fertilising capacity.
+## 17 | 7:Basic concepts | E R n |
+L 150-151
+S 2 Any four points (½ each): an antibody has four peptide chains (H₂L₂) / two small light chains / two longer heavy chains / an antigen binding site at the amino (N) end / disulphide bonds between the chains.
+F An H₂L₂ molecule with antigen binding sites at the N ends and disulphide bonds.
+## 17B | 7:HIV | E R n |
+L 153-155
+S 2 Any four measures (½ each): HIV free blood in blood banks / only disposable needles and syringes in hospitals and clinics / free distribution of condoms / controlling drug abuse / advocating safe sex / regular check-ups for susceptible populations / preventing infection during transfusions / monitoring pregnant women for HIV.
+F Safe blood, disposable syringes, free condoms, control of drug abuse.
+## 18 | 5:DNA replication | M N y | Picks the correct replication fork diagram and justifies it
+L 156-157,160-165
+S ½ (a) Diagram (ii) is the correct replicating fork.
+S ½ (a) DNA-dependent DNA polymerase catalyses polymerisation only in one direction, 5′→3′.
+S ½ (a) On the template strand with 3′→5′ polarity synthesis is continuous, and on the 5′→3′ template it is discontinuous.
+S ½ (b) DNA ligase.
+F (ii): synthesis only 5′→3′, continuous on one template and discontinuous on the other; DNA ligase.
+G three replication fork diagrams (i), (ii), (iii) with strand polarities and arrows showing the direction of new strand synthesis
+B 13 125,335,480,495
+## 19 | 3:Amniocentesis | E R n |
+L 166-167
+S 1 Amniocentesis: some of the amniotic fluid of the developing foetus is taken to analyse the foetal cells and dissolved substances.
+S 1 Misuse: sex determination of the foetus, which leads to increased female foeticide.
+F Analysis of amniotic fluid; misused for sex determination and female foeticide.
+## 19B | 3:Need for reproductive health | E R n |
+L 169-170
+S 1 Any two diseases (½ each): gonorrhoea, chlamydiasis, genital warts, trichomoniasis, syphilis, genital herpes, hepatitis-B, AIDS.
+S 1 Any two complications (½ each): pelvic inflammatory disease (PID), abortions, still births, ectopic pregnancies, infertility, cancer of the reproductive tract.
+F E.g. gonorrhoea and syphilis; PID and infertility.
+## 20 | 9:Polymerase chain | M U n |
+Q The basic scheme of the essential steps involved in the process of recombinant DNA technology is summarised below in the form of a flow diagram. Study the given flow diagram and answer the questions that follow :
+Step-1 Plasmid DNA (cut using Restriction Enzyme EcoR I) + Foreign DNA (cut using Restriction Enzyme EcoR I)
+↓ DNA ligase
+Step-2 Recombinant DNA molecule
+↓
+Step-3 Transfer of recombinant DNA molecule to the host cell
+↓
+Step-4 Replication of recombinant DNA molecule in the host cell
+(a) Name the specific enzyme that might have been used to make the multiple copies of foreign DNA before undergoing Step-1 of the process.
+(b) How does the use of restriction enzyme EcoR I in Step-1 facilitate the action of DNA ligase to form the recombinant DNA molecule ? Explain.
+(c) Name the most commonly used host in the above process.
+S ½ (a) Taq polymerase.
+S 1 (b) EcoR I leaves overhanging stretches called sticky ends (½), which form hydrogen bonds with their complementary cut counterparts, facilitating the action of DNA ligase (½).
+S ½ (c) Escherichia coli (E. coli).
+F Taq polymerase; sticky ends base pair and are ligated; E. coli.
+## 21 | 11:Population interactions: mutualism | M U n |
+L 192-194
+S 2 Any four points (½ each): a fig species can be pollinated only by its partner wasp species and no other / the female wasp uses the fruit as an oviposition (egg-laying) site / it uses the developing seeds in the fruit to nourish its larvae / the wasp pollinates the fig inflorescence while searching for suitable egg-laying sites.
+F Fig gets pollinated; wasp gets an egg-laying site and food for larvae.
+## 21B | 12:Ecological pyramids | M P y | Draws a pyramid of numbers for a given food chain
+L 196-198
+S 1 Trophic levels: banyan tree (1, producer), 20 insects (primary consumers), 32 birds (secondary consumers).
+S 1 Diagram: inverted pyramid of numbers, with 1 banyan tree at the base, 20 insects above it and 32 birds at the top.
+F An inverted pyramid of numbers: 1 tree, 20 insects, 32 birds.
+X NCERT Class 12 Biology, Chapter 12 (Ecosystem), ecological pyramids: inverted pyramid of numbers, bars widening upwards, labelled with trophic levels and numbers.
+## 22 | 2:Parturition | M R n |
+L 200-202
+S 3 (½ each) The signals for parturition originate from the fully developed foetus and the placenta / they induce mild uterine contractions, the foetal ejection reflex / this triggers release of oxytocin from the maternal pituitary / oxytocin acts on the uterine muscles and causes stronger contractions / which stimulate further secretion of oxytocin, and the stimulatory reflex continues with stronger and stronger contractions / leading to expulsion of the baby through the birth canal.
+F Foetal ejection reflex → maternal oxytocin → positive feedback of stronger contractions → birth.
+## 23 | 4:Chromosomal disorders | E U n |
+L 203-205
+S 1 Down's syndrome.
+S 2 Any two symptoms (1 each): short stature with small round head / furrowed tongue / partially open mouth / broad palm with characteristic palm crease / retarded physical, psychomotor and mental development.
+F Down's syndrome; short stature, furrowed tongue, mental retardation.
+## 24 | 8:Microbes in sewage | E R n |
+L 206-208
+S 1 (a) Biochemical Oxygen Demand.
+S 1 (b) BOD is the amount of oxygen that would be consumed if all the organic matter in one litre of water were oxidised by bacteria.
+S 1 (b) The greater the BOD of waste water, the more its polluting potential.
+F Oxygen needed by bacteria to oxidise the organic matter in 1 L of water; higher BOD means more organic pollution.
+## 25 | 10:Genetically modified | E R n |
+L 209
+S 3 Any three advantages (1 each): crops more tolerant to abiotic stresses (cold, drought, salt, heat) / reduced reliance on chemical pesticides (pest resistant crops) / reduced post-harvest losses / increased efficiency of mineral usage, preventing early exhaustion of soil fertility / enhanced nutritional value, e.g. golden rice / tailor-made plants supplying starches, fuels and pharmaceuticals to industry.
+F Stress tolerance, less pesticide, better nutrition.
+## 26 | 4:Multiple alleles | M P y | Uses a genotype table to answer and work a cross
+R Aman with=>A man with
+L 231-237
+Q Genotype | RBC | Phenotype (table with drawings of the surface antigens on RBCs): IᴬIᴬ – A; Iᴬi – A; IᴮIᴮ – B; Iᴮi – B; IᴬIᴮ – AB; ii – O.
+{L}
+S ½ (a) Three alleles (Iᴬ, Iᴮ and i).
+S ½ (b) Co-dominance.
+S ½ (c) Yes, they can have a child with O blood group, if both are heterozygous.
+S 1½ (c) Cross: father Iᴬi × mother Iᴮi; gametes Iᴬ, i and Iᴮ, i; offspring IᴬIᴮ (AB), Iᴬi (A), Iᴮi (B), ii (O). (authored)
+F Three alleles; co-dominance; Iᴬi × Iᴮi can give an ii (O) child.
+G table of blood group genotypes with drawings of red blood cells carrying A, B, both or no antigens, and their phenotypes
+B 17 88,377,322,712
+## 27 | 13:Loss of biodiversity | M U n |
+L 238-241
+S 1 Habitat loss: the Amazon rain forest is being cut and cleared to cultivate soya beans or converted to grassland for raising beef cattle, which threatens the survival of many species.
+S 2 Fragmentation: when large habitats are broken into small fragments, mammals and birds requiring large territories and animals with migratory habits are badly affected, leading to population decline and extinction.
+F Clearing the Amazon destroys habitat; small fragments cannot support wide-ranging and migratory animals.
+## 28 | 1:Outbreeding | M N y | Identifies an outbreeding device from a picture
+L 242-246,253-256
+S 1 (a) This cross pollination prevents inbreeding depression / loss of fertility, promotes hybrid vigour and improves genetic variability.
+S 1 (b) The plant will not show geitonogamy.
+S 1 (b) Because pollen release and stigma receptivity are not synchronised / the flowers are on different plants.
+F Avoids inbreeding depression; no geitonogamy as the flowers are on different plants.
+G two flowers on different plants: one with a receptive stigma and anthers not shedding pollen, the other with a non-receptive stigma and anthers shedding pollen
+B 19 72,470,518,635
+## 29 | 6:Biological evolution | M N y | Interprets data on cytochrome-C substitutions
+Q Highly conserved proteins such as Haemoglobin and Cytochrome-C provide the best biochemical evidences to trace evolutionary relationships between different groups. Cytochrome-C is formed of 104 amino acids. Cytochrome-C is the respiratory pigment present in all eukaryotic cells. It has evolved at a constant rate during evolution. In chimpanzees and humans, Cytochrome-C genes are identical. The given data shows the evolution of the Cytochrome-C gene in different mammals from kangaroos, cows, rodents to humans :
+Groups | Nucleotide substitution in the gene of Cytochrome-C | Millions of years ago
+Human/Kangaroo | 100 | 125 mya
+Human/Cow | 75 | 120 mya
+Human/Rodent | 60 | 75 mya
+(a) Select the correct option for the time of separation of two groups and the number of nucleotide substitutions in the gene of Cytochrome-C :
+Options | Time of separation of two groups during evolution | Number of nucleotide substitutions
+(i) | Lesser | Greater
+(ii) | Greater | Lesser
+(iii) | Greater | Greater
+(b) What do you infer about the type of evolution (convergent or divergent) for the given pair of groups and why ?
+(i) Human and Kangaroo
+(ii) Human and Rodent
+(c) (i) Define convergent evolution.
+OR
+(c) (ii) Define divergent evolution.
+S 1 (a) Option (iii): greater time of separation, greater number of nucleotide substitutions.
+S ½ (b)(i) Human and kangaroo: divergent evolution.
+S ½ (b)(ii) Human and rodent: divergent evolution.
+S 1 (b) Both indicate common ancestry, as in both cases cytochrome C is the respiratory pigment.
+S 1 (c)(i) Convergent evolution: different structures evolving for the same function and hence having similarity. OR (c)(ii) Divergent evolution: the same structure developing along different directions due to adaptations to different needs.
+F (iii); both divergent (common ancestry); definitions of convergent / divergent evolution.
+## 30 | 7:Adolescence | M U y | Passage with data on cannabis and coca
+L 288-310
+R (c) Gi)=>(c) (i)
+R 5-3 percent=>5·3 percent
+R 13-5 million=>13·5 million
+S 1 (a) Adolescence (12-18 years of age) / 15-16 years.
+S 1 (b) Clearing of forest / deforestation (narco-deforestation), leading to extinction of species and promoting monoculture.
+S 2 (c)(i) Cannabinoids are mainly obtained from the inflorescence / flower tops, leaves and resin (1); they affect the cardiovascular system of the body (or any correct effect) (1). OR (c)(ii) Erythroxylum coca (1); excessive dosage of cocaine causes hallucinations (1).
+F Adolescents; narco-deforestation; cannabis inflorescence affects the heart / Erythroxylum coca, hallucinations.
+## 31 | 10:Transgenic | M R n |
+L 312-313
+S 1 Transgenic animals are animals that have had their DNA manipulated to possess and express an extra (foreign) gene.
+S 4 Any four areas, explained (1 each): normal physiology and development – study how genes are regulated and affect body functions and development, e.g. insulin-like growth factor / study of disease – understanding how genes contribute to diseases such as cancer and cystic fibrosis / biological products – e.g. α-1-antitrypsin for emphysema, alpha-lactalbumin enriched milk from the cow Rosie / vaccine safety – transgenic mice to test vaccines such as polio vaccine / chemical safety testing – animals made more sensitive to toxic substances are exposed and the effects studied.
+F Animals with a foreign gene; used for physiology, disease study, biological products, vaccine and chemical safety testing.
+## 31B | 9:Obtaining the foreign | M R n |
+L 315-316
+S 5 Any ten points (½ each): large vessel / provides optimal conditions to produce the desired product / stirrer for even mixing / and oxygen availability throughout / air is sparged (bubbled) through the reactor / increasing the oxygen transfer area / agitator system / oxygen delivery system / foam control system / temperature control system / pH control system / supply of substrate, salts and vitamins / sampling ports to withdraw small volumes of culture periodically.
+F A stirred tank with sparger, stirrer, foam, temperature and pH control and sampling ports.
+X NCERT Class 12 Biology, Chapter 9 (Biotechnology: Principles and Processes), figure of bioreactors: sparged stirred-tank bioreactor through which sterile air bubbles are sparged.
+## 32 | 11:Population growth | M R n |
+L 317-322
+S 1½ (i) When resources are unlimited each species can realise fully its innate potential to grow in number; the population grows in an exponential or geometric fashion, giving a J-shaped curve of population density against time.
+S 1½ (ii) dN/dt = (b − d) × N, or dN/dt = rN, or Nₜ = N₀eʳᵗ, where r = intrinsic rate of natural increase (b − d), N = population size, b = birth rate, d = death rate.
+S ½ (iii) Exponential growth curve.
+S 1½ (iii) Diagram: J-shaped plot of population density (N) against time (t).
+F Exponential (J-shaped) growth: dN/dt = rN.
+X NCERT Class 12 Biology, Chapter 11, figure of population growth curves: exponential J-shaped curve, x-axis time, y-axis population density.
+## 32B | 13:Patterns | M U n |
+L 324-330
+S 2 (i) Within a region species richness increases with increasing explored area, but only up to a limit.
+S 1 (ii) S = CAᶻ, or log S = log C + Z log A.
+S 2 (iii) Diagram: species richness against area (rectangular hyperbola) with the log-log straight line, axes and equation labelled.
+F Richness rises with explored area up to a limit; S = CAᶻ.
+X NCERT Class 12 Biology, Chapter 13, figure showing the species area relationship: S = CAᶻ curve and log S = log C + Z log A straight line.
+## 33 | 1:Development of endosperm | M R n |
+L 331-334
+S 3 (i) Six points (½ each): the monocot embryo has one cotyledon, the scutellum / situated to one side (lateral) of the embryonal axis / at its lower end the embryonal axis has the radicle and root cap / enclosed in an undifferentiated sheath, the coleorhiza / the part of the axis above the level of attachment of the scutellum is the epicotyl / with a shoot apex and leaf primordia enclosed in a hollow foliar structure, the coleoptile.
+S 1 (ii) Some nucellar cells surrounding the embryo sac start dividing, protrude into the embryo sac and develop into embryos.
+S 1 (ii) The mechanism is apomixis (adventive polyembryony).
+F Monocot embryo with scutellum, coleoptile and coleorhiza; citrus embryos arise from nucellar cells.
+## 33B | 2:Male and female | M U n |
+L 336-339
+R () Name=>(i) Name
+S 4 (i) Four ducts, name and arrangement (½ + ½ each): rete testis – seminiferous tubules open into the vasa efferentia through the rete testis; vasa efferentia – leave the testis and open into the epididymis on the posterior surface of each testis; epididymis – leads to the vas deferens; vas deferens – ascends to the abdomen and loops over the urinary bladder.
+S 1 (ii) FSH acts on Sertoli cells and stimulates secretion of some factors (½) which help in spermiogenesis, a part of spermatogenesis (½).
+F Rete testis, vasa efferentia, epididymis, vas deferens; FSH acts on Sertoli cells to support spermiogenesis.

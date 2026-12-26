@@ -1,0 +1,217 @@
+## 1 | 1:Development of male and female | E P y | Calculates pollen number from microspore mother cells
+L 59-68
+K C
+S 1 Each microspore mother cell gives 4 pollen grains by meiosis: 325 × 4 = 1300.
+## 2 | 2:Menstrual | E R n |
+L 99-108
+K A
+S 1 The remaining Graafian follicle transforms into the corpus luteum in the luteal (secretory) phase.
+## 3 | 3:Infertility | E U n |
+L 110-120
+K C
+S 1 Embryos with more than 8 blastomeres are transferred into the uterus: intra uterine transfer (IUT).
+## 4 | 4:Linkage | M U n |
+L 122-131
+K B
+S 1 All genes located on the same chromosome form one linkage group.
+## 5 | 5:Transcription | M U n |
+L 133-152
+K C
+S 1 (ii) and (iv) are correct. Polycistronic mRNA is typical of prokaryotes, and translation begins when mRNA meets the small subunit of the ribosome.
+## 6 | 6:Human evolution | E R n |
+L 178-187
+K B
+S 1 Australopithecines probably hunted with stone weapons but essentially ate fruit.
+## 7 | 7:Adolescence | M U n |
+L 189-207
+K D
+S 1 Nicotine stimulates the adrenal gland to release adrenaline and noradrenaline, which raise blood pressure and heart rate.
+## 8 | 8:Microbes as bio-control | E R n |
+L 209-217
+K B
+S 1 Bacillus thuringiensis is used to control butterfly caterpillars.
+## 9 | 6:Human evolution | E U y | Compares two skulls shown in a figure
+L 246,249-258
+K D
+S 1 Skull A has a large protruding jaw, sloping forehead and small cranium (adult chimpanzee); skull B has a large rounded cranium and small jaw (human).
+G two skulls side by side, labelled A (large projecting jaw, low cranium) and B (rounded high cranium, small jaw)
+B 9 125,66,405,202
+## 10 | 10:Genetically modified | E R n |
+L 260-268
+K C
+S 1 RNA interference silences a specific mRNA using a complementary double stranded RNA.
+## 11 | 11:Population interactions: competition | E R n |
+L 270-280
+K D
+S 1 Connell showed that the larger barnacle Balanus excludes Chthamalus by competition.
+## 12 | 10:Genetically modified | E R n |
+L 282-291
+K C
+S 1 The protein encoded by cryIAb controls corn borer.
+## 13 | 1:Outbreeding | M U n |
+L 319-322
+K A
+S 1 Cleistogamous flowers never open, so they self-pollinate without any pollinating agent and set seed assuredly; R explains A.
+## 14 | 4:Multiple alleles | M U n |
+L 324-327
+K B
+S 1 Both are true, but AB shows co-dominance because Iᴬ and Iᴮ both express themselves when present together, not merely because three alleles exist.
+## 15 | 8:Microbes as bio-control | E U n |
+L 329-337
+K A
+S 1 Nucleopolyhedroviruses are good biocontrol agents because they are species-specific, narrow spectrum insecticides.
+## 16 | 12:Ecological pyramids | M U n |
+L 339-343
+K A
+S 1 In an aquatic ecosystem the small standing crop of phytoplankton supports a much larger biomass of consumers such as fishes, so the pyramid of biomass is inverted and R explains A.
+P key-doubtful
+T "Always inverted" in a pond is stronger than NCERT, which says the pyramid of biomass in the sea is generally inverted; the official key is A.
+## 17 | 3:Birth control | E U n |
+L 358-359
+S 1 Implants work by inhibiting ovulation / inhibiting implantation / changing the quality of cervical mucus to retard entry of sperms.
+S 1 Advantage: their effective period is much longer than that of pills (or any other correct advantage).
+F They block ovulation and implantation and thicken cervical mucus; they act far longer than pills.
+## 18 | 1:Apomixis | E U n |
+L 361-364
+S 1 (a) In some species (Asteraceae and grasses) the diploid egg cell is formed without reduction division and develops into an embryo without fertilisation / some nucellar cells surrounding the embryo sac divide, protrude into it and develop into embryos.
+S 1 (b) Apomictic seeds show no segregation of hybrid characters in the progeny, so farmers can use them year after year and need not buy hybrid seeds every year (cost effective).
+F Unreduced egg or nucellar embryony; hybrid characters do not segregate, so seed can be reused.
+## 19 | 8:Microbes in sewage | M N y | Assigns water samples from BOD values
+L 366-376
+S ½ (a) Sample C is the most polluted (highest BOD, 400 mg/L).
+S ½ (b) Sample A (30 mg/L): secondary effluent. (authored)
+S ½ (b) Sample B (8 mg/L): river water (lowest BOD). (authored)
+S ½ (b) Sample C (400 mg/L): untreated sewage water (highest BOD).
+F C is most polluted. B (8 mg/L) river water, A (30 mg/L) secondary effluent, C (400 mg/L) untreated sewage.
+N assigns sample A to river water and sample B to secondary effluent, and calls B the least BOD while pairing it with the effluent. With the relatively clean river water stated in the question, B (8 mg/L) is river water and A (30 mg/L) is secondary effluent.
+## 20 | 9:Cloning vectors | M U n |
+L 378-379
+S 1 ori: a definite region of DNA where replication originates; it also controls the copy number of the linked (alien) DNA.
+S 1 Restriction site: the sequence on the vector DNA where the alien DNA is linked; if the alien DNA is ligated at a site within an antibiotic resistance gene, that resistance is lost by insertional inactivation, so the resistance genes act as selectable markers.
+F ori starts replication and controls copy number; restriction sites are where alien DNA is inserted.
+## 21 | 13:Importance | E U n |
+L 381-383
+S 2 Any two ecosystem services (1 each): the Amazon forest produces about 20 per cent of the oxygen in the atmosphere / pollination by bees, bumblebees, birds and bats, without which plants cannot give fruits and seeds / aesthetic, cultural and spiritual values / wildlife habitat / maintaining balance through nutrient cycling, forming fertile soil, mitigating droughts and controlling floods / products of economic importance.
+F E.g. oxygen production and pollination.
+## 21B | 12:Ecosystem patterns | E R n |
+L 386-390
+S 1 (i) Standing crop is the mass of living matter (biomass) of a trophic level at a given time.
+S 1 (ii) It is measured as biomass (dry weight of living organisms) per unit area (½) or as number per unit area (½).
+F Living material at a trophic level at a given time; measured as biomass or number per unit area.
+## 22 | 1:Pollination | E U n |
+L 406-407
+S 2 Any four differences (½ each), wind vs insect pollinated: dull, not colourful / colourful; no nectar / produce nectar; not fragrant / fragrant; generally small / large; pollen produced in large numbers / not in large numbers; pollen light and non-sticky / heavy and sticky; stigma often feathery to trap air-borne pollen / stigma often not feathery.
+S 1 Example of each (½ each): wind pollinated – maize, Cannabis, grasses; insect pollinated – Yucca, sunflower.
+F Wind pollinated flowers are dull with light pollen (maize); insect pollinated are showy with nectar and sticky pollen (sunflower).
+## 23 | 5:Transcription | M P y | Builds a transcription unit on a given strand
+L 409-412,414-416
+Q {L}
+S 2 (a) Diagram: transcription unit on the given coding strand 5′-ATGCATGCATAG-3′ with the template strand 3′-TACGTACGTATC-5′; promoter at the 5′ end and terminator at the 3′ end of the coding strand (½ each: promoter, terminator, coding strand with polarity, template strand with polarity).
+S 1 (b) RNA: 5′-AUGCAUGCAUAG-3′. If the given strand is read 3′→5′, the RNA is 5′-GAUACGUACGUA-3′ (also accepted).
+F RNA 5′-AUGCAUGCAUAG-3′ (taking the given strand as 5′→3′).
+X NCERT Class 12 Biology, Chapter 5 (Molecular Basis of Inheritance), figure of the schematic structure of a transcription unit: promoter, structural gene, terminator, template strand 3′→5′, coding strand 5′→3′.
+## 24 | 6:Types of natural selection | M U n |
+L 418-419
+S 1½ Stabilising: more individuals acquire the mean character value, so variation is much reduced. Directional: more individuals acquire a value other than the mean. Disruptive: more individuals acquire peripheral values at both ends of the distribution curve, forming two peaks (½ each).
+S 1½ Diagram: graphs of number of individuals against phenotype for stabilising (taller, narrower peak at the mean), directional (peak shifted to one side) and disruptive (two peaks) selection (½ each).
+F Stabilising favours the mean, directional shifts it, disruptive favours both extremes.
+X NCERT Class 12 Biology, Chapter 6 (Evolution), figure of the operation of natural selection on different traits: (a) stabilising, (b) directional, (c) disruptive; x-axis phenotype, y-axis number of individuals.
+## 25 | 7:Cancer | M U n |
+L 421-425
+S 1 (a) Cancer-causing (oncogenic) viruses have genes called viral oncogenes that transform normal cells into cancerous cells.
+S 1 (b) Benign tumour cells turn malignant when they acquire the property of metastasis under certain conditions.
+S 1 (b) Malignant cells damage the surrounding normal cells and compete with them, starving them of vital nutrients.
+F Viral oncogenes transform cells; malignant tumours metastasise, damage and starve normal cells.
+## 26 | 10:Human insulin | M U n |
+L 427-431
+S 1 (a) Proinsulin has an extra stretch, the C-peptide, in addition to the A and B chains; mature insulin does not have it.
+S ½ (b) Eli Lilly, an American company, prepared two DNA sequences corresponding to the A and B chains of human insulin.
+S ½ (b) These were introduced into plasmids of E. coli to produce the chains.
+S ½ (b) The A and B chains were extracted separately.
+S ½ (b) They were combined by creating disulphide bonds to form human insulin.
+F Proinsulin has a C-peptide; A and B chains are made separately in E. coli and joined by disulphide bonds.
+## 27 | 11:Population growth | M N y | Interprets two population growth curves
+L 434-437,452-457
+S ½ (a)(i) Curve a: food and space are unlimited.
+S ½ (a)(i) Curve b: food and space are limited.
+S 1 (a)(ii) Curve a.
+S 1 (a)(iii) The dotted line is the carrying capacity: the maximum number of individuals the environment can support, beyond which further growth is not possible.
+F a: unlimited resources; b: limited. Without predators, curve a. The dotted line is carrying capacity K.
+G graph of population density (N) against time (t) with a J-shaped curve a, an S-shaped curve b and a horizontal dotted line at the upper level of b
+B 15 131,469,354,622
+## 27B | 11:Population interactions: predation | M U n |
+L 460-467
+S 1 (i) Predation is the interspecific interaction in which a larger animal (predator) kills and consumes a smaller animal (prey).
+S 1 (ii) Any two points (½ each): keeps the prey population under control / maintains species diversity by reducing the intensity of competition among competing prey species / acts as a conduit for energy transfer across trophic levels / biological pest control is based on it.
+S 1 (iii) If a predator is too efficient and over-exploits its prey, the prey might become extinct, and then the predator too would become extinct for lack of food.
+F Predators kill and eat prey; they control numbers and keep diversity; prudence avoids exhausting their food.
+## 28 | 13:Biodiversity conservation | E U n |
+L 469-481
+S ½ (a) Ex situ conservation.
+S 2 (b) Any two other ways (1 each): cryopreservation (−196 °C) of gametes, sperms, eggs, embryos or tissues of threatened species / in vitro propagation of plants by tissue culture / seed banks keeping seeds of different genetic strains of commercially important plants / botanical gardens conserving threatened plants in special settings.
+S ½ (c) Any one: botanical gardens / wildlife safari parks.
+F Ex situ; cryopreservation and seed banks; botanical gardens.
+## 29 | 5:Gene expression | M U y | Passage on the lac operon
+L 486-497,507-513
+S 1 (a) A very low level of expression is necessary for lactose to enter the cell.
+S 1 (b)(i) In the presence of lactose the repressor is inactivated by interaction with the inducer, which allows RNA polymerase access to the promoter, and transcription proceeds. OR (b)(ii) It is called negative regulation because the operon is switched off in the absence of the inducer, when transcription is prevented by the repressor.
+S 1 (c) In the absence of the inducer the repressor binds to the operator and prevents transcription of the structural genes.
+S 1 (c) When the inducer (lactose) is present it prevents the repressor from binding to the operator; hence regulation is at the transcriptional level.
+F (a) Needed for lactose entry. (b) Inducer inactivates the repressor / negative control by a repressor. (c) Control is exerted on transcription.
+## 30 | 7:Basic concepts | M U y | Passage on immunity
+L 515-537
+S 1 (a) B-lymphocytes (B cells) (½) and T-lymphocytes (T cells) (½).
+S 1 (b)(i) Any two barriers (½ each): physical / physiological / cellular / cytokine barriers. OR (b)(ii) The immune system can distinguish between self and non-self cells or tissues.
+S 2 (c) Any two differences (1 each): in active immunity antibodies are produced in our body in response to an antigen, in passive immunity preformed antibodies are injected / active is slow to give its full response, passive is quick / active lasts longer, passive for a shorter period / memory cells are formed in active and not in passive immunity.
+F (a) B and T cells. (b) Physical and cellular barriers / self versus non-self recognition. (c) Active: own antibodies, slow, lasting; passive: ready-made, quick, short.
+## 31 | 2:Menstrual | M U y | Explains the hormones along a given flow chart
+L 554-559
+Q Study the flow chart given below. Name the hormones involved at each stage and explain their functions.
+Hypothalamus
+↓
+Pituitary
+↓
+Ovary
+↓
+Pregnancy
+S 1 GnRH (gonadotropin releasing hormone) (½): stimulates the pituitary to release FSH and LH, which act on the ovary (½).
+S 1 FSH (½): stimulates follicular development and secretion of estrogen by the follicle cells (½).
+S 1 LH (½): induces ovulation and formation of the corpus luteum from the ruptured Graafian follicle (½).
+S 1 Progesterone (½): maintains the endometrium necessary for implantation and other events of pregnancy (½).
+S 1 Estrogen (½): matures the primary follicle into the Graafian follicle / regenerates the endometrium (½).
+F GnRH → FSH and LH → estrogen and progesterone, which prepare and maintain the uterus.
+## 31B | 1:Development of seed | M R n |
+L 562-567
+S 3 (i) Diagram: L.S. of maize grain with any six labels (½ each): seed coat and fruit wall, aleurone layer, endosperm, scutellum, coleoptile, plumule, radicle, coleorhiza.
+S 1 (ii) Perisperm is the residual, persistent nucellus in a seed (2n), while endosperm develops from the primary endosperm cell (3n) (any one difference).
+S 1 (ii) Examples (½ each): perisperm – black pepper, beet; endosperm – castor, wheat, maize, barley, sunflower, coconut.
+F Maize grain with endosperm, scutellum and embryo axis; perisperm (black pepper) is nucellus, endosperm (maize) is triploid tissue.
+X L.S. of a maize grain (compare the NCERT figure of the L.S. of an embryo of grass, Class 12 Biology Ch 1): seed coat and fruit wall, aleurone layer, endosperm, scutellum, coleoptile, plumule, radicle, coleorhiza.
+## 32 | 4:Mendelian disorders | M U n |
+L 570-572
+S 2 Types and location (½ each): α-thalassaemia is controlled by two closely linked genes HBA1 and HBA2 on chromosome 16; β-thalassaemia by a single gene HBB on chromosome 11.
+S 1 Cause: mutation or deletion of one or more of the genes (alleles) controlling globin chain synthesis.
+S 1 Symptoms: anaemia / extreme tiredness / pale skin / breathlessness (any correct symptom).
+S 1 Difference: thalassaemia is a quantitative disorder in which too little haemoglobin (globin) is synthesised and either α or β chains are affected; sickle-cell anaemia is qualitative, a defective haemoglobin with only the β chain affected.
+F α (HBA1, HBA2, chromosome 16) and β (HBB, chromosome 11) thalassaemia; a quantitative defect, unlike sickle-cell anaemia.
+## 32B | 5:Genome | M R n |
+L 575-582
+S 2 (i) Any four goals (½ each): identify all the genes (about 20,000-25,000) in human DNA / determine the sequence of the 3 billion base pairs / store the information in databases / improve tools for data analysis / transfer related technologies to other sectors such as industries / address the ethical, legal and social issues (ELSI).
+S 2 (ii) Expressed Sequence Tags (ESTs): focused on identifying all the genes expressed as RNA (1). Sequence annotation: sequencing the whole set of genome with all coding and non-coding sequences and later assigning functions to the regions (1).
+S 1 (iii) YAC: yeast artificial chromosome (½); used as a vector for cloning (½).
+F Goals: find genes, sequence 3 billion bp, store data, address ELSI. ESTs and sequence annotation; YAC is a yeast artificial chromosome vector.
+## 33 | 9:Restriction enzymes | M U n |
+L 598-608
+S 2 (i)(I) EcoRI (½ each): E from the genus Escherichia; co from the species coli; R from the name of the strain; the Roman numeral I shows the order in which the enzyme was isolated from that strain of bacteria.
+S 1 (i)(II) Recognition site: 5′-GAATTC-3′ / 3′-CTTAAG-5′.
+S 1 (ii) The overhanging stretches are called sticky ends.
+S 1 (ii) They form hydrogen bonds with their complementary cut counterparts, which facilitates the action of DNA ligase in joining them to form rDNA.
+F Escherichia coli R, first enzyme; cuts GAATTC; sticky ends base pair and are ligated.
+## 33B | 9:Selection of recombinants | M U n |
+L 611-626
+S 1 (i) Alien DNA is inserted within the coding sequence of the enzyme β-galactosidase, which inactivates the enzyme: insertional inactivation.
+S 1 (i) With a chromogenic substrate, bacteria whose plasmid has no insert (non-recombinants) give blue colonies.
+S 1 (i) Colonies that give no colour are identified as recombinants, as the enzyme gene is inactivated by the insert.
+S 1 (ii) Agrobacterium tumefaciens (its Ti plasmid).
+S 1 (iii) On infecting a plant cell it delivers T-DNA of the Ti (tumour inducing) plasmid into the cell and transforms it into a tumour cell.
+F Loss of blue colour marks recombinants; Agrobacterium tumefaciens transfers T-DNA to cause tumours.

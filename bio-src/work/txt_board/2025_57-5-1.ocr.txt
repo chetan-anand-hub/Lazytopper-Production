@@ -1,0 +1,352 @@
+== p3
+1 General Instructions :
+2 Read the following instructions carefully and follow them :
+3 (i) This question paper contains 33 questions. All questions are compulsory.
+4 (ii) Question paper is divided into five sections — Sections A, B, C, Dand E.
+5 (it) Section A — questions number 1 to 16 are multiple choice type questions. Each
+6 question carries 1 mark.
+7 (iv) Section B - questions number 17 to 21 are very short answer type questions.
+8 Each question carries 2 marks.
+9 (v) Section C - questions number 22 to 28 are short answer type questions. Each
+10 question carries 3 marks.
+11 (vi) Section D — questions number 29 and 30 are case-based questions. Each
+12 question carries 4 marks. Each question has subparts with internal choice in
+13 one of the subparts.
+14 (vit) Section E —- questions number 31 to 38 are long answer type questions. Each
+15 question carries 5 marks.
+16 (viii) There is no overall choice. However, an internal choice has been provided in
+17 Sections B, D and E of the question paper. A candidate has to write answer for
+18 only one of the alternatives in such questions.
+19 (ix) Kindly note that there is a separate question paper for Visually Impaired
+20 candidates.
+21 (x) Wherever necessary, neat and properly labelled diagrams should be drawn.
+22 SECTION A
+23 Questions no. 1 to 16 are Multiple Choice Type Questions, carrying 1 mark
+24 each. Choose the best option. 16 x1=16
+25 1. The histone core in a nucleosome of chromatin thread is a/an :
+26 (A) pentamer (B) hexamer
+27 (C) heptomer (D) octamer
+28 2. Given below are few statements with reference to the uterus in the
+29 female reproductive system :
+30 (i) The myometrium exhibits strong contractions during the delivery
+31 of the baby.
+32 (ii) The uterus opens into the cervix through a narrow opening called
+33 vagina.
+34 (iii) The cavity of the cervix and the vagina forms the birth canal.
+35 (iv) The outermost layer of uterus is a thin membranous perimetrium.
+36 (v) The uterus is supported by tendons attached to the pelvic wall.
+37 Choose the option with all true statements from the given options :
+38 (A) (i), (ii) and (iv) (B) (ii), Gii) and (v)
+39 (C) (ii), Gv) and (v) (D) (i), Gii) and (iv)
+== p5
+40 3. During the process of transcription, after binding to a promoter, RNA
+41 polymerase catalyses and makes the bases in the template strand of DNA
+42 available for base pairing, with the bases of :
+43 (A) Deoxyribonucleotide triphosphate
+44 (B) Deoxyribonucleoside triphosphate
+45 (C) Ribonucleotide triphosphate
+46 (D) Ribonucleoside triphosphate
+47 A, Which of the following is not an example of aneuploidy ?
+48 (A) Turner’s syndrome (B) Down’s syndrome
+49 (C) Phenylketonuria (D) Klinefelter’s syndrome
+50 5. Colostrum secreted by the mother’s mammary glands in a human female
+51 during the initial days of lactation is rich in antibody :
+52 (A) Igk (B) IgD
+53 (C) IgA (D) IgG
+54 6. Select the statements that are true for pollination mechanism in
+55 flowering plants from the given options.
+56 (i) In Vallisneria, the female flowers are pollinated by pollen grains
+57 inside the water.
+58 (ii) In Zostera, pollen grains are released on the surface of water.
+59 (iii) In most of the water-pollinated species, pollen grains are covered
+60 by a mucilaginous coating.
+61 (iv) Pollination by water is quite rare and limited to about 30 genera.
+62 Choose the correct answer :
+63 (A) (i) and (ii) (B) (ii) and (iii)
+64 (C) (iii) and (iv) (D) (i) and (iv)
+== p7
+65 7. Which of the following combinations is a correct example of convergent
+66 evolution in Australian marsupials and Placental mammals ?
+67 Australian Marsupials | Placental Mammals
+68 (A) | Lemur Spotted cuscus
+69 (B) | Tasmanian tiger cat Anteater
+70 (C) | Bobcat Lemur
+71 (D) | Numbat Anteater
+72 8. Isolation of DNA from a fungal cell can be achieved by using :
+73 (A) Cellulase (B) Chitinase
+74 (C) Lysozyme (D) Protease
+75 9. During a monohybrid cross involving a tall pea plant with a dwarf pea
+76 plant, the offspring populations were tall and dwarf in equal ratio. Find
+77 out the genotype of parent pea plants.
+78 (A) Ttxtt (B) TTxtTt
+79 (C) ttx tt (D) Ttx Tt
+80 10. What would happen if a gene encoding a polypeptide of 50 amino acids,
+81 25th Codon (UAU) is mutated to “UAA” ?
+82 (A) <A polypeptide of 49 amino acids will be formed.
+83 (B) <A polypeptide of 25 amino acids will be formed.
+84 (C) A polypeptide of 24 amino acids will be formed.
+85 (D) A polypeptide of 50 amino acids will be formed.
+86 11. Large scale industrial production of Butyric acid for human welfare is done
+87 using the microbe :
+88 (A) Aspergillus sp.
+89 (B) Streptococcus sp.
+90 (C) Clostridium sp.
+91 (D) Trichoderma sp.
+== p9
+92 12. The correct depiction of the centrifugation step of the experiment
+93 conducted by Alfred Hershey and Martha Chase on using radioactive
+94 labelled phages to prove that DNA is the genetic material is :
+95 (A) 4 i
+96 C>* 7%) C7 7x)
+97 No Radioactive (25S) Radioactive (22P)
+98 detected in cells detected in cells
+99 + + (> gp)
+100 Q Radioactive (25S) No Radioactivity L
+101 }) detected in supernatant {| detected in supernatant
+102 (B) { Y
+103 C=" 7%) * 7%)
+104 Radioactive (25S) No Radioactive (22P)
+105 detected in cells detected in cells
+106 + + Oo
+107 Radioactive (35S) No Radioactivity f ip)
+108 Q ) detected in supernatant detected in supernatant
+109 (C) 4 f
+110 (CS? 7%)
+111 No Radioactive (25S) Radioactive (22P)
+112 detected in cells detected in cells
+113 + + oO
+114 Q No Radioactivity Radioactive (25S) f vp
+115 ) detected in supernatant detected in supernatant
+116 (D) 4 i
+117 (CS? 7%) C7 7%)
+118 Radioactive (25S) No Radioactive (22P)
+119 detected in cells detected in cells
+120 Q No Radioactivity Radioactive (25S) KB. fp)
+121 } detected in supernatant detected in supernatant
+== p11
+122 For Questions number 13 to 16, two statements are given — one labelled as
+123 Assertion (A) and the other labelled as Reason (R). Select the correct answer to
+124 these questions from the codes (A), (B), (C) and (D) as given below.
+125 (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the
+126 correct explanation of the Assertion (A).
+127 (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not
+128 the correct explanation of the Assertion (A).
+129 (C) Assertion (A) is true, but Reason (R) is false.
+130 (D) Assertion (A) is false, but Reason (R) is true.
+131 13. Assertion (A): To generate only a part of the plant from a cell is
+132 totipotency.
+133 Reason (R): Suitable special nutrient media and sterile conditions are
+134 required in ‘in vitro’ conditions for the division of cells in
+135 explants.
+136 14. Assertion (A): Biogas plants are more often built in rural areas.
+137 Reason (R): The excreta or gobar of cattle is rich in
+138 Methanobacterium.
+139 15. Assertion (A): Gene pairs present on the same chromosome may be
+140 tightly linked or loosely linked.
+141 Reason (R): Frequency of recombination between gene pairs on
+142 different chromosomes as a measure of the distance
+143 between genes can be used for ‘mapping’ their position on
+144 the chromosomes.
+145 16. Assertion (A): Cu-T, Cu-7 and LNG-20 are the most widely used
+146 copper-releasing IUDs.
+147 Reason (R): Cu-ions in IUDs effectively suppress sperm motility and
+148 the fertilising capacity of sperms.
+== p13
+149 SECTION B
+150 17. (a) Give an account of the generalised structure of an antibody
+151 molecule produced by B-lymphocytes in response to the pathogen.
+152 OR
+153 (b) Other than public awareness and counselling, enlist four measures
+154 taken up by NACO, WHO and other NGOs to prevent the spread of
+155 HIV infection in the society.
+156 18. Given below are the diagrammatic representations of the replicating fork
+157 of DNA in E. coli. Study the diagrams and answer the questions that
+158 AINA
+159 (i) (ii) (iii)
+160 follow.
+161 (a) | Which one of the three diagrams (i), (ii) or (iii) is the correct
+162 representation of the replicating fork of DNA replication ? Explain
+163 your answer.
+164 (b) Name the enzyme used in E. coli to join the newly synthesised
+165 fragments of DNA.
+166 19. (a) Explain what is meant by the term amniocentesis. How is this
+167 technique misused in India ?
+168 OR
+169 (b) Name any two VDs which might occur in a human female. State
+170 any two complications in a female if it is left untreated.
+== p15
+171 20. The basic scheme of the essential steps involved in the process of
+172 recombinant DNA technology is summarised below in the form of a flow
+173 diagram. Study the given flow diagram and answer the questions that
+174 follow :
+175 Step-1 Plasmid DNA + Foreign DNA
+176 (cut using Restriction (cut using Restriction
+177 Enzyme EcoR I) Enzyme EcoR I)
+178 DNA ligase
+179 y
+180 Step-2 Recombinant DNA molecule
+181 Vv
+182 Step-3 Transfer of recombinant DNA molecule to the host cell
+183 y
+184 Step-4 Replication of recombinant DNA molecule in the host cell
+185 (a) Name the specific enzyme that might have been used to make the
+186 multiple copies of foreign DNA before undergoing Step-1 of the
+187 process.
+188 (b) | How does the use of restriction enzyme EcoR I in Step-1 facilitate
+189 the action of DNA ligase to form the recombinant DNA molecule ?
+190 Explain.
+191 (c) Name the most commonly used host in the above process.
+192 21. (a) Explain how the interaction between a fig tree and its tight
+193 one-to-one relationship with the pollinator species of wasp is one of
+194 the best examples of mutualism.
+195 OR
+196 (b) Correctly depict (also indicate the trophic level) and describe the
+197 ecological pyramid of number with 32 birds dependent on
+198 20 insects feeding on one banyan tree.
+== p17
+199 SECTION C
+200 22. Explain the neuroendocrine mechanism involved in the process of
+201 parturition in a human female leading to the expulsion of the baby out of
+202 the uterus through the birth canal.
+203 23. During a medical investigation, an infant was found to possess an extra
+204 copy of chromosome no. 21. Identify the disorder the child is suffering
+205 from. Describe the symptoms the child is likely to develop later in life.
+206 24. (a) Write the full form of BOD.
+207 (b) Define BOD. Explain how it is a measure of the organic matter
+208 present in the water body.
+209 25. Enlist three advantages of genetically modified plants.
+210 26.
+211 Genotype RBC Phenotype
+212 A
+213 TATA A A
+214 A
+215 A
+216 TAj A A A
+217 A B
+218 [ByB B
+219 B
+220 Ce
+221 B B
+222 1Bj B B
+223 2
+224 B
+225 BK
+226 ATB AB
+227 I“T A A
+228 B B
+229 A
+230 ii ; s O
+== p19
+231 Study the diagram above and answer the following questions :
+232 (a) How many alleles are involved in blood grouping ?
+233 (b) A person having ‘AB’ blood group has both dominant alleles. What
+234 is this inheritance type called ?
+235 (c) Aman with ‘A’ blood group marries a woman with ‘B’ blood group.
+236 Can they have a child with ‘O’ blood group ? Explain with the help
+237 of a cross.
+238 27. Explain how the loss of habitat and fragmentation drives plants and
+239 animals to extinction with the help of an example of habitat loss in the
+240 Tropical Rain Forest. Also write the effect of fragmentation of a habitat
+241 on the population decline.
+242 28. Many of the flowering plants producing hermaphrodite flowers have
+243 developed many devices to discourage self-pollination and to encourage
+244 cross-pollination. Given below is a picture of one such outbreeding device
+245 in a flowering plant. Study the picture and answer the questions that
+246 follow :
+247 Stigma receptive Stigma not receptive
+248 Anthers
+249 shedding pollen
+250 Anthers not —— | 4
+251 shedding pollen
+252 “ony,
+253 Flowers present on different plants of same species
+254 (a) Explain how the given type of pollination is advantageous to the
+255 plant.
+256 (b) Can this flowering plant show geitonogamy ? Justify your answer.
+== p21
+257 SECTION D
+258 Questions No. 29 and 380 are case-based questions. Each question has
+259 3 sub-questions with internal choice in one sub-question.
+260 29. Highly conserved proteins such as Haemoglobin and Cytochrome-C
+261 provide the best biochemical evidences to trace evolutionary relationships
+262 between different groups. Cytochrome-C is formed of 104 amino acids.
+263 Cytochrome-C is the respiratory pigment present in all eukaryotic cells.
+264 It has evolved at a constant rate during evolution. In chimpanzees and
+265 humans, Cytochrome-C genes are identical. The given data shows the
+266 evolution of the Cytochrome-C gene in different mammals from
+267 kangaroos, cows, rodents to humans :
+268 Groups Nucleotide substitution in Millions of
+269 the gene of Cytochrome-C years ago
+270 Human/Kangaroo 100 125 mya
+271 Human/Cow 75 120 mya
+272 Human/Rodent 60 75 mya
+273 (a) Select the correct option for the time of separation of two groups
+274 and the number of nucleotide substitutions in the gene of
+275 Cytochrome-C :
+276 Options Time of separation of two | Number of nucleotide
+277 groups during evolution substitutions
+278 (i) Lesser Greater
+279 (ii) Greater Lesser
+280 (iii) Greater Greater
+281 (b) What do you infer about the type of evolution (convergent or
+282 divergent) for the given pair of groups and why ?
+283 (i) Human and Kangaroo
+284 (ii) Human and Rodent
+== p23
+285 (c) () Define convergent evolution.
+286 OR
+287 (c) (ii) Define divergent evolution.
+288 30. In 2021, 5-3 percent of 15 to 16-year-olds worldwide (13-5 million
+289 individuals) had used Cannabis in the past year according to UNODC.
+290 The adolescent brain is still developing and drug use can have long-term
+291 negative effects. Early drug use initiation can lead to faster development
+292 of dependence than in adults and other problems in adulthood. Parts of
+293 the Amazon Basin are at the intersection of multiple forms of organised
+294 crimes that are accelerating devastation, with severe implications for the
+295 security, health and well-being of the population across the region. The
+296 direct impact of coca cultivation on deforestation is minimal, but
+297 indirectly it acts as a catalyst for “Narco-deforestation”. The laundering
+298 of drug trafficking profits into land speculation etc. is posing a growing
+299 danger to the world’s largest rainforest.
+300 (a) | Which age group or period of growth people are more vulnerable to
+301 drug abuse ?
+302 (b) Explain the negative impact of coca cultivation on the world’s
+303 largest rainforest.
+304 (c) Gi) From which part of the plant are cannabinoids mainly
+305 obtained ? Mention any one negative effect of this drug on
+306 adolescents.
+307 OR
+308 (c) (ii) State the scientific name of the plant from which coca
+309 alkaloids are derived and state one negative impact of use of
+310 excessive dosage of cocaine.
+== p25
+311 SECTION E
+312 31. (a) Define transgenic animals. Explain in detail any four areas where
+313 they can be used for human benefit.
+314 OR
+315 (b) Describe the structure and working of a sparged stirred-tank
+316 bioreactor.
+317 32. (a) (i) Describe the population growth curve applicable in a
+318 population of any species in nature that has unlimited
+319 resources at its disposal.
+320 (ii) Explain the equation of this growth curve.
+321 (iii) Name the growth curve and depict a graphical plot for this
+322 type of population growth.
+323 OR
+324 (b) (i) Explain the conclusion drawn by Alexander von Humboldt
+325 during his extensive explorations in the wilderness of South
+326 American jungles.
+327 (ii) Give the equation of the Species-Area relationship.
+328 (iii) Draw a graphical representation of the relation between
+329 species richness and area for a wide variety of taxa such as
+330 birds, bats, etc.
+== p27
+331 33. (a) (i) Explain the structure of a typical monocotyledonous embryo of
+332 a flowering plant.
+333 (ii) How are multiple embryos formed in a citrus fruit ? What is
+334 the mechanism known as ?
+335 OR
+336 (b) () Name and explain the structural organisation of the male sex
+337 accessory ducts in the human male reproductive system.
+338 (ii) Describe the role of gonadotropin FSH in the regulation of
+339 spermatogenesis.

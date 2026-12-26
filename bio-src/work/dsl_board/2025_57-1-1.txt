@@ -1,0 +1,369 @@
+## 1 | 4:Sex linked | M P y | Works out colour blindness inheritance across generations
+Q A man whose father was colour-blind marries a woman who had a colour-blind mother and normal father. What percentage of male children of this couple will be colour-blind?
+O: 25%
+O: 0%
+O: 50%
+O: 75%
+K C
+S 1 The woman is a carrier (colour-blind mother); sons receive one of her X chromosomes, so 50% of male children will be colour-blind.
+## 2 | 10:Biosafety | E R n |
+Q GEAC stands for
+O: Genome Engineering Action Committee
+O: Ground Environment Action Committee
+O: Genetic and Environment Approval Committee
+O: Genetic Engineering Approval Committee
+K D
+S 1 GEAC is the Genetic Engineering Approval Committee.
+## 3 | 8:Microbes as bio-control | M U n |
+Q Match the items in Column-A with that of Column-B :
+Column-A | Column-B
+(i) Lady bird beetle | (a) Methanobacterium
+(ii) Mycorrhiza | (b) Trichoderma
+(iii) Biological control | (c) Aphids
+(iv) Biogas | (d) Glomus
+Choose the option that matches the items of Column A with that of B correctly :
+O: (i)-(b), (ii)-(d), (iii)-(c), (iv)-(a)
+O: (i)-(c), (ii)-(d), (iii)-(b), (iv)-(a)
+O: (i)-(d), (ii)-(a), (iii)-(b), (iv)-(c)
+O: (i)-(c), (ii)-(b), (iii)-(a), (iv)-(d)
+K B
+S 1 Ladybird beetle controls aphids, mycorrhiza is formed by Glomus, Trichoderma is a biocontrol agent and Methanobacterium produces biogas.
+## 4 | 12:Decomposition | M U n |
+Q The process of mineralization by microorganisms help in the release of :
+O: inorganic nutrients from humus.
+O: both organic and inorganic nutrients from detritus.
+O: organic nutrients from humus.
+O: inorganic nutrients from detritus and formation of humus.
+K A
+S 1 Mineralisation is the degradation of humus by microbes, releasing inorganic nutrients.
+## 5 | 7:Basic concepts | E U n |
+Q Transplantation of tissues/organs to some patients often fails due to rejection of such tissues/organs by the body of the patient. Which type of immune response is responsible for such rejections?
+O: Autoimmune response
+O: Humoral immune response
+O: Physiological immune response
+O: Cell mediated immune response
+K D
+S 1 Graft rejection is due to the cell mediated immune response of T-lymphocytes.
+## 6 | 2:Embryo development | M U n |
+Q Match the following items of Column-I with that of Column-II :
+Column-I | Column-II
+(a) Trophoblast | (i) Embedding of blastocyst in the endometrium
+(b) Implantation | (ii) Group of cells that would differentiate as embryo
+(c) Inner cell mass | (iii) Embryo with 8-16 blastomeres
+(d) Morula | (iv) Outer layer of blastocyst
+Choose the option that matches Column-I with Column-II correctly.
+O: (a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)
+O: (a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)
+O: (a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)
+O: (a)-(ii), (b)-(iv), (c)-(iii), (d)-(i)
+K A
+S 1 Trophoblast is the outer layer of the blastocyst, implantation is its embedding, the inner cell mass forms the embryo and the morula has 8-16 blastomeres.
+## 7 | 1:Development of endosperm | M N y | Labels stages of dicot embryo development from a figure
+Q The diagram given below shows labelling of four parts of a dicot embryo during its development as P, Q, R and S.
+Choose the option that indicates correct labelling of ‘P’, ‘Q’, ‘R’ and ‘S’ of embryo in different stages of its development :
+Columns: P | Q | R | S
+O: Egg | Suspensor | Radicle | Cotyledon
+O: Zygote | Suspensor | Cotyledon | Plumule
+O: Egg | Radicle | Suspensor | Cotyledon
+O: Zygote | Suspensor | Cotyledon | Radicle
+K B
+S 1 P is the zygote, Q the suspensor, R the cotyledons and S the plumule.
+G stages of dicot embryo development from the zygote (P) through globular and heart-shaped embryos to the mature embryo, with parts Q, R and S marked
+B 7 155,362,432,522
+## 8 | 9:Polymerase chain | E R n |
+Q Amplification of gene of interest by using DNA polymerase may go upto
+O: 0.1 million times
+O: 1 million times
+O: 1 billion times
+O: 1 trillion times
+K C
+S 1 Repeated PCR cycles amplify the DNA up to about a billion times.
+## 9 | 5:Transcription | M P y | Derives the mRNA from a coding strand sequence
+Q The sequence of nitrogenous bases in a segment of a coding strand of DNA is 5′ – AATGCTAGGCAC – 3′. Choose the option that shows the correct sequence of nitrogenous bases in the mRNA transcribed by the DNA.
+O: 5′ – UUACGAACCGAG – 3′
+O: 5′ – AAUGCUAGGCAC – 3′
+O: 5′ – UUACGUACCGUG – 3′
+O: 5′ – AACGUAGGCAGC – 3′
+K B
+S 1 The mRNA has the same sequence as the coding strand, with U in place of T.
+## 10 | 1:Development of male | M P y | Calculates the number of pollen grains and ovules
+Q How many pollen grains and ovules are likely to be formed in the anther and the ovary of an angiosperm bearing 50 microspore mother cells and 50 megaspore mother cells respectively?
+O: 100, 25
+O: 200, 50
+O: 50, 50
+O: 200, 100
+K B
+S 1 Each microspore mother cell gives 4 pollen grains (200); each megaspore mother cell gives one functional megaspore and so one ovule's embryo sac (50).
+## 11 | 6:Human evolution | E R n |
+Q Evolution of modern man involves the following man-like primates. Choose the correct series of human evolution.
+O: Dryopithecus → Homo erectus → Australopithecines → Homo sapiens
+O: Australopithecines → Homo erectus → Neanderthal → Homo sapiens
+O: Australopithecines → Ramapithecus → Dryopithecus → Homo sapiens
+O: Homo erectus → Australopithecines → Homo sapiens → Neanderthal
+K B
+S 1 Australopithecines came first, then Homo erectus, Neanderthal man and Homo sapiens.
+## 12 | 10:Genetically modified | M U n |
+Q RNA interference (RNAi) helps in making tobacco-plant resistant to a nematode (Meloidegyne incognitia)
+Choose the correct option that shows how RNAi is achieved :
+O: Preventing the process of translation of mRNA of the nematode.
+O: Preventing the process of replication of DNA of the nematode.
+O: Preventing the process of transcription of DNA of the plant.
+O: Preventing the process of replication of DNA of the plant.
+K A
+S 1 Double stranded RNA silences the specific mRNA of the nematode, so it cannot be translated.
+## 13 | 3:Birth control | M R n |
+Q Assertion (A): Saheli is the World’s first non-steroidal oral contraceptive pill.
+Reason (R): It has been developed by National Institute of Immunology, New Delhi.
+K C
+S 1 A is true; R is false because Saheli was developed at the Central Drug Research Institute (CDRI), Lucknow.
+## 14 | 5:Genetic code | E U n |
+Q Assertion (A): One of the property of genetic code is degeneracy.
+Reason (R): Some amino acids can be coded by more than one codon.
+K A
+S 1 Degeneracy means some amino acids are coded by more than one codon, so R explains A.
+## 15 | 9:Obtaining the foreign | M U n |
+Q Assertion (A): A bioreactor provides the optimal conditions for achieving the desired product by providing optimum growth conditions.
+Reason (R): The most commonly used bioreactors are of stirring type.
+K B
+S 1 Both are true, but the use of stirring type bioreactors does not explain why a bioreactor gives optimal conditions.
+## 16 | 4:Linkage | M U n |
+Q Assertion (A): When the two genes in a dihybrid cross are situated on the same chromosome, the proportion of parental gene combinations is much higher than non-parental type.
+Reason (R): Higher parental gene combinations can be attributed to crossing over between two genes.
+K C
+S 1 A is true; R is false because high parental combinations are due to linkage, while crossing over produces non-parental ones.
+## 17 | 7:Adolescence | M U n |
+Q How are morphine and heroin related? Mention their effect on the human body.
+S 1 Heroin (diacetylmorphine) is obtained by acetylation of morphine; both are opioids.
+S 1 Morphine is a very effective sedative and painkiller (½); heroin is a depressant that slows down body functions (½).
+F Heroin is acetylated morphine; morphine is a painkiller, heroin a depressant.
+## 17B | 8:Microbes in food | E U n |
+Q (i) Name an alcoholic drink which is produced by the help of microbes :
+(1) With distillation
+(2) Without distillation
+(ii) Explain how cyanobacteria can be used as bio-fertilizer.
+S ½ (i)(1) With distillation: whisky, brandy or rum.
+S ½ (i)(2) Without distillation: wine or beer.
+S 1 (ii) Any two points (½ each): cyanobacteria fix atmospheric nitrogen / add organic matter to the soil / increase soil fertility.
+F Whisky (distilled), wine (undistilled); cyanobacteria fix nitrogen and enrich soil.
+## 18 | 12:Productivity | M N y | Judges which of three ecosystems is more productive
+Q Analyse the following ecosystems and discuss, which will be more productive in terms of primary productivity :
+A young forest, a natural old forest, a shallow polluted lake.
+S ½ The natural old forest will be more productive.
+S ½ It has more biomass and biodiversity, which trap and store more solar energy.
+S ½ The young forest is still developing and has fewer trees, so it captures less solar radiation.
+S ½ The shallow polluted lake has few producers and much dead organic matter, so its productivity is low.
+F Natural old forest (official key).
+T Doubtful key: a young, actively growing forest usually has higher net primary productivity than an old forest, although the old forest holds more biomass.
+P key-doubtful
+## 18B | 12:Productivity | E U n |
+Q Differentiate between Net primary productivity and Gross primary productivity in an ecosystem.
+S 1 Gross primary productivity is the rate of production of organic matter during photosynthesis; a considerable amount of it is used by plants in respiration.
+S 1 Net primary productivity is gross primary productivity minus respiration losses (GPP − R = NPP); it is the biomass available for consumption by heterotrophs.
+F NPP = GPP − R.
+## 19 | 4:Chromosomal disorders | M N y | Identifies disorders from a non-disjunction cross
+Q Study the cross given below :
+Identify the abnormalities ‘1’ and ‘2’ in the offsprings of a cross done between a couple and distinguish between them.
+S ½ 1: Klinefelter's syndrome (44 + XXY).
+S ½ 2: Turner's syndrome (44 + XO).
+S 1 Any one difference: Klinefelter's has an extra X chromosome (47 chromosomes) and Turner's lacks one X (45 chromosomes) / a sterile male against a sterile female / gynaecomastia and tall stature against rudimentary ovaries and lack of secondary sexual characters.
+F 1 Klinefelter's (XXY, sterile male); 2 Turner's (XO, sterile female).
+G cross between 44+XY and 44+XX parents; gametes 22+XY, 22+0, 22+X, 22+X combining to give offspring groups 1 and 2
+B 11 133,554,452,672
+## 20 | 4:Multiple alleles | M P y | Deduces blood group genotypes from a pedigree
+Q Study the pedigree chart given below, showing the inheritance pattern of blood group in a family :
+Answer the following questions :
+(a) Give the possible genotypes of individual 1 and 2.
+(b) Which antigen or antigens will be present on the plasma membranes of the R.B.Cs of individuals ‘5’ and ‘8’?
+S ½ (a) Individual 1: Iᴮi.
+S ½ (a) Individual 2: Iᴬi.
+S ½ (b) Individual 5: both A and B antigens.
+S ½ (b) Individual 8: neither antigen A nor antigen B.
+F 1 Iᴮi, 2 Iᴬi; 5 has A and B antigens, 8 has none.
+G pedigree of blood groups: parents 1 (male, B) and 2 (female, A); their children 4 (male, A), 5 (male, AB), 6 (female, B), 7 (male, A); 3 (female, B) and 4 have children 8 (female, O) and 9 (male, B)
+B 13 125,125,450,251
+## 21 | 10:Gene therapy | M U n |
+Q A patient with ADA deficiency requires periodic infusion of genetically engineered lymphocytes. Explain why such periodic infusion is required and also suggest a permanent cure for such ADA deficiency.
+S 1 The genetically engineered lymphocytes are not immortal, so the patient needs periodic infusion.
+S 1 Permanent cure: the gene isolated from bone marrow cells producing ADA is introduced into cells at early embryonic stages.
+F Lymphocytes are mortal; introducing the ADA gene into early embryonic cells cures it permanently.
+## 21B | 9:Genetic engineering | E R n |
+Q Describe in brief any two techniques that can be utilised to transfer recombinant DNA into the host cell directly without using any vector.
+S 2 Any two techniques (1 each): micro-injection, in which recombinant DNA is directly injected into the nucleus of an animal cell / biolistics or gene gun, in which plant cells are bombarded with high velocity micro-particles of gold or tungsten coated with DNA / heat shock, in which cells are incubated with recombinant DNA on ice, placed briefly at 42 °C and returned to ice.
+F Micro-injection and biolistics.
+## 22 | 9:Restriction enzymes | M P y | Writes the complementary palindromic strand
+Q (a) Write the palindromic nucleotide sequence for following sequence of DNA segment :
+5′ – GAATTC – 3′
+(b) Name the restriction endonuclease that recognizes this sequence.
+(c) How are sticky ends produced? Mention their role.
+S ½ (a) 3′ – CTTAAG – 5′.
+S ½ (b) EcoR I.
+S 1 (c) The restriction enzyme cuts both strands a little away from the centre of the palindrome, between the same two bases on opposite strands, leaving single stranded overhanging stretches called sticky ends.
+S 1 (c) Sticky ends form hydrogen bonds with their complementary cut counterparts, which facilitates DNA ligase in joining vector and foreign DNA.
+F 3′-CTTAAG-5′; EcoR I; staggered cuts give sticky ends that help ligation.
+## 23 | 7:Pathogens | M U n |
+Q Study a part of life cycle of Plasmodium given below :
+Answer the following questions :
+(a) Name the infective stage of Plasmodium that is stored in the female Anopheles mosquito.
+(b) Where does fertilization and development of parasite take place?
+(c) Identify labels P and Q in the given diagram.
+(d) Asexual and sexual phase of the life cycle of the Plasmodium takes place in two different hosts. Write their names.
+S ½ (a) Sporozoites.
+S ½ (b) In the gut of the female Anopheles mosquito.
+S ½ (c) P: salivary gland of the female Anopheles mosquito.
+S ½ (c) Q: gametocytes.
+S ½ (d) Asexual phase: in humans.
+S ½ (d) Sexual phase: in the mosquito.
+F Sporozoites; mosquito gut; P salivary gland, Q gametocytes; human and mosquito.
+G part of the Plasmodium life cycle in the mosquito: structure P, fertilisation and development, a mosquito feeding on a human hand and cells labelled Q
+B 13 205,510,362,704
+## 24 | 13:Loss of biodiversity | M U n |
+Q (a) Indiscriminate human activities such as alien species invasion, fragmentation and habitat loss have accelerated the loss of biodiversity. Justify by taking one example for each.
+(b) State the importance of the following :
+(i) IUCN Red data list
+(ii) Hot spots in conservation of biodiversity
+S 1 (a) Alien species invasion: the Nile perch introduced into Lake Victoria in East Africa led to the extinction of 200 species of cichlid fish (or Parthenium, Lantana, water hyacinth, African catfish).
+S 1 (a) Habitat loss and fragmentation: when large habitats are broken into small fragments, mammals and birds requiring large territories decline; e.g. the Amazon rain forest is being cleared for soya beans and cattle.
+S ½ (b)(i) The IUCN Red List gives information about species under threat of extinction, to identify and protect them and plan conservation.
+S ½ (b)(ii) Hotspots have very high levels of species richness and a high degree of endemism, so protecting them conserves biodiversity.
+F Nile perch and Amazon clearing; Red List flags threatened species; hotspots are rich and endemic.
+## 25 | 5:DNA packaging | M U n |
+Q Study the diagram given below and answer the questions that follows :
+(a) Identify the structure shown in the above figure.
+(b) Identify the labels P and Q.
+(c) Write the nature of histone proteins.
+(d) Distinguish between Euchromatin and Heterochromatin.
+S ½ (a) Nucleosome.
+S 1 (b) P: DNA (½); Q: histone octamer (½).
+S ½ (c) Basic (positively charged).
+S 1 (d) Any one difference: euchromatin is loosely packed, lightly stained and transcriptionally active; heterochromatin is densely packed, darkly stained and transcriptionally inactive.
+F Nucleosome; DNA and histone octamer; basic; loose active versus dense inactive chromatin.
+G a nucleosome: a strand labelled P wound around a sphere labelled Q
+B 15 88,450,266,602
+## 26 | 3:Amniocentesis | M P y | Applies prenatal testing and MTP to a family case
+Q Shyam and Radha are expecting their first child with Radha being in her second month of pregnancy with no complications. Shyam’s family has a history of cystic fibrosis while Radha’s family has a history of Down’s syndrome, leading to a concern that the baby may have one of these conditions.
+(a) Suggest and explain a way of testing if their baby is at risk for any genetic disorders.
+(b) In case of presence of one or both of the abnormalities and posing a risk to the mother’s health, mention one possible option for them to consider. Is that option safe for Radha at the current gestational age? Justify.
+(c) Under what conditions is the process mentioned in (b) illegal?
+S ½ (a) Amniocentesis.
+S ½ (a) Some of the amniotic fluid of the developing embryo is taken to analyse the foetal cells and dissolved substances for genetic disorders.
+S ½ (b) Medical termination of pregnancy (MTP).
+S ½ (b) Yes, it is safe at this stage.
+S ½ (b) MTP is comparatively safe up to 12 weeks, the first trimester.
+S ½ (c) When performed by quacks, or to abort a normal female foetus (female foeticide).
+F Amniocentesis; MTP, safe in the first trimester; illegal by quacks or for female foeticide.
+## 27 | 9:Separation and isolation | M U n |
+Q Explain the basis on which gel electrophoresis technique works. Write any two ways the products obtained through this technique can be utilised.
+S 1 Negatively charged DNA fragments move towards the anode under an electric field through a medium or matrix.
+S 1 The fragments separate according to size through the sieving effect of the gel: smaller fragments move faster and farther.
+S 1 Any two uses (½ each): recombinant DNA technology / DNA fingerprinting / polymerase chain reaction.
+F DNA moves to the anode and separates by size; used in rDNA technology and fingerprinting.
+## 28 | 6:Biological evolution | M U n |
+Q Compare and contrast convergent and divergent evolution.
+S 1 Divergent evolution: the same structure develops along different directions due to adaptations to different needs, giving homologous structures and indicating common ancestry.
+S 1 Convergent evolution: different structures evolve for the same function and so show similarity, giving analogous structures; a similar habitat has selected similar adaptive features.
+S 1 Similarity: both are influenced by the environment and contribute to the evolution of species.
+F Divergent gives homology from common ancestry; convergent gives analogy; both are adaptive.
+## 29 | 2:Menstrual | M N y | Reads hormone graphs for two cases
+Q Study the graphs given below for Case 1 and Case 2 showing different levels of certain hormones and answer the question that follows :
+(a) Which hormone is responsible for the peak observed in Case 1 and Case 2? Write one function of that hormone.
+(b) Write changes that take place in the ovary and uterus during follicular phase.
+Student to attempt either sub-part (c) or (d) :
+(c) Name the hormone Q of Case 2. Write one function of hormone Q.
+OR
+(d) Which structure in the ovary will remain functional in Case 2? How is it formed?
+S 1 (a) Luteinising hormone (LH) (½); it induces rupture of the Graafian follicle and ovulation (½).
+S 2 (b) Ovary: the primary follicles mature into a Graafian follicle (1). Uterus: the endometrium proliferates (1).
+S 1 (c) Q is progesterone (½); it maintains the endometrium and pregnancy (½). OR (d) The corpus luteum (½), formed by transformation of the ruptured Graafian follicle after ovulation (½).
+F LH causes ovulation; follicle maturation and endometrial proliferation; progesterone / corpus luteum.
+G two hormone graphs, Case 1 and Case 2, each with a mid-cycle peak P at ovulation and a curve Q in the luteal phase; in Case 2 Q keeps rising and HCG appears
+B 17 190,408,378,663
+## 30 | 11:Population attributes | M P y | Calculates population density from given data in a passage
+Q Read the following passage and answer the questions that follow :
+In nature, we rarely find isolated, single individuals of any species; majority of them live in groups in a well-defined geographical area, share or compete for similar resources, potentially interbreed and thus constitute a population. The population has certain attributes whereas, an individual organism does not. A population at a given time is composed of individuals of different ages. The size of the population tells us a lot about its status in the habitat. Whatever ecological processes we wish to investigate in a population, be it the outcome of competition with another species, the impact of the predator or the effect of pesticide application, we always evaluate in terms of any change in the population size. The size, in nature, could be low or go into millions. Population size, technically called population density (N) need not necessarily be measured in numbers only. The size of a population for any species is not a static parameter. It keeps on changing with time depending on various factors including food availability, predation pressure and adverse weather.
+(a) The Monarch butterfly is highly distasteful to its predator because of a special chemical present in its body. How does the butterfly acquire this chemical?
+(b) If population density at a time t + 1 is 800, Emigration = 100, Immigration = 200, Natality = 200 and Mortality = 150, calculate the population density at time t and comment upon the type of age pyramid that will be formed in this case.
+Student to attempt either sub-part (c) or (d) :
+(c) What is the difference in a method of measuring population density in an area if there are 200 carrot grass plants to only single huge banyan tree?
+OR
+(d) Name two methods to measure the population density of tigers.
+S 1 (a) The butterfly acquires the chemical during its caterpillar stage by feeding on a poisonous weed.
+S 1 (b) Nₜ₊₁ = Nₜ + [(B + I) − (D + E)]: 800 = Nₜ + [(200 + 200) − (150 + 100)] (½), so Nₜ = 800 − 150 = 650 (½).
+S 1 (b) The population is increasing, so the age pyramid will be that of an expanding population.
+S 1 (c) The huge banyan tree is measured by biomass or percent cover (½); carrot grass by percent cover or number (½). OR (d) Pug marks (½) and faecal pellets (½).
+F From a poisonous weed as a caterpillar; 650, expanding pyramid; biomass or cover / pug marks and faecal pellets.
+N the scheme says carrot grass is measured by percent cover; NCERT contrasts its number (200 plants) with the banyan's percent cover or biomass.
+## 31 | 7:Basic concepts | M U n |
+Q Answer the following questions :
+(i) State what do you understand by “MALT”? Where it is located inside our body?
+(ii) Explain cytokine barriers.
+(iii) Name the diagnostic test for AIDS. On what principle does it work?
+(iv) Bone marrow and thymus play an important role in human immune system. Explain how are they able to achieve this.
+S 1 (i) MALT is mucosa associated lymphoid tissue (½); it lies within the lining of the major tracts: respiratory, digestive and urogenital (½).
+S 1 (ii) Virus infected cells secrete proteins called interferons, which protect non-infected cells from further viral infection.
+S 2 (iii) ELISA, enzyme linked immuno-sorbent assay (1), based on antigen-antibody interaction (1); or PCR, based on amplification of nucleic acid.
+S 1 (iv) Both provide the micro-environment for development and maturation of T-lymphocytes; bone marrow is the main lymphoid organ producing all blood cells including lymphocytes, some of which migrate to the thymus to mature.
+F MALT in the lining of major tracts; interferons; ELISA; marrow and thymus mature lymphocytes.
+## 31B | 8:Microbes in industrial | M U n |
+Q (i) Study the following table & fill ‘H’, ‘I’, ‘J’, ‘K’, ‘L’ and ‘M’ in following table with suitable words :
+ | Chemical / Bioactive Molecule | Micro-organism | Category | Use
+(a) | Butyric acid | H | I | Important applications in food, chemical & pharma industry
+(b) | J | Monoscus purpureus | K | Inhibit cholesterol biosynthesis pathway
+(c) | Cyclosporin A | L | Fungus | M
+(ii) Why are baculoviruses used as biological control agents?
+S ½ (i) H: Clostridium butylicum.
+S ½ (i) I: bacterium.
+S ½ (i) J: statin.
+S ½ (i) K: fungus (yeast).
+S ½ (i) L: Trichoderma polysporum.
+S ½ (i) M: immunosuppressant in organ transplant patients.
+S 2 (ii) Any two reasons (1 each): they are species specific, narrow spectrum insecticides / they have no negative impact on plants, mammals, birds, fish or other non-target organisms.
+F Clostridium butylicum, bacterium, statin, yeast, Trichoderma polysporum, immunosuppressant; baculoviruses are species specific and safe for non-targets.
+T The paper spells "Monoscus purpureus" (NCERT: Monascus purpureus).
+## 32 | 1:Pollination | M N y | Reads a diagram of three modes of pollen transfer
+Q (a) Distinguish between the two cells enclosed in a mature male gametophyte of an angiosperm.
+(b) Study the diagram given below showing the modes of pollination. Answer the questions that follow.
+(i) The given diagram shows three methods of pollen transfer in plants. Examine them carefully and write the technical terms used for pollen transfer methods ‘1’, ‘2’ and ‘3’.
+(ii) How do the following plants achieve pollination successfully?
+(a) Water lily
+(b) Vallisneria
+(iii) Write advantages of pollen transfer in method ‘3’.
+S 1½ (a) Vegetative cell and generative cell (½). Any one difference (1): the vegetative cell is bigger, with abundant food reserve and a large irregular nucleus, and forms the pollen tube; the generative cell is small, floats in its cytoplasm and forms two male gametes.
+S 1½ (b)(i) 1 = autogamy (½), 2 = geitonogamy (½), 3 = xenogamy (½).
+S 1 (b)(ii) Water lily: by insects or wind (½). Vallisneria: by water (½).
+S 1 (b)(iii) Any two advantages (½ each): genetic variation / healthier offspring / elimination of recessive traits / disease resistance / evolution / no inbreeding depression / promotes heterosis.
+F Vegetative and generative cells; autogamy, geitonogamy, xenogamy; insects/wind and water; variation and vigour.
+G flowers on two plants with arrows showing pollen transfer marked 1 (within a flower), 2 (between flowers of one plant) and 3 (between plants)
+B 21 167,535,400,702
+## 32B | 2:Fertilisation | M N y | Reads a diagram of an ovum surrounded by sperms
+Q Given below is the diagram of human ovum surrounded by a few sperms. Observe the diagram and answer the questions that follows :
+(i) Compare the fate of sperms ‘P’, ‘Q’ and ‘R’ shown in the diagram.
+(ii) Write the role of Zona pellucida in this process.
+(iii) Analyse the changes occurring in the ovum after the entry of sperm.
+(iv) How acrosome and middle piece of a human sperm are able to play an important role in human fertilization?
+S 1 (i) P is able to penetrate and fertilise the ovum (½), whereas Q and R are unable to penetrate or fertilise it (½).
+S 1 (ii) When a sperm contacts the zona pellucida it induces changes in the membrane that block the entry of additional sperms.
+S 1 (iii) Entry of the sperm induces completion of the meiotic division of the secondary oocyte, forming the second polar body and a haploid ovum (ootid).
+S 1 (iv) The acrosome is filled with enzymes that help the sperm enter the cytoplasm of the ovum.
+S 1 (iv) The middle piece has numerous mitochondria that produce energy for movement of the tail, giving the motility needed for fertilisation.
+F Only P fertilises; the zona blocks polyspermy; meiosis II completes; acrosomal enzymes and mitochondrial energy.
+G human ovum with zona pellucida, perivitelline space and corona radiata, with three sperms labelled P, Q and R
+B 23 158,256,412,417
+## 33 | 4:Mendelian disorders | M P y | Works a sickle cell carrier cross
+Q (i) Perform a cross between two sickle cell carriers. What ratio is obtained between carrier, disease free and diseased individuals in F₁ progeny? Name the nitrogenous base substituted, in the haemoglobin molecule in this disease.
+(ii) Explain the difference in inheritance pattern of flower colour in garden pea plant and snap-dragon plant with the help of monohybrid crosses.
+S ½ (i) Cross: HbᴬHbˢ × HbᴬHbˢ; gametes Hbᴬ, Hbˢ from each; offspring HbᴬHbᴬ, HbᴬHbˢ, HbᴬHbˢ, HbˢHbˢ.
+S ½ (i) Carrier : disease free : diseased = 2 : 1 : 1.
+S 1 (i) Adenine is substituted by thymine (GAG → GTG).
+S ½ (ii) Garden pea follows the law of dominance: violet flower colour is dominant over white.
+S 1 (ii) Cross: WW (violet) × ww (white); gametes W and w; F₁ all Ww, violet.
+S ½ (ii) Snapdragon shows incomplete dominance: red is not completely dominant over white, so all F₁ are pink.
+S 1 (ii) Cross: RR (red) × rr (white); gametes R and r; F₁ all Rr, pink.
+F 2 : 1 : 1; A replaced by T; dominance in pea, incomplete dominance in snapdragon.
+## 33B | 5:Gene expression | M U n |
+Q Explain with the help of well-labelled diagrams how lac operon operates in E. coli :
+(i) In presence of an inducer.
+(ii) In absence of an inducer.
+S 3 (i) Diagram: lac operon (p, i, p, o, z, y, a) in the presence of inducer: the i gene gives repressor mRNA and repressor; the inducer (lactose) inactivates the repressor; RNA polymerase transcribes lac mRNA, which is translated into β-galactosidase, permease and transacetylase (½ × 6).
+S 2 (ii) Diagram: lac operon in the absence of inducer: the repressor binds the operator region and prevents RNA polymerase from transcribing the operon (1 + 1).
+F The inducer inactivates the repressor and the genes are expressed; without it the repressor blocks transcription.
+X NCERT Class 12 Biology, Chapter 5, figure of the lac operon in the absence and presence of inducer.

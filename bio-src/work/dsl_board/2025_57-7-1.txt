@@ -1,0 +1,308 @@
+## 1 | 5:DNA fingerprinting | E R n |
+L 25-30
+K C
+S 1 Minisatellites are short non-coding sequences repeated many times, forming a large portion of the eukaryotic genome; they are used in DNA fingerprinting.
+## 2 | 9:Polymerase chain | E U n |
+L 31-37
+K D
+S 1 The strands of the template DNA are separated by denaturation (heating), not by annealing.
+## 3 | 7:Adolescence | E R n |
+L 38-44
+K D
+S 1 Morphine is a very effective sedative and painkiller, useful in patients who have undergone surgery.
+## 4 | 1:Pollen-pistil | M U n |
+Q Given below are the events that are observed in an artificial hybridisation programme. Arrange them in the correct sequential order and select the correct option.
+(i) Re-bagging
+(ii) Selection of parents
+(iii) Bagging
+(iv) Dusting the pollens on stigma
+(v) Emasculation
+(vi) Collection of pollens from male parent
+Options :
+O: (ii), (iii), (v), (vi), (iv), (i)
+O: (ii), (v), (iii), (vi), (iv), (i)
+O: (v), (ii), (iii), (vi), (i), (iv)
+O: (ii), (iii), (vi), (iv), (v), (i)
+K B
+S 1 Selection of parents → emasculation → bagging → collection of pollen → dusting on stigma → re-bagging.
+## 5 | 4:Sex determination | E U n |
+L 59-64
+K B
+S 1 Grasshoppers show XO type sex determination: males are XO and females XX.
+## 6 | 1:Flower structure | M R n |
+Q Choose the option that correctly describes the gynoecium of Michelia :
+O: Multicarpellary, Apocarpous
+O: Bicarpellary, Apocarpous
+O: Multicarpellary, Syncarpous
+O: Bicarpellary, Syncarpous
+K A
+S 1 Michelia has many free pistils: multicarpellary and apocarpous.
+## 7 | 6:Types of natural | M P y | Picks the distribution produced by disruptive selection
+Q The given graph shows the range of variation among population members, for a trait determined by multiple genes. If this population is subjected to disruptive selection for several generations, which of the following distributions is most likely to result?
+O: A broader, lower curve with a single peak
+O: A narrower, taller curve with a single peak
+O: A curve with two peaks, one towards each extreme
+O: A curve with its single peak shifted towards one extreme
+K C
+S 1 Disruptive selection favours both extremes over the mean, giving two peaks.
+G graph of population against trait with a single bell-shaped peak, followed by option graphs (A) broad low peak, (B) narrow tall peak, (C) two peaks, (D) peak shifted to one side
+B 7 92,398,452,704
+## 8 | 7:Basic concepts | M U n |
+Q Which one of the following immune system components does not correctly match with its respective role?
+O: Interferons – Secreted by virus-infected cells and protect non-infected cells from further viral infection.
+O: Macrophages – Mucus-secreting cells that trap microbes entering into the body.
+O: B-Lymphocytes – Produce antibodies in response to pathogens into blood to fight with them.
+O: IgA – Present in colostrum in early days of lactation to protect infants from diseases.
+K B
+S 1 Macrophages are phagocytic cells; they do not secrete mucus.
+## 9 | 10:Transgenic | M U n |
+L 93-97
+K D
+S 1 Insulin by rDNA technique is made in bacteria and is not counted among the products of transgenic plants or animals listed by the other options.
+P key-doubtful
+T E. coli making human insulin is itself a transgenic organism, so the question has no clearly correct answer; D is the official key.
+## 10 | 11:Population attributes | E P y | Calculates net change in a population from data
+Q A biologist studied the population of rats in a granary. He found the average natality was 280, average mortality was 200, immigration was 40 and emigration was 50. The net increase in population is :
+O: 80
+O: 70
+O: 10
+O: 90
+K B
+S 1 Net increase = (natality + immigration) − (mortality + emigration) = (280 + 40) − (200 + 50) = 70.
+## 11 | 13:Concept of | E R n |
+Q India has only 2·4% of the world’s land area but its share of the global species diversity is :
+O: 8·1%
+O: 12·9%
+O: 7·3%
+O: 5·1%
+K A
+S 1 India's share of global species diversity is 8·1%.
+## 12 | 10:Biotechnology in health | M U n |
+L 107-111
+K B
+S 1 ELISA works on antigen-antibody interaction.
+## 13 | 8:Microbes in food | E U n |
+Q Assertion (A): Swiss cheese is characterized by large holes due to CO₂ production.
+Reason (R): It is ripened by growing a specific fungi.
+K C
+S 1 A is true; R is false because the large holes come from CO₂ produced by the bacterium Propionibacterium sharmanii.
+## 14 | 5:DNA replication | M U n |
+L 124-127
+K A
+S 1 DNA replicates in the S phase, and replication and cell division must be closely coordinated.
+T R is a general statement rather than a strict explanation; A is the official key.
+## 15 | 4:Mendelian disorders | M U n |
+L 128-130
+K A
+S 1 A male gets his only X chromosome from his mother and the haemophilia gene is on the X chromosome, so R explains A.
+## 16 | 9:Cloning vectors | M U n |
+L 131-134
+K A
+S 1 Alien DNA multiplies only when it is linked to an origin of replication, for example by integration into a chromosome, which has ori; R explains A.
+## 17 | 10:Biosafety | M U n |
+L 136-138
+S 1 (a) Basmati rice.
+S 1 (a) The "new" variety claimed as an invention by the American company was derived from Indian farmers' varieties used for centuries, crossed with semi-dwarf varieties.
+F Basmati rice; it was derived from Indian varieties, so the patent is biopiracy.
+## 17B | 10:Biosafety | E R n |
+L 140-141
+S 1 GEAC makes decisions regarding the validity of GM research.
+S 1 GEAC ensures the safety of introducing GM organisms for public services.
+F To judge the validity of GM research and the safety of introducing GM organisms.
+## 18 | 2:Parturition | M U n |
+L 142-143
+S 2 Four points (½ each): signals for parturition arise from the fully developed foetus and the placenta / they induce mild uterine contractions, called the foetal ejection reflex / this triggers release of oxytocin from the maternal pituitary / oxytocin acts on the uterine muscle and causes stronger uterine contractions, leading to expulsion of the baby.
+F The foetus and placenta start the foetal ejection reflex, which releases maternal oxytocin.
+## 18B | 2:Oogenesis | M U n |
+L 145-149
+S 1 (i) The menstrual cycle ceases (menopause) around 50 years of age.
+S ½ (ii) In oogenesis, meiosis I and II are unequal divisions forming one large cell and a small polar body, so the large cell keeps most of the cytoplasm and nutrient reserve.
+S ½ (ii) In spermatogenesis, meiosis I and II are equal divisions.
+F Menopause; unequal meiotic divisions occur only in oogenesis.
+## 19 | 6:Human evolution | E R n |
+Q A few stages and their respective time period in the evolutionary history of human beings are mentioned in the flowchart given below :
+15 mya – Primates walking like gorillas and chimpanzees existed. (a)
+↓
+3 – 4 mya – Man-like primates walked in Eastern Africa. Fossils of their bones were discovered. (b)
+↓
+2 mya – This ancestor lived in the East African grasslands and ate fruits. (c)
+↓
+1·5 mya – This hominid had a brain size of 900 cc and probably ate meat. (d)
+Based on the above information, answer the following questions :
+(a) Name one primate about 15 mya.
+(b) Name one place where fossils of primates were discovered in Eastern Africa.
+(c) Name the ancestor that lived in the East African grasslands about 2 mya.
+(d) Name the hominid that was found around 1·5 mya.
+S ½ (a) Dryopithecus or Ramapithecus (any one).
+S ½ (b) Ethiopia or Tanzania (any one).
+S ½ (c) Australopithecines.
+S ½ (d) Homo erectus.
+F Dryopithecus; Ethiopia; Australopithecines; Homo erectus.
+## 20 | 7:Vaccines | M U n |
+L 169-171
+S 1 The body produces antibodies against the vaccine antigens, which neutralise the pathogen during actual infection (½); vaccines also generate memory B and T cells (½).
+S 1 Vaccinated people recognise the pathogen quickly and produce antibodies, preventing the disease and making society disease free.
+F Antibodies and memory cells are formed, which prevent disease in the population.
+## 20B | 7:Basic concepts | E R n |
+L 173-175
+S 2 Any two barriers (1 each): mucus coating of the epithelium lining the gastrointestinal tract / acid in the stomach / saliva in the mouth.
+F Mucus lining of the gut and stomach acid.
+## 21 | 4:Chromosomal disorders | M N y | Diagnoses a disorder from a karyotype
+Q A karyotype of a human suffering from a certain disorder is given below :
+(a) Identify the disorder.
+(b) Write the symptoms of the disorder.
+(c) Give reason for such a disorder.
+S ½ (a) Klinefelter's syndrome.
+S ½ (b) Development of breasts (gynaecomastia) / underdeveloped masculine character / sterility / tall stature with feminised character.
+S 1 (c) Aneuploidy: non-disjunction (failure of segregation of chromosomes) during cell division gives a male an extra X chromosome (XXY, trisomy of sex chromosomes).
+F Klinefelter's syndrome (47, XXY): gynaecomastia and sterility; due to non-disjunction.
+G human karyotype with 22 pairs of autosomes and sex chromosomes X X Y
+B 17 195,137,378,362
+## 22 | 3:Birth control | M N y | Compares two contraceptive methods in a village health setting
+L 186-193
+S 2 (a) Oral pills: merit – effective, with less side effects, reversible and user friendly (½); demerit – side effects on long use, and if not taken in the prescribed pattern they may fail to prevent conception (½). Surgical methods: merit – highly effective, block gamete transport (½); demerit – reversibility is very poor, and they can affect health if not done in hygienic conditions (½).
+S 1 (b) Any two points (½ each): IUDs increase phagocytosis of sperms / Cu ions released suppress sperm motility and the fertilising capacity of sperms / hormone releasing IUDs make the uterus unsuitable for implantation and the cervix hostile to sperms.
+F Pills are reversible but need regular use; surgery is highly effective but poorly reversible; Cu ions suppress sperms.
+## 23 | 6:Adaptive radiation | M U n |
+L 194-199
+R a _ given=>a given
+S ½ (a) This is adaptive radiation (leading to divergent evolution).
+S 1 (a) Example: many varieties of Darwin's finches on the same island arose from the original seed-eating finches, with altered beaks enabling them to become insectivorous and vegetarian; or a number of marsupials evolved from one ancestral stock within the Australian island continent.
+S 1 (b) Placental mammals and Australian marsupials, each radiating in its own way (e.g. placental wolf and Tasmanian wolf). (authored)
+S ½ (b) Convergent evolution.
+F Adaptive radiation (Darwin's finches); placentals and marsupials show convergent evolution.
+## 24 | 5:Genetic code | M P y | Applies transcription and a point mutation to a given DNA segment
+Q A segment of DNA, ‘TTG AGG GGG ATG’ was translated into an oligopeptide with the amino acids, Lysine – Serine – Proline – Tyrosine.
+(a) Write the codons in correct sequence for the four amino acids.
+(b) If first adenine in DNA is substituted by guanine, what will be the sequence of amino acids in the new oligopeptide?
+(c) Write the anticodons for these amino acids.
+S 1 (a) Codons: AAC UCC CCC UAC (AAC codes for asparagine, though the question calls the first amino acid lysine).
+S 1 (b) Asparagine – Proline – Proline – Tyrosine (the first adenine is in AGG, which becomes GGG, mRNA CCC).
+S 1 (c) Anticodons: UUG AGG GGG AUG (for the changed segment: UUG GGG GGG AUG).
+F AAC UCC CCC UAC; Asn–Pro–Pro–Tyr; UUG AGG GGG AUG.
+N the paper and key take AAC (from TTG) as lysine, but AAC codes for asparagine; lysine is coded by AAA or AAG.
+P key-doubtful
+## 25 | 7:Pathogens | M P y | Distinguishes three diseases from their symptoms
+L 206-207
+S 1 Typhoid: sustained high fever (39° to 40°C), with stomach pain, constipation, weakness, headache and loss of appetite. (authored)
+S 1 Pneumonia: serious problems in respiration, with fever, chills and cough; in severe cases the lips and finger nails turn gray to bluish.
+S 1 Malaria: chill and high fever recurring every three to four days.
+F Typhoid: sustained fever and stomach pain; pneumonia: breathing difficulty; malaria: recurring chills and fever.
+## 26 | 10:Transgenic | E R n |
+L 208-212
+S 1 (a) Animals that have had their DNA manipulated to possess and express an extra (foreign) gene are called transgenic animals.
+S 1 (b)(i) Vaccine safety: transgenic mice are being developed for testing the safety of vaccines, such as the polio vaccine, before they are used on humans.
+S 1 (b)(ii) Biological products: the transgenic cow Rosie produced human protein enriched milk (2·4 grams per litre) containing human alpha-lactalbumin, nutritionally a more balanced product for human babies than natural cow milk.
+F They carry a foreign gene; transgenic mice test polio vaccine; Rosie gives alpha-lactalbumin milk.
+## 27 | 10:Biotechnology in agriculture | M U n |
+L 213-216
+S 1 (a) Any two advantages (½ each): a large number of plants in a short time / useful where sexual reproduction is not possible / plants without seeds can be multiplied / every plant has the same genetic makeup.
+S 1 (b) Any part of the plant (explant) is grown in a test tube under sterile conditions (½) in a nutrient medium containing sucrose, inorganic salts, vitamins, amino acids and growth regulators such as auxins and cytokinins (½).
+S 1 (c) Any two food plants (½ each): banana / apple / tomato.
+F Many identical plants quickly; explant culture in sterile nutrient medium; banana and tomato.
+## 28 | 12:Energy flow | M U n |
+L 217-219
+S ½ Aquatic ecosystem: grazing food chain (GFC).
+S ½ Terrestrial ecosystem: detritus food chain (DFC).
+S 2 Any two differences (1 each): GFC starts from producers, DFC from dead organic matter / GFC depends directly on the energy of the sun, DFC on the energy in dead organic matter / GFC is the major conduit of energy flow in an aquatic ecosystem, DFC in a terrestrial ecosystem.
+F GFC (aquatic) starts with producers; DFC (terrestrial) starts with detritus.
+N the scheme's first difference says more energy flows through the grazing chain and less through the detritus chain; this holds only for aquatic ecosystems.
+## 29 | 8:Microbes in sewage | M N y | Reads a diagram of a sewage aeration and settling system
+Q Study the figure given below and answer the questions that follow.
+(a) Identify the figure and state its importance.
+(b) Why is air diffused into the aerator tank? Explain.
+(c) (i) What changes take place in the settling tank?
+OR
+(c) (ii) How is BOD related to organic matter present in the water?
+S 1 (a) Sewage treatment plant (secondary or biological treatment) (½); used to treat sewage before it is released into a water body (½).
+S 2 (b) Air helps the vigorous growth of useful aerobic microbes into flocs (bacteria associated with fungal filaments) (1), which consume the organic matter in the sewage using oxygen (1).
+S 1 (c)(i) The bacterial flocs settle down to form activated sludge. OR (c)(ii) BOD is a direct measure of the organic matter in water: the greater the BOD, the greater its polluting potential.
+F Sewage treatment; air grows aerobic flocs; flocs settle as activated sludge / higher BOD means more organic matter.
+G sewage treatment flow diagram: influent from primary clarifier into aerator tank with air diffusers, then settling tank/secondary clarifier with effluent, activated sludge, return activated sludge and waste activated sludge
+B 21 82,273,478,488
+## 30 | 1:Pollination | M N y | Identifies pollination types from two figures
+Q The following question is based on pollination. Study the figures carefully and answer the questions that follow.
+(a) Give the scientific terms for the processes taking place in Figures A and B respectively.
+(b) Mention two conditions necessary for the process occurring in Figure B.
+(c) (i) State one advantage and one disadvantage of the process occurring in Figure B.
+OR
+(c) (ii) Name one plant where, in some flowers only, the process in Figure B takes place and give the reason responsible for it.
+S ½ (a) Figure A: geitonogamy.
+S ½ (a) Figure B: autogamy.
+S 2 (b) Any two conditions (1 each): anthers and stigma lie close to each other in a bisexual flower / the flower remains closed (cleistogamous) / pollen release and stigma receptivity are synchronised.
+S 1 (c)(i) Advantage: assured seed set without pollinators (½). Disadvantage: no genetic variation, inbreeding depression (½). OR (c)(ii) Viola (common pansy), Oxalis or Commelina (½); some of its flowers never open (cleistogamous), so only autogamy occurs in them (½).
+F Geitonogamy and autogamy; synchrony and closeness of anther and stigma; assured seeds but no variation.
+G Figure A shows pollen transfer between two flowers of the same plant; Figure B shows pollen transfer from anther to stigma within one flower
+B 23 105,150,492,301
+## 31 | 5:Search for genetic | M U n |
+L 259-262
+S 2 Four features (½ each): it should be able to generate its replica / it should be chemically and structurally stable / it should provide scope for slow changes (mutation) required for evolution / it should be able to express itself in the form of Mendelian characters.
+S 2 Any two justifications (1 each): DNA is double-stranded and RNA single-stranded / DNA has thymine instead of uracil, which adds stability / the 2′-OH group at every nucleotide of RNA is reactive and makes RNA easily degradable, unlike 2′-H in DNA / RNA is also catalytic, hence reactive / both can mutate, but RNA mutates faster.
+S 1 Therefore DNA, being more stable, is preferred as the ideal genetic material.
+F Replication, stability, mutability and expression; DNA is the more stable molecule.
+## 31B | 4:Polygenic | M U n |
+Q Differentiate between the following :
+(i) Polygenic Inheritance and Pleiotropy
+(ii) Dominance, Codominance and Incomplete dominance
+S 1 (i) Polygenic inheritance: a trait is controlled by three or more genes, and the phenotype reflects the additive contribution of each allele.
+S 1 (i) Pleiotropy: a single gene shows multiple phenotypic expressions.
+S 1 (ii) Dominance: in a heterozygote the dominant allele is expressed over the recessive one, so the F1 resembles one parent.
+S 1 (ii) Codominance: both alleles express themselves, so the F1 resembles both parents.
+S 1 (ii) Incomplete dominance: neither allele is fully expressed in the heterozygote, so the F1 phenotype is in between the two parents.
+F Many genes for one trait versus one gene for many traits; F1 like one parent, both parents, or intermediate.
+## 32 | 2:Microscopic anatomy | M N y | Labels a section of a seminiferous tubule
+Q Study the given diagram showing the sectional view of a seminiferous tubule.
+Answer the following questions :
+(i) Label A, B, C and D in the figure.
+(ii) What will be the number of chromosomes in secondary spermatocyte and spermatid respectively?
+(iii) Explain the terms – Spermiogenesis and Spermiation.
+S 2 (i) A – spermatozoa (½); B – spermatid (½); C – Sertoli cell (½); D – spermatogonium (½).
+S 1 (ii) Secondary spermatocyte: 23 chromosomes (½); spermatid: 23 chromosomes (½).
+S 1 (iii) Spermiogenesis: the process by which spermatids are transformed into spermatozoa (sperms).
+S 1 (iii) Spermiation: the process by which sperm heads, embedded in the Sertoli cells, are released from the seminiferous tubules.
+F Spermatozoa, spermatid, Sertoli cell, spermatogonium; 23 and 23; sperm differentiation and release.
+G sectional view of a seminiferous tubule with cells labelled A, B, C, D, secondary spermatocyte and primary spermatocyte
+B 25 190,155,455,336
+## 32B | 1:Development of male | M N y | Reads figures of early embryo sac development
+Q Study the figures given below showing initial stages in the formation of female gametophyte and answer the questions that follow.
+(i) Identify (P) and (Q).
+(ii) I. What kind of division does cell (P) undergo to form (Q)?
+II. How many (Q) cells form the embryo sac? What is the name given to such kind of development?
+III. How many free nuclear mitotic divisions will the functional megaspore undergo to form the embryo sac?
+IV. Describe the structure of a mature female gametophyte.
+S 1 (i) P – megaspore mother cell (½); Q – megaspores (½).
+S ½ (ii) I. Meiosis.
+S 1 II. Only one megaspore forms the embryo sac (½); monosporic development (½).
+S ½ III. Three free nuclear mitotic divisions.
+S 2 IV. Four points (½ each): three cells at the micropylar end form the egg apparatus (two synergids with filiform apparatus and one egg cell) / three cells at the chalazal end are the antipodals / the large central cell has two polar nuclei / it is 8-nucleate and 7-celled.
+F MMC and megaspores; meiosis; one megaspore (monosporic); three divisions; 7-celled, 8-nucleate embryo sac.
+G three stages of an ovule's nucellus: megaspore mother cell (P) near the micropylar end, its division, and four megaspores (Q)
+B 25 130,562,520,705
+## 33 | 13:Loss of biodiversity | M U n |
+Q (i) How does alien species invasion cause a decline in biodiversity? Explain.
+How have the following contributed to biodiversity loss?
+I. Nile Perch
+II. Lantana and Eichhornia
+III. Clarias gariepinus
+(ii) Why have certain regions been declared as biodiversity hotspots by environmentalists of the world? Name any two such regions in India.
+S 1 (i) When alien species are introduced unintentionally or deliberately, some turn invasive and cause decline or extinction of indigenous species.
+S 1 I. Nile perch, introduced into Lake Victoria in East Africa, led to the extinction of more than 200 species of cichlid fish.
+S ½ II. Lantana and Eichhornia caused environmental damage and threaten native species.
+S ½ III. The African catfish Clarias gariepinus, introduced for aquaculture, threatens the indigenous catfishes of our rivers.
+S 1 (ii) They have high levels of species richness (½) and a high degree of endemism (½), so they are marked for conservation.
+S 1 (ii) Any two (½ each): Western Ghats / Indo-Burma / Himalaya.
+F Invasive aliens drive out native species; hotspots are rich and highly endemic, e.g. Western Ghats and Himalaya.
+## 33B | 11:Population growth | M U n |
+Q (i) Write an equation for Verhulst-Pearl Logistic Growth Curve where :
+N = Population density at time ‘t’
+r = Intrinsic rate of natural increase
+(ii) Draw a graph for a population whose population density has reached carrying capacity.
+(iii) Draw a growth curve where resources are non-limiting to growth of population.
+(iv) Which growth curve is considered more realistic and why? Explain.
+S 1 (i) dN/dt = rN[(K − N)/K], where K is the carrying capacity.
+S 1 (ii) Diagram: sigmoid (logistic) curve of population density against time, levelling off at K.
+S 1 (iii) Diagram: J-shaped exponential curve of population density against time.
+S 1 (iv) The logistic (sigmoid) growth curve is more realistic.
+S 1 (iv) A habitat has only enough resources to support a maximum possible number, beyond which no further growth is possible, since resources become limiting.
+F dN/dt = rN[(K − N)/K]; logistic growth is more realistic because resources are finite.
+X NCERT Class 12 Biology, Chapter 11, figure of population growth curve: exponential J-shaped and logistic S-shaped curves with asymptote K.
