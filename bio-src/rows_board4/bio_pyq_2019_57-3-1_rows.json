@@ -259,7 +259,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "(a) What is the primary productivity of an ecosystem and how is it expressed ?\n(b) Explain what does the equation given below show : NPP = GPP — R",
+  "questionText": "(a) What is the primary productivity of an ecosystem and how is it expressed ?\n(b) Explain what does the equation given below show : NPP = GPP – R",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
@@ -288,7 +288,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
-   "[1 mark] (a) Detritus rich in water-soluble substances such as sugars.",
+   "[1 mark] (a) Detritus rich in nitrogen (½) and water-soluble substances such as sugars (½).",
    "[½ mark] Warm temperature.",
    "[½ mark] Moist environment (availability of oxygen also accepted).",
    "[½ mark] (b) Humification: accumulation of the dark amorphous humus, which resists microbial action and decomposes very slowly.",
@@ -415,8 +415,8 @@
   "solutionSteps": [
    "[½ mark] (a) Non-medicated IUDs, e.g. Lippes loop.",
    "[½ mark] They increase phagocytosis of sperms.",
-   "[½ mark] Copper releasing IUDs (CuT, Cu7, Multiload 375): Cu ions suppress sperm motility and fertilising capacity (hormone releasing IUDs such as LNG-20 also accepted).",
-   "[½ mark] This reduces the chance of fertilisation (authored).",
+   "[½ mark] Copper releasing IUDs (CuT, Cu7, Multiload 375).",
+   "[½ mark] Cu ions suppress sperm motility and fertilising capacity (also accepted: hormone releasing IUDs such as Progestasert and LNG-20, which make the uterus unsuitable for implantation and the cervix hostile to sperms).",
    "[½ mark] (b) Saheli is non-steroidal and taken once a week.",
    "[½ mark] It has high contraceptive value and few side effects."
   ],

@@ -208,8 +208,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Explain the relevance of “Totipotency” and “Somaclones” in raising healthy banana plants from virus infected banana plants.",
-  "isCompetencyBased": true,
-  "competencyReason": "Two tissue culture terms are applied to the problem of recovering healthy plants from infected ones.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[½ mark] Totipotency is the capacity of a cell or explant to generate a whole plant.",
@@ -261,7 +261,7 @@
    "[½ mark] Crops are made more tolerant to abiotic stresses (cold, drought, salt, heat).",
    "[½ mark] Reliance on chemical pesticides is reduced (pest-resistant crops).",
    "[½ mark] Post-harvest losses are reduced.",
-   "[½ mark] Efficiency of mineral usage by plants is increased (or nutritional value of food is enhanced, e.g. vitamin A enriched rice)."
+   "[½ mark] Efficiency of mineral usage by plants is increased (or nutritional value of food is enhanced, e.g. vitamin A enriched rice; or tailor-made plants supply fuels and pharmaceuticals to industry)."
   ],
   "finalAnswer": "Crops are made more tolerant to abiotic stresses (cold, drought, salt, heat). Reliance on chemical pesticides is reduced (pest-resistant crops). Post-harvest losses are reduced. Efficiency of mineral usage by plants is increased (or nutritional value of food is enhanced, e.g. vitamin A enriched rice)."
  },
@@ -306,7 +306,7 @@
   "solutionSteps": [
    "[1 mark] Pollen is cryopreserved in liquid nitrogen (–196 °C).",
    "[1 mark] First benefit: pollen of different genetic strains is available for use in crop breeding programmes.",
-   "[1 mark] Second benefit: pollen stays viable and can be stored for a long duration, which conserves many species."
+   "[1 mark] Second benefit: pollen stays viable and can be stored for a long duration, which conserves many species (preventing the extinction of a species or maintaining biodiversity is also accepted)."
   ],
   "finalAnswer": "Pollen is cryopreserved in liquid nitrogen (–196 °C). First benefit: pollen of different genetic strains is available for use in crop breeding programmes. Second benefit: pollen stays viable and can be stored for a long duration, which conserves many species."
  },
@@ -350,10 +350,10 @@
   "session": "2019",
   "solutionSteps": [
    "[½ mark] Diagram: primary follicle in the section of the ovary.",
-   "[½ mark] Diagram: secondary follicle.",
-   "[½ mark] Diagram: tertiary follicle (showing the antrum).",
+   "[½ mark] Diagram: secondary follicle, or tertiary follicle showing the antrum.",
    "[½ mark] Diagram: Graafian follicle.",
-   "[½ mark] Diagram: ovulation releasing the secondary oocyte.",
+   "[½ mark] Diagram: ovulation.",
+   "[½ mark] Diagram: the ovum (secondary oocyte) being released.",
    "[½ mark] Diagram: corpus luteum."
   ],
   "finalAnswer": "Diagram: primary follicle in the section of the ovary. Diagram: secondary follicle. Diagram: tertiary follicle (showing the antrum). Diagram: Graafian follicle. Diagram: ovulation releasing the secondary oocyte. Diagram: corpus luteum.",
@@ -578,7 +578,7 @@
    "[½ mark] Gametes of threatened species can be preserved viable and fertile by cryopreservation.",
    "[½ mark] Eggs can be fertilised in vitro.",
    "[½ mark] Plants can be propagated using tissue culture.",
-   "[½ mark] A large number of species can be conserved and biodiversity loss is reduced."
+   "[½ mark] A large number of species can be conserved and biodiversity loss is reduced (economic benefit or aesthetic value is also accepted)."
   ],
   "finalAnswer": "Endangered or threatened species can be conserved. Genetic strains of commercially important plants can be preserved for long periods (seed banks). Gametes of threatened species can be preserved viable and fertile by cryopreservation. Eggs can be fertilised in vitro. Plants can be propagated using tissue culture. A large number of species can be conserved and biodiversity loss is reduced."
  },
@@ -643,16 +643,16 @@
   "format": "LA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Differentiate between incomplete dominance and co-dominance. Substantiate you answer with one example of each.",
+  "questionText": "Differentiate between incomplete dominance and co-dominance. Substantiate your answer with one example of each.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[1 mark] In incomplete dominance the F₁ does not resemble either parent but shows an intermediate trait, while in co-dominance both alleles express themselves in the F₁.",
-   "[1 mark] Example of incomplete dominance: flower colour in snapdragon (Antirrhinum) or Mirabilis jalapa; of co-dominance: AB blood group in humans.",
-   "[1 mark] Incomplete dominance: crossing homozygous dominant and recessive parents gives F₁ members that all show the intermediate trait.",
-   "[1 mark] Cross showing it: RR (red) × rr (white) gives Rr (pink).",
-   "[1 mark] Co-dominance: when Iᴬ and Iᴮ are present together both produce their own sugar (antigen), e.g. a cross giving IᴬIᴮ offspring (AB blood group)."
+   "[1 mark] Example of incomplete dominance: flower colour in snapdragon (Antirrhinum) or four o’clock plant (Mirabilis jalapa).",
+   "[1 mark] Example of co-dominance: AB blood group in humans.",
+   "[1 mark] Incomplete dominance: crossing homozygous dominant and recessive parents gives F₁ members that all show the intermediate trait, or the cross RR (red) × rr (white) → Rr (pink).",
+   "[1 mark] Co-dominance: when Iᴬ and Iᴮ are present together both produce their own sugar (antigen), or any cross giving IᴬIᴮ offspring (AB blood group)."
   ],
   "finalAnswer": "In incomplete dominance the F₁ does not resemble either parent but shows an intermediate trait, while in co-dominance both alleles express themselves in the F₁. Example of incomplete dominance: flower colour in snapdragon (Antirrhinum) or Mirabilis jalapa; of co-dominance: AB blood group in humans. Incomplete dominance: crossing homozygous dominant and recessive parents gives F₁ members that all show the intermediate trait. Cross showing it: RR (red) × rr (white) gives Rr (pink). Co-dominance: when Iᴬ and Iᴮ are present together both produce their own sugar (antigen), e.g. a cross giving IᴬIᴮ offspring (AB blood group)."
  },

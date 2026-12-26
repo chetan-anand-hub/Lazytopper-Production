@@ -102,7 +102,7 @@
   "format": "SA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "Explain the phenomenon of evolution by natural selection as supported by the variations observed in white winged and dark winged moth populations in England between 1850-1920.",
+  "questionText": "Explain the phenomenon of evolution by natural selection as supported by the variations observed in white winged and dark winged moth populations in England between 1850 – 1920.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
@@ -155,8 +155,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "(a) Work out the crosses so as to obtain the phenotypic ratios given below :\n(i) 1 : 2 : 1 (in F2 generation)\n(ii) 3 : 1 (in F2 generation)\n(iii) 1 : 1 (in F1 generation)\n(b) Differentiate between pleiotropy and polygenic inheritance patterns.",
-  "isCompetencyBased": true,
-  "competencyReason": "The crosses have to be designed backwards from the required ratios.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[1 mark] (a)(i) Incomplete dominance: Rr × Rr gives RR : Rr : rr, seen as red : pink : white = 1 : 2 : 1.",
@@ -186,14 +186,14 @@
   "session": "2019",
   "solutionSteps": [
    "[1 mark] (a) Amino acids are activated in the presence of ATP and linked to their cognate tRNA.",
-   "[½ mark] (b) In bacteria the mRNA needs no processing to become active.",
-   "[½ mark] Transcription and translation take place in the same compartment, the cytoplasm.",
-   "[½ mark] There is no separation of cytosol and nucleus.",
-   "[½ mark] So translation can begin while transcription is still going on (authored).",
+   "[½ mark] (b) In bacteria the mRNA needs no processing.",
+   "[½ mark] It is active (functional) as soon as it is formed.",
+   "[½ mark] Transcription and translation take place in the same compartment, the cytoplasm, as cytosol and nucleus are not separated.",
    "[½ mark] In eukaryotes hnRNA is transcribed in the nucleus.",
-   "[½ mark] It has to be processed by capping and tailing.",
-   "[½ mark] It has to be spliced to form functional mRNA.",
-   "[½ mark] The mRNA is then transported to the cytoplasm for translation."
+   "[½ mark] It has to be processed by capping, tailing and splicing.",
+   "[½ mark] Only then is functional mRNA formed.",
+   "[½ mark] The mRNA is transported to the cytoplasm.",
+   "[½ mark] It is translated there."
   ],
   "finalAnswer": "(a) Amino acids are activated in the presence of ATP and linked to their cognate tRNA. (b) In bacteria the mRNA needs no processing to become active. Transcription and translation take place in the same compartment, the cytoplasm. There is no separation of cytosol and nucleus. So translation can begin while transcription is still going on (authored). In eukaryotes hnRNA is transcribed in the nucleus. It has to be processed by capping and tailing. It has to be spliced to form functional mRNA. The mRNA is then transported to the cytoplasm for translation."
  }

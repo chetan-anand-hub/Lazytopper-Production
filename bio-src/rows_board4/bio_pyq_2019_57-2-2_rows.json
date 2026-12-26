@@ -11,7 +11,7 @@
   "format": "VSA",
   "difficulty": "Medium",
   "bloomSkill": "Understanding",
-  "questionText": "“For a common man both mango and strawberry are fruits, but not for a biology student. Justify.",
+  "questionText": "“For a common man both mango and strawberry are fruits, but not for a biology student.” Justify.",
   "isCompetencyBased": false,
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
@@ -129,8 +129,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "(a) Work out a cross upto F2-generation between true breeding tall pea plants bearing violet flowers and dwarf pea plants bearing white flowers.\n(b) Explain Mendel’s laws of segregation and independent assortment on the basis of the cross.",
-  "isCompetencyBased": true,
-  "competencyReason": "The dihybrid cross has to be worked for given characters and the laws read from it.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[½ mark] (a) Parents: TTVV (tall, violet) × ttvv (dwarf, white).",
@@ -162,7 +162,7 @@
   "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
-   "[2 marks] (a) Methane, ammonia and hydrogen, with water vapour.",
+   "[2 marks] (a) Methane, ammonia, hydrogen and water vapour (½ each).",
    "[1 mark] (b) To give an electric discharge, providing high temperature (800 °C) and energy.",
    "[1 mark] (c) Formation of amino acids.",
    "[1 mark] (d) Life could have evolved from non-living organic molecules (abiogenesis, chemical origin of life)."

@@ -210,8 +210,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "A corn farmer has perennial problem of corn-borer infestation in his crop. Being environmentally conscious he does not want to spray insectides. Suggest solution based on your knowledge of biotechnology. Write the steps to be carried out to achieve it.",
-  "isCompetencyBased": true,
-  "competencyReason": "A biotechnology solution has to be chosen for a farmer’s described problem.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[½ mark] Use Bt corn: isolate the Bt toxin gene from Bacillus thuringiensis.",
@@ -428,9 +428,9 @@
    "[½ mark] E. coli was grown in ¹⁵NH₄Cl for many generations so that ¹⁵N was incorporated into its DNA.",
    "[½ mark] The cells were then transferred into ¹⁴NH₄Cl medium.",
    "[½ mark] The extracted DNA was centrifuged in CsCl to measure its density.",
-   "[½ mark] DNA after one generation (20 minutes) showed an intermediate, hybrid density.",
-   "[½ mark] DNA after two generations (40 minutes) showed light DNA and hybrid DNA in equal amounts.",
-   "[½ mark] Each new molecule therefore keeps one parental strand and has one new strand, so replication is semi-conservative (authored)."
+   "[½ mark] DNA was extracted from the culture after one generation (20 minutes).",
+   "[½ mark] It showed an intermediate, hybrid density.",
+   "[½ mark] DNA extracted after two generations (40 minutes) showed light DNA and hybrid DNA, so replication is semi-conservative."
   ],
   "finalAnswer": "E. coli was grown in ¹⁵NH₄Cl for many generations so that ¹⁵N was incorporated into its DNA. The cells were then transferred into ¹⁴NH₄Cl medium. The extracted DNA was centrifuged in CsCl to measure its density. DNA after one generation (20 minutes) showed an intermediate, hybrid density. DNA after two generations (40 minutes) showed light DNA and hybrid DNA in equal amounts. Each new molecule therefore keeps one parental strand and has one new strand, so replication is semi-conservative (authored)."
  },
@@ -473,8 +473,8 @@
   "difficulty": "Hard",
   "bloomSkill": "Applying",
   "questionText": "According to Darwinian theory of natural selection the rate of appearance of new forms is linked to the life-cycle or the life-span of an organism. Explain with the help of an example.",
-  "isCompetencyBased": true,
-  "competencyReason": "The principle linking life span to the rate of evolution has to be applied through an example.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[1 mark] A colony of bacteria growing on a medium has built-in variation in its ability to use a feed component.",
@@ -650,8 +650,8 @@
   "difficulty": "Medium",
   "bloomSkill": "Applying",
   "questionText": "Mendel crossed a homozygous pea plant having yellow and round seeds with another pea plant bearing green and wrinkled seeds. He found that in some of the F2 population new combination of parental characters were observed.\nHow will you explain the appearance of a new combination of parental characters in F2-offsprings ? Support your answer with the help of Punnett square.",
-  "isCompetencyBased": true,
-  "competencyReason": "Independent assortment has to be worked out for a described cross.",
+  "isCompetencyBased": false,
+  "competencyReason": "Recall of NCERT textbook content",
   "session": "2019",
   "solutionSteps": [
    "[½ mark] Parental cross: RRYY (round yellow) × rryy (wrinkled green).",

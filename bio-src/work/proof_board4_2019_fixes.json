@@ -1,0 +1,497 @@
+[
+ {
+  "id": "C12B-PYQ-2019-57-1-1-09",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: virus-free meristem, micropropagation and somaclones are the NCERT tissue culture account"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-09",
+  "field": "competencyReason",
+  "from": "Two tissue culture terms are applied to the problem of recovering healthy plants from infected ones.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: virus-free meristem, micropropagation and somaclones are the NCERT tissue culture account"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-11",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Efficiency of mineral usage by plants is increased (or nutritional value of food is enhanced, e.g. vitamin A enriched rice).",
+  "to": "[½ mark] Efficiency of mineral usage by plants is increased (or nutritional value of food is enhanced, e.g. vitamin A enriched rice; or tailor-made plants supply fuels and pharmaceuticals to industry).",
+  "why": "accepted scheme point was missing"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-13",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Second benefit: pollen stays viable and can be stored for a long duration, which conserves many species.",
+  "to": "[1 mark] Second benefit: pollen stays viable and can be stored for a long duration, which conserves many species (preventing the extinction of a species or maintaining biodiversity is also accepted).",
+  "why": "accepted scheme points were missing"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-14B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Diagram: secondary follicle.",
+  "to": "[½ mark] Diagram: secondary follicle, or tertiary follicle showing the antrum.",
+  "why": "scheme gives ½ for either of the two, not ½ each"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-14B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Diagram: tertiary follicle (showing the antrum).",
+  "to": "[½ mark] Diagram: Graafian follicle.",
+  "why": "scheme order"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-14B",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Diagram: Graafian follicle.",
+  "to": "[½ mark] Diagram: ovulation.",
+  "why": "scheme gives ovulation and the ovum ½ each"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-14B",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Diagram: ovulation releasing the secondary oocyte.",
+  "to": "[½ mark] Diagram: the ovum (secondary oocyte) being released.",
+  "why": "scheme gives ovulation and the ovum ½ each"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-23",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] A large number of species can be conserved and biodiversity loss is reduced.",
+  "to": "[½ mark] A large number of species can be conserved and biodiversity loss is reduced (economic benefit or aesthetic value is also accepted).",
+  "why": "accepted scheme points were missing"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-26",
+  "field": "questionText",
+  "from": "Differentiate between incomplete dominance and co-dominance. Substantiate you answer with one example of each.",
+  "to": "Differentiate between incomplete dominance and co-dominance. Substantiate your answer with one example of each.",
+  "why": "paper prints \"your\"; \"you\" is the scheme's misprint"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-26",
+  "field": "solutionSteps[1]",
+  "from": "[1 mark] Example of incomplete dominance: flower colour in snapdragon (Antirrhinum) or Mirabilis jalapa; of co-dominance: AB blood group in humans.",
+  "to": "[1 mark] Example of incomplete dominance: flower colour in snapdragon (Antirrhinum) or four o’clock plant (Mirabilis jalapa).",
+  "why": "scheme gives each example 1 mark"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-26",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Incomplete dominance: crossing homozygous dominant and recessive parents gives F₁ members that all show the intermediate trait.",
+  "to": "[1 mark] Example of co-dominance: AB blood group in humans.",
+  "why": "scheme gives each example 1 mark"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-26",
+  "field": "solutionSteps[3]",
+  "from": "[1 mark] Cross showing it: RR (red) × rr (white) gives Rr (pink).",
+  "to": "[1 mark] Incomplete dominance: crossing homozygous dominant and recessive parents gives F₁ members that all show the intermediate trait, or the cross RR (red) × rr (white) → Rr (pink).",
+  "why": "statement and cross are alternatives (//) for one mark"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-1-26",
+  "field": "solutionSteps[4]",
+  "from": "[1 mark] Co-dominance: when Iᴬ and Iᴮ are present together both produce their own sugar (antigen), e.g. a cross giving IᴬIᴮ offspring (AB blood group).",
+  "to": "[1 mark] Co-dominance: when Iᴬ and Iᴮ are present together both produce their own sugar (antigen), or any cross giving IᴬIᴮ offspring (AB blood group).",
+  "why": "statement and cross are alternatives (//) for one mark"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-1-2-23",
+  "field": "solutionSteps[2]",
+  "from": "[1 mark] Third adaptation with reason: loss of the digestive system, as digested food is absorbed from the host (high reproductive capacity, to improve chances of survival, is also accepted).",
+  "to": "[1 mark] Third adaptation with reason: loss of the digestive system, as digested food is absorbed from the host (also accepted with reason: high reproductive capacity; more than one host; loss of chlorophyll and leaves in Cuscuta; eggs resembling the host’s eggs in the koel; counter-adaptation to host resistance).",
+  "why": "accepted scheme points were missing"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-11",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: Bt corn against corn borer is the NCERT account"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-11",
+  "field": "competencyReason",
+  "from": "A biotechnology solution has to be chosen for a farmer’s described problem.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: Bt corn against corn borer is the NCERT account"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-18",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: the bacteria and fish or fowl example is the NCERT text"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-18",
+  "field": "competencyReason",
+  "from": "The principle linking life span to the rate of evolution has to be applied through an example.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: the bacteria and fish or fowl example is the NCERT text"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-25",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: the yellow round x green wrinkled dihybrid cross is the NCERT cross"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-25",
+  "field": "competencyReason",
+  "from": "Independent assortment has to be worked out for a described cross.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: the yellow round x green wrinkled dihybrid cross is the NCERT cross"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-17",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] DNA after one generation (20 minutes) showed an intermediate, hybrid density.",
+  "to": "[½ mark] DNA was extracted from the culture after one generation (20 minutes).",
+  "why": "scheme split"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-17",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] DNA after two generations (40 minutes) showed light DNA and hybrid DNA in equal amounts.",
+  "to": "[½ mark] It showed an intermediate, hybrid density.",
+  "why": "scheme split"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-1-17",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Each new molecule therefore keeps one parental strand and has one new strand, so replication is semi-conservative (authored).",
+  "to": "[½ mark] DNA extracted after two generations (40 minutes) showed light DNA and hybrid DNA, so replication is semi-conservative.",
+  "why": "scheme point; the authored step had taken its mark"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-2-09",
+  "field": "questionText",
+  "from": "“For a common man both mango and strawberry are fruits, but not for a biology student. Justify.",
+  "to": "“For a common man both mango and strawberry are fruits, but not for a biology student.” Justify.",
+  "why": "closing quotation mark missing (also in the paper)"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-2-25B",
+  "field": "solutionSteps[0]",
+  "from": "[2 marks] (a) Methane, ammonia and hydrogen, with water vapour.",
+  "to": "[2 marks] (a) Methane, ammonia, hydrogen and water vapour (½ each).",
+  "why": "marks per gas, as the scheme"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-2-25",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: textbook dihybrid cross and the two laws"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-2-2-25",
+  "field": "competencyReason",
+  "from": "The dihybrid cross has to be worked for given characters and the laws read from it.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: textbook dihybrid cross and the two laws"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-1-14",
+  "field": "questionText",
+  "from": "(a) What is the primary productivity of an ecosystem and how is it expressed ?\n(b) Explain what does the equation given below show : NPP = GPP — R",
+  "to": "(a) What is the primary productivity of an ecosystem and how is it expressed ?\n(b) Explain what does the equation given below show : NPP = GPP – R",
+  "why": "minus sign as in the paper"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-1-14B",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] (a) Detritus rich in water-soluble substances such as sugars.",
+  "to": "[1 mark] (a) Detritus rich in nitrogen (½) and water-soluble substances such as sugars (½).",
+  "why": "scheme gives ½ for nitrogen; it was missing"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-1-22",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Copper releasing IUDs (CuT, Cu7, Multiload 375): Cu ions suppress sperm motility and fertilising capacity (hormone releasing IUDs such as LNG-20 also accepted).",
+  "to": "[½ mark] Copper releasing IUDs (CuT, Cu7, Multiload 375).",
+  "why": "scheme gives ½ for the type and ½ for its action"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-1-22",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] This reduces the chance of fertilisation (authored).",
+  "to": "[½ mark] Cu ions suppress sperm motility and fertilising capacity (also accepted: hormone releasing IUDs such as Progestasert and LNG-20, which make the uterus unsuitable for implantation and the cervix hostile to sperms).",
+  "why": "scheme point in place of the authored step; third accepted type explained"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Insect pollinated flowers are large, colourful and fragrant (or foul smelling), which attracts the insects.",
+  "to": "[1 mark] Insect pollinated flowers are large, colourful and fragrant or foul smelling (½), which attracts the pollinating insects (½).",
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] Wind pollinated flowers are small, inconspicuous and without fragrance, as the agent is abiotic.",
+  "to": "[1 mark] Their pollen is sticky (½), so it is carried on the body of the pollinator (½).",
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Insect pollinated pollen is sticky, so it is carried on the pollinator’s body.",
+  "to": "[1 mark] They provide nectar, pollen or a safe place to lay eggs (½) as rewards to the pollinator (½).",
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] Wind pollinated pollen is light and non-sticky, so it is carried easily by wind.",
+  "to": "[1 mark] Wind pollinated flowers have light, non-sticky pollen in large numbers (½), so it is easily carried by wind (½).",
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] Insect pollinated flowers give rewards such as nectar, pollen or a safe place to lay eggs to the pollinator.",
+  "to": "[1 mark] Their stamens are well exposed (½), so pollen is easily dispersed into wind currents (½) (also accepted: feathery stigma that traps airborne pollen; small, inconspicuous flowers without fragrance, as the agent is abiotic).",
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] These rewards make the insect visit flower after flower (authored).",
+  "to": null,
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Wind pollinated flowers have well exposed stamens.",
+  "to": null,
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Exposed stamens let the pollen disperse easily into wind currents.",
+  "to": null,
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] Wind pollinated flowers have a large feathery stigma.",
+  "to": null,
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-2-25B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] The feathery stigma traps airborne pollen.",
+  "to": null,
+  "why": "scheme: five characteristics with the role of each, 1 mark each; the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-3-3-06",
+  "field": "questionText",
+  "from": "State the importance of emasculation and bagging in carrying out artifical hybridization.",
+  "to": "State the importance of emasculation and bagging in carrying out artificial hybridization.",
+  "why": "paper prints \"artificial\""
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-15",
+  "field": "questionText",
+  "from": "Given below is the representation of a relevant part of amino acid composition of the β-chain of haemoglobin, related to the shape of human red blood cells.\n(a) Is this representation of the sequence of amino acids indicating a normal human or a sufferer from a certain blood related genetic disease ? Give reason in Support of your answer.\n(b) Why is the disease referred to as a Mendelian disorder ? Explain.",
+  "to": "Given below is the representation of a relevant part of amino acid composition of the β-chain of haemoglobin, related to the shape of human red blood cells.\n(a) Is this representation of the sequence of amino acids indicating a normal human or a sufferer from a certain blood related genetic disease ? Give reason in support of your answer.\n(b) Why is the disease referred to as a Mendelian disorder ? Explain.",
+  "why": "paper prints \"support\""
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-07",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of the anther"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-07",
+  "field": "competencyReason",
+  "from": "The parts have to be identified from a section diagram.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of the anther"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-16",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: the NCERT tissue culture account; apple is an NCERT example"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-16",
+  "field": "competencyReason",
+  "from": "Tissue culture has to be applied to multiplying a named desired variety.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: the NCERT tissue culture account; apple is an NCERT example"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-26",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT figure of the lac operon"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-26",
+  "field": "competencyReason",
+  "from": "The operon schematic has to be read to identify genes and roles.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT figure of the lac operon"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: NCERT flow chart of population density"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-1-27",
+  "field": "competencyReason",
+  "from": "The equation has to be completed from a flow chart.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: NCERT flow chart of population density"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27",
+  "field": "isCompetencyBased",
+  "from": true,
+  "to": false,
+  "why": "R2: 1:2:1, 3:1 and 1:1 are the textbook monohybrid and test crosses"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27",
+  "field": "competencyReason",
+  "from": "The crosses have to be designed backwards from the required ratios.",
+  "to": "Recall of NCERT textbook content",
+  "why": "R2: 1:2:1, 3:1 and 1:1 are the textbook monohybrid and test crosses"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[1]",
+  "from": "[½ mark] (b) In bacteria the mRNA needs no processing to become active.",
+  "to": "[½ mark] (b) In bacteria the mRNA needs no processing.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[2]",
+  "from": "[½ mark] Transcription and translation take place in the same compartment, the cytoplasm.",
+  "to": "[½ mark] It is active (functional) as soon as it is formed.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[3]",
+  "from": "[½ mark] There is no separation of cytosol and nucleus.",
+  "to": "[½ mark] Transcription and translation take place in the same compartment, the cytoplasm, as cytosol and nucleus are not separated.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[4]",
+  "from": "[½ mark] So translation can begin while transcription is still going on (authored).",
+  "to": "[½ mark] In eukaryotes hnRNA is transcribed in the nucleus.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[5]",
+  "from": "[½ mark] In eukaryotes hnRNA is transcribed in the nucleus.",
+  "to": "[½ mark] It has to be processed by capping, tailing and splicing.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[6]",
+  "from": "[½ mark] It has to be processed by capping and tailing.",
+  "to": "[½ mark] Only then is functional mRNA formed.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[7]",
+  "from": "[½ mark] It has to be spliced to form functional mRNA.",
+  "to": "[½ mark] The mRNA is transported to the cytoplasm.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-27B",
+  "field": "solutionSteps[8]",
+  "from": "[½ mark] The mRNA is then transported to the cytoplasm for translation.",
+  "to": "[½ mark] It is translated there.",
+  "why": "split of the scheme (½ × 8); the authored step goes"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-5-1-09B",
+  "field": "solutionSteps[0]",
+  "from": "[1 mark] Diagram: stable (bell shaped) age pyramid with pre-reproductive, reproductive and post-reproductive groups.",
+  "to": "[1 mark] Diagram: stable (bell shaped) age pyramid with pre-reproductive, reproductive and post-reproductive groups (½ mark is deducted for any mistake).",
+  "why": "note of the scheme was missing"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-5-1-25B",
+  "field": "solutionSteps[0]",
+  "from": "[½ mark] Follicular phase: from the end of menstruation to ovulation at about day 14.",
+  "to": "[½ mark] Follicular phase: from the end of menstruation to ovulation at about day 14 (day 7 to day 14 is also accepted).",
+  "why": "the scheme prints 7th to 14th day"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-5-2-26",
+  "field": "solutionSteps[6]",
+  "from": "[1 mark] (b) First: there are at least three RNA polymerases in the nucleus with a division of labour (I: rRNA; II: hnRNA; III: tRNA, 5S rRNA, snRNA).",
+  "to": "[1 mark] (b) Any two (1 mark each). First: there are at least three RNA polymerases in the nucleus with a division of labour (I: rRNA; II: hnRNA; III: tRNA, 5S rRNA, snRNA).",
+  "why": "scheme lists four complexities, any two"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-5-2-26",
+  "field": "solutionSteps[7]",
+  "from": "[1 mark] Second: the primary transcript has introns and exons and needs processing (splicing, capping and tailing).",
+  "to": "[1 mark] Second: the primary transcript has introns and exons and needs splicing (also accepted, each as a separate point: capping at the 5′ end; tailing at the 3′ end).",
+  "why": "scheme lists capping and tailing as separate complexities"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-2-10",
+  "field": "questionText",
+  "from": "How is an alien species invasion considered as one of the causes of biodiversity loss ? Support your answer with the help of example.",
+  "to": "How is an alien species invasion considered as one of the causes of biodiversity loss ? Support your answer with the help of an example.",
+  "why": "paper prints \"an example\""
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-2-20",
+  "field": "questionText",
+  "from": "Expand ‘BAC’ and YAC’. What are they and what is the purpose for which they are used ?",
+  "to": "Expand ‘BAC’ and ‘YAC’. What are they and what is the purpose for which they are used ?",
+  "why": "opening quotation mark, as in the paper"
+ },
+ {
+  "id": "C12B-PYQ-2019-57-4-3-19",
+  "field": "questionText",
+  "from": "Explain the phenomenon of evolution by natural selection as supported by the variations observed in white winged and dark winged moth populations in England between 1850-1920.",
+  "to": "Explain the phenomenon of evolution by natural selection as supported by the variations observed in white winged and dark winged moth populations in England between 1850 – 1920.",
+  "why": "as in the paper"
+ },
+ {
+  "id": "C12B-PYQ-2020-57-4-1-24",
+  "field": "box[0]",
+  "from": null,
+  "to": [
+   212,
+   504,
+   375,
+   642
+  ],
+  "why": "crop cut the foot of the printed label Pvu II (2020 row, same box file)"
+ }
+]
