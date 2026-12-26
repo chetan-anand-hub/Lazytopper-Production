@@ -20,6 +20,13 @@ holds what Biology changes. BIO-AUTHOR-1, 26 Dec 2026.
   in the stem every codon meaning the student needs.
 - Patients, addiction, HIV and tumours: no names, no blame, no graphic detail.
 
+- **Delete-the-story test** (blind review, 26 Dec 2026): take away the passage or the data; if an NCERT line still answers the question it is recall:
+  rewrite or drop it. Hardest on Assertion-Reason and "identify it from the signs".
+- **A stem is true in real biology as well as in NCERT.** Where NCERT simplifies, the stem says so ("take lactose itself as the inducer, as in NCERT").
+- **Practice families** (owner, 11 Dec 2026): up to three rows on one idea share a `variantFamily` and step from Easy to Hard. Each needs fresh
+  reasoning (new situation, reversed question, another unknown, another kind of data). A changed number or name alone is a copy.
+- **Difficulty is honest:** Hard only beyond the usual board level.
+
 ## Shape
 
 | Marks | Shape | Steps |
@@ -31,7 +38,7 @@ holds what Biology changes. BIO-AUTHOR-1, 26 Dec 2026.
 
 - **No "OR" inside a row** (coordinator, 26 Dec 2026): the paper builder takes no row with an internal choice. A CBSE choice in the last part is
   two full rows of one passage, `…-NNNA` and `…-NNNB`, each with all its parts, steps, answer and figure. Count passages, not rows.
-- "Any two" in a step is followed by the complete list of points that earn the mark. No marking-policy text.
+- "Any two" in a step is followed by every valid NCERT answer; no mark is tied to one item of an open list. No marking-policy text.
 - MCQ options are of like length and form. The key is clearly the longest option in at most a quarter of a file's MCQs (guarded).
 - An Assertion-Reason key must hold for the Reason as a free-standing statement; use all four keys in turn.
 
@@ -41,6 +48,7 @@ holds what Biology changes. BIO-AUTHOR-1, 26 Dec 2026.
   `authoredFiguresHealth.py`), 420 units wide, 11 to 13 unit letters. No image model, no crop or trace of an NCERT or board figure.
 - `figure` (stored as `diagramDescription`) gives every number the drawing shows, so the question can be read and graded without it. Neither it nor the
   drawing's title and description gives the answer.
+- A label never touches a line, and neither a figure nor a label on it gives the answer away.
 - Look at each drawing at phone width (340 px) before it is committed.
 - A stem that asks to draw needs a `Diagram:` step, a `Labels:` step and `solutionFigure`; the model drawing itself is the diagrams lane's.
 

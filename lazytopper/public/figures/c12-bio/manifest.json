@@ -1476,7 +1476,7 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-HHD-008.svg",
       "sourceSvg": "figs/C12B-LT-HHD-008.svg",
-      "sha256": "6b3952511ea4975ba5efef9fdc31c4d1b9dfff043eed0694210c5b737c92e6d6"
+      "sha256": "4d6f22cdf2626e463e20c3f51364890f4507ed86765d8c8c265c35986731e502"
     },
     {
       "rowId": "C12B-LT-HHD-010",
@@ -1497,7 +1497,7 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-HHD-013.svg",
       "sourceSvg": "figs/C12B-LT-HHD-013.svg",
-      "sha256": "fffd5646820256217ee64851d09163100204cad65a49ae53549d3a85e6d77594"
+      "sha256": "3676397f5f0ef4da70a3112211f4f8b4dfa5d634502183e36a38050b2c8dbc1a"
     },
     {
       "rowId": "C12B-LT-HHD-016",
@@ -1518,7 +1518,7 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-HHD-028.svg",
       "sourceSvg": "figs/C12B-LT-HHD-028.svg",
-      "sha256": "a0e8c51ec4d0d779e9c81d0cbc3fc6f8f6b2fbfb2d2355f37cb27478b1a4fed2"
+      "sha256": "1c915a9b67bba7ee96efcceacb5c1d0806f1609657118ea36aaa477f13a8a894"
     },
     {
       "rowId": "C12B-LT-HHD-035",
@@ -1553,7 +1553,7 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-HHD-043.svg",
       "sourceSvg": "figs/C12B-LT-HHD-043.svg",
-      "sha256": "884788f5e5b2b630a6cf9b56c852fe5f3efa61c53d017affab68c92a79909e5f"
+      "sha256": "f0292b922c2951e615566f540d8e19da5383a04e0112a3c84bdc59643ea4260a"
     },
     {
       "rowId": "C12B-LT-HHD-046A",
@@ -1588,14 +1588,14 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-HHD-050A.svg",
       "sourceSvg": "figs/C12B-LT-HHD-050A.svg",
-      "sha256": "2d338f3ae8a0f9c46967facf0c1fdc8e3a1592e7ac38a398681525376f0324e5"
+      "sha256": "f5246b21c542c7798dbb60b600c60ff0279294c77224257423d2b261f4f1741d"
     },
     {
       "rowId": "C12B-LT-HHD-050B",
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-HHD-050B.svg",
       "sourceSvg": "figs/C12B-LT-HHD-050B.svg",
-      "sha256": "2d338f3ae8a0f9c46967facf0c1fdc8e3a1592e7ac38a398681525376f0324e5"
+      "sha256": "f5246b21c542c7798dbb60b600c60ff0279294c77224257423d2b261f4f1741d"
     },
     {
       "rowId": "C12B-LT-HHD-053A",
@@ -1749,7 +1749,7 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-MBI-033.svg",
       "sourceSvg": "figs/C12B-LT-MBI-033.svg",
-      "sha256": "f0bb4f1ca5a7833ecbcc587eeb73a42085e0431fab2f4928a5d23cd8f909474c"
+      "sha256": "56857c3dd3cfd962dd800cbb61769e84b7d28c343c88ec6e2d20e1adcad1e186"
     },
     {
       "rowId": "C12B-LT-MBI-036",
@@ -1889,7 +1889,7 @@
       "kind": "svg",
       "file": "/figures/c12-bio/C12B-LT-MBI-057.svg",
       "sourceSvg": "figs/C12B-LT-MBI-057.svg",
-      "sha256": "2815c69ecccfc48158075ce9c4a196db961614ad936697d0853e3425a96fa12e"
+      "sha256": "1e688bf26933d4bdbb5360d8fcbbdef9765bcbd2f88d25be97c086c756f8448a"
     },
     {
       "rowId": "C12B-LT-MBI-058",

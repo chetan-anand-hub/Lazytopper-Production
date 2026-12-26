@@ -67,7 +67,7 @@ and end up in `authoredStepIdx`. Exemplar chapter 1 (old "Reproduction in Organi
 
 `C12B-LT-<CH>-NNN`, all competency-based, rules in AUTHORING_RULES.md. First batch: Molecular Basis of Inheritance and Human Health and Diseases, 60
 questions each (24 / 10 / 10 / 10 / 6 of 1 / 2 / 3 / 4 / 5 marks). Each of the 20 case passages is two rows, A and B, which differ in the last part: 140 rows.
-Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Not yet solved blind by a second person.
+Figures are our own SVG drawings (`scripts/c12bio/authoredFigures.py`). Solved blind by a second person (48 of 48 keys agreed); that review's corrections are in.
 
 ## Guards
 

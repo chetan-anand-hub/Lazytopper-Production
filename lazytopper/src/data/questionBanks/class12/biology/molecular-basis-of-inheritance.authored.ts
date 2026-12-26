@@ -15,7 +15,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the base composition of nucleic acid samples taken from four sources. Sample S has uracil in place of thymine. Which sample is most likely to be single-stranded DNA?",
+    "questionText": "The graph shows the base composition of nucleic acid samples taken from four sources. (The data are imaginary.) Sample S has uracil in place of thymine. Which sample is most likely to be single-stranded DNA?",
     "options": [
       "Sample P",
       "Sample Q",
@@ -43,7 +43,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Four DNA fragments W, X, Y and Z are each 50 base pairs long and differ only in base composition. They contain 10, 18, 25 and 36 G–C pairs, but not in this order. The temperature at which the two strands of each fragment separate is: W 71 °C, X 78 °C, Y 64 °C and Z 85 °C. How many hydrogen bonds hold the two strands of fragment X together?",
+    "questionText": "Four DNA fragments W, X, Y and Z are each 50 base pairs long and differ only in base composition. They contain 10, 18, 25 and 36 G–C pairs, but not in this order. The temperature at which the two strands of each fragment separate is: W 71 °C, X 78 °C, Y 64 °C and Z 85 °C. (The data are imaginary.) How many hydrogen bonds hold the two strands of fragment X together?",
     "options": [
       "110",
       "118",
@@ -97,7 +97,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A student mixes an extract of heat-killed S strain cells of Streptococcus pneumoniae with live R strain cells and counts the smooth (S) colonies formed. The extract is first treated with one enzyme, as shown in the graph. If the extract is treated with protease and RNase together, the number of smooth colonies is expected to be",
+    "questionText": "A student mixes an extract of heat-killed S strain cells of Streptococcus pneumoniae with live R strain cells and counts the smooth (S) colonies formed. The extract is first treated with one enzyme, as shown in the graph. (The data are imaginary.) If the extract is treated with protease and RNase together, the number of smooth colonies is expected to be",
     "options": [
       "zero",
       "about 25",
@@ -264,7 +264,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A toxin from a mushroom slows the three RNA polymerases of a human cell to different degrees, as shown in the graph. In a cell with the toxin at concentration X, which of these RNAs is still made at the normal rate?",
+    "questionText": "A toxin from a mushroom slows the three RNA polymerases of a human cell to different degrees, as shown in the graph. (The data are imaginary.) In a cell with the toxin at concentration X, which of these RNAs is still made at the normal rate?",
     "options": [
       "hnRNA",
       "tRNA",
@@ -370,7 +370,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "In a laboratory, cysteine already joined to its tRNA is changed chemically into alanine. The tRNA itself is not changed. When this charged tRNA is used in translation, the polypeptide will have",
     "options": [
@@ -398,7 +398,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the amount of β-galactosidase in three strains of E. coli grown without and with lactose. The z gene of all three strains is normal. What change in strain Q best explains its result?",
+    "questionText": "The graph shows the amount of β-galactosidase in three strains of E. coli grown without and with lactose. (The data are imaginary.) The z gene of all three strains is normal. What change in strain Q best explains its result?",
     "options": [
       "Its repressor cannot bind to the operator.",
       "Its repressor cannot bind to the inducer.",
@@ -479,7 +479,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The table gives the share of charged amino acids in four proteins of a cell.\nProtein | Lysine + arginine (%) | Aspartic acid + glutamic acid (%)\nP | 4 | 25\nQ | 27 | 5\nR | 10 | 11\nS | 6 | 7\nWhich protein is best suited to form the core around which DNA is wound?",
+    "questionText": "The table gives the share of charged amino acids in four proteins of a cell. (The data are imaginary.)\nProtein | Lysine + arginine (%) | Aspartic acid + glutamic acid (%)\nP | 4 | 25\nQ | 27 | 5\nR | 10 | 11\nS | 6 | 7\nWhich protein is best suited to form the core around which DNA is wound?",
     "options": [
       "P",
       "Q",
@@ -505,7 +505,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A stain at the place of a crime has the blood of the victim and of one other person. The figure shows the DNA fingerprints of the stain, the victim and three suspects. Whose blood can be mixed with the victim's in the stain?",
+    "questionText": "A stain at the place of a crime has the blood of the victim and of one other person. The figure shows the DNA fingerprints of the stain, the victim and three suspects. (The data are imaginary.) Whose blood can be mixed with the victim's in the stain?",
     "options": [
       "Suspect 1 only",
       "Suspect 2 only",
@@ -614,7 +614,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): DNA from a person's hair follicle and from the same person's saliva gives the same DNA fingerprint.\nReason (R): VNTR sequences do not normally code for any protein.",
+    "questionText": "The table shows DNA tests on blood of two persons, M and N, and on a hair found at a place. (The data are imaginary.)\nSample | VNTR bands (kb) | Length of a gene for an enzyme (kb)\nBlood of M | 7 and 3 | 1.5\nBlood of N | 6 and 2 | 1.5\nHair | 7 and 3 | 1.5\nAssertion (A): The hair can be that of M but not that of N.\nReason (R): The gene for the enzyme has the same length in all three samples.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -623,7 +623,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both statements are true. The fingerprints match because DNA from every tissue of an individual shows the same polymorphism, not because VNTRs are non-coding. Correct option: (B)"
+      "[1 mark] The hair has the bands of M (7 and 3 kb) and not those of N, so A is true. R is also true by the table, but a length that is the same in everyone cannot tell M from N, so it does not explain A. Correct option: (B)"
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
@@ -640,7 +640,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): In a cell that has no working DNA ligase, the new strand made on the template with 3′ → 5′ polarity is left in short pieces.\nReason (R): DNA polymerase can add nucleotides only in the 5′ → 3′ direction.",
+    "questionText": "Assertion (A): In a cell that has no working DNA ligase, at one replication fork the new strand made on the template with 3′ → 5′ polarity is left in short pieces.\nReason (R): DNA polymerase can add nucleotides only in the 5′ → 3′ direction.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -666,7 +666,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Two nucleic acids P and Q, one DNA and one RNA, are kept in mild alkali. The graph shows the percentage of molecules that remain intact.\n(a) Which curve belongs to RNA? Give the structural reason for its behaviour. (1)\n(b) Which of the two would you choose to store information that must last for the life of a cell? Justify your choice from the graph. (1)",
+    "questionText": "Two nucleic acids P and Q, one DNA and one RNA, are kept in mild alkali. The graph shows the percentage of molecules that remain intact. (The data are imaginary.)\n(a) Which curve belongs to RNA? Give the structural reason for its behaviour. (1)\n(b) Which of the two would you choose to store information that must last for the life of a cell? Justify your choice from the graph. (1)",
     "solutionSteps": [
       "[½ mark] (a) Q is RNA.",
       "[½ mark] The –OH group at the 2′ position of every ribose is reactive and makes RNA labile and easily degraded.",
@@ -690,7 +690,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The figure shows a primary transcript (hnRNA) of a eukaryotic gene.\n(a) What will be the length of the RNA after splicing, before a cap and a tail are added? (1)\n(b) How many amino acids will the polypeptide have when it is first made? (1)",
+    "questionText": "The figure shows a primary transcript (hnRNA) of a eukaryotic gene. (The data are imaginary.)\n(a) What will be the length of the RNA after splicing, before a cap and a tail are added? (1)\n(b) How many amino acids will the polypeptide have when it is first made? (1)",
     "solutionSteps": [
       "[1 mark] (a) The introns are removed and the exons joined: 200 + 130 + 270 = 600 nucleotides.",
       "[½ mark] (b) From the start codon to the stop codon: (200 – 50) + 130 + 170 = 450 nucleotides = 150 codons.",
@@ -779,7 +779,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Equal amounts of four kinds of mRNA for the same polypeptide were given to ribosomes with all the materials for translation. The graph shows the amount of polypeptide made.\n(a) What do the second and third bars together show about the UTRs? (1)\n(b) Why is no polypeptide made in the fourth case though the mRNA has both its UTRs? (1)",
+    "questionText": "Equal amounts of four kinds of mRNA for the same polypeptide were given to ribosomes with all the materials for translation. The graph shows the amount of polypeptide made. (The data are imaginary.)\n(a) What do the second and third bars together show about the UTRs? (1)\n(b) Why is no polypeptide made in the fourth case though the mRNA has both its UTRs? (1)",
     "solutionSteps": [
       "[1 mark] (a) UTRs are not translated, but without the 5′ or the 3′ UTR much less polypeptide is made (18% and 35%): both are required for efficient translation.",
       "[½ mark] (b) AUG is the start codon; the ribosome binds to the mRNA there.",
@@ -867,15 +867,15 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "Two viruses have RNA as their genetic material. In virus V1 new RNA is copied directly from RNA. Virus V2 first makes DNA from its RNA. A drug blocks the enzyme that makes DNA on an RNA template.\n(a) Name this enzyme and state which virus the drug can stop. (1)\n(b) Show the flow of information in V2 up to protein, and say how it differs from the central dogma proposed by Crick. (1)",
+    "bloomSkill": "Analysing",
+    "questionText": "Two viruses, V1 and V2, have RNA as their genetic material. The table shows what is found in cells infected with each virus, without and with a certain drug. (The data are imaginary.)\nInfected with | Drug | Viral DNA | New viral RNA | Viral protein\nV1 | no | absent | present | present\nV1 | yes | absent | present | present\nV2 | no | present | present | present\nV2 | yes | absent | absent | absent\n(a) Which enzyme is stopped by the drug? Why does it have no effect on V1? (1)\n(b) What does the last row show about the way V2 makes its new RNA? Write the flow of information in V2 up to protein. (1)",
     "solutionSteps": [
-      "[½ mark] (a) Reverse transcriptase.",
-      "[½ mark] The drug can stop V2 only; V1 does not make DNA.",
-      "[½ mark] (b) RNA → DNA → RNA → protein.",
-      "[½ mark] The first step is in the reverse direction (RNA to DNA); the central dogma states DNA → RNA → protein."
+      "[½ mark] (a) Reverse transcriptase, which makes DNA on an RNA template.",
+      "[½ mark] V1 forms no DNA at any stage: its new RNA is copied from RNA.",
+      "[½ mark] (b) When viral DNA is not made, no new RNA or protein is formed, so V2 makes its new RNA from this DNA.",
+      "[½ mark] RNA → DNA → RNA → protein."
     ],
-    "finalAnswer": "(a) Reverse transcriptase; V2. (b) RNA → DNA → RNA → protein; first step is reversed.",
+    "finalAnswer": "(a) Reverse transcriptase; V1 makes no DNA. (b) New RNA is made from the viral DNA; RNA → DNA → RNA → protein",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1011,7 +1011,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A normal polypeptide has 146 amino acids. The table shows the same polypeptide in three patients. In each patient the change in the DNA is at one place only.\nPatient | Number of amino acids | Difference from normal\nP | 146 | the 40th amino acid is different\nQ | 60 | the first 60 amino acids are normal\nR | 145 | the 72nd amino acid is missing, the rest are normal\nName the most likely change in the gene in each patient and explain how it gives this result.",
+    "questionText": "A normal polypeptide has 146 amino acids. The table shows the same polypeptide in three patients. In each patient the change in the DNA is at one place only. (The data are imaginary.)\nPatient | Number of amino acids | Difference from normal\nP | 146 | the 40th amino acid is different\nQ | 60 | the first 60 amino acids are normal\nR | 145 | the 72nd amino acid is missing, the rest are normal\nName the most likely change in the gene in each patient and explain how it gives this result.",
     "solutionSteps": [
       "[½ mark] P: a point mutation, one base pair replaced by another.",
       "[½ mark] One codon now codes for another amino acid; all the other codons are unchanged.",
@@ -1060,7 +1060,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the products of gene H in four tissues of a mammal. All four tissues have a normal gene H, but only tissue K makes its polypeptide. At which level is the expression of gene H stopped in each of the tissues L, M and N? Give the evidence from the graph.",
+    "questionText": "The graph shows the products of gene H in four tissues of a mammal. (The data are imaginary.) All four tissues have a normal gene H, but only tissue K makes its polypeptide. At which level is the expression of gene H stopped in each of the tissues L, M and N? Give the evidence from the graph.",
     "solutionSteps": [
       "[½ mark] L: at the transcriptional level.",
       "[½ mark] No hnRNA (primary transcript) is formed.",
@@ -1228,7 +1228,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nThe large subunit of a bacterial ribosome is made of rRNA and many proteins. A student sets up three tubes, each with large subunits and the materials needed to form a peptide bond.\nTube | Treatment of the large subunits | Peptide bonds formed (%)\n1 | none | 100\n2 | almost all protein removed | 82\n3 | RNase added | 0\n(a) What is the purpose of tube 1? (1)\n(b) Which component of the large subunit joins the amino acids? Give the evidence. (1)\n(c) How does this result support the view that RNA came before DNA and proteins in the origin of life? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe large subunit of a bacterial ribosome is made of rRNA and many proteins. A student sets up three tubes, each with large subunits and the materials needed to form a peptide bond. (The data are imaginary.)\nTube | Treatment of the large subunits | Peptide bonds formed (%)\n1 | none | 100\n2 | almost all protein removed | 82\n3 | RNase added | 0\n(a) What is the purpose of tube 1? (1)\n(b) Which component of the large subunit joins the amino acids? Give the evidence. (1)\n(c) How does this result support the view that RNA came before DNA and proteins in the origin of life? (2)",
     "solutionSteps": [
       "[1 mark] (a) It is the control, with which the effect of each treatment is compared.",
       "[1 mark] (b) The rRNA (23S rRNA, a ribozyme): activity is almost the same without protein but is lost completely when RNA is digested.",
@@ -1250,7 +1250,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nThe large subunit of a bacterial ribosome is made of rRNA and many proteins. A student sets up three tubes, each with large subunits and the materials needed to form a peptide bond.\nTube | Treatment of the large subunits | Peptide bonds formed (%)\n1 | none | 100\n2 | almost all protein removed | 82\n3 | RNase added | 0\n(a) What is the purpose of tube 1? (1)\n(b) Which component of the large subunit joins the amino acids? Give the evidence. (1)\n(c) If RNA can store information and also act as a catalyst, why do most organisms now store information in DNA? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nThe large subunit of a bacterial ribosome is made of rRNA and many proteins. A student sets up three tubes, each with large subunits and the materials needed to form a peptide bond. (The data are imaginary.)\nTube | Treatment of the large subunits | Peptide bonds formed (%)\n1 | none | 100\n2 | almost all protein removed | 82\n3 | RNase added | 0\n(a) What is the purpose of tube 1? (1)\n(b) Which component of the large subunit joins the amino acids? Give the evidence. (1)\n(c) If RNA can store information and also act as a catalyst, why do most organisms now store information in DNA? (2)",
     "solutionSteps": [
       "[1 mark] (a) It is the control, with which the effect of each treatment is compared.",
       "[1 mark] (b) The rRNA (23S rRNA, a ribozyme): activity is almost the same without protein but is lost completely when RNA is digested.",
@@ -1272,9 +1272,9 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nFour mutant strains of E. coli were studied. In each strain one region of the lac operon, marked in the figure, does not work. The table shows whether the enzymes are present in the cells.\nStrain | β-galactosidase, no lactose | β-galactosidase, with lactose | Permease, with lactose\n1 | yes | yes | yes\n2 | yes | yes | yes\n3 | no | no | yes\n4 | no | ? | no\n(a) Why does strain 3 have permease but not β-galactosidase in the medium with lactose? (1)\n(b) What will be found in place of '?' for strain 4? Give a reason. (1)\n(c) Strains 1 and 2 give the same result though different regions are changed. Explain the reason in each strain. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nFour mutant strains of E. coli were studied. In each strain one region of the lac operon, marked in the figure, does not work. All were grown in a medium with no glucose. The table shows whether the enzymes are present in the cells. Take lactose itself as the inducer, as in NCERT.\nStrain | β-galactosidase, no lactose | β-galactosidase, with lactose | Permease, with lactose\n1 | yes | yes | yes\n2 | yes | yes | yes\n3 | no | no | yes\n4 | no | ? | no\n(a) Why does strain 3 have permease but not β-galactosidase in the medium with lactose? (1)\n(b) What will be found in place of '?' for strain 4? Give a reason. (1)\n(c) Strains 1 and 2 give the same result though different regions are changed. Explain the reason in each strain. (2)",
     "solutionSteps": [
-      "[1 mark] (a) Only the z gene, which codes for β-galactosidase, is faulty; the operon is induced and the y gene is normal, so permease is made.",
+      "[1 mark] (a) Lactose enters and inactivates the repressor, so the operon is transcribed; the y gene is normal and gives permease, but the faulty z gene gives no working β-galactosidase.",
       "[1 mark] (b) No β-galactosidase: without permease lactose cannot enter the cell, so the operon is not induced though the z gene is normal.",
       "[1 mark] (c) Strain 1: the i gene gives no working repressor, so transcription is never stopped.",
       "[1 mark] Strain 2: a repressor is made, but it cannot bind to the changed operator, so transcription is never stopped."
@@ -1297,9 +1297,9 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nFour mutant strains of E. coli were studied. In each strain one region of the lac operon, marked in the figure, does not work. The table shows whether the enzymes are present in the cells.\nStrain | β-galactosidase, no lactose | β-galactosidase, with lactose | Permease, with lactose\n1 | yes | yes | yes\n2 | yes | yes | yes\n3 | no | no | yes\n4 | no | ? | no\n(a) Why does strain 3 have permease but not β-galactosidase in the medium with lactose? (1)\n(b) What will be found in place of '?' for strain 4? Give a reason. (1)\n(c) A short DNA with only a normal i gene is put into strains 1 and 2. In which strain will the lac enzymes come under normal control again? Explain for both strains. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nFour mutant strains of E. coli were studied. In each strain one region of the lac operon, marked in the figure, does not work. All were grown in a medium with no glucose. The table shows whether the enzymes are present in the cells. Take lactose itself as the inducer, as in NCERT.\nStrain | β-galactosidase, no lactose | β-galactosidase, with lactose | Permease, with lactose\n1 | yes | yes | yes\n2 | yes | yes | yes\n3 | no | no | yes\n4 | no | ? | no\n(a) Why does strain 3 have permease but not β-galactosidase in the medium with lactose? (1)\n(b) What will be found in place of '?' for strain 4? Give a reason. (1)\n(c) A short DNA with only a normal i gene is put into strains 1 and 2. In which strain will the lac enzymes come under normal control again? Explain for both strains. (2)",
     "solutionSteps": [
-      "[1 mark] (a) Only the z gene, which codes for β-galactosidase, is faulty; the operon is induced and the y gene is normal, so permease is made.",
+      "[1 mark] (a) Lactose enters and inactivates the repressor, so the operon is transcribed; the y gene is normal and gives permease, but the faulty z gene gives no working β-galactosidase.",
       "[1 mark] (b) No β-galactosidase: without permease lactose cannot enter the cell, so the operon is not induced though the z gene is normal.",
       "[1 mark] (c) Strain 1: control returns, as the normal i gene makes a repressor, a protein that can move to the operator and bind it.",
       "[1 mark] Strain 2: no control, as its operator is faulty and cannot bind even a normal repressor."
@@ -1344,14 +1344,14 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Read the following passage and answer the questions that follow.\nA group of students plans, on paper, a project to sequence the genome of a mould, which has 32 million base pairs. Their plan has these steps: isolate the total DNA; break it at random into small pieces; clone the pieces in bacteria; sequence each piece; join the sequences with the help of a computer; find out what each region does.\n(a) Why is the DNA broken into small pieces before sequencing? (1)\n(b) Why must the total DNA be broken at random, so that the pieces overlap? (1)\n(c) Name the type of vector that can carry the pieces into bacteria. Of what use is cloning here, and why is a computer needed for a genome of this size? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nA group of students plans, on paper, a project to sequence the genome of a mould, which has 32 million base pairs. Their plan has these steps: isolate the total DNA; break it at random into small pieces; clone the pieces in bacteria; sequence each piece; join the sequences with the help of a computer; find out what each region does.\n(a) Why is the DNA broken into small pieces before sequencing? (1)\n(b) Why must the total DNA be broken at random, so that the pieces overlap? (1)\n(c) Name one type of vector that can carry the pieces into bacteria. Of what use is cloning here, and why is a computer needed for a genome of this size? (2)",
     "solutionSteps": [
       "[1 mark] (a) DNA is a very long polymer and there are technical limitations in sequencing very long pieces.",
       "[1 mark] (b) The order of the pieces is found from their common, overlapping ends; pieces without overlaps could not be arranged.",
-      "[½ mark] (c) BAC (bacterial artificial chromosome).",
+      "[½ mark] (c) BAC (bacterial artificial chromosome); a plasmid or a bacteriophage is also correct.",
       "[1½ marks] Cloning amplifies each piece so that it can be sequenced with ease (½); aligning a very large number of sequences and storing the data is not humanly possible (1)."
     ],
-    "finalAnswer": "(a) Long DNA cannot be sequenced directly. (b) Overlaps give the order. (c) BAC; amplifies pieces; huge data to align.",
+    "finalAnswer": "(a) Long DNA cannot be sequenced directly. (b) Overlaps give the order. (c) BAC (or plasmid / bacteriophage); amplifies pieces; huge data to align.",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -1410,7 +1410,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nForest officers seized the skin of a tiger. Blood samples of the four tigers known to have lived in a nearby reserve had been stored earlier. DNA from the skin and from the four blood samples was cut with the same restriction enzyme and treated with the same VNTR probe. The figure shows the result.\n(a) From which tiger did the skin come? Give the reason for your answer. (1)\n(b) Why can DNA from skin be compared with DNA from blood? (1)\n(c) After electrophoresis the fragments cannot be seen on the gel as in the figure. State, in order, the steps that make the VNTR bands visible. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nForest officers seized the skin of a tiger. Blood samples of the four tigers known to have lived in a nearby reserve had been stored earlier. DNA from the skin and from the four blood samples was cut with the same restriction enzyme and treated with the same VNTR probe. The figure shows the result. (The data are imaginary.)\n(a) From which tiger did the skin come? Give the reason for your answer. (1)\n(b) Why can DNA from skin be compared with DNA from blood? (1)\n(c) After electrophoresis the fragments cannot be seen on the gel as in the figure. State, in order, the steps that make the VNTR bands visible. (2)",
     "solutionSteps": [
       "[1 mark] (a) T3: all four of its bands (8.5, 5.5, 3.2 and 1.8 kb) match the bands of the skin.",
       "[1 mark] (b) DNA from every tissue of an individual shows the same degree of polymorphism, that is, the same VNTR pattern.",
@@ -1434,7 +1434,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nForest officers seized the skin of a tiger. Blood samples of the four tigers known to have lived in a nearby reserve had been stored earlier. DNA from the skin and from the four blood samples was cut with the same restriction enzyme and treated with the same VNTR probe. The figure shows the result.\n(a) From which tiger did the skin come? Give the reason for your answer. (1)\n(b) Why can DNA from skin be compared with DNA from blood? (1)\n(c) A guard says that T1 must be the tiger, as it shares two bands with the skin. Explain why he is wrong, and how two different tigers can share some bands. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nForest officers seized the skin of a tiger. Blood samples of the four tigers known to have lived in a nearby reserve had been stored earlier. DNA from the skin and from the four blood samples was cut with the same restriction enzyme and treated with the same VNTR probe. The figure shows the result. (The data are imaginary.)\n(a) From which tiger did the skin come? Give the reason for your answer. (1)\n(b) Why can DNA from skin be compared with DNA from blood? (1)\n(c) A guard says that T1 must be the tiger, as it shares two bands with the skin. Explain why he is wrong, and how two different tigers can share some bands. (2)",
     "solutionSteps": [
       "[1 mark] (a) T3: all four of its bands (8.5, 5.5, 3.2 and 1.8 kb) match the bands of the skin.",
       "[1 mark] (b) DNA from every tissue of an individual shows the same degree of polymorphism, that is, the same VNTR pattern.",
@@ -1458,7 +1458,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nGene B codes for a blood protein. RNA of this gene was studied in a healthy person and in a patient whose blood protein is short and does not work. The figure shows the length of the RNA in nucleotides (nt), without the cap and the tail. The exons of the patient's gene have the normal sequence. One of the introns of gene B is 130 nt long.\n(a) What is the total length of the introns of this gene? (1)\n(b) Suggest what has gone wrong with the patient's RNA. Support your answer with a calculation. (1)\n(c) The error lies after the first few codons. Explain how it gives a protein that is both wrong and short. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nGene B codes for a blood protein. RNA of this gene was studied in a healthy person and in a patient whose blood protein is short and does not work. The figure shows the length of the RNA in nucleotides (nt), without the cap and the tail. The exons of the patient's gene have the normal sequence. One of the introns of gene B is 130 nt long. (The data are imaginary.)\n(a) What is the total length of the introns of this gene? (1)\n(b) Suggest what has gone wrong with the patient's RNA. Support your answer with a calculation. (1)\n(c) The error lies after the first few codons. Explain how it gives a protein that is both wrong and short. (2)",
     "solutionSteps": [
       "[1 mark] (a) 990 – 600 = 390 nt.",
       "[1 mark] (b) One intron has not been removed by splicing: 730 – 600 = 130 nt, the length of that intron.",
@@ -1482,7 +1482,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nGene B codes for a blood protein. RNA of this gene was studied in a healthy person and in a patient whose blood protein is short and does not work. The figure shows the length of the RNA in nucleotides (nt), without the cap and the tail. The exons of the patient's gene have the normal sequence. One of the introns of gene B is 130 nt long.\n(a) What is the total length of the introns of this gene? (1)\n(b) Suggest what has gone wrong with the patient's RNA. Support your answer with a calculation. (1)\n(c) Name the RNA polymerase that makes the hnRNA. Where in the cell does the faulty step take place, and why can such a fault not occur with a gene of E. coli? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nGene B codes for a blood protein. RNA of this gene was studied in a healthy person and in a patient whose blood protein is short and does not work. The figure shows the length of the RNA in nucleotides (nt), without the cap and the tail. The exons of the patient's gene have the normal sequence. One of the introns of gene B is 130 nt long. (The data are imaginary.)\n(a) What is the total length of the introns of this gene? (1)\n(b) Suggest what has gone wrong with the patient's RNA. Support your answer with a calculation. (1)\n(c) Name the RNA polymerase that makes the hnRNA. Where in the cell does the faulty step take place, and why can such a fault not occur with a gene of E. coli? (2)",
     "solutionSteps": [
       "[1 mark] (a) 990 – 600 = 390 nt.",
       "[1 mark] (b) One intron has not been removed by splicing: 730 – 600 = 130 nt, the length of that intron.",
@@ -1554,7 +1554,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nTo find out which amino acid a codon stands for, a student follows the method of the 1960s. She takes 20 tubes of a cell-free system that has ribosomes, tRNAs, enzymes and all 20 amino acids. In each tube a different amino acid is radioactive. To every tube she adds an artificial mRNA made only of uracil (UUUUUU…). She then measures the radioactivity in the polypeptide of each tube. The graph shows eight of the tubes; the other twelve were like the low ones.\n(a) What does the graph show about the codon UUU? (1)\n(b) Why must all 20 amino acids be present in every tube, though only one of them is radioactive? (1)\n(c) The artificial mRNA is changed to UCUCUCUC…. The codon UCU stands for serine and CUC for leucine. Describe the polypeptide formed, and explain why it does not matter whether reading starts at U or at C. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nTo find out which amino acid a codon stands for, a student follows the method of the 1960s. She takes 20 tubes of a cell-free system that has ribosomes, tRNAs, enzymes and all 20 amino acids. In each tube a different amino acid is radioactive. To every tube she adds an artificial mRNA made only of uracil (UUUUUU…). She then measures the radioactivity in the polypeptide of each tube. The graph shows eight of the tubes; the other twelve were like the low ones. (The data are imaginary.)\n(a) What does the graph show about the codon UUU? (1)\n(b) Why must all 20 amino acids be present in every tube, though only one of them is radioactive? (1)\n(c) The artificial mRNA is changed to UCUCUCUC…. The codon UCU stands for serine and CUC for leucine. Describe the polypeptide formed, and explain why it does not matter whether reading starts at U or at C. (2)",
     "solutionSteps": [
       "[1 mark] (a) UUU codes for phenylalanine: only the tube with radioactive phenylalanine gives a radioactive polypeptide.",
       "[1 mark] (b) The student does not know beforehand which amino acids the mRNA codes for; if the right ones were absent no polypeptide would form in that tube.",
@@ -1578,7 +1578,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nTo find out which amino acid a codon stands for, a student follows the method of the 1960s. She takes 20 tubes of a cell-free system that has ribosomes, tRNAs, enzymes and all 20 amino acids. In each tube a different amino acid is radioactive. To every tube she adds an artificial mRNA made only of uracil (UUUUUU…). She then measures the radioactivity in the polypeptide of each tube. The graph shows eight of the tubes; the other twelve were like the low ones.\n(a) What does the graph show about the codon UUU? (1)\n(b) Why must all 20 amino acids be present in every tube, though only one of them is radioactive? (1)\n(c) Name the enzyme that helped to join nucleotides into such RNAs. How does it differ from RNA polymerase of a cell in its need for a template? Why is a cell-free system better than living cells for this work? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nTo find out which amino acid a codon stands for, a student follows the method of the 1960s. She takes 20 tubes of a cell-free system that has ribosomes, tRNAs, enzymes and all 20 amino acids. In each tube a different amino acid is radioactive. To every tube she adds an artificial mRNA made only of uracil (UUUUUU…). She then measures the radioactivity in the polypeptide of each tube. The graph shows eight of the tubes; the other twelve were like the low ones. (The data are imaginary.)\n(a) What does the graph show about the codon UUU? (1)\n(b) Why must all 20 amino acids be present in every tube, though only one of them is radioactive? (1)\n(c) Name the enzyme that helped to join nucleotides into such RNAs. How does it differ from RNA polymerase of a cell in its need for a template? Why is a cell-free system better than living cells for this work? (2)",
     "solutionSteps": [
       "[1 mark] (a) UUU codes for phenylalanine: only the tube with radioactive phenylalanine gives a radioactive polypeptide.",
       "[1 mark] (b) The student does not know beforehand which amino acids the mRNA codes for; if the right ones were absent no polypeptide would form in that tube.",
@@ -1709,7 +1709,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The figure shows a gene with five exons. Tissues P and Q make the same hnRNA from it but have different mature mRNAs.\n(a) Name the process by which the two mRNAs are formed from the hnRNA. State what is removed. (1)\n(b) Find the length of each mRNA, leaving out the cap and the tail. (1)\n(c) How will the two polypeptides be alike, and how will they differ? Assume that translation begins in exon 1. (1)\n(d) What is added to the two ends of each mRNA before it leaves the nucleus? (1)\n(e) At which level is gene expression regulated here? How can this help to explain why humans have fewer genes than scientists had expected? (1)",
+    "questionText": "The figure shows a gene with five exons. Tissues P and Q make the same hnRNA from it but have different mature mRNAs. (The data are imaginary.)\n(a) Name the process by which the two mRNAs are formed from the hnRNA. State what is removed. (1)\n(b) Find the length of each mRNA, leaving out the cap and the tail. (1)\n(c) How will the two polypeptides be alike, and how will they differ? Assume that translation begins in exon 1. (1)\n(d) What is added to the two ends of each mRNA before it leaves the nucleus? (1)\n(e) At which level is gene expression regulated here? How can this help to explain why humans have fewer genes than scientists had expected? (1)",
     "solutionSteps": [
       "[½ mark] (a) Splicing.",
       "[½ mark] The introns are removed (and exon 5 in tissue P, exon 4 in tissue Q, is left out); the other exons are joined in a defined order.",
@@ -1738,7 +1738,7 @@ export const C12B_MOLECULAR_BASIS_OF_INHERITANCE_AUTHORED: C12BRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Farmers bought three lots of rice seed, all sold as variety R. To check the seed, DNA was taken from a pooled sample of many seedlings of each lot, and fingerprints were made with one VNTR probe. The figure shows the result along with the fingerprint of a true sample of variety R, a pure line.\n(a) What do you conclude about each of the lots S1, S2 and S3? (1½)\n(b) Restriction endonucleases, electrophoresis and a labelled probe are used in this work. State the role of each. (1½)\n(c) Why are VNTRs more useful here than a gene that codes for a protein needed by every rice plant? (1)\n(d) A dealer gives only a single small seedling for the test. Which technique makes the test possible? How does it help? (1)",
+    "questionText": "Farmers bought three lots of rice seed, all sold as variety R. To check the seed, DNA was taken from a pooled sample of many seedlings of each lot, and fingerprints were made with one VNTR probe. The figure shows the result along with the fingerprint of a true sample of variety R, a pure line. (The data are imaginary.)\n(a) What do you conclude about each of the lots S1, S2 and S3? (1½)\n(b) Restriction endonucleases, electrophoresis and a labelled probe are used in this work. State the role of each. (1½)\n(c) Why are VNTRs more useful here than a gene that codes for a protein needed by every rice plant? (1)\n(d) A dealer gives only a single small seedling for the test. Which technique makes the test possible? How does it help? (1)",
     "solutionSteps": [
       "[½ mark] (a) S1 is variety R: its bands are the same as those of the true sample.",
       "[½ mark] S3 is another variety: none of its bands match those of R.",

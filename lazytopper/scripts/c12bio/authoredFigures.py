@@ -230,12 +230,12 @@ def _():
     f = Fig(196, "A VNTR locus on two homologous chromosomes", "Chromosome from the father: 100 base pairs, three repeats, 100 base pairs. Chromosome from the mother: 100 base pairs, seven repeats, 100 base pairs. Cutting sites at both ends.")
     for y, nm, k in [(54, "Chromosome from the father", 3), (132, "Chromosome from the mother", 7)]:
         x0, u, b = 40, 60, 26
-        f.t(x0, y - 22, nm, size=12.5, bold=True)
+        f.t(x0 + 22, y - 30, nm, size=12.5, bold=True)
         f.line(x0 - 16, y, x0 + 2 * u + k * b + 16, y, 2.2)
         for i in range(k):
             f.rect(x0 + u + i * b, y - 9, b, 18, MID, lw=1.1)
         for x in (x0, x0 + 2 * u + k * b):
-            f.arrow(x, y - 20 if x > x0 else y + 24, x, y - 3 if x > x0 else y + 3, 1.2)
+            f.arrow(x, y - 24, x, y - 4, 1.2)
         f.t(x0 + u / 2, y + 17, "100 bp", "middle", 12)
         f.t(x0 + u * 1.5 + k * b, y + 17, "100 bp", "middle", 12)
     f.rect(40, 174, 22, 14, MID, lw=1.1)
@@ -426,8 +426,8 @@ def _():
     a.line([(0, 2), (80, 2)], dash=True)
     a.line([(0, 100), (80, 100)])
     px, py = a.p(20, 88)
-    f.arrow(px, py + 50, px, a.p(0, 6)[1])
-    f.t(px - 2, py + 34, "lactose added to\nflasks 1 and 3", "middle", 12)
+    f.arrow(px, py + 60, px, a.p(0, 6)[1])
+    f.t(px - 2, py + 30, "lactose added to\nflasks 1 and 3", "middle", 12)
     a.at(58, 72, "Flask 1", 6, 6)
     a.at(66, 2, "Flask 2", 0, -7)
     a.at(66, 100, "Flask 3", 0, -7)

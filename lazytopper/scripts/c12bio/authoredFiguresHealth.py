@@ -70,8 +70,9 @@ def _():
     a.at(60, 11, "Q", 0, -6, "middle", True)
     for x, s in [(0, "injection 1"), (40, "injection 2")]:
         px, py = a.p(x, 58)
-        f.t(px + 4, py - 4, s, size=12)
-        f.arrow(px + 3 if x == 0 else px, py + 2, px + 3 if x == 0 else px, a.p(0, 14 if x else 8)[1])
+        px += 0 if x else 4
+        f.t(px + (6 if x == 0 else -6), py + 12, s, "start" if x == 0 else "end", 12)
+        f.arrow(px, py, px, a.p(0, 14 if x else 8)[1])
     return f
 
 
@@ -110,9 +111,9 @@ def _():
     a.fn(spline([(0, 0.5), (2, 2), (4, 6.2), (6, 9.7), (7, 10), (12, 10)]), 0, 12)
     a.fn(spline([(0, 0.5), (2, 2.2), (4, 7), (6, 13), (8, 21), (10, 30), (12, 38)]), 0, 12, w=2.2)
     a.f.line(*a.p(0, 10), *a.p(12, 10), 1, True, GREY)
-    a.at(11, 10, "P", 0, 17, "middle", True)
+    a.at(11, 10, "P", 0, -8, "middle", True)
     a.at(9.4, 28, "Q", -4, -6, "end", True)
-    a.at(0.3, 10, "one layer covers the dish", 0, -7, size=12)
+    a.at(7, 10, "one layer covers the dish", 0, 17, size=12)
     return f
 
 
@@ -141,9 +142,10 @@ def _():
     a.f.line(*a.p(0, 20), *a.p(9, 20), 1.4, True)
     a.at(9, 20, "protective level", -2, -6, "end", size=12)
     for x, s in [(0, "dose 1"), (1, "dose 2"), (6, "dose 3")]:
-        px, py = a.p(x, 62)
-        f.arrow(px + (3 if x == 0 else 0), py, px + (3 if x == 0 else 0), a.p(0, {0: 6, 1: 14, 6: 26}[x])[1])
-        f.t(px + (5 if x == 0 else 0), py - (6 if x else 22), s, "middle" if x else "start", 12)
+        px, py = a.p(x, {0: 84, 1: 62, 6: 62}[x])
+        px += 0 if x else 4
+        f.arrow(px, py, px, a.p(0, {0: 6, 1: 14, 6: 26}[x])[1])
+        f.t(px + (6 if x < 6 else -6), py + 10, s, "start" if x < 6 else "end", 12)
     return f
 
 
@@ -225,8 +227,8 @@ def _():
     a.at(80, 4, "P", 12, 10, "middle", True)
     a.at(120, 3, "Q", 6, -6, "start", True)
     px, py = a.p(48, 8)
-    f.t(px + 2, py - 14, "P takes the drug again", "start", 12)
-    f.arrow(px, py - 24, px, py - 4, 1.2)
+    f.t(px + 8, py - 18, "P takes the drug again", "start", 12)
+    f.arrow(px, py - 30, px, py - 5, 1.2)
     return f
 
 
@@ -260,12 +262,10 @@ def _():
 
 @fig("HHD-050")
 def _():
-    f = Fig(286, "Helper T-lymphocytes in two persons with HIV", "Line graph of helper T-lymphocytes per cubic millimetre against years after infection. Person P falls from 1000 to 60 in 9 years. Person Q falls to 380 by year 4, starts drugs, and then rises to 620 by year 9. A dashed line at 200.")
+    f = Fig(286, "Helper T-lymphocytes in two persons with HIV", "Line graph of helper T-lymphocytes per cubic millimetre against years after infection. Person P falls from 1000 to 60 in 9 years. Person Q falls to 380 by year 4, starts drugs, and then rises to 620 by year 9.")
     a = Axes(f, (0, 9), (0, 1100), list(range(10)), [0, 200, 400, 600, 800, 1000], "Years after infection with HIV", "Helper T-lymphocytes per mm³", y=30, x=68, w=324, grid=True)
     a.fn(spline([(0, 1000), (1, 760), (2, 620), (4, 400), (6, 230), (7, 160), (9, 60)]), 0, 9, dash=True)
     a.fn(spline([(0, 1000), (1, 740), (2, 600), (4, 380), (5, 460), (6, 530), (7.5, 590), (9, 620)]), 0, 9)
-    a.f.line(*a.p(0, 200), *a.p(9, 200), 1.6)
-    a.at(0.15, 200, "below this line other\ninfections are common", 0, -20, size=12)
     a.at(7.6, 120, "P", -8, 14, "middle", True)
     a.at(8.6, 620, "Q", 0, -8, "middle", True)
     px, py = a.p(4, 380)

@@ -39,7 +39,7 @@
 <text x="392" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
 <text x="227" y="262" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Days in culture</text>
 <text x="18" y="128" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 128)">Number of cells (× 10⁵)</text>
-<text x="364.5" y="194" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="364.5" y="169" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
 <text x="316.5" y="82.8" font-size="13" text-anchor="end" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
-<text x="70.25" y="170" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">one layer covers the dish</text>
+<text x="254.5" y="194" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">one layer covers the dish</text>
 </svg>

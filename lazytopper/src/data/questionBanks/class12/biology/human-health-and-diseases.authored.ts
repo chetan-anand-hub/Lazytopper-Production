@@ -15,7 +15,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the evening body temperature of three patients. For which patient would a doctor first ask for a Widal test?",
+    "questionText": "The graph shows the evening body temperature of three patients. (The data are imaginary.) For which patient would a doctor first ask for a Widal test?",
     "options": [
       "Patient P",
       "Patient Q",
@@ -43,10 +43,10 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the number of cases of four diseases in a village in the year before and the year after one health programme. Which programme was most likely carried out? (The data are imaginary.)",
+    "questionText": "The graph shows the number of cases of four diseases in a village in the year before and the year after one health programme. (The data are imaginary.) Which programme was most likely carried out?",
     "options": [
       "Spraying insecticide in ditches and drains",
-      "Fixing fine wire mesh on doors and windows",
+      "Fixing fine wire mesh on the doors and windows of houses",
       "Safe disposal of excreta and clean drinking water",
       "Advice to keep away from closed, crowded places"
     ],
@@ -74,7 +74,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "questionText": "A drug kills Plasmodium only inside liver cells. It is given to a person three days after the bite of an infected mosquito, while all the parasites are still in the liver. What is the most likely result?",
     "options": [
       "Fever will come every three to four days as usual.",
-      "Fever will appear, but the RBCs will not rupture.",
+      "Fever will appear as usual, but the RBCs will not rupture.",
       "The parasites will form sporozoites in the liver.",
       "The person will not have the chills and high fever."
     ],
@@ -95,13 +95,13 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A person gets malaria after receiving blood that has red blood cells infected with Plasmodium. No mosquito has bitten him. Which event of the usual infection does NOT take place in his body?",
     "options": [
       "Multiplication of parasites in liver cells",
       "Rupture of the infected red blood cells",
-      "Release of haemozoin into the blood",
+      "Release of haemozoin into the blood from ruptured cells",
       "Attack on fresh red blood cells"
     ],
     "answer": "Multiplication of parasites in liver cells",
@@ -149,12 +149,12 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A student grows human cells in three dishes. A fluid is added to each dish, as named in the graph, and a virus is added one day later. The graph shows the result. What does the fluid added to dish 3 most likely have?",
+    "questionText": "A student grows human cells in three dishes. A fluid is added to each dish, as named in the graph, and a virus is added one day later. (The data are imaginary.) The graph shows the result. What does the fluid added to dish 3 most likely have?",
     "options": [
       "Antibodies made by the infected cells",
       "Interferons made by the infected cells",
       "Phagocytes that destroy the virus",
-      "Weakened virus that acts as a vaccine"
+      "Weakened virus that acts as a vaccine in the dish"
     ],
     "answer": "Interferons made by the infected cells",
     "solutionSteps": [
@@ -192,7 +192,8 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "Y-shaped antibody of two heavy and two light chains joined by S–S bonds; line X cuts both arms above the bonds between the heavy chains; line Y cuts the stem below these bonds"
+    "diagramDescription": "Y-shaped antibody of two heavy and two light chains joined by S–S bonds; line X cuts both arms above the bonds between the heavy chains; line Y cuts the stem below these bonds",
+    "variantFamily": "HHD-antibody-pieces"
   },
   {
     "id": "C12B-LT-HHD-008",
@@ -205,7 +206,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A rabbit is injected with antigen A on day 0, and with antigens A and B together on day 40. In the graph, P is the level of antibodies against A, and Q the level of antibodies against B. After day 40, curve Q stays much lower than P because",
+    "questionText": "A rabbit is injected with antigen A on day 0, and with antigens A and B together on day 40. In the graph, P is the level of antibodies against A, and Q the level of antibodies against B. (The data are imaginary.) After day 40, curve Q stays much lower than P because",
     "options": [
       "antigen B is a weaker poison than antigen A.",
       "the antibodies against A destroy antigen B.",
@@ -232,13 +233,13 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A person infected with HIV for eight years has a normal number of B-lymphocytes. Yet he forms very few antibodies when he is given a vaccine. The best explanation is that",
     "options": [
       "he has too few helper T-cells to help his B-cells.",
       "his B-cells have been changed into macrophages.",
-      "his antibodies are used up in killing the virus.",
+      "his antibodies are all used up in killing the virus in his blood.",
       "HIV has destroyed the antigen in the vaccine."
     ],
     "answer": "he has too few helper T-cells to help his B-cells.",
@@ -260,7 +261,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "To find the cause of a boy's allergy, small doses of different substances are put into his skin. The graph shows the swelling at each spot after some minutes. Why are salt water and histamine also used?",
+    "questionText": "To find the cause of a boy's allergy, small doses of different substances are put into his skin. The graph shows the swelling at each spot after some minutes. (The data are imaginary.) Why are salt water and histamine also used?",
     "options": [
       "To treat the swelling caused by the dust mite",
       "To make the boy immune to the dust mite",
@@ -342,7 +343,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Two kinds of human cells, P and Q, are grown in similar dishes. The graph shows the number of cells. Which conclusion is correct?",
+    "questionText": "Two kinds of human cells, P and Q, are grown in similar dishes. The graph shows the number of cells. (The data are imaginary.) Which conclusion is correct?",
     "options": [
       "Q has lost contact inhibition; P has not.",
       "P has lost contact inhibition; Q has not.",
@@ -368,20 +369,20 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A CT scan shows a lump in the lung of a patient. The doctor wants to know whether the cells of the lump are cancerous. Which test should come next?",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The table shows the findings in four patients. (The data are imaginary.)\nPatient | CT scan | Cells of the tissue or blood under the microscope\nP | lump of 5 cm in the arm | like normal cells, all inside a covering\nQ | lump of 1 cm in the lung | abnormal, rapidly dividing cells among normal tissue\nR | lump of 3 cm in the neck | like normal cells, none in the tissue around\nS | no lump | very high count of abnormal white cells in blood and bone marrow\nWhich patients have cancer?",
     "options": [
-      "An MRI scan of the same lung",
-      "A blood test for antibodies to HIV",
-      "A biopsy of a piece of the lump",
-      "An X-ray of the chest from the side"
+      "P and R only",
+      "Q only",
+      "Q and S only",
+      "P, Q and R only"
     ],
-    "answer": "A biopsy of a piece of the lump",
+    "answer": "Q and S only",
     "solutionSteps": [
-      "[1 mark] CT, MRI and X-ray show the place and size of a lump. Whether its cells are cancerous is found by biopsy: a thin, stained piece of the tissue is examined under a microscope (histopathology). Correct option: (C)"
+      "[1 mark] The size of a lump, or its absence, does not decide; the cells do. Q has invading, rapidly dividing cells (malignant) and S has the increased cell counts of leukaemia. P and R have benign tumours that stay at their place. Correct option: (C)"
     ],
-    "finalAnswer": "A biopsy of a piece of the lump",
+    "finalAnswer": "Q and S only",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -396,18 +397,18 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A certain virus carries no cancer-causing gene of its own. When its DNA joins the DNA of a normal cell next to one particular gene of the cell, that gene becomes very active and the cell turns cancerous. The gene of the cell is",
+    "questionText": "A student compares four cultures of the same human cells. G is a gene of these cells. (The data are imaginary.)\nCulture | Treatment | Activity of gene G | Growth of cells\n1 | none | 1 | normal\n2 | viral DNA joined far from G | 1 | normal\n3 | viral DNA joined next to G | 40 | uncontrolled\n4 | X-rays that damaged the DNA near G; no virus | 35 | uncontrolled\nThe best description of gene G is",
     "options": [
-      "a viral oncogene.",
-      "a gene for an antibody.",
-      "a gene for interferon.",
-      "a proto-oncogene."
+      "a viral oncogene brought by the virus.",
+      "a gene that only infected cells have.",
+      "a gene that stops cells from dividing.",
+      "a proto-oncogene of the normal cell."
     ],
-    "answer": "a proto-oncogene.",
+    "answer": "a proto-oncogene of the normal cell.",
     "solutionSteps": [
-      "[1 mark] Normal cells have cellular oncogenes (c-onc) or proto-oncogenes, which can lead to oncogenic transformation when activated. It is not a viral oncogene, as it belongs to the cell. Correct option: (D)"
+      "[1 mark] Growth is uncontrolled whenever G is very active, with or without a virus (3 and 4), and G is present in the normal cells (1). It is a cellular or proto-oncogene, a normal gene that can cause cancer when activated. Correct option: (D)"
     ],
-    "finalAnswer": "a proto-oncogene.",
+    "finalAnswer": "a proto-oncogene of the normal cell.",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -422,10 +423,10 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the dose of a drug that a person needs to get the same feeling after some weeks of daily use. The best explanation for the change is that",
+    "questionText": "The graph shows the dose of a drug that a person needs to get the same feeling after some weeks of daily use. (The data are imaginary.) The best explanation for the change is that",
     "options": [
       "the receptors now respond only to higher doses.",
-      "the receptors now respond to much lower doses.",
+      "the receptors now respond even to much lower doses.",
       "the body now makes this drug on its own.",
       "the drug no longer reaches the receptors."
     ],
@@ -450,18 +451,18 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two runners have the same age and training, but one of them smokes. He becomes breathless much sooner. Which effect of smoking explains this directly?",
+    "questionText": "Two runners have equal amounts of haemoglobin. If no carbon monoxide were present, 100 mL of the blood of each could carry 20 mL of oxygen. In runner P, who does not smoke, 1% of the haemoglobin is bound to carbon monoxide; in runner Q, a smoker, 9% is. (The data are imaginary.) How much less oxygen can 100 mL of Q's blood carry than that of P?",
     "options": [
-      "Nicotine stops the adrenal glands from working.",
-      "Less oxygen is carried bound to haemoglobin.",
-      "Less carbon monoxide is present in the blood.",
-      "Nicotine makes the heart beat more slowly."
+      "0.8 mL",
+      "1.6 mL",
+      "1.8 mL",
+      "8.0 mL"
     ],
-    "answer": "Less oxygen is carried bound to haemoglobin.",
+    "answer": "1.6 mL",
     "solutionSteps": [
-      "[1 mark] Smoking increases the carbon monoxide content of blood and reduces the concentration of haembound oxygen, so the tissues get less oxygen. Correct option: (B)"
+      "[1 mark] Haemoglobin bound to carbon monoxide cannot carry oxygen. P: 20 × 0.99 = 19.8 mL; Q: 20 × 0.91 = 18.2 mL. The difference is 1.6 mL, one reason why Q becomes breathless sooner. Correct option: (B)"
     ],
-    "finalAnswer": "Less oxygen is carried bound to haemoglobin.",
+    "finalAnswer": "1.6 mL",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -474,20 +475,20 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A woman weightlifter shows a sudden increase in muscle bulk. Her voice has become deep, hair is growing on her face, and her menstrual cycles are abnormal. She has most likely misused",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "A sports body tests four male athletes twice, six months apart. The changes are given below. (The data are imaginary.)\nAthlete | Muscle mass | Sperm count | Urine passed in the last two days\nP | + 1 kg | no change | normal\nQ | + 9 kg | falls to one-fifth | normal\nR | no change | no change | three times the normal\nS | + 2 kg | no change | normal\nWhich athlete has most likely misused anabolic steroids, and which one diuretics?",
     "options": [
-      "cannabinoids.",
-      "diuretics.",
-      "anabolic steroids.",
-      "barbiturates."
+      "P and Q, in this order",
+      "R and Q, in this order",
+      "Q and R, in this order",
+      "S and R, in this order"
     ],
-    "answer": "anabolic steroids.",
+    "answer": "Q and R, in this order",
     "solutionSteps": [
-      "[1 mark] Increased muscle bulk with masculinisation, deepening of voice, facial hair and abnormal menstrual cycles are side effects of anabolic steroids in females. Correct option: (C)"
+      "[1 mark] Anabolic steroids increase muscle bulk and, in males, decrease sperm production: only Q shows both. Diuretics increase the output of urine: R. Correct option: (C)"
     ],
-    "finalAnswer": "anabolic steroids.",
+    "finalAnswer": "Q and R, in this order",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -506,7 +507,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "options": [
       "has yeast cells that kill the virus.",
       "has ready-made antibodies to the virus.",
-      "has live virus, but in a very small dose.",
+      "has the live virus, but only in a very small dose.",
       "has only an antigenic protein of the virus."
     ],
     "answer": "has only an antigenic protein of the virus.",
@@ -580,7 +581,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): A person who has only a common cold does not have alveoli filled with fluid.\nReason (R): The common cold spreads through droplets from the cough or sneezes of an infected person.",
+    "questionText": "Two patients, M and N, both have fever and cough. (The data are imaginary.)\nPatient | Nose | Alveoli of the lungs (X-ray) | Pathogen found\nM | blocked, running | clear | Rhino virus\nN | normal | filled with fluid | Haemophilus influenzae\nAssertion (A): If the illness becomes severe, the lips and finger nails of N, and not of M, may turn greyish-blue.\nReason (R): The pathogens of both M and N can pass to a healthy person in droplets from a cough.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -589,7 +590,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. But the alveoli are not affected because rhino viruses infect the nose and respiratory passage and not the lungs; the mode of spread is not the reason. Correct option: (B)"
+      "[1 mark] N has pneumonia: with fluid in the alveoli less oxygen enters the blood, so A is true. M has a common cold, which does not infect the lungs. R is true, but the way both spread does not explain a difference between them. Correct option: (B)"
     ],
     "finalAnswer": "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
@@ -606,7 +607,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): Removal of a benign tumour by surgery usually ends the problem.\nReason (R): Cells of a benign tumour travel in the blood and start new tumours in other organs.",
+    "questionText": "Two patients had a tumour removed by surgery. (The data are imaginary.)\nPatient | Size of the tumour | One year after surgery\nP | 6 cm | no tumour anywhere\nQ | 2 cm | tumours of the same kind of cells in liver and lungs\nAssertion (A): The tumour of Q was malignant, though it was smaller than that of P.\nReason (R): The larger a tumour is when it is found, the more likely it is that its cells have already spread, as the table shows.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -615,7 +616,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     ],
     "answer": "Assertion (A) is true but Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true, as benign tumours normally remain confined to their original location. R describes metastasis, a property of malignant tumours, so it is false. Correct option: (C)"
+      "[1 mark] Tumours of the same cells in other organs show metastasis, so the tumour of Q was malignant: A is true. R is false: in the table the larger tumour had not spread and the smaller one had. Correct option: (C)"
     ],
     "finalAnswer": "Assertion (A) is true but Reason (R) is false.",
     "isCompetencyBased": true,
@@ -630,9 +631,9 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Assertion (A): A student with HIV should be taught in a separate room so that the infection does not spread to others.\nReason (R): HIV is present in body fluids such as blood of an infected person.",
+    "questionText": "A health team followed people who were in close contact with persons having HIV for five years. (The data are imaginary.)\nKind of contact | People followed | People who became infected\nshared meals and a room | 120 | 0\nshared needles for drugs | 40 | 11\nAssertion (A): These data support the demand that a student with HIV should be kept out of the school hostel.\nReason (R): HIV passes from one person to another in body fluids such as blood.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
@@ -641,7 +642,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     ],
     "answer": "Assertion (A) is false but Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] HIV does not spread by mere touch or physical contact, so A is false; infected persons should not be isolated. R is true: it spreads only through body fluids. Correct option: (D)"
+      "[1 mark] None of the 120 people who shared meals and a room became infected, so the data go against the demand: A is false. R is true and agrees with the infections among those who shared needles. Correct option: (D)"
     ],
     "finalAnswer": "Assertion (A) is false but Reason (R) is true.",
     "isCompetencyBased": true,
@@ -658,7 +659,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a hostel, 14 of 60 students got typhoid within three weeks. The drinking water was tested and found safe. The cook felt perfectly well, but Salmonella typhi was found in his stools.\n(a) What is such a person called? How did he spread the disease? (1)\n(b) Write two steps the hostel should take at once. (1)",
+    "questionText": "In a hostel, 14 of 60 students got typhoid within three weeks. The drinking water was tested and found safe. The cook felt perfectly well, but Salmonella typhi was found in his stools. (The data are imaginary.)\n(a) What is such a person called? How did he spread the disease? (1)\n(b) Write two steps the hostel should take at once. (1)",
     "solutionSteps": [
       "[½ mark] (a) A carrier: he has and spreads the pathogen without being ill himself.",
       "[½ mark] The bacteria passed from him to the food he prepared, which the students ate.",
@@ -766,15 +767,15 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A baby one day old has antibodies against tetanus in its blood, though it has never been given any injection. Its mother was vaccinated against tetanus during the pregnancy.\n(a) How did the baby get these antibodies? Name this type of immunity. (1)\n(b) Why must the baby still be vaccinated against tetanus later? (1)",
+    "bloomSkill": "Analysing",
+    "questionText": "A baby has antibodies against tetanus at birth, though it has never been given any injection. Its mother was vaccinated during the pregnancy. The table shows the level in the baby's blood; the protective level is 10 units. (The data are imaginary.)\nAge (months) | 0 | 1 | 2 | 3 | 4\nAntibody level (units) | 60 | 30 | 15 | 7 | 3\n(a) Name the type of immunity the baby has. How do the data show that the baby is not making these antibodies itself? (1)\n(b) By what age should the first dose of the vaccine be given? Why will the vaccine protect for longer than the mother's antibodies? (1)",
     "solutionSteps": [
-      "[½ mark] (a) The mother's antibodies passed to the foetus through the placenta.",
-      "[½ mark] Passive immunity.",
-      "[½ mark] (b) Ready-made antibodies last only for a short time and the baby has formed no memory cells.",
-      "[½ mark] A vaccine gives active immunity: the baby makes its own antibodies and memory cells, which protect for long."
+      "[½ mark] (a) Passive immunity (antibodies received through the placenta).",
+      "[½ mark] The level is highest at birth and only falls, to about half every month; it never rises.",
+      "[½ mark] (b) By about two months, as the level goes below 10 units between the second and the third month.",
+      "[½ mark] The vaccine gives active immunity: the baby makes its own antibodies and memory cells."
     ],
-    "finalAnswer": "(a) Through the placenta; passive immunity (b) No memory; vaccination gives lasting active immunity.",
+    "finalAnswer": "(a) Passive immunity; the level only falls. (b) By about two months; active immunity has memory.",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper"
   },
@@ -899,7 +900,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The graph shows the rainfall and the number of dengue cases in a town from June to December. (The data are imaginary.)\n(a) Name the vector of dengue. Name one more disease that the same vector can spread. (1)\n(b) The rain is heaviest in July and August, but the cases are highest in September. Suggest a reason. (1)\n(c) In which months should the town work hardest to prevent dengue? Suggest one step for homes and one for the town. (1)",
+    "questionText": "The graph shows the rainfall and the number of dengue cases in a town from June to December. (The data are imaginary.)\n(a) Name the vector of dengue. Name one more disease that the same vector can spread. (1)\n(b) The rain is heaviest in July and August, but the cases are highest in September. Suggest a reason. (1)\n(c) In which months, before the peak, should the town work hardest to prevent dengue? Suggest one step for homes and one for the town. (1)",
     "solutionSteps": [
       "[½ mark] (a) Aedes mosquito.",
       "[½ mark] Chikungunya.",
@@ -948,7 +949,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The table shows the lymphocytes in the blood of two children who fall ill very often.\nChild | B-lymphocytes | T-lymphocytes\nP | absent | normal\nQ | normal | absent\n(a) Which child would reject a skin graft from an unrelated person? Give a reason. (1)\n(b) Both children have very few antibodies in the blood. Explain the reason in each child. (1)\n(c) In which child is the thymus likely to be defective? Explain. (1)",
+    "questionText": "The table shows the lymphocytes in the blood of two children who fall ill very often. (The data are imaginary.)\nChild | B-lymphocytes | T-lymphocytes\nP | absent | normal\nQ | normal | absent\n(a) Which child would reject a skin graft from an unrelated person? Give a reason. (1)\n(b) Both children have very few antibodies in the blood. Explain the reason in each child. (1)\n(c) In which child is the thymus likely to be defective? Explain. (1)",
     "solutionSteps": [
       "[½ mark] (a) Child P.",
       "[½ mark] Graft rejection is due to cell-mediated immunity, which needs T-lymphocytes; these are normal in P.",
@@ -1115,7 +1116,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Read the following passage and answer the questions that follow.\nThree drugs, L, M and N, act on Plasmodium at different stages of its life in the human body.\nDrug | Kills the parasite in\nL | liver cells\nM | red blood cells (dividing stages)\nN | red blood cells (gametocytes only)\nSporozoites injected by a mosquito reach the liver cells in less than an hour. The parasites stay there for about ten days before they attack the red blood cells.\n(a) Which drug would you give to a healthy person who has to spend one week in an area with malaria? Give a reason. (1)\n(b) A patient has chills and high fever today. Which drug will bring the fever down? Why will L not help him now? (1)\n(c) Drug N gives no relief to the patient who takes it, and yet it is useful to the village. Explain. (2)",
     "solutionSteps": [
@@ -1137,7 +1138,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Read the following passage and answer the questions that follow.\nThree drugs, L, M and N, act on Plasmodium at different stages of its life in the human body.\nDrug | Kills the parasite in\nL | liver cells\nM | red blood cells (dividing stages)\nN | red blood cells (gametocytes only)\nSporozoites injected by a mosquito reach the liver cells in less than an hour. The parasites stay there for about ten days before they attack the red blood cells.\n(a) Which drug would you give to a healthy person who has to spend one week in an area with malaria? Give a reason. (1)\n(b) A patient has chills and high fever today. Which drug will bring the fever down? Why will L not help him now? (1)\n(c) Scientists want to make a vaccine that brings about antibodies against sporozoites. Why must these antibodies be present in the blood before the mosquito bites? If the vaccine works, which symptoms will the person not get, and why? (2)",
     "solutionSteps": [
@@ -1209,7 +1210,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse.\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) What does graft 4 show about the immune response? Which cells are mainly responsible for rejection of the grafts, and what is this type of immunity called? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse. (The data are imaginary.)\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) What does graft 4 show about the immune response? Which cells are mainly responsible for rejection of the grafts, and what is this type of immunity called? (2)",
     "solutionSteps": [
       "[1 mark] (a) Mice of strain A are genetically alike, so the graft was recognised as 'self'.",
       "[1 mark] (b) After graft 2 the mouse had memory cells for the antigens of strain B; the second response was quicker and more intense.",
@@ -1234,7 +1235,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse.\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) A human patient needs a kidney. What two kinds of matching must be done before the transplant? Why will he have to take medicines even after good matching, and what is the danger of these medicines? (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse. (The data are imaginary.)\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) A human patient needs a kidney. What two kinds of matching must be done before the transplant? Why will he have to take medicines even after good matching, and what is the danger of these medicines? (2)",
     "solutionSteps": [
       "[1 mark] (a) Mice of strain A are genetically alike, so the graft was recognised as 'self'.",
       "[1 mark] (b) After graft 2 the mouse had memory cells for the antigens of strain B; the second response was quicker and more intense.",
@@ -1263,7 +1264,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "solutionSteps": [
       "[1 mark] (a) It is the control: it shows how many fall ill without a vaccine, for comparison.",
       "[1 mark] (b) By recombinant DNA technology: the gene for the antigenic protein is introduced into yeast, which then makes the protein.",
-      "[1 mark] Any two (½ each): it has no pathogen, so it cannot cause the disease; it can be produced on a large scale; so it is available to more people.",
+      "[1 mark] Any two (½ each): it has no pathogen, so it cannot cause the disease; it has only the pure antigen, so there is no need to handle the pathogen while making it; it can be produced on a large scale, so it is available to more people.",
       "[1 mark] (c) The vaccines generated memory B- and T-cells, which recognise the pathogen quickly and lead to a massive production of antibodies."
     ],
     "finalAnswer": "(a) Control (b) Recombinant DNA technology; no risk of infection, large scale (c) Memory cells",
@@ -1285,7 +1286,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "solutionSteps": [
       "[1 mark] (a) It is the control: it shows how many fall ill without a vaccine, for comparison.",
       "[1 mark] (b) By recombinant DNA technology: the gene for the antigenic protein is introduced into yeast, which then makes the protein.",
-      "[1 mark] Any two (½ each): it has no pathogen, so it cannot cause the disease; it can be produced on a large scale; so it is available to more people.",
+      "[1 mark] Any two (½ each): it has no pathogen, so it cannot cause the disease; it has only the pure antigen, so there is no need to handle the pathogen while making it; it can be produced on a large scale, so it is available to more people.",
       "[1 mark] (c) No. Active immunity is slow and takes time to give its full response; he needs preformed antibodies (and other treatment) for quick action."
     ],
     "finalAnswer": "(a) Control (b) Recombinant DNA technology; no risk of infection, large scale (c) No, active immunity is slow.",
@@ -1347,7 +1348,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q feels healthy in the ninth year and wants to stop the drugs. Advise him, with reasons. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. Other infections become common when this number falls below 200 per mm³. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q feels healthy in the ninth year and wants to stop the drugs. Advise him, with reasons. (2)",
     "solutionSteps": [
       "[1 mark] (a) HIV enters helper T-lymphocytes, replicates and produces progeny viruses, which attack other helper T-lymphocytes; this is repeated and their number decreases progressively.",
       "[1 mark] (b) In the seventh year (after about 6½ years), when the number fell below 200 per mm³; with so few helper T-cells the immune system could not fight infections that are otherwise overcome.",
@@ -1358,7 +1359,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "helper T-lymphocytes per mm³ against years after infection: P 1000, 760, 620, 400 at year 4, 230 at 6, 160 at 7, 60 at 9; Q similar up to 380 at year 4, when drugs are started, then 530 at 6 and 620 at 9; a line at 200 marks the level below which other infections are common"
+    "diagramDescription": "helper T-lymphocytes per mm³ against years after infection: P 1000, 760, 620, 400 at year 4, 230 at 6, 160 at 7, 60 at 9; Q similar up to 380 at year 4, when drugs are started, then 530 at 6 and 620 at 9"
   },
   {
     "id": "C12B-LT-HHD-050B",
@@ -1371,7 +1372,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q wants to know whether he can pass on the virus to others now, and what he should do. Answer him, giving two precautions. (2)",
+    "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. Other infections become common when this number falls below 200 per mm³. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q wants to know whether he can pass on the virus to others now, and what he should do. Answer him, giving two precautions. (2)",
     "solutionSteps": [
       "[1 mark] (a) HIV enters helper T-lymphocytes, replicates and produces progeny viruses, which attack other helper T-lymphocytes; this is repeated and their number decreases progressively.",
       "[1 mark] (b) In the seventh year (after about 6½ years), when the number fell below 200 per mm³; with so few helper T-cells the immune system could not fight infections that are otherwise overcome.",
@@ -1382,7 +1383,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
     "requiresDiagram": true,
-    "diagramDescription": "helper T-lymphocytes per mm³ against years after infection: P 1000, 760, 620, 400 at year 4, 230 at 6, 160 at 7, 60 at 9; Q similar up to 380 at year 4, when drugs are started, then 530 at 6 and 620 at 9; a line at 200 marks the level below which other infections are common"
+    "diagramDescription": "helper T-lymphocytes per mm³ against years after infection: P 1000, 760, 620, 400 at year 4, 230 at 6, 160 at 7, 60 at 9; Q similar up to 380 at year 4, when drugs are started, then 530 at 6 and 620 at 9"
   },
   {
     "id": "C12B-LT-HHD-051A",
@@ -1399,8 +1400,8 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "solutionSteps": [
       "[1 mark] (a) Drug K: it kills nearly as many tumour cells as J (88% against 92%) but far fewer normal dividing cells (12% against 55%); L kills too few tumour cells.",
       "[1 mark] (b) J kills 55% of the normal cells that divide often: loss of hair root cells makes the hair fall, and loss of bone marrow cells lowers the formation of red blood cells.",
-      "[1 mark] (c) Surgery: the tumour is removed from the body.",
-      "[1 mark] Radiotherapy: tumour cells are irradiated lethally, with care of the normal tissue around / immunotherapy: α-interferon activates the immune system to destroy the tumour (any one)."
+      "[1 mark] (c) Any two approaches with their action, 1 mark each. Surgery: the tumour is removed from the body. Radiotherapy: tumour cells are irradiated lethally, with care of the normal tissue around. Immunotherapy: α-interferon activates the immune system to destroy the tumour.",
+      "[1 mark] The second approach from this list, with its action."
     ],
     "finalAnswer": "(a) K (b) J also kills dividing cells of hair roots and bone marrow. (c) Surgery, radiotherapy or immunotherapy",
     "isCompetencyBased": true,
@@ -1579,7 +1580,7 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Five patients come to a health centre on the same day.\nPatient | Findings\nP | fever of 39–40 °C for eight days, stomach pain, constipation; Widal test positive\nQ | fever, chills and cough; lips and finger nails greyish-blue; alveoli filled with fluid\nR | dry, scaly, itching patches between the toes; shares socks and towels in a hostel\nS | chills and high fever on every third day; lives near a swamp\nT | muscular pain, anaemia, blockage of the intestinal passage; often eats unwashed vegetables\nFor each patient, name the disease with its pathogen (scientific name or genus), and state how the pathogen most likely reached the patient.",
+    "questionText": "Five patients come to a health centre on the same day. (The data are imaginary.)\nPatient | Findings\nP | fever of 39–40 °C for eight days, stomach pain, constipation; Widal test positive\nQ | fever, chills and cough; lips and finger nails greyish-blue; alveoli filled with fluid\nR | dry, scaly, itching patches between the toes; shares socks and towels in a hostel\nS | chills and high fever on every third day; lives near a swamp\nT | muscular pain, anaemia, blockage of the intestinal passage; often eats unwashed vegetables\nFor each patient, name the disease with its pathogen (scientific name or genus), and state how the pathogen most likely reached the patient.",
     "solutionSteps": [
       "[1 mark] P: typhoid, Salmonella typhi (½); through contaminated food and water (½).",
       "[1 mark] Q: pneumonia, Streptococcus pneumoniae or Haemophilus influenzae (½); by inhaling droplets/aerosols from an infected person or sharing glasses and utensils (½).",
@@ -1628,18 +1629,19 @@ export const C12B_HUMAN_HEALTH_AND_DISEASES_AUTHORED: C12BRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "(a) Draw a labelled diagram of an antibody molecule. (2)\n(b) A chemical breaks all the S–S bonds of an antibody. How many separate polypeptide chains will be formed, and of what kinds? (1)\n(c) When antibodies are mixed with the bacteria they are specific to, the bacteria are often seen joined in clumps. Explain this with the help of the structure of the molecule. (1)\n(d) A person has plenty of antibodies against the typhoid bacterium. Why do these not protect him from pneumonia? (1)",
+    "questionText": "A student studies an antibody that is specific to a bacterium S. The mass of one antibody molecule is 150 units. (The data are imaginary.)\nTest | Result\n1. All S–S bonds are broken | only two kinds of chains are found, of 25 and 50 units, in equal numbers\n2. Whole antibody is mixed with bacteria S | the bacteria join in clumps\n3. Single arms, cut from the antibody, are mixed with bacteria S | they bind to the bacteria, but no clumps form\n4. Whole antibody is mixed with another bacterium, T | no binding\n(a) How many chains of each kind does one molecule have? Show your working. (1)\n(b) Draw a labelled diagram of the molecule to show these chains and its antigen-binding sites. Mark with an arrow a place where a single cut across the molecule would leave both binding sites on one piece. (2)\n(c) Explain the difference between the results of tests 2 and 3. (1)\n(d) What does test 4 show? A person with this antibody is infected by T. Will the antibody help him? (1)",
     "solutionSteps": [
-      "[1 mark] (a) Diagram: Y-shaped molecule of two longer and two shorter chains, the shorter ones along the arms, with S–S bonds between light and heavy chains and between the two heavy chains.",
-      "[1 mark] Labels: antigen-binding sites (at the tips of both arms), light chain, heavy chain, disulfide (S–S) bonds.",
-      "[1 mark] (b) Four chains: two light (small) and two heavy (longer) chains, as an antibody is H₂L₂.",
-      "[1 mark] (c) Each antibody has two antigen-binding sites, so one molecule can hold two bacteria at the same time; many such links join the bacteria into clumps.",
-      "[1 mark] (d) Acquired immunity is pathogen specific: the antigen-binding sites fit the antigens of Salmonella typhi, not those of Streptococcus pneumoniae or Haemophilus influenzae."
+      "[1 mark] (a) Equal numbers of 25 and 50 make 150 only as (2 × 25) + (2 × 50): two light chains and two heavy chains (H₂L₂).",
+      "[1 mark] (b) Diagram: Y-shaped molecule of two long heavy chains and two short light chains along the arms, joined by S–S bonds; an arrow at the stem, below the S–S bonds between the heavy chains.",
+      "[1 mark] Labels: heavy chain, light chain, antigen-binding sites (at the tips of both arms), S–S bonds, place of the cut.",
+      "[1 mark] (c) A whole antibody has two binding sites, so it can hold two bacteria and link them into clumps; a single arm has only one site and cannot link two bacteria.",
+      "[1 mark] (d) The antibody is specific to the antigen of S; it does not bind to T, so it will not help him against T."
     ],
-    "finalAnswer": "(a) Y-shaped H₂L₂ molecule (b) Four chains: two heavy, two light (c) Two binding sites link two bacteria. (d) Binding is specific to the antigen.",
+    "finalAnswer": "(a) Two light and two heavy chains (b) Y-shaped molecule, cut in the stem below the S–S bonds of the heavy chains (c) Two sites link bacteria, one site cannot. (d) Specific to S; no help against T",
     "isCompetencyBased": true,
     "sourcePaper": "LazyTopper",
-    "solutionFigureSpec": "Y-shaped antibody molecule: two long heavy chains forming the stem and the inner sides of both arms; one short light chain along the outer side of each arm; S–S bonds between each light and heavy chain and two S–S bonds between the heavy chains at the hinge; antigen-binding sites at the tips of both arms; labels: antigen-binding site, light chain, heavy chain, disulfide bond (S–S)."
+    "solutionFigureSpec": "Y-shaped antibody molecule: two long heavy chains forming the stem and the inner sides of both arms; one short light chain along the outer side of each arm; S–S bonds between each light and heavy chain and two S–S bonds between the heavy chains at the hinge; antigen-binding sites at the tips of both arms; an arrow marks the cut across the stem below the S–S bonds between the heavy chains; labels: antigen-binding site, light chain, heavy chain, disulfide bond (S–S), place of the cut.",
+    "variantFamily": "HHD-antibody-pieces"
   },
   {
     "id": "C12B-LT-HHD-058",
