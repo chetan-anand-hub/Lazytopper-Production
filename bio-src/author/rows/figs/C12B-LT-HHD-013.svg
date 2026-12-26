@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="282" viewBox="0 0 420 282" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Growth of two kinds of cells in dishes</title>
+<desc>Line graph of the number of cells against days. Culture P rises and becomes level at 10 units on day 6, when a dashed line marks the dish as covered by one layer. Culture Q goes on rising to 38 units on day 12.</desc>
+<rect width="420" height="282" fill="#ffffff"/>
+<line x1="58" y1="226" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="177" x2="392" y2="177" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="177" x2="62" y2="177" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="128" x2="392" y2="128" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="128" x2="62" y2="128" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="79" x2="392" y2="79" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="79" x2="62" y2="79" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="30" x2="392" y2="30" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="30" x2="62" y2="30" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="62" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="117" y1="226" x2="117" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="172" y1="226" x2="172" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="227" y1="226" x2="227" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="282" y1="226" x2="282" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="337" y1="226" x2="337" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="226" x2="392" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="406" y2="226" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 226 L 398.7 222.74 L 398.7 229.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="226" x2="62" y2="16" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 16 L 58.74 23.3 L 65.26 23.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 223.55 L 64.75 223.19 L 67.5 222.85 L 70.25 222.51 L 73 222.19 L 75.75 221.88 L 78.5 221.56 L 81.25 221.25 L 84 220.94 L 86.75 220.63 L 89.5 220.31 L 92.25 219.98 L 95 219.64 L 97.75 219.29 L 100.5 218.92 L 103.25 218.53 L 106 218.12 L 108.75 217.68 L 111.5 217.22 L 114.25 216.72 L 117 216.2 L 119.75 215.61 L 122.5 214.91 L 125.25 214.13 L 128 213.27 L 130.75 212.34 L 133.5 211.34 L 136.25 210.29 L 139 209.19 L 141.75 208.06 L 144.5 206.89 L 147.25 205.71 L 150 204.52 L 152.75 203.32 L 155.5 202.13 L 158.25 200.96 L 161 199.81 L 163.75 198.69 L 166.5 197.61 L 169.25 196.59 L 172 195.62 L 174.75 194.66 L 177.5 193.67 L 180.25 192.65 L 183 191.6 L 185.75 190.54 L 188.5 189.48 L 191.25 188.42 L 194 187.37 L 196.75 186.34 L 199.5 185.33 L 202.25 184.36 L 205 183.43 L 207.75 182.55 L 210.5 181.73 L 213.25 180.98 L 216 180.3 L 218.75 179.7 L 221.5 179.19 L 224.25 178.78 L 227 178.47 L 229.75 178.23 L 232.5 178 L 235.25 177.78 L 238 177.59 L 240.75 177.42 L 243.5 177.28 L 246.25 177.16 L 249 177.07 L 251.75 177.02 L 254.5 177 L 257.25 177 L 260 177 L 262.75 177 L 265.5 177 L 268.25 177 L 271 177 L 273.75 177 L 276.5 177 L 279.25 177 L 282 177 L 284.75 177 L 287.5 177 L 290.25 177 L 293 177 L 295.75 177 L 298.5 177 L 301.25 177 L 304 177 L 306.75 177 L 309.5 177 L 312.25 177 L 315 177 L 317.75 177 L 320.5 177 L 323.25 177 L 326 177 L 328.75 177 L 331.5 177 L 334.25 177 L 337 177 L 339.75 177 L 342.5 177 L 345.25 177 L 348 177 L 350.75 177 L 353.5 177 L 356.25 177 L 359 177 L 361.75 177 L 364.5 177 L 367.25 177 L 370 177 L 372.75 177 L 375.5 177 L 378.25 177 L 381 177 L 383.75 177 L 386.5 177 L 389.25 177 L 392 177" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 62 223.55 L 64.75 223.14 L 67.5 222.75 L 70.25 222.38 L 73 222.01 L 75.75 221.65 L 78.5 221.3 L 81.25 220.95 L 84 220.6 L 86.75 220.24 L 89.5 219.88 L 92.25 219.51 L 95 219.12 L 97.75 218.72 L 100.5 218.3 L 103.25 217.86 L 106 217.39 L 108.75 216.9 L 111.5 216.37 L 114.25 215.82 L 117 215.22 L 119.75 214.56 L 122.5 213.8 L 125.25 212.96 L 128 212.04 L 130.75 211.04 L 133.5 209.98 L 136.25 208.85 L 139 207.68 L 141.75 206.45 L 144.5 205.19 L 147.25 203.89 L 150 202.56 L 152.75 201.21 L 155.5 199.85 L 158.25 198.47 L 161 197.1 L 163.75 195.73 L 166.5 194.36 L 169.25 193.02 L 172 191.7 L 174.75 190.39 L 177.5 189.06 L 180.25 187.72 L 183 186.37 L 185.75 185.01 L 188.5 183.62 L 191.25 182.23 L 194 180.81 L 196.75 179.38 L 199.5 177.93 L 202.25 176.47 L 205 174.98 L 207.75 173.47 L 210.5 171.94 L 213.25 170.39 L 216 168.82 L 218.75 167.23 L 221.5 165.61 L 224.25 163.97 L 227 162.3 L 229.75 160.6 L 232.5 158.85 L 235.25 157.07 L 238 155.25 L 240.75 153.4 L 243.5 151.51 L 246.25 149.59 L 249 147.65 L 251.75 145.68 L 254.5 143.69 L 257.25 141.68 L 260 139.65 L 262.75 137.61 L 265.5 135.55 L 268.25 133.49 L 271 131.41 L 273.75 129.34 L 276.5 127.26 L 279.25 125.18 L 282 123.1 L 284.75 121.01 L 287.5 118.88 L 290.25 116.72 L 293 114.53 L 295.75 112.32 L 298.5 110.09 L 301.25 107.84 L 304 105.58 L 306.75 103.32 L 309.5 101.05 L 312.25 98.78 L 315 96.52 L 317.75 94.26 L 320.5 92.01 L 323.25 89.78 L 326 87.57 L 328.75 85.38 L 331.5 83.22 L 334.25 81.09 L 337 79 L 339.75 76.94 L 342.5 74.89 L 345.25 72.87 L 348 70.86 L 350.75 68.88 L 353.5 66.9 L 356.25 64.94 L 359 62.99 L 361.75 61.05 L 364.5 59.11 L 367.25 57.18 L 370 55.26 L 372.75 53.34 L 375.5 51.41 L 378.25 49.49 L 381 47.57 L 383.75 45.64 L 386.5 43.7 L 389.25 41.75 L 392 39.8" fill="none" stroke="#111111" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="62" y1="177" x2="392" y2="177" stroke="#555555" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/>
+<text x="55" y="230.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="181.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="55" y="132.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="55" y="83.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="55" y="34.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="62" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="117" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="172" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="227" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="282" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="337" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="392" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">12</text>
+<text x="227" y="262" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Days in culture</text>
+<text x="18" y="128" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 128)">Number of cells (× 10⁵)</text>
+<text x="364.5" y="194" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="316.5" y="82.8" font-size="13" text-anchor="end" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="70.25" y="170" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">one layer covers the dish</text>
+</svg>

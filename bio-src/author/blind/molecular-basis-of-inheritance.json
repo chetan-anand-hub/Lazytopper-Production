@@ -1,0 +1,605 @@
+[
+ {
+  "id": "C12B-LT-MBI-001",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the base composition of nucleic acid samples taken from four sources. Sample S has uracil in place of thymine. Which sample is most likely to be single-stranded DNA?",
+  "options": [
+   "Sample P",
+   "Sample Q",
+   "Sample R",
+   "Sample S"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-001.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-002",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four DNA fragments W, X, Y and Z are each 50 base pairs long and differ only in base composition. They contain 10, 18, 25 and 36 G–C pairs, but not in this order. The temperature at which the two strands of each fragment separate is: W 71 °C, X 78 °C, Y 64 °C and Z 85 °C. How many hydrogen bonds hold the two strands of fragment X together?",
+  "options": [
+   "110",
+   "118",
+   "125",
+   "136"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-003",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A student treats chromatin with a small amount of an enzyme that can cut DNA only where it is not wrapped around protein. The DNA is then freed from protein and run on a gel. The result is shown in the figure. The best explanation of the bands is that",
+  "options": [
+   "the cuts fall between nucleosomes, each holding about 200 bp of DNA.",
+   "the enzyme cuts only at a base sequence repeated in every gene.",
+   "the DNA of each chromosome is 200, 400, 600 or 800 bp long.",
+   "histone proteins of four different sizes move along with the DNA."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-003.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-004",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A student mixes an extract of heat-killed S strain cells of Streptococcus pneumoniae with live R strain cells and counts the smooth (S) colonies formed. The extract is first treated with one enzyme, as shown in the graph. If the extract is treated with protease and RNase together, the number of smooth colonies is expected to be",
+  "options": [
+   "zero",
+   "about 25",
+   "about 50",
+   "about 100"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-004.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-005",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "E. coli cells with only ¹⁵N in their DNA are allowed to divide once in a medium with ¹⁴NH₄Cl. The figure shows a reference tube and four possible results P to S after centrifugation in caesium chloride. If DNA replication were conservative (both parent strands staying together), the result would be",
+  "options": [
+   "tube P",
+   "tube Q",
+   "tube R",
+   "tube S"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-005.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-006",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A bacterium grown for many generations in ¹⁵NH₄Cl divides every 30 minutes. It is moved to a medium with ¹⁴NH₄Cl. After some time its DNA is found to have hybrid and light molecules in the ratio 1 : 3. For how long did it grow in the new medium?",
+  "options": [
+   "30 minutes",
+   "60 minutes",
+   "90 minutes",
+   "120 minutes"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-007",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows DNA being copied in both directions from one origin of replication. Dashed lines 1 to 4 are the regions where new DNA is made. In which two regions is the new DNA made in short fragments?",
+  "options": [
+   "1 and 2",
+   "1 and 4",
+   "2 and 3",
+   "3 and 4"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-007.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-008",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In the transcription unit shown in the figure, the RNA polymerase binds at the right-hand end. Which option gives the template strand and the direction in which the RNA polymerase moves?",
+  "options": [
+   "Strand 2; left to right",
+   "Strand 2; right to left",
+   "Strand 1; left to right",
+   "Strand 1; right to left"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-008.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-009",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a mutant of E. coli the σ (sigma) factor works at 30 °C but cannot join RNA polymerase at 42 °C. The other proteins of the cell are normal at both temperatures. What happens to transcription just after a culture is moved from 30 °C to 42 °C?",
+  "options": [
+   "RNA chains already begun are completed, but no new chains are begun.",
+   "New RNA chains are begun, but none of them can be lengthened.",
+   "RNA chains are begun and lengthened, but they are never released.",
+   "All the RNA chains being made stop growing at the same moment."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-010",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A toxin from a mushroom slows the three RNA polymerases of a human cell to different degrees, as shown in the graph. In a cell with the toxin at concentration X, which of these RNAs is still made at the normal rate?",
+  "options": [
+   "hnRNA",
+   "tRNA",
+   "5S rRNA",
+   "28S rRNA"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-010.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-011",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A mature mRNA is mixed with the template strand of its own gene, and the two pair wherever their bases match. The figure shows the result. The gene has",
+  "options": [
+   "3 introns and 4 exons.",
+   "3 exons and 2 introns.",
+   "3 introns and 3 exons.",
+   "4 introns and 3 exons."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-011.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-012",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a cell-free system, ribosomes can start translating an artificial mRNA at any base. A student adds the RNA UUCUUCUUCUUC…, in which UUC is repeated many times. (UUC codes for phenylalanine, UCU for serine and CUU for leucine.) What polypeptides will be made?",
+  "options": [
+   "One kind, with the three amino acids in turn",
+   "Two kinds, each with two of the amino acids",
+   "Three kinds, each with only one amino acid",
+   "Three kinds, each with all three amino acids"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-013",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A cell has several genes for the tRNA that carries tyrosine. In one of them a mutation changes the anticodon from 3′-AUG-5′ to 3′-AUC-5′, but the tRNA is still charged with tyrosine. What is the likely result?",
+  "options": [
+   "Tyrosine will not be added to any polypeptide of the cell.",
+   "Some polypeptides will be longer than normal.",
+   "Some mRNAs will be translated starting from UAG.",
+   "All polypeptides will end at the first tyrosine codon."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-014",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "In a laboratory, cysteine already joined to its tRNA is changed chemically into alanine. The tRNA itself is not changed. When this charged tRNA is used in translation, the polypeptide will have",
+  "options": [
+   "cysteine at the places meant for cysteine.",
+   "cysteine at the places meant for alanine.",
+   "no amino acid at the places meant for cysteine.",
+   "alanine at the places meant for cysteine."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-015",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the amount of β-galactosidase in three strains of E. coli grown without and with lactose. The z gene of all three strains is normal. What change in strain Q best explains its result?",
+  "options": [
+   "Its repressor cannot bind to the operator.",
+   "Its repressor cannot bind to the inducer.",
+   "Its i gene makes no repressor at all.",
+   "Its operator has been lost from the DNA."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-015.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-016",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Compound M can bind to the lac repressor and inactivate it, but β-galactosidase cannot break it down. E. coli cells growing without glucose or lactose are given a fixed amount of M. The lac operon of these cells will",
+  "options": [
+   "stay switched on as long as M is present.",
+   "switch on, and then off as M is digested.",
+   "stay switched off, as M is not a sugar.",
+   "stay switched off, as no lactose is present."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-017",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Four overlapping fragments of a DNA strand were sequenced, all read from 5′ to 3′:\nP: CCTAAGTG\nQ: GGATTCAG\nR: AGTGTTAC\nS: TCAGCCTA\nWhat is their correct order in the DNA, from 5′ to 3′?",
+  "options": [
+   "P – R – Q – S",
+   "Q – P – S – R",
+   "S – P – R – Q",
+   "Q – S – P – R"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-018",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table gives the share of charged amino acids in four proteins of a cell.\nProtein | Lysine + arginine (%) | Aspartic acid + glutamic acid (%)\nP | 4 | 25\nQ | 27 | 5\nR | 10 | 11\nS | 6 | 7\nWhich protein is best suited to form the core around which DNA is wound?",
+  "options": [
+   "P",
+   "Q",
+   "R",
+   "S"
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-019",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A stain at the place of a crime has the blood of the victim and of one other person. The figure shows the DNA fingerprints of the stain, the victim and three suspects. Whose blood can be mixed with the victim's in the stain?",
+  "options": [
+   "Suspect 1 only",
+   "Suspect 2 only",
+   "Suspect 3 only",
+   "Suspects 1 and 2 both"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-019.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-020",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The total DNA of a mammal is spun in a density gradient. The graph shows the result. DNA with more G–C pairs is denser. Peak R is most likely to be",
+  "options": [
+   "satellite DNA that is rich in G : C pairs.",
+   "satellite DNA that is rich in A : T pairs.",
+   "the bulk DNA with most of the genes.",
+   "hybrid DNA formed during replication."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-020.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-021",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): Any single-base change in the codon UGG of an mRNA changes the polypeptide that is made from it.\nReason (R): UGG is the only codon that stands for the amino acid tryptophan.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-022",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): If the operator of the lac operon is deleted, E. coli makes β-galactosidase even in a medium without lactose.\nReason (R): RNA polymerase must bind to the operator to begin transcription of the structural genes.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-023",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): DNA from a person's hair follicle and from the same person's saliva gives the same DNA fingerprint.\nReason (R): VNTR sequences do not normally code for any protein.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-024",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): In a cell that has no working DNA ligase, the new strand made on the template with 3′ → 5′ polarity is left in short pieces.\nReason (R): DNA polymerase can add nucleotides only in the 5′ → 3′ direction.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-MBI-025",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Two nucleic acids P and Q, one DNA and one RNA, are kept in mild alkali. The graph shows the percentage of molecules that remain intact.\n(a) Which curve belongs to RNA? Give the structural reason for its behaviour. (1)\n(b) Which of the two would you choose to store information that must last for the life of a cell? Justify your choice from the graph. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-025.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-026",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The figure shows a primary transcript (hnRNA) of a eukaryotic gene.\n(a) What will be the length of the RNA after splicing, before a cap and a tail are added? (1)\n(b) How many amino acids will the polypeptide have when it is first made? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-026.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-027",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The origin of replication of a bacterium was found to have 68% A–T pairs, while its whole DNA has 48%. (The data are imaginary.)\n(a) How does this help replication to begin there? (1)\n(b) Once opened at the origin, why is the DNA not separated along its whole length at one time? (1)"
+ },
+ {
+  "id": "C12B-LT-MBI-028",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A student wants to copy a DNA template in a test tube. She adds the template, a short primer to start on, DNA-dependent DNA polymerase, and the deoxyribonucleotides dAMP, dGMP, dCMP and dTMP. No new DNA is made. When she replaces the four nucleotides with dATP, dGTP, dCTP and dTTP, DNA is made. Give two reasons why the second set works, and state what the result tells about the cost of replication to a cell."
+ },
+ {
+  "id": "C12B-LT-MBI-029",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The figure shows the nuclei of two cells, P and R, of the same person after staining. Gene G codes for an enzyme.\n(a) In which cell will the mRNA of gene G be found? Give a reason. (1)\n(b) Is gene G missing or changed in the other cell? Explain. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-029.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-030",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Equal amounts of four kinds of mRNA for the same polypeptide were given to ribosomes with all the materials for translation. The graph shows the amount of polypeptide made.\n(a) What do the second and third bars together show about the UTRs? (1)\n(b) Why is no polypeptide made in the fourth case though the mRNA has both its UTRs? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-030.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-031",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A normal strain of E. coli and a mutant strain that always makes the three lac enzymes were grown separately. The table shows the time each strain takes to double in number. (The data are imaginary.)\nMedium | Normal strain | Mutant strain\nGlucose only | 20 min | 24 min\nLactose only | 27 min | 27 min\n(a) Why does the mutant grow more slowly than the normal strain in glucose, but not in lactose? (1)\n(b) What advantage of an operon does this show? (1)"
+ },
+ {
+  "id": "C12B-LT-MBI-032",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The human genome has 3164.7 million base pairs. It was estimated to have 30,000 genes, with an average gene of 3000 bases.\n(a) Calculate the percentage of the genome occupied by genes. (1)\n(b) Less than 2 per cent of the genome codes for proteins. Why is this value lower than your answer in (a)? (1)"
+ },
+ {
+  "id": "C12B-LT-MBI-033",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The figure shows one VNTR locus on the two homologous chromosomes of a woman. A restriction enzyme cuts at the arrows.\n(a) Find the lengths of the two fragments that the VNTR probe will bind. (1)\n(b) Which of the two will move farther in the gel? Why are there two bands for one locus? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-033.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-034",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "Two viruses have RNA as their genetic material. In virus V1 new RNA is copied directly from RNA. Virus V2 first makes DNA from its RNA. A drug blocks the enzyme that makes DNA on an RNA template.\n(a) Name this enzyme and state which virus the drug can stop. (1)\n(b) Show the flow of information in V2 up to protein, and say how it differs from the central dogma proposed by Crick. (1)"
+ },
+ {
+  "id": "C12B-LT-MBI-035",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Part of an mRNA of a bacterium reads: 5′-AUG GCU CAC GUU GAA UAA-3′\nIn mutant 1 the fourth base (G) is lost. In mutant 2 the same base is lost and, in addition, one U is inserted just after the AC of the third codon. Codons: AUG Met; GCU Ala; CAC His; GUU Val; GAA Glu; CUC Leu; UUG Leu; ACG Thr; ACU Thr; AAU Asn; UAA stop.\n(a) Write the amino acid sequences made by the normal mRNA and by mutant 1. (1)\n(b) Write the sequence made by mutant 2. Why is it closer to the normal one than that of mutant 1? (1)\n(c) What would be the effect if all three bases of GCU were lost? (1)"
+ },
+ {
+  "id": "C12B-LT-MBI-036",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "E. coli cells with ¹⁵N DNA were moved to a medium with ¹⁴NH₄Cl. The graph shows the hybrid DNA as a percentage of all the DNA in each generation.\n(a) What percentage of the DNA will be light (¹⁴N) after 5 generations? (1)\n(b) Why does the percentage of hybrid DNA fall in each generation but never become zero? (1)\n(c) How would the value at generation 1 differ if replication were conservative? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-036.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-037",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The figure represents a stretch of E. coli DNA as seen under an electron microscope.\n(a) In which direction, X to Y or Y to X, is the RNA polymerase moving? Give the evidence. (1)\n(b) Name the two processes going on together on this stretch. (1)\n(c) Would you see the same picture in the nucleus of a liver cell? Explain. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-037.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-038",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A student puts a human gene, cut directly from chromosomal DNA, into E. coli with a bacterial promoter. The bacteria make its RNA but not the correct protein. When DNA copied from the mature mRNA of the same gene is used, the correct protein is made.\n(a) Why was the first protein wrong? (1)\n(b) Why did the second DNA work? (1)\n(c) What does the success of the second trial show about the genetic code? (1)"
+ },
+ {
+  "id": "C12B-LT-MBI-039",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A student plans an experiment with Streptococcus pneumoniae and mice, on the lines of Griffith's work:\nSet | Injected into mice\n1 | Heat-killed R strain + live S strain\n2 | Heat-killed S strain + heat-killed R strain\n3 | Heat-killed S strain treated with DNase + live R strain\nPredict, with a reason in each case, whether the mice in sets 1, 2 and 3 will live or die."
+ },
+ {
+  "id": "C12B-LT-MBI-040",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A normal polypeptide has 146 amino acids. The table shows the same polypeptide in three patients. In each patient the change in the DNA is at one place only.\nPatient | Number of amino acids | Difference from normal\nP | 146 | the 40th amino acid is different\nQ | 60 | the first 60 amino acids are normal\nR | 145 | the 72nd amino acid is missing, the rest are normal\nName the most likely change in the gene in each patient and explain how it gives this result."
+ },
+ {
+  "id": "C12B-LT-MBI-041",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the amount of β-galactosidase in E. coli cells growing without glucose. Lactose was added at 10 minutes and removed at 40 minutes.\n(a) The amount is very low before 10 minutes but not zero. Of what use is this to the cell? (1)\n(b) Explain the rise between 10 and 40 minutes. (1)\n(c) Why is no more enzyme made after 40 minutes? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-041.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-042",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the products of gene H in four tissues of a mammal. All four tissues have a normal gene H, but only tissue K makes its polypeptide. At which level is the expression of gene H stopped in each of the tissues L, M and N? Give the evidence from the graph.",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-042.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-043",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Two populations X and Y of a rare wild goat live in separate valleys. The figure shows the VNTR bands of five animals of each population, all obtained with the same probe. (The data are imaginary.)\n(a) Which population has the greater genetic diversity? Give the evidence. (1)\n(b) Why were repeated sequences and not a gene for an enzyme used for this comparison? (1)\n(c) Name the type of variation studied here and say how it arises. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-043.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-044",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Two viruses V1 and V2 infect the same animal. One has DNA and the other RNA as its genetic material. The graph shows the number of base changes found in their genomes as they spread. (The data are imaginary.)\n(a) Which of them is more likely to have an RNA genome? Give a reason. (1)\n(b) Use the graph to find how many times faster this virus changes in 12 months. (1)\n(c) How can fast change be of advantage to a virus, and why is slow change better for its host's own genetic material? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-044.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-045A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nMany antibiotics act on the translation machinery of bacteria. A student studies three such compounds, X, Y and Z, in a mixture that has ribosomes, mRNA, charged tRNAs and all other materials for translation. She records what she finds in each case:\nCompound | Observation\nX | mRNA and the small subunits of ribosomes are found free, apart from each other\nY | two charged tRNAs are in place on each ribosome, but their amino acids are not joined\nZ | complete polypeptides are made, but they stay attached to the ribosomes\n(a) Which stage of translation is stopped by X? (1)\n(b) Which molecule of the ribosome is most likely to be blocked by Y? Give its function. (1)\n(c) What normally happens when a ribosome reaches a stop codon? Which step of this is stopped by Z? (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-045B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nMany antibiotics act on the translation machinery of bacteria. A student studies three such compounds, X, Y and Z, in a mixture that has ribosomes, mRNA, charged tRNAs and all other materials for translation. She records what she finds in each case:\nCompound | Observation\nX | mRNA and the small subunits of ribosomes are found free, apart from each other\nY | two charged tRNAs are in place on each ribosome, but their amino acids are not joined\nZ | complete polypeptides are made, but they stay attached to the ribosomes\n(a) Which stage of translation is stopped by X? (1)\n(b) Which molecule of the ribosome is most likely to be blocked by Y? Give its function. (1)\n(c) A fourth compound stops the charging of tRNA. State what charging of tRNA is, and why translation would stop though mRNA and ribosomes are normal. (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-046A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nRoot tip cells of the broad bean, Vicia faba, were allowed to replicate their DNA once in a medium with radioactive thymidine. They were then moved to a medium without radioactivity and replicated their DNA once more. The chromosomes were examined at the metaphase after each replication. The figure shows one chromosome pair at each stage.\n(a) Why was thymidine, and not uridine, used to label the DNA? (1)\n(b) After the first replication both chromatids of each chromosome are radioactive. Explain. (1)\n(c) How does the second metaphase support semiconservative replication? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-046A.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-046B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nRoot tip cells of the broad bean, Vicia faba, were allowed to replicate their DNA once in a medium with radioactive thymidine. They were then moved to a medium without radioactivity and replicated their DNA once more. The chromosomes were examined at the metaphase after each replication. The figure shows one chromosome pair at each stage.\n(a) Why was thymidine, and not uridine, used to label the DNA? (1)\n(b) After the first replication both chromatids of each chromosome are radioactive. Explain. (1)\n(c) If the cells replicate once more without radioactivity, what will be seen at the third metaphase in the chromosomes that come from ONE chromosome of the second metaphase? Explain. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-046B.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-047A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe large subunit of a bacterial ribosome is made of rRNA and many proteins. A student sets up three tubes, each with large subunits and the materials needed to form a peptide bond.\nTube | Treatment of the large subunits | Peptide bonds formed (%)\n1 | none | 100\n2 | almost all protein removed | 82\n3 | RNase added | 0\n(a) What is the purpose of tube 1? (1)\n(b) Which component of the large subunit joins the amino acids? Give the evidence. (1)\n(c) How does this result support the view that RNA came before DNA and proteins in the origin of life? (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-047B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe large subunit of a bacterial ribosome is made of rRNA and many proteins. A student sets up three tubes, each with large subunits and the materials needed to form a peptide bond.\nTube | Treatment of the large subunits | Peptide bonds formed (%)\n1 | none | 100\n2 | almost all protein removed | 82\n3 | RNase added | 0\n(a) What is the purpose of tube 1? (1)\n(b) Which component of the large subunit joins the amino acids? Give the evidence. (1)\n(c) If RNA can store information and also act as a catalyst, why do most organisms now store information in DNA? (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-048A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nFour mutant strains of E. coli were studied. In each strain one region of the lac operon, marked in the figure, does not work. The table shows whether the enzymes are present in the cells.\nStrain | β-galactosidase, no lactose | β-galactosidase, with lactose | Permease, with lactose\n1 | yes | yes | yes\n2 | yes | yes | yes\n3 | no | no | yes\n4 | no | ? | no\n(a) Why does strain 3 have permease but not β-galactosidase in the medium with lactose? (1)\n(b) What will be found in place of '?' for strain 4? Give a reason. (1)\n(c) Strains 1 and 2 give the same result though different regions are changed. Explain the reason in each strain. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-048A.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-048B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nFour mutant strains of E. coli were studied. In each strain one region of the lac operon, marked in the figure, does not work. The table shows whether the enzymes are present in the cells.\nStrain | β-galactosidase, no lactose | β-galactosidase, with lactose | Permease, with lactose\n1 | yes | yes | yes\n2 | yes | yes | yes\n3 | no | no | yes\n4 | no | ? | no\n(a) Why does strain 3 have permease but not β-galactosidase in the medium with lactose? (1)\n(b) What will be found in place of '?' for strain 4? Give a reason. (1)\n(c) A short DNA with only a normal i gene is put into strains 1 and 2. In which strain will the lac enzymes come under normal control again? Explain for both strains. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-048B.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-049A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA group of students plans, on paper, a project to sequence the genome of a mould, which has 32 million base pairs. Their plan has these steps: isolate the total DNA; break it at random into small pieces; clone the pieces in bacteria; sequence each piece; join the sequences with the help of a computer; find out what each region does.\n(a) Why is the DNA broken into small pieces before sequencing? (1)\n(b) Why must the total DNA be broken at random, so that the pieces overlap? (1)\n(c) Name the last step of the plan. How is this approach different from one that uses Expressed Sequence Tags? (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-049B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA group of students plans, on paper, a project to sequence the genome of a mould, which has 32 million base pairs. Their plan has these steps: isolate the total DNA; break it at random into small pieces; clone the pieces in bacteria; sequence each piece; join the sequences with the help of a computer; find out what each region does.\n(a) Why is the DNA broken into small pieces before sequencing? (1)\n(b) Why must the total DNA be broken at random, so that the pieces overlap? (1)\n(c) Name the type of vector that can carry the pieces into bacteria. Of what use is cloning here, and why is a computer needed for a genome of this size? (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-050A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nSome vaccines have an mRNA made in a laboratory. This mRNA codes for one harmless piece of a protein of a virus. After injection it enters some cells of the body. The ribosomes of these cells translate it, and the piece of protein so made is recognised as foreign by the immune system. The mRNA has a start codon, a stop codon and untranslated regions at both ends.\n(a) Which feature of the genetic code makes it possible for human ribosomes to read a message that comes from a virus? (1)\n(b) Of what use are the untranslated regions in this mRNA? (1)\n(c) A person fears that such a vaccine will change his genes. Give two reasons to show that this is not likely. (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-050B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nSome vaccines have an mRNA made in a laboratory. This mRNA codes for one harmless piece of a protein of a virus. After injection it enters some cells of the body. The ribosomes of these cells translate it, and the piece of protein so made is recognised as foreign by the immune system. The mRNA has a start codon, a stop codon and untranslated regions at both ends.\n(a) Which feature of the genetic code makes it possible for human ribosomes to read a message that comes from a virus? (1)\n(b) Of what use are the untranslated regions in this mRNA? (1)\n(c) The mRNA is broken down in the cells within a few days. Give the chemical reason for this, and explain why a DNA with the same information would last longer. (2)"
+ },
+ {
+  "id": "C12B-LT-MBI-051A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nForest officers seized the skin of a tiger. Blood samples of the four tigers known to have lived in a nearby reserve had been stored earlier. DNA from the skin and from the four blood samples was cut with the same restriction enzyme and treated with the same VNTR probe. The figure shows the result.\n(a) From which tiger did the skin come? Give the reason for your answer. (1)\n(b) Why can DNA from skin be compared with DNA from blood? (1)\n(c) After electrophoresis the fragments cannot be seen on the gel as in the figure. State, in order, the steps that make the VNTR bands visible. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-051A.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-051B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nForest officers seized the skin of a tiger. Blood samples of the four tigers known to have lived in a nearby reserve had been stored earlier. DNA from the skin and from the four blood samples was cut with the same restriction enzyme and treated with the same VNTR probe. The figure shows the result.\n(a) From which tiger did the skin come? Give the reason for your answer. (1)\n(b) Why can DNA from skin be compared with DNA from blood? (1)\n(c) A guard says that T1 must be the tiger, as it shares two bands with the skin. Explain why he is wrong, and how two different tigers can share some bands. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-051B.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-052A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nGene B codes for a blood protein. RNA of this gene was studied in a healthy person and in a patient whose blood protein is short and does not work. The figure shows the length of the RNA in nucleotides (nt), without the cap and the tail. The exons of the patient's gene have the normal sequence. One of the introns of gene B is 130 nt long.\n(a) What is the total length of the introns of this gene? (1)\n(b) Suggest what has gone wrong with the patient's RNA. Support your answer with a calculation. (1)\n(c) The error lies after the first few codons. Explain how it gives a protein that is both wrong and short. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-052A.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-052B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nGene B codes for a blood protein. RNA of this gene was studied in a healthy person and in a patient whose blood protein is short and does not work. The figure shows the length of the RNA in nucleotides (nt), without the cap and the tail. The exons of the patient's gene have the normal sequence. One of the introns of gene B is 130 nt long.\n(a) What is the total length of the introns of this gene? (1)\n(b) Suggest what has gone wrong with the patient's RNA. Support your answer with a calculation. (1)\n(c) Name the RNA polymerase that makes the hnRNA. Where in the cell does the faulty step take place, and why can such a fault not occur with a gene of E. coli? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-052B.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-053A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA human chromosome has a DNA molecule of 144 million base pairs. In a dividing cell this DNA must be copied during the S-phase, which lasts about 8 hours in this cell. Suppose a DNA polymerase adds 2000 nucleotides in one second. Under the electron microscope, DNA in S-phase looks like the figure.\n(a) How many hours would be needed if copying started at one end and went on to the other? (1)\n(b) How does the cell finish the work in 8 hours? Which bubble in the figure was the first to open, if all forks move at the same speed? (2)\n(c) What will be the result if the cell does not divide after its DNA has been replicated? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-053A.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-053B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA human chromosome has a DNA molecule of 144 million base pairs. In a dividing cell this DNA must be copied during the S-phase, which lasts about 8 hours in this cell. Suppose a DNA polymerase adds 2000 nucleotides in one second. Under the electron microscope, DNA in S-phase looks like the figure.\n(a) How many hours would be needed if copying started at one end and went on to the other? (1)\n(b) How does the cell finish the work in 8 hours? Which bubble in the figure was the first to open, if all forks move at the same speed? (2)\n(c) A piece of foreign DNA put into a bacterium is not copied unless it is joined to a vector. Why? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-053B.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-054A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo find out which amino acid a codon stands for, a student follows the method of the 1960s. She takes 20 tubes of a cell-free system that has ribosomes, tRNAs, enzymes and all 20 amino acids. In each tube a different amino acid is radioactive. To every tube she adds an artificial mRNA made only of uracil (UUUUUU…). She then measures the radioactivity in the polypeptide of each tube. The graph shows eight of the tubes; the other twelve were like the low ones.\n(a) What does the graph show about the codon UUU? (1)\n(b) Why must all 20 amino acids be present in every tube, though only one of them is radioactive? (1)\n(c) The artificial mRNA is changed to UCUCUCUC…. The codon UCU stands for serine and CUC for leucine. Describe the polypeptide formed, and explain why it does not matter whether reading starts at U or at C. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-054A.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-054B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo find out which amino acid a codon stands for, a student follows the method of the 1960s. She takes 20 tubes of a cell-free system that has ribosomes, tRNAs, enzymes and all 20 amino acids. In each tube a different amino acid is radioactive. To every tube she adds an artificial mRNA made only of uracil (UUUUUU…). She then measures the radioactivity in the polypeptide of each tube. The graph shows eight of the tubes; the other twelve were like the low ones.\n(a) What does the graph show about the codon UUU? (1)\n(b) Why must all 20 amino acids be present in every tube, though only one of them is radioactive? (1)\n(c) Name the enzyme that helped to join nucleotides into such RNAs. How does it differ from RNA polymerase of a cell in its need for a template? Why is a cell-free system better than living cells for this work? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-054B.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-055",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The figure shows a very short, imaginary transcription unit of a bacterium.\n(a) Which strand, I or II, is the template strand? Give a reason. (1)\n(b) Write the mRNA with its polarity. (1)\n(c) Use these codons to write the polypeptide: AUG Met; AAG Lys; UGG Trp; UGC Cys; AAA Lys; UAG stop. (1)\n(d) A mutation changes the third codon of the mRNA to UGA. State the base change in the template strand and its effect on the polypeptide. (1)\n(e) What would be the harm if both strands of this gene were transcribed at the same time? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-055.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-056",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A newly found bacterium divides every 40 minutes. You are asked to find out whether its DNA replicates in the semiconservative way. You have ¹⁵NH₄Cl, ¹⁴NH₄Cl, caesium chloride and a centrifuge.\n(a) How will you get cells with only heavy DNA to begin with? (1)\n(b) At what times after transfer to the new medium will you take samples for the first and second generations? Draw a labelled diagram of the bands you expect in the tubes at these two times if replication is semiconservative. (2½)\n(c) State one result at the first sampling that would make you reject the semiconservative model. (1)\n(d) Why can the two kinds of DNA not be told apart by measuring radioactivity? (½)"
+ },
+ {
+  "id": "C12B-LT-MBI-057",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A gene for a protein that glows green was joined to the promoter and operator of the lac operon and put into E. coli. The amount of glow shows how much of the gene is expressed. Flasks 1 and 2 have a strain with a normal i gene; flask 3 has a strain in which the i gene is deleted. All are grown without glucose. The graph shows the results. (The data are imaginary.)\n(a) Explain the glow in flask 1 before and after lactose is added. (2)\n(b) What is the use of flask 2 in this experiment? (½)\n(c) Why do the cells of flask 3 glow from the beginning? (1)\n(d) A company wants to make a costly protein with such bacteria, but only after the culture has grown well. Which of the two strains should it choose, and how will it start the production? Give a reason. (1½)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-057.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-058",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Four tubes of E. coli were infected with bacteriophages in which either the DNA or the protein was radioactive. The cells of tubes 1 and 2 were agitated in a blender before centrifugation; tubes 3 and 4 were not. Tubes 1 and 3 got the same phages, and tubes 2 and 4 got the other kind. The graph shows where the radioactivity was found. (The data are imaginary.)\n(a) Which radioactive element, ³²P or ³⁵S, was in the phages of tube 1 and of tube 2? Give reasons. (2)\n(b) Explain why the result of tube 3 is so different from that of tube 1. (1)\n(c) What wrong conclusion might a student reach from tube 3 alone? (1)\n(d) The infected cells of tubes 1 and 2 are kept until new phages are formed. In which case will some of the new phages be radioactive? Why? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-058.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-059",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The figure shows a gene with five exons. Tissues P and Q make the same hnRNA from it but have different mature mRNAs.\n(a) Name the process by which the two mRNAs are formed from the hnRNA. State what is removed. (1)\n(b) Find the length of each mRNA, leaving out the cap and the tail. (1)\n(c) How will the two polypeptides be alike, and how will they differ? Assume that translation begins in exon 1. (1)\n(d) What is added to the two ends of each mRNA before it leaves the nucleus? (1)\n(e) At which level is gene expression regulated here? How can this help to explain why humans have fewer genes than scientists had expected? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-059.svg"
+ },
+ {
+  "id": "C12B-LT-MBI-060",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Farmers bought three lots of rice seed, all sold as variety R. To check the seed, DNA was taken from a pooled sample of many seedlings of each lot, and fingerprints were made with one VNTR probe. The figure shows the result along with the fingerprint of a true sample of variety R, a pure line.\n(a) What do you conclude about each of the lots S1, S2 and S3? (1½)\n(b) Restriction endonucleases, electrophoresis and a labelled probe are used in this work. State the role of each. (1½)\n(c) Why are VNTRs more useful here than a gene that codes for a protein needed by every rice plant? (1)\n(d) A dealer gives only a single small seedling for the test. Which technique makes the test possible? How does it help? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-MBI-060.svg"
+ }
+]

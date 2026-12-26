@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140" viewBox="0 0 420 140" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>A map of the lac operon with four mutations</title>
+<desc>Regions of the lac operon from left to right: i, p, o, z, y, a. Arrow 1 points to i, arrow 2 to o, arrow 3 to z and arrow 4 to y.</desc>
+<rect width="420" height="140" fill="#ffffff"/>
+<rect x="24" y="62" width="62" height="30" fill="#e4e7eb" stroke="#111111" stroke-width="1.3"/>
+<line x1="55" y1="36" x2="55" y2="59" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 55 59 L 58.26 51.7 L 51.74 51.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="86" y="62" width="38" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<rect x="124" y="62" width="38" height="30" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<line x1="143" y1="36" x2="143" y2="59" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 143 59 L 146.26 51.7 L 139.74 51.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="162" y="62" width="104" height="30" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<line x1="214" y1="36" x2="214" y2="59" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 214 59 L 217.26 51.7 L 210.74 51.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="266" y="62" width="72" height="30" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<line x1="302" y1="36" x2="302" y2="59" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M 302 59 L 305.26 51.7 L 298.74 51.7 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="338" y="62" width="56" height="30" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<text x="55" y="82" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">i</text>
+<text x="55" y="29" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">mutation 1</text>
+<text x="105" y="82" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">p</text>
+<text x="143" y="82" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">o</text>
+<text x="143" y="29" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="214" y="82" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">z</text>
+<text x="214" y="29" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">3</text>
+<text x="302" y="82" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">y</text>
+<text x="302" y="29" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="366" y="82" font-size="14" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">a</text>
+<text x="24" y="114" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Each number marks the region changed in one mutant strain.</text>
+</svg>

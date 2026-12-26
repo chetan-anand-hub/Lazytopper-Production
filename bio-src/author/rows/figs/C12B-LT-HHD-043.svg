@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="282" viewBox="0 0 420 282" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Discomfort after stopping a drug</title>
+<desc>Line graph of a discomfort score against hours after the last dose. Person P, dashed, rises to 8 at 48 hours, then takes the drug and falls to 1 within 6 hours. Person Q, under medical care, rises to 8 at 48 hours and then slowly falls to 1 at 168 hours.</desc>
+<rect width="420" height="282" fill="#ffffff"/>
+<line x1="58" y1="226" x2="62" y2="226" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="186.8" x2="392" y2="186.8" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="186.8" x2="62" y2="186.8" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="147.6" x2="392" y2="147.6" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="147.6" x2="62" y2="147.6" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="108.4" x2="392" y2="108.4" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="108.4" x2="62" y2="108.4" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="69.2" x2="392" y2="69.2" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="69.2" x2="62" y2="69.2" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="30" x2="392" y2="30" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="58" y1="30" x2="62" y2="30" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="62" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="109.14" y1="226" x2="109.14" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="156.29" y1="226" x2="156.29" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="203.43" y1="226" x2="203.43" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="250.57" y1="226" x2="250.57" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="297.71" y1="226" x2="297.71" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="344.86" y1="226" x2="344.86" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="392" y1="226" x2="392" y2="230" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="62" y1="226" x2="406" y2="226" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 406 226 L 398.7 222.74 L 398.7 229.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="62" y1="226" x2="62" y2="16" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 62 16 L 58.74 23.3 L 65.26 23.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<path d="M 62 216.2 L 64.75 212.89 L 67.5 209.75 L 70.25 206.69 L 73 203.62 L 75.75 200.44 L 78.5 197.06 L 81.25 193.39 L 84 189.33 L 86.75 184.7 L 89.5 178.81 L 92.25 171.86 L 95 164.22 L 97.75 156.26 L 100.5 148.35 L 103.25 140.86 L 106 134.18 L 108.75 128.67 L 111.5 124.04 L 114.25 119.33 L 117 114.57 L 119.75 109.81 L 122.5 105.1 L 125.25 100.49 L 128 96.01 L 130.75 91.72 L 133.5 87.67 L 136.25 83.89 L 139 80.44 L 141.75 77.37 L 144.5 74.71 L 147.25 72.52 L 150 70.85 L 152.75 69.73 L 155.5 69.23 L 158.25 69.25 L 161 69.51 L 163.75 69.95 L 166.5 70.57 L 169.25 71.35 L 172 72.29 L 174.75 73.35 L 177.5 74.53 L 180.25 75.82 L 183 77.2 L 185.75 78.65 L 188.5 80.16 L 191.25 81.72 L 194 83.31 L 196.75 84.92 L 199.5 86.53 L 202.25 88.12 L 205 89.74 L 207.75 91.56 L 210.5 93.6 L 213.25 95.82 L 216 98.2 L 218.75 100.73 L 221.5 103.36 L 224.25 106.09 L 227 108.88 L 229.75 111.71 L 232.5 114.55 L 235.25 117.39 L 238 120.2 L 240.75 122.94 L 243.5 125.61 L 246.25 128.17 L 249 130.6 L 251.75 132.89 L 254.5 135.14 L 257.25 137.38 L 260 139.61 L 262.75 141.82 L 265.5 144 L 268.25 146.17 L 271 148.3 L 273.75 150.41 L 276.5 152.49 L 279.25 154.54 L 282 156.54 L 284.75 158.51 L 287.5 160.44 L 290.25 162.33 L 293 164.16 L 295.75 165.95 L 298.5 167.69 L 301.25 169.41 L 304 171.13 L 306.75 172.83 L 309.5 174.51 L 312.25 176.17 L 315 177.8 L 317.75 179.4 L 320.5 180.97 L 323.25 182.5 L 326 183.98 L 328.75 185.42 L 331.5 186.81 L 334.25 188.14 L 337 189.41 L 339.75 190.62 L 342.5 191.76 L 345.25 192.83 L 348 193.83 L 350.75 194.79 L 353.5 195.7 L 356.25 196.57 L 359 197.4 L 361.75 198.2 L 364.5 198.98 L 367.25 199.74 L 370 200.48 L 372.75 201.2 L 375.5 201.93 L 378.25 202.65 L 381 203.37 L 383.75 204.1 L 386.5 204.85 L 389.25 205.61 L 392 206.4" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 156.29 69.2 L 162.18 118.2 L 168.07 202.48 L 179.86 206.4 L 203.43 178.96 L 227 124.08 L 250.57 80.96" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="156.29" y1="45.2" x2="156.29" y2="65.2" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M 156.29 65.2 L 159.55 57.9 L 153.02 57.9 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<text x="55" y="230.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="55" y="191.3" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">2</text>
+<text x="55" y="152.1" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="55" y="112.9" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">6</text>
+<text x="55" y="73.7" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">8</text>
+<text x="55" y="34.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="62" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="109.14" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">24</text>
+<text x="156.29" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">48</text>
+<text x="203.43" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">72</text>
+<text x="250.57" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">96</text>
+<text x="297.71" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">120</text>
+<text x="344.86" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">144</text>
+<text x="392" y="243" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">168</text>
+<text x="227" y="262" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Hours after the last dose</text>
+<text x="18" y="128" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 18 128)">Score of discomfort (0 to 10)</text>
+<text x="231.14" y="157.6" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P</text>
+<text x="303.71" y="161.2" font-size="13" text-anchor="start" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q</text>
+<text x="158.29" y="55.2" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P takes the drug again</text>
+</svg>

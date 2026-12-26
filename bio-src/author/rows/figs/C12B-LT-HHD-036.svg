@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Rainfall and dengue cases in a town</title>
+<desc>Bars show dengue cases by month from June to December: 6, 14, 42, 88, 64, 22, 5. A line shows rainfall in centimetres: 12, 28, 30, 18, 6, 1, 0.</desc>
+<rect width="420" height="300" fill="#ffffff"/>
+<line x1="54" y1="242" x2="58" y2="242" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="58" y1="193" x2="358" y2="193" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="54" y1="193" x2="58" y2="193" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="58" y1="144" x2="358" y2="144" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="54" y1="144" x2="58" y2="144" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="58" y1="95" x2="358" y2="95" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="54" y1="95" x2="58" y2="95" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="58" y1="46" x2="358" y2="46" stroke="#c5ccd5" stroke-width="0.7" stroke-linecap="round"/>
+<line x1="54" y1="46" x2="58" y2="46" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="58" y1="242" x2="372" y2="242" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 372 242 L 364.7 238.74 L 364.7 245.26 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<line x1="58" y1="242" x2="58" y2="32" stroke="#111111" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M 58 32 L 54.74 39.3 L 61.26 39.3 Z" fill="#111111" stroke="#111111" stroke-width="0.6" stroke-linejoin="round"/>
+<rect x="67.43" y="230.24" width="24" height="11.76" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="110.29" y="214.56" width="24" height="27.44" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="153.14" y="159.68" width="24" height="82.32" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="196" y="69.52" width="24" height="172.48" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="238.86" y="116.56" width="24" height="125.44" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="281.71" y="198.88" width="24" height="43.12" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<rect x="324.57" y="232.2" width="24" height="9.8" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<path d="M 79.43 183.2 L 122.29 104.8 L 165.14 95 L 208 153.8 L 250.86 212.6 L 293.71 237.1 L 336.57 242" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="79.43" cy="183.2" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="122.29" cy="104.8" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="165.14" cy="95" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="208" cy="153.8" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="250.86" cy="212.6" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="293.71" cy="237.1" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<circle cx="336.57" cy="242" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<line x1="358" y1="46" x2="358" y2="242" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="358" y1="193" x2="362" y2="193" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="358" y1="144" x2="362" y2="144" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="358" y1="95" x2="362" y2="95" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="358" y1="46" x2="362" y2="46" stroke="#111111" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="64" y="8" width="14" height="12" fill="#c5ccd5" stroke="#111111" stroke-width="1.3"/>
+<line x1="204" y1="14" x2="232" y2="14" stroke="#111111" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+<circle cx="218" cy="14" r="3" fill="#111111" stroke="#111111" stroke-width="1.3"/>
+<text x="51" y="246.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0</text>
+<text x="51" y="197.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">25</text>
+<text x="51" y="148.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">50</text>
+<text x="51" y="99.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">75</text>
+<text x="51" y="50.5" font-size="12" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100</text>
+<text x="208" y="278" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Month</text>
+<text x="14" y="144" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 14 144)">Dengue cases</text>
+<text x="79.43" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Jun</text>
+<text x="122.29" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Jul</text>
+<text x="165.14" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Aug</text>
+<text x="208" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Sep</text>
+<text x="250.86" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Oct</text>
+<text x="293.71" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Nov</text>
+<text x="336.57" y="259" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Dec</text>
+<text x="365" y="197.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10</text>
+<text x="365" y="148.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">20</text>
+<text x="365" y="99.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">30</text>
+<text x="365" y="50.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">40</text>
+<text x="400" y="144" font-size="13" text-anchor="middle" fill="#111111" transform="rotate(-90 400 144)">Rainfall (cm)</text>
+<text x="84" y="18.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">dengue cases</text>
+<text x="238" y="18.5" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">rainfall</text>
+</svg>

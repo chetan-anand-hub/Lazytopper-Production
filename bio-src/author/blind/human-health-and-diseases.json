@@ -1,0 +1,594 @@
+[
+ {
+  "id": "C12B-LT-HHD-001",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the evening body temperature of three patients. For which patient would a doctor first ask for a Widal test?",
+  "options": [
+   "Patient P",
+   "Patient Q",
+   "Patient R",
+   "Patients P and Q"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-001.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-002",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the number of cases of four diseases in a village in the year before and the year after one health programme. Which programme was most likely carried out? (The data are imaginary.)",
+  "options": [
+   "Spraying insecticide in ditches and drains",
+   "Fixing fine wire mesh on doors and windows",
+   "Safe disposal of excreta and clean drinking water",
+   "Advice to keep away from closed, crowded places"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-002.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-003",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A drug kills Plasmodium only inside liver cells. It is given to a person three days after the bite of an infected mosquito, while all the parasites are still in the liver. What is the most likely result?",
+  "options": [
+   "Fever will come every three to four days as usual.",
+   "Fever will appear, but the RBCs will not rupture.",
+   "The parasites will form sporozoites in the liver.",
+   "The person will not have the chills and high fever."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-004",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A person gets malaria after receiving blood that has red blood cells infected with Plasmodium. No mosquito has bitten him. Which event of the usual infection does NOT take place in his body?",
+  "options": [
+   "Multiplication of parasites in liver cells",
+   "Rupture of the infected red blood cells",
+   "Release of haemozoin into the blood",
+   "Attack on fresh red blood cells"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-005",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman has taken medicines that lower stomach acid for many months. She now gets infections of the intestine more often than before. Which barrier of innate immunity has become weak?",
+  "options": [
+   "Physical barrier",
+   "Cellular barrier",
+   "Physiological barrier",
+   "Cytokine barrier"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-006",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A student grows human cells in three dishes. A fluid is added to each dish, as named in the graph, and a virus is added one day later. The graph shows the result. What does the fluid added to dish 3 most likely have?",
+  "options": [
+   "Antibodies made by the infected cells",
+   "Interferons made by the infected cells",
+   "Phagocytes that destroy the virus",
+   "Weakened virus that acts as a vaccine"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-006.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-007",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows an antibody molecule and the places where two enzymes, X and Y, cut it. After cutting with enzyme X alone, how many separate pieces can still bind to the antigen?",
+  "options": [
+   "None",
+   "One",
+   "Two",
+   "Three"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-007.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-008",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A rabbit is injected with antigen A on day 0, and with antigens A and B together on day 40. In the graph, P is the level of antibodies against A, and Q the level of antibodies against B. After day 40, curve Q stays much lower than P because",
+  "options": [
+   "antigen B is a weaker poison than antigen A.",
+   "the antibodies against A destroy antigen B.",
+   "all the B-lymphocytes are used up by antigen A.",
+   "the rabbit has no memory cells for antigen B."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-008.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-009",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A person infected with HIV for eight years has a normal number of B-lymphocytes. Yet he forms very few antibodies when he is given a vaccine. The best explanation is that",
+  "options": [
+   "he has too few helper T-cells to help his B-cells.",
+   "his B-cells have been changed into macrophages.",
+   "his antibodies are used up in killing the virus.",
+   "HIV has destroyed the antigen in the vaccine."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-010",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "To find the cause of a boy's allergy, small doses of different substances are put into his skin. The graph shows the swelling at each spot after some minutes. Why are salt water and histamine also used?",
+  "options": [
+   "To treat the swelling caused by the dust mite",
+   "To make the boy immune to the dust mite",
+   "To find out how much IgE is present in his blood",
+   "To check that the test itself works properly"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-010.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-011",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The ELISA test for HIV used by a blood bank finds antibodies against the virus. A unit of blood gave a negative result, but the patient who received it was later found to be infected with HIV through it. The most likely reason is that the donor",
+  "options": [
+   "had been cured of AIDS before giving the blood.",
+   "had been infected only a short time earlier.",
+   "had taken a vaccine against HIV as a child.",
+   "had antibodies against some other virus."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-012",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The figure shows five steps in the infection of a cell by HIV. A drug stops the action of reverse transcriptase. Which is the first step that will fail?",
+  "options": [
+   "Step 1",
+   "Step 2",
+   "Step 3",
+   "Step 4"
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-012.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-013",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Two kinds of human cells, P and Q, are grown in similar dishes. The graph shows the number of cells. Which conclusion is correct?",
+  "options": [
+   "Q has lost contact inhibition; P has not.",
+   "P has lost contact inhibition; Q has not.",
+   "P and Q have both lost contact inhibition.",
+   "Neither P nor Q has lost contact inhibition."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-013.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-014",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A CT scan shows a lump in the lung of a patient. The doctor wants to know whether the cells of the lump are cancerous. Which test should come next?",
+  "options": [
+   "An MRI scan of the same lung",
+   "A blood test for antibodies to HIV",
+   "A biopsy of a piece of the lump",
+   "An X-ray of the chest from the side"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-015",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A certain virus carries no cancer-causing gene of its own. When its DNA joins the DNA of a normal cell next to one particular gene of the cell, that gene becomes very active and the cell turns cancerous. The gene of the cell is",
+  "options": [
+   "a viral oncogene.",
+   "a gene for an antibody.",
+   "a gene for interferon.",
+   "a proto-oncogene."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-016",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The graph shows the dose of a drug that a person needs to get the same feeling after some weeks of daily use. The best explanation for the change is that",
+  "options": [
+   "the receptors now respond only to higher doses.",
+   "the receptors now respond to much lower doses.",
+   "the body now makes this drug on its own.",
+   "the drug no longer reaches the receptors."
+  ],
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-016.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-017",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Two runners have the same age and training, but one of them smokes. He becomes breathless much sooner. Which effect of smoking explains this directly?",
+  "options": [
+   "Nicotine stops the adrenal glands from working.",
+   "Less oxygen is carried bound to haemoglobin.",
+   "Less carbon monoxide is present in the blood.",
+   "Nicotine makes the heart beat more slowly."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-018",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A woman weightlifter shows a sudden increase in muscle bulk. Her voice has become deep, hair is growing on her face, and her menstrual cycles are abnormal. She has most likely misused",
+  "options": [
+   "cannabinoids.",
+   "diuretics.",
+   "anabolic steroids.",
+   "barbiturates."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-019",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A nurse is asked whether the hepatitis B vaccine made in yeast can itself give a person hepatitis B. Her answer 'No' is correct because the vaccine",
+  "options": [
+   "has yeast cells that kill the virus.",
+   "has ready-made antibodies to the virus.",
+   "has live virus, but in a very small dose.",
+   "has only an antigenic protein of the virus."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-020",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The table shows what the antibodies found in the blood of four patients bind to.\nPatient | Antibodies bind to | Note\nP | pollen grains | antibodies are of the IgE type\nQ | proteins of the patient's own joints | joints are swollen\nR | Salmonella typhi | had typhoid two months ago\nS | snake venom | injected one hour ago\nWhich option is correct for P, Q, R and S, in this order?",
+  "options": [
+   "Allergy, auto-immune disease, active immunity, passive immunity",
+   "Auto-immune disease, allergy, passive immunity, active immunity",
+   "Allergy, auto-immune disease, passive immunity, active immunity",
+   "Auto-immune disease, allergy, active immunity, passive immunity"
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-021",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): Putting Gambusia fish in the ponds of a village lowers the cases of malaria but not of amoebiasis.\nReason (R): Gambusia feeds on mosquito larvae, while amoebiasis spreads through contaminated food and water.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-022",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): A person who has only a common cold does not have alveoli filled with fluid.\nReason (R): The common cold spreads through droplets from the cough or sneezes of an infected person.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-023",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): Removal of a benign tumour by surgery usually ends the problem.\nReason (R): Cells of a benign tumour travel in the blood and start new tumours in other organs.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-024",
+  "marks": 1,
+  "format": "AR",
+  "questionText": "Assertion (A): A student with HIV should be taught in a separate room so that the infection does not spread to others.\nReason (R): HIV is present in body fluids such as blood of an infected person.",
+  "options": [
+   "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+   "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+   "Assertion (A) is true but Reason (R) is false.",
+   "Assertion (A) is false but Reason (R) is true."
+  ]
+ },
+ {
+  "id": "C12B-LT-HHD-025",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "In a hostel, 14 of 60 students got typhoid within three weeks. The drinking water was tested and found safe. The cook felt perfectly well, but Salmonella typhi was found in his stools.\n(a) What is such a person called? How did he spread the disease? (1)\n(b) Write two steps the hostel should take at once. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-026",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "In a coastal district many people have a swelling of one or both legs that lasts for years. The graph shows the percentage of people with swollen legs in different age groups. Mosquitoes bite people of all ages there. (The data are imaginary.)\n(a) Name the disease and the genus of the pathogen. Where in the body does the pathogen live? (1)\n(b) Why is the swelling seen mostly in older people? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-026.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-027",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "In a village, the stools of 200 children were examined for eggs of Ascaris. (The data are imaginary.)\nChildren from homes | Number examined | Number with eggs\nwith a toilet | 100 | 6\nwithout a toilet | 100 | 41\n(a) Explain the difference between the two groups. (1)\n(b) How could the 6 children from homes with a toilet have become infected? (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-028",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A vaccine is given in three doses. The graph shows the level of antibodies in the blood of a person. (The data are imaginary.)\n(a) After dose 2 the level crosses the protective level. Why is dose 3 still needed? (1)\n(b) Why is the rise after dose 3 much greater than after dose 1, though the doses are equal? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-028.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-029",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A man received a kidney from his sister after blood group and tissue matching. A year later he felt well and stopped taking his medicines on his own.\n(a) What is likely to happen to the kidney? Which type of immune response will be responsible? (1)\n(b) While he was taking the medicines he caught infections easily. Why? (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-030",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A baby one day old has antibodies against tetanus in its blood, though it has never been given any injection. Its mother was vaccinated against tetanus during the pregnancy.\n(a) How did the baby get these antibodies? Name this type of immunity. (1)\n(b) Why must the baby still be vaccinated against tetanus later? (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-031",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A girl has an infected cut on her foot. Two days later she feels a painful swelling in her groin, where there is no wound.\n(a) Which structures have swollen, and why did this happen so far from the cut? (1)\n(b) How do these structures help to stop the infection? (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-032",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "The spleen of a young man had to be removed after an accident.\n(a) His doctor warns him to take care, as microbes that enter his blood can now be more dangerous. Why? (1)\n(b) When he is given a vaccine, he still forms antibodies. How is this possible? (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-033",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A pregnant woman needs a scan of an internal organ, as a tumour is suspected.\n(a) Should the doctor choose CT or MRI? Give a reason. (1)\n(b) X-rays can cause cancer, yet radiation is also used to treat cancer. Explain how both statements can be true. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-034",
+  "marks": 2,
+  "format": "VSA",
+  "questionText": "A class teacher's notes on a Class XI student over two months read: marks fell from 82 to 51 per cent; absent for nine days without a reason; gave up football, his favourite game; sits alone and becomes angry when questioned.\n(a) What may these signs point to? Why should the teacher not be sure from the notes alone? (1)\n(b) Suggest two steps that would really help the student. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-035",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the parasites and the body temperature of a person who was bitten by an infected female Anopheles mosquito on day 0. (The data are imaginary.)\n(a) Why did the person have no fever during the first ten days, though the parasites were multiplying? (1)\n(b) Why did the fever then come again and again at regular intervals? (1)\n(c) Could a healthy mosquito that bit this person on day 5 become a carrier of malaria? Explain. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-035.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-036",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph shows the rainfall and the number of dengue cases in a town from June to December. (The data are imaginary.)\n(a) Name the vector of dengue. Name one more disease that the same vector can spread. (1)\n(b) The rain is heaviest in July and August, but the cases are highest in September. Suggest a reason. (1)\n(c) In which months should the town work hardest to prevent dengue? Suggest one step for homes and one for the town. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-036.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-037",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Each of these persons has one defect in innate immunity.\nPerson | Defect\nP | the glands that make tears do not work\nQ | the number of neutrophils in the blood is very low\nR | the lining of the air passages makes hardly any mucus\nFor each person, name the type of barrier that is weak and state the effect this will have on the defence against microbes."
+ },
+ {
+  "id": "C12B-LT-HHD-038",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The table shows the lymphocytes in the blood of two children who fall ill very often.\nChild | B-lymphocytes | T-lymphocytes\nP | absent | normal\nQ | normal | absent\n(a) Which child would reject a skin graft from an unrelated person? Give a reason. (1)\n(b) Both children have very few antibodies in the blood. Explain the reason in each child. (1)\n(c) In which child is the thymus likely to be defective? Explain. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-039",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "In a district, a programme to vaccinate children against an infectious disease was carried on for ten years. The graph, drawn from imaginary data, shows the result.\n(a) Describe the relation between the two lines. (1)\n(b) In year 10, eight per cent of the children were not vaccinated, but very few of them fell ill. Suggest a reason. (1)\n(c) Some parents now say that the vaccine is no longer needed, as the disease is hardly seen. Give your view with a reason, and name a disease that was removed completely by vaccination. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-039.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-040",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "The graph is based on imaginary data for men of the same age group.\n(a) How many times is the death rate from lung cancer in men who smoke 20 cigarettes a day as high as in men who do not smoke? (1)\n(b) What in tobacco smoke is responsible for this, and how does it act on lung cells? (1)\n(c) Write two conclusions from the line for men who gave up smoking. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-040.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-041",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Read these situations, each involving a person who has HIV:\n(i) shares lunch with friends\n(ii) is tattooed with a needle that is then used on a friend\n(iii) shakes hands with the players of the other team\n(iv) gives blood, which is given to a patient without any test\n(v) uses the same bus and the same classroom as others\n(vi) has unprotected sexual contact with a partner\n(a) In which three situations can HIV pass to the other person? What is common to them? (1½)\n(b) Suggest one step to remove the risk in each of the three. (1½)"
+ },
+ {
+  "id": "C12B-LT-HHD-042",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "A tumour in the large intestine of a man was removed completely by surgery. Six months later tumours of the same kind of cells were found in his liver and lungs. He is now given drugs along with α-interferon.\n(a) Why did surgery fail to cure him? (1)\n(b) How does α-interferon help in the treatment of cancer? (1)\n(c) Why would the result have been better if the tumour had been found earlier? Name one technique that can find a tumour in an internal organ. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-043",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "Two persons, P and Q, stopped taking a drug suddenly after two years of regular use. The graph shows a score of their discomfort. After 48 hours P took the drug again, while Q stayed under medical care. (The data are imaginary.)\n(a) What is the condition seen in both during the first 48 hours called? Write two of its signs. (1)\n(b) Why did P feel better within hours, and why is this misleading? (1)\n(c) What does the curve of Q show? Why should such a person be under medical care? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-043.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-044",
+  "marks": 3,
+  "format": "SA",
+  "questionText": "In an imaginary survey, 100 children of the same age were examined in each of two places.\nPlace | Children who often sneeze and wheeze in dusty rooms\nFlats in a large city | 24\nFarm houses in a village | 7\n(a) What reason has been suggested for such a difference between city and village children? (1)\n(b) Trace the events in the body of a sensitive child from breathing in dust mites to sneezing. (1)\n(c) How can the doctor find the exact cause? Name two drugs that give quick relief. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-045A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree drugs, L, M and N, act on Plasmodium at different stages of its life in the human body.\nDrug | Kills the parasite in\nL | liver cells\nM | red blood cells (dividing stages)\nN | red blood cells (gametocytes only)\nSporozoites injected by a mosquito reach the liver cells in less than an hour. The parasites stay there for about ten days before they attack the red blood cells.\n(a) Which drug would you give to a healthy person who has to spend one week in an area with malaria? Give a reason. (1)\n(b) A patient has chills and high fever today. Which drug will bring the fever down? Why will L not help him now? (1)\n(c) Drug N gives no relief to the patient who takes it, and yet it is useful to the village. Explain. (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-045B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree drugs, L, M and N, act on Plasmodium at different stages of its life in the human body.\nDrug | Kills the parasite in\nL | liver cells\nM | red blood cells (dividing stages)\nN | red blood cells (gametocytes only)\nSporozoites injected by a mosquito reach the liver cells in less than an hour. The parasites stay there for about ten days before they attack the red blood cells.\n(a) Which drug would you give to a healthy person who has to spend one week in an area with malaria? Give a reason. (1)\n(b) A patient has chills and high fever today. Which drug will bring the fever down? Why will L not help him now? (1)\n(c) Scientists want to make a vaccine that brings about antibodies against sporozoites. Why must these antibodies be present in the blood before the mosquito bites? If the vaccine works, which symptoms will the person not get, and why? (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-046A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nAfter a school fair, 45 of the 150 people who had eaten there fell ill with abdominal pain, cramps and stools with excess mucus and blood clots. A health worker asked all 150 what they had taken. The graph shows the percentage of people who fell ill among those who took each item and among those who did not take it. Many houseflies were seen near the food stalls. (The data are imaginary.)\n(a) Which item was the most likely source of the infection? Use the graph to support your answer. (1)\n(b) Name the disease and its pathogen. (1)\n(c) How could houseflies have been the cause? Suggest one more way by which this item could have been contaminated. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-046A.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-046B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nAfter a school fair, 45 of the 150 people who had eaten there fell ill with abdominal pain, cramps and stools with excess mucus and blood clots. A health worker asked all 150 what they had taken. The graph shows the percentage of people who fell ill among those who took each item and among those who did not take it. Many houseflies were seen near the food stalls. (The data are imaginary.)\n(a) Which item was the most likely source of the infection? Use the graph to support your answer. (1)\n(b) Name the disease and its pathogen. (1)\n(c) Why was the hot fried snack safe? Write two rules that the school should make for food stalls at the next fair. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-046B.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-047A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse.\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) What does graft 4 show about the immune response? Which cells are mainly responsible for rejection of the grafts, and what is this type of immunity called? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-047A.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-047B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nMice of one inbred strain are genetically alike. Pieces of skin were grafted on mice of strain A. The figure shows how long each graft survived. Grafts 2, 3 and 4 were made one after another on the same mouse; graft 1 was made on another mouse.\n(a) Why did graft 1 survive? (1)\n(b) Why was graft 3 rejected sooner than graft 2, though both came from strain B? (1)\n(c) A human patient needs a kidney. What two kinds of matching must be done before the transplant? Why will he have to take medicines even after good matching, and what is the danger of these medicines? (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-047B.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-048A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTwo new vaccines against a bacterial disease were compared with the help of three groups of 100 volunteers. (The data are imaginary.)\nGroup | Injection given | Antibody level after 6 weeks | Persons who fell ill in the next season\nJ | inactivated bacteria | 60 | 8\nK | one antigenic protein of the bacterium, made in yeast | 64 | 7\nL | salt water | 2 | 41\n(a) Why was group L included? (1)\n(b) How can yeast make a protein of a bacterium? State two advantages of a vaccine like that of group K. (2)\n(c) By the next season the antibody level in groups J and K had fallen to about 15. Yet most of them did not fall ill. Explain. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-048B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTwo new vaccines against a bacterial disease were compared with the help of three groups of 100 volunteers. (The data are imaginary.)\nGroup | Injection given | Antibody level after 6 weeks | Persons who fell ill in the next season\nJ | inactivated bacteria | 60 | 8\nK | one antigenic protein of the bacterium, made in yeast | 64 | 7\nL | salt water | 2 | 41\n(a) Why was group L included? (1)\n(b) How can yeast make a protein of a bacterium? State two advantages of a vaccine like that of group K. (2)\n(c) A person who already has this disease in a severe form comes to the hospital. Will an injection of vaccine K help him at once? Explain. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-049A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo prepare the medicine used against snakebite, a horse is injected with a very small amount of snake venom, which does not harm it. The injection is repeated several times over some weeks, with a little more venom each time. Blood is then taken from the horse, and the antibodies against the venom are separated and purified. These are injected into a person bitten by a snake.\n(a) Which type of immunity develops in the horse? Give a reason. (1)\n(b) Why is the horse injected several times and not only once? (1)\n(c) Which type of immunity does the patient get? Why is a vaccine made from venom not used for him at that time? (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-049B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nTo prepare the medicine used against snakebite, a horse is injected with a very small amount of snake venom, which does not harm it. The injection is repeated several times over some weeks, with a little more venom each time. Blood is then taken from the horse, and the antibodies against the venom are separated and purified. These are injected into a person bitten by a snake.\n(a) Which type of immunity develops in the horse? Give a reason. (1)\n(b) Why is the horse injected several times and not only once? (1)\n(c) The same patient is bitten by the same kind of snake two years later. Will he need the injection again? Explain by comparing him with the horse. (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-050A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q feels healthy in the ninth year and wants to stop the drugs. Advise him, with reasons. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-050A.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-050B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nP and Q were infected with HIV at about the same time. P did not know it and took no treatment. Q was found to be infected during a check-up in the fourth year and has taken anti-retroviral drugs regularly since then. The graph shows the number of helper T-lymphocytes in their blood. (The data are imaginary.)\n(a) Why did the number of helper T-lymphocytes fall in both persons during the first four years? (1)\n(b) From the graph, find about when P began to get other infections often. Why did these infections attack him? (1)\n(c) Q wants to know whether he can pass on the virus to others now, and what he should do. Answer him, giving two precautions. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-050B.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-051A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree drugs, J, K and L, were tested on cells grown in the laboratory. All of them act mainly on cells that are dividing. The table shows the percentage of cells killed by the same dose. (The data are imaginary.)\nDrug | Tumour cells | Normal cells that divide often (hair roots, bone marrow) | Normal cells that hardly divide\nJ | 92 | 55 | 3\nK | 88 | 12 | 2\nL | 35 | 5 | 1\n(a) Which drug is the best choice for treatment? Justify your answer with data. (1)\n(b) A patient treated with drug J lost his hair and became anaemic. Explain with the help of the table. (1)\n(c) Drug K does not kill all the tumour cells. Name two other common approaches that can be combined with it. How does each act on the tumour? (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-051B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThree drugs, J, K and L, were tested on cells grown in the laboratory. All of them act mainly on cells that are dividing. The table shows the percentage of cells killed by the same dose. (The data are imaginary.)\nDrug | Tumour cells | Normal cells that divide often (hair roots, bone marrow) | Normal cells that hardly divide\nJ | 92 | 55 | 3\nK | 88 | 12 | 2\nL | 35 | 5 | 1\n(a) Which drug is the best choice for treatment? Justify your answer with data. (1)\n(b) A patient treated with drug J lost his hair and became anaemic. Explain with the help of the table. (1)\n(c) State the property that normal cells have but tumour cells have lost, and explain how this loss makes tumour cells an easy target for such drugs. (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-052A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA volunteer who smokes was tested on two days. On day 1 he smoked one cigarette. On day 2 he chewed a gum that has nicotine but gives no smoke. (The data are imaginary.)\nMeasurement | Before | After the cigarette | After the nicotine gum\nHeart beats per minute | 72 | 88 | 86\nBlood pressure, upper value (mm Hg) | 120 | 132 | 130\nHaemoglobin bound to carbon monoxide (%) | 2 | 6 | 2\n(a) Which substance raises the heart rate and the blood pressure? How do the data prove it? (1)\n(b) How does this substance act in the body? (1)\n(c) What effect will the change in the last row have on the tissues? What in the table shows that nicotine is not the cause of this change? (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-052B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nA volunteer who smokes was tested on two days. On day 1 he smoked one cigarette. On day 2 he chewed a gum that has nicotine but gives no smoke. (The data are imaginary.)\nMeasurement | Before | After the cigarette | After the nicotine gum\nHeart beats per minute | 72 | 88 | 86\nBlood pressure, upper value (mm Hg) | 120 | 132 | 130\nHaemoglobin bound to carbon monoxide (%) | 2 | 6 | 2\n(a) Which substance raises the heart rate and the blood pressure? How do the data prove it? (1)\n(b) How does this substance act in the body? (1)\n(c) A friend says, 'I only chew tobacco; there is no smoke, so it is safe.' Give two reasons to show that he is wrong, one from the table and one from what you know about tobacco. (2)"
+ },
+ {
+  "id": "C12B-LT-HHD-053A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a school, 80 students of Classes XI and XII who had tried tobacco or alcohol were asked, without giving their names, for the main reason for their first use. The graph shows their answers. (The data are imaginary.)\n(a) What percentage of these students gave curiosity as the reason? (1)\n(b) 'I will try it only once.' Why is even a single use dangerous? (1)\n(c) Choose the second and the third most common reasons in the graph. For each, suggest one measure that could reduce it, and explain how the measure works. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-053A.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-053B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nIn a school, 80 students of Classes XI and XII who had tried tobacco or alcohol were asked, without giving their names, for the main reason for their first use. The graph shows their answers. (The data are imaginary.)\n(a) What percentage of these students gave curiosity as the reason? (1)\n(b) 'I will try it only once.' Why is even a single use dangerous? (1)\n(c) Explain how use that starts from curiosity can end in dependence. (2)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-053B.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-054A",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe thymus is a lobed organ near the heart. The graph shows how its size changes with age in humans. In an experiment, the thymus was removed from two groups of mice: group 1 on the day of birth, group 2 when fully grown. After three months, skin from another strain was grafted on both groups. (The data are imaginary.)\n(a) What does the graph show about the thymus by the time of puberty? (1)\n(b) Predict the fate of the skin graft in each group. Give the reason in each case. (2)\n(c) Group 1 mice also had few antibodies, though their bone marrow was normal. Why? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-054A.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-054B",
+  "marks": 4,
+  "format": "CASE",
+  "questionText": "Read the following passage and answer the questions that follow.\nThe thymus is a lobed organ near the heart. The graph shows how its size changes with age in humans. In an experiment, the thymus was removed from two groups of mice: group 1 on the day of birth, group 2 when fully grown. After three months, skin from another strain was grafted on both groups. (The data are imaginary.)\n(a) What does the graph show about the thymus by the time of puberty? (1)\n(b) Predict the fate of the skin graft in each group. Give the reason in each case. (2)\n(c) Adults have a very small thymus and yet have enough T-lymphocytes. Suggest where these are found, and why adults do not become defenceless. (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-054B.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-055",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Five patients come to a health centre on the same day.\nPatient | Findings\nP | fever of 39–40 °C for eight days, stomach pain, constipation; Widal test positive\nQ | fever, chills and cough; lips and finger nails greyish-blue; alveoli filled with fluid\nR | dry, scaly, itching patches between the toes; shares socks and towels in a hostel\nS | chills and high fever on every third day; lives near a swamp\nT | muscular pain, anaemia, blockage of the intestinal passage; often eats unwashed vegetables\nFor each patient, name the disease with its pathogen (scientific name or genus), and state how the pathogen most likely reached the patient."
+ },
+ {
+  "id": "C12B-LT-HHD-056",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "A student wants to show, with mice and two harmless antigens A and B, that acquired immunity (i) has memory and (ii) is specific.\n(a) Write the plan: what will be injected, when, and what will be measured? Include a control. (2)\n(b) Draw a labelled graph of the result you expect for the antibodies against A and against B. (2)\n(c) State which part of the graph proves memory and which part proves specificity. (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-057",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "(a) Draw a labelled diagram of an antibody molecule. (2)\n(b) A chemical breaks all the S–S bonds of an antibody. How many separate polypeptide chains will be formed, and of what kinds? (1)\n(c) When antibodies are mixed with the bacteria they are specific to, the bacteria are often seen joined in clumps. Explain this with the help of the structure of the molecule. (1)\n(d) A person has plenty of antibodies against the typhoid bacterium. Why do these not protect him from pneumonia? (1)"
+ },
+ {
+  "id": "C12B-LT-HHD-058",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "The graph shows the volume of a tumour in two patients, P and Q, in the 24 months after it was first seen. Neither was treated in this time. (The data are imaginary.)\n(a) Which tumour is benign and which is malignant? Give two pieces of evidence from the graph. (1½)\n(b) How did the new tumour in the liver of patient Q arise? What is this property called? (1)\n(c) Patient Q has lost much weight, and the normal tissue around the tumour is dying. Explain why. (1)\n(d) How can a doctor make sure that the lump of patient P is really benign? (½)\n(e) Name two common approaches for the treatment of patient Q. Why are they often combined? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-058.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-059",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Towns P and Q began malaria control at the start of year 2. Town P cleared its drains, covered or removed stagnant water, put Gambusia fish in its ponds and kept this up every year. Town Q sprayed insecticide in year 2 only and did nothing afterwards. The graph shows the number of malaria cases. (The data are imaginary.)\n(a) Compare the results of the two towns up to year 5. (1)\n(b) Why did town Q have quicker success in year 2, and why did its cases rise again later? (2)\n(c) Explain how clearing stagnant water breaks the life cycle of Plasmodium though the parasite does not live in water. (1)\n(d) Prompt treatment of every patient also lowers the number of new cases. How? (1)",
+  "figure": "/home/claude/bio-src/author/rows/figs/C12B-LT-HHD-059.svg"
+ },
+ {
+  "id": "C12B-LT-HHD-060",
+  "marks": 5,
+  "format": "LA",
+  "questionText": "Two young men are brought to a hospital. A is unconscious and breathes very slowly; he has needle marks on his arm, and a white, bitter, odourless powder is found on him. B is restless, full of energy and says that he sees things that are not there; he had been snorting a powder obtained from a South American plant. The doctor has a medicine, N, which binds to opioid receptors but produces no effect of its own.\n(a) Name the drug each man has most likely taken, and its source plant. (2)\n(b) N is given to A, and he begins to breathe normally within minutes. Explain how N works. (1)\n(c) Will N be useful for B? Give a reason. (1)\n(d) Which two serious infections should A be tested for? Why? (1)"
+ }
+]
