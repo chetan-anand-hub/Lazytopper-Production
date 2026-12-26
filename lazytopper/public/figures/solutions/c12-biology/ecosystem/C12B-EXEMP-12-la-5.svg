@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="124" viewBox="0 0 420 124" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Inverted pyramid of numbers</title>
+<desc>A narrow bar for the tree, the producer, below a broad bar for the large number of insects, the primary consumer.</desc>
+<rect width="420" height="124" fill="#ffffff"/>
+<path d="M 206 70 H 218 V 110 H 206 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 122 30 H 302 V 70 H 122 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="210" y="20" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pyramid of numbers (inverted)</text>
+<text x="8" y="94.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Producer</text>
+<text x="308" y="94.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Tree</text>
+<text x="8" y="47" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Primary</text>
+<text x="8" y="62" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">consumer</text>
+<text x="308" y="47" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Insects</text>
+<text x="308" y="62" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(large number)</text>
+</svg>

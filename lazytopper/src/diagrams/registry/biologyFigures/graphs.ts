@@ -1,6 +1,6 @@
 /** BIO-SOLUTION-FIGURES-1 - Evolution, Organisms and Populations, Ecosystem, Biodiversity: curves plotted from their laws, plotted tables, pyramids. Generator code. */
 import { axes, plot, tickX, tickY, type Axes, type Map2 } from "../physicsFigures/draw";
-import { BLACK, GREY, LEADER, LIGHT, MID, SHADE, WHITE, cap, lab, n, polar, pt, rect, words, type Draw, type Fig, type Mk } from "./bio";
+import { BLACK, GREY, LEADER, LIGHT, MID, SHADE, WHITE, box, cap, flow, lab, n, polar, pt, rect, words, type Draw, type Fig, type Mk } from "./bio";
 
 const graph = (a: Axes, body: (f: Fig, v: Map2) => void, H = 262, x0 = 62, w = 306): Draw => (m) => {
   const f = m(H);
@@ -195,6 +195,56 @@ const pie: Draw = (m) => {
   return f;
 };
 
+/** One-way flow of energy: a box per trophic level, narrower upwards, with the heat lost at each level. */
+const energyFlow: Draw = (m) => {
+  const f = m(384);
+  const X = 170;
+  words(f, X, 18, "Energy of the sun", { a: "middle", bold: true });
+  const rows: [number, string, string][] = [
+    [280, "Producers (green plants)\n1st trophic level", "captured in\nphotosynthesis"],
+    [230, "Primary consumers\n(herbivores), 2nd level", "about 10%"],
+    [204, "Secondary consumers\n(carnivores), 3rd level", "about 10%"],
+    [190, "Tertiary consumers\n(top carnivores), 4th level", "about 10%"],
+  ];
+  let y = 24;
+  rows.forEach(([w, s, note], i) => {
+    flow(f, [X, y], [X, y + 35]);
+    words(f, X + 10, y + (i ? 23 : 15), note, { size: 12 });
+    y += 36;
+    const h = box(f, X, y, w, s, { fill: [MID, SHADE, LIGHT, WHITE][i], h: 42 });
+    flow(f, [X + w / 2 + 2, y + h / 2], [344, y + h / 2]);
+    words(f, 350, y + h / 2 + 4.5, "Heat");
+    y += h;
+  });
+  words(f, 210, y + 24, "At each level most of the energy is used in respiration and\nlost as heat. Flow is one way: energy is never recycled.", { a: "middle", size: 12.5 });
+  return f;
+};
+
+/** The five steps of decomposition, in order. */
+const decomposition: Draw = (m) => {
+  const f = m(420);
+  const steps: [string, string][] = [
+    ["Fragmentation", "Detritivores such as earthworms\nbreak detritus into small particles"],
+    ["Leaching", "Water-soluble nutrients go\ndown into the soil"],
+    ["Catabolism", "Bacterial and fungal enzymes\ndegrade detritus further"],
+    ["Humification", "Dark humus collects; microbes\nact on it extremely slowly"],
+    ["Mineralisation", "Some microbes degrade humus and\nrelease inorganic nutrients"],
+  ];
+  box(f, 82, 8, 148, "Detritus", { bold: true, fill: MID, h: 34 });
+  words(f, 168, 22, "Dead leaves, dead animals,\nfaeces", { size: 12.5 });
+  let y = 42;
+  steps.forEach(([s, note], i) => {
+    flow(f, [82, y], [82, y + 21]);
+    y += 22;
+    box(f, 82, y, 148, `${i + 1}. ${s}`, { bold: true, h: 40, fill: i === 3 ? SHADE : LIGHT });
+    words(f, 168, y + 17, note, { size: 12.5 });
+    y += 40;
+  });
+  flow(f, [82, y], [82, y + 21]);
+  box(f, 210, y + 22, 404, "Inorganic nutrients, CO_2 and water", { fill: MID, h: 32 });
+  return f;
+};
+
 export const GRAPHS: Record<string, Draw> = {
   ...Object.fromEntries(Object.keys(SELECT).map((k) => [`selection-${k}`, ((m) => {
     const f = m(230);
@@ -215,6 +265,9 @@ export const GRAPHS: Record<string, Draw> = {
   }),
   "plot-seals": plotted(SEALS.map((p) => p[0]), SEALS.map((p) => p[1]), { X: [1972, 2012], Y: [0, 9000], x: "Year", y: "Number of seals" }, SEALS.map((p) => p[0]), [2000, 4000, 6000, 8000], () => {}),
   "age-declining": agePyramid([40, 54, 70, 84, 88, 74], [["Pre-reproductive", 0, 1, MID], ["Reproductive", 2, 3, SHADE], ["Post-reproductive", 4, 5, WHITE]], "Declining population (urn-shaped)"),
+  "age-expanding": agePyramid([104, 84, 60, 44, 26, 12], [["Pre-reproductive", 0, 1, MID], ["Reproductive", 2, 3, SHADE], ["Post-reproductive", 4, 5, WHITE]], "Expanding population (broad base)"),
+  "energy-flow": energyFlow,
+  decomposition,
   "age-stable": agePyramid([82, 82, 80, 76, 56, 30], [["Pre-reproductive", 0, 1, MID], ["Reproductive", 2, 3, SHADE], ["Post-reproductive", 4, 5, WHITE]], "Stable population (bell-shaped)"),
   "energy-1000000": energy("10,00,000 J", ["10,000 J", "1,000 J", "100 J", "10 J"]),
   "energy-200000": energy("200,000 J", ["2000 J", "200 J", "20 J", "2 J"]),

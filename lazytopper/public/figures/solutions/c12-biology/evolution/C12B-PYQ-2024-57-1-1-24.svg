@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="396" viewBox="0 0 420 396" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Miller's experiment, 1953</title>
+<desc>Closed glass apparatus. Boiling water sends water vapour up into a flask of CH₄, NH₃, H₂ and water vapour, where electrodes give an electric discharge. The products pass down through a condenser cooled by water, and liquid with organic molecules, amino acids, collects in the bend below.</desc>
+<rect width="420" height="396" fill="#ffffff"/>
+<path d="M 110 268 C 110 251.67 110 198.67 110 170 C 110 141.33 109 110.33 110 96 C 111 81.67 112.67 86.67 116 84 C 119.33 81.33 119.33 80.67 130 80 C 140.67 79.33 162.33 80 180 80 C 197.67 80 226.67 80 236 80" fill="none" stroke="#111111" stroke-width="16.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 110 268 C 110 251.67 110 198.67 110 170 C 110 141.33 109 110.33 110 96 C 111 81.67 112.67 86.67 116 84 C 119.33 81.33 119.33 80.67 130 80 C 140.67 79.33 162.33 80 180 80 C 197.67 80 226.67 80 236 80" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 262 120 C 262 133.33 262 170 262 200 C 262 230 263 278.33 262 300 C 261 321.67 260.33 323.33 256 330 C 251.67 336.67 248.67 338.33 236 340 C 223.33 341.67 196 342.33 180 340 C 164 337.67 150.33 331.67 140 326 C 129.67 320.33 121.67 309.33 118 306" fill="none" stroke="#111111" stroke-width="16.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 262 120 C 262 133.33 262 170 262 200 C 262 230 263 278.33 262 300 C 261 321.67 260.33 323.33 256 330 C 251.67 336.67 248.67 338.33 236 340 C 223.33 341.67 196 342.33 180 340 C 164 337.67 150.33 331.67 140 326 C 129.67 320.33 121.67 309.33 118 306" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 262 296 C 261.83 298.67 262.33 306.33 261 312 C 259.67 317.67 258.17 325.33 254 330 C 249.83 334.67 248.33 338.33 236 340 C 223.67 341.67 189.33 340 180 340" fill="none" stroke="#c5ccd5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="290" r="36" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+<path d="M 75 298 A 36 36 0 0 0 145 298 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96" cy="310" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="110" cy="316" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="124" cy="308" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<circle cx="108" cy="303" r="2.6" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<polygon points="103.6,250 116.4,250 116.4,262 103.6,262" fill="#ffffff" fill-opacity="1" stroke="none"/>
+<circle cx="262" cy="80" r="46" fill="#f3f5f7" stroke="#111111" stroke-width="1.8"/>
+<polygon points="210,73.6 222,73.6 222,86.4 210,86.4" fill="#f3f5f7" fill-opacity="1" stroke="none"/>
+<polygon points="255.6,119 268.4,119 268.4,131 255.6,131" fill="#f3f5f7" fill-opacity="1" stroke="none"/>
+<line x1="232" y1="16" x2="251" y2="72" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="292" y1="16" x2="273" y2="72" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+<polyline points="251,72 257,66 261,78 266,67 273,72" fill="none" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M 243 160 H 255.5 V 238 H 243 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 268.5 160 H 281 V 238 H 268.5 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="326" y1="226" x2="283" y2="226" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="283,226 291,222.4 291,229.6" fill="#111111"/>
+<line x1="283" y1="172" x2="326" y2="172" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="326,172 318,175.6 318,168.4" fill="#111111"/>
+<line x1="110" y1="368" x2="110" y2="332" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="110,332 113.6,340 106.4,340" fill="#111111"/>
+<line x1="92" y1="210" x2="92" y2="150" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="92,150 95.6,158 88.4,158" fill="#111111"/>
+<line x1="294" y1="262" x2="294" y2="290" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polygon points="294,290 290.4,282 297.6,282" fill="#111111"/>
+<line x1="60" y1="290" x2="92" y2="306" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="92" cy="306" r="1.7" fill="#111111"/>
+<line x1="306" y1="34" x2="287" y2="31" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="287" cy="31" r="1.7" fill="#111111"/>
+<line x1="318" y1="106" x2="284" y2="96" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="284" cy="96" r="1.7" fill="#111111"/>
+<line x1="222" y1="199" x2="247" y2="199" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="247" cy="199" r="1.7" fill="#111111"/>
+<line x1="296" y1="338" x2="246" y2="336" stroke="#555555" stroke-width="0.9" stroke-linecap="round"/>
+<circle cx="246" cy="336" r="1.7" fill="#111111"/>
+<text x="330" y="230" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Cold water in</text>
+<text x="330" y="176" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Water out</text>
+<text x="110" y="384" font-size="13" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Heat</text>
+<text x="84" y="176" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Water</text>
+<text x="84" y="191" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">vapour</text>
+<text x="56" y="287" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Boiling</text>
+<text x="56" y="302" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">water</text>
+<text x="310" y="23.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Electrodes</text>
+<text x="310" y="38.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(electric</text>
+<text x="310" y="53.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">discharge)</text>
+<text x="322" y="96" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">CH<tspan dy="3" font-size="9.25">4</tspan><tspan dy="-3">, NH</tspan><tspan dy="3" font-size="9.25">3</tspan><tspan dy="-3">, H</tspan><tspan dy="3" font-size="9.25">2</tspan></text>
+<text x="322" y="110.5" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">and water</text>
+<text x="322" y="125" font-size="12.5" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">vapour</text>
+<text x="218" y="203.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Condenser</text>
+<text x="300" y="327.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Liquid with</text>
+<text x="300" y="342.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">organic molecules</text>
+<text x="300" y="357.5" font-size="13" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(amino acids)</text>
+</svg>

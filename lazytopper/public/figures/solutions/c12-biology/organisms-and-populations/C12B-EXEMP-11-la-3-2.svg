@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="222" viewBox="0 0 420 222" role="img" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title>Extra help, not needed for marks: Age pyramid of a stable population (zero growth)</title>
+<desc>Age pyramid with bars split into two halves. The pre-reproductive and reproductive bars are about equal and the post-reproductive bars narrow towards the top, so the pyramid is bell-shaped.</desc>
+<rect width="420" height="222" fill="#ffffff"/>
+<path d="M 176 146 H 340 V 172 H 176 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 176 120 H 340 V 146 H 176 Z" fill="#c5ccd5" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 178 94 H 338 V 120 H 178 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 182 68 H 334 V 94 H 182 Z" fill="#e4e7eb" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 202 42 H 314 V 68 H 202 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 228 16 H 288 V 42 H 228 Z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="258" y1="172" x2="258" y2="16" stroke="#111111" stroke-width="1.4" stroke-linecap="round"/>
+<polyline points="142,124 135,124 135,168 142,168" fill="none" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="142,72 135,72 135,116 142,116" fill="none" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="142,20 135,20 135,64 142,64" fill="none" stroke="#111111" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="129" y="150.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Pre-reproductive</text>
+<text x="129" y="98.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Reproductive</text>
+<text x="129" y="46.5" font-size="13" text-anchor="end" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Post-reproductive</text>
+<text x="258" y="192" font-size="13" text-anchor="middle" fill="#111111" font-weight="700" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Stable population (bell-shaped)</text>
+<text x="258" y="210" font-size="12" text-anchor="middle" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Bar width: share of the population</text>
+</svg>

@@ -277,7 +277,47 @@ const translation: Draw = (m) => {
   return f;
 };
 
+const miller: Draw = (m) => {
+  const f = m(396);
+  // Closed glass circuit: boiling flask, gas flask with electrodes, condenser, trap, and back.
+  tube(f, [[110, 268], [110, 170], [110, 96], [116, 84], [130, 80], [180, 80], [236, 80]], 13, WHITE, 1.6);
+  tube(f, [[262, 120], [262, 200], [262, 300], [256, 330], [236, 340], [180, 340], [140, 326], [118, 306]], 13, WHITE, 1.6);
+  // Condensed liquid in the trap.
+  strand(f, [[262, 296], [261, 312], [254, 330], [236, 340], [180, 340]], { w: 12, edge: MID });
+  f.circle(pt(110, 290), 36, { fill: WHITE, stroke: BLACK, width: 1.8 });
+  f.path("M 75 298 A 36 36 0 0 0 145 298 Z", { fill: MID, colour: BLACK, width: 1.2 });
+  for (const [x, y] of [[96, 310], [110, 316], [124, 308], [108, 303]] as const) f.circle(pt(x, y), 2.6, { fill: WHITE, stroke: BLACK, width: 1 });
+  f.shape([pt(103.6, 250), pt(116.4, 250), pt(116.4, 262), pt(103.6, 262)], WHITE);
+  f.circle(pt(262, 80), 46, { fill: LIGHT, stroke: BLACK, width: 1.8 });
+  f.shape([pt(210, 73.6), pt(222, 73.6), pt(222, 86.4), pt(210, 86.4)], LIGHT);
+  f.shape([pt(255.6, 119), pt(268.4, 119), pt(268.4, 131), pt(255.6, 131)], LIGHT);
+  // Electrodes and the spark between their tips.
+  f.l(pt(232, 16), pt(251, 72), { w: 2.8 });
+  f.l(pt(292, 16), pt(273, 72), { w: 2.8 });
+  f.polyline([pt(251, 72), pt(257, 66), pt(261, 78), pt(266, 67), pt(273, 72)], { colour: BLACK, width: 1.4 });
+  // Condenser jacket.
+  rect(f, 243, 160, 12.5, 78, SHADE, 1.4);
+  rect(f, 268.5, 160, 12.5, 78, SHADE, 1.4);
+  flow(f, [326, 226], [283, 226]);
+  flow(f, [283, 172], [326, 172]);
+  words(f, 330, 230, "Cold water in", { size: 12 });
+  words(f, 330, 176, "Water out", { size: 12 });
+  // Burner.
+  flow(f, [110, 368], [110, 332]);
+  words(f, 110, 384, "Heat", { a: "middle" });
+  flow(f, [92, 210], [92, 150]);
+  words(f, 84, 176, "Water\nvapour", { a: "end" });
+  flow(f, [294, 262], [294, 290]);
+  lab(f, L, 60, 290, "Boiling\nwater", [92, 306]);
+  lab(f, R, 306, 34, "Electrodes\n(electric\ndischarge)", [287, 31]);
+  lab(f, R, 318, 106, "CH_4, NH_3, H_2\nand water\nvapour", [284, 96], { size: 12.5 });
+  lab(f, L, 222, 199, "Condenser", [247, 199]);
+  lab(f, R, 296, 338, "Liquid with\norganic molecules\n(amino acids)", [246, 336]);
+  return f;
+};
+
 export const PROCESSES: Record<string, Draw> = {
+  miller,
   nucleosome,
   griffith,
   "hershey-chase": hersheyChase,
