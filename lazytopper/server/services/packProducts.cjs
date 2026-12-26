@@ -44,6 +44,11 @@ const PACK_PRODUCTS = Object.freeze({
   // Chemistry: Rs 1,499 + GST, packId `test_series_c12_phys:all`, valid till 31 Mar 2027. Never covered by (and never covering) another
   // series or any Class 10 SKU. NOT on sale until TS_C12_ENABLED=1 AND TS_C12_PHYS_ENABLED=1 AND a Physics paper is pinned.
   test_series_c12_phys: Object.freeze({ priceInr: 1499, needsTarget: null }),
+  // C12-PCM-1 (owner ruling 25 Dec 2026): the PCM combo - Physics + Chemistry + ONE Maths paper (Standard or Applied) for Rs 2,500 + GST.
+  // One order, one payment; packGrant opens the three component series (their own `<sku>:all`), so every reader of a single series is
+  // unchanged. On sale only while ALL three components are on sale (c12SeriesOnSale); TS_C12_PCM_DISABLED=1 stops new orders.
+  test_series_c12_pcm_std: Object.freeze({ priceInr: 2500, needsTarget: null }),
+  test_series_c12_pcm_app: Object.freeze({ priceInr: 2500, needsTarget: null }),
 });
 
 /** C12-TS-SERVER-1: the two Class 12 Maths Test Series SKUs, and the manifest `family` each one's papers carry. */
@@ -52,7 +57,12 @@ const C12_SERIES = Object.freeze({
   test_series_c12_app: Object.freeze({ family: 'c12-app', label: 'Class 12 Maths Test Series \u2014 Applied' }),
   test_series_c12_chem: Object.freeze({ family: 'c12-chem', label: 'Class 12 Chemistry Test Series (043)' }), // CHEM-PRODUCT-1
   test_series_c12_phys: Object.freeze({ family: 'c12-phys', label: 'Class 12 Physics Test Series (042)' }), // PHYS-PRODUCT-1
+  // C12-PCM-1: a combo has `components` and no paper family of its own.
+  test_series_c12_pcm_std: Object.freeze({ family: null, label: 'Class 12 PCM Test Series \u2014 Physics, Chemistry and Maths Standard', components: Object.freeze(['test_series_c12_phys', 'test_series_c12_chem', 'test_series_c12_std']) }),
+  test_series_c12_pcm_app: Object.freeze({ family: null, label: 'Class 12 PCM Test Series \u2014 Physics, Chemistry and Applied Maths', components: Object.freeze(['test_series_c12_phys', 'test_series_c12_chem', 'test_series_c12_app']) }),
 });
+/** C12-PCM-1: the component series SKUs a combo opens; [] for every other SKU. */
+const c12ComponentsOf = (sku) => (isC12SeriesSku(sku) && C12_SERIES[sku].components) || [];
 const isC12SeriesSku = (sku) => typeof sku === 'string' && Object.prototype.hasOwnProperty.call(C12_SERIES, sku);
 /** The one packId of a Class 12 series SKU (`<sku>:all`). */
 const c12PackIdOf = (sku) => `${sku}:all`;
@@ -140,6 +150,12 @@ function testSeriesSaleDisabled(env = process.env) {
 function c12SeriesOnSale(sku, env = process.env, opts = {}) {
   if (!isC12SeriesSku(sku)) return false;
   if (String((env && env.TS_C12_ENABLED) || '').trim() !== '1') return false;
+  // C12-PCM-1: a combo is sold only while EVERY component is (their flags, pinned papers and kill switches), and its own switch is off.
+  const components = c12ComponentsOf(sku);
+  if (components.length > 0) {
+    if (/^(1|true|on|yes)$/i.test(String((env && env.TS_C12_PCM_DISABLED) || '').trim())) return false;
+    return components.every((c) => c12SeriesOnSale(c, env, opts));
+  }
   // CHEM-PRODUCT-1: Chemistry (043) has its own launch flag on top of TS_C12_ENABLED (default OFF), so it can merge dark - and it is
   // never sold while NO Chemistry paper is pinned (fail closed: a paid series with nothing to take). `opts.chemPinned` (tests) or the
   // pinned count in server/data/testSeriesPapersC12Chem.json.
@@ -285,12 +301,27 @@ function isAlreadyOwned(packs, sku, target) {
   if (sku === 'pack_mock') return ownsMocks(packs, t);
   if (sku === 'pack_cbq') return ownsCbq(packs, t);
   if (sku === TEST_SERIES_SKU) return ownsTestSeries(packs);
+  // C12-PCM-1: a combo is owned when all three of its series are (however they were bought).
+  if (c12ComponentsOf(sku).length > 0) return c12ComponentsOf(sku).every((c) => idSet(packs).has(c12PackIdOf(c)));
   if (isC12SeriesSku(sku)) return idSet(packs).has(c12PackIdOf(sku)); // C12-TS-SERVER-1: only its own packId covers it
   if (sku === 'pack_subject') return chaptersOf(t).every((slug) => ownsChapter(packs, slug)) && ownsMocks(packs, t);
   return Object.keys(PACK_CHAPTERS).every((slug) => ownsChapter(packs, slug)) && PACK_SUBJECTS.every((s) => ownsMocks(packs, s));
 }
 
+/**
+ * C12-PCM-1: may a NEW order be made for an account holding `packs`? No when everything is owned already - and no for a combo when two
+ * of its three series are owned: the last one alone costs less (1,499) than the combo (2,500). Asked BEFORE an order exists; a payment
+ * already made is always granted (packGrant uses isAlreadyOwned).
+ */
+function refusesNewOrder(packs, sku, target) {
+  if (isAlreadyOwned(packs, sku, target)) return true;
+  const ids = idSet(packs);
+  return c12ComponentsOf(sku).filter((c) => ids.has(c12PackIdOf(c))).length >= 2;
+}
+
 module.exports = {
+  c12ComponentsOf,
+  refusesNewOrder,
   TEST_SERIES_FOUNDING_INR,
   TEST_SERIES_LIST_INR,
   packBaseInrAt,

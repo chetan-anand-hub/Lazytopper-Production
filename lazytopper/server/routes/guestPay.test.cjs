@@ -1096,6 +1096,23 @@ test('WHO · no enumeration: order and verify answer the SAME shape whether or n
   assert.equal(shapes[0].verify.emailMasked, 'an••••@gmail.com');
 });
 
+test('WHO · C12-PCM-1: the PCM combo is not sold for an account owning two of its three series; for one owned it is', async (t) => {
+  const env = { ...WHO_ENV, TS_C12_ENABLED: '1', TS_C12_CHEM_ENABLED: '1', TS_C12_PHYS_ENABLED: '1' };
+  const db = memoryFirestore();
+  const srv = await startRoutes({ env, db, uidForPhone: async () => 'uKid', uidForEmail: async () => null });
+  t.after(srv.close);
+  const hold = (sku) => db.collection('packEntitlements').doc('uKid').collection('packs').doc(`${sku}:all`).set({ packId: `${sku}:all`, sku });
+  await hold('test_series_c12_phys');
+  const one = await whoOrder(srv, { sku: 'test_series_c12_pcm_std', recipient: { phone: PHONE } });
+  assert.equal(one.status, 200);
+  assert.equal(one.json.amountPaise, 250000); // this harness's clock is before the GST cut-off: the base, no GST
+  const calls = srv.rzp.calls.length;
+  await hold('test_series_c12_chem');
+  const two = await whoOrder(srv, { sku: 'test_series_c12_pcm_std', recipient: { phone: PHONE } });
+  assert.equal(two.status, 409);
+  assert.equal(srv.rzp.calls.length, calls, 'no Razorpay order');
+});
+
 test('WHO · an already-covered recipient account is refused at the order with one generic answer, nothing charged', async (t) => {
   const db = memoryFirestore();
   await db.collection('subscriptions').doc('uCovered').set(COVERED_SUB);

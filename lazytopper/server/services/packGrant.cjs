@@ -29,6 +29,7 @@ const {
   packIdFor,
   chaptersOf,
   isAlreadyOwned,
+  c12ComponentsOf,
 } = require('./packProducts.cjs');
 const { orderAmountMatchesBase } = require('./passPricing.cjs');
 //
@@ -62,6 +63,8 @@ function coveringPackIds(sku, target) {
   if (sku === 'pack_cbq') return [`pack_cbq:${target}`];
   // TS-PACK-1: the Test Series Pack is covered by nothing but itself (it is NOT the bundle's fallback below).
   if (sku === 'test_series') return ['test_series:all'];
+  // C12-PCM-1: a combo is covered by its three component series (all of them: isAlreadyOwned).
+  if (c12ComponentsOf(sku).length > 0) return c12ComponentsOf(sku).map((c) => `${c}:all`);
   // C12-TS-SERVER-1: a Class 12 series is covered by nothing but its own packId (Board Pass / Class 10 series / the other family never cover it).
   if (sku === 'test_series_c12_std' || sku === 'test_series_c12_app' || sku === 'test_series_c12_chem' || sku === 'test_series_c12_phys') return [`${sku}:all`]; // CHEM-PRODUCT-1: + Chemistry; PHYS-PRODUCT-1: + Physics
   if (sku === 'pack_subject') return [...subjectIds(target), bundle];
@@ -224,8 +227,8 @@ async function grantPackInTransaction(input) {
     const held = packSnap && packSnap.exists ? packSnap.data() || {} : null;
     // M1 (b): covered through ANOTHER pack the student holds (read in this transaction).
     let coveredBy = null;
+    const owned = [];
     if (!held) {
-      const owned = [];
       for (const id of coveringPackIds(sku, target)) {
         if (id === packId) continue;
         const snap = await tx.get(userRef.collection(PACK_SEGMENTS.packs).doc(id));
@@ -249,6 +252,13 @@ async function grantPackInTransaction(input) {
       return { replayed: false, duplicate: true, pack: { packId, sku, target, pricePaidInr: priceInr, paidAt: nowMs, orderId } };
     }
     const pack = writePackEntitlement(tx, userRef, { packId, sku, target, pricePaidInr: priceInr, paidAt: nowMs, orderId, paymentRef });
+    // C12-PCM-1: a combo opens its three series, each as its OWN document (what every ownership / checks reader already reads), in this
+    // same transaction. A series the student already holds keeps its first document. The money is on the combo's document only.
+    for (const c of c12ComponentsOf(sku)) {
+      const cId = packIdFor(c, null);
+      if (owned.some((p) => p.packId === cId)) continue;
+      writePackEntitlement(tx, userRef, { packId: cId, sku: c, target: validateTarget(c, null), pricePaidInr: 0, paidAt: nowMs, orderId, paymentRef }, { source: 'combo', viaPackId: packId });
+    }
     return { replayed: false, duplicate: false, pack: publicPack(pack) };
   });
 }

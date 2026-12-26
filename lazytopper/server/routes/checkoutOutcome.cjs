@@ -27,7 +27,7 @@ const { createRateLimiter, ANONYMOUS_CLASS } = require('../services/rateLimiter.
 // Review N1: the SAME ownership checks /api/pay/order uses to refuse a second purchase (payments.cjs: `already_owned` for a pack via
 // listPacks + isAlreadyOwned, `already_covered` for the Board Pass via parentPay's coveredTillBoards) - not a copy.
 const { listPacks } = require('../services/packGrant.cjs');
-const { isAlreadyOwned } = require('../services/packProducts.cjs');
+const { refusesNewOrder } = require('../services/packProducts.cjs');
 const SUBSCRIPTIONS_COLLECTION = 'subscriptions';
 
 const CHECKOUT_OUTCOME_PATH = '/api/pay/checkout-outcome';
@@ -96,7 +96,7 @@ function timeMs(v) {
   return NaN;
 }
 
-const PACK_SKU = /^(pack_[a-z]{1,20}|test_series|test_series_c12_(?:std|app|chem|phys))$/; // CHEM-PRODUCT-1: + chem; PHYS-PRODUCT-1: + phys
+const PACK_SKU = /^(pack_[a-z]{1,20}|test_series|test_series_c12_(?:std|app|chem|phys|pcm_std|pcm_app))$/; // CHEM-PRODUCT-1: + chem; PHYS-PRODUCT-1: + phys
 const TARGET = /^[A-Za-z0-9_-]{1,64}$/;
 /** PURE. What an order is for, in the browser's `?buy=` terms: the Board Pass, or a pack (+ target); null for anything else. */
 function productOf(order) {
@@ -226,7 +226,7 @@ function createCheckoutOutcomeRoutes(deps = {}) {
       if (paidElsewhere(order, await relatedOrders(order), product)) return false;
       const uid = typeof order.uid === 'string' && order.uid ? order.uid : '';
       if (!uid) return true; // a signed-out order: no account to own anything yet; the order record is the whole truth
-      if (product.kind === 'pack') return !isAlreadyOwned(await listPacks(adminFirestore, uid), product.sku, product.target);
+      if (product.kind === 'pack') return !refusesNewOrder(await listPacks(adminFirestore, uid), product.sku, product.target);
       const snap = await adminFirestore.collection(SUBSCRIPTIONS_COLLECTION).doc(uid).get();
       const stored = snap && snap.exists ? snap.data() || {} : {};
       return !require('./parentPay.cjs').coveredTillBoards(stored, now());

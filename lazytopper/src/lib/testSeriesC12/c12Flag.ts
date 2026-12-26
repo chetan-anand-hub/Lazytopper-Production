@@ -47,3 +47,14 @@ export function c12PhysEnabled(): boolean {
 export function c12ProductEnabled(product: "standard" | "applied" | "chemistry" | "physics"): boolean {
   return product === "chemistry" ? c12ChemEnabled() : product === "physics" ? c12PhysEnabled() : c12TestSeriesEnabled();
 }
+
+/** C12-PCM-1: the PCM combo is offered only while all three subjects are open on this build. Kill switch: VITE_C12_PCM_DISABLED=1. */
+export function c12ComboEnabled(): boolean {
+  try {
+    const off: unknown = import.meta.env.VITE_C12_PCM_DISABLED;
+    if (typeof off === "string" && off.trim() === "1") return false;
+  } catch {
+    return false;
+  }
+  return c12ChemEnabled() && c12PhysEnabled();
+}

@@ -29,8 +29,7 @@ import { dedupeSignedInBuy } from "../../services/orderInFlight";
 import { isPacksClientEnabled } from "../../services/packs";
 import { isGuestPayClientEnabled } from "../../services/guestPay";
 import { isCheckoutWhoClientEnabled } from "../../services/checkoutWhoFlag";
-import { C12_PRODUCT_INFO, C12_SERIES_VALID_TILL, type C12SeriesSku } from "./c12Products";
-import type { C12Product } from "./c12Catalogue";
+import { C12_COMBO_INFO, C12_PRODUCT_INFO, C12_SERIES_VALID_TILL, c12BuyInfo, isC12Combo, type C12Buyable } from "./c12Products";
 
 export type C12BuyOutcome =
   /** C12-PAYFIRST-1: `amountInr` = the SERVER order's charged rupees (the purchase event's value). */
@@ -43,7 +42,7 @@ export type C12BuyOutcome =
 
 export interface C12BuyDeps {
   /** `opts.postPay`: GST state + PIN come AFTER payment (the paid pop-up's PostPayGst; owner ruling 13 Nov 2026), as buyPack's. */
-  createOrder: (sku: C12SeriesSku, opts?: { postPay: true }) => Promise<PayOrder>;
+  createOrder: (sku: ReturnType<typeof c12BuyInfo>["sku"], opts?: { postPay: true }) => Promise<PayOrder>;
   loadScript: () => Promise<RazorpayConstructor>;
   verify: (success: RazorpaySuccess) => Promise<{ packId: string }>;
   prefill?: () => Promise<CheckoutPrefill>;
@@ -57,7 +56,8 @@ const DEFAULT_DEPS: C12BuyDeps = {
 };
 
 /** The Razorpay sheet's line for a product. */
-export function c12CheckoutDescription(product: C12Product): string {
+export function c12CheckoutDescription(product: C12Buyable): string {
+  if (isC12Combo(product)) return `Class 12 PCM Test Series · Physics, Chemistry, ${C12_COMBO_INFO[product].mathsLabel} · 90 chapter tests + 150 full papers · valid till ${C12_SERIES_VALID_TILL}`;
   const p = C12_PRODUCT_INFO[product];
   return `Class 12 ${p.subjectLabel} Test Series · ${p.shortLabel} · 30 chapter tests + 50 full papers · valid till ${C12_SERIES_VALID_TILL}`;
 }
@@ -66,14 +66,14 @@ export function c12CheckoutDescription(product: C12Product): string {
  * `postPay` (default true): the host shows Class 10's paid pop-up (PaidSheet + PostPayGst), so NO state / PIN step runs before Razorpay.
  * false only when that pop-up is switched off (VITE_PAID_SHEET_DISABLED=1): then, exactly as Class 10, the state step stays before paying.
  */
-export function buyC12Series(product: C12Product, deps: C12BuyDeps = DEFAULT_DEPS, opts: { postPay?: boolean } = {}): Promise<C12BuyOutcome> {
+export function buyC12Series(product: C12Buyable, deps: C12BuyDeps = DEFAULT_DEPS, opts: { postPay?: boolean } = {}): Promise<C12BuyOutcome> {
   const postPay = opts.postPay !== false;
   // ORDER-DEDUP-2 (as buyPack): a second tap while this buy is pending shares it - one order.
-  return dedupeSignedInBuy(`c12|${C12_PRODUCT_INFO[product].sku}|${postPay ? "post" : "pre"}`, deps, () => buyC12SeriesOnce(product, deps, postPay));
+  return dedupeSignedInBuy(`c12|${c12BuyInfo(product).sku}|${postPay ? "post" : "pre"}`, deps, () => buyC12SeriesOnce(product, deps, postPay));
 }
 
-async function buyC12SeriesOnce(product: C12Product, deps: C12BuyDeps, postPay: boolean): Promise<C12BuyOutcome> {
-  const info = C12_PRODUCT_INFO[product];
+async function buyC12SeriesOnce(product: C12Buyable, deps: C12BuyDeps, postPay: boolean): Promise<C12BuyOutcome> {
+  const info = c12BuyInfo(product);
   try {
     const [order, Razorpay, prefill] = await Promise.all([
       postPay ? deps.createOrder(info.sku, { postPay: true }) : deps.createOrder(info.sku),
@@ -152,16 +152,16 @@ export function c12PayFirstMode(): C12PayFirstMode {
 }
 
 /** The `?buy=` arrival (back from sign-in, the in-app hop, a parent's forwarded link, "Try again") for THIS product only. */
-export function readC12BuyParam(search: string, product: C12Product): boolean {
+export function readC12BuyParam(search: string, product: C12Buyable): boolean {
   try {
     const all = new URLSearchParams(search).getAll("buy");
-    return all.length === 1 && all[0] === C12_PRODUCT_INFO[product].sku;
+    return all.length === 1 && all[0] === c12BuyInfo(product).sku;
   } catch {
     return false;
   }
 }
 
 /** `<path>?buy=<sku>` - where sign-in returns a signed-out "Have an account? Sign in first" (an internal path: Login accepts it). */
-export function c12ResumePath(product: C12Product, returnPath: string): string {
-  return `${returnPath}?buy=${C12_PRODUCT_INFO[product].sku}`;
+export function c12ResumePath(product: C12Buyable, returnPath: string): string {
+  return `${returnPath}?buy=${c12BuyInfo(product).sku}`;
 }

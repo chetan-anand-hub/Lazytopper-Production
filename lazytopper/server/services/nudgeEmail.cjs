@@ -114,7 +114,7 @@ const passStartEmail = require('./passStartEmail.cjs'); // PASS-START-1
 const { listPacks } = require('./packGrant.cjs');
 const guestEmail = require('./guestAbandonEmail.cjs'); // GUEST-ABANDON-1
 const { isSuppressedTx } = require('./emailSuppression.cjs');
-const { PACK_PRODUCTS, packBaseInrAt, isAlreadyOwned } = require('./packProducts.cjs');
+const { PACK_PRODUCTS, packBaseInrAt, refusesNewOrder } = require('./packProducts.cjs');
 const { computeGrant } = require('./passGrant.cjs');
 
 const NUDGE_EMAILS_COLLECTION = 'nudgeEmails';
@@ -2164,7 +2164,7 @@ function createNudgeEmailer(deps = {}) {
               accountOrders = os.docs.map((d) => d.data() || {});
               const ss = await adminFirestore.collection(SUBSCRIPTIONS_COLLECTION).doc(uid).get();
               accountPremium = deriveEffectiveTier(ss.exists ? ss.data() || {} : {}, nowMs).tier === 'premium';
-              if (product.kind === 'pack') accountOwnsPack = isAlreadyOwned(await listPacks(adminFirestore, uid), product.sku, product.target);
+              if (product.kind === 'pack') accountOwnsPack = refusesNewOrder(await listPacks(adminFirestore, uid), product.sku, product.target);
             }
           }
           if (!late) late = guestEmail.guestPaidSinceReason({ product, order, related, accountOrders, accountPremium, accountOwnsPack });

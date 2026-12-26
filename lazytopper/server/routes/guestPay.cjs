@@ -84,7 +84,7 @@ const { grantPass, isStaleFoundingOrder, PassGrantInputError, PAYMENT_SEGMENTS }
 const { grantPack, PackGrantInputError } = require('../services/packGrant.cjs');
 const { mergeAccount, hasOwnActivity } = require('../services/adminMergeAccount.cjs'); // PUT-ON-THIS-ACCOUNT-1
 const { MoveError } = require('../services/adminMovePurchase.cjs');
-const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor, isC12SeriesSku, C12_SERIES } = require('../services/packProducts.cjs');
+const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor, isC12SeriesSku, C12_SERIES, c12ComponentsOf } = require('../services/packProducts.cjs');
 const { createRateLimiter, ANONYMOUS_CLASS } = require('../services/rateLimiter.cjs');
 const { orderOptInField } = require('../services/waOptIn.cjs'); // WHATSAPP-OPTIN-1
 const { orderSourceField } = require('../services/orderSource.cjs'); // ORDER-SOURCE-1
@@ -742,7 +742,7 @@ function createGuestPayRoutes(deps = {}) {
   }
 
   /** CHECKOUT-WHO-1 - does this account already have what is being bought (Board Pass to the boards / this pack)? */
-  async function recipientCovered(uid, sku, packTarget) {
+  async function recipientCovered(uid, sku, packTarget, forNewOrder = false) {
     if (isPackProduct(sku)) {
       const snap = await adminFirestore
         .collection(ENTITLEMENTS_COLLECTION)
@@ -750,7 +750,15 @@ function createGuestPayRoutes(deps = {}) {
         .collection(PACK_SEGMENTS.packs)
         .doc(packIdFor(sku, packTarget))
         .get();
-      return !!(snap && snap.exists);
+      if (snap && snap.exists) return true;
+      // C12-PCM-1: a combo is also covered when all three of its series are already on the account.
+      const parts = c12ComponentsOf(sku);
+      if (parts.length === 0) return false;
+      const packs = adminFirestore.collection(ENTITLEMENTS_COLLECTION).doc(uid).collection(PACK_SEGMENTS.packs);
+      const held = await Promise.all(parts.map((c) => packs.doc(packIdFor(c, null)).get()));
+      // Before paying, the same rule as a signed-in order (packProducts.refusesNewOrder: two of the three owned = not sold); a payment
+      // already made is only a duplicate when all three are owned.
+      return held.filter((h) => h && h.exists).length >= (forNewOrder ? 2 : parts.length);
     }
     const subSnap = await adminFirestore.collection('subscriptions').doc(uid).get();
     const stored = subSnap && subSnap.exists ? subSnap.data() || {} : {};
@@ -808,7 +816,7 @@ function createGuestPayRoutes(deps = {}) {
     const lookupWho = async () => {
       const target = await resolveRecipientAccount(recipient, parallel);
       // CHECKOUT-WHO-2: ALWAYS the coverage read (a fixed dummy id when no account), so timing does not tell.
-      const covered = await recipientCovered(target.uid || NO_ACCOUNT_COVERAGE_ID, sku, packTarget);
+      const covered = await recipientCovered(target.uid || NO_ACCOUNT_COVERAGE_ID, sku, packTarget, true);
       return { target, covered };
     };
     const payerP = parallel ? settle(() => payerUidOf(req)) : null;

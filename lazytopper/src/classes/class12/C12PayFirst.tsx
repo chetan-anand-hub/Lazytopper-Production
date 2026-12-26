@@ -5,10 +5,9 @@ import GuestPaySheet from "../../components/guestPay/GuestPaySheet";
 import { gstBreakdownFor, payDisplay } from "../../config/pricing";
 import { withSigninRedirect } from "../../services/freeCheckClient";
 import type { GuestSigninState } from "../../services/guestPay";
-import type { C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { c12CheckoutDescription, c12ResumePath, type C12PayFirstMode } from "../../lib/testSeriesC12/c12Checkout";
 import { c12PayName } from "../../lib/testSeriesC12/c12PayNames";
-import { C12_PRODUCT_INFO, c12SeriesPath } from "../../lib/testSeriesC12/c12Products";
+import { c12BuyInfo, c12BuyPath, type C12Buyable } from "../../lib/testSeriesC12/c12Products";
 
 /** The SAME sheet Class 10's Buy opens (its own lazy chunk; never in the entry). */
 const CheckoutSheet = lazy(() => import("../../components/checkoutWho/CheckoutSheet"));
@@ -25,7 +24,7 @@ const CheckoutSheet = lazy(() => import("../../components/checkoutWho/CheckoutSh
  * prices, grants or stores anything: the server prices the C12 SKU (isPackOnSale: TS_C12_ENABLED) and attaches `<sku>:all`.
  */
 export interface C12PayFirstProps {
-  product: C12Product;
+  product: C12Buyable;
   mode: Exclude<C12PayFirstMode, null>;
   /** A real Buy tap (Razorpay opens at once) vs a `?buy=` arrival (the Pay step first). */
   tap: boolean;
@@ -34,8 +33,8 @@ export interface C12PayFirstProps {
   onClose: () => void;
 }
 
-export function c12PayItem(product: C12Product) {
-  const info = C12_PRODUCT_INFO[product];
+export function c12PayItem(product: C12Buyable) {
+  const info = c12BuyInfo(product);
   return {
     kind: "pack" as const,
     sku: info.sku,
@@ -47,10 +46,10 @@ export function c12PayItem(product: C12Product) {
 export default function C12PayFirst({ product, mode, tap, returnPath, onClose }: C12PayFirstProps) {
   const navigate = useNavigate();
   const item = c12PayItem(product);
-  const info = C12_PRODUCT_INFO[product];
+  const info = c12BuyInfo(product);
   const resume = c12ResumePath(product, returnPath);
   // After paying, sign-in lands on the product's own page (no ?buy=: it is paid; the page re-reads ownership).
-  const owned = c12SeriesPath(product);
+  const owned = c12BuyPath(product);
   if (mode === "who") {
     return (
       <Suspense fallback={null}>

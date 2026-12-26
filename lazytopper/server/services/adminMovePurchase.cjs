@@ -16,7 +16,7 @@
  * packGrant.cjs is read-only here: only its exported constants / coveringPackIds are reused.
  */
 const { ENTITLEMENTS_COLLECTION, PACK_SEGMENTS, coveringPackIds } = require('./packGrant.cjs');
-const { isPackProduct, packIdFor, validateTarget, isAlreadyOwned } = require('./packProducts.cjs');
+const { isPackProduct, packIdFor, validateTarget, isAlreadyOwned, c12ComponentsOf, C12_SERIES } = require('./packProducts.cjs');
 
 const PAY_ORDERS_COLLECTION = 'payOrders';
 const ADMIN_MOVES_COLLECTION = 'adminMoves';
@@ -104,11 +104,43 @@ async function movePackOrder(input) {
     }
     if (covering.length > 0 && isAlreadyOwned(covering, order.passType, target)) throw new MoveError(409, 'That account already has it');
 
+    // C12-PCM-1: whoever holds a combo holds its three series. Moving a combo gives the target all three: the documents this order opened
+    // move, and a series the source bought separately stays there while the target gets its own. A target already holding any is refused.
+    const comboPart = (sku, combo) => ({ source: 'combo', viaPackId: combo.packId, packId: packIdFor(sku, null), sku, target: validateTarget(sku, null), pricePaidInr: 0, paidAt: combo.paidAt, orderId: combo.orderId, paymentRef: combo.paymentRef, creditedToPass: false });
+    // The buyer's OTHER combos: a series that leaves with this order stays open for them when one of those includes it.
+    const otherCombos = [];
+    for (const combo of Object.keys(C12_SERIES)) {
+      if (combo === order.passType || c12ComponentsOf(combo).length === 0) continue;
+      if (!c12ComponentsOf(combo).some((c) => c === order.passType || c12ComponentsOf(order.passType).includes(c))) continue;
+      const s = await tx.get(packRef(fromUid, packIdFor(combo, null)));
+      if (s && s.exists) otherCombos.push(s.data() || {});
+    }
+    const keptBy = (sku) => {
+      const combo = otherCombos.find((x) => c12ComponentsOf(x.sku).includes(sku));
+      return combo ? comboPart(sku, combo) : null;
+    };
+    const parts = [];
+    for (const c of c12ComponentsOf(order.passType)) {
+      const id = packIdFor(c, null);
+      if (covering.some((p) => p.packId === id)) throw new MoveError(409, 'That account already has one of the series in this combo');
+      const s = await tx.get(packRef(fromUid, id));
+      const d = s && s.exists ? s.data() || {} : null;
+      const opened = !!d && d.orderId === orderId;
+      parts.push({ id, data: opened ? d : comboPart(c, srcPack), leaves: opened, stays: keptBy(c) });
+    }
+    const stays = keptBy(order.passType);
+
     // Writes.
+    for (const p of parts) {
+      tx.set(packRef(toUid, p.id), p.data);
+      if (p.leaves && p.stays) tx.set(packRef(fromUid, p.id), p.stays);
+      else if (p.leaves) tx.delete(packRef(fromUid, p.id));
+    }
     tx.set(packRef(toUid, packId), srcPack);
     if (srcMarker) tx.set(markerRef(toUid, paymentRef), srcMarker);
     tx.set(entRef(toUid), { updatedAt: new Date(nowMs) }, { merge: true });
-    tx.delete(packRef(fromUid, packId));
+    if (stays) tx.set(packRef(fromUid, packId), stays);
+    else tx.delete(packRef(fromUid, packId));
     if (srcMarker) tx.delete(markerRef(fromUid, paymentRef));
     tx.set(orderRef, { uid: toUid, ...(orderPatch || {}) }, { merge: true });
     tx.set(db.collection(ADMIN_MOVES_COLLECTION).doc(), { at: new Date(nowMs), ...(adminUid ? { adminUid } : { byUid }), orderId, fromUid, toUid, reason });

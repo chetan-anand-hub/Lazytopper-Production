@@ -262,7 +262,9 @@ describe("GST-EXCL-1 — the GST rule is ONE rule, server and client, for the Bo
     // C12-TS-SERVER-1: the two Class 12 Test Series SKUs are server-priced only (the Class 12 checkout reads the server's amount and
     // never uses the Class 10 client pack table), so they are checked against their own fixed base instead.
     const C12_SKUS = new Set(["test_series_c12_std", "test_series_c12_app", "test_series_c12_chem", "test_series_c12_phys"]); // CHEM-PRODUCT-1: + Chemistry (043); PHYS-PRODUCT-1: + Physics (042)
+    const PCM = new Set(["test_series_c12_pcm_std", "test_series_c12_pcm_app"]); // C12-PCM-1
     for (const [sku, p] of Object.entries(serverPacks.PACK_PRODUCTS)) {
+      if (PCM.has(sku)) { expect(p.priceInr).toBe(2500); continue; }
       if (C12_SKUS.has(sku)) { expect(p.priceInr).toBe(1499); continue; }
       expect(PACK_PRICE_INR[sku as keyof typeof PACK_PRICE_INR]).toBe(p.priceInr);
     }
