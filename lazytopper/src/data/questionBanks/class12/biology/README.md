@@ -34,6 +34,18 @@ node lazytopper/scripts/c12bio/rowsToTs.mjs <rows folder> --src-root <folder of 
 - Kept for practice, never pinned: `key-doubtful` 2026-27 Q4 (the printed curve also fits option D), 2025-26 Q25 (ichthyosaur as the
   "most primitive"), 2024-25 Q8 (options A and B printed identical), 2023-24 Q20 and Q31; `two-correct-options` 2023-24 Q10 (rows a and d).
 
+## Booklet rows (BIO-INGEST-1, 26 Dec 2026)
+
+CBSE competency booklets Vol 1 and Vol 2 and the three CBSE practice papers (2022-23, 2023-24 Set 1 and 2). Taken for the whole Class 12
+product, not only for papers: recall and odd-shape questions are in, practice-only where no 2026-27 paper prints the shape.
+
+- Proofread by someone who did not write them: every stem and option against the PDF, every MCQ solved blind, every figure crop seen.
+- Five questions printed in both Vol 2 and the 2022-23 paper are one row each (`alsoIn`).
+- Somatic hybridisation (Vol 1 Q168, Vol 2 Q121, Set 1 Q11) is taught in NCERT chapter 10 but not named in the syllabus line:
+  `syllabus-depth`, practice only.
+- Set aside, not in the bank: removed chapters and Environmental Issues, plus two questions that cannot be answered as printed (Vol 2 Q100, Vol 1 Q245).
+- Every row whose official key we do not follow carries `keyNote`; keys that cannot be settled are `key-doubtful` and never on a paper.
+
 ## Guards
 
 `index.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and

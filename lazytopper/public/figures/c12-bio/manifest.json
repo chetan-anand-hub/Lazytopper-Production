@@ -2,6 +2,1084 @@
   "generator": "lazytopper/scripts/c12bio/rowsToTs.mjs + scripts/c12chem/renderFigures.py (page crops of the official CBSE QP, 200 dpi WebP)",
   "entries": [
     {
+      "rowId": "C12B-APQ-2022-23-04",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-04.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 2,
+      "bbox": [
+        108.2,
+        170.1,
+        534.4,
+        408.1
+      ],
+      "sha256": "6341adf535b7e72cb4ea0eab48e077de490c0f998f7a88ef05bd53fa0f0d31fe"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-09",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-09.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 3,
+      "bbox": [
+        108.2,
+        453.8,
+        504.2,
+        686.1
+      ],
+      "sha256": "3d5851f2cee0000c9840a5c698ca1da7462a970456f85ee8f4258234b208344f"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-17",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-17.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 5,
+      "bbox": [
+        108.2,
+        426.8,
+        414,
+        618.8
+      ],
+      "sha256": "a780ab9a92070eb1d25ab620c6e7fd9f4d46224af25d7316b7abaee230ea9001"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-18",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-18.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 6,
+      "bbox": [
+        108.2,
+        73.5,
+        220,
+        262.5
+      ],
+      "sha256": "df5710886428bd254ff2d5b08a5c7e3d3ba65188204a26da6a9810d90ea5ec19"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-24",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-24.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 7,
+      "bbox": [
+        108.2,
+        298.8,
+        420.7,
+        550.8
+      ],
+      "sha256": "6124c69b26d086cfb77ff1d5a3886ebe93346ebffa24344a6f1303c2b4caa3ec"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-27",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-27.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 8,
+      "bbox": [
+        194.2,
+        448.7,
+        399.9,
+        767.4
+      ],
+      "sha256": "57622b8391f857b2a83f3503750c7742e787eeb7ca528137216d6ad8d464bf5f"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-32",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-32.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 10,
+      "bbox": [
+        108.2,
+        489.7,
+        330.2,
+        702.8
+      ],
+      "sha256": "01cbfac55fce2805c751d7c79d1ce33b13f6f03d13f52c5fd2c5632962696e1a"
+    },
+    {
+      "rowId": "C12B-APQ-2022-23-32B",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2022-23-32B.webp",
+      "sourcePdf": "C12_Biology_APQ_2022-23.pdf",
+      "page": 11,
+      "bbox": [
+        108.2,
+        225.3,
+        296.3,
+        427.3
+      ],
+      "sha256": "5be87a0f571d3a5c6648dcf67dc44dba1e267ecc19e1a82ccab2d84e6eba7547"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-20",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-20.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 5,
+      "bbox": [
+        188.4,
+        436.8,
+        375.2,
+        619
+      ],
+      "sha256": "49403f09332269b55b8a251e8c92c5f53a7a6129a3d1d0d608afbb078888dd4b"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-21",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-21.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 6,
+      "bbox": [
+        153.4,
+        103.1,
+        459.1,
+        143.4
+      ],
+      "sha256": "3816df4a191f5b62665e4b164ba02c2e86f6bf9bca7189a2e000c9b74a8f2aed"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-29",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-29.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 8,
+      "bbox": [
+        171.6,
+        188.9,
+        425.7,
+        389.6
+      ],
+      "sha256": "8e96124da40163ef4ee567b0c9fd73c557b5ae0aec0d4ac7b10082f07c44b8b6"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-29B",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-29B.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 8,
+      "bbox": [
+        171.6,
+        188.9,
+        425.7,
+        389.6
+      ],
+      "sha256": "8e96124da40163ef4ee567b0c9fd73c557b5ae0aec0d4ac7b10082f07c44b8b6"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-30",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-30.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 9,
+      "bbox": [
+        139.2,
+        159.3,
+        459.5,
+        319
+      ],
+      "sha256": "57659ce33a38c21f352aab7acba284430d8656b873fdf812c2f23e05c8c4ff46"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-30B",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-30B.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 9,
+      "bbox": [
+        139.2,
+        159.3,
+        459.5,
+        319
+      ],
+      "sha256": "57659ce33a38c21f352aab7acba284430d8656b873fdf812c2f23e05c8c4ff46"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-32",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-32.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 10,
+      "bbox": [
+        189.8,
+        361.7,
+        421,
+        534.3
+      ],
+      "sha256": "0d32689766407281ff6bc29fd782af5bf293693a88834b536d34dd4c3a6a80f1"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S1-32B",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S1-32B.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set1.pdf",
+      "page": 11,
+      "bbox": [
+        202.4,
+        202.6,
+        372.6,
+        349.6
+      ],
+      "sha256": "1c3ff284904cb033bfca294a72ac4e8106ac33d9576dea23949d1747db3e064f"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-02",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-02.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 1,
+      "bbox": [
+        313.8,
+        426.1,
+        390.4,
+        494.3
+      ],
+      "sha256": "c0c87b4cec28cb59ff0de848fa429788fc24d10128f103fbdce4d942d13479d5"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-05",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-05.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 2,
+      "bbox": [
+        191.8,
+        177.2,
+        392.8,
+        286.8
+      ],
+      "sha256": "b3f05bee6e3f98ba151e6cac74e7a7d41762bdbaf709efb4c7e49ce0faf4d813"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-07",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-07.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 2,
+      "bbox": [
+        183.6,
+        473.3,
+        402.2,
+        568.9
+      ],
+      "sha256": "06907adace6554ae168f3bc3be54872e4b96e484d506299f583895c90bd9b3d4"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-08",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-08.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 2,
+      "bbox": [
+        98.3,
+        651.2,
+        193.4,
+        717
+      ],
+      "sha256": "1b9c3e8697383258e1163f683007dc8e445286738836158aaec24b130f7703c6"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-20",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-20.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 4,
+      "bbox": [
+        113.5,
+        333.6,
+        393.6,
+        471
+      ],
+      "sha256": "b833c3a6a51bc8593bf13329238b910162157f834c14db68ad8868c776ea4673"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-21B",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-21B.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 4,
+      "bbox": [
+        120.1,
+        603.2,
+        363.1,
+        703
+      ],
+      "sha256": "d0eaab44dcd1c4d98146eddab2d1eb0a01a0dc3499eaef96def02e3042283dee"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-23",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-23.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 5,
+      "bbox": [
+        156.6,
+        189,
+        327.4,
+        268.1
+      ],
+      "sha256": "09fa3f66d8b376b9639a8ee177dec5f8479d50785a806a191ab43932810cae6d"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-24",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-24.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 5,
+      "bbox": [
+        220.1,
+        358.2,
+        375.2,
+        478.2
+      ],
+      "sha256": "98da81c9d598b8a445cb9e261aeeb1b54ef76a8f0f4d0e272be0ac16af188240"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-25",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-25.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 5,
+      "bbox": [
+        99.1,
+        658.1,
+        388.9,
+        746.9
+      ],
+      "sha256": "a87be9499de945e97a1ca6cc1ad04f662f7ce8963be84a73424294621c27d98f"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-29",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-29.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 6,
+      "bbox": [
+        195.6,
+        571.1,
+        380.9,
+        708.2
+      ],
+      "sha256": "3d9e1925d1ee9512a04a7d2a347ba3fae6ac1629cda15b62b5fdc1055d1750de"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-29B",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-29B.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 6,
+      "bbox": [
+        195.6,
+        571.1,
+        380.9,
+        708.2
+      ],
+      "sha256": "3d9e1925d1ee9512a04a7d2a347ba3fae6ac1629cda15b62b5fdc1055d1750de"
+    },
+    {
+      "rowId": "C12B-APQ-2023-24-S2-32",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-APQ-2023-24-S2-32.webp",
+      "sourcePdf": "C12_Biology_APQ_2023-24_Set2.pdf",
+      "page": 7,
+      "bbox": [
+        117.1,
+        640.1,
+        259.4,
+        773.3
+      ],
+      "sha256": "c236be2dbe3caf8bbbc2329c755147b24fef934a3bac8dd3aa38e950d1a2342c"
+    },
+    {
+      "rowId": "C12B-CFPQ1-019",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-019.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 13,
+      "bbox": [
+        174.9,
+        63.2,
+        415,
+        243.2
+      ],
+      "sha256": "797c59a7f17dc3bc1be41355cf79883a79496f55c4246d9fd3fa3de644844ed3"
+    },
+    {
+      "rowId": "C12B-CFPQ1-030",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-030.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 15,
+      "bbox": [
+        174.9,
+        467.9,
+        414.9,
+        617.6
+      ],
+      "sha256": "d857a74d75f1b78a99baec81347c7a6954d1804dd65bce4ec9010bc2f40948a3"
+    },
+    {
+      "rowId": "C12B-CFPQ1-036",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-036.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 16,
+      "bbox": [
+        185.4,
+        425.4,
+        404.3,
+        536.7
+      ],
+      "sha256": "1fb44e20ebe26786b0e8e8bf18826a96ec206e49f4cc0837327dd541ccc933bf"
+    },
+    {
+      "rowId": "C12B-CFPQ1-049",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-049.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 25,
+      "bbox": [
+        169.7,
+        63.2,
+        419.7,
+        490.3
+      ],
+      "sha256": "149b344b0db6813c13e58546e39041df81da81cf2479b9b113acc620f7c99e7b"
+    },
+    {
+      "rowId": "C12B-CFPQ1-050",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-050.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 26,
+      "bbox": [
+        206.4,
+        63.2,
+        383.4,
+        220.6
+      ],
+      "sha256": "cfb00d4661d5d0a9ed981942ae3ce681421571b798ce71d399c0bc6cf2cf0e6a"
+    },
+    {
+      "rowId": "C12B-CFPQ1-050",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-050-2.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 26,
+      "bbox": [
+        213.2,
+        303.3,
+        376.3,
+        447.7
+      ],
+      "sha256": "6314d5b68241341a85b5126194b08ac9757001462698fcab217784b5fada5612"
+    },
+    {
+      "rowId": "C12B-CFPQ1-051",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-051.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 27,
+      "bbox": [
+        198.2,
+        63.2,
+        391.6,
+        303.1
+      ],
+      "sha256": "c1fd212564ab31c62a46f4bc0874fd150a6a166183a0ba34bd7fae7626cefbe0"
+    },
+    {
+      "rowId": "C12B-CFPQ1-060",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-060.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 28,
+      "bbox": [
+        235.4,
+        705.8,
+        354.4,
+        776.3
+      ],
+      "sha256": "cd33d7ebefc9b245e0033446e783be7b99f55cb055335fdfc7541e48e7d939bc"
+    },
+    {
+      "rowId": "C12B-CFPQ1-061",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-061.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 29,
+      "bbox": [
+        147.8,
+        287.5,
+        442,
+        474.7
+      ],
+      "sha256": "c5ea690ecf39d4208a285487fa2d3a1adf3163ebaa8cc810df51b6cbc322a85f"
+    },
+    {
+      "rowId": "C12B-CFPQ1-069",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-069.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 40,
+      "bbox": [
+        183.8,
+        343.5,
+        406,
+        583.4
+      ],
+      "sha256": "a90c28e9a725f61654f8b15cebb246b9780b2ef552f1f0314e110a4e801f2fba"
+    },
+    {
+      "rowId": "C12B-CFPQ1-071",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-071.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 41,
+      "bbox": [
+        203.4,
+        133.8,
+        386.3,
+        355
+      ],
+      "sha256": "415cf3f6b55901a290ab4f1744a0e0f18dba47bb43e517e4ab1dbbb1289a9d48"
+    },
+    {
+      "rowId": "C12B-CFPQ1-078",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-078.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 48,
+      "bbox": [
+        174.9,
+        63.2,
+        414.9,
+        178.8
+      ],
+      "sha256": "10b8460d6dabf28b73dc22e2a4aaef25599098b61a9e86730a35723c918823ac"
+    },
+    {
+      "rowId": "C12B-CFPQ1-081",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-081.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 49,
+      "bbox": [
+        170.1,
+        63.2,
+        419.7,
+        303.2
+      ],
+      "sha256": "335a3ed383c068145b092c316ebdcf51c1f0a276a275d5346c7c9d46e6ce7947"
+    },
+    {
+      "rowId": "C12B-CFPQ1-082",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-082.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 49,
+      "bbox": [
+        180.2,
+        448.2,
+        409.6,
+        688.2
+      ],
+      "sha256": "f1a0173c4b6bf0cc09450bd7936d492956211ce976f556facbf3674746ec7861"
+    },
+    {
+      "rowId": "C12B-CFPQ1-090",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-090.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 51,
+      "bbox": [
+        174.7,
+        284.1,
+        415.1,
+        494.8
+      ],
+      "sha256": "4d88461e9615d5b42e2a2b7b1dfd88f1101f890f5b6a72c3959c08973739d714"
+    },
+    {
+      "rowId": "C12B-CFPQ1-103",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-103.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 60,
+      "bbox": [
+        171.9,
+        418.4,
+        421.5,
+        666.5
+      ],
+      "sha256": "c146c9952c8b0319d1cf041eeaa36b32a37c621dcc17bd2f1ac85b6cbef93aad"
+    },
+    {
+      "rowId": "C12B-CFPQ1-148",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-148.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 79,
+      "bbox": [
+        142.9,
+        282,
+        450.5,
+        449.5
+      ],
+      "sha256": "cdd8afdac3e7451aa8cae02943cb4d43377433587608ac5d1ae6e9a4d1417e93"
+    },
+    {
+      "rowId": "C12B-CFPQ1-151",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-151.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 80,
+      "bbox": [
+        133.2,
+        63.2,
+        459.6,
+        305.1
+      ],
+      "sha256": "08fda236270735045a9b02e410a19d828a13d969d8cefaee16ca951f75f42d9f"
+    },
+    {
+      "rowId": "C12B-CFPQ1-156",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-156.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 88,
+      "bbox": [
+        217,
+        63.2,
+        376.4,
+        324.8
+      ],
+      "sha256": "1fa42acf29ca88adfd6004eddfc6208ac41383df335947a4a862e23a1a910ae2"
+    },
+    {
+      "rowId": "C12B-CFPQ1-186",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-186.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 101,
+      "bbox": [
+        58,
+        60,
+        540,
+        238
+      ],
+      "sha256": "73043551db814e4513107d919e2e7f42728a598a85507ee798de6a5c30dcc4c3"
+    },
+    {
+      "rowId": "C12B-CFPQ1-188",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-188.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 101,
+      "bbox": [
+        107.4,
+        323.9,
+        487,
+        390.5
+      ],
+      "sha256": "7b68c3b467e8d660a4ed0ac685630bf830e05698b7088e2910ee9fdb66d8afc2"
+    },
+    {
+      "rowId": "C12B-CFPQ1-194",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-194.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 108,
+      "bbox": [
+        149.6,
+        420.6,
+        443.8,
+        674
+      ],
+      "sha256": "1e859c48963a021e31460208d1eb4a2194c5c09067f4c567b7007ad460415537"
+    },
+    {
+      "rowId": "C12B-CFPQ1-195",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-195.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 109,
+      "bbox": [
+        157.8,
+        275.5,
+        435.6,
+        467.9
+      ],
+      "sha256": "079c086fa6e40a4bea7d8540cd50a0689e6abc661f2aa0fd74ad79ce722b4517"
+    },
+    {
+      "rowId": "C12B-CFPQ1-209",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-209.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 118,
+      "bbox": [
+        113.7,
+        306,
+        479.4,
+        512.9
+      ],
+      "sha256": "abfa3472a227737f3d6043a77192d9fcbc84baa0a077e6a5968e4ee9951d2851"
+    },
+    {
+      "rowId": "C12B-CFPQ1-212",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-212.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 119,
+      "bbox": [
+        138.4,
+        321.1,
+        454.7,
+        596.1
+      ],
+      "sha256": "b572cdd78782a3f7ad30f4067e60a8e0eb7d904a0ba5fd7e21de9513c777264f"
+    },
+    {
+      "rowId": "C12B-CFPQ1-212",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-212-2.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 120,
+      "bbox": [
+        163.2,
+        61.2,
+        430,
+        430.3
+      ],
+      "sha256": "0afa49d72156d0acceaba2146a87a65f7591586bbef9288cf563e2ceb1c4d44b"
+    },
+    {
+      "rowId": "C12B-CFPQ1-213",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-213.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 120,
+      "bbox": [
+        141.9,
+        588,
+        451.5,
+        732
+      ],
+      "sha256": "280cc69e7e184b99304438fd0cba88d2284c4e60d54d416b8e29811593d9bdb9"
+    },
+    {
+      "rowId": "C12B-CFPQ1-225",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-225.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 127,
+      "bbox": [
+        109.8,
+        119.6,
+        483.6,
+        230.8
+      ],
+      "sha256": "85a9b28aa85edc2248ab7d1de7e9c1a4861b98e8bc8288cc40cb91e08a336c3d"
+    },
+    {
+      "rowId": "C12B-CFPQ1-229",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-229.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 128,
+      "bbox": [
+        133.9,
+        196.2,
+        459.5,
+        312.8
+      ],
+      "sha256": "004c913df71b9b3e595cde3fa26cafec624d984fd901408c785c545d83295074"
+    },
+    {
+      "rowId": "C12B-CFPQ1-231",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-231.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 129,
+      "bbox": [
+        136.1,
+        98.5,
+        457.2,
+        307.8
+      ],
+      "sha256": "3c133b29c5166466e7557c69f07f16f41793dfd36f2138100ff1052d87c7e343"
+    },
+    {
+      "rowId": "C12B-CFPQ1-264",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ1-264.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol1_2023.pdf",
+      "page": 149,
+      "bbox": [
+        127.7,
+        63.2,
+        465.7,
+        305.1
+      ],
+      "sha256": "e25f89cb7815bd8e1dbd639bdc8cb5bd3ff85744e14c4d58a6a7d00c534a6227"
+    },
+    {
+      "rowId": "C12B-CFPQ2-005",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-005.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 7,
+      "bbox": [
+        181.2,
+        66.8,
+        413.5,
+        363.7
+      ],
+      "sha256": "b71d95609d440f29597098b4392e9e9bb0243260e6ef65f0772a272fd7bd97e8"
+    },
+    {
+      "rowId": "C12B-CFPQ2-006",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-006.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 7,
+      "bbox": [
+        181.2,
+        66.8,
+        413.5,
+        363.7
+      ],
+      "sha256": "b71d95609d440f29597098b4392e9e9bb0243260e6ef65f0772a272fd7bd97e8"
+    },
+    {
+      "rowId": "C12B-CFPQ2-006",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-006-2.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 7,
+      "bbox": [
+        135,
+        575.2,
+        462.5,
+        672.8
+      ],
+      "sha256": "49c078d8aa7d2be61f2d82d27051b5f044cf572b407ac3f91fab1b175bfb528b"
+    },
+    {
+      "rowId": "C12B-CFPQ2-007",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-007.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 7,
+      "bbox": [
+        181.2,
+        66.8,
+        413.5,
+        363.7
+      ],
+      "sha256": "b71d95609d440f29597098b4392e9e9bb0243260e6ef65f0772a272fd7bd97e8"
+    },
+    {
+      "rowId": "C12B-CFPQ2-008",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-008.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 7,
+      "bbox": [
+        181.2,
+        66.8,
+        413.5,
+        363.7
+      ],
+      "sha256": "b71d95609d440f29597098b4392e9e9bb0243260e6ef65f0772a272fd7bd97e8"
+    },
+    {
+      "rowId": "C12B-CFPQ2-020",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-020.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 11,
+      "bbox": [
+        170.1,
+        60.2,
+        425.5,
+        331.4
+      ],
+      "sha256": "91605d4a51328ae759893aeaff96d3240477d585c219b9cadd92801f81f67c65"
+    },
+    {
+      "rowId": "C12B-CFPQ2-021",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-021.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 11,
+      "bbox": [
+        143.8,
+        449.6,
+        450.2,
+        773.5
+      ],
+      "sha256": "5f87749b35497e40db0bb8180a30985afea38164db6586c56eb0268206514bcc"
+    },
+    {
+      "rowId": "C12B-CFPQ2-032",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-032.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 14,
+      "bbox": [
+        193.1,
+        60.2,
+        399.3,
+        252.2
+      ],
+      "sha256": "17c0a4c67a0cd8c1bbcd56ed09744d4377f8986b5213b9067495989779ccb6bc"
+    },
+    {
+      "rowId": "C12B-CFPQ2-037",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-037.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 16,
+      "bbox": [
+        174.5,
+        190.8,
+        418.2,
+        358
+      ],
+      "sha256": "2817773add088de8041a7496d6a471b48415342da40531fe714cb45069256d1f"
+    },
+    {
+      "rowId": "C12B-CFPQ2-072",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-072.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 40,
+      "bbox": [
+        151.3,
+        617.9,
+        437,
+        779
+      ],
+      "sha256": "a4149c3fc8b0688c5151d207d406a2c9b692aaacd55a2afbb13204de7ed860e5"
+    },
+    {
+      "rowId": "C12B-CFPQ2-073",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-073.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 40,
+      "bbox": [
+        151.3,
+        617.9,
+        437,
+        779
+      ],
+      "sha256": "a4149c3fc8b0688c5151d207d406a2c9b692aaacd55a2afbb13204de7ed860e5"
+    },
+    {
+      "rowId": "C12B-CFPQ2-074",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-074.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 40,
+      "bbox": [
+        151.3,
+        617.9,
+        437,
+        779
+      ],
+      "sha256": "a4149c3fc8b0688c5151d207d406a2c9b692aaacd55a2afbb13204de7ed860e5"
+    },
+    {
+      "rowId": "C12B-CFPQ2-075",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-075.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 40,
+      "bbox": [
+        151.3,
+        617.9,
+        437,
+        779
+      ],
+      "sha256": "a4149c3fc8b0688c5151d207d406a2c9b692aaacd55a2afbb13204de7ed860e5"
+    },
+    {
+      "rowId": "C12B-CFPQ2-093",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-093.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 45,
+      "bbox": [
+        170.6,
+        60.2,
+        425.5,
+        251.4
+      ],
+      "sha256": "8480d767e32577fc2b56cd0767b1034a993149ee3bd27847cc623552c7957389"
+    },
+    {
+      "rowId": "C12B-CFPQ2-097",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-097.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 46,
+      "bbox": [
+        153,
+        60,
+        443,
+        218
+      ],
+      "sha256": "e8b2773ec3361c78beff7fdc5f53a37dc47d6f2cc24713d9616ee71b3bf9e2bb"
+    },
+    {
+      "rowId": "C12B-CFPQ2-098",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-098.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 46,
+      "bbox": [
+        116,
+        355,
+        480,
+        508
+      ],
+      "sha256": "50fbfe819edf0b1c977764e9c8d7b7f91b3e6c37191645709cf7abd9284a7b5b"
+    },
+    {
+      "rowId": "C12B-CFPQ2-099",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-099.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 47,
+      "bbox": [
+        167,
+        58,
+        428,
+        238
+      ],
+      "sha256": "6410e364969c63d9650ad6416259e570b853aa6a915377d20848fb2485bd8bda"
+    },
+    {
+      "rowId": "C12B-CFPQ2-114",
+      "kind": "page-crop",
+      "file": "/figures/c12-bio/C12B-CFPQ2-114.webp",
+      "sourcePdf": "C12_Biology_CFPQ_Vol2.pdf",
+      "page": 61,
+      "bbox": [
+        176.1,
+        223.7,
+        420,
+        414.9
+      ],
+      "sha256": "1b9f8177d6279260ebb01f5997d78f268438743a532547bc172410bc5b5a3748"
+    },
+    {
       "rowId": "C12B-SQP-2023-24-08",
       "kind": "page-crop",
       "file": "/figures/c12-bio/C12B-SQP-2023-24-08.webp",

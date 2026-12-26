@@ -6,3 +6,8 @@ names the other paper(s); the copy is listed here.
 
 | Id | Source | Reason |
 |---|---|---|
+| C12B-CFPQ2-015 | CBSE Competency Focused Practice Questions Vol 2 · Q15 | duplicate of C12B-APQ-2022-23-08 (similarity 1) |
+| C12B-CFPQ2-033 | CBSE Competency Focused Practice Questions Vol 2 · Q33 | duplicate of C12B-APQ-2022-23-31 (similarity 1) |
+| C12B-CFPQ2-034 | CBSE Competency Focused Practice Questions Vol 2 · Q34 | duplicate of C12B-APQ-2022-23-31B (similarity 1) |
+| C12B-CFPQ2-035 | CBSE Competency Focused Practice Questions Vol 2 · Q35 | duplicate of C12B-APQ-2022-23-27 (similarity 1) |
+| C12B-CFPQ2-036 | CBSE Competency Focused Practice Questions Vol 2 · Q36 | duplicate of C12B-APQ-2022-23-18 (similarity 1) |

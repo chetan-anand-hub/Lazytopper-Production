@@ -10,6 +10,11 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Paper | Main questions | Marks | CBQ marks | CBQ % |
 |---|---|---|---|---|
+| CBSE Additional Practice Questions 2022-23 | 33 | 70 | 43 | 61% |
+| CBSE Additional Practice Questions 2023-24 · Set 1 | 33 | 70 | 52 | 74% |
+| CBSE Additional Practice Questions 2023-24 · Set 2 | 33 | 70 | 30 | 43% |
+| CBSE Competency Focused Practice Questions Vol 1 (2023) | 240 | 564 | 354 | 63% |
+| CBSE Competency Focused Practice Questions Vol 2 | 109 | 238 | 135 | 57% |
 | SQP 2023-24 | 33 | 70 | 43 | 61% |
 | SQP 2024-25 | 33 | 70 | 30 | 43% |
 | SQP 2025-26 | 33 | 70 | 32 | 46% |
@@ -19,27 +24,27 @@ NCERT definition or a textbook account = no. No label is changed to reach a targ
 
 | Section (2026-27 printed) | Rows | CBQ rows | CBQ marks | Not pinnable |
 |---|---|---|---|---|
-| A (1 mark) | 64 | 22 | 22 | 3 |
-| B (2 marks) | 30 | 20 | 40 | 1 |
-| C (3 marks) | 29 | 15 | 45 | 1 |
-| D (4 marks) | 8 | 8 | 32 | 0 |
-| E (5 marks) | 24 | 13 | 65 | 1 |
+| A (1 mark) | 234 | 98 | 98 | 23 |
+| B (2 marks) | 141 | 88 | 176 | 4 |
+| C (3 marks) | 136 | 76 | 228 | 10 |
+| D (4 marks) | 21 | 20 | 80 | 2 |
+| E (5 marks) | 87 | 58 | 290 | 8 |
 
 | Chapter | Band | Rows | CBQ rows | CBQ marks |
 |---|---|---|---|---|
-| Sexual Reproduction in Flowering Plants | VI | 17 | 5 | 11 |
-| Human Reproduction | VI | 12 | 2 | 7 |
-| Reproductive Health | VI | 6 | 5 | 21 |
-| Principles of Inheritance and Variation | VII | 13 | 8 | 19 |
-| Molecular Basis of Inheritance | VII | 25 | 13 | 27 |
-| Evolution | VII | 11 | 6 | 13 |
-| Human Health and Diseases | VIII | 13 | 7 | 17 |
-| Microbes in Human Welfare | VIII | 13 | 5 | 11 |
-| Biotechnology - Principles and Processes | IX | 14 | 6 | 18 |
-| Biotechnology and its Applications | IX | 11 | 5 | 15 |
-| Organisms and Populations | X | 6 | 5 | 15 |
-| Ecosystem | X | 7 | 7 | 16 |
-| Biodiversity and its Conservation | X | 7 | 4 | 14 |
+| Sexual Reproduction in Flowering Plants | VI | 56 | 20 | 47 |
+| Human Reproduction | VI | 52 | 19 | 56 |
+| Reproductive Health | VI | 23 | 14 | 49 |
+| Principles of Inheritance and Variation | VII | 62 | 42 | 106 |
+| Molecular Basis of Inheritance | VII | 69 | 33 | 80 |
+| Evolution | VII | 55 | 36 | 80 |
+| Human Health and Diseases | VIII | 58 | 32 | 77 |
+| Microbes in Human Welfare | VIII | 45 | 26 | 60 |
+| Biotechnology - Principles and Processes | IX | 64 | 39 | 108 |
+| Biotechnology and its Applications | IX | 45 | 21 | 63 |
+| Organisms and Populations | X | 28 | 24 | 70 |
+| Ecosystem | X | 31 | 19 | 36 |
+| Biodiversity and its Conservation | X | 31 | 15 | 40 |
 
 ## Full papers that can reach the CBQ floor
 
@@ -47,17 +52,18 @@ CBQ question groups (pinnable families; an OR pair is one, counted CBQ when eith
 
 | Section | Slots per paper | Families | CBQ families | CBQ family marks |
 |---|---|---|---|---|
-| A (1 mark) | 16 | 61 | 19 | 19 |
-| B (2 marks) | 5 | 19 | 13 | 26 |
-| C (3 marks) | 7 | 27 | 13 | 39 |
-| D (4 marks) | 2 | 8 | 8 | 32 |
-| E (5 marks) | 3 | 12 | 8 | 40 |
+| A (1 mark) | 16 | 211 | 90 | 90 |
+| B (2 marks) | 5 | 124 | 77 | 154 |
+| C (3 marks) | 7 | 122 | 65 | 195 |
+| D (4 marks) | 2 | 14 | 14 | 56 |
+| E (5 marks) | 3 | 60 | 43 | 215 |
 
-Pinnable families (an OR pair is one): 127; CBQ families: 61 (156 marks).
-Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **45 of 50**.
+Pinnable families (an OR pair is one): 531; CBQ families: 289 (710 marks).
+Upper bound on 70-mark full papers with >= 39 CBQ marks (a row on at most 12 papers, every slot and unit band filled): **50 of 50**.
+The same conditions hold up to 84 papers (headroom).
 Necessary conditions only: the papers lane's assembler must still find them (board, SQP and CBSE APQ / CFPQ booklet rows).
 
 ## Diagram questions
 
-Pinnable question groups that show a figure or ask for a drawing: 31 (9 ask for a drawing).
+Pinnable question groups that show a figure or ask for a drawing: 101 (22 ask for a drawing).
 Upper bound on full papers with 2 diagram questions each (a row on at most 12 papers): **50 of 50**.

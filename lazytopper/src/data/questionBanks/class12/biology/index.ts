@@ -5,31 +5,57 @@
  */
 import type { C12BRow } from "./chapters";
 import { C12B_BIODIVERSITY_AND_ITS_CONSERVATION_SQP } from "./biodiversity-and-its-conservation.sqp";
+import { C12B_BIODIVERSITY_AND_ITS_CONSERVATION_CBQ } from "./biodiversity-and-its-conservation.cbq";
 import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_SQP } from "./biotechnology-and-its-applications.sqp";
+import { C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_CBQ } from "./biotechnology-and-its-applications.cbq";
 import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP } from "./biotechnology-principles-and-processes.sqp";
+import { C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ } from "./biotechnology-principles-and-processes.cbq";
 import { C12B_ECOSYSTEM_SQP } from "./ecosystem.sqp";
+import { C12B_ECOSYSTEM_CBQ } from "./ecosystem.cbq";
 import { C12B_EVOLUTION_SQP } from "./evolution.sqp";
+import { C12B_EVOLUTION_CBQ } from "./evolution.cbq";
 import { C12B_HUMAN_HEALTH_AND_DISEASES_SQP } from "./human-health-and-diseases.sqp";
+import { C12B_HUMAN_HEALTH_AND_DISEASES_CBQ } from "./human-health-and-diseases.cbq";
 import { C12B_HUMAN_REPRODUCTION_SQP } from "./human-reproduction.sqp";
+import { C12B_HUMAN_REPRODUCTION_CBQ } from "./human-reproduction.cbq";
 import { C12B_MICROBES_IN_HUMAN_WELFARE_SQP } from "./microbes-in-human-welfare.sqp";
+import { C12B_MICROBES_IN_HUMAN_WELFARE_CBQ } from "./microbes-in-human-welfare.cbq";
 import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_SQP } from "./molecular-basis-of-inheritance.sqp";
+import { C12B_MOLECULAR_BASIS_OF_INHERITANCE_CBQ } from "./molecular-basis-of-inheritance.cbq";
 import { C12B_ORGANISMS_AND_POPULATIONS_SQP } from "./organisms-and-populations.sqp";
+import { C12B_ORGANISMS_AND_POPULATIONS_CBQ } from "./organisms-and-populations.cbq";
 import { C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_SQP } from "./principles-of-inheritance-and-variation.sqp";
+import { C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_CBQ } from "./principles-of-inheritance-and-variation.cbq";
 import { C12B_REPRODUCTIVE_HEALTH_SQP } from "./reproductive-health.sqp";
+import { C12B_REPRODUCTIVE_HEALTH_CBQ } from "./reproductive-health.cbq";
 import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP } from "./sexual-reproduction-in-flowering-plants.sqp";
+import { C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_CBQ } from "./sexual-reproduction-in-flowering-plants.cbq";
 
 export const class12BiologyBank: C12BRow[] = [
   ...C12B_BIODIVERSITY_AND_ITS_CONSERVATION_SQP,
+  ...C12B_BIODIVERSITY_AND_ITS_CONSERVATION_CBQ,
   ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_SQP,
+  ...C12B_BIOTECHNOLOGY_AND_ITS_APPLICATIONS_CBQ,
   ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_SQP,
+  ...C12B_BIOTECHNOLOGY_PRINCIPLES_AND_PROCESSES_CBQ,
   ...C12B_ECOSYSTEM_SQP,
+  ...C12B_ECOSYSTEM_CBQ,
   ...C12B_EVOLUTION_SQP,
+  ...C12B_EVOLUTION_CBQ,
   ...C12B_HUMAN_HEALTH_AND_DISEASES_SQP,
+  ...C12B_HUMAN_HEALTH_AND_DISEASES_CBQ,
   ...C12B_HUMAN_REPRODUCTION_SQP,
+  ...C12B_HUMAN_REPRODUCTION_CBQ,
   ...C12B_MICROBES_IN_HUMAN_WELFARE_SQP,
+  ...C12B_MICROBES_IN_HUMAN_WELFARE_CBQ,
   ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_SQP,
+  ...C12B_MOLECULAR_BASIS_OF_INHERITANCE_CBQ,
   ...C12B_ORGANISMS_AND_POPULATIONS_SQP,
+  ...C12B_ORGANISMS_AND_POPULATIONS_CBQ,
   ...C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_SQP,
+  ...C12B_PRINCIPLES_OF_INHERITANCE_AND_VARIATION_CBQ,
   ...C12B_REPRODUCTIVE_HEALTH_SQP,
+  ...C12B_REPRODUCTIVE_HEALTH_CBQ,
   ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_SQP,
+  ...C12B_SEXUAL_REPRODUCTION_IN_FLOWERING_PLANTS_CBQ,
 ];
