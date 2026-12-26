@@ -1573,10 +1573,11 @@ const C12_SLIP_TAIL = /[,;.]?\s*so no marks(?: for this (?:step|point|part))?\s*
 const C12_SLIP_COMMENT = new RegExp('^(?:(?:(?:arithmetic(?:al)?|calculation|numerical|subtraction|addition|multiplication|division) )?(?:slip|error|mistake)\\s*[:,.–—-]\\s*)?'
   + '(?:([A-Za-zα-ωΑ-Ω][\\w₀-₉{}]{0,5})\\s*(?:=|:|(?=(?:is|should be)\\b))\\s*)?([\\d.\\s()+*/x×÷·−-]*?)\\s*(?:=|is|equals|gives|should be)?\\s*'
   + '(-?\\d+(?:\\.\\d+)?)\\s*([A-Za-zΩ°µ]{1,3})?(?:\\s*,?\\s*(?:and )?not\\s*(-?\\d+(?:\\.\\d+)?)\\s*([A-Za-zΩ°µ]{1,3})?)?\\s*\\.?$', 'i');
-const c12SlipSaid = (comment) => String(comment || '').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, '').trim();
+const c12SlipSaid = (comment) => String(comment || '').replace(/\s+/g, ' ').replace(/^\s*(?:[×✗✘½]|[xX](?=\s))\s*/, '').replace(C12_SLIP_TAIL, '').trim();
 /** True when the comment is about this slip and nothing else. */
 function c12OnlyThisSlip(comment, { bad, symbol }) {
-  const m = C12_SLIP_COMMENT.exec(c12SlipSaid(comment).replace(/−/g, '-'));
+  const said = c12SlipSaid(comment);
+  const m = said.length <= 200 && C12_SLIP_COMMENT.exec(said.replace(/−/g, '-')); // a longer comment is never just the sum
   if (!m) return false;
   const [, named, sum, right, unit, wrong, wrongUnit] = m;
   const near = (x, y) => Math.abs(x - y) <= 0.005 * Math.max(Math.abs(x), Math.abs(y));
