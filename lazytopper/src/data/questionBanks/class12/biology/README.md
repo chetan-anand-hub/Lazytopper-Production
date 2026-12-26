@@ -1,0 +1,40 @@
+# Class 12 Biology (044) question bank (BIO-INFRA-1, 26 Dec 2026)
+
+The Biology twin of `../physics/`. DARK: nothing served imports it or its figure bindings (`index.test.ts` checks). Papers, product page
+and grading are later lanes. **`../physics/README.md` explains the row shape, the stored section letters (case = `E`, 5-mark = `D`), the
+pins, the refuse-on-change rule and the figure boxes; all of it holds here.** This file lists only what differs.
+
+- **Curriculum** `src/curriculum/class12Biology.ts` (official PDF, pages cited): 13 chapters, units VI-X = 16 / 20 / 12 / 12 / 10.
+  `class12BiologyBanned.ts` says for each entry whether the PDF prints the exclusion (Environmental Issues, formative only) or the topic
+  is only absent from the list. Evolution, heredity and sex determination are IN; the Class 10 guard is not used here.
+- **Generator** `scripts/c12bio/rowsToTs.mjs`: the Physics generator's code run with a Biology profile (ids `C12B-`, 044, own figure and
+  draw patterns). It adds four rules: Unicode notation only (Iᴬ, Xʰ, 10⁻⁹, never `^` or `_`), a `Labels:` step needs a `Diagram:` step,
+  a `Diagram:` step needs `solutionFigure`, and authored rows are refused until their own rules lane exists. The Physics symbol fixer is
+  not applied: species names, sequences and genotypes are stored as delivered.
+
+```
+node lazytopper/scripts/c12bio/rowsToTs.mjs <rows folder> --src-root <folder of the official QP PDFs>
+```
+
+  Under `--src-root`: `SQP_<session>.pdf`, `C12_Biology_APQ_<session>[_Set<n>].pdf`, `C12_Biology_CFPQ_Vol1_2023.pdf`,
+  `C12_Biology_CFPQ_Vol2.pdf`, and board papers named with the year and the set (`2026_57-1-1.pdf`).
+
+## First rows: SQPs 2023-24 to 2026-27 (155 rows)
+
+- Stems are verbatim; a printed choice (option A or B) is two rows, the second with a `B` id. Only plain typing slips are put right
+  (weak for "week", "Trophic" for "Tropic", pUC18 / pBR322 case in 2023-24 Q29). The numbering of 2025-26 Q21 OR is the
+  paper's own (the marking scheme numbers it differently).
+- Left out: the separate questions printed "For Visually impaired students" (substitutes for figure questions, not part of the 33).
+- Steps follow the official scheme. Where it prints one total for a list of points, the split between steps is ours. A one-mark step
+  written by us because the scheme prints only the letter is in `authoredStepIdx`.
+- 2026-27 Q6 prints only A-D under four tubes and 2023-24 Q10 prints its options inside the image: the option text names the tube / row.
+- `solutionFigureSpec` names the NCERT figure by chapter and title. NCERT figure numbers were not checked (the book was not a source).
+- `keyNote` (the row stores the right answer, the note says what the official key prints): 2026-27 Q31 OR, 2025-26 Q25 (part B), 2024-25 Q23 and Q29,
+  2023-24 Q20, Q31 and Q32 OR.
+- Kept for practice, never pinned: `key-doubtful` 2026-27 Q4 (the printed curve also fits option D), 2025-26 Q25 (ichthyosaur as the
+  "most primitive"), 2024-25 Q8 (options A and B printed identical), 2023-24 Q20 and Q31; `two-correct-options` 2023-24 Q10 (rows a and d).
+
+## Guards
+
+`index.test.ts`, `pipeline.test.ts` (fixture `scripts/c12bio/fixtures/booklet_rows.json`), `solveTime/solveTime.guard.test.ts` and
+`src/curriculum/registry.test.ts`.
