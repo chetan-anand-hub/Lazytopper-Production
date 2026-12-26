@@ -9,6 +9,7 @@ import { CLASS12_MATHS_BANNED_SUBTOPICS } from "./class12MathsBanned";
 import { CLASS12_CHEMISTRY_BANNED_SUBTOPICS } from "./class12ChemistryBanned";
 import { CLASS12_PHYSICS_PRINTED_UNITS } from "./class12Physics";
 import { CLASS12_PHYSICS_BANNED_SUBTOPICS } from "./class12PhysicsBanned";
+import { CLASS12_BIOLOGY_BANNED_SUBTOPICS } from "./class12BiologyBanned";
 
 const c12 = getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" });
 
@@ -138,5 +139,29 @@ describe("PHYS-INFRA-1 registry: Class 12 Physics (042)", () => {
   it("Class 12 Maths and Chemistry are unchanged by the new entry", () => {
     expect(getCurriculum({ classLevel: "12", subject: "maths", session: "2026-27" })).toBe(CLASS12_MATHS);
     expect(getCurriculum({ classLevel: "12", subject: "chemistry", session: "2026-27" }).bannedSubtopics).toEqual([...CLASS12_CHEMISTRY_BANNED_SUBTOPICS]);
+  });
+});
+
+describe("BIO-INFRA-1 registry: Class 12 Biology (044)", () => {
+  const bio = getCurriculum({ classLevel: "12", subject: "biology", session: "2026-27" });
+  it("13 chapters in NCERT order with unique c12-bio-* keys, in the syllabus's units", () => {
+    expect(bio.chapters.map((c) => c.ncertChapter)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    expect(new Set(bio.chapters.map((c) => c.key)).size).toBe(13);
+    for (const c of bio.chapters) expect(c.key).toMatch(/^c12-bio-[a-z-]+$/);
+    expect(bio.chapters.map((c) => c.unit)).toEqual(["VI", "VI", "VI", "VII", "VII", "VII", "VIII", "VIII", "IX", "IX", "X", "X", "X"]);
+  });
+  it("unit marks are the curriculum's (p.9: 16/20/12/12/10 = 70); paper design 16 + 5 + 7 + 2 + 3 questions, 70 marks", () => {
+    expect(bio.units.map((u) => [u.unit, u.marks])).toEqual([["VI", 16], ["VII", 20], ["VIII", 12], ["IX", 12], ["X", 10]]);
+    const d = bio.paperDesign as { marks: number; sections: { count: number; marks: number }[] };
+    expect(d.sections.map((s) => [s.count, s.marks])).toEqual([[16, 1], [5, 2], [7, 3], [2, 4], [3, 5]]);
+    expect(d.sections.reduce((a, s) => a + s.count * s.marks, 0)).toBe(70);
+  });
+  it("Environmental Issues are banned; Evolution, sex determination and heredity are IN; no IN sub-topic is banned", () => {
+    expect(bio.bannedSubtopics).toEqual([...CLASS12_BIOLOGY_BANNED_SUBTOPICS]);
+    const ins = bio.chapters.flatMap((c) => c.syllabus.in);
+    expect(new Set(ins).size).toBe(ins.length);
+    for (const s of ins) expect(bio.bannedSubtopics.includes(s), s).toBe(false);
+    for (const out of ["Environmental issues", "Ozone depletion in the stratosphere", "Reproduction in organisms", "Ecological succession"]) expect(bio.bannedSubtopics).toContain(out);
+    for (const s of ["Origin of life", "Human evolution", "Sex determination in humans, birds and honey bee", "Mendelian inheritance"]) expect(ins).toContain(s);
   });
 });
